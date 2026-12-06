@@ -165,6 +165,9 @@ public final class RenderedModernTransitJourneys {
         RailPreparedWindow railPreparedWindow;
         RailClosedApproach railClosedApproach;
         RailClosedVisitScan railClosedVisitScan;
+        volatile RailVisitTrace railVisitTrace;
+        boolean railVisitClosed;long railVisitSequence;
+        Map<String,Object> railVisitFirstGuide=Map.of(),railVisitLastGuide=Map.of(),railVisitLastReset=Map.of();
         final ArrayDeque<Map<String,Object>> railPreparationHistory=new ArrayDeque<>();
         FerryPreparation ferryPreparation;
         FerryVisitScan ferryVisitScan;
@@ -228,13 +231,242 @@ public final class RenderedModernTransitJourneys {
             this.player=player;this.level=level;this.ticket=ride.ticket;this.journey=ride.name;
             this.leg=ride.legs.indexOf(leg)+1;this.owner=leg.railClosedApproach;
         }
-        void accept(Door door){
-            if(!collecting||Thread.currentThread()!=thread)return;
-            if(owner!=null&&sameRailDoor(owner.door,door))current=door;
+        void accept(Door door,RailVisitTrace visit,Map<String,Object> visitDoor){
+            if(!railVisitBoolean(visit,visitDoor,"accept_collecting",collecting)||railVisitBoolean(visit,visitDoor,"accept_wrong_thread",Thread.currentThread()!=thread))return;
+            if(railVisitBoolean(visit,visitDoor,"accept_has_owner",owner!=null)&&railVisitBoolean(visit,visitDoor,"accept_same_door",sameRailDoor(owner.door,door)))current=railVisitAccepted(visit,visitDoor,"current_assigned",door);
             int distance=nearest==null?-1:Double.compare(door.distance,nearest.distance);
-            if(nearest==null||distance<0||distance==0&&door.vehicle<nearest.vehicle)nearest=door;
+            if(nearest==null||distance<0||distance==0&&door.vehicle<nearest.vehicle)nearest=railVisitAccepted(visit,visitDoor,"nearest_assigned",door);
         }
     }
+    /** Optional scalar evidence for the original height guard. No retained game objects. */
+    private static final int RAIL_VISIT_ROWS=6,RAIL_VISIT_BYTES=16_384,RAIL_VISIT_LINE=512;
+    private static final com.google.gson.Gson RAIL_VISIT_JSON=new com.google.gson.GsonBuilder().serializeNulls().setPrettyPrinting().create();
+    private static final com.google.gson.Gson RAIL_VISIT_COMPACT=new com.google.gson.GsonBuilder().serializeNulls().create();
+    private static final class RailVisitTrace {
+        final long sequence;final Thread thread=Thread.currentThread();
+        final List<Map<String,Object>> fleet=new ArrayList<>(),resources=new ArrayList<>();
+        final Map<String,Object> facts=new LinkedHashMap<>();
+        boolean active=true,collecting=true,published,textTruncated,invalidText,counterSaturated;
+        long fleetSeen,resourceSeen,callbackSeen,callbackExcluded,filterSeen,filterMatches,errors;
+        RailVisitTrace(long sequence){this.sequence=sequence;}
+    }
+    private static long railVisitIncrement(RailVisitTrace trace,long value){
+        if(value==Long.MAX_VALUE){trace.counterSaturated=true;return value;}return value+1;
+    }
+    private RailVisitTrace beginRailVisit(Leg leg){
+        RailVisitTrace trace=null;
+        try{
+            if(!RailPassengerProtocolObservation.enabled())return null;
+            synchronized(leg){
+                if(leg.railVisitClosed||leg.railVisitTrace!=null)return null;
+                if(leg.railVisitSequence<Long.MAX_VALUE)leg.railVisitSequence++;
+                trace=new RailVisitTrace(leg.railVisitSequence);trace.counterSaturated=leg.railVisitSequence==Long.MAX_VALUE;
+                leg.railVisitTrace=trace;
+            }
+            railVisitPut(trace,trace.facts,"entry",railVisitState(trace,leg,null));return trace;
+        }catch(Throwable ignored){endRailVisit(leg,trace);return null;}
+    }
+    private static void endRailVisit(Leg leg,RailVisitTrace trace){
+        if(trace==null)return;
+        try{synchronized(trace){trace.active=false;trace.collecting=false;}synchronized(leg){if(leg.railVisitTrace==trace)leg.railVisitTrace=null;}}
+        catch(Throwable ignored){}
+    }
+    private static void closeRailVisits(Leg leg){
+        try{RailVisitTrace trace;synchronized(leg){leg.railVisitClosed=true;trace=leg.railVisitTrace;leg.railVisitTrace=null;}endRailVisit(leg,trace);}
+        catch(Throwable ignored){}
+    }
+    private static void railVisitError(RailVisitTrace trace){
+        if(trace==null)return;try{synchronized(trace){if(trace.active&&!trace.published)trace.errors=railVisitIncrement(trace,trace.errors);}}catch(Throwable ignored){}
+    }
+    private static void railVisitPut(RailVisitTrace trace,Map<String,Object> row,String key,Object value){
+        if(trace==null||row==null)return;
+        try{synchronized(trace){if(trace.active&&!trace.published&&trace.thread==Thread.currentThread())row.put(key,value);}}
+        catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static boolean railVisitBoolean(RailVisitTrace trace,Map<String,Object> row,String key,boolean value){
+        railVisitPut(trace,row,key,value);return value;
+    }
+    private static boolean railVisitFact(RailVisitTrace trace,String key,boolean value){return railVisitBoolean(trace,trace==null?null:trace.facts,key,value);}
+    private static boolean railVisitFilter(RailVisitTrace trace,boolean value){
+        if(trace==null)return value;
+        try{synchronized(trace){if(trace.active&&!trace.published&&trace.thread==Thread.currentThread()){
+            trace.filterSeen=railVisitIncrement(trace,trace.filterSeen);if(value)trace.filterMatches=railVisitIncrement(trace,trace.filterMatches);
+        }}}catch(Throwable ignored){railVisitError(trace);}return value;
+    }
+    private static long railVisitLong(RailVisitTrace trace,Map<String,Object> row,String key,long value){
+        if(trace==null||row==null)return value;
+        try{railVisitPut(trace,row,key,Long.toString(value));}catch(Throwable ignored){railVisitError(trace);}return value;
+    }
+    private static double railVisitNumber(RailVisitTrace trace,Map<String,Object> row,String key,double value){
+        if(trace==null||row==null)return value;
+        try{railVisitPut(trace,row,key,Double.toString(value));}catch(Throwable ignored){railVisitError(trace);}return value;
+    }
+    private static String railVisitText(RailVisitTrace trace,String value){
+        if(value==null)return null;
+        if(trace==null||!trace.active||trace.published||trace.thread!=Thread.currentThread())return "unobserved";
+        for(int i=0;i<value.length();i++){
+            char c=value.charAt(i);
+            if(Character.isHighSurrogate(c)){if(i+1==value.length()||!Character.isLowSurrogate(value.charAt(++i))){trace.invalidText=true;return "invalid_utf16";}}
+            else if(Character.isLowSurrogate(c)){trace.invalidText=true;return "invalid_utf16";}
+        }
+        int end=Math.min(64,value.length());if(end<value.length()){trace.textTruncated=true;if(end>0&&Character.isHighSurrogate(value.charAt(end-1)))end--;}
+        return value.substring(0,end);
+    }
+    private static String railVisitString(RailVisitTrace trace,Map<String,Object> row,String key,String value){
+        try{if(trace!=null&&row!=null)railVisitPut(trace,row,key,railVisitText(trace,value));}catch(Throwable ignored){railVisitError(trace);}return value;
+    }
+    private static Object railVisitPoint(Vec3 point){return point==null?null:List.of(Double.toString(point.x),Double.toString(point.y),Double.toString(point.z));}
+    private static Object railVisitBox(AABB box){return box==null?null:List.of(Double.toString(box.minX),Double.toString(box.minY),Double.toString(box.minZ),Double.toString(box.maxX),Double.toString(box.maxY),Double.toString(box.maxZ));}
+    private static Object railVisitDoorData(RailVisitTrace trace,Door door){
+        return door==null?null:java.util.Arrays.asList(Long.toString(door.vehicle),railVisitText(trace,door.model),Integer.toString(door.car),railVisitBox(door.box),railVisitPoint(door.target),Double.toString(door.distance));
+    }
+    private static Object railVisitOwner(RailVisitTrace trace,RailClosedApproach owner){
+        return owner==null?null:java.util.Arrays.asList(railVisitDoorData(trace,owner.door),owner.ticket==null?null:owner.ticket.toString(),railVisitText(trace,owner.journey),Integer.toString(owner.leg),owner.prepared!=null);
+    }
+    private static Map<String,Object> railVisitState(RailVisitTrace trace,Leg leg,RailClosedApproach priorOwner){
+        var result=new LinkedHashMap<String,Object>();var path=leg.railApproachPath;int index=leg.railApproachPoint;
+        result.put("owner",railVisitOwner(trace,priorOwner==null?leg.railClosedApproach:priorOwner));
+        result.put("approach",railVisitDoorData(trace,leg.railApproachDoor));result.put("released",railVisitDoorData(trace,leg.railReleasedDoor));
+        result.put("path",java.util.Arrays.asList(Integer.toString(path.size()),Integer.toString(index),railVisitPoint(leg.railApproachFrom),
+                railVisitPoint(index>=0&&index<path.size()?path.get(index):null),railVisitPoint(path.isEmpty()?null:path.getLast()),leg.railHeightChangingApproach,leg.railEnteringDoor));
+        var prepared=leg.railPreparedWindow;
+        result.put("prepared",prepared==null?null:java.util.Arrays.asList(Integer.toString(prepared.sequence),prepared.held,prepared.closed,railVisitDoorData(trace,prepared.door),railVisitPoint(prepared.goal),railVisitBox(prepared.support.top)));
+        return result;
+    }
+    private static Map<String,Object> railVisitRow(RailVisitTrace trace,boolean fleet,String kind,int ordinal,Map<String,Object> parent){
+        if(trace==null)return null;
+        try{synchronized(trace){
+            if(!trace.active||trace.published||!trace.collecting||trace.thread!=Thread.currentThread())return null;
+            if(fleet)trace.fleetSeen=railVisitIncrement(trace,trace.fleetSeen);else trace.resourceSeen=railVisitIncrement(trace,trace.resourceSeen);
+            var rows=fleet?trace.fleet:trace.resources;if(rows.size()==RAIL_VISIT_ROWS)return null;
+            var row=new LinkedHashMap<String,Object>();row.put("kind",kind);row.put("ordinal",Integer.toString(ordinal));
+            if(parent!=null)row.put("fleet_ordinal",parent.get("ordinal"));rows.add(row);return row;
+        }}catch(Throwable ignored){railVisitError(trace);return null;}
+    }
+    private static Map<String,Object> railVisitCallback(RailVisitTrace trace,Map<String,Object> row){
+        if(trace==null)return null;
+        try{synchronized(trace){
+            if(!trace.active||trace.published)return null;
+            trace.callbackSeen=railVisitIncrement(trace,trace.callbackSeen);
+            if(!trace.collecting||trace.thread!=Thread.currentThread()){
+                trace.callbackExcluded=railVisitIncrement(trace,trace.callbackExcluded);
+                if(row!=null)row.put("callback_scope",trace.thread!=Thread.currentThread()?"wrong_thread":"scan_closed");return null;
+            }
+            if(row!=null)row.put("callback_scope","same_thread_collecting");return row;
+        }}catch(Throwable ignored){railVisitError(trace);return null;}
+    }
+    private static void railVisitCallbackReturn(RailVisitTrace trace,Map<String,Object> row,String reason){railVisitPut(trace,row,"callback_return",reason);}
+    private static void railVisitGeometry(RailVisitTrace trace,Map<String,Object> row,AABB box,Vec3 target,double distance){
+        if(trace==null||row==null)return;
+        try{railVisitPut(trace,row,"box",railVisitBox(box));railVisitPut(trace,row,"target",railVisitPoint(target));railVisitPut(trace,row,"distance_squared",Double.toString(distance));}
+        catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static Door railVisitDoor(RailVisitTrace trace,Map<String,Object> fleet,Map<String,Object> row,String point,Door door){
+        if(trace==null)return door;
+        try{synchronized(trace){if(!trace.active||trace.published||!trace.collecting||trace.thread!=Thread.currentThread())return door;}
+            railVisitPut(trace,fleet,"original_vehicle_id",Long.toString(door.vehicle));if(row!=null)railVisitPut(trace,row,point,railVisitDoorData(trace,door));}
+        catch(Throwable ignored){railVisitError(trace);}return door;
+    }
+    private static Door railVisitAccepted(RailVisitTrace trace,Map<String,Object> row,String point,Door door){railVisitPut(trace,row,point,true);return door;}
+    private static void railVisitScan(RailVisitTrace trace,RailClosedVisitScan scan,String point){
+        try{if(trace!=null)railVisitPut(trace,trace.facts,point,scan==null?null:java.util.Arrays.asList(railVisitOwner(trace,scan.owner),railVisitDoorData(trace,scan.current),railVisitDoorData(trace,scan.nearest),scan.collecting));}
+        catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static void railVisitEndScan(RailVisitTrace trace,RailClosedVisitScan scan,int[] counts){
+        if(trace==null)return;
+        try{railVisitScan(trace,scan,"scan_before_original_close");railVisitPut(trace,trace.facts,"original_counts",List.of(Integer.toString(counts[0]),Integer.toString(counts[1]),Integer.toString(counts[2]),Integer.toString(counts[3]),Integer.toString(counts[4]),Integer.toString(counts[5])));}
+        catch(Throwable ignored){railVisitError(trace);}
+        finally{try{synchronized(trace){trace.collecting=false;}}catch(Throwable ignored){}}
+    }
+    private static void railVisitSnapshot(RailVisitTrace trace,Leg leg,String point){
+        try{if(trace!=null)railVisitPut(trace,trace.facts,point,railVisitState(trace,leg,null));}catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static void railVisitSelection(RailVisitTrace trace,List<Door> doors,Door selected,String point){
+        try{if(trace!=null)railVisitPut(trace,trace.facts,point,java.util.Arrays.asList(Integer.toString(doors.size()),
+                Long.toString(trace.filterSeen),Long.toString(trace.filterMatches),Boolean.TRUE.equals(trace.facts.get("owner_restriction_entered")),railVisitDoorData(trace,selected)));}
+        catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static void railVisitReset(Leg leg,RailClosedApproach owner,String reason,RailVisitTrace trace){
+        if(trace==null)return;
+        try{
+            var row=new LinkedHashMap<String,Object>();row.put("sequence",Long.toString(trace.sequence));row.put("reason",reason);row.put("pre_path_clear",railVisitState(trace,leg,owner));
+            var gates=new LinkedHashMap<String,Object>();
+            for(String key:List.of("entry_context_matches","entry_screen_present","reconcile_owner_absent","reconcile_context","reconcile_scan_context","reconcile_owner_changed","reconcile_current_absent","reconcile_no_open_same_door","scan_before_original_close"))
+                if(trace.facts.containsKey(key))gates.put(key,trace.facts.get(key));
+            row.put("evaluated_reset_gates",Collections.unmodifiableMap(gates));
+            row.put("capture_flags",List.of(Long.toString(trace.errors),trace.counterSaturated,trace.textTruncated,trace.invalidText));
+            var frozen=Collections.unmodifiableMap(row);
+            synchronized(leg){if(!leg.railVisitClosed&&leg.railVisitTrace==trace)leg.railVisitLastReset=frozen;}
+            railVisitPut(trace,trace.facts,"actual_owner_reset",frozen);
+        }catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static Map<String,Object> railVisitGuideStart(Leg leg,Door door,boolean preparationOnly,RailVisitTrace trace){
+        if(trace==null)return null;
+        try{var row=new LinkedHashMap<String,Object>();row.put("sequence",Long.toString(trace.sequence));row.put("preparation_only",preparationOnly);row.put("door",railVisitDoorData(trace,door));row.put("entry",railVisitState(trace,leg,null));return row;}
+        catch(Throwable ignored){railVisitError(trace);return null;}
+    }
+    private static boolean railVisitGuideReturn(RailVisitTrace trace,Map<String,Object> row,String reason,boolean result){railVisitPut(trace,row,"return_site",reason);railVisitPut(trace,row,"normal_return",result);return result;}
+    private static void railVisitGuideEnd(Leg leg,Map<String,Object> row,RailVisitTrace trace){
+        if(trace==null||row==null)return;
+        try{railVisitPut(trace,row,"exit",railVisitState(trace,leg,null));
+            railVisitPut(trace,row,"capture_flags",List.of(Long.toString(trace.errors),trace.counterSaturated,trace.textTruncated,trace.invalidText));var frozen=Collections.unmodifiableMap(row);
+            synchronized(leg){if(!leg.railVisitClosed&&leg.railVisitTrace==trace){
+                if(leg.railVisitFirstGuide.isEmpty()){
+                    var first=new LinkedHashMap<String,Object>();for(String key:List.of("sequence","preparation_only","door","return_site","normal_return","capture_flags"))if(row.containsKey(key))first.put(key,row.get(key));
+                    leg.railVisitFirstGuide=Collections.unmodifiableMap(first);
+                }
+                leg.railVisitLastGuide=frozen;}}
+        }catch(Throwable ignored){railVisitError(trace);}
+    }
+    private static boolean railVisitClosedReturn(RailVisitTrace trace,String reason,boolean value){
+        if(trace!=null){railVisitPut(trace,trace.facts,"closed_return",reason);railVisitPut(trace,trace.facts,"closed_handled",value);}return value;
+    }
+    private static Map<String,Object> railVisitEncoding(Map<String,Object> packet){
+        String compact=RAIL_VISIT_COMPACT.toJson(packet);var ascii=new StringBuilder(compact.length());
+        String hex="0123456789abcdef";
+        for(int i=0;i<compact.length();i++){char c=compact.charAt(i);
+            if(c>127){ascii.append('\\').append('u');for(int shift=12;shift>=0;shift-=4)ascii.append(hex.charAt((c>>shift)&15));}
+            else ascii.append(c);
+        }
+        var fragments=new ArrayList<String>();for(int i=0;i<ascii.length();i+=128)fragments.add(ascii.substring(i,Math.min(i+128,ascii.length())));
+        var encoded=new LinkedHashMap<String,Object>();encoded.put("schema",1);encoded.put("kind","original_height_guard_current_visit_v1");
+        encoded.put("status","captured");encoded.put("sequence",packet.get("sequence"));
+        encoded.put("encoding","Concatenate compact_json_fragments in order, then JSON.parse exactly once. ASCII JSON escapes preserve UTF-16 units and explicit nulls. Fragment boundaries carry no value meaning.");
+        encoded.put("fragment_limit_utf16",128);encoded.put("compact_json_fragments",List.copyOf(fragments));return encoded;
+    }
+    private static boolean railVisitInvalidSummary(Map<String,Object> summary){
+        var flags=summary.get("capture_flags");return flags instanceof List<?> values&&values.size()==4&&Boolean.TRUE.equals(values.get(3));
+    }
+    private void recordRailVisitFailure(Ride ride,Leg leg,RailVisitTrace trace,Map<String,Object> trigger){
+        if(trace==null)return;
+        try{
+            Map<String,Object> first,last,reset;synchronized(leg){first=leg.railVisitFirstGuide;last=leg.railVisitLastGuide;reset=leg.railVisitLastReset;}
+            var packet=new LinkedHashMap<String,Object>();
+            synchronized(trace){
+                if(!trace.active||trace.published||trace.thread!=Thread.currentThread())return;trace.published=true;
+                packet.put("schema",1);packet.put("kind","original_height_guard_current_visit_v1");packet.put("sequence",Long.toString(trace.sequence));
+                packet.put("trigger_client",trigger);packet.put("facts",trace.facts);packet.put("fleet",trace.fleet);packet.put("resources",trace.resources);
+                packet.put("fleet_seen",Long.toString(trace.fleetSeen));packet.put("fleet_omitted",Long.toString(Math.max(0,trace.fleetSeen-trace.fleet.size())));
+                packet.put("resources_seen",Long.toString(trace.resourceSeen));packet.put("resources_omitted",Long.toString(Math.max(0,trace.resourceSeen-trace.resources.size())));
+                packet.put("callbacks_seen_in_scope",Long.toString(trace.callbackSeen));packet.put("callbacks_excluded_before_freeze",Long.toString(trace.callbackExcluded));
+                packet.put("owner_filter_original_calls",Long.toString(trace.filterSeen));packet.put("owner_filter_true_returns",Long.toString(trace.filterMatches));
+                packet.put("current_observer_errors",Long.toString(trace.errors));packet.put("current_counter_saturated",trace.counterSaturated);packet.put("current_text_truncated",trace.textTruncated);
+                packet.put("first_guide",first);packet.put("latest_guide",last);packet.put("latest_owner_reset",reset);
+                packet.put("scope","Only original returned operands and held scalar state. Missing keys are unobserved; null is observed absence. Row ceilings are first six. Prior guide/reset sequences are not current facts; their capture_flags are errors/saturated/text_truncated/invalid_utf16 at capture. Current counters exclude prior traces. Callbacks after freeze are outside scope. No new native query or entry permission.");
+            }
+            String key=ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_current_visit_failure";
+            Map<String,Object> safe=railVisitEncoding(packet);
+            String wrapped=RAIL_VISIT_JSON.toJson(Map.of("native_journey_observations",Map.of(key,safe)));
+            int bytes=wrapped.getBytes(java.nio.charset.StandardCharsets.UTF_8).length,maxLine=0;
+            for(String line:wrapped.split("\n",-1))maxLine=Math.max(maxLine,line.length());
+            boolean invalidText=trace.invalidText||railVisitInvalidSummary(first)||railVisitInvalidSummary(last)||railVisitInvalidSummary(reset);
+            if(invalidText||bytes>RAIL_VISIT_BYTES||maxLine>RAIL_VISIT_LINE)safe=Map.of("schema",1,"kind","original_height_guard_current_visit_v1","status","refused",
+                    "reason",invalidText?"invalid_utf16":"whole_parent_size_or_line_limit","sequence",Long.toString(trace.sequence),"measured_parent_bytes",Integer.toString(bytes),"measured_parent_line_units",Integer.toString(maxLine));
+            h.nativeJourneyEvidence(key,safe);
+            LOG.info("HG_RAIL_CURRENT_VISIT_FAILURE {}",RAIL_VISIT_JSON.toJson(safe));
+        }catch(Throwable ignored){}
+    }
+
     /** One paid ferry leg, actual client body and exact rendered native door. */
     private static final class FerryPreparation {
         final int sequence,leg;
@@ -581,7 +813,7 @@ public final class RenderedModernTransitJourneys {
         stopWalking();
         JourneyCharterAvailabilityObservation.close(charterObservation);charter.charterOfferObservation=null;
         for(var ride:List.of(train,returnTrain,metro,flight,charter,ferry,returnFerry))
-            for(var leg:ride.legs){leg.nativeCallObservation=null;leg.railPreparedWindow=null;leg.ferryPreparation=null;
+            for(var leg:ride.legs){closeRailVisits(leg);leg.nativeCallObservation=null;leg.railPreparedWindow=null;leg.ferryPreparation=null;
                 leg.railClosedApproach=null;
                 if(leg.railClosedVisitScan!=null)leg.railClosedVisitScan.collecting=false;leg.railClosedVisitScan=null;
                 if(leg.ferryVisitScan!=null)leg.ferryVisitScan.collecting=false;leg.ferryVisitScan=null;}
@@ -594,6 +826,8 @@ public final class RenderedModernTransitJourneys {
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
         boolean ferry=ride.filter.equals("FERRY");
+        RailVisitTrace visit=rail?beginRailVisit(leg):null;
+        try{
         if(RailPassengerProtocolObservation.enabled()){
             int selectedCar=leg.door.get("car") instanceof Number value?value.intValue():-1;
             RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals("FERRY"),
@@ -621,7 +855,7 @@ public final class RenderedModernTransitJourneys {
         if(ferry&&leg.ferryPreparation!=null&&(!ferryContextMatches(ride,leg,leg.ferryPreparation)||mc.level==null||mc.screen!=null))
             resetFerryPreparation(ride,leg,"client_or_paid_context_invalidated");
         if(rail&&leg.railClosedApproach!=null
-                &&(!railClosedContextMatches(ride,leg,leg.railClosedApproach)||mc.screen!=null))resetClosedRailApproach(leg);
+                &&(!railVisitFact(visit,"entry_context_matches",railClosedContextMatches(ride,leg,leg.railClosedApproach))||railVisitFact(visit,"entry_screen_present",mc.screen!=null)))resetClosedRailApproach(leg,"entry_context_or_screen",visit);
         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
         if(rail&&leg.railPreparedWindow!=null)holdRailPreparedWindow(ride,leg);
         boolean recenteringFerry=ferry&&holdFerryPreparation(ride,leg);
@@ -640,20 +874,22 @@ public final class RenderedModernTransitJourneys {
         for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){
             var extra=vehicle.vehicleExtraData;
             counts[0]++;
-            boolean origin=extra.getThisPlatformId()==leg.originPlatform;
-            boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;
-            boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
-            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
+            var visitFleet=railVisitRow(visit,true,"fleet",counts[0],null);
+            boolean origin=railVisitLong(visit,visitFleet,"origin_return",extra.getThisPlatformId())==leg.originPlatform;
+            boolean destination=railVisitLong(visit,visitFleet,"destination_return",extra.getNextPlatformId())==leg.destinationPlatform;
+            boolean route=railVisitLong(visit,visitFleet,"this_route_return",extra.getThisRouteId())==leg.nativeRoute||railVisitLong(visit,visitFleet,"next_route_return",extra.getNextRouteId())==leg.nativeRoute;
+            boolean open=railVisitNumber(visit,visitFleet,"multiplier_return",extra.getDoorMultiplier())>0&&!railVisitBoolean(visit,visitFleet,"moving_return",vehicle.isMoving())&&railVisitBoolean(visit,visitFleet,"permission_return",vehicle.persistentVehicleData.checkCanOpenDoors());
+            railVisitPut(visit,visitFleet,"origin",origin);railVisitPut(visit,visitFleet,"destination",destination);railVisitPut(visit,visitFleet,"route",route);railVisitPut(visit,visitFleet,"open",open);
             if(rail&&!open){
                 observePreparedRailClosure(ride,leg,vehicle);
-                observeClosedRailVisit(ride,leg,vehicle);
+                observeClosedRailVisit(ride,leg,vehicle,visitFleet,visit);
             }
             if(ferry&&!open)observePreparedFerryClosure(ride,leg,vehicle);
             if(origin)counts[1]++;
             if(origin&&destination&&route)counts[2]++;
             if(diagnostic&&fleetFacts.size()<6&&(origin||route)){
                 var head=vehicle.getHeadPositionAndTiltAngle().position();
-                fleetFacts.add(Map.of("vehicle",Long.toString(vehicle.getId()),"origin",Long.toString(extra.getThisPlatformId()),
+                fleetFacts.add(Map.of("vehicle",Long.toString(railVisitLong(visit,visitFleet,"original_vehicle_id",vehicle.getId())),"origin",Long.toString(extra.getThisPlatformId()),
                         "destination",Long.toString(extra.getNextPlatformId()),"route",Long.toString(extra.getThisRouteId()),
                         "next_route",Long.toString(extra.getNextRouteId()),"door_multiplier",extra.getDoorMultiplier(),
                         "native_doors_open",vehicle.persistentVehicleData.checkCanOpenDoors(),"moving",vehicle.isMoving(),
@@ -668,27 +904,34 @@ public final class RenderedModernTransitJourneys {
                     poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
                 var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);
                 final int car=index;
-                CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{
-                    var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;
-                    var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;
+                var visitResource=railVisitRow(visit,false,"open_resource_request",car,visitFleet);
+                CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),railVisitString(visit,visitResource,"requested_model",pair.left().getVehicleId()),resource->{
+                    var visitCallback=railVisitCallback(visit,visitResource);
+                    var model=resource.left();if(!railVisitString(visit,visitCallback,"model_return",model.getId()).equals(railVisitString(visit,visitCallback,"compared_model",pair.left().getVehicleId()))){railVisitCallbackReturn(visit,visitCallback,"model_mismatch");return;}
+                    var cache=model.getCachedVehicleResource(car,cars.size());if(railVisitBoolean(visit,visitCallback,"cache_absent",cache==null)){railVisitCallbackReturn(visit,visitCallback,"cache_absent");return;}
                     for(AABB box:cache.doorways){
                         counts[4]++;
-                        boolean platform=RenderVehicleHelper.canOpenDoors(box,pose,ignored->{});
+                        var visitDoor=railVisitRow(visit,false,"open_door",car,visitFleet);
+                        boolean platform=railVisitBoolean(visit,visitDoor,"platform_return",RenderVehicleHelper.canOpenDoors(box,pose,ignored->{}));
                         Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
                         Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
                         double distance=mc.player.position().distanceToSqr(target);
+                        railVisitGeometry(visit,visitDoor,box,target,distance);
                         if(diagnostic&&doorFacts.size()<6)doorFacts.add(Map.of("vehicle",Long.toString(vehicle.getId()),"model",model.getId(),
                                 "native_bounds",List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ),"target",point(target),
                                 "platform_valid",platform,"distance_squared",distance,"vertical_difference",target.y-mc.player.getY(),
                                 "below_target",mc.level.getBlockState(BlockPos.containing(target).below()).toString()));
                         if(!platform)continue;
                         counts[5]++;
-                        if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2)doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
+                        if(railVisitBoolean(visit,visitDoor,"distance_ok",distance<=64*64)&&railVisitNumber(visit,visitDoor,"vertical_return",Math.abs(target.y-mc.player.getY()))<=2)doors.add(railVisitDoor(visit,visitFleet,visitDoor,"open_added",new Door(vehicle.getId(),model.getId(),car,box,target,distance)));
                     }
+                    railVisitCallbackReturn(visit,visitCallback,"normal_end");
                 });
+                railVisitPut(visit,visitResource,"request_returned",true);
             }
         }
         }finally{
+            railVisitEndScan(visit,railScan,counts);
             if(railScan!=null){
                 railScan.collecting=false;
                 if(leg.railClosedVisitScan==railScan)leg.railClosedVisitScan=null;
@@ -699,14 +942,18 @@ public final class RenderedModernTransitJourneys {
             reconcileFerryVisit(ride,leg,doors,ferryScan);
         }
         if(rail){
-            reconcileClosedRailVisit(ride,leg,doors,railScan);
+            railVisitSnapshot(visit,leg,"pre_reconcile");
+            reconcileClosedRailVisit(ride,leg,doors,railScan,visit);
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        railVisitSelection(visit,doors,selected,"before_owner_restriction");
         if(rail&&leg.railClosedApproach!=null){
             var owner=leg.railClosedApproach;
-            selected=doors.stream().filter(door->sameRailDoor(owner.door,door))
+            railVisitFact(visit,"owner_restriction_entered",true);
+            selected=doors.stream().filter(door->railVisitFilter(visit,sameRailDoor(owner.door,door)))
                     .min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
         }
+        railVisitSelection(visit,doors,selected,"after_owner_restriction");
         if(ferry){
             var prepared=leg.ferryPreparation;
             if(ferryContextMatches(ride,leg,prepared)&&prepared.support!=null&&!prepared.released)
@@ -744,8 +991,9 @@ public final class RenderedModernTransitJourneys {
         if(selected==null){
             // A revalidated closed visit may guide only loaded support. It is
             // distinct from waiting at the origin without any current visit.
-            if(rail&&guideClosedRailApproach(ride,leg,railScan))return false;
+            if(rail&&guideClosedRailApproach(ride,leg,railScan,visit))return false;
             if(rail){
+                railVisitSnapshot(visit,leg,"height_branch_before_original_clear");
                 observeRailGuide(ride,leg,null,"invalidate_no_current_eligible_door",null,null,null);
                 observeRailController(ride,leg,"selected_null_before_clear",controllerEvaluated,controllerRequested,controllerLocal);
                 invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;
@@ -757,6 +1005,7 @@ public final class RenderedModernTransitJourneys {
                     leg.railForcedReason=heightLost?"platform_height_lost":"first_wait_drift";
                     var trigger=new LinkedHashMap<>(railClientPosture());trigger.put("validated_platform",point(anchor));
                     leg.railForcedClient=Map.copyOf(trigger);
+                    if(heightLost)recordRailVisitFailure(ride,leg,visit,leg.railForcedClient);
                 }else if(leg.railForcedReason==null&&!leg.railWaitPostureRecorded&&mc.player.isShiftKeyDown()&&mc.player.isCrouching()){
                     leg.railWaitPostureRecorded=true;leg.railForcedReason="client_wait_crouch_observed";
                     leg.railForcedClient=railClientPosture();
@@ -801,9 +1050,9 @@ public final class RenderedModernTransitJourneys {
             if(leg.railClosedApproach!=null){
                 // An opening which arrives before the closed approach has
                 // established its held goal cannot grant an early release.
-                guideRailApproach(ride,leg,selected,true);return false;
+                guideRailApproach(ride,leg,selected,true,visit);return false;
             }
-            if(!guideRailApproach(ride,leg,selected))return false;
+            if(!guideRailApproach(ride,leg,selected,visit))return false;
             setRailWaitingCrouch(false);
             // Let the genuine input/posture update release crouch before the
             // ordinary forward key can intersect an actual native doorway.
@@ -828,6 +1077,7 @@ public final class RenderedModernTransitJourneys {
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
         if(rail)recordRailApproach(ride,leg,selected,"standing_forward_requested",railSupports());
         return false;
+            }finally{endRailVisit(leg,visit);}
     }
     private record RailSupport(BlockPos block,AABB top,Vec3 center) {}
     /** Ferry preparation stays on ordinary loaded support until a fresh opening.
@@ -1249,13 +1499,13 @@ public final class RenderedModernTransitJourneys {
                 &&scan.journey.equals(ride.name)&&scan.leg==ride.legs.indexOf(leg)+1;
     }
     /** No candidate from this branch is appended to the original eligible-open list. */
-    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle){
+    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle,Map<String,Object> visitFleet,RailVisitTrace visit){
         var scan=leg.railClosedVisitScan;
-        if(!railClosedScanMatches(ride,leg,scan)||!scan.collecting||Thread.currentThread()!=scan.thread)return;
+        if(!railVisitBoolean(visit,visitFleet,"closed_scan_context",railClosedScanMatches(ride,leg,scan))||!railVisitBoolean(visit,visitFleet,"closed_collecting",scan.collecting)||railVisitBoolean(visit,visitFleet,"closed_wrong_thread",Thread.currentThread()!=scan.thread)){railVisitPut(visit,visitFleet,"closed_return","scan_gate");return;}
         var extra=vehicle.vehicleExtraData;
-        if(extra.getThisPlatformId()!=leg.originPlatform||extra.getNextPlatformId()!=leg.destinationPlatform
-                ||extra.getThisRouteId()!=leg.nativeRoute&&extra.getNextRouteId()!=leg.nativeRoute
-                ||vehicle.isMoving()||!(extra.getDoorMultiplier()<=0))return;
+        if(railVisitLong(visit,visitFleet,"closed_origin_return",extra.getThisPlatformId())!=leg.originPlatform||railVisitLong(visit,visitFleet,"closed_destination_return",extra.getNextPlatformId())!=leg.destinationPlatform
+                ||railVisitLong(visit,visitFleet,"closed_this_route_return",extra.getThisRouteId())!=leg.nativeRoute&&railVisitLong(visit,visitFleet,"closed_next_route_return",extra.getNextRouteId())!=leg.nativeRoute
+                ||railVisitBoolean(visit,visitFleet,"closed_moving_return",vehicle.isMoving())||!(railVisitNumber(visit,visitFleet,"closed_multiplier_return",extra.getDoorMultiplier())<=0)){railVisitPut(visit,visitFleet,"closed_return","itinerary_motion_multiplier_gate");return;}
         var cars=vehicle.getVehicleCarsAndPositions();
         for(int index=0;index<cars.size();index++){
             var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
@@ -1263,59 +1513,69 @@ public final class RenderedModernTransitJourneys {
                 poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
             var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);
             final int car=index;
-            CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{
-                if(!scan.collecting||Thread.currentThread()!=scan.thread||!railClosedScanMatches(ride,leg,scan))return;
-                var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;
-                var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;
+            var visitResource=railVisitRow(visit,false,"closed_resource_request",car,visitFleet);
+            CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),railVisitString(visit,visitResource,"requested_model",pair.left().getVehicleId()),resource->{
+                var visitCallback=railVisitCallback(visit,visitResource);
+                if(!railVisitBoolean(visit,visitCallback,"collecting_return",scan.collecting)||railVisitBoolean(visit,visitCallback,"wrong_thread_return",Thread.currentThread()!=scan.thread)||!railVisitBoolean(visit,visitCallback,"context_return",railClosedScanMatches(ride,leg,scan))){railVisitCallbackReturn(visit,visitCallback,"scan_gate");return;}
+                var model=resource.left();if(!railVisitString(visit,visitCallback,"model_return",model.getId()).equals(railVisitString(visit,visitCallback,"compared_model",pair.left().getVehicleId()))){railVisitCallbackReturn(visit,visitCallback,"model_mismatch");return;}
+                var cache=model.getCachedVehicleResource(car,cars.size());if(railVisitBoolean(visit,visitCallback,"cache_absent",cache==null)){railVisitCallbackReturn(visit,visitCallback,"cache_absent");return;}
                 for(AABB box:cache.doorways){
+                    var visitDoor=railVisitRow(visit,false,"closed_door",car,visitFleet);
                     Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
                     Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
                     double distance=mc.player.position().distanceToSqr(target);
-                    if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2
-                            &&RenderVehicleHelper.canOpenDoors(box,pose,ignored->{}))
-                        scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
+                    railVisitGeometry(visit,visitDoor,box,target,distance);
+                    if(railVisitBoolean(visit,visitDoor,"distance_ok",distance<=64*64)&&railVisitNumber(visit,visitDoor,"vertical_return",Math.abs(target.y-mc.player.getY()))<=2
+                            &&railVisitBoolean(visit,visitDoor,"platform_return",RenderVehicleHelper.canOpenDoors(box,pose,ignored->{})))
+                        scan.accept(railVisitDoor(visit,visitFleet,visitDoor,"closed_candidate",new Door(vehicle.getId(),model.getId(),car,box,target,distance)),visit,visitDoor);
                 }
+                railVisitCallbackReturn(visit,visitCallback,"normal_end");
             });
+            railVisitPut(visit,visitResource,"request_returned",true);
         }
+        railVisitPut(visit,visitFleet,"closed_return","scan_returned");
     }
-    private void resetClosedRailApproach(Leg leg){
+    private void resetClosedRailApproach(Leg leg,String reason,RailVisitTrace visit){
         var owner=leg.railClosedApproach;leg.railClosedApproach=null;if(owner==null)return;
+        railVisitReset(leg,owner,reason,visit);
         if(owner.prepared!=null&&leg.railPreparedWindow==owner.prepared)leg.railPreparedWindow=null;
         invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;
         mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
     }
-    private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan){
-        var owner=leg.railClosedApproach;if(owner==null)return;
-        if(!railClosedContextMatches(ride,leg,owner)||!railClosedScanMatches(ride,leg,scan)||scan.owner!=owner
-                ||scan.current==null&&doors.stream().noneMatch(door->sameRailDoor(owner.door,door))){
-            resetClosedRailApproach(leg);return;
+    private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan,RailVisitTrace visit){
+        var owner=leg.railClosedApproach;if(railVisitFact(visit,"reconcile_owner_absent",owner==null))return;
+        if(!railVisitFact(visit,"reconcile_context",railClosedContextMatches(ride,leg,owner))||!railVisitFact(visit,"reconcile_scan_context",railClosedScanMatches(ride,leg,scan))||railVisitFact(visit,"reconcile_owner_changed",scan.owner!=owner)
+                ||railVisitFact(visit,"reconcile_current_absent",scan.current==null)&&railVisitFact(visit,"reconcile_no_open_same_door",doors.stream().noneMatch(door->sameRailDoor(owner.door,door)))){
+            resetClosedRailApproach(leg,"reconcile_current_visit_gate",visit);return;
         }
         if(owner.prepared!=null&&leg.railPreparedWindow!=owner.prepared)owner.prepared=null;
     }
     /** Returns whether this callback has a current closed approach, never entry permission. */
-    private boolean guideClosedRailApproach(Ride ride,Leg leg,RailClosedVisitScan scan){
-        if(!railClosedScanMatches(ride,leg,scan))return false;
+    private boolean guideClosedRailApproach(Ride ride,Leg leg,RailClosedVisitScan scan,RailVisitTrace visit){
+        if(!railVisitFact(visit,"closed_guide_scan_context",railClosedScanMatches(ride,leg,scan)))return railVisitClosedReturn(visit,"invalid_scan",false);
         var owner=leg.railClosedApproach;
-        Door door=owner==null?scan.nearest:scan.owner==owner?scan.current:null;
-        if(door==null)return false;
+        Door door=railVisitFact(visit,"closed_guide_owner_absent",owner==null)?scan.nearest:railVisitFact(visit,"closed_guide_same_scan_owner",scan.owner==owner)?scan.current:null;
+        if(door==null)return railVisitClosedReturn(visit,"no_candidate",false);
         if(owner==null){
             // Do not replace a preparation obtained from the original open path.
-            if(leg.railPreparedWindow!=null)return false;
+            if(leg.railPreparedWindow!=null)return railVisitClosedReturn(visit,"legacy_prepared_window",false);
             owner=new RailClosedApproach(ride,leg,mc.player,mc.level,door);leg.railClosedApproach=owner;
         }
-        if(!railClosedContextMatches(ride,leg,owner)||!sameRailDoor(owner.door,door))return false;
+        if(!railVisitFact(visit,"closed_guide_owner_context",railClosedContextMatches(ride,leg,owner))||!railVisitFact(visit,"closed_guide_same_door",sameRailDoor(owner.door,door)))return railVisitClosedReturn(visit,"context_or_door_mismatch",false);
         if(leg.railPreparedWindow!=null){
             mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
-        }else guideRailApproach(ride,leg,door,true);
-        return true;
+        }else railVisitFact(visit,"closed_inner_guide_return",guideRailApproach(ride,leg,door,true,visit));
+        return railVisitClosedReturn(visit,"handled",true);
     }
     /** Crouched recovery stays on the actual overlapping top. Ordinary path
      * input starts only from a firm footprint and a current bounded route to
      * the same revalidated native door. Native physics performs every step. */
-    private boolean guideRailApproach(Ride ride,Leg leg,Door door){
-        return guideRailApproach(ride,leg,door,false);
+    private boolean guideRailApproach(Ride ride,Leg leg,Door door,RailVisitTrace visit){
+        return guideRailApproach(ride,leg,door,false,visit);
     }
-    private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly){
+    private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly,RailVisitTrace visit){
+        var visitGuide=railVisitGuideStart(leg,door,preparationOnly,visit);
+        try{
         var supports=railSupports();var body=mc.player.getBoundingBox();
         recordRailApproach(ride,leg,door,"selected_door_observed",supports);
         var centerFloor=BlockPos.containing(mc.player.position().add(0,-1e-5,0));
@@ -1333,7 +1593,7 @@ public final class RenderedModernTransitJourneys {
         boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();
         if(leg.railEnteringDoor){
             if(!preparationOnly&&railReleaseMatches(leg,door)&&standing&&Math.abs(mc.player.getY()-door.target.y)<.65
-                    &&new Vec3(mc.player.getX(),door.target.y,mc.player.getZ()).distanceToSqr(door.target)<=1.8*1.8)return true;
+                    &&new Vec3(mc.player.getX(),door.target.y,mc.player.getZ()).distanceToSqr(door.target)<=1.8*1.8)return railVisitGuideReturn(visit,visitGuide,"native_pad_release",true);
             observeRailGuide(ride,leg,door,"invalidate_native_pad_release_guard",body,supported,firm);
             invalidateRailPath(leg);
         }
@@ -1345,16 +1605,16 @@ public final class RenderedModernTransitJourneys {
         }
         if((!railReleaseMatches(leg,door)||!standing)&&(leg.railRecovery!=null||!firm)){
             setRailWaitingCrouch(true);
-            if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;
+            if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return railVisitGuideReturn(visit,visitGuide,"recovery_posture",false);
             observeRailGuide(ride,leg,door,"invalidate_support_recovery",body,supported,firm);
             invalidateRailPath(leg);
             if(leg.railRecovery==null){
-                if(supports.isEmpty())return false;
+                if(supports.isEmpty())return railVisitGuideReturn(visit,visitGuide,"no_support",false);
                 leg.railRecovery=supports.getFirst();
             }
             var expected=leg.railRecovery;
             var original=supports.stream().filter(s->s.block.equals(expected.block)&&s.top.equals(expected.top)).findFirst().orElse(null);
-            if(original==null){leg.railRecovery=null;return false;}
+            if(original==null){leg.railRecovery=null;return railVisitGuideReturn(visit,visitGuide,"recovery_support_missing",false);}
             var delta=original.center.subtract(mc.player.position());
             boolean centered=delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02
                     &&body.minX>=original.top.minX+1e-5&&body.maxX<=original.top.maxX-1e-5
@@ -1363,13 +1623,13 @@ public final class RenderedModernTransitJourneys {
                 mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
                 mc.options.keyUp.setDown(true);
                 recordRailApproach(ride,leg,door,"crouched_support_recovery_requested",supports);
-                return false;
+                return railVisitGuideReturn(visit,visitGuide,"recovery_input",false);
             }
             leg.railRecovery=null;
         }
         long now=System.nanoTime();
         if(leg.railApproachPath.isEmpty()){
-            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return false;}
+            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return railVisitGuideReturn(visit,visitGuide,"plan_support_or_ground",false);}
             if(leg.railApproachPlannedAt==0||now-leg.railApproachPlannedAt>=1_000_000_000L){
                 leg.railApproachPlannedAt=now;
                 leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,
@@ -1381,27 +1641,27 @@ public final class RenderedModernTransitJourneys {
                 }
                 observeRailGuide(ride,leg,door,"plan_return",body,supported,firm);
             }
-            if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}
+            if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return railVisitGuideReturn(visit,visitGuide,"no_path",false);}
         }
         var point=leg.railApproachPath.get(leg.railApproachPoint);
         var goal=leg.railApproachPath.getLast();
         if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())
                 ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){
             observeRailGuide(ride,leg,door,"invalidate_waypoint_or_goal_support",body,supported,firm);
-            invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+            invalidateRailPath(leg);setRailWaitingCrouch(true);return railVisitGuideReturn(visit,visitGuide,"waypoint_or_goal_support",false);
         }
         if(!railReleaseMatches(leg,door)||!standing){
             if(!firm||!mc.player.onGround()){
                 observeRailGuide(ride,leg,door,"invalidate_release_support_or_ground",body,supported,firm);
-                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+                invalidateRailPath(leg);setRailWaitingCrouch(true);return railVisitGuideReturn(visit,visitGuide,"release_support_or_ground",false);
             }
             leg.railReleasedDoor=door;leg.railReleasedPlayer=mc.player;
             recordRailApproach(ride,leg,door,"firm_support_before_path_release",supports);
             setRailWaitingCrouch(false);
-            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;
+            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return railVisitGuideReturn(visit,visitGuide,"release_posture",false);
         }
         if(supported&&atAirDoorPad(door.target)){
-            if(!preparationOnly&&!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return true;}
+            if(!preparationOnly&&!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return railVisitGuideReturn(visit,visitGuide,"flat_native_pad",true);}
             // A cross-bed approach spends this opening reaching a real platform
             // goal. It must not start the native one-second position handshake
             // at the tail of that same window.
@@ -1416,7 +1676,7 @@ public final class RenderedModernTransitJourneys {
                             &&sameRailDoor(leg.railClosedApproach.door,door))leg.railClosedApproach.prepared=prepared;
                     mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
                     recordRailPreparation(ride,leg,prepared,"supported_goal_prepared",null);
-                    return false;
+                    return railVisitGuideReturn(visit,visitGuide,"supported_goal_prepared",false);
                 }
             }
         }
@@ -1433,16 +1693,17 @@ public final class RenderedModernTransitJourneys {
                     ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,point)
                     ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
                 observeRailGuide(ride,leg,door,"invalidate_final_point_or_segment_or_support",body,supported,firm);
-                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+                invalidateRailPath(leg);setRailWaitingCrouch(true);return railVisitGuideReturn(visit,visitGuide,"final_point_segment_or_support",false);
             }
             mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
             mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
             recordRailApproach(ride,leg,door,"ordinary_path_input_requested",supports);
             if(!mc.player.onGround())recordRailApproach(ride,leg,door,"airborne_path_input_requested",supports);
             observeRailGuide(ride,leg,door,"path_input",body,supported,firm);
-            return false;
+            return railVisitGuideReturn(visit,visitGuide,"ordinary_path_input",false);
         }
-        return false;
+        return railVisitGuideReturn(visit,visitGuide,"path_exhausted",false);
+            }finally{railVisitGuideEnd(leg,visitGuide,visit);}
     }
     /** Only the actual current body on the retained collision top may wait for a
      * fresh opening. No native riding, timer, platform or ticket state is changed. */

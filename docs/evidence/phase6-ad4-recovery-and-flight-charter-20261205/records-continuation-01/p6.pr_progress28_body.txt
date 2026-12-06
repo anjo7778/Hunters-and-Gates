@@ -1,0 +1,161 @@
+## Phase 6 closeout — in progress, not complete
+
+### Current qualification: 18 passed, 3 failed
+
+The canonical attempt-1 pull-request qualification remains **18 of 21 jobs passed and 3 failed** on source head `157af49f3f8073843c6bb5a89d70df3dc34ec2a5`, tree `ca4794a21569a009b603cb62645822dd3f20840b`. The actual test merge is `e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f`, ordered parents main `86bfb6838065cc5703cf5fb989d1bc70b76e7c15` and the PR head. All 21 canonical original log budgets are consumed: **18 complete originals saved, 3 retrieval failures, 0 unconsumed**. A failed retrieval remains unavailable evidence.
+
+| Lane | Canonical result | Latest isolated evidence and its limits |
+| --- | --- | --- |
+| Core optional-Society absence | Original compound tournament-return assertion failed | Observation source `0cc1c41f7aa546daf2376edcbe628e600a788ae8`, run/job `47511856391 / 145648717549`: recovered XML and collector show **595 passing records, 586 distinct class/name pairs, zero failures/errors/skips**. The exact tournament-return case passes in 0.011 s. Its failure-only sidecar is absent. No earlier failing conjunct or behavior repair is established. |
+| Native Modern full profile | Arsenal, Roadside and Residence failed | Corrected observation source `42f07e78c0ed0fde926e70c55bb56d03585631a9`, run/job `47519931456 / 145673767055`: recovered XML has **1,111 entries, 1,102 distinct class/name pairs, zero failures/errors/skips**, including all three prior-problem cases. The original Arsenal player is healthy at retained observation points; both promotion scopes close on original readiness true. |
+| Rendered Journey | Failed the unchanged 4,500,000 ms total deadline while awaiting a charter Offer | Both later observation sources `f205fd1c8b3f6332983616c77af81b6957345a85` and `c5526fa75a0f7e34846b0f512a47be13b93b1da6` fail earlier at metro_transfer leg 1's platform-height guard. Both complete original reports are recovered. Gradle step 7 exits zero, but fixture status is failed and strict step 8 rejects it; collection/upload succeed. These isolated failures do not resolve the original total-deadline failure. |
+
+The other 18 canonical jobs include Client, City, Ferry, Staff, both platform preflights/restarts, City and Modern generation-order gates, the disabled-world diagnostic control, compatibility, currency, history, delivery and Curios. The disabled control reports diagnostic completion; compatibility retains `client not_tested`; Windows delivery covers actual filesystem checks. No isolated result replaces a failed canonical lane.
+
+Canonical metadata: `d1d6fce0fbb7f8880a0b574182897420e2bcc6a9`. Reconciliation: `d2c6435536a00bdfbb952776db81d362ef9987bd`.
+
+### What the recovered Journey report establishes
+
+The latest completed native source is `c5526fa75a0f7e34846b0f512a47be13b93b1da6`, tree `6ecc300e4ea175bbc49881cb1e4c173f1090a40a`, sole parent `f205fd1c8b3f6332983616c77af81b6957345a85`. Native run/job `47535042505 / 145720480230` completed with failure. Its **2,925,358-byte whole original job log** is saved as `fbb46beca5c37e9879c70b1130155f97d9e577e1` with SHA-256 `36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873`.
+
+The single original-archive reader `fc695619b69d6eb2da2592ead7be643c38a2e91c`, run/job `47542817273 / 145744684640`, succeeded. Its whole original log is preserved as `33bb09d7ef7f8bfc5a3efe8022295e82356db2ef`. The **881,236-byte whole original report** is `c10a599bf4ac7f2e117463e99beceb2f9af0cfbf`, SHA-256 `f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102`. All three transport frames are complete with zero omissions. Recovery receipt: `3127005084b11d86481c762946eb0bea16b00ca1`. The reviewed pure parser was invoked once; saved analysis `3567746561743b69ac169ca64e49a0c2a5a4b9b4` has zero decoding issues, 29 retained native rows and zero controller rows. These are observations of a failed fixture, not an acceptance result.
+
+The retained metro chain supports the following narrow findings:
+
+- The original admission call returns false at its existing platform/open-door guard: the captured door multiplier is `-1`, satisfying the original `<= 0` rejection predicate. Earlier captured departure/platform/distance guards pass; downstream guards are not evaluated. The pinned getter implementation is not retained, so no stronger animation/sentinel interpretation is asserted.
+- The original rejection disembarks the actual selected vehicle. The original client Exit handler invokes `stopRiding(true)`, which changes the local selected ID to zero; the subsequent negative-car packet is admitted and the same bound Simulator records its original UUID stop mutation. Both alternative movePlayer clear-site counters are zero for this context.
+- The guard's captured `on_vehicle=true` tests the incoming packet's nonnegative car number. It is not a Simulator authority query and does not prove prior server admission. No captured put mutation does not establish that no earlier admission occurred.
+- The first local native attachment precedes the existing movement-triggered send timer by about 4.793 s; the original non-exit send follows that timer by about 1.019 s. The report does not identify which ordinary controller guard delayed the first rider input. Its two-second native-reading interval does not itself set the input cadence.
+- The retained seven-node guide path changes Y 85 to 84 to 85 and is invalidated at waypoint 6 before that first attachment by the unchanged 0.2 lateral-drift check. No fresh-window receipt is captured. This alone does not justify a behavior or pacing change.
+
+### Supported observer correction and remaining diagnosis
+
+The controller component contains **51,030 wrong_thread refusals, no contexts, zero observer errors and zero publication refusals**, despite the logged flags being enabled. Exact source binds its thread ID during the mod constructor; later step and capture bridges run from ClientTickEvent.Post. The existing step bridge publishes without that thread guard, while capture admission rejects the different thread. This supports an observation defect, not a gameplay cause.
+
+The observer correction and bounded return-site trace are now in isolated source `ad4e80d58376cf4ca5306a96729d7fa7132cdb66`, tree `15c459566f0d7ca062353745132aa289043fa442`, sole parent `c5526fa75a0f7e34846b0f512a47be13b93b1da6`. The source replaces only two client-test files and adds one isolated workflow. The complete tree review preserves all 7,537 untouched leaves and all 21 parent workflows: 7,539 to 7,540 leaves, 941 directories, no deletions. Complete plan: `06f465f2bf641e3a2a2fa635a620626ac425058f`. Independent concrete peer: `aa5a8b6ab1d901ee4273ff81c9b1e170b4babc14`.
+
+The final helper `5ec8fcef1238577d08e899420fa7e8dca94e80b6` binds its thread at the existing accepted client-tick step. Transit `f14036dea84663e9c38dd83cbbaea23a77581dd4` records the 13 original outer returns before first rider input, preserving original getter evaluations, short-circuits and the resource callback. It captures the offset getter's own existing vehicle argument separately from the earlier isRiding argument. Normal null offsets have mutually exclusive zero, nonzero-equal and nonzero-different argument counts, so later forward input cannot erase that discriminator.
+
+The trace adds no row roles/history and freezes after the original keyUp/keyJump/request-increment sequence, before its later receipt/return; that invocation remains explicitly incomplete. All original actor/input/path/height/timer/deadline/cleanup behavior and 65,536-byte/512-character limits remain unchanged. The complete inherited 24-row ASCII width model plus four new prefixes has conservative bounds 65,459 bytes and 364 characters; escaped expansion still produces the original explicit refusal. This is a static width model, not a universal fit or runtime outcome. Independent source peers: `851f6e51e375c3fdc44757b883570637575dfb37` and `9de44b449aa0c9bc07350d7a4ac30173daef64c6`.
+
+**[Diagnostic run 47562980461](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47562980461), job `145808269739`, is in progress** on exactly that source, attempt 1, push event. It has reached the original native command, step 7, with the unchanged 78-minute command/90-minute job limits, seed 24 and 8 GiB client heap. Registration: `a7acf36a9f9cf17f176a934c205f7e17f4dd0fa6`; launch contract: `b80ac48bc12153574270232e1ececc809cdb00e5`; atomic branch readback: `f73836b543c636ccd5deb7d783499528aa08364c`. Root owns its one original job-log budget, still unconsumed pending terminal metadata. Its original ZIP budget is unallocated. No rerun, acceptance or behavior-repair claim is made.
+
+The decoder and one-shot report reader have completed conditional source review. The report parser `cb4425525f0940ac8c1245e6b39533977609f270` has author, Native and root review and has not been invoked. The pending reader package `bf41c6148106e566db8e6512df342e2fa289ca8b` has independent producer and decoder reviews; it remains ready=false with nine terminal/artifact/custody fields unbound. The actual terminal outcome must select the reviewed failure fill or success adaptation before acquisition. Prefix schema `69262822fa7ef1eb683066ce1a1e675f08bc7c2d` preserves source-produced partial/error states; clarification `cc13222b7a426914949a978b04b1214f215c5cca` changes no runtime source. The prior c5526 parser/report stay frozen. Earlier path invalidation preserves the retained door/player and does not alone establish a failed later rider guard.
+
+### Evidence checkpoint and custody
+
+Checkpoint 14 is published by expected-head compare-and-swap on `diagnostic/phase6-source-evidence-20261204`: commit `4fa86c2b3164b35aaa40769d3c0c3d04aba0396b`, tree `e248bdd491e7f066834bf7227db6c2b650a496be`, sole parent checkpoint 13 `c91a4888b1552bd1c2afa677facb793ae4cc64e1`. Its 201 additions preserve all 12,137 prior leaves and all 19 canonical workflows; the actual tree has 12,338 leaves and 1,850 directories. It includes the complete recovered c5526 evidence and the reviewed rider-input source/launch records. Complete plan `7f2b57fa6b27b32230f3f14e7f2ee6bb00bfd04b`; independent review `771d2e84d4fc82d4acd7608819b7800693ca89b8`; CAS readback `7e5c1df3e2a74b8b2d93f5bfc71cae83b10ba1dd`. The large partition metadata is preserved as verified contiguous parts under manifest `301cb75ddd68450fd209678b154278747ef8e3dd`.
+
+Root custody now records **63 consumed original job-log budgets, one pending root log (145808269739), 27 consumed original ZIP budgets, and 4 consumed retained-copy ZIP budgets**. Canonical owner ledgers remain separate. Current complete ledger: `7406a2705ca69b514891608f67b91dd5443f3ca8`. Operating index v11: `08067fd3fd732925ec39d20de381c4da3f2079f5`.
+
+The c5526 original ZIP budget is spent exactly once. Its retained copy artifact `15942480917` remains **unallocated**. The reader's earlier six unfilled executable constants were corrected and independently reviewed before acquisition; the old producer/workflows remain blocked historical records. The actual successful reader used corrected producer `b51bd9dfdd125efdc46fb5acbbb7684666860782` and ready workflow `8be447ed03fa178955c4c9bdcdd2f844b23ba169`.
+
+### Combined source and release preparation
+
+The earlier provisional combined 31-path candidate `56d537222ac3985b546a5ea34708c5527adc706a`, tree `a617faef151f6d94ce2d7638c2f510f91e899993`, sole parent the canonical head, retains its complete source-tree review: 14 replacements, 17 additions, no deletions, 7,518 untouched leaves and all 19 canonical workflows unchanged. It remains unreferenced and **not selected for canonical qualification**. A new map-only preparation `72ba9390519ebad22f7de6ea418e2ecee531c096` substitutes the two reviewed ad4 observation targets while preserving all other 29 rows and every canonical before-tuple. It is ready=false and unselected; no new combined tree or ref has been created. The actual Journey report must support the final source decision, followed by a fresh complete combined-tree review and all 21 qualifying passes.
+
+Release, activation and final documentation preparations remain pending real qualifying identities. The release reader's 21-field identity transformer/checker is prepared and independently reviewed in package `ea4b2143c8738f992b5b639cf8e1f5ba40315359`; its all-null replay reproduces the original three source identities exactly. It always remains ready=false. Future release identities must agree across the standalone JSON and both executable copies, and root must authenticate the actual build-output receipt before a separately reviewed single retrieval. No release or activation ref has moved.
+
+### Remaining completion gates
+
+1. Resolve the demonstrated Journey ambiguity with source-supported changes and bounded observations, preserving the native constraints.
+2. Compose and review the exact final combined source, qualify all **21 required jobs** on that source, preserve originals under their assigned owners, then perform the ordinary merge.
+3. Pass **12 release prerequisites plus the publisher**, verify the immutable public alpha.2 JAR/checksums/source binding, then create the separate **16-archive, schema-3** pack activation.
+4. Pass the released-pack server and Windows install/update/rollback/resync/repair gates and update final documentation from those actual results. Keep Phase 7 and unrelated Phase 4/Sans history unchanged.
+
+Main, the canonical PR head, release and pack activation remain unchanged. Phase 6 is not complete.
+
+### What this source changes
+
+- **Original-lair retention, five game-test files.** The first successful original generation callback retains the same nine authored-room chunks before entry. The original boss object, UUID, provenance, room, alive/full-health checks and cleanup contract stay in place. The five files exactly match the isolated Windows source that passed its fresh native NPC acquisition and unchanged strict verifier.
+- **Ambient spawn readiness, two production files.** Immediately before the original height query, the existing optional Society mixin checks the selected candidate's existing visible holder and completed FULL chunk result. An unavailable candidate returns through the native nullable failure path. The direct dry-spawn predicate likewise returns its native false result for an unavailable column. Available candidates continue through the original height, fluid, state and collision checks. The helper requests no chunks and performs no wait or world write.
+- **Precise behavior boundary.** The first unavailable candidate ends that finder invocation; the already-consumed random prefix is preserved. Native caller failure handling and the existing reconciliation cadence own subsequent work. External collision-shape and `noCollision` callbacks retain their original behavior; the guard is not a claim that every downstream third-party query is nonblocking.
+
+The complete candidate contains **7,504 leaves and 941 directories**: 7,497 parent leaves preserved, three replaced, four added and none removed. All **19 canonical workflows**, all **124 client-test files**, every validator, resource, build input and documentation file are unchanged. The two production paths and five game-test paths are the complete delta. No diagnostic wrapper or passive target/altar observer is added by this commit.
+
+Independent review reconstructed every candidate directory/root hash, compared every leaf tuple and ordered parent, and verified the five retention files against the actual successful Windows source. Full plan: `082a90b1e8593341f6a75d280fa0bd527e130404`; root proof: `bc70d2934ce540ea35a4c4616e6d7eb06ae6b481`; independent peer/proof: `976d9484fbc3cb05b7f41c273105476cd9fd6fd0` / `31b0fb9007aa64fcc6bc4c311144c177e327a3f5`.
+
+### Exact qualification registration
+
+The eight runs are attempt 1, event head `0dba9ac0`, PR 206, base `86bfb683`. Source binding `5a720f92bd5f5e2dd89919490c4e7ae6f88350b9` records the actual test merge and complete reviewed tree. Registry `add302ed1819ede5f85766d1ca69187e4eb357ed` records all 21 exact job IDs, checkout roles and exclusive original-log owners.
+
+| Workflow | Required checks | Run |
+|---|---:|---|
+| Hunter powers addon | 12 | [47420134157](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134157) |
+| Phase 6 workshop preflight | 2 | [47420134195](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134195) |
+| Phase 6 process restart | 2 | [47420134137](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134137) |
+| Compatibility | 1 | [47420134127](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134127) |
+| Currency | 1 | [47420134106](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134106) |
+| History rules | 1 | [47420134186](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134186) |
+| Published pack delivery | 1 | [47420134180](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134180) |
+| Curios dependency audit | 1 | [47420134134](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134134) |
+
+Powers, compatibility, currency and history check out the actual PR merge. Preflight/restart check out the exact head. Delivery checks head and base; Curios has no checkout and retains its event/workflow binding. The final acceptance must respect those distinct roles.
+
+### Observed evidence and its limits
+
+The original `7bffa/a4dd` matrix remains **17 successful and four failed checks**. Its CORE, Windows, Linux and rendered-journey failures remain preserved.
+
+- **Windows correction:** [run 47395394951](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47395394951), source `3b57cfdc`, passed the original NPC acquisition and strict custody verifier with the exact five retained files. This is source-specific component evidence.
+- **CORE observer:** [run 47396223775](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47396223775), source `ef1936e4`, passed native acquisition and strict verification. Its two captured collection ticks had null targets; the first waited for pickup delay and the second collected the original drop. The live-target snapshot was not triggered. It neither identifies nor resolves the earlier live-target refusal.
+- **Linux altar observer:** [run 47405774337](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47405774337), source `69f28ead`, passed native acquisition and strict verification in a different original room. Six native altar sets were observed, with no first-outside record or capture omission/error; the retained latest set includes native primary-search failure followed by fallback success. The earlier unavailable-geometry creation/motion history remains unobserved.
+- **AIR evidence:** the original watchdog caught `HunterPresenceManager.isDryHunterSpawn` reaching `Level.getFluidState` and a synchronous chunk wait. The concurrent structure-generation worker is not linked to that exact awaited chunk, and this snapshot does not explain the complete flight delay. The exact pinned Society class and full disassembly were recovered by [static helper 47413735074](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47413735074). The complete original bytes, reversible byte view and source-bound analyses are preserved in [evidence checkpoint 89acdbc4](https://github.com/anjo7778/Hunters-and-Gates/tree/89acdbc430532634ba3bef57a48fc03f8f6aed72/docs/evidence). Actual combined compilation, Mixin application and full AIR completion remain qualification obligations.
+
+Original body/provenance checks, room and reach bounds, item/fund custody, native input/boarding requirements, clocks, deadlines and cleanup are preserved. The new source must pass every original gate without waiving the earlier failures.
+
+### Remaining closeout gates
+
+1. Resolve the observed failures with reviewed, evidence-backed corrections, then complete and verify all 21 required checks on the resulting exact final source and actual test merge before an ordinary qualified merge.
+2. Complete all 12 native release prerequisites and the publisher on the qualified release source, and verify the immutable public alpha.2 JAR.
+3. Apply the separate 16-archive/schema 3 activation, then verify the released-pack server and actual Windows install/update/rollback/resync/repair behavior.
+4. Update the final completion documents from those actual receipts, preserving the existing Phase 4, Phase 7, Sans and other historical boundaries.
+
+### Preserved original submission
+
+The text below is retained byte-for-byte as the historical submission. Its candidate counts, run status and source hashes describe that earlier stage; the current status and scope are above.
+
+---
+
+## Why this change is needed
+
+Phase 6 release qualification exposed assumptions in the native test connections, NPC return lookup, workshop fuel checkpoint and rendered rail input. This PR corrects those fixtures while retaining the real native completion paths and original acceptance requirements.
+
+**This is the final combined source candidate; source qualification is pending. Alpha.2 remains unpublished and the active managed pack still pins alpha.1.**
+
+## What changes
+
+- **Native connection:** answer the exact actual keepalive challenge after its successful outbound write through the original native listener. The corrected diagnostic recorded an actual reply, without a timeout-state override.
+- **NPC return:** center the existing query box on the original dungeon instance’s current native exit when present in the correct dimension. Keep its extent, instance UUID filter, uniqueness check, actual portal interaction, original party movement and 4,000-tick limit. Cache the actual query bounds in the existing failure snapshots.
+- **Workshop fuel:** manually settle an INSERTED receipt once; preserve an already SETTLED receipt for the original held-surplus assertion. Native charge, payment, reload, final release and no repeated burn remain required.
+- **Rail input:** bind the actual selected vehicle before input, recover onto actual overlapping support and use ordinary walking/jumping along the original supported path. Keep real native boarding, ticket/body ownership, height guards, clocks, deadlines, captures and the full AIR implementation.
+- **Failure evidence:** retain bounded original phase-0 and diagonal-readiness observations after their original guards fail.
+
+The code delta is seven test/support source files, accompanied by two review documents. Production source, native world geometry, dependency and active-pack pins, acceptance verifiers and all workflow job commands remain as reviewed in main. Four existing workflow path filters also include the closeout review directory, as explained below. Diagnostic-only workflows are not imported.
+
+## Original evidence and limits
+
+The [original 27bb diagnostic](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47253572949) passed 951 unit cases, 1,011 full core native cases, genuine God acquisition, 1,052 city cases, and 1,111 full / 681 absence modern cases. Its separate NPC run failed the original deadline after 26 missing-core observations and 3,973 empty portal queries. The helper had collected the original core and kept ticking. The original exit location, portal suppression and visibility were not recorded.
+
+The [read-only original inspection](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47258802359) preserved that failure, checked exact archive identities/CRCs, and replayed the unchanged receipt checks against original source files. Canonical artifacts omit compiled classes, so the receipt replay does not claim independent compiled-byte verification.
+
+Independent static reviews bind final NPC source `6eee99cf` and rail source `06a1c43a`. The observed fuel checkpoints exercise INSERTED; they do not demonstrate the SETTLED skip branch. The corrected rail journey is separately [running on its frozen diagnostic source](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47267521775); its remaining door-open window is not assumed.
+
+The old [6db release](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242255457) also failed three preparatory entity-readiness guards and one arsenal cast. Their exact underlying predicates were not retained, and source review establishes no additional behavior or timing change. Those exact cases passed separately on 27bb and remain mandatory on this combined source. Earlier failures are not converted into passes.
+
+## Complete source-check registration
+
+The first candidate `ad4ab888` (tested merge `b28398bd`) registered 17 of the 21 required leaves. Delivery, history, currency and Curios workflows had narrower pull-request path filters, so waiting could not register those four checks.
+
+Commit `2be1a446` adds `docs/evidence/phase6-native-closeout-source-review/**` to each of those four existing filters. Each workflow gains exactly one 64-byte line; removing it reproduces every original byte. All job commands, assertions, permissions, concurrency and time limits are unchanged. The seven Java blobs are identical to the first candidate. The root verified all 5,538 tree leaves and the sole-parent ancestry before the expected-SHA branch update.
+
+All eight original workflows and 21 required leaves must now qualify this synchronized head and its actual tested merge tree. Initial-candidate executions are retained separately; they do not qualify the new head. At the preserved 05:32:09 UTC checkpoint, initial CORE and Windows preflight had started, while the other 15 registered leaves remained queued.
+
+## Qualification required before closeout
+
+- All 21 required source leaves must pass against this candidate and its actual tested merge tree. Fresh Java compilation and complete NPC/rail execution are still required.
+- The final source must then pass the full release graph and publish its actual immutable alpha.2 JAR.
+- The actual published JAR must pass separate 16-archive managed-pack server and Windows install/update/rollback/resync/repair qualification before activation.
+
+No local JVM, Gradle, Minecraft or javap was run for this preparation. The first candidate is an ordinary child of existing release head `6dbf8145`, whose tree equals current main `86bfb683`. The trigger correction is its ordinary child, preserving normal release ancestry.
+
+[Exact source review](https://github.com/anjo7778/Hunters-and-Gates/blob/2be1a446c9cba652d411e6a87cf6c07633cb7bcd/docs/evidence/phase6-native-closeout-source-review/source-review.json) · [Preserved original evidence](https://github.com/anjo7778/Hunters-and-Gates/tree/diagnostic/phase6-source-evidence-20261204/docs/evidence)

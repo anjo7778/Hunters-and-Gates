@@ -574,30 +574,35 @@ jobs:
           with open(os.environ['GITHUB_ENV'],'a') as env:
               env.write('CITY_NATIVE_JAR='+data['jar']+'\nCITY_NATIVE_SHA='+data['jar_sha256']+'\n')
           PY
-      - name: Generate complete native architecture without the optional development owner
+      - name: Execute the two unchanged detached development capability GameTests
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-absence :test :compileCityProviderJava :compileGameTestJava :verifyGameTestRuntimeIsolation :runCityProviderNative
-          python ../tools/verify_city_construction_native.py build/city-provider-native-development-absence/city-construction-native-result.json --world build/city-provider-native-development-absence/world --source "$GITHUB_SHA"
-          python ../tools/verify_city_development_reservation.py build/city-provider-native-development-absence/city-construction-native-result.json --source "$GITHUB_SHA" --without-society
+          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityDevelopmentCompatibilityProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-compatibility -PgameTestFilter='(freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations|dependencyChangesPreserveSavedDevelopmentAndStructuralPolicies)$' :test :compileCityProviderJava :compileGameTestJava :verifyGameTestRuntimeIsolation :runGameTestServer
+          python ../tools/verify_city_development_compatibility.py components build/gametest-development-compatibility/gametest-results.xml --source "$GITHUB_SHA" --receipt build/gametest-development-compatibility/component-proof.json
+      - name: Generate real nonphysical native cities with Society absent
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityDevelopmentCompatibilityProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-compatibility :runCityProviderNative
+          python ../tools/verify_city_development_compatibility.py native build/city-provider-native-development-compatibility/city-development-compatibility-native-result.json --world build/city-provider-native-development-compatibility/world --source "$GITHUB_SHA" --native-sha "$CITY_NATIVE_SHA" --components-xml build/gametest-development-compatibility/gametest-results.xml --receipt build/city-provider-native-development-compatibility/city-development-compatibility-native-proof.json
           python - <<'PY'
           from pathlib import Path
           import shutil
-          source=Path('build/city-provider-native-development-absence')
+          source=Path('build/city-provider-native-development-compatibility')
           out=Path('../work/evidence/development-absence-fresh');(out/'world/data').mkdir(parents=True)
-          shutil.copy2(source/'city-construction-native-result.json',out/'city-construction-native-result.json')
+          shutil.copy2(source/'city-development-compatibility-native-result.json',out/'city-development-compatibility-native-result.json')
+          shutil.copy2(source/'city-development-compatibility-native-proof.json',out/'city-development-compatibility-native-proof.json')
           shutil.copy2(source/'world/level.dat',out/'world/level.dat')
           for path in (source/'world/data').glob('huntersgates_*.dat'):shutil.copy2(path,out/'world/data'/path.name)
           (out/'EVIDENCE_ONLY.txt').write_text('Saved-byte evidence export only; never used as a native fixture world.\n')
           PY
-      - name: Reopen the same optional-absence construction world in a new server
+      - name: Reopen the same nonphysical city world in a new native server JVM
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-absence :runCityProviderNative
-          python ../tools/verify_city_construction_native.py build/city-provider-native-development-absence/city-construction-reopen-result.json --world build/city-provider-native-development-absence/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/development-absence-fresh/city-construction-native-result.json
-          python ../tools/verify_city_development_reservation.py build/city-provider-native-development-absence/city-construction-reopen-result.json --source "$GITHUB_SHA" --without-society --reopen --original ../work/evidence/development-absence-fresh/city-construction-native-result.json
+          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityDevelopmentCompatibilityProof=true -PcityDevelopmentCompatibilityReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-compatibility :runCityProviderNative
+          python ../tools/verify_city_development_compatibility.py native build/city-provider-native-development-compatibility/city-development-compatibility-reopen-result.json --world build/city-provider-native-development-compatibility/world --source "$GITHUB_SHA" --native-sha "$CITY_NATIVE_SHA" --components-xml build/gametest-development-compatibility/gametest-results.xml --reopen --original ../work/evidence/development-absence-fresh/city-development-compatibility-native-result.json --receipt build/city-provider-native-development-compatibility/city-development-compatibility-reopen-proof.json
       - name: Preserve original optional-absence results and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -606,11 +611,20 @@ jobs:
           path: |
             work/vendor-build/development-absence/hg-terrain-build*.json
             work/vendor-build/development-absence/hg-terrain-build*.log
+            work/vendor-build/development-absence/build/libs/*.jar
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/terrain.patch
+            addon/modern-city-dependencies.lock.json
             work/evidence/development-absence-fresh/
             addon/build/test-results/
-            addon/build/city-provider-native-development-absence/*result.json
-            addon/build/city-provider-native-development-absence/logs/
-            addon/build/city-provider-native-development-absence/crash-reports/
-            addon/build/city-provider-native-development-absence/world/level.dat
-            addon/build/city-provider-native-development-absence/world/data/huntersgates_*.dat
+            addon/build/gametest-development-compatibility/gametest-results*.xml
+            addon/build/gametest-development-compatibility/component-proof.json
+            addon/build/gametest-development-compatibility/logs/
+            addon/build/gametest-development-compatibility/crash-reports/
+            addon/build/city-provider-native-development-compatibility/*result.json
+            addon/build/city-provider-native-development-compatibility/*proof.json
+            addon/build/city-provider-native-development-compatibility/logs/
+            addon/build/city-provider-native-development-compatibility/crash-reports/
+            addon/build/city-provider-native-development-compatibility/world/level.dat
+            addon/build/city-provider-native-development-compatibility/world/data/huntersgates_*.dat*
           retention-days: 14

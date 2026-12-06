@@ -29,6 +29,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -67,6 +68,7 @@ public final class NativeSocietyDevelopmentJourneyGameTests {
         final Set<Long> chunks = new TreeSet<>(), forced = new TreeSet<>();
         final List<TestHunters> viewers = new ArrayList<>();
         final List<Map<String, Object>> trace = new ArrayList<>();
+        final ArrayDeque<Map<String, Object>> movementTail = new ArrayDeque<>();
         final Map<String, Integer> initialMaterials = materials();
         final Map<UUID, Long> observedHunterWallets = new TreeMap<>();
         final long preparationStarted = System.nanoTime();
@@ -309,6 +311,7 @@ public final class NativeSocietyDevelopmentJourneyGameTests {
             SocietyServices.state(level.getServer()).commerce().lots().forEach(lot -> knownLots.add(lot.id));
             precedingBuyerAccounts = buyerAccounts(); precedingGoods = Map.copyOf(company.stock());
             precedingSourceSales = company.totalSales(); precedingRestockCycle = number(company, "lastRestockCycle");
+            observeMovement();
             capture("published_at_fresh_native_cycle");
         }
 
@@ -329,6 +332,9 @@ public final class NativeSocietyDevelopmentJourneyGameTests {
                 helper.assertTrue(now - cycleWaitStarted <= NATIVE_CYCLE_TICKS, "Actual next-cycle preparation stays within its 24,000-tick limit");
                 publish(); return;
             }
+            // Capture the exact predecessor/current pair before any existing
+            // gameplay assertion can fail or cleanup can discard this body.
+            observeMovement();
             helper.assertTrue(now - started < BUILD_TICKS && CityLifeService.cycle(level.getServer()) == buildCycle,
                     "All physical construction and actual shop use must finish inside the new 23,999-tick single-cycle window: " + diagnostics());
             helper.assertTrue(level.getEntity(worker.id()) == body && body.isAlive() && !body.isRemoved(),
@@ -647,6 +653,113 @@ public final class NativeSocietyDevelopmentJourneyGameTests {
             return result;
         }
 
+        /** Read-only native observations. These inspect the already active
+         * path and existing Brain memories; they never request a new path,
+         * choose a stance, change AI or movement, or write terrain. */
+        private void observeMovement() {
+            if (body == null) return;
+            var row = new LinkedHashMap<String, Object>();
+            row.put("tick", level.getGameTime()); row.put("entity_tick", body.tickCount);
+            row.put("position", vector(body.position())); row.put("preceding_observed_position", previousPosition == null ? List.of() : vector(previousPosition));
+            row.put("observed_tick_displacement", previousPosition == null ? 0 : body.position().distanceTo(previousPosition));
+            row.put("delta_movement", vector(body.getDeltaMovement())); row.put("on_ground", body.onGround());
+            row.put("alive", body.isAlive()); row.put("removed", body.isRemoved()); row.put("passenger", body.isPassenger());
+            row.put("yaw", body.getYRot()); row.put("pitch", body.getXRot()); row.put("head_yaw", body.getYHeadRot());
+            row.put("body_box", box(body.getBoundingBox())); row.put("native_speed", body.getSpeed());
+            row.put("jumping", diagnosticField(body, "jumping")); row.put("jump_control_requested", diagnosticField(body.getJumpControl(), "jump"));
+            row.put("forward_input", diagnosticField(body, "zza")); row.put("strafe_input", diagnosticField(body, "xxa"));
+            row.put("vertical_input", diagnosticField(body, "yya")); row.put("fall_distance", diagnosticField(body, "fallDistance"));
+            row.put("horizontal_collision", diagnosticField(body, "horizontalCollision"));
+            row.put("vertical_collision", diagnosticField(body, "verticalCollision"));
+            row.put("vertical_collision_below", diagnosticField(body, "verticalCollisionBelow"));
+            row.put("native_profession", String.valueOf(BuiltInRegistries.VILLAGER_PROFESSION.getKey(body.getVillagerData().getProfession())));
+            row.put("job", worker.job().name()); row.put("routine", worker.routine().name());
+            row.put("location", worker.location()); row.put("destination", worker.destination());
+            row.put("trip", worker.trip() == null ? "" : worker.trip().toString());
+            row.put("cursor", project.cursor()); row.put("project_worker", String.valueOf(project.worker()));
+            row.put("commissioned", project.commissioned());
+            if (project.cursor() < steps.size()) row.put("work_target", position(steps.get(project.cursor()).position()));
+            try { row.put("cargo_item", cargoItem()); row.put("cargo_count", cargoCount()); }
+            catch (ReflectiveOperationException failure) { row.put("cargo_read_error", failure.toString()); }
+            var navigation = body.getNavigation(); var active = navigation.getPath(); var movement = body.getMoveControl();
+            row.put("navigation_done", navigation.isDone()); row.put("native_cache_target", String.valueOf(navigation.getTargetPos()));
+            row.put("navigation_path", pathObservation(active));
+            row.put("move_control", Map.of("has_wanted", movement.hasWanted(), "operation", diagnosticField(movement, "operation"),
+                    "wanted", List.of(movement.getWantedX(), movement.getWantedY(), movement.getWantedZ()), "speed_modifier", movement.getSpeedModifier()));
+            var brain = body.getBrain(); var walk = brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+            row.put("brain_walk_target", walk == null ? Map.of("present", false) : Map.of("present", true,
+                    "tracker", walk.getTarget().getClass().getName(), "position", vector(walk.getTarget().currentPosition()),
+                    "block", position(walk.getTarget().currentBlockPosition()), "speed_modifier", walk.getSpeedModifier(), "close_enough", walk.getCloseEnoughDist()));
+            var brainPath = brain.getMemory(MemoryModuleType.PATH).orElse(null);
+            row.put("brain_path", pathObservation(brainPath)); row.put("brain_path_is_navigation_path", brainPath != null && brainPath == active);
+            var look = brain.getMemory(MemoryModuleType.LOOK_TARGET).orElse(null);
+            row.put("brain_look_target", look == null ? Map.of("present", false) : Map.of("present", true,
+                    "tracker", look.getClass().getName(), "position", vector(look.currentPosition()), "block", position(look.currentBlockPosition())));
+            row.put("brain_cannot_reach_since", brain.getMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE).orElse(-1L));
+            var jobSite = brain.getMemory(MemoryModuleType.JOB_SITE).orElse(null);
+            row.put("brain_job_site", jobSite == null ? Map.of("present", false) : Map.of("present", true,
+                    "dimension", jobSite.dimension().location().toString(), "block", position(jobSite.pos())));
+            var feet = body.blockPosition();
+            row.put("underfoot", blockObservation(feet.below())); row.put("feet_cell", blockObservation(feet));
+            var edge = new ArrayList<Map<String, Object>>();
+            for (int dz = -2; dz <= 2; dz++) for (int dx = -2; dx <= 2; dx++) {
+                var at = new BlockPos(feet.getX() + dx, target.groundY(), feet.getZ() + dz);
+                edge.add(Map.of("ground", blockObservation(at), "feet", blockObservation(at.above()), "head", blockObservation(at.above(2))));
+            }
+            row.put("loaded_grade_neighborhood", edge);
+            var area = body.getBoundingBox().inflate(2.5); boolean loaded = true;
+            for (int x = Math.floorDiv((int)Math.floor(area.minX), 16); loaded && x <= Math.floorDiv((int)Math.floor(area.maxX), 16); x++)
+                for (int z = Math.floorDiv((int)Math.floor(area.minZ), 16); z <= Math.floorDiv((int)Math.floor(area.maxZ), 16); z++)
+                    if (!level.hasChunk(x, z)) { loaded = false; break; }
+            row.put("collision_neighborhood_loaded", loaded);
+            if (loaded) {
+                var entities = level.getEntities(body, area, entity -> entity instanceof net.minecraft.world.entity.LivingEntity || entity.canBeCollidedWith());
+                row.put("nearby_collision_entity_count", entities.size());
+                row.put("nearby_collision_entities", entities.stream().sorted(Comparator.comparing(net.minecraft.world.entity.Entity::getUUID)).limit(16)
+                        .map(e -> Map.of("id", e.getUUID(), "type", String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())),
+                                "position", vector(e.position()), "delta", vector(e.getDeltaMovement()), "box", box(e.getBoundingBox()),
+                                "alive", e.isAlive(), "collidable", e.canBeCollidedWith(), "passenger", e.isPassenger())).toList());
+            }
+            movementTail.addLast(row); while (movementTail.size() > 256) movementTail.removeFirst();
+        }
+
+        private Map<String, Object> blockObservation(BlockPos at) {
+            var row = new LinkedHashMap<String, Object>(); row.put("position", position(at));
+            var chunk = level.getChunkSource().getChunkNow(Math.floorDiv(at.getX(), 16), Math.floorDiv(at.getZ(), 16));
+            boolean loaded = chunk != null; row.put("loaded", loaded); if (!loaded) return row;
+            var block = chunk.getBlockState(at); row.put("state", block.toString());
+            row.put("sturdy_up", block.isFaceSturdy(level, at, Direction.UP));
+            // Native Level.getBlockEntity can promote pending NBT and create
+            // an entity. Inspect only the already instantiated loaded map.
+            row.put("state_has_block_entity", block.hasBlockEntity());
+            row.put("block_entity", chunk.getBlockEntities().containsKey(at));
+            return row;
+        }
+        private static Map<String, Object> pathObservation(net.minecraft.world.level.pathfinder.Path path) {
+            var row = new LinkedHashMap<String, Object>(); row.put("present", path != null); if (path == null) return row;
+            row.put("identity", System.identityHashCode(path)); row.put("target", position(path.getTarget()));
+            row.put("can_reach", path.canReach()); row.put("done", path.isDone()); row.put("node_count", path.getNodeCount());
+            row.put("next_node_index", path.getNextNodeIndex()); row.put("end", path.getEndNode() == null ? List.of() : position(path.getEndNode().asBlockPos()));
+            var nodes = new ArrayList<Map<String, Object>>();
+            for (int i = 0; i < Math.min(512, path.getNodeCount()); i++) {
+                var node = path.getNode(i); nodes.add(Map.of("position", position(node.asBlockPos()), "type", String.valueOf(node.type), "cost_malus", node.costMalus));
+            }
+            row.put("nodes", nodes); row.put("all_nodes_recorded", path.getNodeCount() <= 512); return row;
+        }
+        private static Object diagnosticField(Object target, String name) {
+            for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
+                try {
+                    var field = type.getDeclaredField(name); field.setAccessible(true); var value = field.get(target);
+                    return value == null ? "null" : value instanceof Enum<?> ? value.toString() : value;
+                } catch (NoSuchFieldException next) { /* Inspect the original declaring superclass only. */ }
+                catch (ReflectiveOperationException | RuntimeException unreadable) { return "unreadable: " + unreadable; }
+            }
+            return "unavailable field: " + name;
+        }
+        private static List<Double> vector(Vec3 point) { return List.of(point.x, point.y, point.z); }
+        private static List<Integer> position(BlockPos point) { return List.of(point.getX(), point.getY(), point.getZ()); }
+        private static List<Double> box(net.minecraft.world.phys.AABB box) { return List.of(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ); }
+
         private void capture(String stage) {
             lastStage = stage;
             var row = new LinkedHashMap<String, Object>();
@@ -792,6 +905,8 @@ public final class NativeSocietyDevelopmentJourneyGameTests {
                 }
                 evidence.put("accounting_limits", "Every-tick fixed-cycle whole-owner conservation and exact sole-workshop shipment joins. An unjoinable simultaneous actor transaction is a failure, never an assumed external credit.");
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);
+                evidence.put("last_native_movement_ticks", List.copyOf(movementTail));
+                evidence.put("movement_diagnostic_limits", Map.of("ticks", 256, "nodes_per_path", 512, "edge_columns", 25, "nearby_entities", 16));
                 var folder = Path.of("development-journey-evidence"); Files.createDirectories(folder);
                 Files.writeString(folder.resolve("full-shop-development.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
             } catch (Exception failure) {

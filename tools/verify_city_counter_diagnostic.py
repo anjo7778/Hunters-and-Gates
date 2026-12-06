@@ -11,13 +11,6 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 JVM = {
-    "com.huntersandgates.citylife.CityCounterActivityTest": {
-        "allFourOriginalEntrancesAdmitOnlyTheBoundedGroundFloorApproach",
-        "localPathsRejectWrongFloorAndExteriorDetoursAfterEntry",
-        "stableRoleCandidatesStayOnSeparateSidesAndRemainBounded",
-        "exactCompleteLoadedPathRequired",
-        "originalAuthoredFacilitiesHaveBothRolePositionsWithoutClearingFurniture",
-    },
     "com.huntersandgates.city.ui.CityServiceDirectoryTest": {
         "everyFacilityKindHasOneCategory",
         "savedRegistrationDoesNotOverrideConstructionReadiness",
@@ -25,7 +18,14 @@ JVM = {
         "purchaseButtonsNeverExceedStockOrExistingSixteenItemLimit",
     },
 }
-NATIVE = {
+NATIVE_GEOMETRY = {
+    "allfouroriginalentrancesadmitonlytheboundedgroundfloorapproach",
+    "localpathsrejectwrongfloorandexteriordetoursafterentry",
+    "stablerolecandidatesstayonseparatesidesandremainbounded",
+    "exactcompleteloadedpathrequired",
+    "originalauthoredfacilitieshavebothrolepositionswithoutclearingfurniture",
+}
+NATIVE_SOCIETY = {
     "playergroceriesusenativeinventorystockandoncedailypaidmedicalcare",
     "indoorcountersuseoriginalfacilityandconservebulkretailandcare",
     "originalcounterrolesadmitonlypresentassignedemployees",
@@ -60,7 +60,6 @@ def main() -> None:
     parser.add_argument("--profile", choices=("present", "absent"), required=True)
     parser.add_argument("--jvm-only", action="store_true")
     args = parser.parse_args()
-    require(args.profile == "present" or args.jvm_only, "Society-absent profile cannot qualify the native Society component")
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
     output = Path("counter-diagnostics")
@@ -70,7 +69,9 @@ def main() -> None:
     reports = [report(Path("addon/build/test-results/test") / f"TEST-{cls}.xml", names, cls, True)
                for cls, names in JVM.items()]
     if not args.jvm_only:
-        reports.append(report(Path("addon/build/gametest-world/gametest-results.xml"), NATIVE, "huntersgates:empty", False))
+        world = "gametest-world" if args.profile == "present" else "gametest-without-society"
+        expected = NATIVE_GEOMETRY | NATIVE_SOCIETY if args.profile == "present" else NATIVE_GEOMETRY
+        reports.append(report(Path("addon/build") / world / "gametest-results.xml", expected, "huntersgates:empty", False))
     data = {"schema": 1, "scope": "city_counter_diagnostic_only", "status": "passed",
             "source_commit": sha, "source_tree": tree, "society": args.profile,
             "jvm_only": args.jvm_only, "reports": reports}

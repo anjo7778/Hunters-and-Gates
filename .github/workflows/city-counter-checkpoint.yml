@@ -40,26 +40,30 @@ jobs:
           python tools/fetch_city_provider_dependencies.py
           python tools/build_city_architecture.py --check
           python -m unittest discover -s tests -p test_city_counter_diagnostic.py -v
-      - name: Compile and execute only the new JVM regressions and original optional-runtime link check
+      - name: Compile and execute the four directory JVM regressions and original optional-runtime link check
         working-directory: addon
         shell: bash
         run: |
           set -o pipefail
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
-          ./gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test --tests 'com.huntersandgates.citylife.CityCounterActivityTest' --tests 'com.huntersandgates.city.ui.CityServiceDirectoryTest' :verifyGameTestRuntimeIsolation 2>&1 | tee ../counter-diagnostics/jvm.log
+          ./gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test --tests 'com.huntersandgates.city.ui.CityServiceDirectoryTest' :verifyGameTestRuntimeIsolation 2>&1 | tee ../counter-diagnostics/jvm.log
       - name: Require every focused JVM case exactly once
         run: python tools/verify_city_counter_diagnostic.py --profile "${{ matrix.society }}" --jvm-only
-      - name: Execute the original paid service and indoor counter native component cases
-        if: matrix.society == 'present'
+      - name: Execute native geometry on both profiles and paid services with Society present
         working-directory: addon
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true '-PgameTestFilter=^(playergroceriesusenativeinventorystockandoncedailypaidmedicalcare|indoorcountersuseoriginalfacilityandconservebulkretailandcare|originalcounterrolesadmitonlypresentassignedemployees)$' :runGameTestServer 2>&1 | tee ../counter-diagnostics/native.log
-      - name: Independently require the three native cases without failures or skips
-        if: matrix.society == 'present'
-        run: python tools/verify_city_counter_diagnostic.py --profile present
+          ABSENT=false
+          FILTER='^(allfouroriginalentrancesadmitonlytheboundedgroundfloorapproach|localpathsrejectwrongfloorandexteriordetoursafterentry|stablerolecandidatesstayonseparatesidesandremainbounded|exactcompleteloadedpathrequired|originalauthoredfacilitieshavebothrolepositionswithoutclearingfurniture|playergroceriesusenativeinventorystockandoncedailypaidmedicalcare|indoorcountersuseoriginalfacilityandconservebulkretailandcare|originalcounterrolesadmitonlypresentassignedemployees)$'
+          if [ "${{ matrix.society }}" = absent ]; then
+            ABSENT=true
+            FILTER='^(allfouroriginalentrancesadmitonlytheboundedgroundfloorapproach|localpathsrejectwrongfloorandexteriordetoursafterentry|stablerolecandidatesstayonseparatesidesandremainbounded|exactcompleteloadedpathrequired|originalauthoredfacilitieshavebothrolepositionswithoutclearingfurniture)$'
+          fi
+          ./gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT "-PgameTestFilter=$FILTER" :runGameTestServer 2>&1 | tee ../counter-diagnostics/native.log
+      - name: Independently require every exact original native case for the selected profile
+        run: python tools/verify_city_counter_diagnostic.py --profile "${{ matrix.society }}"
       - name: Retain focused source identities and actual reports including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -67,9 +71,10 @@ jobs:
           name: city-counter-diagnostic-${{ matrix.society }}-${{ github.sha }}
           path: |
             counter-diagnostics/
-            addon/build/test-results/test/TEST-com.huntersandgates.citylife.CityCounterActivityTest.xml
             addon/build/test-results/test/TEST-com.huntersandgates.city.ui.CityServiceDirectoryTest.xml
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-world/gametest-results.partial.xml
+            addon/build/gametest-without-society/gametest-results.xml
+            addon/build/gametest-without-society/gametest-results.partial.xml
           if-no-files-found: warn
           retention-days: 14

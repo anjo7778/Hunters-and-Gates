@@ -35,15 +35,23 @@ public final class CityTerminalNetwork {
     public static void register(RegisterPayloadHandlersEvent event){
         var registrar=event.registrar("1");
         registrar.playToServer(Request.TYPE,Request.CODEC,(request,context)->{
-            if(!(context.player() instanceof ServerPlayer player)||!BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.request()))return;
-            if(!CityTerminalAccess.permitted(player,request.facility()))return;
-            context.reply(new Reply(request.request(),CityTerminalPortal.handle(player,request)));
+            if(!(context.player() instanceof ServerPlayer player))return;
+            Reply reply=respond(player,request);if(reply!=null)context.reply(reply);
         });
         registrar.playToClient(Reply.TYPE,Reply.CODEC,(reply,context)->RECEIVER.accept(reply));
         registrar.playToServer(InstitutionRequest.TYPE,InstitutionRequest.CODEC,(request,context)->{
             if(!(context.player() instanceof ServerPlayer player)||!INSTITUTION_BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.action().requestId()))return;
             context.reply(new SocietyNetwork.Reply(request.action().requestId(),CityInstitutionService.handle(player,request.facility(),request.action())));
         });
+    }
+    /** The connection supplies the player; denied access never reaches a service
+     * owner. Rate/replay rejection remains silent and the client can recover by reading. */
+    static Reply respond(ServerPlayer player,Request request){
+        if(!BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.request()))return null;
+        if(!CityTerminalAccess.permitted(player,request.facility()))return new Reply(request.request(),
+                new Snapshot(request.facility(),"City services","",request.section(),
+                        "This counter is no longer available here. Return to it and refresh.",0,0,0,0,List.of()));
+        return new Reply(request.request(),CityTerminalPortal.handle(player,request));
     }
     private static final class Budget{
         long previous=-1,updated=System.nanoTime();double tokens=12;

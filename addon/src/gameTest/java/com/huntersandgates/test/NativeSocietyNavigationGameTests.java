@@ -2,12 +2,16 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.city.ui.CityNavigationService;
+import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.city.ui.CityTerminalPortal;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionSavedData;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -20,11 +24,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -155,6 +162,81 @@ public final class NativeSocietyNavigationGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch="society_navigation",timeoutTicks=100)
+    public static void indoorHospitalDirectionsUseTheSamePhysicalAccessAndRetainRoadAuthority(GameTestHelper helper) throws Exception {
+        try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
+            var actor=TestHunters.unawakened(helper)) {
+            int x=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512;
+            int z=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512;
+            var hospital=facility(FacilityKind.HOSPITAL,x,z,Direction.SOUTH);
+            // Align the two original south entrances despite their different depths.
+            var bank=facility(FacilityKind.BANK,x+512,z+16,Direction.SOUTH);
+            var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+            constructor.setAccessible(true);
+            var facilities=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(hospital,bank),List.of(),List.of());
+            var checkpoint=InfrastructureSavedData.create(facilities);
+            fixture.state.bind(facilities.fingerprint());
+            for(var facility:facilities.facilities()) {
+                for(int cx=facility.footprint().minX()>>4;cx<=facility.footprint().maxX()>>4;cx++)
+                    for(int cz=facility.footprint().minZ()>>4;cz<=facility.footprint().maxZ()>>4;cz++) {
+                        fixture.level.getChunk(cx,cz);checkpoint.markComplete(cx,cz);
+                    }
+                fixture.state.registerFacility(facility.id(),facility.kind().name(),0,0,facility.address());
+            }
+            fixture.active.put(fixture.level,checkpoint);
+            var counter=CityTerminalAccess.interiorPosition(hospital).orElseThrow();
+            var original=ModernFacilityTemplates.block(hospital,counter.getX(),counter.getY(),counter.getZ());
+            fixture.level.setBlock(counter,original,3);
+            var approach=counter.offset(1,0,0);
+            fixture.level.setBlock(approach.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+            fixture.level.setBlock(approach,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(approach.above(),Blocks.AIR.defaultBlockState(),3);
+            actor.player.setPos(Vec3.atBottomCenterOf(approach));
+            var roads=rectangle(point(hospital),point(bank));
+            try(var activation=new Activation(fixture.level,roads)) {
+                Vec3 position=actor.player.position();double gold=actor.state().golds;
+                int chunks=fixture.level.getChunkSource().getLoadedChunksCount();
+                helper.assertTrue(actor.player.distanceToSqr(Vec3.atCenterOf(hospital.terminal()))>24*24
+                                &&CityTerminalAccess.permittedInterior(actor.player,hospital.id(),counter),
+                        "The original south-facing hospital counter is physically admitted beyond its exterior terminal radius");
+                var opened=request(actor.player,hospital,bank,"navigate");
+                helper.assertTrue(opened.message().startsWith("Directions started:")&&CityNavigationService.active(actor.player),
+                        "An admitted indoor service directory starts directions through the original road owner");
+                unchanged(helper,actor,position,chunks,gold);
+                CityNavigationService.stop(actor.player);
+
+                fixture.level.setBlock(counter,Blocks.AIR.defaultBlockState(),3);
+                var missing=request(actor.player,hospital,bank,"navigate");
+                helper.assertTrue(missing.message().startsWith("Choose another destination at a nearby city terminal")
+                                &&!CityNavigationService.active(actor.player),
+                        "A removed counter cannot retain indoor permission for directions");
+                fixture.level.setBlock(counter,original,3);
+                var transport=TransportService.state(actor.player.server);
+                var router=new RoadVehicleRoute(roads);
+                String originCell=RoadVehicleRoute.cell(point(hospital).x(),point(hospital).z());
+                transport.closeRoad(originCell,true);
+                helper.assertTrue(router.route(point(hospital),point(bank),transport.closedRoadEdges()).isEmpty(),
+                        "The existing closure owner blocks every route from the hospital's entrance");
+                var closed=request(actor.player,hospital,bank,"navigate");
+                helper.assertTrue(closed.message().startsWith("No open road route")&&!CityNavigationService.active(actor.player)
+                                &&transport.closedRoadEdges().contains(originCell),
+                        "Indoor admission cannot bypass or clear the authoritative road closure");
+                transport.closeRoad(originCell,false);
+                InfrastructureServer.clear(fixture.level);
+                helper.assertTrue(CityNavigationService.start(actor.player,hospital.id(),bank.id()).equals("Road navigation is unavailable in this world.")
+                                &&!CityNavigationService.active(actor.player),
+                        "An indoor lectern cannot create missing infrastructure authority");
+                unchanged(helper,actor,position,chunks,gold);
+            } finally {CityNavigationService.stop(actor.player);}
+        }
+        helper.succeed();
+    }
+
+    private static InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z,Direction facing) {
+        var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
+        return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,
+                footprint,80,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));
+    }
     private static CityTerminalNetwork.Snapshot request(ServerPlayer player, InfrastructurePlan.Facility from,
             InfrastructurePlan.Facility to, String verb) {
         return CityTerminalPortal.handle(player, new CityTerminalNetwork.Request(1, from.id(), CityTerminalNetwork.Section.DIRECTORY,

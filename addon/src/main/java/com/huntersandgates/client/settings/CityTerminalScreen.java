@@ -16,21 +16,23 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class CityTerminalScreen extends Screen {
     private static final AtomicLong REQUESTS=new AtomicLong();
     private Snapshot snapshot;
-    private long awaiting=-1;
+    private final CityTerminalRequestState requests;
     private int left,top,panelWidth,panelHeight,rowHeight,rowsTop,visibleRows;
-    public CityTerminalScreen(Snapshot snapshot){super(Component.literal(snapshot.title()));this.snapshot=snapshot;}
+    public CityTerminalScreen(Snapshot snapshot){super(Component.literal(snapshot.title()));this.snapshot=snapshot;requests=new CityTerminalRequestState(snapshot.facility());}
     public Snapshot snapshot(){return snapshot;}
     public void receive(Reply reply){
-        if(!reply.snapshot().facility().equals(snapshot.facility())||reply.request()<awaiting)return;
-        awaiting=-1;snapshot=reply.snapshot();rebuildWidgets();
+        if(requests.expire(System.nanoTime()))rebuildWidgets();
+        if(!requests.accept(reply.snapshot().facility(),reply.request()))return;
+        snapshot=reply.snapshot();rebuildWidgets();
     }
+    @Override public void tick(){super.tick();if(requests.expire(System.nanoTime()))rebuildWidgets();}
     @Override protected void init(){
         panelWidth=Math.min(900,width-24);panelHeight=Math.min(600,height-20);left=(width-panelWidth)/2;top=(height-panelHeight)/2;
         int tabWidth=(panelWidth-24)/Section.values().length;
         for(Section section:Section.values()){
             var button=addRenderableWidget(Button.builder(Component.literal(label(section.name())),b->request(section,0,"read","",""))
                     .bounds(left+12+section.ordinal()*tabWidth,top+52,tabWidth-3,20).build());
-            button.active=awaiting<0&&section!=snapshot.section();
+            button.active=requests.ready()&&section!=snapshot.section();
         }
         rowsTop=top+94;visibleRows=Math.min(snapshot.rows().size(),Math.max(1,(panelHeight-144)/76));rowHeight=Math.max(72,(panelHeight-144)/Math.max(1,visibleRows));
         for(int i=0;i<visibleRows;i++){
@@ -38,26 +40,28 @@ public final class CityTerminalScreen extends Screen {
             int buttonWidth=Math.min(178,(panelWidth-48)/Math.max(1,row.actions().size()));
             for(int j=0;j<row.actions().size();j++){
                 Action action=row.actions().get(j);var button=addRenderableWidget(Button.builder(Component.literal(action.label()),b->request(snapshot.section(),snapshot.offset(),action.verb(),action.target(),action.value()))
-                        .bounds(left+panelWidth-20-(row.actions().size()-j)*(buttonWidth+4),y+rowHeight-24,buttonWidth,18).build());button.active=awaiting<0;
+                        .bounds(left+panelWidth-20-(row.actions().size()-j)*(buttonWidth+4),y+rowHeight-24,buttonWidth,18).build());button.active=requests.ready();
             }
         }
         int footer=top+panelHeight-32;
         var previous=addRenderableWidget(Button.builder(Component.literal("Previous"),b->request(snapshot.section(),Math.max(0,snapshot.offset()-Math.max(1,visibleRows)),"read","",""))
-                .bounds(left+14,footer,88,20).build());previous.active=awaiting<0&&snapshot.offset()>0;
+                .bounds(left+14,footer,88,20).build());previous.active=requests.ready()&&snapshot.offset()>0;
         var next=addRenderableWidget(Button.builder(Component.literal("Next"),b->request(snapshot.section(),snapshot.offset()+Math.max(1,visibleRows),"read","",""))
-                .bounds(left+108,footer,88,20).build());next.active=awaiting<0&&snapshot.offset()+visibleRows<snapshot.total();
+                .bounds(left+108,footer,88,20).build());next.active=requests.ready()&&snapshot.offset()+visibleRows<snapshot.total();
         addRenderableWidget(Button.builder(Component.literal("Refresh"),b->request(snapshot.section(),snapshot.offset(),"read","",""))
-                .bounds(left+panelWidth-192,footer,82,20).build()).active=awaiting<0;
+                .bounds(left+panelWidth-192,footer,82,20).build()).active=!requests.waiting();
         addRenderableWidget(Button.builder(Component.literal("Close"),b->onClose()).bounds(left+panelWidth-102,footer,88,20).build());
     }
     private void request(Section section,int offset,String verb,String target,String value){
-        if(awaiting>=0)return;
+        boolean readOnly=verb.equals("read");
+        if(requests.waiting()||!readOnly&&!requests.ready())return;
         if(verb.equals("institution_open")){
             SocietyClient.openAtFacility(this,snapshot.facility(),snapshot.title(),Page.valueOf(target),
                     Arrays.stream(value.split(",")).map(Page::valueOf).toList());return;
         }
-        awaiting=REQUESTS.incrementAndGet();
-        PacketDistributor.sendToServer(new Request(awaiting,snapshot.facility(),section,offset,verb,target,value,snapshot.revision()));rebuildWidgets();
+        long request=REQUESTS.incrementAndGet();
+        if(!requests.begin(request,readOnly,System.nanoTime()))return;
+        PacketDistributor.sendToServer(new Request(request,snapshot.facility(),section,offset,verb,target,value,snapshot.revision()));rebuildWidgets();
     }
     @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
         // Screen.render invokes this before its widgets. Paint the terminal
@@ -65,9 +69,9 @@ public final class CityTerminalScreen extends Screen {
         // as sharp as the buttons drawn by the same native screen.
         super.renderBackground(graphics,mouseX,mouseY,partialTick);CivicTheme.bezel(graphics,left,top,panelWidth,panelHeight);
         CivicTheme.line(graphics,font,snapshot.title(),left+16,top+14,panelWidth-190,CivicTheme.TEXT);
-        CivicTheme.line(graphics,font,snapshot.gold()+" gold",left+panelWidth-175,top+14,155,CivicTheme.GOLD);
+        CivicTheme.line(graphics,font,snapshot.address().isBlank()?"Account unavailable":snapshot.gold()+" gold",left+panelWidth-175,top+14,155,CivicTheme.GOLD);
         CivicTheme.line(graphics,font,snapshot.address(),left+16,top+31,panelWidth-32,CivicTheme.MUTED);
-        String message=awaiting>=0?"Updating services...":snapshot.message().isBlank()?label(snapshot.section().name())+" · "+snapshot.total()+" entries":snapshot.message();
+        String message=requests.waiting()?"Updating services...":requests.refreshRequired()?"No reply received. Refresh to check the result before trying again.":snapshot.message().isBlank()?label(snapshot.section().name())+" · "+snapshot.total()+" entries":snapshot.message();
         CivicTheme.line(graphics,font,message,left+16,top+79,panelWidth-32,snapshot.message().isBlank()?CivicTheme.MUTED:CivicTheme.GREEN);
         for(int i=0;i<visibleRows;i++){
             Row row=snapshot.rows().get(i);int y=rowsTop+i*rowHeight;CivicTheme.panel(graphics,left+12,y,panelWidth-24,rowHeight-4,false);

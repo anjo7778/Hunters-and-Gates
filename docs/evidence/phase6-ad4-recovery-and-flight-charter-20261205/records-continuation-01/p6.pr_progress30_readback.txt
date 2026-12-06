@@ -1,0 +1,15 @@
+{
+  "kind": "phase6_pr206_progress30_exact_readback",
+  "body": {
+    "size_bytes": 25151,
+    "sha256": "66e936c481e21260ac63b50d3eaa59126ec936b7f88ee2b2d7d7c4a8b2c68381",
+    "git_blob": "fe1b55c1db97f599dc0e10aa1086c9e1c00c8ca6"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "protected_suffix_chars": 13217,
+  "protected_suffix_exact": true,
+  "protected_tail_chars": 6179,
+  "protected_tail_exact": true,
+  "url": "https://github.com/anjo7778/Hunters-and-Gates/pull/206"
+}

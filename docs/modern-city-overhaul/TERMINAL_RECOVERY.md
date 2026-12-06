@@ -112,6 +112,37 @@ access check or transaction owner changes. The original 240-second step limit,
 route/payment/reopen assertions remain. New source-specific native execution is
 required to establish whether this bounded read recovery succeeds.
 
+The successor `e0f7037e4fbddfe017b6ebfa13955d162b8c60c3`, tested as merge
+`47b65d51f748bcd48a71d4f6f6648326854b5b7e`, passed all 1,013 unit tests and
+1,022 native System cases in the original XML, including both new regressions.
+Its separate God/NPC receipt gates still failed. Its actual rendered artifact
+`16001473431` again passed the focused counter recovery and subsequent paid
+purchase, but the whole journey failed earlier: `bus departure requested section
+ready` exhausted the unchanged 240-second step while retaining Overview. The
+original log records a 102.2-second server delay; packet IDs and exact reply
+arrival are not retained, so a particular dropped/late packet is not established.
+The pagination helper was never reached in this execution. Both original
+failures remain failed and their complete readers reject them.
+
+The next fixture follow-up shares pending-request observation across tab,
+previous/next-page and Refresh reads. It retains the original action and wait
+step names, including Directory and the return to Travel after directions. After an expired
+tab read, it must receive a new acknowledged snapshot of the old section before
+clicking the desired real tab again; Refresh alone does not select that tab.
+Wanted actions still fail on ambiguous acknowledgement without resending.
+
+Before each of at most two recovery Refresh clicks, the fixture queues one
+read-only integrated-server task to observe its existing tick count. This is
+polled without blocking inside the same original wait step and consumes that
+step's remaining deadline. It avoids spending both read recoveries while the
+observed server cannot process tasks. It does not prove continuous server
+responsiveness, acknowledge any packet, cancel requests, change time or world
+state, or confer access. The captured screen/server/facility must remain the
+same, exceptional task completion propagates, the real Refresh widget must be
+active, and a subsequent accepted snapshot is still required. No additional
+step, deadline reset, fixed sleep or added time budget is introduced. This
+follow-up needs its own native compilation and complete journey execution.
+
 ## Boundaries and remaining city failures
 
 PR218 integration, PR234 shopping arrival, the food/Credits lane, other power

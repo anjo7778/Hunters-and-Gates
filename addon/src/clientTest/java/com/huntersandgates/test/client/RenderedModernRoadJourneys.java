@@ -258,8 +258,7 @@ public final class RenderedModernRoadJourneys {
             proof.observed=p.serverLevel().getGameTime();proof.observedPlayerTick=p.tickCount;return true;
         });
         h.capture("road_directions_active",true,this::terminalReady);
-        h.action("open the actual directory to end road directions",()->h.click("Directory"));
-        h.waitFor("native road direction stop page ready",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==CityTerminalNetwork.Section.DIRECTORY);
+        readSection(CityTerminalNetwork.Section.DIRECTORY,"open the actual directory to end road directions","native road direction stop page ready");
         uiAction("end directions using the real native terminal button",a->a.verb().equals("stop_navigation"),reply->proof.stopReply=reply);
         h.serverAction("verify native road directions ended without charge or movement",p->{
             require(p==proof.player&&p.position().distanceToSqr(proof.position)<1e-12&&PlayerGuildFunds.balance(p)==proof.gold,
@@ -274,8 +273,7 @@ public final class RenderedModernRoadJourneys {
             proof.evidence.put("explicit_chunk_requests",explicitRequests-proof.requests);proof.evidence.put("route_corridor_preload_requests",0);
             proof.evidence.put("stop_reply",proof.stopReply.message());h.receipt("road_navigation",proof.evidence);
         });
-        h.action("return to the actual bus departure page",()->h.click("Travel"));
-        h.waitFor("native bus departures restored after road directions",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==CityTerminalNetwork.Section.TRAVEL);
+        readSection(CityTerminalNetwork.Section.TRAVEL,"return to the actual bus departure page","native bus departures restored after road directions");
     }
     private static void assertNavigationPlayer(ServerPlayer p,Ride ride,NavigationProof proof){
         require(p==proof.player&&p.position().distanceToSqr(proof.position)<1e-12&&PlayerGuildFunds.balance(p)==proof.gold,
@@ -457,8 +455,12 @@ public final class RenderedModernRoadJourneys {
     private static boolean ready(ServerPlayer p,InfrastructurePlan.Facility f){return f!=null&&InfrastructureServer.isReady(p.serverLevel(),f.id());}
     void openTerminal(Supplier<InfrastructurePlan.Facility> facility,CityTerminalNetwork.Section section,String name){
         openTerminal(facility,name);
-        h.action("open the native "+section+" section for "+name,()->h.click(label(section.name())));
-        h.waitFor(name+" requested section ready",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==section);
+        readSection(section,"open the native "+section+" section for "+name,name+" requested section ready");
+    }
+    private void readSection(CityTerminalNetwork.Section section,String clickDescription,String readyDescription){
+        var attempt=new NativeSectionRead(readyDescription,section);
+        h.action(clickDescription,attempt::click);
+        h.waitFor(readyDescription,attempt);
     }
     void openTerminal(Supplier<InfrastructurePlan.Facility> facility,String name){
         var attempt=new TerminalAttempt(facility,name);
@@ -560,75 +562,117 @@ public final class RenderedModernRoadJourneys {
     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
         h.waitFor(description,new NativeActionSearch(description,wanted,received));
     }
+    private enum PendingClick { SECTION_READ, PREVIOUS_PAGE, NEXT_PAGE, READ_REFRESH, WANTED_ACTION }
+    /** Owns only fixture observations and actual widget clicks. A server progress
+     * observation consumes the enclosing step's original deadline; it never
+     * substitutes for an accepted packet response or changes native time. */
+    private final class NativePendingRequest {
+        final String description;
+        CityTerminalNetwork.Snapshot pending;
+        CityTerminalScreen pendingScreen;
+        CityTerminalNetwork.Action action;
+        PendingClick kind;
+        long started;
+        int readRecoveries;
+        CompletableFuture<Integer> progress;
+        net.minecraft.server.MinecraftServer progressServer;
+        NativePendingRequest(String description){this.description=description;}
+        boolean replyReady(CityTerminalScreen screen){
+            if(pending==null)return true;
+            require(screen==pendingScreen,"Native terminal screen changed during "+description);
+            if(progress!=null)require(mc.getSingleplayerServer()==progressServer,"Native server changed during terminal read recovery: "+description);
+            if(progress!=null&&progress.isCompletedExceptionally())progress.join();
+            var snapshot=screen.snapshot();
+            require(snapshot.facility().equals(pending.facility()),"Native terminal reply changed the pending facility during "+description);
+            if(snapshot!=pending){
+                LOG.info("HG_MODERN_TERMINAL_PENDING_REPLY name={} {} reply_section={} reply_offset={} reply={}",description,diagnostic(screen),snapshot.section(),snapshot.offset(),snapshot.message());
+                pending=null;progress=null;progressServer=null;return true;
+            }
+            var refresh=button(screen,"Refresh");if(!refresh.active)return false;
+            String diagnostic=diagnostic(screen);
+            if(kind==PendingClick.WANTED_ACTION){
+                LOG.warn("HG_MODERN_TERMINAL_AMBIGUOUS_ACTION name={} {}",description,diagnostic);
+                throw new IllegalStateException("Native terminal action reply is ambiguous; the action was not resent: "+description+"; "+diagnostic);
+            }
+            if(readRecoveries>=2){
+                LOG.warn("HG_MODERN_TERMINAL_READ_RECOVERY_EXHAUSTED name={} {}",description,diagnostic);
+                throw new IllegalStateException("Native terminal read did not recover after two explicit Refresh clicks: "+description+"; "+diagnostic);
+            }
+            if(progress==null){
+                progressServer=mc.getSingleplayerServer();require(progressServer!=null,"Native server absent during terminal read recovery: "+description);
+                var observedServer=progressServer;progress=observedServer.submit(observedServer::getTickCount);
+                LOG.info("HG_MODERN_TERMINAL_READ_PROGRESS_QUEUED name={} {}",description,diagnostic);return false;
+            }
+            if(!progress.isDone()||System.nanoTime()<nextUiClick)return false;
+            int serverTick=progress.join();
+            readRecoveries++;
+            LOG.info("HG_MODERN_TERMINAL_READ_RECOVERY name={} recovery={} observed_server_tick={} expired={}",description,readRecoveries,serverTick,diagnostic);
+            begin(screen,PendingClick.READ_REFRESH,refresh,null);return false;
+        }
+        void begin(CityTerminalScreen screen,PendingClick nextKind,Button widget,CityTerminalNetwork.Action nextAction){
+            pending=screen.snapshot();pendingScreen=screen;kind=nextKind;action=nextAction;started=System.nanoTime();progress=null;progressServer=null;
+            clickButton(widget);
+            LOG.info("HG_MODERN_TERMINAL_PENDING_CLICK name={} {}",description,diagnostic(screen));
+            if(mc.screen==screen&&screen.snapshot()==pending)
+                require(!button(screen,"Refresh").active,"Native click did not enter pending: "+description+"; "+diagnostic(screen));
+        }
+        private String diagnostic(CityTerminalScreen screen){
+            return "kind="+kind+"/verb="+(action==null?"read":action.verb())+"/target="+(action==null?"":action.target())
+                    +"/section_before="+pending.section()+"/offset_before="+pending.offset()+"/refresh_enabled="+button(screen,"Refresh").active
+                    +"/elapsed_ms="+(System.nanoTime()-started)/1_000_000L+"/read_recoveries="+readRecoveries;
+        }
+    }
+    /** Refresh acknowledges the old section; only then may the native target
+     * tab be clicked again. Equality with an unresolved old snapshot is not a reply. */
+    private final class NativeSectionRead implements BooleanSupplier {
+        final String description;final CityTerminalNetwork.Section section;final NativePendingRequest pending;
+        NativeSectionRead(String description,CityTerminalNetwork.Section section){this.description=description;this.section=section;pending=new NativePendingRequest(description);}
+        void click(){
+            require(mc.screen instanceof CityTerminalScreen,"Native terminal closed before "+description);
+            var screen=(CityTerminalScreen)mc.screen;pending.begin(screen,PendingClick.SECTION_READ,button(screen,label(section.name())),null);
+        }
+        public boolean getAsBoolean(){
+            require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);var screen=(CityTerminalScreen)mc.screen;
+            if(!pending.replyReady(screen))return false;
+            if(!terminalReady())return false;
+            if(screen.snapshot().section()==section)return true;
+            require(pending.kind==PendingClick.READ_REFRESH,"Native section reply did not select "+section+" during "+description);
+            if(System.nanoTime()<nextUiClick)return false;
+            click();return false;
+        }
+    }
     /** Pages the real widgets and clicks the exact bound action, including duplicate visible labels. */
     private final class NativeActionSearch implements BooleanSupplier {
-        private enum PendingClick { PREVIOUS_PAGE, NEXT_PAGE, READ_REFRESH, WANTED_ACTION }
         final String description;final Predicate<CityTerminalNetwork.Action> wanted;
         final Consumer<CityTerminalNetwork.Snapshot> received;
-        CityTerminalNetwork.Snapshot pending;
+        final NativePendingRequest pending;
         CityTerminalNetwork.Action clickedAction;
-        PendingClick pendingKind;
-        long pendingStarted;
         boolean reset=true,clicked;
-        int pages,readRecoveries;
+        int pages;
         NativeActionSearch(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
-            this.description=description;this.wanted=wanted;this.received=received;
+            this.description=description;this.wanted=wanted;this.received=received;pending=new NativePendingRequest(description);
         }
         public boolean getAsBoolean(){
             require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);var screen=(CityTerminalScreen)mc.screen;
             var snapshot=screen.snapshot();
-            if(pending!=null){
-                if(snapshot==pending){
-                    var refresh=button(screen,"Refresh");if(!refresh.active)return false;
-                    String diagnostic=pendingDiagnostic(screen);
-                    if(pendingKind==PendingClick.WANTED_ACTION){
-                        LOG.warn("HG_MODERN_TERMINAL_AMBIGUOUS_ACTION name={} {}",description,diagnostic);
-                        throw new IllegalStateException("Native terminal action reply is ambiguous; the action was not resent: "+description+"; "+diagnostic);
-                    }
-                    if(readRecoveries>=2){
-                        LOG.warn("HG_MODERN_TERMINAL_READ_RECOVERY_EXHAUSTED name={} {}",description,diagnostic);
-                        throw new IllegalStateException("Native terminal read did not recover after two explicit Refresh clicks: "+description+"; "+diagnostic);
-                    }
-                    if(System.nanoTime()<nextUiClick)return false;
-                    readRecoveries++;
-                    LOG.info("HG_MODERN_TERMINAL_READ_RECOVERY name={} recovery={} expired={}",description,readRecoveries,diagnostic);
-                    beginPending(screen,PendingClick.READ_REFRESH,refresh);return false;
-                }
-                require(snapshot.facility().equals(pending.facility()),"Native terminal reply changed the pending facility during "+description);
-                LOG.info("HG_MODERN_TERMINAL_PENDING_REPLY name={} {} reply_offset={} reply={}",description,pendingDiagnostic(screen),snapshot.offset(),snapshot.message());
-                pending=null;
-            }
+            if(!pending.replyReady(screen))return false;
             if(!terminalReady())return false;
             if(clicked){
                 LOG.info("HG_MODERN_TERMINAL_ACTION name={} verb={} target={} value={} reply={} gold={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.message(),snapshot.gold());
                 received.accept(snapshot);return true;
             }
             if(System.nanoTime()<nextUiClick)return false;
-            if(reset&&snapshot.offset()>0){beginPending(screen,PendingClick.PREVIOUS_PAGE,button(screen,"Previous"));return false;}reset=false;
+            if(reset&&snapshot.offset()>0){pending.begin(screen,PendingClick.PREVIOUS_PAGE,button(screen,"Previous"),null);return false;}reset=false;
             List<Button> all=buttons(screen);int actionCount=all.size()-CityTerminalNetwork.Section.values().length-4;
             require(actionCount>=0,"Native terminal widget structure changed");int index=0;
             for(var row:snapshot.rows())for(var action:row.actions()){
                 if(index<actionCount&&wanted.test(action)){
                     var widget=all.get(CityTerminalNetwork.Section.values().length+index);require(widget.getMessage().getString().equals(action.label()),"Native action/widget ordering changed");
-                    clickedAction=action;clicked=true;beginPending(screen,PendingClick.WANTED_ACTION,widget);return false;
+                    clickedAction=action;clicked=true;pending.begin(screen,PendingClick.WANTED_ACTION,widget,action);return false;
                 }index++;
             }
             var next=button(screen,"Next");require(next.active,"No visible native action for "+description+"; server message: "+snapshot.message());
-            require(++pages<=256,"Native terminal action search exceeded its page budget");beginPending(screen,PendingClick.NEXT_PAGE,next);return false;
-        }
-        private void beginPending(CityTerminalScreen screen,PendingClick kind,Button widget){
-            pending=screen.snapshot();pendingKind=kind;pendingStarted=System.nanoTime();
-            clickButton(widget);
-            LOG.info("HG_MODERN_TERMINAL_PENDING_CLICK name={} {}",description,pendingDiagnostic(screen));
-            if(mc.screen==screen&&screen.snapshot()==pending)
-                require(!button(screen,"Refresh").active,"Native click did not enter pending: "+description+"; "+pendingDiagnostic(screen));
-        }
-        private String pendingDiagnostic(CityTerminalScreen screen){
-            boolean wantedAction=pendingKind==PendingClick.WANTED_ACTION;
-            return "kind="+pendingKind+"/verb="+(wantedAction?clickedAction.verb():"read")
-                    +"/target="+(wantedAction?clickedAction.target():"")+"/offset_before="+pending.offset()
-                    +"/refresh_enabled="+button(screen,"Refresh").active+"/elapsed_ms="+(System.nanoTime()-pendingStarted)/1_000_000L
-                    +"/read_recoveries="+readRecoveries;
+            require(++pages<=256,"Native terminal action search exceeded its page budget");pending.begin(screen,PendingClick.NEXT_PAGE,next,null);return false;
         }
     }
     private void clickButton(Button button){

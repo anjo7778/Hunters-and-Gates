@@ -2,6 +2,7 @@ package com.huntersandgates.test.client;
 
 import com.huntersandgates.bestiary.*;
 import com.huntersandgates.equipment.*;
+import com.mojang.logging.LogUtils;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -33,6 +34,7 @@ import net.solocraft.dungeon.runtime.DungeonTemplatePlacer;
  * movement are test-controlled; this is not a combat-difficulty or portal test.
  */
 public final class NativeOreTrialLiveProbe {
+    private static final int MAX_SITE_CLAIMS=16,SITE_MARGIN=1024;
     private static Fixture active;
     private static volatile Map<String,Object> evidence=Map.of();
     private static volatile List<Map<String,Object>> rankedEvidence=List.of();
@@ -44,7 +46,7 @@ public final class NativeOreTrialLiveProbe {
         final ServerLevel home,level;
         final Vec3 homePosition;
         final float yaw,pitch;
-        final UUID lease=UUID.randomUUID();
+        final List<UUID> leases=new ArrayList<>();
         final Map<BlockPos,BlockState> prior=new LinkedHashMap<>();
         final Set<UUID> mobs=new HashSet<>();
         final Map<Item,Integer> originalInventory=new HashMap<>();
@@ -58,6 +60,7 @@ public final class NativeOreTrialLiveProbe {
         AABB area;
         long deadline,bossNotBefore;
         boolean normalsDefeated,bossDefeated;
+        Map<String,Object> siteEvidence=Map.of();
         Fixture(ServerPlayer player,ServerLevel target,NativeOreTrial.Trial trial){
             this.trial=trial;
             home=player.serverLevel();level=target;homePosition=player.position();
@@ -75,6 +78,77 @@ public final class NativeOreTrialLiveProbe {
             return player.getInventory().countItem(item)-originalInventory.get(item)
                 +level.getEntitiesOfClass(ItemEntity.class,area,e->!originalDrops.contains(e.getUUID())&&e.getItem().is(item))
                     .stream().mapToInt(e->e.getItem().getCount()).sum();
+        }
+    }
+
+    /** Immutable identity/geometry only: native participants, waves and clocks may progress. */
+    private record PriorInstance(DungeonInstanceSavedData.Instance owner,
+                                 List<DungeonInstanceSavedData.PlacedRoom> rooms,
+                                 List<DungeonInstanceSavedData.Bounds> connections,
+                                 List<DungeonInstanceSavedData.Bounds> occupied) {
+        PriorInstance(DungeonInstanceSavedData.Instance instance){
+            this(instance,List.copyOf(instance.rooms()),List.copyOf(instance.carvedConnections()),
+                List.copyOf(instance.occupiedVolumes()));
+        }
+        List<DungeonInstanceSavedData.Bounds> bounds(){
+            var all=new ArrayList<>(occupied);all.addAll(connections);
+            for(var room:rooms)all.add(room.bounds());
+            return all;
+        }
+        void unchanged(DungeonInstanceSavedData registry,String stage){
+            check(registry.getInstance(owner.id()).orElse(null)==owner&&owner.rooms().equals(rooms)
+                &&owner.carvedConnections().equals(connections)&&owner.occupiedVolumes().equals(occupied),
+                "Prior native instance identity and geometry preserved during "+stage+": "+owner.id());
+        }
+    }
+    private static List<PriorInstance> priorInstances(DungeonInstanceSavedData registry,UUID excluded){
+        return registry.listInstances().stream().filter(i->!i.id().equals(excluded)).map(PriorInstance::new).toList();
+    }
+    private static String source(){
+        String value=System.getenv("GITHUB_SHA");
+        return value!=null&&value.matches("[0-9a-fA-F]{40}")?value.toLowerCase(Locale.ROOT):"local";
+    }
+    private static PriorInstance blockingSite(Fixture f,BlockPos candidate,List<PriorInstance> prior){
+        var size=f.trial.layout().size();
+        long minX=(long)candidate.getX()-2,maxX=(long)candidate.getX()+size.getX()+1;
+        long minZ=(long)candidate.getZ()-2,maxZ=(long)candidate.getZ()+size.getZ()+1;
+        // Like NativeUpperGeneratedOreProbe, conservatively exclude prior rooms
+        // across carrier dimensions. Include the actual preparation footprint,
+        // native occupied shells and carved connections without loading chunks.
+        for(var old:prior)for(var b:old.bounds())
+            if(maxX>=(long)b.min().getX()-SITE_MARGIN&&minX<=(long)b.max().getX()+SITE_MARGIN
+                &&maxZ>=(long)b.min().getZ()-SITE_MARGIN&&minZ<=(long)b.max().getZ()+SITE_MARGIN)return old;
+        return null;
+    }
+    private static BlockPos claimSite(Fixture f,List<PriorInstance> prior){
+        // Real gates use GATE_POOL while direct fixtures use a dimension pool.
+        // A free lease therefore does not prove that its physical site is empty.
+        // Hold rejected leases so the native allocator advances to another slot.
+        for(int attempt=0;attempt<MAX_SITE_CLAIMS;attempt++){
+            var lease=UUID.randomUUID();f.leases.add(lease);
+            var candidate=DungeonSiteAllocator.claim(f.level,f.level.dimension(),lease);
+            check(candidate!=null,"Bounded native live-trial site availability");
+            var blocking=blockingSite(f,candidate,prior);
+            if(blocking==null){
+                f.siteEvidence=Map.of("origin",List.of(candidate.getX(),candidate.getY(),candidate.getZ()),
+                    "candidate_count",attempt+1,"rejected_candidates",attempt,"protected_instances",prior.size(),
+                    "margin_blocks",SITE_MARGIN,"native_reservations",true);
+                LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE source={} rank={} origin={} candidates={} protectedInstances={}",
+                    source(),f.trial.rank(),candidate,attempt+1,prior.size());
+                return candidate.immutable();
+            }
+            LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REJECT source={} rank={} origin={} priorInstance={} priorDungeon={}",
+                source(),f.trial.rank(),candidate,blocking.owner().id(),blocking.owner().dungeonId());
+        }
+        throw new IllegalStateException("No separated live-trial site within the bounded fixture search");
+    }
+    private static void assertSeparated(Fixture f,List<PriorInstance> prior){
+        var generated=new PriorInstance(f.instance);
+        for(var old:prior){
+            check(!old.owner().id().equals(f.instanceId),"Live trial owns a fresh native instance");
+            if(!old.owner().dimension().equals(f.level.dimension()))continue;
+            for(var actual:generated.bounds())for(var occupied:old.bounds())
+                check(!actual.intersects(occupied),"Actual generated trial geometry is separate from prior native instance "+old.owner().id());
         }
     }
     private static List<Item> speciesMaterials(){
@@ -113,7 +187,9 @@ public final class NativeOreTrialLiveProbe {
         check(level!=null&&NativeOreTrial.definitionMatches(trial),"Real "+rank+" dimension and loaded trial");
         var f=new Fixture(player,level,trial);active=f;
         try{
-            var site=DungeonSiteAllocator.claim(level,key,f.lease);
+            var registry=DungeonInstanceSavedData.get(level);
+            var prior=priorInstances(registry,null);
+            var site=claimSite(f,prior);
             check(site!=null,"Native disposable site");
             var size=trial.layout().size();
             int cx=(site.getX()-2)>>4,cz=(site.getZ()-2)>>4;
@@ -127,9 +203,14 @@ public final class NativeOreTrialLiveProbe {
                 f.prior.put(pos,level.getBlockState(pos));
             }
             var result=DungeonRuntimeGenerator.generate(level,trial.dungeon(),site,721941L+trial.threat(),List.of(player),null);
-            f.instanceId=result.instanceId();
+            var generatedId=result.instanceId();
+            check(generatedId==null||prior.stream().noneMatch(old->old.owner().id().equals(generatedId)),
+                "Live trial never takes ownership of a prior native instance");
+            f.instanceId=generatedId;
             check(result.success()&&f.instanceId!=null,"Actual native live trial generation: "+result.message());
             f.instance=DungeonInstanceSavedData.get(level).getInstance(f.instanceId).orElseThrow();
+            assertSeparated(f,prior);
+            for(var old:prior)old.unchanged(registry,"live-trial preparation");
             check(f.instance.participants().contains(player.getUUID())&&f.instance.effectiveLevel()==trial.level(),
                 "Native participant and authored level");
             f.normal=f.instance.encounters().stream().filter(e->!e.boss()).findFirst().orElseThrow();
@@ -282,6 +363,7 @@ public final class NativeOreTrialLiveProbe {
                 Map.entry("boss_deaths",1),Map.entry("actual_player_block_break",true),Map.entry("native_completed",true),
                 Map.entry("native_return_portal",true),Map.entry("raw_mined",Map.copyOf(minedCounts)),
                 Map.entry("remaining_ores",Map.copyOf(remainingCounts)),Map.entry("species_materials",Map.copyOf(materials)),
+                Map.entry("site_isolation",f.siteEvidence),
                 Map.entry("actual_portal_entry",false),Map.entry("controlled_combat_damage",true));
             boolean d=f.trial.rank().name().equals("D");
             if(d)evidence=Map.of("native_generator",true,"live_native_waves",2,"normal_deaths",2,"boss_deaths",1,
@@ -303,6 +385,7 @@ public final class NativeOreTrialLiveProbe {
         if(player.isAlive())player.setHealth(f.health);
         var registry=DungeonInstanceSavedData.get(f.level);
         try{
+            var prior=priorInstances(registry,f.instanceId);
             if(f.instanceId!=null){
                 var instance=registry.getInstance(f.instanceId).orElse(null);
                 if(instance!=null)for(var encounter:instance.encounters())f.mobs.addAll(encounter.trackedMobs());
@@ -313,7 +396,8 @@ public final class NativeOreTrialLiveProbe {
             if(f.area!=null)for(var item:f.level.getEntitiesOfClass(ItemEntity.class,f.area))
                 if(!f.originalDrops.contains(item.getUUID()))item.discard();
             f.prior.forEach((pos,state)->f.level.setBlock(pos,state,Block.UPDATE_CLIENTS));
-        }finally{DungeonSiteAllocator.releaseAll(f.level,f.lease);}
+            for(var old:prior)old.unchanged(registry,"owned live-trial cleanup");
+        }finally{for(UUID lease:f.leases)DungeonSiteAllocator.releaseAll(f.level,lease);}
         // These mining fixtures teleport home instead of taking a return
         // portal. Release only our now-retired native dungeon binding using
         // Expansion's public API; never mutate the donor capability or NBT.

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "source_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "helper_branch": "diagnostic/phase6-pinned-offset-getter-static-20261205",
+  "helper_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "job": "inspect-static-offset-getter",
+  "source_pins": [
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    },
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    }
+  ],
+  "dependency": {
+    "name": "Minecraft Transit Railway",
+    "projectID": 266707,
+    "fileID": 8371973,
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "size": 110673298,
+    "side": "both",
+    "runtimeGroup": "transport",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
+  },
+  "target": {
+    "member": "org/mtr/client/VehicleRidingMovement.class",
+    "bytes": 19746,
+    "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+    "class_name": "org.mtr.client.VehicleRidingMovement",
+    "method_name": "getRidingVehicleCarNumberAndOffset",
+    "parameter_text": "long"
+  },
+  "host": "ubuntu",
+  "java_major": 21,
+  "javap_options": [
+    "-p",
+    "-s",
+    "-c",
+    "-v"
+  ],
+  "limits": {
+    "archive_bytes": 134217728,
+    "central_entries": 32768,
+    "class_bytes": 2097152,
+    "process_output_bytes": 2097152,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 262144,
+    "process_seconds": 1200,
+    "shutdown_seconds": 10,
+    "source_path_chars": 512
+  },
+  "scope": "Hosted-only static disassembly of one exact pinned installed class. No game, addon compilation, acceptance run, original log/archive request, upstream equivalence or inferred getter result.",
+  "ready": false,
+  "selected": false,
+  "selection_evidence": null
+}

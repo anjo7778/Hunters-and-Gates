@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "rf1_registered_pending_author_handoff",
+  "ready": false,
+  "selected": false,
+  "source": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "source_tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "run_id": 47577552331,
+  "job_id": 145854239599,
+  "run_attempt": 1,
+  "artifacts": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    }
+  },
+  "map": {
+    "size_bytes": 4646,
+    "sha256": "a6a8644d71d0013394a3566ab3296f398446ead98c993ed85e9e197a2705a32e",
+    "git_blob": "7b5e675efdf9c4367774cc11a2f813d72a13cea4"
+  },
+  "contract": {
+    "size_bytes": 4148,
+    "sha256": "ff68468d36ed347a85a3b98fa9ce9d6034fc723dc203080782f8f5ecc44df9c1",
+    "git_blob": "563dff6c07975323ffaddc6d653a905ddd96ba23"
+  },
+  "binding": {
+    "size_bytes": 23071,
+    "sha256": "b14edb37f836eb4f0d083ad820d5657cf4dc637dae6610c0ca293634795a774c",
+    "git_blob": "5c16d8beb1051b907f2c1181c2772b9314d3997b"
+  },
+  "proof": {
+    "size_bytes": 6991,
+    "sha256": "0538cc462a2b6ac8b9a7ccbd624c9a7f0b3b62ce50d53d2ac34a37818c8fd6f5",
+    "git_blob": "dd33ba8cb1a949310c1d638e6e9f6e731f04a4ee"
+  },
+  "checks": 601,
+  "source_closure": {
+    "prior": 39,
+    "unchanged": 34,
+    "updated": 5,
+    "added": 3,
+    "current": 42,
+    "full_body_bytes": 1018542
+  },
+  "scope": "Preparation only. All outcome/artifact/custody fields remain null. No new selectors/caps, parser, native work, original endpoints, refs or activation."
+}

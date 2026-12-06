@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "phase6_ad4_current_timetable_and_approach_path_tuple_receipt",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "complete_plan": {
+    "size_bytes": 3297025,
+    "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+    "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+  },
+  "scope": "Exact bounded tuple fragments from existing complete reviewed plan; two occurrences per path agree. No new source tree, archive, endpoint or original request.",
+  "rows": [
+    {
+      "name": "NativeTimetableObservation.java",
+      "occurrences": [
+        {
+          "start_utf16": 30858,
+          "end_utf16_exclusive": 31074,
+          "tuple": {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "146847ae46ff09d739fa357ed28f76659174cc56"
+          }
+        },
+        {
+          "start_utf16": 1579593,
+          "end_utf16_exclusive": 1579809,
+          "tuple": {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "146847ae46ff09d739fa357ed28f76659174cc56"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BoardingApproachPath.java",
+      "occurrences": [
+        {
+          "start_utf16": 676557,
+          "end_utf16_exclusive": 676767,
+          "tuple": {
+            "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+          }
+        },
+        {
+          "start_utf16": 2225292,
+          "end_utf16_exclusive": 2225502,
+          "tuple": {
+            "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+          }
+        }
+      ]
+    }
+  ]
+}

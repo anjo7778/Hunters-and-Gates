@@ -1,0 +1,59 @@
+package com.huntersandgates.citylife;
+
+import com.google.gson.JsonParser;
+import com.huntersandgates.citylife.CityLifeState.*;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class CityDevelopmentStateTest {
+    private static CityLifeState project(){
+        var state=new CityLifeState();state.bind("c".repeat(64));
+        state.registerFacility("f/0/0/apartment/0","APARTMENT",0,0,"Existing homes");
+        state.registerFacility("f/0/0/workshop/0","WORKSHOP",0,0,"Existing workshop");
+        state.registerFacility("f/0/0/government/0","GOVERNMENT",0,0,"Existing civic building");
+        state.development=new DevelopmentProject("f/0/0/shop/0","f/0/0/workshop/0","f/0/0/government/0",128,10,400);
+        state.publicFunds.put(0,state.publicBalance(0)-state.development.escrow);
+        return state;
+    }
+    @Test void constructionEscrowIsExistingMoneyAndSurvivesCodecWithoutCreatingBusiness(){
+        var state=project();long total=state.totalGold(),publicGold=state.publicBalance(0);
+        assertEquals(state.initialCapital(),total);assertNull(state.property(state.development.facility));
+        var loaded=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(total,loaded.totalGold());assertEquals(publicGold,loaded.publicBalance(0));
+        assertEquals(5400,loaded.development.escrow);assertEquals(400,loaded.development.steps);
+        assertNull(loaded.business(loaded.development.facility));
+        loaded.development.cursor=3;loaded.development.escrow-=3;loaded.business(loaded.development.supplier).cash+=3;
+        assertEquals(total,CityLifeCodec.decode(CityLifeCodec.encode(loaded)).totalGold());
+    }
+    @Test void mutatedBudgetPrematureCommissioningAndUnsupportedCargoAreRejected(){
+        var state=project();var root=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        root.getAsJsonObject("development").addProperty("escrow",5399);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()));
+        root.getAsJsonObject("development").addProperty("escrow",5400);root.getAsJsonObject("development").addProperty("commissioned",true);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()));
+        root.getAsJsonObject("development").addProperty("commissioned",false);root.getAsJsonObject("development").addProperty("cargoItem","minecraft:diamond");
+        root.getAsJsonObject("development").addProperty("cargoCount",1);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()));
+    }
+    @Test void workforceCannotOwnConstructionAndRepairAtTheSameTime(){
+        var state=project();var worker=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        assertTrue(state.employ(worker.id(),state.development.supplier));state.development.worker=worker.id();
+        state.development.cargoItem="minecraft:white_concrete";state.development.cargoCount=3;
+        assertEquals(3,CityLifeCodec.decode(CityLifeCodec.encode(state)).development.cargoCount);
+        var repair=new RepairJob(UUID.randomUUID(),"f/0/0/government/0",List.of(new RepairBlock(new Position(2,80,2),"minecraft:iron_block",Map.of())),9);
+        repair.repairWorker=worker.id();state.repairs.put(repair.id,repair);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+    }
+    @Test void refillWorkHasExactPersistenceAndLegacyDefaultsRemainReconstruction(){
+        var state=project();var block=new RepairBlock(new Position(4,81,4),"minecraft:water_cauldron",Map.of("level","3"));
+        var refill=new RepairJob(UUID.randomUUID(),"f/0/0/government/0",List.of(block),1,RepairWork.WATER_REFILL);
+        state.repairs.put(refill.id,refill);
+        assertEquals(RepairWork.WATER_REFILL,CityLifeCodec.decode(CityLifeCodec.encode(state)).repairs.get(refill.id).work());
+        var old=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();old.getAsJsonArray("repairs").get(0).getAsJsonObject().remove("work");
+        assertEquals(RepairWork.RESTORE_BLOCK,CityLifeCodec.decode(old.toString()).repairs.get(refill.id).work());
+        assertThrows(IllegalArgumentException.class,()->new RepairJob(UUID.randomUUID(),refill.facility,List.of(new RepairBlock(block.position(),block.block(),Map.of("level","1"))),1,RepairWork.WATER_REFILL));
+    }
+}

@@ -1,0 +1,235 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.society.SocietyServices;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** One real shop built on its already admitted land after realized retail
+ * demand. The existing Society save owns funding, workforce and custody;
+ * InfrastructureGeneration owns every block write and final readiness. */
+public final class CityDevelopment {
+    private CityDevelopment(){}
+    public static boolean serviceReady(ServerLevel level,String id){
+        var f=InfrastructureServer.facility(level,id).orElse(null);
+        if(f==null||!f.municipalDevelopmentLot())return true;
+        var state=CityLifeService.state(level.getServer());var p=state==null?null:state.development;
+        return p!=null&&MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))&&p.facility.equals(id)&&p.commissioned&&p.cursor==p.steps&&p.cargoCount==0
+                &&state.business(id)!=null&&state.property(id)!=null;
+    }
+    static boolean assigned(CityLifeState state,Civilian worker){
+        return worker!=null&&state.development!=null&&!state.development.commissioned&&worker.id.equals(state.development.worker);
+    }
+    private static boolean eligible(CityLifeState state,Civilian worker,Business company){
+        return worker!=null&&company!=null&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
+                &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
+                &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)
+                &&CityRepairCrew.incidentFree(state,worker)&&CityRepairProcurement.carriedJob(state,worker)==null
+                &&state.repairs.values().stream().noneMatch(r->worker.id.equals(r.repairWorker));
+    }
+    private static boolean sourceReady(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        if(source==null||!source.municipalRepairSupplier()||!InfrastructureServer.isReady(level,source.id()))return false;
+        var p=state.property(source.id());return p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null&&state.business(p.id)!=null;
+    }
+    private static boolean loaded(ServerLevel level,InfrastructurePlan.Facility f){
+        var b=f.footprint();
+        for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)
+            for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)if(!level.hasChunk(x,z))return false;
+        return true;
+    }
+    /** Include the prospective consumer in the same bounded allocation order.
+     * Both existing consumers must have real commissioned intact observations. */
+    private static boolean spareUtilities(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target){
+        MunicipalPowerService.refresh(level,state,plan);MunicipalWaterService.refresh(level,state,plan);
+        var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
+        if(source==null||!MunicipalPowerService.commissioned(level,state,source))return false;
+        int power=MunicipalPowerService.capacity(state.municipalPowerObservation(source.id()));
+        int water=state.municipalWaterObservation(source.id());if(power<0||water<0)return false;
+        var powerRequests=new ArrayList<MunicipalUtilityAllocation.Request>();var waterRequests=new ArrayList<MunicipalUtilityAllocation.Request>();
+        for(var f:plan.powerFacilities().stream().filter(x->MunicipalPowerFixtures.consumer(x.kind()))
+                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList()){
+            if(!f.id().equals(target.id())&&(!MunicipalPowerService.commissioned(level,state,f)
+                    ||state.municipalPowerObservation(f.id())!=1||state.municipalWaterObservation(f.id())!=1))return false;
+            powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f.kind())));
+            waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind())));
+        }
+        return MunicipalUtilityAllocation.allocate(power,powerRequests).served().contains(target.id())
+                &&MunicipalUtilityAllocation.allocate(water,waterRequests).served().contains(target.id());
+    }
+    private static long realizedSales(CityLifeState state,InfrastructurePlan.Facility target){
+        long total=0;for(var p:state.properties.values())if(p.country==target.countryId()&&p.city==target.cityId()
+                &&Set.of("SUPERMARKET","RESTAURANT").contains(p.kind)){
+            var b=state.business(p.id);if(b!=null)total=Math.min(CityLifeState.MAX_MONEY,total+Math.min(CityLifeState.MAX_MONEY-total,b.totalSales));
+        }
+        return total;
+    }
+    public static void advance(ServerLevel level,CityLifeState state,long cycle){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan))return;
+        var target=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalDevelopmentLot).findFirst().orElse(null);
+        if(target==null)return;
+        var infrastructure=InfrastructureServer.checkpointFor(level).orElse(null);
+        if(infrastructure==null||!infrastructure.landReady(target.id()))return;
+        var source=plan.repairSupplier().orElse(null);
+        if(!sourceReady(level,state,source))return;
+        var steps=DevelopmentBlueprint.steps(target);var project=state.development;
+        if(project==null){
+            long sales=realizedSales(state,target),cost=DevelopmentPolicy.commitment(steps.size());
+            if(sales<DevelopmentPolicy.SALES_THRESHOLD||state.publicBalance(source.countryId())<cost+100
+                    ||!loaded(level,target)||!spareUtilities(level,state,plan,target))return;
+            var anchor=plan.bySite(target.site()).stream().filter(f->!f.id().equals(target.id())&&InfrastructureServer.isReady(level,f.id())
+                    &&state.property(f.id())!=null&&!state.property(f.id()).locked&&state.property(f.id()).renter==null
+                    &&f.entrance().distSqr(target.entrance())<=96*96)
+                    .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(target.entrance())).thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
+            if(anchor==null||!InfrastructureGeneration.developmentClear(level,target,steps,0))return;
+            project=new DevelopmentProject(target.id(),source.id(),anchor.id(),sales,cycle,steps.size());
+            state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-cost);state.development=project;changed(level,state);
+        }
+        if(!project.facility.equals(target.id())||!project.supplier.equals(source.id())||project.steps!=steps.size())return;
+        if(project.commissioned){
+            // A Society checkpoint can reach disk before infrastructure's. No
+            // readiness receipt is recreated until the real building is seen.
+            if(InfrastructureGeneration.developmentClear(level,target,steps,steps.size()))infrastructure.markDevelopmentComplete(target.id());
+            return;
+        }
+        if(project.cursor==project.steps&&project.cargoCount==0){
+            if(!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,steps.size())
+                    ||state.property(target.id())!=null||state.properties.size()>=CityLifeState.MAX_PROPERTIES
+                    ||state.businesses.size()>=CityLifeState.MAX_BUSINESSES||state.publicBalance(source.countryId())>CityLifeState.MAX_MONEY-project.escrow)return;
+            long capital=project.escrow;
+            state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())+capital);
+            project.escrow=0;
+            if(!state.registerFacility(target.id(),target.kind().name(),target.countryId(),target.cityId(),target.address()))
+                throw new IllegalStateException("Development registration rejected after admitted funding");
+            // New construction is not an excuse to create saleable stock.
+            state.business(target.id()).stock.clear();release(state,project);project.commissioned=true;
+            infrastructure.markDevelopmentComplete(target.id());changed(level,state);return;
+        }
+        var company=state.business(source.id());
+        if(project.worker!=null&&!eligible(state,state.civilian(project.worker),company)&&project.cargoCount==0)release(state,project);
+        if(project.worker==null){
+            var worker=company.employees.stream().map(state::civilian).filter(c->eligible(state,c,company)&&c.trip==null&&c.destination.isEmpty()
+                    &&c.routine==Routine.WORKING&&c.location.equals(source.id())).min(Comparator.comparing(Civilian::id)).orElse(null);
+            if(worker!=null){project.worker=worker.id;changed(level,state);}
+        }
+    }
+    private static void release(CityLifeState state,DevelopmentProject project){
+        if(project.worker!=null){var worker=state.civilian(project.worker);if(worker!=null){worker.lastRoutineSlot=-1;if(worker.trip==null)worker.destination="";}}
+        project.worker=null;state.changed();
+    }
+    static boolean duty(ServerLevel level,CityLifeState state,Civilian worker){
+        if(!assigned(state,worker))return false;
+        var p=state.development;var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||!eligible(state,worker,state.business(p.supplier)))return false;
+        if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
+        if(worker.trip==null){
+            String destination=p.cargoCount>0?p.anchor:p.supplier;
+            if(worker.location.equals(destination)&&worker.destination.isEmpty())worker.routine=Routine.WORKING;
+            else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,destination);}
+        }
+        state.changed();return true;
+    }
+    static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
+        if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body)return false;
+        var p=state.development;var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||!eligible(state,worker,state.business(p.supplier)))return false;
+        if(!worker.destination.isEmpty()){body.getNavigation().stop();return true;}
+        var target=plan.facility(p.facility).orElse(null);var source=plan.facility(p.supplier).orElse(null);
+        if(target==null||!sourceReady(level,state,source))return true;
+        var steps=DevelopmentBlueprint.steps(target);
+        if(p.cargoCount==0){
+            if(!worker.location.equals(source.id())||p.cursor>=steps.size())return true;
+            var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
+            if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
+                var wanted=steps.get(p.cursor).item();int desired=0;
+                for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;
+                for(int slot=0;slot<stock.getContainerSize();slot++)if(MunicipalRepairSupply.matches(stock.getItem(slot),wanted)){
+                    int amount=Math.min(desired,stock.getItem(slot).getCount());var cargo=stock.removeItem(slot,amount);
+                    if(!cargo.isEmpty()){p.cargoItem=BuiltInRegistries.ITEM.getKey(wanted).toString();p.cargoCount=cargo.getCount();stock.setChanged();changed(level,state);}break;
+                }
+            }
+            return CityRepairCrew.navigate(level,worker,body,source,pos);
+        }
+        if(!worker.location.equals(p.anchor)||p.cursor>=steps.size())return true;
+        var step=steps.get(p.cursor);
+        if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString()))return true;
+        worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        if(present(level,body,step.position())){
+            body.getNavigation().stop();body.getLookControl().setLookAt(step.position().getX()+.5,step.position().getY()+.5,step.position().getZ()+.5);
+            long tick=level.getGameTime();var company=state.business(source.id());
+            if(tick<=p.lastBuildTick||p.lastBuildTick>=0&&tick-p.lastBuildTick<20||company.cash>=CityLifeState.MAX_MONEY
+                    ||!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor))return true;
+            if(InfrastructureGeneration.placeDevelopmentStep(level,target,step)){
+                p.cursor++;p.cargoCount--;if(p.cargoCount==0)p.cargoItem="";p.escrow--;p.lastBuildTick=tick;company.cash++;
+                state.payWork(worker.id,CityLifeService.cycle(level.getServer()));changed(level,state);
+            }
+            return true;
+        }
+        navigate(level,body,target,step.position());return true;
+    }
+    private static boolean present(ServerLevel level,Villager body,BlockPos target){
+        if(!level.hasChunkAt(target)||body.distanceToSqr(Vec3.atCenterOf(target))>36)return false;
+        for(int x=Math.floorDiv(Math.min(body.getBlockX(),target.getX()),16);x<=Math.floorDiv(Math.max(body.getBlockX(),target.getX()),16);x++)
+            for(int z=Math.floorDiv(Math.min(body.getBlockZ(),target.getZ()),16);z<=Math.floorDiv(Math.max(body.getBlockZ(),target.getZ()),16);z++)if(!level.hasChunk(x,z))return false;
+        var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+        return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        BlockPos best=workStance(level,body,target,block);
+        if(best!=null)HunterCityTravel.navigateTransit(level,body,best);else body.getNavigation().stop();
+    }
+    private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        if(!loaded(level,target))return null;
+        BlockPos best=null;double score=Double.POSITIVE_INFINITY;
+        for(int rise=0;rise>=-5;rise--)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=1;distance<=4;distance++){
+            var pos=block.relative(direction,distance).above(rise);
+            if(!target.footprint().contains(pos.getX(),pos.getZ())||!CityLifeService.safeSpawn(level,pos,body)
+                    ||Vec3.atBottomCenterOf(pos).distanceToSqr(Vec3.atCenterOf(block))>36)continue;
+            var eye=Vec3.atBottomCenterOf(pos).add(0,body.getEyeHeight(),0);
+            var hit=level.clip(new ClipContext(eye,Vec3.atCenterOf(block),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+            if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(block))continue;
+            double d=body.distanceToSqr(Vec3.atBottomCenterOf(pos));if(d<score){score=d;best=pos;}
+        }
+        return best;
+    }
+    static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
+        var p=state==null?null:state.development;if(p==null||p.commissioned||!p.supplier.equals(source.id()))return 0;
+        var f=InfrastructureServer.facility(level,p.facility).orElse(null);if(f==null)return 0;
+        int count=0;var steps=DevelopmentBlueprint.steps(f);
+        for(int i=p.cursor;i<steps.size();i++)if(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString().equals(item))count++;
+        if(p.cargoItem.equals(item))count-=p.cargoCount;
+        return Math.max(0,Math.min(64,count));
+    }
+    static long intakePrice(String item){return DevelopmentPolicy.price(item);}
+    public static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
+        var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();
+        var target=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalDevelopmentLot).findFirst().orElse(null);
+        if(target==null||!viewed.site().equals(target.site()))return List.of();
+        var p=state.development;
+        if(p==null)return List.of("Reserved shop expansion: "+realizedSales(state,target)+"/"+DevelopmentPolicy.SALES_THRESHOLD+" gold of completed local retail sales.",
+                "Funding, loaded clear land, an admitted nearby stop and spare electricity/water are required before construction.");
+        if(p.commissioned)return List.of("New shop commissioned after "+p.steps+" funded material placements: "+target.address()+".");
+        var rows=new ArrayList<String>();rows.add("Shop construction: "+p.cursor+"/"+p.steps+" placements; "+p.escrow+" gold committed.");
+        if(p.cursor<p.steps){var step=DevelopmentBlueprint.steps(target).get(p.cursor);rows.add("Next material: "+BuiltInRegistries.ITEM.getKey(step.item())+"; funded intake at the public workshop.");}
+        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
+        if(!spareUtilities(level,state,plan,target))rows.add("Construction paused: existing utilities cannot admit the new shop.");
+        return List.copyOf(rows);
+    }
+    private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
+}

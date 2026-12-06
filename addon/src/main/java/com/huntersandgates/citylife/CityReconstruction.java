@@ -56,6 +56,13 @@ public final class CityReconstruction {
         int written=0,inspected=0;
         for(RepairJob job:List.copyOf(state.repairs.values())){
             if(inspected>=budget)break;if(job.complete()){CityRepairCrew.release(level,state,job);continue;}if(cycle<=job.observedCycle)continue;
+            // A blocked early job must not monopolize every bounded pass.
+            // The existing ordered save array preserves this round-robin
+            // scheduling position; each job retains its original block cursor.
+            if(state.repairs.remove(job.id,job)){state.repairs.put(job.id,job);state.changed();}
+            if(job.work==RepairWork.WATER_REFILL){
+                inspected++;written+=MunicipalWaterMaintenance.advance(level,state,job,cycle);continue;
+            }
             var property=state.property(job.facility);var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
             int restoredBefore=job.restored;
             if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){
@@ -117,7 +124,7 @@ public final class CityReconstruction {
     record SponsorTarget(RepairJob job,CityLifeState.Property property,InfrastructurePlan.Facility facility,
                          Business company,int cursor,BlockPos position,BlockState original) {}
     static SponsorTarget sponsorTarget(ServerLevel level,CityLifeState state,RepairJob job,long cycle) {
-        if(job==null||state.repairs.get(job.id)!=job||job.complete()||cycle<=job.observedCycle)return null;
+        if(job==null||job.work!=RepairWork.RESTORE_BLOCK||state.repairs.get(job.id)!=job||job.complete()||cycle<=job.observedCycle)return null;
         var property=state.property(job.facility);
         var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
         if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null||
@@ -179,6 +186,12 @@ public final class CityReconstruction {
                 continue;
             }
             var block=job.blocks.get(job.cursor);var p=block.position();var pos=new BlockPos(p.x(),p.y(),p.z());
+            if(job.work==RepairWork.WATER_REFILL){
+                rows.add(MunicipalWaterMaintenance.status(level,state,facility,pos));
+                rows.add(CityRepairProcurement.status(level,state,job));
+                if(rows.size()>=8)break;
+                continue;
+            }
             if(!MunicipalRepairSupply.required(facility,pos))continue;
             var original=restore(block);
             rows.add(original==null?"Unsupported original repair material.":MunicipalRepairSupply.materialStatus(level,state,facility,pos,original));

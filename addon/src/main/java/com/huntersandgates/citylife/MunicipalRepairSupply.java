@@ -86,9 +86,19 @@ public final class MunicipalRepairSupply {
      * All operations run on the server thread. Failed writes return that item,
      * preferring its original slot, without overwriting a changed stack. */
     static boolean consumeForWrite(ServerLevel level,Input input,BooleanSupplier write){
+        return consumeForWrite(level,input,ItemStack.EMPTY,write);
+    }
+    /** A native recipe remainder, such as a bucket, must fit before work.
+     * Ordinary block repairs continue to use the no-remainder overload. */
+    static boolean consumeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write){
         if(input==null||!level.getServer().isSameThread()||!level.hasChunkAt(input.locker())
                 ||level.getBlockEntity(input.locker())!=input.barrel()
                 ||!matches(input.barrel().getItem(input.slot()),input.required().item()))return false;
+        if(!remainder.isEmpty()){
+            var after=MunicipalRawSupply.snapshot(input.barrel());var held=after.get(input.slot());
+            after.set(input.slot(),held.getCount()==1?ItemStack.EMPTY:held.copyWithCount(held.getCount()-1));
+            if(!MunicipalRawSupply.insert(after,remainder))return false;
+        }
         ItemStack reserved=input.barrel().removeItem(input.slot(),1);
         if(reserved.isEmpty())return false;
         boolean completed=false;
@@ -97,6 +107,7 @@ public final class MunicipalRepairSupply {
             completed=write.getAsBoolean();return completed;
         }finally{
             if(!completed)refund(level,input,reserved);
+            else if(!remainder.isEmpty())refund(level,input,remainder.copy());
             if(!input.barrel().isRemoved())input.barrel().setChanged();
         }
     }

@@ -46,7 +46,7 @@ public final class InfrastructureGeneration {
             var f=c.facility;
             for(int y=c.bottom+1;y<f.minimumY();y++){pos.set(c.x,y,c.z);chunk.setBlockState(pos,Blocks.STONE.defaultBlockState(),false);}
             for(int y=f.minimumY();y<=f.maximumY();y++){
-                pos.set(c.x,y,c.z);BlockState state=ModernFacilityTemplates.block(f,c.x,y,c.z);if(state==null)continue;
+                pos.set(c.x,y,c.z);BlockState state=DevelopmentBlueprint.initialBlock(f,c.x,y,c.z);if(state==null)continue;
                 chunk.setBlockState(pos,state,false);
                 if(state.getBlock() instanceof EntityBlock entityBlock){
                     var blockEntity=entityBlock.newBlockEntity(pos.immutable(),state);
@@ -62,6 +62,68 @@ public final class InfrastructureGeneration {
             }
         }
         chunk.setData(InfrastructureServer.CHUNK_PROOF,plan.fingerprint());chunk.setUnsaved(true);
+    }
+    /** Revalidate the exact saved lot before a runtime construction step.
+     * Completed prefix cells must still exist; unbuilt cells must remain air.
+     * Changed player blocks, occupied cells and unloaded chunks never receive
+     * a replacement write or a synthetic completion receipt. */
+    public static boolean developmentClear(net.minecraft.server.level.ServerLevel level,InfrastructurePlan.Facility facility,
+                                           List<DevelopmentBlueprint.Step> steps,int completedSteps){
+        if(!level.getServer().isSameThread()||!facility.municipalDevelopmentLot()||completedSteps<0||completedSteps>steps.size()
+                ||InfrastructureServer.facility(level,facility.id()).filter(facility::equals).isEmpty()
+                ||InfrastructureServer.checkpointFor(level).filter(d->d.landReady(facility.id())).isEmpty())return false;
+        var expected=new java.util.HashMap<BlockPos,BlockState>();
+        for(int i=0;i<completedSteps;i++)for(var cell:steps.get(i).cells())expected.put(cell.position(),cell.state());
+        var b=facility.footprint();
+        for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
+            var column=new BlockPos(x,facility.groundY(),z);if(!level.hasChunkAt(column))return false;
+            for(int y=facility.minimumY();y<=facility.maximumY();y++){
+                var p=new BlockPos(x,y,z);var original=ModernFacilityTemplates.block(facility,x,y,z);
+                var wanted=DevelopmentBlueprint.initialCell(facility,p)?original:expected.getOrDefault(p,Blocks.AIR.defaultBlockState());
+                if(wanted==null||!DevelopmentBlueprint.matches(level.getBlockState(p),wanted))return false;
+                if(!wanted.hasBlockEntity()&&level.getBlockEntity(p)!=null||wanted.hasBlockEntity()&&(level.getBlockEntity(p)==null||level.getBlockEntity(p).isRemoved()))return false;
+            }
+        }
+        return true;
+    }
+    /** Original infrastructure writer applied to one funded, attended runtime
+     * step. The caller owns exact material custody and funding; this owner
+     * validates the native placement and never generates replacement stock. */
+    public static boolean placeDevelopmentStep(net.minecraft.server.level.ServerLevel level,InfrastructurePlan.Facility facility,
+                                               DevelopmentBlueprint.Step step){
+        if(!level.getServer().isSameThread()||!facility.municipalDevelopmentLot()
+                ||InfrastructureServer.facility(level,facility.id()).filter(facility::equals).isEmpty()
+                ||InfrastructureServer.checkpointFor(level).filter(d->d.landReady(facility.id())).isEmpty())return false;
+        for(var cell:step.cells()){
+            var p=cell.position();var original=ModernFacilityTemplates.block(facility,p.getX(),p.getY(),p.getZ());
+            if(original==null||!original.equals(cell.state())||DevelopmentBlueprint.initialCell(facility,p)
+                    ||com.huntersandgates.citylife.TrainingService.blocksAt(level,p)
+                    ||com.huntersandgates.tournament.TournamentService.protectedBlock(level,p)
+                    ||!level.hasChunkAt(p)||!level.getWorldBorder().isWithinBounds(p)||!level.getBlockState(p).isAir()
+                    ||level.getBlockEntity(p)!=null||!level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(p),
+                    entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty())return false;
+        }
+        var written=new ArrayList<DevelopmentBlueprint.Cell>();
+        for(var cell:step.cells()){
+            if(!cell.state().canSurvive(level,cell.position())||!level.setBlock(cell.position(),cell.state(),18)){
+                for(int i=written.size()-1;i>=0;i--){var previous=written.get(i);
+                    if(level.getBlockState(previous.position()).equals(previous.state()))level.setBlock(previous.position(),Blocks.AIR.defaultBlockState(),3);
+                }
+                return false;
+            }
+            written.add(cell);
+        }
+        for(var cell:written)level.updateNeighborsAt(cell.position(),cell.state().getBlock());
+        // A survival update may remove a cell. Missing final placement is not
+        // paid work. Roll back only unchanged cells from this exact attempt.
+        if(written.stream().anyMatch(c->!DevelopmentBlueprint.matches(level.getBlockState(c.position()),c.state())
+                ||c.state().hasBlockEntity()&&level.getBlockEntity(c.position())==null)){
+            for(int i=written.size()-1;i>=0;i--){var previous=written.get(i);
+                if(level.getBlockState(previous.position()).equals(previous.state()))level.setBlock(previous.position(),Blocks.AIR.defaultBlockState(),3);
+            }
+            return false;
+        }
+        return true;
     }
     /** Reserve all later feature writes, including a neighbor generated after this asset. */
     public static boolean prevents(WorldGenRegion region,BlockPos position){

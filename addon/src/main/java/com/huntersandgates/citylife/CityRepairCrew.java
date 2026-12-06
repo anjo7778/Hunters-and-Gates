@@ -39,6 +39,7 @@ final class CityRepairCrew {
     }
     private static boolean eligible(CityLifeState state,Civilian worker,Business company){
         return worker!=null&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
+                &&!CityDevelopment.assigned(state,worker)
                 &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
                 &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)&&incidentFree(state,worker);
     }
@@ -58,6 +59,7 @@ final class CityRepairCrew {
         var f=InfrastructureServer.facility(level,job.facility).orElse(null);var p=state.property(job.facility);
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))
+                &&(job.work()!=RepairWork.WATER_REFILL||MunicipalWaterMaintenance.required(f,point(job)))
                 &&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
                 &&(worker.trip==null||job.facility.equals(worker.destination)
                     ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination));
@@ -145,7 +147,7 @@ final class CityRepairCrew {
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
         return navigate(level,worker,body,facility,point(job));
     }
-    private static boolean navigate(ServerLevel level,Civilian worker,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
+    static boolean navigate(ServerLevel level,Civilian worker,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,facility,target)){
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);return true;

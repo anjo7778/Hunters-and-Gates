@@ -22,6 +22,7 @@ public final class InfrastructurePlan {
     public static final String UTILITY_TEMPLATE_POLICY="modern_furnished_v4_utility_pilot";
     public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
     public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
+    public static final String DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v4_development";
     public static final String STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_structural_repair";
     public static final String REPAIR_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_repair_supplier";
     public static final String ORE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_ore_supplier";
@@ -55,7 +56,7 @@ public final class InfrastructurePlan {
                     ||!(TEMPLATE_POLICY.equals(templateId)
                         ||(POWER_TEMPLATE_POLICY.equals(templateId)||UTILITY_TEMPLATE_POLICY.equals(templateId)
                         ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
-                        ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId))
+                        ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
@@ -69,7 +70,8 @@ public final class InfrastructurePlan {
         public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
         public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
         public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId)||municipalStructuralRepairPilot();}
-        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalDevelopmentLot(){return DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
@@ -286,12 +288,31 @@ public final class InfrastructurePlan {
         if(source==null)return List.copyOf(placed);
         var supplier=placed.stream().filter(f->f.site().equals(source.site())&&f.kind()==FacilityKind.WORKSHOP)
                 .min(Comparator.comparing(Facility::id)).orElse(null);
-        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
+        boolean development=supplier!=null&&placed.stream().filter(f->f.site().equals(source.site()))
+                .map(Facility::kind).collect(java.util.stream.Collectors.toSet()).containsAll(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT));
+        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
         return placed.stream().map(f->{
             String policy=f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())?utilityPolicy
                     :f.equals(supplier)?ORE_SUPPLIER_TEMPLATE_POLICY:null;
             return policy==null?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),policy,f.rooms());
         }).toList();
+    }
+    /** Reopening a frozen world retains its admitted template lineage. Every
+     * identity, kind, footprint, height, orientation and room must still agree;
+     * this never authorizes new land or silently migrates existing chunks. */
+    public InfrastructurePlan withSavedTemplatePolicies(InfrastructurePlan saved){
+        if(saved==null||seed!=saved.seed||!geometryFingerprint.equals(saved.geometryFingerprint)
+                ||!roadFingerprint.equals(saved.roadFingerprint)||!omissions.equals(saved.omissions)
+                ||!coasts.equals(saved.coasts)||!islands.equals(saved.islands)||facilities.size()!=saved.facilities.size())
+            throw new IllegalArgumentException("Saved infrastructure geometry changed");
+        var frozen=new ArrayList<Facility>();
+        for(var f:facilities){
+            var old=saved.facility(f.id()).orElseThrow(()->new IllegalArgumentException("Saved facility was lost"));
+            var copied=new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),old.templateId(),f.rooms());
+            if(!copied.equals(old))throw new IllegalArgumentException("Saved facility geometry changed");
+            frozen.add(copied);
+        }
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,frozen,omissions,coasts,islands);
     }
     public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,String expectedFingerprint) {
         return restore(seed,geometry,road,facilities,omissions,List.of(),expectedFingerprint);

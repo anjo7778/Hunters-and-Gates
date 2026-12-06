@@ -164,6 +164,12 @@ public final class CityLifeService {
         LAST_TICK.put(server, now);
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())) return;
+        if(now%20==0){
+            MunicipalPowerService.refresh(level,state,plan);
+            MunicipalWaterService.refresh(level,state,plan);
+            MunicipalWaterMaintenance.observe(level,state,plan,cycle);
+            CityDevelopment.advance(level,state,cycle);
+        }
         int work = Math.clamp(budget, 1, 16);
         long deadline=System.nanoTime()+1_000_000;
         List<InfrastructurePlan.Facility> facilities = plan.facilities();
@@ -176,7 +182,6 @@ public final class CityLifeService {
                 if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
-        if(now%20==0){MunicipalPowerService.refresh(level,state,plan);MunicipalWaterService.refresh(level,state,plan);}
         List<Civilian> people = new ArrayList<>(state.civilians.values());
         for (int i = 0; i < Math.min(work, people.size())&&(i==0||System.nanoTime()<deadline); i++) {
             if (state.personCursor >= people.size()) state.personCursor = 0;
@@ -211,6 +216,7 @@ public final class CityLifeService {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
         if(CityMedicalResponse.reserved(server,state,person))return;
         if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
+        if(CityDevelopment.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -365,7 +371,9 @@ public final class CityLifeService {
         // may unload after the worker leaves; it does not own the scene's view.
         if(person.trip==null&&state.density>0&&existing instanceof Villager responder&&responder.isAlive()
                 &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
-                &&(CityDisasterService.physicalResponse(level,state,person,responder)||CityRepairCrew.physicalResponse(level,state,person,responder))){
+                &&(CityDisasterService.physicalResponse(level,state,person,responder)
+                    ||CityRepairCrew.physicalResponse(level,state,person,responder)
+                    ||CityDevelopment.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -412,7 +420,9 @@ public final class CityLifeService {
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
-        if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)||CityRepairCrew.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
+        if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
+                ||CityRepairCrew.physicalResponse(level,state,person,villager)
+                ||CityDevelopment.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }

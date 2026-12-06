@@ -33,7 +33,7 @@ public final class InfrastructureServer {
     private InfrastructureServer(){}
     public static Optional<InfrastructurePlan> planFor(ServerLevel level){var data=ACTIVE.get(level);return data==null?Optional.empty():Optional.of(data.plan());}
     public static Optional<InfrastructurePlan.Facility> facility(ServerLevel level,String id){return planFor(level).flatMap(p->p.facility(id));}
-    public static boolean isReady(ServerLevel level,String id){var data=ACTIVE.get(level);return data!=null&&data.ready(id);}
+    public static boolean isReady(ServerLevel level,String id){var data=ACTIVE.get(level);return data!=null&&data.ready(id)&&com.huntersandgates.citylife.CityDevelopment.serviceReady(level,id);}
     public static Optional<InfrastructureSavedData> checkpointFor(ServerLevel level){CountryServer.requireThread(level.getServer());return Optional.ofNullable(ACTIVE.get(level));}
     /** Called exactly once by the full-world activation coordinator, before spawn generation. */
     public static void initialize(ServerLevel level,boolean freshAuthorized){
@@ -67,6 +67,7 @@ public final class InfrastructureServer {
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());
+            expected=expected.withSavedTemplatePolicies(saved.plan());
             if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
         }
         ACTIVE.put(level,saved);

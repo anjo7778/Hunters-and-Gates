@@ -6,12 +6,12 @@ import java.util.Set;
 /** Bounded quotes for exactly one plain native utility replacement item.
  * Prices are provisional game balance, not resource generation. */
 final class RepairMaterialPolicy {
-    private static final Map<String,Long> PRICES=Map.of(
-            "minecraft:redstone_block",18L,"minecraft:copper_block",18L,
-            "minecraft:iron_block",72L,"minecraft:iron_bars",8L,"minecraft:cauldron",56L,
-            "minecraft:white_concrete",8L,"minecraft:gray_concrete",8L,
-            "minecraft:smooth_stone",6L,"minecraft:smooth_quartz",12L,
-            "minecraft:light_blue_stained_glass",8L);
+    private static final Map<String,Long> PRICES=Map.ofEntries(
+            Map.entry("minecraft:redstone_block",18L),Map.entry("minecraft:copper_block",18L),
+            Map.entry("minecraft:iron_block",72L),Map.entry("minecraft:iron_bars",8L),Map.entry("minecraft:cauldron",56L),
+            Map.entry("minecraft:white_concrete",8L),Map.entry("minecraft:gray_concrete",8L),
+            Map.entry("minecraft:smooth_stone",6L),Map.entry("minecraft:smooth_quartz",12L),
+            Map.entry("minecraft:light_blue_stained_glass",8L),Map.entry("minecraft:water_bucket",26L));
     private static final Set<String> STRUCTURE=Set.of("minecraft:white_concrete","minecraft:gray_concrete",
             "minecraft:smooth_stone","minecraft:smooth_quartz","minecraft:light_blue_stained_glass");
     static boolean structural(String item){return item!=null&&STRUCTURE.contains(item);}

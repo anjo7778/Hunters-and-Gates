@@ -50,8 +50,7 @@ public final class MunicipalSupplyIntake {
             if(job.complete()||job.repairCargo!=null)continue;
             var d=CityRepairProcurement.destination(level,state,job);
             if(d==null||!d.facility().municipalStructuralRepairPilot()||!source.site().equals(d.facility().site())
-                    ||!level.hasChunkAt(d.position())||!level.getBlockState(d.position()).isAir()
-                    ||level.getBlockEntity(d.position())!=null||MunicipalRepairSupply.storage(level,state,d.facility())==null
+                    ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
             if(desired<=0)continue;
@@ -60,7 +59,7 @@ public final class MunicipalSupplyIntake {
                     &&!MunicipalRepairProduction.available(level,state,source,d.item()))
                 inputTarget=Math.max(inputTarget,desired);
         }
-        int target=Math.max(Math.min(16,finished),inputTarget);
+        int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
     private static Sale prepare(ServerPlayer player,String facility){
@@ -79,6 +78,7 @@ public final class MunicipalSupplyIntake {
         var held=player.getMainHandItem();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
+        if(unit<=0&&CityDevelopment.intakeDemand(level,state,source,item)>0)unit=CityDevelopment.intakePrice(item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
         int needed=demand(level,state,source,before,held,item);
@@ -90,7 +90,7 @@ public final class MunicipalSupplyIntake {
         for(int count=max;count>0;count--){
             var after=new ArrayList<>(before);
             if(MunicipalRawSupply.insert(after,held.copyWithCount(count)))
-                return new Sale(new Quote(true,item,count,count*unit,"Current repair demand: "+count+" × "+item+" for "+(count*unit)+" gold."),
+                return new Sale(new Quote(true,item,count,count*unit,"Current municipal work: "+count+" × "+item+" for "+(count*unit)+" gold."),
                         state,source,barrel,held.copy(),List.copyOf(before),List.copyOf(after));
         }
         return null;

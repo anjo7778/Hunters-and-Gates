@@ -34,10 +34,12 @@ final class CityRepairProcurement {
         var original=job.blocks.get(job.cursor);var p=original.position();
         var position=new BlockPos(p.x(),p.y(),p.z());
         var block=CityReconstruction.restore(original);
-        var required=block==null?null:MunicipalRepairSupply.requiredItem(f,position,block);
+        var required=job.work==RepairWork.WATER_REFILL
+                ?MunicipalWaterMaintenance.required(f,position)?new MunicipalRepairSupply.Required(Items.WATER_BUCKET,MunicipalWaterMaintenance.filled()):null
+                :block==null?null:MunicipalRepairSupply.requiredItem(f,position,block);
         if(required==null)return null;
         String item=BuiltInRegistries.ITEM.getKey(required.item()).toString();
-        if(!item.equals(RepairMaterialPolicy.itemFor(original.block())))return null;
+        if(!item.equals(job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(original.block())))return null;
         return new Destination(job,f,position,required,item);
     }
     static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state){
@@ -114,9 +116,14 @@ final class CityRepairProcurement {
         var type=BuiltInRegistries.ITEM.get(ResourceLocation.parse(cargo.item()));
         return type==Items.AIR?ItemStack.EMPTY:new ItemStack(type);
     }
+    static boolean needsWork(ServerLevel level,Destination d){
+        return d!=null&&level.hasChunkAt(d.position())&&level.getBlockEntity(d.position())==null
+                &&(d.job().work==RepairWork.WATER_REFILL?MunicipalWaterMaintenance.needsWater(level.getBlockState(d.position()))
+                    :level.getBlockState(d.position()).isAir());
+    }
     private static boolean stillNeeded(ServerLevel level,Destination d,RepairCargo cargo){
         return d!=null&&d.job().cursor==cargo.cursor()&&d.item().equals(cargo.item())
-                &&(!level.hasChunkAt(d.position())||level.getBlockState(d.position()).isAir()&&level.getBlockEntity(d.position())==null);
+                &&(!level.hasChunkAt(d.position())||needsWork(level,d));
     }
     private static boolean deliver(ServerLevel level,CityLifeState state,Destination d,Civilian worker){
         var job=d.job();var cargo=job.repairCargo;

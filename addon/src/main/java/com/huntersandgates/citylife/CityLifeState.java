@@ -29,6 +29,7 @@ public final class CityLifeState {
     public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED, SOLDIER, RESOURCE_CLERK }
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
+    public enum RepairWork { RESTORE_BLOCK, WATER_REFILL }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
     public enum JourneyKind { GUILD_GATE, INDEPENDENT_GATE, EMERGENCY }
     public enum JourneyStage { FIRST_MILE, WAITING, TRAVELLING, LAST_MILE, ARRIVED, CANCELLED }
@@ -246,18 +247,46 @@ public final class CityLifeState {
         final String facility;
         final List<RepairBlock> blocks;
         final long observedCycle;
+        final RepairWork work;
         int cursor, restored;
         UUID repairWorker;
         RepairCargo repairCargo;
-        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){
+        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
+        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
+            this.work=Objects.requireNonNull(work);
             if(blocks.isEmpty()||blocks.size()>128||blocks.stream().map(RepairBlock::position).distinct().count()!=blocks.size())throw new IllegalArgumentException("Invalid reconstruction job");
+            if(work==RepairWork.WATER_REFILL&&(blocks.size()!=1||!blocks.getFirst().block().equals("minecraft:water_cauldron")
+                    ||!blocks.getFirst().properties().equals(Map.of("level","3"))))throw new IllegalArgumentException("Invalid cistern refill job");
         }
         public UUID id(){return id;}public String facility(){return facility;}public List<RepairBlock> blocks(){return blocks;}
         public long observedCycle(){return observedCycle;}public int cursor(){return cursor;}public int restored(){return restored;}
         public boolean complete(){return cursor==blocks.size();}
         public UUID repairWorker(){return repairWorker;}
         public RepairCargo repairCargo(){return repairCargo;}
+        public RepairWork work(){return work;}
+    }
+    /** One funded building project attached to the frozen infrastructure plan.
+     * Materials remain native stock until a real worker collects one stack. */
+    public static final class DevelopmentProject {
+        final String facility,supplier,anchor;
+        final long observedSales,openedCycle;
+        final int steps;
+        int cursor,cargoCount;
+        long escrow,lastBuildTick=-1;
+        UUID worker;
+        String cargoItem="";
+        boolean commissioned;
+        DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps){
+            this.facility=key(facility);this.supplier=key(supplier);this.anchor=key(anchor);
+            if(facility.equals(supplier)||facility.equals(anchor)||sales<DevelopmentPolicy.SALES_THRESHOLD||sales>MAX_MONEY)
+                throw new IllegalArgumentException("Invalid development demand or endpoints");
+            nonnegative(cycle);this.observedSales=sales;this.openedCycle=cycle;this.steps=steps;
+            escrow=DevelopmentPolicy.commitment(steps);
+        }
+        public String facility(){return facility;}public String supplier(){return supplier;}public String anchor(){return anchor;}
+        public int cursor(){return cursor;}public int steps(){return steps;}public long escrow(){return escrow;}
+        public long observedSales(){return observedSales;}public UUID worker(){return worker;}public boolean commissioned(){return commissioned;}
     }
     public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {
         public ParcelRecovery {
@@ -339,6 +368,7 @@ public final class CityLifeState {
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     String municipalOreSource="";
     long municipalOreMask;
+    DevelopmentProject development;
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -363,6 +393,7 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    public DevelopmentProject development(){return development;}
     /** -1 means no retained physical observation, not an intact connection. */
     public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
     static boolean validPowerObservation(Property p,int mask){
@@ -499,6 +530,7 @@ public final class CityLifeState {
         for (long balance : publicFunds.values()) total = Math.addExact(total, balance);
         for (Civilian c : civilians.values()) total = Math.addExact(total, c.gold);
         for (Business b : businesses.values()) total = Math.addExact(total, b.cash);
+        if(development!=null)total=Math.addExact(total,development.escrow);
         return total;
     }
     /** Each actual completed work day pays once, from an existing funded employer. */

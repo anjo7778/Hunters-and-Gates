@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "root_ad4_reader_atomic_branch_launch_readback",
+  "contract": {
+    "size_bytes": 4775,
+    "sha256": "8f98eb7b3001bd271f07c6f5c9818de2e251105a8acaff4a468cc33888c79569",
+    "git_blob": "608d6f1f79cd3e1a5f9f7371626248c52e54e605"
+  },
+  "intent": {
+    "size_bytes": 1228,
+    "sha256": "3a2bb07af6a3417a2d2988816fc380984f1fb06c82f6200e7cdde99f4b6de053",
+    "git_blob": "dda2fe2de89d6ed9f97e67ed56af0a52cd0e4673"
+  },
+  "artifact_consumed": {
+    "size_bytes": 1290,
+    "sha256": "a2c98e8c0a5653d97b762074ee7e65b1f7fd71fb9faf5c0d20bb6a55ce12ee02",
+    "git_blob": "889742e2534cb5a10ddc5aaf80d5d709fad788ae"
+  },
+  "create_response": {
+    "branch": "diagnostic/phase6-ad4e80-rider-originals-20261205"
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtYWQ0ZTgwLXJpZGVyLW9yaWdpbmFscy0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "object": {
+      "sha": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6d0ed6ea8a4c1ea0082d40feceda48923c5659a0"
+    }
+  },
+  "expected_commit": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+  "readback_exact": true,
+  "forced": false,
+  "native_execution": false,
+  "original_artifact_endpoint_requests_by_root": 0
+}

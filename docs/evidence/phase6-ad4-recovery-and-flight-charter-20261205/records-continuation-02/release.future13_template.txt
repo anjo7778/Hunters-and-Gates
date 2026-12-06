@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "kind": "future_exact_source_release_13_job_registration_and_ownership",
+  "ready": false,
+  "selected": false,
+  "status": "UNREGISTERED_RELEASE_PREPARATION",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "derivation": {
+    "qualifying_roster": {
+      "size_bytes": 5427,
+      "sha256": "7413fa879a9538f5db7441a24f62124823337d8d192d665b70489aaa122c5229",
+      "git_blob": "24b32e217a1c9b08518330edbc472da5e2ffed11"
+    },
+    "rule": "Keep exactly the twelve roster rows whose workflow is .github/workflows/powers.yml, preserving each lane/name/owner; append publish-prerelease owned only by root.",
+    "prior_canonical_freshness_review": {
+      "size_bytes": 37186,
+      "sha256": "4372e6e5df49e7b9fa4f5ee20112c6e869e7716a6bf361f9c6fffe547661c8ff",
+      "git_blob": "2af260a0dc0b54b3c519cc65e82ccdad13e31866"
+    }
+  },
+  "reviewed_source": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "workflow": ".github/workflows/powers.yml",
+    "workflow_identity": {
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    "expected_unchanged_workflow_blobs": {
+      ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      ".github/workflows/wukong-staff-port.yml": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      ".github/workflows/client.yml": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      ".github/workflows/city-client.yml": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "scope": "Immutable source basis only; not the eventual qualified head, ordinary merge, release source or a new whole-tree verification."
+  },
+  "required": {
+    "event": "push",
+    "attempt": 1,
+    "workflow": ".github/workflows/powers.yml",
+    "prerequisites": 12,
+    "publisher": 1,
+    "total_jobs": 13,
+    "prerequisite_owner_counts": {
+      "native": 3,
+      "client": 4,
+      "ci": 5
+    },
+    "publisher_owner": "root",
+    "source_relation": "After all 21 PR gates qualify, perform the ordinary merge. The actual release branch must name the same exact published main commit; freshly bind actual identities, not the earlier PR test-merge commit."
+  },
+  "owners": {
+    "native": "/root/merge_native_systems",
+    "client": "/root/merge_client_acceptance",
+    "ci": "/root/phase6_ci_audit",
+    "root": "/root"
+  },
+  "rows": [
+    {
+      "lane": "core",
+      "owner": "native",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_native_systems",
+      "dependency_job": "build-and-test",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "staff",
+      "owner": "native",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_native_systems",
+      "dependency_job": "native-staff",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "client",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_client_acceptance",
+      "dependency_job": "client-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "city",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_client_acceptance",
+      "dependency_job": "city-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "journey",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_client_acceptance",
+      "dependency_job": "modern-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "ferry",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_client_acceptance",
+      "dependency_job": "modern-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "city-order-3",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "role": "prerequisite",
+      "owner_agent": "/root/phase6_ci_audit",
+      "dependency_job": "city-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "city-order-23",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "role": "prerequisite",
+      "owner_agent": "/root/phase6_ci_audit",
+      "dependency_job": "city-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "modern-order-24",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "role": "prerequisite",
+      "owner_agent": "/root/phase6_ci_audit",
+      "dependency_job": "modern-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "modern-order-29",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "role": "prerequisite",
+      "owner_agent": "/root/phase6_ci_audit",
+      "dependency_job": "modern-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "city-disabled",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "role": "prerequisite",
+      "owner_agent": "/root/phase6_ci_audit",
+      "dependency_job": "city-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "native-modern",
+      "owner": "native",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern",
+      "role": "prerequisite",
+      "owner_agent": "/root/merge_native_systems",
+      "dependency_job": "modern-smoke",
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    },
+    {
+      "lane": "publisher",
+      "owner": "root",
+      "owner_agent": "/root",
+      "role": "publisher",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "publish-prerelease",
+      "dependency_job": null,
+      "job_id": null,
+      "conclusion": null,
+      "terminal_metadata_blob": null,
+      "artifact_ids": null,
+      "original_job_log": {
+        "state": "UNALLOCATED",
+        "allocation_receipt": null,
+        "consumed_receipt": null,
+        "request_count": 0,
+        "custody_blob": null
+      }
+    }
+  ],
+  "source_gate": {
+    "push_branch_patterns": [
+      "main",
+      "feature/**",
+      "release/huntersgates-v*"
+    ],
+    "release_branch_pattern": "release/huntersgates-v*",
+    "publisher_job": "publish-prerelease",
+    "publisher_needs": [
+      "build-and-test",
+      "client-smoke",
+      "city-smoke",
+      "modern-smoke",
+      "native-staff"
+    ],
+    "publisher_if": "github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')",
+    "expanded_prerequisites_by_dependency": {
+      "build-and-test": [
+        "build-and-test"
+      ],
+      "client-smoke": [
+        "client-smoke / rendered-client"
+      ],
+      "city-smoke": [
+        "city-smoke / rendered-cities",
+        "city-smoke / independent-city-orders (3)",
+        "city-smoke / independent-city-orders (23)",
+        "city-smoke / city-disabled-order-control"
+      ],
+      "modern-smoke": [
+        "modern-smoke / rendered-journeys",
+        "modern-smoke / rendered-coastal-ferry",
+        "modern-smoke / independent-modern-orders (24)",
+        "modern-smoke / independent-modern-orders (29)",
+        "modern-smoke / native-modern"
+      ],
+      "native-staff": [
+        "native-staff / native-staff-candidate"
+      ]
+    },
+    "publisher_checkout": "${{ github.sha }}",
+    "publisher_package_outputs": {
+      "artifact_id": "${{ needs.build-and-test.outputs.artifact-id }}",
+      "sha256": "${{ needs.build-and-test.outputs.sha256 }}",
+      "bytes": "${{ needs.build-and-test.outputs.size }}"
+    }
+  },
+  "actual": {
+    "qualified_pr_head": null,
+    "qualifying_test_merge": null,
+    "ordinary_merge_commit": null,
+    "published_main_commit": null,
+    "source_commit": null,
+    "source_tree": null,
+    "source_version": null,
+    "release_branch": null,
+    "release_tag": null,
+    "run_id": null,
+    "run_attempt": null,
+    "event": null,
+    "workflow_blob": null,
+    "source_binding_blob": null,
+    "registration_receipt": null,
+    "complete_run_job_metadata_blob": null,
+    "artifact_metadata_blob": null,
+    "package_artifact_id": null,
+    "package_artifact_name": null,
+    "package_artifact_bytes": null,
+    "package_artifact_sha256": null,
+    "original_build_outputs_receipt_blob": null
+  },
+  "new_original_budgets": {
+    "job_logs": {
+      "planned_ownership_slots": 13,
+      "allocated": 0,
+      "consumed": 0,
+      "requested": 0
+    },
+    "artifact_zips": {
+      "state": "UNALLOCATED",
+      "owner": "root",
+      "artifact_ids": null,
+      "allocation_receipt": null,
+      "consumed_receipts": null,
+      "requested": 0
+    },
+    "retained_copy_zips": {
+      "state": "UNALLOCATED",
+      "artifact_ids": null,
+      "requested": 0
+    },
+    "existing_spent_budgets": "Unchanged. This template creates no allocation and reopens no spent endpoint."
+  },
+  "registration_rules": [
+    "Root binds the actual same-source release push run/attempt and complete expanded 13-job metadata before assigning any endpoint. Future metadata must confirm every exact expected name/ID and explain any extra or missing job.",
+    "Native owns the three native prerequisite original job logs; Client owns its four; CI owns its five. Root owns only publish-prerelease. Neither root nor another agent duplicates an owner's original.",
+    "Fresh exact source and terminal job metadata precede each allowed original request. Save durable intent and consumed-before-endpoint receipt, request once, then preserve complete untouched bytes and full readback before interpretation. Tool-error bodies remain explicit failed retrievals and consume the budget.",
+    "All original archive IDs and budgets remain unallocated. Root separately authenticates package/build-output evidence and any future fixed reader. The identity fill/checker preparation grants no acquisition.",
+    "Source drift, changed topology or different expanded names requires separate source/registration review. Preserve existing strict verifiers, limits and no-rerun/no-cancel constraints."
+  ],
+  "qualification": "No release is selected or qualified here. Isolated diagnostics, this roster and original-custody readers do not establish 21 qualifying passes, successful publication, immutable public-JAR equality, schema3 activation or released-pack/Windows acceptance."
+}

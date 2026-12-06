@@ -45,6 +45,8 @@ public final class SansRemoteCueGameTests {
             h.assertTrue(viewer.player.connection.hasChannel(SansRemoteCues.Snapshot.TYPE.id()),"Actual native mock transport negotiated the registered optional cue payload");
             h.assertTrue(SansBlasterProfiles.preferred(f.player,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(f.player,true),"Earned native Titan extended profile is available");
             double before=HunterMana.current(f.player);
+            long castTick=h.getLevel().getGameTime();
+            var firstReceived=new SansRemoteCues.Snapshot[1];
             HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get("gaster_blaster").name());
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
             viewer.player.setPos(source.muzzlePosition().add(0,-1,110));
@@ -53,14 +55,16 @@ public final class SansRemoteCueGameTests {
                 var packets=receive(h,viewer,source.getUUID());
                 h.assertTrue(!packets.isEmpty(),"A remote native listener receives real server-authored warning packets; source="+source.renderAdmitted()+"/"+source.visualAge()
                         +", nativeAudience="+h.getLevel().players().contains(viewer.player)+", clippedPreview="+SansRemoteCues.blaster(source,source.muzzlePosition(),source.visualDirection(),0,256,source.visualAge(),source.chargeTicks(),2,1.5).previewLength());
-                var frame=packets.getLast();var node=frame.nodes().getFirst();
+                var frame=packets.getLast();var node=frame.nodes().getFirst();firstReceived[0]=frame;
                 h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
                         &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
                         &&node.profile()==SansBlasterProfiles.Profile.TITAN.ordinal(),"Registered codec preserves actual source/world/owner, paid profile and clipped charging geometry");
                 h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"A newly arriving remote warning cannot authorize an immediate unseen hit");
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(7,()->{try{
-                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks");
+                boolean admitted=SansRemoteCues.canAffect(source,viewer.player,0);
+                String observation=admitted?"":remoteCueFailure(source,viewer.player,castTick,firstReceived[0]);
+                h.assertTrue(admitted,"The still-live native paid source has a fresh warning older than four ticks"+observation);
                 viewer.player.setPos(f.player.position().add(0,0,-240));receive(h,viewer,source.getUUID());
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(18,()->{try{
@@ -89,6 +93,35 @@ public final class SansRemoteCueGameTests {
             PowerCombat.clear(f.player);
         }
         h.succeed();
+    }
+    /** Reuses PR218's bounded, read-only ledger observer. The failed original
+     * assertion carries its receipt even when hosted console logs are absent. */
+    private static String remoteCueFailure(PowerConstructEntity source,net.minecraft.server.level.ServerPlayer viewer,
+                                          long castTick,SansRemoteCues.Snapshot firstReceived){
+        var lines=new ArrayList<String>();
+        new NativeFailureObservation("sans_remote_cue",lines::add).capture(()->{
+            var facts=new LinkedHashMap<String,Object>(NativeRemoteCueObservation.facts(source,viewer,castTick,firstReceived,
+                    source.renderAdmitted(),source.visualAge(),source.chargeTicks(),source.muzzlePosition(),source.visualDirection()));
+            var level=(net.minecraft.server.level.ServerLevel)source.level();
+            facts.put("native_tick_readiness",Map.of(
+                    "server_tick",level.getServer().getTickCount(),"source_native_tick_count",source.tickCount,
+                    "source_chunk_loaded",level.hasChunkAt(source.blockPosition()),
+                    "source_entity_ticking",level.isPositionEntityTicking(source.blockPosition()),
+                    "viewer_native_tick_count",viewer.tickCount,"viewer_chunk_loaded",viewer.serverLevel().hasChunkAt(viewer.blockPosition()),
+                    "viewer_entity_ticking",viewer.serverLevel().isPositionEntityTicking(viewer.blockPosition())));
+            // Never silently lose a later field if the upstream observation
+            // grows. Existing bounded history fits with this one extra row.
+            if(facts.size()>NativeFailureObservation.MAX_FIELDS){
+                var names=List.copyOf(facts.keySet());
+                var omitted=names.subList(NativeFailureObservation.MAX_FIELDS-1,names.size());
+                omitted.forEach(facts::remove);facts.put("observation_omitted_fields",omitted);
+            }
+            return facts;
+        });
+        try{org.slf4j.LoggerFactory.getLogger(SansRemoteCueGameTests.class).info(
+                "HG_SANS_REMOTE_CUE_ASSERTION_FAILURE source={} receiptRows={} receiptLocation=original_failure_xml observationOnly=true",
+                source.getStringUUID(),lines.size());}catch(RuntimeException ignored){/* Logging cannot replace the original failure. */}
+        return "\n"+String.join("\n",lines);
     }
     private static List<SansRemoteCues.Snapshot> receive(GameTestHelper h,TestHunters viewer,UUID source){
         var result=new ArrayList<SansRemoteCues.Snapshot>();

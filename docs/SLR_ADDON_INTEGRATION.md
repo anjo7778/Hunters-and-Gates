@@ -32,7 +32,13 @@ mixin targets before the first runtime trial. Observed CDN hashes alone are not 
 In addon/build.gradle, `-PslrAddonTrial=auras|hunterlife|both` is explicit and off by
 default. Each selected file requires its exact filename, local path, independently
 reviewed lower-case SHA-256, a valid bounded JAR with NeoForge metadata, and no
-duplicate project/filename in the existing locks. Candidates are added only to the
+duplicate project/filename in the existing locks. Supply the audited native mod IDs
+as comma-separated `-PslrAurasTrialModIds` / `-PslrHunterLifeTrialModIds` values.
+The test-only runtime witness checks actual NeoForge-loaded IDs and rehashes the
+actual loaded JAR paths on server setup, client title, reconnect and completion.
+A missing or different loaded candidate fails the trial rather than silently
+passing the baseline. The witness logs `HG_SLR_ADDON_RUNTIME`; client evidence
+also retains the actual runtime archive identity. This is load proof, not gameplay proof. Candidates are added only to the
 GameTest and rendered-test runtime configurations. No compile-time or packaged
 dependency, main lock change or automatic Studio activation. Trial worlds use a
 separate directory keyed by profile and content hashes, and unrelated launchers and
@@ -56,8 +62,9 @@ From repository root run the existing dependency fetch:
 python tools/fetch_addon_dependencies.py --full-pack
 ```
 From addon/ (POSIX example; on Windows use gradlew.bat and quote paths with spaces),
-set AURAS_JAR, AURAS_SHA256, HUNTERLIFE_JAR, HUNTERLIFE_SHA256 to the independently
-reviewed values. Run baseline first:
+set AURAS_JAR, AURAS_SHA256, AURAS_MOD_IDS, HUNTERLIFE_JAR, HUNTERLIFE_SHA256,
+HUNTERLIFE_MOD_IDS to the independently reviewed values. Native IDs must come from
+the metadata audit, not the project slugs. Run baseline first:
 ```sh
 ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
 ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
@@ -65,14 +72,14 @@ reviewed values. Run baseline first:
 Then test single-addon and combined configurations, both server and rendered:
 ```sh
 ./gradlew --no-daemon -PfullPackRuntime=true -PslrAddonTrial=auras \
-  "-PslrAurasTrialJar=$AURAS_JAR" "-PslrAurasTrialSha256=$AURAS_SHA256" \
+  "-PslrAurasTrialJar=$AURAS_JAR" "-PslrAurasTrialSha256=$AURAS_SHA256" "-PslrAurasTrialModIds=$AURAS_MOD_IDS" \
   runGameTestServer runClientSmoke
 ./gradlew --no-daemon -PfullPackRuntime=true -PslrAddonTrial=hunterlife \
-  "-PslrHunterLifeTrialJar=$HUNTERLIFE_JAR" "-PslrHunterLifeTrialSha256=$HUNTERLIFE_SHA256" \
+  "-PslrHunterLifeTrialJar=$HUNTERLIFE_JAR" "-PslrHunterLifeTrialSha256=$HUNTERLIFE_SHA256" "-PslrHunterLifeTrialModIds=$HUNTERLIFE_MOD_IDS" \
   runGameTestServer runClientSmoke
 ./gradlew --no-daemon -PfullPackRuntime=true -PslrAddonTrial=both \
-  "-PslrAurasTrialJar=$AURAS_JAR" "-PslrAurasTrialSha256=$AURAS_SHA256" \
-  "-PslrHunterLifeTrialJar=$HUNTERLIFE_JAR" "-PslrHunterLifeTrialSha256=$HUNTERLIFE_SHA256" \
+  "-PslrAurasTrialJar=$AURAS_JAR" "-PslrAurasTrialSha256=$AURAS_SHA256" "-PslrAurasTrialModIds=$AURAS_MOD_IDS" \
+  "-PslrHunterLifeTrialJar=$HUNTERLIFE_JAR" "-PslrHunterLifeTrialSha256=$HUNTERLIFE_SHA256" "-PslrHunterLifeTrialModIds=$HUNTERLIFE_MOD_IDS" \
   runGameTestServer runClientSmoke
 ```
 Use a supported rendered-client host. Keep each run's logs, exact commit/tree,
@@ -101,7 +108,13 @@ The currently pinned overrides/config/slrdungeons-common.toml has
 `replaceTheirSystem = true`: Dungeon Expansion can replace the native panel after
 the Architect is defeated. This is a real potential UI conflict; compare
 post-Architect SLS and Dungeon Expansion presentation with the existing setting
-and an isolated false-setting scenario. Preserve native progression and the
+and an isolated false-setting scenario. The latter now has an explicit disposable
+client profile: `./gradlew --no-daemon -PfullPackRuntime=true -PslrSystemPresentation=prefer-sls runClientSmoke`
+(from addon/). It copies the hash-verified managed config then changes exactly one
+`replaceTheirSystem=true` value to false in a distinct client directory; a missing
+or ambiguous setting is rejected. This profile also works without either new JAR,
+and does not establish that the real status key routes correctly after the Architect.
+Preserve native progression and the
 existing quest gates; do not change the managed override until verified and
 approved by the owning integration lane. Test ordinary Hunter and eligible System
 user, key conflicts, overlay dismissal, input focus and reopen/save.

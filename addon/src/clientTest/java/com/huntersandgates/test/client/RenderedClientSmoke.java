@@ -356,6 +356,8 @@ public final class RenderedClientSmoke {
     private void plan() {
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
         action("verify actual renderer environment at title",()->shaderEnvironment.sample("title"));
+        if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
+            action("verify selected SLR trial runtime at title",()->com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-title"));
         action("open native creation screen for isolated flat world", () -> {
             mc.options.pauseOnLostFocus = false;
             mc.options.renderDistance().set(4);
@@ -1292,6 +1294,8 @@ public final class RenderedClientSmoke {
         }
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
+        if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
+            action("verify selected SLR trial runtime after reconnect",()->com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-reconnected"));
         screenshot("reconnected", -1);
         sanctuaryRejoinPlan();
         serverAction("enter generated native ore-trial fixture in survival", NativeOreTrialLiveProbe::begin);
@@ -5579,6 +5583,8 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
+            if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
+                evidence.put("slr_addon_runtime",com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_gallery_color_evidence",galleryColorEvidence);

@@ -48,20 +48,41 @@ def slrAddonCandidates = []
 slrAddonFiles.each { role, filename ->
     def path = providers.gradleProperty("slr${role}TrialJar").orNull
     def hash = providers.gradleProperty("slr${role}TrialSha256").orNull
+    // The actual mod IDs must be obtained from the reviewed archive audit.
+    // Never infer them from the CurseForge slug or display name.
+    def reviewedIds = providers.gradleProperty("slr${role}TrialModIds").orNull
     if (role in slrAddonRoles[slrAddonTrial]) {
         if (path == null || path.trim().isEmpty() || hash == null || !(hash ==~ /[0-9a-f]{64}/))
             throw new GradleException("Supply the official ${role} JAR and independently reviewed SHA-256.")
+        if (reviewedIds == null || !(reviewedIds ==~ /[a-z][a-z0-9_]{1,63}(,[a-z][a-z0-9_]{1,63})*/))
+            throw new GradleException("Supply audited native mod IDs for ${role}.")
+        def ids = reviewedIds.split(',') as List
+        if (ids.size() > 8 || ids.toSet().size() != ids.size() ||
+                ids.any { it in ['minecraft', 'neoforge', 'huntersgates', 'huntersgates_test', 'huntersgates_client_test'] })
+            throw new GradleException("Duplicate or reserved trial mod identity: ${role}.")
         def candidate = file(path)
         if (candidate.name != filename)
             throw new GradleException("Unexpected ${role} trial filename; expected ${filename}.")
         if (allMods.any { it.projectID == slrAddonProjects[role] || it.filename.equalsIgnoreCase(filename) })
             throw new GradleException("The ${role} candidate is already present in the pack/dependency locks.")
-        slrAddonCandidates.add([role: role, artifact: candidate, sha256: hash, fileID: slrAddonFileIds[role]])
-    } else if (path != null || hash != null) {
+        slrAddonCandidates.add([role: role, artifact: candidate, sha256: hash, fileID: slrAddonFileIds[role], modIds: ids])
+    } else if (path != null || hash != null || reviewedIds != null) {
         throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
     }
 }
 def slrAddonTrialEnabled = !slrAddonCandidates.isEmpty()
+def slrExpectedIds = slrAddonCandidates.collectMany { it.modIds }
+if (slrExpectedIds.toSet().size() != slrExpectedIds.size())
+    throw new GradleException('Candidate native mod IDs overlap.')
+def slrAddonRuntimeProof = slrAddonCandidates.collectMany { candidate ->
+    candidate.modIds.collect { id -> id + '=' + candidate.sha256 }
+}.join(';')
+def slrSystemPresentation = providers.gradleProperty('slrSystemPresentation').getOrElse('pinned')
+if (!(slrSystemPresentation in ['pinned', 'prefer-sls']))
+    throw new GradleException('Unknown isolated System presentation policy.')
+def slrSlsPresentationTrial = slrSystemPresentation == 'prefer-sls'
+if (slrSlsPresentationTrial && !fullPackRuntime)
+    throw new GradleException('The isolated SLS presentation trial requires the existing full pack.')
 if (slrAddonTrialEnabled && !fullPackRuntime)
     throw new GradleException('SLR addon qualification requires the existing full pack.')
 // Include the selected content hashes in the disposable directories so a
@@ -104,7 +125,8 @@ def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find 
 if (clientSmokeGallery != null && shaderTestRuntime) {
     throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
 }
-def smokeDirectory = slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
+def smokeDirectory = slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
+        slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
@@ -170,7 +192,7 @@ def phase4CurrencyTests = currencyTestsOnly && fullPackRuntime && cityRuntime &&
 if ((currencyCandidate || taczCandidate != null) &&
         (foodRuntime || foodTestsOnly || currencyRuntime || currencyTestsOnly))
     throw new GradleException('Keep optional candidate trials separate from food and currency runtime fixtures.')
-if (slrAddonTrialEnabled && (withoutSociety || cityRuntime || transportRuntime || foodRuntime || foodTestsOnly ||
+if ((slrAddonTrialEnabled || slrSlsPresentationTrial) && (withoutSociety || cityRuntime || transportRuntime || foodRuntime || foodTestsOnly ||
         currencyRuntime || currencyTestsOnly || currencyCandidate || taczCandidate != null ||
         shaderTestRuntime || clientSmokeGallery != null || currencyBackend != 'preserve'))
     throw new GradleException('First qualify SLR addons against the unchanged full pack, separately from other experimental runtimes.')
@@ -225,7 +247,7 @@ sourceSets {
         java.srcDir 'src/nativeTestSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         if (focusedEconomyTests) {
-            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java'
+            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java'
             if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
             // A separate output prevents a prior full-suite compile from
             // leaving discoverable non-food test classes on this runtime path.
@@ -373,6 +395,7 @@ neoForge {
             systemProperty 'huntersgates.currencyTestsOnly', currencyTestsOnly.toString()
             systemProperty 'huntersgates.phase4CurrencyTests', phase4CurrencyTests.toString()
             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
+            systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
             gameDirectory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         }
         godAcquisitionGameTest {
@@ -411,6 +434,8 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
             gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
+            systemProperty 'huntersgates.slrSystemPresentation', slrSystemPresentation
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
@@ -698,11 +723,13 @@ tasks.named('runGameTestServer').configure {
 }
 // Only these two existing disposable runners are authorized to load trial
 // dependencies; no normal client, server, specialized world or release run.
-if (slrAddonTrialEnabled) {
-    tasks.configureEach { task ->
-        if (task.name.startsWith('run') && !(task.name in ['runGameTestServer', 'runClientSmoke'])) {
-            task.doFirst { throw new GradleException('SLR addon trial supports only runGameTestServer and runClientSmoke.') }
-        }
+if (slrAddonTrialEnabled || slrSlsPresentationTrial) {
+    // Reject unauthorized run tasks before their preparation tasks can touch
+    // any unrelated test directory.
+    gradle.taskGraph.whenReady { graph ->
+        def allowed = slrSlsPresentationTrial && !slrAddonTrialEnabled ? ['runClientSmoke'] : ['runGameTestServer', 'runClientSmoke']
+        if (graph.allTasks.any { it.project == project && it.name.startsWith('run') && !(it.name in allowed) })
+            throw new GradleException('SLR addon/presentation trial supports only its disposable test launchers.')
     }
 }
 
@@ -1048,6 +1075,18 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes client test directory.')
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
+        }
+        if (slrSlsPresentationTrial) {
+            // The hash-checked managed override was copied above. Change only
+            // one documented presentation option in this disposable client.
+            def config = new File(directory, 'config/slrdungeons-common.toml')
+            if (!config.isFile() || java.nio.file.Files.isSymbolicLink(config.toPath()))
+                throw new GradleException('Missing isolated Dungeon Expansion configuration.')
+            def original = config.getText('UTF-8')
+            def setting = /(?m)^([ \t]*replaceTheirSystem[ \t]*=[ \t]*)true([ \t]*)(?=\r?$)/
+            if ((original =~ setting).count != 1)
+                throw new GradleException('Expected exactly one pinned replaceTheirSystem=true setting.')
+            config.setText(original.replaceFirst(setting, '$1false$2'), 'UTF-8')
         }
         if (shaderTestRuntime) {
             // These files exist only inside the disposable test directory.

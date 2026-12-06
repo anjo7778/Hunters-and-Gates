@@ -562,7 +562,7 @@ public final class RenderedModernRoadJourneys {
     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
         h.waitFor(description,new NativeActionSearch(description,wanted,received));
     }
-    private enum PendingClick { SECTION_READ, PREVIOUS_PAGE, NEXT_PAGE, READ_REFRESH, WANTED_ACTION }
+    private enum PendingClick { SECTION_READ, PREVIOUS_PAGE, NEXT_PAGE, READ_REFRESH, TRAVEL_SELECTION, WANTED_ACTION }
     /** Owns only fixture observations and actual widget clicks. A server progress
      * observation consumes the enclosing step's original deadline; it never
      * substitutes for an accepted packet response or changes native time. */
@@ -617,7 +617,7 @@ public final class RenderedModernRoadJourneys {
                 require(!button(screen,"Refresh").active,"Native click did not enter pending: "+description+"; "+diagnostic(screen));
         }
         private String diagnostic(CityTerminalScreen screen){
-            return "kind="+kind+"/verb="+(action==null?"read":action.verb())+"/target="+(action==null?"":action.target())
+            return "kind="+kind+"/verb="+(action==null?"read":action.verb())+"/target="+(action==null?"":action.target())+"/value="+(action==null?"":action.value())
                     +"/section_before="+pending.section()+"/offset_before="+pending.offset()+"/refresh_enabled="+button(screen,"Refresh").active
                     +"/elapsed_ms="+(System.nanoTime()-started)/1_000_000L+"/read_recoveries="+readRecoveries;
         }
@@ -641,38 +641,98 @@ public final class RenderedModernRoadJourneys {
             click();return false;
         }
     }
+    private record BoundAction(CityTerminalNetwork.Action action,Button widget) {}
     /** Pages the real widgets and clicks the exact bound action, including duplicate visible labels. */
     private final class NativeActionSearch implements BooleanSupplier {
         final String description;final Predicate<CityTerminalNetwork.Action> wanted;
         final Consumer<CityTerminalNetwork.Snapshot> received;
         final NativePendingRequest pending;
         CityTerminalNetwork.Action clickedAction;
+        CityTerminalScreen selectionScreen;
+        CityTerminalNetwork.Snapshot selectionBefore;
+        String selectionLabel;
+        boolean travelSelection,selectionRefreshAccepted,confirmFromStart;
         boolean reset=true,clicked;
-        int pages;
+        int pages,selectionRetries;
         NativeActionSearch(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
             this.description=description;this.wanted=wanted;this.received=received;pending=new NativePendingRequest(description);
         }
         public boolean getAsBoolean(){
             require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);var screen=(CityTerminalScreen)mc.screen;
             var snapshot=screen.snapshot();
+            boolean hadPending=pending.pending!=null;var pendingKind=pending.kind;
             if(!pending.replyReady(screen))return false;
+            if(travelSelection&&hadPending&&pendingKind==PendingClick.READ_REFRESH){selectionRefreshAccepted=true;confirmFromStart=true;}
             if(!terminalReady())return false;
             if(clicked){
+                if(travelSelection&&!confirmSelection(screen,snapshot))return false;
                 LOG.info("HG_MODERN_TERMINAL_ACTION name={} verb={} target={} value={} reply={} gold={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.message(),snapshot.gold());
                 received.accept(snapshot);return true;
             }
             if(System.nanoTime()<nextUiClick)return false;
             if(reset&&snapshot.offset()>0){pending.begin(screen,PendingClick.PREVIOUS_PAGE,button(screen,"Previous"),null);return false;}reset=false;
+            var bound=visibleAction(screen,snapshot,wanted);
+            if(bound!=null){
+                clickedAction=bound.action();clicked=true;
+                travelSelection=clickedAction.verb().equals("travel_mode")&&snapshot.section()==CityTerminalNetwork.Section.TRAVEL;
+                if(travelSelection){
+                    selectionScreen=screen;selectionLabel=clickedAction.label().startsWith("Selected: ")?clickedAction.label().substring("Selected: ".length()):clickedAction.label();
+                    beginSelection(screen,snapshot,bound);
+                }else pending.begin(screen,PendingClick.WANTED_ACTION,bound.widget(),clickedAction);
+                return false;
+            }
+            nextPage(screen);return false;
+        }
+        /** Only the reviewed travel-mode assignment may be repeated, after an
+         * accepted recovery read visibly proves that selection is still absent.
+         * Its ordinary quote rendering can maintain shared service records. */
+        private boolean confirmSelection(CityTerminalScreen screen,CityTerminalNetwork.Snapshot snapshot){
+            require(screen==selectionScreen&&snapshot.facility().equals(selectionBefore.facility())
+                    &&snapshot.section()==CityTerminalNetwork.Section.TRAVEL&&snapshot!=selectionBefore,
+                    "Native travel filter requires a new accepted snapshot of the same terminal: "+description);
+            var bound=visibleAction(screen,snapshot,a->a.verb().equals(clickedAction.verb())
+                    &&a.target().equals(clickedAction.target())&&a.value().equals(clickedAction.value()));
+            if(bound!=null){
+                var widget=bound.widget();
+                require(widget.active&&widget.visible&&widget.getX()>=0&&widget.getY()>=0
+                        &&widget.getRight()<=screen.width&&widget.getBottom()<=screen.height,
+                        "Native travel filter confirmation is not visibly available: "+description);
+                if(bound.action().label().equals("Selected: "+selectionLabel)){
+                    LOG.info("HG_MODERN_TERMINAL_FILTER_CONFIRMED name={} verb={} target={} value={} offset={} retries={} read_recoveries={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.offset(),selectionRetries,pending.readRecoveries);
+                    return true;
+                }
+                require(bound.action().label().equals(selectionLabel)&&selectionRefreshAccepted,
+                        "Native travel filter reply did not confirm the requested selection: "+description);
+                if(System.nanoTime()<nextUiClick)return false;
+                selectionRetries++;
+                beginSelection(screen,snapshot,bound);
+                LOG.info("HG_MODERN_TERMINAL_FILTER_RESELECT name={} verb={} target={} value={} offset={} retry={} read_recoveries={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.offset(),selectionRetries,pending.readRecoveries);
+                return false;
+            }
+            // An off-page filter is not evidence of a different selection.
+            // Search the actual widgets with the original cumulative page budget.
+            if(System.nanoTime()<nextUiClick)return false;
+            if(confirmFromStart&&snapshot.offset()>0){pending.begin(screen,PendingClick.PREVIOUS_PAGE,button(screen,"Previous"),null);return false;}
+            confirmFromStart=false;nextPage(screen);return false;
+        }
+        private void beginSelection(CityTerminalScreen screen,CityTerminalNetwork.Snapshot snapshot,BoundAction bound){
+            selectionBefore=snapshot;selectionRefreshAccepted=false;confirmFromStart=true;
+            pending.begin(screen,PendingClick.TRAVEL_SELECTION,bound.widget(),bound.action());
+        }
+        private BoundAction visibleAction(CityTerminalScreen screen,CityTerminalNetwork.Snapshot snapshot,Predicate<CityTerminalNetwork.Action> match){
             List<Button> all=buttons(screen);int actionCount=all.size()-CityTerminalNetwork.Section.values().length-4;
             require(actionCount>=0,"Native terminal widget structure changed");int index=0;
             for(var row:snapshot.rows())for(var action:row.actions()){
-                if(index<actionCount&&wanted.test(action)){
+                if(index<actionCount&&match.test(action)){
                     var widget=all.get(CityTerminalNetwork.Section.values().length+index);require(widget.getMessage().getString().equals(action.label()),"Native action/widget ordering changed");
-                    clickedAction=action;clicked=true;pending.begin(screen,PendingClick.WANTED_ACTION,widget,action);return false;
+                    return new BoundAction(action,widget);
                 }index++;
             }
-            var next=button(screen,"Next");require(next.active,"No visible native action for "+description+"; server message: "+snapshot.message());
-            require(++pages<=256,"Native terminal action search exceeded its page budget");pending.begin(screen,PendingClick.NEXT_PAGE,next,null);return false;
+            return null;
+        }
+        private void nextPage(CityTerminalScreen screen){
+            var next=button(screen,"Next");require(next.active,"No visible native action for "+description+"; server message: "+screen.snapshot().message());
+            require(++pages<=256,"Native terminal action search exceeded its page budget");pending.begin(screen,PendingClick.NEXT_PAGE,next,null);
         }
     }
     private void clickButton(Button button){

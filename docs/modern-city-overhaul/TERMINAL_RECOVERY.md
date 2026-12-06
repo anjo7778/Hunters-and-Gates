@@ -143,6 +143,55 @@ active, and a subsequent accepted snapshot is still required. No additional
 step, deadline reset, fixed sleep or added time budget is introduced. This
 follow-up needs its own native compilation and complete journey execution.
 
+## Narrow rendered travel-filter recovery
+
+PR239 head `0cdd4679e773895650ffe4ef2341d0f18dada383`, tested as merge
+`c009bde19cc2ac0b55c94fc89963a3478f15cd60`, has a separate original journey
+failure. Artifact `16006570475` contains 185 completed checks and 15 native
+captures. The initial Travel tab received an accepted reply after 398 ms. The
+next actual Bus filter click entered pending, then expired after 12,013 ms with
+the previous All services snapshot still displayed. The fixture classified
+`travel_mode` as a wanted action and failed without resending it. The original
+complete reader rejects this run; no paid passenger journey or reopen is
+qualified by it. The receipt does not identify why its response was not accepted.
+
+The prepared fixture change distinguishes only a bound `travel_mode` action in
+the real Travel section. It preserves the original first widget click. An
+expired selection may use the existing nonblocking server-tick observation and
+at most two actual Refresh clicks, sharing the same recovery counter with all
+pagination reads in that action search. An accepted Refresh is required before
+any selection retry; the production screen's `refreshRequired` state is never
+bypassed. Every purchase, booking, navigation and other unreviewed action keeps
+the existing explicit ambiguity failure and is not resent.
+
+Completion requires a new accepted snapshot from the same screen and facility,
+still in Travel, with a visible active native widget whose exact verb, target
+and value match the originally requested filter and whose native label marks
+it `Selected`. A generic fresh response or an All services page cannot confirm
+Bus. If the requested selector is outside the current page, the fixture uses
+the real Previous/Next widgets to find it; absence from a page proves neither
+selection nor a different choice. Only an accepted recovery read, followed by
+visible proof that the exact requested selector is unselected, permits another
+real click on that same selector. Each such click requires a new accepted
+selection proof. Page and recovery counters are never reset by confirmation or
+retries. Diagnostic records include the requested value and distinguish filter
+confirmation from a repeated selection click.
+
+This exception is based on the actual server dispatch. `travel_mode` overwrites
+the player's in-memory filter choice; it does not charge, book, board or cancel
+a trip. Its complete rendering path is not wholly side-effect-free: ordinary
+Travel reads also register missing facility state, mark service data dirty, and
+provision or refresh bounded deterministic road-service records and quotation
+caches. The selection uses those same owners and does not construct blocks or
+change native time. No production request, transaction or network-budget rule
+changes here.
+
+The original 300 ms UI interval, cumulative 256-next-page limit, 240-second step
+deadline, 75-minute whole-fixture deadline, step names and all native
+route/payment/reopen assertions remain. This prepared source needs independent
+review, client-test compilation and its own original complete native journey;
+the earlier failed receipt remains unchanged.
+
 ## Boundaries and remaining city failures
 
 PR218 integration, PR234 shopping arrival, the food/Credits lane, other power

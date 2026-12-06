@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "future_release13_registration_preparation_review",
+  "status": "READY_FALSE_UNALLOCATED",
+  "template": {
+    "size_bytes": 14612,
+    "sha256": "3c62bd2b2ee3a8e60cbb7db017f21030285589c3e9e8fd22a7e9dd05a6ce23cc",
+    "git_blob": "483d3c88d7800e244a841bd6fdf2a843f42573b6"
+  },
+  "proof": {
+    "size_bytes": 3961,
+    "sha256": "2f88f2659cdbe3eb24063e179b54e8b02b1c509ad21e3b72012522efc9ceda95",
+    "git_blob": "7f851ebf752af6e433738f246642397644ceac33"
+  },
+  "checker": {
+    "size_bytes": 6462,
+    "sha256": "b492ca995c5d153c2c7d54d3270a073923ef30689fad2706567fedb9e19b479f",
+    "git_blob": "96f4d2707412629593b1633d85e21270486ce2d8"
+  },
+  "inputs": {
+    "size_bytes": 1402,
+    "sha256": "b44743e4e40f02ba5e5e7ce9ba4d66eaf9ebe0dc0c7336766ef04ca86e40982a",
+    "git_blob": "4f33a7c8c10f84578383e373c7187f32811f0edc"
+  },
+  "binding": {
+    "size_bytes": 5053,
+    "sha256": "705c058be55b1f52df67218fc6c7e0dbd89c51648f2a256676be43fb32745ac5",
+    "git_blob": "2cb7671370f2abe04b01ae89f5d5dd8d58f130a9"
+  },
+  "checks": 67,
+  "owner_counts": {
+    "native_prerequisites": 3,
+    "client_prerequisites": 4,
+    "ci_prerequisites": 5,
+    "root_publisher": 1,
+    "total": 13
+  },
+  "findings": [
+    "The twelve prerequisite rows are an exact filter of roster 24b32 to .github/workflows/powers.yml. Their original lane, full job name and Native/Client/CI owner remain unchanged. publish-prerelease is appended as the only root-owned original job-log slot.",
+    "Canonical powers f662 at the reviewed 157af source declares build-and-test, client-smoke, city-smoke, modern-smoke and native-staff as publisher dependencies. The accepted expanded roster contributes 1 + 1 + 4 + 5 + 1 jobs respectively, for twelve prerequisites.",
+    "The push trigger includes release/huntersgates-v*. The publisher's exact condition requires push, this repository and the refs/heads/release/huntersgates-v prefix. Its name is not overridden. It checks out github.sha and consumes the exact build-and-test artifact ID, SHA-256 and byte-count outputs.",
+    "All 22 actual source/merge/release/run/artifact fields, all 13 job IDs and all original artifact IDs remain null. Every proposed original-log slot is UNALLOCATED with zero requests; no new original ZIP or retained-copy budget is allocated.",
+    "The template distinguishes the immutable 157af source basis from the future qualified head, generated PR merge, ordinary main merge and actual release source. Root must freshly bind the release branch to the same exact published main commit after all 21 PR gates qualify.",
+    "Actual future metadata must confirm all 13 expanded names and IDs on the same source/run/attempt. This preparation does not treat the workflow dependency declarations or a diagnostic outcome as observed passing jobs."
+  ],
+  "limits": "Mechanical preparation only. No qualification or release selection, source edits, workflow launches, refs, actual registration, budget allocation or original/archive request occurred."
+}

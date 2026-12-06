@@ -101,6 +101,7 @@ jobs:
             addon/build/gametest-world/logs/
             addon/build/gametest-world/*results*.xml
             addon/build/gametest-world/road-evidence/
+            addon/build/gametest-world/municipal-journey-evidence/
             addon/build/gametest-without-society/logs/
             addon/build/gametest-without-society/*results*.xml
             addon/build/gametest-without-society/road-evidence/

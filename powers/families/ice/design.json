@@ -78,7 +78,9 @@
     "registered_ids": [
       "ice_1",
       "ice_2",
-      "ice_authority"
+      "ice_authority",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation"
     ],
     "authority_eligible": false,
     "fusion_paths": [

@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.destruction.DestructionModule",
+  "client_module_provider": "com.huntersandgates.families.destruction.client.DestructionClientModule",
+  "game_test_provider": "com.huntersandgates.families.destruction.gametest.DestructionNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.destruction.clienttest.DestructionClientProbe"
 }

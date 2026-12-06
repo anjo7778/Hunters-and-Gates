@@ -82,6 +82,57 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_frost_domain",
+      "family": "ice",
+      "name": "Hunter Winter Sovereignty",
+      "summary": "Frost Monarch: build brittle exposure and shatter hostile formations.",
+      "detail": "Requires the authenticated Frost Monarch identity and earned Master Ice. A seven-block winter field slows up to eight visible hostiles. Three confirmed pulses shatter a target; burning or leaving the field breaks its exposure sequence. Uses native mana or Society fatigue, cooldowns and protected targeting. Does not alter terrain.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "monarch_winter",
+          "radius": 7,
+          "damage": 1.5,
+          "amount": 8,
+          "duration_ticks": 180,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:slowness",
+          "amplifier": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_frost_manifestation",
+      "family": "ice",
+      "name": "Hunter Frost Monarch Manifestation",
+      "summary": "Frost Monarch: assume a temporary winter mantle.",
+      "detail": "Requires the authenticated Frost Monarch identity and earned Master Ice. A finite manifestation adds armor, movement, knockback resistance and a light native resistance effect. Native attributes and the original weapon moveset remain authoritative; expiry or loss of eligibility removes this source's temporary benefits.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_frost",
+          "duration_ticks": 200,
+          "movement_speed": 0.2,
+          "attack_damage": 0.15,
+          "armor": 6,
+          "knockback_resistance": 0.35,
+          "resistance": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

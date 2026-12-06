@@ -14,7 +14,9 @@ from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_men
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
-from family_evidence import NATIVE_ADMISSION_DENIALS
+from family_evidence import (NATIVE_ADMISSION_DENIALS, MONARCH_QUALIFICATION_ROOTS, NPC_ONLY_CAPABILITIES,
+                             LINEAGE_CERTIFICATES, verify_monarch_qualification_fixtures,
+                             verify_npc_only_capabilities, verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures)
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 
@@ -24,7 +26,8 @@ EVIDENCE = CLIENT / "client-evidence"
 LEGACY = {"bone_barrage", "shortcut", "gaster_blaster", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release"}
 CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text(encoding="utf-8"))
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
-GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
+GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY and a['id'] not in NPC_ONLY_CAPABILITIES}
+NPC_GALLERY={a['id']:a for a in CATALOG['abilities'] if a['id'] in NPC_ONLY_CAPABILITIES}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}
 ARMAMENTS={key for key,a in GALLERY.items()if any(s['type']=='formation'and s.get('behavior')=='armament'for s in a['operators'])}
@@ -36,6 +39,7 @@ CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
                     "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY", "FAMILY_CONDITION"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
+REQUIRED |= {'npc_family_'+key for key in NPC_GALLERY}
 REQUIRED|={'active_'+key for key in FIELDS}
 REQUIRED|={'flight_'+key for key in ARMAMENT_FLIGHTS}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
@@ -622,18 +626,123 @@ NEW_TRANSCENDENT_FIXTURE_ROOTS = {'sans_causality_lock', 'sans_gaster_constellat
 
 def verify_qualification_fixtures(catalog, result):
     """Render tests may load explicit earned-state fixtures, never claim a progression playthrough or native future entitlement."""
-    required = NEW_TRANSCENDENT_FIXTURE_ROOTS & {ability['id'] for ability in catalog['abilities']}
+    required = (NEW_TRANSCENDENT_FIXTURE_ROOTS | set(MONARCH_QUALIFICATION_ROOTS)) & {ability['id'] for ability in catalog['abilities']}
     fixtures = result.get('family_qualification_fixtures', {})
     if type(fixtures) is not dict or set(fixtures) != required:
-        raise ValueError('New Transcendent rendering requires the exact declared client-only earned-state fixtures.')
+        raise ValueError('Qualified rendering requires the exact declared client-only earned-state fixtures.')
+    verify_monarch_qualification_fixtures(catalog, {key: value for key, value in fixtures.items()
+                                                 if key in MONARCH_QUALIFICATION_ROOTS})
     expected = {'setup': 'synthetic_earned_state', 'progression_playthrough': False,
                 'new_transcendent_qualified': True, 'master_certificates': 6,
                 'transcendence_trial_certified': True, 'true_authority_qualified': False,
                 'god_qualified': False, 'native_state_preserved': True}
     for key, receipt in fixtures.items():
+        if key in MONARCH_QUALIFICATION_ROOTS:
+            continue
         if type(receipt) is not dict or set(receipt) != set(expected) or any(
                 type(receipt[field]) is not type(value) or receipt[field] != value for field, value in expected.items()):
             raise ValueError('Client newT setup must preserve native state and distinguish rendering from earning progression: ' + key)
+
+
+def verify_monarch_manifestation_frames(catalog,result):
+    for ability in catalog['abilities']:
+        for step in ability['operators']:
+            mode=step.get('mode','')
+            if step['type']!='transformation' or not mode.startswith('monarch_'):continue
+            key=ability['id'];name=('npc_family_' if key in NPC_ONLY_CAPABILITIES else 'family_')+key
+            frame=result.get('screenshots',{}).get(name,{})
+            if (frame.get('monarch_form_mode')!=mode or frame.get('monarch_form_in_frame') is not True
+                    or ability['family']+':form_'+mode not in result.get('family_render_audit',{}).get(key,[])):
+                raise ValueError('Monarch manifestation requires its exact synchronized form geometry in the captured frame: '+key)
+
+
+def verify_monarch_field_outcomes(catalog,result):
+    ids={ability['id'] for ability in catalog['abilities']}
+    for key in ids & {'monarch_plague_domain','monarch_creation_workshop'}:
+        receipt=result.get('family_gameplay',{}).get(key,{})
+        if type(receipt) is not dict:raise ValueError('Missing actual Monarch field outcome: '+key)
+        if key=='monarch_plague_domain':
+            start=receipt.get('target_health_before');finish=receipt.get('target_health_after')
+            if (receipt.get('poison_susceptible_target')!='minecraft:pillager' or receipt.get('actual_poison_infection') is not True
+                    or any(type(value) not in (int,float) or not math.isfinite(value) for value in (start,finish))
+                    or not 0<=finish<start):
+                raise ValueError('Plague rendering requires actual infection of a susceptible native hostile.')
+        elif (receipt.get('original_worn_item_repaired') is not True
+                or type(receipt.get('item_damage_before')) is not int or receipt['item_damage_before']!=100
+                or type(receipt.get('item_damage_after')) is not int or not 0<=receipt['item_damage_after']<100):
+            raise ValueError('Creation workshop rendering requires actual finite repair of its original worn item.')
+
+
+def verify_npc_monarch_gallery(catalog, result):
+    """A separate actual saved NPC cast and its actor-matched frame satisfy the Shadow adapter audience."""
+    required=verify_npc_only_capabilities(catalog,result.get('npc_only_capabilities',{}))
+    casts=result.get('family_npc_native_casts',[])
+    gameplay=result.get('family_npc_gameplay',{})
+    fixtures=result.get('family_npc_qualification_fixtures',{})
+    if (type(casts) is not list or set(casts)!=required or len(casts)!=len(required)
+            or type(gameplay) is not dict or set(gameplay)!=required
+            or type(fixtures) is not dict or set(fixtures)!=required):
+        raise ValueError('NPC-only Shadow rendering requires every exact positive native NPC case.')
+    if (required & set(result.get('family_native_casts',[]))
+            or required & set(result.get('family_gameplay',{}))
+            or required & set(result.get('family_qualification_fixtures',{}))
+            or required & set(result.get('family_native_qualification_denied',{}))):
+        raise ValueError('NPC-only Shadow adapters cannot be represented as player gameplay or denial evidence.')
+    for key in required:
+        qualification=fixtures[key]
+        expected={'setup':'synthetic_earned_state','progression_playthrough':False,'monarch_id':'shadow',
+                  'native_career_observed':True,'native_unique_claim':True,'restores_original_policy':True,
+                  'eligible_hostile_defeat_recorded':True}
+        if (type(qualification) is not dict or set(qualification)!=set(expected)|{'saved_retainer_count'}
+                or any(type(qualification[field]) is not type(value) or qualification[field]!=value for field,value in expected.items())
+                or type(qualification.get('saved_retainer_count')) is not int or not 1<=qualification['saved_retainer_count']<=6):
+            raise ValueError('Shadow NPC qualification must prove its real career, hostile defeat and unique native claim: '+key)
+        receipt=gameplay[key]
+        if type(receipt) is not dict:
+            raise ValueError('Malformed native NPC Monarch gameplay receipt: '+key)
+        for field,value in {'actor_scope':'npc_only','native_cast_path':'paid_native_npc_adapter',
+                            'native_monarch_id':'shadow','native_unique_claim':True,'native_cooldown_committed':True,
+                            'fixture_profile_and_claim_removed':True}.items():
+            if type(receipt.get(field)) is not type(value) or receipt[field]!=value:
+                raise ValueError('NPC Monarch gameplay lost its original actor/payment/cleanup boundary: '+key)
+        try:
+            actor=UUID(receipt.get('caster_entity_uuid',''));owner=UUID(receipt.get('native_hunter_uuid',''))
+        except (ValueError,TypeError,AttributeError) as error:
+            raise ValueError('NPC Monarch receipt lacks real native actor/character identities: '+key) from error
+        if not actor.int or not owner.int or actor==owner:
+            raise ValueError('NPC body and canonical saved character identities must remain distinct: '+key)
+        before=receipt.get('native_fatigue_before');after=receipt.get('native_fatigue_after')
+        if (type(before) is not int or type(after) is not int or not 0<=before<after
+                or type(receipt.get('native_skill_uses')) is not int or receipt['native_skill_uses']!=1):
+            raise ValueError('NPC Monarch rendering requires one paid native fatigue/cooldown cast: '+key)
+        frame=result.get('screenshots',{}).get('npc_family_'+key,{})
+        if (frame.get('actor_scope')!='npc_only' or frame.get('source_ability')!=key
+                or frame.get('caster_entity_uuid')!=str(actor) or frame.get('native_actor_visible') is not True
+                or type(frame.get('world_frame')) is not int or frame['world_frame']<1
+                or type(frame.get('render_frame')) is not int or frame['render_frame']<1
+                or not result.get('family_render_audit',{}).get(key)):
+            raise ValueError('NPC Monarch capture must show the same real paid caster and source effect: '+key)
+        if key=='monarch_shadow_retinue':
+            prior=receipt.get('target_health_before');current=receipt.get('target_health_after')
+            bodies=receipt.get('deployed_body_types');visible=frame.get('visible_retainer_types')
+            if (receipt.get('functional_outcome')!='saved_retainer_deployed_and_damaged_hostile'
+                    or type(receipt.get('deployed_body_count')) is not int or not 1<=receipt['deployed_body_count']<=3
+                    or type(bodies) is not list or not bodies or len(bodies)!=len(set(bodies))
+                    or not set(bodies)<={'minecraft:skeleton','minecraft:phantom','minecraft:wolf','minecraft:polar_bear'}
+                    or type(visible) is not list or not visible or not set(visible)<=set(bodies)
+                    or any(type(value) not in (int,float) or not math.isfinite(value) for value in (prior,current))
+                    or not 0<=current<prior):
+                raise ValueError('Shadow retinue needs a real earned body, hostile damage and its visible native model: '+key)
+        elif receipt.get('functional_outcome')!='paid_manifestation_attributes_changed':
+            raise ValueError('Shadow manifestation must change actual native NPC attributes: '+key)
+        ability=next(a for a in catalog['abilities'] if a['id']==key)
+        for step in ability['operators']:
+            if step['type']=='transformation' and 'scale' in step:
+                actual=frame.get('client_actor_scale');baseline=receipt.get('base_scale')
+                if (any(type(value) not in (int,float) or not math.isfinite(value) or value<=0 for value in (actual,baseline))
+                        or abs(actual-baseline*step['scale'])>.01):
+                    raise ValueError('NPC Monarch transformation requires its own synchronized body scale: '+key)
+    return required
 
 
 def verify_capture_diagnostics(result, screenshots):
@@ -892,6 +1001,12 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)
+    verify_lineage_fixtures(CATALOG,result.get('family_lineage_fixtures',{}))
+    verify_material_fixtures(CATALOG,result.get('family_material_fixtures',{}))
+    verify_route_fixtures(CATALOG,result.get('family_route_fixtures',{}))
+    verify_monarch_field_outcomes(CATALOG,result)
+    verify_monarch_manifestation_frames(CATALOG,result)
+    verify_npc_monarch_gallery(CATALOG,result)
     verify_performance(result)
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)

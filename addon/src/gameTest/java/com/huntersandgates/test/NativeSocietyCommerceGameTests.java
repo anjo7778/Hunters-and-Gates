@@ -428,6 +428,19 @@ public final class NativeSocietyCommerceGameTests {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
             customer.state().golds=10_000;var smith=f.hunter("Recipe smith",50);
             LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
+            smith.professionalReputation=0;
+            var growthOwner=(com.huntersandgates.society.NativeGrowthCarrier)(Object)smith;
+            var careerGrowth=com.huntersandgates.society.NativeGrowthState.enroll(smith.hunterId,
+                    com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,
+                    smith.awakeningPower,smith.powerCeiling,smith.potential,
+                    smith.trainingSessions,smith.raids,smith.wins,f.cycle)
+                    .adoptBounded(smith.trainingSessions,smith.raids,smith.wins);
+            growthOwner.hg$setGrowth(careerGrowth);
+            long innate=smith.awakeningPower,cap=smith.powerCeiling,training=smith.trainingSessions;
+            int mastery=smith.level;
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPresentationBridge
+                    .publicProgressionLabel(f.server,smith.hunterId).equals("Apprentice Blacksmith"),
+                    "A professional's public proficiency reads existing reputation and completed work");
             customer.player.getInventory().setItem(0,new ItemStack(Items.IRON_INGOT,2));
             customer.player.getInventory().setItem(1,new ItemStack(Items.STICK,1));
             var result=CommerceService.commissionRecipe(customer.player,f.data,f.state,smith.hunterId,ResourceLocation.withDefaultNamespace("iron_sword"));
@@ -439,7 +452,21 @@ public final class NativeSocietyCommerceGameTests {
                             &&CommerceService.claimOrder(customer.player,f.data,f.state,result.id()).ok()
                             &&customer.player.getMainHandItem().is(Items.IRON_SWORD),
                     "The registered recipe's result appears only after its materials and finite paid work are consumed");
-            helper.assertTrue(smith.xp==0,"Professional work does not mint combat XP through a second progression owner");
+            var person=SocietyServices.state(f.server).life().person(smith.hunterId);
+            helper.assertTrue(smith.xp==0 && smith.level==mastery && smith.trainingSessions==training
+                            && smith.awakeningPower==innate && smith.powerCeiling==cap
+                            && careerGrowth.equals(growthOwner.hg$getGrowth())
+                            && person.workDays()==order.requiredWork && smith.professionalReputation==1,
+                    "Paid work earns only professional practice and reputation, preserving native combat mastery and bounded raw power");
+            var body=f.materialize(smith);
+            helper.assertTrue(body.getCustomName()!=null
+                            && body.getCustomName().getString().contains("Practiced Blacksmith")
+                            && !body.getCustomName().getString().contains("Lv."),
+                    "The actual native nameplate displays earned professional proficiency without a combat level");
+            int work=person.workDays();
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+order.requiredWork,8);
+            helper.assertTrue(person.workDays()==work && smith.professionalReputation==1 && smith.xp==0,
+                    "A repeated completion cannot replay career practice, professional reputation or combat experience");
         }
         helper.succeed();
     }

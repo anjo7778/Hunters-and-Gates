@@ -5,6 +5,7 @@ public final class GeneratedFamilyClientProbes {
     private GeneratedFamilyClientProbes() {}
     public static java.util.List<FamilyClientProbe> create() {
         return java.util.List.of(
+                scoped("destruction", new com.huntersandgates.families.destruction.clienttest.DestructionClientProbe()),
                 scoped("earth", new com.huntersandgates.families.earth.clienttest.EarthClientProbe()),
                 scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.clienttest.TreasuryClientProbe()),
                 scoped("sans", new com.huntersandgates.families.sans.clienttest.SansCastClientProbe())

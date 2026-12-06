@@ -1,0 +1,659 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.monarch.MonarchNativeAccess;
+import com.huntersandgates.monarch.MonarchRoster;
+import com.huntersandgates.monarch.MonarchRules;
+import com.huntersandgates.monarch.MonarchTechniques;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.progression.MasteryChallenge;
+import com.huntersandgates.progression.MasteryEvidence;
+import com.huntersandgates.progression.PowerProgression;
+import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.NativeMonarchState;
+import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.huntersandgates.society.NativeSocietyMonarchAccess;
+import com.huntersandgates.society.NativeSocietyPresentationBridge;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.util.VesselClaimSavedData;
+
+/**
+ * Real managed Hunters, native claims and paid effects. Four short authored fixture milestones
+ * exercise the actual mastery owner using confirmed combat damage; they do not replace or claim
+ * acceptance of the production multi-encounter mastery timetable. Career counters represent
+ * settled native training/raid outcomes and pass through the real native XP award observation.
+ */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyMonarchCombatGameTests {
+    @GameTest(template = "empty", batch = "huntersgates_monarch_frost_native", timeoutTicks = 340)
+    public static void earnedFrostAscensionFundsWinterAndRetainsPowerAcrossWorldModes(GameTestHelper helper) {
+        new Encounter(helper, "frost", "ice").start();
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_monarch_iron_native", timeoutTicks = 340)
+    public static void earnedIronAscensionFundsFiniteRebukeAndCleansItsManifestation(GameTestHelper helper) {
+        new Encounter(helper, "iron_body", "super_strength").start();
+    }
+
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_winter_interruptions", timeoutTicks = 200)
+    public static void briefHeatAndExitBetweenWinterPulsesResetShatterBuildup(GameTestHelper helper) {
+        new WinterInterruption(helper).start();
+    }
+
+    /** Physical target conditions and actual damage receipts only; no access to winter's exposure map. */
+    private static final class WinterInterruption implements AutoCloseable {
+        private static final ResourceKey<DamageType> NATIVE_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE,
+                ResourceLocation.fromNamespaceAndPath("sololeveling", "mage"));
+        final GameTestHelper helper;
+        final List<Float> damage = new ArrayList<>();
+        final List<Long> ticks = new ArrayList<>();
+        final List<String> transitions = new ArrayList<>();
+        final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
+        final Consumer<LivingDamageEvent.Post> observe = this::hit;
+        ManagedFamilyFixture fixture;
+        long nativeSkillsBefore;
+        boolean listening;
+        boolean closed;
+
+        WinterInterruption(GameTestHelper helper) { this.helper = helper; }
+
+        void start() {
+            guard(() -> {
+                fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("ice").orElseThrow());
+                fixture.hunter.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+                fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
+                fixture.target.getAttribute(Attributes.ARMOR).setBaseValue(0);
+                fixture.target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+                fixture.target.setHealth(1024);
+                var ability = PowerCatalog.get().abilities().get(MonarchTechniques.FROST_DOMAIN);
+                helper.assertTrue(fixture.prepareForAbility(ability)
+                                && NativeSocietyMonarchAccess.identity(fixture.hunter).filter("frost"::equals).isPresent(),
+                        "The focused winter fixture has earned its real native Frost claim");
+                // Native presence reconciliation can restore movement attributes after qualification,
+                // and native evasions can use direct impulses. No later transition assumes this pose.
+                for (var position : List.of(fixture.hunter.position(), fixture.hunter.position().add(0, 0, 6),
+                        fixture.hunter.position().add(0, 0, 16))) {
+                    var chunk = new ChunkPos(net.minecraft.core.BlockPos.containing(position));
+                    if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) {
+                        helper.getLevel().setChunkForced(chunk.x, chunk.z, true);
+                        forcedChunks.add(chunk);
+                    }
+                }
+                moveTarget(fixture.hunter.position().add(0, 0, 6), "initial inside");
+                NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, observe);
+                listening = true;
+                int before = fixture.fatigue();
+                nativeSkillsBefore = ((SocietyHunterProfile) fixture.profile).combatSkillsUsed;
+                helper.assertTrue(PowerEngine.castNpc(fixture.hunter, ability) && fixture.fatigue() > before
+                                && ((SocietyHunterProfile) fixture.profile).combatSkillsUsed == nativeSkillsBefore + 1,
+                        "The interrupted winter source starts through a paid native cast");
+                later(180, () -> helper.fail("The paid winter source did not finish six observed pulses: " + diagnostic()));
+            });
+        }
+
+        void hit(LivingDamageEvent.Post event) {
+            if (closed || event.getEntity() != fixture.target || event.getSource().getEntity() != fixture.hunter
+                    || !event.getSource().is(NATIVE_MAGIC) || event.getNewDamage() <= 0) return;
+            guard(() -> {
+                damage.add(event.getNewDamage());
+                ticks.add(helper.getLevel().getGameTime());
+                if (damage.size() == 1) {
+                    later(5, () -> {
+                        helper.assertTrue(damage.size() == 1, "Brief heat begins strictly between the first and second winter pulses: " + diagnostic());
+                        fixture.target.setRemainingFireTicks(6);
+                    });
+                    later(8, () -> {
+                        helper.assertTrue(damage.size() == 1,
+                                "No extra native magic hit changes the first interruption phase: " + diagnostic());
+                        helper.assertTrue(fixture.target.isOnFire(),
+                                "The hostile actually burns for several server ticks before the next pulse: " + diagnostic());
+                        fixture.target.clearFire();
+                    });
+                } else if (damage.size() == 3) {
+                    later(5, () -> {
+                        helper.assertTrue(damage.size() == 3, "The hostile leaves strictly between the third and fourth winter pulses: " + diagnostic());
+                        moveTarget(fixture.hunter.position().add(0, 0, 16), "leave live winter");
+                        helper.assertTrue(fixture.target.distanceToSqr(fixture.hunter) > 49,
+                                "The actual teleport places the hostile beyond the live seven-block field: " + diagnostic());
+                    });
+                    for (int delay : new int[]{6, 7, 8}) later(delay, () -> {
+                        helper.assertTrue(damage.size() == 3,
+                                "The brief physical exit occurs between the same third and fourth magic pulses: " + diagnostic());
+                        helper.assertTrue(fixture.target.distanceToSqr(fixture.hunter) > 49,
+                                "The hostile remains outside the live seven-block radius on each observed server tick: " + diagnostic());
+                        if (delay == 8) {
+                            moveTarget(fixture.hunter.position().add(0, 0, 6), "return live winter");
+                            helper.assertTrue(fixture.target.distanceToSqr(fixture.hunter) <= 49
+                                            && PowerCombat.hasLoadedLineOfSight(fixture.hunter, fixture.target),
+                                    "The actual return restores visible exposure before the fourth pulse: " + diagnostic());
+                        }
+                    });
+                } else if (damage.size() == 6) later(1, this::finish);
+            });
+        }
+
+        void finish() {
+            float ordinary = damage.getFirst();
+            helper.assertTrue(damage.size() == 6 && damage.subList(0, 5).stream().allMatch(value -> Math.abs(value - ordinary) < .05)
+                            && damage.get(5) > ordinary + 4,
+                    "Brief heat resets the first stack; brief exit resets the next two; only three subsequent uninterrupted pulses shatter: " + diagnostic());
+            for (int i = 1; i < ticks.size(); i++) helper.assertTrue(ticks.get(i) - ticks.get(i - 1) == 20,
+                    "Every real winter pulse still lands: interruption cannot pass merely by making an expected hit miss: " + diagnostic());
+            helper.assertTrue(fixture.cooldown(MonarchTechniques.FROST_DOMAIN)
+                            && ((SocietyHunterProfile) fixture.profile).combatSkillsUsed == nativeSkillsBefore + 1
+                            && PowerRuntime.activeTechniques(fixture.hunter, PowerCatalog.Operator.DOMAIN).contains(MonarchTechniques.FROST_DOMAIN),
+                    "The same paid source remains active without recasting or clearing its cooldown");
+            close();
+            helper.succeed();
+        }
+
+        void moveTarget(Vec3 point, String phase) {
+            helper.assertTrue(helper.getBounds().contains(point) && helper.getBounds().contains(point.add(0, 2, 0)),
+                    "Every physical winter transition stays inside its reserved arena: " + phase + " " + point);
+            var chunk = new ChunkPos(net.minecraft.core.BlockPos.containing(point));
+            if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) {
+                helper.getLevel().setChunkForced(chunk.x, chunk.z, true); forcedChunks.add(chunk);
+            }
+            fixture.target.setDeltaMovement(Vec3.ZERO);
+            fixture.target.teleportTo(point.x, point.y, point.z);
+            if (transitions.size() < 8) transitions.add(phase + "@" + helper.getLevel().getGameTime()
+                    + " caster=" + fixture.hunter.position() + " target=" + fixture.target.position());
+        }
+
+        String diagnostic() {
+            return "time=" + helper.getLevel().getGameTime() + " damage=" + damage + " ticks=" + ticks
+                    + " caster=" + fixture.hunter.position() + " target=" + fixture.target.position()
+                    + " distance2=" + fixture.target.distanceToSqr(fixture.hunter)
+                    + " caster_speed=" + fixture.hunter.getAttributeValue(Attributes.MOVEMENT_SPEED)
+                    + " caster_motion=" + fixture.hunter.getDeltaMovement() + " transitions=" + transitions;
+        }
+
+        void later(int delay, Runnable action) { helper.runAfterDelay(delay, () -> { if (!closed) guard(action); }); }
+        void guard(Runnable action) { try { action.run(); } catch (RuntimeException | Error failure) { close(); throw failure; } }
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            if (listening) NeoForge.EVENT_BUS.unregister(observe);
+            try { if (fixture != null) fixture.close(); }
+            finally { for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false); }
+        }
+    }
+
+    private static final class Encounter implements AutoCloseable {
+        final GameTestHelper helper;
+        final MinecraftServer server;
+        final String monarch;
+        final String family;
+        final String ordinary;
+        final String sovereign;
+        final String manifestation;
+        final PowerPolicy original;
+        final List<NativeSocietyCombatGameTests.Fixture> fixtures = new ArrayList<>();
+        final List<Float> sovereignDamage = new ArrayList<>();
+        final List<String> masteryTrace = new ArrayList<>();
+        final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
+        final Consumer<LivingDamageEvent.Post> outcomes = this::outcome;
+        final List<MasteryChallenge> milestones;
+        NativeSocietyCombatGameTests.Fixture main;
+        NativeSocietyCombatGameTests.Fixture rival;
+        Sheep bystander;
+        boolean listening;
+        boolean recordingSovereign;
+        boolean closed;
+        int nativeLevelBeforeProgress;
+        float reflectedHealth;
+        long identityLevel;
+
+        Encounter(GameTestHelper helper, String monarch, String family) {
+            this.helper = helper;
+            this.server = helper.getLevel().getServer();
+            this.monarch = monarch;
+            this.family = family;
+            ordinary = family + "_2";
+            sovereign = frost() ? MonarchTechniques.FROST_DOMAIN : MonarchTechniques.IRON_REBUKE;
+            manifestation = frost() ? MonarchTechniques.FROST_MANIFESTATION : MonarchTechniques.IRON_MANIFESTATION;
+            original = PowerPolicyServer.policy(server);
+            var kind = frost() ? MasteryEvidence.Kind.DOMAIN : MasteryEvidence.Kind.HIT;
+            milestones = List.of(PowerMastery.INTERMEDIATE, PowerMastery.ADVANCED, PowerMastery.EXPERT, PowerMastery.MASTER)
+                    .stream().map(stage -> new MasteryChallenge("monarch_fixture_" + stage.name().toLowerCase(java.util.Locale.ROOT),
+                            stage, Set.of(kind), Set.of(ordinary), 1, 1, 1, 20, .5, false)).toList();
+        }
+
+        boolean frost() { return monarch.equals("frost"); }
+
+        void start() {
+            guard(() -> {
+                policy(MonarchRules.Mode.LIVING_WORLD, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
+                helper.assertTrue(MonarchTechniques.npcReady(monarch), "The tested Monarch has its actual registered NPC combat kit");
+                main = fixture(0);
+                rival = fixture(24);
+                helper.assertTrue(PowerPolicyServer.ownedFamilies(server, PowerHolder.nativeHunter(main.profile().hunterId)).contains(family),
+                        "The real native acquisition owner recognizes the primary family");
+                completeCareer(main);
+                helper.assertTrue(carrier(main).hg$getMonarch().stage() == NativeMonarchState.Stage.TRIAL_COMPLETE
+                                && NativeSocietyMonarchAccess.identity(server, main.profile()).isEmpty(),
+                        "A completed native career trial alone cannot promote an ordinary family holder");
+                rejectedSovereign(main);
+
+                // Keep acquisition paused while real ordinary combat earns the fixture milestones.
+                // Existing family ownership and paid ordinary skills remain available.
+                policy(MonarchRules.Mode.PLAYER_EXCLUSIVE, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
+                NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, LivingDamageEvent.Post.class, outcomes);
+                listening = true;
+                long firstPaidCast = server.overworld().getGameTime();
+                for (var fixture : fixtures) {
+                    helper.assertTrue(PowerEngine.castNpc(fixture.hunter(), ability(ordinary)),
+                            "The ordinary training source is a real accepted native cast");
+                    helper.assertTrue(fixture.profile().combatFatigue > 0 && fixture.profile().combatSkillsUsed == 1,
+                            "The source pays native fatigue once before any earned mastery outcome");
+                }
+                if (!frost()) {
+                    for (int delay : new int[]{10, 31, 52, 73}) later(delay, () -> {
+                        for (var fixture : fixtures) {
+                            fixture.target().invulnerableTime = 0;
+                            helper.assertTrue(fixture.hunter().doHurtTarget(fixture.target()),
+                                    "A real native melee hit lands while the paid Overpower technique is active");
+                        }
+                    });
+                }
+                for (int delay : new int[]{20, 40, 60, 80}) later(delay, () -> {
+                    for (var fixture : fixtures) masteryTrace.add(diagnostic(fixture, ordinary));
+                });
+                // Domain pulses follow the world's clock, not this GameTest's start phase.
+                // Advance only after both real sources have produced their fourth accepted outcome.
+                later(1, () -> awaitConfirmedMastery(firstPaidCast));
+            });
+        }
+
+        void awaitConfirmedMastery(long firstPaidCast) {
+            boolean confirmed = fixtures.stream().allMatch(fixture ->
+                    PowerProgression.earned(fixture.hunter(), family) == PowerMastery.MASTER);
+            long now = server.overworld().getGameTime();
+            if (!confirmed) {
+                if (now - firstPaidCast >= 120) {
+                    com.mojang.logging.LogUtils.getLogger().error("Monarch fixture mastery diagnostics: {}", masteryTrace);
+                    helper.fail("The paid ordinary sources did not earn four confirmed mastery outcomes within 120 server ticks");
+                }
+                later(1, () -> awaitConfirmedMastery(firstPaidCast));
+                return;
+            }
+            qualify();
+            // Preserve the E-rank Hunter's original global action delay and its paid cooldowns.
+            // Subsequent checks follow the actual sovereign cast instead of a fixed test phase.
+            int untilNativeReady = (int) Math.max(1, firstPaidCast + 120 - now);
+            later(untilNativeReady, () -> {
+                castSovereign();
+                if (!frost()) {
+                    later(5, this::exhaustIronReserve);
+                    later(8, () -> helper.assertTrue(!PowerRuntime.activeTechniques(main.hunter(), PowerCatalog.Operator.BARRIER).contains(sovereign),
+                            "The finite Iron reserve retires after it is spent"));
+                }
+                later(120, this::manifest);
+                later(135, this::changeModes);
+                later(160, this::finish);
+            });
+        }
+
+        NativeSocietyCombatGameTests.Fixture fixture(int offset) {
+            var fixture = NativeSocietyCombatGameTests.fixture(helper, PowerFamily.fromId(family).orElseThrow());
+            fixtures.add(fixture);
+            var actor = fixture.hunter();
+            actor.setPos(actor.position().add(offset, 0, 0));
+            fixture.target().setPos(fixture.target().position().add(offset, 0, 0));
+            for (var entity : List.of(actor, fixture.target())) {
+                var chunk = new ChunkPos(entity.blockPosition());
+                if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) {
+                    helper.getLevel().setChunkForced(chunk.x, chunk.z, true);
+                    forcedChunks.add(chunk);
+                }
+            }
+            // Preserve actual native casting eligibility while keeping this scripted encounter still.
+            actor.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+            actor.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, helper.getLevel().getGameTime() + 10_000);
+            actor.getNavigation().stop();
+            fixture.target().getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
+            fixture.target().getAttribute(Attributes.ARMOR).setBaseValue(0);
+            fixture.target().getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+            fixture.target().setHealth(1024);
+            fixture.observer().player.connection.teleport(actor.getX(), actor.getY(), actor.getZ() - 3, 0, 0);
+            fixture.profile().presenceX = actor.getX();
+            NativeSocietyGrowthBridge.onNativeAward(fixture.profile(), 1);
+            helper.assertTrue(carrier(fixture).hg$getMonarch() != null
+                            && carrier(fixture).hg$getMonarch().stage() == NativeMonarchState.Stage.CANDIDATE
+                            && PowerProgression.earned(actor, family) == PowerMastery.BEGINNER,
+                    "A fresh native family holder begins with candidacy and unearned family mastery");
+            return fixture;
+        }
+
+        void outcome(LivingDamageEvent.Post event) {
+            if (event.getNewDamage() <= 0) return;
+            for (var fixture : fixtures) {
+                if (event.getEntity() != fixture.target() || event.getSource().getEntity() != fixture.hunter()) continue;
+                if (recordingSovereign && fixture == main) sovereignDamage.add(event.getNewDamage());
+                if (PowerProgression.earned(fixture.hunter(), family).ordinal() >= PowerMastery.MASTER.ordinal()
+                        || !PowerRuntime.activeTechniques(fixture.hunter(), frost() ? PowerCatalog.Operator.DOMAIN : PowerCatalog.Operator.BUFF).contains(ordinary)) return;
+                var kind = frost() ? MasteryEvidence.Kind.DOMAIN : MasteryEvidence.Kind.HIT;
+                PowerProgression.observe(fixture.hunter(), family, milestones,
+                        new MasteryEvidence(UUID.randomUUID(), fixture.hunter().getUUID(), fixture.target().getUUID(), ordinary,
+                                kind, server.overworld().getGameTime(), event.getNewDamage(), true, false, false));
+                return;
+            }
+        }
+
+        void completeCareer(NativeSocietyCombatGameTests.Fixture fixture) {
+            for (int i = 0; i < NativeMonarchState.REQUIRED_TRAINING; i++) train(fixture);
+            for (int i = 0; i < NativeMonarchState.REQUIRED_RAIDS; i++) {
+                fixture.profile().raids++;
+                if (i < NativeMonarchState.REQUIRED_WINS) fixture.profile().wins++;
+                fixture.profile().lastGateRank = 0;
+                HunterProgressionRules.awardXp(fixture.profile(), 20);
+            }
+        }
+
+        void train(NativeSocietyCombatGameTests.Fixture fixture) {
+            fixture.profile().trainingSessions++;
+            HunterProgressionRules.awardXp(fixture.profile(), 20);
+        }
+
+        void qualify() {
+            for (var fixture : fixtures) {
+                var progress = PowerProgression.get(fixture.hunter()).orElseThrow().families().get(family);
+                if (progress.earned() != PowerMastery.MASTER)
+                    com.mojang.logging.LogUtils.getLogger().error("Monarch fixture mastery diagnostics: {}", masteryTrace);
+                helper.assertTrue(progress.earned() == PowerMastery.MASTER && progress.completed().size() == 4
+                                && !progress.legacyAbilities().contains(sovereign)
+                                && !progress.legacyAbilities().contains(manifestation),
+                        "Four confirmed paid-combat milestones earn Master through the real individual progression owner: " + progress
+                                + " / " + diagnostic(fixture, ordinary));
+                PowerRuntime.clear(fixture.hunter());
+            }
+            // Earning a stage is not permission to ignore a lower effective world cap.
+            policy(MonarchRules.Mode.LIVING_WORLD, PowerPolicy.MasteryMode.RESTRICTED, PowerMastery.EXPERT);
+            NativeSocietyGrowthBridge.onNativeAward(main.profile(), 1);
+            helper.assertTrue(NativeSocietyMonarchAccess.identity(server, main.profile()).isEmpty()
+                            && carrier(main).hg$getMonarch().stage() == NativeMonarchState.Stage.TRIAL_COMPLETE,
+                    "An earned Master cannot ascend while its effective NPC mastery is capped below Master");
+            policy(MonarchRules.Mode.LIVING_WORLD, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
+            NativeSocietyGrowthBridge.onNativeAward(main.profile(), 1);
+            helper.assertTrue(NativeSocietyMonarchAccess.identity(main.hunter()).filter(monarch::equals).isPresent()
+                            && carrier(main).hg$getMonarch().stage() == NativeMonarchState.Stage.SOVEREIGN
+                            && MonarchNativeAccess.holdsClaim(server, main.profile().hunterId, claim()),
+                    "The qualifying saved character acquires the actual native world claim before sovereign identity is exposed");
+            var activated = carrier(main).hg$getGrowth().boundedProgress().monarch();
+            helper.assertTrue(activated.level() == 1 && activated.progress() == 0,
+                    "Ascension checkpoints all prior human career activity instead of awarding retroactive Monarch levels");
+            nativeLevelBeforeProgress = main.profile().level;
+            long awakening = main.profile().awakeningPower;
+            for (int i = 0; i < 25; i++) train(main);
+            var earned = carrier(main).hg$getGrowth().boundedProgress().monarch();
+            identityLevel = earned.level();
+            helper.assertTrue(identityLevel == 2 && earned.progress() == 0 && main.profile().awakeningPower > awakening
+                            && main.profile().level >= nativeLevelBeforeProgress,
+                    "New independent activity earns one Monarch level and projects power without replacing native mastery");
+            var loaded = SocietyHunterProfile.load(main.profile().save());
+            helper.assertTrue(((NativeGrowthCarrier) (Object) loaded).hg$getMonarch().equals(carrier(main).hg$getMonarch())
+                            && ((NativeGrowthCarrier) (Object) loaded).hg$getGrowth().equals(carrier(main).hg$getGrowth()),
+                    "The real native profile serializer retains sovereign ownership evidence and numeric progression together");
+            helper.assertTrue(NativeSocietyPresentationBridge.publicProgressionLabel(server, main.profile().hunterId).equals("Monarch Lv. 2"),
+                    "Public numeric progression appears only after a genuine claimed sovereign identity");
+
+            completeCareer(rival);
+            helper.assertTrue(carrier(rival).hg$getMonarch().stage() == NativeMonarchState.Stage.TRIAL_COMPLETE
+                            && NativeSocietyMonarchAccess.identity(server, rival.profile()).isEmpty()
+                            && VesselClaimSavedData.get(server.overworld()).count(claim()) == 1,
+                    "A second fully qualified native Hunter cannot duplicate the occupied unique Monarch slot");
+            rejectedSovereign(rival);
+        }
+
+        void castSovereign() {
+            int fatigue = main.profile().combatFatigue;
+            long used = main.profile().combatSkillsUsed;
+            recordingSovereign = true;
+            reacquireTarget(main);
+            helper.assertTrue(PowerEngine.castNpc(main.hunter(), ability(sovereign)),
+                    "The earned sovereign technique executes through the native cast transaction: " + diagnostic(main, sovereign));
+            helper.assertTrue(main.profile().combatFatigue > fatigue && main.profile().combatSkillsUsed == used + 1
+                            && !NativePowerStorage.state(main.hunter()).orElseThrow().ready(sovereign, server.overworld().getGameTime()),
+                    "The accepted Monarch technique pays native fatigue once and records its real cooldown");
+            int paid = main.profile().combatFatigue;
+            helper.assertTrue(!PowerEngine.castNpc(main.hunter(), ability(sovereign)) && main.profile().combatFatigue == paid,
+                    "A duplicate request neither repeats the technique nor spends again");
+            if (frost()) {
+                bystander = EntityType.SHEEP.create(helper.getLevel());
+                helper.assertTrue(bystander != null, "A passive bystander can be created");
+                bystander.setPos(main.hunter().position().add(2, 0, 0));
+                bystander.setNoAi(true);
+                bystander.setNoGravity(true);
+                helper.assertTrue(helper.getLevel().addFreshEntity(bystander), "The passive bystander enters the real domain area");
+            }
+        }
+
+        void rejectedSovereign(NativeSocietyCombatGameTests.Fixture fixture) {
+            var saved = NativePowerStorage.state(fixture.hunter()).orElseThrow();
+            int fatigue = fixture.profile().combatFatigue;
+            int effects = PowerRuntime.activeCount(fixture.hunter());
+            helper.assertTrue(!PowerEngine.castNpc(fixture.hunter(), ability(sovereign))
+                            && !PowerEngine.execute(fixture.hunter(), ability(sovereign))
+                            && !PowerEngine.castNpc(fixture.hunter(), ability(manifestation))
+                            && saved.equals(NativePowerStorage.state(fixture.hunter()).orElseThrow())
+                            && fatigue == fixture.profile().combatFatigue && effects == PowerRuntime.activeCount(fixture.hunter()),
+                    "An ordinary candidate cannot bypass exact sovereign ownership through native or direct execution");
+        }
+
+        void exhaustIronReserve() {
+            var actor = main.hunter();
+            actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
+            actor.setHealth(1024);
+            reflectedHealth = main.target().getHealth();
+            var incoming = hostileHit(80);
+            helper.assertTrue(incoming != null && !incoming.isCanceled() && incoming.getAmount() > 0,
+                    "A real hostile native attack reaches the paid Iron defense: "
+                            + (incoming == null ? "no event" : "canceled=" + incoming.isCanceled() + ", amount=" + incoming.getAmount()));
+            helper.assertTrue(actor.getHealth() < 1024 && main.target().getHealth() < reflectedHealth,
+                    "Finite mitigation leaves incoming damage and creates an actual permitted close-range counterhit");
+        }
+
+        void manifest() {
+            int fatigue = main.profile().combatFatigue;
+            reacquireTarget(main);
+            helper.assertTrue(PowerEngine.castNpc(main.hunter(), ability(manifestation)) && main.profile().combatFatigue > fatigue,
+                    "Manifestation is separately paid through the existing native resource owner");
+            var key = ResourceLocation.fromNamespaceAndPath("huntersgates", manifestation);
+            helper.assertTrue(main.hunter().getAttribute(Attributes.ARMOR).getModifier(key) != null
+                            && main.hunter().getAttribute(Attributes.ATTACK_DAMAGE).getModifier(key) != null,
+                    "The live manifested form owns real native armor and attack attribute modifiers");
+            if (!frost()) {
+                float before = main.target().getHealth();
+                hostileHit(10);
+                helper.assertTrue(main.target().getHealth() == before,
+                        "Spending the finite reserve cannot manufacture a new counterhit from a later incoming attack");
+            }
+        }
+
+        void changeModes() {
+            long awakening = main.profile().awakeningPower;
+            long ceiling = main.profile().powerCeiling;
+            var numeric = carrier(main).hg$getGrowth().boundedProgress().monarch();
+            policy(MonarchRules.Mode.PLAYER_EXCLUSIVE, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
+            for (int i = 0; i < 6; i++) train(main);
+            helper.assertTrue(NativeSocietyMonarchAccess.identity(main.hunter()).filter(monarch::equals).isPresent()
+                            && carrier(main).hg$getGrowth().boundedProgress().monarch().equals(numeric),
+                    "Player-exclusive acquisition preserves existing ownership but checkpoints future NPC Monarch activity without awards");
+            policy(MonarchRules.Mode.LEGACY, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
+            for (int i = 0; i < 6; i++) train(main);
+            HunterProgressionRules.recalculatePower(main.profile());
+            helper.assertTrue(NativeSocietyMonarchAccess.identity(main.hunter()).filter(monarch::equals).isPresent()
+                            && main.profile().awakeningPower == awakening && main.profile().powerCeiling == ceiling
+                            && carrier(main).hg$getGrowth().boundedProgress().monarch().equals(numeric)
+                            && PowerRuntime.activeTechniques(main.hunter(), PowerCatalog.Operator.TRANSFORMATION).contains(manifestation),
+                    "Pausing future progression retains earned identity, projected power and the existing paid form");
+            restoreUnchangedProfile(numeric, awakening, ceiling);
+            policy(MonarchRules.Mode.LIVING_WORLD, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
+            NativeSocietyGrowthBridge.onNativeAward(main.profile(), 1);
+            helper.assertTrue(carrier(main).hg$getGrowth().boundedProgress().monarch().equals(numeric),
+                    "Re-enabling the world cannot replay activity from either paused NPC progression mode");
+            train(main);
+            var next = carrier(main).hg$getGrowth().boundedProgress().monarch();
+            helper.assertTrue(next.level() == identityLevel && next.progress() == 4,
+                    "Only one new post-resume native training outcome advances the saved independent Monarch progress");
+        }
+
+        void restoreUnchangedProfile(com.huntersandgates.society.NpcMonarchProgress numeric, long awakening, long ceiling) {
+            var originalProfile = main.profile();
+            var loaded = SocietyHunterProfile.load(originalProfile.save());
+            helper.assertTrue(NativeSocietyMonarchAccess.identity(server, loaded).isEmpty()
+                            && loaded.awakeningPower < awakening,
+                    "An unpublished decoded profile cannot authenticate itself or recursively reopen its native owner");
+            try {
+                main.data().putHunterProfile(loaded);
+                NativeSocietyGrowthBridge.start(server);
+                int pages = (main.data().allHunterProfiles().size() + 31) / 32 + 1;
+                for (int page = 0; page < pages; page++) NativeSocietyGrowthBridge.tick(server);
+                helper.assertTrue(loaded.awakeningPower == awakening && loaded.powerCeiling == ceiling
+                                && ((NativeGrowthCarrier) (Object) loaded).hg$getGrowth().boundedProgress().monarch().equals(numeric)
+                                && loaded.trainingSessions == originalProfile.trainingSessions && loaded.raids == originalProfile.raids,
+                        "Bounded reconciliation restores earned projection after real profile reload while progression is paused and counters are unchanged");
+            } finally {
+                main.data().putHunterProfile(originalProfile);
+            }
+        }
+
+        void finish() {
+            if (frost()) {
+                helper.assertTrue(sovereignDamage.size() >= 3
+                                && sovereignDamage.get(2) > sovereignDamage.get(0) * 2
+                                && main.target().hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                        "The actual winter pulses build exposure into a stronger third hit and apply owned slowing: " + sovereignDamage);
+                helper.assertTrue(bystander.getHealth() == bystander.getMaxHealth()
+                                && !bystander.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                        "Native hostility protects a real passive bystander inside the winter radius");
+            }
+            int fatigue = main.profile().combatFatigue;
+            PowerCombat.clear(main.hunter());
+            PowerRuntime.clear(main.hunter());
+            var key = ResourceLocation.fromNamespaceAndPath("huntersgates", manifestation);
+            helper.assertTrue(PowerRuntime.activeCount(main.hunter()) == 0
+                            && main.hunter().getAttribute(Attributes.ARMOR).getModifier(key) == null
+                            && main.hunter().getAttribute(Attributes.ATTACK_DAMAGE).getModifier(key) == null
+                            && main.profile().combatFatigue == fatigue
+                            && NativeSocietyMonarchAccess.identity(main.hunter()).filter(monarch::equals).isPresent(),
+                    "Session cleanup retires temporary native modifiers without refunding payment or erasing earned ownership");
+            if (frost()) helper.assertTrue(!main.target().hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                    "Winter cleanup removes its own remaining target slowing");
+            UUID mainId = main.profile().hunterId;
+            UUID rivalId = rival.profile().hunterId;
+            String claim = claim();
+            close();
+            helper.assertTrue(!MonarchNativeAccess.holdsClaim(server, mainId, claim)
+                            && !MonarchNativeAccess.holdsClaim(server, rivalId, claim)
+                            && PowerPolicyServer.policy(server).equals(original),
+                    "Fixture cleanup releases only its native claims and restores the prior world policy");
+            helper.succeed();
+        }
+
+        void policy(MonarchRules.Mode mode, PowerPolicy.MasteryMode mastery, PowerMastery cap) {
+            var before = PowerPolicyServer.policy(server);
+            var families = new LinkedHashMap<>(before.families());
+            var existing = families.get(family);
+            families.put(family, new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED, existing.rarity(),
+                    existing.playerWeight(), existing.npcWeight(), true, false, new PowerPolicy.MasteryRule(mastery, cap)));
+            var next = new PowerPolicy(families, before.playerPools(), before.npcPools(), before.npcMastery(), before.playerStart(),
+                    new MonarchRules(mode, false, 1_000_000));
+            PowerPolicyServer.update(server, PowerPolicyServer.revision(server), next);
+            helper.assertTrue(PowerPolicyServer.policy(server).equals(next), "The isolated test world policy commits through its existing owner");
+        }
+
+        String claim() { return MonarchNativeAccess.claimKey(MonarchRoster.byId(monarch).orElseThrow()).orElseThrow(); }
+        LivingIncomingDamageEvent hostileHit(float amount) {
+            LivingIncomingDamageEvent[] observed = {null};
+            Consumer<LivingIncomingDamageEvent> seedReaction = event -> {
+                if (event.getEntity() != main.hunter() || event.getSource().getEntity() != main.target()) return;
+                observed[0] = event;
+                // The same native miss roll used by NativeSocietyKineticGameTests keeps
+                // an unrelated random Fighter dodge from replacing the defense under test.
+                // The original reaction still executes; no event or guard is bypassed.
+                main.hunter().level().random.setSeed(2048L);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, LivingIncomingDamageEvent.class, seedReaction);
+            try {
+                main.hunter().invulnerableTime = 0;
+                main.hunter().hurt(main.hunter().damageSources().mobAttack(main.target()), amount);
+                return observed[0];
+            } finally {
+                NeoForge.EVENT_BUS.unregister(seedReaction);
+            }
+        }
+        void reacquireTarget(NativeSocietyCombatGameTests.Fixture fixture) {
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.validTarget(fixture.hunter(), fixture.target()),
+                    "The encounter target remains genuinely eligible before the next scripted native cast: " + diagnostic(fixture, sovereign));
+            fixture.hunter().setTarget(fixture.target());
+        }
+        String diagnostic(NativeSocietyCombatGameTests.Fixture fixture, String abilityId) {
+            var hunter = fixture.hunter();
+            return "time=" + server.overworld().getGameTime() + " actor=" + hunter.position()
+                    + " target=" + fixture.target().position() + " hp=" + fixture.target().getHealth()
+                    + " removed=" + hunter.isRemoved() + " currentTarget=" + hunter.getTarget()
+                    + " admitted=" + PowerCombat.canUseAbility(hunter, abilityId)
+                    + " targetValid=" + com.huntersandgates.society.NativeSocietyPowerBridge.validTarget(hunter, fixture.target())
+                    + " active=" + PowerRuntime.activeTechniques(hunter, PowerCatalog.Operator.DOMAIN, PowerCatalog.Operator.BUFF)
+                    + " fatigue=" + fixture.profile().combatFatigue + " ready=" + NativePowerStorage.state(hunter).orElseThrow().ready(abilityId, server.overworld().getGameTime());
+        }
+        PowerCatalog.Ability ability(String id) { return PowerCatalog.get().abilities().get(id); }
+        NativeGrowthCarrier carrier(NativeSocietyCombatGameTests.Fixture fixture) { return (NativeGrowthCarrier) (Object) fixture.profile(); }
+        void later(int ticks, Runnable work) { helper.runAfterDelay(ticks, () -> { if (!closed) guard(work); }); }
+        void guard(Runnable work) { try { work.run(); } catch (RuntimeException | Error failure) { close(); throw failure; } }
+
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            if (listening) NeoForge.EVENT_BUS.unregister(outcomes);
+            if (bystander != null) bystander.discard();
+            try {
+                for (var fixture : fixtures) {
+                    VesselClaimSavedData.get(server.overworld()).release(fixture.profile().hunterId);
+                    fixture.hunter().setDeltaMovement(Vec3.ZERO);
+                    fixture.close();
+                }
+            } finally {
+                for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
+                PowerPolicyServer.update(server, PowerPolicyServer.revision(server), original);
+            }
+        }
+    }
+}

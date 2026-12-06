@@ -174,6 +174,8 @@ public final class RenderedClientSmoke {
     private Map<String,Object> operationsClickDiagnostic=Map.of();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final Set<String> focusedGallery=focusedGallerySelection();
+    private Boolean hudBeforeFocusedGallery;
+    private CameraType cameraBeforeFocusedGallery;
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
@@ -260,6 +262,13 @@ public final class RenderedClientSmoke {
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryNativeDenied=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryQualificationFixtures=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> galleryLineageFixtures=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> galleryMaterialFixtures=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> galleryRouteFixtures=new LinkedHashMap<>();
+    private volatile com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope galleryMonarchQualification;
+    private volatile com.huntersandgates.test.monarch.MonarchLineageFixture.Scope galleryLineageQualification;
+    private volatile com.huntersandgates.test.monarch.MonarchMaterialFixture.Scope galleryMaterialFixture;
+    private volatile com.huntersandgates.test.monarch.MonarchRouteFixture.Scope galleryRouteFixture;
     private final Map<String,Set<String>> galleryNativeModels=new LinkedHashMap<>();
     private double galleryMana;
     private double galleryBaseScale=1;
@@ -271,7 +280,7 @@ public final class RenderedClientSmoke {
     private boolean directionalTarget;
     // Retain only the current real target so a lethal hit remains observable
     // even if its normal death removal precedes the next fixture poll.
-    private Husk galleryProjectileTarget;
+    private net.minecraft.world.entity.LivingEntity galleryProjectileTarget;
     private float galleryTargetHealth;
     // Accessed only by the owning integrated server thread. Keep only the exact
     // native actors created by our explicit fixtures out of background cleanup.
@@ -423,7 +432,8 @@ public final class RenderedClientSmoke {
         action("select Sans directly", () -> clickWidget("Sans"));
         action("verify owner initial Sans choice", () -> check(settingsScreen().draft().playerStart().mode() == PowerPolicy.StartMode.FAMILY
                 && settingsScreen().draft().playerStart().familyId().equals("sans"), "Creation editor did not retain the selected initial family"));
-        action("open creation NPC mastery page", () -> clickWidget("NPC mastery"));
+        action("open creation NPC mastery page", () -> { clickWidget("NPC mastery"); settingsRuleList().setScrollAmount(0); });
+        waitFor("scroll creation world mastery into the native list viewport", () -> revealSettingsWidget("Balanced"));
         action("open world mastery choices", () -> clickWidget("Balanced"));
         action("select unrestricted draft mode", () -> clickWidget("Unrestricted"));
         action("open world mastery choices again", () -> clickWidget("Unrestricted"));
@@ -1729,8 +1739,15 @@ public final class RenderedClientSmoke {
                 &&!mc.player.noPhysics&&mc.player.onGround());
     }
     private void planFamilyGallery(){
+        if(!focusedGallery.isEmpty())action("hide ordinary GUI for focused Monarch world captures",()->{
+            hudBeforeFocusedGallery=mc.options.hideGui;cameraBeforeFocusedGallery=mc.options.getCameraType();
+            mc.options.hideGui=true;mc.getToasts().clear();
+        });
         for(var skill:PowerCatalog.get().abilities().values()){
             if(LEGACY_GALLERY.contains(skill.id())||!focusedGallery.isEmpty()&&!focusedGallery.contains(skill.id()))continue;
+            if(com.huntersandgates.monarch.MonarchTechniques.npcOnly(skill.id())){
+                planNpcMonarchGallery(skill);continue;
+            }
             String id=skill.id();
             boolean projectile=skill.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.PROJECTILE);
             boolean projectionFormation=id.equals("weapon_projection_authority");
@@ -1745,6 +1762,7 @@ public final class RenderedClientSmoke {
                 throw new IllegalStateException("Family EXTENSION requires a client acceptance probe: "+id);
             action("gallery clear family frame observers "+id,()->familyFrameObservers.clear());
             serverAction("gallery setup "+id,p->{
+                closeMonarchQualification();
                 PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
                 p.serverLevel().getEntitiesOfClass(PowerDecoyEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerDecoyEntity::discard);
                 p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerEffectEntity::discard);
@@ -1755,12 +1773,22 @@ public final class RenderedClientSmoke {
                 vars(p).PskillPage=1;vars(p).combatmode=true;
                 PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
                 grantFixtureMastery(p,skill.family());
+                if(com.huntersandgates.test.monarch.MonarchQualificationFixture.supports(id)){
+                    galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(p,id);
+                    galleryQualificationFixtures.put(id,galleryMonarchQualification.evidence());
+                    galleryLineageQualification=com.huntersandgates.test.monarch.MonarchLineageFixture.prepare(p,id);
+                    var lineage=galleryLineageQualification.evidence();
+                    if(lineage.get("certificate_ids") instanceof List<?> ids&&!ids.isEmpty())galleryLineageFixtures.put(id,lineage);
+                }
                 if(com.huntersandgates.families.sans.clienttest.SansClientQualificationFixture.supports(id))
                     galleryQualificationFixtures.put(id,com.huntersandgates.families.sans.clienttest.SansClientQualificationFixture.prepare(p,id));
                 PowerProfiles.ensureAwakening(p);
                 check(NativeHunterAccess.equip(p,ability(id),1),"Cannot equip native gallery skill: "+id);
                 AbilityCooldowns.clear(p,"huntersgates",id);
                 var tool=new ItemStack(Items.IRON_SWORD);tool.setDamageValue(100);p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.containerMenu.broadcastChanges();
+                galleryMaterialFixture=com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(p,p,id);
+                galleryRouteFixture=com.huntersandgates.test.monarch.MonarchRouteFixture.prepare(p,id);
+                galleryRouteFixture.beforeCast();
                 if(skill.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
                 if(projectile)validateProjectileGalleryDistance(skill);
                 if(projectionFormation){
@@ -1769,7 +1797,12 @@ public final class RenderedClientSmoke {
                     check(speed>0&&formation.integer("lifetime",70)>formation.integer("charge_ticks",16)+Math.ceil(12/speed)+2,
                             "Projection fixture target exceeds original formation lifetime");
                 }
-                spawnTarget(p,id.equals("sans_gaster_colossus")?15:projectile?p.getZ()+GALLERY_PROJECTILE_DISTANCE:projectionFormation?p.getZ()+12:5);
+                if(id.equals(com.huntersandgates.monarch.MonarchTechniques.PLAGUE_DOMAIN)){
+                    var susceptible=EntityType.PILLAGER.create(p.serverLevel());check(susceptible!=null,"The Plague gallery needs a genuine non-undead hostile");
+                    susceptible.setPos(.5,81,5);susceptible.setNoAi(true);susceptible.setNoGravity(true);susceptible.setPersistenceRequired();
+                    susceptible.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);susceptible.setHealth(500);
+                    check(p.serverLevel().addFreshEntity(susceptible),"The actual poison-susceptible hostile joins");targetId=susceptible.getUUID();
+                }else spawnTarget(p,id.equals("sans_gaster_colossus")?15:projectile?p.getZ()+GALLERY_PROJECTILE_DISTANCE:projectionFormation?p.getZ()+12:5);
                 galleryProjectileTarget=projectile?target(p):null;galleryTargetHealth=projectile?galleryProjectileTarget.getHealth():0;
                 target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))target(p).setPos(.5,81,12);
@@ -1817,6 +1850,12 @@ public final class RenderedClientSmoke {
             action("gallery native input "+id,()->{galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);});
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;
+                if(galleryMaterialFixture!=null&&galleryMaterialFixture.supplied()){
+                    galleryMaterialFixture.verifySpent();galleryMaterialFixtures.put(id,galleryMaterialFixture.evidence());
+                }
+                if(galleryRouteFixture!=null&&galleryRouteFixture.active()){
+                    galleryRouteFixture.verifyPlaced();galleryRouteFixtures.put(id,galleryRouteFixture.evidence());
+                }
                 var evidence=new LinkedHashMap<String,Object>();evidence.put("mana_before",galleryMana);evidence.put("mana_after",HunterMana.current(p));evidence.put("action_locked",com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p));evidence.put("evolution_eligible",PowerEvolution.canUse(p,skill));evidence.put("runtime_states",PowerRuntime.activeCount(p));evidence.put("operation_states",PowerOperations.activeCount(p));
                 evidence.put("base_scale",galleryBaseScale);evidence.put("source_fx",p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96),e->e.sourceAbility().equals(id)).size());
                 if(PowerSustain.autonomous(skill)){
@@ -1854,6 +1893,20 @@ public final class RenderedClientSmoke {
                 galleryCasts.add(id);return true;
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
+            if(id.equals(com.huntersandgates.monarch.MonarchTechniques.PLAGUE_DOMAIN))
+                serverAwait("gallery real susceptible Plague infection "+id,p->{
+                    var hostile=target(p);if(!hostile.hasEffect(net.minecraft.world.effect.MobEffects.POISON)||hostile.getHealth()>=hostile.getMaxHealth())return false;
+                    var receipt=new LinkedHashMap<String,Object>();((Map<?,?>)galleryGameplay.get(id)).forEach((key,value)->receipt.put(key.toString(),value));
+                    receipt.put("poison_susceptible_target","minecraft:pillager");receipt.put("actual_poison_infection",true);
+                    receipt.put("target_health_before",hostile.getMaxHealth());receipt.put("target_health_after",hostile.getHealth());galleryGameplay.put(id,receipt);return true;
+                });
+            if(id.equals(com.huntersandgates.monarch.MonarchTechniques.CREATION_WORKSHOP))
+                serverAwait("gallery real finite workshop repair "+id,p->{
+                    var item=p.getMainHandItem();if(!item.is(Items.IRON_SWORD)||item.getDamageValue()>=100)return false;
+                    var receipt=new LinkedHashMap<String,Object>();((Map<?,?>)galleryGameplay.get(id)).forEach((key,value)->receipt.put(key.toString(),value));
+                    receipt.put("original_worn_item_repaired",true);receipt.put("item_damage_before",100);
+                    receipt.put("item_damage_after",item.getDamageValue());galleryGameplay.put(id,receipt);return true;
+                });
             if(!deferredProbe)familyProbe.ifPresent(probe->probe.plan(familyProbeHost(skill),skill));
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
             if(projectile)serverAwait("gallery real projectile damages target "+id,p->{
@@ -1921,14 +1974,57 @@ public final class RenderedClientSmoke {
                 action("family probe assertions observed "+id,()->check(
                         !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
             }
+            if(com.huntersandgates.test.monarch.MonarchQualificationFixture.supports(id))
+                serverAction("restore original native Monarch qualification fixture "+id,p->closeMonarchQualification());
         }
         serverAction("restore native test progression after Authority gallery",p->{
+            closeMonarchQualification();
             PowerCombat.clear(p);clearConstructs(p);clearTargets(p);p.removeAllEffects();p.setHealth(p.getMaxHealth());p.noPhysics=false;
             if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
             galleryProjectileTarget=null;
             vars(p).Player=false;vars(p).Level=1;vars(p).prevLevel=1;vars(p).syncPlayerVariables(p);
         });
         action("clear final family frame observers",()->familyFrameObservers.clear());
+        if(!focusedGallery.isEmpty())action("restore original GUI and camera after focused Monarch captures",this::restoreFocusedGalleryPresentation);
+    }
+
+    private void restoreFocusedGalleryPresentation(){
+        if(hudBeforeFocusedGallery!=null){mc.options.hideGui=hudBeforeFocusedGallery;hudBeforeFocusedGallery=null;}
+        if(cameraBeforeFocusedGallery!=null){mc.options.setCameraType(cameraBeforeFocusedGallery);cameraBeforeFocusedGallery=null;}
+    }
+
+    private void closeMonarchQualification(){
+        var lineage=galleryLineageQualification;
+        var scope=galleryMonarchQualification;
+        var materials=galleryMaterialFixture;
+        var routes=galleryRouteFixture;
+        galleryLineageQualification=null;galleryMonarchQualification=null;galleryMaterialFixture=null;galleryRouteFixture=null;
+        try{if(routes!=null)routes.close();}finally{try{if(materials!=null)materials.close();}finally{try{if(lineage!=null)lineage.close();}finally{if(scope!=null)scope.close();}}}
+    }
+
+    /** The Shadow adapters use actual saved native NPCs and a separate actor-scoped receipt. */
+    private void planNpcMonarchGallery(PowerCatalog.Ability skill){
+        String id=skill.id();
+        action("require optional native NPC Monarch renderer "+id,()->check(ModList.get().isLoaded("hunter_society"),
+                "NPC-only Shadow rendering requires the actual optional Society integration"));
+        serverAwait("native society ready for NPC Monarch "+id,NativeSocietyClientProbe::ready);
+        action("clear family frame observers for NPC Monarch "+id,()->familyFrameObservers.clear());
+        serverAction("NPC Monarch gallery setup "+id,p->{
+            closeMonarchQualification();PowerCombat.clear(p);clearConstructs(p);clearTargets(p);resetPosition(p);
+            protectedNativeHunters.add(NativeSocietyMonarchClientProbe.prepare(p,skill));
+        });
+        waitFor("NPC Monarch actor synchronized "+id,()->clientEntity(NativeSocietyMonarchClientProbe.actorId()) instanceof net.solocraft.entity.HunterEntity);
+        action("NPC Monarch gallery arm "+id,()->{
+            mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);
+            FamilyRenderAudit.reset(id);beginCapture("npc_family_"+id,-1);captureSource=id;captureAfterFrames=worldFrames+3;
+        });
+        serverAction("NPC Monarch paid native cast "+id,NativeSocietyMonarchClientProbe::cast);
+        serverAwait("NPC Monarch actual gameplay outcome "+id,NativeSocietyMonarchClientProbe::observeOutcome);
+        waitFor("NPC Monarch actual actor render "+id,()->screenshots.containsKey("npc_family_"+id)&&FamilyRenderAudit.saw(id));
+        serverAction("NPC Monarch fixture cleanup "+id,p->{
+            var actor=NativeSocietyMonarchClientProbe.actorId();
+            try{NativeSocietyMonarchClientProbe.cleanup(p);}finally{protectedNativeHunters.remove(actor);}
+        });
     }
 
     private void planNativeQualificationDenied(PowerCatalog.Ability skill){
@@ -3182,7 +3278,8 @@ public final class RenderedClientSmoke {
         waitFor("explicit settings reload adopts current revision", () -> !settingsScreen().pending()
                 && settingsScreen().resultStatus().equals("loaded") && settingsScreen().revision() == settingsConflictRevision
                 && settingsScreen().draft().family("lightning").playerWeight() == 4);
-        action("open in-game NPC mastery settings", () -> clickWidget("NPC mastery"));
+        action("open in-game NPC mastery settings", () -> { clickWidget("NPC mastery"); settingsRuleList().setScrollAmount(0); });
+        waitFor("scroll live world mastery into the native list viewport", () -> revealSettingsWidget("Restricted"));
         action("open live world mastery choices", () -> clickWidget("Restricted"));
         action("choose balanced NPC mastery through native control", () -> clickWidget("Balanced"));
         screenCapture("settings_mastery");
@@ -3572,6 +3669,28 @@ public final class RenderedClientSmoke {
             }).toList());
         }
         return Map.copyOf(state);
+    }
+
+    /** Native wheel input reveals an existing settings control; its later click still routes through the screen. */
+    private boolean revealSettingsWidget(String message) {
+        var screen = settingsScreen();
+        var list = settingsRuleList();
+        var widget = widgets(list.children()).stream()
+                .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
+                .findFirst().orElseThrow(() -> new IllegalStateException("Missing native settings control: " + message));
+        if (widget.getX() >= list.getX() && widget.getRight() <= list.getRight()
+                && widget.getY() >= list.getY() && widget.getBottom() <= list.getBottom()) return true;
+        double before = list.getScrollAmount();
+        // Unrendered offscreen rows initially have zero coordinates. Start by scrolling down;
+        // each poll follows an actual frame, so row placement and native clipping remain authoritative.
+        screen.mouseScrolled(list.getX() + list.getWidth() / 2.0, list.getY() + list.getHeight() / 2.0, 0, -1);
+        check(list.getScrollAmount() != before, "Native list could not reveal settings control: " + message);
+        return false;
+    }
+
+    private AbstractSelectionList<?> settingsRuleList() {
+        return settingsScreen().children().stream().filter(AbstractSelectionList.class::isInstance)
+                .map(child -> (AbstractSelectionList<?>) child).findFirst().orElseThrow();
     }
 
     private void clickWidget(String message) {
@@ -4081,13 +4200,15 @@ public final class RenderedClientSmoke {
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
     private void beginCapture(String name, int kind) {
+        if(hudBeforeFocusedGallery!=null&&kind!=-2)mc.getToasts().clear();
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
         } else if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
                 ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep")){
             mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
-        } else if(!name.equals("tournament_arena"))mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else if(!focusedGallery.isEmpty()&&name.startsWith("npc_family_monarch_"))mc.options.setCameraType(CameraType.FIRST_PERSON);
+        else if(!name.equals("tournament_arena"))mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;
         captureName = name;
@@ -4125,6 +4246,13 @@ public final class RenderedClientSmoke {
             captureViewApplied = true;
             return;
         }
+        if(!focusedGallery.isEmpty()&&captureSource!=null&&com.huntersandgates.monarch.MonarchTechniques.npcOnly(captureSource)){
+            var actor=clientEntity(NativeSocietyMonarchClientProbe.actorId());if(actor==null)return;
+            Vec3 direction=actor.position().add(0,actor.getBbHeight()*.55,0).subtract(mc.player.getEyePosition());
+            event.setYaw((float)Math.toDegrees(Math.atan2(-direction.x,direction.z)));
+            event.setPitch((float)-Math.toDegrees(Math.atan2(direction.y,Math.hypot(direction.x,direction.z))));
+            event.setRoll(0);captureViewApplied=true;return;
+        }
         // NeoForge fires this event BEFORE Camera.setup applies its third-person
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
@@ -4137,6 +4265,7 @@ public final class RenderedClientSmoke {
     }
 
     private void disconnectTestWorld() {
+        restoreFocusedGalleryPresentation();
         // Match vanilla PauseScreen: close the actual transport first.
         // Minecraft.disconnect alone waits for a server that was never notified.
         if (mc.level != null) mc.level.disconnect();
@@ -4247,10 +4376,11 @@ public final class RenderedClientSmoke {
         p.serverLevel().addFreshEntity(target);
         return target;
     }
-    private Husk target(ServerPlayer p) {
-        return (Husk) p.serverLevel().getEntity(targetId);
+    private net.minecraft.world.entity.LivingEntity target(ServerPlayer p) {
+        return (net.minecraft.world.entity.LivingEntity) p.serverLevel().getEntity(targetId);
     }
-    private static void clearTargets(ServerPlayer p) {
+    private void clearTargets(ServerPlayer p) {
+        if(targetId!=null){var exact=p.serverLevel().getEntity(targetId);if(exact!=null)exact.discard();}
         p.serverLevel().getEntitiesOfClass(Husk.class, p.getBoundingBox().inflate(96)).forEach(Husk::discard);
     }
 
@@ -4377,6 +4507,7 @@ public final class RenderedClientSmoke {
         FormationPerformanceProbe.rendered(event);
         MonsterClientProbe.frame(event.getFrustum());
         SanctuaryClientProbe.frame(event.getFrustum());
+        if(ModList.get().isLoaded("hunter_society"))NativeSocietyMonarchClientProbe.frame(event.getFrustum());
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -4796,8 +4927,24 @@ public final class RenderedClientSmoke {
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank())
                 .anyMatch(s->!FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model",""))))return;
-        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
-        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
+        boolean npcMonarchCapture=captureSource!=null&&com.huntersandgates.monarch.MonarchTechniques.npcOnly(captureSource);
+        if(npcMonarchCapture&&!NativeSocietyMonarchClientProbe.frameReady(captureSource)){captureRejected(CaptureBlocker.FAMILY_CONDITION);return;}
+        if(npcMonarchCapture&&!focusedGallery.isEmpty()&&(!captureViewApplied
+                ||mc.options.getCameraType()!=CameraType.FIRST_PERSON
+                ||!(NativeSocietyMonarchClientProbe.frameEvidence().get("native_actor_center_dot") instanceof Number dot)||dot.doubleValue()<.98)){
+            captureRejected(CaptureBlocker.CAMERA_NOT_APPLIED);return;
+        }
+        if(captureSource!=null&&!npcMonarchCapture&&mc.player==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
+        double capturedActorScale=npcMonarchCapture?((Number)NativeSocietyMonarchClientProbe.frameEvidence().get("client_actor_scale")).doubleValue():mc.player==null?Double.NaN:mc.player.getAttributeValue(Attributes.SCALE);
+        double capturedBaseScale=npcMonarchCapture?NativeSocietyMonarchClientProbe.baseScale():galleryBaseScale;
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(capturedActorScale-capturedBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
+        String monarchForm=captureSource==null?"":PowerCatalog.get().abilities().get(captureSource).steps().stream()
+                .filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.text("mode","").startsWith("monarch_"))
+                .map(s->s.text("mode","")).findFirst().orElse("");
+        if(!monarchForm.isEmpty()&&!FamilyRenderAudit.inFrame(captureSource,PowerCatalog.get().abilities().get(captureSource).family(),"form_"+monarchForm)){
+            captureRejected(CaptureBlocker.FAMILY_CONDITION);return;
+        }
+        if(!npcMonarchCapture&&captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
         if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.MONSTER_NOT_READY);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
@@ -5103,10 +5250,18 @@ public final class RenderedClientSmoke {
                 }
                 capture.put("world_frame", worldFrames);
                 capture.put("render_frame", renderedFrames);
+                capture.put("gui_hidden",mc.options.hideGui);
+                if(!focusedGallery.isEmpty())capture.put("focused_camera_type",mc.options.getCameraType().name());
+                if(!monarchForm.isEmpty()){
+                    capture.put("monarch_form_mode",monarchForm);capture.put("monarch_form_in_frame",true);
+                }
+                if(npcMonarchCapture&&!focusedGallery.isEmpty())capture.put("camera_focus_uuid",NativeSocietyMonarchClientProbe.actorId().toString());
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
                 if(name.startsWith("sanctuary_"))capture.put("sanctuary",SanctuaryClientProbe.captureProof(name));
                 capture.put("client_actor_scale",mc.player==null?1:mc.player.getAttributeValue(Attributes.SCALE));
+                if(captureSource!=null&&com.huntersandgates.monarch.MonarchTechniques.npcOnly(captureSource))
+                    capture.putAll(NativeSocietyMonarchClientProbe.frameEvidence());
                 if(frameFormationNodes>0){capture.put("formation_nodes",frameFormationNodes);capture.put("formation_firing_nodes",frameFormationFiring);capture.put("formation_bone_nodes",frameFormationBones);}
                 if(frameFieldCells>0){capture.put("field_cells",frameFieldCells);capture.put("active_field_cells",frameFieldActive);capture.put("field_height",frameFieldHeight);}
                 if(frameArmamentId!=null){capture.put("armament_controller_uuid",frameArmamentId.toString());capture.put("armament_blades",frameArmamentBlades);capture.put("armament_flying",frameArmamentFlying);capture.put("armament_guards",frameArmamentGuards);}
@@ -5546,8 +5701,24 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
+        restoreFocusedGalleryPresentation();
         NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
+        try{
+            var server=mc.getSingleplayerServer();
+            if(server!=null){
+                Runnable cleanup=()->{
+                    try{closeMonarchQualification();}finally{
+                        if(ModList.get().isLoaded("hunter_society")&&NativeSocietyMonarchClientProbe.actorId()!=null){
+                            var player=server.getPlayerList().getPlayer(playerId);
+                            if(player!=null){var actor=NativeSocietyMonarchClientProbe.actorId();try{NativeSocietyMonarchClientProbe.cleanup(player);}finally{protectedNativeHunters.remove(actor);}}
+                        }
+                    }
+                };
+                if(server.isSameThread())cleanup.run();
+                else server.submit(cleanup).get(5,java.util.concurrent.TimeUnit.SECONDS);
+            }
+        }catch(Throwable cleanupError){error.addSuppressed(cleanupError);LOG.warn("Cannot restore failed Monarch gallery fixture",cleanupError);}
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
         mc.stop();
@@ -5607,6 +5778,16 @@ public final class RenderedClientSmoke {
             evidence.put("family_gameplay",galleryGameplay);
             evidence.put("family_native_qualification_denied",galleryNativeDenied);
             evidence.put("family_qualification_fixtures",galleryQualificationFixtures);
+            evidence.put("family_lineage_fixtures",galleryLineageFixtures);
+            evidence.put("family_material_fixtures",galleryMaterialFixtures);
+            evidence.put("family_route_fixtures",galleryRouteFixtures);
+            var npcCapabilities=new LinkedHashMap<String,Map<String,String>>();
+            for(var ability:PowerCatalog.get().abilities().values())if(com.huntersandgates.monarch.MonarchTechniques.npcOnly(ability.id()))
+                npcCapabilities.put(ability.id(),Map.of("actor_scope","npc_only","native_player_owner","sololeveling:ashborn"));
+            evidence.put("npc_only_capabilities",npcCapabilities);
+            evidence.put("family_npc_native_casts",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.casts().stream().sorted().toList():List.of());
+            evidence.put("family_npc_gameplay",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.gameplay():Map.of());
+            evidence.put("family_npc_qualification_fixtures",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.qualifications():Map.of());
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("formation_performance",FormationPerformanceProbe.evidence());
             evidence.put("phase2_appearance", Phase2AppearanceProbe.evidence());

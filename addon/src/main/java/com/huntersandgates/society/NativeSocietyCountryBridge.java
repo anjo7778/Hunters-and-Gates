@@ -201,7 +201,8 @@ public final class NativeSocietyCountryBridge {
             if (registered.isEmpty()) continue;
             GuildData guild = profile.slrGuildId == null ? null : guilds.getGuild(profile.slrGuildId);
             var row = new CountryServer.RankView(bounded(profile.name, 256), registered.get().registeredRank().name(),
-                    Math.clamp(profile.level, 1, 100), guild == null ? "Independent" : bounded(guild.name, 128));
+                    Math.clamp(profile.level, 1, 100), guild == null ? "Independent" : bounded(guild.name, 128),
+                    bounded(NativeSocietyPresentationBridge.publicProgressionLabel(server, profile.hunterId), 128));
             var rows = result.computeIfAbsent(citizen.nationality(), ignored -> new ArrayList<>());
             rows.add(row); rows.sort(order); if (rows.size() > 10) rows.removeLast();
         }

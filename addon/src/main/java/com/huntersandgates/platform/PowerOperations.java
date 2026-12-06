@@ -247,6 +247,8 @@ public final class PowerOperations {
         show(actor,PowerEffectEntity.SIGIL,actor.position(),actor.getEyePosition(),1.5f,25);return changed;
     }
     private static boolean anchor(LivingEntity actor,String id,PowerCatalog.Step spec){
+        if(com.huntersandgates.monarch.MonarchTechniques.VOID_ROUTE.equals(PowerEngine.authorizationId(actor,id,spec)))
+            return com.huntersandgates.monarch.VoidRoutes.activate(actor,PowerEngine.lease(actor,id,spec));
         var states=STATES.getOrDefault(actor,List.of());var existing=states.stream().filter(s->s.id.equals(id)).findFirst().orElse(null);
         if(existing!=null){if(expired(actor,existing)||existing.level!=actor.level()||!PowerTargets.safeTeleport(actor,existing.origin,existing.lease))return false;existing.used=true;return true;}
         return add(actor,id,spec);

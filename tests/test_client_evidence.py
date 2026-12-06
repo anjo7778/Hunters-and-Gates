@@ -16,6 +16,7 @@ from test_sans_remote_evidence import receipt as synthetic_remote_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
+from monarch_evidence_fixtures import lineages,materials as monarch_material_receipts,routes as monarch_route_receipts,add_npc_gallery,add_field_outcomes,add_monarch_forms
 
 
 @lru_cache(maxsize=64)
@@ -63,10 +64,13 @@ class ClientEvidenceTests(unittest.TestCase):
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1,"real_hostile_interceptions":1} for key in client.GALLERY},
             "family_probe_checks":{key:["Synthetic unit-test fixture for the family probe contract"]
                 for key,ability in client.GALLERY.items() if any(step['type']=='extension' for step in ability['operators'])},
-            "family_qualification_fixtures":{key:{"setup":"synthetic_earned_state","progression_playthrough":False,
+            "family_qualification_fixtures":{**{key:{"setup":"synthetic_earned_state","progression_playthrough":False,
                 "new_transcendent_qualified":True,"master_certificates":6,"transcendence_trial_certified":True,
                 "true_authority_qualified":False,"god_qualified":False,"native_state_preserved":True}
                 for key in client.NEW_TRANSCENDENT_FIXTURE_ROOTS & client.GALLERY.keys()},
+                **{key:{"setup":"synthetic_earned_state","progression_playthrough":False,"monarch_id":monarch,
+                    "native_selection_committed":True,"native_unique_claim":True,"restores_original_native_state":True}
+                    for key,monarch in client.MONARCH_QUALIFICATION_ROOTS.items() if key in client.GALLERY}},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing",a['family']+':mechanical_soul_state'] for key,a in client.GALLERY.items()},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},
@@ -473,11 +477,19 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        self.result['family_lineage_fixtures']=lineages(client.CATALOG)
+        self.result['family_material_fixtures']=monarch_material_receipts(client.CATALOG)
+        self.result['family_route_fixtures']=monarch_route_receipts(client.CATALOG)
+        add_npc_gallery(client.CATALOG,self.result)
+        add_field_outcomes(self.result)
+        add_monarch_forms(client.CATALOG,self.result)
         for key,ability in client.GALLERY.items():
             licensed=[s['model']for s in ability['operators']if s.get('model')]
             self.result['screenshots']['family_'+key]['licensed_creatures']=licensed
             self.result['family_render_audit'][key].extend(ability['family']+':licensed_creature_'+model for model in licensed)
             for step in ability['operators']:
+                if step['type']=='transformation' and 'scale' in step:
+                    self.result['screenshots']['family_'+key]['client_actor_scale']=step['scale']
                 if step['type']=='formation'and step.get('behavior')=='armament':
                     expected=min(8,step['node_count'])if step.get('mode')=='dominion'else step['node_count']
                     self.result['family_gameplay'][key]['expected_armament_blades']=expected

@@ -110,6 +110,14 @@ public final class PowerMasteryEvents {
         var wound=WOUNDS.get(actor);if(wound==null||wound.until()<clock(actor))return;
         outcome(actor,actor,source,Kind.REPAIR,restored,false);
     }
+    /** A source-owned allied repair uses that patient's recent actual hostile wound, not an unrelated caster injury. */
+    public static void repaired(LivingEntity actor,LivingEntity patient,PowerEngine.StepLease lease,int restored){
+        if(actor==null||patient==null||lease==null||!lease.valid(actor)||restored<=0
+                ||!(actor.level() instanceof ServerLevel)||temporary(patient)||!PowerTargets.ally(actor,patient)
+                ||!PowerCombat.hasLoadedLineOfSight(actor,patient))return;
+        var wound=WOUNDS.get(patient);if(wound==null||wound.until()<clock(actor)||wound.remaining()<=0)return;
+        outcome(actor,patient,lease.abilityId(),Kind.REPAIR,restored,false);
+    }
     /** Family-scoped source validation precedes this observation; normal anti-farming and encounter ownership remain shared. */
     public static void nativeWeapon(net.minecraft.server.level.ServerPlayer actor,LivingEntity target,Kind kind,double magnitude,Tactic form){
         nativeWeapon(actor,target,kind,magnitude,form,false);
@@ -148,6 +156,8 @@ public final class PowerMasteryEvents {
             var progress=PowerProgression.get(player).map(portfolio->portfolio.families().get("sans")).orElse(null);
             challenges=com.huntersandgates.families.sans.SansBranchMastery.withCertificates(progress,challenges);
         }
+        challenges=com.huntersandgates.monarch.MonarchLineages.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchResearch.withCertificates(actor,ability.family(),challenges);
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;
     }

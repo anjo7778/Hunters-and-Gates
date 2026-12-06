@@ -18,14 +18,16 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     private final SansPlayableClientProbe techniques=new SansPlayableClientProbe();
     private final SansRefinementClientProbe refinements=new SansRefinementClientProbe();
     private final OsteoforgeCycleClientProbe osteoforge=new OsteoforgeCycleClientProbe();
+    private final MonarchJudgmentClientProbe monarch=new MonarchJudgmentClientProbe();
     /** Run after all ordinary gallery firing captures, before later performance fixtures. */
     public static void planEyeAcceptance(Host host){SansEyeClientProbe.plan(host);}
     public String familyId(){return "sans";}
-    public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id())||techniques.supports(ability)||refinements.supports(ability);}
+    public boolean supports(PowerCatalog.Ability ability){return monarch.supports(ability)||SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id())||techniques.supports(ability)||refinements.supports(ability);}
     @Override public boolean runAfterOriginalGameplay(PowerCatalog.Ability ability){
         return refinements.supports(ability)&&refinements.runAfterOriginalGameplay(ability);
     }
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
+        if(monarch.supports(ability)){monarch.beforeCast(host,ability);return;}
         if(refinements.supports(ability)){refinements.beforeCast(host,ability);return;}
         if(techniques.supports(ability)){techniques.beforeCast(host,ability);return;}
         if(OsteoforgeSkillRules.ID.equals(ability.id())){osteoforge.beforeCast(host);return;}
@@ -59,6 +61,7 @@ public final class SansCastClientProbe implements FamilyClientProbe {
         });
     }
     @Override public void plan(Host host,PowerCatalog.Ability ability){
+        if(monarch.supports(ability)){monarch.plan(host,ability);return;}
         if(refinements.supports(ability)){refinements.plan(host,ability);return;}
         if(techniques.supports(ability)){techniques.plan(host,ability);return;}
         if(OsteoforgeSkillRules.ID.equals(ability.id())){osteoforge.plan(host);return;}

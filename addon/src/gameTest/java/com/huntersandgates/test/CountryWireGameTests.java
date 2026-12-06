@@ -28,7 +28,8 @@ public final class CountryWireGameTests {
             for (int city = 0; city < 9; city++) cities.add(new CityView(city, "C".repeat(48), id * 65536 + 512 + city * 256,
                     512 + city * 256, 128, city == 0));
             var rankings = new ArrayList<RankView>();
-            for (int rank = 0; rank < 10; rank++) rankings.add(new RankView("N".repeat(256), "SSS", 100, "G".repeat(128)));
+            for (int rank = 0; rank < 10; rank++) rankings.add(new RankView("N".repeat(256), "SSS", 100, "G".repeat(128),
+                    rank == 0 ? "Veteran · Fighter" : "E".repeat(128)));
             countries.add(new CountryView(id, "N".repeat(48), "G".repeat(80), "A".repeat(80), id * 65536, 0,
                     (id + 1) * 65536, 65536, BorderPolicy.ALLIES, true, false, cities, 1000, 900, 20, 3,
                     Long.MAX_VALUE, 42, rankings));

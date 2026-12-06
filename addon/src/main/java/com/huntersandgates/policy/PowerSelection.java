@@ -18,7 +18,8 @@ public final class PowerSelection {
         var family = catalog.families().get(id);
         var rule = policy.families().get(id);
         if (family == null || rule == null || !family.enabled()
-                || rule.availability() == PowerPolicy.Availability.DISABLED) return false;
+                || rule.availability() == PowerPolicy.Availability.DISABLED
+                || !policy.monarchs().permitsNewFamily(id)) return false;
         if (!npc) return family.playerUse();
         return family.npcUse() && rule.availability() != PowerPolicy.Availability.PLAYER_EXCLUSIVE
                 && (!(family.restricted() || rule.rarity() == PowerPolicy.Rarity.RESTRICTED) || rule.npcOptIn());

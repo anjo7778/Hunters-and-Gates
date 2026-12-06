@@ -26,6 +26,7 @@ public final class HuntersGates {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
                 com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
+        com.huntersandgates.monarch.MonarchVessels.register();
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemVault.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemObjectives.ATTACHMENTS.register(modBus);
@@ -88,6 +89,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(com.huntersandgates.families.fire.PowerFieldEntity.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.monarch.MonarchCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemArchive.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemVault.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSanctuary.class);

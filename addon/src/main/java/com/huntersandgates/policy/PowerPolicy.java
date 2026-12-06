@@ -1,6 +1,7 @@
 package com.huntersandgates.policy;
 
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.monarch.MonarchRules;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -10,7 +11,7 @@ import java.util.regex.Pattern;
 /** Immutable world settings. Acquisition, probability and effective NPC mastery are independent. */
 public record PowerPolicy(Map<String, FamilyRule> families,
                           Map<Rarity, Integer> playerPools, Map<Rarity, Integer> npcPools,
-                          MasteryRule npcMastery, PlayerStart playerStart) {
+                          MasteryRule npcMastery, PlayerStart playerStart, MonarchRules monarchs) {
     public static final int MAX_FAMILIES = 256;
     public static final int MAX_WEIGHT = 100_000;
     private static final Pattern ID = Pattern.compile("[a-z][a-z0-9_]{0,79}");
@@ -61,7 +62,17 @@ public record PowerPolicy(Map<String, FamilyRule> families,
         families = Map.copyOf(copied);
         playerPools = copyPools(playerPools);
         npcPools = copyPools(npcPools);
-        Objects.requireNonNull(npcMastery); Objects.requireNonNull(playerStart);
+        Objects.requireNonNull(npcMastery); Objects.requireNonNull(playerStart); Objects.requireNonNull(monarchs);
+    }
+
+    /** Old saved policies and explicit compatibility fixtures retain their rules. */
+    public PowerPolicy(Map<String, FamilyRule> families, Map<Rarity, Integer> playerPools,
+                       Map<Rarity, Integer> npcPools, MasteryRule npcMastery, PlayerStart playerStart) {
+        this(families, playerPools, npcPools, npcMastery, playerStart, MonarchRules.legacy());
+    }
+
+    public PowerPolicy withMonarchs(MonarchRules rules) {
+        return new PowerPolicy(families, playerPools, npcPools, npcMastery, playerStart, rules);
     }
 
     public static PowerPolicy defaults() { return defaults(PowerCatalog.get()); }
@@ -91,7 +102,7 @@ public record PowerPolicy(Map<String, FamilyRule> families,
     public PowerPolicy withCatalogDefaults(PowerCatalog.Snapshot catalog) {
         var merged = new LinkedHashMap<>(families);
         defaults(catalog).families.forEach(merged::putIfAbsent);
-        return new PowerPolicy(merged, playerPools, npcPools, npcMastery, playerStart);
+        return new PowerPolicy(merged, playerPools, npcPools, npcMastery, playerStart, monarchs);
     }
 
     public MasteryRule npcMasteryFor(String family) {

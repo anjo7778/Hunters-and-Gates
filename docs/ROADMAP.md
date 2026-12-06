@@ -1,5 +1,19 @@
 # Hunters & Gates development scope
 
+## Accepted Monarch and NPC redesign — 2026-12-06
+
+The user has authorized the [nine-Monarch and NPC progression overhaul](MONARCH_NPC_OVERHAUL.md).
+This supersedes further expansion of the 74-family roster: preserve stable IDs,
+existing earned powers and saves, but focus new development on nine deep Monarch
+powers and a small reusable ordinary-Hunter technique catalogue. Ordinary NPCs
+develop native mastery, professions, equipment and teamwork within earned power;
+authenticated Monarchs can develop beyond ordinary limits. Existing native
+progression, ownership, payments, combat and world-simulation owners remain in
+charge. The branch implements all nine core kits and earned NPC ascension. The linked
+acceptance record separates that work from later Authorities, larger armies,
+world integration and measured endgame parity. Other historical
+phase records below retain their original evidence and future exclusions.
+
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 The repository manifest/lock currently pin `0.6.0-alpha.1`; the

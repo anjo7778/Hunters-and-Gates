@@ -52,6 +52,8 @@ public final class NativeSocietyPresentationBridge {
         String role = com.huntersandgates.immersion.AssociationRolePresentation.publicLabel(
                 level.getServer(), profile.hunterId);
         String visible = "[" + tier + "] " + name + (role.isEmpty() ? "" : " • " + role);
+        String progression = publicProgressionLabel(level.getServer(), profile.hunterId);
+        if (!progression.isEmpty()) visible += " • " + progression;
         var mark = com.huntersandgates.immersion.GuildBrandingService.publicMemberMark(level.getServer(),profile);
         var projected = Component.literal(visible).setStyle(original.getStyle());
         if (mark != null) {
@@ -62,6 +64,50 @@ public final class NativeSocietyPresentationBridge {
         }
         hunter.getPersistentData().putString(HunterPresenceManager.TAG_DISPLAY_NAME, visible);
         if (!projected.equals(original)) hunter.setCustomName(projected);
+    }
+
+    /**
+     * Presentation of already-adopted records only. Ordinary native mastery
+     * stays internal; a displayed Monarch level requires a genuine sovereign
+     * identity and matching earned progress. Reads never enroll or reassess.
+     */
+    public static String publicProgressionLabel(MinecraftServer server, UUID hunterId) {
+        if (server == null || hunterId == null || !server.isSameThread() || server.overworld() == null) return "";
+        var data = HunterSocietySavedData.get(server.overworld());
+        var profile = data.getHunterProfile(hunterId);
+        if (profile == null) return "";
+        var carrier = (NativeGrowthCarrier) (Object) profile;
+        var growth = carrier.hg$getGrowth();
+        if (carrier.hg$getQuarantinedGrowth() != null || growth == null || !growth.bounded()) return "";
+        var servicesOwner = (SocietyServicesCarrier) (Object) data;
+        var services = servicesOwner.hg$getServices();
+        if (servicesOwner.hg$getQuarantinedServices() != null) return "";
+        if (services != null) {
+            var registration = services.civic().registration(hunterId);
+            if (registration != null && registration.concealed()) return "";
+        }
+        var sovereign = NativeSocietyMonarchAccess.identity(server, profile).orElse(null);
+        var monarch = growth.boundedProgress().monarch();
+        if (monarch.authenticates(sovereign)) return "Monarch Lv. " + monarch.level();
+        var person = services == null ? null : services.life().person(hunterId);
+        if (person != null && (!person.active() || person.dead())) return "";
+        if (person != null && !person.career().combat()
+                && person.career() != com.huntersandgates.society.life.LifeState.Career.NATIVE_STAFF) {
+            String label = com.huntersandgates.immersion.ImmersionCareers.publicLabel(person.career());
+            if (label.isEmpty()) label = careerLabel(person.career().name());
+            return NpcExperienceLabels.profession(profile.professionalReputation, person.workDays()) + " " + label;
+        }
+        String experience = NpcExperienceLabels.hunter(profile.level, profile.trainingSessions, profile.raids, profile.wins);
+        String hunterClass = profile.hunterClass == null ? "" : profile.hunterClass.strip();
+        if (hunterClass.length() > 48) hunterClass = hunterClass.substring(0, 48);
+        return experience + (hunterClass.isEmpty() ? "" : " " + hunterClass);
+    }
+
+    private static String careerLabel(String raw) {
+        String[] words = raw.toLowerCase(java.util.Locale.ROOT).split("_");
+        for (int i = 0; i < words.length; i++)
+            words[i] = Character.toUpperCase(words[i].charAt(0)) + words[i].substring(1);
+        return String.join(" ", words);
     }
 
     /**

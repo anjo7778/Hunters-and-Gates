@@ -8,6 +8,13 @@ import com.huntersandgates.entity.*;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.power.*;
+import com.huntersandgates.test.monarch.MonarchQualificationFixture;
+import com.huntersandgates.test.monarch.MonarchLineageFixture;
+import com.huntersandgates.test.monarch.MonarchMaterialFixture;
+import com.huntersandgates.test.monarch.MonarchRouteFixture;
+import com.huntersandgates.monarch.MonarchTechniques;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.policy.PowerPolicyServer;
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -40,6 +47,10 @@ public final class FamilyKitGameTests {
     private static final Map<LivingEntity,Float> DAMAGE=new WeakHashMap<>();
     private static final Set<String> NPC_AUTHORITY_DENIED=new LinkedHashSet<>();
     private static final Map<String,String> PLAYER_NATIVE_QUALIFICATION_DENIED=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> PLAYER_MONARCH_QUALIFICATIONS=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> PLAYER_LINEAGE_FIXTURES=new LinkedHashMap<>(),NPC_LINEAGE_FIXTURES=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> PLAYER_MATERIAL_FIXTURES=new LinkedHashMap<>(),NPC_MATERIAL_FIXTURES=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> PLAYER_ROUTE_FIXTURES=new LinkedHashMap<>(),NPC_ROUTE_FIXTURES=new LinkedHashMap<>();
     private static boolean listening;
     private FamilyKitGameTests() {}
     private static boolean usesMovementLane(PowerCatalog.Ability ability){
@@ -51,6 +62,7 @@ public final class FamilyKitGameTests {
         List<TestFunction> tests=new ArrayList<>();int index=0;
         for(var family:PowerCatalog.get().enabledFamilies()){
             String batch="family_wave_"+(index++/6),id=family.id();
+            boolean monarchKit=PowerCatalog.get().abilities().values().stream().anyMatch(a->a.family().equals(id)&&MonarchTechniques.requiredIdentity(a.id()).isPresent());
             boolean opposing=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
                     .anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);
             boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
@@ -63,8 +75,10 @@ public final class FamilyKitGameTests {
                     .mapToInt(a->Math.max(a.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+22).max().orElse(40),
                             com.huntersandgates.test.extensions.FamilyGameTestProbes.observationBudget(a))+30
                             +com.huntersandgates.test.extensions.FamilyGameTestProbes.preparationBudget(a)).sum();
-            tests.add(new TestFunction(opposing?PvpBatchFixture.ENABLED_BATCH:batch,"huntersgates:family_player_"+id,template,deadline+(opposing?70:0),large?4:0,true,h->new Trial(h,id,false).start()));
-            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,template,deadline,large?4:0,true,h->new Trial(h,id,true).start()));
+            // Actual native unique claims cannot be shared by parallel player/NPC fixture actors.
+            // Separate these complete trials; the production limit is never relaxed for test coverage.
+            tests.add(new TestFunction(monarchKit?"monarch_family_player_"+id:opposing?PvpBatchFixture.ENABLED_BATCH:batch,"huntersgates:family_player_"+id,template,deadline+(opposing?70:0),large?4:0,true,h->new Trial(h,id,false).start()));
+            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(monarchKit?"monarch_family_npc_"+id:batch,"huntersgates:family_npc_"+id,template,deadline,large?4:0,true,h->new Trial(h,id,true).start()));
         }
         return tests;
     }
@@ -77,8 +91,12 @@ public final class FamilyKitGameTests {
         int preparedField=-1;
         final boolean large,opposing;boolean closed;int cleanupIndex=-1;
         Runnable abilityCleanup=()->{};PvpBatchFixture.Registration registration;
+        MonarchQualificationFixture.Scope monarchQualification;boolean defenseReduced;
+        MonarchLineageFixture.Scope lineageQualification;
+        MonarchMaterialFixture.Scope materialFixture;
+        MonarchRouteFixture.Scope routeFixture;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start,targetStart;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
-        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority")&&!PowerEvolution.playerOnly(a))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
+        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(npc?!a.tier().equals("authority")&&!PowerEvolution.playerOnly(a):!MonarchTechniques.npcOnly(a.id()))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
         void start(){
             registration=PvpBatchFixture.observe(h,opposing,this::close);
             fixture=opposing?TestHunters.opposing(h):TestHunters.awakened(h);
@@ -123,6 +141,7 @@ public final class FamilyKitGameTests {
         }
         void place(LivingEntity entity,double x,double z){var origin=h.absolutePos(BlockPos.ZERO);entity.setPos(origin.getX()+x,origin.getY()+2,origin.getZ()+z);entity.setYRot(0);entity.setXRot(0);}
         void reset(){
+            defenseReduced=false;
             if(actor instanceof ServerPlayer p){PowerCombat.clear(p);fixture.state().MP=HunterMana.maximum(p);}else managed.reset();
             for(var e:h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(40),e->e.ownedBy(actor)))e.discard();
             for(var e:h.getLevel().getEntitiesOfClass(PowerDecoyEntity.class,actor.getBoundingBox().inflate(40),e->e.ownerId().equals(actor.getUUID())))e.discard();
@@ -137,6 +156,16 @@ public final class FamilyKitGameTests {
             try{
                 if(preparedField!=index)reset();else{actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));target.setHealth(target.getMaxHealth());}
                 var ability=kit.get(index);
+                if(family.equals("poison")){
+                    var expected=ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)?EntityType.PILLAGER:EntityType.HUSK;
+                    if(target.getType()!=expected){
+                        target.discard();target=h.spawnWithNoFreeWill(expected,new BlockPos(3,2,5));
+                        ((Mob)target).setNoAi(true);target.setNoGravity(true);place(target,large?8.5:3.5,large?13.5:4.5);
+                        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);target.setHealth(500);
+                        target.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
+                        if(actor instanceof HunterEntity hunter)hunter.setTarget(target);
+                    }
+                }
                 if(cleanupIndex!=index){cleanupAbility();cleanupIndex=index;abilityCleanup=com.huntersandgates.test.extensions.FamilyGameTestProbes.cleanupScope(context(ability));}
                 boolean warmTransfer=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"));
                 boolean arsenalRecall=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"));
@@ -175,9 +204,25 @@ public final class FamilyKitGameTests {
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
                 if(!npc){
                     fixture.state().Player=ability.tier().equals("authority");fixture.state().Level=PowerEvolution.minimumLevel(ability);fixture.state().prevLevel=fixture.state().Level;
+                    if(MonarchQualificationFixture.supports(ability.id())&&monarchQualification==null){
+                        monarchQualification=MonarchQualificationFixture.prepare(fixture.player,ability.id());
+                        PLAYER_MONARCH_QUALIFICATIONS.put(ability.id(),monarchQualification.evidence());
+                    }
                     PowerProfiles.ensureAwakening(fixture.player);fixture.state().Mana=HunterMana.maximum(actor);fixture.state().MP=fixture.state().Mana;
                     net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);
                     nativeLevel=fixture.state().Level;nativeRank=NativeHunterAccess.rank(actor);nativeClass=NativeHunterAccess.hunterClass(actor).toString();
+                }
+                if(npc)qualifyNativeMonarch(ability);
+                if(lineageQualification==null&&MonarchTechniques.requiredIdentity(ability.id()).isPresent()){
+                    lineageQualification=MonarchLineageFixture.prepare(actor,ability.id());
+                    var lineage=lineageQualification.evidence();
+                    if(lineage.get("certificate_ids") instanceof List<?> ids&&!ids.isEmpty())
+                        (npc?NPC_LINEAGE_FIXTURES:PLAYER_LINEAGE_FIXTURES).put(ability.id(),lineage);
+                }
+                if(materialFixture==null)materialFixture=MonarchMaterialFixture.prepare(actor,fixture.player,ability.id());
+                if(routeFixture==null){
+                    routeFixture=MonarchRouteFixture.prepare(actor,ability.id());
+                    if(routeFixture.active())h.getLevel().setBlockAndUpdate(actor.blockPosition().below(),Blocks.STONE.defaultBlockState());
                 }
                 AbilityCooldowns.clear(actor,"huntersgates",ability.id());AbilityCooldowns.clear(actor,"huntersgates","npc_cast_interval");
                 if(!npc&&unavailableNativeQualification(ability)){
@@ -211,6 +256,28 @@ public final class FamilyKitGameTests {
         }
         com.huntersandgates.test.extensions.FamilyGameTestProbe.Context context(PowerCatalog.Ability ability){
             return new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc);
+        }
+        void qualifyNativeMonarch(PowerCatalog.Ability ability){
+            if(!family.equals("sans")||MonarchTechniques.requiredIdentity(ability.id()).isEmpty()){
+                managed.qualifyMonarch(ability);return;
+            }
+            // Judgment is an explicit native-NPC capability, while the default
+            // restricted Sans family excludes future NPC acquisition. Declare
+            // that isolated fixture precondition only during real enrollment;
+            // every paid cast runs after the exact original policy is restored.
+            var server=h.getLevel().getServer();var original=PowerPolicyServer.policy(server);
+            var families=new LinkedHashMap<>(original.families());var old=families.get(family);
+            h.assertTrue(!old.reservePlayer(),"The isolated Judgment fixture cannot replace a player-reserved family");
+            families.put(family,new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED,old.rarity(),old.playerWeight(),old.npcWeight(),true,old.reservePlayer(),old.npcMastery()));
+            var temporary=new PowerPolicy(families,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),original.monarchs());
+            try{
+                PowerPolicyServer.update(server,PowerPolicyServer.revision(server),temporary);
+                h.assertTrue(PowerPolicyServer.policy(server).equals(temporary),"Scoped Judgment family admission must commit through the real world owner");
+                managed.qualifyMonarch(ability);
+            }finally{
+                PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);
+                h.assertTrue(PowerPolicyServer.policy(server).equals(original),"The exact prior family policy must be restored before any Judgment cast");
+            }
         }
         boolean unavailableNativeQualification(PowerCatalog.Ability ability){
             if(!ability.family().equals("sans"))return false;
@@ -255,6 +322,7 @@ public final class FamilyKitGameTests {
                 }
                 movementRetries=0;
                 com.huntersandgates.test.extensions.FamilyGameTestProbes.beforeCast(context(ability));
+                if(routeFixture!=null)routeFixture.beforeCast();
                 // Capture final controlled geometry/state after setup. No AI tick
                 // occurs between this hook, observation and the native action.
                 start=actor.position();targetStart=target.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
@@ -266,6 +334,14 @@ public final class FamilyKitGameTests {
                 if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
                 else{h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());}
                 h.assertTrue(performed,"Real family cast failed: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
+                if(materialFixture!=null&&materialFixture.supplied()){
+                    materialFixture.verifySpent();
+                    (npc?NPC_MATERIAL_FIXTURES:PLAYER_MATERIAL_FIXTURES).put(ability.id(),materialFixture.evidence());
+                }
+                if(routeFixture!=null&&routeFixture.active()){
+                    routeFixture.verifyPlaced();
+                    (npc?NPC_ROUTE_FIXTURES:PLAYER_ROUTE_FIXTURES).put(ability.id(),routeFixture.evidence());
+                }
                 h.assertTrue(npc?managed.cooldown(ability.id()):AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id()),"Native cooldown missing: "+ability.id());
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
@@ -317,6 +393,7 @@ public final class FamilyKitGameTests {
                     if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
                     boolean emergency=spec.text("mode","").equals("emergency_shortcut");
                     boolean reduced=false;for(int attempt=0;attempt<(emergency?1:16);attempt++){actor.setHealth(emergency?2:actor.getMaxHealth());actor.invulnerableTime=0;DAMAGE.remove(actor);actor.hurt(actor.damageSources().mobAttack(target),8);reduced|=DAMAGE.getOrDefault(actor,8f)<8;}
+                    defenseReduced|=reduced;
                     if(!spec.text("mode","").equals("reflect_projectiles")&&!spec.text("mode","").equals("infinity"))h.assertTrue(reduced,"Defense must reduce a real incoming hit: "+ability.id());
                 }
                 if(spec.type()==PowerCatalog.Operator.COPY&&!spec.text("mode","").equals("replay")){
@@ -342,23 +419,31 @@ public final class FamilyKitGameTests {
                             :target.getHealth()<beforeTarget||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
                     case FIELD -> spec.text("mode","").equals("firebreak")?!h.getLevel().getEntitiesOfClass(PowerFieldEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty():target.getHealth()<beforeTarget;
                     case FIELD_ACTION -> spec.text("mode","").equals("kindle")?PowerMarks.has(actor,target,"fire"):actor.getHealth()>beforeHealth;
-                    case DOMAIN -> spec.text("mode","").equals("soul_dominion")
+                    case DOMAIN -> ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)
+                            ?target.hasEffect(MobEffects.POISON)&&target.getHealth()<beforeTarget
+                            :spec.text("mode","").equals("soul_dominion")
                             ?PowerOperations.controlled(target,"soul_dominion")&&target.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(ResourceLocation.fromNamespaceAndPath("huntersgates","sans_dominion_control"))!=null
                             :target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
                     case BUFF,TRANSFORMATION -> value(Attributes.ATTACK_DAMAGE)!=beforeAttack||value(Attributes.MOVEMENT_SPEED)!=beforeSpeed||value(Attributes.ARMOR)!=beforeArmor||value(Attributes.SCALE)!=beforeScale||value(Attributes.ATTACK_SPEED)!=beforeAttackSpeed;
-                    case AURA,HEAL -> ability.id().equals("sans_skeletal_reconstruction")
+                    case AURA,HEAL -> ability.id().equals("monarch_creation_workshop")
+                             ?actor.getMainHandItem().getDamageValue()<beforeRepair
+                             :ability.id().equals("sans_skeletal_reconstruction")
                              ?actor.getHealth()>beforeHealth
                              :actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);
                     case REPAIR -> actor.getMainHandItem().getDamageValue()<beforeRepair;
                     case TELEPORT,DASH,PORTAL,PHASE -> actor.position().distanceToSqr(start)>.1;
-                    case ANCHOR -> PowerOperations.activeCount(actor)>0;
+                    case ANCHOR -> ability.id().equals("monarch_void_route")
+                            ?(npc?NPC_ROUTE_FIXTURES:PLAYER_ROUTE_FIXTURES).containsKey(ability.id())
+                            :PowerOperations.activeCount(actor)>0;
                     case SUMMON -> h.getLevel().getEntitiesOfClass(LivingEntity.class,actor.getBoundingBox().inflate(20),t->t.getPersistentData().getString("huntersgates_summoner").equals(actor.getUUID().toString())).size()>0&&target.getHealth()<beforeTarget||spec.text("mode","").equals("healer")&&actor.getHealth()>beforeHealth;
                     case CONTROL,DEBUFF -> target.getHealth()<beforeTarget||!target.getActiveEffects().isEmpty()||PowerOperations.suppressed(target)
                             ||target.position().distanceToSqr(targetStart)>.01||PowerOperations.controlled(target,spec.text("mode",""))
                             ||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
                     case DECOY -> h.getLevel().getEntitiesOfClass(PowerDecoyEntity.class,actor.getBoundingBox().inflate(10),e->e.ownerId().equals(actor.getUUID())).size()>0;
                     case COPY -> spec.text("mode","").equals("replay")?target.getHealth()<beforeTarget:PowerOperations.hasCapturedTechnique(actor);
-                    case BARRIER,AUTOMATIC_DEFENSE -> DAMAGE.getOrDefault(actor,8f)<8||PowerRuntime.activeCount(actor)>0||PowerOperations.activeCount(actor)>0;
+                    case BARRIER,AUTOMATIC_DEFENSE -> ability.id().equals(com.huntersandgates.monarch.MonarchTechniques.IRON_REBUKE)
+                            ?defenseReduced // The finite reserve may be exhausted by the real sixteen-hit trial.
+                            :DAMAGE.getOrDefault(actor,8f)<8||PowerRuntime.activeCount(actor)>0||PowerOperations.activeCount(actor)>0;
                     case COUNTER -> target.getHealth()<beforeTarget;
                     case REVIVE -> actor.isAlive()&&actor.getHealth()>0;
                     case EXTENSION -> familyProbeVerified;
@@ -367,7 +452,14 @@ public final class FamilyKitGameTests {
             h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
             if(!npc){h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(actor).equals(nativeRank)&&NativeHunterAccess.hunterClass(actor).toString().equals(nativeClass),"Power changed native progression: "+ability.id());}
         }
-        void cleanupAbility(){var cleanup=abilityCleanup;abilityCleanup=()->{};cleanup.run();}
+        void cleanupAbility(){
+            var cleanup=abilityCleanup;abilityCleanup=()->{};
+            var qualification=monarchQualification;monarchQualification=null;
+            var lineage=lineageQualification;lineageQualification=null;
+            var materials=materialFixture;materialFixture=null;
+            var routes=routeFixture;routeFixture=null;
+            PvpBatchFixture.cleanupAll(cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
+        }
         void close(){
             if(closed)return;closed=true;
             try{PvpBatchFixture.cleanupAll(this::cleanupAbility,
@@ -378,7 +470,13 @@ public final class FamilyKitGameTests {
         }
     }
     private static void writeEvidence(){
-        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("player_native_qualification_denied",PLAYER_NATIVE_QUALIFICATION_DENIED);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
+        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("player_native_qualification_denied",PLAYER_NATIVE_QUALIFICATION_DENIED);result.put("player_monarch_qualification_fixtures",PLAYER_MONARCH_QUALIFICATIONS);result.put("player_lineage_fixtures",PLAYER_LINEAGE_FIXTURES);result.put("npc_lineage_fixtures",NPC_LINEAGE_FIXTURES);result.put("player_material_fixtures",PLAYER_MATERIAL_FIXTURES);result.put("npc_material_fixtures",NPC_MATERIAL_FIXTURES);result.put("player_route_fixtures",PLAYER_ROUTE_FIXTURES);result.put("npc_route_fixtures",NPC_ROUTE_FIXTURES);result.put("npc_only_capabilities",npcOnlyCapabilities());Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
         catch(java.io.IOException e){throw new IllegalStateException("Cannot write family gameplay evidence",e);}
+    }
+    private static Map<String,Map<String,String>> npcOnlyCapabilities(){
+        var result=new LinkedHashMap<String,Map<String,String>>();
+        for(var ability:PowerCatalog.get().abilities().values())if(MonarchTechniques.npcOnly(ability.id()))
+            result.put(ability.id(),Map.of("actor_scope","npc_only","native_player_owner","sololeveling:ashborn"));
+        return Map.copyOf(result);
     }
 }

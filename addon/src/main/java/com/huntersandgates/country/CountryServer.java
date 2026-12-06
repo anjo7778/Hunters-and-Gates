@@ -33,7 +33,14 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class CountryServer {
     public record CityView(int id, String name, int x, int z, int radius, boolean capital) {}
-    public record RankView(String name, String rank, int level, String guild) {}
+    public record RankView(String name, String rank, int level, String guild, String progressionLabel) {
+        public RankView(String name, String rank, int level, String guild) { this(name, rank, level, guild, ""); }
+        public RankView {
+            if (progressionLabel == null || progressionLabel.length() > 128)
+                throw new IllegalArgumentException("Invalid public progression label");
+        }
+        public String progression() { return progressionLabel.isBlank() ? "Level " + level : progressionLabel; }
+    }
     public record CountryView(int id, String name, String government, String association, int minX, int minZ,
                               int maxX, int maxZ, BorderPolicy border, boolean migrationAllowed, boolean internationalAid,
                               List<CityView> cities, int citizens, int residents, int guilds, int emergencies,

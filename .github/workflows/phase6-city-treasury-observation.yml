@@ -1,0 +1,153 @@
+# Source-prepared diagnostic only; root owns source selection, ref and native/original budgets.
+name: Phase 6 City Treasury observation
+
+on:
+  push:
+    branches: [diagnostic/phase6-city-treasury-observation-20261206]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-city-treasury-observation
+  cancel-in-progress: false
+
+jobs:
+  rendered-cities:
+    if: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Verify exact diagnostic checkout
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+      - name: Prepare verified optional city fixture
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify optional city runtime and existing-world isolation
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :runGameTestServer
+      - name: Generate physical country cities and verify real save/rejoin
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityClientSmoke
+      - name: Require current successful client evidence
+        run: python tools/verify_city_smoke.py
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_city_smoke.py --collect-only
+      - name: Retain native city regression XML
+        if: always()
+        run: |
+          mkdir -p addon/build/city-test-world/city-evidence
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/city-test-world/city-evidence/native-city-tests.xml
+          fi
+          if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
+            cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
+          fi
+      - name: Preserve existing bounded native Treasury observations
+        if: always()
+        run: |
+          python - <<'PY'
+          # Preserve only two existing terminal records after the native process has stopped.
+          # No parsing, normalization, acceptance decision, native call or network acquisition.
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import stat
+          
+          MAX_MEMBER_BYTES = 64 * 1024
+          MAX_MANIFEST_BYTES = 4096
+          checkout = Path.cwd().resolve()
+          source = checkout / "addon/build/modern-native-evidence"
+          destination = checkout / "addon/build/city-test-world/city-evidence"
+          if destination.resolve(strict=False) != destination:
+              raise RuntimeError("Treasury destination path alias")
+          destination.mkdir(parents=True, exist_ok=True)
+          records = []
+          for actor_kind in ("npc", "player"):
+              name = "full-treasury-" + actor_kind + "-failure.json"
+              original = source / name
+              retained = destination / ("native-" + name)
+              row = {"source": original.relative_to(checkout).as_posix(), "member": retained.name}
+              try:
+                  before = original.lstat()
+              except FileNotFoundError:
+                  row.update(state="absent")
+                  records.append(row)
+                  continue
+              except OSError as failure:
+                  row.update(state="unavailable", reason=type(failure).__name__)
+                  records.append(row)
+                  continue
+              try:
+                  if not stat.S_ISREG(before.st_mode) or original.resolve(strict=True) != original:
+                      row.update(state="refused", reason="nonregular_or_aliased_source")
+                  elif before.st_size > MAX_MEMBER_BYTES:
+                      row.update(state="refused", reason="member_byte_limit", size_bytes=before.st_size)
+                  elif retained.resolve(strict=False) != retained or retained.exists():
+                      row.update(state="refused", reason="destination_exists_or_alias")
+                  else:
+                      with original.open("rb") as stream:
+                          opened = os.fstat(stream.fileno())
+                          payload = stream.read(MAX_MEMBER_BYTES + 1)
+                          after = os.fstat(stream.fileno())
+                      final = original.lstat()
+                      same_file = all((item.st_dev, item.st_ino) == (before.st_dev, before.st_ino) for item in (opened, after, final))
+                      stable = all(stat.S_ISREG(item.st_mode) and item.st_size == len(payload) and item.st_mtime_ns == before.st_mtime_ns for item in (before, opened, after, final))
+                      if len(payload) > MAX_MEMBER_BYTES:
+                          row.update(state="refused", reason="member_byte_limit")
+                      elif not same_file or not stable or original.resolve(strict=True) != original:
+                          row.update(state="refused", reason="source_changed_during_copy")
+                      else:
+                          with retained.open("xb") as output:
+                              output.write(payload)
+                          with retained.open("rb") as readback:
+                              copied = readback.read(MAX_MEMBER_BYTES + 1)
+                          if copied != payload:
+                              raise OSError("retained copy readback mismatch")
+                          row.update(state="preserved", size_bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest(), complete_byte_readback=True)
+              except OSError as failure:
+                  row.update(state="unavailable", reason=type(failure).__name__)
+              records.append(row)
+          receipt = {
+              "schema": 1,
+              "kind": "existing_native_treasury_failure_preservation",
+              "workflow_source": os.environ["GITHUB_SHA"],
+              "scope": "Byte preservation only; absent or refused observations do not grant acceptance or identify a gameplay cause.",
+              "native_acceptance": False,
+              "member_byte_cap": MAX_MEMBER_BYTES,
+              "members": records,
+          }
+          encoded = (json.dumps(receipt, ensure_ascii=True, indent=2) + "\n").encode("utf-8")
+          if len(encoded) > MAX_MANIFEST_BYTES:
+              raise RuntimeError("bounded Treasury preservation manifest exceeded")
+          with (destination / "native-treasury-preservation.json").open("xb") as manifest:
+              manifest.write(encoded)
+          PY
+      - name: Upload bounded client evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-rendered-cities-${{ github.sha }}
+          path: addon/build/city-test-world/city-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+

@@ -1,6 +1,5 @@
 package com.huntersandgates.test.client;
 
-import com.huntersandgates.test.FerryBoardingPolicy;
 import com.huntersandgates.test.FerryBoardingPolicy.*;
 import com.huntersandgates.transport.service.TransportPassengerClient;
 import java.util.*;
@@ -21,7 +20,7 @@ public final class NativeFerryBoardingObservation {
     private static final int MAX_ROWS=16, MAX_CARS=8, MAX_DOORS=4;
     private static final AtomicReference<Session> ACTIVE=new AtomicReference<>();
     private NativeFerryBoardingObservation() {}
-    public record Reading(long tick,long vehicle,int car,String model,boolean open,List<Box> doors,
+    public record Reading(long tick,long renderPass,long vehicle,int car,String model,boolean open,List<Box> doors,
             Frame frame,Point localPlayer,Point worldPlayer,TupleCheck tupleCheck,boolean tupleChecked,
             Point rawHead,boolean before,boolean after,
             boolean vanillaPassenger,boolean spectator,boolean mountBlocked) {
@@ -30,9 +29,9 @@ public final class NativeFerryBoardingObservation {
     private record Key(long vehicle,int car) {}
     private static final class Session {
         final Object level,server;final UUID player;final long origin,destination,route;
-        final Map<Key,Reading> cars=new LinkedHashMap<>();
+        final RenderPassInventory<Key,Reading> cars=new RenderPassInventory<>(MAX_CARS);
         final ArrayDeque<Map<String,Object>> history=new ArrayDeque<>();
-        long calls,rows,rejections,mounts;String fault;
+        long calls,rows,rejections,mounts,completedPasses;String fault;
         Session(Object level,Object server,UUID player,long origin,long destination,long route) {
             this.level=level;this.server=server;this.player=player;this.origin=origin;this.destination=destination;this.route=route;
         }
@@ -41,6 +40,7 @@ public final class NativeFerryBoardingObservation {
         }
         void fail(RuntimeException error) { fail(error,Map.of()); }
         synchronized void fail(RuntimeException error,Map<String,Object> numericContext) {
+            cars.invalidate();
             if(fault!=null)return;
             String detail=error.getClass().getSimpleName();String message=error.getMessage();
             if(message!=null&&!message.isBlank())detail+=": "+message;
@@ -59,6 +59,22 @@ public final class NativeFerryBoardingObservation {
     public static boolean active() { return ACTIVE.get()!=null; }
     public static void stop() { ACTIVE.set(null); }
 
+    /** The pinned top-level render method synchronously visits every vehicle
+     * and car. No extra render, smoothing or native clock operation is called. */
+    public static void beginRenderPass() {
+        Session session=ACTIVE.get();if(session==null)return;
+        try { synchronized(session) { if(session.fault==null)session.cars.begin(); } }
+        catch(RuntimeException error) { session.fail(error); }
+    }
+    /** Both original returns complete the pass, including an empty inventory
+     * when no world/player, matching vehicle or loaded model is available. */
+    public static void finishRenderPass() {
+        Session session=ACTIVE.get();if(session==null)return;
+        try { synchronized(session) {
+            if(session.fault==null){session.cars.finish(session.cars.epoch());session.completedPasses++;}
+        } } catch(RuntimeException error) { session.fail(error); }
+    }
+
     /** Called after exactly one original startRiding invocation. Its arguments
      * and original car pose are already selected by the native renderer. */
     public static void rendered(VehicleExtension vehicle,PositionAndRotation pose,ObjectArrayList<AABB> boxes,
@@ -74,16 +90,14 @@ public final class NativeFerryBoardingObservation {
             var extra=vehicle.vehicleExtraData;
             boolean matching=extra.getThisPlatformId()==session.origin&&extra.getNextPlatformId()==session.destination
                     &&(extra.getThisRouteId()==session.route||extra.getNextRouteId()==session.route);
+            if(!matching)return;
             Key key=new Key(id,car);
             synchronized(session) {
+                if(session.fault!=null)return;
                 long tick=mc.level.getGameTime();
-                session.cars.entrySet().removeIf(entry->tick<entry.getValue().tick()
-                        ||tick-entry.getValue().tick()>FerryBoardingPolicy.MAX_POSE_AGE_TICKS);
-                if(!matching&&!session.cars.containsKey(key))return;
-                if(!session.cars.containsKey(key)&&session.cars.size()==MAX_CARS)
-                    throw new IllegalStateException("Bounded rendered car inventory exceeded");
                 if(boxes.size()>MAX_DOORS)throw new IllegalStateException("Bounded original boat doors exceeded");
                 numericContext.put("vehicle",Long.toString(id));numericContext.put("car",car);numericContext.put("client_tick",tick);
+                numericContext.put("native_render_pass_epoch",session.cars.epoch());
                 numericContext.put("native_pose_position",numbers(pose.position.x(),pose.position.y(),pose.position.z()));
                 numericContext.put("native_pose_yaw_pitch_roll",numbers(pose.yaw,pose.pitch,pose.roll));
                 numericContext.put("original_world_player",numbers(worldBefore.x,worldBefore.y,worldBefore.z));
@@ -102,12 +116,12 @@ public final class NativeFerryBoardingObservation {
                             "Original unmounted local tuple differs: max_error="+tuple.maxError()+", roundoff_allowance="+tuple.allowance());
                 }
                 var head=vehicle.getHeadPositionAndTiltAngle().position();
-                Reading reading=new Reading(tick,id,car,extra.immutableVehicleCars.get(car).getVehicleId(),
-                        matching&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0&&!boxes.isEmpty(),
+                Reading reading=new Reading(tick,session.cars.epoch(),id,car,extra.immutableVehicleCars.get(car).getVehicleId(),
+                        !vehicle.isMoving()&&extra.getDoorMultiplier()>0&&!boxes.isEmpty(),
                         boxes.stream().map(NativeFerryBoardingObservation::box).toList(),frame,originalLocal,originalWorld,tuple,tupleApplicable,
                         new Point(head.x(),head.y(),head.z()),before,after,mc.player.isPassenger(),mc.player.isSpectator(),
                         TransportPassengerClient.mountBlocked(id));
-                session.cars.put(key,reading);session.calls++;
+                session.cars.record(reading.renderPass(),key,reading);session.calls++;
                 if(!before&&after){session.mounts++;var row=new LinkedHashMap<>(facts(reading));row.put("event","original_native_mount");session.append(row);}
             }
         } catch(RuntimeException error) { session.fail(error,numericContext); }
@@ -123,25 +137,31 @@ public final class NativeFerryBoardingObservation {
             }
         } catch(RuntimeException error) { session.fail(error); }
     }
-    public static List<Reading> readings() {
-        Session session=ACTIVE.get();if(session==null)return List.of();
-        synchronized(session) { return List.copyOf(session.cars.values()); }
+    public static RenderPass<Reading> renderPass() {
+        Session session=ACTIVE.get();if(session==null)return new RenderPass<>(0,false,List.of());
+        synchronized(session) { return session.cars.snapshot(); }
     }
     public static void decision(Map<String,Object> row) { Session session=ACTIVE.get();if(session!=null)session.append(row); }
     public static Map<String,Object> evidence() {
         Session session=ACTIVE.get();if(session==null)return Map.of();
         synchronized(session) {
-            return Map.of("schema",1,"kind","original_rendered_ferry_boarding_v1","history_limit",MAX_ROWS,
+            var result=new LinkedHashMap<String,Object>();
+            result.putAll(Map.of("schema",1,"kind","original_rendered_ferry_boarding_v1","history_limit",MAX_ROWS,
                     "observations_total",session.rows,"original_calls",session.calls,"native_mount_transitions",session.mounts,
                     "server_rejections",session.rejections,"observer_fault",session.fault==null?"":session.fault,
                     "history",List.copyOf(session.history),
-                    "scope","Original rendered boarding-call geometry and server rejections; bounded recent observations, not every native call");
+                    "scope","Original rendered boarding-call geometry from the latest completed native pass and server rejections; bounded recent observations, not every native call"));
+            var pass=session.cars.snapshot();
+            result.put("render_pass",Map.of("epoch",pass.epoch(),"complete",pass.complete(),
+                    "completed_passes",session.completedPasses,"observed_cars",pass.readings().size()));
+            return Map.copyOf(result);
         }
     }
     public static String fault() { Session session=ACTIVE.get();if(session==null)return "";synchronized(session){return session.fault==null?"":session.fault;} }
     public static Map<String,Object> facts(Reading reading) {
         var result=new LinkedHashMap<String,Object>();
         result.put("client_tick",reading.tick);result.put("vehicle",Long.toString(reading.vehicle));result.put("car",reading.car);
+        result.put("native_render_pass_epoch",reading.renderPass);
         result.put("model",reading.model);result.put("open_itinerary_door",reading.open);
         result.put("original_allowed_door_boxes",reading.doors.stream().map(NativeFerryBoardingObservation::bounds).toList());
         result.put("derived_native_contains_passed_tuple",reading.doors.stream().map(box->box.containsNative(reading.localPlayer)).toList());

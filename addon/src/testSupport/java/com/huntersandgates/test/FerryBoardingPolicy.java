@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
@@ -10,8 +12,56 @@ import java.util.function.UnaryOperator;
 public final class FerryBoardingPolicy {
     public static final double ENTRY_INSET = .05;
     public static final double MIN_SUPPORT_DEPTH = .20;
-    public static final long MAX_POSE_AGE_TICKS = 1;
     private FerryBoardingPolicy() {}
+
+    /** An original RenderVehicles.render inventory. Client ticks do not advance
+     * its epoch; only the original renderer supplies a new pose observation. */
+    public record RenderPass<T>(long epoch, boolean complete, List<T> readings) {
+        public RenderPass { readings = List.copyOf(readings); }
+    }
+
+    /** Bounded observation only. Starting a native pass invalidates all previous
+     * cars, including those omitted by culling or itinerary/resource changes.
+     * Nothing from an unfinished pass is available to the input controller. */
+    public static final class RenderPassInventory<K,T> {
+        private final int maximum;
+        private final Map<K,T> pending = new LinkedHashMap<>();
+        private List<T> published = List.of();
+        private long epoch;
+        private boolean collecting, complete;
+        public RenderPassInventory(int maximum) {
+            if (maximum < 1) throw new IllegalArgumentException("Invalid rendered inventory bound");
+            this.maximum = maximum;
+        }
+        public long begin() {
+            if (collecting) throw fail("Previous native render pass did not complete");
+            if (epoch == Long.MAX_VALUE) throw fail("Native render epoch exhausted");
+            invalidate(); collecting = true;
+            return ++epoch;
+        }
+        public long epoch() { return epoch; }
+        public void record(long capturedEpoch, K key, T reading) {
+            if (!collecting || capturedEpoch != epoch)
+                throw fail("Original boarding call is outside its native render pass");
+            if (key == null || reading == null) throw fail("Missing original rendered reading");
+            if (!pending.containsKey(key) && pending.size() == maximum)
+                throw fail("Bounded rendered car inventory exceeded");
+            pending.put(key, reading);
+        }
+        public void finish(long completedEpoch) {
+            if (!collecting || completedEpoch != epoch)
+                throw fail("Native render completion does not match its pass");
+            published = List.copyOf(pending.values()); pending.clear();
+            collecting = false; complete = true;
+        }
+        public void invalidate() {
+            pending.clear(); published = List.of(); collecting = false; complete = false;
+        }
+        public RenderPass<T> snapshot() { return new RenderPass<>(epoch, complete, published); }
+        private IllegalStateException fail(String message) {
+            invalidate(); return new IllegalStateException(message);
+        }
+    }
 
     public record Point(double x, double y, double z) {
         public Point {
@@ -142,13 +192,13 @@ public final class FerryBoardingPolicy {
     }
 
     public static Decision decide(boolean actualRider, long expectedVehicle, long observedVehicle,
-            long nowTick, long observedTick, boolean open, boolean actualCrouch, boolean onGround,
+            long currentPass, long observedPass, boolean completedPass, boolean open, boolean actualCrouch, boolean onGround,
             Point feet, Target target, List<Box> supports, double halfWidth) {
         // Native client boarding wins immediately, even while the ordinary
         // server acknowledgement is still pending. Never hold native dismount.
         if (actualRider) return new Decision(false, false, Reason.ACTUAL_RIDER);
         if (expectedVehicle == 0 || expectedVehicle != observedVehicle || !open || target == null
-                || nowTick < observedTick || nowTick - observedTick > MAX_POSE_AGE_TICKS)
+                || !completedPass || currentPass <= 0 || observedPass != currentPass)
             return new Decision(false, true, Reason.WAIT_OPEN_DOOR);
         if (!actualCrouch) return new Decision(false, true, Reason.WAIT_CROUCH);
         if (!onGround || supportDepth(feet, supports, halfWidth) <= 0)

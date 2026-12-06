@@ -26,7 +26,7 @@ import net.solocraft.api.HunterMana;
 public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     private static final int MAX_FAILURE_BYTES=64*1024;
-    private static final class Before {float targetHealth;Wolf ally;TreasuryController treasury;Arrow threat;}
+    private static final class Before {float targetHealth;Wolf ally;TreasuryController treasury;Arrow threat;TreasuryDamageObservation.Session observation;}
     public String familyId(){return "gate_of_babylon";}
     public boolean supports(PowerCatalog.Ability ability){return ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION);}
     public int maximumObservationTicks(PowerCatalog.Ability ability){return 85;}
@@ -47,11 +47,13 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     public Object capture(Context context){
         var before=new Before();before.targetHealth=context.target().getHealth();
         if(mode(context.ability()).equals("cover"))before.ally=coverAlly(context,6);
+        before.observation=TreasuryDamageObservation.start(context);
         return before;
     }
     public void afterCast(Context context,Object snapshot){
         var before=(Before)snapshot;var found=context.helper().getLevel().getEntitiesOfClass(TreasuryController.class,context.actor().getBoundingBox().inflate(32),c->c.ownedBy(context.actor())&&c.sourceAbility().equals(context.ability().id()));
         context.helper().assertTrue(found.size()==1,"A native paid treasury skill creates one canonical controller");before.treasury=found.getFirst();
+        before.observation.bind(before.treasury);
         if(mode(context.ability()).equals("dominion"))blockedOpening(context,before.treasury);
         if(Set.of("shutter","cover","return","rampart").contains(mode(context.ability()))){
             int delay=context.ability().steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().integer("charge_ticks",16)+3;
@@ -93,12 +95,15 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     }
     public void verify(Context context,Object snapshot){
         var before=(Before)snapshot;var treasury=before.treasury;
+        boolean completed=false;
+        try{
         context.helper().assertTrue(treasury!=null&&treasury.sourceFamily().equals(familyId())&&treasury.nodeCount()<=64,"Every portal/weapon shares a bounded canonical family source");
         if(Set.of("shutter","cover","return","rampart").contains(mode(context.ability())))
             context.helper().assertTrue(treasury.interceptions()>0&&before.threat!=null&&before.threat.isRemoved(),"A real hostile projectile consumes a finite treasury shutter");
         else {
             int hits=treasury.hits();float targetHealth=context.target().getHealth();
             boolean confirmed=hits>0&&targetHealth<before.targetHealth;
+            before.observation.predicate(hits,before.targetHealth,targetHealth,confirmed);
             String message="The real projected trajectories cause confirmed native target damage";
             if(!confirmed){
                 // Freeze the original result before observation; diagnostics can never
@@ -112,7 +117,10 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
         }
         if(mode(context.ability()).equals("return"))context.helper().assertTrue(treasury.hits()>0,"A returned armament damages a hostile only after its real interception");
         if(before.ally!=null)before.ally.discard();
+        completed=true;
+        }finally{before.observation.close(completed?"probe_verified":"probe_failed");}
     }
+    @Override public void cleanup(Context context){TreasuryDamageObservation.cleanup(context);}
     /** One terminal observation only. No native tick, geometry, damage or budget is changed. */
     private static void damageFailure(Context context,Before before,int hits,float targetHealth){
         try{

@@ -61,6 +61,42 @@ and input guidance; original native boarding still determines acceptance.
 
 ## Original geometry and ordinary controls
 
+### Native render cadence
+
+PR231 head `ed0abdcbb5dc1a41d9c364e7ba9c0d1eaf63be1f` produced original
+artifact `15970858758`, executing merge
+`433f024581204f9c67c6d9a41f82ccb96edd98d3` with the same tree. Its first
+boarding step reached the unchanged native-schedule deadline. It completed
+47 checks and bought the two-gold ticket; it recorded no native mount,
+completed ferry journey or reload. The observer recorded no fault or server
+rejection. In all 61 retained decisions with an original render call, the
+independent backward map agreed with the original unmounted tuple with zero
+reported residual. Those observations qualify the sampled tuples only.
+
+The input history identifies a separate cadence defect. Each of 41 approach
+decisions was followed by a stop for missing fresh geometry: 38 after one
+client tick and three after two. Native renders were three to five client
+ticks apart, while the fixture invalidated an observation after one client
+tick. This repeatedly stopped an otherwise supported, grounded, crouching
+approach. No original decision entered the doorway or recorded a mount.
+
+The fixture now publishes one immutable inventory per original top-level
+`RenderVehicles.render(long, Vec3)` call. Its HEAD invalidates the previous
+inventory immediately. Existing per-car boarding calls populate only that
+pass, and its original RETURN commits the inventory. Both pinned return
+sites are required, including the early missing-world/player return. A
+completed empty pass, a culled or unmatched vehicle, closed doors and an
+incomplete pass cannot preserve a usable old door. Overlap, mismatched epochs
+and an exceeded inventory bound are explicit observer faults.
+
+Client ticks may consume the latest completed pass until the next original
+render replaces it. Elapsed client ticks do not invent another render or
+extend an arbitrary pose-age allowance. The controller also checks the
+current native rejection, passenger and spectator state. Native rendering
+and client controls run on the same client thread in the pinned event path;
+no partial inventory is exposed. This repair requires a new original
+rendered execution before actual boarding can be claimed.
+
 The pinned MTR renderer obtains smoothed car positions. Its smoothing getter
 mutates persistent smoothing state, including when called with zero elapsed
 time. The fixture therefore observes the renderer's existing call instead of
@@ -86,10 +122,10 @@ Failures retain numeric pose, original coordinates and available affine-map
 coefficients and residuals for diagnosis.
 
 The observers are enabled only by the existing modern ferry fixture selector
-with its required providers present. They retain at most eight fresh car
-snapshots and sixteen recent diagnostic rows. Snapshots must belong to the
-same level, player and itinerary and be from the current or previous client
-tick. Missing or unusable geometry cannot grant a ride. Observation faults are
+with its required providers present. They retain at most eight car snapshots
+from one completed native render pass and sixteen recent diagnostic rows.
+Snapshots must belong to the same level, player and itinerary. Missing or
+unusable geometry cannot grant a ride. Observation faults are
 retained as bounded reasons and fail the fixture at its normal poll.
 
 The input controller reads collision shapes from already loaded native platform
@@ -116,7 +152,6 @@ All existing native deadlines and fixture/process limits remain unchanged.
 This code changes test guidance and observation. It does not assign player or
 vehicle position or velocity, modify a dock, issue a synthetic riding packet,
 call a replacement mount method, or alter native survival, clocks or physics.
-The existing rail and air input paths retain their original behavior.
 
 ## Validation contract
 
@@ -124,8 +159,13 @@ CPU regression cases exercise the policy used by the controller:
 the original doorway and unsupported overshoot; four quay orientations and
 both sides; missing or vertically unsuitable support; native boundary
 inclusivity; a shifted actual render frame; real crouch before forward and
-arrival stopping; stale, future, foreign or closed observations; immediate
+arrival stopping; superseded, future, missing, foreign or closed passes; immediate
 key release on a real rider signal; and unsupported or airborne footing.
+
+Five render-inventory regressions cover sparse client ticks, replacement of
+omitted cars and empty passes, closed-door replacement, unfinished or
+mismatched passes, immutable snapshots and overflow without publishing a
+usable partial inventory. These cases do not advance any native clock.
 
 Native-math regressions use the actual mapped Minecraft `Vec3`/`Mth` operations
 with MTR's pinned order and float angle conversion: forward roll, pitch, yaw
@@ -151,5 +191,8 @@ Original source analysis, class hashes, callsite bytecode, failure evidence and
 execution records are retained under
 `native-weapon-contract-validation/signal-ferry-preparation/` and
 `native-weapon-contract-validation/ferry-transform-preparation/`, with original
-CI results under `hosted-pr229/` and `hosted-pr230/`. Later results do not
-reclassify the original drowning or observer failures.
+CI results under `hosted-pr229/`, `hosted-pr230/` and `hosted-pr231/`. The
+render-pass callsite and cadence records are in
+`hosted-pr231/ferry-failure-15970858758/independent-boarding-review/`.
+Later results do not reclassify the original drowning, observer or deadline
+failures.

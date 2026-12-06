@@ -237,6 +237,7 @@ jobs:
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'post-discovery-observations.json': 'npc-aegis-post-discovery-observations.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
               'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
               'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',

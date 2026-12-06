@@ -29,6 +29,61 @@ NATIVE_WEAPON_CONTRACT_LIMITS = {
     "manifest_bytes": 16 * 1024, "file_bytes": 128 * 1024,
     "files": 64, "native_rows_per_file": 128,
 }
+TREASURY_DIAGNOSTIC_NAME = re.compile(
+    r"(?:full|without-society|city|modern|other)-treasury-(?:npc|player)-"
+    r"(?:failure|[a-z0-9_]{1,128}-attribution)\.json\Z")
+TREASURY_DIAGNOSTIC_LIMITS = {"files": 68, "file_bytes": 512 * 1024,
+                              "total_bytes": 34 * 1024 * 1024}
+
+
+def retain_treasury_observations(build: Path, destination: Path,
+                                 source_commit: str | None) -> dict:
+    """Keep bounded original damage sidecars; they never replace native XML."""
+    source = build / "modern-native-evidence"
+    destination.mkdir(parents=True, exist_ok=True)
+    report = {"schema": 1, "kind": "native_treasury_diagnostic_retention_v1",
+              "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE", "source_commit": source_commit,
+              "source_directory": str(source), "limits": dict(TREASURY_DIAGNOSTIC_LIMITS),
+              "retained": {}, "unavailable": {}, "retained_bytes": 0,
+              "source_status": "missing_or_linked"}
+    if source.is_dir() and not source.is_symlink():
+        report["source_status"] = "present"
+        for path in sorted(source.iterdir()):
+            if not TREASURY_DIAGNOSTIC_NAME.fullmatch(path.name):
+                continue
+            reason = None
+            if path.is_symlink() or not path.is_file():
+                reason = "linked_or_not_regular"
+            elif len(report["retained"]) >= TREASURY_DIAGNOSTIC_LIMITS["files"]:
+                reason = "file_count_bound"
+            elif path.stat().st_size > TREASURY_DIAGNOSTIC_LIMITS["file_bytes"]:
+                reason = "file_byte_bound"
+            if reason:
+                report["unavailable"][path.name] = reason
+                continue
+            with path.open("rb") as stream:
+                data = stream.read(TREASURY_DIAGNOSTIC_LIMITS["file_bytes"] + 1)
+            if (len(data) > TREASURY_DIAGNOSTIC_LIMITS["file_bytes"]
+                    or report["retained_bytes"] + len(data) > TREASURY_DIAGNOSTIC_LIMITS["total_bytes"]):
+                report["unavailable"][path.name] = "byte_bound"
+                continue
+            target = destination / path.name
+            if target.is_symlink() or target.exists() and (not target.is_file() or target.read_bytes() != data):
+                report["unavailable"][path.name] = "conflicting_existing_destination"
+                continue
+            target.write_bytes(data)
+            item = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            try:
+                stamp = json.loads(data)
+                item["observed_source_commit"] = stamp.get("source_commit")
+                item["source_matches"] = stamp.get("source_commit") == source_commit
+            except (ValueError, AttributeError):
+                item["source_matches"] = False
+                item["json_status"] = "unreadable_original_diagnostic"
+            report["retained"][path.name] = item
+            report["retained_bytes"] += len(data)
+    (destination / "retention.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
 
 
 def retain_native_observations(source: Path, destination: Path, *,
@@ -452,6 +507,7 @@ def collect(root: Path) -> dict:
                     json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
     retain_artifact_wallet_observations(build, output / "native-observations", result["commit"])
     retain_native_weapon_contracts(build, output, result["commit"])
+    retain_treasury_observations(build, output / "native-treasury-observations", result["commit"])
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

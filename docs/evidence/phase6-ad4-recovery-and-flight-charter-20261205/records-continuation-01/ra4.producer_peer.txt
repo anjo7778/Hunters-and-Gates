@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "independent_ra4_pending_producer_source_custody_peer",
+  "status": "CONDITIONAL_SOURCE_CLEAR_NOT_RUNNABLE",
+  "reviewer": "merge_native_systems",
+  "source_files": {
+    "producer": {
+      "size_bytes": 32602,
+      "sha256": "c9fca6563ac832ef4008eaf0d2b1bb11fb13c9498a22317f267eeef6ca4c92f0",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d"
+    },
+    "workflow": {
+      "size_bytes": 40635,
+      "sha256": "5584cc48a799a36e528403dff6bd62b0c0cabeef0ca0e0fe0db89fb94c5867cf",
+      "git_blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285"
+    },
+    "spec": {
+      "size_bytes": 1111,
+      "sha256": "1e35e17bf530c1462cf54bab265d8a5f401ab51ca0ebaf9370b53b6803a76632",
+      "git_blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4"
+    },
+    "decoder": {
+      "size_bytes": 35139,
+      "sha256": "9f71a9e36d16e59f2e4b05d5eccfe017dcb62835e571d334ae8531ee39fbc21e",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284"
+    }
+  },
+  "derivation": {
+    "size_bytes": 126945,
+    "sha256": "928113220ce6a819ce4c10d22e22cd04d57527bc5380f6aa8aba8204849fd5f3",
+    "git_blob": "0a7cd95b9a1a9f8ecd0797a14ddfa7f7baf7db03"
+  },
+  "patch": {
+    "size_bytes": 46359,
+    "sha256": "39d7025dcb634371b8de0829aa90d009eb20b4b1d6824739c085cc7ffe070d58",
+    "git_blob": "6f61602fa4a520abb155d839378f5f2a9576448b"
+  },
+  "source_binding": {
+    "size_bytes": 83984,
+    "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+    "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+  },
+  "contract": {
+    "size_bytes": 4720,
+    "sha256": "71248de697db84338ba5c2d7f934240531551191e82390355d25bd033efef620",
+    "git_blob": "69acf0c609202c049b8a35474cf8048ca0a8a0a8"
+  },
+  "verification": {
+    "checks": 337,
+    "full_indexed_spans": 17,
+    "unified_hunks": 14,
+    "preserved_python_declarations": 19,
+    "proof": {
+      "size_bytes": 24649,
+      "sha256": "57bcc617e0d4d62104269f9d4f10c57be58729ed93599acc621ad395636098ed",
+      "git_blob": "6993d236aa5f833e43995d003fe8968810adbb99"
+    },
+    "checker": {
+      "size_bytes": 10870,
+      "sha256": "88b314741d575185976ae43d1a26154ef54a29a2eda7f63f09cbd3b6553e8bbd",
+      "git_blob": "180231daf757656d86e7bc5c95c11f1c25f7039c"
+    },
+    "inputs": {
+      "size_bytes": 3616,
+      "sha256": "b25ab720fd97cf414d5a2f1628d2f96291b594d0a34c0571861630f5a74f3d34",
+      "git_blob": "0e498ff6dff535a53d9b6fb74d7ca3c0c83ba8f1"
+    }
+  },
+  "findings": [
+    "All four complete candidate sources reconstruct in both directions through all 17 indexed spans and 14 unified hunks. Reviewed baseline bodies were recovered losslessly from the full derivation and rehashed to their recorded Git and SHA-256 identities. No baseline factory or reader was executed.",
+    "The producer's 19 complete non-main declarations are byte-identical. After reversing its three truthful scope sentences, the complete main function is identical. All acquisition, source/run/job/artifact validation, redirect/authentication, ZIP safety/CRC, UTF-8, original selections, whole-report/watchdog/opaque-section export, gzip/framing and retention behavior is unchanged.",
+    "All 25 Python FIXED fields match the pending spec with exact scalar types, including nulls. The standalone spec, full embedded producer and embedded JSON are exact; the decoder has the same pending spec and all 39 full source identities.",
+    "The source update is exactly the independently reviewed final helper5ec8 and Transitf140 plus the new dd7b native diagnostic workflow. The other 36 pins are preserved. All 39 decoder identities match the author's saved full-body/source-path binding; the three changed bodies were independently rehashed here. The saved independent complete ad4 tree peer binds those exact changes and preservation of the rest, without a duplicate bulk tree fetch.",
+    "The binding retains actual selected path/type/size/SHA entries from eight narrow directories. Its full directory-response identities are explicitly computed-only, not uploaded bodies; this peer does not claim to have fetched those nonexistent objects or freshly reread all 36 unchanged bodies.",
+    "The complete saved registration matches sourcead4/tree15c459/solec5526, push attempt1, run47562980461 and job145808269739. It is a frozen in-progress registration, not terminal evidence. Root remains sole original-log and future ZIP owner.",
+    "ready=false and null artifact fields prevent activation; a ready-only flip is insufficient. Actual terminal conclusions, artifact ID/name/size/digest/expiry, and original-log custody must be supplied, then all executable FIXED/spec/embed/decoder copies must be rechecked. Original failure-specific comparisons remain an explicit actual-outcome review gate.",
+    "Archive128MiB, member/report16MiB, total512MiB/512members, portable4MiB, helper15minutes and90-day retention are unchanged. The whole original report carries the new prefix without any new selector or report-semantic execution."
+  ],
+  "scope_limits": [
+    "This verdict permits continued preparation only. No helper candidate, artifact allocation, branch absence, launch or original acquisition is approved here.",
+    "The current pending package has no terminal outcome or original artifact custody. No status, pass, failure or native causal result is inferred.",
+    "CI owns the complementary decoder implementation review. This peer checked decoder metadata pairing and its complete unchanged selectors-through-footer, without invoking the factory or parsing a report.",
+    "Future terminal fill and any outcome-specific edits require a fresh narrow peer; root's actual helper composition and operational gates remain separate."
+  ],
+  "actions": {
+    "factory_invocations": 0,
+    "report_invocations": 0,
+    "original_requests": 0,
+    "native_runtime": 0,
+    "ref_actions": 0
+  }
+}

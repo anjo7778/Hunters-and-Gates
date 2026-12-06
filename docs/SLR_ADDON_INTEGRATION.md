@@ -164,3 +164,15 @@ Only promote confirmed file pins with independently verified download hashes,
 source provenance and exact archive sizes after all required acceptance. Preserve
 existing publication and separate pack-activation process. No main merge, release,
 Studio synchronization or save migration is authorized by this trial.
+
+## Pending exact-runtime evidence verification
+
+`tools/verify_slr_addon_trial.py` compares the same-source baseline native XML
+against the isolated trial, requires all family gameplay evidence through the
+existing verifier, checks actual candidate identities at server setup and client
+title/reconnect/completion, then invokes the existing full rendered verifier.
+Use `--audit <official-metadata.json> --profile auras|hunterlife|both --source <exact-commit>`;
+optionally `--presentation prefer-sls` selects the isolated alternative client.
+Set GITHUB_SHA to that exact commit for local test execution and retain clean logs.
+A successful result qualifies baseline regression and candidate loading only, not
+Monarch aura selection, HunterLife relationship gameplay, or deployment.

@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "kind": "phase6-future-exact-source-qualification-roster",
+  "ready": false,
+  "rows": [
+    {
+      "lane": "core",
+      "owner": "native",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test"
+    },
+    {
+      "lane": "staff",
+      "owner": "native",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate"
+    },
+    {
+      "lane": "client",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client"
+    },
+    {
+      "lane": "city",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities"
+    },
+    {
+      "lane": "journey",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys"
+    },
+    {
+      "lane": "ferry",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry"
+    },
+    {
+      "lane": "city-order-3",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)"
+    },
+    {
+      "lane": "city-order-23",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)"
+    },
+    {
+      "lane": "modern-order-24",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)"
+    },
+    {
+      "lane": "modern-order-29",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)"
+    },
+    {
+      "lane": "city-disabled",
+      "owner": "ci",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control"
+    },
+    {
+      "lane": "native-modern",
+      "owner": "native",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern"
+    },
+    {
+      "lane": "preflight-linux",
+      "owner": "native",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "exact-workshop-preflight"
+    },
+    {
+      "lane": "preflight-windows",
+      "owner": "native",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "windows-workshop-qualification"
+    },
+    {
+      "lane": "restart-linux",
+      "owner": "native",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)"
+    },
+    {
+      "lane": "restart-windows",
+      "owner": "native",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (windows-latest, Windows)"
+    },
+    {
+      "lane": "compatibility",
+      "owner": "ci",
+      "workflow": ".github/workflows/compatibility.yml",
+      "job_name": "compatibility"
+    },
+    {
+      "lane": "currency",
+      "owner": "ci",
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "job_name": "currency-trial"
+    },
+    {
+      "lane": "history",
+      "owner": "ci",
+      "workflow": ".github/workflows/history-rules.yml",
+      "job_name": "history-rules"
+    },
+    {
+      "lane": "delivery",
+      "owner": "ci",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job_name": "upgrade"
+    },
+    {
+      "lane": "curios",
+      "owner": "ci",
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job_name": "audit"
+    }
+  ],
+  "owners": {
+    "native": "/root/merge_native_systems",
+    "client": "/root/merge_client_acceptance",
+    "ci": "/root/phase6_ci_audit"
+  },
+  "counts": {
+    "native": 7,
+    "client": 4,
+    "ci": 10
+  },
+  "derived_from_exact_previous_registration": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "required_total": 21,
+  "required_event": "pull_request",
+  "required_attempt": 1,
+  "source_head": null,
+  "actual_test_merge": null,
+  "base": null,
+  "tree": null,
+  "source_binding_pending": true,
+  "root_actions": "Root composes and updates PR source by fresh expected-SHA CAS after complete source review, records the actual test merge and every whole source tuple, then registers exact run/job IDs with these owners.",
+  "ownership": "Each registered original job-log endpoint belongs exclusively to the named owner; consume and save/read back intent before the one request. Complete unmodified original saved/read back before analysis. Retrieval failure spends the budget and stays unavailable. Root must not duplicate those owner originals.",
+  "running_state": "Metadata only; terminal source/step binding before any original request.",
+  "archives": "No ZIP allocated by this template. Fixed one-shot reviewed hosted recovery only after original artifact identity is available.",
+  "limits": "No rerun/cancel, no local JVM/Gradle/Minecraft/javap, no source qualification inferred from isolated diagnostics. Require all21 qualifying passes on the same exact combined source.",
+  "release_after_qualification": "Ordinary main merge, exact-source release push with12 prerequisites plus publisher, immutable public JAR, separate16-archive schema3 activation and released-pack acceptance, then truthful final documentation."
+}

@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "future_release_identity_fill_preparation_map",
+  "status": "CLEAR_SOURCE_ONLY_READY_FALSE",
+  "ready": false,
+  "actual_release_bound": false,
+  "rows": [
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/fill.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aa76736746d2d2360248337a8cb37dd68be77ad",
+      "size_bytes": 6065,
+      "sha256": "19222bad3ea0b3dce5faa1066334e24bc6bd406e22b3b6cf1ab751eccb725585",
+      "git_blob": "5aa76736746d2d2360248337a8cb37dd68be77ad"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/check.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce96418d0017bb88ed9bbd84a226616619b87f98",
+      "size_bytes": 7616,
+      "sha256": "c0577b4b991744ab4f857821888072abd3cd26ee4c48eea33c985323993a3ebe",
+      "git_blob": "ce96418d0017bb88ed9bbd84a226616619b87f98"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/input-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5827071259270471259e5118082e5a00e3a72e16",
+      "size_bytes": 10673,
+      "sha256": "72516726622ccf8298a8a91a6d6763ddf2527e6e040b18ba250fc22660d223e7",
+      "git_blob": "5827071259270471259e5118082e5a00e3a72e16"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/bindings.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a923d4e2597ed8fe6a97d6601f1a636811b70214",
+      "size_bytes": 607,
+      "sha256": "cd1d74a7b7fe48dd3189cd59e384f5a847d82f8df4599fa118e55aca935b217d",
+      "git_blob": "a923d4e2597ed8fe6a97d6601f1a636811b70214"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/pending-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c82004118faeac676f93ae1e7ab85555654bc0",
+      "size_bytes": 6484,
+      "sha256": "d7062320cbdd9b7f4eca46ec60f3f3482c17d90068bb1426bdd4b8514351be88",
+      "git_blob": "00c82004118faeac676f93ae1e7ab85555654bc0"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/pending-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa4e72d143aa6f15d9ee008e19ac0217c9114b1f",
+      "size_bytes": 2086,
+      "sha256": "53c3a6159a9722aff797870fd8352ba11d3fbabd82d0b73aa8317975d10deddb",
+      "git_blob": "fa4e72d143aa6f15d9ee008e19ac0217c9114b1f"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53b7aa121689fdfe398714e9ace0758ce6934e2e",
+      "size_bytes": 1980,
+      "sha256": "efd3a4503e4f2458543e6b484be8253379092fe81a100686583f6d1d90321cb8",
+      "git_blob": "53b7aa121689fdfe398714e9ace0758ce6934e2e"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "918fc19252ea0c983947256cb41097b653642d83",
+      "size_bytes": 6065,
+      "sha256": "af146e99caf975cc95721402ae0a6900b9ebca10a6cb030fac563d11c32dbed5",
+      "git_blob": "918fc19252ea0c983947256cb41097b653642d83"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e241f5853ad69bd557655e8021e7f02302671a89",
+      "size_bytes": 3663,
+      "sha256": "9f791596bf3cb4521139daa5b0784db6f55ad3808ef33e606a3e98c005250be1",
+      "git_blob": "e241f5853ad69bd557655e8021e7f02302671a89"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/baseline-producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b",
+      "size_bytes": 26952,
+      "sha256": "1d2fca20a5d5a86c462ce0b02c2c9d64136877f0242576bc7165386f3a0b1f98",
+      "git_blob": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/baseline-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72dffd8ddeadcf4f051505b022a047b178928eba",
+      "size_bytes": 33196,
+      "sha256": "0fcfbf4b5869a0ab440b7f24ccfb39299a53fe68b56dfefd57c76f6eb42d5b7b",
+      "git_blob": "72dffd8ddeadcf4f051505b022a047b178928eba"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/baseline-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "055c30f90b5988d5dee346344b6b38c0474adb0b",
+      "size_bytes": 1382,
+      "sha256": "94072ff8e4dc801a71b21682e5f2d73218cd057dea2d7f834a8bf0cf5a770654",
+      "git_blob": "055c30f90b5988d5dee346344b6b38c0474adb0b"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/prior-placeholder-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "920f38fc636078a11d747b8dc31a1e591adf5e86",
+      "size_bytes": 9221,
+      "sha256": "0379f5bc5df3be867e61dee5f33b59a9d4acc0723173650dad7a771b2751c7b4",
+      "git_blob": "920f38fc636078a11d747b8dc31a1e591adf5e86"
+    },
+    {
+      "path": "docs/evidence/phase6-release-package-identity-fill-20261205/independent-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5acd104af65da05a6448666b9f41a80c5b4f295e",
+      "size_bytes": 1716,
+      "sha256": "69fcfc18fc1c89ffb935a9c642c4ce5af9202b80e7d3d0cdc4331cb60fe95163",
+      "git_blob": "5acd104af65da05a6448666b9f41a80c5b4f295e"
+    },
+    {
+      "path": "docs/evidence/phase6-release-identity-fill-independent-peer-20261205/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "563d023e614ae3893a0161b6e330d05d2f207f77",
+      "size_bytes": 5422,
+      "sha256": "4dbe06a9daa8aec88716b49d66141f35ce91a2483ad7351797737a566e547dfa",
+      "git_blob": "563d023e614ae3893a0161b6e330d05d2f207f77"
+    },
+    {
+      "path": "docs/evidence/phase6-release-identity-fill-independent-peer-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4771fc494c95db88aa845000cdf264f5e6c17ffd",
+      "size_bytes": 5311,
+      "sha256": "ad4fc66e94c1d2e290f28c798e11bfc308e8ce844e8d1ce5790fc11bdd30e104",
+      "git_blob": "4771fc494c95db88aa845000cdf264f5e6c17ffd"
+    },
+    {
+      "path": "docs/evidence/phase6-release-identity-fill-independent-peer-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aae0a1333634729a7d7b72667c25a4521ce4745",
+      "size_bytes": 6180,
+      "sha256": "be3fee0c01ebd1c164b573964e3818e5579badee4737bb358109938cc9da644c",
+      "git_blob": "5aae0a1333634729a7d7b72667c25a4521ce4745"
+    },
+    {
+      "path": "docs/evidence/phase6-release-identity-fill-independent-peer-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76d89e8606049bef3a84bdcfb1afa61b2e93a6a5",
+      "size_bytes": 2500,
+      "sha256": "7db1e2d0355dce1f85b4650be94c65b19c0fb994b5580f5adee07a3dfb2debe3",
+      "git_blob": "76d89e8606049bef3a84bdcfb1afa61b2e93a6a5"
+    }
+  ]
+}

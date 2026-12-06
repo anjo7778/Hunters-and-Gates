@@ -247,8 +247,16 @@ public final class CityProviderPreview {
                         if(civilization)checks.add(ConstructionSpaceDiagnostics.observe(level,city));
                         throw new IllegalStateException("No actual residence within the bounded preview area");
                     }
-                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::previewRoad,128,8,30_000L);
+                    var house=homes.getFirst();
+                    // A native road inside a mostly natural platmap may still be
+                    // directly in front of the original market. The platmap's
+                    // nature fraction is not a road visibility observation.
+                    boolean market=architecture&&"hg_market_lane_homes_01".equals(house.schematicName());
+                    var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),
+                            lot->market&&!civilization?lot.isRoad():previewRoad(lot),128,8,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
+                    if(market)checks.add(Map.of("step","observed bounded market road metadata","policy","actual_road_not_platmap_nature",
+                            "max_blocks",128,"max_lots",8,"budget_ms",30000,"roads",roads.stream().map(road->Map.of("chunk",List.of(road.chunk().x,road.chunk().z),"nature_percent",road.naturePercent(),"native_type",road.lotClass())).toList()));
                     return new ResidenceView(house,List.copyOf(roads));
                 });
                 next("find actual residential interior plan");
@@ -801,10 +809,45 @@ public final class CityProviderPreview {
         Vec3 chosen=null,look=null;BlockPos observedHit=null;double best=Double.MAX_VALUE;int candidates=0;
         int[] targetOffsets=architecture?new int[]{0,-4,4}:new int[]{0};
         var firstHits=new java.util.TreeMap<String,Integer>();
+        // Read real authored facade contacts, not an assumed midpoint of the
+        // selected chunk of a multi-chunk schematic. Keep the same road bounds,
+        // actual ground support, collision test and original facade acceptance.
+        List<Storefront> marketFronts=isMarketResidence()?nativeMarketStorefronts(level):List.of();
+        var marketContacts=new ArrayList<BlockPos>();
+        for(var front:marketFronts){
+            marketContacts.add(front.target());
+            var ordered=front.blocks().stream().sorted(java.util.Comparator.comparingDouble((BlockPos at)->at.distSqr(front.target()))
+                    .thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getY).thenComparingInt(BlockPos::getZ)).toList();
+            for(var at:ordered.stream().filter(at->!at.equals(front.target())).limit(7).toList())marketContacts.add(at);
+        }
+        // Preference is only for a genuine front ray, not a substitute for the
+        // original residential street or any of the three independent close frames.
+        boolean marketFrontChosen=false;int marketRays=0,marketContactsVisible=0;
         for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
             double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
             double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<(civilization?20:8)||distance>60)continue;
             candidates++;
+            if(!marketContacts.isEmpty()){
+                Vec3 eye=foot.add(0,player().getEyeHeight(),0);
+                for(var at:marketContacts){
+                    var front=marketFronts.stream().filter(value->value.blocks().contains(at)).findFirst().orElseThrow();
+                    var exterior=foot.subtract(Vec3.atCenterOf(front.door())).multiply(1,0,1);
+                    if(exterior.dot(Vec3.atLowerCornerOf(front.facing().getNormal()))<=0)continue;
+                    var target=Vec3.atCenterOf(at);marketRays++;
+                    var hit=level.clip(new ClipContext(eye,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
+                    if(hit.getType()!=HitResult.Type.BLOCK||!front.blocks().contains(hit.getBlockPos()))continue;
+                    var contact=hit.getBlockPos();
+                    if(!residenceFootprint.contains(net.minecraft.world.level.ChunkPos.asLong(contact.getX()>>4,contact.getZ()>>4))
+                            ||contact.getY()<residenceFloorY
+                            ||!CityWorldAPI.lotAtIfPlanned(level,contact).map(value->house.schematicName().equals(value.schematicName())).orElse(false)
+                            ||!BuiltInRegistries.BLOCK.getKey(level.getBlockState(contact).getBlock()).toString().equals(front.block()))continue;
+                    marketContactsVisible++;
+                    double score=Math.abs(distance-24)+.02*at.distSqr(front.target());
+                    if(!marketFrontChosen||score<best){
+                        marketFrontChosen=true;best=score;chosen=foot;look=target;observedHit=contact.immutable();
+                    }
+                }
+            }
             // Native vanilla terrain can put the real road above lot.streetLevel.
             // Read the actual pavement height and aim at the original facade above
             // it, rather than tracing into the road or a foreground lamp.
@@ -821,10 +864,13 @@ public final class CityProviderPreview {
                 }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
                         ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)continue;
                 double score=(civilization?Math.abs(distance-32):distance)+rise*.15+(Math.abs(offsetX)+Math.abs(offsetZ))*.02;
-                if(score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();}
+                if(!marketFrontChosen&&score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();}
             }
         }
-        if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", lot="+house);
+        if(!marketContacts.isEmpty())checks.add(Map.of("step",captureObservation?"observed market road facade candidate search":"observed reopened market road facade candidate search",
+                "road_lots",residentialRoads.size(),"road_camera_candidates",candidates,"authored_contacts",marketContacts.size(),
+                "front_rays",marketRays,"visible_front_rays",marketContactsVisible,"selected_front_ray",marketFrontChosen,"first_hits",firstHits));
+        if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", market_front_rays="+marketRays+", visible_market_rays="+marketContactsVisible+", lot="+house);
         if(architecture)checks.add(Map.of("step",captureObservation?"observed native residential facade":"observed reopened native residence parking","schematic",house.schematicName()==null?"":house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
         setView(chosen,look);
     }

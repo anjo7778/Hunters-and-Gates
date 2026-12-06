@@ -1134,6 +1134,12 @@ public final class CityProviderPreview {
             if(initialBinding!=null)data.put("provider_binding",Map.of("provider",initialBinding.provider(),"version",initialBinding.version(),"configuration",initialBinding.configurationHash()));
             if(marketWalkProof!=null)data.put("market_frontage_walk",marketWalkProof);
             if(marketReopenFrontage!=null)data.put("market_frontage_reopen",marketReopenFrontage);
+            if("FAILED".equals(status)){
+                Throwable cause=error;
+                for(int depth=0;cause!=null&&depth<16;depth++,cause=cause.getCause()){
+                    if(cause instanceof CityMarketFrontageWalk.FailedWalk failedWalk){data.put("market_frontage_walk_failure",failedWalk.diagnostics());break;}
+                }
+            }
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             var runtime=Runtime.getRuntime();data.put("java_heap",Map.of("used_bytes",runtime.totalMemory()-runtime.freeMemory(),"committed_bytes",runtime.totalMemory(),"maximum_bytes",runtime.maxMemory()));

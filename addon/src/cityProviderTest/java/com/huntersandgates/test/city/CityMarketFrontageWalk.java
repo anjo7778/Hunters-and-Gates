@@ -55,6 +55,16 @@ public final class CityMarketFrontageWalk {
         }
     }
 
+    /** Partial observations from a failed walk, never a successful admission or arrival receipt. */
+    public static final class FailedWalk extends IllegalStateException {
+        private static final long serialVersionUID=1L;
+        private final Map<String,Object> diagnostics;
+        private FailedWalk(Throwable cause,Map<String,Object> diagnostics){
+            super(cause.toString(),cause);this.diagnostics=Map.copyOf(diagnostics);
+        }
+        public Map<String,Object> diagnostics(){return diagnostics;}
+    }
+
     /** Must start on the actual integrated server thread. Cancellation schedules native cleanup there. */
     public static CompletableFuture<Map<String,Object>> begin(ServerLevel level,Set<Long> footprint,List<Door> doors){
         require(level.getServer().isSameThread(),"Market walking must begin on the native server thread");
@@ -122,12 +132,16 @@ public final class CityMarketFrontageWalk {
         final ServerLevel level;final MinecraftServer server;final Set<Long> footprint;final List<Door> doors;final Observation frontage;
         final CompletableFuture<Map<String,Object>> result=new CompletableFuture<>();
         final List<Map<String,Object>> rows=new ArrayList<>(),trace=new ArrayList<>(),denials=new ArrayList<>();
+        final Map<String,Object> currentVisitor=new LinkedHashMap<>();
         final Consumer<ServerTickEvent.Post> ticks=this::tick;
         final Consumer<ServerStoppedEvent> stopped=this::serverStopped;
         Villager actor;Door door;BlockPos goal,initial;Contact source,opening;
         Vec3 walkStart;List<List<Integer>> nativePath=List.of();
+        Vec3 transitionPrevious,transitionCurrent;
         int nextDoor,settleTicks,walkTicks,walkStartTick,walkActorStart,lastInput,openingIndex=-1,doorIndex=-1;
+        int transitionTraceIndex=-1;
         boolean registered,closed,walking;
+        boolean visitorPrepared,transitionPending;
 
         Walk(ServerLevel level,Set<Long> footprint,List<Door> doors){
             this.level=level;server=level.getServer();this.footprint=footprint;
@@ -159,15 +173,22 @@ public final class CityMarketFrontageWalk {
                 proof.put("settle_limit_ticks",SETTLE_LIMIT);proof.put("walk_limit_ticks",WALK_LIMIT);proof.put("start_distance_min",8);proof.put("start_distance_max",24);
                 proof.put("directed_input","vanilla_brain_and_path_navigation");proof.put("rows",List.copyOf(rows));cleanup();result.complete(Map.copyOf(proof));return;
             }
-            door=doors.get(nextDoor++);goal=door.position().relative(door.facing().getOpposite());checkDoor(door);
+            currentVisitor.clear();visitorPrepared=false;transitionPrevious=null;transitionCurrent=null;transitionTraceIndex=-1;transitionPending=false;
+            door=doors.get(nextDoor++);goal=door.position().relative(door.facing().getOpposite());
+            currentVisitor.put("visitor_index",nextDoor-1);currentVisitor.put("awning",door.awning());currentVisitor.put("door",block(door.position()));
+            currentVisitor.put("facing",door.facing().getName());currentVisitor.put("goal",block(goal));checkDoor(door);
             actor=EntityType.VILLAGER.create(level);require(actor!=null,"Actual native villager factory failed");
+            currentVisitor.put("actor_uuid",actor.getUUID().toString());
             var selected=chooseStart();initial=selected.position();source=selected.contact();
+            currentVisitor.put("initial_position",point(Vec3.atBottomCenterOf(initial)));currentVisitor.put("selected_source_contact",source.receipt());
+            currentVisitor.put("source_road_chunk",chunkPoint(source.road()));currentVisitor.put("selected_start_aligned",selected.aligned());
             // This is the sole placement. No later setPos/teleport, body tick or ground flag is supplied.
             actor.setPos(Vec3.atBottomCenterOf(initial));
             actor.finalizeSpawn(level,level.getCurrentDifficultyAt(initial),MobSpawnType.COMMAND,null);
             actor.setAge(0);actor.setVillagerData(actor.getVillagerData().setProfession(VillagerProfession.NITWIT));actor.refreshBrain(level);actor.setPersistenceRequired();
             require(level.addFreshEntity(actor),"Actual native visitor admission failed");
             settleTicks=0;walkTicks=0;walking=false;opening=null;openingIndex=-1;doorIndex=-1;trace.clear();denials.clear();
+            visitorPrepared=true;
         }
 
         private Start chooseStart(){
@@ -206,11 +227,13 @@ public final class CityMarketFrontageWalk {
         }
 
         private void beginWalking(){
-            ordinary();walkStart=actor.position();checkSource();double distance=horizontal(walkStart,Vec3.atBottomCenterOf(door.position()));
+            ordinary();walkStart=actor.position();currentVisitor.put("start",point(walkStart));checkSource();double distance=horizontal(walkStart,Vec3.atBottomCenterOf(door.position()));
             require(distance>=8&&distance<=24,"Settled native source left the original 8–24-block bound");
             require(clear(goal),"Actual shop inside goal lacks support or headroom");
             Path path=exactPath();require(path!=null&&path.getNodeCount()>=8,"No exact native path of at least eight nodes to actual shop door");
-            nativePath=nodes(path);walkStartTick=server.getTickCount();walkActorStart=actor.tickCount;lastInput=0;walking=true;sample();issue(path);
+            nativePath=nodes(path);walkStartTick=server.getTickCount();walkActorStart=actor.tickCount;lastInput=0;walking=true;
+            currentVisitor.put("native_path",nativePath);currentVisitor.put("walk_start_tick",walkStartTick);currentVisitor.put("walk_actor_start_tick",walkActorStart);
+            sample();issue(path);
         }
 
         private Path exactPath(){
@@ -240,6 +263,7 @@ public final class CityMarketFrontageWalk {
         private void sample(){trace.add(Map.of("server_tick",server.getTickCount(),"actor_tick",actor.tickCount,"position",point(actor.position())));}
 
         private void observeCrossings(Vec3 previous,Vec3 current){
+            transitionPrevious=previous;transitionCurrent=current;transitionTraceIndex=trace.size()-1;transitionPending=true;
             boolean wasInside=footprint.contains(new ChunkPos(BlockPos.containing(previous)).toLong()),inside=footprint.contains(actor.chunkPosition().toLong());
             if(!wasInside&&inside){
                 var crossed=frontage.contacts().stream().filter(contact->contact.road().equals(source.road())&&crosses(contact,previous,current,true)).findFirst()
@@ -248,6 +272,7 @@ public final class CityMarketFrontageWalk {
             }
             if(openingIndex>=0&&doorIndex<0&&BlockPos.containing(previous).equals(door.position().relative(door.facing()))
                     &&BlockPos.containing(current).equals(door.position())&&crossesDoor(door,previous,current))doorIndex=trace.size()-1;
+            transitionPending=false;
         }
 
         private boolean arrived(){
@@ -302,7 +327,48 @@ public final class CityMarketFrontageWalk {
         }
         private boolean asphalt(BlockPos at){return BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.below()).getBlock()).toString().equals("roads:asphalt");}
         private AABB bodyAt(BlockPos at){double half=actor.getBbWidth()/2.0;return new AABB(at.getX()+.5-half,at.getY(),at.getZ()+.5-half,at.getX()+.5+half,at.getY()+actor.getBbHeight(),at.getZ()+.5+half);}
-        private void fail(Throwable failure){cleanup();result.completeExceptionally(failure);}
+        private Map<String,Object> failureObservation(Throwable failure){
+            var diagnostic=new LinkedHashMap<String,Object>();diagnostic.put("schema",1);diagnostic.put("status","failed");
+            diagnostic.put("scope","partial observations only; not completed market walking");diagnostic.put("capture","before_native_actor_and_listener_cleanup");
+            diagnostic.put("error",failure.toString());diagnostic.put("policy",CityMarketFrontagePolicy.POLICY);
+            diagnostic.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));diagnostic.put("seed",level.getSeed());
+            diagnostic.put("dimension",level.dimension().location().toString());diagnostic.put("frontage",frontage.receipt());
+            diagnostic.put("server_tick",server.getTickCount());diagnostic.put("current_visitor",Map.copyOf(currentVisitor));
+            diagnostic.put("visitor_prepared",visitorPrepared);diagnostic.put("completed_visitors",rows.size());diagnostic.put("completed_rows",List.copyOf(rows));
+            diagnostic.put("settle_limit_ticks",SETTLE_LIMIT);diagnostic.put("walk_limit_ticks",WALK_LIMIT);
+            if(visitorPrepared){
+                diagnostic.put("settle_ticks",settleTicks);diagnostic.put("walk_ticks",walkTicks);diagnostic.put("walking",walking);
+                diagnostic.put("native_walk_trace",List.copyOf(trace));diagnostic.put("native_path_denial_events",List.copyOf(denials));
+                diagnostic.put("opening_crossing_index",openingIndex);diagnostic.put("door_crossing_index",doorIndex);
+                if(opening!=null)diagnostic.put("opening_contact",opening.receipt());
+            }
+            if(transitionPrevious!=null&&transitionCurrent!=null){
+                var transition=new LinkedHashMap<String,Object>();transition.put("trace_index",transitionTraceIndex);
+                transition.put("previous",point(transitionPrevious));transition.put("current",point(transitionCurrent));
+                transition.put("previous_chunk",chunkPoint(new ChunkPos(BlockPos.containing(transitionPrevious))));
+                transition.put("current_chunk",chunkPoint(new ChunkPos(BlockPos.containing(transitionCurrent))));
+                transition.put("checks_completed",!transitionPending);diagnostic.put("last_observed_transition",Map.copyOf(transition));
+                if(transitionPending)diagnostic.put("failed_transition",Map.copyOf(transition));
+            }
+            if(actor!=null){
+                var body=actor.getBoundingBox();var state=new LinkedHashMap<String,Object>();state.put("actor_uuid",actor.getUUID().toString());
+                state.put("position",point(actor.position()));state.put("chunk",chunkPoint(actor.chunkPosition()));state.put("actor_tick",actor.tickCount);
+                state.put("body_box",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));
+                state.put("alive",actor.isAlive());state.put("no_ai",actor.isNoAi());state.put("no_gravity",actor.isNoGravity());state.put("no_physics",actor.noPhysics);
+                state.put("on_ground",actor.onGround());state.put("passenger",actor.isPassenger());state.put("adult",!actor.isBaby());
+                state.put("nitwit",actor.getVillagerData().getProfession()==VillagerProfession.NITWIT);
+                if(currentVisitor.containsKey("walk_actor_start_tick"))state.put("actor_ticks",actor.tickCount-walkActorStart);
+                diagnostic.put("actor_state",Map.copyOf(state));
+            }
+            return Map.copyOf(diagnostic);
+        }
+
+        private void fail(Throwable failure){
+            Throwable reported=failure;
+            try{reported=new FailedWalk(failure,failureObservation(failure));}
+            catch(Throwable diagnosticFailure){if(diagnosticFailure!=failure)failure.addSuppressed(diagnosticFailure);}
+            cleanup();result.completeExceptionally(reported);
+        }
         private void cleanup(){
             if(closed)return;closed=true;
             if(registered){NeoForge.EVENT_BUS.unregister(ticks);NeoForge.EVENT_BUS.unregister(stopped);registered=false;}

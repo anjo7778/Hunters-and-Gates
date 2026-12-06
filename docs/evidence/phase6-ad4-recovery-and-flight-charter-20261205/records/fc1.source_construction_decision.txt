@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_charter_unreferenced_source_construction_decision",
+  "source_manifest": {
+    "size_bytes": 4882,
+    "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+    "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+  },
+  "source_preparation": {
+    "size_bytes": 3947,
+    "sha256": "70e302d873a7eb81bc878d9842aa830a9ab4c2f6c4efb68839984cfe6546a43d",
+    "git_blob": "eaf40a249fbdc2cec2db6c490191e90d6521196a"
+  },
+  "root_offer_review": {
+    "size_bytes": 4028,
+    "sha256": "4fa43646c15275f0d76424d80a529c17deba0d36f398ff742b924e3a686dea88",
+    "git_blob": "539822ae56a9a00205107c96bce8cad871081acb"
+  },
+  "root_sampler_review": {
+    "size_bytes": 5430,
+    "sha256": "b805d390d391ffcc1e6ed1d9e44ec1657d554394b5c5a3241a2c18d5af368946",
+    "git_blob": "c31e0759087e8b5ee4b86e0cfd75ad6ec8a617af"
+  },
+  "offer_native_peer": {
+    "size_bytes": 5982,
+    "sha256": "581c4adc94d55fe58640c3219142d1b7c29c7cd5fe081cf7865b941284fd3da0",
+    "git_blob": "b393ecd05b5b3052c98f4c688bab508024cc20f0"
+  },
+  "sampler_client_peer": {
+    "size_bytes": 7587,
+    "sha256": "dea420d8f520637aaa7ca18bd95224924674066cffc0072ba850da1ebe22990f",
+    "git_blob": "9365f138d85259c51df1229c9fcdf07df52ee210"
+  },
+  "sampler_author_proof": {
+    "size_bytes": 3733,
+    "sha256": "f690230f79770967a7fee601c338dfae072d6d4492a57fd1782efabd989af344",
+    "git_blob": "9fb35d87883153e582e04dff6f839445658827ef"
+  },
+  "offer_author_map": {
+    "size_bytes": 8896,
+    "sha256": "3c9889fa189011109e355db1e856e5f66d0ac5f2487ec1a178db4282641611d7",
+    "git_blob": "6805aa1b7986ac49013c4fd7c491c75e7b3c8141"
+  },
+  "decision": "Construct the exact unreferenced candidate for full tree review. No branch creation, native launch, original budget allocation, canonical/ref change or acceptance is authorized by this construction record.",
+  "source_supported_questions": [
+    "Original lazy charter fleet eligibility",
+    "Public-flight active and between-tick server thread state"
+  ],
+  "all_previous_behavior_and_native_clocks_preserved": true,
+  "remaining_before_launch": [
+    "Native complementary sampler peer",
+    "Final author/peer packages",
+    "Independent actual full candidate tree/parent gate",
+    "Fresh immutable source binding and explicit branch404 absence",
+    "Single launch contract and before-action custody ledger"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "conditional_offer_eligibility_author_handoff",
+  "ready": false,
+  "selected": false,
+  "sources": {
+    "size_bytes": 2018,
+    "sha256": "66a0d2c4c4f94b951a4863a109cdb5a93372f4db378dac81e04ae7c1f3591c06",
+    "git_blob": "9ef1ccc30539bfcee93ca96cbb3b098651367880"
+  },
+  "evidence_map": {
+    "size_bytes": 8896,
+    "sha256": "3c9889fa189011109e355db1e856e5f66d0ac5f2487ec1a178db4282641611d7",
+    "git_blob": "6805aa1b7986ac49013c4fd7c491c75e7b3c8141"
+  },
+  "rationale": {
+    "size_bytes": 19249,
+    "sha256": "d3274b9e58dcb474bf2e628b3ac5bbad60f09c1979fc28f4bccf0e981597f8ab",
+    "git_blob": "592571c6d9891d52274d558f386c7d727ef4966f"
+  },
+  "pending_contract": {
+    "size_bytes": 2829,
+    "sha256": "0f34cd47282316216e8986a2b496685630aff5cb52af6656b61e5e47313c76cb",
+    "git_blob": "f12d379298de44d19486623ba2cc34d6e0805794"
+  },
+  "proof": {
+    "size_bytes": 10523,
+    "sha256": "76d7d0e1cf165470c78534c1092d84a2aa323129634ecafdc08c49a4c52db9ae",
+    "git_blob": "eb183d3e3ddf836b7d30c5706c3d982795ea133d"
+  },
+  "projection": {
+    "size_bytes": 7742,
+    "sha256": "5724df1818526533c1213f008fedba7d861afbe669ff82eaf1fa7ce195a0b211",
+    "git_blob": "61c4aa71257d97f841c5eb8754434a58348fdb50"
+  },
+  "scope": "Exact three-file source preparation. Independent peers and source selection remain pending; no native run or original endpoint."
+}

@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "kind": "canonical_union_seven_source_map_delta",
+  "before": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "after": {
+    "size_bytes": 25732,
+    "sha256": "29a1ffb8337f9e0090d907b0de9afd4f9b8ebd378c9789d05e1597965349aa26",
+    "git_blob": "0ff0784fa6d1dae1e7276f4ddf39ac3a0093b6e0"
+  },
+  "changed_existing_targets": 5,
+  "new_map_rows": 2,
+  "unaffected_existing_rows": 26,
+  "deltas": [
+    {
+      "kind": "target_identity_update",
+      "path": "addon/build.gradle",
+      "role": "canonical_union_build",
+      "before": {
+        "path": "addon/build.gradle",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "sha": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7",
+        "size_bytes": 72192,
+        "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+        "component": "six_default_off_forward_union",
+        "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+      },
+      "after": {
+        "path": "addon/build.gradle",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "sha": "11f750abcdc02d2ccc2758b7f0a6d37f8e97b4e0",
+        "size_bytes": 72334,
+        "sha256": "cbabfa9b3b439dc55e88e8e96ef1f9114a333f46cd5d0836821b520cf3e173fe",
+        "component": "six_default_off_forward_union",
+        "git_blob": "11f750abcdc02d2ccc2758b7f0a6d37f8e97b4e0"
+      },
+      "full_source_derivation": {
+        "size_bytes": 1520,
+        "sha256": "7ed0bd34aff73b70402d162089ad5f7b7cc3e920976ace9ab0575106af49a39e",
+        "git_blob": "efdf38d8d88f36d6b67d1ca88ccc7727daa6abe7"
+      }
+    },
+    {
+      "kind": "new_map_row_existing_canonical_file",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "role": "sampler_helper",
+      "before": null,
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+        "sha": "af646ba4f1d3cbf61b0d08145afc2912322e151e",
+        "size_bytes": 22107,
+        "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+        "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e",
+        "component": "sampler_helper"
+      },
+      "actual_canonical_before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+        "size_bytes": 15639,
+        "canonical_parent_directory_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "parent_contents": {
+          "size_bytes": 1097,
+          "sha256": "1e9a767ca7cc6d3223a2af50aa4d9895a0c41732c878f8c4ac724dc36da179e0",
+          "git_blob": "17eb7593af31650c08b60383514f641c78f4ddf3"
+        },
+        "directory_sha": "a3ee19c19e341c292a279209595ccbde17af5f6c",
+        "directory_metadata": {
+          "size_bytes": 18964,
+          "sha256": "c1387a845bdbb35351cb36adfc0e3f025415e59b8a8eac3b6c11033bbc6ec5fd",
+          "git_blob": "e74321792abf3f7bd87d8ed664f30d9b89c85726"
+        }
+      },
+      "full_source_derivation": {
+        "size_bytes": 24102,
+        "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+        "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+      }
+    },
+    {
+      "kind": "target_identity_update",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "role": "sampler_world",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+        "sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+        "component": "journey_charter_and_rail_controller_observation"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+        "sha": "6d5b5b06f58ade59914fe70a767f36197294a423",
+        "size_bytes": 58243,
+        "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+        "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423",
+        "component": "journey_charter_and_rail_controller_observation"
+      },
+      "full_source_derivation": {
+        "size_bytes": 24102,
+        "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+        "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+      }
+    },
+    {
+      "kind": "target_identity_update",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "role": "sampler_watchdog",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "9f45488951617244f11d0ed01b9bdb815af89581",
+        "sha": "2463c834d44120840a6cbc40218e873d90739f9b",
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b",
+        "component": "journey_charter_and_rail_controller_observation"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "9f45488951617244f11d0ed01b9bdb815af89581",
+        "sha": "51b81ffbce4cef0592883dd8b83452911d64b19b",
+        "size_bytes": 29598,
+        "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+        "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b",
+        "component": "journey_charter_and_rail_controller_observation"
+      },
+      "full_source_derivation": {
+        "size_bytes": 24102,
+        "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+        "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+      }
+    },
+    {
+      "kind": "new_map_row_existing_canonical_file",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "role": "offer_service",
+      "before": null,
+      "after": {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+        "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+        "size_bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+        "component": "offer_service"
+      },
+      "actual_canonical_before": {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+        "size_bytes": 16823,
+        "canonical_parent_directory_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/main/java/com/huntersandgates/transport?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "parent_contents": {
+          "size_bytes": 8481,
+          "sha256": "2132d4ba388a6734e1cd1034d7a82cc04a732c8d2f3ed4b0a36639c0f76b1bcd",
+          "git_blob": "c5014a31472f20ff221320a320cc332a2d3954b6"
+        },
+        "directory_sha": "a16bd0349a2cc880002f54ea0142d0bc6224fbc7",
+        "directory_metadata": {
+          "size_bytes": 9119,
+          "sha256": "2f5da0d2f9633f8a63f70a87b0cb3ed1760e14e5a42acef5e3c0564642b01616",
+          "git_blob": "ff2fe2d6a1584cada1acf5eb8f4e2b21b74bd7e3"
+        }
+      },
+      "full_source_derivation": {
+        "size_bytes": 20348,
+        "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+        "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+      }
+    },
+    {
+      "kind": "target_identity_update",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "role": "offer_helper",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": null,
+        "sha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+        "size_bytes": 23420,
+        "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+        "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+        "component": "journey_charter_observation"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": null,
+        "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+        "size_bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+        "component": "journey_charter_observation"
+      },
+      "full_source_derivation": {
+        "size_bytes": 20348,
+        "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+        "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+      }
+    },
+    {
+      "kind": "target_identity_update",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "role": "offer_transit",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+        "sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+        "component": "journey_charter_and_rail_controller_observation"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "beforeSha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+        "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+        "size_bytes": 166117,
+        "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+        "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+        "component": "journey_charter_and_rail_controller_observation"
+      },
+      "full_source_derivation": {
+        "size_bytes": 20348,
+        "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+        "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+      }
+    }
+  ],
+  "scope": "Only five prior target identity groups change; all mode/type/canonical-before tuples and all other26 complete rows remain exact. Two new map rows replace actual existing canonical files. No diagnostic wrapper is included."
+}

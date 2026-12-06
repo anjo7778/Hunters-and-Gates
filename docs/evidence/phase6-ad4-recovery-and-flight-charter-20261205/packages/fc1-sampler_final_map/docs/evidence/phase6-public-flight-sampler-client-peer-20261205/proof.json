@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "independent_public_flight_sampler_integration_source_proof",
+  "state": "pass",
+  "checks": 335,
+  "groups": {
+    "identity": 32,
+    "scope": 6,
+    "indexed": 58,
+    "unified": 175,
+    "world": 12,
+    "literal": 18,
+    "build": 7,
+    "watchdog": 13,
+    "retention": 14
+  },
+  "indexed": [
+    {
+      "role": "helper",
+      "spans": 21
+    },
+    {
+      "role": "world",
+      "spans": 1
+    },
+    {
+      "role": "build",
+      "spans": 1
+    },
+    {
+      "role": "watchdog",
+      "spans": 2
+    }
+  ],
+  "unified": [
+    {
+      "role": "helper",
+      "hunks": 12
+    },
+    {
+      "role": "world",
+      "hunks": 1
+    },
+    {
+      "role": "build",
+      "hunks": 1
+    },
+    {
+      "role": "watchdog",
+      "hunks": 1
+    }
+  ],
+  "protected": [
+    {
+      "name": "    private void monitor()",
+      "size_bytes": 578,
+      "sha256": "fafd17c8932081d3fba439217b9184d9a1bf2915ddf8000c56e9ee948cc7444b",
+      "git_blob": "280cb8e4909b23852fefb36445c4687f52b140e4"
+    },
+    {
+      "name": "    private void terminateDisposableJvm()",
+      "size_bytes": 209,
+      "sha256": "f6edb74665016a1957f6a988e45723441a1b16f9bc3f5a672902d409aa27a488",
+      "git_blob": "eb862ac42a8ce1d5554d73322320100110c5cb3a"
+    },
+    {
+      "name": "    private String threadDump(",
+      "size_bytes": 3714,
+      "sha256": "36ed2e5b4d96b3d594db1ddfd32160345ec91b22c47db21389c77b721091939f",
+      "git_blob": "d0719009b97f92d57b1e1099029d713e95e0f469"
+    },
+    {
+      "name": "    public static void arm()",
+      "size_bytes": 701,
+      "sha256": "8ec220f22e3bbf7992ddbdf32e9a9b054373c1a46c895c2e58e6ef33a3b16985",
+      "git_blob": "8f98545285b752c475d32b9eed6a88ba452e4fc9"
+    },
+    {
+      "name": "    public static void finish()",
+      "size_bytes": 326,
+      "sha256": "8854049523b899cf42aa82acbfad97d157f0d21549f47107df88b87c8f8f8dbb",
+      "git_blob": "14938a03fca648c5ecf3c74f429f58a9d241594b"
+    },
+    {
+      "name": "    private static void error(",
+      "size_bytes": 146,
+      "sha256": "3538665eae28ac717f411fb704dcf6be54df6f1d1ff7cf9753c823a356b68539",
+      "git_blob": "d27e752b34081332a0fb6cf23858713df3eaf538"
+    },
+    {
+      "name": "    private static String bounded(",
+      "size_bytes": 180,
+      "sha256": "fd6248ee22d98debb3aea12727f000058bf8249cdeccfc44d0d1e4074f4c3668",
+      "git_blob": "68b0abd9ad83658d60948bb1d5a382b746f12127"
+    }
+  ],
+  "deadline_suffix": {
+    "size_bytes": 5168,
+    "sha256": "528aeb557cf581b8659a9445d7cfa4ec444e8803b099837becff7960eef61f08",
+    "git_blob": "bea068e04e85842facb9215e3bf6c3f284b62164"
+  },
+  "scope": "Independent World phase/default-off Gradle/timeout-copy/output-retention review with complete four-file reversals. Native owns complementary thread/token/classification semantics. No JVM, parser, game, original endpoint, tree or ref action. Fixed bounds are source constraints, not a universal serialized-byte or runtime-fit claim."
+}

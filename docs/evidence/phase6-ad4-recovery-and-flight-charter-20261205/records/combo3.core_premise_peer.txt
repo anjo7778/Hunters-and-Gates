@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "independent_tournament_setup_premise_source_peer",
+  "status": "CLEAR",
+  "role": "Independent source review of CI-authored one-insertion preparation; not runtime or tree approval.",
+  "source": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "base": {
+    "size_bytes": 19016,
+    "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+    "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+  },
+  "derivation": {
+    "size_bytes": 1501,
+    "sha256": "8e371aad036fde024315dcc91bb7fd33fe660d64ad53665c216860f2c3230479",
+    "git_blob": "c0a15f7c9a2c252def62728abcf90c3f4499562a"
+  },
+  "patch": {
+    "size_bytes": 1375,
+    "sha256": "b21448214f26a10317501926b2cd84096c5efc042bf98398acb195d335be553e",
+    "git_blob": "4f17d15f06e524389d66f3767527de86551784d9"
+  },
+  "source_map": {
+    "size_bytes": 1586,
+    "sha256": "58f50d9462c64c4ceac1efad614436a6679489dfa0767670c1782a493f6a887c",
+    "git_blob": "c3dee936d3ea7c512c912b12f5c17febe5596850"
+  },
+  "power_targets": {
+    "size_bytes": 10106,
+    "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+    "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+  },
+  "proof": {
+    "size_bytes": 7560,
+    "sha256": "baa4b3ba4bb36922cfd022f994d18aa3d06aa7ec337b30a007c8a6509348472e",
+    "git_blob": "6f4baf27d43e3ba2ede4402e1f7f3a70a31b57da"
+  },
+  "checker": {
+    "size_bytes": 10959,
+    "sha256": "39b8bd609e1e9d11c25170b3e86f865dc897371261f23684dabdbb681080bb2d",
+    "git_blob": "a8a417ebee36047c87c44290767a0da25e0a5d45"
+  },
+  "inputs": {
+    "size_bytes": 2990,
+    "sha256": "4aebff04e5d31c66a4b57ac01db17c87eeb5296cd34fa3ff52c3410b200602e6",
+    "git_blob": "fecac23b925ba13dbba9b8a95333e1ae188b2e46"
+  },
+  "findings": [
+    "The entire candidate reverses to the exact 19,016-byte baseline by removing the single 239-byte insertion at UTF-16/UTF-8 offset 5,929. The one unified hunk reconstructs both complete bodies.",
+    "The new call is exactly PowerTargets.standable(f.actor, destination), once, after the existing stone floor write and before constructing/saving the return tag. Original actor, destination, floor state, witnesses and native visibility transitions are untouched.",
+    "The public static standable(LivingEntity, Vec3) body checks actual server-level/finite input, translates the actual actor bounding box, calls existing loaded/unobstructed and liquid checks, and requires the below block's sturdy upper face. Its direct body has no teleport, pose, health or ticket setter. Transitive native implementation and execution are not newly claimed.",
+    "The original five normal-return short-circuit operand expressions, instrumentation flags, final assertion/message, synchronous explicit departure check, one-tick callback and 100-tick test timeout are byte-identical.",
+    "The complete Fixture class, original native section/actor construction, close and floor restoration are byte-identical. The new assertion is inside the original outer try, so failure follows the existing close-and-rethrow path.",
+    "This adds an earlier setup validation gate. It neither repairs gameplay nor establishes the previously failing conjunct, and a setup-time true predicate is not proof of later deferred-drain eligibility."
+  ],
+  "source_excerpt": "    @GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),\n                    \"The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds\");\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean distanceEvaluated = false, returnTagEvaluated = false, pendingEvaluated = false;\n                    boolean healthEvaluated = false, witnessesEvaluated = false;\n                    double guardDistanceSquared = Double.NaN;\n                    boolean guardReturnTagPresent = false, guardPending = false, guardWitnessesPresent = false;\n                    float guardHealth = Float.NaN;\n                    // Flags are consumed only after this expression returned normally. Every flag factor is true.\n                    boolean safeReturn = (distanceEvaluated = true)\n                                    && (guardDistanceSquared = f.actor.position().distanceToSqr(destination)) < .001\n                                    && (returnTagEvaluated = true)\n                                    && !(guardReturnTagPresent = f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"))\n                                    && (pendingEvaluated = true) && !(guardPending = EntityDepartureCleanup.pending(f.actor))\n                                    && (healthEvaluated = true) && (guardHealth = f.actor.getHealth()) <= health\n                                    && (witnessesEvaluated = true)\n                                    && (guardWitnessesPresent = witnesses.stream().noneMatch(Entity::isRemoved));\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(start, destination, health,\n                                distanceEvaluated, guardDistanceSquared, returnTagEvaluated, guardReturnTagPresent,\n                                pendingEvaluated, guardPending, healthEvaluated, guardHealth,\n                                witnessesEvaluated, guardWitnessesPresent);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }\n",
+  "public_predicate_excerpt": "    public static boolean standable(LivingEntity actor,Vec3 destination){\n        if(!(actor.level() instanceof ServerLevel level)||!Double.isFinite(destination.lengthSqr()))return false;\n        AABB body=actor.getBoundingBox().move(destination.subtract(actor.position()));BlockPos feet=BlockPos.containing(destination);\n        if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body)||!level.hasChunkAt(feet.below())||level.containsAnyLiquid(body))return false;\n        return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);\n    }\n",
+  "actions": {
+    "source_edits": false,
+    "refs": false,
+    "large_trees": false,
+    "native_execution": false,
+    "original_endpoints": false
+  }
+}

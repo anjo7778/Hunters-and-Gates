@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "conditional_sampler_source_binding",
+  "actual_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_map": {
+    "size_bytes": 2378,
+    "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+    "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+  },
+  "supporting_spans": [
+    {
+      "name": "existing original HEAD/RETURN and already-read scalar forwarding",
+      "source": {
+        "size_bytes": 15231,
+        "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+        "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      },
+      "lines": [
+        33,
+        77
+      ],
+      "offset_utf16": 1637,
+      "offset_utf8": 1637,
+      "identity": {
+        "size_bytes": 2562,
+        "sha256": "3cdc071126baa2115394295c6905dba3983f0281305e99cbc01c0e0ecb2da768",
+        "git_blob": "77067925e7f24a7ba01a28018d6755661dcf5250"
+      },
+      "text": "\n    /** Called once at the actual client fixture's start, before it opens a world. */\n    public static void arm() {\n        if (!Boolean.getBoolean(\"huntersgates.modernSmoke\")) return;\n        synchronized (LOCK) {\n            if (armed) throw new IllegalStateException(\"The disposable modern cost observer was already armed\");\n            armed = true;\n        }\n        ModernSlowTickObservation.arm();\n    }\n\n    public static void window(Window value) { window = java.util.Objects.requireNonNull(value); }\n\n    public static void beginTick(MinecraftServer server) {\n        if (!armed || server.overworld() == null || !ModernWorldServer.enabled(server.overworld())) return;\n        long began = System.nanoTime();\n        synchronized (LOCK) {\n            if (TICK.get() != null) { unbalancedContexts++; TICK.remove(); activeTicks = Math.max(0, activeTicks - 1); }\n            Session session = SERVERS.get(server);\n            if (session == null) {\n                if (SESSIONS.size() >= MAX_SESSIONS) { droppedSessions++; return; }\n                session = new Session(SESSIONS.size() + 1); SESSIONS.add(session); SERVERS.put(server, session);\n            }\n            TICK.set(new Tick(server, session, WINDOWS[window.ordinal()], server.overworld().getGameTime(), began));\n            activeTicks++;\n        }\n        Tick tick = TICK.get();\n        ModernSlowTickObservation.beginTick(tick.session.index,\n                tick.window == WINDOWS[0] ? \"setup\" : tick.window == WINDOWS[1] ? \"journeys\" : \"reopen\", tick.gameTick, tick.began);\n    }\n\n    public static void endTick(MinecraftServer server) {\n        Tick tick = TICK.get(); if (tick == null || tick.server != server) return;\n        long elapsed = Math.max(0, System.nanoTime() - tick.began);\n        ModernSlowTickObservation.endTick(tick.session.index, tick.began);\n        TICK.remove();\n        synchronized (LOCK) {\n            activeTicks--;\n            if (ADVANCE.get() != null) { unbalancedContexts++; ADVANCE.remove(); activePasses = Math.max(0, activePasses - 1); }\n            tick.session.ticks++; tick.session.first = Math.min(tick.session.first, tick.gameTick); tick.session.last = tick.gameTick;\n            TOTAL.tick(tick.gameTick, elapsed); tick.window.tick(tick.gameTick, elapsed);\n        }\n        // Counting takes place after the native tick's end timestamp. These\n        // O(1) sizes do not enumerate holders/entities or join generation futures.\n        if (tick.session.ticks % RESOURCE_INTERVAL == 0 || tick.window.resourceSamples == 0) sampleResources(tick);\n"
+    },
+    {
+      "name": "exact public-flight Ride name",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines": [
+        68,
+        74
+      ],
+      "offset_utf16": 3619,
+      "offset_utf8": 3619,
+      "identity": {
+        "size_bytes": 636,
+        "sha256": "bd520565f5e3bdb93824525a09a0e2fab32902228e558bfef4898536a89f443b",
+        "git_blob": "7e39a25845588d0d797f1f3d75e467b1d4fa1f80"
+      },
+      "text": "    private final Ride train=new Ride(\"international_train\",\"RAIL\",RAIL,1,false);\n    private final Ride returnTrain=new Ride(\"return_train\",\"RAIL\",RAIL,1,false);\n    private final Ride metro=new Ride(\"metro_transfer\",\"METRO\",Set.of(Mode.METRO),2,false);\n    private final Ride flight=new Ride(\"passenger_flight\",\"FLIGHT\",Set.of(Mode.FLIGHT),1,false);\n    private final Ride charter=new Ride(\"private_charter\",\"CHARTER\",Set.of(Mode.FLIGHT),1,true);\n    private final Ride ferry=new Ride(\"coastal_ferry\",\"FERRY\",Set.of(Mode.FERRY),1,false);\n    private final Ride returnFerry=new Ride(\"return_ferry\",\"FERRY\",Set.of(Mode.FERRY),1,false);\n"
+    },
+    {
+      "name": "public-flight selection step constructed at original append",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines": [
+        313,
+        318
+      ],
+      "offset_utf16": 18122,
+      "offset_utf8": 18122,
+      "identity": {
+        "size_bytes": 490,
+        "sha256": "69fe0d64ed54286e1520a8378ff4462226506e01a68f77f83f61c1da4771cfc1",
+        "git_blob": "a12e99abad9cab9513b394ecb3d70e6a89c239f2"
+      },
+      "text": "    private void append(Ride ride,Ride reverse){\n        expectedJourneys++;\n        h.serverAction(\"select normally generated \"+ride.name+\" stops\",p->select(p,ride,reverse));\n        h.serverAwait(\"explore only \"+ride.name+\" endpoint footprints\",\n                p->ride.filter.equals(\"FERRY\")?exploreFerry(p):explore(p));\n        h.serverAwait(\"verify completed \"+ride.name+\" endpoints\",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));\n"
+    },
+    {
+      "name": "scope closes at original restore-camera step entry",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines": [
+        371,
+        376
+      ],
+      "offset_utf16": 24640,
+      "offset_utf8": 24640,
+      "identity": {
+        "size_bytes": 572,
+        "sha256": "69a075d4bb475ad899a11c2de19f5b7e020987a7c377c18f61afc448914900a9",
+        "git_blob": "b8837dc42f496b5f0ccadd56c1d328a801341c88"
+      },
+      "text": "            if(ride.filter.equals(\"FLIGHT\")||ride.charter)require(ride.legs.getFirst().maxAltitude>320,\"Native aircraft never reached its clear cruise altitude\");\n            ride.saved=trip;ride.endTick=p.serverLevel().getGameTime();inJourney=false;completed.add(ride);h.receipt(ride.name+\"_journey\",receipt(ride));\n            if(boundedNativeWait(ride))h.nativeWaitEvidence(ride.name,Map.of());\n        });\n        h.action(\"restore normal camera after \"+ride.name,()->{stopWalking();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});\n    }\n"
+    },
+    {
+      "name": "existing client periodic completed report",
+      "source": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines": [
+        535,
+        544
+      ],
+      "offset_utf16": 48947,
+      "offset_utf8": 48947,
+      "identity": {
+        "size_bytes": 573,
+        "sha256": "04966a4ffc3aedb08b48be1489217fdc63e147467c48ec98a3f9bda194900026",
+        "git_blob": "5449fd12ff70775603ce53c611fe94f46f6e5d50"
+      },
+      "text": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n            if(generationFailure!=null)throw new IllegalStateException(\"Modern generation-order load failed\",generationFailure);\n            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){\n                sampleMemory();\n                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();\n                report(\"running\",null);\n            }\n"
+    },
+    {
+      "name": "existing report sampler stop and snapshot publication",
+      "source": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines": [
+        589,
+        615
+      ],
+      "offset_utf16": 54159,
+      "offset_utf8": 54159,
+      "identity": {
+        "size_bytes": 3609,
+        "sha256": "9b226770ae0fbb2625a247c08caf0d3289bfbf8f0a8eab2648aa825e47919da4",
+        "git_blob": "fe9227c624e3e332965ca13ca0469c5da408585c"
+      },
+      "text": "                \"gc_collections\",collections,\"gc_millis\",collectionMillis,\"step\",step==null?\"startup\":step.name));\n    }\n    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);\n        RailBoardingControllerObservation.appendFrozen(evidence,watchdog);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n    }catch(Exception failure){LOG.error(\"Could not publish modern acceptance evidence\",failure);}}\n"
+    },
+    {
+      "name": "existing watchdog terminal copy from last completed report",
+      "source": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "lines": [
+        258,
+        315
+      ],
+      "offset_utf16": 12890,
+      "offset_utf8": 12890,
+      "identity": {
+        "size_bytes": 4079,
+        "sha256": "f3dbe4ab704ce59b02000d500f27f64a6bc8a111f9f44ea71d3664017406087d",
+        "git_blob": "a07fda2fec2fe3a2fbf38f2cfac491d079c5abe5"
+      },
+      "text": "    private void timedOut(Timeout timeout) {\n        // A stuck logging system, filesystem or management bean must not defeat\n        // the independent deadline. This backup exists only after expiry and\n        // cannot keep the JVM alive. Neither path runs normal shutdown hooks.\n        Thread terminator = new Thread(() -> {\n            long until = System.nanoTime() + DIAGNOSTIC_GRACE_NANOS;\n            while (System.nanoTime() - until < 0) LockSupport.parkNanos(until - System.nanoTime());\n            terminateDisposableJvm();\n        }, \"HuntersGates-city-fixture-timeout-exit\");\n        terminator.setDaemon(true);\n        terminator.start();\n        String diagnostic = \"diagnostic-watchdog-\" + fixture.label + \".txt\";\n        closeCharterObservation();\n        closeRailControllerObservation();\n        try {\n            synchronized (reportLock) {\n                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();\n                failed.addProperty(\"status\", \"failed\");\n                failed.addProperty(\"recorded_at\", Instant.now().toString());\n                failed.addProperty(\"current_step\", timeout.step());\n                failed.addProperty(\"error\", \"Disposable city fixture watchdog: \" + timeout.reason() + \" deadline exceeded\");\n                JsonObject details = new JsonObject();\n                details.addProperty(\"reason\", timeout.reason());\n                details.addProperty(\"step_sequence\", timeout.sequence());\n                details.addProperty(\"step_elapsed_ms\", timeout.stepElapsed() / 1_000_000L);\n                details.addProperty(\"total_elapsed_ms\", timeout.totalElapsed() / 1_000_000L);\n                details.addProperty(\"step_limit_ms\", deadlines.stepLimit / 1_000_000L);\n                details.addProperty(\"total_limit_ms\", deadlines.totalLimit / 1_000_000L);\n                details.addProperty(\"diagnostic_file\", diagnostic);\n                details.addProperty(\"evidence_scope\", \"last completed report; no post-timeout world queries\");\n                failed.add(\"watchdog\", details);\n                try{\n                    String charterJson=charterObservationJson();\n                    if(charterJson!=null){\n                        failed.add(\"journey_charter_availability_observation\",JsonParser.parseString(charterJson));\n                        details.addProperty(\"charter_observation_scope\",\"separately timestamped last frozen transition; publication closed at timeout; no world or future query\");\n                    }\n                }catch(Throwable error){details.addProperty(\"charter_observation_error\",symbol(error.getClass().getName()));}\n                try{\n                    String controllerJson=railControllerJson();\n                    if(controllerJson!=null){\n                        failed.add(\"rail_boarding_controller_observation\",JsonParser.parseString(controllerJson));\n                        details.addProperty(\"rail_controller_observation_scope\",\"last frozen scalar transition; publication closed at timeout; no world or future query\");\n                    }\n                }catch(Throwable error){details.addProperty(\"rail_controller_observation_error\",symbol(error.getClass().getName()));}\n                writeAtomically(output.resolve(\"result.json\"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));\n            }\n        } catch (Throwable error) {\n            // Class names only: throwable messages can contain unrelated paths.\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_REPORT_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        try { writeAtomically(output.resolve(diagnostic), threadDump(timeout)); }\n        catch (Throwable error) {\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_DUMP_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_FAILED: \" + fixture.label + \" \" + timeout.reason()\n                + \" deadline; step=\" + timeout.step() + \"; diagnostic=\" + diagnostic);\n        terminateDisposableJvm();\n"
+    }
+  ],
+  "interpretation": "Phase bounds are accepted step-entry labels, before the original select/restore actions execute. The old runtime_cost snapshot has completed-client-report freshness; the separately named timeout sampler copy is a later scalar/report-assembly observation, not a fresh stack or native sample.",
+  "historical_support_not_installed_equivalence": {
+    "git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729",
+    "scope": "Historical individually matched MinecraftServer source only; no newly acquired installed-bytecode equivalence."
+  }
+}

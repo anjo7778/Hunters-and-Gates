@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "independent_rf1_registered_conditional_decoder_pairing_inputs",
+  "invocation": "checkRf1ConditionalPair(rawStringsByName,GitHashUtility,thisManifest)",
+  "hash_utility_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    },
+    "base_producer": {
+      "size_bytes": 32928,
+      "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+      "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+    },
+    "base_workflow": {
+      "size_bytes": 41780,
+      "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+      "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+    },
+    "base_spec": {
+      "size_bytes": 1954,
+      "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+      "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+    },
+    "base_decoder": {
+      "size_bytes": 35954,
+      "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+      "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+    },
+    "derivation": {
+      "size_bytes": 130104,
+      "sha256": "aeed0b8c2ca01ceb5b87c379f5b1772105d41275c82fff713ab5ca754556ad44",
+      "git_blob": "bfdc4aab576d4693b53d6082d2c53b1145516211"
+    },
+    "patch": {
+      "size_bytes": 51755,
+      "sha256": "3329033573b17f8855949e517ae4c93b3be684e4a6c1765e2b7ff5c8ef5c90e4",
+      "git_blob": "58752403ffce65967e8274c343e0a195e7889735"
+    },
+    "registration_delta": {
+      "size_bytes": 11151,
+      "sha256": "4585e7c5e866e51e6d4327cc2af74f9048ff715315a08432439b81086bc244a1",
+      "git_blob": "a69509c78cba9b20273e9bc91b16ff5bf85a1eba"
+    },
+    "registration": {
+      "size_bytes": 17721,
+      "sha256": "3cc473ba53c775e6d3cc7564c5bc009115bee51932b16428e72e77602cfd4cf8",
+      "git_blob": "314e0f5b779ff23939e72c00a1417a5e23fc4b59"
+    },
+    "binding": {
+      "size_bytes": 23071,
+      "sha256": "b14edb37f836eb4f0d083ad820d5657cf4dc637dae6610c0ca293634795a774c",
+      "git_blob": "5c16d8beb1051b907f2c1181c2772b9314d3997b"
+    },
+    "contract": {
+      "size_bytes": 4148,
+      "sha256": "ff68468d36ed347a85a3b98fa9ce9d6034fc723dc203080782f8f5ecc44df9c1",
+      "git_blob": "563dff6c07975323ffaddc6d653a905ddd96ba23"
+    },
+    "source_union": {
+      "size_bytes": 4882,
+      "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+      "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+    },
+    "composition_peer": {
+      "size_bytes": 4292,
+      "sha256": "87ba406b9860dcb44e5a98dc114e8cd1906947f0a1db4ec635ba1b5ad9479bdf",
+      "git_blob": "e1b4a8a78f141c7df1bb9808d56252428bbde7ec"
+    }
+  }
+}

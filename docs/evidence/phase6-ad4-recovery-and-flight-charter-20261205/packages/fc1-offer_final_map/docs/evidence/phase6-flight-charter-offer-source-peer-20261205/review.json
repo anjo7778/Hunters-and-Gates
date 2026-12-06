@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "independent_offer_main_call_scope_and_conditional_wrapper_peer",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "selected": false,
+  "ready": false,
+  "sources": {
+    "base_service": {
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    "service": {
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    "base_helper": {
+      "size_bytes": 23420,
+      "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+      "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    "helper": {
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    "base_transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    "transit": {
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    },
+    "root_wrapper": {
+      "size_bytes": 2435,
+      "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+      "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+    }
+  },
+  "author_map": "9ef1ccc30539bfcee93ca96cbb3b098651367880",
+  "exact_derivation": {
+    "size_bytes": 20348,
+    "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+    "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+  },
+  "exact_patch": {
+    "size_bytes": 18480,
+    "sha256": "a6bcec1cc46c04dbeacd998a15b8dcef12d466efe48c3304e8be68ff9af97344",
+    "git_blob": "d1b339beda629d659cf01b59238a6256f64f8e56"
+  },
+  "findings": [
+    "Full 22-span sequential and 8-hunk unified reversals reproduce all three complete sources both ways. Erasing only eight Boolean taps, seven returned-object taps, the route/count taps and the observation try/finally recovers the complete original Offer method tokens.",
+    "The public three-argument Offer API and record remain exact. The entire 12,286-byte production tail from reserve onward is unchanged. No production admission/reservation/payment/arrival/cleanup logic is changed.",
+    "The outer || chain and inner route && retain original short-circuit order. Original getters, riders(), passenger/reservation checks, registry guard, sorted fleet traversal and original Offer construction occur once at their original sites.",
+    "Main scope is lazy and default-off through both existing properties. The exact caller creates the thread-local token immediately before its original Offer call. entered=true prevents nested unscoped offers from inheriting that claim. Close restores only its own top token and releases callback/previous references.",
+    "The original native Offer body executes outside observer locks. Callback work is scalar only, guarded against Throwable; original return object/exception is not replaced. finish precedes caller-return observation, which remains separately labeled.",
+    "The helper validates owner/context/step at begin and completion. Stale/closed completion does not create new retained roles. Only first/latest completed-body tokens persist; added lists are scalar immutable copies, and existing closure drops both pointers.",
+    "New 10-element counters saturate at 65,535; link text is at most 48 UTF-16 units with surrogate-boundary and omitted-unit reporting. No player, level, fleet, vehicle, original Offer, future, or native object is retained by the new seam.",
+    "All 35 protected existing helper definitions are exact. Existing compact 8,192-byte/512-line publication refusal remains exact; all inherited data stays present in the field-union assessment.",
+    "Corrected static width projections reproduce 4,711/5,191-byte actual-base cases that fit, and 9,227/20,027-byte saturated unions that refuse to 411/412 bytes. This is not a universal-fit promise or Java/Gson execution.",
+    "Root wrapper four-span inverse is exact: three isolated labels plus one existing slow-tick flag. Native78m/job90m/heap8192MiB/seed24 and strict verifier/collector/upload/retention/cancellation policy are preserved. Its contract remains unselected; sampler source/JVM forwarding and concrete combined tree are separate gates."
+  ],
+  "resolved_precision": {
+    "finding": "The original projection used true/true, shorter than false/false.",
+    "resolution": "Metadata-only corrected source-derived projections add four bytes; source trio unchanged.",
+    "superseded_receipt": "9032da4c8b793e3954828924f9e7fa9e2a3bf1c9",
+    "accepted_receipt": {
+      "size_bytes": 7742,
+      "sha256": "5724df1818526533c1213f008fedba7d861afbe669ff82eaf1fa7ce195a0b211",
+      "git_blob": "61c4aa71257d97f841c5eb8754434a58348fdb50"
+    }
+  },
+  "verification": {
+    "checks": 152,
+    "protected_helper_definitions": 35,
+    "indexed_spans": 22,
+    "unified_hunks": 8,
+    "native_runtime": false,
+    "java_compile": false,
+    "parser_factory": false,
+    "original_endpoint": false,
+    "ref_or_launch": false
+  },
+  "limits": [
+    "Installed/runtime compilation and actual hook use remain unproved by this static peer.",
+    "Observer work can affect timing; no pass, prior-cause or behavior-repair claim is made.",
+    "Existing callback state is captured after original expression evaluation, not at a universal atomic native instant.",
+    "Full saturated record may be refused; the immutable size cap is authoritative.",
+    "No guarantee is extended to arbitrary misuse/out-of-order closing of the public observation token; the reviewed exact caller uses its single try/finally path."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-ad4-timing-budget-analysis-20261205/",
+  "scope": "Read-only actual timing and clock boundaries; no gameplay repair or original acquisition",
+  "files": [
+    {
+      "path": "analysis.md",
+      "size_bytes": 8277,
+      "sha256": "88f9178285c9f772e6acdb0c53764ad7c945a6e7571b18b1b1a355eaf5235e83",
+      "git_blob": "12ae2e8bfaf697f3b037a113ff6d87bdf83d9e99"
+    },
+    {
+      "path": "analysis_literals.json",
+      "size_bytes": 68419,
+      "sha256": "376c44c73d5a490e2f952a4284cb07d8af4921bcbbeb01c1c505a98e61b82783",
+      "git_blob": "1d147bf83cec2a93eee7631eadba7d98722fb6e0"
+    },
+    {
+      "path": "analysis_checker.js",
+      "size_bytes": 6096,
+      "sha256": "0f4e48cbf2fcec00b596ee6c79aadadcb7c2c69a205862bf683817a6125b47b4",
+      "git_blob": "c1e67730b896beb72ec4a4fe0232b0f972779a72"
+    },
+    {
+      "path": "analysis_proof.json",
+      "size_bytes": 2988,
+      "sha256": "5299614e4232b68ba09cdc8664b5187cb3d9fd8bd730ab808501a51c97187217",
+      "git_blob": "7ebfc6021d08c60d4c5ef9d61fb2ced87aa8d02a"
+    },
+    {
+      "path": "analysis_inputs.json",
+      "size_bytes": 2617,
+      "sha256": "b966c208d9e88cc959267c7f0dd0a1680cbe40372cca36d9b31fdc8fbc587949",
+      "git_blob": "4ad44fd9673c135f6b52acbc7cdd922f88631bce"
+    },
+    {
+      "path": "component_manifest.json",
+      "size_bytes": 3092,
+      "sha256": "70e000d5fcfcd28d62c3cf12ad0d1c401ca382096152f08c59884b5a23eb1532",
+      "git_blob": "d252d8c6e7849b1cbd775df04b31bb92fd93a3d4"
+    },
+    {
+      "path": "metro_native_wait_manifest.json",
+      "size_bytes": 1323,
+      "sha256": "4236db77fb1c780f864ae169b20c13c3fcc1ebb84f9980bb7f27df50ae148ec4",
+      "git_blob": "09f3e696e26bc59c9970c17cb959a031cd46cf3f"
+    },
+    {
+      "path": "metro_geometry_manifest.json",
+      "size_bytes": 1849,
+      "sha256": "143d4ea583072ee2835a885c014900506db5d9a8ce174e20e04f611ebc19316a",
+      "git_blob": "d4d0bacfa291b792d83975f21615ba1c324fb398"
+    }
+  ]
+}

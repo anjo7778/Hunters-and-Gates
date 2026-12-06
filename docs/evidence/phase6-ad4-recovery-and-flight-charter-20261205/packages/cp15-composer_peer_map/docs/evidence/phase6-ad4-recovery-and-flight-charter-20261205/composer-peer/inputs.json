@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "CP15_composer_source_peer_inputs",
+  "utility_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": {
+    "base": {
+      "size_bytes": 15025,
+      "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+      "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+    },
+    "candidate": {
+      "size_bytes": 15025,
+      "sha256": "fafa266fb8adac3b8a6a0da6def7fbb5a08e7bbc9edbafdac20b81d1ed5ffa30",
+      "git_blob": "dd1661d8f768bd0559f4ffd723058cf551dd62dd"
+    },
+    "derivation": {
+      "size_bytes": 2557,
+      "sha256": "3f0ce7ced0ca182319373d88602412af1c6363c0428662390b11efaf3c1ef1c7",
+      "git_blob": "1dea0495b057133e8f47d9114fbb0dea922bdcc2"
+    },
+    "projection": {
+      "size_bytes": 2393166,
+      "sha256": "4af82e5dcda205bf4af9e60c9f1da05ac46e9a43d3ba2226fec426673df35c17",
+      "git_blob": "f54fb09e663e8043af8ce0c9ea8d67f0a1305299"
+    },
+    "published_parent_readback": {
+      "size_bytes": 1268,
+      "sha256": "1ea545f6b0b492055f1ac15e738dbb9b6f7c05a41f1e607793ca1860c8302187",
+      "git_blob": "7e5c1df3e2a74b8b2d93f5bfc71cae83b10ba1dd"
+    },
+    "parent_actual_proof": {
+      "size_bytes": 60847,
+      "sha256": "46e011fbba565e5d1142673379c8c39a9f80bb64abbcafa39de9c35d41bbec61",
+      "git_blob": "647ceb7b083be75bfdbfaf2dbcd1993ef4ce5370"
+    }
+  },
+  "scope": "Whole saved-Git body identities. Complete retained parent projection fetched once and reencoded; no full CP14 plan or tree API fetched, no composer invocation."
+}

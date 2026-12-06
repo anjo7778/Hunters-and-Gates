@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "independent_canonical33_union_map_peer",
+  "verdict": "CLEAR_MAP_PREPARATION_ONLY",
+  "selected": false,
+  "ready": false,
+  "reviewer": "merge_native_systems",
+  "author": "phase6_ci_audit",
+  "source_map": {
+    "size_bytes": 25732,
+    "sha256": "29a1ffb8337f9e0090d907b0de9afd4f9b8ebd378c9789d05e1597965349aa26",
+    "git_blob": "0ff0784fa6d1dae1e7276f4ddf39ac3a0093b6e0"
+  },
+  "prior_map": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "base": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  },
+  "findings": [
+    "The33-row map preserves all31 prior paths and every original mode/type/canonical-before tuple. Exactly five target identity groups change; all26 other complete rows remain byte-equivalent JSON values.",
+    "The two additional map rows are replacements of existing canonical files: ModernSlowTickObservation92ed8 and PrivateAirService21119. Their exact100644/blob canonical before-tuples are bound by complete saved immutable parent-contents responses and nonrecursive directories. This peer independently reencoded both complete directory hashes and rehashed both base source bodies.",
+    "Counts are16 canonical replacements and17 canonical additions. Two new map rows do not mean two new repository files. Core20d185, Society5d354 and controller5ec8 remain exact.",
+    "Combined build11f750 is full prior combined build4dc72 plus precisely the142-byte default-false modernSlowTickObservation forwarding line. One indexed span and one unified hunk reproduce both complete bodies in both directions. The independent diagnostic buildb1f4 is not substituted.",
+    "All seven new target bodies rehash to the map, and the same diagnostic-reviewed property line is used. Other existing lane forwards, task configuration and canonical beforee417 remain exact.",
+    "No .github/workflows row or diagnostic wrapper is present. All19 canonical workflows are required to remain exact at eventual composition; no new canonical candidate or complete-tree acceptance is asserted by this map review.",
+    "The full old preparation metadata is explicitly nested as history. Current operational candidate/tree/qualification/merge/release/budget fields remain null and ready/selected remain false. Legacy row component labels are qualified as provenance, not a current property count.",
+    "The source-level Offer and sampler peers already clear the exact reused target bodies; this gate concerns only their conditional canonical map union and its distinct combined build."
+  ],
+  "counts": {
+    "prior_rows": 31,
+    "rows": 33,
+    "updated_existing_targets": 5,
+    "new_map_rows": 2,
+    "unchanged_complete_rows": 26,
+    "canonical_replacements": 16,
+    "canonical_additions": 17
+  },
+  "limits": [
+    "The proposed canonical source remains unselected pending the actual diagnostic interpretation and root's source decision.",
+    "This peer made no full-tree request, source/ref mutation, original/retained archive or job-log request, parser invocation, native run, qualification, merge or release.",
+    "An eventual new canonical source still requires a complete actual composition peer and its own full fresh21 qualifying set under unchanged bounds."
+  ],
+  "checker": {
+    "size_bytes": 17628,
+    "sha256": "93492265c1d9a978cbd4b96f304283fe5bc3fe5df7462bd3a447c7c451c8350b",
+    "git_blob": "0f500983b80e5b50081bd758486ce1abdea9cd5e"
+  },
+  "proof": {
+    "size_bytes": 2617,
+    "sha256": "4fa6a40313d812d88eab286a57176f7d54e035895302cd8c2d09918d57983802",
+    "git_blob": "e78322e9ecab4059d6d4ea5af84713dafdc96e2e"
+  },
+  "inputs": {
+    "size_bytes": 4854,
+    "sha256": "d76311f22eb1d2d06f6f09204057c45516a8441fdf5e0f2afbd1ea1900c07db3",
+    "git_blob": "f4dec43cb62b62d3937addcca939708ae2638d40"
+  },
+  "map_delta": {
+    "size_bytes": 12034,
+    "sha256": "ff60925c7102f7f6cdec6a442b14f3d4582caf7f4901349ae6d46d43a2b07d42",
+    "git_blob": "731e17d75388b6fdfa4b8b95a257d05adf2093d1"
+  },
+  "build_derivation": {
+    "size_bytes": 1520,
+    "sha256": "7ed0bd34aff73b70402d162089ad5f7b7cc3e920976ace9ab0575106af49a39e",
+    "git_blob": "efdf38d8d88f36d6b67d1ca88ccc7727daa6abe7"
+  },
+  "build_patch": {
+    "size_bytes": 822,
+    "sha256": "3bc5db36d85068cc7b42d5089e564e3483302874d6267842f14a0c8e18e74e6a",
+    "git_blob": "e4fce35e56e892e326f7be23828f5c48fb227166"
+  },
+  "canonical_new_row_binding": {
+    "size_bytes": 2233,
+    "sha256": "a7c02295abf932d6d5aea381d302bf40b03763c878de2046e1b087f6f57eaa5e",
+    "git_blob": "f5e6344d74d0dad9bf2eb00d14460bae79864320"
+  },
+  "author_review": {
+    "size_bytes": 3856,
+    "sha256": "204161c2de37b44f67f9379033d82d1b175be85c7252670e5ba7e286245ea1ef",
+    "git_blob": "5979ba4bfda8affb0546cce10c9de3a3d8b44c68"
+  },
+  "author_proof": {
+    "size_bytes": 2426,
+    "sha256": "709583e07b65168d9f865e9391aa31ec356498e88b4092674a4df8ae73e9dc9e",
+    "git_blob": "8a8435b92741c312a13238f068d4accf750de05a"
+  }
+}

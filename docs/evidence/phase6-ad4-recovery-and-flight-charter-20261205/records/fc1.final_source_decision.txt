@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_charter_final_observation_source_selection",
+  "selected_for_single_supported_diagnostic": true,
+  "operational_launch_ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "ordered_parents": [
+    "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  ],
+  "source_union": {
+    "size_bytes": 4882,
+    "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+    "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+  },
+  "full_actual_plan": {
+    "size_bytes": 3299363,
+    "sha256": "afa501b95f4bcbaad3ec2af2a6efd35dce3f40d8ebf49d4c796b19fb84deecd5",
+    "git_blob": "1a9952494f4a8df79b8948c464bcc6faa0848d43"
+  },
+  "root_tree_proof": {
+    "size_bytes": 3638,
+    "sha256": "56a2120ea1fb6d41227357c1670de746668db703d90930dae772fcba6d5e9384",
+    "git_blob": "281abbe10349975e747cfc48d3c66460d47a7bf0"
+  },
+  "source_reviews": {
+    "root_offer": {
+      "size_bytes": 4028,
+      "sha256": "4fa43646c15275f0d76424d80a529c17deba0d36f398ff742b924e3a686dea88",
+      "git_blob": "539822ae56a9a00205107c96bce8cad871081acb"
+    },
+    "root_sampler": {
+      "size_bytes": 5430,
+      "sha256": "b805d390d391ffcc1e6ed1d9e44ec1657d554394b5c5a3241a2c18d5af368946",
+      "git_blob": "c31e0759087e8b5ee4b86e0cfd75ad6ec8a617af"
+    },
+    "offer_native": {
+      "size_bytes": 5982,
+      "sha256": "581c4adc94d55fe58640c3219142d1b7c29c7cd5fe081cf7865b941284fd3da0",
+      "git_blob": "b393ecd05b5b3052c98f4c688bab508024cc20f0"
+    },
+    "offer_ci": {
+      "size_bytes": 5622,
+      "sha256": "a4d15c22bae0d8156b95b722308eca11d3ef94489d061b8160c9c988e2137e4d",
+      "git_blob": "bad1cd4a418aa2188a36314649efad90ea3523dc"
+    },
+    "sampler_native": {
+      "size_bytes": 8187,
+      "sha256": "522a7623008018ec137e52e5035594d138cfa2bdaed276e34bd2e1e45dc080ba",
+      "git_blob": "48ac553069ad0eddc43641bcc9e68ee5ff2f934a"
+    },
+    "sampler_client": {
+      "size_bytes": 7587,
+      "sha256": "dea420d8f520637aaa7ca18bd95224924674066cffc0072ba850da1ebe22990f",
+      "git_blob": "9365f138d85259c51df1229c9fcdf07df52ee210"
+    }
+  },
+  "final_source_packages": {
+    "offer": {
+      "size_bytes": 14110,
+      "sha256": "1cc2c1aceccdf5bc360908f4c554b39679bdf70238570623108c9434941c165b",
+      "git_blob": "3088bde7163d832b420ae82389ee7c841ea98c71"
+    },
+    "sampler": {
+      "size_bytes": 12017,
+      "sha256": "9d94a5540e5aa35fb55fdd9e593d1bd43b4d6497b1c5f93b2088ca1150406e57",
+      "git_blob": "7846f828073af986bb34721dbb5d49e9b41c8903"
+    }
+  },
+  "supported_by": {
+    "original_report": {
+      "size_bytes": 1653732,
+      "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+      "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+    },
+    "native_analysis": {
+      "size_bytes": 10002,
+      "sha256": "1517556d1ab461f9baa5eed7696cbe97000906589e899d1f71e01c3e3a837295",
+      "git_blob": "91a1016dbf2a068c06cacd0b19fe1a06ecca6c7d"
+    },
+    "client_analysis": {
+      "size_bytes": 89153,
+      "sha256": "1b5664748ab8f01c3d85cfcf859bda8c0a8b7c5f69582642f125cfc58f264be7",
+      "git_blob": "c3062e68269caf0db53fe236d998a7225cdb7197"
+    },
+    "timing_analysis": {
+      "size_bytes": 8277,
+      "sha256": "88f9178285c9f772e6acdb0c53764ad7c945a6e7571b18b1b1a355eaf5235e83",
+      "git_blob": "12ae2e8bfaf697f3b037a113ff6d87bdf83d9e99"
+    },
+    "geometry_limits": {
+      "size_bytes": 7909,
+      "sha256": "b026579d12d3f9c4a64e6cda4119797a58dafca7c20daa6831994ee71576aa0d",
+      "git_blob": "72fdc1765d17aa234911f4ddc567e75e1ffdf07e"
+    }
+  },
+  "decision": "Select exactly this passive source to distinguish the two remaining demonstrated observation gaps: original charter first-failing eligibility and actual server-thread work during flight stalls. No behavior repair, new boarding anchor, route reordering, static getter extraction, timetable or deadline change is selected.",
+  "preserved": {
+    "native_clock_and_bounds": true,
+    "actors_items_wallets": true,
+    "ordinary_input_and_path_guards": true,
+    "original_short_circuit_native_calls": true,
+    "total_limit_minutes": 75,
+    "command_limit_minutes": 78,
+    "job_limit_minutes": 90,
+    "client_heap_mib": 8192,
+    "seed": 24,
+    "all22_parent_workflows": true
+  },
+  "output_limits": {
+    "charter_compact_bytes": 8192,
+    "charter_actual_value_plus_maximum_rows_model_bytes": 4711,
+    "charter_all_fields_wide_model_refuses": true,
+    "sampler_shared_requests": 64,
+    "sampler_retained_rows": 16,
+    "sampler_two_appearance_width_model_bytes": 1013085,
+    "projection_is_not_whole_report_bound": true
+  },
+  "maximum_native_launches": 1,
+  "rerun_allowed": false,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_ZIP_budget": "unallocated",
+  "pending_operational_gates": [
+    "Independent actual tree/parent receipt fully saved and read back",
+    "Immediate explicit branch404 and expected existing-ref/source freshness",
+    "Before-action launch contract and custody",
+    "Single atomic branch creation and exact readback",
+    "Actual attempt1 push registration"
+  ],
+  "java_compilation": false,
+  "native_execution": false,
+  "native_acceptance": false,
+  "canonical_merge_release_activation_actions": false
+}

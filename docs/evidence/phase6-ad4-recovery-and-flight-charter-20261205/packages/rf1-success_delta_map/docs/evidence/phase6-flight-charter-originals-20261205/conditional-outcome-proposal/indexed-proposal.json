@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "rf1_conditional_actual_success_compatibility_proposal",
+  "ready": false,
+  "selected": false,
+  "coordinate_rule": "Sequential UTF-16 indices against the exact registered pending RF1 inputs only; reverse in reverse order.",
+  "selection_condition": "Root-authenticated actual terminal metadata must establish the proposed outcome before selection. No actual outcome or metadata is supplied by this document.",
+  "not_emitted_as_reader_variants": true,
+  "unchanged_spec": {
+    "size_bytes": 1129,
+    "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+    "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+  },
+  "files": [
+    {
+      "role": "producer",
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/reader.py",
+      "before": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "projected_after": {
+        "size_bytes": 33049,
+        "sha256": "3379c2bf19ebaf089939ab806e537e1a02bbd2c127fafb1fc59a415a7b6e1bf8",
+        "git_blob": "c364b21e9d3d316fc1052b1816a9873439d36307"
+      },
+      "edits": [
+        {
+          "label": "neutral paired hosted receipt kind",
+          "at": 27347,
+          "before": "    summary = {\"schema\": 1, \"kind\": \"original_failed_journey_movement_chunk_report_custody_only\",\n",
+          "after": "    summary = {\"schema\": 1, \"kind\": \"original_journey_movement_chunk_report_custody_only\",\n",
+          "line_in_sequential_source": 423
+        }
+      ]
+    },
+    {
+      "role": "workflow",
+      "path": ".github/workflows/phase6-flight-charter-originals.yml",
+      "before": {
+        "size_bytes": 41156,
+        "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+        "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+      },
+      "projected_after": {
+        "size_bytes": 41149,
+        "sha256": "064880014cdb64969d3e7c5e81ad3ae5fc4f560749f03c70e0fe598f1f70f2f3",
+        "git_blob": "34fe5670900e65425c2f98c71a43176adbac7112"
+      },
+      "edits": [
+        {
+          "label": "same neutral receipt kind in embedded full producer",
+          "at": 34527,
+          "before": "              summary = {\"schema\": 1, \"kind\": \"original_failed_journey_movement_chunk_report_custody_only\",\n",
+          "after": "              summary = {\"schema\": 1, \"kind\": \"original_journey_movement_chunk_report_custody_only\",\n",
+          "line_in_sequential_source": 470
+        }
+      ]
+    },
+    {
+      "role": "decoder",
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/decoder.js",
+      "before": {
+        "size_bytes": 35824,
+        "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+        "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+      },
+      "projected_after": {
+        "size_bytes": 35810,
+        "sha256": "c66cfdbae44ef80554d3c80c42bd638a0fb93f7f94fa9428160686fd141e0e2f",
+        "git_blob": "e18cf3828ed839dee2c7f86e08c9cf924389eb1f"
+      },
+      "edits": [
+        {
+          "label": "accept only the matching neutral hosted receipt kind",
+          "at": 20229,
+          "before": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_journey_movement_chunk_report_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n",
+          "after": " need(obj(r)&&r.schema===1&&r.kind===\"original_journey_movement_chunk_report_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n",
+          "line_in_sequential_source": 103
+        },
+        {
+          "label": "bind actual original job conclusion to the fixed spec; neutral diagnostic label",
+          "at": 20685,
+          "before": " need(r.original_job_conclusion===\"failure\"&&r.strict_replay?.status===\"not_requested\"&&r.strict_replay.executed===false,\"ORIGINAL_FAILURE_NO_REPLAY\");\n",
+          "after": " need(r.original_job_conclusion===s.job_conclusion&&r.strict_replay?.status===\"not_requested\"&&r.strict_replay.executed===false,\"ORIGINAL_OUTCOME_NO_REPLAY\");\n",
+          "line_in_sequential_source": 105
+        },
+        {
+          "label": "bind scope conclusion to the same fixed spec",
+          "at": 21843,
+          "before": " need(scope.native_acceptance_granted===false&&scope.original_job===\"failure\"&&scope.strict_replay===\"not_requested\"&&same(scope.archive,r.original_zip),\"SCOPE_BINDING\");\n",
+          "after": " need(scope.native_acceptance_granted===false&&scope.original_job===s.job_conclusion&&scope.strict_replay===\"not_requested\"&&same(scope.archive,r.original_zip),\"SCOPE_BINDING\");\n",
+          "line_in_sequential_source": 112
+        },
+        {
+          "label": "neutral decoded custody result kind",
+          "at": 33191,
+          "before": " return {schema:1,kind:\"verified_original_failed_journey_movement_report_transport\",native_acceptance_granted:false,\n",
+          "after": " return {schema:1,kind:\"verified_original_journey_movement_report_transport\",native_acceptance_granted:false,\n",
+          "line_in_sequential_source": 218
+        },
+        {
+          "label": "neutral original report accessor kind",
+          "at": 34971,
+          "before": " need(obj(parsed)&&parsed.kind===\"verified_original_failed_journey_movement_report_transport\",\"PARSED_RESULT_REQUIRED\");\n",
+          "after": " need(obj(parsed)&&parsed.kind===\"verified_original_journey_movement_report_transport\",\"PARSED_RESULT_REQUIRED\");\n",
+          "line_in_sequential_source": 228
+        },
+        {
+          "label": "neutral whole observer accessor kind",
+          "at": 35279,
+          "before": " need(obj(parsed)&&parsed.kind===\"verified_original_failed_journey_movement_report_transport\",\"PARSED_RESULT_REQUIRED\");\n",
+          "after": " need(obj(parsed)&&parsed.kind===\"verified_original_journey_movement_report_transport\",\"PARSED_RESULT_REQUIRED\");\n",
+          "line_in_sequential_source": 233
+        }
+      ]
+    }
+  ]
+}

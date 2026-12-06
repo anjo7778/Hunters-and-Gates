@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "independent_CP15_composer_source_identity_peer",
+  "verdict": "CLEAR_SOURCE_PREPARATION",
+  "reviewer": "merge_native_systems",
+  "baseline": {
+    "size_bytes": 15025,
+    "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+    "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+  },
+  "candidate": {
+    "size_bytes": 15025,
+    "sha256": "fafa266fb8adac3b8a6a0da6def7fbb5a08e7bbc9edbafdac20b81d1ed5ffa30",
+    "git_blob": "dd1661d8f768bd0559f4ffd723058cf551dd62dd"
+  },
+  "derivation": {
+    "size_bytes": 2557,
+    "sha256": "3f0ce7ced0ca182319373d88602412af1c6363c0428662390b11efaf3c1ef1c7",
+    "git_blob": "1dea0495b057133e8f47d9114fbb0dea922bdcc2"
+  },
+  "parent_projection": {
+    "size_bytes": 2393166,
+    "sha256": "4af82e5dcda205bf4af9e60c9f1da05ac46e9a43d3ba2226fec426673df35c17",
+    "git_blob": "f54fb09e663e8043af8ce0c9ea8d67f0a1305299"
+  },
+  "parent": {
+    "commit": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
+    "tree": "e248bdd491e7f066834bf7227db6c2b650a496be",
+    "ordered_parents": [
+      "c91a4888b1552bd1c2afa677facb793ae4cc64e1"
+    ],
+    "leaves": 12338,
+    "directories": 1850,
+    "source_actual_proof": {
+      "size_bytes": 60847,
+      "sha256": "46e011fbba565e5d1142673379c8c39a9f80bb64abbcafa39de9c35d41bbec61",
+      "git_blob": "647ceb7b083be75bfdbfaf2dbcd1993ef4ce5370"
+    },
+    "published_ref_snapshot": {
+      "size_bytes": 1268,
+      "sha256": "1ea545f6b0b492055f1ac15e738dbb9b6f7c05a41f1e607793ca1860c8302187",
+      "git_blob": "7e5c1df3e2a74b8b2d93f5bfc71cae83b10ba1dd"
+    }
+  },
+  "findings": [
+    "All14 sequential identity/label spans reconstruct the entire15,025-byte composer forward and backward exactly. Their contents are independently restricted to the new retained projection identity, fixed parent commit/tree/parent-parent, path prefix, CP labels and execution namespace.",
+    "No partition, construction, preservation or saving logic changes. Three complete nested functions are exact; the complete partition-read pipeline differs only in its CP label. The partition reader remains cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84.",
+    "The200-leaf batches, exact intermediate/final Git roots,512 partition-request bound,4,500,000-byte direct-document threshold,262,144-byte Unicode-safe chunk transport and one-shot execution namespace guards remain exact.",
+    "CP15 accepts only null-before additions under docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/ and a fresh p6.cp15. namespace. Fixed parent metadata must still match before future execution.",
+    "The complete retained projection is2,393,166bytes and rehashes to f54fb09e663e8043af8ce0c9ea8d67f0a1305299. Its12,338 leaf tuples independently reencode to the published CP14 tree; all1,850 directory hashes match.",
+    "The projection is anchored to the saved complete CP14 actual-tree proof and exact publication readback, including sole parentc91a. This review did not fetch or byte-compare the full4,126,599-byte CP14 plan again; equality is grounded by the reencoded Git root and complete directory set."
+  ],
+  "scope": {
+    "composer_executions": 0,
+    "full_tree_api_requests": 0,
+    "original_requests": 0,
+    "ref_actions": 0,
+    "native_actions": 0,
+    "acceptance": false
+  },
+  "limits": [
+    "Source-only approval of the exact adaptation; no CP15 candidate or ref is created by this review.",
+    "Root's later composition must still save complete actual metadata and receive the independent concrete-tree/ordered-parent gate before publication.",
+    "The saved CP14 ref readback is a historical publication snapshot, not a newly polled current ref."
+  ],
+  "checker": {
+    "size_bytes": 11657,
+    "sha256": "3337af6561ad2c7715009cdb8d0105e82c1a8ce38d30010cdb60ed86d85de4ab",
+    "git_blob": "7b72c8244108bfe2727a45729d8190c55f0fcd3c"
+  },
+  "proof": {
+    "size_bytes": 1830,
+    "sha256": "75e8a57182984e7bf227e06632786a7dc159eee66c57d23d0fee483257e47ecd",
+    "git_blob": "789c79989992a987f5320d9c2959d4a488f148cb"
+  },
+  "inputs": {
+    "size_bytes": 1533,
+    "sha256": "77c3691eaeb019f05cb64eed5c02ecfc18d62836ecfd229e4b284bc38b700dda",
+    "git_blob": "c3dd92ba670566a93b077956c6e87e650f273150"
+  }
+}

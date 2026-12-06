@@ -1,0 +1,306 @@
+{
+  "schema": "phase6.tournament-setup-premise-validation.review.v1",
+  "scope": "One source insertion only. This is setup-premise validation, not a gameplay repair, a diagnosis of the earlier failed conjunct, or qualification evidence.",
+  "source_change": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+    "base": {
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+    },
+    "replacement": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "derivation": {
+      "size_bytes": 1501,
+      "sha256": "8e371aad036fde024315dcc91bb7fd33fe660d64ad53665c216860f2c3230479",
+      "git_blob": "c0a15f7c9a2c252def62728abcf90c3f4499562a"
+    },
+    "patch": {
+      "size_bytes": 1375,
+      "sha256": "b21448214f26a10317501926b2cd84096c5efc042bf98398acb195d335be553e",
+      "git_blob": "4f17d15f06e524389d66f3767527de86551784d9"
+    },
+    "insertion": "            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),\n                    \"The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds\");\n",
+    "insertion_bytes": 239,
+    "at_utf16": 5929,
+    "at_utf8": 5929,
+    "old_insertion_line": 90,
+    "prefix_identity": {
+      "size_bytes": 5929,
+      "sha256": "1f7d356bb8cda0cc71f944eab97a9dea4318d17a5071dec4565fefa91f1e3dc1",
+      "git_blob": "a0ec8caa6a46a5eb36dec4d2daa95eba84471152"
+    },
+    "suffix_identity": {
+      "size_bytes": 13087,
+      "sha256": "31c94304f80e4c60e17ac2b0280fadb7328e7e6423c01cc522a65cf1ebdbef0e",
+      "git_blob": "63f5d235cd189cc887a298f0eb1e67d7a7d3462e"
+    }
+  },
+  "rationale": [
+    "The existing setup writes one stone block beneath the destination but does not establish the complete native predicate required by restoreReturn. This is a source-proven unvalidated premise; inspected source does not prove that the authored target geometry is intrinsically invalid or that this premise caused the canonical failure.",
+    "The new assertion evaluates the existing public static standable predicate once for the original actor and destination immediately after the existing floor write and before the return tag or witnesses are created. It uses the actor's actual current bounding box translated by destination minus actor position, the existing loaded/unobstructed guard, loaded support, no liquid, and sturdy upward support face.",
+    "If the predicate returns false, the test fails at the new premise assertion and follows the unchanged outer failure cleanup, which already owns/restores the modified floor. The test does not skip, choose another destination, clear the environment, request a preload, wait, change actors or manufacture a successful return.",
+    "If it returns true, it establishes setup-time eligibility only. The deferred drain re-evaluates production conditions later; native state may change between these observations. This addition does not assert that the later movement guard will pass."
+  ],
+  "api_and_types": {
+    "power_targets_source": {
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    "visibility": "PowerTargets is public final in com.huntersandgates.platform; standable is public static boolean with parameters LivingEntity and Vec3.",
+    "lookup": "The new source uses the fully qualified class name, so there is no new import or ambiguous simple-name binding.",
+    "actor": "f.actor remains the existing final HunterEntity. The baseline already passes that exact typed value to TournamentService.departed(LivingEntity) and EntityDepartureCleanup APIs; no cast, replacement or widened type is introduced.",
+    "destination": "The existing destination remains the value returned by start.add(...), and the baseline already passes it to an observer parameter declared Vec3.",
+    "runtime_boundary": "This is a source-level compatibility review, not a compilation, installed-class or runtime result."
+  },
+  "preserved": {
+    "whole_original_bytes": "Deleting the single 239-byte insertion restores the complete 19,016-byte observer fixture byte for byte. All five captured guard operands and their short-circuit order, original final assertion/message, section demotion/promotion, tag ownership, witnesses, health check, finally and cleanup bodies are unchanged.",
+    "timing": "The native_entity_departure GameTest retains timeoutTicks=100 and the original runAfterDelay(1). No additional scheduling, tick, callback or waiting operation is authored.",
+    "production": "No production source, geometry, cleanup implementation, workflow, dependency, property, ref or runtime is changed.",
+    "on_new_premise_failure": "Only the deliberately new setup failure path can stop later original actions; the unchanged outer cleanup remains responsible for the original actor and restored floor."
+  },
+  "earlier_episode": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "run": 47501304718,
+    "job": 145615714735,
+    "absence_xml": {
+      "size_bytes": 71973,
+      "sha256": "52b8162751e07fd4b8355f8123706488019d2e22a61e795e2c94b6c9aef6cfe0",
+      "git_blob": "28026bb50867d089ee3fa2a647b31bfe1afc44bc"
+    },
+    "case": "nativetournamentreturnmovesonlyaftersectiontraversal",
+    "testcase_records": 595,
+    "failure_records": 1,
+    "failing_guard": "distance < .001 && return tag absent && no pending cleanup && health <= original health && none of the original witnesses removed",
+    "observed_failing_conjunct": null,
+    "failure_literal": {
+      "start_utf16": 17394,
+      "end_utf16": 17678,
+      "text": "<testcase classname=\"huntersgates:formation_arena\" name=\"nativetournamentreturnmovesonlyaftersectiontraversal\" time=\"0.012\"><failure message=\"(-2344449, -60, -12218608) Safe departure restores only the owned return, grants no health and preserves other section occupants\"/></testcase>",
+      "utf8_start": 17394,
+      "utf8_end": 17678,
+      "identity": {
+        "size_bytes": 284,
+        "sha256": "3184cff8e325d63a010d68ccaaea9fbe5851dbcf3031efce373c172c67b2fa30",
+        "git_blob": "8857917a678b166182757e61ffbad065de47b468"
+      }
+    },
+    "finding": "The canonical compound failure does not identify a failing conjunct. Normal removal of the return tag by restoreReturn does not imply movement, because it follows the conditional move block even if a guard refused movement."
+  },
+  "isolated_observer_episode": {
+    "provenance": "Reported by Root and the separate Native analysis; this small source review does not re-fetch its log/archive.",
+    "xml": "4ffe22cc9f66dc50714e39a620b498cc74f1d0be",
+    "testcase_records": 595,
+    "unique_pairs": 586,
+    "failures": 0,
+    "exact_case_time_seconds": 0.011,
+    "collector_result": "de154247af8de0d280c2cd174457a0e0e59bbe41",
+    "inspection": "26cdb6a3998f66da31060aa6ff7204efa4e391b9",
+    "sidecar_state": "missing",
+    "limit": "The unchanged original compound guard passed in that isolated episode. Failure-only observation need not emit on pass; this supplies no failed operand for the earlier canonical episode and is not a repair."
+  },
+  "source_inputs": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "size_bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/EntityDepartureCleanup.java",
+      "size_bytes": 4170,
+      "sha256": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+      "git_blob": "6fac6258331d6a768b2cd1adbe2effe68f266b73",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java",
+      "size_bytes": 66933,
+      "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+      "git_blob": "fb059a033900815af2e840c31cce582f92faf576",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "complete_saved_body_rehashed": true
+    }
+  ],
+  "static_proof": {
+    "checks": {
+      "complete_source_identity_original_fixture": true,
+      "complete_source_identity_observer_fixture": true,
+      "complete_source_identity_cleanup": true,
+      "complete_source_identity_tournament": true,
+      "complete_source_identity_targets": true,
+      "one_insertion_only": true,
+      "indexed_forward_exact": true,
+      "indexed_reverse_exact": true,
+      "prefix_exact": true,
+      "suffix_exact": true,
+      "insertion_239_bytes": true,
+      "one_new_call": true,
+      "public_class": true,
+      "public_static_boolean_signature": true,
+      "fixture_actor_type": true,
+      "existing_living_entity_conversion": true,
+      "existing_vec3_destination": true,
+      "no_import_change": true,
+      "immediately_after_existing_floor_write": true,
+      "before_return_tag": true,
+      "same_assertion_message": true,
+      "same_timeout": true,
+      "complete_guard_capture_block_exact": true,
+      "one_delay_count_unchanged": true,
+      "cleanup_class_exact": true,
+      "one_unified_hunk": true,
+      "unified_counts": true,
+      "unified_old_block_exact": true,
+      "unified_forward_exact": true,
+      "unified_reverse_exact": true,
+      "exact_canonical_failure_literal": true
+    },
+    "passed": 31,
+    "failed": 0,
+    "kind": "Pure text/hash/reversal inspection; no Java, producer, decoder or hosted-log execution."
+  },
+  "excerpts": [
+    {
+      "label": "Complete public production standability predicate",
+      "source": {
+        "size_bytes": 10106,
+        "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+        "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "lines": {
+        "first": 63,
+        "last": 68
+      },
+      "utf16": {
+        "start": 4396,
+        "end": 4964
+      },
+      "utf8": {
+        "start": 4396,
+        "end": 4964
+      },
+      "identity": {
+        "size_bytes": 568,
+        "sha256": "28699a6207b90b5722f6d05194f15327c96d46d348b3996efc0a8a2248867528",
+        "git_blob": "d9544e0cdbe0de79ff097e3af38e74221c4e4bbc"
+      },
+      "text": "    public static boolean standable(LivingEntity actor,Vec3 destination){\n        if(!(actor.level() instanceof ServerLevel level)||!Double.isFinite(destination.lengthSqr()))return false;\n        AABB body=actor.getBoundingBox().move(destination.subtract(actor.position()));BlockPos feet=BlockPos.containing(destination);\n        if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body)||!level.hasChunkAt(feet.below())||level.containsAnyLiquid(body))return false;\n        return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);\n    }\n"
+    },
+    {
+      "label": "Complete production restoration predicate and normal tag removal",
+      "source": {
+        "size_bytes": 66933,
+        "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+        "git_blob": "fb059a033900815af2e840c31cce582f92faf576"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java",
+      "lines": {
+        "first": 449,
+        "last": 458
+      },
+      "utf16": {
+        "start": 35064,
+        "end": 35751
+      },
+      "utf8": {
+        "start": 35071,
+        "end": 35758
+      },
+      "identity": {
+        "size_bytes": 687,
+        "sha256": "1701d8f3918f4c82df8c9d74bcda89dbc9ace65714d7872f9aaaf49df9190937",
+        "git_blob": "669608c9f16e58e30dcf94710f9846f60e96adc8"
+      },
+      "text": "    public static void restoreReturn(LivingEntity actor) {\n        if (!actor.getPersistentData().contains(RETURN)) return;\n        CompoundTag tag = actor.getPersistentData().getCompound(RETURN);\n        if (actor.level() instanceof ServerLevel level && level.dimension().location().toString().equals(tag.getString(\"dimension\"))) {\n            Vec3 pos = new Vec3(tag.getDouble(\"x\"), tag.getDouble(\"y\"), tag.getDouble(\"z\"));\n            if (Double.isFinite(pos.lengthSqr()) && actor.distanceToSqr(pos) < 128 * 128\n                    && com.huntersandgates.platform.PowerTargets.standable(actor, pos)) move(actor, pos);\n        }\n        actor.getPersistentData().remove(RETURN);\n    }\n"
+    },
+    {
+      "label": "Exact observer fixture setup, original operand captures and original assertion/cleanup",
+      "source": {
+        "size_bytes": 19016,
+        "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+        "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "lines": {
+        "first": 81,
+        "last": 134
+      },
+      "utf16": {
+        "start": 5202,
+        "end": 9478
+      },
+      "utf8": {
+        "start": 5202,
+        "end": 9478
+      },
+      "identity": {
+        "size_bytes": 4276,
+        "sha256": "4fc655ef513d0cbe6986b2f3f3ea0497d02d521074ba29a39345a30e251ba98a",
+        "git_blob": "f1a13cea815acdf078559eedfb1512e2b943c7cc"
+      },
+      "text": "    @GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean distanceEvaluated = false, returnTagEvaluated = false, pendingEvaluated = false;\n                    boolean healthEvaluated = false, witnessesEvaluated = false;\n                    double guardDistanceSquared = Double.NaN;\n                    boolean guardReturnTagPresent = false, guardPending = false, guardWitnessesPresent = false;\n                    float guardHealth = Float.NaN;\n                    // Flags are consumed only after this expression returned normally. Every flag factor is true.\n                    boolean safeReturn = (distanceEvaluated = true)\n                                    && (guardDistanceSquared = f.actor.position().distanceToSqr(destination)) < .001\n                                    && (returnTagEvaluated = true)\n                                    && !(guardReturnTagPresent = f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"))\n                                    && (pendingEvaluated = true) && !(guardPending = EntityDepartureCleanup.pending(f.actor))\n                                    && (healthEvaluated = true) && (guardHealth = f.actor.getHealth()) <= health\n                                    && (witnessesEvaluated = true)\n                                    && (guardWitnessesPresent = witnesses.stream().noneMatch(Entity::isRemoved));\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(start, destination, health,\n                                distanceEvaluated, guardDistanceSquared, returnTagEvaluated, guardReturnTagPresent,\n                                pendingEvaluated, guardPending, healthEvaluated, guardHealth,\n                                witnessesEvaluated, guardWitnessesPresent);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }\n\n"
+    },
+    {
+      "label": "Complete existing fixture class, including actual actor type, construction, witnesses and cleanup",
+      "source": {
+        "size_bytes": 19016,
+        "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+        "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "lines": {
+        "first": 228,
+        "last": 276
+      },
+      "utf16": {
+        "start": 15815,
+        "end": 19013
+      },
+      "utf8": {
+        "start": 15815,
+        "end": 19013
+      },
+      "identity": {
+        "size_bytes": 3198,
+        "sha256": "f586738393ae37258e7082e57b975c1c36bb93b13c93ebd90fa3843b590958ab",
+        "git_blob": "3e2531d7426d43be975722f4483b56305b3e7dd4"
+      },
+      "text": "    private static final class Fixture implements AutoCloseable {\n        final GameTestHelper h;\n        final ServerLevel level;\n        final HunterEntity actor;\n        final ChunkPos chunk;\n        final List<Entity> bodies = new ArrayList<>();\n        boolean closed;\n        BlockPos floor;\n        net.minecraft.world.level.block.state.BlockState oldFloor;\n        Fixture(GameTestHelper h) {\n            this.h = h; level = h.getLevel();\n            var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);\n            actor = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);\n            h.assertTrue(actor != null, \"The pinned native Hunter entity exists\");\n            actor.setPos(chunk.getMinBlockX() + 8.5, point.getY(), chunk.getMinBlockZ() + 8.5);\n            actor.setNoAi(true); actor.setNoGravity(true);\n            h.testInfo.addListener(new GameTestListener() {\n                @Override public void testStructureLoaded(GameTestInfo test) {}\n                @Override public void testPassed(GameTestInfo test, GameTestRunner runner) { close(); }\n                @Override public void testFailed(GameTestInfo test, GameTestRunner runner) { close(); }\n                @Override public void testAddedForRerun(GameTestInfo oldTest, GameTestInfo newTest, GameTestRunner runner) { close(); }\n            });\n            actor.getPersistentData().putString(\"huntersgates_family_v1\", PowerFamily.SANS.id());\n            NpcPowerProfiles.ensure(actor);\n            h.assertTrue(level.addFreshEntity(actor), \"Native Hunter is admitted to the actual section manager\");\n            bodies.add(actor); visibility(Visibility.TICKING);\n            h.assertTrue(level.getEntity(actor.getUUID()) == actor && PowerCombat.canUseAbility(actor, \"bone_barrage\"),\n                    \"The original unmanaged starter permission is available in the loaded native section\");\n        }\n        PowerEffectEntity effect() {\n            var effect = PowerEffectEntity.spawn(actor, \"bone_barrage\", PowerEffectEntity.SIGIL, actor.position(), actor.position(), .2f, 100);\n            h.assertTrue(effect != null && !effect.isRemoved(), \"Original owned effect enters the same native entity section\");\n            bodies.add(effect); return effect;\n        }\n        Entity witness() {\n            var entity = EntityType.HUSK.create(level); h.assertTrue(entity != null, \"Native section witness exists\");\n            entity.setNoAi(true); entity.setNoGravity(true); entity.setPos(actor.position().add(0, 0, 2));\n            h.assertTrue(level.addFreshEntity(entity), \"Independent witness is admitted after the owner in the same live section\");\n            bodies.add(entity); return entity;\n        }\n        void visibility(Visibility visibility) { manager(level).updateChunkStatus(chunk, visibility); }\n        @Override public void close() {\n            if (closed) return; closed = true;\n            visibility(Visibility.TICKING); PowerCombat.clear(actor);\n            actor.getPersistentData().remove(\"huntersgates:tournament_return\");\n            bodies.forEach(Entity::discard);\n            if (floor != null) level.setBlock(floor, oldFloor, 2);\n        }\n    }"
+    }
+  ],
+  "metadata_notes": [
+    "The supplied TournamentService locator had41 characters and produced a saved-read422 invalid-SHA error. Prior immutable binding e6e08dc7dbb66db17a873254b0d59213775f8bb1 identifies the valid40-character body fb059a033900815af2e840c31cce582f92faf576, which was fully rehashed.",
+    "An initial read-only saved-source batch was interrupted by a functions-runtime replacement. Only the complete retained subsequent response set is claimed. No original endpoint was involved.",
+    "Byte offsets are exact UTF-8 boundaries derived from the retained full source; line selections do not append a virtual LF beyond EOF."
+  ],
+  "actions": {
+    "source_blob_only": true,
+    "new_workflow": false,
+    "new_commit": false,
+    "refs": false,
+    "native_execution": false,
+    "original_endpoint": false,
+    "large_tree": false
+  }
+}

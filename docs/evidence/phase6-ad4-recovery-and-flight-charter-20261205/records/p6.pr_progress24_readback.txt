@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "PR206_progress24_readback",
+  "at_utc": "2026-12-05 16:04:09 UTC",
+  "pr": 206,
+  "body": {
+    "size_bytes": 25010,
+    "sha256": "ae87bbf1a5f085285a1ac48ddc6d299f3c91000393f2d428d971a303f27faa8b",
+    "git_blob": "60663d9d2b5164adf0757d79400872736cc643ed"
+  },
+  "intent": {
+    "size_bytes": 868,
+    "sha256": "aa86b41e888efd15c38412fa429300c1901e812060c90f56f05f5ab75de25451",
+    "git_blob": "c4874d8839e84a24041b7c4f066d737f4e817230"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "merge_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "updated_at": "2026-12-05T16:04:03Z",
+  "body_exact": true,
+  "protected_suffix_exact": true,
+  "canonical_source_change": false
+}

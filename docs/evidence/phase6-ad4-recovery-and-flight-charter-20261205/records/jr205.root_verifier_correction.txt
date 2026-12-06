@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "phase6-f205-additive-verifier-interpretation-correction",
+  "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "original_run": 47521769408,
+  "original_job": 145679491520,
+  "prior_log_only_boundary": "195ab3bfd920291c86468e530a15e82981120470",
+  "prior_progress_body": "ab2208bfc85d47091cd207a9f63e85d0ee9f358e",
+  "full_report": "63f237eb219c2a8ddf7fd28394be14197a270c58",
+  "exact_source_and_proof": "92b25fca55810cf7464f93d5d93eeefbf0bdf601",
+  "correction": "The traceback prints the first line of a compound success require. It does not identify schema as the failing conjunct. The retained report has lexical integer schema 1, status failed, and a nonnull height-loss exception. The schema conjuncts pass; the status conjunct is false and the error getter is short-circuited for these retained values.",
+  "provenance": "Strict verification and collect-only use the same default evidence result path. Collect-only writes bounded diagnostic log/crash text, not result.json. The earlier verifier read was not separately hashed; no earlier byte-identity measurement is claimed.",
+  "unchanged_outcome": "Native command exit success is not fixture acceptance. The fixture and strict verification failed. Canonical qualification remains 18 passed and 3 failed, on its separate source.",
+  "root_decision": {
+    "behavior_change_supported": false,
+    "authorized_observation_implementation": true,
+    "native_proposal": "dd6aea27ce1d8e82bdb0e8fff5d60db50bb245eb",
+    "fixture_proposal": "3b82b98b82168025010f251a5c30790a041c523c",
+    "additional_bridge": "Publish the exact already-used request argument and already-returned later posture Reading.ridingVehicle under the default-off fixture flag, preserving server-lambda argument evaluation and original read-before-posture order.",
+    "limits": "No new native query, movement, admission, input, actor, path, timer, clock, deadline, height guard or cleanup change. Source review and exact-source binding required before a diagnostic push."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "conditional_sampler_evidence_map",
+  "selected": false,
+  "ready": false,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+      "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+      "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 72020,
+      "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+      "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+      "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2378,
+      "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+      "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24102,
+      "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+      "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 23309,
+      "sha256": "5919148575769caab40f77d76f679510ef95aaa4e26e37ffb25e23a16ad1df72",
+      "git_blob": "26989efa829eb65db28b9447525cd795976673b1"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/static-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12619,
+      "sha256": "829b00391e6d6a8e5fa482e83a38fd8342c91505ab78b6888d63c4eb93031e3e",
+      "git_blob": "143c172b875c4d1b780a942a932078f846637d45"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3733,
+      "sha256": "f690230f79770967a7fee601c338dfae072d6d4492a57fd1782efabd989af344",
+      "git_blob": "9fb35d87883153e582e04dff6f839445658827ef"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/static-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3912,
+      "sha256": "444557a6ead58193a7690ef616af22af6fd2d3f46095fe68677ae0c9cc058878",
+      "git_blob": "b8edaa1843518f5045178067b18df1bf4dce117e"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/width-projection.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4293,
+      "sha256": "657100d850e326def2147c1b219c0ca8a3df88993f876abb1b0665b46476bb24",
+      "git_blob": "fd3fbe47307f3df658c93e3149ad9b8eb86e539c"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/width-projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3142,
+      "sha256": "708fff98c51e4b1dc20460c8ad3ba17724fad5961578d9939df7537b57214b8f",
+      "git_blob": "d9b05f92750120fc5fea56202216eb3b343e6031"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18130,
+      "sha256": "f3b0059c01f8fcba2e34083f10dbfe98cda3360e885178825bba7012caa9dfb5",
+      "git_blob": "80e3970e88edcf15d2008f5ea2b3a5f7d50e9edb"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6180,
+      "sha256": "dab747c0c7f90542320b64f30c6ade618152cb33686e741fbed549d2fe837bd0",
+      "git_blob": "24b013ce940e902906ae15c099204680548fd3d9"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/ready-false-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1549,
+      "sha256": "1fbf1ca54ac40e4333990a3f9ad5d30bafe891b2607fd79d3c16e159fa050c4f",
+      "git_blob": "2b36a020f6b2cba27c0f37bb843598cd9145648a"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2439,
+      "sha256": "07c88cde6e6c9dab7fe921137ad22f2d3f33516c294c066b06d0638a146c187d",
+      "git_blob": "86d971e7662f07871dd2a721a417f74161704c3c"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/shared-budget-prose-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 792,
+      "sha256": "830d18f25c9a221998fba97cdfc94da78f5ff3fe28c1d487a13b23124fa09aa0",
+      "git_blob": "595f84a5f7c5f48bd4acbbf8e3776887b312cdbe"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/sampler/watchdog-type-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 907,
+      "sha256": "92f101c0f10d3d8cd8028801fa0c948d2046666e69a97f8898e6830360a1957f",
+      "git_blob": "570931551ad1915427275023a6573e3cc7886410"
+    }
+  ]
+}

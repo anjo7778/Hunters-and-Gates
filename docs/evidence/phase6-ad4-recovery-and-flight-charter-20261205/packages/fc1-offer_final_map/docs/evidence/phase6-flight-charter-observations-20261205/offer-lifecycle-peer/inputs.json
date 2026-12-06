@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "checker": {
+    "size_bytes": 10239,
+    "sha256": "56655e5163765dbbf0933de4130c9fa7fe471661a7dc33f79d1c04c98ab764ba",
+    "git_blob": "31388ad9e3eeaa292a34064b4d103c798dcb4219"
+  },
+  "inputs": [
+    {
+      "role": "service",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    {
+      "role": "helper",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    {
+      "role": "transit",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    },
+    {
+      "role": "derivation",
+      "size_bytes": 20348,
+      "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+      "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+    },
+    {
+      "role": "patch",
+      "size_bytes": 18480,
+      "sha256": "a6bcec1cc46c04dbeacd998a15b8dcef12d466efe48c3304e8be68ff9af97344",
+      "git_blob": "d1b339beda629d659cf01b59238a6256f64f8e56"
+    },
+    {
+      "role": "projection",
+      "size_bytes": 7742,
+      "sha256": "5724df1818526533c1213f008fedba7d861afbe669ff82eaf1fa7ce195a0b211",
+      "git_blob": "61c4aa71257d97f841c5eb8754434a58348fdb50"
+    },
+    {
+      "role": "projection_script",
+      "size_bytes": 2707,
+      "sha256": "7e6dd703ed4e9c69c1e822b64d66c183bd0b9564235597c34f09e71ee7edb1c8",
+      "git_blob": "3b1b9968ec49a72b6500d36b59b63ce12804c1cf"
+    },
+    {
+      "role": "old_ascii",
+      "size_bytes": 8185,
+      "sha256": "6cd8e8f3907e3413e25ed0a9aadf7b8b45c8a423812874bf1ed835ee63c1f2bf",
+      "git_blob": "1254382de6559d734020ad27b3abbc2da95c1252"
+    },
+    {
+      "role": "old_escaped",
+      "size_bytes": 18505,
+      "sha256": "29df28a923248f30690972a52c8e1a761542e933df4c514a254fce5d5ad79021",
+      "git_blob": "30d15e67f7a13d2e429ca702507468f9950de7d3"
+    },
+    {
+      "role": "actual_component",
+      "size_bytes": 6722,
+      "sha256": "82849386412fb92bf9b4c47f89149df660ee339c6e3e0f867c9abb8468edb250",
+      "git_blob": "65aeae7826e14c6875a6af840e2aa04c7bce5613"
+    },
+    {
+      "role": "base_service",
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "role": "base_helper",
+      "size_bytes": 23420,
+      "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+      "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    {
+      "role": "base_transit",
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    }
+  ],
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "replay": "Call checker(I,G) with complete authenticated source/projection inputs. This replays width models only, not any actual report parser, reader, Java or native fixture."
+}

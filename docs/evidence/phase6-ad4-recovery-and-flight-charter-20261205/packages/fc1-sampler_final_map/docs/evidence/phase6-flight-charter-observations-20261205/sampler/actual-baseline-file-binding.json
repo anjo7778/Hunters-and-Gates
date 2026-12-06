@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "immutable_actual_source_url_binding",
+  "actual_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "requested_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/ad4e80d58376cf4ca5306a96729d7fa7132cdb66/addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+  "returned_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/ad4e80d58376cf4ca5306a96729d7fa7132cdb66/addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+  "full_text": {
+    "size_bytes": 15639,
+    "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+    "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+  },
+  "both_complete_returned_text_copies_identical": true,
+  "scope": "Source URL/path/whole text binding from the already fetched immutable Git file response; not an installed bytecode or mixin-application claim. No second source GET performed."
+}

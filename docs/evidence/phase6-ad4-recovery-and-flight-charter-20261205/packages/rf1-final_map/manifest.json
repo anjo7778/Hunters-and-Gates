@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "kind": "rf1_registered_peer_bound_pending_evidence_map",
+  "ready": false,
+  "selected": false,
+  "source_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "registered_run_id": 47577552331,
+  "registered_job_id": 145854239599,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155",
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/workflow.pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca",
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/spec.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093",
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c",
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfdc4aab576d4693b53d6082d2c53b1145516211",
+      "size_bytes": 130104,
+      "sha256": "aeed0b8c2ca01ceb5b87c379f5b1772105d41275c82fff713ab5ca754556ad44",
+      "git_blob": "bfdc4aab576d4693b53d6082d2c53b1145516211"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/reader.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58752403ffce65967e8274c343e0a195e7889735",
+      "size_bytes": 51755,
+      "sha256": "3329033573b17f8855949e517ae4c93b3be684e4a6c1765e2b7ff5c8ef5c90e4",
+      "git_blob": "58752403ffce65967e8274c343e0a195e7889735"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/registration-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a69509c78cba9b20273e9bc91b16ff5bf85a1eba",
+      "size_bytes": 11151,
+      "sha256": "4585e7c5e866e51e6d4327cc2af74f9048ff715315a08432439b81086bc244a1",
+      "git_blob": "a69509c78cba9b20273e9bc91b16ff5bf85a1eba"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/check.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2800e6f414a3fd7bda2bf761143d3c052587ea0e",
+      "size_bytes": 11541,
+      "sha256": "da5807ffc165139d518bf076acc77daf316934447c0152c38620decd8b9eb301",
+      "git_blob": "2800e6f414a3fd7bda2bf761143d3c052587ea0e"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/check-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c0a2f6cd44af1d81a9c0f5405f5abf32962566a",
+      "size_bytes": 14887,
+      "sha256": "e8b8be9aeab7183cd504e0aff94be48f2c29e9835191583f2e54dd2771417237",
+      "git_blob": "3c0a2f6cd44af1d81a9c0f5405f5abf32962566a"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/check-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd33ba8cb1a949310c1d638e6e9f6e731f04a4ee",
+      "size_bytes": 6991,
+      "sha256": "0538cc462a2b6ac8b9a7ccbd624c9a7f0b3b62ce50d53d2ac34a37818c8fd6f5",
+      "git_blob": "dd33ba8cb1a949310c1d638e6e9f6e731f04a4ee"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c16d8beb1051b907f2c1181c2772b9314d3997b",
+      "size_bytes": 23071,
+      "sha256": "b14edb37f836eb4f0d083ad820d5657cf4dc637dae6610c0ca293634795a774c",
+      "git_blob": "5c16d8beb1051b907f2c1181c2772b9314d3997b"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "563dff6c07975323ffaddc6d653a905ddd96ba23",
+      "size_bytes": 4148,
+      "sha256": "ff68468d36ed347a85a3b98fa9ce9d6034fc723dc203080782f8f5ecc44df9c1",
+      "git_blob": "563dff6c07975323ffaddc6d653a905ddd96ba23"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/author-registered-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b5e675efdf9c4367774cc11a2f813d72a13cea4",
+      "size_bytes": 4646,
+      "sha256": "a6a8644d71d0013394a3566ab3296f398446ead98c993ed85e9e197a2705a32e",
+      "git_blob": "7b5e675efdf9c4367774cc11a2f813d72a13cea4"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/author-registered-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "044ce5cf76b49a8455cb7eb6336f9a359c77aa24",
+      "size_bytes": 2166,
+      "sha256": "e0934bafdde6e7c62f90f74215635e845f883d60640ffee213df6ebf15652efe",
+      "git_blob": "044ce5cf76b49a8455cb7eb6336f9a359c77aa24"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7456,
+      "sha256": "24c62b55e6d66989e3ff0275eb4892a3fb6af8ad42b246786a6fb4188c068a85",
+      "git_blob": "ace9be349b05ab646cd7dad895a8490dbc0ab6ea"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6882,
+      "sha256": "10179a76b2f7ebedf3db384268f64dcb20bcacd1f43049b8f0b8d6a465beda36",
+      "git_blob": "2e747bc0a4d4e01318cfd0a17e162f732130c993"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18532,
+      "sha256": "b63d6b16184e1537c5403ff486da086cd76b854309f271b7c579cf39523e658a",
+      "git_blob": "ac642272dcd771e5d6981fa9376c16452fd1b969"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5908,
+      "sha256": "5b6a6d82fc7aaf5228f88b4a489058f38bcfa816fcbb01fd2b085916c617379b",
+      "git_blob": "8579e4ce9bca00fe5d9669e45289350b1c3c941f"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 21127,
+      "sha256": "ed3b6494ae32fb2af3da00c606f61bf8be26c277176ff61397657533eb1e0014",
+      "git_blob": "512cedccfca055d776271ab0ee2d5525d5775958"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/native-registered-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88c58e285c97f08bd8c196d5b518c29716bd3c29",
+      "size_bytes": 1773,
+      "sha256": "034e163b90653782b5800c8cadaacf5da81c3f46c1bbbf8ab1385d129444cd41",
+      "git_blob": "88c58e285c97f08bd8c196d5b518c29716bd3c29"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d1d234ab441db03bea051d02b23a78672f10c60",
+      "size_bytes": 9203,
+      "sha256": "8050005d0c300d5d73affe15a84464589dced1df309b5140ecc0241c818c7213",
+      "git_blob": "2d1d234ab441db03bea051d02b23a78672f10c60"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ee848a814ddcab1b1fe221b258fe017f83d9761",
+      "size_bytes": 10712,
+      "sha256": "d700bf39c80bc6d2d1f2a141a97f2f6de064c9bbc8c65d502f2216f5c178d5fb",
+      "git_blob": "7ee848a814ddcab1b1fe221b258fe017f83d9761"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b49ee77aab0daeca99d41241a42625fb7517cc9d",
+      "size_bytes": 13557,
+      "sha256": "447e1abe89d4b19b68b610293e84e320c2c39db57f3b4c57d5bc694879cfadef",
+      "git_blob": "b49ee77aab0daeca99d41241a42625fb7517cc9d"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5a20b04b71836f46a121690556986499eed9ea5",
+      "size_bytes": 3453,
+      "sha256": "d0fc724b4cc75ed4b01e09d29f1bb7dc09c74ef7082e16354910c1b26f7989c0",
+      "git_blob": "a5a20b04b71836f46a121690556986499eed9ea5"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a683de159ef32930f8cb044974110e018946d46",
+      "size_bytes": 1723,
+      "sha256": "30e122f267ff244cbc27dc89f48d507c34b0d96dd862837f3257e222db395822",
+      "git_blob": "2a683de159ef32930f8cb044974110e018946d46"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-bound-pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea5f14f4bccf93466d46d8a10245679e4fd912b9",
+      "size_bytes": 7322,
+      "sha256": "5f24ba0238c1e71c1fb0baa4be7489249f88c84e3d479f3f24d769cc5ccc4f6f",
+      "git_blob": "ea5f14f4bccf93466d46d8a10245679e4fd912b9"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/report-source-interpretation-guide.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b1c4c6f8bc7b4898282d2e25e9ff1d21bc3aa0e",
+      "size_bytes": 15609,
+      "sha256": "1d8b1803f986b8c01d328f4cda08f3afac36ef02279f20b27bee04c564c46ec8",
+      "git_blob": "3b1c4c6f8bc7b4898282d2e25e9ff1d21bc3aa0e"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/report-source-interpretation-guide-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cb59fd3e3be11d73e69d490d0c82b3a58e533f9",
+      "size_bytes": 6631,
+      "sha256": "87228f6b5b786677c866276f8932772eaa200e9ed59c8e68d717ac50f708c9bf",
+      "git_blob": "1cb59fd3e3be11d73e69d490d0c82b3a58e533f9"
+    }
+  ],
+  "scope": "All 12 author rows and all nine independent peer rows preserved unchanged at their exact paths; separately named peer-bound contract and source-only interpretation guide. No active workflow/ref composition or original allocation."
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "modern42-ready-only-two-gate-fill",
+  "pending_spec": {
+    "size_bytes": 2795,
+    "sha256": "c4b37b20cc8e171388d9ed46925c13a46fb810f2c3b9e4e00a87bb7b33bd2a57",
+    "git_blob": "218cab8c82e29c7947288e4a56789a216bffb059"
+  },
+  "ready_spec": {
+    "size_bytes": 2794,
+    "sha256": "890fb67a99ebaceed543cb061bdb20059f6cb9ec3a2a1b02609d81c3c9252f46",
+    "git_blob": "b66193772ac7a606981243ef1273e74fa201a803"
+  },
+  "pending_workflow": {
+    "size_bytes": 43137,
+    "sha256": "c09776ebdea2788dc7e7a262338018181cc8d06c365167fa378c8e5946202215",
+    "git_blob": "7ecbd9ae3bd31efd53cb38470fcc7ce88f03c6d0"
+  },
+  "ready_workflow": {
+    "size_bytes": 43135,
+    "sha256": "ecf0071ec78204cf761344581b615c0e3ef4ac161d300ace9615294658fcf86d",
+    "git_blob": "861a18420314ebe1c3fa9436d0918944c342b740"
+  },
+  "whole_inverse_exact": true,
+  "changes": [
+    "Standalone spec ready false to true",
+    "Exact embedded compact spec ready false to true",
+    "Sole job if false to true"
+  ],
+  "all_other_source_unchanged": true,
+  "source_author_contract": {
+    "size_bytes": 8448,
+    "sha256": "bea3ff2e24bd3e7dbb6a1845c4dec35f5bba967aca056a97975b0c0a7a38df38",
+    "git_blob": "35449be9ae4e20bbbe3fd26621a87b39bc004e67"
+  },
+  "root_replay": {
+    "size_bytes": 1856,
+    "sha256": "1e56d65fcce302b0b84f16a7804cfd64236213cdcef90918ae37d5f0803cdf91",
+    "git_blob": "db71161b920c4b1b33a8e4b41f3f33302ea37c6d"
+  },
+  "producer_peer": {
+    "size_bytes": 8816,
+    "sha256": "546e288f8f4b0b0babbd6679456e1327d4ca7bbcedb6395f7456fb285b7cd23f",
+    "git_blob": "21af6e71be0781a059cc437d9ff5764716d7a0e7"
+  },
+  "decoder_peer": {
+    "size_bytes": 8913,
+    "sha256": "343bb74f90b5ee7c5eaaec8156c7eaf5ab697b10dde6d78fb249eea5c0b7fc73",
+    "git_blob": "147d9b7b71bd2adf9edb9f2609fc5a5547a39379"
+  },
+  "no_original_allocation": true,
+  "no_ref_action": true,
+  "actual_tree_gate_pending": true
+}

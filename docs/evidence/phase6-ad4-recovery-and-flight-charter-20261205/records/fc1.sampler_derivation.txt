@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "kind": "conditional_public_flight_between_tick_observer",
+  "index_units": "UTF-16 code units; each edit applies to the preceding complete file state",
+  "selected": false,
+  "ready": false,
+  "parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "files": [
+    {
+      "role": "helper",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "base": {
+        "size_bytes": 15639,
+        "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+        "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+      },
+      "candidate": {
+        "size_bytes": 21996,
+        "sha256": "ddbf2c252d9862dd05e5dd44353a63fa07bf3205947b6e329ffeab09b0562d43",
+        "git_blob": "f1b5ad2ca886130c8562e9e0129278d825e6ee54"
+      },
+      "edits": [
+        {
+          "label": "document_gap_scope",
+          "at": 436,
+          "before": "/** Diagnostic-only stack observations of the actual open server-tick tokens.\n * No world/server object, native clock, task queue or gameplay operation is used. */",
+          "after": "/** Diagnostic-only stack observations of original open server ticks and, only\n * during the public-flight fixture phase, the intervals between returned ticks.\n * No world/server object, native clock, task queue or gameplay operation is used. */"
+        },
+        {
+          "label": "bounded_gap_slots",
+          "at": 1181,
+          "before": "    private static final AtomicReferenceArray<Active> ACTIVE = new AtomicReferenceArray<>(MAX_SESSIONS);\n",
+          "after": "    private static final AtomicReferenceArray<Active> ACTIVE = new AtomicReferenceArray<>(MAX_SESSIONS);\n    private static final AtomicReferenceArray<Active> BETWEEN = new AtomicReferenceArray<>(MAX_SESSIONS);\n    private static final AtomicLong FLIGHT_EPOCH = new AtomicLong();\n    private static volatile boolean publicFlight;\n    private static volatile String fixtureStep = \"\";\n"
+        },
+        {
+          "label": "gap_observation_counts",
+          "at": 2140,
+          "before": "    private static final AtomicLong IN_FLIGHT = new AtomicLong();\n",
+          "after": "    private static final AtomicLong IN_FLIGHT = new AtomicLong();\n    private static final AtomicLong GAP_SAMPLES = new AtomicLong(), GAP_CONFIRMED = new AtomicLong(), GAP_UNPROVEN = new AtomicLong();\n"
+        },
+        {
+          "label": "exact_flight_phase_bridge",
+          "at": 3643,
+          "before": "    /** The caller supplies only the original probe's already-read scalar context. */",
+          "after": "    /** Pure fixture labels only. These two names are the original serial public\n     * flight boundaries in RenderedModernTransitJourneys.append; no substring,\n     * charter label, actor, future, world or native-state read is used. */\n    public static void fixtureStep(String name) {\n        if (!requested) return;\n        try {\n            fixtureStep = bounded(name, FRAME_CHARS);\n            if (\"select normally generated passenger_flight stops\".equals(name)) {\n                publicFlight = false; clearBetween(); FLIGHT_EPOCH.incrementAndGet(); publicFlight = true;\n            } else if (\"restore normal camera after passenger_flight\".equals(name)) {\n                publicFlight = false; FLIGHT_EPOCH.incrementAndGet(); clearBetween();\n            }\n        } catch (RuntimeException | LinkageError failure) { error(failure); }\n    }\n\n    /** The caller supplies only the original probe's already-read scalar context. */"
+        },
+        {
+          "label": "head_closes_gap",
+          "at": 4835,
+          "before": "            Active value = \"journeys\".equals(window) ? new Active(Thread.currentThread(), session, window, gameTick, began) : null;\n",
+          "after": "            BETWEEN.set(slot, null); // The next original HEAD closes its preceding gap.\n            Active value = \"journeys\".equals(window) ? new Active(Thread.currentThread(), session, window, gameTick, began) : null;\n"
+        },
+        {
+          "label": "normal_return_publishes_scoped_gap",
+          "at": 5678,
+          "before": "            if (value != null && value.began == began && value.thread == Thread.currentThread()) ACTIVE.compareAndSet(slot, value, null);\n",
+          "after": "            if (value != null && value.began == began && value.thread == Thread.currentThread()\n                    && ACTIVE.compareAndSet(slot, value, null)) {\n                if (running && publicFlight && value.epoch == FLIGHT_EPOCH.get()) {\n                    // This observer timestamp is after the original cost end timestamp,\n                    // not the native return instruction. A stack must independently\n                    // prove that tickServer and its RETURN hooks have unwound.\n                    Active gap = new Active(value.thread, value.session, value.window, value.gameTick,\n                            System.nanoTime(), true, value.epoch, value.began, fixtureStep);\n                    BETWEEN.set(slot, gap);\n                    if (!current(slot, gap)) BETWEEN.compareAndSet(slot, gap, null);\n                }\n            }\n"
+        },
+        {
+          "label": "cadence_considers_gap_without_new_query",
+          "at": 7729,
+          "before": "                    Active value = ACTIVE.get(slot);\n                    if (value == null) continue;\n                    if (!value.thread.isAlive()) { ACTIVE.compareAndSet(slot, value, null); DEAD.incrementAndGet(); continue; }\n",
+          "after": "                    Active value = ACTIVE.get(slot);\n                    if (value == null) value = BETWEEN.get(slot);\n                    if (value == null) continue;\n                    if (!value.thread.isAlive()) {\n                        (value.between ? BETWEEN : ACTIVE).compareAndSet(slot, value, null); DEAD.incrementAndGet(); continue;\n                    }\n"
+        },
+        {
+          "label": "separate_stack_frame_classification",
+          "at": 10056,
+          "before": "            boolean nativeTick = false, returnHook = false;\n",
+          "after": "            boolean nativeTick = false, returnHook = false, runLoop = false;\n"
+        },
+        {
+          "label": "original_run_loop_frame",
+          "at": 10185,
+          "before": "                if (frame.getClassName().equals(\"net.minecraft.server.MinecraftServer\") && frame.getMethodName().equals(\"tickServer\")) nativeTick = true;\n",
+          "after": "                if (frame.getClassName().equals(\"net.minecraft.server.MinecraftServer\") && frame.getMethodName().equals(\"tickServer\")) nativeTick = true;\n                if (frame.getClassName().equals(\"net.minecraft.server.MinecraftServer\") && frame.getMethodName().equals(\"runServer\")) runLoop = true;\n"
+        },
+        {
+          "label": "preserve_active_gate_qualify_gap",
+          "at": 10983,
+          "before": "            if (returnHook) { RETURN_HOOK.incrementAndGet(); return; }\n            if (!nativeTick) {\n                NO_TICK_FRAME.incrementAndGet(); if (stack.length >= MAX_FRAMES) DEEP_NO_TICK_FRAME.incrementAndGet(); return;\n            }\n",
+          "after": "            if (!value.between) {\n                if (returnHook) { RETURN_HOOK.incrementAndGet(); return; }\n                if (!nativeTick) {\n                    NO_TICK_FRAME.incrementAndGet(); if (stack.length >= MAX_FRAMES) DEEP_NO_TICK_FRAME.incrementAndGet(); return;\n                }\n            }\n            boolean confirmedBetween = value.between && runLoop && !nativeTick && !returnHook;\n            String stackClass = !value.between ? \"active_tick_confirmed\" : confirmedBetween ? \"between_ticks_confirmed\"\n                    : returnHook ? \"return_hook_still_observed\" : nativeTick ? \"tick_frame_still_observed\"\n                    : stack.length >= MAX_FRAMES ? \"depth_limited_between_unproven\" : \"run_loop_unobserved_between_unproven\";\n"
+        },
+        {
+          "label": "row_clock_and_phase_roles",
+          "at": 12267,
+          "before": "            row.put(\"request\", request); row.put(\"sample_for_tick\", value.requests);\n            row.put(\"session\", value.session); row.put(\"window\", value.window); row.put(\"game_tick\", Long.toString(value.gameTick));\n            row.put(\"tick_start_nanos\", Long.toString(value.began)); row.put(\"sample_started_nanos\", Long.toString(started));\n            row.put(\"sample_finished_nanos\", Long.toString(ended)); row.put(\"tick_age_start_nanos\", Long.toString(Math.max(0, started - value.began)));\n",
+          "after": "            row.put(\"request\", request);\n            row.put(value.between ? \"sample_for_between_tick_interval\" : \"sample_for_tick\", value.requests);\n            row.put(\"session\", value.session); row.put(\"window\", value.window);\n            row.put(value.between ? \"preceding_tick_game_time\" : \"game_tick\", Long.toString(value.gameTick));\n            row.put(value.between ? \"between_interval_start_nanos\" : \"tick_start_nanos\", Long.toString(value.began));\n            if (value.between) {\n                row.put(\"preceding_tick_start_nanos\", Long.toString(value.nativeTickBegan));\n                row.put(\"flight_epoch\", Long.toString(value.epoch)); row.put(\"fixture_step_at_gap_publication\", value.step);\n            }\n            row.put(\"interval_kind\", value.between ? \"returned_tick_gap_token\" : \"active_tick_token\");\n            row.put(\"stack_classification\", stackClass);\n            row.put(\"sample_started_nanos\", Long.toString(started));\n            row.put(\"sample_finished_nanos\", Long.toString(ended));\n            row.put(value.between ? \"between_interval_age_start_nanos\" : \"tick_age_start_nanos\", Long.toString(Math.max(0, started - value.began)));\n"
+        },
+        {
+          "label": "frame_proof_flags",
+          "at": 14038,
+          "before": "            row.put(\"native_tick_frame_observed\", true); row.put(\"requested_max_frames\", MAX_FRAMES);\n",
+          "after": "            row.put(\"native_tick_frame_observed\", nativeTick); row.put(\"requested_max_frames\", MAX_FRAMES);\n            if (value.between) {\n                row.put(\"run_loop_frame_observed\", runLoop); row.put(\"return_hook_frame_observed\", returnHook);\n                row.put(\"between_tick_stack_confirmed\", confirmedBetween);\n            }\n"
+        },
+        {
+          "label": "retained_gap_counts",
+          "at": 14866,
+          "before": "                ACCEPTED.incrementAndGet();\n",
+          "after": "                ACCEPTED.incrementAndGet();\n                if (value.between) { GAP_SAMPLES.incrementAndGet(); (confirmedBetween ? GAP_CONFIRMED : GAP_UNPROVEN).incrementAndGet(); }\n"
+        },
+        {
+          "label": "scope_and_slot_identity",
+          "at": 15471,
+          "before": "        return running && ACTIVE.get(slot) == value && value.thread.isAlive();\n",
+          "after": "        return running && value.thread.isAlive()\n                && (value.between ? publicFlight && value.epoch == FLIGHT_EPOCH.get()\n                        && BETWEEN.get(slot) == value && ACTIVE.get(slot) == null : ACTIVE.get(slot) == value);\n"
+        },
+        {
+          "label": "clear_both_bounded_slots",
+          "at": 15725,
+          "before": "    private static void clearActive() {\n        for (int slot = 0; slot < MAX_SESSIONS; slot++) ACTIVE.set(slot, null);\n    }\n",
+          "after": "    private static void clearActive() {\n        for (int slot = 0; slot < MAX_SESSIONS; slot++) ACTIVE.set(slot, null);\n        clearBetween(); publicFlight = false;\n    }\n\n    private static void clearBetween() {\n        for (int slot = 0; slot < MAX_SESSIONS; slot++) BETWEEN.set(slot, null);\n    }\n"
+        },
+        {
+          "label": "add_distinct_scope_and_same_bounds",
+          "at": 17434,
+          "before": "        result.put(\"retention_scope\", \"First4 and latest12 accepted samples in request order; at most64 JVM requests and2 requests per open tick. A second request waits8s after the first. Newer samples can evict only the12-sample tail. Cadence and retention are observation limits, not native timers or runtime acceptance.\");\n",
+          "after": "        result.put(\"retention_scope\", \"First4 and latest12 accepted samples in request order; at most64 total JVM requests and2 requests per original open tick or returned-tick gap. A second request waits8s after the first. Newer samples can evict only the12-sample tail. Cadence and retention are observation limits, not native timers or runtime acceptance.\");\n        result.put(\"between_tick_scope\", \"Additional exact-server-thread gap tokens only between the existing public-flight select/restore fixture steps. Next original HEAD, phase exit, finish or observer stop releases the gap. The gap timestamp is an observer publication after the original RETURN cost timestamp; its preceding game tick is an anchor, not a new native-clock read. A confirmed between-tick stack requires runServer visible and tickServer/RETURN hooks absent. Unproven, return-hook, native-frame and depth-limited samples remain explicitly classified; none is asserted to own the whole interval. Active-tick sampling outside this phase is unchanged.\");\n        result.put(\"public_flight_scope_active\", publicFlight); result.put(\"flight_epoch\", Long.toString(FLIGHT_EPOCH.get()));\n        result.put(\"between_tick_samples\", GAP_SAMPLES.get()); result.put(\"confirmed_between_tick_samples\", GAP_CONFIRMED.get());\n        result.put(\"unproven_between_tick_samples\", GAP_UNPROVEN.get());\n"
+        },
+        {
+          "label": "token_fields_and_constructor",
+          "at": 20621,
+          "before": "        final Thread thread; final int session; final String window; final long gameTick, began;\n        int requests; long firstRequest; // Accessed only by the single sampler daemon.\n        Active(Thread thread, int session, String window, long gameTick, long began) {\n            this.thread = thread; this.session = session; this.window = window; this.gameTick = gameTick; this.began = began;\n        }\n",
+          "after": "        final Thread thread; final int session; final String window; final long gameTick, began;\n        final boolean between; final long epoch, nativeTickBegan; final String step;\n        int requests; long firstRequest; // Accessed only by the single sampler daemon.\n        Active(Thread thread, int session, String window, long gameTick, long began) {\n            this(thread, session, window, gameTick, began, false, FLIGHT_EPOCH.get(), began, \"\");\n        }\n        Active(Thread thread, int session, String window, long gameTick, long began,\n                boolean between, long epoch, long nativeTickBegan, String step) {\n            this.thread = thread; this.session = session; this.window = window; this.gameTick = gameTick; this.began = began;\n            this.between = between; this.epoch = epoch; this.nativeTickBegan = nativeTickBegan; this.step = step;\n        }\n"
+        },
+        {
+          "label": "phase_close_serializes_with_retention",
+          "at": 3880,
+          "before": "    public static void fixtureStep(String name) {\n        if (!requested) return;\n        try {\n            fixtureStep = bounded(name, FRAME_CHARS);\n            if (\"select normally generated passenger_flight stops\".equals(name)) {\n                publicFlight = false; clearBetween(); FLIGHT_EPOCH.incrementAndGet(); publicFlight = true;\n            } else if (\"restore normal camera after passenger_flight\".equals(name)) {\n                publicFlight = false; FLIGHT_EPOCH.incrementAndGet(); clearBetween();\n            }\n        } catch (RuntimeException | LinkageError failure) { error(failure); }\n    }\n",
+          "after": "    public static void fixtureStep(String name) {\n        if (!requested || !running) return;\n        try {\n            synchronized (STORE) {\n                if (!running) return;\n                fixtureStep = bounded(name, FRAME_CHARS);\n                if (\"select normally generated passenger_flight stops\".equals(name)) {\n                    publicFlight = false; clearBetween(); FLIGHT_EPOCH.incrementAndGet(); publicFlight = true;\n                } else if (\"restore normal camera after passenger_flight\".equals(name)) {\n                    publicFlight = false; FLIGHT_EPOCH.incrementAndGet(); clearBetween();\n                }\n            }\n        } catch (RuntimeException | LinkageError failure) { error(failure); }\n    }\n"
+        },
+        {
+          "label": "precise_top_level_scope",
+          "at": 17011,
+          "before": "        result.put(\"scope\", \"Opt-in JOURNEYS active server-thread samples. Original HEAD scalars and exact thread token must remain current before and after the bounded JVM request and before retention. Stacks must contain MinecraftServer.tickServer and omit the RETURN observer. A stack is an instant observation, not whole-stall ownership or a causal profile. Sampling can perturb the measured thread; query latency is reported. HEAD/RETURN has no thrown-exit hook; missing tick frames, deep stacks, races and errors are omitted explicitly.\");\n",
+          "after": "        result.put(\"scope\", \"The original opt-in JOURNEYS active-tick path retains its HEAD scalars, exact-thread token and tickServer/no-RETURN frame checks before retention. Additional public-flight gap samples have a separate interval kind and stack classification. Every token must remain current before and after the bounded JVM request and before retention. A stack is an instant observation, not whole-interval ownership or a causal profile. Sampling can perturb the measured thread; query latency is reported. HEAD/RETURN has no thrown-exit hook. Original active-path missing/deep frames, races and errors remain explicit omissions; gap samples never imply a confirmed outside-tick stack without their separate proof flags.\");\n"
+        },
+        {
+          "label": "clarify_existing_shared_limit_counter",
+          "at": 20140,
+          "before": "        result.put(\"polls\", POLLS.get()); result.put(\"per_tick_limit_poll_skips\", PER_TICK_LIMIT.get());\n",
+          "after": "        result.put(\"polls\", POLLS.get()); result.put(\"per_tick_limit_poll_skips\", PER_TICK_LIMIT.get());\n        result.put(\"per_tick_limit_poll_skips_scope\", \"Legacy key counts polls blocked by the shared two-request limit of either active-tick or returned-tick-gap tokens.\");\n"
+        }
+      ]
+    },
+    {
+      "role": "world",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "base": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "candidate": {
+        "size_bytes": 58243,
+        "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+        "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+      },
+      "edits": [
+        {
+          "label": "pure_existing_step_label_bridge",
+          "at": 52157,
+          "before": "        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);\n",
+          "after": "        try{ModernSlowTickObservation.fixtureStep(step.name);}catch(Throwable ignored){} // Observer only; original step and failure flow remain authoritative.\n        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);\n"
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "path": "addon/build.gradle",
+      "base": {
+        "size_bytes": 71878,
+        "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+        "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+      },
+      "candidate": {
+        "size_bytes": 72020,
+        "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+        "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+      },
+      "edits": [
+        {
+          "label": "default_false_game_jvm_forward",
+          "at": 19281,
+          "before": "            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n",
+          "after": "            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n            systemProperty 'huntersgates.modernSlowTickObservation', providers.gradleProperty('modernSlowTickObservation').getOrElse('false')\n"
+        }
+      ]
+    }
+  ]
+}

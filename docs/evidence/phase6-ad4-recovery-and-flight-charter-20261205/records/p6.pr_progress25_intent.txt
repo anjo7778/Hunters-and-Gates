@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "PR206_progress25_terminal_native_failure_and_prelaunch_reader_hold",
+  "at_utc": "2026-12-05 16:14:43 UTC",
+  "pr": 206,
+  "old_body": {
+    "size_bytes": 25010,
+    "sha256": "ae87bbf1a5f085285a1ac48ddc6d299f3c91000393f2d428d971a303f27faa8b",
+    "git_blob": "60663d9d2b5164adf0757d79400872736cc643ed"
+  },
+  "new_body": {
+    "size_bytes": 25731,
+    "sha256": "3339e611d84a824cff53af3aa3089b0cedec09e467774d86de1033b4ddd2c1d7",
+    "git_blob": "356b24583957557fc7c893002aeef5c5ed3a01df"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "protected_suffix_characters": 13217,
+  "protected_suffix_exact": true,
+  "protected_tail_characters": 6179,
+  "protected_tail_exact": true,
+  "terminal": {
+    "size_bytes": 21826,
+    "sha256": "beea23cdbb099f7f8ac66907af541180461dad1df5b8b24b7f77a3912eb572d7",
+    "git_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+  },
+  "original_log_custody": {
+    "size_bytes": 1435,
+    "sha256": "afd9f577ced94d73c7c966295bfafeb420a1b6915098bcb8371251accbc696c8",
+    "git_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+  },
+  "reader_blocker": {
+    "size_bytes": 4686,
+    "sha256": "9f7410c8a9c41d25894394918249a51437b4c7a36e1623df99dc8e99ba090b02",
+    "git_blob": "dcc261f20dfb185105b6fcb0a17b58ed29ff7c06"
+  },
+  "canonical_source_change": false,
+  "native_acceptance": false
+}

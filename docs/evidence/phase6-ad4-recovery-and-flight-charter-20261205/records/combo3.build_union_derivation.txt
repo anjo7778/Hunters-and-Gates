@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "exact-disjoint-union-of-reviewed-default-false-observer-build-flags",
+  "path": "addon/build.gradle",
+  "base": {
+    "size_bytes": 71260,
+    "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+    "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+  },
+  "modern_input": {
+    "size_bytes": 71574,
+    "sha256": "ced61f1eb60bb0184ad6cfc00b5039f3226e5e569fb4a14e59a5b79655f8c26c",
+    "git_blob": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f"
+  },
+  "journey_input": {
+    "size_bytes": 71426,
+    "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+    "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+  },
+  "result": {
+    "size_bytes": 71740,
+    "sha256": "13c690ced374c6374f6f33204c9f69a88455b8108677325375eb0c54abdba47c",
+    "git_blob": "7aa4d1d9f353ed64fba9ed900df2bd08ed1d4d6e"
+  },
+  "spans": [
+    {
+      "char_offset": 13628,
+      "insert": "            systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')\n            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')\n",
+      "role": "two existing reviewed GameTest observer flags",
+      "byte_offset": 13628,
+      "insert_identity": {
+        "size_bytes": 314,
+        "sha256": "2ab7265649fc2f5b2a280faf8a0d2986b64c0109819ca01ae0289cb843f6dddc",
+        "git_blob": "fa3a7081e1a29b7d2f8d59e666d2d7f261b407c8"
+      }
+    },
+    {
+      "char_offset": 18821,
+      "insert": "            systemProperty 'huntersgates.journeyCharterAvailabilityObservation', providers.gradleProperty('journeyCharterAvailabilityObservation').getOrElse('false')\n",
+      "role": "existing reviewed client charter observer flag",
+      "byte_offset": 18821,
+      "insert_identity": {
+        "size_bytes": 166,
+        "sha256": "7a21953539fedba59d83af75f572f33441ac6a87347e7a067cf0f90654aca08a",
+        "git_blob": "8449ea11939c28e10cb1750d4ecc6cc2dfef486f"
+      }
+    }
+  ],
+  "three_flags": true,
+  "all_defaults_false": true,
+  "modern_projection_exact": true,
+  "journey_projection_exact": true,
+  "base_inverse_exact": true,
+  "all_other_bytes_unchanged": true,
+  "scope": "Preparation for eventual exact combined source; no tree/ref/native launch. Does not constitute a gameplay correction or canonical acceptance."
+}

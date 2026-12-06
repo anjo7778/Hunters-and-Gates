@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "independent_fc1_concrete_composition_peer",
+  "verdict": "CLEAR_CONCRETE_TREE",
+  "candidate": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "ordered_parents": [
+    "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  ],
+  "parent_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "parent_ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "counts": {
+    "base_leaves": 7540,
+    "candidate_leaves": 7541,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "replacements": 7,
+    "additions": 1,
+    "deletions": 0,
+    "unchanged_parent_leaves": 7533,
+    "prior_workflow_files": 22,
+    "candidate_workflow_files": 23
+  },
+  "findings": [
+    "Both fresh recursive tree responses are complete with truncated=false. Every actual non-tree tuple equals the corresponding complete plan vector, including path, mode, type and Git SHA.",
+    "Both roots and all941 directory hashes per tree were independently reencoded from their complete leaf sets and equal both actual APIs and the plan. Both ordered commit-parent lists equal the declared sources.",
+    "The actual eight-path delta equals the full reviewed source union: three Offer files, four sampler/integration files and one isolated workflow. All seven base tuples and all eight final full source-body identities agree.",
+    "All7,533 undeclared leaves are exact. Every one of the22 existing workflow files is unchanged; the23rd is only phase6-flight-charter-observations.yml at00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803.",
+    "The full plan was acquired once as a complete3,299,363-byte saved-Git body and rehashed. Both full actual recursive responses and both full commit responses were independently saved and full-readback verified.",
+    "Source semantics are independently cleared in the Offer peer b393ecd0, native sampler peer48ac5530 and Client sampler integration peer9365f138. This concrete gate verifies the composition and exact identities; it does not substitute for native qualification."
+  ],
+  "scope": {
+    "source_or_ref_actions": 0,
+    "original_requests": 0,
+    "native_actions": 0,
+    "accepted_runtime_result": false,
+    "root_launch_authority": "Root alone retains fresh metadata/ref/launch decisions. No branch creation, acquisition or workflow execution was performed by this peer."
+  },
+  "full_plan": {
+    "size_bytes": 3299363,
+    "sha256": "afa501b95f4bcbaad3ec2af2a6efd35dce3f40d8ebf49d4c796b19fb84deecd5",
+    "git_blob": "1a9952494f4a8df79b8948c464bcc6faa0848d43"
+  },
+  "root_proof": {
+    "size_bytes": 3638,
+    "sha256": "56a2120ea1fb6d41227357c1670de746668db703d90930dae772fcba6d5e9384",
+    "git_blob": "281abbe10349975e747cfc48d3c66460d47a7bf0"
+  },
+  "source_union": {
+    "size_bytes": 4882,
+    "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+    "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+  },
+  "api_manifest": {
+    "size_bytes": 1808,
+    "sha256": "01fe5dd8cf54370c4276cf5fbc8ae38bd076ab0909eef3c24c52e3cf5072f04b",
+    "git_blob": "60e71052f8e5a1e242023ea9f0d9350f4d20bd68"
+  },
+  "checker": {
+    "size_bytes": 9622,
+    "sha256": "3c3da0e9e2d62c9b8961af117d17b5432e3ec545da6d5fc16b36fa2cda3afe83",
+    "git_blob": "ee8368bdddd154ce2a67315150617565cbcc0639"
+  },
+  "inputs": {
+    "size_bytes": 3864,
+    "sha256": "f82f9465583bc3a00cd82adce98c74359bbc2cec4efec5e9f16bfc218e6c0064",
+    "git_blob": "9172630d609a78674b18ff34fc68eae2b90f87c8"
+  },
+  "proof": {
+    "size_bytes": 6785,
+    "sha256": "2a5441e6c33782e3c9c8aaa539fcc2bd878442f6310594e48e161e2d73fb0a57",
+    "git_blob": "b062c19e52cbea07b16a70c6ffc4c93b1f6fa12e"
+  },
+  "native_source_peer": {
+    "size_bytes": 8187,
+    "sha256": "522a7623008018ec137e52e5035594d138cfa2bdaed276e34bd2e1e45dc080ba",
+    "git_blob": "48ac553069ad0eddc43641bcc9e68ee5ff2f934a"
+  },
+  "offer_source_peer": {
+    "size_bytes": 5982,
+    "sha256": "581c4adc94d55fe58640c3219142d1b7c29c7cd5fe081cf7865b941284fd3da0",
+    "git_blob": "b393ecd05b5b3052c98f4c688bab508024cc20f0"
+  },
+  "client_source_peer": {
+    "size_bytes": 7587,
+    "sha256": "dea420d8f520637aaa7ca18bd95224924674066cffc0072ba850da1ebe22990f",
+    "git_blob": "9365f138d85259c51df1229c9fcdf07df52ee210"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "independent_fc1_complete_actual_api_preservation",
+  "files": [
+    {
+      "role": "candidate_commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/9038074f33fff741ebacb11b3d75c119d7d33cff",
+      "size_bytes": 1230,
+      "sha256": "0e3cc30fe8739a760959fd299ef10ce2c0ded7e2ddd7b639a7449efec782e708",
+      "git_blob": "7b184b4959e82f2a1eb4ab0ef2b7539e1506bc08",
+      "full_utf8_readback_equal": true
+    },
+    {
+      "role": "parent_commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+      "size_bytes": 1238,
+      "sha256": "05f8a756c51134d22a9a59062293768ff8a98c07601f3ba34d3e62d5c159e34e",
+      "git_blob": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e",
+      "full_utf8_readback_equal": true
+    },
+    {
+      "role": "actual_parent_tree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/15c459566f0d7ca062353745132aa289043fa442?recursive=1",
+      "size_bytes": 2432036,
+      "sha256": "116900457803e3d3aa46224f3b5c5c911514e5cf02232819a2f3e10d63747803",
+      "git_blob": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e",
+      "full_utf8_readback_equal": true
+    },
+    {
+      "role": "actual_candidate_tree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/f43c0dc9216c4a9677723c0f0363bc61a27842ed?recursive=1",
+      "size_bytes": 2432310,
+      "sha256": "e39d1bb5c41cab128b7986c6c685f7c73fc705be1811ad06876b0c980a3c323f",
+      "git_blob": "4e1ce02559d54c5b33301253cf3b43268383b171",
+      "full_utf8_readback_equal": true
+    }
+  ],
+  "scope": "Fresh immutable Git metadata responses, full raw JSON bodies preserved without trimming. Neither original artifacts nor workflow logs."
+}

@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "independent_fc1_complete_actual_composition_proof",
+  "verdict": "CLEAR_CONCRETE_TREE",
+  "gates": 5739,
+  "actual_leaf_tuple_comparisons": 15081,
+  "directory_hash_comparisons": 1882,
+  "base_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "base_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "base_ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "candidate_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "candidate_tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "ordered_parents": [
+    "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  ],
+  "counts": {
+    "base_leaves": 7540,
+    "candidate_leaves": 7541,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "additions": 1,
+    "replacements": 7,
+    "deletions": 0,
+    "unchanged_parent_leaves": 7533,
+    "parent_workflows": 22,
+    "candidate_workflows": 23
+  },
+  "actual_changes": [
+    {
+      "path": ".github/workflows/phase6-flight-charter-observations.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803",
+      "before_sha": null
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f431953a5b49d5bac512632f17d335a1914977",
+      "before_sha": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51b81ffbce4cef0592883dd8b83452911d64b19b",
+      "before_sha": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+      "before_sha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af646ba4f1d3cbf61b0d08145afc2912322e151e",
+      "before_sha": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+      "before_sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d5b5b06f58ade59914fe70a767f36197294a423",
+      "before_sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+      "before_sha": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    }
+  ],
+  "complete_vector_identities": {
+    "parent": {
+      "size_bytes": 1232030,
+      "sha256": "0da33b110abbfb825fdf246afd06698d8760a8268671661026ed36ff5e533823",
+      "git_blob": "0bff7f035679ca721baab33b65b5956f8ba95414"
+    },
+    "candidate": {
+      "size_bytes": 1232177,
+      "sha256": "61363d9dc4a76aa7a3f22598f214d7d8a7b332070293c003da7397eb713866ba",
+      "git_blob": "fcc71bac174008a77ecea838953eda941a83d650"
+    }
+  },
+  "inputs": {
+    "plan": {
+      "size_bytes": 3299363,
+      "sha256": "afa501b95f4bcbaad3ec2af2a6efd35dce3f40d8ebf49d4c796b19fb84deecd5",
+      "git_blob": "1a9952494f4a8df79b8948c464bcc6faa0848d43"
+    },
+    "root_proof": {
+      "size_bytes": 3638,
+      "sha256": "56a2120ea1fb6d41227357c1670de746668db703d90930dae772fcba6d5e9384",
+      "git_blob": "281abbe10349975e747cfc48d3c66460d47a7bf0"
+    },
+    "union": {
+      "size_bytes": 4882,
+      "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+      "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+    },
+    "candidate_commit": {
+      "size_bytes": 1230,
+      "sha256": "0e3cc30fe8739a760959fd299ef10ce2c0ded7e2ddd7b639a7449efec782e708",
+      "git_blob": "7b184b4959e82f2a1eb4ab0ef2b7539e1506bc08"
+    },
+    "parent_commit": {
+      "size_bytes": 1238,
+      "sha256": "05f8a756c51134d22a9a59062293768ff8a98c07601f3ba34d3e62d5c159e34e",
+      "git_blob": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e"
+    },
+    "actual_parent_tree": {
+      "size_bytes": 2432036,
+      "sha256": "116900457803e3d3aa46224f3b5c5c911514e5cf02232819a2f3e10d63747803",
+      "git_blob": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e"
+    },
+    "actual_candidate_tree": {
+      "size_bytes": 2432310,
+      "sha256": "e39d1bb5c41cab128b7986c6c685f7c73fc705be1811ad06876b0c980a3c323f",
+      "git_blob": "4e1ce02559d54c5b33301253cf3b43268383b171"
+    },
+    "service": {
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    "offer_helper": {
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    "transit": {
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    },
+    "sampler": {
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+      "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+    },
+    "world": {
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+      "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+    },
+    "build": {
+      "size_bytes": 72020,
+      "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+      "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+    },
+    "watchdog": {
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+      "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+    },
+    "wrapper": {
+      "size_bytes": 2435,
+      "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+      "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+    }
+  },
+  "limits": "Complete fresh immutable Git commit/tree metadata plus full stored plan and reviewed source bodies; no source/ref/tree mutation, native run, original endpoint or artifact acquisition. Source-semantic peer is separate from this concrete composition gate."
+}

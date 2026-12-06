@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "kind": "independent_modern42_original_reader_concrete_tree_proof",
+  "status": "PASS",
+  "reviewer": "/root/phase6_ci_audit",
+  "checks_total": 87,
+  "checks": [
+    "whole input identity plan",
+    "whole input identity parent_commit",
+    "whole input identity candidate_commit",
+    "whole input identity parent_tree",
+    "whole input identity candidate_tree",
+    "whole input identity root_proof",
+    "whole input identity ready_workflow",
+    "whole input identity ready_spec",
+    "whole input identity ready_fill",
+    "whole input identity contract",
+    "whole input identity pending_workflow",
+    "whole input identity pending_spec",
+    "whole input identity producer",
+    "whole input identity decoder",
+    "complete plan identity",
+    "actual parent commit tree and ordered parent",
+    "actual candidate commit tree and sole parent",
+    "complete untruncated actual parent",
+    "unique actual paths parent",
+    "valid every actual tuple parent",
+    "independent actual root reencoding parent",
+    "every actual directory identity parent",
+    "complete untruncated actual candidate",
+    "unique actual paths candidate",
+    "valid every actual tuple candidate",
+    "independent actual root reencoding candidate",
+    "every actual directory identity candidate",
+    "sole new workflow absent from parent",
+    "every actual candidate leaf equals parent plus one",
+    "all 7545 parent leaves preserved",
+    "entire expected directory map and root match",
+    "exact independent counts",
+    "plan commits roots and ordered parents",
+    "whole plan parent and expected leaf vectors",
+    "whole plan parent and expected directory maps",
+    "plan one change and counts exact",
+    "single pending job gate",
+    "single compact pending ready flag",
+    "ready workflow is only both intentional gate flips",
+    "standalone ready spec only boolean forward/reverse",
+    "ready blob exact actual added tuple",
+    "ready fill receipt binds all four complete objects",
+    "complete embedded and standalone ready specs equal",
+    "complete reviewed producer byte-identical in ready wrapper",
+    "reviewed decoder pairs only filled ready spec",
+    "source commit and sole actual parent bound in ready spec",
+    "exact branch and workflow path",
+    "all thirty-five canonical identities present",
+    "exact actual parent and candidate canonical source .github/workflows/modern-world.yml",
+    "exact actual parent and candidate canonical source .github/workflows/powers.yml",
+    "exact actual parent and candidate canonical source addon/build.gradle",
+    "exact actual parent and candidate canonical source tools/fetch_addon_dependencies.py",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+    "exact actual parent and candidate canonical source addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+    "exact actual parent and candidate canonical source .github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+    "all twenty existing workflows unchanged",
+    "all production leaves unchanged",
+    "pending contract current frozen artifacts unchanged",
+    "both ready fill source peer identities are exact"
+  ],
+  "parent_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "parent_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+  "parent_ordered_parents": [
+    "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+  ],
+  "candidate_commit": "7f3a41474accefd9f214742cf30609dd88320980",
+  "candidate_tree": "c66c72d79150862d6bbe2eb4bc81561cab8425d5",
+  "ordered_parents": [
+    "42f07e78c0ed0fde926e70c55bb56d03585631a9"
+  ],
+  "counts": {
+    "base_leaves": 7545,
+    "candidate_leaves": 7546,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7545,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "only_change": {
+    "path": ".github/workflows/phase6-modern42f07-lifecycle-promotion-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "861a18420314ebe1c3fa9436d0918944c342b740"
+  },
+  "existing_workflows_preserved": 20,
+  "production_leaves_preserved": 2654,
+  "actual_source_pins": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71574,
+      "sha256": "ced61f1eb60bb0184ad6cfc00b5039f3226e5e569fb4a14e59a5b79655f8c26c",
+      "git_blob": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "bytes": 1416,
+      "sha256": "31f527f9c55605ecb281526d4d5c8a60864c0057f79a2a1df96888b96c725442",
+      "git_blob": "facef59822613d4d08cf13a72a7c09bf4346b382"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "bytes": 42643,
+      "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "bytes": 3740,
+      "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "bytes": 828,
+      "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "bytes": 1256,
+      "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "bytes": 1208,
+      "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "bytes": 2053,
+      "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+      "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "bytes": 944,
+      "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "bytes": 565,
+      "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+      "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "bytes": 1353,
+      "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+      "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "bytes": 38003,
+      "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+      "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "bytes": 5477,
+      "sha256": "d68b6ba0e2a1e5f792ec1846b5271cba44f0c3fb45b05b86e41354d7e7f43c81",
+      "git_blob": "2a6c4aa6e78ddc24f37491aafa9efee9732adcb3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "bytes": 3621,
+      "sha256": "f039872cc1dc1de598e2c4d008db2c858ce4a745f7453e37e833c827e25b2eae",
+      "git_blob": "c3d726341199622f83c718324a8e929ee473a8e4"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "bytes": 834,
+      "sha256": "7acdfd9ff15a264b4c8ddf479b812d540a50336b3b4c506f59ca46fde9c93e16",
+      "git_blob": "716b9b99561d6b4d019669072f37db75797f9833"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "bytes": 963,
+      "sha256": "2c1a47031a4c700bb4b5c839e5a14ef32d81f3c714c158361eec1cc5a3336ae3",
+      "git_blob": "d449125dd4f20fc7f7b37874c5ff315baa6f4d99"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "bytes": 393,
+      "sha256": "61eb55df405936f8603cf4c860016f8b721225205754a016618ca0cd92fc28e0",
+      "git_blob": "1c380b4a5583ee511489e636d101c4e1d14c6bdb"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "bytes": 24153,
+      "sha256": "54313aca035bbb4207a9e4cacfb2b75ac838af3860e9b11ecb4b66f98d9e01d6",
+      "git_blob": "b50f040b57b192378a0ccea568cc4aa75fe09a7d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 123642,
+      "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+      "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "bytes": 16503,
+      "sha256": "a82092e2e61428945f563253bd7be8b14495bf8cb9d32854369edb1d91682673",
+      "git_blob": "0851ffd7b57baad114b7b1b2d737fa742922a559"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "git_blob": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "bytes": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "bytes": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "git_blob": "9070aaf11e51d753cb792fbafc0034da1c578477"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "bytes": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "git_blob": "154df4da275d26715847bea7499edda0a6b76301"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "bytes": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "git_blob": "cf3762b43a9d1386c79b8eda0f67ad32d455667e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "bytes": 977,
+      "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+      "git_blob": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "bytes": 411,
+      "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+      "git_blob": "8385c143e875fbee3b187bf94caed346e097e525"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+      "bytes": 6783,
+      "sha256": "cc10bdfe5b93bdbc9590eef0a87981f462879f2e264327710bf8793dab9546ff",
+      "git_blob": "edcfa7d2e0828ec3225ba6139e415a102f10d0b5"
+    }
+  ],
+  "all_actual_leaf_tuples_verified": true,
+  "every_directory_and_root_independently_reencoded": true,
+  "whole_plan_body_and_hash_verified": true,
+  "complete_actual_api_bodies_retained": true,
+  "ready_only_changes": [
+    "one job if:false -> true",
+    "one compact embedded spec.ready:false -> true",
+    "one standalone spec.ready:false -> true"
+  ],
+  "producer_and_decoder_unchanged": true,
+  "inputs": {
+    "plan": {
+      "size_bytes": 3298082,
+      "sha256": "cbb5069a19b3faaad8958092757252c533dade712e0874e45aee1822ac031c80",
+      "git_blob": "2bbdc4ce9d29bb43bc13ec240cee1b25f2ca7105"
+    },
+    "parent_commit": {
+      "size_bytes": 1236,
+      "sha256": "d783967ce34e436f0a7bb8e42b48bdaafbedceb56ca5dc9caf6b9b0e2017e5c9",
+      "git_blob": "8508d2c83cd66ba7bfa4b235c32ad27ef5859686"
+    },
+    "candidate_commit": {
+      "size_bytes": 1225,
+      "sha256": "74064424d6f5fdf8de298dab90726f4c564d5d6fad1a99cee8812e049a674f1d",
+      "git_blob": "394a1e7fb5d6da3e6db1e1a5e87698cdd307746b"
+    },
+    "parent_tree": {
+      "size_bytes": 2433660,
+      "sha256": "eac556a4c40b27fedae04fb79b432a559effeefc8f403048ff047e04a454f764",
+      "git_blob": "6542126455250f7b40a8667adf6e9df6351da107"
+    },
+    "candidate_tree": {
+      "size_bytes": 2433949,
+      "sha256": "f622f6715308406be6350c922ca3f6b168578598883616282121b23eae0fbd6f",
+      "git_blob": "7301e7941424b732de9caaeed8692c6344ee9604"
+    },
+    "root_proof": {
+      "size_bytes": 1603,
+      "sha256": "d3b2ef2ceb0052ea91aa1d1dc9eec7a3d2f6ab4857051e93fbee13ce9ad65675",
+      "git_blob": "56363d0d6f93edf5749cd8d9a6b3eb059faa2b12"
+    },
+    "ready_workflow": {
+      "size_bytes": 43135,
+      "sha256": "ecf0071ec78204cf761344581b615c0e3ef4ac161d300ace9615294658fcf86d",
+      "git_blob": "861a18420314ebe1c3fa9436d0918944c342b740"
+    },
+    "ready_spec": {
+      "size_bytes": 2794,
+      "sha256": "890fb67a99ebaceed543cb061bdb20059f6cb9ec3a2a1b02609d81c3c9252f46",
+      "git_blob": "b66193772ac7a606981243ef1273e74fa201a803"
+    },
+    "ready_fill": {
+      "size_bytes": 1900,
+      "sha256": "24f6412efeb83c853cff22b070f5e6871a1aa5a7e5f5aa2fa6b0f60f6d90f223",
+      "git_blob": "93ce178bc4a8686488af9cb915dea377462de67e"
+    },
+    "contract": {
+      "size_bytes": 8448,
+      "sha256": "bea3ff2e24bd3e7dbb6a1845c4dec35f5bba967aca056a97975b0c0a7a38df38",
+      "git_blob": "35449be9ae4e20bbbe3fd26621a87b39bc004e67"
+    },
+    "pending_workflow": {
+      "size_bytes": 43137,
+      "sha256": "c09776ebdea2788dc7e7a262338018181cc8d06c365167fa378c8e5946202215",
+      "git_blob": "7ecbd9ae3bd31efd53cb38470fcc7ce88f03c6d0"
+    },
+    "pending_spec": {
+      "size_bytes": 2795,
+      "sha256": "c4b37b20cc8e171388d9ed46925c13a46fb810f2c3b9e4e00a87bb7b33bd2a57",
+      "git_blob": "218cab8c82e29c7947288e4a56789a216bffb059"
+    },
+    "producer": {
+      "size_bytes": 32683,
+      "sha256": "8d5c78c13001bc8a1cf095de38117a4e53017de49670d2f7374f775f5ee63748",
+      "git_blob": "c2de28253dd2d52922b067260c7e2e30f64f5441"
+    },
+    "decoder": {
+      "size_bytes": 31039,
+      "sha256": "03f3df16bbd181fef8eb3c6aeca27d41ba21b39543a498076770e6dde63f4ad6",
+      "git_blob": "0d9aeaebc4d2e5b18a7cfeb46fad1995ed3848a9"
+    }
+  },
+  "no_original_requests": true,
+  "no_ref_actions": true,
+  "no_native_execution": true,
+  "not_an_acquisition_or_acceptance_claim": true
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "cp13_evidence_branch_CAS_and_complete_identity_readback",
+  "at_utc": "2026-12-05 16:02:17 UTC",
+  "intent": {
+    "size_bytes": 3467,
+    "sha256": "f31a50aa3395c606f4b00d9cf3f3c018c147baff98092386e0b7a2e608b74539",
+    "git_blob": "6f563a8f1163f76365ce2c703d698ff27856bf98"
+  },
+  "update_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "success": true
+    },
+    "isError": false
+  },
+  "fresh_ref": {
+    "ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "node_id": "REF_kwDOWB8r6NoANXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtc291cmNlLWV2aWRlbmNlLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "object": {
+      "sha": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c91a4888b1552bd1c2afa677facb793ae4cc64e1"
+    }
+  },
+  "fresh_commit": {
+    "sha": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "node_id": "C_kwDOWB8r6NoAKGM5MWE0ODg4YjE1NTJiZDFjMmFmYTY3N2ZhY2I3OTNhZTRjYzY0ZTE",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:51:35Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:51:35Z"
+    },
+    "tree": {
+      "sha": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5"
+    },
+    "message": "Preserve Phase 6 recovered originals, rail observation reviews and release readiness evidence",
+    "parents": [
+      {
+        "sha": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "exact": true,
+  "full_plan": {
+    "size_bytes": 4040336,
+    "sha256": "be5cf5f8871169dde628d67a4d6c2c479198a47084c01b6e5476bbbf50062bff",
+    "git_blob": "fa2ddfb36db6d37e29a42ba96fff813da643bb53"
+  },
+  "peer": {
+    "size_bytes": 4149,
+    "sha256": "125bdf6ddea2723aa977bebc588447a4a14a82f2208ece697b26d181bccb6808",
+    "git_blob": "680f266c3f17237fd30014c23e507882f1c7b3f6"
+  },
+  "evidence_only": true,
+  "native_acceptance": false
+}

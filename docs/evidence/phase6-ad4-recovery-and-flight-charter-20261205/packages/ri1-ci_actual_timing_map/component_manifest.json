@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "ad4_exact_raw_charter_and_timing_component_slices",
+  "source_report": {
+    "size_bytes": 1653732,
+    "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+    "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+  },
+  "full_source_readback": true,
+  "method": "Top-level JSON lexical value boundaries in the fully preserved untouched report. Each file is the exact original value substring; no JSON reserialization, indentation or terminal newline was added.",
+  "slices": [
+    {
+      "path": [
+        "$",
+        "journey_charter_availability_observation"
+      ],
+      "cache_key": "charter_raw",
+      "start_utf16": 71259,
+      "end_utf16_exclusive": 77981,
+      "start_utf8_byte": 71260,
+      "end_utf8_byte_exclusive": 77982,
+      "identity": {
+        "size_bytes": 6722,
+        "sha256": "82849386412fb92bf9b4c47f89149df660ee339c6e3e0f867c9abb8468edb250",
+        "git_blob": "65aeae7826e14c6875a6af840e2aa04c7bce5613"
+      },
+      "exact_raw_value": true,
+      "no_newline_added": true
+    },
+    {
+      "path": [
+        "$",
+        "native_waits"
+      ],
+      "cache_key": "native_waits_raw",
+      "start_utf16": 96744,
+      "end_utf16_exclusive": 151444,
+      "start_utf8_byte": 96745,
+      "end_utf8_byte_exclusive": 151445,
+      "identity": {
+        "size_bytes": 54700,
+        "sha256": "cae31220727d9781c511e6754f9b0a9147d1aad11e5d792b9b77b2b9af4ef2d3",
+        "git_blob": "a8efc15c23217452eae327c92734cafef429961c"
+      },
+      "exact_raw_value": true,
+      "no_newline_added": true
+    },
+    {
+      "path": [
+        "$",
+        "runtime_cost"
+      ],
+      "cache_key": "runtime_cost_raw",
+      "start_utf16": 56320,
+      "end_utf16_exclusive": 71211,
+      "start_utf8_byte": 56321,
+      "end_utf8_byte_exclusive": 71212,
+      "identity": {
+        "size_bytes": 14891,
+        "sha256": "22c942354b74a7c8fe790708c5d61ef0bdf6ecef6973633086f38b5b23abebcc",
+        "git_blob": "d6b035fbae9321ba57816e281b4cc5dfb50b2f44"
+      },
+      "exact_raw_value": true,
+      "no_newline_added": true
+    },
+    {
+      "path": [
+        "$",
+        "watchdog"
+      ],
+      "cache_key": "report_watchdog_raw",
+      "start_utf16": 1653143,
+      "end_utf16_exclusive": 1653729,
+      "start_utf8_byte": 1653144,
+      "end_utf8_byte_exclusive": 1653730,
+      "identity": {
+        "size_bytes": 586,
+        "sha256": "83bc6934096febc37a8cf1876e1a0590b46ced4283f89c1e8d35c31495541abb",
+        "git_blob": "5bb53dc1b41d3e7d99b086957da51d44bb38c9d9"
+      },
+      "exact_raw_value": true,
+      "no_newline_added": true
+    }
+  ],
+  "original_watchdog": {
+    "size_bytes": 20939,
+    "sha256": "963039e0d2d49a4ec082b5bcb05202ffb8e3226d9ae9017442f092d5e14781df",
+    "git_blob": "c451744e85ddbc65a26355dcf4c9a72fa95ac4bc"
+  },
+  "recovery": {
+    "size_bytes": 3720,
+    "sha256": "0ce4850aeaec6f5afd29b2845458f54b32dd8453c3320ba73111978bb4d8a5dc",
+    "git_blob": "355a68a6661124af0ef812c5a1b39347e0f3e0fe"
+  },
+  "parser_reinvoked": false,
+  "no_native_log_or_parts_fetched": true
+}

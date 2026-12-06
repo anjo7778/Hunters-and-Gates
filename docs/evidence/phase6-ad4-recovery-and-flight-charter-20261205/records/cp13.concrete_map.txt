@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "independent_cp13_concrete_peer_evidence_map",
+  "candidate": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "verdict": "CLEAR",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "680f266c3f17237fd30014c23e507882f1c7b3f6",
+      "size_bytes": 4149,
+      "sha256": "125bdf6ddea2723aa977bebc588447a4a14a82f2208ece697b26d181bccb6808"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "557bdf4843bb5cca15326c36948e6ddfe06de2ff",
+      "size_bytes": 4975,
+      "sha256": "ae0b6f8133ff5f05e4a895fe6a5958f990f894f299ae6bbe254d4b35e44546c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54c16e71942ce31ea72f61cd9d4e179125dd208d",
+      "size_bytes": 10663,
+      "sha256": "1857942fb86ae89c95b2526cc73a8f37fc2d28c963dc1a27303b5f88e21ba85a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34ccf6fc2def2271af17124870fe401ccf8d9c2a",
+      "size_bytes": 3784,
+      "sha256": "3dfa82c4ea9c9894e67962fb9aa24f8b9605dda4b456679bfe8232e5d9169cf1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/plan-reconstruction.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8131ea733626af8b3bc408bc2551574e607310e",
+      "size_bytes": 4769,
+      "sha256": "154c73c8bc868d24b828932958aa3306e0fff98cbc7447056d1f0140737f98a2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/actual-candidate-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eb0d3521c8f0469d1163bdd9fbc7e6b8313b1f4",
+      "size_bytes": 1421,
+      "sha256": "c0feff678ac59ad2ba4dda18fea47b49b0eaf5e88f06f75c31e562243c29d90b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/actual-parent-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "954bd893364b9a9491723e10e25fc7e0afb0a793",
+      "size_bytes": 1408,
+      "sha256": "b34fefaf218ca13f7f6081fd11bd09df46987d6150eb55abea92dd381a0de612"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/plan-chunk-transport.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "590a48ad05f8e59806ca9c814bfdb6a1909f033b",
+      "size_bytes": 5905,
+      "sha256": "3d2ae28dc2a2571557e6762d3426614ec3e01b104e7afe34b3af70da6baf3031"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/independent-cp13-composition-peer/partition-response-chunk-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68945faf6ed8714e14fb033904a468e33589790b",
+      "size_bytes": 12203,
+      "sha256": "e77825d9c65c3e1764699ac36ff20ec0b2aba9cafd31ebf870ceaf2d6a7561ff"
+    }
+  ],
+  "map_self_excluded": true,
+  "source_or_ref_changes": 0,
+  "scope": "These saved review artifacts are external to the reviewed immutable CP13 candidate; their creation does not alter that candidate."
+}

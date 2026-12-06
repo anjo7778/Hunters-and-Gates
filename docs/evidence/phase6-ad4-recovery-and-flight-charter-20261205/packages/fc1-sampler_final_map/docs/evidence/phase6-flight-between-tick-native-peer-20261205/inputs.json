@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "independent_sampler_thread_token_replay_inputs",
+  "utility_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "source_only": true,
+  "inputs": {
+    "base_helper": {
+      "size_bytes": 15639,
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    "final_helper": {
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+      "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+    },
+    "base_world": {
+      "size_bytes": 58083,
+      "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+      "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    "world": {
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+      "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+    },
+    "base_build": {
+      "size_bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    "build": {
+      "size_bytes": 72020,
+      "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+      "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+    },
+    "base_watchdog": {
+      "size_bytes": 28146,
+      "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+      "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    "watchdog": {
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+      "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+    },
+    "cost_probe": {
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    },
+    "final_derivation": {
+      "size_bytes": 24102,
+      "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+      "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+    },
+    "final_patch": {
+      "size_bytes": 23309,
+      "sha256": "5919148575769caab40f77d76f679510ef95aaa4e26e37ffb25e23a16ad1df72",
+      "git_blob": "26989efa829eb65db28b9447525cd795976673b1"
+    },
+    "final_map": {
+      "size_bytes": 2378,
+      "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+      "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+    },
+    "baseline_binding": {
+      "size_bytes": 1070,
+      "sha256": "877390d7ab0c4b63d182272c60e1986f9494da68e75a78e07c84780013eed8c3",
+      "git_blob": "743cb96e1a055361ce305a8f6ea1b141b11e5391"
+    },
+    "author_binding": {
+      "size_bytes": 18130,
+      "sha256": "f3b0059c01f8fcba2e34083f10dbfe98cda3360e885178825bba7012caa9dfb5",
+      "git_blob": "80e3970e88edcf15d2008f5ea2b3a5f7d50e9edb"
+    },
+    "projection": {
+      "size_bytes": 3142,
+      "sha256": "708fff98c51e4b1dc20460c8ad3ba17724fad5961578d9939df7537b57214b8f",
+      "git_blob": "d9b05f92750120fc5fea56202216eb3b343e6031"
+    },
+    "client_review": {
+      "size_bytes": 7587,
+      "sha256": "dea420d8f520637aaa7ca18bd95224924674066cffc0072ba850da1ebe22990f",
+      "git_blob": "9365f138d85259c51df1229c9fcdf07df52ee210"
+    },
+    "air_source_binding": {
+      "size_bytes": 3976,
+      "sha256": "7d2887b0168e9993f090a6be1480c1a21035e7a0de797abdbbf10fc22911eabb",
+      "git_blob": "8f6cdf0711bd0295590b0460a1e0735cbd3621fa"
+    },
+    "current_source_binding": {
+      "size_bytes": 83984,
+      "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+      "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+    }
+  },
+  "readback_scope": {
+    "base_watchdog": "Reconstructed exactly by reversing all verified final source spans; full resulting identity equals the separately pinned current base. No separate fresh whole-body GET is claimed.",
+    "other_inputs": "Complete saved Git source/metadata bodies fetched and rehashed in this agent's retained cache.",
+    "actual_source": "Baseline helper has an immutable ad4 file-response receipt; World/build/Watchdog reuse the earlier current ad4 narrow-directory source binding; exact cost probe is in root's current-plan tuple receipt.",
+    "installed_abi": "No new bytecode/mixin application verification or native execution."
+  }
+}

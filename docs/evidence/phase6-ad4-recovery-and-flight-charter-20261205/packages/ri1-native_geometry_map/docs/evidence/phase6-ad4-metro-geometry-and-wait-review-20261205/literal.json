@@ -1,0 +1,1595 @@
+{
+  "schema": 1,
+  "kind": "ad4_metro_geometry_timetable_literal",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_spans": [
+    {
+      "input": "rail_plan",
+      "source": {
+        "size_bytes": 16954,
+        "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+        "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0"
+      },
+      "start_line": 20,
+      "end_line": 29,
+      "start_utf16": 803,
+      "end_utf16": 1773,
+      "text": "    public static final String POLICY = \"elevated_native_rail_v6_two_sided_platforms\";\n    public static final int HEIGHT = 13, RADIUS = 16, SUPPORT_DEPTH = 272, MAX_RAILS = 131072, MAX_LINKS = 1024;\n    public record Stop(String id, InfrastructurePlan.Facility facility, Position inside, Position entrance, Rail track, boolean depot) {\n        public BlockPos boarding() {\n            if(track.getTransportMode()==TransportMode.BOAT)return WaterwayPlan.dock(facility).boarding();\n            if(track.getTransportMode()==TransportMode.AIRPLANE)return new BlockPos((int)entrance.getX()-2*Long.signum(entrance.getX()-inside.getX()),(int)inside.getY()+3,(int)inside.getZ()-3);\n            long x = (inside.getX() + entrance.getX()) / 2, z = (inside.getZ() + entrance.getZ()) / 2;\n            return new BlockPos((int)x + (inside.getZ() != entrance.getZ() ? 3 : 0), (int)inside.getY() + 1,\n                    (int)z + (inside.getX() != entrance.getX() ? 3 : 0));\n        }",
+      "size_bytes": 970,
+      "sha256": "b454711eb6c727ef55e19d3d19091065bd9b11341c155585265e19e0c521027d",
+      "git_blob": "adfc9f0963429d5e4ee51bed9b6a17f7d4c81bc1"
+    },
+    {
+      "input": "rail_plan",
+      "source": {
+        "size_bytes": 16954,
+        "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+        "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0"
+      },
+      "start_line": 110,
+      "end_line": 133,
+      "start_utf16": 7811,
+      "end_utf16": 10328,
+      "text": "    public static RailInfrastructurePlan create(RoadConstructionPlan road, InfrastructurePlan facilities,WaterwayPlan waterways){\n        var router=new RoadVehicleRoute(road);List<Stop> stops=new ArrayList<>();Map<String,Track> tracks=new TreeMap<>();\n        for(var f:facilities.facilities())if(f.kind()==FacilityKind.RAIL_STATION||f.kind()==FacilityKind.METRO_STATION||f.kind()==FacilityKind.RAIL_DEPOT){\n            BlockPos e=f.entrance();var direction=f.facing().getOpposite();\n            Position entrance=new Position(e.getX(),f.groundY()+HEIGHT,e.getZ()),inside=entrance.offset(direction.getStepX()*28L,0,direction.getStepZ()*28L);\n            Rail rail=MtrNativeAdapter.straight(inside,entrance,TransportMode.TRAIN,f.kind()!=FacilityKind.RAIL_DEPOT,f.kind()==FacilityKind.RAIL_DEPOT);\n            Stop stop=new Stop(f.id(),f,inside,entrance,rail,f.kind()==FacilityKind.RAIL_DEPOT);stops.add(stop);put(tracks,rail);\n        }\n        stops.sort(Comparator.comparing(Stop::id));List<Stop> main=stops.stream().filter(s->s.facility.kind()==FacilityKind.RAIL_STATION).toList();\n        List<Stop[]> pairs=new ArrayList<>();\n        for(int i=1;i<main.size();i++)pairs.add(new Stop[]{main.get(i-1),main.get(i)});\n        for(Stop stop:stops)if(stop.facility.kind()!=FacilityKind.RAIL_STATION){\n            Stop nearest=main.stream().filter(s->s.facility.countryId()==stop.facility.countryId())\n                    .min(Comparator.comparingLong(s->s.entrance.manhattanDistance(stop.entrance))).orElse(null);\n            if(nearest!=null)pairs.add(new Stop[]{stop,nearest});\n        }\n        if(pairs.size()>MAX_LINKS)throw new IllegalStateException(\"Rail link budget exceeded\");\n        List<Link> links=new ArrayList<>();List<String> omissions=new ArrayList<>();\n        for(Stop[] pair:pairs){Stop a=pair[0],b=pair[1];String id=\"mtr/\"+UUID.nameUUIDFromBytes((a.id()+\">\"+b.id()).getBytes(StandardCharsets.UTF_8));\n            var path=router.route(new Point((int)a.entrance.getX(),(int)a.entrance.getZ()),new Point((int)b.entrance.getX(),(int)b.entrance.getZ())).orElse(null);\n            if(path==null){omissions.add(id+\":disconnected_road_reservation\");continue;}\n            try{List<Rail> rails=RailCurvePlanner.fit(path,road,facilities,a,b);for(Rail rail:rails)put(tracks,rail);\n                links.add(new Link(id,a.id(),b.id(),Math.max(1,path.distance()),rails.stream().map(Rail::getHexId).toList()));\n            }catch(IllegalArgumentException rejected){omissions.add(id+\":\"+rejected.getMessage());}",
+      "size_bytes": 2517,
+      "sha256": "5ca7cfd9365c25258dc3fd6d7f0b87af29f4627397c60aa49a449331459220d9",
+      "git_blob": "d5b349d5ff3d93bdad60764a813ac40495613f56"
+    },
+    {
+      "input": "rail_generation",
+      "source": {
+        "size_bytes": 11057,
+        "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+        "git_blob": "80e2b22bcf1501673e72970b621039d5e0bea844"
+      },
+      "start_line": 92,
+      "end_line": 120,
+      "start_utf16": 7553,
+      "end_utf16": 10388,
+      "text": "        // The original light_rail_3r_rht has doors on one local side. Native\n        // reversing changes which world side that is; both sides therefore\n        // need physical platforms and their own ground-access stairs. Keep\n        // the running corridor open and retain the existing boarding point.\n        for(var stop:plan.stops())if(stop.track().getTransportMode()==org.mtr.core.data.TransportMode.TRAIN&&!stop.depot()&&stop.facility().footprint().intersectsChunk(chunk.getPos().x,chunk.getPos().z)){\n            var f=stop.facility();Direction inward=f.facing().getOpposite();int sideX=inward.getAxis()==Direction.Axis.Z?1:0,sideZ=inward.getAxis()==Direction.Axis.X?1:0;\n            var entry=f.entrance();int railY=(int)stop.entrance().getY();\n            for(int flank:new int[]{-1,1}){\n            for(int along=1;along<=27;along++)for(int side=2;side<=5;side++){\n                int x=entry.getX()+inward.getStepX()*along+sideX*side*flank,z=entry.getZ()+inward.getStepZ()*along+sideZ*side*flank;\n                if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;\n                writes.add(new Write(new BlockPos(x,railY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));\n                for(int y=railY+1;y<=railY+4;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState()));\n                if(side==5)writes.add(new Write(new BlockPos(x,railY+1,z),Blocks.IRON_BARS.defaultBlockState()));\n            }\n            for(int along=0;along<=12;along++)for(int side=7;side<=8;side++){\n                int x=entry.getX()+inward.getStepX()*along+sideX*side*flank,z=entry.getZ()+inward.getStepZ()*along+sideZ*side*flank,y=f.groundY()+along+1;\n                if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;\n                writes.add(new Write(new BlockPos(x,y-1,z),Blocks.SMOOTH_STONE.defaultBlockState()));\n                writes.add(new Write(new BlockPos(x,y,z),Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,inward)));\n                for(int clear=1;clear<=4;clear++)writes.add(new Write(new BlockPos(x,y+clear,z),Blocks.AIR.defaultBlockState()));\n            }\n            for(int along=12;along<=14;along++)for(int side=3;side<=8;side++){\n                int x=entry.getX()+inward.getStepX()*along+sideX*side*flank,z=entry.getZ()+inward.getStepZ()*along+sideZ*side*flank;\n                if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;\n                writes.add(new Write(new BlockPos(x,railY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));\n                for(int clear=1;clear<=4;clear++)writes.add(new Write(new BlockPos(x,railY+clear,z),Blocks.AIR.defaultBlockState()));\n            }\n            }",
+      "size_bytes": 2835,
+      "sha256": "dc41381f12ee8d307ac5ef311c03651f44b51898ae6bfc84e01d920a6f56ec50",
+      "git_blob": "794ea230c233feb59ccc549e189aced29f7a172a"
+    },
+    {
+      "input": "rail_server",
+      "source": {
+        "size_bytes": 18998,
+        "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+        "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+      },
+      "start_line": 140,
+      "end_line": 155,
+      "start_utf16": 10999,
+      "end_utf16": 12603,
+      "text": "        for(var stop:active.plan.stops()){\n            Position a=stop.inside(),b=stop.entrance();\n            if(stop.depot()){\n                Siding existing=simulator.sidings.stream().filter(s->s.containsPos(a)&&s.containsPos(b)).findFirst().orElse(null);\n                if(existing==null){active.failure=\"Native siding was not created for \"+stop.id();return;}\n                Siding siding=new Siding(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);siding.setName(\"City fleet \"+stop.facility().countryId());\n                siding.setVehicleCars(ObjectArrayList.of(MtrNativeAdapter.car(stop.track().getTransportMode())));siding.setIsManual(false);siding.setUnlimitedVehicles(false);\n                // Another train in the same siding cannot increase throughput\n                // on its single track; it would also replace a returning native\n                // identity when MTR removes duplicate depot occupants.\n                siding.setMaxVehicles(NativeTrainDispatch.surface(stop.track().getTransportMode())?1:2);\n                request.addSiding(siding);sidings.put(stop.id(),siding);\n            }else{\n                Platform existing=simulator.platforms.stream().filter(p->p.containsPos(a)&&p.containsPos(b)).findFirst().orElse(null);\n                if(existing==null){active.failure=\"Native platform was not created for \"+stop.id();return;}\n                Platform platform=new Platform(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);platform.setName(\"1\");platform.setDwellTime(10_000);request.addPlatform(platform);platforms.put(stop.id(),platform);",
+      "size_bytes": 1604,
+      "sha256": "750268bfbafcd4891262682e90890ce9e2a0904e1cc11eef122167e46f539723",
+      "git_blob": "b49f057b8cf7fccd2a8ac2d834ba95ca1c88ba85"
+    },
+    {
+      "input": "rail_server",
+      "source": {
+        "size_bytes": 18998,
+        "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+        "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+      },
+      "start_line": 161,
+      "end_line": 178,
+      "start_utf16": 13050,
+      "end_utf16": 15129,
+      "text": "        Map<String,List<RailInfrastructurePlan.Link>> routes=new TreeMap<>();\n        for(var link:active.plan.links()){\n            Platform a=platforms.get(link.from()),b=platforms.get(link.to());if(a==null||b==null)continue;\n            var from=active.plan.stop(link.from()).orElseThrow();var to=active.plan.stop(link.to()).orElseThrow();\n            Route route=new Route(MtrNativeAdapter.identity(\"route/\"+link.id(),from.track().getTransportMode()),data);\n            route.setName(from.facility().countryId()+\"-\"+from.facility().cityId()+\" / \"+to.facility().countryId()+\"-\"+to.facility().cityId());route.setColor(0x2A9FCA);route.setRouteNumber(\"H\"+Math.floorMod(link.id().hashCode(),999));\n            route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));\n            request.addRoute(route);routes.computeIfAbsent(group(from),k->new ArrayList<>()).add(link);\n            if(!group(to).equals(group(from)))routes.computeIfAbsent(group(to),k->new ArrayList<>()).add(link);\n        }\n        DepotOperationByIds generate=new DepotOperationByIds();\n        for(var stop:active.plan.stops())if(stop.depot()){\n            List<RailInfrastructurePlan.Link> own=routes.getOrDefault(group(stop),List.of());if(own.isEmpty())continue;\n            Depot depot=new Depot(MtrNativeAdapter.identity(\"depot/\"+stop.id(),stop.track().getTransportMode()),data);depot.setName(\"City depot \"+stop.facility().countryId()+\"-\"+stop.facility().cityId());\n            depot.setCorners(Position.getMin(stop.inside(),stop.entrance()).offset(-3,-2,-3),Position.getMax(stop.inside(),stop.entrance()).offset(3,5,3));\n            depot.getRouteIds().addAll(NativeServiceSequencer.order(active.plan,stop,own,platforms,data,request::addRoute));\n            depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(384);for(int h=0;h<24;h++)depot.setFrequency(h,12);\n            request.addDepot(depot);generate.addDepotId(depot.getId());",
+      "size_bytes": 2079,
+      "sha256": "bb343cba8d5c8914fcb829ead09bfac733546d5e0174b060eec804cfae187dbc",
+      "git_blob": "e1613bc1c8b416433356db9d6884c3d48f290512"
+    },
+    {
+      "input": "rail_server",
+      "source": {
+        "size_bytes": 18998,
+        "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+        "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+      },
+      "start_line": 187,
+      "end_line": 198,
+      "start_utf16": 15772,
+      "end_utf16": 17150,
+      "text": "    private static void registerServices(ServerLevel level,Active active,Simulator simulator){\n        var state=TransportService.state(level.getServer());if(state==null)return;\n        for(var link:active.plan.links()){\n            var a=active.plan.stop(link.from()).orElseThrow();var b=active.plan.stop(link.to()).orElseThrow();if(a.depot()||b.depot())continue;\n            TransportState.Mode mode=a.track().getTransportMode()==TransportMode.AIRPLANE?TransportState.Mode.FLIGHT:a.track().getTransportMode()==TransportMode.BOAT?TransportState.Mode.FERRY:a.facility().countryId()!=b.facility().countryId()?TransportState.Mode.INTERNATIONAL_RAIL:\n                    a.facility().cityId()==b.facility().cityId()?TransportState.Mode.METRO:TransportState.Mode.REGIONAL_RAIL;\n            for(int direction=0;direction<2;direction++){\n                var from=direction==0?a:b;var to=direction==0?b:a;String id=link.id()+\"/\"+direction;\n                state.register(new TransportState.Route(id,from.id(),to.id(),mode,from.facility().countryId(),link.distance(),Math.max(2,link.distance()/(mode==TransportState.Mode.FLIGHT?512:2048)+2),\n                        Math.max(1,link.distance()/(mode==TransportState.Mode.FLIGHT?60:mode==TransportState.Mode.FERRY?8:24)+20),1,TransportState.ServiceStatus.PROVISIONED,active.plan.fingerprint(),List.of(link.id())));\n            }\n        }",
+      "size_bytes": 1378,
+      "sha256": "215597e802ecb7de75af4c40db5de4ed307d6e00d45c313f3abedf7fb2ef693f",
+      "git_blob": "44f9bb96f8a4c9e2e2780bceaec19a4d70e6349a"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 179,
+      "end_line": 183,
+      "start_utf16": 9263,
+      "end_utf16": 9697,
+      "text": "        double maximumComparedPitch;\n        Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){\n            this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;\n            nativeRoute=MtrNativeAdapter.stableId(\"route/\"+route.roadEdges().stream().filter(id->id.startsWith(\"mtr/\")).findFirst().orElseThrow());\n        }",
+      "size_bytes": 434,
+      "sha256": "b7ca4821736d277a5416843f94c15d2d9c0de498cc9a6ed1ce4448c6c4ad078a",
+      "git_blob": "1f35dd4df167157f8aa825210f1658085e4c9a98"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 350,
+      "end_line": 389,
+      "start_utf16": 22112,
+      "end_utf16": 26516,
+      "text": "            if(!ride.charter)require(trip.routes().equals(ride.routes.stream().map(Route::id).toList()),\"The displayed native itinerary changed before purchase\");\n            ride.ticket=trip.id();ride.paid=trip.paid();ride.after=PlayerGuildFunds.balance(p);ride.startTick=p.serverLevel().getGameTime();\n            require(ride.paid>0&&ride.before-ride.after==ride.paid,\"Native ticket did not debit the exact shared-wallet fare\");\n            if(ride.charter){ride.charterAircraft=PrivateAirService.charteredAircraft(state.route(trip.currentRoute()));require(ride.charterAircraft!=0,\"Purchased ticket has no exact charter aircraft\");}\n        });\n        h.capture(ride.name+\"_ticket\",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);\n        h.action(\"close \"+ride.name+\" ticket menu\",()->h.click(\"Close\"));\n        h.serverAction(\"approach the generated \"+ride.name+\" origin platform\",p->{\n            require(!inJourney,\"Fixture cannot relocate a passenger during a journey\");var stop=ride.legs.getFirst().origin;\n            viewpoint=Vec3.atBottomCenterOf(stop.boarding());p.setGameMode(GameType.SURVIVAL);\n            require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),\"Actual origin platform is obstructed\");\n            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;\n        });\n        h.waitFor(ride.name+\" actual platform synchronized\",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);\n        for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index);\n        h.serverAction(\"verify completed \"+ride.name+\" itinerary\",p->{\n            var trip=TransportService.trip(p.server,ride.ticket);require(trip!=null&&trip.status()==Status.ARRIVED,\"Native passenger did not arrive\");\n            require(PlayerGuildFunds.balance(p)==ride.after,\"A native trip charged the passenger more than once\");\n            require(ride.legs.stream().allMatch(l->l.arrived&&l.vehicle!=0&&l.travelled>=Math.max(8,Math.sqrt(l.origin.boarding().distSqr(l.destination.boarding()))*.65)),\"Native movement did not cover every physical leg\");\n            if(ride.origin.countryId()!=ride.destination.countryId())require(ride.legs.stream().anyMatch(l->l.countries.contains(ride.origin.countryId()))\n                    &&ride.legs.stream().anyMatch(l->l.countries.contains(ride.destination.countryId())),\"Passenger did not physically enter both countries\");\n            if(ride.filter.equals(\"FLIGHT\")||ride.charter)require(ride.legs.getFirst().maxAltitude>320,\"Native aircraft never reached its clear cruise altitude\");\n            ride.saved=trip;ride.endTick=p.serverLevel().getGameTime();inJourney=false;completed.add(ride);h.receipt(ride.name+\"_journey\",receipt(ride));\n            if(boundedNativeWait(ride))h.nativeWaitEvidence(ride.name,Map.of());\n        });\n        h.action(\"restore normal camera after \"+ride.name,()->{stopWalking();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});\n    }\n\n    private void appendLeg(Ride ride,int index){\n        String name=ride.name+\" leg \"+(index+1);\n        h.serverAwait(\"wait for the paid \"+name+\" departure\",p->{var trip=TransportService.trip(p.server,ride.ticket);return trip!=null&&trip.leg()==index&&TransportService.clock(p.server)>=trip.departureCycle();});\n        String boardingStep=\"walk through the actual native open doors for \"+name;\n        java.util.function.BooleanSupplier board=()->{var leg=ride.legs.get(index);leg.boardingStep=boardingStep;return walkIntoVehicle(ride,leg);};\n        if(boundedNativeWait(ride))h.nativeWaitFor(boardingStep,board);\n        else h.waitFor(boardingStep,board);\n        h.serverAwait(\"verify authenticated native boarding for \"+name,p->{\n            var leg=ride.legs.get(index);var trip=TransportService.trip(p.server,ride.ticket);var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();\n            if(trip==null||!trip.materialized()||!simulator.isRiding(p.getUUID(),leg.vehicle))return false;\n            require(trip.vehicle().equals(PrivateAirService.recordId(p.serverLevel(),leg.vehicle)),\"The actual native passenger identity differs from the paid ticket\");\n            leg.startTick=leg.lastTick=p.serverLevel().getGameTime();leg.previous=p.position();sample(p,leg);return true;",
+      "size_bytes": 4404,
+      "sha256": "e8aa2bd216e1ad06c1a3d5152e6ae07f21acfa27e8c1ce9f3ec139ad586f94bd",
+      "git_blob": "0ab3d0b36a8ecea86cdcf90ccfa9bfd9d33bc97c"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 593,
+      "end_line": 638,
+      "start_utf16": 42769,
+      "end_utf16": 46731,
+      "text": "        for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){\n            var extra=vehicle.vehicleExtraData;\n            counts[0]++;\n            boolean origin=extra.getThisPlatformId()==leg.originPlatform;\n            boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;\n            boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;\n            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();\n            if(rail&&!open)observePreparedRailClosure(ride,leg,vehicle);\n            if(ferry&&!open)observePreparedFerryClosure(ride,leg,vehicle);\n            if(origin)counts[1]++;\n            if(origin&&destination&&route)counts[2]++;\n            if(diagnostic&&fleetFacts.size()<6&&(origin||route)){\n                var head=vehicle.getHeadPositionAndTiltAngle().position();\n                fleetFacts.add(Map.of(\"vehicle\",Long.toString(vehicle.getId()),\"origin\",Long.toString(extra.getThisPlatformId()),\n                        \"destination\",Long.toString(extra.getNextPlatformId()),\"route\",Long.toString(extra.getThisRouteId()),\n                        \"next_route\",Long.toString(extra.getNextRouteId()),\"door_multiplier\",extra.getDoorMultiplier(),\n                        \"native_doors_open\",vehicle.persistentVehicleData.checkCanOpenDoors(),\"moving\",vehicle.isMoving(),\n                        \"head\",List.of(head.x(),head.y(),head.z())));\n            }\n            if(!origin||!destination||!route||!open||ride.charter&&vehicle.getId()!=ride.charterAircraft)continue;\n            counts[3]++;\n            var cars=vehicle.getVehicleCarsAndPositions();\n            for(int index=0;index<cars.size();index++){\n                var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n                for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n                    poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n                var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n                final int car=index;\n                CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{\n                    var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;\n                    var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;\n                    for(AABB box:cache.doorways){\n                        counts[4]++;\n                        boolean platform=RenderVehicleHelper.canOpenDoors(box,pose,ignored->{});\n                        Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);\n                        Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n                        double distance=mc.player.position().distanceToSqr(target);\n                        if(diagnostic&&doorFacts.size()<6)doorFacts.add(Map.of(\"vehicle\",Long.toString(vehicle.getId()),\"model\",model.getId(),\n                                \"native_bounds\",List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ),\"target\",point(target),\n                                \"platform_valid\",platform,\"distance_squared\",distance,\"vertical_difference\",target.y-mc.player.getY(),\n                                \"below_target\",mc.level.getBlockState(BlockPos.containing(target).below()).toString()));\n                        if(!platform)continue;\n                        counts[5]++;\n                        if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2)doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));\n                    }\n                });",
+      "size_bytes": 3962,
+      "sha256": "eee96b49250ada8ae7371135e15ffbc94d839aa4a527f3e65690289f50af22c9",
+      "git_blob": "1e569fc09d878060e2594c5fce2565504794a91f"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 680,
+      "end_line": 695,
+      "start_utf16": 50247,
+      "end_utf16": 51680,
+      "text": "        if(selected==null){\n            if(rail){\n                observeRailGuide(ride,leg,null,\"invalidate_no_current_eligible_door\",null,null,null);\n                observeRailController(ride,leg,\"selected_null_before_clear\",controllerEvaluated,controllerRequested,controllerLocal);\n                invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());\n                boolean heightLost=mc.player.getY()<anchor.y-.65;\n                if(heightLost||!leg.railWaitDriftRecorded&&mc.player.position().distanceToSqr(anchor)>.25*.25){\n                    leg.railWaitDriftRecorded=true;leg.railWaitHeightLost=heightLost;\n                    leg.railForcedReason=heightLost?\"platform_height_lost\":\"first_wait_drift\";\n                    var trigger=new LinkedHashMap<>(railClientPosture());trigger.put(\"validated_platform\",point(anchor));\n                    leg.railForcedClient=Map.copyOf(trigger);\n                }else if(leg.railForcedReason==null&&!leg.railWaitPostureRecorded&&mc.player.isShiftKeyDown()&&mc.player.isCrouching()){\n                    leg.railWaitPostureRecorded=true;leg.railForcedReason=\"client_wait_crouch_observed\";\n                    leg.railForcedClient=railClientPosture();",
+      "size_bytes": 1433,
+      "sha256": "24caef7a07e8f66bbc511d758e606926e5ca5de3f53f61cb776f0f18b49dc2e4",
+      "git_blob": "14e423a42fe06e3bd5554c55c189f1b9664b32b8"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 717,
+      "end_line": 738,
+      "start_utf16": 52796,
+      "end_utf16": 54543,
+      "text": "        if(rail){\n            var prepared=leg.railPreparedWindow;\n            if(prepared!=null){\n                // A changed or merely absent candidate cannot authorize this\n                // held body to enter. The original selection above must freshly\n                // revalidate the same native door after its observed closure.\n                if(!prepared.held||!prepared.closed||!sameRailDoor(prepared.door,selected))return false;\n                recordRailPreparation(ride,leg,prepared,\"fresh_same_door_revalidated\",null);\n                leg.railPreparedWindow=null;leg.railHeightChangingApproach=false;\n            }\n            // Preserve the actual selected identity before any ordinary rail\n            // input can enter that body; native admission still decides boarding.\n            leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;\n            leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n            if(RailPassengerProtocolObservation.enabled())RailPassengerProtocolObservation.select(true,mc.player,\n                    ride.ticket,ride.name,ride.legs.indexOf(leg)+1,selected.vehicle,selected.car,selected.model);\n            if(!guideRailApproach(ride,leg,selected))return false;\n            setRailWaitingCrouch(false);\n            // Let the genuine input/posture update release crouch before the\n            // ordinary forward key can intersect an actual native doorway.\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()){stopWalking();return false;}\n        }",
+      "size_bytes": 1747,
+      "sha256": "239957bff6b94d296551c9f44a05e9ea4812e443ab8c744775b21611708e1672",
+      "git_blob": "a0557d2194533eba5ac421da7d5322b268e5c179"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 1225,
+      "end_line": 1280,
+      "start_utf16": 91963,
+      "end_utf16": 95937,
+      "text": "        long now=System.nanoTime();\n        if(leg.railApproachPath.isEmpty()){\n            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return false;}\n            if(leg.railApproachPlannedAt==0||now-leg.railApproachPlannedAt>=1_000_000_000L){\n                leg.railApproachPlannedAt=now;\n                leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,\n                        mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());\n                leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();\n                if(!leg.railApproachPath.isEmpty()){\n                    double firstY=leg.railApproachPath.getFirst().y;\n                    if(leg.railApproachPath.stream().anyMatch(p->Math.abs(p.y-firstY)>.02))leg.railHeightChangingApproach=true;\n                }\n                observeRailGuide(ride,leg,door,\"plan_return\",body,supported,firm);\n            }\n            if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}\n        }\n        var point=leg.railApproachPath.get(leg.railApproachPoint);\n        var goal=leg.railApproachPath.getLast();\n        if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())\n                ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){\n            observeRailGuide(ride,leg,door,\"invalidate_waypoint_or_goal_support\",body,supported,firm);\n            invalidateRailPath(leg);setRailWaitingCrouch(true);return false;\n        }\n        if(!railReleaseMatches(leg,door)||!standing){\n            if(!firm||!mc.player.onGround()){\n                observeRailGuide(ride,leg,door,\"invalidate_release_support_or_ground\",body,supported,firm);\n                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;\n            }\n            leg.railReleasedDoor=door;leg.railReleasedPlayer=mc.player;\n            recordRailApproach(ride,leg,door,\"firm_support_before_path_release\",supports);\n            setRailWaitingCrouch(false);\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;\n        }\n        if(supported&&atAirDoorPad(door.target)){\n            if(!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return true;}\n            // A cross-bed approach spends this opening reaching a real platform\n            // goal. It must not start the native one-second position handshake\n            // at the tail of that same window.\n            if(firm&&mc.player.onGround()&&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                    &&Math.abs(goal.y-mc.player.getY())<.02){\n                var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);\n                if(support!=null){\n                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support);\n                    leg.railPreparedWindow=prepared;\n                    mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                    recordRailPreparation(ride,leg,prepared,\"supported_goal_prepared\",null);\n                    return false;\n                }\n            }\n        }\n        while(leg.railApproachPoint<leg.railApproachPath.size()){\n            point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());\n            boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;\n            if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){\n                observeRailGuide(ride,leg,door,\"waypoint_consumed\",body,supported,firm);",
+      "size_bytes": 3974,
+      "sha256": "97f150c9e2a998938bbf592be94efdf28631fa179c27f8e06d26551fd263c6e5",
+      "git_blob": "0fbf2b6e3e209e47580ec46f8b7fa7879c98e298"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 1366,
+      "end_line": 1375,
+      "start_utf16": 102589,
+      "end_utf16": 103226,
+      "text": "    private boolean railReleaseMatches(Leg leg,Door door){\n        return leg.railReleasedPlayer==mc.player&&sameRailDoor(leg.railReleasedDoor,door);\n    }\n    private static boolean sameRailDoor(Door a,Door b){\n        return a!=null&&b!=null&&a.vehicle==b.vehicle&&a.car==b.car&&a.model.equals(b.model)\n                &&a.box.equals(b.box)&&a.target.equals(b.target);\n    }\n    private static void invalidateRailPath(Leg leg){\n        leg.railApproachPath=List.of();leg.railApproachPoint=0;leg.railApproachFrom=null;leg.railApproachPlannedAt=0;\n        leg.railReleasedDoor=null;leg.railReleasedPlayer=null;leg.railEnteringDoor=false;",
+      "size_bytes": 637,
+      "sha256": "0ac3e6cd4c334d4d112595f05a8c1e3a530d3e182260e1ef2015cdd359895cc7",
+      "git_blob": "031bab67bb09bd689dd4eca97696c5f31c27271e"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 1433,
+      "end_line": 1439,
+      "start_utf16": 107991,
+      "end_utf16": 108425,
+      "text": "    private boolean atAirDoorPad(Vec3 door){\n        if(mc.player==null||mc.level==null||!mc.player.onGround())return false;\n        var below=mc.player.blockPosition().below();\n        return mc.level.getBlockState(below).getBlock() instanceof org.mtr.block.PlatformHelper\n                &&Math.abs(mc.player.getY()-door.y)<.65\n                &&new Vec3(mc.player.getX(),door.y,mc.player.getZ()).distanceToSqr(door)<=1.8*1.8;\n    }",
+      "size_bytes": 434,
+      "sha256": "ad3caa014fffd402df20b0f0329035efc90965a13e848fccbb5c962d43d3d5dc",
+      "git_blob": "739719bb8688d26f5ede7039b5d2a01fe91d6261"
+    },
+    {
+      "input": "transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_line": 1743,
+      "end_line": 1778,
+      "start_utf16": 133212,
+      "end_utf16": 137001,
+      "text": "            long entryTick=((Number)reading.entry().get(\"entry_server_tick\")).longValue();\n            long elapsed=reading.nativeMillis()-reading.bound().entryMillis();\n            require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,\n                    \"Native surface clock is not the actual 50ms server-tick simulation\");\n            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),\"Native surface observation moved backwards\");\n            require(leg.nativeProgress.size()<4096,\"Native surface wait observation bound exceeded\");\n            if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();\n            var progress=new LinkedHashMap<String,Object>();progress.put(\"server_tick\",reading.serverTick());progress.put(\"native_millis\",reading.nativeMillis());\n            progress.put(\"wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L);progress.put(\"riding_native_vehicle\",reading.ridingVehicle());\n            if(airMode(ride))progress.put(\"native_fleet\",reading.fleet().stream().map(body->{\n                var compact=new LinkedHashMap<String,Object>();for(String key:List.of(\"vehicle\",\"siding\",\"on_route\",\"path_sections\",\"models\"))compact.put(key,body.get(key));return Map.copyOf(compact);\n            }).toList());\n            leg.nativeProgress.add(Map.copyOf(progress));\n            leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put(\"progress\",List.copyOf(leg.nativeProgress));\n            if(airMode(ride)){\n                if(leg.nativeProgress.size()==1)leg.nativeAirEntryDelayMillis=(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L;\n                facts.put(\"boarding_wall_limit_millis\",2_700_000L);facts.put(\"entry_wall_delay_millis\",leg.nativeAirEntryDelayMillis);\n                facts.put(\"boarding_wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L);\n            }\n            facts.put(\"schedule_revalidations\",leg.nativeProgress.size());facts.put(\"final_schedules\",reading.schedules());\n            facts.put(\"final_fleet\",reading.fleet());facts.put(\"final_client_visibility\",reading.clientVisibility());\n            if(!reading.ridingVehicle().isEmpty()){\n                facts.put(\"boarded_native_vehicle\",reading.ridingVehicle());facts.put(\"boarded_server_tick\",reading.serverTick());facts.put(\"boarded_native_millis\",reading.nativeMillis());\n            }\n            leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);\n            if(leg.nativeProgress.size()==1)LOG.info(\"Native passenger frozen timetable {}\",new com.google.gson.Gson().toJson(leg.nativeWait));\n            if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}\n        }\n        // The first authoritative riding read closes the native wait. Keep the\n        // existing client acknowledgement check, without leaving another\n        // server read queued after this fixture step completes.\n        if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;\n        long now=System.nanoTime();\n        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Native surface wait lost its actual server/player\");\n            var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;",
+      "size_bytes": 3789,
+      "sha256": "c4263ec71438e00d8a23e28edcc78eb9bb6f22d79d9113badf32a620b41aab86",
+      "git_blob": "5d87602134a3c8e23d8446d8a26b37bd5a9bf0bc"
+    },
+    {
+      "input": "journey_server",
+      "source": {
+        "size_bytes": 7901,
+        "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+        "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+      },
+      "start_line": 20,
+      "end_line": 26,
+      "start_utf16": 1020,
+      "end_utf16": 2024,
+      "text": "    public static TransportService.TripResult board(ServerPlayer player,TransportState state,Trip trip){\n        var plan=RailInfrastructureServer.planFor(player.serverLevel()).orElse(null);\n        var route=state.route(trip.currentRoute());var stop=plan==null||route==null?null:plan.stop(route.origin()).orElse(null);\n        if(stop==null||!RailInfrastructureServer.nativeReady(player.serverLevel())||!InfrastructureServer.isReady(player.serverLevel(),stop.id()))return fail(\"The departure facility or native timetable is still being prepared.\");\n        if(player.distanceToSqr(Vec3.atCenterOf(stop.boarding()))>24*24)return fail(\"Walk up the station stairs to the marked boarding platform.\");\n        if(trip.materialized())return new TransportService.TripResult(true,\"Your journey is aboard the native service.\",trip.id());\n        return new TransportService.TripResult(true,\"Ticket valid. Walk through the open vehicle doors; boarding and arrival are recorded from the native engine.\",trip.id());",
+      "size_bytes": 1004,
+      "sha256": "a5a4fd251c13c28192e6eef19e9caab6fc252818052f20537ab20aee6976710b",
+      "git_blob": "c126e3df1cac162bbf218163ecf2755816dbbc60"
+    },
+    {
+      "input": "journey_server",
+      "source": {
+        "size_bytes": 7901,
+        "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+        "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+      },
+      "start_line": 44,
+      "end_line": 62,
+      "start_utf16": 3522,
+      "end_utf16": 5234,
+      "text": "            if(trip.materialized()){\n                var record=state.vehicle(trip.vehicle());if(record==null||!TransportState.shared(record))continue;\n                long nativeId=nativeVehicleId(record.nativeData());Vehicle vehicle=vehicles.get(nativeId);\n                if(vehicle==null||!simulator.isRiding(player.getUUID(),nativeId)){\n                    state.dematerialize(trip.id(),record.id(),cycle);continue;\n                }\n                var destination=plan.stop(route.destination()).orElse(null);Platform platform=destination==null?null:platform(simulator,destination);\n                if(NativePlatformArrival.matches(vehicle,platform)\n                        &&player.distanceToSqr(Vec3.atCenterOf(destination.boarding()))<64*64\n                        &&InfrastructureServer.isReady(level,destination.id())&&MtrTicketGuard.exit(player,vehicle,destination))state.arrivePhysical(trip.id(),record.id(),cycle);\n            }else{\n                if(!TravelBorder.permitsNewBoarding(player,state,trip))continue;\n                var origin=plan.stop(route.origin()).orElse(null);Platform platform=origin==null?null:platform(simulator,origin);\n                if(platform==null||!InfrastructureServer.isReady(level,origin.id())||cycle<trip.departureCycle())continue;\n                for(Vehicle vehicle:vehicles.values())if(simulator.isRiding(player.getUUID(),vehicle.getId())\n                        &&vehicle.vehicleExtraData.getThisPlatformId()==platform.getId()&&vehicle.vehicleExtraData.getDoorMultiplier()>0){\n                    UUID id=ensureFleetRecord(level,state,route,origin,vehicle);if(id==null)break;\n                    state.materialize(trip.id(),id,cycle);break;\n                }",
+      "size_bytes": 1712,
+      "sha256": "5809bc136fa11f5d2521317164d4fe01a3baa914cf2a464cd6a5c070fd352138",
+      "git_blob": "3ae75f1c96aa549b7ee6f6fd1375a4741e8bfa1d"
+    },
+    {
+      "input": "adapter",
+      "source": {
+        "size_bytes": 4301,
+        "sha256": "b6100ba73f1230e929663a551e9f2858e006c0f3909aa680bb230d03a587dd24",
+        "git_blob": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+      },
+      "start_line": 43,
+      "end_line": 62,
+      "start_utf16": 2505,
+      "end_utf16": 4281,
+      "text": "    public static Angle heading(Position a, Position b) { return Angle.fromAngle((float) Math.toDegrees(Math.atan2(b.getZ() - a.getZ(), b.getX() - a.getX()))); }\n    public static Rail rail(Position a, Angle angleA, Position b, Angle angleB, TransportMode mode, boolean platform, boolean siding, boolean runway) {\n        var styles = mode == TransportMode.TRAIN ? ObjectArrayList.of(siding ? \"default_3d_siding\" : \"default_3d\") : new ObjectArrayList<String>();\n        Rail rail = Rail.newRail(a, angleA, b, angleB, Rail.Shape.QUADRATIC, 0, 0,\n                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, styles,\n                platform ? 40 : siding ? 30 : mode == TransportMode.AIRPLANE ? 180 : mode == TransportMode.BOAT ? 30 : 100,\n                platform ? 40 : siding ? 30 : mode == TransportMode.AIRPLANE ? 180 : mode == TransportMode.BOAT ? 30 : 100,\n                platform, siding, !platform && !siding, runway, true, mode);\n        if (!rail.isValid()) throw new IllegalArgumentException(\"Native MTR rejects rail \" + a + \" to \" + b + \" (\" + angleA + \",\" + angleB + \")\");\n        return rail;\n    }\n    public static Rail straight(Position a, Position b, TransportMode mode, boolean platform, boolean siding) {\n        Angle angle = heading(a, b); return rail(a, angle, b, angle.getOpposite(), mode, platform, siding, false);\n    }\n    public static VehicleCar car(TransportMode mode) {\n        return switch (mode) {\n            case TRAIN -> new VehicleCar(\"light_rail_3r_rht\", 23, 2, 36, -7.5, 7.5, 0, 0);\n            case BOAT -> new VehicleCar(\"oak_boat_medium_two_level\", 5, 2, 12, -1, 1, 0, 0);\n            case AIRPLANE -> new VehicleCar(\"a320\", 30, 2, 48, -14.25, -2, 0, 0);\n            default -> throw new IllegalArgumentException(\"No reviewed vehicle for mode\");",
+      "size_bytes": 1776,
+      "sha256": "d5c330345f13acfd825da5fbd334fdd06caf958c03953ad62f811d925001427f",
+      "git_blob": "6b148d561d0fdfff8f3c40b5edd766b944719de7"
+    },
+    {
+      "input": "planner",
+      "source": {
+        "size_bytes": 7103,
+        "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+        "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+      },
+      "start_line": 23,
+      "end_line": 49,
+      "start_utf16": 940,
+      "end_utf16": 3020,
+      "text": "    private BoardingApproachPath() {}\n    public static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,\n            double width,double height,Predicate<BlockState> platform) {\n        if (!finite(from)||!finite(door)||!Double.isFinite(width)||!Double.isFinite(height)\n                ||width<=0||width>2||height<=0||height>4||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();\n        int sx=(int)Math.floor(from.x),sz=(int)Math.floor(from.z),low=(int)Math.floor(Math.min(from.y,door.y))-6;\n        int high=(int)Math.ceil(Math.max(from.y,door.y))+2;\n        if(high-low>16) return Optional.empty();\n        Map<Long,List<Node>> surfaces=new HashMap<>();\n        java.util.function.BiFunction<Integer,Integer,List<Node>> column=(x,z)->surfaces.computeIfAbsent(BlockPos.asLong(x,0,z),ignored->{\n            if(Math.abs(x-sx)>RADIUS||Math.abs(z-sz)>RADIUS||!loaded.test(new BlockPos(x,low,z)))return List.of();\n            var result=new ArrayList<Node>();\n            for(int y=low;y<=high;y++){\n                var floor=new BlockPos(x,y,z);var state=world.getBlockState(floor);\n                if(!state.getFluidState().isEmpty()||state.is(Blocks.MAGMA_BLOCK)||state.is(Blocks.CACTUS)||state.is(Blocks.POWDER_SNOW))continue;\n                var shape=state.getCollisionShape(world,floor);if(shape.isEmpty())continue;\n                double at=y+shape.max(Direction.Axis.Y);var feet=new Vec3(x+.5,at,z+.5);\n                if(clear(world,loaded,feet,width,height)) result.add(new Node(new Key(x,z,Math.round(at*4096)),feet));\n            }\n            return List.copyOf(result);\n        });\n        Node start=column.apply(sx,sz).stream().filter(n->Math.abs(n.feet.y-from.y)<.65)\n                .min(Comparator.comparingDouble(n->n.feet.distanceToSqr(from))).orElse(null);\n        if(start==null)return Optional.empty();\n        Set<Key> goals=new HashSet<>();\n        int dx=(int)Math.floor(door.x),dz=(int)Math.floor(door.z);\n        for(int x=dx-2;x<=dx+2;x++)for(int z=dz-2;z<=dz+2;z++)for(var n:column.apply(x,z)){",
+      "size_bytes": 2080,
+      "sha256": "be3b0b0af694b29c432d82542e1b283589441997bccdbe3338c390f62cf16792",
+      "git_blob": "01041a2bccd0558f9b5ec4975e6879177df1ab2a"
+    },
+    {
+      "input": "planner",
+      "source": {
+        "size_bytes": 7103,
+        "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+        "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+      },
+      "start_line": 56,
+      "end_line": 76,
+      "start_utf16": 3492,
+      "end_utf16": 5034,
+      "text": "        Map<Key,Double> costs=new HashMap<>();Map<Key,Node> previous=new HashMap<>();\n        costs.put(start.key,0d);queue.add(new Entry(start,0,heuristic(start.feet,door)));\n        int expanded=0;\n        while(!queue.isEmpty()&&expanded++<MAX_EXPANSIONS){\n            var e=queue.remove();if(e.cost>costs.getOrDefault(e.node.key,Double.POSITIVE_INFINITY)+EPS)continue;\n            if(goals.contains(e.node.key)){\n                var path=new ArrayList<Vec3>();Node at=e.node;\n                while(at!=null){path.add(at.feet);at=previous.get(at.key);if(path.size()>256)return Optional.empty();}\n                Collections.reverse(path);return Optional.of(List.copyOf(path));\n            }\n            for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST))\n                for(var next:column.apply(e.node.key.x+facing.getStepX(),e.node.key.z+facing.getStepZ())){\n                    double rise=next.feet.y-e.node.feet.y;\n                    // A real ordinary step/jump or stair descent only. A gap\n                    // several blocks below the starting jetbridge is no edge.\n                    if(rise>1.01||rise< -1.01)continue;\n                    boolean passage=true;\n                    for(int sample=1;sample<4;sample++){\n                        var midpoint=e.node.feet.lerp(next.feet,sample/4.0);\n                        midpoint=new Vec3(midpoint.x,Math.max(e.node.feet.y,next.feet.y),midpoint.z);\n                        if(!clear(world,loaded,midpoint,width,height)){passage=false;break;}",
+      "size_bytes": 1542,
+      "sha256": "cc39639bb44b97ace71cd933e99db2cb1d27bad895b35380fcbe9c379c8eed02",
+      "git_blob": "98d3ff90f666d291faf6cfac305ffdbbadf724c2"
+    },
+    {
+      "input": "bound",
+      "source": {
+        "size_bytes": 4103,
+        "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+        "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+      },
+      "start_line": 6,
+      "end_line": 22,
+      "start_utf16": 85,
+      "end_utf16": 1252,
+      "text": "/** Test-only bound derived from a frozen, finite native single-track timetable.\n * It does not advance a clock, reserve a turn, or predict an unadmitted departure. */\npublic final class NativeTimetableBound {\n    public static final String POLICY=\"finite_native_ferry_rotation_v1\";\n    public static final String TRAIN_POLICY=\"finite_native_train_rotation_v1\";\n    public static final long QUANTUM_MILLIS=50,STOP_GRACE_MILLIS=10_000,MAX_BUDGET_MILLIS=2_700_000;\n    public static final int MAX_SIDINGS=64,MAX_DEPARTURES=65_536;\n    public record Schedule(long siding,long circuitMillis,long repeatMillis,List<Long> departures,\n                           boolean active,boolean servesItinerary) {\n        public Schedule {\n            if(departures==null||departures.isEmpty()||departures.size()>MAX_DEPARTURES)\n                throw new IllegalArgumentException(\"Missing or oversized native departure table\");\n            departures=List.copyOf(departures);\n        }\n    }\n    public record Bound(long entryMillis,long residualMillis,long rotationMillis,long budgetMillis,long deadlineMillis) {\n        public long budgetTicks(){return budgetMillis/QUANTUM_MILLIS;}",
+      "size_bytes": 1167,
+      "sha256": "9f4dc6a2e8006f8f60ecf069e65c42b8944297efedff89f1275db7641b1ee055",
+      "git_blob": "9900d84229c88e6a58f14a2ec45a8306cee858fc"
+    },
+    {
+      "input": "bound",
+      "source": {
+        "size_bytes": 4103,
+        "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+        "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+      },
+      "start_line": 26,
+      "end_line": 61,
+      "start_utf16": 1297,
+      "end_utf16": 3996,
+      "text": "    public static long maximumGap(Schedule schedule){\n        if(schedule.circuitMillis()<=0||schedule.repeatMillis()<=0)\n            throw new IllegalArgumentException(\"Native circuit and finite repeat must be positive\");\n        var slots=schedule.departures();long first=slots.getFirst(),last=slots.getLast();\n        if(first<0)throw new IllegalArgumentException(\"Negative native departure\");\n        long gap=Math.subtractExact(Math.addExact(first,schedule.repeatMillis()),last);\n        if(gap<=0)throw new IllegalArgumentException(\"Native slots do not form a finite cycle\");\n        for(int index=1;index<slots.size();index++){\n            long distance=Math.subtractExact(slots.get(index),slots.get(index-1));\n            if(distance<=0)throw new IllegalArgumentException(\"Native slots are not strictly increasing\");\n            gap=Math.max(gap,distance);\n        }\n        return gap;\n    }\n\n    public static Bound calculate(long entryMillis,List<Schedule> schedules){\n        if(entryMillis<0||schedules==null||schedules.isEmpty()||schedules.size()>MAX_SIDINGS)\n            throw new IllegalArgumentException(\"Missing or oversized native component\");\n        long residual=0,rotation=0;int slots=0,active=0;boolean serves=false;var ids=new HashSet<Long>();\n        for(var schedule:schedules){\n            if(!ids.add(schedule.siding()))throw new IllegalArgumentException(\"Duplicate native siding\");\n            slots=Math.addExact(slots,schedule.departures().size());\n            if(slots>MAX_DEPARTURES)throw new IllegalArgumentException(\"Native component departure bound exceeded\");\n            long circuitWithGrace=Math.addExact(schedule.circuitMillis(),STOP_GRACE_MILLIS+QUANTUM_MILLIS);\n            rotation=Math.addExact(rotation,Math.addExact(maximumGap(schedule),circuitWithGrace));\n            if(schedule.active()){active++;residual=circuitWithGrace;}\n            serves|=schedule.servesItinerary();\n        }\n        if(active>1||!serves)throw new IllegalArgumentException(\"Component is occupied by opposing vehicles or does not serve the itinerary\");\n        // The currently active vehicle may already have passed the boarding\n        // platform. Allow its remaining circuit, then one complete fair siding\n        // rotation, including its own next opportunity. This is deliberately\n        // independent of incidental native ID order and first-departure phase.\n        long sum=Math.addExact(rotation,residual);\n        long budget=Math.multiplyExact(Math.floorDiv(Math.addExact(sum,QUANTUM_MILLIS-1),QUANTUM_MILLIS),QUANTUM_MILLIS);\n        if(budget>MAX_BUDGET_MILLIS)throw new IllegalArgumentException(\"Finite native wait exceeds the unchanged whole-client bound\");",
+      "size_bytes": 2699,
+      "sha256": "f95c99eb5321a5afbf9b6fc1f1345ec5a8433d19e6533c242313809913ec68db",
+      "git_blob": "bef17111cca0aba93c3b133dd30942069f9168ba"
+    },
+    {
+      "input": "timetable",
+      "source": {
+        "size_bytes": 14302,
+        "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+        "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+      },
+      "start_line": 98,
+      "end_line": 138,
+      "start_utf16": 7468,
+      "end_utf16": 12554,
+      "text": "                var routes=new ArrayList<Map<String,Object>>();boolean serves=false;\n                for(long routeId:depot.getRouteIds()){\n                    require(++routeCount<=MAX_ROUTES,\"Native route observation bound exceeded\");\n                    var nativeRoute=simulator.routeIdMap.get(routeId);require(nativeRoute!=null,\"Native depot route disappeared\");\n                    var platforms=new ArrayList<String>();\n                    for(var stop:nativeRoute.getRoutePlatforms()){\n                        require(++platformCount<=MAX_PLATFORMS&&stop.getPlatform()!=null,\"Native platform observation invalid\");\n                        platforms.add(Long.toString(stop.getPlatform().getId()));\n                    }\n                    if(routeId==route)for(int i=1;i<platforms.size();i++)\n                        if(platforms.get(i-1).equals(Long.toString(origin))&&platforms.get(i).equals(Long.toString(destination)))serves=true;\n                    routes.add(Map.of(\"route\",Long.toString(routeId),\"platforms\",List.copyOf(platforms)));\n                }\n                var schedule=new NativeTimetableBound.Schedule(siding.getId(),circuit,repeat,slots,vehicle.getIsOnRoute(),serves);schedules.add(schedule);\n                var row=new LinkedHashMap<String,Object>();row.put(\"siding\",Long.toString(siding.getId()));row.put(\"vehicle\",Long.toString(vehicle.getId()));row.put(\"depot\",Long.toString(id));\n                row.put(\"circuit_millis\",circuit);row.put(\"repeat_millis\",repeat);row.put(\"departures\",List.copyOf(slots));row.put(\"maximum_gap_millis\",NativeTimetableBound.maximumGap(schedule));\n                row.put(\"active_at_capture\",vehicle.getIsOnRoute());row.put(\"serves_itinerary\",serves);row.put(\"manual\",false);row.put(\"max_vehicles\",1);\n                row.put(\"repeat_infinitely\",false);row.put(\"use_real_time\",false);row.put(\"path_sections\",vehicle.vehicleExtraData.immutablePath.size());row.put(\"routes\",List.copyOf(routes));rows.add(Map.copyOf(row));\n                var extra=vehicle.vehicleExtraData;var head=vehicle.getHeadPositionAndTiltAngle().position();var body=new LinkedHashMap<String,Object>();\n                body.put(\"vehicle\",Long.toString(vehicle.getId()));body.put(\"siding\",Long.toString(siding.getId()));body.put(\"on_route\",vehicle.getIsOnRoute());\n                body.put(\"head\",List.of(head.x(),head.y(),head.z()));body.put(\"current_platform\",Long.toString(extra.getThisPlatformId()));body.put(\"next_platform\",Long.toString(extra.getNextPlatformId()));\n                body.put(\"current_route\",Long.toString(extra.getThisRouteId()));body.put(\"next_route\",Long.toString(extra.getNextRouteId()));body.put(\"door_multiplier\",extra.getDoorMultiplier());fleet.add(Map.copyOf(body));\n            }\n            require(active<=1,\"Opposing native ferries occupy the same single-track component\");\n            rows.sort(Comparator.comparingLong(r->Long.parseLong((String)r.get(\"siding\"))));\n            var normalized=rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.remove(\"active_at_capture\");return Map.copyOf(value);}).toList();\n            if(bound==null){\n                frozen=normalized;bound=NativeTimetableBound.calculate(now,schedules);\n                var facts=new LinkedHashMap<String,Object>();facts.put(\"schema\",1);\n                facts.put(\"policy\",mode==TransportMode.TRAIN?NativeTimetableBound.TRAIN_POLICY:NativeTimetableBound.POLICY);\n                facts.put(\"native_transport_mode\",mode.name());\n                facts.put(\"quantum_millis\",50);facts.put(\"stop_grace_millis\",10_000);facts.put(\"stall_wall_limit_millis\",240_000);facts.put(\"fixture_total_limit_millis\",mode==TransportMode.TRAIN?4_500_000:2_700_000);\n                facts.put(\"origin_platform\",Long.toString(origin));facts.put(\"destination_platform\",Long.toString(destination));facts.put(\"native_route\",Long.toString(route));\n                facts.put(\"entry_server_tick\",level.getGameTime());facts.put(\"entry_native_millis\",now);facts.put(\"component_section_count\",sectionCount);\n                facts.put(\"schedules\",rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.put(\"active_at_entry\",value.remove(\"active_at_capture\"));return Map.copyOf(value);}).toList());\n                facts.put(\"rotation_millis\",bound.rotationMillis());facts.put(\"residual_millis\",bound.residualMillis());facts.put(\"budget_millis\",bound.budgetMillis());facts.put(\"budget_ticks\",bound.budgetTicks());facts.put(\"deadline_native_millis\",bound.deadlineMillis());\n                facts.put(\"entry_fleet\",List.copyOf(fleet));entry=Map.copyOf(facts);\n            }else require(frozen.equals(normalized),\"Frozen native sidings, schedules, routes or fleet changed during boarding wait\");\n            String riding=requestedVehicle!=0&&simulator.isRiding(player.getUUID(),requestedVehicle)?Long.toString(requestedVehicle):\"\";\n            return new Reading(level.getGameTime(),now,System.nanoTime(),bound,entry,List.copyOf(rows),List.copyOf(fleet),\n                    mode==TransportMode.TRAIN?clientVisibility(player,simulator,fleet):Map.of(),riding);",
+      "size_bytes": 5086,
+      "sha256": "53f99c0508b5df49ef049896b9ce52736e2d5b284d62db92e9a9619e3d011f7d",
+      "git_blob": "173248e263154518ffc8ea93fffaeccf768794da"
+    },
+    {
+      "input": "rail_generation",
+      "source": {
+        "size_bytes": 11057,
+        "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+        "git_blob": "80e2b22bcf1501673e72970b621039d5e0bea844"
+      },
+      "start_line": 39,
+      "end_line": 57,
+      "start_utf16": 2670,
+      "end_utf16": 4372,
+      "text": "            var column=plan.column(x,z).orElse(null);if(column==null)continue;\n            if(column.y()-2<chunk.getMinBuildHeight()||column.y()+8>=chunk.getMaxBuildHeight())throw new IllegalStateException(\"Native railway has no bounded construction height\");\n            int low=column.y()-2;\n            // The frozen plan excludes pier legs from every reserved road\n            // column; its crossbeam remains above the full driving clearance.\n            if(column.support()){\n                low=column.y()-3;\n                int floor=Math.max(chunk.getMinBuildHeight(),column.y()-RailInfrastructurePlan.SUPPORT_DEPTH);\n                for(;low>=floor;low--){pos.set(x,low,z);var state=chunk.getBlockState(pos);if(state.isSolidRender(chunk,pos)&&state.getFluidState().isEmpty())break;}\n                if(low<floor)throw new IllegalStateException(\"Rail pier has no bounded foundation anchor\");\n                for(int y=low+1;y<=column.y()-2;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.SMOOTH_STONE.defaultBlockState()));\n            }else if(column.beam()){\n                writes.add(new Write(new BlockPos(x,column.y()-2,z),Blocks.SMOOTH_STONE.defaultBlockState()));\n            }else{\n                writes.add(new Write(new BlockPos(x,column.y()-2,z),Blocks.GRAY_CONCRETE.defaultBlockState()));\n                writes.add(new Write(new BlockPos(x,column.y()-1,z),Blocks.SMOOTH_STONE.defaultBlockState()));\n                for(int y=column.y();y<=column.y()+6;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState()));\n                if(column.distance()>=3)writes.add(new Write(new BlockPos(x,column.y(),z),Blocks.IRON_BARS.defaultBlockState()));\n            }",
+      "size_bytes": 1702,
+      "sha256": "e519b476eb8d53392ad16ea18d61aaeb14c568ed552574085ff7d82b91b70781",
+      "git_blob": "a1152705e05df7eb410e717b38680314ef8619e1"
+    },
+    {
+      "input": "rail_plan",
+      "source": {
+        "size_bytes": 16954,
+        "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+        "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0"
+      },
+      "start_line": 83,
+      "end_line": 100,
+      "start_utf16": 6086,
+      "end_utf16": 7308,
+      "text": "    public Optional<Column> column(int x,int z){\n        double best=Double.POSITIVE_INFINITY;Vector near=null;\n        for(Track track:atChunk(x>>4,z>>4))if(track.rail.getTransportMode()==TransportMode.TRAIN)for(Vector p:track.samples){double d=Math.hypot(p.x()-x-.5,p.z()-z-.5);if(d<best){best=d;near=p;}}\n        if(near==null||best>9)return Optional.empty();\n        boolean crossSection=Math.floorMod(x,16)<=1||Math.floorMod(z,16)<=1;\n        boolean support=best>=7.5&&best<=8.5&&crossSection;\n        boolean beam=best>3.5&&best<=8.5&&crossSection;\n        if(best>3.5&&!beam)return Optional.empty();\n        int y=(int)Math.floor(near.y());\n        var road=roads==null?null:roads.surface(x,z).orElse(null);\n        if(road!=null){\n            if(y-2<=road.floorY()+RoadConstructionPlan.CLEARANCE+2)\n                throw new IllegalStateException(\"Elevated railway infringes frozen road clearance at \"+x+\",\"+z+\": rail=\"+y+\", road=\"+road.floorY());\n            // The regular crossbeam bridges this road. Never grow its pier\n            // down through a perpendicular lane or a paved turning apron.\n            support=false;\n        }\n        return Optional.of(new Column(y,(int)Math.round(best),support,beam));",
+      "size_bytes": 1222,
+      "sha256": "4f3387e50dd2734892588568028636568666c3dc75734a2ae722cbc2b6c883c7",
+      "git_blob": "7fc6a0ab251cc9c687137edba7ec937fe56b3b02"
+    }
+  ],
+  "whole_input_identities": {
+    "transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    "rail_plan": {
+      "size_bytes": 16954,
+      "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+      "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0"
+    },
+    "rail_generation": {
+      "size_bytes": 11057,
+      "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+      "git_blob": "80e2b22bcf1501673e72970b621039d5e0bea844"
+    },
+    "rail_server": {
+      "size_bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    "journey_server": {
+      "size_bytes": 7901,
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+      "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+    },
+    "adapter": {
+      "size_bytes": 4301,
+      "sha256": "b6100ba73f1230e929663a551e9f2858e006c0f3909aa680bb230d03a587dd24",
+      "git_blob": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+    },
+    "train_dispatch": {
+      "size_bytes": 5018,
+      "sha256": "1714e692e1ef21857e6761da43e29e350e978dbc23b3e89f98e1830419b2f5e9",
+      "git_blob": "5510725b64e4b31749847316a89b938581f4a566"
+    },
+    "planner": {
+      "size_bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+    },
+    "bound": {
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+    },
+    "timetable": {
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    "fresh_window": {
+      "size_bytes": 8283,
+      "sha256": "5983acbb955db5eec54829455a4e9e272c8ab6008bdd7e64a12643521a9872ce",
+      "git_blob": "48134e0b86b2e64fc50d69e17e3a64332f345009"
+    },
+    "supported_approach": {
+      "size_bytes": 12189,
+      "sha256": "ab628b2beeabea27f3bc478d70fa7e4263782e31690a16331d4ef180dde50596",
+      "git_blob": "48b913820ca9048213fa2f8e11f97bfd680ee2d4"
+    },
+    "boarding_decisions": {
+      "size_bytes": 49018,
+      "sha256": "35ae995f707c8ea1323f393f5e8cf633ede8e32690a10c7359db91f87c13f596",
+      "git_blob": "6d554ddfcd233e39a007fd92b88236929cd10add"
+    },
+    "geometry_slice_manifest": {
+      "size_bytes": 1849,
+      "sha256": "143d4ea583072ee2835a885c014900506db5d9a8ce174e20e04f611ebc19316a",
+      "git_blob": "d4d0bacfa291b792d83975f21615ba1c324fb398"
+    },
+    "service_directory": {
+      "size_bytes": 52376,
+      "sha256": "5686db8e0d27fbb8c69f5eb441b8fcde950402a2a9702fbb22091d4faa1b7010",
+      "git_blob": "9c8b53ea2df69671461a1354bc7d1350df6168bc"
+    },
+    "extra_source_binding": {
+      "size_bytes": 2211,
+      "sha256": "3e8fc7902385919d20daa659fbc98939ffc60e4569f0a62502088e498d327ed7",
+      "git_blob": "e0539151a4f5c175b6086550057e05eca75f7b03"
+    },
+    "metro1": {
+      "size_bytes": 162585,
+      "sha256": "d0da57fc5682a8e7e6cc4e3f240a13c0fb2e11d7d01356da733bea90d2e5e1c5",
+      "git_blob": "8ba5c864eba6666fed802bfffec3cea4441b5994"
+    },
+    "air_source_binding": {
+      "size_bytes": 3976,
+      "sha256": "7d2887b0168e9993f090a6be1480c1a21035e7a0de797abdbbf10fc22911eabb",
+      "git_blob": "8f6cdf0711bd0295590b0460a1e0735cbd3621fa"
+    },
+    "current_reader_binding": {
+      "size_bytes": 83984,
+      "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+      "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+    }
+  },
+  "geometry": {
+    "fresh_window": {
+      "history_limit": 8,
+      "scope": "Last eight controller phase transitions; actual prepared support, crouch and same-body closure. No native clock, boarding guard or deadline is changed.",
+      "events_omitted": 0,
+      "schema": 1,
+      "events_total": 4,
+      "history": [
+        {
+          "leg": 1,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "retained_support_block": [
+            285,
+            84,
+            -192
+          ],
+          "retained_collision_top": [
+            285,
+            84,
+            -192,
+            286,
+            85,
+            -191
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "phase": "supported_goal_prepared",
+          "native_vehicle": "7438407591825996369",
+          "supported_goal": [
+            285.5,
+            85,
+            -191.5
+          ],
+          "actual_crouched_hold": false,
+          "native_model": "light_rail_3r_rht",
+          "preparation": 1,
+          "client_tick": 35104,
+          "positive_closure_observed": false,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "journey": "metro_transfer",
+          "native_route": "-198766831421999288",
+          "actual_body_box": [
+            285.20415050384145,
+            85,
+            -191.80745726890797,
+            285.8041505276833,
+            86.79999995231628,
+            -191.2074572450661
+          ],
+          "car": 0,
+          "client_posture": {
+            "shift_down": false,
+            "jump_key": false,
+            "position": [
+              285.5041505157624,
+              85,
+              -191.50745725698704
+            ],
+            "crouching": false,
+            "client_tick": 35104,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              -0.006757360818091992,
+              -0.0784000015258789,
+              0.008062472813827009
+            ],
+            "forward_key": false
+          },
+          "origin_platform": "2065631053333776674",
+          "schema": 1
+        },
+        {
+          "leg": 1,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "retained_support_block": [
+            285,
+            84,
+            -192
+          ],
+          "retained_collision_top": [
+            285,
+            84,
+            -192,
+            286,
+            85,
+            -191
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "phase": "actual_crouched_hold",
+          "native_vehicle": "7438407591825996369",
+          "supported_goal": [
+            285.5,
+            85,
+            -191.5
+          ],
+          "actual_crouched_hold": true,
+          "native_model": "light_rail_3r_rht",
+          "preparation": 1,
+          "client_tick": 35106,
+          "positive_closure_observed": false,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "journey": "metro_transfer",
+          "native_route": "-198766831421999288",
+          "actual_body_box": [
+            285.19370362358814,
+            85,
+            -191.79499268542648,
+            285.79370364743,
+            86.5,
+            -191.19499266158462
+          ],
+          "car": 0,
+          "client_posture": {
+            "shift_down": true,
+            "jump_key": false,
+            "position": [
+              285.49370363550906,
+              85,
+              -191.49499267350555
+            ],
+            "crouching": true,
+            "client_tick": 35106,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              -0.002014477845620075,
+              -0.0784000015258789,
+              0.002403552703724744
+            ],
+            "forward_key": false
+          },
+          "origin_platform": "2065631053333776674",
+          "schema": 1
+        },
+        {
+          "positive_closure_observed": true,
+          "supported_goal": [
+            285.5,
+            85,
+            -191.5
+          ],
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "leg": 1,
+          "phase": "positive_same_vehicle_closure",
+          "client_posture": {
+            "shift_down": true,
+            "jump_key": false,
+            "position": [
+              285.49370363550906,
+              85,
+              -191.49499267350555
+            ],
+            "crouching": true,
+            "client_tick": 35118,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              0,
+              -0.0784000015258789,
+              0
+            ],
+            "forward_key": false
+          },
+          "preparation": 1,
+          "retained_support_block": [
+            285,
+            84,
+            -192
+          ],
+          "retained_collision_top": [
+            285,
+            84,
+            -192,
+            286,
+            85,
+            -191
+          ],
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "client_tick": 35118,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "native_vehicle": "7438407591825996369",
+          "native_route": "-198766831421999288",
+          "car": 0,
+          "origin_platform": "2065631053333776674",
+          "actual_body_box": [
+            285.19370362358814,
+            85,
+            -191.79499268542648,
+            285.79370364743,
+            86.5,
+            -191.19499266158462
+          ],
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "observed_door_multiplier": -1,
+          "journey": "metro_transfer",
+          "actual_crouched_hold": true
+        },
+        {
+          "leg": 1,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "retained_support_block": [
+            285,
+            84,
+            -192
+          ],
+          "retained_collision_top": [
+            285,
+            84,
+            -192,
+            286,
+            85,
+            -191
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "phase": "fresh_same_door_revalidated",
+          "native_vehicle": "7438407591825996369",
+          "supported_goal": [
+            285.5,
+            85,
+            -191.5
+          ],
+          "actual_crouched_hold": true,
+          "native_model": "light_rail_3r_rht",
+          "preparation": 1,
+          "client_tick": 59049,
+          "positive_closure_observed": true,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "journey": "metro_transfer",
+          "native_route": "-198766831421999288",
+          "actual_body_box": [
+            285.19370362358814,
+            85,
+            -191.79499268542648,
+            285.79370364743,
+            86.5,
+            -191.19499266158462
+          ],
+          "car": 0,
+          "client_posture": {
+            "shift_down": true,
+            "jump_key": false,
+            "position": [
+              285.49370363550906,
+              85,
+              -191.49499267350555
+            ],
+            "crouching": true,
+            "client_tick": 59049,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              0,
+              -0.0784000015258789,
+              0
+            ],
+            "forward_key": false
+          },
+          "origin_platform": "2065631053333776674",
+          "schema": 1
+        }
+      ]
+    },
+    "supported_approach": {
+      "events": {
+        "airborne_path_input_requested": {
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "origin_platform": "2065631053333776674",
+          "leg": 1,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "client_posture": {
+            "shift_down": false,
+            "jump_key": false,
+            "position": [
+              288.45235014387345,
+              84.53584062504456,
+              -190.5
+            ],
+            "crouching": false,
+            "client_tick": 35064,
+            "on_ground": false,
+            "crouch_key": false,
+            "velocity": [
+              0.04763287451188464,
+              -0.30431682745754424,
+              0
+            ],
+            "forward_key": true
+          },
+          "phase": "airborne_path_input_requested",
+          "overlapping_loaded_support": [],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "actual_body_box": [
+            288.1523501319525,
+            84.53584062504456,
+            -190.80000001192093,
+            288.7523501557944,
+            86.33584057736084,
+            -190.19999998807907
+          ],
+          "journey": "metro_transfer",
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "native_route": "-198766831421999288",
+          "native_vehicle": "7438407591825996369",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "standing_forward_requested": {
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "origin_platform": "2065631053333776674",
+          "leg": 1,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "client_posture": {
+            "shift_down": false,
+            "jump_key": false,
+            "position": [
+              285.49370363550906,
+              85,
+              -191.49499267350555
+            ],
+            "crouching": false,
+            "client_tick": 59051,
+            "on_ground": true,
+            "crouch_key": false,
+            "velocity": [
+              0,
+              -0.0784000015258789,
+              0
+            ],
+            "forward_key": true
+          },
+          "phase": "standing_forward_requested",
+          "overlapping_loaded_support": [
+            {
+              "center": [
+                285.5,
+                85,
+                -191.5
+              ],
+              "actual_collision_box": [
+                285,
+                84,
+                -192,
+                286,
+                85,
+                -191
+              ],
+              "block": [
+                285,
+                84,
+                -192
+              ]
+            }
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "actual_body_box": [
+            285.19370362358814,
+            85,
+            -191.79499268542648,
+            285.79370364743,
+            86.79999995231628,
+            -191.19499266158462
+          ],
+          "journey": "metro_transfer",
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "native_route": "-198766831421999288",
+          "native_vehicle": "7438407591825996369",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "crouched_support_recovery_requested": {
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "origin_platform": "2065631053333776674",
+          "leg": 1,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "client_posture": {
+            "shift_down": true,
+            "jump_key": false,
+            "position": [
+              286.0030881988008,
+              85,
+              -191.91897882873957
+            ],
+            "crouching": true,
+            "client_tick": 35092,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              -0.034543640483501885,
+              -0.0784000015258789,
+              -0.023863655153579615
+            ],
+            "forward_key": true
+          },
+          "phase": "crouched_support_recovery_requested",
+          "overlapping_loaded_support": [
+            {
+              "center": [
+                285.5,
+                85,
+                -191.5
+              ],
+              "actual_collision_box": [
+                285,
+                84,
+                -192,
+                286,
+                85,
+                -191
+              ],
+              "block": [
+                285,
+                84,
+                -192
+              ]
+            },
+            {
+              "center": [
+                285.5,
+                85,
+                -192.5
+              ],
+              "actual_collision_box": [
+                285,
+                84,
+                -193,
+                286,
+                85,
+                -192
+              ],
+              "block": [
+                285,
+                84,
+                -193
+              ]
+            }
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "actual_body_box": [
+            285.7030881868799,
+            85,
+            -192.2189788406605,
+            286.30308821072174,
+            86.5,
+            -191.61897881681864
+          ],
+          "journey": "metro_transfer",
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "native_route": "-198766831421999288",
+          "native_vehicle": "7438407591825996369",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "firm_support_before_path_release": {
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "origin_platform": "2065631053333776674",
+          "leg": 1,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "client_posture": {
+            "shift_down": true,
+            "jump_key": false,
+            "position": [
+              290.5,
+              85,
+              -190.5
+            ],
+            "crouching": true,
+            "client_tick": 35049,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              0,
+              -0.0784000015258789,
+              0
+            ],
+            "forward_key": false
+          },
+          "phase": "firm_support_before_path_release",
+          "overlapping_loaded_support": [
+            {
+              "center": [
+                290.5,
+                85,
+                -190.5
+              ],
+              "actual_collision_box": [
+                290,
+                84,
+                -191,
+                291,
+                85,
+                -190
+              ],
+              "block": [
+                290,
+                84,
+                -191
+              ]
+            }
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "actual_body_box": [
+            290.19999998807907,
+            85,
+            -190.80000001192093,
+            290.80000001192093,
+            86.5,
+            -190.19999998807907
+          ],
+          "journey": "metro_transfer",
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "native_route": "-198766831421999288",
+          "native_vehicle": "7438407591825996369",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "selected_door_observed": {
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "origin_platform": "2065631053333776674",
+          "leg": 1,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "client_posture": {
+            "shift_down": true,
+            "jump_key": false,
+            "position": [
+              290.5,
+              85,
+              -190.5
+            ],
+            "crouching": true,
+            "client_tick": 35049,
+            "on_ground": true,
+            "crouch_key": true,
+            "velocity": [
+              0,
+              -0.0784000015258789,
+              0
+            ],
+            "forward_key": false
+          },
+          "phase": "selected_door_observed",
+          "overlapping_loaded_support": [
+            {
+              "center": [
+                290.5,
+                85,
+                -190.5
+              ],
+              "actual_collision_box": [
+                290,
+                84,
+                -191,
+                291,
+                85,
+                -190
+              ],
+              "block": [
+                290,
+                84,
+                -191
+              ]
+            }
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "actual_body_box": [
+            290.19999998807907,
+            85,
+            -190.80000001192093,
+            290.80000001192093,
+            86.5,
+            -190.19999998807907
+          ],
+          "journey": "metro_transfer",
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "native_route": "-198766831421999288",
+          "native_vehicle": "7438407591825996369",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "ordinary_path_input_requested": {
+          "ticket": "70ebc989-71ca-426b-b625-66175d0ac272",
+          "origin_platform": "2065631053333776674",
+          "leg": 1,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "client_posture": {
+            "shift_down": false,
+            "jump_key": false,
+            "position": [
+              290.5,
+              85,
+              -190.5
+            ],
+            "crouching": false,
+            "client_tick": 35051,
+            "on_ground": true,
+            "crouch_key": false,
+            "velocity": [
+              0,
+              -0.0784000015258789,
+              0
+            ],
+            "forward_key": true
+          },
+          "phase": "ordinary_path_input_requested",
+          "overlapping_loaded_support": [
+            {
+              "center": [
+                290.5,
+                85,
+                -190.5
+              ],
+              "actual_collision_box": [
+                290,
+                84,
+                -191,
+                291,
+                85,
+                -190
+              ],
+              "block": [
+                290,
+                84,
+                -191
+              ]
+            }
+          ],
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "actual_body_box": [
+            290.19999998807907,
+            85,
+            -190.80000001192093,
+            290.80000001192093,
+            86.79999995231628,
+            -190.19999998807907
+          ],
+          "journey": "metro_transfer",
+          "schema": 1,
+          "native_model": "light_rail_3r_rht",
+          "native_route": "-198766831421999288",
+          "native_vehicle": "7438407591825996369",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        }
+      },
+      "event_limit": 6,
+      "schema": 1,
+      "scope": "Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative",
+      "kind": "loaded_support_key_guidance_v1"
+    }
+  },
+  "native_wait": {
+    "entry_server_tick": 30168,
+    "entry_native_millis": 1796502703364,
+    "native_route": "-198766831421999288",
+    "origin_platform": "2065631053333776674",
+    "destination_platform": "4411946015424224692",
+    "budget_millis": 2207100,
+    "deadline_native_millis": 1796504910464,
+    "rotation_millis": 1603464,
+    "residual_millis": 603634,
+    "budget_ticks": 44142,
+    "schedule_revalidations": 717,
+    "boarded_native_vehicle": "7438407591825996369",
+    "boarded_native_millis": 1796504149364,
+    "boarded_server_tick": 59088,
+    "schedules": [
+      {
+        "maximum_gap_millis": 600000,
+        "max_vehicles": 1,
+        "serves_itinerary": true,
+        "active_at_entry": true,
+        "siding": "-5190596024691806526",
+        "repeat_millis": 1200000,
+        "circuit_millis": 593584,
+        "manual": false,
+        "path_sections": 108,
+        "routes": [
+          {
+            "platforms": [
+              "4411946015424224692",
+              "3660073803195289778"
+            ],
+            "route": "9105535374381168281"
+          },
+          {
+            "platforms": [
+              "3660073803195289778",
+              "4411946015424224692",
+              "3660073803195289778"
+            ],
+            "route": "1752635760023450680"
+          },
+          {
+            "platforms": [
+              "3660073803195289778",
+              "4411946015424224692",
+              "2065631053333776674"
+            ],
+            "route": "-6559616033806009160"
+          },
+          {
+            "platforms": [
+              "2065631053333776674",
+              "4411946015424224692",
+              "2065631053333776674"
+            ],
+            "route": "-198766831421999288"
+          },
+          {
+            "platforms": [
+              "2065631053333776674",
+              "4411946015424224692",
+              "-8789022094302697655"
+            ],
+            "route": "-8190216567910285895"
+          },
+          {
+            "platforms": [
+              "-8789022094302697655",
+              "4411946015424224692",
+              "-8789022094302697655"
+            ],
+            "route": "-6016711426091239933"
+          },
+          {
+            "platforms": [
+              "-8789022094302697655",
+              "4411946015424224692"
+            ],
+            "route": "-3587424178615406583"
+          }
+        ],
+        "repeat_infinitely": false,
+        "depot": "3880334489139034694",
+        "vehicle": "7438407591825996369",
+        "departures": [
+          0,
+          600000
+        ],
+        "use_real_time": false
+      },
+      {
+        "maximum_gap_millis": 200000,
+        "max_vehicles": 1,
+        "serves_itinerary": false,
+        "active_at_entry": false,
+        "siding": "-2268967529432229590",
+        "repeat_millis": 1200000,
+        "circuit_millis": 189780,
+        "manual": false,
+        "path_sections": 32,
+        "routes": [
+          {
+            "platforms": [
+              "3660073803195289778",
+              "4411946015424224692",
+              "3660073803195289778"
+            ],
+            "route": "1752635760023450680"
+          }
+        ],
+        "repeat_infinitely": false,
+        "depot": "-1114539464198311276",
+        "vehicle": "-3958622008479187147",
+        "departures": [
+          0,
+          200000,
+          400000,
+          600000,
+          800000,
+          1000000
+        ],
+        "use_real_time": false
+      }
+    ],
+    "final_schedules": [
+      {
+        "maximum_gap_millis": 600000,
+        "max_vehicles": 1,
+        "active_at_capture": true,
+        "serves_itinerary": true,
+        "siding": "-5190596024691806526",
+        "repeat_millis": 1200000,
+        "circuit_millis": 593584,
+        "manual": false,
+        "path_sections": 108,
+        "routes": [
+          {
+            "platforms": [
+              "4411946015424224692",
+              "3660073803195289778"
+            ],
+            "route": "9105535374381168281"
+          },
+          {
+            "platforms": [
+              "3660073803195289778",
+              "4411946015424224692",
+              "3660073803195289778"
+            ],
+            "route": "1752635760023450680"
+          },
+          {
+            "platforms": [
+              "3660073803195289778",
+              "4411946015424224692",
+              "2065631053333776674"
+            ],
+            "route": "-6559616033806009160"
+          },
+          {
+            "platforms": [
+              "2065631053333776674",
+              "4411946015424224692",
+              "2065631053333776674"
+            ],
+            "route": "-198766831421999288"
+          },
+          {
+            "platforms": [
+              "2065631053333776674",
+              "4411946015424224692",
+              "-8789022094302697655"
+            ],
+            "route": "-8190216567910285895"
+          },
+          {
+            "platforms": [
+              "-8789022094302697655",
+              "4411946015424224692",
+              "-8789022094302697655"
+            ],
+            "route": "-6016711426091239933"
+          },
+          {
+            "platforms": [
+              "-8789022094302697655",
+              "4411946015424224692"
+            ],
+            "route": "-3587424178615406583"
+          }
+        ],
+        "repeat_infinitely": false,
+        "depot": "3880334489139034694",
+        "vehicle": "7438407591825996369",
+        "departures": [
+          0,
+          600000
+        ],
+        "use_real_time": false
+      },
+      {
+        "maximum_gap_millis": 200000,
+        "max_vehicles": 1,
+        "active_at_capture": false,
+        "serves_itinerary": false,
+        "siding": "-2268967529432229590",
+        "repeat_millis": 1200000,
+        "circuit_millis": 189780,
+        "manual": false,
+        "path_sections": 32,
+        "routes": [
+          {
+            "platforms": [
+              "3660073803195289778",
+              "4411946015424224692",
+              "3660073803195289778"
+            ],
+            "route": "1752635760023450680"
+          }
+        ],
+        "repeat_infinitely": false,
+        "depot": "-1114539464198311276",
+        "vehicle": "-3958622008479187147",
+        "departures": [
+          0,
+          200000,
+          400000,
+          600000,
+          800000,
+          1000000
+        ],
+        "use_real_time": false
+      }
+    ],
+    "entry_fleet": [
+      {
+        "vehicle": "-3958622008479187147",
+        "on_route": false,
+        "next_route": "1752635760023450680",
+        "head": [
+          -653,
+          84,
+          -191.5
+        ],
+        "next_platform": "3660073803195289778",
+        "current_route": "0",
+        "siding": "-2268967529432229590",
+        "current_platform": "3660073803195289778",
+        "door_multiplier": -1
+      },
+      {
+        "vehicle": "7438407591825996369",
+        "on_route": true,
+        "next_route": "1752635760023450680",
+        "head": [
+          -775.5,
+          83.99961240137637,
+          -414.082396
+        ],
+        "next_platform": "4411946015424224692",
+        "current_route": "1752635760023450680",
+        "siding": "-5190596024691806526",
+        "current_platform": "3660073803195289778",
+        "door_multiplier": -1
+      }
+    ],
+    "final_fleet": [
+      {
+        "vehicle": "-3958622008479187147",
+        "on_route": false,
+        "next_route": "1752635760023450680",
+        "head": [
+          -653,
+          84,
+          -191.5
+        ],
+        "next_platform": "3660073803195289778",
+        "current_route": "0",
+        "siding": "-2268967529432229590",
+        "current_platform": "3660073803195289778",
+        "door_multiplier": -1
+      },
+      {
+        "vehicle": "7438407591825996369",
+        "on_route": true,
+        "next_route": "-198766831421999288",
+        "head": [
+          287.5,
+          84,
+          -204.5
+        ],
+        "next_platform": "4411946015424224692",
+        "current_route": "-198766831421999288",
+        "siding": "-5190596024691806526",
+        "current_platform": "2065631053333776674",
+        "door_multiplier": 1
+      }
+    ],
+    "first_progress": {
+      "native_millis": 1796502703364,
+      "wall_elapsed_millis": 0,
+      "riding_native_vehicle": "",
+      "server_tick": 30168
+    },
+    "last_progress": {
+      "native_millis": 1796504149364,
+      "wall_elapsed_millis": 1462127,
+      "riding_native_vehicle": "7438407591825996369",
+      "server_tick": 59088
+    },
+    "progress_count": 717
+  },
+  "source_binding_scope": "Main service files: fresh narrow actual ad4 directory saved and read back. Transit: retained current 39-source binding. Bound and timetable/planner: root exact cached-plan fragments. No complete-tree or native/world query.",
+  "limits": [
+    "Original report remains CI/root custody; these exact raw slices are tied to its full identity by CI's slice manifest.",
+    "No one-to-one timing join from client ticks to server ticks or wall time.",
+    "Native A→B→A route plus origin/destination does not by itself prove installed car orientation/reversal to model doorway mapping.",
+    "Source comments about side reversal are design rationale, not a substitute for installed transformation evidence.",
+    "No actor, path, input, native timetable, timeout, schedule, admission or freshness guard is changed.",
+    "The train generator itself has no platform-height cross-flank end/apron; existence of another actual safe flat detour is unproved, not disproved."
+  ]
+}

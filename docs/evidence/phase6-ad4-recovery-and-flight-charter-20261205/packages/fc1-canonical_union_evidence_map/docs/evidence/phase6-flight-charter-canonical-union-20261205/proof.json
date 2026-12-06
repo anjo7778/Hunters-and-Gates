@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "unselected_canonical33_map_proof",
+  "status": "PASS",
+  "checks": 491,
+  "ready": false,
+  "selected": false,
+  "prior_map": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "map": {
+    "size_bytes": 25732,
+    "sha256": "29a1ffb8337f9e0090d907b0de9afd4f9b8ebd378c9789d05e1597965349aa26",
+    "git_blob": "0ff0784fa6d1dae1e7276f4ddf39ac3a0093b6e0"
+  },
+  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "counts": {
+    "source_rows": 33,
+    "canonical_replacements": 16,
+    "canonical_additions": 17,
+    "changed_prior_targets": 5,
+    "exact_other_prior_rows": 26,
+    "new_rows_for_existing_canonical_files": 2,
+    "workflow_rows": 0,
+    "canonical_workflow_preservation_obligation": 19
+  },
+  "build": {
+    "base": {
+      "size_bytes": 72192,
+      "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+      "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+    },
+    "candidate": {
+      "size_bytes": 72334,
+      "sha256": "cbabfa9b3b439dc55e88e8e96ef1f9114a333f46cd5d0836821b520cf3e173fe",
+      "git_blob": "11f750abcdc02d2ccc2758b7f0a6d37f8e97b4e0"
+    },
+    "inserted_bytes": 142,
+    "full_inverse": true
+  },
+  "metadata_scope": "Four small immutable directory metadata reads, two complete nonrecursive directory reencodings, seven target full-body/derivation checks. No whole tree or actual combined candidate exists in this preparation.",
+  "new_canonical_tuples": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    }
+  ],
+  "all_original_before_tuples_preserved": true,
+  "all_other_complete_rows_preserved": true,
+  "operational_scope": "Unselected source-map preparation. No workflow source, ref, native run, original endpoint or budget action. The current diagnostic outcome and root's later selection/composition/qualification gates remain authoritative."
+}

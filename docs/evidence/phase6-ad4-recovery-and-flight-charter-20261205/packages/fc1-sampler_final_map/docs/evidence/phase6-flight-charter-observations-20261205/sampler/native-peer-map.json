@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "independent_sampler_thread_token_peer_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-between-tick-native-peer-20261205/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8187,
+      "sha256": "522a7623008018ec137e52e5035594d138cfa2bdaed276e34bd2e1e45dc080ba",
+      "git_blob": "48ac553069ad0eddc43641bcc9e68ee5ff2f934a"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-between-tick-native-peer-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2508,
+      "sha256": "e164c7c61d44f2513d08220ef9ce8b3ae1c3f2f2220728b5746509e6f10a34a1",
+      "git_blob": "a2c0a32a68fc8eff21114dea42dbbe29217ea220"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-between-tick-native-peer-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19261,
+      "sha256": "3ecea3e1eab19a4f449e8dccfd0d305a3c254fbd87f6dfd7be86e0424cb784a4",
+      "git_blob": "05f86e75ed0f63eec63ada2285f1b7ff43637e58"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-between-tick-native-peer-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4461,
+      "sha256": "924bcfc0ac3088860a92ea88b33192e1dd3ce6cfdcc548cc69a938e0e4085d1f",
+      "git_blob": "f0d2fa40e825e92228f1a8aa29333c7ec7c2a12d"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-between-tick-native-peer-20261205/literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 25301,
+      "sha256": "c01da51ebe0747764b526929bbeafcf795eff1be4ab7122aa45d5bff6be5d83a",
+      "git_blob": "22ddab3cd38062d0d238a6935dc39a02e99df472"
+    }
+  ]
+}

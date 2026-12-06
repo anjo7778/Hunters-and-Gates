@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "single_default_false_forward_on_existing_canonical_union_target",
+  "path": "addon/build.gradle",
+  "base": {
+    "size_bytes": 72192,
+    "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+    "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+  },
+  "candidate": {
+    "size_bytes": 72334,
+    "sha256": "cbabfa9b3b439dc55e88e8e96ef1f9114a333f46cd5d0836821b520cf3e173fe",
+    "git_blob": "11f750abcdc02d2ccc2758b7f0a6d37f8e97b4e0"
+  },
+  "edits": [
+    {
+      "label": "same142byte_modernSlowTickObservation_forward",
+      "at": 19595,
+      "before": "            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n",
+      "after": "            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n            systemProperty 'huntersgates.modernSlowTickObservation', providers.gradleProperty('modernSlowTickObservation').getOrElse('false')\n"
+    }
+  ],
+  "diagnostic_source_derivation": {
+    "size_bytes": 24102,
+    "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+    "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+  },
+  "scope": "This is the existing canonical-union target4dc72 plus the exact same142-byte default-false insertion. It is not isolated diagnostic buildb1f4. All other lane opt-ins remain byte-identical."
+}

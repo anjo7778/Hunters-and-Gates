@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "unselected_canonical_union_author_review",
+  "status": "MAP_PREPARATION_CLEAR",
+  "ready": false,
+  "selected": false,
+  "map": {
+    "size_bytes": 25732,
+    "sha256": "29a1ffb8337f9e0090d907b0de9afd4f9b8ebd378c9789d05e1597965349aa26",
+    "git_blob": "0ff0784fa6d1dae1e7276f4ddf39ac3a0093b6e0"
+  },
+  "proof": {
+    "size_bytes": 2426,
+    "sha256": "709583e07b65168d9f865e9391aa31ec356498e88b4092674a4df8ae73e9dc9e",
+    "git_blob": "8a8435b92741c312a13238f068d4accf750de05a"
+  },
+  "checker": {
+    "size_bytes": 8342,
+    "sha256": "41df7c3b62944f67e575c8a5cd9d0113eeb392e35658576d8cda3de38eac9ec1",
+    "git_blob": "acd9fac6849f2ec8cad0c21202b2a02b2e004cb7"
+  },
+  "inputs": {
+    "size_bytes": 4558,
+    "sha256": "48396c663aa79312a198c487de76cc25f2ca381709b431aef938392881e0be93",
+    "git_blob": "af7b4daade45c9ca5ed83229e2fd7d004dcf8263"
+  },
+  "prior_map": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "changes": {
+    "size_bytes": 12034,
+    "sha256": "ff60925c7102f7f6cdec6a442b14f3d4582caf7f4901349ae6d46d43a2b07d42",
+    "git_blob": "731e17d75388b6fdfa4b8b95a257d05adf2093d1"
+  },
+  "canonical_binding": {
+    "size_bytes": 2233,
+    "sha256": "a7c02295abf932d6d5aea381d302bf40b03763c878de2046e1b087f6f57eaa5e",
+    "git_blob": "f5e6344d74d0dad9bf2eb00d14460bae79864320"
+  },
+  "build_derivation": {
+    "size_bytes": 1520,
+    "sha256": "7ed0bd34aff73b70402d162089ad5f7b7cc3e920976ace9ab0575106af49a39e",
+    "git_blob": "efdf38d8d88f36d6b67d1ca88ccc7727daa6abe7"
+  },
+  "findings": [
+    "The proposal has33 source rows against immutable canonical157af:16 replacements and17 additions. Seven observation targets are incorporated; five update existing targets and two add map rows for files that already exist canonically.",
+    "All31 prior paths remain. Every prior mode/type/canonical-before tuple and all26 unaffected complete rows are exact. Core20d185, NativeSociety5d354 and RailBoardingController5ec8 remain unchanged.",
+    "The two missing canonical before-tuples were freshly resolved through small immutable directory metadata and verified by complete nonrecursive Git tree reencoding: ModernSlowTickObservation92ed8 and PrivateAirService21119, both100644 blobs. No full-tree request occurred.",
+    "The combined build target11f750 starts from4dc72 and adds only the reviewed142-byte default-false modernSlowTickObservation forward. Reversing the one insertion restores the whole old combined build. The isolated diagnostic buildb1f4 is not substituted, so other lane opt-ins remain intact.",
+    "Each proposed target's full source inverse reconstructs the exact prior prepared target or actual canonical file, then replays forward exactly. The map carries no diagnostic wrapper and no workflow row. Preserving all19 canonical workflow tuples remains a future complete-composition gate, not a claim that a new canonical candidate already exists.",
+    "Existing row component labels are retained as historical source-group provenance; the source_changes section defines the current seven-source additions. Old operational metadata is explicitly nested under prior_preparation_metadata and is not current run status.",
+    "The fc1 diagnostic was separately launched by root. This canonical union remains unselected; diagnostic outcome interpretation and a new root selection, complete actual composition peer, fresh21 qualification and later release gates are still required."
+  ],
+  "operations": {
+    "whole_tree": false,
+    "source_ref": false,
+    "run": false,
+    "original": false,
+    "budget": false,
+    "canonical_candidate": null
+  },
+  "scope": "Map-only preparation plus one exact combined-build insertion; no native acceptance or gameplay repair."
+}

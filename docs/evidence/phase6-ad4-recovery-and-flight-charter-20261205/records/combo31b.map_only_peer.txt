@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "independent_provisional_combined31_map_peer",
+  "verdict": "CLEAR_UNSELECTED_PREPARATION_ONLY",
+  "previous": {
+    "size_bytes": 16396,
+    "sha256": "2e9ba0d0bac25041ff929d8ac8f569ab01de03d2f7cf181c1b10dec7511f5443",
+    "git_blob": "4985bf85cae64669938b865ab3ea0d1542e22792"
+  },
+  "current": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "root_proof": {
+    "size_bytes": 2203,
+    "sha256": "09f95dc0d0abc057764836513a241744170892b13285697399a2335b84262ba0",
+    "git_blob": "f68d87e175d53f1a2639b323bf2588546a34a0d3"
+  },
+  "proof": {
+    "size_bytes": 6410,
+    "sha256": "43d498412b5a06d5cc9b284ae678636439ed8cd00785995869278ecdf09d5a44",
+    "git_blob": "35479cff5b881ade1e13f86d00e2176d74e37915"
+  },
+  "checker": {
+    "size_bytes": 6689,
+    "sha256": "1de2dabbe1bf37f63dc597f03b4789818f88289f958edd57c2c8ce15e40fe95f",
+    "git_blob": "cfd8b46a33f36a3804518fa6c2fedda4d55d9cfe"
+  },
+  "inputs": {
+    "size_bytes": 1232,
+    "sha256": "481ae5964a52e88dee39f5556dce860cbd017aa3a14d5a014e7fe970054addf9",
+    "git_blob": "0a09fe4fe07ca694c51e8e4f6208b2b4524489fb"
+  },
+  "checks": 131,
+  "counts": {
+    "rows": 31,
+    "changed_targets": 2,
+    "complete_unchanged_rows": 29,
+    "preserved_baseline_tuples": 31,
+    "additions": 17,
+    "replacements": 14,
+    "deletions": 0,
+    "canonical_workflow_preservation_declaration": 19,
+    "included_workflow_paths": 0
+  },
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "beforeSha": null,
+      "prior_target": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "target": "5ec8fcef1238577d08e899420fa7e8dca94e80b6",
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "beforeSha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "prior_target": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "target": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36"
+    }
+  ],
+  "findings": [
+    "Only the target sha, redundant git_blob, size_bytes and sha256 fields differ in the two intended rows. The other 29 complete row objects are identical, including their component metadata and key order.",
+    "All 31 ordered path/mode/type/beforeSha tuples are preserved. RailBoardingControllerObservation retains canonical beforeSha null; RenderedModernTransitJourneys retains canonical beforeSha 9c03297a85015a7ebb4d254cb79bd24179e1bca1. The prior diagnostic target hashes have not been substituted as canonical baselines.",
+    "Core 20d185b9eb119f73d64054209d195798aa3f29c9, Society 5d354e84ad0e0703b2e5c5b77c967971bdbb27ee and build 4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7 remain complete unchanged rows. The map still declares 14 replacements and 17 additions.",
+    "The canonical-workflow preservation declaration remains 19 and diagnostic_workflows_included remains zero. No source-map row has a .github/workflows/ path. This checks the map's edit scope and declarations, not a newly fetched complete tree.",
+    "The only other changes are descriptive kind/pending metadata, added rider source-peer references, the actual registered ad4 experiment description, selected=false and retained previous-map/previous-experiment provenance. All prior peer objects remain unchanged.",
+    "ready=false, selected=false, native_acceptance=false and zero ref_actions remain explicit. The recorded in_progress status is a preparation-time value, not a newly observed runtime result."
+  ],
+  "checker_precision": "Sixteen unchanged legacy rows omit the redundant git_blob field. The initial checker assumption that every row had that duplicate field was corrected: sha remains mandatory and any present git_blob must agree. No map or source bytes changed.",
+  "limits": "This is a map-only peer. It does not select the overlay, compose a candidate, rehash all source bodies, verify a new complete tree, establish qualification, or authorize any launch, ref, budget or original endpoint."
+}

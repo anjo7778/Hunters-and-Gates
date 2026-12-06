@@ -1,0 +1,3649 @@
+{
+  "schema": 1,
+  "kind": "exact-original-journey-metro-platform-loss-log-literals",
+  "original": {
+    "size_bytes": 2401702,
+    "sha256": "08383d32e00d872c082c9553b8c7b8f6e717461e16baba5b119fdb5641ede6b9",
+    "git_blob": "6032501a1103b2c59a918c5e4057265daf7f9340"
+  },
+  "custody": {
+    "size_bytes": 1454,
+    "sha256": "ac66b0ca89aa6d66170615049581f07f2e66910c05f0548151d417f3e2ab3f90",
+    "git_blob": "a983d1810e794ab396a2c72d9231f7e108abff4d"
+  },
+  "records": [
+    {
+      "line": 6457,
+      "byte_start": 1971444,
+      "byte_end_exclusive": 1973426,
+      "text": "2026-12-05T13:24:48.9230522Z [13:24:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":1,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":false,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":false,\"client_tick\":29092,\"on_ground\":true,\"crouch_key\":false},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"STANDING\",\"on_ground\":true,\"crouching\":false,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":false,\"flying\":false,\"server_tick\":29090,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476902896,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[-775.5,84.0,-417.1441960000002],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":29090,\"client_tick\":29092,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[292,73,-177]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 1,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": false,
+          "client_tick": 29092,
+          "on_ground": true,
+          "crouch_key": false
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "STANDING",
+          "on_ground": true,
+          "crouching": false,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": false,
+          "flying": false,
+          "server_tick": 29090,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476902896,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              -775.5,
+              84,
+              -417.1441960000002
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 29090,
+        "client_tick": 29092,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            292,
+            73,
+            -177
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6461,
+      "byte_start": 1981526,
+      "byte_end_exclusive": 1983769,
+      "text": "2026-12-05T13:24:49.1341016Z [13:24:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"observation_reason\":\"client_wait_crouch_observed\",\"server_player\":{\"on_ground\":true,\"crouching\":true,\"no_physics\":false,\"entity_invulnerable\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"position\":[290.5,85.0,-190.5],\"flying\":false,\"no_gravity\":false,\"shift_down\":true,\"velocity\":[0.0,-0.0784000015258789,0.0],\"pose\":\"CROUCHING\",\"nearby_original_bodies\":[],\"game_mode\":\"survival\",\"server_tick\":29094},\"trigger_client\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":29094,\"on_ground\":true,\"crouch_key\":true},\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[-775.5,83.99997478699729,-415.8833960000004],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"client_tick\":29096,\"sample\":2,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":29096,\"on_ground\":true,\"crouch_key\":true},\"client_visible_vehicles\":0,\"client_vehicle_ids\":[],\"native_millis\":1796476903096,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[292,73,-177]},\"server_tick\":29094,\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "observation_reason": "client_wait_crouch_observed",
+        "server_player": {
+          "on_ground": true,
+          "crouching": true,
+          "no_physics": false,
+          "entity_invulnerable": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "flying": false,
+          "no_gravity": false,
+          "shift_down": true,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "pose": "CROUCHING",
+          "nearby_original_bodies": [],
+          "game_mode": "survival",
+          "server_tick": 29094
+        },
+        "trigger_client": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 29094,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              -775.5,
+              83.99997478699729,
+              -415.8833960000004
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "client_tick": 29096,
+        "sample": 2,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 29096,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "client_visible_vehicles": 0,
+        "client_vehicle_ids": [],
+        "native_millis": 1796476903096,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            292,
+            73,
+            -177
+          ]
+        },
+        "server_tick": 29094,
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6470,
+      "byte_start": 1993472,
+      "byte_end_exclusive": 1995463,
+      "text": "2026-12-05T13:24:59.1229147Z [13:24:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":3,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":29295,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":29294,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476913096,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[-646.2816518008358,82.10668810056697,-288.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":29294,\"client_tick\":29295,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 3,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 29295,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 29294,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476913096,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              -646.2816518008358,
+              82.10668810056697,
+              -288.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 29294,
+        "client_tick": 29295,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6481,
+      "byte_start": 2007593,
+      "byte_end_exclusive": 2009598,
+      "text": "2026-12-05T13:25:09.1272277Z [13:25:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":4,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":29496,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":29495,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476923146,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[-481.04928607782057,80.74672374664533,-102.87337211063638],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":29495,\"client_tick\":29496,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 4,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 29496,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 29495,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476923146,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              -481.04928607782057,
+              80.74672374664533,
+              -102.87337211063638
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 29495,
+        "client_tick": 29496,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6492,
+      "byte_start": 2021716,
+      "byte_end_exclusive": 2023707,
+      "text": "2026-12-05T13:25:19.2225719Z [13:25:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":5,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":29697,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":29696,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476933196,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[-260.3086500170817,80.0,-0.5000101847539016],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":29696,\"client_tick\":29697,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 5,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 29697,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 29696,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476933196,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              -260.3086500170817,
+              80,
+              -0.5000101847539016
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 29696,
+        "client_tick": 29697,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6503,
+      "byte_start": 2035711,
+      "byte_end_exclusive": 2037700,
+      "text": "2026-12-05T13:25:29.2259046Z [13:25:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":6,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":29896,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":29896,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476943196,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[17.469127760655738,88.11253883017575,-0.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":29896,\"client_tick\":29896,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 6,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 29896,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 29896,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476943196,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              17.469127760655738,
+              88.11253883017575,
+              -0.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 29896,
+        "client_tick": 29896,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6514,
+      "byte_start": 2049706,
+      "byte_end_exclusive": 2051713,
+      "text": "2026-12-05T13:25:39.2280311Z [13:25:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":7,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":30097,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":30096,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476953196,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"head\":[295.2469055383931,84.98984246604522,-0.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":30096,\"client_tick\":30097,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 7,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 30097,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 30096,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476953196,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "1752635760023450680",
+            "head": [
+              295.2469055383931,
+              84.98984246604522,
+              -0.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 30096,
+        "client_tick": 30097,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6525,
+      "byte_start": 2063793,
+      "byte_end_exclusive": 2065790,
+      "text": "2026-12-05T13:25:49.2237522Z [13:25:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":8,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":30298,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":30297,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476963246,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[423.5,84.0,-136.9674411431497],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":30297,\"client_tick\":30298,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 8,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 30298,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 30297,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476963246,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              423.5,
+              84,
+              -136.9674411431497
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 30297,
+        "client_tick": 30298,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6536,
+      "byte_start": 2077596,
+      "byte_end_exclusive": 2079575,
+      "text": "2026-12-05T13:25:59.2249767Z [13:25:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":9,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":30499,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":30498,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476973296,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[423.5,84.0,-117.49999600000001],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":30498,\"client_tick\":30499,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 9,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 30499,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 30498,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476973296,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              423.5,
+              84,
+              -117.49999600000001
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 30498,
+        "client_tick": 30499,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6547,
+      "byte_start": 2091687,
+      "byte_end_exclusive": 2093696,
+      "text": "2026-12-05T13:26:09.3226247Z [13:26:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":10,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":30699,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":30698,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476983296,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[310.3804734899292,84.95829756288049,-0.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":30698,\"client_tick\":30699,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 10,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 30699,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 30698,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476983296,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              310.3804734899292,
+              84.95829756288049,
+              -0.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 30698,
+        "client_tick": 30699,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6558,
+      "byte_start": 2105719,
+      "byte_end_exclusive": 2107710,
+      "text": "2026-12-05T13:26:19.3267860Z [13:26:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":11,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":30900,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":30899,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796476993346,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[31.213806823303003,89.08055751025887,-0.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":30899,\"client_tick\":30900,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 11,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 30900,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 30899,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796476993346,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              31.213806823303003,
+              89.08055751025887,
+              -0.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 30899,
+        "client_tick": 30900,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6569,
+      "byte_start": 2119720,
+      "byte_end_exclusive": 2121714,
+      "text": "2026-12-05T13:26:29.4239500Z [13:26:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":12,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":31101,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":31100,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477003396,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-247.95285984332259,80.0,-0.5000101847539016],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":31100,\"client_tick\":31101,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 12,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 31101,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 31100,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477003396,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -247.95285984332259,
+              80,
+              -0.5000101847539016
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 31100,
+        "client_tick": 31101,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6580,
+      "byte_start": 2133814,
+      "byte_end_exclusive": 2135819,
+      "text": "2026-12-05T13:26:39.4225559Z [13:26:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":13,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":31301,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":31300,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477013396,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-470.5473648343038,80.62392682582653,-94.03240553840747],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":31300,\"client_tick\":31301,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 13,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 31301,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 31300,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477013396,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -470.5473648343038,
+              80.62392682582653,
+              -94.03240553840747
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 31300,
+        "client_tick": 31301,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6591,
+      "byte_start": 2147991,
+      "byte_end_exclusive": 2149984,
+      "text": "2026-12-05T13:26:49.4262514Z [13:26:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":14,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":31502,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":31501,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477023446,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-632.5369727381885,82.00052505491199,-288.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"1752635760023450680\",\"siding\":\"6350189345773477089\"}],\"server_tick\":31501,\"client_tick\":31502,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 14,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 31502,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 31501,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477023446,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -632.5369727381885,
+              82.00052505491199,
+              -288.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "1752635760023450680",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 31501,
+        "client_tick": 31502,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6602,
+      "byte_start": 2162082,
+      "byte_end_exclusive": 2164064,
+      "text": "2026-12-05T13:26:59.4236378Z [13:26:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":15,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":31702,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":31701,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477033446,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-775.5,84.0,-426.49232753550586],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":31701,\"client_tick\":31702,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 15,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 31702,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 31701,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477033446,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -775.5,
+              84,
+              -426.49232753550586
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 31701,
+        "client_tick": 31702,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6613,
+      "byte_start": 2175892,
+      "byte_end_exclusive": 2177861,
+      "text": "2026-12-05T13:27:09.5228972Z [13:27:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":16,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":31902,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":31902,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477043496,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-775.5,84.0,-444.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":31902,\"client_tick\":31902,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 16,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 31902,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 31902,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477043496,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -775.5,
+              84,
+              -444.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 31902,
+        "client_tick": 31902,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6624,
+      "byte_start": 2189919,
+      "byte_end_exclusive": 2191925,
+      "text": "2026-12-05T13:27:19.5250473Z [13:27:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":17,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":32104,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":32103,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477053546,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-734.7803892676361,83.11179894834707,-298.8074594568745],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":32103,\"client_tick\":32104,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 17,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 32104,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 32103,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477053546,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -734.7803892676361,
+              83.11179894834707,
+              -298.8074594568745
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 32103,
+        "client_tick": 32104,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6638,
+      "byte_start": 2204595,
+      "byte_end_exclusive": 2206603,
+      "text": "2026-12-05T13:27:29.6230417Z [13:27:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":18,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":32304,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":32304,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477063596,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-507.02834632631584,81.03694099613513,-186.71522222266617],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":32304,\"client_tick\":32304,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 18,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 32304,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 32304,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477063596,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -507.02834632631584,
+              81.03694099613513,
+              -186.71522222266617
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 32304,
+        "client_tick": 32304,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6649,
+      "byte_start": 2218753,
+      "byte_end_exclusive": 2220748,
+      "text": "2026-12-05T13:27:39.6231292Z [13:27:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":19,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":32506,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":32505,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477073646,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-350.58642779484586,80.0,-0.5000101847539016],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":32505,\"client_tick\":32506,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 19,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 32506,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 32505,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477073646,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -350.58642779484586,
+              80,
+              -0.5000101847539016
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 32505,
+        "client_tick": 32506,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6660,
+      "byte_start": 2232782,
+      "byte_end_exclusive": 2234774,
+      "text": "2026-12-05T13:27:49.6239429Z [13:27:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":20,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":32706,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":32705,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477083646,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[-72.80865001710845,81.43928419043361,-0.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":32705,\"client_tick\":32706,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 20,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 32706,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 32705,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477083646,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              -72.80865001710845,
+              81.43928419043361,
+              -0.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 32705,
+        "client_tick": 32706,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6671,
+      "byte_start": 2246804,
+      "byte_end_exclusive": 2248795,
+      "text": "2026-12-05T13:27:59.7231061Z [13:27:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":21,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":32906,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":32905,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477093646,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[204.9691277606289,88.11987411161573,-0.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":32905,\"client_tick\":32906,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 21,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 32906,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 32905,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477093646,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              204.9691277606289,
+              88.11987411161573,
+              -0.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 32905,
+        "client_tick": 32906,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6680,
+      "byte_start": 2258474,
+      "byte_end_exclusive": 2260498,
+      "text": "2026-12-05T13:28:09.6249878Z [13:28:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":22,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":33107,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":33106,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477103696,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-6559616033806009160\",\"head\":[422.59636930341304,84.0094669555177,-98.30152375782286],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":33106,\"client_tick\":33107,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 22,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 33107,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 33106,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477103696,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-6559616033806009160",
+            "head": [
+              422.59636930341304,
+              84.0094669555177,
+              -98.30152375782286
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 33106,
+        "client_tick": 33107,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6691,
+      "byte_start": 2273267,
+      "byte_end_exclusive": 2275253,
+      "text": "2026-12-05T13:28:19.7233715Z [13:28:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":23,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":33307,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":33306,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477113696,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[423.5,84.0,-140.5],\"next_platform\":\"-5487248470031591103\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":33306,\"client_tick\":33307,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 23,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 33307,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 33306,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477113696,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              423.5,
+              84,
+              -140.5
+            ],
+            "next_platform": "-5487248470031591103",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 33306,
+        "client_tick": 33307,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6702,
+      "byte_start": 2287654,
+      "byte_end_exclusive": 2289658,
+      "text": "2026-12-05T13:28:29.7228931Z [13:28:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":0,\"sample\":24,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":33508,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":33507,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477123746,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[453.198747838629,85.23986453285721,-131.12812335881264],\"next_platform\":\"-5487248470031591103\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":33507,\"client_tick\":33508,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 0,
+        "sample": 24,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 33508,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 33507,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477123746,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              453.198747838629,
+              85.23986453285721,
+              -131.12812335881264
+            ],
+            "next_platform": "-5487248470031591103",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 33507,
+        "client_tick": 33508,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6713,
+      "byte_start": 2302652,
+      "byte_end_exclusive": 2304664,
+      "text": "2026-12-05T13:28:39.7227757Z [13:28:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":25,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":33708,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":33707,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477133746,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"4616576468591111311\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[268.30558427187685,90.0,-272.49940510778174],\"next_platform\":\"-5487248470031591103\",\"current_route\":\"-6559616033806009160\",\"siding\":\"6350189345773477089\"}],\"server_tick\":33707,\"client_tick\":33708,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 25,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 33708,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 33707,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477133746,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "4616576468591111311",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              268.30558427187685,
+              90,
+              -272.49940510778174
+            ],
+            "next_platform": "-5487248470031591103",
+            "current_route": "-6559616033806009160",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 33707,
+        "client_tick": 33708,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 6724,
+      "byte_start": 2318194,
+      "byte_end_exclusive": 2320192,
+      "text": "2026-12-05T13:28:49.7244363Z [13:28:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":26,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":33908,\"on_ground\":true,\"crouch_key\":true},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"CROUCHING\",\"on_ground\":true,\"crouching\":true,\"entity_invulnerable\":false,\"position\":[290.5,85.0,-190.5],\"shift_down\":true,\"flying\":false,\"server_tick\":33907,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477143746,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5487248470031591103\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-190.84075095297248],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-198766831421999288\",\"siding\":\"6350189345773477089\"}],\"server_tick\":33907,\"client_tick\":33908,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[290.5,85.0,-190.5]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 26,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "crouching": true,
+          "client_tick": 33908,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "CROUCHING",
+          "on_ground": true,
+          "crouching": true,
+          "entity_invulnerable": false,
+          "position": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "shift_down": true,
+          "flying": false,
+          "server_tick": 33907,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477143746,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5487248470031591103",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              287.5,
+              84,
+              -190.84075095297248
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-198766831421999288",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 33907,
+        "client_tick": 33908,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            290,
+            86,
+            -191
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          290.5,
+          85,
+          -190.5
+        ]
+      }
+    },
+    {
+      "line": 7010,
+      "byte_start": 2342659,
+      "byte_end_exclusive": 2344711,
+      "text": "2026-12-05T13:28:59.8250106Z [13:28:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_visible_vehicles\":1,\"sample\":27,\"client_posture\":{\"velocity\":[0.0,0.0,0.0],\"forward_key\":false,\"shift_down\":false,\"jump_key\":false,\"position\":[286.07499998807907,85.0,-192.03427774359898],\"crouching\":false,\"client_tick\":34108,\"on_ground\":false,\"crouch_key\":false},\"server_player\":{\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"STANDING\",\"on_ground\":true,\"crouching\":false,\"entity_invulnerable\":false,\"position\":[286.07499998807907,85.0,-192.03427774359898],\"shift_down\":false,\"flying\":false,\"server_tick\":34108,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"native_millis\":1796477153796,\"observation_reason\":\"periodic_wait_posture\",\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5487248470031591103\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-204.5],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-198766831421999288\",\"siding\":\"6350189345773477089\"}],\"server_tick\":34108,\"client_tick\":34108,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[286,86,-193]},\"client_vehicle_ids\":[\"512077303303659798\"],\"client_player\":[286.07499998807907,85.0,-192.03427774359898]}",
+      "value": {
+        "client_visible_vehicles": 1,
+        "sample": 27,
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            286.07499998807907,
+            85,
+            -192.03427774359898
+          ],
+          "crouching": false,
+          "client_tick": 34108,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "server_player": {
+          "game_mode": "survival",
+          "no_gravity": false,
+          "no_physics": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "pose": "STANDING",
+          "on_ground": true,
+          "crouching": false,
+          "entity_invulnerable": false,
+          "position": [
+            286.07499998807907,
+            85,
+            -192.03427774359898
+          ],
+          "shift_down": false,
+          "flying": false,
+          "server_tick": 34108,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ]
+        },
+        "native_millis": 1796477153796,
+        "observation_reason": "periodic_wait_posture",
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5487248470031591103",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              287.5,
+              84,
+              -204.5
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-198766831421999288",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "server_tick": 34108,
+        "client_tick": 34108,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            286,
+            86,
+            -193
+          ]
+        },
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "client_player": [
+          286.07499998807907,
+          85,
+          -192.03427774359898
+        ]
+      }
+    },
+    {
+      "line": 7179,
+      "byte_start": 2355823,
+      "byte_end_exclusive": 2358246,
+      "text": "2026-12-05T13:29:01.3229941Z [13:29:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"observation_reason\":\"first_wait_drift\",\"server_player\":{\"on_ground\":false,\"crouching\":false,\"no_physics\":false,\"entity_invulnerable\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"position\":[287.2088655981349,84.92159999847412,-192.70094243142384],\"flying\":false,\"no_gravity\":false,\"shift_down\":true,\"velocity\":[0.0,-0.7170746714356033,0.0],\"pose\":\"STANDING\",\"nearby_original_bodies\":[],\"game_mode\":\"survival\",\"server_tick\":34139},\"trigger_client\":{\"on_ground\":false,\"crouching\":false,\"validated_platform\":[290.5,85.0,-190.5],\"position\":[287.2088655981349,85.0,-192.70094243142384],\"crouch_key\":true,\"shift_down\":false,\"client_tick\":34138,\"jump_key\":false,\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false},\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5487248470031591103\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-181.28879599999982],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-198766831421999288\",\"siding\":\"6350189345773477089\"}],\"client_tick\":34140,\"sample\":28,\"client_posture\":{\"velocity\":[0.0,-0.230527368912964,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[287.2088655981349,84.76636799395752,-192.70094243142384],\"crouching\":true,\"client_tick\":34140,\"on_ground\":false,\"crouch_key\":true},\"client_visible_vehicles\":1,\"client_vehicle_ids\":[\"512077303303659798\"],\"native_millis\":1796477155346,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[286,86,-193]},\"server_tick\":34139,\"client_player\":[287.2088655981349,84.76636799395752,-192.70094243142384]}",
+      "value": {
+        "observation_reason": "first_wait_drift",
+        "server_player": {
+          "on_ground": false,
+          "crouching": false,
+          "no_physics": false,
+          "entity_invulnerable": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "position": [
+            287.2088655981349,
+            84.92159999847412,
+            -192.70094243142384
+          ],
+          "flying": false,
+          "no_gravity": false,
+          "shift_down": true,
+          "velocity": [
+            0,
+            -0.7170746714356033,
+            0
+          ],
+          "pose": "STANDING",
+          "nearby_original_bodies": [],
+          "game_mode": "survival",
+          "server_tick": 34139
+        },
+        "trigger_client": {
+          "on_ground": false,
+          "crouching": false,
+          "validated_platform": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "position": [
+            287.2088655981349,
+            85,
+            -192.70094243142384
+          ],
+          "crouch_key": true,
+          "shift_down": false,
+          "client_tick": 34138,
+          "jump_key": false,
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false
+        },
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5487248470031591103",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              287.5,
+              84,
+              -181.28879599999982
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-198766831421999288",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "client_tick": 34140,
+        "sample": 28,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.230527368912964,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            287.2088655981349,
+            84.76636799395752,
+            -192.70094243142384
+          ],
+          "crouching": true,
+          "client_tick": 34140,
+          "on_ground": false,
+          "crouch_key": true
+        },
+        "client_visible_vehicles": 1,
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "native_millis": 1796477155346,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            286,
+            86,
+            -193
+          ]
+        },
+        "server_tick": 34139,
+        "client_player": [
+          287.2088655981349,
+          84.76636799395752,
+          -192.70094243142384
+        ]
+      }
+    },
+    {
+      "line": 7180,
+      "byte_start": 2358247,
+      "byte_end_exclusive": 2360645,
+      "text": "2026-12-05T13:29:01.5260713Z [13:29:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"observation_reason\":\"platform_height_lost\",\"server_player\":{\"on_ground\":true,\"crouching\":true,\"no_physics\":false,\"entity_invulnerable\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"position\":[287.2088655981349,84.0,-192.70094243142384],\"flying\":false,\"no_gravity\":false,\"shift_down\":true,\"velocity\":[0.0,-0.230527368912964,0.0],\"pose\":\"CROUCHING\",\"nearby_original_bodies\":[],\"game_mode\":\"survival\",\"server_tick\":34143},\"trigger_client\":{\"on_ground\":false,\"crouching\":true,\"validated_platform\":[290.5,85.0,-190.5],\"position\":[287.2088655981349,84.23152379758702,-192.70094243142384],\"crouch_key\":true,\"shift_down\":true,\"client_tick\":34141,\"jump_key\":false,\"velocity\":[0.0,-0.37663049823865513,0.0],\"forward_key\":false},\"fleet\":[{\"current_platform\":\"-5796682042485189558\",\"door_multiplier\":-1,\"vehicle\":\"7164026871393496457\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5796682042485189558\",\"current_route\":\"0\",\"siding\":\"5268976358496752509\"},{\"current_platform\":\"-5487248470031591103\",\"door_multiplier\":-1,\"vehicle\":\"512077303303659798\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-180.94799599999988],\"next_platform\":\"4616576468591111311\",\"current_route\":\"-198766831421999288\",\"siding\":\"6350189345773477089\"}],\"client_tick\":34143,\"sample\":29,\"client_posture\":{\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false,\"shift_down\":true,\"jump_key\":false,\"position\":[287.2088655981349,84.0,-192.70094243142384],\"crouching\":true,\"client_tick\":34143,\"on_ground\":true,\"crouch_key\":true},\"client_visible_vehicles\":1,\"client_vehicle_ids\":[\"512077303303659798\"],\"native_millis\":1796477155546,\"native_client\":{\"registered\":true,\"update_radius\":80.0,\"component_vehicle_visibility\":[{\"pending_native_update\":false,\"vehicle\":\"7164026871393496457\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false},{\"pending_native_update\":false,\"vehicle\":\"512077303303659798\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[286,86,-193]},\"server_tick\":34143,\"client_player\":[287.2088655981349,84.0,-192.70094243142384]}",
+      "value": {
+        "observation_reason": "platform_height_lost",
+        "server_player": {
+          "on_ground": true,
+          "crouching": true,
+          "no_physics": false,
+          "entity_invulnerable": false,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "position": [
+            287.2088655981349,
+            84,
+            -192.70094243142384
+          ],
+          "flying": false,
+          "no_gravity": false,
+          "shift_down": true,
+          "velocity": [
+            0,
+            -0.230527368912964,
+            0
+          ],
+          "pose": "CROUCHING",
+          "nearby_original_bodies": [],
+          "game_mode": "survival",
+          "server_tick": 34143
+        },
+        "trigger_client": {
+          "on_ground": false,
+          "crouching": true,
+          "validated_platform": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "position": [
+            287.2088655981349,
+            84.23152379758702,
+            -192.70094243142384
+          ],
+          "crouch_key": true,
+          "shift_down": true,
+          "client_tick": 34141,
+          "jump_key": false,
+          "velocity": [
+            0,
+            -0.37663049823865513,
+            0
+          ],
+          "forward_key": false
+        },
+        "fleet": [
+          {
+            "current_platform": "-5796682042485189558",
+            "door_multiplier": -1,
+            "vehicle": "7164026871393496457",
+            "on_route": false,
+            "next_route": "1752635760023450680",
+            "head": [
+              -653,
+              84,
+              -191.5
+            ],
+            "next_platform": "-5796682042485189558",
+            "current_route": "0",
+            "siding": "5268976358496752509"
+          },
+          {
+            "current_platform": "-5487248470031591103",
+            "door_multiplier": -1,
+            "vehicle": "512077303303659798",
+            "on_route": true,
+            "next_route": "-198766831421999288",
+            "head": [
+              287.5,
+              84,
+              -180.94799599999988
+            ],
+            "next_platform": "4616576468591111311",
+            "current_route": "-198766831421999288",
+            "siding": "6350189345773477089"
+          }
+        ],
+        "client_tick": 34143,
+        "sample": 29,
+        "client_posture": {
+          "velocity": [
+            0,
+            -0.0784000015258789,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": true,
+          "jump_key": false,
+          "position": [
+            287.2088655981349,
+            84,
+            -192.70094243142384
+          ],
+          "crouching": true,
+          "client_tick": 34143,
+          "on_ground": true,
+          "crouch_key": true
+        },
+        "client_visible_vehicles": 1,
+        "client_vehicle_ids": [
+          "512077303303659798"
+        ],
+        "native_millis": 1796477155546,
+        "native_client": {
+          "registered": true,
+          "update_radius": 80,
+          "component_vehicle_visibility": [
+            {
+              "pending_native_update": false,
+              "vehicle": "7164026871393496457",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": false
+            },
+            {
+              "pending_native_update": false,
+              "vehicle": "512077303303659798",
+              "kept_this_native_frame": false,
+              "in_server_existing_view": true
+            }
+          ],
+          "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+          "position": [
+            286,
+            86,
+            -193
+          ]
+        },
+        "server_tick": 34143,
+        "client_player": [
+          287.2088655981349,
+          84,
+          -192.70094243142384
+        ]
+      }
+    }
+  ],
+  "original_failure_and_native_stack": [
+    {
+      "line": 7181,
+      "text": "2026-12-05T13:29:01.5271988Z [13:29:01] [Render thread/ERROR] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_FAILED at walk through the actual native open doors for metro_transfer leg 1"
+    },
+    {
+      "line": 7182,
+      "text": "2026-12-05T13:29:01.5273132Z java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded"
+    },
+    {
+      "line": 7183,
+      "text": "2026-12-05T13:29:01.5274461Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.require(RenderedModernTransitJourneys.java:1996) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7184,
+      "text": "2026-12-05T13:29:01.5275767Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.observeRailBoarding(RenderedModernTransitJourneys.java:1527) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7185,
+      "text": "2026-12-05T13:29:01.5276850Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.walkIntoVehicle(RenderedModernTransitJourneys.java:557) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7186,
+      "text": "2026-12-05T13:29:01.5277857Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.lambda$appendLeg$31(RenderedModernTransitJourneys.java:378) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7187,
+      "text": "2026-12-05T13:29:01.5278801Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernWorldSmoke.tick(RenderedModernWorldSmoke.java:554) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7188,
+      "text": "2026-12-05T13:29:01.5279491Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23138!/:?] {}"
+    },
+    {
+      "line": 7189,
+      "text": "2026-12-05T13:29:01.5280130Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23138!/:?] {}"
+    },
+    {
+      "line": 7190,
+      "text": "2026-12-05T13:29:01.5280585Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23138!/:?] {}"
+    },
+    {
+      "line": 7191,
+      "text": "2026-12-05T13:29:01.5281162Z \tat TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.client.ClientHooks.fireClientTickPost(ClientHooks.java:1077) ~[neoforge-21.1.259.jar%23179!/:?] {re:classloading}"
+    }
+  ],
+  "verifier_failure": [
+    {
+      "line": 7361,
+      "text": "2026-12-05T13:29:05.1251437Z Traceback (most recent call last):"
+    },
+    {
+      "line": 7362,
+      "text": "2026-12-05T13:29:05.1252337Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 546, in <module>"
+    },
+    {
+      "line": 7363,
+      "text": "2026-12-05T13:29:05.1252898Z     main()"
+    },
+    {
+      "line": 7364,
+      "text": "2026-12-05T13:29:05.1256843Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 542, in main"
+    },
+    {
+      "line": 7365,
+      "text": "2026-12-05T13:29:05.1257812Z     print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))"
+    },
+    {
+      "line": 7366,
+      "text": "2026-12-05T13:29:05.1258258Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "line": 7367,
+      "text": "2026-12-05T13:29:05.1258705Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 522, in verify"
+    },
+    {
+      "line": 7368,
+      "text": "2026-12-05T13:29:05.1259303Z     facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)"
+    },
+    {
+      "line": 7369,
+      "text": "2026-12-05T13:29:05.1259661Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "line": 7370,
+      "text": "2026-12-05T13:29:05.1260136Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py\", line 210, in verify"
+    },
+    {
+      "line": 7371,
+      "text": "2026-12-05T13:29:05.1260802Z     facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)"
+    },
+    {
+      "line": 7372,
+      "text": "2026-12-05T13:29:05.1261413Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "line": 7373,
+      "text": "2026-12-05T13:29:05.1262075Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py\", line 71, in validate"
+    },
+    {
+      "line": 7374,
+      "text": "2026-12-05T13:29:05.1262484Z     require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int"
+    },
+    {
+      "line": 7375,
+      "text": "2026-12-05T13:29:05.1262860Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_city_smoke.py\", line 89, in require"
+    },
+    {
+      "line": 7376,
+      "text": "2026-12-05T13:29:05.1263190Z     raise ValueError(message)"
+    },
+    {
+      "line": 7377,
+      "text": "2026-12-05T13:29:05.1263405Z ValueError: The modern-world run did not finish successfully."
+    },
+    {
+      "line": 7378,
+      "text": "2026-12-05T13:29:05.1439607Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "scope": "Exact saved original text and directly parsed observed JSON fields only; no missing frame/state inferred."
+}

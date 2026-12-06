@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "rf1_conditional_outcome_proposal_map",
+  "ready": false,
+  "selected": false,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/conditional-outcome-proposal/guide.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7dcde56ab5a9c5418e0729dd9e5933b52102700",
+      "size_bytes": 10615,
+      "sha256": "e9751bd893e979f97377b4a0fdcde64f0ac2df921d41f9c0656408090e24a271",
+      "git_blob": "e7dcde56ab5a9c5418e0729dd9e5933b52102700"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/conditional-outcome-proposal/indexed-proposal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eae823525f830bc19684d2c1a4576011247346ee",
+      "size_bytes": 6196,
+      "sha256": "3f136918af18d7d1045171db86ed6b8b7bac0539cde7e89e19c4935b9f65fc45",
+      "git_blob": "eae823525f830bc19684d2c1a4576011247346ee"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/conditional-outcome-proposal/proposal.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbe217add11aa6d67652989a2e9a7d65b3fd1666",
+      "size_bytes": 7375,
+      "sha256": "7c7bc0ca81f158257047bfd29e8ece09fa0a0966ea8903ae07d3fb621a14c683",
+      "git_blob": "cbe217add11aa6d67652989a2e9a7d65b3fd1666"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/conditional-outcome-proposal/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ec4f5e502e525f04e2650c0bb79bcacab675c9",
+      "size_bytes": 1959,
+      "sha256": "b726289e455a01dc65a87ecf52d3493ed5cbd13478cec9b99822ccce7f866bee",
+      "git_blob": "d7ec4f5e502e525f04e2650c0bb79bcacab675c9"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/conditional-outcome-proposal/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2f319d7d3e316a3f72856a437b3f28133b59de0",
+      "size_bytes": 6760,
+      "sha256": "90a9d2316c9d5be0b4d182e51b699cf1b2ca87472194fd72b0b12bdb5cde340d",
+      "git_blob": "b2f319d7d3e316a3f72856a437b3f28133b59de0"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/conditional-outcome-proposal/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce3c945a6b0de49f553336c0406bce6541fd70f5",
+      "size_bytes": 1422,
+      "sha256": "4351980eb66c824227aa9fcacaa659c3d3dcf1d5055c49284ee1da62f5aa5f7a",
+      "git_blob": "ce3c945a6b0de49f553336c0406bce6541fd70f5"
+    }
+  ]
+}

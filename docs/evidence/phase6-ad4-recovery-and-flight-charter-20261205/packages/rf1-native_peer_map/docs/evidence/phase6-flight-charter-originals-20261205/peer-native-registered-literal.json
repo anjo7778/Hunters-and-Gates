@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "kind": "rf1_registered_pending_source_custody_binding",
+  "source": {
+    "commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+    "tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+    "sole_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  },
+  "spec": {
+    "schema": 1,
+    "ready": false,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+    "source_tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+    "event_head": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+    "source_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "source_role": "push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-flight-charter-observations-20261205",
+    "source_workflow": ".github/workflows/phase6-flight-charter-observations.yml",
+    "run_id": 47577552331,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": null,
+    "job_id": 145854239599,
+    "job_name": "rendered-journeys",
+    "job_conclusion": null,
+    "artifact_id": null,
+    "artifact_name": null,
+    "artifact_bytes": null,
+    "artifact_sha256": null,
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "helper_branch": "diagnostic/phase6-flight-charter-originals-20261205",
+    "helper_parent": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+    "original_full_job_log": null,
+    "terminal_metadata_blob": null,
+    "artifact_metadata_blob": null
+  },
+  "registration": {
+    "size_bytes": 17721,
+    "sha256": "3cc473ba53c775e6d3cc7564c5bc009115bee51932b16428e72e77602cfd4cf8",
+    "git_blob": "314e0f5b779ff23939e72c00a1417a5e23fc4b59"
+  },
+  "canonical_delta": {
+    "updated": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "before": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+        "sha": "6d5b5b06f58ade59914fe70a767f36197294a423"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "before": "2463c834d44120840a6cbc40218e873d90739f9b",
+        "sha": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "before": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+        "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+        "before": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+        "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      },
+      {
+        "path": "addon/build.gradle",
+        "before": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+        "sha": "b1f431953a5b49d5bac512632f17d335a1914977"
+      }
+    ],
+    "added": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+        "sha": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+      },
+      {
+        "path": ".github/workflows/phase6-flight-charter-observations.yml",
+        "sha": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+      }
+    ],
+    "preserved": [
+      "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      ".github/workflows/modern-world.yml",
+      "tools/verify_modern_journeys.py",
+      "tools/verify_modern_smoke.py",
+      "tools/verify_client_smoke.py",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      ".github/workflows/powers.yml",
+      ".github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      ".github/workflows/phase6-journey-rail-admission-controller.yml",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      ".github/workflows/phase6-journey-rider-input.yml"
+    ],
+    "removed": []
+  },
+  "prior_source_binding": {
+    "size_bytes": 83984,
+    "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+    "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+  },
+  "complete_actual_tree_proof": {
+    "size_bytes": 6785,
+    "sha256": "2a5441e6c33782e3c9c8aaa539fcc2bd878442f6310594e48e161e2d73fb0a57",
+    "git_blob": "b062c19e52cbea07b16a70c6ffc4c93b1f6fa12e"
+  },
+  "source_union": {
+    "size_bytes": 4882,
+    "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+    "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+  },
+  "sources": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    }
+  },
+  "protected_python_declarations": [
+    "InspectionError",
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "NoRedirect",
+    "api",
+    "validate_spec",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "capture_binding",
+    "derive_protocol_export",
+    "export_frames"
+  ],
+  "spans": [
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "validate_spec",
+      "start_utf16": 9393,
+      "text": "def validate_spec():\n    require(type(SPEC.get(\"schema\")) is int and SPEC.get(\"ready\") is True, \"UNFILLED_TEMPLATE_NOT_RUNNABLE\")\n    require(all(SPEC.get(key) == value and type(SPEC.get(key)) is type(value) for key, value in FIXED.items()),\n            \"Fixed original journey specification differs\")\n    require(SPEC[\"artifact_bytes\"] <= MAX_ZIP, \"Original ZIP exceeds inspection bound\")\n    require(os.environ.get(\"GITHUB_EVENT_NAME\") == \"push\" and os.environ.get(\"GITHUB_REF\") == \"refs/heads/\" + SPEC[\"helper_branch\"],\n            \"Wrong inspection event or ref\")\n"
+    },
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "source_proof",
+      "start_utf16": 10123,
+      "text": "def source_proof():\n    require(git(\"rev-parse\", \"HEAD\") == SPEC[\"source_commit\"], \"Checkout differs from tested source\")\n    require(git(\"rev-parse\", \"HEAD^{tree}\") == SPEC[\"source_tree\"], \"Checkout tree differs\")\n    require(git(\"status\", \"--porcelain\", \"--untracked-files=all\") == \"\", \"Original checkout is not clean\")\n    rows = []\n    for path, expected in CANONICAL_SOURCES.items():\n        raw = read_bounded(ROOT / path, 1 << 20)\n        found = identity(raw)\n        require(found[\"git_blob\"] == expected, \"Canonical original collector/report source bytes changed\")\n        rows.append({\"path\": path, **found})\n    return rows\n"
+    },
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "download_original",
+      "start_utf16": 10760,
+      "text": "def download_original(target):\n    request = urllib.request.Request(API + \"/actions/artifacts/\" + str(SPEC[\"artifact_id\"]) + \"/zip\",\n        headers={\"Authorization\": \"Bearer \" + TOKEN, \"Accept\": \"application/vnd.github+json\",\n                 \"X-GitHub-Api-Version\": \"2022-11-28\", \"User-Agent\": \"phase6-rail-original-reader\"})\n    try:\n        response = OPENER.open(request, timeout=60)\n    except urllib.error.HTTPError as error:\n        require(error.code == 302, \"Artifact API did not supply the expected redirect\")\n        location = error.headers.get(\"Location\", \"\")\n        parsed = urllib.parse.urlsplit(location)\n        require(parsed.scheme == \"https\" and parsed.hostname and not parsed.username and not parsed.password\n                and parsed.port in (None, 443), \"Unsafe artifact redirect\")\n        require(parsed.hostname.endswith((\".blob.core.windows.net\", \".amazonaws.com\", \".githubusercontent.com\")),\n                \"Unexpected artifact storage host\")\n        # Fresh request: no token, cookies or Authorization header. Onward redirects remain disabled.\n        response = OPENER.open(urllib.request.Request(location,\n            headers={\"User-Agent\": \"phase6-rail-original-reader\"}), timeout=60)\n    else:\n        response.close()\n        raise InspectionError(\"Artifact API unexpectedly returned a non-redirect response\")\n    count = 0\n    sha256 = hashlib.sha256()\n    blob = hashlib.sha1(b\"blob \" + str(SPEC[\"artifact_bytes\"]).encode() + b\"\\0\")\n    with response, target.open(\"xb\") as output:\n        while True:\n            part = response.read(min(1 << 20, SPEC[\"artifact_bytes\"] + 1 - count))\n            if not part:\n                break\n            count += len(part)\n            require(count <= SPEC[\"artifact_bytes\"], \"Original ZIP exceeds exact API size\")\n            sha256.update(part)\n            blob.update(part)\n            output.write(part)\n    require(count == SPEC[\"artifact_bytes\"] and sha256.hexdigest() == SPEC[\"artifact_sha256\"],\n            \"Original ZIP differs from fixed size or digest\")\n    return {\"bytes\": count, \"sha256\": sha256.hexdigest(), \"git_blob\": blob.hexdigest()}\n"
+    },
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "inspect_zip",
+      "start_utf16": 12892,
+      "text": "def inspect_zip(path, destination):\n    destination.mkdir()\n    names, rows, total = set(), [], 0\n    with zipfile.ZipFile(path) as archive:\n        entries = archive.infolist()\n        require(0 < len(entries) <= MAX_MEMBERS, \"Original member count exceeds bound\")\n        for item in entries:\n            name, relative = item.filename, PurePosixPath(item.filename)\n            require(name and item.orig_filename == name and not relative.is_absolute() and \"..\" not in relative.parts\n                    and \"\\\\\" not in name and \":\" not in name and not any(ord(c) < 32 or ord(c) == 127 for c in name)\n                    and relative.as_posix() == (name[:-1] if name.endswith(\"/\") else name), \"Unsafe ZIP member\")\n            require(name.casefold() not in names and not item.flag_bits & 1\n                    and not stat.S_ISLNK(item.external_attr >> 16), \"Duplicate, encrypted or linked ZIP member\")\n            require(item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), \"Unsupported ZIP method\")\n            names.add(name.casefold())\n            require(0 <= item.file_size <= MAX_MEMBER, \"Original member exceeds bound\")\n            total += item.file_size\n            require(total <= MAX_TOTAL, \"Expanded archive exceeds bound\")\n            with archive.open(item) as stream:\n                raw = stream.read(MAX_MEMBER + 1)  # Reading through EOF checks the original CRC.\n            require(len(raw) == item.file_size, \"Original member length differs\")\n            row = {\"name\": name, \"directory\": item.is_dir(), \"crc32\": f\"{item.CRC:08x}\", **identity(raw)}\n            if item.is_dir():\n                require(not raw and item.CRC == 0, \"Nonempty ZIP directory\")\n                (destination / name).mkdir(parents=True, exist_ok=True)\n            else:\n                target = destination / name\n                target.parent.mkdir(parents=True, exist_ok=True)\n                target.write_bytes(raw)\n            rows.append(row)\n    return rows\n"
+    },
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "check_originals",
+      "start_utf16": 14871,
+      "text": "def check_originals(destination, rows):\n    for row in rows:\n        if not row[\"directory\"]:\n            require(identity(read_bounded(destination / row[\"name\"], MAX_MEMBER)) ==\n                    {key: row[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}, \"Original member changed during inspection\")\n"
+    },
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "export_frames",
+      "start_utf16": 19604,
+      "text": "def export_frames(items):\n    consumed = 0\n    for name, payload, original, encoding in items:\n        header = {\"schema\": 1, \"name\": name, \"source\": SPEC[\"source_commit\"], \"run\": SPEC[\"run_id\"],\n                  \"job\": SPEC[\"job_id\"], \"artifact\": SPEC[\"artifact_id\"], \"payload\": identity(payload),\n                  \"original\": identity(original), \"payload_format\": encoding, \"transport_encoding\": \"base64\"}\n        if consumed + len(payload) > PORTABLE_TOTAL:\n            print(\"HG_RAIL_ORIGINAL_PORTABLE_OMITTED \" + json.dumps({**header, \"reason\": \"aggregate_4MiB_payload_budget\"}, sort_keys=True))\n            continue\n        consumed += len(payload)\n        print(\"HG_RAIL_ORIGINAL_BASE64_BEGIN \" + json.dumps(header, sort_keys=True))\n        encoded = base64.b64encode(payload).decode(\"ascii\")\n        for start in range(0, len(encoded), 1024):\n            print(encoded[start:start + 1024])\n        print(\"HG_RAIL_ORIGINAL_BASE64_END \" + json.dumps(\n            {\"name\": name, \"bytes\": len(payload), \"sha256\": header[\"payload\"][\"sha256\"],\n             \"git_blob\": header[\"payload\"][\"git_blob\"], \"artifact\": SPEC[\"artifact_id\"]}, sort_keys=True))\n"
+    },
+    {
+      "source": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "role": "original source/run/job/artifact metadata gates",
+      "start_utf16": 20760,
+      "text": "def main():\n    validate_spec()\n    source_rows = source_proof()\n    original_commit = api(\"/git/commits/\" + SPEC[\"source_commit\"])\n    helper = api(\"/git/commits/\" + os.environ[\"GITHUB_SHA\"])\n    require(SPEC[\"source_role\"] == \"push_head\" and SPEC[\"source_commit\"] == SPEC[\"event_head\"],\n            \"Original source is not the fixed push head\")\n    require(original_commit[\"sha\"] == SPEC[\"source_commit\"] and original_commit[\"tree\"][\"sha\"] == SPEC[\"source_tree\"],\n            \"Original push-source API tree differs\")\n    require([p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n            \"Original push-source sole parent differs\")\n    require(helper[\"sha\"] == os.environ[\"GITHUB_SHA\"] and [p[\"sha\"] for p in helper[\"parents\"]] == [SPEC[\"helper_parent\"]],\n            \"Inspector is not an exact single-parent child of the original push source\")\n    run = api(\"/actions/runs/\" + str(SPEC[\"run_id\"]))\n    job = api(\"/actions/jobs/\" + str(SPEC[\"job_id\"]))\n    artifact = api(\"/actions/artifacts/\" + str(SPEC[\"artifact_id\"]))\n    require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"event_head\"] and run[\"event\"] == SPEC[\"source_event\"]\n            and run[\"run_attempt\"] == SPEC[\"run_attempt\"] and run[\"head_branch\"] == SPEC[\"source_branch\"]\n            and run[\"path\"] == SPEC[\"source_workflow\"] and SPEC[\"run_terminal_required\"] is True\n            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"],\n            \"Original terminal push run identity or conclusion differs\")\n    require(job[\"id\"] == SPEC[\"job_id\"] and job[\"run_id\"] == SPEC[\"run_id\"] and job[\"name\"] == SPEC[\"job_name\"]\n            and job[\"status\"] == \"completed\" and job[\"conclusion\"] == SPEC[\"job_conclusion\"]\n            and job[\"head_sha\"] == SPEC[\"event_head\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n            \"Original job identity, source, attempt or conclusion differs\")\n    require(artifact[\"id\"] == SPEC[\"artifact_id\"] and artifact[\"name\"] == SPEC[\"artifact_name\"]\n            and artifact[\"size_in_bytes\"] == SPEC[\"artifact_bytes\"] and artifact[\"digest\"] == \"sha256:\" + SPEC[\"artifact_sha256\"]\n            and not artifact[\"expired\"] and artifact[\"workflow_run\"][\"id\"] == SPEC[\"run_id\"]\n            and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"event_head\"]\n            and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Original artifact metadata differs\")\n    for name, value in ((\"original-run-api.json\", run), (\"original-job-api.json\", job),\n                        (\"original-artifact-api.json\", artifact), (\"original-source-api.json\", original_commit),\n                        (\"inspection-commit-api.json\", helper)):\n        write_json(name, value)\n    "
+    }
+  ],
+  "limits": [
+    "The canonical additions are two changed existing source files and one new wrapper, distinct from actual tree addition counts.",
+    "No original conclusion/artifact/custody is supplied by these source records. Actual metadata still must be filled and paired to all fixed copies.",
+    "The inherited decoder still requires the original job conclusion failure; a different actual outcome needs a separately reviewed adaptation.",
+    "This literal preserves source text and recorded registration only; no reader or data invocation took place."
+  ]
+}

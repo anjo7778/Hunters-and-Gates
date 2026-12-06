@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root-exclusive-original-helper-job-log-intent",
+  "at_utc": "2026-12-05 13:28:54 UTC",
+  "owner": "/root",
+  "run_id": 47525130206,
+  "job_id": 145689890571,
+  "source": "7f3a41474accefd9f214742cf30609dd88320980",
+  "terminal": {
+    "size_bytes": 19820,
+    "sha256": "319b50384e21d2b02197c99ac964649f5b71f6606c94a4834b99f9cc85e397b2",
+    "git_blob": "5d17c56facca4b7a9f2bf9891eacf8965472337d"
+  },
+  "source_binding": {
+    "size_bytes": 3229,
+    "sha256": "dfd49dce9e3014988f561cc4dc50bde2d696a69a5ffb3ac0b532e5b777f1e3ff",
+    "git_blob": "102909f4220879d394013554ce08433545d28258"
+  },
+  "registration": {
+    "size_bytes": 19334,
+    "sha256": "da354a9d633886256fe9316c3469cc1f32bc49cf6c7f1ae7ad66e1874b01ba5d",
+    "git_blob": "eaf569ab41f5305dcc329b4ba4178790a0c520b6"
+  },
+  "maximum_attempts": 1,
+  "retry_allowed": false,
+  "save_complete_unmodified_body_before_analysis": true
+}

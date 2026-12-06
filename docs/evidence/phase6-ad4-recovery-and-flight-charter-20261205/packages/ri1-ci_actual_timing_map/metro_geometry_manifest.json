@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "exact_ad4_metro_geometry_raw_slices",
+  "original": {
+    "size_bytes": 1653732,
+    "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+    "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+  },
+  "scope": "Untouched JSON value substrings, no rewriting or added newline",
+  "slices": [
+    {
+      "json_path": "$.native_journey_observations.metro_transfer_leg1_fresh_rail_window",
+      "utf16_start": 1055307,
+      "utf16_end_exclusive": 1063590,
+      "utf8_start": 1055308,
+      "utf8_end_exclusive": 1063591,
+      "identity": {
+        "size_bytes": 8283,
+        "sha256": "5983acbb955db5eec54829455a4e9e272c8ab6008bdd7e64a12643521a9872ce",
+        "git_blob": "48134e0b86b2e64fc50d69e17e3a64332f345009"
+      },
+      "exact_slice": true,
+      "added_newline": false
+    },
+    {
+      "json_path": "$.native_journey_observations.metro_transfer_leg1_supported_rail_approach",
+      "utf16_start": 560015,
+      "utf16_end_exclusive": 572204,
+      "utf8_start": 560016,
+      "utf8_end_exclusive": 572205,
+      "identity": {
+        "size_bytes": 12189,
+        "sha256": "ab628b2beeabea27f3bc478d70fa7e4263782e31690a16331d4ef180dde50596",
+        "git_blob": "48b913820ca9048213fa2f8e11f97bfd680ee2d4"
+      },
+      "exact_slice": true,
+      "added_newline": false
+    },
+    {
+      "json_path": "$.native_journey_observations.metro_transfer_leg1_boarding_decisions",
+      "utf16_start": 479612,
+      "utf16_end_exclusive": 528630,
+      "utf8_start": 479613,
+      "utf8_end_exclusive": 528631,
+      "identity": {
+        "size_bytes": 49018,
+        "sha256": "35ae995f707c8ea1323f393f5e8cf633ede8e32690a10c7359db91f87c13f596",
+        "git_blob": "6d554ddfcd233e39a007fd92b88236929cd10add"
+      },
+      "exact_slice": true,
+      "added_newline": false
+    }
+  ]
+}

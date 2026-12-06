@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "ct157-reader-terminal-immutable-source-binding",
+  "candidate": {
+    "sha": "f5dba36e4cfb244fc1e7cc533725f57ff6c2e678",
+    "node_id": "C_kwDOWB8r6NoAKGY1ZGJhMzZlNGNmYjI0NGZjMWU3Y2M1MzM3MjVmNTdmZjZjMmU2Nzg",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f5dba36e4cfb244fc1e7cc533725f57ff6c2e678",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f5dba36e4cfb244fc1e7cc533725f57ff6c2e678",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T13:10:44Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T13:10:44Z"
+    },
+    "tree": {
+      "sha": "d9d9aecd957e70be1774142d36994070c341ee97",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/d9d9aecd957e70be1774142d36994070c341ee97"
+    },
+    "message": "Preserve original Core return diagnostic artifacts without replaying native tests",
+    "parents": [
+      {
+        "sha": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0cc1c41f7aa546daf2376edcbe628e600a788ae8"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-core-return-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoASXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1jb3JlLXJldHVybi1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-core-return-originals-20261205",
+    "object": {
+      "sha": "f5dba36e4cfb244fc1e7cc533725f57ff6c2e678",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f5dba36e4cfb244fc1e7cc533725f57ff6c2e678"
+    }
+  },
+  "expected_source_parent": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+  "complete_plan": {
+    "size_bytes": 3295576,
+    "sha256": "57229faacd73e5a9c713f437202c7e8897ded493f524826b2ddf0e787a52269d",
+    "git_blob": "251014421b052931b0532b7d9de87ea2eaefc8dd"
+  },
+  "root_proof": {
+    "size_bytes": 1747,
+    "sha256": "0be11e1185ade6bf6fd93b70d3e24ed301d321d4e85d4766a4d31e06d7d47c50",
+    "git_blob": "74c73a7a7d3ab01b1aa7b403a0845568b01ed1c9"
+  },
+  "peer": {
+    "size_bytes": 4335,
+    "sha256": "5fd017b324acadbe5bf11ad1d1119997aa9546243861c319b9015f4a55611869",
+    "git_blob": "cdb688a87c4ee3dfdbd56e1def1018245b8bd9a6"
+  },
+  "launch": {
+    "size_bytes": 2921,
+    "sha256": "182c9a0430daa2068376b0f123f2d26a873b7299fe54eebc2098d9aa12813c6b",
+    "git_blob": "081db4c52b20c6f1b896b66775d16624e89d63a3"
+  },
+  "terminal": {
+    "size_bytes": 19807,
+    "sha256": "b26d35d89a368e48ae79e02940af532eb3990749a920f6da094f6927500d260b",
+    "git_blob": "da3f9a345383e18b62bdbe6da4e93005079c7017"
+  },
+  "qualifying_native_run": false
+}

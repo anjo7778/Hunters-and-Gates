@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_charter_offer_root_source_review",
+  "verdict": "source_review_clear_pending_independent_peer_and_author_bounds_package",
+  "selected": false,
+  "source_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_map": {
+    "size_bytes": 2018,
+    "sha256": "66a0d2c4c4f94b951a4863a109cdb5a93372f4db378dac81e04ae7c1f3591c06",
+    "git_blob": "9ef1ccc30539bfcee93ca96cbb3b098651367880"
+  },
+  "derivation": {
+    "size_bytes": 20348,
+    "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+    "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+  },
+  "complete_sources_read_back": true,
+  "exact_sequential_replay": [
+    {
+      "role": "service",
+      "edits": 15,
+      "base": {
+        "size_bytes": 16823,
+        "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+        "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+      },
+      "target": {
+        "size_bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      },
+      "forward_reverse_exact": true
+    },
+    {
+      "role": "helper",
+      "edits": 6,
+      "base": {
+        "size_bytes": 23420,
+        "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+        "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+      },
+      "target": {
+        "size_bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      },
+      "forward_reverse_exact": true
+    },
+    {
+      "role": "transit",
+      "edits": 1,
+      "base": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "target": {
+        "size_bytes": 166117,
+        "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+        "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+      },
+      "forward_reverse_exact": true
+    }
+  ],
+  "semantic_review": [
+    "Original public three-argument Offer signature and all original return object expressions are preserved.",
+    "Original loop source, sorted iteration, recordId evaluation and lazy OR/AND operand structure remain; added Boolean taps return the already-evaluated original Boolean.",
+    "No new native/world/vehicle/rider/reservation getter is introduced. Route trace copies the original already-computed link and nativeRoute locals.",
+    "New scope is created only around the explicit existing fixture Offer call. A single entered claim masks nested/unrelated unscoped Offers; finally closes and restores the prior scope.",
+    "Every original normal-return path records its return site after original result construction. Original exceptions still propagate through the bounded contained observation finally.",
+    "Retained eligibility data are scalar strings, bounded counts and immutable lists; consumer captures only existing observation/Call objects, not player/native/world/vehicle objects.",
+    "Ten per-call counters saturate explicitly at65535; link text is48 UTF16 units with omitted-unit count and surrogate-pair protection; first/latest finished-body roles are separate from caller return/join roles.",
+    "Helper retains all previous fields and the existing8192-byte compact output refusal gate. Conditional size projections and peer proof are still required.",
+    "Source review and pure V8 span replay are not Java compilation, runtime validation or acceptance."
+  ],
+  "outstanding": [
+    "Author complete preservation/projection package",
+    "Native independent exact-source review",
+    "Separate sampler/world/build source proposal and peer",
+    "Root combined source decision, full actual tree/parent review and fresh branch gate"
+  ],
+  "no_native_or_ref_action": true
+}

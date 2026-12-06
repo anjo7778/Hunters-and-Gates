@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "ad4_metro_geometry_and_timetable_decision",
+  "source": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442"
+  },
+  "decision": "No geometry, anchor, path-preference, schedule, or timer correction is cleared by these inputs. The pre-journey initial placement is a plausible correction site only after its orientation/support premise is proved.",
+  "actual_episode": {
+    "terminal": "TOTAL deadline while waiting for a real empty charter aircraft with open doors; metro legs completed",
+    "native_authority_analysis": "91a1016dbf2a068c06cacd0b19fe1a06ecca6c7d",
+    "report_identity": {
+      "size_bytes": 1653732,
+      "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+      "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+    },
+    "geometry_slice_manifest": {
+      "size_bytes": 1849,
+      "sha256": "143d4ea583072ee2835a885c014900506db5d9a8ce174e20e04f611ebc19316a",
+      "git_blob": "d4d0bacfa291b792d83975f21615ba1c324fb398"
+    },
+    "metro_native_wait_identity": {
+      "size_bytes": 162585,
+      "sha256": "d0da57fc5682a8e7e6cc4e3f240a13c0fb2e11d7d01356da733bea90d2e5e1c5",
+      "git_blob": "8ba5c864eba6666fed802bfffec3cea4441b5994"
+    }
+  },
+  "findings": [
+    {
+      "subject": "Initial anchor",
+      "fact": "Stop.boarding() selects the global positive perpendicular flank. append357–361 positions the original paid actor there before setting inJourney. Actual first eligible metro door was observed from [290.5,85,-190.5]; its supported goal was [285.5,85,-191.5].",
+      "source": "rail_plan20–29; transit350–363; exact supported_approach/fresh_window"
+    },
+    {
+      "subject": "Actual fresh-window sequence",
+      "fact": "Supported goal at client tick35104, actual crouched hold35106, observed multiplier -1 closure marker35118, same-door fresh revalidation59049, first standing-forward phase59051. These are retained phase observations, not a wall-duration calculation or proof of continuous native door state.",
+      "source": "fresh_window4 full rows and supported_approach6 first phases"
+    },
+    {
+      "subject": "Why an extra service opportunity was required",
+      "fact": "The original guide treats a height-changing approach as preparation, retains the exact door/goal/support, and requires held + observed closure + same-door revalidation before another ordinary input. This follows the current source safety rule. Removing that rule or widening its geometry tolerances is not justified.",
+      "source": "transit1225–1280 and717–738"
+    },
+    {
+      "subject": "Both platforms exist by design",
+      "fact": "The train generator writes both ± flanks at the same platform block Y and separate ground-access stairs. Its comment attributes two-sided construction to reversed one-sided doors. That comment is design rationale, not a verified installed orientation formula.",
+      "source": "rail_generation92–120"
+    },
+    {
+      "subject": "Paid route does not encode a unique native car pose",
+      "fact": "One native route contains A→B→A. Both paid /0 and /1 routes retain the same link. Native route ID plus ordered origin/destination establish itinerary membership, but the examined code does not prove how installed reversal/path traversal fixes car/model doorway orientation before placement. Current door selection computes the world target from actual getVehicleCarsAndPositions(), getReversed(), bogie poses and cached door boxes.",
+      "source": "rail_server161–198; transit179–183,593–638"
+    },
+    {
+      "subject": "Height/proximity guards",
+      "fact": "Both generated flanks use the same Y, so a correctly proven opposite-flank initial anchor need not change the original origin-Y−0.65 threshold. However the exact alternate point must still satisfy the original noCollision and synchronization checks, planner/platform support predicates and all later approach/door checks. Existing drift diagnostics are still referenced to Stop.boarding(); no alternate point is approved.",
+      "source": "transit357–363,680–695,1433–1439"
+    },
+    {
+      "subject": "Common-apron or flat-detour alternative",
+      "fact": "This train generator adds separate flank strips and same-flank stair connectors, not a platform-height bridge/end apron across the running corridor. The running deck lies one block lower. This explains the available source geometry but does not exclude unrelated actual world surfaces. No retained collision-clear flat path or common same-Y anchor to both flanks is proven. Original path search permits ±1.01 height changes and uses length + 0.25×absolute rise, not a flat-route preference.",
+      "source": "rail_generation39–57,92–120; rail_plan83–100; planner23–76"
+    },
+    {
+      "subject": "Timetable bound",
+      "fact": "The exact frozen schedules reproduce residual603634 + rotation1603464, rounded to2207100 ms. The completed leg consumed1446000 ms of native time, last retained wall elapsed1462127 ms, with761100 ms native budget remaining. The bound never promises the first observed service opportunity, fixes no incidental native-ID order, and does not substitute the paid departure cycle for the actual train.",
+      "source": "bound full body; timetable98–138; metro1 exact slice"
+    }
+  ],
+  "remaining_discriminator": {
+    "for_directional_anchor": "An exact installed orientation/reversal-to-door-side rule for the selected ordered platform leg, or an already-available original pre-placement native pose that fixes the side, plus actual support/collision validity at the alternate anchor. Later open-door evidence alone does not establish that earlier premise.",
+    "for_common_anchor": "An existing same-height generated/actual support connection and collision-clear loaded path to both sides within the original radius64/4096-expansion/256-node bounds. None is demonstrated by these inputs.",
+    "selection": "No additional static extraction or native diagnostic is selected by this receipt. Existing conditional getter adapter remains unselected."
+  },
+  "preserved": [
+    "original paid ticket and actor",
+    "only existing initial relocation boundary",
+    "ordinary supported input guidance",
+    "fresh-window and exact same-door gates",
+    "native timetable/clock, 50ms quantum and all fixed deadlines",
+    "original loaded-region/path bounds",
+    "native admission and authoritative boarding",
+    "normal cleanup"
+  ],
+  "verification": {
+    "kind": "pure static identity/source-span/arithmetic checks",
+    "checks": 143,
+    "source_spans": 25,
+    "source_service_metadata": {
+      "size_bytes": 52376,
+      "sha256": "5686db8e0d27fbb8c69f5eb441b8fcde950402a2a9702fbb22091d4faa1b7010",
+      "git_blob": "9c8b53ea2df69671461a1354bc7d1350df6168bc"
+    },
+    "current_path_fragments": {
+      "size_bytes": 2211,
+      "sha256": "3e8fc7902385919d20daa659fbc98939ffc60e4569f0a62502088e498d327ed7",
+      "git_blob": "e0539151a4f5c175b6086550057e05eca75f7b03"
+    },
+    "parser_reinvoked": false,
+    "native_or_archive_actions": false
+  },
+  "limits": [
+    "Original report remains CI/root custody; these exact raw slices are tied to its full identity by CI's slice manifest.",
+    "No one-to-one timing join from client ticks to server ticks or wall time.",
+    "Native A→B→A route plus origin/destination does not by itself prove installed car orientation/reversal to model doorway mapping.",
+    "Source comments about side reversal are design rationale, not a substitute for installed transformation evidence.",
+    "No actor, path, input, native timetable, timeout, schedule, admission or freshness guard is changed.",
+    "The train generator itself has no platform-height cross-flank end/apron; existence of another actual safe flat detour is unproved, not disproved."
+  ]
+}

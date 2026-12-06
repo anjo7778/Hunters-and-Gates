@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "PR206_progress25_readback",
+  "pr": 206,
+  "body": {
+    "size_bytes": 25731,
+    "sha256": "3339e611d84a824cff53af3aa3089b0cedec09e467774d86de1033b4ddd2c1d7",
+    "git_blob": "356b24583957557fc7c893002aeef5c5ed3a01df"
+  },
+  "intent": {
+    "size_bytes": 1418,
+    "sha256": "5caf4c9496a4b2ba79371ca02114b4f027d094f581b3af03b3b27ce7406028fb",
+    "git_blob": "772129afa80a1a7127ea409363c7280d967e936b"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "merge_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "updated_at": "2026-12-05T16:15:02Z",
+  "body_exact": true,
+  "protected_suffix_exact": true,
+  "native_acceptance": false
+}

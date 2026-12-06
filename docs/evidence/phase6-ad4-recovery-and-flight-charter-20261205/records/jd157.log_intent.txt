@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root-exclusive-original-journey-diagnostic-job-log-intent",
+  "at_utc": "2026-12-05 13:34:01 UTC",
+  "owner": "/root",
+  "run_id": 47521769408,
+  "job_id": 145679491520,
+  "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "terminal": {
+    "size_bytes": 21923,
+    "sha256": "4bdf1a87f3aa1679ccbc78e32acf21716701de2f45cc82aa0ebfb794982c1f0e",
+    "git_blob": "b7bbbe6f332d001d161f5a075555da39d5c5d080"
+  },
+  "source_binding": {
+    "size_bytes": 4489,
+    "sha256": "f89fa89a15f7c87c30a21b8bc3a931c6c773ac777cd5276be4413aa4285561e9",
+    "git_blob": "2ebe4d96f74705f163b369f708ed46fc52aee896"
+  },
+  "registration": {
+    "size_bytes": 17288,
+    "sha256": "b63455ba65153ddaf78accd6b221e5669c3007e7f556954182edc43db08442fc",
+    "git_blob": "e68d51053f370b1bcfb5f5ef7bc4e8dee201a819"
+  },
+  "maximum_attempts": 1,
+  "retry_allowed": false,
+  "save_complete_unmodified_body_before_analysis": true
+}

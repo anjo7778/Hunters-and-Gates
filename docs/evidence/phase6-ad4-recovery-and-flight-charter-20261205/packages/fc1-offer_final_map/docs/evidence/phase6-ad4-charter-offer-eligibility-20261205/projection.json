@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "charter_offer_eligibility_complete_old_plus_new_projection",
+  "source_helper": {
+    "size_bytes": 26576,
+    "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+    "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+  },
+  "script": {
+    "size_bytes": 2707,
+    "sha256": "7e6dd703ed4e9c69c1e822b64d66c183bd0b9564235597c34f09e71ee7edb1c8",
+    "git_blob": "3b1b9968ec49a72b6500d36b59b63ce12804c1cf"
+  },
+  "old_ascii": {
+    "size_bytes": 8185,
+    "sha256": "6cd8e8f3907e3413e25ed0a9aadf7b8b45c8a423812874bf1ed835ee63c1f2bf",
+    "git_blob": "1254382de6559d734020ad27b3abbc2da95c1252"
+  },
+  "old_escaped": {
+    "size_bytes": 18505,
+    "sha256": "29df28a923248f30690972a52c8e1a761542e933df4c514a254fce5d5ad79021",
+    "git_blob": "30d15e67f7a13d2e429ca702507468f9950de7d3"
+  },
+  "actual_raw_component": {
+    "size_bytes": 6722,
+    "sha256": "82849386412fb92bf9b4c47f89149df660ee339c6e3e0f867c9abb8468edb250",
+    "git_blob": "65aeae7826e14c6875a6af840e2aa04c7bce5613"
+  },
+  "unchanged_limits": {
+    "bytes": 8192,
+    "lines": 512
+  },
+  "cases": {
+    "actual_recovered_plus_max_ascii": {
+      "identity": {
+        "size_bytes": 4711,
+        "sha256": "d739165e487178c0cad0b803a6d0c497fb0d07b45aba1c14cbbae5f8de176e7d",
+        "git_blob": "4b36465271dcace3efa6ee1c9e1453d9030463d2"
+      },
+      "original_compact": {
+        "size_bytes": 3669,
+        "sha256": "c682ea8fda04b612f73ae7c1debda04f778654346cbdaa22a2adc04c82ab5d84",
+        "git_blob": "582ffea8a6a0636c89efda026b5f4a757efbeeb6"
+      },
+      "all_old_values_preserved": true,
+      "added_bytes": 1042,
+      "lines": 1,
+      "refused": false,
+      "emitted_identity": {
+        "size_bytes": 4711,
+        "sha256": "d739165e487178c0cad0b803a6d0c497fb0d07b45aba1c14cbbae5f8de176e7d",
+        "git_blob": "4b36465271dcace3efa6ee1c9e1453d9030463d2"
+      },
+      "parent_pretty_bytes": 8526,
+      "maximum_count": 65535,
+      "first_latest_rows": 2,
+      "scope": "Static serialization widths only, not invented native observations or Java/Gson execution. Compact gate unchanged; later parent pretty printing is outside this gate.",
+      "value": {
+        "size_bytes": 4711,
+        "sha256": "d739165e487178c0cad0b803a6d0c497fb0d07b45aba1c14cbbae5f8de176e7d",
+        "git_blob": "4b36465271dcace3efa6ee1c9e1453d9030463d2"
+      },
+      "emitted": {
+        "size_bytes": 4711,
+        "sha256": "d739165e487178c0cad0b803a6d0c497fb0d07b45aba1c14cbbae5f8de176e7d",
+        "git_blob": "4b36465271dcace3efa6ee1c9e1453d9030463d2"
+      }
+    },
+    "actual_recovered_plus_max_escaped": {
+      "identity": {
+        "size_bytes": 5191,
+        "sha256": "21f1f31b1b7756fc8a097d2f3869cf0c9ea4b572dfa40e0e18dae711c8790ed3",
+        "git_blob": "9acad79e60357dd48b251c128ecb139e5661583a"
+      },
+      "original_compact": {
+        "size_bytes": 3669,
+        "sha256": "c682ea8fda04b612f73ae7c1debda04f778654346cbdaa22a2adc04c82ab5d84",
+        "git_blob": "582ffea8a6a0636c89efda026b5f4a757efbeeb6"
+      },
+      "all_old_values_preserved": true,
+      "added_bytes": 1522,
+      "lines": 1,
+      "refused": false,
+      "emitted_identity": {
+        "size_bytes": 5191,
+        "sha256": "21f1f31b1b7756fc8a097d2f3869cf0c9ea4b572dfa40e0e18dae711c8790ed3",
+        "git_blob": "9acad79e60357dd48b251c128ecb139e5661583a"
+      },
+      "parent_pretty_bytes": 9006,
+      "maximum_count": 65535,
+      "first_latest_rows": 2,
+      "scope": "Static serialization widths only, not invented native observations or Java/Gson execution. Compact gate unchanged; later parent pretty printing is outside this gate.",
+      "value": {
+        "size_bytes": 5191,
+        "sha256": "21f1f31b1b7756fc8a097d2f3869cf0c9ea4b572dfa40e0e18dae711c8790ed3",
+        "git_blob": "9acad79e60357dd48b251c128ecb139e5661583a"
+      },
+      "emitted": {
+        "size_bytes": 5191,
+        "sha256": "21f1f31b1b7756fc8a097d2f3869cf0c9ea4b572dfa40e0e18dae711c8790ed3",
+        "git_blob": "9acad79e60357dd48b251c128ecb139e5661583a"
+      }
+    },
+    "old_all_fields_wide_ascii_plus_max": {
+      "identity": {
+        "size_bytes": 9227,
+        "sha256": "bda39408fe79121d6766009b3daa3496dbd500efd845fcd4e3312f1b86a748e8",
+        "git_blob": "8d549fbf3523168a8dfd50e6e02107fd407d3ccf"
+      },
+      "original_compact": {
+        "size_bytes": 8185,
+        "sha256": "6cd8e8f3907e3413e25ed0a9aadf7b8b45c8a423812874bf1ed835ee63c1f2bf",
+        "git_blob": "1254382de6559d734020ad27b3abbc2da95c1252"
+      },
+      "all_old_values_preserved": true,
+      "added_bytes": 1042,
+      "lines": 1,
+      "refused": true,
+      "emitted_identity": {
+        "size_bytes": 411,
+        "sha256": "8de3eafd1a6606f67b620071a39b031b94c56f79d006d53a837564c2b0b74526",
+        "git_blob": "b9f38772f3acd0009336afacfd701b6b342b7e87"
+      },
+      "parent_pretty_bytes": 548,
+      "maximum_count": 65535,
+      "first_latest_rows": 2,
+      "scope": "Static serialization widths only, not invented native observations or Java/Gson execution. Compact gate unchanged; later parent pretty printing is outside this gate.",
+      "value": {
+        "size_bytes": 9227,
+        "sha256": "bda39408fe79121d6766009b3daa3496dbd500efd845fcd4e3312f1b86a748e8",
+        "git_blob": "8d549fbf3523168a8dfd50e6e02107fd407d3ccf"
+      },
+      "emitted": {
+        "size_bytes": 411,
+        "sha256": "8de3eafd1a6606f67b620071a39b031b94c56f79d006d53a837564c2b0b74526",
+        "git_blob": "b9f38772f3acd0009336afacfd701b6b342b7e87"
+      }
+    },
+    "old_all_fields_wide_escaped_plus_max": {
+      "identity": {
+        "size_bytes": 20027,
+        "sha256": "63eb7733e14e317835ae110cdb0b801c3654f5ef23f2eaecada41221ea768b50",
+        "git_blob": "7619ce432947ff38145e870fc6b49723d37d2c2a"
+      },
+      "original_compact": {
+        "size_bytes": 18505,
+        "sha256": "29df28a923248f30690972a52c8e1a761542e933df4c514a254fce5d5ad79021",
+        "git_blob": "30d15e67f7a13d2e429ca702507468f9950de7d3"
+      },
+      "all_old_values_preserved": true,
+      "added_bytes": 1522,
+      "lines": 1,
+      "refused": true,
+      "emitted_identity": {
+        "size_bytes": 412,
+        "sha256": "91938cde86025e9ac45bebbe1ef93c1b53037c49effa7f9edf3eaf6b126015f7",
+        "git_blob": "0f6cfa98acf4c6ea9d80b4715858fcf5ee5b53d2"
+      },
+      "parent_pretty_bytes": 549,
+      "maximum_count": 65535,
+      "first_latest_rows": 2,
+      "scope": "Static serialization widths only, not invented native observations or Java/Gson execution. Compact gate unchanged; later parent pretty printing is outside this gate.",
+      "value": {
+        "size_bytes": 20027,
+        "sha256": "63eb7733e14e317835ae110cdb0b801c3654f5ef23f2eaecada41221ea768b50",
+        "git_blob": "7619ce432947ff38145e870fc6b49723d37d2c2a"
+      },
+      "emitted": {
+        "size_bytes": 412,
+        "sha256": "91938cde86025e9ac45bebbe1ef93c1b53037c49effa7f9edf3eaf6b126015f7",
+        "git_blob": "0f6cfa98acf4c6ea9d80b4715858fcf5ee5b53d2"
+      }
+    }
+  },
+  "scope": "Complete original value union plus bounded two finished-body rows at maximal scalar widths. All original fields/values are preserved. Width fixtures are not native observations. Compact JSON guard is preserved; later parent pretty printing is outside it. No Java/Gson/runtime execution.",
+  "supersedes_projection": {
+    "size_bytes": 7337,
+    "sha256": "96405cb078c3af46fca2c6378b87633a0446cbf572b31857cce9e72e48915d61",
+    "git_blob": "9032da4c8b793e3954828924f9e7fa9e2a3bf1c9"
+  },
+  "correction": "Width fixtures now use false/false for the new saturated/observer_error fields: each is one byte wider than true; adds four bytes across two rows. No source, bounds or old-field changes."
+}

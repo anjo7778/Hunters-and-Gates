@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "map_only_two_target_update_proof",
+  "input": {
+    "size_bytes": 16396,
+    "sha256": "2e9ba0d0bac25041ff929d8ac8f569ab01de03d2f7cf181c1b10dec7511f5443",
+    "git_blob": "4985bf85cae64669938b865ab3ea0d1542e22792"
+  },
+  "output": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "base": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "rows": 31,
+  "changed_target_rows": 2,
+  "unchanged_complete_rows": 29,
+  "canonical_before_tuples_preserved": 31,
+  "additions": 17,
+  "replacements": 14,
+  "deletions": 0,
+  "canonical_workflows_to_preserve": 19,
+  "diagnostic_workflows_included": 0,
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "beforeSha": null,
+      "prior_target": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "target": "5ec8fcef1238577d08e899420fa7e8dca94e80b6",
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "beforeSha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "prior_target": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "target": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36"
+    }
+  ],
+  "preserved_pins": {
+    "core": "20d185b9eb119f73d64054209d195798aa3f29c9",
+    "society": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee",
+    "build": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+  },
+  "selected": false,
+  "ready": false,
+  "source_body_edits": 0,
+  "tree_operations": 0,
+  "ref_operations": 0,
+  "native_launches": 0,
+  "original_requests": 0,
+  "scope": "V8 map and complete cached-source identity checks only; not Java compilation or native validation."
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "journey-charter-terminal-source-binding",
+  "candidate": {
+    "sha": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "node_id": "C_kwDOWB8r6NoAKGYyMDVmZDFjOGIzZjYzMzI5ODM2MTZjNzdhZjgxYjY5NTczNDVhODU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f205fd1c8b3f6332983616c77af81b6957345a85",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f205fd1c8b3f6332983616c77af81b6957345a85",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T12:43:03Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T12:43:03Z"
+    },
+    "tree": {
+      "sha": "8c53787058e3c79c72a8d1511447913462190a61",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/8c53787058e3c79c72a8d1511447913462190a61"
+    },
+    "message": "Observe original Journey charter availability and frozen publication without changing native conditions",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "base": {
+    "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "node_id": "C_kwDOWB8r6NoAKDE1N2FmNDlmM2Y4MDczODQzYzZiYjVhODlkNzBkZjNkYzM0ZWMyYTU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T08:32:27Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T08:32:27Z"
+    },
+    "tree": {
+      "sha": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/ca4794a21569a009b603cb62645822dd3f20840b"
+    },
+    "message": "Fix Phase 6 native collection and acceptance fixtures with reviewed observations",
+    "parents": [
+      {
+        "sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-journey-charter-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoAT3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1qb3VybmV5LWNoYXJ0ZXItb2JzZXJ2YXRpb24tMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-journey-charter-observation-20261205",
+    "object": {
+      "sha": "f205fd1c8b3f6332983616c77af81b6957345a85",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f205fd1c8b3f6332983616c77af81b6957345a85"
+    }
+  },
+  "full_plan": {
+    "git_blob": "0fd10d5bd8a8ba4253c6b70cc574e582f7e00430",
+    "size_bytes": 3296821,
+    "sha256": "198df6c2ccdfac945a40089031d8d58f0c3a48b3072056565a828feadfbb1d88"
+  },
+  "root_proof": {
+    "size_bytes": 3105,
+    "sha256": "cd66f4ac8d2b999d49fadc33c7c30538a1a6166645293ff368042221e1a774e9",
+    "git_blob": "888182db91158ae149b1d993cd91b5ef7980de9f"
+  },
+  "concrete_peer": {
+    "size_bytes": 3260,
+    "sha256": "4bb31ac6ae84cc63647c9ad10a2bc3eb6d62ffbdab351e4aa479549f6af46584",
+    "git_blob": "9d013c781469630ddf4f0383baa6eea2713091b7"
+  },
+  "terminal": {
+    "size_bytes": 21923,
+    "sha256": "4bdf1a87f3aa1679ccbc78e32acf21716701de2f45cc82aa0ebfb794982c1f0e",
+    "git_blob": "b7bbbe6f332d001d161f5a075555da39d5c5d080"
+  },
+  "qualifying_run": false
+}

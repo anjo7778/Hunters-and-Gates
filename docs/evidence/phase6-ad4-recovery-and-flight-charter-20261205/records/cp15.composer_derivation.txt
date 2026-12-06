@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "CP15_fixed_identity_composer_derivation",
+  "base": {
+    "size_bytes": 15025,
+    "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+    "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+  },
+  "derived": {
+    "size_bytes": 15025,
+    "sha256": "fafa266fb8adac3b8a6a0da6def7fbb5a08e7bbc9edbafdac20b81d1ed5ffa30",
+    "git_blob": "dd1661d8f768bd0559f4ffd723058cf551dd62dd"
+  },
+  "parent_projection": {
+    "size_bytes": 2393166,
+    "sha256": "4af82e5dcda205bf4af9e60c9f1da05ac46e9a43d3ba2226fec426673df35c17",
+    "git_blob": "f54fb09e663e8043af8ce0c9ea8d67f0a1305299"
+  },
+  "sequential_spans": [
+    {
+      "at": 596,
+      "before": "{\"size_bytes\":2341888,\"sha256\":\"4df407bfdc357783052d8ac3ff3a2d1026a39e172bd5c2d21b463f988bdd8212\",\"git_blob\":\"fc3553f4e73235a6aa92519f66ddd508ff325731\"}",
+      "after": "{\"size_bytes\":2393166,\"sha256\":\"4af82e5dcda205bf4af9e60c9f1da05ac46e9a43d3ba2226fec426673df35c17\",\"git_blob\":\"f54fb09e663e8043af8ce0c9ea8d67f0a1305299\"}"
+    },
+    {
+      "at": 424,
+      "before": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+      "after": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b"
+    },
+    {
+      "at": 479,
+      "before": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+      "after": "e248bdd491e7f066834bf7227db6c2b650a496be"
+    },
+    {
+      "at": 536,
+      "before": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+      "after": "c91a4888b1552bd1c2afa677facb793ae4cc64e1"
+    },
+    {
+      "at": 338,
+      "before": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/",
+      "after": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/"
+    },
+    {
+      "at": 14120,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 10496,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 9472,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 1282,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 1255,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 1109,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 962,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 325,
+      "before": "CP14",
+      "after": "CP15"
+    },
+    {
+      "at": 1030,
+      "before": "p6.cp14.",
+      "after": "p6.cp15."
+    }
+  ],
+  "full_inverse_exact": true,
+  "partition_reader_unchanged": "cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84",
+  "logic_changes": 0,
+  "tree_ref_or_execution": false
+}

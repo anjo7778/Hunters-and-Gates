@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "flight_charter_single_atomic_branch_create_intent",
+  "at_utc": "2026-12-05 22:33:11 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-flight-charter-observations-20261205",
+  "commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "explicit_absence": {
+    "size_bytes": 2518,
+    "sha256": "a7045e675b88ff600789f02c5a7837801d4e6818b12ee6adf615d58443c401f6",
+    "git_blob": "d0a503c318a378a7871960e07e05fd93a08d9ca6"
+  },
+  "contract": {
+    "size_bytes": 5063,
+    "sha256": "7ba50d249867ddc53866f47065efb14d7895fd5b46cd66b09f2d3e9f547ef957",
+    "git_blob": "a471b48536a3bf52603b44ca25039f13675f1840"
+  },
+  "maximum_creates": 1,
+  "maximum_native_launches": 1,
+  "rerun_allowed": false,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_artifact_budget_allocated": false
+}

@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "kind": "ad4_timing_exact_source_spans",
+  "sources_current_tuple_receipt": {
+    "size_bytes": 3976,
+    "sha256": "7d2887b0168e9993f090a6be1480c1a21035e7a0de797abdbbf10fc22911eabb",
+    "git_blob": "8f6cdf0711bd0295590b0460a1e0735cbd3621fa"
+  },
+  "scope": "Repository sources are bound to actual ad4. MinecraftServer is retained historical individually matched supporting source1367e440; no new installed-byte equality is claimed.",
+  "spans": [
+    {
+      "name": "world_total_clock",
+      "source_role": "world_source",
+      "source_identity": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines_inclusive": [
+        72,
+        86
+      ],
+      "utf16_start": 3409,
+      "utf16_end_exclusive": 4770,
+      "utf8_start": 3409,
+      "utf8_end_exclusive": 4770,
+      "literal_identity": {
+        "size_bytes": 1361,
+        "sha256": "b600f767f66c17f7b827e3f4c0e63ad0d191b006361ee7f4599874fecd39d603",
+        "git_blob": "2e83f911a4ea7d6cb01e8fedbf3b64eb636a49f7"
+      },
+      "literal": "    private static final boolean FERRY_ONLY=Boolean.getBoolean(\"huntersgates.modernFerrySmoke\");\n    private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger(\"huntersgates.modernCountries\",2),\n            Integer.getInteger(\"huntersgates.modernCountrySize\",1024),Integer.getInteger(\"huntersgates.modernRegionals\",1));\n    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;\n    private final long seed=Long.parseLong(System.getProperty(\"huntersgates.modernSeed\",\"24\"));\n    private final String generationOrder=System.getProperty(\"huntersgates.modernOrder\",\"\");\n    private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);\n    private volatile Throwable generationFailure;\n    private volatile Map<String,Object> orderEvidence=Map.of();\n    private final Minecraft mc=Minecraft.getInstance();\n    private final Path output=mc.gameDirectory.toPath().resolve(\"modern-evidence\");\n    private final long started=System.nanoTime();\n    private final CityFixtureWatchdog watchdog;\n    private final JourneyCharterAvailabilityObservation charterObservation;\n    private final RailBoardingControllerObservation railControllerObservation;\n"
+    },
+    {
+      "name": "world_native_progress",
+      "source_role": "world_source",
+      "source_identity": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines_inclusive": [
+        158,
+        168
+      ],
+      "utf16_start": 9406,
+      "utf16_end_exclusive": 10447,
+      "utf8_start": 9406,
+      "utf8_end_exclusive": 10447,
+      "literal_identity": {
+        "size_bytes": 1041,
+        "sha256": "e1572701fbb413b6ea2c2617e5b271ab067766be9ea88f7329fb5eb4f88cec39",
+        "git_blob": "f166b900936335fd0969d4ba3261f6b9b68eff44"
+      },
+      "literal": "    private void plan(){\n        var journeyHarness=new RenderedModernRoadJourneys.Harness(){\n            public Minecraft mc(){return mc;}\n            public void action(String name,Runnable action){RenderedModernWorldSmoke.this.action(name,action);}\n            public void waitFor(String name,BooleanSupplier condition){RenderedModernWorldSmoke.this.waitFor(name,condition);}\n            public void nativeWaitFor(String name,BooleanSupplier condition){steps.add(new Step(name,()->{},condition,true));}\n            public boolean nativeWaitProgress(String name,long entry,long limit,long current,long observedAt){\n                check(step!=null&&step.nativeClock&&step.name.equals(name),\"Native progress belongs to a different fixture step\");\n                return watchdog.nativeProgress(stepToken,entry,limit,current,observedAt);\n            }\n            public void nativeWaitEvidence(String name,Map<String,Object> values){if(values.isEmpty())nativeWaitEvidence.remove(name);else nativeWaitEvidence.put(name,Map.copyOf(values));}\n"
+    },
+    {
+      "name": "world_step_and_memory",
+      "source_role": "world_source",
+      "source_identity": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines_inclusive": [
+        535,
+        589
+      ],
+      "utf16_start": 48947,
+      "utf16_end_exclusive": 54274,
+      "utf8_start": 48947,
+      "utf8_end_exclusive": 54274,
+      "literal_identity": {
+        "size_bytes": 5327,
+        "sha256": "c6f003fa31b1427a5dc4bf69e3c180dcc7584ef72cdcf4ad85dc52d997ffa5d8",
+        "git_blob": "c9de9c333af47402a8a887dbbc6a548f426488f9"
+      },
+      "literal": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n            if(generationFailure!=null)throw new IllegalStateException(\"Modern generation-order load failed\",generationFailure);\n            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){\n                sampleMemory();\n                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();\n                report(\"running\",null);\n            }\n            if(mc.screen!=null&&mc.screen.getClass().getName().equals(\"org.mtr.screen.BetaWarningScreen\")){\n                // The exact pinned client requires twenty seconds of visible warning\n                // before its ordinary Escape handler accepts acknowledgement.\n                if(betaWarningSeen==0){betaWarningSeen=System.nanoTime();LOG.info(\"Modern verification: displaying native MTR beta warning\");}\n                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){var warning=mc.screen;warning.keyPressed(256,0,0);if(mc.screen!=warning)passed.add(\"acknowledged the visible native MTR beta warning through Escape\");}\n                return;\n            }\n            if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable(\"selectWorld.warning.experimental.title\"))||s.getTitle().equals(Component.translatable(\"selectWorld.warning.deprecated.title\")))){click(Component.translatable(\"gui.yes\").getString());return;}\n            if(dismissTutorial())return;\n            if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable(\"selectWorld.backupJoinSkipButton\"))).findFirst().orElseThrow().onPress();return;}\n            if(step==null&&!armNextStep())return;\n            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}\n            if(step.done.getAsBoolean()){\n                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;\n                // Arm the next deadline before yielding to rendering or world\n                // startup. A stalled frame between steps must not escape the\n                // per-step limit and run until the much longer suite deadline.\n                armNextStep();\n            }\n        }catch(Throwable error){fail(error);}finally{activeTick=false;}\n    }\n    private boolean armNextStep(){\n        step=steps.poll();\n        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report(\"passed\",null);LOG.info(\"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots\",passed.size(),screenshots.size());mc.stop();return false;}\n        LOG.info(\"Modern verification: {}\",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;\n        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);\n        RailBoardingControllerObservation.step(railControllerObservation,stepToken);\n        stepNeedsStart=true;report(\"running\",null);return true;\n    }\n    private boolean dismissTutorial(){\n        String name=mc.screen==null?\"\":mc.screen.getClass().getName();boolean society=name.equals(\"com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen\"),system=name.equals(\"com.nexs.sls.client.SLSTutorialWelcomeScreen\");if(!society&&!system)return false;\n        var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;\n        check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,\"Native tutorial Later handler failed\");return true;\n    }\n    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error(\"HUNTERS_GATES_MODERN_SMOKE_FAILED at {}\",step==null?\"startup\":step.name,error);report(\"failed\",error.toString());mc.stop();}\n    private void sampleMemory(){\n        memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();\n        long collections=0,collectionMillis=0;\n        for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){\n            collections+=Math.max(0,gc.getCollectionCount());collectionMillis+=Math.max(0,gc.getCollectionTime());\n        }\n        if(memorySamples.size()==180)memorySamples.removeFirst();\n        memorySamples.add(Map.of(\"elapsed_seconds\",(memorySampleAt-started)/1_000_000_000L,\n                \"heap_used_bytes\",heap.getUsed(),\"heap_committed_bytes\",heap.getCommitted(),\"heap_max_bytes\",heap.getMax(),\n                \"gc_collections\",collections,\"gc_millis\",collectionMillis,\"step\",step==null?\"startup\":step.name));\n"
+    },
+    {
+      "name": "world_report_scope",
+      "source_role": "world_source",
+      "source_identity": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines_inclusive": [
+        591,
+        614
+      ],
+      "utf16_start": 54280,
+      "utf16_end_exclusive": 57669,
+      "utf8_start": 54280,
+      "utf8_end_exclusive": 57669,
+      "literal_identity": {
+        "size_bytes": 3389,
+        "sha256": "c00661e82cfded52299ee2970d66633a339c1a1886b9ea7a4fda75b53f120792",
+        "git_blob": "8bb15164e2fd9d32b199afb252eedd853635a044"
+      },
+      "literal": "    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);\n        RailBoardingControllerObservation.appendFrozen(evidence,watchdog);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n"
+    },
+    {
+      "name": "watchdog_frozen_failure",
+      "source_role": "watchdog_source",
+      "source_identity": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "lines_inclusive": [
+        258,
+        303
+      ],
+      "utf16_start": 12890,
+      "utf16_end_exclusive": 16246,
+      "utf8_start": 12890,
+      "utf8_end_exclusive": 16246,
+      "literal_identity": {
+        "size_bytes": 3356,
+        "sha256": "9d33ece138d20ed852fa53ccca59bf14f6d63fc9e694ea474116a0aba9a391c1",
+        "git_blob": "4a0230739d517653433de509cf6feaf72d7a0765"
+      },
+      "literal": "    private void timedOut(Timeout timeout) {\n        // A stuck logging system, filesystem or management bean must not defeat\n        // the independent deadline. This backup exists only after expiry and\n        // cannot keep the JVM alive. Neither path runs normal shutdown hooks.\n        Thread terminator = new Thread(() -> {\n            long until = System.nanoTime() + DIAGNOSTIC_GRACE_NANOS;\n            while (System.nanoTime() - until < 0) LockSupport.parkNanos(until - System.nanoTime());\n            terminateDisposableJvm();\n        }, \"HuntersGates-city-fixture-timeout-exit\");\n        terminator.setDaemon(true);\n        terminator.start();\n        String diagnostic = \"diagnostic-watchdog-\" + fixture.label + \".txt\";\n        closeCharterObservation();\n        closeRailControllerObservation();\n        try {\n            synchronized (reportLock) {\n                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();\n                failed.addProperty(\"status\", \"failed\");\n                failed.addProperty(\"recorded_at\", Instant.now().toString());\n                failed.addProperty(\"current_step\", timeout.step());\n                failed.addProperty(\"error\", \"Disposable city fixture watchdog: \" + timeout.reason() + \" deadline exceeded\");\n                JsonObject details = new JsonObject();\n                details.addProperty(\"reason\", timeout.reason());\n                details.addProperty(\"step_sequence\", timeout.sequence());\n                details.addProperty(\"step_elapsed_ms\", timeout.stepElapsed() / 1_000_000L);\n                details.addProperty(\"total_elapsed_ms\", timeout.totalElapsed() / 1_000_000L);\n                details.addProperty(\"step_limit_ms\", deadlines.stepLimit / 1_000_000L);\n                details.addProperty(\"total_limit_ms\", deadlines.totalLimit / 1_000_000L);\n                details.addProperty(\"diagnostic_file\", diagnostic);\n                details.addProperty(\"evidence_scope\", \"last completed report; no post-timeout world queries\");\n                failed.add(\"watchdog\", details);\n                try{\n                    String charterJson=charterObservationJson();\n                    if(charterJson!=null){\n                        failed.add(\"journey_charter_availability_observation\",JsonParser.parseString(charterJson));\n                        details.addProperty(\"charter_observation_scope\",\"separately timestamped last frozen transition; publication closed at timeout; no world or future query\");\n                    }\n                }catch(Throwable error){details.addProperty(\"charter_observation_error\",symbol(error.getClass().getName()));}\n                try{\n                    String controllerJson=railControllerJson();\n                    if(controllerJson!=null){\n                        failed.add(\"rail_boarding_controller_observation\",JsonParser.parseString(controllerJson));\n                        details.addProperty(\"rail_controller_observation_scope\",\"last frozen scalar transition; publication closed at timeout; no world or future query\");\n                    }\n                }catch(Throwable error){details.addProperty(\"rail_controller_observation_error\",symbol(error.getClass().getName()));}\n                writeAtomically(output.resolve(\"result.json\"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));\n"
+    },
+    {
+      "name": "watchdog_progress_clock",
+      "source_role": "watchdog_source",
+      "source_identity": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "lines_inclusive": [
+        430,
+        477
+      ],
+      "utf16_start": 24463,
+      "utf16_end_exclusive": 28138,
+      "utf8_start": 24463,
+      "utf8_end_exclusive": 28138,
+      "literal_identity": {
+        "size_bytes": 3675,
+        "sha256": "d2c12a5bdafdbf071ad19c45066836b5f2bceb184fae87e7b84fb715d63750a9",
+        "git_blob": "18ee3e04d4f44f024f47286f7eefe2fcc551287f"
+      },
+      "literal": "        /** Refresh only on an observed native clock advance for this exact step.\n         * Equal observations and late callbacks cannot extend a stalled step. */\n        boolean nativeProgress(long token,long entry,long limit,long current,long now){\n            return nativeProgress(token,entry,limit,current,now,now);\n        }\n        boolean nativeProgress(long token,long entry,long limit,long current,long observedAt,long now){\n            if(entry<0||limit<=entry||current<entry||(current-entry)%50!=0)\n                throw new IllegalArgumentException(\"Invalid native clock observation\");\n            while(true){\n                State previous=state.get();\n                if(previous.phase()!=Phase.ACTIVE||previous.sequence()!=token||previous.nativeClock()==null||previous.step().isEmpty())return false;\n                if(expire(previous,now)!=null)return false;\n                if(observedAt>now||observedAt<previous.stepStart())throw new IllegalArgumentException(\"Stale or future native observation time\");\n                var old=previous.nativeClock();\n                if(old.entry()>=0&&(entry!=old.entry()||limit!=old.limit()||current<old.current()))\n                    throw new IllegalArgumentException(\"Native wait identity, deadline or clock changed\");\n                if(old.entry()>=0&&current==old.current())return true;\n                long progressedAt=old.entry()>=0&&current>old.current()?observedAt:previous.stepStart();\n                State next=new State(token,previous.step(),progressedAt,Phase.ACTIVE,null,new NativeClock(entry,limit,current));\n                if(state.compareAndSet(previous,next))return expire(next,now)==null;\n            }\n        }\n        boolean completeStep(long token, long now) {\n            State previous = state.get();\n            return previous.phase() == Phase.ACTIVE && previous.sequence() == token && !previous.step().isEmpty()\n                    && expire(previous, now) == null\n                    && (previous.nativeClock()==null||previous.nativeClock().entry()>=0)\n                    && state.compareAndSet(previous, new State(token, \"\", 0, Phase.ACTIVE, null,null));\n        }\n        boolean finish(long now) {\n            while (true) {\n                State previous = state.get();\n                if (previous.phase() != Phase.ACTIVE) return previous.phase() == Phase.FINISHED;\n                if (expire(previous, now) != null) return false;\n                if (state.compareAndSet(previous, new State(previous.sequence(), previous.step(), previous.stepStart(), Phase.FINISHED, null,previous.nativeClock()))) return true;\n            }\n        }\n        Timeout expire(State observed, long now) {\n            if (observed.phase() != Phase.ACTIVE) return null;\n            long totalElapsed = now - totalStart;\n            long stepElapsed = observed.step().isEmpty() ? 0 : now - observed.stepStart();\n            String reason = totalElapsed > totalLimit ? \"total\"\n                    : observed.nativeClock()!=null&&observed.nativeClock().entry()>=0&&observed.nativeClock().current()>observed.nativeClock().limit()?\"native-schedule\"\n                    : !observed.step().isEmpty() && stepElapsed > stepLimit ? observed.nativeClock()==null?\"step\":\"native-clock-stall\" : null;\n            if (reason == null) return null;\n            Timeout timeout = new Timeout(observed.sequence(), observed.step().isEmpty() ? \"between fixture steps\" : observed.step(), reason, stepElapsed, totalElapsed);\n            return state.compareAndSet(observed, new State(observed.sequence(), observed.step(), observed.stepStart(), Phase.TIMED_OUT, timeout,observed.nativeClock())) ? timeout : null;\n        }\n"
+    },
+    {
+      "name": "serial_journeys",
+      "source_role": "transit_source",
+      "source_identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines_inclusive": [
+        292,
+        324
+      ],
+      "utf16_start": 16686,
+      "utf16_end_exclusive": 19070,
+      "utf8_start": 16686,
+      "utf8_end_exclusive": 19070,
+      "literal_identity": {
+        "size_bytes": 2384,
+        "sha256": "47a09eb7aa672b2d12e284e775281a5594a393b36ca68247d0595eb3ba041705",
+        "git_blob": "17fb0063a8c460297ffa4ee7a74ebbbe41891632"
+      },
+      "literal": "        h.receipt(\"air_pose_math\",Map.of(\"cases\",cases,\"points_per_case\",3,\"maximum_error\",maximumError,\"tolerance\",1e-5,\n                \"scope\",\"Geometry equivalence only; no native journey or movement acceptance\"));\n    }\n\n    public void appendJourneys(){\n        append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);\n    }\n    public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}\n    public void appendReloadVerification(){\n        h.serverAction(\"verify native passenger tickets after the real world reopen\",p->{\n            require(expectedJourneys>0&&completed.size()==expectedJourneys,\"Not every required native passenger journey completed\");\n            var state=TransportService.state(p.server);\n            for(Ride ride:completed){var saved=state.trip(ride.ticket);\n                require(saved!=null&&saved.status()==Status.ARRIVED&&saved.paid()==ride.paid&&saved.routes().equals(ride.saved.routes())\n                        &&saved.origin().equals(ride.origin.id())&&saved.destination().equals(ride.destination.id()),\"Reload changed native passenger receipt \"+ride.name);\n            }\n            h.receipt(\"native_passenger_reload\",Map.of(\"tickets\",completed.stream().map(r->r.ticket.toString()).toList(),\n                    \"arrived_count\",completed.size(),\"duplicate_ticket_count\",0,\"route_preload_requests\",0));\n        });\n    }\n\n    private void append(Ride ride,Ride reverse){\n        expectedJourneys++;\n        h.serverAction(\"select normally generated \"+ride.name+\" stops\",p->select(p,ride,reverse));\n        h.serverAwait(\"explore only \"+ride.name+\" endpoint footprints\",\n                p->ride.filter.equals(\"FERRY\")?exploreFerry(p):explore(p));\n        h.serverAwait(\"verify completed \"+ride.name+\" endpoints\",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));\n        ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+\" tickets\");\n        ui.uiAction(\"filter actual \"+ride.name+\" departures\",a->a.verb().equals(\"travel_mode\")&&a.value().equals(ride.filter));\n        if(ride.charter){\n            h.nativeWaitFor(\"wait for a real empty charter aircraft with open doors\",()->charterOffer(ride));\n            h.action(\"refresh actual private aircraft offer\",()->h.click(\"Refresh\"));\n        }\n"
+    },
+    {
+      "name": "prepared_window_gate",
+      "source_role": "transit_source",
+      "source_identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines_inclusive": [
+        717,
+        737
+      ],
+      "utf16_start": 52796,
+      "utf16_end_exclusive": 54534,
+      "utf8_start": 52796,
+      "utf8_end_exclusive": 54534,
+      "literal_identity": {
+        "size_bytes": 1738,
+        "sha256": "f691f81f047c046f9779b1db0614a6431a7b45a1ea327bcfc2245a240066f22e",
+        "git_blob": "6e56f247b1216d4a471b13cdb08c3ef344b2b898"
+      },
+      "literal": "        if(rail){\n            var prepared=leg.railPreparedWindow;\n            if(prepared!=null){\n                // A changed or merely absent candidate cannot authorize this\n                // held body to enter. The original selection above must freshly\n                // revalidate the same native door after its observed closure.\n                if(!prepared.held||!prepared.closed||!sameRailDoor(prepared.door,selected))return false;\n                recordRailPreparation(ride,leg,prepared,\"fresh_same_door_revalidated\",null);\n                leg.railPreparedWindow=null;leg.railHeightChangingApproach=false;\n            }\n            // Preserve the actual selected identity before any ordinary rail\n            // input can enter that body; native admission still decides boarding.\n            leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;\n            leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n            if(RailPassengerProtocolObservation.enabled())RailPassengerProtocolObservation.select(true,mc.player,\n                    ride.ticket,ride.name,ride.legs.indexOf(leg)+1,selected.vehicle,selected.car,selected.model);\n            if(!guideRailApproach(ride,leg,selected))return false;\n            setRailWaitingCrouch(false);\n            // Let the genuine input/posture update release crouch before the\n            // ordinary forward key can intersect an actual native doorway.\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()){stopWalking();return false;}\n"
+    },
+    {
+      "name": "prepared_window_creation",
+      "source_role": "transit_source",
+      "source_identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines_inclusive": [
+        1258,
+        1273
+      ],
+      "utf16_start": 94287,
+      "utf16_end_exclusive": 95485,
+      "utf8_start": 94287,
+      "utf8_end_exclusive": 95485,
+      "literal_identity": {
+        "size_bytes": 1198,
+        "sha256": "1475c62f4107dad67b7f611210ad7e8abf21f017ee8474f68b6b320f25bc8c82",
+        "git_blob": "3898dfe43043ff7d6107cfefe3eeb3aa8389d50a"
+      },
+      "literal": "        if(supported&&atAirDoorPad(door.target)){\n            if(!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return true;}\n            // A cross-bed approach spends this opening reaching a real platform\n            // goal. It must not start the native one-second position handshake\n            // at the tail of that same window.\n            if(firm&&mc.player.onGround()&&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                    &&Math.abs(goal.y-mc.player.getY())<.02){\n                var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);\n                if(support!=null){\n                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support);\n                    leg.railPreparedWindow=prepared;\n                    mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                    recordRailPreparation(ride,leg,prepared,\"supported_goal_prepared\",null);\n                    return false;\n                }\n"
+    },
+    {
+      "name": "charter_offer_flow",
+      "source_role": "transit_source",
+      "source_identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines_inclusive": [
+        1683,
+        1722
+      ],
+      "utf16_start": 128581,
+      "utf16_end_exclusive": 131734,
+      "utf8_start": 128581,
+      "utf8_end_exclusive": 131734,
+      "literal_identity": {
+        "size_bytes": 3153,
+        "sha256": "e06944feff71692fb253f7fcffb0b1bc41abab3ac1b2620af799322737741d6f",
+        "git_blob": "b5b25513408635e405bd98e69afca04644c363f7"
+      },
+      "literal": "    private boolean charterOffer(Ride ride) {\n        Leg leg=ride.legs.getFirst();leg.boardingStep=\"wait for a real empty charter aircraft with open doors\";\n        // This is the same native open-door window needed to board. Begin the\n        // approved immutable AIR observation before purchase, then retain its\n        // exact entry/deadline/history through actual ticketing and boarding.\n        nativeWait(ride,leg);\n        if(leg.nativeReading==null)return false;\n        if(ride.charterOfferPending!=null&&ride.charterOfferPending.isDone()) {\n            PrivateAirService.Offer offer;\n            try{offer=ride.charterOfferPending.join();}\n            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.consumeAbrupt(charterObservation,ride.charterOfferObservation,error);throw error;}\n            ride.charterOfferPending=null;\n            JourneyCharterAvailabilityObservation.consumed(charterObservation,ride.charterOfferObservation);ride.charterOfferObservation=null;\n            if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}\n        }\n        if(ride.charterOfferPending==null) {\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Charter availability lost its actual native player/server\");\n            UUID playerId=mc.player.getUUID();\n            var availabilityObserver=ride==charter?charterObservation:null;\n            var observation=JourneyCharterAvailabilityObservation.submit(availabilityObserver,\"offer\",playerId,0,0,0,0);\n            ride.charterOfferObservation=observation;\n            try{\n                ride.charterOfferPending=server.submit(()->{\n                    JourneyCharterAvailabilityObservation.serverBegin(availabilityObserver,observation);\n                    try{\n                        var player=server.getPlayerList().getPlayer(playerId);\n                        JourneyCharterAvailabilityObservation.lookup(availabilityObserver,observation,player!=null,player!=null&&player.server==server);\n                        require(player!=null,\"Actual charter customer absent\");\n                        String origin=ride.origin.id(),destination=ride.destination.id();\n                        JourneyCharterAvailabilityObservation.arguments(availabilityObserver,observation,origin,destination);\n                        JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);\n                        var offer=PrivateAirService.offer(player,origin,destination);\n                        JourneyCharterAvailabilityObservation.returnedOffer(availabilityObserver,observation,offer);\n                        return offer;\n                    }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}\n                });\n                JourneyCharterAvailabilityObservation.submitted(availabilityObserver,observation);\n            }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.submitAbrupt(availabilityObserver,observation,error);throw error;}\n        }\n        return false;\n"
+    },
+    {
+      "name": "native_wait_publication",
+      "source_role": "transit_source",
+      "source_identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines_inclusive": [
+        1724,
+        1804
+      ],
+      "utf16_start": 131740,
+      "utf16_end_exclusive": 139300,
+      "utf8_start": 131740,
+      "utf8_end_exclusive": 139300,
+      "literal_identity": {
+        "size_bytes": 7560,
+        "sha256": "6bbda75a118d2928b043cc1c1ee4467f198160521dd49ca5924120cc8b8c914a",
+        "git_blob": "0fe82a9486687407ec37557bf8140eabb532e266"
+      },
+      "literal": "    private boolean nativeWait(Ride ride,Leg leg){\n        if(!Objects.equals(leg.nativeObservationStep,leg.boardingStep)) {\n            // An old read may finish after the intervening ordinary menu steps.\n            // Drop only its future handle; the read has no mutations. Preserve\n            // the original observer, entry, deadline, wall start and history,\n            // then obtain a fresh timestamp for this new exact watchdog step.\n            leg.nativeObservationStep=leg.boardingStep;leg.nativePending=null;leg.nativeRequestedAt=0;\n            JourneyCharterAvailabilityObservation.detached(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;\n        }\n        if(airMode(ride)){\n            long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;\n            require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,\"Approved AIR boarding 45-minute wall limit exceeded\");\n        }\n        if(leg.nativePending!=null&&leg.nativePending.isDone()){\n            NativeTimetableObservation.Reading reading;\n            try{reading=leg.nativePending.join();}\n            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.consumeAbrupt(charterObservation,leg.nativeCallObservation,error);throw error;}\n            leg.nativePending=null;\n            JourneyCharterAvailabilityObservation.consumed(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;\n            long entryTick=((Number)reading.entry().get(\"entry_server_tick\")).longValue();\n            long elapsed=reading.nativeMillis()-reading.bound().entryMillis();\n            require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,\n                    \"Native surface clock is not the actual 50ms server-tick simulation\");\n            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),\"Native surface observation moved backwards\");\n            require(leg.nativeProgress.size()<4096,\"Native surface wait observation bound exceeded\");\n            if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();\n            var progress=new LinkedHashMap<String,Object>();progress.put(\"server_tick\",reading.serverTick());progress.put(\"native_millis\",reading.nativeMillis());\n            progress.put(\"wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L);progress.put(\"riding_native_vehicle\",reading.ridingVehicle());\n            if(airMode(ride))progress.put(\"native_fleet\",reading.fleet().stream().map(body->{\n                var compact=new LinkedHashMap<String,Object>();for(String key:List.of(\"vehicle\",\"siding\",\"on_route\",\"path_sections\",\"models\"))compact.put(key,body.get(key));return Map.copyOf(compact);\n            }).toList());\n            leg.nativeProgress.add(Map.copyOf(progress));\n            leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put(\"progress\",List.copyOf(leg.nativeProgress));\n            if(airMode(ride)){\n                if(leg.nativeProgress.size()==1)leg.nativeAirEntryDelayMillis=(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L;\n                facts.put(\"boarding_wall_limit_millis\",2_700_000L);facts.put(\"entry_wall_delay_millis\",leg.nativeAirEntryDelayMillis);\n                facts.put(\"boarding_wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L);\n            }\n            facts.put(\"schedule_revalidations\",leg.nativeProgress.size());facts.put(\"final_schedules\",reading.schedules());\n            facts.put(\"final_fleet\",reading.fleet());facts.put(\"final_client_visibility\",reading.clientVisibility());\n            if(!reading.ridingVehicle().isEmpty()){\n                facts.put(\"boarded_native_vehicle\",reading.ridingVehicle());facts.put(\"boarded_server_tick\",reading.serverTick());facts.put(\"boarded_native_millis\",reading.nativeMillis());\n            }\n            leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);\n            if(leg.nativeProgress.size()==1)LOG.info(\"Native passenger frozen timetable {}\",new com.google.gson.Gson().toJson(leg.nativeWait));\n            if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}\n        }\n        // The first authoritative riding read closes the native wait. Keep the\n        // existing client acknowledgement check, without leaving another\n        // server read queued after this fixture step completes.\n        if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;\n        long now=System.nanoTime();\n        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Native surface wait lost its actual server/player\");\n            var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;\n            var availabilityObserver=ride==charter?charterObservation:null;\n            var observation=JourneyCharterAvailabilityObservation.submit(availabilityObserver,\"reading\",playerId,requested,\n                    leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n            leg.nativeCallObservation=observation;\n            try{\n                leg.nativePending=server.submit(()->{\n                    JourneyCharterAvailabilityObservation.serverBegin(availabilityObserver,observation);\n                    try{\n                        var player=server.getPlayerList().getPlayer(playerId);\n                        JourneyCharterAvailabilityObservation.lookup(availabilityObserver,observation,player!=null,player!=null&&player.server==server);\n                        require(player!=null,\"Native surface passenger left during wait\");\n                        if(airMode(ride)){\n                            if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n                            JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);\n                            var reading=leg.airWaitObserver.read(player,requested);\n                            JourneyCharterAvailabilityObservation.returnedReading(availabilityObserver,observation,reading);\n                            return reading;\n                        }\n                        if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,\n                                ride.filter.equals(\"FERRY\")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);\n                        return leg.nativeObserver.read(player,requested);\n                    }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}\n                });\n                JourneyCharterAvailabilityObservation.submitted(availabilityObserver,observation);\n            }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.submitAbrupt(availabilityObserver,observation,error);throw error;}\n        }\n"
+    },
+    {
+      "name": "flight_movement_observation",
+      "source_role": "transit_source",
+      "source_identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "lines_inclusive": [
+        1836,
+        1892
+      ],
+      "utf16_start": 141668,
+      "utf16_end_exclusive": 146556,
+      "utf8_start": 141668,
+      "utf8_end_exclusive": 146556,
+      "literal_identity": {
+        "size_bytes": 4888,
+        "sha256": "e42495e48b61381ce6157fb25ea0637d80465f59d309550f53c8fb52a797b3cc",
+        "git_blob": "02e4f6c94e43a4da3e465f45f9ed93e98b5eca7c"
+      },
+      "literal": "    private boolean observe(ServerPlayer p,Ride ride,int index,double checkpoint){\n        if(ride.legs.get(index).arrived)return observePassenger(p,ride,index,checkpoint);\n        try{\n            observeMovement(p,ride,index,false);\n            boolean done=observePassenger(p,ride,index,checkpoint);\n            if(ride.legs.get(index).arrived)observeMovement(p,ride,index,true);\n            return done;\n        }catch(RuntimeException failure){observeMovement(p,ride,index,true);throw failure;}\n    }\n    private boolean observePassenger(ServerPlayer p,Ride ride,int index,double checkpoint){\n        Leg leg=ride.legs.get(index);if(leg.arrived)return true;\n        Trip trip=TransportService.trip(p.server,ride.ticket);require(trip!=null,\"A native passenger ticket disappeared\");long now=p.serverLevel().getGameTime();\n        if(trip.status()==Status.ARRIVED||trip.leg()>index){\n            leg.arrived=true;leg.endTick=now;sample(p,leg);return true;\n        }\n        require(!trip.terminal()&&trip.materialized()&&trip.leg()==index,\"Physical native trip became a nonphysical or failed outcome\");\n        var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();\n        var vehicle=MtrJourneyServer.fleet(simulator,RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow()).get(leg.vehicle);\n        require(vehicle!=null&&simulator.isRiding(p.getUUID(),leg.vehicle),\"Passenger lost its original native fleet identity\");\n        var head=vehicle.getHeadPositionAndTiltAngle().position();\n        double allowance=Math.max(48,vehicle.vehicleExtraData.getTotalVehicleLength()+32);\n        double separation=p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z()));\n        leg.maximumRawHeadDistance=Math.max(leg.maximumRawHeadDistance,Math.sqrt(separation));\n        double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);\n        if(airMode(ride)){\n            Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());\n            double error=p.position().distanceTo(rider);\n            leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);\n            // Native client movement arrives through ordinary player packets.\n            // During cold generation a queued old position can lag the actual\n            // native rider pose. It must not replace the last coherent sample's\n            // position/time or count toward any movement checkpoint.\n            var decision=NativePassengerObservation.assess(error,distance,elapsed,Math.sqrt(separation),allowance);\n            if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION||decision==NativePassengerObservation.Decision.DEFER_SAME_NATIVE_TICK){\n                if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)\n                    LOG.info(\"Native air passenger sample deferred journey={} tick={} reason={} rider_error={} passenger={} native_rider={}\",ride.name,now,decision,error,p.position(),rider);\n                return false;\n            }\n            require(decision!=NativePassengerObservation.Decision.INVALID,\"Invalid native passenger observation\");\n        }\n        if(separation>allowance*allowance||distance>8+12*elapsed){\n            Map<String,Object> facts=new LinkedHashMap<>();facts.put(\"journey\",ride.name);facts.put(\"leg\",index+1);\n            facts.put(\"native_vehicle\",Long.toString(leg.vehicle));facts.put(\"server_tick\",now);facts.put(\"native_millis\",simulator.getCurrentMillis());\n            facts.put(\"server_position\",point(p.position()));facts.put(\"native_head\",List.of(head.x(),head.y(),head.z()));\n            facts.put(\"distance_squared\",separation);facts.put(\"allowed_distance\",allowance);facts.put(\"previous_position\",point(leg.previous));\n            facts.put(\"previous_tick\",leg.lastTick);facts.put(\"elapsed_ticks\",elapsed);facts.put(\"sample_distance\",distance);facts.put(\"allowed_step\",8+12*elapsed);\n            facts.put(\"travelled_metres\",leg.travelled);facts.put(\"samples\",List.copyOf(leg.samples));\n            facts.put(\"ticket\",ride.ticket.toString());facts.put(\"ticket_vehicle\",trip.vehicle().toString());\n            h.receipt(ride.name+\"_continuity_failure\",Map.copyOf(facts));LOG.error(\"Native passenger continuity diagnostic {}\",new com.google.gson.Gson().toJson(facts));\n        }\n        require(separation<=allowance*allowance,\"Passenger position diverged from the actual native vehicle\");\n        require(distance<=8+12*elapsed,\"Native journey contains an unexplained position jump\");\n        leg.travelled+=distance;leg.maxStep=Math.max(leg.maxStep,distance);leg.maxAltitude=Math.max(leg.maxAltitude,p.getY());\n        leg.previous=p.position();leg.lastTick=now;\n        if(leg.samples.size()<256&&(leg.samples.isEmpty()||now-((Number)leg.samples.getLast().get(\"tick\")).longValue()>=40))sample(p,leg);\n        return leg.travelled>=checkpoint;\n    }\n"
+    },
+    {
+      "name": "air_clock_bound",
+      "source_role": "air_timetable_source",
+      "source_identity": {
+        "size_bytes": 12882,
+        "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+        "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4"
+      },
+      "lines_inclusive": [
+        104,
+        123
+      ],
+      "utf16_start": 10010,
+      "utf16_end_exclusive": 12765,
+      "utf8_start": 10010,
+      "utf8_end_exclusive": 12765,
+      "literal_identity": {
+        "size_bytes": 2755,
+        "sha256": "bf5f52d3ba6f271d3d31cd6b4e90e9e3ee5ca0bc3030b347016593739395d4da",
+        "git_blob": "efbc8ab88cdff00ebcc5d4a657bb0b797f7ead40"
+      },
+      "literal": "        require(found.equals(depots.keySet()),\"Complete original AIR component is not present\");\n        rows.sort(Comparator.comparingLong(row->Long.parseLong((String)row.get(\"siding\"))));fleet.sort(Comparator.comparingLong(row->Long.parseLong((String)row.get(\"vehicle\"))));\n        var normalized=rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.remove(\"active_at_capture\");return Map.copyOf(value);}).toList();\n        if(bound==null){\n            frozen=normalized;bound=NativeTimetableBound.calculate(now,schedules);var facts=new LinkedHashMap<String,Object>();facts.put(\"schema\",1);facts.put(\"policy\",POLICY);facts.put(\"native_transport_mode\",\"AIRPLANE\");\n            facts.put(\"quantum_millis\",50);facts.put(\"stop_grace_millis\",10000);facts.put(\"stall_wall_limit_millis\",240000);facts.put(\"fixture_total_limit_millis\",2700000);\n            facts.put(\"origin_platform\",Long.toString(origin));facts.put(\"destination_platform\",Long.toString(destination));facts.put(\"native_route\",Long.toString(route));facts.put(\"plan_fingerprint\",fingerprint);\n            facts.put(\"entry_server_tick\",snapshot.get(\"server_tick\"));facts.put(\"entry_native_millis\",now);facts.put(\"component_section_count\",sectionCount);\n            facts.put(\"schedules\",rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.put(\"active_at_entry\",value.remove(\"active_at_capture\"));return Map.copyOf(value);}).toList());\n            facts.put(\"rotation_millis\",bound.rotationMillis());facts.put(\"residual_millis\",bound.residualMillis());facts.put(\"budget_millis\",bound.budgetMillis());facts.put(\"budget_ticks\",bound.budgetTicks());facts.put(\"deadline_native_millis\",bound.deadlineMillis());facts.put(\"entry_fleet\",List.copyOf(fleet));entry=Map.copyOf(facts);\n        }else require(frozen.equals(normalized),\"Frozen AIR schedules, model definitions, topology or capacities changed\");\n        String riding=requestedVehicle!=0&&simulator.isRiding(player.getUUID(),requestedVehicle)?Long.toString(requestedVehicle):\"\";\n        if(!riding.isEmpty()){\n            require(currentIds.contains(riding),\"Boarded aircraft not in actual native component\");\n            var boarded=fleet.stream().filter(body->riding.equals(body.get(\"vehicle\"))).findFirst().orElseThrow();\n            require(Long.toString(destination).equals(boarded.get(\"next_platform\"))\n                    &&(Long.toString(route).equals(boarded.get(\"current_route\"))||Long.toString(route).equals(boarded.get(\"next_route\"))),\"Boarded AIR body differs from paid native route/destination\");\n        }\n        return new NativeTimetableObservation.Reading(((Number)snapshot.get(\"server_tick\")).longValue(),now,System.nanoTime(),bound,entry,List.copyOf(rows),List.copyOf(fleet),Map.of(),riding);\n    }\n"
+    },
+    {
+      "name": "bound_formula",
+      "source_role": "timetable_bound_source",
+      "source_identity": {
+        "size_bytes": 4103,
+        "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+        "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+      },
+      "lines_inclusive": [
+        41,
+        63
+      ],
+      "utf16_start": 2199,
+      "utf16_end_exclusive": 4101,
+      "utf8_start": 2199,
+      "utf8_end_exclusive": 4101,
+      "literal_identity": {
+        "size_bytes": 1902,
+        "sha256": "277f8cff7bcbd18dd5635c278d590e76a9be9c9a9dcbc4029ee056f5953d489a",
+        "git_blob": "85c7ea2fe7fa9120a230f64c2dd2a148ce7730cb"
+      },
+      "literal": "    public static Bound calculate(long entryMillis,List<Schedule> schedules){\n        if(entryMillis<0||schedules==null||schedules.isEmpty()||schedules.size()>MAX_SIDINGS)\n            throw new IllegalArgumentException(\"Missing or oversized native component\");\n        long residual=0,rotation=0;int slots=0,active=0;boolean serves=false;var ids=new HashSet<Long>();\n        for(var schedule:schedules){\n            if(!ids.add(schedule.siding()))throw new IllegalArgumentException(\"Duplicate native siding\");\n            slots=Math.addExact(slots,schedule.departures().size());\n            if(slots>MAX_DEPARTURES)throw new IllegalArgumentException(\"Native component departure bound exceeded\");\n            long circuitWithGrace=Math.addExact(schedule.circuitMillis(),STOP_GRACE_MILLIS+QUANTUM_MILLIS);\n            rotation=Math.addExact(rotation,Math.addExact(maximumGap(schedule),circuitWithGrace));\n            if(schedule.active()){active++;residual=circuitWithGrace;}\n            serves|=schedule.servesItinerary();\n        }\n        if(active>1||!serves)throw new IllegalArgumentException(\"Component is occupied by opposing vehicles or does not serve the itinerary\");\n        // The currently active vehicle may already have passed the boarding\n        // platform. Allow its remaining circuit, then one complete fair siding\n        // rotation, including its own next opportunity. This is deliberately\n        // independent of incidental native ID order and first-departure phase.\n        long sum=Math.addExact(rotation,residual);\n        long budget=Math.multiplyExact(Math.floorDiv(Math.addExact(sum,QUANTUM_MILLIS-1),QUANTUM_MILLIS),QUANTUM_MILLIS);\n        if(budget>MAX_BUDGET_MILLIS)throw new IllegalArgumentException(\"Finite native wait exceeds the unchanged whole-client bound\");\n        return new Bound(entryMillis,residual,rotation,budget,Math.addExact(entryMillis,budget));\n    }\n"
+    },
+    {
+      "name": "cost_probe_scope",
+      "source_role": "runtime_probe_source",
+      "source_identity": {
+        "size_bytes": 15231,
+        "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+        "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      },
+      "lines_inclusive": [
+        44,
+        78
+      ],
+      "utf16_start": 2051,
+      "utf16_end_exclusive": 4205,
+      "utf8_start": 2051,
+      "utf8_end_exclusive": 4205,
+      "literal_identity": {
+        "size_bytes": 2154,
+        "sha256": "cbec7bed1dda3cb15e926c482bbc3a28e2c32bffe0538558130f823761dce941",
+        "git_blob": "68d8ff3ff7fc75477c6b4c4cb59fcfbbef6bad06"
+      },
+      "literal": "    public static void window(Window value) { window = java.util.Objects.requireNonNull(value); }\n\n    public static void beginTick(MinecraftServer server) {\n        if (!armed || server.overworld() == null || !ModernWorldServer.enabled(server.overworld())) return;\n        long began = System.nanoTime();\n        synchronized (LOCK) {\n            if (TICK.get() != null) { unbalancedContexts++; TICK.remove(); activeTicks = Math.max(0, activeTicks - 1); }\n            Session session = SERVERS.get(server);\n            if (session == null) {\n                if (SESSIONS.size() >= MAX_SESSIONS) { droppedSessions++; return; }\n                session = new Session(SESSIONS.size() + 1); SESSIONS.add(session); SERVERS.put(server, session);\n            }\n            TICK.set(new Tick(server, session, WINDOWS[window.ordinal()], server.overworld().getGameTime(), began));\n            activeTicks++;\n        }\n        Tick tick = TICK.get();\n        ModernSlowTickObservation.beginTick(tick.session.index,\n                tick.window == WINDOWS[0] ? \"setup\" : tick.window == WINDOWS[1] ? \"journeys\" : \"reopen\", tick.gameTick, tick.began);\n    }\n\n    public static void endTick(MinecraftServer server) {\n        Tick tick = TICK.get(); if (tick == null || tick.server != server) return;\n        long elapsed = Math.max(0, System.nanoTime() - tick.began);\n        ModernSlowTickObservation.endTick(tick.session.index, tick.began);\n        TICK.remove();\n        synchronized (LOCK) {\n            activeTicks--;\n            if (ADVANCE.get() != null) { unbalancedContexts++; ADVANCE.remove(); activePasses = Math.max(0, activePasses - 1); }\n            tick.session.ticks++; tick.session.first = Math.min(tick.session.first, tick.gameTick); tick.session.last = tick.gameTick;\n            TOTAL.tick(tick.gameTick, elapsed); tick.window.tick(tick.gameTick, elapsed);\n        }\n        // Counting takes place after the native tick's end timestamp. These\n        // O(1) sizes do not enumerate holders/entities or join generation futures.\n        if (tick.session.ticks % RESOURCE_INTERVAL == 0 || tick.window.resourceSamples == 0) sampleResources(tick);\n    }\n"
+    },
+    {
+      "name": "cost_probe_aggregate",
+      "source_role": "runtime_probe_source",
+      "source_identity": {
+        "size_bytes": 15231,
+        "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+        "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      },
+      "lines_inclusive": [
+        135,
+        151
+      ],
+      "utf16_start": 7282,
+      "utf16_end_exclusive": 9522,
+      "utf8_start": 7282,
+      "utf8_end_exclusive": 9522,
+      "literal_identity": {
+        "size_bytes": 2240,
+        "sha256": "14d1199a109864382b7b90fa62036b8106f9a3d3231829104344c7473a827695",
+        "git_blob": "fb2406686379df36f84b8e526097eb41fa53df1f"
+      },
+      "literal": "    /** All world reads already happened on the native server thread. */\n    public static Map<String, Object> snapshot() {\n        var slowTicks = ModernSlowTickObservation.snapshot();\n        synchronized (LOCK) {\n            Map<String, Object> result = new LinkedHashMap<>();\n            result.put(\"schema\", 1); result.put(\"clock\", \"System.nanoTime\"); result.put(\"observer\", \"native_head_return_v1\");\n            result.put(\"scope\", \"Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.\");\n            result.put(\"resource_scope\", \"Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection.\");\n            result.put(\"environment\", environment());\n            result.put(\"limits\", Map.of(\"max_sessions\", MAX_SESSIONS, \"windows\", WINDOWS.length, \"histogram_buckets\", 64, \"resource_interval_ticks\", RESOURCE_INTERVAL));\n            result.put(\"sessions\", SESSIONS.stream().map(Session::snapshot).toList());\n            result.put(\"dropped_sessions\", droppedSessions); result.put(\"unbalanced_contexts\", unbalancedContexts);\n            result.put(\"active_ticks\", activeTicks); result.put(\"active_transport_passes\", activePasses); result.put(\"observer_errors\", observerErrors);\n            if (!slowTicks.isEmpty()) result.put(\"slow_active_ticks\", slowTicks);\n            result.put(\"totals\", TOTAL.snapshot());\n            result.put(\"windows\", Map.of(\"setup\", WINDOWS[0].snapshot(), \"journeys\", WINDOWS[1].snapshot(), \"reopen\", WINDOWS[2].snapshot()));\n            return Map.copyOf(result);\n"
+    },
+    {
+      "name": "memory_sampler",
+      "source_role": "world_source",
+      "source_identity": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "lines_inclusive": [
+        580,
+        589
+      ],
+      "utf16_start": 53454,
+      "utf16_end_exclusive": 54274,
+      "utf8_start": 53454,
+      "utf8_end_exclusive": 54274,
+      "literal_identity": {
+        "size_bytes": 820,
+        "sha256": "0a15b332e4d2b18e28eac54ccd6216815636f45cd6826a037ec1eef99af2612d",
+        "git_blob": "0ecfcbdc424a7aba6dd38a5078836400d62e79d4"
+      },
+      "literal": "    private void sampleMemory(){\n        memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();\n        long collections=0,collectionMillis=0;\n        for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){\n            collections+=Math.max(0,gc.getCollectionCount());collectionMillis+=Math.max(0,gc.getCollectionTime());\n        }\n        if(memorySamples.size()==180)memorySamples.removeFirst();\n        memorySamples.add(Map.of(\"elapsed_seconds\",(memorySampleAt-started)/1_000_000_000L,\n                \"heap_used_bytes\",heap.getUsed(),\"heap_committed_bytes\",heap.getCommitted(),\"heap_max_bytes\",heap.getMax(),\n                \"gc_collections\",collections,\"gc_millis\",collectionMillis,\"step\",step==null?\"startup\":step.name));\n"
+    },
+    {
+      "name": "supporting_native_lag_reschedule",
+      "source_role": "minecraft_server_source",
+      "source_identity": {
+        "size_bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+        "git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729"
+      },
+      "lines_inclusive": [
+        680,
+        714
+      ],
+      "utf16_start": 30287,
+      "utf16_end_exclusive": 32284,
+      "utf8_start": 30287,
+      "utf8_end_exclusive": 32284,
+      "literal_identity": {
+        "size_bytes": 1997,
+        "sha256": "7babe0953d2acd9232e7e913f20856e7ca5206d3a3a23277f87b4e0f50f273c2",
+        "git_blob": "db734467a328a2184010c28d509ec31a7e40f75f"
+      },
+      "literal": "            while (this.running) {\n                long i;\n                if (!this.isPaused() && this.tickRateManager.isSprinting() && this.tickRateManager.checkShouldSprintThisTick()) {\n                    i = 0L;\n                    this.nextTickTimeNanos = Util.getNanos();\n                    this.lastOverloadWarningNanos = this.nextTickTimeNanos;\n                } else {\n                    i = this.tickRateManager.nanosecondsPerTick();\n                    long k = Util.getNanos() - this.nextTickTimeNanos;\n                    if (k > OVERLOADED_THRESHOLD_NANOS + 20L * i\n                        && this.nextTickTimeNanos - this.lastOverloadWarningNanos >= OVERLOADED_WARNING_INTERVAL_NANOS + 100L * i) {\n                        long j = k / i;\n                        LOGGER.warn(\"Can't keep up! Is the server overloaded? Running {}ms or {} ticks behind\", k / TimeUtil.NANOSECONDS_PER_MILLISECOND, j);\n                        this.nextTickTimeNanos += j * i;\n                        this.lastOverloadWarningNanos = this.nextTickTimeNanos;\n                    }\n                }\n\n                boolean flag = i == 0L;\n                if (this.debugCommandProfilerDelayStart) {\n                    this.debugCommandProfilerDelayStart = false;\n                    this.debugCommandProfiler = new MinecraftServer.TimeProfiler(Util.getNanos(), this.tickCount);\n                }\n\n                this.nextTickTimeNanos += i;\n                this.startMetricsRecordingTick();\n                this.profiler.push(\"tick\");\n                this.tickServer(flag ? () -> false : this::haveTime);\n                this.profiler.popPush(\"nextTickWait\");\n                this.mayHaveDelayedTasks = true;\n                this.delayedTasksMaxNextTickTimeNanos = Math.max(Util.getNanos() + i, this.nextTickTimeNanos);\n                this.startMeasuringTaskExecutionTime();\n                this.waitUntilNextTick();\n                this.finishMeasuringTaskExecutionTime();\n                if (flag) {\n"
+    },
+    {
+      "name": "old_slow_sampler_scope",
+      "source_role": "slow_tick_source",
+      "source_identity": {
+        "size_bytes": 15639,
+        "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+        "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+      },
+      "lines_inclusive": [
+        81,
+        118
+      ],
+      "utf16_start": 4635,
+      "utf16_end_exclusive": 6597,
+      "utf8_start": 4635,
+      "utf8_end_exclusive": 6597,
+      "literal_identity": {
+        "size_bytes": 1962,
+        "sha256": "e456788cb3d80886450e2d1c067a7c1aca5680c24e607788c163de01128c564b",
+        "git_blob": "34f9d3323c909bdbe563d42d41ebcef490363200"
+      },
+      "literal": "        running = false; stopReason = \"terminal_report\"; clearActive();\n        Thread sampler = worker;\n        if (sampler != null) {\n            try { sampler.interrupt(); } catch (RuntimeException | LinkageError failure) { error(failure); }\n        }\n    }\n\n    private static void run() {\n        try {\n            ThreadMXBean threads = ManagementFactory.getThreadMXBean();\n            while (running && REQUESTS.get() < MAX_REQUESTS) {\n                try { Thread.sleep(POLL_MILLIS); }\n                catch (InterruptedException interrupted) {\n                    if (running) stopReason = \"sampler_interrupted\";\n                    break;\n                }\n                if (!running) break;\n                POLLS.incrementAndGet();\n                long now = System.nanoTime();\n                for (int count = 0; count < MAX_SESSIONS; count++) {\n                    int slot = nextSlot; nextSlot = (nextSlot + 1) % MAX_SESSIONS;\n                    Active value = ACTIVE.get(slot);\n                    if (value == null) continue;\n                    if (!value.thread.isAlive()) { ACTIVE.compareAndSet(slot, value, null); DEAD.incrementAndGet(); continue; }\n                    if (now - value.began < MIN_AGE_NANOS) continue;\n                    if (value.requests >= 2) { PER_TICK_LIMIT.incrementAndGet(); continue; }\n                    if (value.requests == 1 && now - value.firstRequest < SECOND_DELAY_NANOS) continue;\n                    sample(threads, slot, value);\n                    break; // At most one bounded stack request per daemon cadence.\n                }\n            }\n            if (running && REQUESTS.get() >= MAX_REQUESTS) stopReason = \"request_budget_exhausted\";\n        } catch (RuntimeException | LinkageError failure) {\n            error(failure); stopReason = \"sampler_error\";\n        } finally {\n            running = false; clearActive();\n            if (worker == Thread.currentThread()) worker = null;\n        }\n"
+    }
+  ]
+}

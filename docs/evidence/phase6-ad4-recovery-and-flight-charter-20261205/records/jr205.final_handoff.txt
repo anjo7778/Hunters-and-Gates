@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "jr205_complete_original_recovery_and_causal_review_handoff",
+  "status": "COMPLETE_NO_BEHAVIOR_FIX_SUPPORTED",
+  "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "original_run": 47521769408,
+  "original_job": 145679491520,
+  "helper": {
+    "commit": "5190e7e72c52e7670796c4664e4054b5d1eae267",
+    "run": 47529295442,
+    "job": 145702674370,
+    "conclusion": "success",
+    "original_helper_log": {
+      "size_bytes": 216439,
+      "sha256": "5dbb4c82ae88a26d68aa575449e2dc6270a2b801e8afd3c739b22f9cf4af9982",
+      "git_blob": "c22d363bca5a529a76514887721b9539a8993ceb"
+    },
+    "custody": {
+      "size_bytes": 1434,
+      "sha256": "1e07a425c21bbdbc9ff5303425bbc8fc0cbed10ff7d55378ecd9c749a238bbb3",
+      "git_blob": "62069e141e2198909e3f95845e70e6a3d190af0e"
+    }
+  },
+  "original_report": {
+    "size_bytes": 767794,
+    "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+    "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+  },
+  "recovery": {
+    "size_bytes": 6550,
+    "sha256": "6c89952264729fc1f0285e7225e8cc3f5a61ade253e4a315e215287b8f485fc6",
+    "git_blob": "1fbb9251d61e7b908c37e228245e23c2d7098437"
+  },
+  "decoder_binding": {
+    "size_bytes": 6653,
+    "sha256": "7a9a540243cbb9daff1ea39edb0911bbf24a62a41ee4ba4cf3bb4ccba015ac17",
+    "git_blob": "b4bf2bd09aa25bf3276d956e225475509f2ae72b"
+  },
+  "inspection": {
+    "size_bytes": 29797,
+    "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc",
+    "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+  },
+  "complete_transport": {
+    "size_bytes": 166199,
+    "sha256": "6b191b8ee385cbda85ffbb0eee4f4735dcd744add0fb175c588501d6f430a545",
+    "git_blob": "c1ea5fd4612280c637f4b6395036e1c1fb039574"
+  },
+  "whole_derived_movement": {
+    "size_bytes": 741,
+    "sha256": "e8f1c7e8e05c60b69312da34986be0cfb77dbc5c65ddf171712cb6f80de3f4e9",
+    "git_blob": "3a4d564f4aca6a33ce590aea2c5376cb5519f1d5"
+  },
+  "watchdog_status": "exact fixed member missing; no portable omission",
+  "frames": 3,
+  "portable_omissions": 0,
+  "payload_bytes": 96258,
+  "analysis": {
+    "size_bytes": 10073,
+    "sha256": "f7d230aa8edbcba44fc5ff08b21c860895122210dcf55e24fff08a16a13654e7",
+    "git_blob": "108bb6a5e70b1990c417ea086c975b4dc03a7114"
+  },
+  "literal_source_proof": {
+    "size_bytes": 66927,
+    "sha256": "ff94b13f285e7656e49d0b90cb59d128167b6528764967815b425a0a9bcc5dde",
+    "git_blob": "92b25fca55810cf7464f93d5d93eeefbf0bdf601"
+  },
+  "own_static_checks": 46,
+  "independent_reviews": {
+    "native_authority": {
+      "analysis": {
+        "size_bytes": 9586,
+        "sha256": "e75d4224e2ec9a8e54d54a341c406c5bb468b1e0abcdfa97156e56bb1a5de2ca",
+        "git_blob": "43aea55a353ffd9e5a36f1ba3c7d79b0c1101044"
+      },
+      "map": {
+        "size_bytes": 1549,
+        "sha256": "3a3b116f8d9efeef3a5f05054321402fb4f852ee6d8912244fb3d2122a87e5d5",
+        "git_blob": "1503b5dbe7d90f9c2b6031d3884db31e62a23141"
+      },
+      "checks": 601
+    },
+    "ci_controller": {
+      "size_bytes": 37594,
+      "sha256": "53dda3811f9744e41d0c90cfaeae4dd53da402f6c074c91b1915a968325b234e",
+      "git_blob": "9196aa461777aad693f04e61a060217d4ef16a70"
+    }
+  },
+  "complete_evidence_map": {
+    "size_bytes": 5922,
+    "sha256": "a1d4285f1598203139200030a864e74ad82b0b1e1e71275d1ad2cb8a87d4b183",
+    "git_blob": "a043018118b57e429756cfbb8ca366ad71e2f14a"
+  },
+  "mapped_files": 16,
+  "decisions": [
+    "Actual retained report is lexical integer schema1/status failed with the original metro platform-height exception. Current native command success remains distinct from fixture and strict acceptance.",
+    "The strict verifier's first traceback line belongs to a compound schema/status/error assertion. The retained schema passes; failed status makes the condition false. Collect-only writes diagnostic log/crash tails and does not rewrite result.json. Earlier verifier input bytes were not separately hashed.",
+    "All 125 published native_wait riding strings are empty, but no per-row requested argument is retained and the zero-request short circuit prevents an unconditional false-isRiding claim. Latest published progress is22 server ticks before the later height-loss posture sample.",
+    "Later posture Reading results already contain a riding value that is not published; current guide/path/prepared/release state and native admission/clear evidence remain unavailable. The report corroborates the retained log rather than supplying those missing fields.",
+    "No timetable/deadline, movement, height guard, actor, pose or admission behavior correction is supported. An exact existing-return/request publication plus bounded original decision-state witness is a source-supported observation proposal for separate root review."
+  ],
+  "preservation_order": "Complete originals, exact inspection, separately derived whole section and lossless frame transport were saved and fully read back before native content analysis.",
+  "actions": {
+    "original_or_copy_endpoints": 0,
+    "native_or_verifier_execution": false,
+    "source_mutation": false,
+    "ref_mutation": false,
+    "large_decode_slot_released": true
+  },
+  "retained_copy": {
+    "id": 15936821354,
+    "requested_by_this_agent": false,
+    "allocation_authority": "/root only"
+  }
+}

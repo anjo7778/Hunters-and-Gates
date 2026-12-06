@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_flight_sampler_thread_token_static_proof",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "checks": 173,
+  "indexed_spans": 25,
+  "unified_hunks": 15,
+  "protected_complete_definitions": 4,
+  "source_files": 4,
+  "source_bytes": 181968,
+  "sources": [
+    {
+      "role": "helper",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "base": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "candidate": {
+        "size_bytes": 22107,
+        "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+        "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+      }
+    },
+    {
+      "role": "world",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "base": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "candidate": {
+        "size_bytes": 58243,
+        "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+        "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+      }
+    },
+    {
+      "role": "build",
+      "path": "addon/build.gradle",
+      "base": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "candidate": {
+        "size_bytes": 72020,
+        "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+        "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+      }
+    },
+    {
+      "role": "watchdog",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "base": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "candidate": {
+        "size_bytes": 29598,
+        "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+        "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+      }
+    }
+  ],
+  "scope": "Pure string/hash/reconstruction checks and complete-source semantic review; no Java, JVM sampling, report parsing, native runtime, tree/ref or original acquisition.",
+  "limits": [
+    "Gap token begins after an original RETURN cost timestamp, not after proven native unwind.",
+    "Only an observed runServer stack without tickServer/RETURN frames is classified as confirmed between ticks; no whole-interval/cause claim.",
+    "Original active predicates remain; shared request/retention budgets can reduce active coverage.",
+    "Retained rows are immutable; independent atomics and timeout copy are non-atomic and may omit in-flight completions."
+  ]
+}

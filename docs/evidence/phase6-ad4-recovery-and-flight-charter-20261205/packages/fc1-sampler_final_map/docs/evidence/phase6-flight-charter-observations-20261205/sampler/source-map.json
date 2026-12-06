@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "conditional_public_flight_between_tick_sources",
+  "selected": false,
+  "ready": false,
+  "parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+      "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+      "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "size_bytes": 72020,
+      "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+      "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+      "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+    }
+  ],
+  "derivation": {
+    "size_bytes": 24102,
+    "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+    "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+  },
+  "patch": {
+    "size_bytes": 23309,
+    "sha256": "5919148575769caab40f77d76f679510ef95aaa4e26e37ffb25e23a16ad1df72",
+    "git_blob": "26989efa829eb65db28b9447525cd795976673b1"
+  },
+  "scope": "Source-only observer proposal. Shared budgets can reduce later active coverage; timeout copy is separately timestamped and preserves older runtime_cost. Provisional Watchdog local Map is fully qualified before final review."
+}

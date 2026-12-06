@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "independent_offer_source_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b393ecd05b5b3052c98f4c688bab508024cc20f0",
+      "size_bytes": 5982,
+      "sha256": "581c4adc94d55fe58640c3219142d1b7c29c7cd5fe081cf7865b941284fd3da0",
+      "git_blob": "b393ecd05b5b3052c98f4c688bab508024cc20f0"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca72cfe588313733ba0bcf8c45ddd4bcb2900e29",
+      "size_bytes": 19475,
+      "sha256": "8c83125b2fe64ba25a07d2704104e5d07809ee10de881d67af0a560f3539650b",
+      "git_blob": "ca72cfe588313733ba0bcf8c45ddd4bcb2900e29"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da40923d3708e95fa25f71647c23f4262ecc2587",
+      "size_bytes": 13440,
+      "sha256": "b3d6c745e4fb341703a3ca745f20ed4451affa515780fef5ae3ea0ddd4397bb8",
+      "git_blob": "da40923d3708e95fa25f71647c23f4262ecc2587"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f21f21aa79e226df75fb35ecb6cb448e8b717c18",
+      "size_bytes": 7706,
+      "sha256": "d75a9531b3bbda20c07b90cdd9722aed479a49a8705556cf9bbf3874150e7531",
+      "git_blob": "f21f21aa79e226df75fb35ecb6cb448e8b717c18"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21c9f9fda377cd542dadcb3e23be045561d4b4f7",
+      "size_bytes": 4036,
+      "sha256": "c5f5d74d6b6aedf364aaa97e59532e93753b9006db70b4013f3b33c019ce258e",
+      "git_blob": "21c9f9fda377cd542dadcb3e23be045561d4b4f7"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "kind": "provisional_combined31_unreferenced_composition_gate",
+  "ready_for_unreferenced_composition": true,
+  "ready_for_canonical_ref_update": false,
+  "ready_for_qualification": false,
+  "options": {
+    "prefix": "combo31a",
+    "kind": "phase6_provisional_combined31_source_pending_terminal_diagnostic",
+    "baseCommit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "baseTree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "expectedBaseParents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "changes": [
+      {
+        "path": "addon/build.gradle",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7",
+        "beforeSha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2463c834d44120840a6cbc40218e873d90739f9b",
+        "beforeSha": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fe6c4225c6a822ad851e24bd97267ede279a3c1b",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10e680bf7d391fe6d6a1fdae3db587097cd0f519",
+        "beforeSha": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69953c987e45ccec72e859372326875db6fd88bd",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8b763fb13f8b6d934776aee0b91d63b4056c632",
+        "beforeSha": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+        "beforeSha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+        "beforeSha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      {
+        "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab",
+        "beforeSha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3",
+        "beforeSha": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a811b3a2f177fa701878133aeb32063139b599b",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20d185b9eb119f73d64054209d195798aa3f29c9",
+        "beforeSha": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9070aaf11e51d753cb792fbafc0034da1c578477",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "154df4da275d26715847bea7499edda0a6b76301",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf3762b43a9d1386c79b8eda0f67ad32d455667e",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3d726341199622f83c718324a8e929ee473a8e4",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a6c4aa6e78ddc24f37491aafa9efee9732adcb3",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "716b9b99561d6b4d019669072f37db75797f9833",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d449125dd4f20fc7f7b37874c5ff315baa6f4d99",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0851ffd7b57baad114b7b1b2d737fa742922a559",
+        "beforeSha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee",
+        "beforeSha": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b50f040b57b192378a0ccea568cc4aa75fe09a7d",
+        "beforeSha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8385c143e875fbee3b187bf94caed346e097e525",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c380b4a5583ee511489e636d101c4e1d14c6bdb",
+        "beforeSha": null
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "facef59822613d4d08cf13a72a7c09bf4346b382",
+        "beforeSha": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+      },
+      {
+        "path": "tools/collect_addon_results.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a",
+        "beforeSha": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+      }
+    ],
+    "message": "Assemble reviewed Phase 6 acceptance observations and fixture validation",
+    "branch": "integration/phase6-native-closeout-20261204",
+    "workflow": null,
+    "bindings": {
+      "prepared_union": {
+        "size_bytes": 16396,
+        "sha256": "2e9ba0d0bac25041ff929d8ac8f569ab01de03d2f7cf181c1b10dec7511f5443",
+        "git_blob": "4985bf85cae64669938b865ab3ea0d1542e22792"
+      },
+      "map_only_peer": {
+        "size_bytes": 15883,
+        "sha256": "70326b941456da286b85940d7e8a63427c0c65a25542ba47eca1a3d80f512fc6",
+        "git_blob": "2d438b14cece8da7c38f6844891d8bd84ea6654f"
+      },
+      "current_canonical_terminal_metadata": {
+        "git_blob": "d1d6fce0fbb7f8880a0b574182897420e2bcc6a9",
+        "passed": 18,
+        "failed": 3
+      },
+      "isolated_diagnostic_registration": {
+        "size_bytes": 20863,
+        "sha256": "e107f2b34170d183276465e82051145450ece9bccab89cf464f9d1d6582c3fbd",
+        "git_blob": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14"
+      },
+      "selection_gate": "Candidate is provisional. Interpret c5526 original terminal evidence and apply any source-supported correction before deciding this exact source for all21 qualification."
+    },
+    "scope": "Unreferenced provisional source composition only. The 31 reviewed changes contain observations and stronger fixture validation; there is no new native acceptance or repair claim. Preserve all19 canonical workflows, production actor/combat/custody behavior and native deadlines/bounds. Omit diagnostic workflow wrappers. Root may update the canonical head only after terminal diagnostic interpretation, any supported correction, complete final independent composition review and fresh expected-SHA CAS."
+  }
+}

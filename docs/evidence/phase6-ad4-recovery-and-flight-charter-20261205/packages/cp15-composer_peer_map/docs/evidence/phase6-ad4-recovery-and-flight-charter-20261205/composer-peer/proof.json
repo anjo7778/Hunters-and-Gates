@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "independent_CP15_composer_identity_adaptation_proof",
+  "verdict": "CLEAR_SOURCE_PREPARATION",
+  "checks": 1933,
+  "sequential_spans": 14,
+  "unchanged_complete_nested_functions": 3,
+  "label_only_nested_function": 1,
+  "partition_reader": "cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84",
+  "parent_projection": {
+    "size_bytes": 2393166,
+    "sha256": "4af82e5dcda205bf4af9e60c9f1da05ac46e9a43d3ba2226fec426673df35c17",
+    "git_blob": "f54fb09e663e8043af8ce0c9ea8d67f0a1305299"
+  },
+  "parent_commit": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
+  "parent_tree": "e248bdd491e7f066834bf7227db6c2b650a496be",
+  "parent_ordered_parents": [
+    "c91a4888b1552bd1c2afa677facb793ae4cc64e1"
+  ],
+  "parent_leaves": 12338,
+  "parent_directories": 1850,
+  "composer": {
+    "size_bytes": 15025,
+    "sha256": "fafa266fb8adac3b8a6a0da6def7fbb5a08e7bbc9edbafdac20b81d1ed5ffa30",
+    "git_blob": "dd1661d8f768bd0559f4ffd723058cf551dd62dd"
+  },
+  "baseline": {
+    "size_bytes": 15025,
+    "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+    "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+  },
+  "source_logic_changes": 0,
+  "execution_namespace": "p6.cp15.",
+  "new_path_prefix": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/",
+  "limits": [
+    "The source was inspected and reversed as text, never invoked or evaluated as a composer.",
+    "The complete retained projection was fetched once, fully rehashed and every directory/root independently reencoded; saved CP14 actual proof/publication bindings anchor it.",
+    "No fresh full-tree API, full CP14 plan fetch, composition, ref, original endpoint, runtime or acceptance claim.",
+    "An eventual CP15 candidate still needs complete actual metadata/tree comparison and independent concrete peer."
+  ]
+}

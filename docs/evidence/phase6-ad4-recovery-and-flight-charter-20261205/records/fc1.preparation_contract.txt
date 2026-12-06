@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_charter_diagnostic_preparation",
+  "status": "conditional_source_proposals_pending_unselected_no_ref_or_launch",
+  "ready": false,
+  "selected": false,
+  "base": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "parents": [
+      "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    ]
+  },
+  "branch": "diagnostic/phase6-flight-charter-observations-20261205",
+  "workflow": ".github/workflows/phase6-flight-charter-observations.yml",
+  "job": "rendered-journeys",
+  "wrapper": {
+    "size_bytes": 2435,
+    "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+    "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+  },
+  "wrapper_derivation": {
+    "size_bytes": 3467,
+    "sha256": "c8b06f803766ff9eaa2ffef3196bcd9887a381cd3cc1142461ac5fce9ed08230",
+    "git_blob": "8f4505b4be56364c0c76dd557221c2076b92a6d9"
+  },
+  "questions": [
+    "Which original lazy aircraft eligibility operands reject the first/latest completed charter Offer calls?",
+    "During public-flight wall-clock stalls, what is the exact original server thread doing inside or between active tickServer calls?"
+  ],
+  "evidence": {
+    "original_report": {
+      "size_bytes": 1653732,
+      "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+      "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+    },
+    "original_watchdog": {
+      "size_bytes": 20939,
+      "sha256": "963039e0d2d49a4ec082b5bcb05202ffb8e3226d9ae9017442f092d5e14781df",
+      "git_blob": "c451744e85ddbc65a26355dcf4c9a72fa95ac4bc"
+    },
+    "focused_analysis": {
+      "size_bytes": 576310,
+      "sha256": "8304b7bcba3b81a1df0bf250b8b26110a3268e186cd7defbb5f840409783bf32",
+      "git_blob": "9e9bc28b17b37ac820c6d4f6eea78c1ae16138fa"
+    },
+    "native_analysis": {
+      "size_bytes": 10002,
+      "sha256": "1517556d1ab461f9baa5eed7696cbe97000906589e899d1f71e01c3e3a837295",
+      "git_blob": "91a1016dbf2a068c06cacd0b19fe1a06ecca6c7d"
+    },
+    "exact_runtime_cost": {
+      "size_bytes": 14891,
+      "sha256": "22c942354b74a7c8fe790708c5d61ef0bdf6ecef6973633086f38b5b23abebcc",
+      "git_blob": "d6b035fbae9321ba57816e281b4cc5dfb50b2f44"
+    },
+    "exact_milestones": {
+      "size_bytes": 265020,
+      "sha256": "f886b1224d353eb99c91e11c2007bfcd73dbae7268edf04ee38b4a43d4ce44ff",
+      "git_blob": "677247624df621774af8e366185ad867b422f964"
+    },
+    "exact_warning_spans": {
+      "size_bytes": 10481,
+      "sha256": "373029d665ba988285c2050450ea2d73c8e1e0848973419a1a0f541cb876cdbe",
+      "git_blob": "4e6e406d28f1dcc4ed67754453379fa4a77ff01d"
+    }
+  },
+  "constraints": {
+    "hosted_native_only": true,
+    "clock_deadline_and_native_bounds_unchanged": true,
+    "actors_items_wallets_preserved": true,
+    "no_new_world_query_for_observation": true,
+    "original_lazy_operand_order_and_exceptions_preserved": true,
+    "no_gameplay_patch_selected": true,
+    "no_static_getter_selected": true,
+    "sampler_existing_bounds_preserved": true,
+    "original_log_owner": "/root",
+    "original_log_budget": 1,
+    "original_ZIP_budget": "unallocated until separate terminal reader",
+    "maximum_native_launches": 1,
+    "no_rerun": true,
+    "no_canonical_or_release_ref_change": true
+  },
+  "source_proposals": {
+    "offer_loop": null,
+    "flight_sampler": null,
+    "build_forwarding": null
+  },
+  "gates": [
+    "Complete actual current evidence and source support for the two observation questions",
+    "Exact small source proposals with independent review and root decision",
+    "Full candidate/parent leaf tuples, every directory/root hash and ordered parents",
+    "Fresh branch absence then atomic branch create and exact readback",
+    "Register actual attempt-1 push run/job; metadata-only until terminal",
+    "Owned once-only complete originals before analysis"
+  ],
+  "no_acceptance_claim": true
+}

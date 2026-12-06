@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "cp13_root_expected_SHA_evidence_branch_update_intent",
+  "at_utc": "2026-12-05 16:02:02 UTC",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "candidate_sha": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "candidate_tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+  "ordered_parents": [
+    "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+  ],
+  "force": false,
+  "fresh_ref": {
+    "ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "node_id": "REF_kwDOWB8r6NoANXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtc291cmNlLWV2aWRlbmNlLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "object": {
+      "sha": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+    }
+  },
+  "fresh_candidate": {
+    "sha": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "node_id": "C_kwDOWB8r6NoAKGM5MWE0ODg4YjE1NTJiZDFjMmFmYTY3N2ZhY2I3OTNhZTRjYzY0ZTE",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:51:35Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:51:35Z"
+    },
+    "tree": {
+      "sha": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5"
+    },
+    "message": "Preserve Phase 6 recovered originals, rail observation reviews and release readiness evidence",
+    "parents": [
+      {
+        "sha": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "full_plan": {
+    "size_bytes": 4040336,
+    "sha256": "be5cf5f8871169dde628d67a4d6c2c479198a47084c01b6e5476bbbf50062bff",
+    "git_blob": "fa2ddfb36db6d37e29a42ba96fff813da643bb53"
+  },
+  "root_proof": {
+    "size_bytes": 88132,
+    "sha256": "c3d13533b5924a27d156d8f4e525f096b19fcf3378f88e4e5f89aa60b1419377",
+    "git_blob": "d03db25263259f29851f92016ef67312dda1f98e"
+  },
+  "independent_peer": {
+    "size_bytes": 4149,
+    "sha256": "125bdf6ddea2723aa977bebc588447a4a14a82f2208ece697b26d181bccb6808",
+    "git_blob": "680f266c3f17237fd30014c23e507882f1c7b3f6"
+  },
+  "manifest": {
+    "size_bytes": 155841,
+    "sha256": "3926dff710b9cc52152dcbc988e27771691a22b941cd7b2a54e6a7bbecace4f5",
+    "git_blob": "1dac431970a6c2fe9e5daeee8c7703efb3b4a932"
+  },
+  "all_actual_leaf_tuples_and_directories_verified": true,
+  "source_change_or_native_acceptance": false,
+  "canonical_head_unchanged": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+}

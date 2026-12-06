@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "canonical33_independent_native_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-canonical-union-20261205/peer-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5173,
+      "sha256": "3d7c0d116a348e991c721e670f6e71c9550724e1caea515a7a3f16a442f51bb2",
+      "git_blob": "a6420721d03756df205d3b9b584e35b29c36ee80"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-canonical-union-20261205/peer-native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2617,
+      "sha256": "4fa6a40313d812d88eab286a57176f7d54e035895302cd8c2d09918d57983802",
+      "git_blob": "e78322e9ecab4059d6d4ea5af84713dafdc96e2e"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-canonical-union-20261205/peer-native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 17628,
+      "sha256": "93492265c1d9a978cbd4b96f304283fe5bc3fe5df7462bd3a447c7c451c8350b",
+      "git_blob": "0f500983b80e5b50081bd758486ce1abdea9cd5e"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-canonical-union-20261205/peer-native-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4854,
+      "sha256": "d76311f22eb1d2d06f6f09204057c45516a8441fdf5e0f2afbd1ea1900c07db3",
+      "git_blob": "f4dec43cb62b62d3937addcca939708ae2638d40"
+    }
+  ]
+}

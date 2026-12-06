@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_charter_eight_path_source_union_preparation",
+  "ready": false,
+  "selected": false,
+  "base_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "base_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "base_ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "reviewed_parent_plan": {
+    "size_bytes": 3297025,
+    "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+    "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+  },
+  "source_maps": {
+    "offer": {
+      "size_bytes": 2018,
+      "sha256": "66a0d2c4c4f94b951a4863a109cdb5a93372f4db378dac81e04ae7c1f3591c06",
+      "git_blob": "9ef1ccc30539bfcee93ca96cbb3b098651367880"
+    },
+    "sampler": {
+      "size_bytes": 2378,
+      "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+      "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+    }
+  },
+  "wrapper": {
+    "size_bytes": 2435,
+    "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+    "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+  },
+  "wrapper_derivation": {
+    "size_bytes": 3467,
+    "sha256": "c8b06f803766ff9eaa2ffef3196bcd9887a381cd3cc1142461ac5fce9ed08230",
+    "git_blob": "8f4505b4be56364c0c76dd557221c2076b92a6d9"
+  },
+  "counts": {
+    "paths": 8,
+    "replacements": 7,
+    "additions": 1,
+    "deletions": 0,
+    "existing_workflow_files": 22,
+    "candidate_workflow_files": 23
+  },
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+      "beforeSha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+      "beforeSha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+      "beforeSha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af646ba4f1d3cbf61b0d08145afc2912322e151e",
+      "beforeSha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d5b5b06f58ade59914fe70a767f36197294a423",
+      "beforeSha": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f431953a5b49d5bac512632f17d335a1914977",
+      "beforeSha": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "size_bytes": 72020,
+      "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51b81ffbce4cef0592883dd8b83452911d64b19b",
+      "beforeSha": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3"
+    },
+    {
+      "path": ".github/workflows/phase6-flight-charter-observations.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803",
+      "beforeSha": null,
+      "size_bytes": 2435,
+      "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721"
+    }
+  ],
+  "before_tuples_match_reviewed_actual_parent": true,
+  "overlapping_source_paths": 0,
+  "no_source_tree_or_ref_created": true,
+  "scope": "Union of the three-source passive Offer proposal, corrected four-source flight sampler/timeout proposal, and one isolated wrapper. No gameplay correction, acceptance or branch launch selected by this preparation."
+}

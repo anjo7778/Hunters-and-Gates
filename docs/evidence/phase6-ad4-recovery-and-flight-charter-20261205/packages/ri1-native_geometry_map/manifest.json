@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "ad4_geometry_review_evidence_map",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ad4-metro-geometry-and-wait-review-20261205/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72fdc1765d17aa234911f4ddc567e75e1ffdf07e",
+      "size_bytes": 7909,
+      "sha256": "b026579d12d3f9c4a64e6cda4119797a58dafca7c20daa6831994ee71576aa0d",
+      "git_blob": "72fdc1765d17aa234911f4ddc567e75e1ffdf07e"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-metro-geometry-and-wait-review-20261205/literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3eb72339d0c74e8016000291ed06f946fdcf4450",
+      "size_bytes": 100338,
+      "sha256": "0fd435b37b09a0c48461cd15890a59def2920cee24c2e4611b6d9d82f3cf19e3",
+      "git_blob": "3eb72339d0c74e8016000291ed06f946fdcf4450"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-metro-geometry-and-wait-review-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6a124082b933ffb04cbb253f4c2f50ba83c4d5",
+      "size_bytes": 8535,
+      "sha256": "c13dade45cba997aed6e58a3d7aafa11c82a5ff730da21e471801ceb7bf862e8",
+      "git_blob": "3e6a124082b933ffb04cbb253f4c2f50ba83c4d5"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-metro-geometry-and-wait-review-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d5d06d433d76bdea0f0bcc4e270f7b8b2053400",
+      "size_bytes": 5479,
+      "sha256": "f542b9dc112c6de88457b6ef3abc7bf46b4c09bbf9aa9f93c52a4b5a9dcef499",
+      "git_blob": "7d5d06d433d76bdea0f0bcc4e270f7b8b2053400"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-metro-geometry-and-wait-review-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6421591ffc56e1da68f9cff8252ef114d62baaca",
+      "size_bytes": 4313,
+      "sha256": "230c8a1031d50ca347fce016973b50f1c0ff74f2c090099c6fc8a18ad0fb612c",
+      "git_blob": "6421591ffc56e1da68f9cff8252ef114d62baaca"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-metro-geometry-and-wait-review-20261205/actual-service-directory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c8b53ea2df69671461a1354bc7d1350df6168bc",
+      "size_bytes": 52376,
+      "sha256": "5686db8e0d27fbb8c69f5eb441b8fcde950402a2a9702fbb22091d4faa1b7010",
+      "git_blob": "9c8b53ea2df69671461a1354bc7d1350df6168bc",
+      "readback_full": true
+    }
+  ],
+  "scope": "Additive evidence only; no source change or selected native diagnostic."
+}

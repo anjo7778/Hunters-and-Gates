@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "flight_charter_immediate_prelaunch_ref_check",
+  "at_utc": "2026-12-05 22:33:09 UTC",
+  "branch": "diagnostic/phase6-flight-charter-observations-20261205",
+  "absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "canonical": {
+    "ref": "refs/heads/integration/phase6-native-closeout-20261204",
+    "node_id": "REF_kwDOWB8r6NoANnJlZnMvaGVhZHMvaW50ZWdyYXRpb24vcGhhc2U2LW5hdGl2ZS1jbG9zZW91dC0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/integration/phase6-native-closeout-20261204",
+    "object": {
+      "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    }
+  },
+  "main": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOWB8r6K9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/main",
+    "object": {
+      "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "parent_ref": {
+    "ref": "refs/heads/diagnostic/phase6-journey-rider-input-20261205",
+    "node_id": "REF_kwDOWB8r6NoAOXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS1yaWRlci1pbnB1dC0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-rider-input-20261205",
+    "object": {
+      "sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+    }
+  },
+  "source_binding": {
+    "size_bytes": 5460,
+    "sha256": "36df7fb6b8599118eb827e9e4405802c8e869e43153e315b32902bd2d9784c69",
+    "git_blob": "0228a9565a878cdc2e51488464ae6f575d24a347"
+  },
+  "concrete_peer": {
+    "size_bytes": 4292,
+    "sha256": "87ba406b9860dcb44e5a98dc114e8cd1906947f0a1db4ec635ba1b5ad9479bdf",
+    "git_blob": "e1b4a8a78f141c7df1bb9808d56252428bbde7ec"
+  },
+  "explicit_absence404": true
+}

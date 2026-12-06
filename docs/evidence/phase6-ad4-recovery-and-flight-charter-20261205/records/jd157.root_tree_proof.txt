@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "candidate_tree": "8c53787058e3c79c72a8d1511447913462190a61",
+  "ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "base_ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "full_plan": {
+    "size_bytes": 3296821,
+    "sha256": "198df6c2ccdfac945a40089031d8d58f0c3a48b3072056565a828feadfbb1d88",
+    "git_blob": "0fd10d5bd8a8ba4253c6b70cc574e582f7e00430"
+  },
+  "counts": {
+    "base_leaves": 7532,
+    "candidate_leaves": 7534,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7528,
+    "replacements": 4,
+    "additions": 2,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "sha": "3e85d43bf1396765eb5caf9db348184867248830"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "sha": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "sha": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "sha": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "21634ce81d55353d93235d8c456428bbf178dfe0"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "Isolated original complete rendered Journey job plus one explicit default-off observation flag. Five source files preserve original calls, actors, native bounds, clocks, deadlines and cleanup; only returned scalar witness/publication is added. Complete canonical workflows and production leaves remain unchanged. No compile/native/qualification claim; no ref or original request."
+}

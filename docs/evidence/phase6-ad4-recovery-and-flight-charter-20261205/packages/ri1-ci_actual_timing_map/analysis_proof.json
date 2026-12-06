@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "actual_ad4_timing_budget_source_audit",
+  "checks": 1179,
+  "passed": true,
+  "report": {
+    "size_bytes": 1653732,
+    "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+    "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+  },
+  "milestones": {
+    "size_bytes": 265020,
+    "sha256": "f886b1224d353eb99c91e11c2007bfcd73dbae7268edf04ee38b4a43d4ce44ff",
+    "git_blob": "677247624df621774af8e366185ad867b422f964"
+  },
+  "journey_marker_intervals": [
+    {
+      "journey": "international_train",
+      "start": "2026-12-05T20:20:02.0662274Z",
+      "end": "2026-12-05T20:24:24.2635345Z",
+      "log_marker_interval_ns": "262197307100"
+    },
+    {
+      "journey": "return_train",
+      "start": "2026-12-05T20:24:24.3631248Z",
+      "end": "2026-12-05T20:34:32.0655269Z",
+      "log_marker_interval_ns": "607702402100"
+    },
+    {
+      "journey": "metro_transfer",
+      "start": "2026-12-05T20:34:32.0684294Z",
+      "end": "2026-12-05T21:01:22.0644542Z",
+      "log_marker_interval_ns": "1609996024800"
+    },
+    {
+      "journey": "passenger_flight",
+      "start": "2026-12-05T21:01:22.0653860Z",
+      "end": "2026-12-05T21:14:44.2632658Z",
+      "log_marker_interval_ns": "802197879800"
+    }
+  ],
+  "native_waits": [
+    {
+      "journey": "international_train_journey",
+      "leg": 1,
+      "observations": 92,
+      "native_elapsed_ms": 184900,
+      "observed_wall_elapsed_ms": 184872,
+      "budget_millis": 2207100
+    },
+    {
+      "journey": "return_train_journey",
+      "leg": 1,
+      "observations": 262,
+      "native_elapsed_ms": 525650,
+      "observed_wall_elapsed_ms": 530973,
+      "budget_millis": 1803300
+    },
+    {
+      "journey": "metro_transfer_journey",
+      "leg": 1,
+      "observations": 717,
+      "native_elapsed_ms": 1446000,
+      "observed_wall_elapsed_ms": 1462127,
+      "budget_millis": 2207100
+    },
+    {
+      "journey": "metro_transfer_journey",
+      "leg": 2,
+      "observations": 38,
+      "native_elapsed_ms": 75000,
+      "observed_wall_elapsed_ms": 75015,
+      "budget_millis": 2207100
+    },
+    {
+      "journey": "passenger_flight_journey",
+      "leg": 1,
+      "observations": 20,
+      "native_elapsed_ms": 95750,
+      "observed_wall_elapsed_ms": 95736,
+      "budget_millis": 2327350
+    }
+  ],
+  "completed_boarding_observed_wall_sum_ms": 2348723,
+  "charter_offer_observation_span_ns": "279722649526",
+  "flight": {
+    "log_marker_span_ns": "682000310700",
+    "native_game_ticks": 2697,
+    "nominal_native_ms": 134850,
+    "warning_count": 8,
+    "warning_reported_behind_ms_sum": 547256,
+    "gc_bracket_seconds": 691,
+    "gc_reported_ms_delta": 17476,
+    "gc_collections_delta": 439
+  },
+  "scope": "JSON facts and source/literal checks only; no reviewed parser invocation, original endpoint or runtime; wall marker intervals, native ticks, observation timestamps and aggregate costs remain distinct; no cause or gameplay repair established"
+}

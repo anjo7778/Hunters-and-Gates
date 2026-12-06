@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "rf1_registered_pending_native_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7456,
+      "sha256": "24c62b55e6d66989e3ff0275eb4892a3fb6af8ad42b246786a6fb4188c068a85",
+      "git_blob": "ace9be349b05ab646cd7dad895a8490dbc0ab6ea"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6882,
+      "sha256": "10179a76b2f7ebedf3db384268f64dcb20bcacd1f43049b8f0b8d6a465beda36",
+      "git_blob": "2e747bc0a4d4e01318cfd0a17e162f732130c993"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18532,
+      "sha256": "b63d6b16184e1537c5403ff486da086cd76b854309f271b7c579cf39523e658a",
+      "git_blob": "ac642272dcd771e5d6981fa9376c16452fd1b969"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5908,
+      "sha256": "5b6a6d82fc7aaf5228f88b4a489058f38bcfa816fcbb01fd2b085916c617379b",
+      "git_blob": "8579e4ce9bca00fe5d9669e45289350b1c3c941f"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/peer-native-registered-literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 21127,
+      "sha256": "ed3b6494ae32fb2af3da00c606f61bf8be26c277176ff61397657533eb1e0014",
+      "git_blob": "512cedccfca055d776271ab0ee2d5525d5775958"
+    }
+  ]
+}

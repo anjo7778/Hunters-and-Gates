@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "Exact raw JSON value slices from the already-preserved ad4 report; no value rewriting and no original endpoint",
+  "original": {
+    "size_bytes": 1653732,
+    "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+    "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+  },
+  "slices": [
+    {
+      "json_path": "$.journeys.metro_transfer_journey.legs[0].native_wait",
+      "utf16_start": 1230012,
+      "utf16_end_exclusive": 1392597,
+      "utf8_start": 1230013,
+      "utf8_end_exclusive": 1392598,
+      "identity": {
+        "size_bytes": 162585,
+        "sha256": "d0da57fc5682a8e7e6cc4e3f240a13c0fb2e11d7d01356da733bea90d2e5e1c5",
+        "git_blob": "8ba5c864eba6666fed802bfffec3cea4441b5994"
+      },
+      "exact_slice": true,
+      "added_newline": false
+    },
+    {
+      "json_path": "$.journeys.metro_transfer_journey.legs[1].native_wait",
+      "utf16_start": 1401042,
+      "utf16_end_exclusive": 1420807,
+      "utf8_start": 1401043,
+      "utf8_end_exclusive": 1420808,
+      "identity": {
+        "size_bytes": 19765,
+        "sha256": "1749748b1378423def14080a2c17a2e70fc5129d50d579df12d38bd0ed16e2f0",
+        "git_blob": "ad7b7caa4ae0889b4edb3744b79ed323c82d14f1"
+      },
+      "exact_slice": true,
+      "added_newline": false
+    }
+  ]
+}

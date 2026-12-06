@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "kind": "independent_rf1_registered_conditional_decoder_pairing_proof",
+  "verdict": "CONDITIONAL_CLEAR_PREPARATION_ONLY",
+  "ready": false,
+  "selected": false,
+  "checks": 832,
+  "groups": {
+    "identity": 32,
+    "indexed": 49,
+    "registration_delta": 37,
+    "unified": 388,
+    "copies": 184,
+    "transport": 6,
+    "future_outcome": 7,
+    "pending": 12,
+    "registration": 6,
+    "sources": 106,
+    "binding": 5
+  },
+  "indexed": [
+    {
+      "role": "producer",
+      "spans": 6
+    },
+    {
+      "role": "workflow",
+      "spans": 7
+    },
+    {
+      "role": "spec",
+      "spans": 1
+    },
+    {
+      "role": "decoder",
+      "spans": 3
+    }
+  ],
+  "registration_delta": [
+    {
+      "role": "producer",
+      "spans": 4,
+      "reconstructed_initial": {
+        "size_bytes": 33006,
+        "sha256": "c4d0f516820cb6d5686602c5f985ae3d7ada2020bc32c397a6e8196be48bc52d",
+        "git_blob": "a2b0bcd55f9bed9bac909a7b91aae3b430f41f36"
+      }
+    },
+    {
+      "role": "workflow",
+      "spans": 6,
+      "reconstructed_initial": {
+        "size_bytes": 41089,
+        "sha256": "a97c18e13a7e5da754c723d7572898b4bfd9e53d51052bf3537e98eada169b62",
+        "git_blob": "09f73a328eaf0a79184e6ab88dbc07b3106b36a4"
+      }
+    },
+    {
+      "role": "spec",
+      "spans": 3,
+      "reconstructed_initial": {
+        "size_bytes": 1117,
+        "sha256": "9ae65a7997a6fdb5b69a2b003c3c584e5b9c611b2708f01c9363284fb446da04",
+        "git_blob": "3119bfd90cb9946aeeee6f3d1b7283b6826446ff"
+      }
+    },
+    {
+      "role": "decoder",
+      "spans": 1,
+      "reconstructed_initial": {
+        "size_bytes": 35812,
+        "sha256": "21c470a487179f7f45239c628f360649d19a5df738e1ad1e602cea8a25fe513d",
+        "git_blob": "b105b4123bb871286b6020028f5e8925434eeeae"
+      }
+    }
+  ],
+  "unified": [
+    {
+      "role": "producer",
+      "hunks": 6
+    },
+    {
+      "role": "workflow",
+      "hunks": 7
+    },
+    {
+      "role": "spec",
+      "hunks": 1
+    },
+    {
+      "role": "decoder",
+      "hunks": 2
+    }
+  ],
+  "evidence": {
+    "decoder_suffix": {
+      "size_bytes": 24192,
+      "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+      "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+    },
+    "python_validation": {
+      "size_bytes": 568,
+      "sha256": "3b77b71a5e7e4777eb71b440a5801d4480dcbf939ae51f0bf128af83daaf5638",
+      "git_blob": "154759dbedf06225181a335bc85da339cf7bf181"
+    },
+    "full_spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "full_producer_embedding": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155",
+      "workflow_utf16_offset": 2960
+    },
+    "fixed_fields": [
+      {
+        "key": "schema",
+        "python_type": "int",
+        "value": 1
+      },
+      {
+        "key": "repository",
+        "python_type": "str",
+        "value": "anjo7778/Hunters-and-Gates"
+      },
+      {
+        "key": "source_commit",
+        "python_type": "str",
+        "value": "9038074f33fff741ebacb11b3d75c119d7d33cff"
+      },
+      {
+        "key": "source_tree",
+        "python_type": "str",
+        "value": "f43c0dc9216c4a9677723c0f0363bc61a27842ed"
+      },
+      {
+        "key": "event_head",
+        "python_type": "str",
+        "value": "9038074f33fff741ebacb11b3d75c119d7d33cff"
+      },
+      {
+        "key": "source_parent",
+        "python_type": "str",
+        "value": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+      },
+      {
+        "key": "source_role",
+        "python_type": "str",
+        "value": "push_head"
+      },
+      {
+        "key": "source_event",
+        "python_type": "str",
+        "value": "push"
+      },
+      {
+        "key": "source_branch",
+        "python_type": "str",
+        "value": "diagnostic/phase6-flight-charter-observations-20261205"
+      },
+      {
+        "key": "source_workflow",
+        "python_type": "str",
+        "value": ".github/workflows/phase6-flight-charter-observations.yml"
+      },
+      {
+        "key": "run_id",
+        "python_type": "int",
+        "value": 47577552331
+      },
+      {
+        "key": "run_attempt",
+        "python_type": "int",
+        "value": 1
+      },
+      {
+        "key": "run_terminal_required",
+        "python_type": "bool",
+        "value": true
+      },
+      {
+        "key": "run_conclusion",
+        "python_type": "NoneType",
+        "value": null
+      },
+      {
+        "key": "job_id",
+        "python_type": "int",
+        "value": 145854239599
+      },
+      {
+        "key": "job_name",
+        "python_type": "str",
+        "value": "rendered-journeys"
+      },
+      {
+        "key": "job_conclusion",
+        "python_type": "NoneType",
+        "value": null
+      },
+      {
+        "key": "artifact_id",
+        "python_type": "NoneType",
+        "value": null
+      },
+      {
+        "key": "artifact_name",
+        "python_type": "NoneType",
+        "value": null
+      },
+      {
+        "key": "artifact_bytes",
+        "python_type": "NoneType",
+        "value": null
+      },
+      {
+        "key": "artifact_sha256",
+        "python_type": "NoneType",
+        "value": null
+      },
+      {
+        "key": "expected_seed",
+        "python_type": "int",
+        "value": 24
+      },
+      {
+        "key": "expected_country_size",
+        "python_type": "int",
+        "value": 1024
+      },
+      {
+        "key": "helper_branch",
+        "python_type": "str",
+        "value": "diagnostic/phase6-flight-charter-originals-20261205"
+      },
+      {
+        "key": "helper_parent",
+        "python_type": "str",
+        "value": "9038074f33fff741ebacb11b3d75c119d7d33cff"
+      }
+    ],
+    "source_counts": {
+      "prior": 39,
+      "current": 42,
+      "unchanged": 34,
+      "updated": 5,
+      "added": 3
+    },
+    "source_delta": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "before": {
+          "bytes": 58083,
+          "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+          "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+        },
+        "after": {
+          "bytes": 58243,
+          "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+          "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+        }
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "before": {
+          "bytes": 28146,
+          "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+          "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+        },
+        "after": {
+          "bytes": 29598,
+          "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+          "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+        }
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "before": {
+          "bytes": 165831,
+          "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+          "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+        },
+        "after": {
+          "bytes": 166117,
+          "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+          "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+        }
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+        "before": {
+          "bytes": 23420,
+          "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+          "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+        },
+        "after": {
+          "bytes": 26576,
+          "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+          "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+        }
+      },
+      {
+        "path": "addon/build.gradle",
+        "before": {
+          "bytes": 71878,
+          "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+          "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+        },
+        "after": {
+          "bytes": 72020,
+          "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+          "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+        }
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "before": null,
+        "after": {
+          "bytes": 22902,
+          "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+          "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+        }
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+        "before": null,
+        "after": {
+          "bytes": 22107,
+          "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+          "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+        }
+      },
+      {
+        "path": ".github/workflows/phase6-flight-charter-observations.yml",
+        "before": null,
+        "after": {
+          "bytes": 2435,
+          "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+          "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+        }
+      }
+    ]
+  },
+  "pending_fields": [
+    "run_conclusion",
+    "job_conclusion",
+    "artifact_id",
+    "artifact_name",
+    "artifact_bytes",
+    "artifact_sha256",
+    "original_full_job_log",
+    "terminal_metadata_blob",
+    "artifact_metadata_blob"
+  ],
+  "source_binding_scope": "Exact 42 producer/decoder identities, 34 prior identities unchanged, eight deltas match the full source union and saved independent actual fc1 composition receipt. This peer does not repeat source body acquisition or large-tree reconstruction.",
+  "outcome_boundary": "Two failure-only comparisons and failed-custody protocol tags remain unchanged. Actual terminal outcome must be separately bound; success requires exact reviewed paired compatibility edits. failure_status_matches remains a factual Boolean, not an acceptance gate.",
+  "execution": {
+    "reader_producer": false,
+    "decoder_factory_or_report": false,
+    "original_or_copy": false,
+    "tree_or_ref": false,
+    "native": false
+  }
+}

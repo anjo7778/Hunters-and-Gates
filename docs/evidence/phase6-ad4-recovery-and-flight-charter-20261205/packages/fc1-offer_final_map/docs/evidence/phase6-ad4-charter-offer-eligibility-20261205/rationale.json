@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "kind": "conditional_private_air_offer_eligibility_source_proposal",
+  "state": "source_prepared_not_selected",
+  "ready": false,
+  "selected": false,
+  "baseline": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "actual_service_tuple_receipt": "8f6cdf0711bd0295590b0460a1e0735cbd3621fa",
+    "actual_analysis": "c3062e68269caf0db53fe236d998a7225cdb7197",
+    "actual_charter_component": "65aeae7826e14c6875a6af840e2aa04c7bce5613"
+  },
+  "decision": "Prepare an opt-in witness of the first failing existing eligibility predicate for the explicitly scoped fixture Offer calls. No gameplay repair, sequence change or new run is selected by this proposal.",
+  "observed_question": "Both retained original Offer results exhausted the existing aircraft loop. Separate native Reading snapshots cannot identify the exact predicates evaluated by those Offer bodies. The proposal observes only original operands from future explicitly wrapped calls; it makes no claim about unretained past calls.",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+      "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    }
+  ],
+  "preservation": {
+    "original_api": "public static Offer offer(ServerPlayer player,String origin,String destination) remains unchanged. Callers outside an explicitly active scope receive the same original Offer result or exception.",
+    "exact_erasure": "Removing only the returned-value/Boolean identity taps, counter/route copies and try/finally observation envelope, then restoring one changed whitespace break, reproduces the entire 3,435-byte original Offer method exactly. All subsequent production methods are byte-identical.",
+    "lazy_operands": "All eight reject taps receive the original Boolean in its original lazy OR/AND position and return it unchanged. The repeated original getters are preserved. No extra world, player, fleet, rider, ledger or route query is introduced.",
+    "result": "Seven identity-returning result taps execute after construction of the exact original Offer/unavailable value. The selected result object is returned unchanged.",
+    "throws": "An original abrupt completion still unwinds through the new no-throw finally. A failure constructing/publishing observation is contained and cannot replace the original return or throw.",
+    "transit": "The sole caller change opens a scope immediately before the existing explicit Offer call and closes it in finally before the existing returnedOffer bridge. Existing submit/lookup/argument/operationBegin/return/join/catch paths are preserved.",
+    "method_proof": {
+      "size_bytes": 10523,
+      "sha256": "76d7d0e1cf165470c78534c1092d84a2aa323129634ecafdc08c49a4c52db9ae",
+      "git_blob": "eb183d3e3ddf836b7d30c5706c3d982795ea133d"
+    }
+  },
+  "lifecycle": {
+    "flags": [
+      "huntersgates.modernSmoke",
+      "huntersgates.journeyCharterAvailabilityObservation"
+    ],
+    "default_off": "No new JVM flag is added. Both existing properties and the existing helper's accepted owner/context/step are required before opening a scope. On a never-enabled production path the seam returns null before touching ThreadLocal storage.",
+    "claiming": "The caller installs one same-thread scope. The first original Offer claims it once; nested/unwrapped UI offers cannot reuse that entered scope. The caller's finally restores the previous scope or removes the ThreadLocal value.",
+    "retained_state": "Only a Thread owner, bounded link/native-route strings, ten saturating primitive counters, state flags and a callback are held during the scoped body. No aircraft, player, simulator, world, Offer, exception or future is retained by the seam. The callback holds only the existing pure observation token and observer.",
+    "completed_roles": "The existing helper retains first/latest finished-body Call references, deduplicated if equal, and scalar immutable summaries. Normal means the original method body reached a return value at its finally; caller return, future completion and client join remain separate existing observations.",
+    "stale": "Completion rechecks the existing opaque owner/context/step through accepts(call). Closed/stale callbacks are excluded using existing counters. The helper's normal close publishes its frozen value then clears both new pure role references.",
+    "lock_scope": "The only new parent synchronization covers scope creation or scalar publication. All original Offer calls/getters execute outside observer locks. The main seam does not call the parent except its no-throw completed-body callback.",
+    "unavailable": "Scope creation failure, null completion summary and uninvoked scope increment eligibility_unavailable while preserving existing error/refusal paths. No observation failure is interpreted as a native rejection."
+  },
+  "schema_extension": {
+    "location": "journey_charter_availability_observation",
+    "eligibility_columns": [
+      "call",
+      "step",
+      "value"
+    ],
+    "eligibility_value_columns": [
+      "completion",
+      "return_site",
+      "native_route",
+      "link",
+      "counts",
+      "saturated",
+      "observer_error"
+    ],
+    "completion": [
+      "normal",
+      "abrupt"
+    ],
+    "return_sites": {
+      "0": "unclassified",
+      "1": "context",
+      "2": "route",
+      "3": "fare",
+      "4": "simulator",
+      "5": "gate",
+      "6": "exhausted",
+      "7": "eligible"
+    },
+    "count_columns": [
+      "entries",
+      "origin",
+      "destination",
+      "doors",
+      "route",
+      "riders",
+      "passengers",
+      "reserved",
+      "registry",
+      "eligible"
+    ],
+    "numeric_types": "Call/step/native_route are decimal strings; return_site, omitted UTF-16 units and the ten bounded counts are JSON integers; booleans are explicit.",
+    "route_identity": "native_route copies the already-computed native route long. link copies the already-selected original MTR edge string with at most 48 UTF-16 units, surrogate-pair-aware, plus omitted-unit count. It is not a newly queried public Route.id.",
+    "count_meaning": "Each loop entry is counted before the original recordId statement. Rejected candidates increment only the first true original guard, or the later original registry-cap guard. Eligible counts only a normally constructed original selected result. Normal unsaturated error-free completed loops can be reconciled; abrupt/error/saturated states may not reconcile.",
+    "maximum": 65535,
+    "exception_scope": "No Throwable or message from original eligibility queries is inspected. Abrupt marks completion class only; the existing caller's original exception bridge remains authoritative for its own scope.",
+    "timing_scope": "Rows refer to the existing call ID/step and its independently retained transition timestamps. Eligibility is recorded at method-body completion, not an atomic view with another Reading, caller completion or later server state."
+  },
+  "output": {
+    "unchanged_limits": {
+      "compact_utf8_bytes": 8192,
+      "lines": 512
+    },
+    "old_fields": "Every preexisting field/value, row and counter remains retained subject to its original retention rules.",
+    "new_roles": 2,
+    "actual_recovered_compact_bytes": 3669,
+    "with_two_maximum_ascii_rows": 4711,
+    "with_two_maximum_escaped_link_rows": 5191,
+    "prior_full_width_ascii_plus_rows": 9227,
+    "prior_full_width_ascii_emitted_refusal": 411,
+    "prior_full_width_escaped_plus_rows": 20027,
+    "prior_full_width_escaped_emitted_refusal": 412,
+    "projection": {
+      "size_bytes": 7742,
+      "sha256": "5724df1818526533c1213f008fedba7d861afbe669ff82eaf1fa7ce195a0b211",
+      "git_blob": "61c4aa71257d97f841c5eb8754434a58348fdb50"
+    },
+    "projection_script": {
+      "size_bytes": 2707,
+      "sha256": "7e6dd703ed4e9c69c1e822b64d66c183bd0b9564235597c34f09e71ee7edb1c8",
+      "git_blob": "3b1b9968ec49a72b6500d36b59b63ce12804c1cf"
+    },
+    "limitation": "No universal fit is claimed. The unchanged whole-value serialization refusal can discard the component's detail when old and new fields jointly exceed the cap. Later pretty printing by the unchanged parent is outside this compact gate. Static width projections are not native observations or Java/Gson execution.",
+    "superseded_projection": {
+      "size_bytes": 7337,
+      "sha256": "96405cb078c3af46fca2c6378b87633a0446cbf572b31857cce9e72e48915d61",
+      "git_blob": "9032da4c8b793e3954828924f9e7fa9e2a3bf1c9"
+    }
+  },
+  "exact_api_spans": [
+    {
+      "source": {
+        "size_bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      },
+      "start_utf16": 2944,
+      "end_utf16_exclusive": 3834,
+      "start_line": 58,
+      "end_line": 72,
+      "identity": {
+        "size_bytes": 890,
+        "sha256": "e257f6c0452a7d5e98817fddaf2afcd6d4164e98fd4c62a6c5339630eddd2f6d",
+        "git_blob": "4d55926fced10570afc83b77790d366b9a7f5852"
+      },
+      "literal": "    public static OfferObservation beginOfferObservation(java.util.function.Consumer<OfferEligibility> sink){\n        OfferObservation previous=null,next=null;\n        try{\n            if(sink==null||!Boolean.getBoolean(\"huntersgates.modernSmoke\")\n                    ||!Boolean.getBoolean(\"huntersgates.journeyCharterAvailabilityObservation\"))return null;\n            previous=OfferObservationHolder.CURRENT.get();next=new OfferObservation(previous,sink);\n            OfferObservationHolder.CURRENT.set(next);offerObservationStarted=true;return next;\n        }catch(Throwable ignored){\n            try{if(next!=null&&OfferObservationHolder.CURRENT.get()==next){\n                if(previous==null)OfferObservationHolder.CURRENT.remove();\n                else OfferObservationHolder.CURRENT.set(previous);\n            }}catch(Throwable unavailable){}\n            return null;\n        }\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      },
+      "start_utf16": 3835,
+      "end_utf16_exclusive": 4281,
+      "start_line": 73,
+      "end_line": 81,
+      "identity": {
+        "size_bytes": 446,
+        "sha256": "066b0044019a479f501af357c2cfc83c142ec388a0c8195d84852662daac3276",
+        "git_blob": "c74349b034b549cc55228b58a7163fb9e1a9ba5e"
+      },
+      "literal": "    private static OfferObservation offerObservation(){\n        if(!offerObservationStarted)return null;\n        try{\n            var observation=OfferObservationHolder.CURRENT.get();\n            if(observation==null||observation.closed||observation.entered\n                    ||observation.thread!=Thread.currentThread())return null;\n            observation.entered=true;return observation;\n        }catch(Throwable ignored){return null;}\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      },
+      "start_utf16": 5615,
+      "end_utf16_exclusive": 6534,
+      "start_line": 105,
+      "end_line": 117,
+      "identity": {
+        "size_bytes": 919,
+        "sha256": "614e3c831b8fea51aa6065018370ae172945e29b0ce58ee4a01331c862752d15",
+        "git_blob": "140b4eeb92941a6a433f3684455ec26096fe01d1"
+      },
+      "literal": "    private static void finishOfferObservation(OfferObservation observation){\n        if(observation==null)return;\n        try{\n            if(observation.finished||observation.closed||observation.thread!=Thread.currentThread())return;\n            observation.finished=true;var sink=observation.sink;if(sink==null)return;\n            var counts=new ArrayList<Integer>(10);for(int value:observation.counts)counts.add(value);\n            sink.accept(new OfferEligibility(observation.entered?(observation.returned?\"normal\":\"abrupt\"):\"uninvoked\",\n                    observation.returnSite,observation.nativeRoute,observation.link,observation.omittedLinkUnits,\n                    List.copyOf(counts),observation.saturated,observation.error));\n        }catch(Throwable ignored){try{\n            observation.error=true;var sink=observation.sink;if(sink!=null)sink.accept(null);\n        }catch(Throwable unavailable){}}\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      },
+      "start_utf16": 11335,
+      "end_utf16_exclusive": 11991,
+      "start_line": 213,
+      "end_line": 221,
+      "identity": {
+        "size_bytes": 656,
+        "sha256": "1121a8dab99d19f185e5d1a793ad559cc3015c9407f0def58e2b2a4d18c5f3a9",
+        "git_blob": "f543adcee635d99240f815d0fd86119120a37aa5"
+      },
+      "literal": "    static PrivateAirService.OfferObservation beginEligibility(JourneyCharterAvailabilityObservation observation,Call call){\n        if(observation==null||call==null)return null;\n        synchronized(observation){try{\n            if(!observation.accepts(call)||!\"offer\".equals(call.kind))return null;\n            var scope=PrivateAirService.beginOfferObservation(value->eligibility(observation,call,value));\n            if(scope==null){observation.eligibilityUnavailable=observation.increment(observation.eligibilityUnavailable);observation.changed();}\n            return scope;\n        }catch(Throwable error){observation.error(error);return null;}}\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      },
+      "start_utf16": 12141,
+      "end_utf16_exclusive": 13179,
+      "start_line": 225,
+      "end_line": 238,
+      "identity": {
+        "size_bytes": 1038,
+        "sha256": "bb867c8f5cda903f2c4d69be8fbd5f1bfe8f9c96043bfe493580524e149b579c",
+        "git_blob": "707c91e0c9097b8918f0f1e5e65289adbb9bf5e1"
+      },
+      "literal": "    private static void eligibility(JourneyCharterAvailabilityObservation observation,Call call,PrivateAirService.OfferEligibility value){\n        if(observation==null||call==null)return;\n        synchronized(observation){try{\n            if(!observation.accepts(call))return;\n            if(value==null||\"uninvoked\".equals(value.completion())){\n                observation.eligibilityUnavailable=observation.increment(observation.eligibilityUnavailable);observation.changed();return;\n            }\n            call.eligibility=java.util.Collections.unmodifiableList(java.util.Arrays.asList(value.completion(),value.returnSite(),\n                    value.nativeRoute(),value.link()==null?null:List.of(value.link(),value.omittedLinkUnits()),\n                    value.counts(),value.saturated(),value.observerError()));\n            if(observation.firstEligibility==null)observation.firstEligibility=call;\n            observation.lastEligibility=call;observation.changed();\n        }catch(Throwable error){observation.error(error);}}\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      },
+      "start_utf16": 13180,
+      "end_utf16_exclusive": 13532,
+      "start_line": 239,
+      "end_line": 245,
+      "identity": {
+        "size_bytes": 352,
+        "sha256": "9cec13f66c4fe704950a1312e737f8e6562a5f66eb5973c596d808ba9eb62544",
+        "git_blob": "61d0c8f6d0ab01c48601d2dfd582dbb6f573c2ae"
+      },
+      "literal": "    private List<Object> eligibilityRows(){\n        var rows=new ArrayList<Object>();\n        for(Call call:new Call[]{firstEligibility,lastEligibility})if(call!=null\n                &&(rows.isEmpty()||call!=firstEligibility))\n            rows.add(java.util.Arrays.asList(id(call),Long.toString(call.step),call.eligibility));\n        return rows;\n    }"
+    }
+  ],
+  "validation": {
+    "checker": {
+      "size_bytes": 11327,
+      "sha256": "4a6b7da7d51012ce8111bab71eda9331f0bffb9cc407888dd448c5a2841ebd3a",
+      "git_blob": "ab9614f01a7a4130919de9915cc1416db8b7ca92"
+    },
+    "inputs": {
+      "size_bytes": 2996,
+      "sha256": "895383c2641ba21f1967539c7b6e40591d2555a7f758e41b5e0689fa03fd10fc",
+      "git_blob": "0e02be71d38a065f187c20a20e80571dc9c578f1"
+    },
+    "proof": {
+      "size_bytes": 10523,
+      "sha256": "76d7d0e1cf165470c78534c1092d84a2aa323129634ecafdc08c49a4c52db9ae",
+      "git_blob": "eb183d3e3ddf836b7d30c5706c3d982795ea133d"
+    },
+    "indexed_derivation": {
+      "size_bytes": 20348,
+      "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+      "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+    },
+    "unified_patch": {
+      "size_bytes": 18480,
+      "sha256": "a6bcec1cc46c04dbeacd998a15b8dcef12d466efe48c3304e8be68ff9af97344",
+      "git_blob": "d1b339beda629d659cf01b59238a6256f64f8e56"
+    },
+    "source_map": {
+      "size_bytes": 2018,
+      "sha256": "66a0d2c4c4f94b951a4863a109cdb5a93372f4db378dac81e04ae7c1f3591c06",
+      "git_blob": "9ef1ccc30539bfcee93ca96cbb3b098651367880"
+    },
+    "static_checks": 1055,
+    "indexed_spans": 22,
+    "unified_hunks": 8,
+    "protected_helper_definitions": 35,
+    "java_compile": "not_run",
+    "native_runtime": "not_run"
+  },
+  "operational_limits": [
+    "No native run or source/ref update is selected.",
+    "No original log, ZIP, retained copy or report endpoint was requested.",
+    "No source behavior repair or altered fixture ordering/deadline/pacing is claimed.",
+    "Root retains source composition, selection and launch authority."
+  ]
+}

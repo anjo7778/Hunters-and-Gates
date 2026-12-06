@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_sampler_timeout_root_source_review",
+  "verdict": "source_review_clear_pending_author_proof_and_independent_peer",
+  "selected": false,
+  "source_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_map": {
+    "size_bytes": 2378,
+    "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+    "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+  },
+  "derivation": {
+    "size_bytes": 24102,
+    "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+    "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+  },
+  "complete_sources_read_back": true,
+  "exact_sequential_replay": [
+    {
+      "role": "helper",
+      "spans": 21,
+      "base": {
+        "size_bytes": 15639,
+        "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+        "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+      },
+      "target": {
+        "size_bytes": 22107,
+        "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+        "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+      },
+      "forward_reverse_exact": true
+    },
+    {
+      "role": "world",
+      "spans": 1,
+      "base": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "target": {
+        "size_bytes": 58243,
+        "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+        "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+      },
+      "forward_reverse_exact": true
+    },
+    {
+      "role": "build",
+      "spans": 1,
+      "base": {
+        "size_bytes": 71878,
+        "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+        "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+      },
+      "target": {
+        "size_bytes": 72020,
+        "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+        "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+      },
+      "forward_reverse_exact": true
+    },
+    {
+      "role": "watchdog",
+      "spans": 2,
+      "base": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "target": {
+        "size_bytes": 29598,
+        "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+        "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+      },
+      "forward_reverse_exact": true
+    }
+  ],
+  "compile_source_correction": {
+    "size_bytes": 907,
+    "sha256": "92f101c0f10d3d8cd8028801fa0c948d2046666e69a97f8898e6830360a1957f",
+    "git_blob": "570931551ad1915427275023a6573e3cc7886410"
+  },
+  "semantic_review": [
+    "Exact existing accepted public-flight select and restore-camera step names arm/disarm only the new gap path; no substring matching or native-world query is added. End is arming the restore step, not completion of its action.",
+    "Original active JOURNEYS eligibility/frame predicates are retained. New gap records share the64-request and first4/latest12 budgets, so remaining capacity and retained active coverage can change.",
+    "Original1s polling,2s minimum age,8s second-request delay,2requests per token,4session slots,64frames and existing per-frame/per-record text bounds remain.",
+    "Gap token captures only exact original server Thread and existing session/window/gameTick scalars plus an observer timestamp after the original RETURN cost timestamp; next HEAD, phase exit, finish or observer stop releases it.",
+    "Before/after query and before-retention identity/epoch/liveness checks reject races. No application lock is held during ThreadMXBean.getThreadInfo. Phase changes serialize only bounded scalar state with retention.",
+    "Between classification requires visible runServer and absence of tickServer/RETURN-hook frames; unproven/depth/native/RETURN observations retain explicit classifications. A sample is not whole-interval attribution.",
+    "The World bridge is after a successfully accepted original step token and contains observer failures. Original step start/done, time limits, actors, native movement and fixture order remain.",
+    "Only default-false modernClientSmoke property forwarding is inserted in build. The isolated wrapper separately opts in.",
+    "Modern/property-gated timeout code stops only the observer daemon without joining and copies already-retained bounded rows to a separately timestamped terminal field. It makes no stack/world/native/future query.",
+    "Older runtime_cost, original deadline expiry/CAS/terminator/thread dump/atomic report write remain intact. copied_at marks report assembly, not sample time, atomic native state or completed write. In-flight counters can change while accepted row retention has stopped.",
+    "The provisional unqualified Map type was corrected to java.util.Map in the final Watchdog source. This source review is not Java compilation, execution or acceptance."
+  ],
+  "outstanding": [
+    "Author reproducible static proof and source package",
+    "Independent exact-source peers",
+    "Root combined source decision, complete tree/parent review and fresh branch gate"
+  ],
+  "no_native_or_ref_action": true
+}

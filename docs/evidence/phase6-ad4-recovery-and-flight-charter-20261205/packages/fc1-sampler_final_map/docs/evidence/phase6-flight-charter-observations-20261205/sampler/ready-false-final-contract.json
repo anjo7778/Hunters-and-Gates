@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "conditional_flight_gap_diagnostic_contract",
+  "ready": false,
+  "selected": false,
+  "source_map": {
+    "size_bytes": 2378,
+    "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+    "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+  },
+  "author_review": {
+    "size_bytes": 6969,
+    "sha256": "21017b43def867d7b5c454423bd08eba78cb2c7470c094c8865ca45e3f0e1050",
+    "git_blob": "7b42f1b51221e71a5d65e5249a91bb5bf1f74d03"
+  },
+  "proof": {
+    "size_bytes": 3733,
+    "sha256": "f690230f79770967a7fee601c338dfae072d6d4492a57fd1782efabd989af344",
+    "git_blob": "9fb35d87883153e582e04dff6f839445658827ef"
+  },
+  "root_wrapper": {
+    "size_bytes": 2435,
+    "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+    "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+  },
+  "required_before_any_operation": [
+    "Root reviewed exact combined Offer/sampler source composition",
+    "Complete concrete actual tree and ordered-parent gate",
+    "Root selection, budget, branch/run custody as separately authorized"
+  ],
+  "pending": {
+    "candidate": null,
+    "tree": null,
+    "helper_ref": null,
+    "run_id": null,
+    "job_id": null,
+    "artifact_id": null,
+    "original_log_allocation": null
+  },
+  "scope": "Passive diagnostic preparation only. No accepted gameplay repair, timing/bounds increase, native outcome or qualification.",
+  "supersedes": {
+    "size_bytes": 1549,
+    "sha256": "1fbf1ca54ac40e4333990a3f9ad5d30bafe891b2607fd79d3c16e159fa050c4f",
+    "git_blob": "2b36a020f6b2cba27c0f37bb843598cd9145648a"
+  },
+  "independent_peers": {
+    "native_source": {
+      "size_bytes": 8187,
+      "sha256": "522a7623008018ec137e52e5035594d138cfa2bdaed276e34bd2e1e45dc080ba",
+      "git_blob": "48ac553069ad0eddc43641bcc9e68ee5ff2f934a"
+    },
+    "client_lifecycle_output": {
+      "size_bytes": 7587,
+      "sha256": "dea420d8f520637aaa7ca18bd95224924674066cffc0072ba850da1ebe22990f",
+      "git_blob": "9365f138d85259c51df1229c9fcdf07df52ee210"
+    }
+  }
+}

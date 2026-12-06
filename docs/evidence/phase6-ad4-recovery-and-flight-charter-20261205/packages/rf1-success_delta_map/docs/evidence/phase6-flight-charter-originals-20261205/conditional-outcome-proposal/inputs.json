@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "rf1_conditional_outcome_proposal_inputs",
+  "hash_utility_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "invocation": "checkRf1OutcomeProposal(rawStringsByName,GitHashUtility,thisManifest)",
+  "inputs": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    },
+    "derivation": {
+      "size_bytes": 6196,
+      "sha256": "3f136918af18d7d1045171db86ed6b8b7bac0539cde7e89e19c4935b9f65fc45",
+      "git_blob": "eae823525f830bc19684d2c1a4576011247346ee"
+    },
+    "patch": {
+      "size_bytes": 7375,
+      "sha256": "7c7bc0ca81f158257047bfd29e8ece09fa0a0966ea8903ae07d3fb621a14c683",
+      "git_blob": "cbe217add11aa6d67652989a2e9a7d65b3fd1666"
+    }
+  }
+}

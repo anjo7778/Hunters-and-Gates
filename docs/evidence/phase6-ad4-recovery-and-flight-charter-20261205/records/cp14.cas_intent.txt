@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "CP14_evidence_branch_expected_sha_CAS_intent",
+  "at_utc": "2026-12-05T20:23:22.034Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "new_sha": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
+  "new_tree": "e248bdd491e7f066834bf7227db6c2b650a496be",
+  "force": false,
+  "fresh_ref": {
+    "ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "node_id": "REF_kwDOWB8r6NoANXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtc291cmNlLWV2aWRlbmNlLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "object": {
+      "sha": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c91a4888b1552bd1c2afa677facb793ae4cc64e1"
+    }
+  },
+  "full_plan": {
+    "size_bytes": 4126599,
+    "sha256": "bd8c7ac36fb08067de22b3bda572a0b126f4b0965e0f0d24db81f88be38012d4",
+    "git_blob": "7f2b57fa6b27b32230f3f14e7f2ee6bb00bfd04b"
+  },
+  "root_proof": {
+    "size_bytes": 60847,
+    "sha256": "46e011fbba565e5d1142673379c8c39a9f80bb64abbcafa39de9c35d41bbec61",
+    "git_blob": "647ceb7b083be75bfdbfaf2dbcd1993ef4ce5370"
+  },
+  "concrete_peer": {
+    "size_bytes": 5852,
+    "sha256": "9e0fe72b06d109a896d4788471e34d4024299cfc1b906b79751ff42316a1de6b",
+    "git_blob": "771d2e84d4fc82d4acd7608819b7800693ca89b8"
+  },
+  "concrete_proof": {
+    "size_bytes": 7572,
+    "sha256": "9fbd14e0f640d6f1d92d28fe344cf97e8804b1dd16e2d8a1805fe59eeccfebff",
+    "git_blob": "db362237e718db62c5281af5e05b289489c48df3"
+  },
+  "manifest": {
+    "size_bytes": 103368,
+    "sha256": "3c8ef5d5dfcbeeba07982a1614c4f09f21e69271860694ead8b7683a9fee7bb6",
+    "git_blob": "5884381d1ca49148f3ed7197865ff997ede3183c"
+  },
+  "scope": "201 evidence-only additions; all prior leaves and19 workflows exact; no runtime, canonical, release or activation ref action."
+}

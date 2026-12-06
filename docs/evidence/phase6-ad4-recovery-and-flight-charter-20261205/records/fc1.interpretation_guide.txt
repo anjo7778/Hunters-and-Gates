@@ -1,0 +1,97 @@
+# fc1 report interpretation guide
+
+Source-only preparation for source `9038074f33fff741ebacb11b3d75c119d7d33cff`, run `47577552331`, job `145854239599`. This guide contains no report observations or predicted outcome. Apply it only after the complete original report and optional watchdog have been preserved and authenticated. The direct JSON below is already covered by the unchanged whole-report reader; no focused parser or new archive selector is needed.
+
+## Exact field locations
+
+| JSON path | Meaning and source |
+|---|---|
+| `/journey_charter_availability_observation` | Last frozen charter transition; normal publication uses [appendFrozen](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java#L294-L303). |
+| `/journey_charter_availability_observation/eligibility` | At most two direct JSON rows: first and latest accepted body-completion callbacks, deduplicated when identical. |
+| `/journey_charter_availability_observation/serialization_refused` | When true, the bounded refusal object replaces the detailed charter component. |
+| `/runtime_cost/slow_active_ticks` | Normal sampler snapshot, omitted when the sampler snapshot is empty; [runtime-cost assembly](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java#L132-L151). The historical key now also contains separately classified flight-gap rows. |
+| `/modern_slow_tick_terminal_observation` | Separate watchdog-time copy of already-retained sampler rows; [timeout bridge](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java#L303-L317). |
+| `/watchdog/modern_slow_tick_terminal_error` | A contained error while attempting the terminal sampler copy; a class name, not a native failure diagnosis. |
+
+Also retain `/journey_charter_availability_publication_error`, `/watchdog/charter_observation_error`, and `/watchdog/charter_observation_scope` when present. A missing component, an empty array, explicit unavailable data, a refused publication, and a capture error are different states.
+
+## Eligibility rows: decode columns, then identify the exact call
+
+Read the component’s supplied column lists without reordering. `eligibility_columns` is `[call, step, value]`. `call` and `step` are decimal strings. The seven `value` columns are `[completion, return_site, native_route, link, counts, saturated, observer_error]`. `native_route` is a decimal string or null; `link` is null or `[retained prefix, omitted UTF-16 units]`, with at most 48 retained UTF-16 units. `counts` has ten bounded JSON integers. Zero is an observed count; null is unobserved/inapplicable.
+
+The schema and retention are explicit in [body callback and row retention](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java#L225-L244) and [snapshot columns](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java#L354-L394). Only the fixture’s explicitly wrapped Offer call is in scope; these are not all UI/service calls. Body completion can precede the caller’s return, future completion and client join. A normal unavailable Offer is still a normally completed body.
+
+| Return site | Meaning at that original return |
+|---|---|
+| `0` | Unclassified/partial observation; retain completion and error state. |
+| `1` | Context/airport/native-readiness guard returned unavailable; its individual lazy operands are not captured. |
+| `2` | Direct public-route/destination-readiness/international-travel guard returned unavailable; its individual operands are not captured. |
+| `3` | Original charter fare guard returned unavailable. |
+| `4` | Original Simulator lookup returned absent. |
+| `5` | Original departure/arrival platform or link guard returned unavailable; the individual failed term is not identified. |
+| `6` | The original candidate fleet loop exhausted without returning an eligible Offer. |
+| `7` | The original eligible Offer was constructed and returned to the body’s return tap; this does not establish reservation, payment or boarding. |
+
+The return sites and exact unchanged Offer logic are at [PrivateAirService.offer](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java#L119-L160). Within the fleet loop, the counter order is:
+
+| Counter | Exact first-failing test represented |
+|---|---|
+| `entries` | Original candidate entry reached, before its vehicle/record locals are evaluated. |
+| `origin` | Current platform differs from requested origin platform. |
+| `destination` | Next platform differs from requested destination platform. |
+| `doors` | Original door multiplier is nonpositive. |
+| `route` | Both original current-route and, if reached, next-route comparisons differ from the selected native route. |
+| `riders` | Original rider count is nonzero. |
+| `passengers` | Original registered passenger set is nonempty. |
+| `reserved` | Original reservation lookup is nonnull. |
+| `registry` | Original vehicle record is absent and the original vehicle-registry limit is reached. |
+| `eligible` | The original eligible Offer construction completed normally. |
+
+Only the first true lazy rejection contributes for an entered candidate. Later predicates were not sampled. For a normally completed, unsaturated and error-free loop, `entries` can be reconciled with rejection counts plus `eligible`; an abrupt call, partial capture, observer error or saturation prevents that inference. Each counter saturates at 65,535 and exposes `saturated`. These are per-call aggregates of original visited entries, with no aircraft-by-aircraft identity history or simultaneous fleet snapshot.
+
+Join an eligibility row only to an exact matching call/step in `offers`, or an exact matching retained summary. `offers` uses `async_columns`; its `at` array uses `at_columns`, including operation return and client join return/abrupt points. Eligibility first/latest completion retention differs from first/latest submission retention, so a row may lack a surviving full Offer counterpart. `offer_roles` and `available_summary` can retain a first available call beyond the two full rows. Do not treat a nearby independent `readings` entry as the Offer’s predicate inputs. Preserve lookup UUID as the original lookup argument, not a permanent actor-identity assertion.
+
+Charter `transition_ns`, per-call times, and Reading `observed_ns` are distinct observation points on the JVM monotonic clock. Do not subtract them from epoch timestamps or across runs. A timeout closes publication and copies its last frozen transition without a world/future query; the outer failed-report timestamp does not refresh every nested value.
+
+The complete compact charter component retains its original 8,192-byte / 512-line guard and all inherited fields ([whole-value refusal](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java#L397-L413)). Overflow emits `serialization_refused:true` with original size/line counts, limits and limited counters; it is not evidence of no Offer calls or no aircraft. Wider fields can legitimately cause refusal. Parent pretty-printing is outside that compact guard.
+
+## Slow-tick rows: distinguish token type, stack classification and copy time
+
+The sampler’s [snapshot contract](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java#L272-L300) retains first four and latest twelve accepted samples, in request order, from at most 64 JVM stack requests and four sessions. Active-tick and new flight-gap observations share this budget. There are at most two requests per token, a 1 s polling cadence, minimum age 2 s, and at least 8 s before a second request. These are observation limits, not gameplay clocks or deadlines.
+
+Flight-gap eligibility starts at accepted entry to `select normally generated passenger_flight stops` and ends at accepted entry to `restore normal camera after passenger_flight`, before each action runs. The [World bridge](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java#L566-L573) follows the original accepted watchdog step. The inherited active-tick path remains available throughout the journeys window.
+
+| Row discriminator | Meaning |
+|---|---|
+| `interval_kind=active_tick_token` | Original active-tick token, with `game_tick`, `tick_start_nanos`, `tick_age_start_nanos`. Retained only with the native tick frame present and RETURN hook absent. |
+| `interval_kind=returned_tick_gap_token` | Observer gap published after the original RETURN cost timestamp, with `preceding_tick_game_time`, `preceding_tick_start_nanos`, `between_interval_start_nanos`, `between_interval_age_start_nanos`, `flight_epoch`, and `fixture_step_at_gap_publication`. The preceding tick is an anchor, not a new native-clock sample. |
+| `stack_classification=between_ticks_confirmed` | The sampled stack contains the run loop while native tick and RETURN-hook frames are absent. This classifies that stack only. |
+| Other gap classifications | `return_hook_still_observed`, `tick_frame_still_observed`, `depth_limited_between_unproven`, and `run_loop_unobserved_between_unproven` retain their literal, limited meaning. Do not recast them as confirmed between-tick stalls. |
+
+Exact classification/row fields are at [bounded sample retention](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java#L188-L240). Read each row’s `sample_started_nanos`, `sample_finished_nanos`, `jvm_request_elapsed_nanos` and wall `observed_at` separately. Thread state/lock and stack frames describe an instant observation; they do not prove which code owned the whole gap or caused it. Sampling itself can perturb the target thread. There is no thrown-exit hook.
+
+Preserve all omissions: `evicted_tail_samples`, `stale_token_samples`, `unavailable_thread_info`, missing/depth-limited tick-frame counts, omitted RETURN hooks, dead/replaced tokens, observer errors, and in-flight requests. Each row records at most 64 frames, 192 characters per frame and 4,096 frame-text characters, with shortening/omission flags. `per_tick_limit_poll_skips` is a legacy name covering both token types. An empty retained list does not prove there were no slow intervals; gaps share budget and can reduce or evict active coverage.
+
+On normal passed/failed report assembly, World stops only the optional sampler daemon before taking `runtime_cost`. On a watchdog timeout, the terminal bridge separately requests observer stop, does not join, performs no fresh stack/world query, and copies already-retained rows. `copied_at` is report assembly time, not a new sample, completed file write or atomic native state. An in-flight request need not be retained; counters and older normal runtime-cost data are not one atomic snapshot.
+
+Compare normal and terminal copies by exact request/session and full immutable row content; do not count copied rows as extra JVM requests. Retain both counter views and source paths. The terminal field can be absent on success or ordinary non-watchdog failure. A present terminal field alone is not proof of the reported failure’s cause.
+
+## Outcome-aware reading order
+
+1. Bind the preserved original to the exact source/run/job/artifact, then read actual report schema, status, error, current step and timestamps. Job conclusion and report acceptance remain separate facts.
+2. If watchdog failure occurred, identify its actual kind and total/step values before interpreting nested transitions. Native-progress refresh can make step elapsed a stall age, not time since charter entry; the total clock remains separate.
+3. Classify charter component presence/refusal/error first. Then read exact first/latest body return sites and counts, joining only matching call IDs. Reconcile with retained Offer results and native-leg clocks without substituting separate Reading operands.
+4. Locate sampler rows in both paths, keep active versus gap classifications, and align only comparable clocks in this JVM. Missing or bounded samples cannot establish absence or a scheduling cause.
+5. On success, evaluate actual journey assertions, tickets, route completion and other original report evidence. An eligible Offer, sampler shutdown, a completed helper or an isolated job pass alone is not canonical repair or acceptance.
+
+## Exact source identities
+
+- [service](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java#L82-L116) — blob `f61ad89330e192bd3a483a2dc801cd69fbb734e6`, 22902 bytes.
+- [charter](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java#L210-L244) — blob `d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c`, 26576 bytes.
+- [transit](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java#L1705-L1726) — blob `a55c80e21fcf5bb0a85456c9d67cdae8fafbed87`, 166117 bytes.
+- [sampler](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java#L92-L122) — blob `af646ba4f1d3cbf61b0d08145afc2912322e151e`, 22107 bytes.
+- [world](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java#L566-L573) — blob `6d5b5b06f58ade59914fe70a767f36197294a423`, 58243 bytes.
+- [watchdog](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java#L285-L317) — blob `51b81ffbce4cef0592883dd8b83452911d64b19b`, 29598 bytes.
+- [runtime](https://github.com/anjo7778/Hunters-and-Gates/blob/9038074f33fff741ebacb11b3d75c119d7d33cff/addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java#L132-L151) — blob `78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0`, 15231 bytes.
+
+Source membership is bound by the reviewed fc1 complete-tree receipt `e1b4a8a78f141c7df1bb9808d56252428bbde7ec` and RF1 binding `5c16d8beb1051b907f2c1181c2772b9314d3997b`. The unchanged runtime-cost probe is additionally pinned by `8f6cdf0711bd0295590b0460a1e0735cbd3621fa` and complete-tree preservation. This guide performs no parser invocation, observation, endpoint request or source change.

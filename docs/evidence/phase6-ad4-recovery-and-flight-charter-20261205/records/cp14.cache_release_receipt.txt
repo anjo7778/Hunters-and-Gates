@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "CP14_duplicate_large_metadata_cache_release_after_published_complete_gates",
+  "at_utc": "2026-12-05T20:30:21.195Z",
+  "request_phase_caches_cleared": 1062,
+  "request_count": 354,
+  "complete_partition_identity": {
+    "size_bytes": 9484193,
+    "sha256": "28a81e89df487ecb861bad178dded8bc736cd4339e734f4d5379864ed211f040",
+    "git_blob": "5c7e9eb7f1221361d18860f4ac88d9afccb98299"
+  },
+  "whole_partition_raw_cache_cleared": true,
+  "partition_transport": {
+    "size_bytes": 12528,
+    "sha256": "4444202b982a9e96b1d894d76521efb38d741628041934b3eabe8eb00111b61c",
+    "git_blob": "301cb75ddd68450fd209678b154278747ef8e3dd"
+  },
+  "plan": {
+    "size_bytes": 4126599,
+    "sha256": "bd8c7ac36fb08067de22b3bda572a0b126f4b0965e0f0d24db81f88be38012d4",
+    "git_blob": "7f2b57fa6b27b32230f3f14e7f2ee6bb00bfd04b"
+  },
+  "plan_transport": {
+    "size_bytes": 6429,
+    "sha256": "18b650b8fc28a546e2d4ac58c038aee3ba7449ac96765057a89ea5c0931b50ba",
+    "git_blob": "f479c77cc4bdc9fe3c87a355993789c0a8b42490"
+  },
+  "duplicate_part_raw_caches_cleared": 53,
+  "duplicate_part_raw_bytes": 13610792,
+  "peer": {
+    "size_bytes": 5852,
+    "sha256": "9e0fe72b06d109a896d4788471e34d4024299cfc1b906b79751ff42316a1de6b",
+    "git_blob": "771d2e84d4fc82d4acd7608819b7800693ca89b8"
+  },
+  "peer_proof": {
+    "size_bytes": 7572,
+    "sha256": "9fbd14e0f640d6f1d92d28fe344cf97e8804b1dd16e2d8a1805fe59eeccfebff",
+    "git_blob": "db362237e718db62c5281af5e05b289489c48df3"
+  },
+  "published_CAS": {
+    "size_bytes": 1268,
+    "sha256": "1ea545f6b0b492055f1ac15e738dbb9b6f7c05a41f1e607793ca1860c8302187",
+    "git_blob": "7e5c1df3e2a74b8b2d93f5bfc71cae83b10ba1dd"
+  },
+  "retained": "All immutable blob identities, full-readback and lossless reconstruction receipts, manifests, complete plan, source/custody/analysis/original bodies and execution helpers remain. Future metadata access must use parts; never whole-fetch9.48MB body.",
+  "original_requests": 0,
+  "native_actions": 0,
+  "ref_actions": 0
+}

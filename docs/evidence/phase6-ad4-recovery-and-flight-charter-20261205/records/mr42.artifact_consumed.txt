@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "modern42-original-archive-budget-consumed-before-helper-launch",
+  "at_utc": "2026-12-05 13:27:21 UTC",
+  "artifact_id": 15933227433,
+  "maximum_original_attempts": 1,
+  "budget_consumed": true,
+  "physical_request_at_this_receipt": false,
+  "owner": "/root",
+  "launch_intent": {
+    "size_bytes": 1023,
+    "sha256": "ae79e5edeed120ff63ea09b2a48ee0dc87250d261d06b994eee7ec034909e362",
+    "git_blob": "b29fa4c91c0b03a706aaa3b250bdbfc25a192d0b"
+  },
+  "contract": {
+    "size_bytes": 6915,
+    "sha256": "aa01775db83727c08f0644a1260b9f047f14c84852e02a1bd8ee29ac8c589de3",
+    "git_blob": "481f4328e9595713274b8f23e5af2e39f8cfc4c1"
+  },
+  "retry_allowed": false,
+  "scope": "Sole hosted reader receives the one request; any launch/request/retrieval failure remains spent."
+}

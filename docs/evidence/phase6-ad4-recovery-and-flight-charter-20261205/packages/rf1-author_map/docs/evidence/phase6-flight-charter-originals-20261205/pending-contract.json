@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "rf1_registered_pending_original_report_reader_contract",
+  "ready": false,
+  "selected": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "source_tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "source_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "helper_branch": "diagnostic/phase6-flight-charter-originals-20261205",
+  "helper_workflow": ".github/workflows/phase6-flight-charter-originals.yml",
+  "helper_job": "inspect-original-flight-charter",
+  "helper_parent": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "registered_run_id": 47577552331,
+  "registered_job_id": 145854239599,
+  "run_attempt": 1,
+  "registration": {
+    "size_bytes": 17721,
+    "sha256": "3cc473ba53c775e6d3cc7564c5bc009115bee51932b16428e72e77602cfd4cf8",
+    "git_blob": "314e0f5b779ff23939e72c00a1417a5e23fc4b59"
+  },
+  "artifacts": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    }
+  },
+  "binding": {
+    "size_bytes": 23071,
+    "sha256": "b14edb37f836eb4f0d083ad820d5657cf4dc637dae6610c0ca293634795a774c",
+    "git_blob": "5c16d8beb1051b907f2c1181c2772b9314d3997b"
+  },
+  "derivation": {
+    "size_bytes": 130104,
+    "sha256": "aeed0b8c2ca01ceb5b87c379f5b1772105d41275c82fff713ab5ca754556ad44",
+    "git_blob": "bfdc4aab576d4693b53d6082d2c53b1145516211"
+  },
+  "patch": {
+    "size_bytes": 51755,
+    "sha256": "3329033573b17f8855949e517ae4c93b3be684e4a6c1765e2b7ff5c8ef5c90e4",
+    "git_blob": "58752403ffce65967e8274c343e0a195e7889735"
+  },
+  "registration_delta": {
+    "size_bytes": 11151,
+    "sha256": "4585e7c5e866e51e6d4327cc2af74f9048ff715315a08432439b81086bc244a1",
+    "git_blob": "a69509c78cba9b20273e9bc91b16ff5bf85a1eba"
+  },
+  "checker": {
+    "size_bytes": 11541,
+    "sha256": "da5807ffc165139d518bf076acc77daf316934447c0152c38620decd8b9eb301",
+    "git_blob": "2800e6f414a3fd7bda2bf761143d3c052587ea0e"
+  },
+  "proof": {
+    "size_bytes": 6991,
+    "sha256": "0538cc462a2b6ac8b9a7ccbd624c9a7f0b3b62ce50d53d2ac34a37818c8fd6f5",
+    "git_blob": "dd33ba8cb1a949310c1d638e6e9f6e731f04a4ee"
+  },
+  "inputs": {
+    "size_bytes": 14887,
+    "sha256": "e8b8be9aeab7183cd504e0aff94be48f2c29e9835191583f2e54dd2771417237",
+    "git_blob": "3c0a2f6cd44af1d81a9c0f5405f5abf32962566a"
+  },
+  "original_artifact": null,
+  "original_full_job_log": null,
+  "terminal_run_conclusion": null,
+  "terminal_job_conclusion": null,
+  "producer_peer": {
+    "state": "pending"
+  },
+  "decoder_peer": {
+    "state": "pending"
+  },
+  "activation_requirements": [
+    "Root preserves and supplies actual terminal/source/run/job/artifact metadata and its one-shot original-log custody state.",
+    "Fill all executable FIXED values and standalone/embedded/decoder specification copies consistently.",
+    "Select only the actual observed outcome. Actual success requires a separately reviewed compatibility delta; pending failure-only code does not authorize success decoding.",
+    "Independent terminal-bound source/pairing review, concrete helper tree/parent/source pins, root allocation and readiness gates."
+  ],
+  "no_current_archive_allocation": true,
+  "launch_authority": "Root only; this document grants none.",
+  "scope": "One-shot whole original report plus optional watchdog recovery preparation. Native fixture remains unchanged. No original endpoint, producer/parser execution or source/ref action by this author."
+}

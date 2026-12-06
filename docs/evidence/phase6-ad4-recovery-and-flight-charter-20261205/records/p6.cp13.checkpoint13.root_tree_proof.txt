@@ -1,0 +1,2352 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "candidate_tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+  "ordered_parents": [
+    "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+  ],
+  "base_commit": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "base_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "base_ordered_parents": [
+    "1e3567f3a65934cd07c76aa8c74f1759e95d120e"
+  ],
+  "full_plan": {
+    "size_bytes": 4040336,
+    "sha256": "be5cf5f8871169dde628d67a4d6c2c479198a47084c01b6e5476bbbf50062bff",
+    "git_blob": "fa2ddfb36db6d37e29a42ba96fff813da643bb53"
+  },
+  "full_plan_persistence": {
+    "identity": {
+      "size_bytes": 4040336,
+      "sha256": "be5cf5f8871169dde628d67a4d6c2c479198a47084c01b6e5476bbbf50062bff",
+      "git_blob": "fa2ddfb36db6d37e29a42ba96fff813da643bb53"
+    },
+    "full_readback": true,
+    "chunk_reconstruction_verified": false,
+    "transport": null
+  },
+  "leaf_tuple_format": "complete_git_tuple_arrays_v1",
+  "leaf_tuple_columns": [
+    "path",
+    "mode",
+    "type",
+    "sha"
+  ],
+  "counts": {
+    "base_leaves": 11809,
+    "candidate_leaves": 12137,
+    "base_directories": 1770,
+    "candidate_directories": 1812,
+    "preserved": 11809,
+    "replacements": 0,
+    "additions": 328,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/COMPONENT-MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5062c4522c6371e84f25f2e70fa188588f429250"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1dac431970a6c2fe9e5daeee8c7703efb3b4a932"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9f939a1df4216b580bc33d4cdc01f8c8d1224fe5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/SUPPLEMENT.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fcca47ca2211b662b207b85e14e096c7df9f28e3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d9fa74d6d3001658b144a48d42dd4a0701d9a0cb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/composer.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "bb8417e47b27c395db6371324baafae0c81ad207"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5df8fc9a63f52912a66a1d1f9caf033a6048e26a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/pending-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "de77c5dbbbc465da076a5bf0479085f1df37e249"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e9d33ad385c0b79931d470a85189d3790e79a31d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d3b90ef14314414c3ce6f97c9aaf376a6ba9e990"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/static-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5c521475effe41b654493bd2a0a8ac1e1fe0c722"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "29a77f78d9290ae58d83c3f77f59b7867f372416"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "962224adc521cf5299e05a06e32fc353cfc5d80a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8a72b4a024a1ca2514c3eef128f21f66ac5b8ccb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/authority_scope.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "62f44cce0604538a286f8e4479b465caf25712c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/base_commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c3a34cf1f2e96fd0c9c9a58802ea4d46e04e59dc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/base_tree.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "198956b5e2d45c35d05a53fa5e0a1bbea508e7c7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/build_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/build_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/candidate_commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "362bdbf55a4bbbd9076469a6c8f38add7a3db976"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/candidate_tree.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "57f12d312ea083c691e4776396d7172233553cbf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/declaration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c82a762dbfbb1f8e6bdbd9a3c2219702bb878d43"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/fixture_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/hash_utility.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/native_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/inputs/wrapper_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "bca3761af3e16ece088202ac60cbd730ebc7fb73"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ac16be22b027775ae5cc31a23b0bfcebf6cb1f87"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/composition/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "40a2df75878932fe09525fec08dd5e55c857c971"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "85351574427d0be76df54ee7bb21310279417548"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "61b5837ec7a24423a47204cd0fd254ee10b0500e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/final-review-addendum.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b0bf540be001e4d1895e37a0e91c384e3117b214"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/final-source-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8ca9499a8aa3c37eca9710fc2dbfabc50cdc820c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ba7d915fc88c9002e53891e530f9d66ebe31783c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6980d725ebfdfd4c032d78f6c2bb90ec927d6a2f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/prior-pending-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a57e0314f72be4e2be9d1288a9026513d9b07ea8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/prior-pending-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b2d70c1d9cacf3859f25ecd581ddaa7f7f8adbc8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/projection.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0539f522716aec766043ed0e4a7aae016a08a965"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "16fb0617101322ecc28245cfd596c5b8cb30dd60"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "701b9edb5340b8b031a7a440478e01b9b55f2e9d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f8ad52baff5d7c6a4af733424902d8c9c983932f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2f4657de8670e48a9550d585a599234fd638a906"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/author/whole-parent-projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/baseline/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/baseline/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3e85d43bf1396765eb5caf9db348184867248830"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/baseline/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/client-peer/controller/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c9b235291ad3ef210c0231a93f990a5a7fa847f4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/client-peer/controller/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "03343ff2fa1bf1d7184aceeeba665ebfe8d593c0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/client-peer/controller/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "669ca55c47832471c26bd27a7c2555924ec6eb37"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/client-peer/independent-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f3c28b5f5d3e9483bb9421328629fd32dd789e50"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/independent/source-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c72b99e6679e19e62a759f0aa2fbf73b8812326f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/inputs/NativeTimetableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/shared/base-diagnostic-build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/shared/independent-forward-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/shared/root-diagnostic-build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/shared/root-pending-wrapper.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/shared/root-three-forwards.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/source/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/source/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/source/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/source/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/controller/support/hash-helper.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/ANALYSIS.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "54b2c0bde1596a84ede40588052fae3f7d06fc9b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/analysis-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5c52c1afa7f7d34bd929ecc1fc8d172c2345ee1d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/analysis-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d614286a460c83826d821787a293b544d22ba7f2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/analysis-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "64e0d4786ee1c70baf33a047d465e68047ca1d8d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "26cdb6a3998f66da31060aa6ff7204efa4e391b9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/literal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ec0bc96e1c1c656c8f4ca7e132c7319a3a451cfc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunk-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a25432f61f620770acb14109bf370caef578fa71"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/000.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8006f74f4a9d7266323ba89ee8da221d37491ab7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/001.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b191b1070c8750cec9c218012722b6828a51a357"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/002.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "43f5f34ef776f79bcd9c181531c3213a080b20e9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/003.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "35636fc93c6ae03ffae6d5cc041fd3634288094b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/004.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4f3809626790f10da2cdf6c8ca339061aa5cf513"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/005.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1661189ae6d88476c63e896fead3aa23fe6f540a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/006.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "163ecfbc8df8fd1490714c090d46dfb8e38680fb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/007.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "254a9dfdf8341645ad8f1ed0b1688690309ad80e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/008.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e1ac952b46c25edb1343c6637521b22e30e2b812"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/009.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ae0d5c4f417b9c29aa7a7ad7544595d4056373c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/010.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4b375432e9b06cee40c998784d6be898ca2f37fc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/011.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0a20831e68ec089a28e26990bfdba391d9cc1ed7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/012.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "294e080d6dac6bb868094da355e7c8eb2d164a95"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/013.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c93c1b0a2940a3e860379b0067c1772b003a9e1d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/014.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4668eb402e5f18c3fa359bb508ba09199b917225"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/015.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "44adf2c4a736bde419d15359a51415e041cd3872"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/016.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eae84f035be599701d97ca02ee12df72622dbdee"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/017.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "288a6249a1a87e259e948ea14ff70aa08dfa67c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/018.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7206d0331cf5042bfcece1c06b21186cc4971999"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/019.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "cc0b00f272b559e93757d9bd48f0e060e4b14739"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/020.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d53c99f281cea8ee10781f4734e3a7d68093bf78"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/021.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3aa5b216792e76111e70c27860140f481ba692d2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/022.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c14e5b09d633058ba1bc81fe561e11bff9a7062f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/023.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f5f2eb0ded078b9ebcb170eb36d39baa82353cdd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/024.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "41f22d9376933e9e177f1b704d2365212a9651dd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/025.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f38e3396cd1255be0a5d793c2d70df213d014ad2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/026.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2b4489f81da4acf242a342d595ee88f983a5dc34"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/027.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "779142cb5f9f1c3332c9d8f2d4fafc3d60dc092a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/028.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d6532f0baaa913c14ab875ac6ac05d53459ef696"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/029.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "373731e2c511be48960f6c92402e4503c64ed7fd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/030.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2968300ab9fe9b0709bb0484dc6b9978365be66d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/031.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a322218403813581d9b8f9a4a6e56f43fc383adf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/032.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9c0f277eb92e93e8241409247e31458772ef4793"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/033.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "46eb8ae02b2a9a79132d915055c59db8325d5433"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/034.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4672fa760d527a6ed5d3b3dc966b02adc7d80823"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/035.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9fb06b68c593e22cf89fc505f76f0a7524a93017"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunks/036.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "62cbd4dd97bd08f4fa41283d75101e76389e9f12"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "de154247af8de0d280c2cd174457a0e0e59bbe41"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/original-without-society-latest.log",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "90ce799bf0634fde5f79c30027f93b96d12545b4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/original-without-society.xml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4ffe22cc9f66dc50714e39a620b498cc74f1d0be"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e872cdf82288481356384bceb851df26ebc1bebb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "45cef46f2b1931bfc6c9a801af18927d4d3a590d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/verified-frames.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b6b89ed2e87a84b0f21508fcd3bf1e2855de5ee5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/eventual-composition/source-map-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2d438b14cece8da7c38f6844891d8bd84ea6654f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/eventual-composition/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4985bf85cae64669938b865ab3ea0d1542e22792"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/composition.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e22c450fbc2878e556b997e44a0034e097012c18"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/core.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6775e417abc1137b861316a1f4f45093d40817e9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/initial-checkpoint-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f94694ba3508141ccf314ac00f20ad6b3ac218ec"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/jr205.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a043018118b57e429756cfbb8ca366ad71e2f14a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/modern.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0322f65792c753eb476eee0490edc7ca05f52dde"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9fbe0de0e3ed813321ce65e8de16ba004f113573"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/ANALYSIS.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "43aea55a353ffd9e5a36f1ba3c7d79b0c1101044"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/authorityBinding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "03c558079413b6d3eafa45bb14b11bf2b30b955f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/authorityInputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d7369fb9cb679d5610c44c9e6dfca8bad4429346"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/authorityProof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "23b8cd9afb4359a0aa7775fa26b8a76ce3f8f1b8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/check.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c9fce126f5a0debe3df9612e1b39bb1cc42423d3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/ci-controller-report-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9196aa461777aad693f04e61a060217d4ef16a70"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/decoder-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b4bf2bd09aa25bf3276d956e225475509f2ae72b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/derived-movement-sections.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3a4d564f4aca6a33ce590aea2c5376cb5519f1d5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/native-authority/map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1503b5dbe7d90f9c2b6031d3884db31e62a23141"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/recovery-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "51bca8c95c984ce5f56d9878b9987458e7d5d511"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1fbb9251d61e7b908c37e228245e23c2d7098437"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/report-source-analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "108bb6a5e70b1990c417ea086c975b4dc03a7114"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/report-source-literal-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "92b25fca55810cf7464f93d5d93eeefbf0bdf601"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/jr205/docs/evidence/phase6-journeyf205-rail-originals/recovered/verified-transport.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c1ea5fd4612280c637f4b6395036e1c1fb039574"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/actual-content-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f58dc55c679a2f9869640c1c1e0a9214ac0c112e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/actual-content-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "74dcc1654c2e451115cb61bd88800530542b8bc3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/analysis-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "45a9ebb4586bb2759ae430638a69e41105b447c4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9d1e43537e2f502f09de6ac1f063ad1f3fcdd5d7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/binary-transport-base64.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "468b283b8ee457649dd20831b44b87a9e38dd965"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-arsenal-player-lifecycle-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3c7c7de2c1e75d070dba53ea30843de2175be068"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-residence-entity-promotion.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-roadside-recovery-entity-promotion.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "56dd426aa09b97ef62857d221575affbd410d492"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b18b9b737a15aa030c3b76927d7773193ad8db18"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8b896c769207c992a41526e3934a532289967839"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8c4ed1c23e49858064dd45ffb4b3b75068236942"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9dd14f645335d189434eff5d82c6016886aed41e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "02615509cea1383faeb39e9076473cf99a3118a3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/peer/arsenal-lifecycle-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e60f362efb750469f14b243aaf6c59198d67f961"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/preparation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e7b5c4193e962c8a501d8578350ed676a1f749d4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/raw-originals-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "caf08d2be23eb347c2e2cf5ce7ec9a01cba41dee"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3b8ddc83e4e21af41790a435ab7a7bb975081267"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0d9aeaebc4d2e5b18a7cfeb46fad1995ed3848a9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/filled-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "481f4328e9595713274b8f23e5af2e39f8cfc4c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/git-hash.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/gzip-wrapper.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/pako.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/ready-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b66193772ac7a606981243ef1273e74fa201a803"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eaf569ab41f5305dcc329b4ba4178790a0c520b6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "102909f4220879d394013554ce08433545d28258"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/strict-utility.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5d17c56facca4b7a9f2bf9891eacf8965472337d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/reader/whole-original-helper.log",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c53d587c824b6122128ed05145d90f033f10e378"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/saved-git-binary-text-limitation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4a62fb406e97f7a49adfb230e24f659cfa622672"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/source/NativeEntityPromotionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/source/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/source/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b50f040b57b192378a0ccea568cc4aa75fe09a7d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/source/executed-diagnostic-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "edcfa7d2e0828ec3225ba6139e415a102f10d0b5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/verify-actual-content.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8b8f4b884c90cf7cd75d7b1bc9c89d7f09a385c8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/FINAL-CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9702a6f8c99c083521e14f873b5c03f08fad1278"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "cda2e010e74263313f45a0cfc8d8dba7983f1ff7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4a1b64c395c4583e805ad4fa280dc0eec3d6a8fe"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e73bc6b1bf16527c8fb808785d3fcbc262244e61"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fc2224234828b0e2c39bd107cdf74928b4de7f32"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputManifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "85fda45ddf00a19caa7c5196994b0ecf88529c61"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/admission_mixin.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/base_build.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/base_config.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/base_plugin.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "69947259eb21e97670531d2ce70f5a6081900d31"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/base_protocol.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/client_directory.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1fccc8b2d1562e30ca167d94ea719107dad90b47"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/derivation.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fc2224234828b0e2c39bd107cdf74928b4de7f32"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/dispatch_mixin.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/exit_mixin.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/guard.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/hash_utility.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/linkage_bundle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8ca9b43ac0ce1e583bcd3ce8868ad80925c5112f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/mixin_directory.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b834a0e2d027cbebc08435a527d9510777bd4638"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/native_binding.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/native_disassembly.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/native_mixin.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/new_config.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/new_guard.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/new_helper.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/new_mutation.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/new_plugin.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/new_protocol.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/old_ferry_protocol.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1d376ad779dc844b5ee76be966f99c6a0ab6d900"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/packet_access.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/patch.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6246c0684d83437bf0472f59ed0b27e9896e1f64"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/projection_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/projection_script.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eef8898f7e507c152e42f7aa9e9a523405666538"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/resource_directory.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "04fd6e879b971c458351d58ac8e1e6785555b55a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/root_build_derivation.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/source_binding.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4fdd72600409871728e11e958f3cc714ce587d52"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/source_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/transport_directory.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f10875dce61c90bdbecb12a7363f3fbd49968ef9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/wrap_method_primary.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d5231961315150a6ddd6068cb99dea9263328dad"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/patch.patch",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6246c0684d83437bf0472f59ed0b27e9896e1f64"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/peer/peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f3c28b5f5d3e9483bb9421328629fd32dd789e50"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/peer/peer_inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7c11c2bc4b7ada3d79433c6691105bd1ad55dd3c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/peer/peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "729c3c32edff3033bf1863a49966f3c90e1921ee"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/peer/peer_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d8c8e3664edba72ddcce647d9fb7a693b886f988"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projectionProof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projectionScript.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eef8898f7e507c152e42f7aa9e9a523405666538"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projection_escaped.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fdeed5e6f1fbc42d022a689b9bbe2f6be812fb8a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projection_fallback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28882e982f8f381dc23f3b5d871a459746fe3c90"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projection_ordinary.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3acd1a3473ea5440ca3f77aff439a07cf7f7914e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projection_prior_complete_union.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c3812f545fc7c0cf9af1cb974ec192078c08ce1a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/projection_wide_counter.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1f6b78a222513eafe262c4b0509dece6089b4e17"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2cd4f21c7831ef61ca713f8b26236fa4c6834d4c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1dbc5dbe70dc09bd2bb63db28eb6d2d57e7b9d28"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-composition/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "962224adc521cf5299e05a06e32fc353cfc5d80a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-composition/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8a72b4a024a1ca2514c3eef128f21f66ac5b8ccb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-composition/map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e22c450fbc2878e556b997e44a0034e097012c18"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-composition/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ac16be22b027775ae5cc31a23b0bfcebf6cb1f87"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-composition/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "40a2df75878932fe09525fec08dd5e55c857c971"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-put-remove-scope-adjustment.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "62f44cce0604538a286f8e4479b465caf25712c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/sourceBinding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4fdd72600409871728e11e958f3cc714ce587d52"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/sourceMap.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "38e370fdd5a698cdee3f2bfcebc698661ff51114"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "952709f592dbb90c3686225120c4c1e6937168db"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e11e36a9d02f27b3115f95d2b28ce4a109466f62"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f7aaba546a75a48525a2e503b1e9f4bf19da9181"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6c8f2f330911e8b5618e5bfaedd1937e0985947b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/source-compatibility-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "56f34d9109a88531ef52199d5c17d3dad55c35a3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3b8fcbd0874308369b92ae9518b55ce170912fbd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/static-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1cd43574529a3e30cd473fa51b7c17683b33e0b9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ada948aed4419b5cf83ea9d7873a0c2b50a67711"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/preparation/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6f6b720ea86331be07588491eb2bf8c78115ac6b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/ci/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d112368c148374aa829f1d8265fd22bc7acd1026"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/ci/baseline/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7013b36a325dc1e63de7c9b6d638a13e5c60abce"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/ci/baseline/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "240bf04ea2449efb407de58ba1c8448b5d8aa7bc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/ci/baseline/spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "947d2fe3c3ea647c4181da44b6639f5bc1263f88"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/ci/baseline/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "07917e044216b166cb1691a6c8e1e665e606e362"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e72cdc74dd8b8798c384cca650c9aff3bc918447"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "13f9d625a60c172a21b6569dea87f539c19b8804"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8f2c4950108a42b2e37f7c14abd9db09805761d2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/00.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28422094164cd8b8e41491fa37a283fbf3d35003"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/01.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b524106f9c2c68e245731de398f618a1504ef704"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/02.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9c23a69bbb6a4b5c389de06147ba08b672a35443"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/03.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "836367772168ce216f4021088c5b7cff12983805"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/04.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eda5425d57df3e5e237e84e7aa000bd18e0737ac"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/05.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dc25be92be1a4fd7ad6b0f454d34b933a643515a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/06.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ba1b1368d6c15f246a90a8181fa68f06140aadb1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/directories/07.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "940aaf554f77d81488137f13b60b8b8c21181206"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4fbeaa7f190845120d857d26d6927399d6b5162e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "868c3812e2ffc1b4fbd9f43080c719a3b88e7663"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/pending-reader/reviews/native/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e338d6857bbb5ca11bd8cafb006c17b28a0ac7c5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/release-readiness/ancestry.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2088b714466f1b424cb330f4aeee8e22fdb4e86d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/release-readiness/final-doc-baseline-freshness.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "45a90baddd6bbd70170ff1259cdea791af9d45a1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/release-readiness/freshness.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2af260a0dc0b54b3c519cc65e82ccdad13e31866"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/ROOT-SUPPLEMENT.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "af20cdcc5f2bd201d9c0643ab7e93b9beb8c576f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-parent_tuple_projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "124b568f6f84e7c46afc36545c3472b26d2f1812"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-prior_batch_composer.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "911ccd6c353b8ab01256f3a9f0edc47574a0efd7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-prior_partition_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1fd1b37b10781a4b16663bed3cb734b7939ba3ac"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-prior_partition_reader.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "501935c3b7bb85346abc13ed5f8e6c45056305e0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "023a9a3135eb8ec276d771f32cdfe248bd02d719"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/p6-pr_progress23_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "800781346bea88ca52d282b11686810fe552fe84"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/p6-pr_progress23_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "af583af931b38c24caeaa068f20b9bf9a567ae52"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/p6-pr_progress23_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "870df130b30770169014c8dc7a4aff83a33cdd0f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/precomposition-join-corrected.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "835bb867f8702097b7732efe86756b20a4b6bb99"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/precomposition-join-superseded.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2294a899bc3207e973d79c49deecc5453986403e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-authority_scope_decision.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "62f44cce0604538a286f8e4479b465caf25712c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-build_diagnostic.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-build_forward_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-build_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-combined_source_declaration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c82a762dbfbb1f8e6bdbd9a3c2219702bb878d43"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "40a2df75878932fe09525fec08dd5e55c857c971"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-final_source_map_reconciliation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a1b981d0a74a270114769a2e8fd66e079a5d5fc6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_author_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "16fb0617101322ecc28245cfd596c5b8cb30dd60"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_final_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_projection_final.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_source_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "669ca55c47832471c26bd27a7c2555924ec6eb37"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c6a46d264627c10645fd68af02feeb0c70038ccc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_fresh_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "51c2bb0771f7d8e8fe4308a730efcbe9eb155bc5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7001a6d2e1d370a80ed7114af62cc3dbc1c38df1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "023a9a3135eb8ec276d771f32cdfe248bd02d719"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launched_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d4c1279ef373eda6987a381b73200090999c8c69"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_author_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2cd4f21c7831ef61ca713f8b26236fa4c6834d4c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4fdd72600409871728e11e958f3cc714ce587d52"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fc2224234828b0e2c39bd107cdf74928b4de7f32"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_final_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_source_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d8c8e3664edba72ddcce647d9fb7a693b886f988"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-pending_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-prelaunch_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2a5895744e1e48e76ce6236ec2a60c2a2d8448d5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-preparation_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "26c334836bb255102c80288a17b787b40f371ce1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-registered_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "501935c3b7bb85346abc13ed5f8e6c45056305e0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "47d65d0925e01b9e294ea2ddc72e9cdd4921232a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-shared_preparation_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "637c79a3b836378aec24145252b7b04e37ecd4d0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-source_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "21634ce81d55353d93235d8c456428bbf178dfe0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-wrapper_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "bca3761af3e16ece088202ac60cbd730ebc7fb73"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/ready_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c6a46d264627c10645fd68af02feeb0c70038ccc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/release-ancestry_readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2088b714466f1b424cb330f4aeee8e22fdb4e86d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/restore-operating_manifest_v4.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-compose.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d900337f51f58d98ef58673f5d746bc8024fb043"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-git.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-preserve-root-original-v2.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "15ae077b36214c22dcdc6cf1787cf46015af27c0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-save.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c3d023e0b28c3fa0fa515f419341f47bf74b8b7f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-unpack.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6740d431cd98d5187ab68e523440f381c5f63a93"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/supplement-verification-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "41854327d1dacaca4ca8b09af1292a99fc9b1b13"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/supplement-verification-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9437f6f0db76913f2f8f2a4ab6cfe113d9c56a3f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/verification-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "183e965e6e8229ca7d02d8f923dfc82d14c76830"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/verification-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "491279315b71579bf29ca3dfe7906a173e630307"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/verify-checkpoint-metadata.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e65409685940092523d8d2eaf6480284a390a0f7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/verify-supplement-metadata.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d89f4b4c6abae0d0c3616964b19a5bde34774f48"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "Additive immutable evidence checkpoint only. Preserve every prior leaf tuple, fully verify all resulting actual directories and root, and create only a sole-parent unreferenced candidate. No native execution, original request, canonical source change, merge, publication or activation. Root-owned fresh expected-SHA evidence-ref CAS remains gated on independent actual-composition review."
+}

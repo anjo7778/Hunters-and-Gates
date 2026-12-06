@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "scope_prose_only",
+  "role": "helper",
+  "base": {
+    "size_bytes": 21996,
+    "sha256": "ddbf2c252d9862dd05e5dd44353a63fa07bf3205947b6e329ffeab09b0562d43",
+    "git_blob": "f1b5ad2ca886130c8562e9e0129278d825e6ee54"
+  },
+  "candidate": {
+    "size_bytes": 22107,
+    "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+    "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+  },
+  "edits": [
+    {
+      "label": "qualify_shared_budget_coverage",
+      "at": 18720,
+      "before": "Active-tick sampling outside this phase is unchanged.",
+      "after": "Original active-path predicates remain; gap samples share the same request and retention budgets and can reduce later active coverage or evict retained active rows."
+    }
+  ]
+}

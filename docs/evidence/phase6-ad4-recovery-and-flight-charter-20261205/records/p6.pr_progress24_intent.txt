@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "PR206_progress24_body_update_intent",
+  "at_utc": "2026-12-05 16:03:59 UTC",
+  "pr": 206,
+  "old_body": {
+    "size_bytes": 23498,
+    "sha256": "584c62b02f2de682b13d7953992dbacf3898769a37c65904203ddb51e03a4971",
+    "git_blob": "800781346bea88ca52d282b11686810fe552fe84"
+  },
+  "new_body": {
+    "size_bytes": 25010,
+    "sha256": "ae87bbf1a5f085285a1ac48ddc6d299f3c91000393f2d428d971a303f27faa8b",
+    "git_blob": "60663d9d2b5164adf0757d79400872736cc643ed"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "actual_test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "protected_suffix_characters": 13217,
+  "protected_suffix_exact": true,
+  "protected_tail_characters": 6179,
+  "protected_tail_exact": true,
+  "source_ref_changes": 0,
+  "native_acceptance": false
+}

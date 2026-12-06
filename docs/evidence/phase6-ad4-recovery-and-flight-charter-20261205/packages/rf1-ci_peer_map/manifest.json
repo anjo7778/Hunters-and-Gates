@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_rf1_registered_decoder_peer_map",
+  "ready": false,
+  "selected": false,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d1d234ab441db03bea051d02b23a78672f10c60",
+      "size_bytes": 9203,
+      "sha256": "8050005d0c300d5d73affe15a84464589dced1df309b5140ecc0241c818c7213",
+      "git_blob": "2d1d234ab441db03bea051d02b23a78672f10c60"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ee848a814ddcab1b1fe221b258fe017f83d9761",
+      "size_bytes": 10712,
+      "sha256": "d700bf39c80bc6d2d1f2a141a97f2f6de064c9bbc8c65d502f2216f5c178d5fb",
+      "git_blob": "7ee848a814ddcab1b1fe221b258fe017f83d9761"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b49ee77aab0daeca99d41241a42625fb7517cc9d",
+      "size_bytes": 13557,
+      "sha256": "447e1abe89d4b19b68b610293e84e320c2c39db57f3b4c57d5bc694879cfadef",
+      "git_blob": "b49ee77aab0daeca99d41241a42625fb7517cc9d"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/ci-registered-decoder-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5a20b04b71836f46a121690556986499eed9ea5",
+      "size_bytes": 3453,
+      "sha256": "d0fc724b4cc75ed4b01e09d29f1bb7dc09c74ef7082e16354910c1b26f7989c0",
+      "git_blob": "a5a20b04b71836f46a121690556986499eed9ea5"
+    }
+  ]
+}

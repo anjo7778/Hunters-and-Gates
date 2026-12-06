@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint15_restoration_history",
+  "recorded_at_utc": "2026-12-06 01:14:27 UTC",
+  "original_candidate": {
+    "commit": "6ebfe51fcb7396b76282679c808c977153445930",
+    "tree": "17cd6978bbba1e8de16455d360d4fcd9d8bcec4a",
+    "parent": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
+    "published": false
+  },
+  "original_additions": {
+    "count": 467,
+    "manifest": "4eac48014fc8c467f413175aef61d13892f78231",
+    "preservation": "The next candidate must preserve every original addition at its exact path/mode/type/SHA and add this history file only."
+  },
+  "observed_history": [
+    {
+      "event": "Complete239-entry restoration create returned Internal error",
+      "receipt": "af1792f9b9b0e3726cc7f2fbb4359fe856a54a73"
+    },
+    {
+      "event": "Bounded prefix execution verified100/200;239 create returned expected SHA but immediate read404",
+      "receipt": "59e33496279664bdcf43651962eed39a173b2ef6"
+    },
+    {
+      "event": "Separately selected flat recursive representation verified all239 exact records",
+      "receipt": "ae6360387fac82c7f253905add46aebdbbb8b273"
+    },
+    {
+      "event": "Continuation verified original operations4/5;operation6 returned422 rejecting tree7b795",
+      "receipt": "e0c917a9c82671d41031c986dc25bbd68dd118ea"
+    },
+    {
+      "event": "Complete actual400-file/77-directory subtree independently verified from saved individual responses; separate recursive422 remains failure",
+      "receipt": "182004765211f159d949e931a93aa44810d93def"
+    },
+    {
+      "event": "Nested alternativeA parent/partialchild verified;B returned original target SHA but its complete read returned404",
+      "receipt": "7a4df98e163c8411b3d92dd9e1fa6b790a92187e"
+    }
+  ],
+  "decision": {
+    "kind": "prepare_fresh_evidence_candidate_with_truthful_restoration_history",
+    "selected_execution": false,
+    "scope": "Same467 additions plus this one history file; no gameplay, workflow, release or activation source change. Existing candidate and all spent guards remain unchanged.",
+    "requirements": "Complete expected tuple reconstruction, fresh actual tree verification, independent peer and fresh ref guards before publication.",
+    "cause_of_API_failures": "Unknown; no cache, size, visibility or corruption diagnosis is claimed."
+  },
+  "qualification_snapshot": {
+    "canonical_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "passed": 18,
+    "failed": 3,
+    "active_diagnostic": {
+      "source": "03a14f262986ab5ceb70156d9cbfe90e7bb786b3",
+      "run": 47586758041,
+      "job": 145883480572,
+      "last_observed_status": "in_progress",
+      "last_observed_at_utc": "2026-12-06 01:11:10 UTC"
+    },
+    "phase6_complete": false
+  },
+  "no_acceptance_from_evidence_recovery": true
+}

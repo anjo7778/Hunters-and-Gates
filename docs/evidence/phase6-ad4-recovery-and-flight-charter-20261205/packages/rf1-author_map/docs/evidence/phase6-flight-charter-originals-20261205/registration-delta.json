@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "rf1_actual_registration_only_delta",
+  "registration": {
+    "size_bytes": 17721,
+    "sha256": "3cc473ba53c775e6d3cc7564c5bc009115bee51932b16428e72e77602cfd4cf8",
+    "git_blob": "314e0f5b779ff23939e72c00a1417a5e23fc4b59"
+  },
+  "ready": false,
+  "terminal_unbound": true,
+  "coordinate_rule": "Sequential UTF-16 offsets; forward in order and reverse in reverse order.",
+  "files": [
+    {
+      "role": "producer",
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/reader.py",
+      "before": {
+        "size_bytes": 33006,
+        "sha256": "c4d0f516820cb6d5686602c5f985ae3d7ada2020bc32c397a6e8196be48bc52d",
+        "git_blob": "a2b0bcd55f9bed9bac909a7b91aae3b430f41f36"
+      },
+      "after": {
+        "size_bytes": 33056,
+        "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+        "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+      },
+      "edits": [
+        {
+          "label": "actual registered run_id",
+          "at": 8876,
+          "before": "    \"run_id\": None,",
+          "after": "    \"run_id\": 47577552331,"
+        },
+        {
+          "label": "actual registered run_attempt",
+          "at": 8903,
+          "before": "    \"run_attempt\": None,",
+          "after": "    \"run_attempt\": 1,"
+        },
+        {
+          "label": "actual registered job_id",
+          "at": 8988,
+          "before": "    \"job_id\": None,",
+          "after": "    \"job_id\": 145854239599,"
+        },
+        {
+          "label": "registration provenance only",
+          "at": 30237,
+          "before": "                         \"The fixed fc1 push source is known, but run/job identities, terminal conclusions, artifact identity and root original-log custody are unbound. This ready-false preparation makes no original request and cannot be activated by a ready-only edit; terminal fill and actual-outcome compatibility require separate review.\",",
+          "after": "                         \"The fixed fc1 push source, run 47577552331, job 145854239599 and attempt 1 are registered, but terminal conclusions, artifact identity and root original-log custody remain unbound. This ready-false preparation makes no original request and cannot be activated by a ready-only edit; terminal fill and actual-outcome compatibility require separate review.\","
+        }
+      ]
+    },
+    {
+      "role": "workflow",
+      "path": ".github/workflows/phase6-flight-charter-originals.yml",
+      "before": {
+        "size_bytes": 41089,
+        "sha256": "a97c18e13a7e5da754c723d7572898b4bfd9e53d51052bf3537e98eada169b62",
+        "git_blob": "09f73a328eaf0a79184e6ab88dbc07b3106b36a4"
+      },
+      "after": {
+        "size_bytes": 41156,
+        "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+        "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+      },
+      "edits": [
+        {
+          "label": "registered but terminal unbound comment",
+          "at": 57,
+          "before": "# PENDING: ready=false; run/job/terminal/artifact/custody fields unbound; no original allocation or launch.",
+          "after": "# PENDING: ready=false; registered run/job, terminal/artifact/custody unbound; no original allocation or launch."
+        },
+        {
+          "label": "registered embedded specification",
+          "at": 571,
+          "before": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_tree\":\"f43c0dc9216c4a9677723c0f0363bc61a27842ed\",\"event_head\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_parent\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-flight-charter-observations-20261205\",\"source_workflow\":\".github/workflows/phase6-flight-charter-observations.yml\",\"run_id\":null,\"run_attempt\":null,\"run_terminal_required\":true,\"run_conclusion\":null,\"job_id\":null,\"job_name\":\"rendered-journeys\",\"job_conclusion\":null,\"artifact_id\":null,\"artifact_name\":null,\"artifact_bytes\":null,\"artifact_sha256\":null,\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-flight-charter-originals-20261205\",\"helper_parent\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"original_full_job_log\":null,\"terminal_metadata_blob\":null,\"artifact_metadata_blob\":null}",
+          "after": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_tree\":\"f43c0dc9216c4a9677723c0f0363bc61a27842ed\",\"event_head\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_parent\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-flight-charter-observations-20261205\",\"source_workflow\":\".github/workflows/phase6-flight-charter-observations.yml\",\"run_id\":47577552331,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":null,\"job_id\":145854239599,\"job_name\":\"rendered-journeys\",\"job_conclusion\":null,\"artifact_id\":null,\"artifact_name\":null,\"artifact_bytes\":null,\"artifact_sha256\":null,\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-flight-charter-originals-20261205\",\"helper_parent\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"original_full_job_log\":null,\"terminal_metadata_blob\":null,\"artifact_metadata_blob\":null}"
+        },
+        {
+          "label": "embedded actual registered run_id",
+          "at": 13186,
+          "before": "              \"run_id\": None,",
+          "after": "              \"run_id\": 47577552331,"
+        },
+        {
+          "label": "embedded actual registered run_attempt",
+          "at": 13223,
+          "before": "              \"run_attempt\": None,",
+          "after": "              \"run_attempt\": 1,"
+        },
+        {
+          "label": "embedded actual registered job_id",
+          "at": 13338,
+          "before": "              \"job_id\": None,",
+          "after": "              \"job_id\": 145854239599,"
+        },
+        {
+          "label": "embedded registration provenance only",
+          "at": 37667,
+          "before": "                                   \"The fixed fc1 push source is known, but run/job identities, terminal conclusions, artifact identity and root original-log custody are unbound. This ready-false preparation makes no original request and cannot be activated by a ready-only edit; terminal fill and actual-outcome compatibility require separate review.\",",
+          "after": "                                   \"The fixed fc1 push source, run 47577552331, job 145854239599 and attempt 1 are registered, but terminal conclusions, artifact identity and root original-log custody remain unbound. This ready-false preparation makes no original request and cannot be activated by a ready-only edit; terminal fill and actual-outcome compatibility require separate review.\","
+        }
+      ]
+    },
+    {
+      "role": "spec",
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/spec.pending.json",
+      "before": {
+        "size_bytes": 1117,
+        "sha256": "9ae65a7997a6fdb5b69a2b003c3c584e5b9c611b2708f01c9363284fb446da04",
+        "git_blob": "3119bfd90cb9946aeeee6f3d1b7283b6826446ff"
+      },
+      "after": {
+        "size_bytes": 1129,
+        "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+        "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+      },
+      "edits": [
+        {
+          "label": "actual registered run_id",
+          "at": 542,
+          "before": "  \"run_id\": null,",
+          "after": "  \"run_id\": 47577552331,"
+        },
+        {
+          "label": "actual registered run_attempt",
+          "at": 567,
+          "before": "  \"run_attempt\": null,",
+          "after": "  \"run_attempt\": 1,"
+        },
+        {
+          "label": "actual registered job_id",
+          "at": 646,
+          "before": "  \"job_id\": null,",
+          "after": "  \"job_id\": 145854239599,"
+        }
+      ]
+    },
+    {
+      "role": "decoder",
+      "path": "docs/evidence/phase6-flight-charter-originals-20261205/decoder.js",
+      "before": {
+        "size_bytes": 35812,
+        "sha256": "21c470a487179f7f45239c628f360649d19a5df738e1ad1e602cea8a25fe513d",
+        "git_blob": "b105b4123bb871286b6020028f5e8925434eeeae"
+      },
+      "after": {
+        "size_bytes": 35824,
+        "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+        "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+      },
+      "edits": [
+        {
+          "label": "registered fixed specification",
+          "at": 976,
+          "before": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_tree\":\"f43c0dc9216c4a9677723c0f0363bc61a27842ed\",\"event_head\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_parent\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-flight-charter-observations-20261205\",\"source_workflow\":\".github/workflows/phase6-flight-charter-observations.yml\",\"run_id\":null,\"run_attempt\":null,\"run_terminal_required\":true,\"run_conclusion\":null,\"job_id\":null,\"job_name\":\"rendered-journeys\",\"job_conclusion\":null,\"artifact_id\":null,\"artifact_name\":null,\"artifact_bytes\":null,\"artifact_sha256\":null,\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-flight-charter-originals-20261205\",\"helper_parent\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"original_full_job_log\":null,\"terminal_metadata_blob\":null,\"artifact_metadata_blob\":null}",
+          "after": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_tree\":\"f43c0dc9216c4a9677723c0f0363bc61a27842ed\",\"event_head\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"source_parent\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-flight-charter-observations-20261205\",\"source_workflow\":\".github/workflows/phase6-flight-charter-observations.yml\",\"run_id\":47577552331,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":null,\"job_id\":145854239599,\"job_name\":\"rendered-journeys\",\"job_conclusion\":null,\"artifact_id\":null,\"artifact_name\":null,\"artifact_bytes\":null,\"artifact_sha256\":null,\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-flight-charter-originals-20261205\",\"helper_parent\":\"9038074f33fff741ebacb11b3d75c119d7d33cff\",\"original_full_job_log\":null,\"terminal_metadata_blob\":null,\"artifact_metadata_blob\":null}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "phase6-progress20-pr-body-update-intent",
+  "pr": 206,
+  "expected_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "expected_title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "old_body": {
+    "size_bytes": 23354,
+    "sha256": "641934c717c3e627ac1e8337897838bf251e3525dfd14e8f794e71416977ab41",
+    "git_blob": "49c356ce1d97b562f7385344fdf7c4925bb957dd"
+  },
+  "new_body": {
+    "size_bytes": 19318,
+    "sha256": "de5acb821a488407565aa306f883320208c9fc067c5b08856326cbdbc38f0402",
+    "git_blob": "5371c39d78dc8f42b0d39ada6a07ba90770a5f84"
+  },
+  "protected_suffix_bytes": {
+    "size_bytes": 13220,
+    "sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+    "git_blob": "fb6ebbacaad2b5b78635724f4b0bcea00a1e5526"
+  },
+  "protected_suffix_chars": 13217,
+  "protected_tail_chars": 6179,
+  "protected_regions_exact": true,
+  "scope": "Progress section only; no source/ref/merge/release action."
+}

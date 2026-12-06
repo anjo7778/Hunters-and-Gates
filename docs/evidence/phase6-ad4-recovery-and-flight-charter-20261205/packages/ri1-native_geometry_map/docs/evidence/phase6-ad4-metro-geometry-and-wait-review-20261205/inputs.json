@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "ad4_geometry_static_replay_inputs",
+  "utility_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": {
+    "transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    "rail_plan": {
+      "size_bytes": 16954,
+      "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+      "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0"
+    },
+    "rail_generation": {
+      "size_bytes": 11057,
+      "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+      "git_blob": "80e2b22bcf1501673e72970b621039d5e0bea844"
+    },
+    "rail_server": {
+      "size_bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    "journey_server": {
+      "size_bytes": 7901,
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+      "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+    },
+    "adapter": {
+      "size_bytes": 4301,
+      "sha256": "b6100ba73f1230e929663a551e9f2858e006c0f3909aa680bb230d03a587dd24",
+      "git_blob": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+    },
+    "train_dispatch": {
+      "size_bytes": 5018,
+      "sha256": "1714e692e1ef21857e6761da43e29e350e978dbc23b3e89f98e1830419b2f5e9",
+      "git_blob": "5510725b64e4b31749847316a89b938581f4a566"
+    },
+    "planner": {
+      "size_bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+    },
+    "bound": {
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+    },
+    "timetable": {
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    "fresh_window": {
+      "size_bytes": 8283,
+      "sha256": "5983acbb955db5eec54829455a4e9e272c8ab6008bdd7e64a12643521a9872ce",
+      "git_blob": "48134e0b86b2e64fc50d69e17e3a64332f345009"
+    },
+    "supported_approach": {
+      "size_bytes": 12189,
+      "sha256": "ab628b2beeabea27f3bc478d70fa7e4263782e31690a16331d4ef180dde50596",
+      "git_blob": "48b913820ca9048213fa2f8e11f97bfd680ee2d4"
+    },
+    "boarding_decisions": {
+      "size_bytes": 49018,
+      "sha256": "35ae995f707c8ea1323f393f5e8cf633ede8e32690a10c7359db91f87c13f596",
+      "git_blob": "6d554ddfcd233e39a007fd92b88236929cd10add"
+    },
+    "geometry_slice_manifest": {
+      "size_bytes": 1849,
+      "sha256": "143d4ea583072ee2835a885c014900506db5d9a8ce174e20e04f611ebc19316a",
+      "git_blob": "d4d0bacfa291b792d83975f21615ba1c324fb398"
+    },
+    "service_directory": {
+      "size_bytes": 52376,
+      "sha256": "5686db8e0d27fbb8c69f5eb441b8fcde950402a2a9702fbb22091d4faa1b7010",
+      "git_blob": "9c8b53ea2df69671461a1354bc7d1350df6168bc"
+    },
+    "extra_source_binding": {
+      "size_bytes": 2211,
+      "sha256": "3e8fc7902385919d20daa659fbc98939ffc60e4569f0a62502088e498d327ed7",
+      "git_blob": "e0539151a4f5c175b6086550057e05eca75f7b03"
+    },
+    "metro1": {
+      "size_bytes": 162585,
+      "sha256": "d0da57fc5682a8e7e6cc4e3f240a13c0fb2e11d7d01356da733bea90d2e5e1c5",
+      "git_blob": "8ba5c864eba6666fed802bfffec3cea4441b5994"
+    },
+    "air_source_binding": {
+      "size_bytes": 3976,
+      "sha256": "7d2887b0168e9993f090a6be1480c1a21035e7a0de797abdbbf10fc22911eabb",
+      "git_blob": "8f6cdf0711bd0295590b0460a1e0735cbd3621fa"
+    },
+    "current_reader_binding": {
+      "size_bytes": 83984,
+      "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+      "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+    },
+    "literal": {
+      "size_bytes": 100338,
+      "sha256": "0fd435b37b09a0c48461cd15890a59def2920cee24c2e4611b6d9d82f3cf19e3",
+      "git_blob": "3eb72339d0c74e8016000291ed06f946fdcf4450"
+    }
+  },
+  "scope": "Supply exact saved UTF-8 text to checker; no network, parser factory, JVM or native execution is part of this proof."
+}

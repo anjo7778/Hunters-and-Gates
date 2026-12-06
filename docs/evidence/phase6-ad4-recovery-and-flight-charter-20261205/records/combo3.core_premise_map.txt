@@ -1,0 +1,47 @@
+{
+  "schema": "phase6.single-source-validation-map.v1",
+  "scope": "Tournament setup-premise validation only; not a repair or qualification result.",
+  "source_parent": null,
+  "commit": null,
+  "tree": null,
+  "root_composition_pending": true,
+  "changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "base_git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea",
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "exact-indexed-derivation.json",
+      "size_bytes": 1501,
+      "sha256": "8e371aad036fde024315dcc91bb7fd33fe660d64ad53665c216860f2c3230479",
+      "git_blob": "c0a15f7c9a2c252def62728abcf90c3f4499562a",
+      "full_readback": true
+    },
+    {
+      "path": "source.patch",
+      "size_bytes": 1375,
+      "sha256": "b21448214f26a10317501926b2cd84096c5efc042bf98398acb195d335be553e",
+      "git_blob": "4f17d15f06e524389d66f3767527de86551784d9",
+      "full_readback": true
+    },
+    {
+      "path": "source-contract-review.json",
+      "size_bytes": 23688,
+      "sha256": "905b9d6c8d751c503a141bea7f0e2e000e0c93e8ce878c75256fc1dd86ada995",
+      "git_blob": "0549fe535de89192cae983948c306894197ee2d4",
+      "full_readback": true
+    }
+  ],
+  "source_full_readback": true,
+  "workflow_authored": false,
+  "native_execution": false,
+  "original_requests": false,
+  "ref_actions": false
+}

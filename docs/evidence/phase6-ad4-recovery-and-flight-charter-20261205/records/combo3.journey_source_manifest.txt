@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "passive_charter_original_return_and_completion_witness",
+  "status": "SOURCE_FROZEN_FOR_REVIEW",
+  "ready": false,
+  "parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "executed_source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "approval": "e78a7006d8632e20996e73ed722e11febeabda6b",
+  "proposal": "9e844d322e0d7621e20e5c980c5289cb4be618b1",
+  "source_files": [
+    {
+      "role": "transit",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base": {
+        "size_bytes": 150748,
+        "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+        "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+      },
+      "candidate": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      }
+    },
+    {
+      "role": "world",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "base": {
+        "size_bytes": 57019,
+        "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+        "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      "candidate": {
+        "size_bytes": 57516,
+        "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+        "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+      }
+    },
+    {
+      "role": "watchdog",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "base": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "candidate": {
+        "size_bytes": 23249,
+        "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+        "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+      }
+    },
+    {
+      "role": "helper",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 23420,
+        "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+        "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+      }
+    },
+    {
+      "role": "build",
+      "path": "addon/build.gradle",
+      "base": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "candidate": {
+        "size_bytes": 71426,
+        "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+        "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+      }
+    }
+  ],
+  "source_map": {
+    "size_bytes": 1860,
+    "sha256": "36af1946a1e0c60e8ba300ee993b2af3aeb02caf7072a1a67448a4422e58c6ce",
+    "git_blob": "8a3e611a204333f899f623cbe49a880e76e23e65"
+  },
+  "derivation": {
+    "size_bytes": 46934,
+    "sha256": "7516fd13948aa60391dfe962cf8335e84a97cef25f60c5e3e181bde13d672fd6",
+    "git_blob": "8fb698b0ecb399b07763c49b8d7ef6069662ebfd"
+  },
+  "unified_patch": {
+    "size_bytes": 53517,
+    "sha256": "90d74fe51a29f813bb7b4c2221a4853e4caf9b569d115d70d7e2ca6d40ace62e",
+    "git_blob": "68880a2da10c12611c91653188fc8e7fccfeaded"
+  },
+  "default_off_gradle_property": "journeyCharterAvailabilityObservation",
+  "forwarded_jvm_property": "huntersgates.journeyCharterAvailabilityObservation",
+  "build_composition": "One standalone modernClientSmoke systemProperty append against e4172ae4; root must compose other independent build spans.",
+  "frozen_compact_json_limits": {
+    "bytes": 8192,
+    "lines": 512,
+    "text_prefix_utf16_units": 48,
+    "error_prefix_utf16_units": 48,
+    "quotes": 2,
+    "full_offers": 2,
+    "extra_offer_summaries": 2,
+    "reading_rows": 2
+  },
+  "projection": {
+    "ascii": {
+      "size_bytes": 8185,
+      "sha256": "6cd8e8f3907e3413e25ed0a9aadf7b8b45c8a423812874bf1ed835ee63c1f2bf",
+      "git_blob": "1254382de6559d734020ad27b3abbc2da95c1252"
+    },
+    "escaped_refusal": {
+      "size_bytes": 18505,
+      "sha256": "29df28a923248f30690972a52c8e1a761542e933df4c514a254fce5d5ad79021",
+      "git_blob": "30d15e67f7a13d2e429ca702507468f9950de7d3"
+    },
+    "scope": "Conservative complete field union for the compact frozen value, not Java/Gson execution or universal fit; existing parent report pretty-printing is outside this separate compact publication check."
+  },
+  "original_calls_preserved": [
+    "TransportService.quote",
+    "PrivateAirService.offer",
+    "server.submit",
+    "original player lookup",
+    "isDone",
+    "join",
+    "NativeAirTimetableObservation.read",
+    "NativeTimetableObservation.read"
+  ],
+  "ownership": "Pure opaque fixture/context/call tokens plus scalars only. Lookup UUID is the original argument; no held selection-player comparison or new actor lookup is claimed.",
+  "output_limits": "All long IDs/timestamps are decimal strings. Text prefixes carry explicit omitted UTF16 units. First-available/first-abrupt extra summaries deliberately omit args and other phases. Runtime oversize emits an explicit refusal.",
+  "terminal_scope": "Timeout closes the pure publication slot; last frozen row remains a transition snapshot, not a terminal native query.",
+  "candidate": null,
+  "workflow": null,
+  "run": null,
+  "job": null,
+  "actual_application": "PENDING_HOSTED_COMPILE_AND_RUNTIME",
+  "no_original_requests": true,
+  "no_native_execution": true,
+  "no_ref_actions": true
+}

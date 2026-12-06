@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "kind": "rf1_conditional_success_outcome_compatibility_guide",
+  "state": "source_only_proposal_not_selected",
+  "ready": false,
+  "selected": false,
+  "frozen_quartet": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    }
+  },
+  "current_conditional_peer": {
+    "size_bytes": 9203,
+    "sha256": "8050005d0c300d5d73affe15a84464589dced1df309b5140ecc0241c818c7213",
+    "git_blob": "2d1d234ab441db03bea051d02b23a78672f10c60"
+  },
+  "condition": "Use only if root-authenticated actual terminal metadata establishes that a success-outcome adaptation is required. This guide binds no actual terminal result and grants no launch, allocation or acceptance authority.",
+  "minimum_delta": {
+    "semantic_gate_substitutions": 2,
+    "complete_source_spans": 8,
+    "unified_hunks": 5,
+    "files_changed": [
+      "producer",
+      "embedded producer in workflow",
+      "decoder"
+    ],
+    "standalone_spec_changed": false,
+    "gate_changes": [
+      {
+        "location": "decoder line105",
+        "before": "r.original_job_conclusion===\"failure\"",
+        "after": "r.original_job_conclusion===s.job_conclusion",
+        "preserved": "The same expression still requires strict_replay.status==not_requested and executed==false; only the outcome operand is bound to the exact fixed job conclusion. Diagnostic code ORIGINAL_FAILURE_NO_REPLAY becomes ORIGINAL_OUTCOME_NO_REPLAY."
+      },
+      {
+        "location": "decoder line112",
+        "before": "scope.original_job===\"failure\"",
+        "after": "scope.original_job===s.job_conclusion",
+        "preserved": "Native acceptance remains false, strict replay remains not_requested, and scope archive equality remains exact."
+      }
+    ],
+    "paired_protocol_labels": [
+      {
+        "before": "original_failed_journey_movement_chunk_report_custody_only",
+        "after": "original_journey_movement_chunk_report_custody_only",
+        "locations": [
+          "producer line423",
+          "same embedded producer line470",
+          "decoder receipt-kind check line103"
+        ]
+      },
+      {
+        "before": "verified_original_failed_journey_movement_report_transport",
+        "after": "verified_original_journey_movement_report_transport",
+        "locations": [
+          "decoder returned kind line218",
+          "originalReportBytes accessor line228",
+          "derivedObserverBytes accessor line233"
+        ]
+      }
+    ]
+  },
+  "source_locations": [
+    {
+      "role": "producer",
+      "line": 423,
+      "utf16_offset": 27347,
+      "utf8_offset": 27347,
+      "before": {
+        "size_bytes": 98,
+        "sha256": "70bb81cfeb690910d32b4b98a65db3be93d611a1d240c150d910098b2de7cb82",
+        "git_blob": "5d4b615421d5d95df3fdccf342f1a96b7fb6e927"
+      },
+      "label": "neutral paired hosted receipt kind"
+    },
+    {
+      "role": "workflow",
+      "line": 470,
+      "utf16_offset": 34527,
+      "utf8_offset": 34527,
+      "before": {
+        "size_bytes": 108,
+        "sha256": "247727b231eac1db1009c3a516fb5f464b50935f07f3d9bbcc60c80ebf2d6221",
+        "git_blob": "49ab66da64c69586f2d927f8477899b96b5cfd77"
+      },
+      "label": "same neutral receipt kind in embedded full producer"
+    },
+    {
+      "role": "decoder",
+      "line": 103,
+      "utf16_offset": 20229,
+      "utf8_offset": 20229,
+      "before": {
+        "size_bytes": 182,
+        "sha256": "3f45c4e5b6f637168875718bd237ac4ac2bfb10306b832a9d08b3c48618b0956",
+        "git_blob": "f3f9adf8727e3ff5b56a7a04cf005db0b3d06940"
+      },
+      "label": "accept only the matching neutral hosted receipt kind"
+    },
+    {
+      "role": "decoder",
+      "line": 105,
+      "utf16_offset": 20692,
+      "utf8_offset": 20692,
+      "before": {
+        "size_bytes": 152,
+        "sha256": "68ceb35b7a306107e7e43604fef97be7ad4161176f92f488cf45422e772c3b10",
+        "git_blob": "bfcb930899deb7abae718e8e6ee162f725ecfce5"
+      },
+      "label": "bind actual original job conclusion to the fixed spec; neutral diagnostic label"
+    },
+    {
+      "role": "decoder",
+      "line": 112,
+      "utf16_offset": 21843,
+      "utf8_offset": 21843,
+      "before": {
+        "size_bytes": 171,
+        "sha256": "9e814c2dfef3860e6e1eee901a9ccea55a722cadfeb43f35e47e025f0aaaf0ca",
+        "git_blob": "d4d7b21ab749ec60623c9058f089fbe361e7c665"
+      },
+      "label": "bind scope conclusion to the same fixed spec"
+    },
+    {
+      "role": "decoder",
+      "line": 218,
+      "utf16_offset": 33184,
+      "utf8_offset": 33184,
+      "before": {
+        "size_bytes": 117,
+        "sha256": "a696a3fa7e7e07137c889335aab0bb5fc9cf2a47f0cef6662225ba4565e7e390",
+        "git_blob": "e9edc779394b72608c7a8580b104d8376581f4f2"
+      },
+      "label": "neutral decoded custody result kind"
+    },
+    {
+      "role": "decoder",
+      "line": 228,
+      "utf16_offset": 34971,
+      "utf8_offset": 34971,
+      "before": {
+        "size_bytes": 121,
+        "sha256": "e7c7daf48f85037813f3198f419be592d999a2e0411288b94177842be8aa7781",
+        "git_blob": "bedf135ed4fdb6cd5eda0235dd666205a66a94f3"
+      },
+      "label": "neutral original report accessor kind"
+    },
+    {
+      "role": "decoder",
+      "line": 233,
+      "utf16_offset": 35286,
+      "utf8_offset": 35286,
+      "before": {
+        "size_bytes": 121,
+        "sha256": "e7c7daf48f85037813f3198f419be592d999a2e0411288b94177842be8aa7781",
+        "git_blob": "bedf135ed4fdb6cd5eda0235dd666205a66a94f3"
+      },
+      "label": "neutral whole observer accessor kind"
+    }
+  ],
+  "integrity_basis": [
+    "The decoder's existing fixed-spec comparison remains unchanged: expected.originalSpec must equal the compiled FIXED_SPEC with ready=true. The proposed comparisons do not accept a caller-supplied arbitrary outcome.",
+    "The producer already requires actual original run.status and job.status to be completed and actual conclusions to equal SPEC.run_conclusion/SPEC.job_conclusion. These checks remain byte-identical.",
+    "Root must authenticate actual conclusions and artifact/custody values, fill their corresponding executable Python FIXED and standalone/workflow/decoder fields, then recheck all25 executable FIXED value/type pairs. Six currently null Python terminal/artifact fields and the three additional JSON custody metadata fields remain null in this proposal.",
+    "Return labels describe verified custody only. The report is transported whole regardless of its own schema/status/error; no native, journey, strict-verifier, release or gameplay acceptance is inferred from a successful helper or original job.",
+    "Source42 pins, selectors, complete raw/gzip/framing, hashes/CRCs, all member/archive/log/portable limits, retention, strict replay prohibition, source roles and acquisition behavior remain exact outside the listed source edits."
+  ],
+  "keep_unchanged": [
+    "Producer result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\".",
+    "Decoder summary.failure_status_matches === (report.status === \"failed\"). This is a factual observation, not an acceptance or success gate.",
+    "Generic inspection-error handling and HG_RAIL_INSPECTION_FAILED remain failure paths of the custody reader itself.",
+    "failed_capture, missing/refused/omitted export states, parser failure helpers and all footer/END requirements.",
+    "Both original_run_snapshot.conclusion and the original job/scope conclusion bindings remain independent exact checks against their respective fixed fields."
+  ],
+  "application_order": [
+    "This eight-span indexed/unified proposal is pinned to the exact registered pending quartet listed above. It can be applied to those complete strings before terminal fill; verify the projected whole hashes and full inverse.",
+    "If terminal fill has already changed the source, do not reuse numeric offsets blindly. Regenerate the exact unique line/function-bound edits against the newly authenticated complete sources and recheck full inverses and whole embedding.",
+    "Fill only authenticated actual source/terminal/artifact/custody values across every executable and serialized copy. Recheck all25 FIXED values/types, complete embedding and the actual-outcome code together.",
+    "Leave ready=false until separate root readiness, concrete-tree/parent/source, fresh metadata and consumed-before-endpoint gates are complete. This guide contains no ready=true alternative."
+  ],
+  "projected_outputs": {
+    "saved_as_reader_blobs": false,
+    "reason": "Whole projected strings were used only for exact inverse/embedding comparisons; the hashes in the derivation are computed identities, not published or selected reader variants."
+  },
+  "derivation": {
+    "size_bytes": 6196,
+    "sha256": "3f136918af18d7d1045171db86ed6b8b7bac0539cde7e89e19c4935b9f65fc45",
+    "git_blob": "eae823525f830bc19684d2c1a4576011247346ee"
+  },
+  "patch": {
+    "size_bytes": 7375,
+    "sha256": "7c7bc0ca81f158257047bfd29e8ece09fa0a0966ea8903ae07d3fb621a14c683",
+    "git_blob": "cbe217add11aa6d67652989a2e9a7d65b3fd1666"
+  },
+  "proof": {
+    "size_bytes": 1959,
+    "sha256": "b726289e455a01dc65a87ecf52d3493ed5cbd13478cec9b99822ccce7f866bee",
+    "git_blob": "d7ec4f5e502e525f04e2650c0bb79bcacab675c9"
+  },
+  "checker": {
+    "size_bytes": 6760,
+    "sha256": "90a9d2316c9d5be0b4d182e51b699cf1b2ca87472194fd72b0b12bdb5cde340d",
+    "git_blob": "b2f319d7d3e316a3f72856a437b3f28133b59de0"
+  },
+  "inputs": {
+    "size_bytes": 1422,
+    "sha256": "4351980eb66c824227aa9fcacaa659c3d3dcf1d5055c49284ee1da62f5aa5f7a",
+    "git_blob": "ce3c945a6b0de49f553336c0406bce6541fd70f5"
+  },
+  "checks": 181,
+  "actions": {
+    "actual_outcome_selected": false,
+    "future_metadata_filled": false,
+    "reader_files_replaced": false,
+    "ready_changed": false,
+    "producer_or_factory_or_report_invoked": false,
+    "original_or_copy_requests": false,
+    "ref_or_launch": false,
+    "native": false
+  }
+}

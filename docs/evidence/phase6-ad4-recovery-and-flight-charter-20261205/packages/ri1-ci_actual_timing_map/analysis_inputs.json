@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checker": {
+    "size_bytes": 6096,
+    "sha256": "0f4e48cbf2fcec00b596ee6c79aadadcb7c2c69a205862bf683817a6125b47b4",
+    "git_blob": "c1e67730b896beb72ec4a4fe0232b0f972779a72"
+  },
+  "hash_helper": {
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "input_shape": "{bodies:{role:{content,identity}}}; call auditAd4Timing(input,G)",
+  "bodies": {
+    "report": {
+      "size_bytes": 1653732,
+      "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+      "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+    },
+    "watchdog": {
+      "size_bytes": 20939,
+      "sha256": "963039e0d2d49a4ec082b5bcb05202ffb8e3226d9ae9017442f092d5e14781df",
+      "git_blob": "c451744e85ddbc65a26355dcf4c9a72fa95ac4bc"
+    },
+    "milestone_spans": {
+      "size_bytes": 265020,
+      "sha256": "f886b1224d353eb99c91e11c2007bfcd73dbae7268edf04ee38b4a43d4ce44ff",
+      "git_blob": "677247624df621774af8e366185ad867b422f964"
+    },
+    "warning_spans": {
+      "size_bytes": 10481,
+      "sha256": "373029d665ba988285c2050450ea2d73c8e1e0848973419a1a0f541cb876cdbe",
+      "git_blob": "4e6e406d28f1dcc4ed67754453379fa4a77ff01d"
+    },
+    "world_source": {
+      "size_bytes": 58083,
+      "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+      "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    "watchdog_source": {
+      "size_bytes": 28146,
+      "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+      "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    "transit_source": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    "air_timetable_source": {
+      "size_bytes": 12882,
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+      "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4"
+    },
+    "timetable_bound_source": {
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+    },
+    "runtime_probe_source": {
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    }
+  },
+  "constraint": "Full native log46fea is forbidden to whole-fetch. Only root's bounded exact saved milestone/warning excerpts enter this proof. The reviewed focused parser is not invoked."
+}

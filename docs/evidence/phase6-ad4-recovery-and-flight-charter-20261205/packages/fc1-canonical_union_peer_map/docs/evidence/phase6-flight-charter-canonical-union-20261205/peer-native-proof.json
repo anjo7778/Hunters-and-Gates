@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "independent_unselected_canonical33_map_proof",
+  "verdict": "CLEAR_MAP_PREPARATION_ONLY",
+  "checks": 164,
+  "source_map": {
+    "size_bytes": 25732,
+    "sha256": "29a1ffb8337f9e0090d907b0de9afd4f9b8ebd378c9789d05e1597965349aa26",
+    "git_blob": "0ff0784fa6d1dae1e7276f4ddf39ac3a0093b6e0"
+  },
+  "prior_map": {
+    "size_bytes": 17507,
+    "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+    "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+  },
+  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "base_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "counts": {
+    "prior_rows": 31,
+    "rows": 33,
+    "target_updates": 5,
+    "new_map_rows": 2,
+    "unchanged_complete_rows": 26,
+    "canonical_replacements": 16,
+    "canonical_additions": 17,
+    "diagnostic_workflow_rows": 0
+  },
+  "build": {
+    "base": {
+      "size_bytes": 72192,
+      "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+      "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+    },
+    "candidate": {
+      "size_bytes": 72334,
+      "sha256": "cbabfa9b3b439dc55e88e8e96ef1f9114a333f46cd5d0836821b520cf3e173fe",
+      "git_blob": "11f750abcdc02d2ccc2758b7f0a6d37f8e97b4e0"
+    },
+    "added_bytes": 142,
+    "indexed_spans": 1,
+    "unified_hunks": 1,
+    "default": false
+  },
+  "actual_new_canonical_before_tuples": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "size_bytes": 15639
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "size_bytes": 16823
+    }
+  ],
+  "selected": false,
+  "ready": false,
+  "limits": [
+    "Map-only source preparation; no composed canonical tree, ref, workflow, original acquisition, native run, qualification or release.",
+    "All prior canonical before-tuples and26 whole rows preserved from reviewed72ba. Only the two new row before-tuples require new narrow saved metadata, both directory hashes independently reencoded.",
+    "All19 canonical workflows remain a future actual-tree preservation gate; this map contains no workflow row.",
+    "Legacy component labels and nested prior experiment status are historical provenance, not current property counts or outcome."
+  ]
+}

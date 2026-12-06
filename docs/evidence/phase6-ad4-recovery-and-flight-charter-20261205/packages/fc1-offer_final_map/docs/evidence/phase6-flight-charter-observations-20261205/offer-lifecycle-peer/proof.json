@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "independent_offer_lifecycle_retention_peer_proof",
+  "status": "CLEAR",
+  "checks": 849,
+  "source_files": [
+    {
+      "role": "service",
+      "before": {
+        "size_bytes": 16823,
+        "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+        "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+      },
+      "after": {
+        "size_bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      },
+      "indexed_spans": 15
+    },
+    {
+      "role": "helper",
+      "before": {
+        "size_bytes": 23420,
+        "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+        "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+      },
+      "after": {
+        "size_bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      },
+      "indexed_spans": 6
+    },
+    {
+      "role": "transit",
+      "before": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "after": {
+        "size_bytes": 166117,
+        "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+        "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+      },
+      "indexed_spans": 1
+    }
+  ],
+  "indexed_spans": 22,
+  "unified_hunks": 8,
+  "unchanged_complete_helper_definitions": 19,
+  "old_limits": {
+    "compact_bytes": 8192,
+    "compact_lines": 512,
+    "text_utf16": 48,
+    "error_utf16": 48
+  },
+  "new_bound": {
+    "retained_finished_body_roles": 2,
+    "counter_count": 10,
+    "counter_max": 65535
+  },
+  "projection_cases": [
+    {
+      "name": "actual_recovered_plus_max_ascii",
+      "full_bytes": 4711,
+      "emitted_bytes": 4711,
+      "parent_pretty_bytes": 8526,
+      "refused": false
+    },
+    {
+      "name": "actual_recovered_plus_max_escaped",
+      "full_bytes": 5191,
+      "emitted_bytes": 5191,
+      "parent_pretty_bytes": 9006,
+      "refused": false
+    },
+    {
+      "name": "old_all_fields_wide_ascii_plus_max",
+      "full_bytes": 9227,
+      "emitted_bytes": 411,
+      "parent_pretty_bytes": 548,
+      "refused": true
+    },
+    {
+      "name": "old_all_fields_wide_escaped_plus_max",
+      "full_bytes": 20027,
+      "emitted_bytes": 412,
+      "parent_pretty_bytes": 549,
+      "refused": true
+    }
+  ],
+  "scope": [
+    "Pure static source/identity/width-model review only; no native/JVM/factory/report-parser/original action.",
+    "The first/latest rows are finished explicit Offer bodies, not all calls, caller-return times or a simultaneous fleet sample.",
+    "New rows share the existing whole-component budget and can make a previously fitting wide value refuse; refusal remains authoritative.",
+    "Main original-call/short-circuit semantics are covered by the complementary Native peer; this proof also authenticates the full whole-file derivations."
+  ]
+}

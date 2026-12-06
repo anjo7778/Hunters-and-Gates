@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "independent_provisional_combined31_complete_composition_review",
+  "verdict": "CLEAR_COMPOSITION_ONLY",
+  "reviewer": "merge_client_acceptance",
+  "author_of_actual_git_composition": "root",
+  "candidate": {
+    "commit": "56d537222ac3985b546a5ea34708c5527adc706a",
+    "tree": "a617faef151f6d94ce2d7638c2f510f91e899993",
+    "ordered_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ]
+  },
+  "parent": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "counts": {
+    "base_leaves": 7532,
+    "candidate_leaves": 7549,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7518,
+    "replacements": 14,
+    "additions": 17,
+    "deletions": 0
+  },
+  "proof": {
+    "size_bytes": 15751,
+    "sha256": "8f461efd631fedb631486abce04fa09cd2ea2d4e41b0bed00ea03edd58532688",
+    "git_blob": "cba9e591a5b6c0845fee97f2b4aef81027b33219"
+  },
+  "checker": {
+    "size_bytes": 8866,
+    "sha256": "3cf49c0752ad63c92996091aca45cc2e8ce0214a70848bd4f76022f963bc55a0",
+    "git_blob": "e627ff25c3837496b16e23894c6226e2cf1a06d2"
+  },
+  "inputs": {
+    "size_bytes": 3386,
+    "sha256": "5073f7383a3655cbc8e064d2fb7601287572a1f3ffcb76542d22e3a92c8dff8b",
+    "git_blob": "ce507c70d5de1ce954e0dc9e78eaeef254954700"
+  },
+  "hash_utility": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "reviewed_union": {
+    "git_blob": "4985bf85cae64669938b865ab3ea0d1542e22792"
+  },
+  "prior_independent_map_peer": {
+    "git_blob": "2d438b14cece8da7c38f6844891d8bd84ea6654f"
+  },
+  "preparation_contract": {
+    "git_blob": "7567107cae371b8a82c3fa73da54588d45ef6c0c"
+  },
+  "independent_evidence": {
+    "complete_plan": {
+      "size_bytes": 3303866,
+      "sha256": "dfe6ab08575c5f74cb5a4af5d6f84601f3b782a88ddda55368691ab658e3cf3d",
+      "git_blob": "d74df22eb189e0aa5432461191bb0604b82dc9bd"
+    },
+    "full_plan_requests": 1,
+    "plan_body_independently_rehashed": true,
+    "parent_commit": {
+      "size_bytes": 1239,
+      "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+      "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+    },
+    "candidate_commit": {
+      "size_bytes": 1231,
+      "sha256": "ac93a1bb6540f9ea53ee66e2c0a3f779bbe5e1afdee8d4a20d086824761e5e80",
+      "git_blob": "9a8d47b17231c9d7393340ee3b0302898b091405"
+    },
+    "complete_parent_tree_api": {
+      "size_bytes": 2429610,
+      "sha256": "4c5c0ce4da0b4d2021521bfaa8a234d7ac3ab54c26f7ca336a4651edbb7a4077",
+      "git_blob": "7125ffd0df271e8bdea80a921e247ed3ad876940"
+    },
+    "complete_candidate_tree_api": {
+      "size_bytes": 2434965,
+      "sha256": "4f3753e8dfbdb4e827f2eba6c1496f1c9b8b74630a92b94872f8eef6f9936e6e",
+      "git_blob": "1b1ec3ae63176829a60f6b015e221d00e1bf83ca"
+    },
+    "all_saved_api_bodies_full_readback": true,
+    "tree_api_truncation": false,
+    "all_actual_leaf_tuples_compared": true,
+    "every_directory_and_root_reencoded": true,
+    "ordered_parents_exact": true,
+    "exact_31_change_set": true
+  },
+  "findings": [
+    "All 7,532 parent and 7,549 candidate leaf path/mode/type/SHA tuples agree with fresh complete actual APIs and the independently authenticated whole plan.",
+    "The parent and candidate each have 941 directories including the root. Every directory is reconstructed from the complete leaf set using Git's raw tree encoding and matches both actual API metadata and the plan.",
+    "The exact 31-file reviewed union reconstructs the entire candidate: 14 replacements, 17 genuine additions, zero deletions and 7,518 untouched original leaves. Every beforeSha is checked against the actual parent.",
+    "All 19 canonical .github/workflows leaves retain their exact full tuples. No diagnostic, originals-reader or rail-admission-controller wrapper is present; no workflow file is in the change set.",
+    "NativeSocietyCityLifeGameTests is the compatibility-corrected 5d354e84ad0e0703b2e5c5b77c967971bdbb27ee. EntityDepartureGameTests is the setup-premise validation 20d185b9eb119f73d64054209d195798aa3f29c9.",
+    "The actual build is 4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7. Its complete cached body was rehashed and each of the six exact forwarding lines occurs once with getOrElse('false'); earlier build block-scope/inverse peers remain applicable to these identical bytes.",
+    "All final native/controller source hashes in the union are present. No superseded provisional helper or mixin is substituted. All unrelated inherited source/history paths are preserved by the complete unchanged-leaf comparison."
+  ],
+  "operational_limits": {
+    "ready_for_canonical_ref_update": false,
+    "ready_for_qualification": false,
+    "terminal_c5526_evidence_interpreted_by_this_review": false,
+    "native_acceptance": false,
+    "gate": "Root must interpret the c5526 original terminal evidence and select any supported correction before a canonical update or fresh all-21 qualification. If source changes, this exact candidate receipt does not cover a successor tree.",
+    "ref_state_scope": "No refs were read or mutated by this task; unreferenced/provisional is the root preparation role, not an independent remote-ref absence claim.",
+    "no_original_or_native_action": true
+  },
+  "checker_note": "A checker-only object-key-order normalization was corrected before the passing full replay. There was no source, map, plan or candidate revision.",
+  "retained_source_semantics": "This review verifies root's concrete composition. It relies on the prior independent implementation peers for source semantics and does not claim a Java/Mixin/native run."
+}

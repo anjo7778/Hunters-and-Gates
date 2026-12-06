@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "conditional_flight_gap_diagnostic_contract",
+  "ready": false,
+  "selected": false,
+  "source_map": {
+    "size_bytes": 2378,
+    "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+    "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+  },
+  "author_review": {
+    "size_bytes": 6180,
+    "sha256": "dab747c0c7f90542320b64f30c6ade618152cb33686e741fbed549d2fe837bd0",
+    "git_blob": "24b013ce940e902906ae15c099204680548fd3d9"
+  },
+  "proof": {
+    "size_bytes": 3733,
+    "sha256": "f690230f79770967a7fee601c338dfae072d6d4492a57fd1782efabd989af344",
+    "git_blob": "9fb35d87883153e582e04dff6f839445658827ef"
+  },
+  "root_wrapper": {
+    "size_bytes": 2435,
+    "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+    "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+  },
+  "required_before_any_operation": [
+    "Independent Native thread/token/original-path peer",
+    "Independent Client step/build/timeout/output peer",
+    "Root reviewed exact combined Offer/sampler source composition",
+    "Complete concrete actual tree and ordered-parent gate",
+    "Root selection, budget, branch/run custody as separately authorized"
+  ],
+  "pending": {
+    "candidate": null,
+    "tree": null,
+    "helper_ref": null,
+    "run_id": null,
+    "job_id": null,
+    "artifact_id": null,
+    "original_log_allocation": null
+  },
+  "scope": "Passive diagnostic preparation only. No accepted gameplay repair, timing/bounds increase, native outcome or qualification."
+}

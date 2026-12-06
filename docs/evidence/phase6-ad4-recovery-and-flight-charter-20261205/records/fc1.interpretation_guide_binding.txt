@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "fc1_source_only_report_interpretation_guide_binding",
+  "source_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "run_id": 47577552331,
+  "job_id": 145854239599,
+  "actual_report_inspected": false,
+  "parser_invoked": false,
+  "future_values_inferred": false,
+  "guide": {
+    "size_bytes": 15609,
+    "sha256": "1d8b1803f986b8c01d328f4cda08f3afac36ef02279f20b27bee04c564c46ec8",
+    "git_blob": "3b1c4c6f8bc7b4898282d2e25e9ff1d21bc3aa0e"
+  },
+  "sources": {
+    "service": {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+      "spans": [
+        {
+          "lines": [
+            82,
+            116
+          ],
+          "size_bytes": 2247,
+          "sha256": "5914617f6b38370912a45001028586dddee6bc232955b615674f2a0b6ec1a8f6",
+          "git_blob": "00c71e4ae30dbb3807930d3c5d93dcb0b8a928de"
+        },
+        {
+          "lines": [
+            119,
+            160
+          ],
+          "size_bytes": 4073,
+          "sha256": "f87c56a1ae12986722bf389da4fc89622d32b8cfd84703e9af0f09190657c855",
+          "git_blob": "a74711fb39e4876e7139a3114771891c9b684d0a"
+        }
+      ]
+    },
+    "charter": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+      "spans": [
+        {
+          "lines": [
+            210,
+            244
+          ],
+          "size_bytes": 2293,
+          "sha256": "e554e15ce438c34b16de3058553e65eb4ef6e07817715ef40507a9696dbca1d7",
+          "git_blob": "0d8a95ab0b7a6432a79f247ddfbfe81dd7750305"
+        },
+        {
+          "lines": [
+            294,
+            303
+          ],
+          "size_bytes": 579,
+          "sha256": "9a912eaa073857061858af5cc00cdf7e9cfdb30759b4687896f1993833b04393",
+          "git_blob": "c2ef6b7379af60f86be1b0e359ce456742d8e6b1"
+        },
+        {
+          "lines": [
+            354,
+            413
+          ],
+          "size_bytes": 6420,
+          "sha256": "991952c70a917de19ba680db22410ee61f8bfce2f707e8c6da5dcd57bd99bda3",
+          "git_blob": "d174221d76608e09dc41903f4acb8bcb3c920714"
+        }
+      ]
+    },
+    "transit": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+      "spans": []
+    },
+    "sampler": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+      "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e",
+      "spans": [
+        {
+          "lines": [
+            92,
+            122
+          ],
+          "size_bytes": 1693,
+          "sha256": "8b25ea6af4eb977dbff6f9990a28c5c6c489035e6093f28c73b63fd60e9df637",
+          "git_blob": "b7c2869b46aad57fd538c8a7d93f1b02c339bc39"
+        },
+        {
+          "lines": [
+            188,
+            240
+          ],
+          "size_bytes": 4265,
+          "sha256": "4ab8943e5ffa7a86de2c887e20d88008286fa74715acfa0e9960a072dc60f2e3",
+          "git_blob": "259769a1882d0ea11e3d06cf2af05c75bc8d18f2"
+        },
+        {
+          "lines": [
+            272,
+            300
+          ],
+          "size_bytes": 4480,
+          "sha256": "d49c13e95ae6c61370df7386a040db52f712ffc3c7f68ec48e84750f1cfe2c35",
+          "git_blob": "83953fe247ef2c0a73c46468901215a670ab8e39"
+        }
+      ]
+    },
+    "world": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+      "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423",
+      "spans": [
+        {
+          "lines": [
+            566,
+            573
+          ],
+          "size_bytes": 1021,
+          "sha256": "4e9b247944540b894d32bf7bfa4e89ec37065030d7c8fdd84a6809a9ba97662f",
+          "git_blob": "ea9a3a95b59b040f7cb95725ec334855462047f5"
+        },
+        {
+          "lines": [
+            599,
+            609
+          ],
+          "size_bytes": 1179,
+          "sha256": "3c59ba07d271d2e86c1f65449d526e3e3cd85fd7a3503a64cf5fff4c43fc37a0",
+          "git_blob": "ab79f48113f70b3d2e1fdf3ca279ae55c1c0291e"
+        }
+      ]
+    },
+    "watchdog": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+      "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b",
+      "spans": [
+        {
+          "lines": [
+            285,
+            317
+          ],
+          "size_bytes": 3059,
+          "sha256": "d859c71ce1ac603481bd34bf832cb24c2817927333b572ebfc8a2be00cd5987c",
+          "git_blob": "67aa3f8db3c6d6575f9598cc27c53734f739783b"
+        }
+      ]
+    },
+    "runtime": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "spans": [
+        {
+          "lines": [
+            132,
+            151
+          ],
+          "size_bytes": 2423,
+          "sha256": "a692e860a362d27733244b748b511a0c04f5c4bae5ced2702a32bc8332092301",
+          "git_blob": "b6f19ad5326a6486f0815cff2cf4691988f82254"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "full_source_identities": 7,
+    "exact_field_and_phase_strings": 8
+  },
+  "reviewed_source_membership": {
+    "complete_tree": "e1b4a8a78f141c7df1bb9808d56252428bbde7ec",
+    "reader_binding": "5c16d8beb1051b907f2c1181c2772b9314d3997b",
+    "unchanged_runtime_tuple": "8f6cdf0711bd0295590b0460a1e0735cbd3621fa"
+  },
+  "limitations": [
+    "Source interpretation only; no terminal or report values inferred.",
+    "Preserve whole originals before analysis; no extra selector or endpoint.",
+    "Charter compact size refusal and sampler bounded, non-atomic views remain explicit."
+  ]
+}

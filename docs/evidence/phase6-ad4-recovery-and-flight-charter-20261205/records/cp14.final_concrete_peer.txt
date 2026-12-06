@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "independent_CP14_actual_checkpoint_composition_review",
+  "status": "CLEAR",
+  "candidate": {
+    "commit": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
+    "tree": "e248bdd491e7f066834bf7227db6c2b650a496be",
+    "ordered_parents": [
+      "c91a4888b1552bd1c2afa677facb793ae4cc64e1"
+    ]
+  },
+  "parent": {
+    "commit": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+    "ordered_parents": [
+      "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+    ]
+  },
+  "counts": {
+    "base_leaves": 12137,
+    "candidate_leaves": 12338,
+    "base_directories": 1812,
+    "candidate_directories": 1850,
+    "preserved": 12137,
+    "replacements": 0,
+    "additions": 201,
+    "deletions": 0
+  },
+  "manifest": {
+    "size_bytes": 103368,
+    "sha256": "3c8ef5d5dfcbeeba07982a1614c4f09f21e69271860694ead8b7683a9fee7bb6",
+    "git_blob": "5884381d1ca49148f3ed7197865ff997ede3183c"
+  },
+  "proof": {
+    "size_bytes": 7572,
+    "sha256": "9fbd14e0f640d6f1d92d28fe344cf97e8804b1dd16e2d8a1805fe59eeccfebff",
+    "git_blob": "db362237e718db62c5281af5e05b289489c48df3"
+  },
+  "checker": {
+    "size_bytes": 11000,
+    "sha256": "a2750acafaeef9ef6c36568ac20eb4c19c69740692ecca2e3d1410db3d647a46",
+    "git_blob": "07b704f2dd0646cd0a5031528b8653d6e8fcd268"
+  },
+  "inputs": {
+    "size_bytes": 2617,
+    "sha256": "4a7f7a9a9c6f8d481af617eba6b04bf42dd83f86aba930c0636d36f27aa208e0",
+    "git_blob": "8440e4a962f2d7b2d8daa80232dfb8fe2a1f30d3"
+  },
+  "complete_saved_inputs": {
+    "plan": {
+      "size_bytes": 4126599,
+      "sha256": "bd8c7ac36fb08067de22b3bda572a0b126f4b0965e0f0d24db81f88be38012d4",
+      "git_blob": "7f2b57fa6b27b32230f3f14e7f2ee6bb00bfd04b"
+    },
+    "plan_transport": {
+      "size_bytes": 6429,
+      "sha256": "18b650b8fc28a546e2d4ac58c038aee3ba7449ac96765057a89ea5c0931b50ba",
+      "git_blob": "f479c77cc4bdc9fe3c87a355993789c0a8b42490"
+    },
+    "partition_metadata": {
+      "size_bytes": 9484193,
+      "sha256": "28a81e89df487ecb861bad178dded8bc736cd4339e734f4d5379864ed211f040",
+      "git_blob": "5c7e9eb7f1221361d18860f4ac88d9afccb98299"
+    },
+    "metadata_transport": {
+      "size_bytes": 12528,
+      "sha256": "4444202b982a9e96b1d894d76521efb38d741628041934b3eabe8eb00111b61c",
+      "git_blob": "301cb75ddd68450fd209678b154278747ef8e3dd"
+    },
+    "fresh_parent_commit": {
+      "size_bytes": 1252,
+      "sha256": "56a3bfb172b57dfb07d466512b6da55929a724be5740e8cb5cac89b73e4cb835",
+      "git_blob": "39d5ab9c89ee2b3dd02ef0ae719b404354fd98e3"
+    },
+    "fresh_candidate_commit": {
+      "size_bytes": 1226,
+      "sha256": "1b88ed4a914113954824bb650aedfb5a24c914abaaf3b2d4283d2d554b48ff78",
+      "git_blob": "e5a0058a37e0efb230874d37ca619cebf8bc5341"
+    }
+  },
+  "findings": [
+    "Every one of the 16 plan parts and 37 partition-metadata parts was fetched once as a complete saved Git body and independently rehashed. Ordered reassembly exactly matches both whole-document sizes, SHA-256 and Git blob identities. No direct whole-plan or oversized 9,484,193-byte metadata fetch was attempted.",
+    "All 354 complete saved Git tree response envelopes were read, checked for explicit nontruncation, and rebound to their original requests and verification receipts. Each recursive subtree's full leaves, directories and root was independently reencoded. Each nonrecursive response's immediate Git tree object was reencoded. Every saved partition is used in the complete two-root expansion.",
+    "The schema2 arrays were explicitly expanded using [path,mode,type,sha]. All 12,137 parent and 12,338 candidate leaf tuples and all 1,812 parent and 1,850 candidate directory hashes match the actual complete expansion and both exact Git roots. Fresh immutable commit metadata independently confirms candidate sole parent c91a4888 and that parent's sole parent682c65f1.",
+    "The candidate has exactly 201 unique additions under the evidence prefix: the 200 complete manifest entries plus its excluded-self manifest leaf. Every parent leaf is present with the same mode/type/SHA. There are no replacements or deletions. All 19 inherited workflows and 4,299 non-doc leaves are unchanged.",
+    "Historical blocked reader files remain under docs with their exact identities. Their presence is evidence preservation, not activation. This checkpoint adds no active workflow or gameplay source.",
+    "The full plan and all raw partition-response arrays were released after proof. Saved chunks and complete identity-bound input manifests preserve reproducibility."
+  ],
+  "hashing": {
+    "utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "bounded_sha_helper": {
+      "size_bytes": 2444,
+      "sha256": "40c441ba5b6afe3e80cb7d371e526d420378773ce68a88c548c20557bd0f09cd",
+      "git_blob": "2d95d6c98dce2362478dc5bbbb85d9df52b3f526"
+    },
+    "description": "Copied exact SHA-1/SHA-256/hex implementations with equivalent SHA padding stored in a Uint8Array. Five independent known-body identity comparisons passed before use. The full 9.48MB input was hashed without multi-MB Array.from or spread; each bounded source part was independently authenticated with the unchanged pinned utility."
+  },
+  "limits": [
+    "This is an immutable evidence-composition peer. It makes no gameplay, native qualification, release, merge or current run outcome claim.",
+    "The evidence branch inherits its prior non-doc contents. Unchanged here does not imply that branch is a production source candidate.",
+    "The checkpoint's frozen running diagnostic status is preserved; no later terminal result is invented.",
+    "Root alone retains any fresh branch/CAS checks and ref update. This review performed two fresh immutable commit metadata reads, zero bulk tree endpoint requests, zero original/retained-copy requests, zero runtime or ref mutations."
+  ]
+}

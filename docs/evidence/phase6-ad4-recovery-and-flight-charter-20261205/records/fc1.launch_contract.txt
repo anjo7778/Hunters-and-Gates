@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "phase6_one_shot_flight_charter_observation_diagnostic",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "ordered_parents": [
+    "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  ],
+  "branch": "diagnostic/phase6-flight-charter-observations-20261205",
+  "workflow": ".github/workflows/phase6-flight-charter-observations.yml",
+  "job_name": "rendered-journeys",
+  "event": "push",
+  "run_attempt": 1,
+  "source_map": {
+    "size_bytes": 4882,
+    "sha256": "2cc9989a927cfb2f007f5f17810cd282fa8ba2f2f79ff52390164f2f83e0df57",
+    "git_blob": "f581a91303a1012b93736fbe6dfbc0604820ced0"
+  },
+  "gates": {
+    "source_selection": {
+      "size_bytes": 5362,
+      "sha256": "1ff8c48158eb91d94b8354d63eccc56ec93845191638eb5809e8637d0083b5d6",
+      "git_blob": "cdd5b403a384f18f7629aeb9f0f5035c51dfa7b9"
+    },
+    "offer_package": {
+      "size_bytes": 14110,
+      "sha256": "1cc2c1aceccdf5bc360908f4c554b39679bdf70238570623108c9434941c165b",
+      "git_blob": "3088bde7163d832b420ae82389ee7c841ea98c71"
+    },
+    "sampler_package": {
+      "size_bytes": 12017,
+      "sha256": "9d94a5540e5aa35fb55fdd9e593d1bd43b4d6497b1c5f93b2088ca1150406e57",
+      "git_blob": "7846f828073af986bb34721dbb5d49e9b41c8903"
+    },
+    "root_offer": {
+      "size_bytes": 4028,
+      "sha256": "4fa43646c15275f0d76424d80a529c17deba0d36f398ff742b924e3a686dea88",
+      "git_blob": "539822ae56a9a00205107c96bce8cad871081acb"
+    },
+    "root_sampler": {
+      "size_bytes": 5430,
+      "sha256": "b805d390d391ffcc1e6ed1d9e44ec1657d554394b5c5a3241a2c18d5af368946",
+      "git_blob": "c31e0759087e8b5ee4b86e0cfd75ad6ec8a617af"
+    },
+    "offer_native_peer": {
+      "size_bytes": 5982,
+      "sha256": "581c4adc94d55fe58640c3219142d1b7c29c7cd5fe081cf7865b941284fd3da0",
+      "git_blob": "b393ecd05b5b3052c98f4c688bab508024cc20f0"
+    },
+    "offer_ci_peer": {
+      "size_bytes": 5622,
+      "sha256": "a4d15c22bae0d8156b95b722308eca11d3ef94489d061b8160c9c988e2137e4d",
+      "git_blob": "bad1cd4a418aa2188a36314649efad90ea3523dc"
+    },
+    "sampler_native_peer": {
+      "size_bytes": 8187,
+      "sha256": "522a7623008018ec137e52e5035594d138cfa2bdaed276e34bd2e1e45dc080ba",
+      "git_blob": "48ac553069ad0eddc43641bcc9e68ee5ff2f934a"
+    },
+    "sampler_client_peer": {
+      "size_bytes": 7587,
+      "sha256": "dea420d8f520637aaa7ca18bd95224924674066cffc0072ba850da1ebe22990f",
+      "git_blob": "9365f138d85259c51df1229c9fcdf07df52ee210"
+    },
+    "concrete_peer": {
+      "size_bytes": 4292,
+      "sha256": "87ba406b9860dcb44e5a98dc114e8cd1906947f0a1db4ec635ba1b5ad9479bdf",
+      "git_blob": "e1b4a8a78f141c7df1bb9808d56252428bbde7ec"
+    },
+    "concrete_proof": {
+      "size_bytes": 6785,
+      "sha256": "2a5441e6c33782e3c9c8aaa539fcc2bd878442f6310594e48e161e2d73fb0a57",
+      "git_blob": "b062c19e52cbea07b16a70c6ffc4c93b1f6fa12e"
+    },
+    "complete_actual_api_manifest": {
+      "size_bytes": 1808,
+      "sha256": "01fe5dd8cf54370c4276cf5fbc8ae38bd076ab0909eef3c24c52e3cf5072f04b",
+      "git_blob": "60e71052f8e5a1e242023ea9f0d9350f4d20bd68"
+    },
+    "root_tree": {
+      "size_bytes": 3638,
+      "sha256": "56a2120ea1fb6d41227357c1670de746668db703d90930dae772fcba6d5e9384",
+      "git_blob": "281abbe10349975e747cfc48d3c66460d47a7bf0"
+    },
+    "full_plan": {
+      "size_bytes": 3299363,
+      "sha256": "afa501b95f4bcbaad3ec2af2a6efd35dce3f40d8ebf49d4c796b19fb84deecd5",
+      "git_blob": "1a9952494f4a8df79b8948c464bcc6faa0848d43"
+    },
+    "fresh_source": {
+      "size_bytes": 5460,
+      "sha256": "36df7fb6b8599118eb827e9e4405802c8e869e43153e315b32902bd2d9784c69",
+      "git_blob": "0228a9565a878cdc2e51488464ae6f575d24a347"
+    },
+    "immediate_ref_check": {
+      "size_bytes": 2518,
+      "sha256": "a7045e675b88ff600789f02c5a7837801d4e6818b12ee6adf615d58443c401f6",
+      "git_blob": "d0a503c318a378a7871960e07e05fd93a08d9ca6"
+    }
+  },
+  "questions": [
+    "Capture original lazy first-failing eligibility for the explicit charter Offer bodies",
+    "Capture exact server-thread stacks during flight active or between-tick stalls under the existing bounded sampler"
+  ],
+  "maximum_native_launches": 1,
+  "rerun_allowed": false,
+  "cancel_allowed": false,
+  "behavior_change": false,
+  "native_bounds_changed": false,
+  "existing_parent_workflows_preserved": 22,
+  "candidate_workflow_files": 23,
+  "total_limit_minutes": 75,
+  "native_timeout": "78m",
+  "job_timeout_minutes": 90,
+  "seed": 24,
+  "heap_MiB": 8192,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "terminal_metadata_and_source_binding_before_original": true,
+  "complete_untouched_original_saved_read_back_before_analysis": true,
+  "original_artifact_budget_allocated": false,
+  "qualifying_run": false,
+  "native_acceptance": false,
+  "canonical_release_activation_ref_action": false,
+  "scope": "One source-supported passive diagnostic; no gameplay repair, qualification, release or pack activation claim."
+}

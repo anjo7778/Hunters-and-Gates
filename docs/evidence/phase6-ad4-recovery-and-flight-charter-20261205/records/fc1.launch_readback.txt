@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "flight_charter_atomic_branch_exact_readback",
+  "contract": {
+    "size_bytes": 5063,
+    "sha256": "7ba50d249867ddc53866f47065efb14d7895fd5b46cd66b09f2d3e9f547ef957",
+    "git_blob": "a471b48536a3bf52603b44ca25039f13675f1840"
+  },
+  "intent": {
+    "size_bytes": 862,
+    "sha256": "558edc8970f1125a635d3ad0218ec9b6024bb974e87fa649a020c9918c057081",
+    "git_blob": "cc544dab7ab0719733495d7a3ec30fbe47fdbd14"
+  },
+  "create_response": {
+    "branch": "diagnostic/phase6-flight-charter-observations-20261205"
+  },
+  "readback": {
+    "ref": "refs/heads/diagnostic/phase6-flight-charter-observations-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmxpZ2h0LWNoYXJ0ZXItb2JzZXJ2YXRpb25zLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-flight-charter-observations-20261205",
+    "object": {
+      "sha": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/9038074f33fff741ebacb11b3d75c119d7d33cff"
+    }
+  },
+  "maximum_native_launches": 1,
+  "complete_ref_readback": true,
+  "canonical_release_activation_ref_changes": 0
+}

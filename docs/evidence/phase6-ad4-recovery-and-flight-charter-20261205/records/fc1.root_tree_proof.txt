@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "candidate_tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "ordered_parents": [
+    "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  ],
+  "base_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "base_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "base_ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "full_plan": {
+    "size_bytes": 3299363,
+    "sha256": "afa501b95f4bcbaad3ec2af2a6efd35dce3f40d8ebf49d4c796b19fb84deecd5",
+    "git_blob": "1a9952494f4a8df79b8948c464bcc6faa0848d43"
+  },
+  "counts": {
+    "base_leaves": 7540,
+    "candidate_leaves": 7541,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7533,
+    "replacements": 7,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+      "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "sha": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "sha": "6d5b5b06f58ade59914fe70a767f36197294a423"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "sha": "b1f431953a5b49d5bac512632f17d335a1914977"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "sha": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+    },
+    {
+      "path": ".github/workflows/phase6-flight-charter-observations.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "Unreferenced source-only candidate: exactly seven passive observation/property/timeout-copy replacements and one isolated workflow addition. All22 parent workflows and every undeclared parent leaf must remain exact. No native bound, actor, path, gameplay or fixture ordering change, ref action, original request or acceptance."
+}

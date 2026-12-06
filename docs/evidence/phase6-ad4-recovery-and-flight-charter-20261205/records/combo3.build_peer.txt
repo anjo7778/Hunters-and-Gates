@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "independent_default_false_build_union_source_peer",
+  "status": "CLEAR",
+  "role": "Independent exact composition review of root-authored build union; not a native or canonical acceptance claim.",
+  "result": {
+    "size_bytes": 71740,
+    "sha256": "13c690ced374c6374f6f33204c9f69a88455b8108677325375eb0c54abdba47c",
+    "git_blob": "7aa4d1d9f353ed64fba9ed900df2bd08ed1d4d6e"
+  },
+  "base": {
+    "size_bytes": 71260,
+    "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+    "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+  },
+  "modern_input": {
+    "size_bytes": 71574,
+    "sha256": "ced61f1eb60bb0184ad6cfc00b5039f3226e5e569fb4a14e59a5b79655f8c26c",
+    "git_blob": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f"
+  },
+  "journey_input": {
+    "size_bytes": 71426,
+    "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+    "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+  },
+  "derivation": {
+    "size_bytes": 2456,
+    "sha256": "576fe4218c563fa086f0d67aa64bb17f7b08184ddb01a6c0a31e3544745ec779",
+    "git_blob": "09edb707f85e16cd5c9b7a844ef33496ab5f4dad"
+  },
+  "proof": {
+    "size_bytes": 7560,
+    "sha256": "baa4b3ba4bb36922cfd022f994d18aa3d06aa7ec337b30a007c8a6509348472e",
+    "git_blob": "6f4baf27d43e3ba2ede4402e1f7f3a70a31b57da"
+  },
+  "checker": {
+    "size_bytes": 10959,
+    "sha256": "39b8bd609e1e9d11c25170b3e86f865dc897371261f23684dabdbb681080bb2d",
+    "git_blob": "a8a417ebee36047c87c44290767a0da25e0a5d45"
+  },
+  "inputs": {
+    "size_bytes": 2990,
+    "sha256": "4aebff04e5d31c66a4b57ac01db17c87eeb5296cd34fa3ff52c3410b200602e6",
+    "git_blob": "fecac23b925ba13dbba9b8a95333e1ae188b2e46"
+  },
+  "findings": [
+    "Exactly two insertion positions reproduce all 71,740 bytes from the 71,260-byte base: the already-reviewed 314-byte Modern pair and 166-byte Journey line.",
+    "Removing only the Journey line gives the exact 71,574-byte Modern input; removing only the Modern pair gives the exact 71,426-byte Journey input; removing both gives the exact base. Every other byte is preserved.",
+    "The GameTest pair forwards huntersgates.arsenalPlayerLifecycleObservation and huntersgates.nativeEntityPromotionObservation in the existing gameTestServer block.",
+    "The client line forwards huntersgates.journeyCharterAvailabilityObservation in the existing modernClientSmoke block. Each uses its named Gradle property and getOrElse('false'), exactly once.",
+    "This wires explicit JVM properties without assuming Gradle -D inheritance. It does not turn any of the three properties on by default or change a canonical workflow, heap, clock, seed or runtime command.",
+    "No Gradle evaluation, compilation, native execution or installed hook application is claimed by this source-only union."
+  ],
+  "exact_insertions": [
+    {
+      "char_offset": 13628,
+      "insert": "            systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')\n            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')\n",
+      "role": "two existing reviewed GameTest observer flags",
+      "byte_offset": 13628,
+      "insert_identity": {
+        "size_bytes": 314,
+        "sha256": "2ab7265649fc2f5b2a280faf8a0d2986b64c0109819ca01ae0289cb843f6dddc",
+        "git_blob": "fa3a7081e1a29b7d2f8d59e666d2d7f261b407c8"
+      }
+    },
+    {
+      "char_offset": 18821,
+      "insert": "            systemProperty 'huntersgates.journeyCharterAvailabilityObservation', providers.gradleProperty('journeyCharterAvailabilityObservation').getOrElse('false')\n",
+      "role": "existing reviewed client charter observer flag",
+      "byte_offset": 18821,
+      "insert_identity": {
+        "size_bytes": 166,
+        "sha256": "7a21953539fedba59d83af75f572f33441ac6a87347e7a067cf0f90654aca08a",
+        "git_blob": "8449ea11939c28e10cb1750d4ecc6cc2dfef486f"
+      }
+    }
+  ],
+  "actions": {
+    "source_edits": false,
+    "refs": false,
+    "large_trees": false,
+    "native_execution": false,
+    "original_endpoints": false
+  }
+}

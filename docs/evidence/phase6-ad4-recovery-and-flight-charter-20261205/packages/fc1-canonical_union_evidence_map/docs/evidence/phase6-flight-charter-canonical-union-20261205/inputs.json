@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "checker": {
+    "size_bytes": 8342,
+    "sha256": "41df7c3b62944f67e575c8a5cd9d0113eeb392e35658576d8cda3de38eac9ec1",
+    "git_blob": "acd9fac6849f2ec8cad0c21202b2a02b2e004cb7"
+  },
+  "inputs": [
+    {
+      "role": "prior_map",
+      "size_bytes": 17507,
+      "sha256": "d8fd82675aa2d278d02cfe8c0a6ae9d4ffc3238f1a5e619815fa932ffcd50985",
+      "git_blob": "72ba9390519ebad22f7de6ea418e2ecee531c096"
+    },
+    {
+      "role": "map",
+      "size_bytes": 25732,
+      "sha256": "29a1ffb8337f9e0090d907b0de9afd4f9b8ebd378c9789d05e1597965349aa26",
+      "git_blob": "0ff0784fa6d1dae1e7276f4ddf39ac3a0093b6e0"
+    },
+    {
+      "role": "map_derivation",
+      "size_bytes": 12034,
+      "sha256": "ff60925c7102f7f6cdec6a442b14f3d4582caf7f4901349ae6d46d43a2b07d42",
+      "git_blob": "731e17d75388b6fdfa4b8b95a257d05adf2093d1"
+    },
+    {
+      "role": "canonical_binding",
+      "size_bytes": 2233,
+      "sha256": "a7c02295abf932d6d5aea381d302bf40b03763c878de2046e1b087f6f57eaa5e",
+      "git_blob": "f5e6344d74d0dad9bf2eb00d14460bae79864320"
+    },
+    {
+      "role": "canonical_client_tree",
+      "size_bytes": 18964,
+      "sha256": "c1387a845bdbb35351cb36adfc0e3f025415e59b8a8eac3b6c11033bbc6ec5fd",
+      "git_blob": "e74321792abf3f7bd87d8ed664f30d9b89c85726"
+    },
+    {
+      "role": "canonical_client_parent",
+      "size_bytes": 1097,
+      "sha256": "1e9a767ca7cc6d3223a2af50aa4d9895a0c41732c878f8c4ac724dc36da179e0",
+      "git_blob": "17eb7593af31650c08b60383514f641c78f4ddf3"
+    },
+    {
+      "role": "canonical_service_tree",
+      "size_bytes": 9119,
+      "sha256": "2f5da0d2f9633f8a63f70a87b0cb3ed1760e14e5a42acef5e3c0564642b01616",
+      "git_blob": "ff2fe2d6a1584cada1acf5eb8f4e2b21b74bd7e3"
+    },
+    {
+      "role": "canonical_service_parent",
+      "size_bytes": 8481,
+      "sha256": "2132d4ba388a6734e1cd1034d7a82cc04a732c8d2f3ed4b0a36639c0f76b1bcd",
+      "git_blob": "c5014a31472f20ff221320a320cc332a2d3954b6"
+    },
+    {
+      "role": "union_build_base",
+      "size_bytes": 72192,
+      "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+      "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+    },
+    {
+      "role": "union_build",
+      "size_bytes": 72334,
+      "sha256": "cbabfa9b3b439dc55e88e8e96ef1f9114a333f46cd5d0836821b520cf3e173fe",
+      "git_blob": "11f750abcdc02d2ccc2758b7f0a6d37f8e97b4e0"
+    },
+    {
+      "role": "build_derivation",
+      "size_bytes": 1520,
+      "sha256": "7ed0bd34aff73b70402d162089ad5f7b7cc3e920976ace9ab0575106af49a39e",
+      "git_blob": "efdf38d8d88f36d6b67d1ca88ccc7727daa6abe7"
+    },
+    {
+      "role": "sampler_derivation",
+      "size_bytes": 24102,
+      "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+      "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+    },
+    {
+      "role": "offer_derivation",
+      "size_bytes": 20348,
+      "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+      "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+    },
+    {
+      "role": "sampler_helper",
+      "size_bytes": 22107,
+      "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+      "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+    },
+    {
+      "role": "sampler_world",
+      "size_bytes": 58243,
+      "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+      "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+    },
+    {
+      "role": "sampler_watchdog",
+      "size_bytes": 29598,
+      "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+      "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+    },
+    {
+      "role": "offer_service",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    {
+      "role": "offer_helper",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    {
+      "role": "offer_transit",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    }
+  ],
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "scope": "Supply complete authenticated bodies; checker is pure metadata/source reencoding, not a tree/network/native executor."
+}

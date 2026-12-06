@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "actual_canonical_two_new_map_rows_binding",
+  "source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "scope": "Two exact immutable contents-parent reads and two nonrecursive Git directory reads only. Both complete directory hashes independently re-encoded; no full tree, original or ref action.",
+  "tuples": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "size_bytes": 15639,
+      "canonical_parent_directory_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "parent_contents": {
+        "size_bytes": 1097,
+        "sha256": "1e9a767ca7cc6d3223a2af50aa4d9895a0c41732c878f8c4ac724dc36da179e0",
+        "git_blob": "17eb7593af31650c08b60383514f641c78f4ddf3"
+      },
+      "directory_sha": "a3ee19c19e341c292a279209595ccbde17af5f6c",
+      "directory_metadata": {
+        "size_bytes": 18964,
+        "sha256": "c1387a845bdbb35351cb36adfc0e3f025415e59b8a8eac3b6c11033bbc6ec5fd",
+        "git_blob": "e74321792abf3f7bd87d8ed664f30d9b89c85726"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "size_bytes": 16823,
+      "canonical_parent_directory_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/main/java/com/huntersandgates/transport?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "parent_contents": {
+        "size_bytes": 8481,
+        "sha256": "2132d4ba388a6734e1cd1034d7a82cc04a732c8d2f3ed4b0a36639c0f76b1bcd",
+        "git_blob": "c5014a31472f20ff221320a320cc332a2d3954b6"
+      },
+      "directory_sha": "a16bd0349a2cc880002f54ea0142d0bc6224fbc7",
+      "directory_metadata": {
+        "size_bytes": 9119,
+        "sha256": "2f5da0d2f9633f8a63f70a87b0cb3ed1760e14e5a42acef5e3c0564642b01616",
+        "git_blob": "ff2fe2d6a1584cada1acf5eb8f4e2b21b74bd7e3"
+      }
+    }
+  ]
+}

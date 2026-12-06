@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "complete_incremental_tree_creation_receipts",
+  "base_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "final_tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+  "maximum_batch_leaves": 200,
+  "total_leaves": 328,
+  "batches": [
+    {
+      "offset": 0,
+      "count": 200,
+      "base_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+      "tree": "c76eca5b8ab3fb1c377c2c94b36a34b2de84791f",
+      "receipt": {
+        "size_bytes": 418,
+        "sha256": "8006e31084d71cf6fcc66446d9e79ab5a455aa4e952a9ccca8630f198291c317",
+        "git_blob": "00778e7ef13f8d3bc6c1d85ac27cb08ddf0f7cb8"
+      }
+    },
+    {
+      "offset": 200,
+      "count": 128,
+      "base_tree": "c76eca5b8ab3fb1c377c2c94b36a34b2de84791f",
+      "tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+      "receipt": {
+        "size_bytes": 420,
+        "sha256": "eb06272aea5dbb87d864b8d564e1ac30140b31b403fc92a761b5a2fb70b022a9",
+        "git_blob": "5be0caafedb9d51a588191c756ebf0429e23533f"
+      }
+    }
+  ],
+  "all_expected_intermediate_roots_exact": true,
+  "ref_actions": 0
+}

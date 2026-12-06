@@ -1,0 +1,24 @@
+{
+  "kind": "fresh-branch-absence-before-atomic-create",
+  "branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+  "observed": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "intent": {
+    "size_bytes": 1023,
+    "sha256": "ae79e5edeed120ff63ea09b2a48ee0dc87250d261d06b994eee7ec034909e362",
+    "git_blob": "b29fa4c91c0b03a706aaa3b250bdbfc25a192d0b"
+  },
+  "consumed": {
+    "size_bytes": 803,
+    "sha256": "bd3ec56143cac85c1b8c39d1c9d092b30f2e66c1fbb9726d3b0b4a325fe93f78",
+    "git_blob": "bce50f4e8105536f20ed9bcf5bd6b36d95a1f376"
+  },
+  "wrapper_note": "Initial local envelope wrapper rejected isError before examining the explicit NOT_FOUND/404. Cached complete response validated; no new request or mutation occurred before this continuation."
+}

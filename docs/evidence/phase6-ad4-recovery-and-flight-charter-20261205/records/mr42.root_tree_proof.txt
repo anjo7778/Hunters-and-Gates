@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "7f3a41474accefd9f214742cf30609dd88320980",
+  "candidate_tree": "c66c72d79150862d6bbe2eb4bc81561cab8425d5",
+  "ordered_parents": [
+    "42f07e78c0ed0fde926e70c55bb56d03585631a9"
+  ],
+  "base_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "base_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+  "base_ordered_parents": [
+    "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+  ],
+  "full_plan": {
+    "size_bytes": 3298082,
+    "sha256": "cbb5069a19b3faaad8958092757252c533dade712e0874e45aee1822ac031c80",
+    "git_blob": "2bbdc4ce9d29bb43bc13ec240cee1b25f2ca7105"
+  },
+  "counts": {
+    "base_leaves": 7545,
+    "candidate_leaves": 7546,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7545,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-modern42f07-lifecycle-promotion-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "861a18420314ebe1c3fa9436d0918944c342b740"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One diagnostic artifact-reader workflow addition on corrected Modern source42f07; no native rerun, no original acquisition until budget is consumed before launch, all existing source/workflows preserved."
+}

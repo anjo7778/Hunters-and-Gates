@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "incremental_exact_tree_batch",
+  "offset": 0,
+  "count": 200,
+  "base_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "expected_tree": "c76eca5b8ab3fb1c377c2c94b36a34b2de84791f",
+  "actual_tree": "c76eca5b8ab3fb1c377c2c94b36a34b2de84791f",
+  "complete_creation_response": {
+    "sha": "c76eca5b8ab3fb1c377c2c94b36a34b2de84791f"
+  },
+  "exact_expected_root": true,
+  "ref_actions": 0
+}

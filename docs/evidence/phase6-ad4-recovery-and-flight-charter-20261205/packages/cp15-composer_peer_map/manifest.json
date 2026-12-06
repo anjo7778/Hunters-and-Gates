@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "CP15_composer_source_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/composer-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4232,
+      "sha256": "dcac9162032ce8c52af479e08b671b44cb94c3e8a3b36b440facef28afb65043",
+      "git_blob": "ceba35d213232c7f09e86fe51182fc6af911e6a3"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/composer-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1830,
+      "sha256": "75e8a57182984e7bf227e06632786a7dc159eee66c57d23d0fee483257e47ecd",
+      "git_blob": "789c79989992a987f5320d9c2959d4a488f148cb"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/composer-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11657,
+      "sha256": "3337af6561ad2c7715009cdb8d0105e82c1a8ce38d30010cdb60ed86d85de4ab",
+      "git_blob": "7b72c8244108bfe2727a45729d8190c55f0fcd3c"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/composer-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1533,
+      "sha256": "77c3691eaeb019f05cb64eed5c02ecfc18d62836ecfd229e4b284bc38b700dda",
+      "git_blob": "c3dd92ba670566a93b077956c6e87e650f273150"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "ad4_actual_native_evidence_check_inputs",
+  "utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": [
+    {
+      "key": "focused",
+      "identity": {
+        "size_bytes": 576310,
+        "sha256": "8304b7bcba3b81a1df0bf250b8b26110a3268e186cd7defbb5f840409783bf32",
+        "git_blob": "9e9bc28b17b37ac820c6d4f6eea78c1ae16138fa"
+      }
+    },
+    {
+      "key": "metro1",
+      "identity": {
+        "size_bytes": 162585,
+        "sha256": "d0da57fc5682a8e7e6cc4e3f240a13c0fb2e11d7d01356da733bea90d2e5e1c5",
+        "git_blob": "8ba5c864eba6666fed802bfffec3cea4441b5994"
+      }
+    },
+    {
+      "key": "metro2",
+      "identity": {
+        "size_bytes": 19765,
+        "sha256": "1749748b1378423def14080a2c17a2e70fc5129d50d579df12d38bd0ed16e2f0",
+        "git_blob": "ad7b7caa4ae0889b4edb3744b79ed323c82d14f1"
+      }
+    },
+    {
+      "key": "wait_slice_manifest",
+      "identity": {
+        "size_bytes": 1323,
+        "sha256": "4236db77fb1c780f864ae169b20c13c3fcc1ebb84f9980bb7f27df50ae148ec4",
+        "git_blob": "09f3e696e26bc59c9970c17cb959a031cd46cf3f"
+      }
+    },
+    {
+      "key": "guard_binding",
+      "identity": {
+        "size_bytes": 1176,
+        "sha256": "02dacc0cbed36d595f642ea67ceff23f79bafe053176789a064cff1bc98dbc26",
+        "git_blob": "08c2fcff81a4c003c3b293f414f70b2808a88d89"
+      }
+    },
+    {
+      "key": "guard",
+      "identity": {
+        "size_bytes": 8402,
+        "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+        "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+      }
+    },
+    {
+      "key": "native_helper",
+      "identity": {
+        "size_bytes": 31802,
+        "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+        "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+      }
+    },
+    {
+      "key": "native_parent",
+      "identity": {
+        "size_bytes": 64627,
+        "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+        "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+      }
+    },
+    {
+      "key": "admission_mixin",
+      "identity": {
+        "size_bytes": 1839,
+        "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+        "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+      }
+    },
+    {
+      "key": "ticket_mixin",
+      "identity": {
+        "size_bytes": 11429,
+        "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      }
+    },
+    {
+      "key": "mutation_mixin",
+      "identity": {
+        "size_bytes": 2042,
+        "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+        "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+      }
+    },
+    {
+      "key": "prior_literal",
+      "identity": {
+        "size_bytes": 169588,
+        "sha256": "43212bb2166285bf9ff178837d0dba678faeb1a38e07b534b9876fce11dc9257",
+        "git_blob": "b379c81f17284431c08bf0db61b1ab8201087d5d"
+      }
+    },
+    {
+      "key": "prior_proof",
+      "identity": {
+        "size_bytes": 4510,
+        "sha256": "d2079830765f2ffa99942f5ce6100f9c746678486cfb8734441456900d299be5",
+        "git_blob": "bae612cea223617b3e50cd32ea6e03f54b0751ae"
+      }
+    },
+    {
+      "key": "literal",
+      "identity": {
+        "size_bytes": 239647,
+        "sha256": "e4c64f71a2950348472f6d7a89647db8dbe66a428da464a15b951aab64833f2a",
+        "git_blob": "75ec16994673ab68b9bcb82f91f735b73990dc60"
+      }
+    }
+  ],
+  "limits": "No original/full-report acquisition and no parser factory invocation. Native sources are exact saved source/installed selections with explicit retained-provenance scope."
+}

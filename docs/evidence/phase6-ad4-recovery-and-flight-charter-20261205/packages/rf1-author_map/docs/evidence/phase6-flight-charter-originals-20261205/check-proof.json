@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "kind": "rf1_conditional_reader_static_proof",
+  "state": "pass_preparation_only",
+  "ready": false,
+  "checks": 601,
+  "groups": {
+    "identity": 120,
+    "indexed": 42,
+    "patch": 185,
+    "copies": 54,
+    "pending": 19,
+    "registration": 4,
+    "registration_delta": 40,
+    "composition_binding": 3,
+    "sources": 98,
+    "transport": 30,
+    "bounds": 6
+  },
+  "indexed": [
+    {
+      "role": "producer",
+      "spans": 6
+    },
+    {
+      "role": "workflow",
+      "spans": 7
+    },
+    {
+      "role": "spec",
+      "spans": 1
+    },
+    {
+      "role": "decoder",
+      "spans": 3
+    }
+  ],
+  "unified": [
+    {
+      "role": "producer",
+      "hunks": 6
+    },
+    {
+      "role": "workflow",
+      "hunks": 7
+    },
+    {
+      "role": "spec",
+      "hunks": 1
+    },
+    {
+      "role": "decoder",
+      "hunks": 2
+    }
+  ],
+  "source_counts": {
+    "prior": 39,
+    "unchanged": 34,
+    "updated": 5,
+    "added": 3,
+    "current": 42,
+    "full_body_bytes": 1018542
+  },
+  "source_delta": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": {
+        "bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "after": {
+        "bytes": 58243,
+        "sha256": "3dd2600c36f23ade775d3c489cd9d35c8e99d1299e1be0c261c991621e1f5a70",
+        "git_blob": "6d5b5b06f58ade59914fe70a767f36197294a423"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "before": {
+        "bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "after": {
+        "bytes": 29598,
+        "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+        "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": {
+        "bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "after": {
+        "bytes": 166117,
+        "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+        "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "before": {
+        "bytes": 23420,
+        "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+        "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+      },
+      "after": {
+        "bytes": 26576,
+        "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+        "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+      }
+    },
+    {
+      "path": "addon/build.gradle",
+      "before": {
+        "bytes": 71878,
+        "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+        "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+      },
+      "after": {
+        "bytes": 72020,
+        "sha256": "abefc6457a67a2780237562a93e6c8676d7fe1519de10a98995cbf9ab9b93887",
+        "git_blob": "b1f431953a5b49d5bac512632f17d335a1914977"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "before": null,
+      "after": {
+        "bytes": 22902,
+        "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+        "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "before": null,
+      "after": {
+        "bytes": 22107,
+        "sha256": "90bbf1584910c0be16c7494a7c7a5d697cde28cda3a445c4364e81b2a4eb8d34",
+        "git_blob": "af646ba4f1d3cbf61b0d08145afc2912322e151e"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-flight-charter-observations.yml",
+      "before": null,
+      "after": {
+        "bytes": 2435,
+        "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+        "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+      }
+    }
+  ],
+  "decoder_executable_suffix": {
+    "size_bytes": 24192,
+    "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+    "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+  },
+  "producer_normalized_validation_transport": {
+    "size_bytes": 23808,
+    "sha256": "dd4bdaada8efaf9cf8bc7ae578f8c2b95d76f78b8a75f70fdbed87d6fdcc3e36",
+    "git_blob": "e3d07430371d1ce85aefa78deba58a470de8cef5"
+  },
+  "unchanged_nonmain_declarations": [
+    "class InspectionError(ValueError):",
+    "def require(condition, message):",
+    "def unique(pairs):",
+    "def invalid_constant(_):",
+    "def decode(raw):",
+    "def identity(raw):",
+    "def write_json(name, value):",
+    "def read_bounded(path, limit):",
+    "class NoRedirect(urllib.request.HTTPRedirectHandler):",
+    "def api(path):",
+    "def validate_spec():",
+    "def git(*args):",
+    "def source_proof():",
+    "def download_original(target):",
+    "def inspect_zip(path, destination):",
+    "def check_originals(destination, rows):",
+    "def capture_binding(original, name, raw, pointer):",
+    "def derive_protocol_export(original, result_summary):",
+    "def export_frames(items):"
+  ],
+  "registered_identity": {
+    "run_id": 47577552331,
+    "job_id": 145854239599,
+    "run_attempt": 1,
+    "registration": {
+      "size_bytes": 17721,
+      "sha256": "3cc473ba53c775e6d3cc7564c5bc009115bee51932b16428e72e77602cfd4cf8",
+      "git_blob": "314e0f5b779ff23939e72c00a1417a5e23fc4b59"
+    }
+  },
+  "registration_delta": {
+    "size_bytes": 11151,
+    "sha256": "4585e7c5e866e51e6d4327cc2af74f9048ff715315a08432439b81086bc244a1",
+    "git_blob": "a69509c78cba9b20273e9bc91b16ff5bf85a1eba"
+  },
+  "composition_peer": {
+    "size_bytes": 4292,
+    "sha256": "87ba406b9860dcb44e5a98dc114e8cd1906947f0a1db4ec635ba1b5ad9479bdf",
+    "git_blob": "e1b4a8a78f141c7df1bb9808d56252428bbde7ec"
+  },
+  "unknown_fields": [
+    "run_conclusion",
+    "job_conclusion",
+    "artifact_id",
+    "artifact_name",
+    "artifact_bytes",
+    "artifact_sha256",
+    "original_full_job_log",
+    "terminal_metadata_blob",
+    "artifact_metadata_blob"
+  ],
+  "limitations": "Only source preparation was executed. No producer/factory/parser/log/original/native/ref action. Exact actual terminal fill and actual-outcome compatibility remain required; failure-only inherited decoder is not clearance for an unknown success outcome. Root complete-tree provenance is a separate composition gate."
+}

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "conditional_public_flight_sampler_author_review",
+  "status": "SOURCE_PREPARED",
+  "selected": false,
+  "ready": false,
+  "parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_map": {
+    "size_bytes": 2378,
+    "sha256": "dedead278137d73ed7dc14eb69dca2ceff6f570d582a98b9eeb3553ffeb6b24a",
+    "git_blob": "288746e8d40c65d7fd0faabb79566dc1616f12c6"
+  },
+  "derivation": {
+    "size_bytes": 24102,
+    "sha256": "97a41a884dd536b231fde1645a9a56cc75c5d202bbffd7272469543a6cacb6d4",
+    "git_blob": "fdb1e76cb7729f9bc891d1fae29e93648ffdddf2"
+  },
+  "patch": {
+    "size_bytes": 23309,
+    "sha256": "5919148575769caab40f77d76f679510ef95aaa4e26e37ffb25e23a16ad1df72",
+    "git_blob": "26989efa829eb65db28b9447525cd795976673b1"
+  },
+  "proof": {
+    "size_bytes": 3733,
+    "sha256": "f690230f79770967a7fee601c338dfae072d6d4492a57fd1782efabd989af344",
+    "git_blob": "9fb35d87883153e582e04dff6f839445658827ef"
+  },
+  "checker": {
+    "size_bytes": 12619,
+    "sha256": "829b00391e6d6a8e5fa482e83a38fd8342c91505ab78b6888d63c4eb93031e3e",
+    "git_blob": "143c172b875c4d1b780a942a932078f846637d45"
+  },
+  "inputs": {
+    "size_bytes": 3912,
+    "sha256": "444557a6ead58193a7690ef616af22af6fd2d3f46095fe68677ae0c9cc058878",
+    "git_blob": "b8edaa1843518f5045178067b18df1bf4dce117e"
+  },
+  "source_binding": {
+    "size_bytes": 18130,
+    "sha256": "f3b0059c01f8fcba2e34083f10dbfe98cda3360e885178825bba7012caa9dfb5",
+    "git_blob": "80e3970e88edcf15d2008f5ea2b3a5f7d50e9edb"
+  },
+  "projection": {
+    "size_bytes": 3142,
+    "sha256": "708fff98c51e4b1dc20460c8ad3ba17724fad5961578d9939df7537b57214b8f",
+    "git_blob": "d9b05f92750120fc5fea56202216eb3b343e6031"
+  },
+  "rationale": [
+    "The preserved ad4 flight interval has roughly 547 seconds of nominal tick/wall-clock divergence; existing active-tick totals and aggregate GC counters do not identify a responsible operation. No gameplay correction is supported.",
+    "The existing sampler already binds the exact server Thread at the original tick HEAD. The added path uses that token only after the original normal RETURN closes it; the next HEAD, flight phase exit, finish or daemon stop closes the gap.",
+    "Only the exact accepted public-flight select/restore step-entry labels open/close gap scope. Original active-path predicates remain; all new samples share the original request and retention budgets and can reduce later active coverage.",
+    "A confirmed gap stack requires the native runServer frame and absence of tickServer and both observer RETURN frames. Depth-limited, native-frame, RETURN-hook and otherwise unproven stacks remain explicitly classified.",
+    "No native clock, world, actor, queue, future, gameplay/input/pose or route query is added. All new times are observer points; each retained stack is an instantaneous JVM observation, not whole-interval causal ownership.",
+    "The optional default-false Gradle forward reaches the actual modernClientSmoke JVM. Root's isolated wrapper enables it, with all other original jobs-block commands and bounds exact after removing that one flag.",
+    "A contained Modern/property/request-gated timeout bridge stops only the sampler daemon without join, then copies its bounded existing rows under modern_slow_tick_terminal_observation. It preserves the older runtime_cost and all deadline, CAS, backup termination and atomic-write behavior.",
+    "The copied_at timestamp is report assembly, not fresh sampling, completed file publication or an atomic native state. A request in flight or lost to races/abrupt exit can remain omitted.",
+    "The complete source width model covers all sixteen retained rows and both report appearances, without introducing a byte cap or claiming a bound for the entire report. Existing artifact/collector/output constraints remain authoritative."
+  ],
+  "unchanged_bounds": {
+    "sessions": 4,
+    "shared_requests": 64,
+    "frames": 64,
+    "first": 4,
+    "tail": 12,
+    "frame_chars": 192,
+    "frame_text_chars": 4096,
+    "poll_ms": 1000,
+    "min_age_ns": "2000000000",
+    "second_delay_ns": "8000000000",
+    "requests_per_interval": 2
+  },
+  "corrections": [
+    {
+      "identity": {
+        "size_bytes": 792,
+        "sha256": "830d18f25c9a221998fba97cdfc94da78f5ff3fe28c1d487a13b23124fa09aa0",
+        "git_blob": "595f84a5f7c5f48bd4acbbf8e3776887b312cdbe"
+      },
+      "scope": "One helper prose sentence qualified shared-budget coverage; no executable gate changed."
+    },
+    {
+      "identity": {
+        "size_bytes": 907,
+        "sha256": "92f101c0f10d3d8cd8028801fa0c948d2046666e69a97f8898e6830360a1957f",
+        "git_blob": "570931551ad1915427275023a6573e3cc7886410"
+      },
+      "scope": "Added Watchdog local type fully qualified as java.util.Map; source-level compile finding corrected before final peer."
+    },
+    {
+      "kind": "static_guard_false_positive",
+      "first_attempt": "An unsaved broad regex matched net.minecraft.server in source string literals; it did not find a gameplay API call.",
+      "resolution": "Only remove strings/comments for this negative source-token guard; no Java source changed."
+    }
+  ],
+  "validation_limits": {
+    "Java_compile": false,
+    "JVM": false,
+    "native_run": false,
+    "report_parser": false,
+    "originals": false,
+    "refs": false,
+    "workflow_launch": false
+  },
+  "peers": {
+    "native_source": null,
+    "client_lifecycle_output": null
+  },
+  "actual_future": {
+    "candidate": null,
+    "tree": null,
+    "run": null,
+    "job": null,
+    "artifact": null
+  },
+  "wrapper": {
+    "identity": {
+      "size_bytes": 2435,
+      "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+      "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+    },
+    "derivation": {
+      "size_bytes": 3467,
+      "sha256": "c8b06f803766ff9eaa2ffef3196bcd9887a381cd3cc1142461ac5fce9ed08230",
+      "git_blob": "8f4505b4be56364c0c76dd557221c2076b92a6d9"
+    },
+    "scope": "Root-owned conditional branch-only wrapper; its inherited job if:true is unchanged. This source package and root preparation contract remain unselected, not operational launch authority."
+  }
+}

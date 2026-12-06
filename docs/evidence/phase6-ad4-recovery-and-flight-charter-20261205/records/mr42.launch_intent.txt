@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "modern42-single-original-reader-launch-intent",
+  "at_utc": "2026-12-05 13:27:21 UTC",
+  "branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+  "candidate": "7f3a41474accefd9f214742cf30609dd88320980",
+  "tree": "c66c72d79150862d6bbe2eb4bc81561cab8425d5",
+  "parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "contract": {
+    "size_bytes": 6915,
+    "sha256": "aa01775db83727c08f0644a1260b9f047f14c84852e02a1bd8ee29ac8c589de3",
+    "git_blob": "481f4328e9595713274b8f23e5af2e39f8cfc4c1"
+  },
+  "fresh_binding": {
+    "size_bytes": 24852,
+    "sha256": "95071347eaa2abe99b7c41d80a1fa305e38fc9c867e69bd2f7940db15963db27",
+    "git_blob": "3fe5caa9de02a564d3f0753ce841fb6e9ca734fd"
+  },
+  "artifact_id": 15933227433,
+  "one_shot": true,
+  "retry_allowed": false,
+  "order": "Durable consumed budget; fresh absence; atomic branch creation; exact readback; register actual helper run/job; original helper log only after terminal and separate durable consumption."
+}

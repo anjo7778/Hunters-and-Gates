@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "independent_cp13_complete_actual_tree_peer_proof",
+  "result": "CLEAR",
+  "candidate_commit": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "candidate_tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+  "ordered_parents": [
+    "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+  ],
+  "base_commit": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "base_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "base_ordered_parents": [
+    "1e3567f3a65934cd07c76aa8c74f1759e95d120e"
+  ],
+  "counts": {
+    "base_leaves": 11809,
+    "candidate_leaves": 12137,
+    "base_directories": 1770,
+    "candidate_directories": 1812,
+    "preserved": 11809,
+    "replacements": 0,
+    "additions": 328,
+    "deletions": 0
+  },
+  "all_prior_non_docs_leaves_preserved": 4299,
+  "all_prior_workflow_leaves_preserved": 19,
+  "inputs": {
+    "plan": {
+      "size_bytes": 4040336,
+      "sha256": "be5cf5f8871169dde628d67a4d6c2c479198a47084c01b6e5476bbbf50062bff",
+      "git_blob": "fa2ddfb36db6d37e29a42ba96fff813da643bb53"
+    },
+    "rootProof": {
+      "size_bytes": 88132,
+      "sha256": "c3d13533b5924a27d156d8f4e525f096b19fcf3378f88e4e5f89aa60b1419377",
+      "git_blob": "d03db25263259f29851f92016ef67312dda1f98e"
+    },
+    "manifest": {
+      "size_bytes": 155841,
+      "sha256": "3926dff710b9cc52152dcbc988e27771691a22b941cd7b2a54e6a7bbecace4f5",
+      "git_blob": "1dac431970a6c2fe9e5daeee8c7703efb3b4a932"
+    },
+    "options": {
+      "size_bytes": 93043,
+      "sha256": "2394b712d0fe3a81d4060e9d152680ba8bb025ceabf7b9acc95393fdca00dd96",
+      "git_blob": "6beb960d5a9399003c4ad2de16f3ff1cac1cec4b"
+    },
+    "candidate": {
+      "size_bytes": 1421,
+      "sha256": "c0feff678ac59ad2ba4dda18fea47b49b0eaf5e88f06f75c31e562243c29d90b",
+      "git_blob": "2eb0d3521c8f0469d1163bdd9fbc7e6b8313b1f4"
+    },
+    "base": {
+      "size_bytes": 1408,
+      "sha256": "b34fefaf218ca13f7f6081fd11bd09df46987d6150eb55abea92dd381a0de612",
+      "git_blob": "954bd893364b9a9491723e10e25fc7e0afb0a793"
+    },
+    "partitions": {
+      "size_bytes": 12203,
+      "sha256": "e77825d9c65c3e1764699ac36ff20ec0b2aba9cafd31ebf870ceaf2d6a7561ff",
+      "git_blob": "68945faf6ed8714e14fb033904a468e33589790b"
+    },
+    "composer": {
+      "size_bytes": 15026,
+      "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+      "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207"
+    }
+  },
+  "checks": 323611,
+  "check_categories": {
+    "input_text": 8,
+    "input_identity": 8,
+    "schema2_explicit_tuple_columns": 1,
+    "whole_plan_identity": 1,
+    "fresh_candidate_commit_tree": 1,
+    "fresh_parent_commit_tree": 1,
+    "fresh_ordered_parents": 1,
+    "plan_proof_fresh_commit_binding": 2,
+    "manifest_fresh_parent_binding": 1,
+    "options_fresh_parent_binding": 1,
+    "base_array": 1,
+    "explicit_four_string_tuple": 23946,
+    "candidate_array": 1,
+    "valid_leaf_path": 24274,
+    "unique_leaf_path": 24274,
+    "leaf_sha": 24274,
+    "mode_type_pair": 24274,
+    "leaf_directory_no_conflict": 23946,
+    "directory_leaf_no_conflict": 121841,
+    "resolved_child_hash": 27526,
+    "independent_git_root_reencoding": 1,
+    "directory_count_equal": 2,
+    "every_directory_hash_equal": 3582,
+    "no_parent_deletion": 11809,
+    "all_parent_tuples_unchanged": 11809,
+    "manifest_self_excluded": 1,
+    "manifest_327_payload_rows": 1,
+    "exact_328_declared_unique": 1,
+    "docs_only_nonexecutable_additions": 328,
+    "all_declarations_additions": 328,
+    "every_manifest_tuple_actual": 328,
+    "no_undeclared_additions": 1,
+    "exact_change_count": 3,
+    "every_change_matches_manifest": 984,
+    "exact_expected_counts": 1,
+    "plan_root_counts": 1,
+    "all_options_binding_identities": 6,
+    "manifest_composer_exact_binding": 1,
+    "partition_preservation_binding": 1,
+    "partition_chunk_contiguity_metadata": 36,
+    "partition_transport_declared_complete": 1,
+    "root_partition_verification_claim_bound": 1,
+    "no_ref_original_or_acceptance": 1,
+    "plan_partition_metadata_exact_binding": 1,
+    "retained_parent_projection_binding": 1
+  },
+  "method": "Complete schema2 leaf tuples expanded; independent bottom-up Git tree encoding; every directory compared; both reconstructed roots equal fresh immutable commit trees; every prior tuple and exactly 328 manifest additions verified. Uses saved root partition verification provenance rather than repeating oversized recursive roots.",
+  "limits": [
+    "This is an evidence-only composition peer, not source behavior or runtime acceptance.",
+    "The 9,333,680-byte root partition-response body was not fetched; its complete saved chunk-preservation metadata is bound.",
+    "The review independently verifies complete vectors cryptographically against freshly fetched commit roots; it does not duplicate hundreds of root partition requests."
+  ],
+  "tree_mutations": 0,
+  "ref_actions": 0,
+  "original_endpoint_requests": 0,
+  "native_execution": false
+}

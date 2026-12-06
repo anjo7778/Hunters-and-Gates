@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "CP15_exact_retained_parent_projection",
+  "source_plan": {
+    "size_bytes": 4126599,
+    "sha256": "bd8c7ac36fb08067de22b3bda572a0b126f4b0965e0f0d24db81f88be38012d4",
+    "git_blob": "7f2b57fa6b27b32230f3f14e7f2ee6bb00bfd04b"
+  },
+  "source_root_proof": {
+    "size_bytes": 60847,
+    "sha256": "46e011fbba565e5d1142673379c8c39a9f80bb64abbcafa39de9c35d41bbec61",
+    "git_blob": "647ceb7b083be75bfdbfaf2dbcd1993ef4ce5370"
+  },
+  "source_peer": {
+    "size_bytes": 5852,
+    "sha256": "9e0fe72b06d109a896d4788471e34d4024299cfc1b906b79751ff42316a1de6b",
+    "git_blob": "771d2e84d4fc82d4acd7608819b7800693ca89b8"
+  },
+  "source_ref_readback": {
+    "size_bytes": 1268,
+    "sha256": "1ea545f6b0b492055f1ac15e738dbb9b6f7c05a41f1e607793ca1860c8302187",
+    "git_blob": "7e5c1df3e2a74b8b2d93f5bfc71cae83b10ba1dd"
+  },
+  "projection": {
+    "size_bytes": 2393166,
+    "sha256": "4af82e5dcda205bf4af9e60c9f1da05ac46e9a43d3ba2226fec426673df35c17",
+    "git_blob": "f54fb09e663e8043af8ce0c9ea8d67f0a1305299"
+  },
+  "leaf_count": 12338,
+  "directory_count": 1850,
+  "every_directory_and_root_reencoded": true,
+  "actual_metadata_origin": "CP14 complete actual partitioned tree APIs, independently peered before published CAS",
+  "new_metadata_request": false
+}

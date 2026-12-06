@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "source_compile_type_qualification",
+  "base": {
+    "size_bytes": 29588,
+    "sha256": "8fc85f3339ff0d9e2b68d6c4bd9d32bfa74e2776834c555bcd045612535716aa",
+    "git_blob": "5497205f36d2a986262f37f6134c561e5ec086e3"
+  },
+  "candidate": {
+    "size_bytes": 29598,
+    "sha256": "40e378106efd7d273740468c029cd22560e7fc573268c646b0f16a609f6f88a3",
+    "git_blob": "51b81ffbce4cef0592883dd8b83452911d64b19b"
+  },
+  "edits": [
+    {
+      "label": "qualify_existing_jdk_map_type",
+      "at": 16390,
+      "before": "                            Map<String,Object> slowTicks = ModernSlowTickObservation.snapshot();",
+      "after": "                            java.util.Map<String,Object> slowTicks = ModernSlowTickObservation.snapshot();"
+    }
+  ],
+  "reason": "Existing Watchdog has no java.util.Map import; fully qualify only the added local declaration. No runtime path change."
+}

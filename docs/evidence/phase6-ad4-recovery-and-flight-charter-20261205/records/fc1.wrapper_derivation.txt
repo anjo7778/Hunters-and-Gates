@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "phase6_flight_charter_wrapper_four_sequential_exact_spans",
+  "base": {
+    "size_bytes": 2369,
+    "sha256": "a3a3f23c27d44325da1ad0f15fb32ddbe14c89581303c125e99068343874b517",
+    "git_blob": "dd7b569c7c7618d6c29168c8df91d3fe64426e29"
+  },
+  "candidate": {
+    "size_bytes": 2435,
+    "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+    "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+  },
+  "spans": [
+    {
+      "offset_utf16": 0,
+      "old_text": "name: Phase 6 rider input boundary observation",
+      "new_text": "name: Phase 6 flight timing and charter eligibility observation",
+      "before_identity": {
+        "size_bytes": 2369,
+        "sha256": "a3a3f23c27d44325da1ad0f15fb32ddbe14c89581303c125e99068343874b517",
+        "git_blob": "dd7b569c7c7618d6c29168c8df91d3fe64426e29"
+      },
+      "after_identity": {
+        "size_bytes": 2386,
+        "sha256": "2828c059c6629d12d7479ed3a2f54bca330943107890d5d1556c390bb097dd25",
+        "git_blob": "fea585cefd4a5b14d66219bf1e032593a0098cb5"
+      }
+    },
+    {
+      "offset_utf16": 99,
+      "old_text": "diagnostic/phase6-journey-rider-input-20261205",
+      "new_text": "diagnostic/phase6-flight-charter-observations-20261205",
+      "before_identity": {
+        "size_bytes": 2386,
+        "sha256": "2828c059c6629d12d7479ed3a2f54bca330943107890d5d1556c390bb097dd25",
+        "git_blob": "fea585cefd4a5b14d66219bf1e032593a0098cb5"
+      },
+      "after_identity": {
+        "size_bytes": 2394,
+        "sha256": "666331586ea5692f137c75ac719f4214c0bdda66c7f19de65a23012eafd66663",
+        "git_blob": "ac9dc930ef686c5180b41e5a4875bdcdd6b5250f"
+      }
+    },
+    {
+      "offset_utf16": 201,
+      "old_text": "group: phase6-journey-rider-input-${{ github.ref }}",
+      "new_text": "group: phase6-flight-charter-observations-${{ github.ref }}",
+      "before_identity": {
+        "size_bytes": 2394,
+        "sha256": "666331586ea5692f137c75ac719f4214c0bdda66c7f19de65a23012eafd66663",
+        "git_blob": "ac9dc930ef686c5180b41e5a4875bdcdd6b5250f"
+      },
+      "after_identity": {
+        "size_bytes": 2402,
+        "sha256": "ca87853c8a51b60fcfb16a95d4d71972033a96cd9701d9756aca4387856de2e7",
+        "git_blob": "c3c34bcfdaecf8ae44be438c0ec25845b46d19db"
+      }
+    },
+    {
+      "offset_utf16": 1690,
+      "old_text": "-PrailBoardingControllerObservation=true :runModernClientSmoke",
+      "new_text": "-PrailBoardingControllerObservation=true -PmodernSlowTickObservation=true :runModernClientSmoke",
+      "before_identity": {
+        "size_bytes": 2402,
+        "sha256": "ca87853c8a51b60fcfb16a95d4d71972033a96cd9701d9756aca4387856de2e7",
+        "git_blob": "c3c34bcfdaecf8ae44be438c0ec25845b46d19db"
+      },
+      "after_identity": {
+        "size_bytes": 2435,
+        "sha256": "d19b8a722a1eaa0726eedd7cdc2ce58c0823ed28fe8a39210e1fc612b453a721",
+        "git_blob": "00aeefc2c8a5ec2b62976f37fdcbbae9bb2eb803"
+      }
+    }
+  ],
+  "forward_reverse_exact": true,
+  "scope": "Three isolated trigger/label substitutions and one existing diagnostic property enablement. Runtime source forwarding remains a separate unselected proposal; no ref or job launch.",
+  "unchanged": {
+    "runner": "ubuntu-latest",
+    "job_minutes": 90,
+    "command_minutes": 78,
+    "client_heap_mib": 8192,
+    "seed": 24,
+    "original_runtime_flags": true,
+    "verification_collect_upload": true,
+    "artifact_retention_days": 14
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "phase6.exact-indexed-insertion.v1",
+  "scope": "Source-only setup-premise validation; no workflow, ref or runtime.",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "base": {
+    "size_bytes": 19016,
+    "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+    "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+  },
+  "candidate": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "index_unit": "UTF-16 code units in the forward working text",
+  "edits": [
+    {
+      "label": "Validate the actual actor's setup destination with the existing public production predicate",
+      "at": 5929,
+      "before": "",
+      "after": "            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),\n                    \"The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds\");\n"
+    }
+  ],
+  "constraints": {
+    "source_edits": 1,
+    "unchanged_imports": true,
+    "unchanged_actors_and_destination": true,
+    "unchanged_original_five_operand_guard": true,
+    "unchanged_final_assertion": true,
+    "unchanged_one_tick_delay": true,
+    "unchanged_100_tick_bound": true,
+    "unchanged_cleanup": true,
+    "not_a_gameplay_repair": true,
+    "earlier_failing_conjunct_unknown": true
+  }
+}

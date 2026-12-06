@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "independent_rf1_registered_pending_producer_source_peer",
+  "verdict": "CONDITIONAL_CLEAR_PREPARATION_ONLY",
+  "ready": false,
+  "reader_selected": false,
+  "reviewer": "merge_native_systems",
+  "author": "merge_client_acceptance",
+  "source_commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+  "source_tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+  "source_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "registration": {
+    "run_id": 47577552331,
+    "job_id": 145854239599,
+    "run_attempt": 1,
+    "saved_receipt": {
+      "size_bytes": 17721,
+      "sha256": "3cc473ba53c775e6d3cc7564c5bc009115bee51932b16428e72e77602cfd4cf8",
+      "git_blob": "314e0f5b779ff23939e72c00a1417a5e23fc4b59"
+    },
+    "scope": "Known actual source registration, not terminal outcome."
+  },
+  "sources": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    }
+  },
+  "findings": [
+    "The final registered quartet reconstructs exactly from the reviewed RA4 baseline through all17 indexed spans and16 unified hunks. The separate14-span registration delta reconstructs exactly from the earlier unregistered RF1 quartet.",
+    "All25 Python FIXED fields equal the standalone specification with exact scalar values/types. Whole embedded workflow JSON and decoder FIXED_SPEC are equal to that same spec; the entire embedded producer is byte-identical to the standalone final producer.",
+    "Only the three genuinely known run/job/attempt values are filled from the saved source registration. Both conclusions, all four artifact identity fields, original-full-log custody and terminal/artifact metadata bindings remain null. Ready remains false.",
+    "The source roles bind exact fc1 push head/tree/sole ad4 parent; the future helper must be a sole child of fc1. No PR merge role, terminal success/failure, artifact identity or acceptance is invented.",
+    "The42 source pins are exactly34 preserved identities,5 reviewed updated identities and3 additional pinned paths. The latter are existing changed PrivateAirService and ModernSlowTickObservation sources plus the new isolated wrapper, not three actual tree additions.",
+    "All eight changed/additional complete source bodies rehash independently and match the reviewed union and decoder metadata. The34 unchanged source identities reuse the already-verified ad4 source binding plus this agent's complete fresh fc1 actual-tree preservation gate; no redundant bulk tree/source fetch was made.",
+    "All19 inherited non-main Python declarations, including validation, exact source proof, original download, ZIP inspection/CRC, all-original postchecks, derived opaque export and frame output, remain byte-identical. The complete24,192-byte decoder SELECTED-through-footer is unchanged.",
+    "Original archive/member/expanded/count limits128MiB/16MiB/512MiB/512,4MiB portable aggregate, whole lossless-gzip report, exact optional watchdog,15-minute helper and90-day always retention remain unchanged. Source fields and both observation components remain opaque original report content.",
+    "The existing failure-only decoder gate is preserved as a conditional limitation. Eventual actual-success metadata would require an explicit reviewed outcome adaptation; the known native source registration does not select that outcome."
+  ],
+  "activation_requirements": [
+    "Preserve the actual native terminal outcome and original-log custody under root ownership before fill.",
+    "Bind the exact original artifact identity/size/digest and all terminal fields consistently in producer FIXED, standalone spec, workflow spec/producer embedding and decoder.",
+    "Review compatibility of the actual outcome with the inherited failure-only decoder/receipt tags; retain literal report status separately.",
+    "Perform root's source review, concrete helper tree/parent proof, fresh metadata and absence checks, durable one-shot budget allocation, then any readiness/ref/launch steps. None is granted by this pending source peer."
+  ],
+  "limits": [
+    "A ready-only flip cannot pass the null artifact type/size guards. The reader is not authorized for execution.",
+    "The source registration is an immutable recorded snapshot, not a current terminal-status assertion.",
+    "No producer, decoder factory, report parser, original endpoint, artifact/log acquisition, native runtime, tree/ref or workflow launch was invoked by this reviewer."
+  ],
+  "derivation": {
+    "size_bytes": 130104,
+    "sha256": "aeed0b8c2ca01ceb5b87c379f5b1772105d41275c82fff713ab5ca754556ad44",
+    "git_blob": "bfdc4aab576d4693b53d6082d2c53b1145516211"
+  },
+  "patch": {
+    "size_bytes": 51755,
+    "sha256": "3329033573b17f8855949e517ae4c93b3be684e4a6c1765e2b7ff5c8ef5c90e4",
+    "git_blob": "58752403ffce65967e8274c343e0a195e7889735"
+  },
+  "registration_delta": {
+    "size_bytes": 11151,
+    "sha256": "4585e7c5e866e51e6d4327cc2af74f9048ff715315a08432439b81086bc244a1",
+    "git_blob": "a69509c78cba9b20273e9bc91b16ff5bf85a1eba"
+  },
+  "previous_source_binding": {
+    "size_bytes": 83984,
+    "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+    "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+  },
+  "complete_actual_source_proof": {
+    "size_bytes": 6785,
+    "sha256": "2a5441e6c33782e3c9c8aaa539fcc2bd878442f6310594e48e161e2d73fb0a57",
+    "git_blob": "b062c19e52cbea07b16a70c6ffc4c93b1f6fa12e"
+  },
+  "checker": {
+    "size_bytes": 18532,
+    "sha256": "b63d6b16184e1537c5403ff486da086cd76b854309f271b7c579cf39523e658a",
+    "git_blob": "ac642272dcd771e5d6981fa9376c16452fd1b969"
+  },
+  "proof": {
+    "size_bytes": 6882,
+    "sha256": "10179a76b2f7ebedf3db384268f64dcb20bcacd1f43049b8f0b8d6a465beda36",
+    "git_blob": "2e747bc0a4d4e01318cfd0a17e162f732130c993"
+  },
+  "inputs": {
+    "size_bytes": 5908,
+    "sha256": "5b6a6d82fc7aaf5228f88b4a489058f38bcfa816fcbb01fd2b085916c617379b",
+    "git_blob": "8579e4ce9bca00fe5d9669e45289350b1c3c941f"
+  },
+  "literal": {
+    "size_bytes": 21127,
+    "sha256": "ed3b6494ae32fb2af3da00c606f61bf8be26c277176ff61397657533eb1e0014",
+    "git_blob": "512cedccfca055d776271ab0ee2d5525d5775958"
+  },
+  "author_binding": {
+    "size_bytes": 23071,
+    "sha256": "b14edb37f836eb4f0d083ad820d5657cf4dc637dae6610c0ca293634795a774c",
+    "git_blob": "5c16d8beb1051b907f2c1181c2772b9314d3997b"
+  },
+  "author_proof": {
+    "size_bytes": 6991,
+    "sha256": "0538cc462a2b6ac8b9a7ccbd624c9a7f0b3b62ce50d53d2ac34a37818c8fd6f5",
+    "git_blob": "dd33ba8cb1a949310c1d638e6e9f6e731f04a4ee"
+  },
+  "author_pending_contract": {
+    "size_bytes": 4148,
+    "sha256": "ff68468d36ed347a85a3b98fa9ce9d6034fc723dc203080782f8f5ecc44df9c1",
+    "git_blob": "563dff6c07975323ffaddc6d653a905ddd96ba23"
+  }
+}

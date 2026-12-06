@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "independent_offer_lifecycle_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5622,
+      "sha256": "a4d15c22bae0d8156b95b722308eca11d3ef94489d061b8160c9c988e2137e4d",
+      "git_blob": "bad1cd4a418aa2188a36314649efad90ea3523dc"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3179,
+      "sha256": "d81d96e4b6da00e6c7c9f185730e4dbfb7a4d3c541a3b224459311f66d6d4bba",
+      "git_blob": "7455776aeedb365f18b05093af84f1b4991e8528"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10239,
+      "sha256": "56655e5163765dbbf0933de4130c9fa7fe471661a7dc33f79d1c04c98ab764ba",
+      "git_blob": "31388ad9e3eeaa292a34064b4d103c798dcb4219"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3234,
+      "sha256": "0fb29325e525f90c1026af003011f55bcc79b02a77522f3b1fab7cceb80a39d7",
+      "git_blob": "ef73073621f309cff29eed69309c4771d3b020d8"
+    }
+  ]
+}

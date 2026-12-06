@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "root-original-journey-metro-failure-boundary",
+  "source_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "run_id": 47521769408,
+  "job_id": 145679491520,
+  "original_job_log": {
+    "size_bytes": 2401702,
+    "sha256": "08383d32e00d872c082c9553b8c7b8f6e717461e16baba5b119fdb5641ede6b9",
+    "git_blob": "6032501a1103b2c59a918c5e4057265daf7f9340"
+  },
+  "original_log_custody": {
+    "size_bytes": 1454,
+    "sha256": "ac66b0ca89aa6d66170615049581f07f2e66910c05f0548151d417f3e2ab3f90",
+    "git_blob": "a983d1810e794ab396a2c72d9231f7e108abff4d"
+  },
+  "exact_failure_and_observation_literals": {
+    "size_bytes": 169401,
+    "sha256": "c59f658cf988c47062ff9e522c87416a96e512a521569d5643ed3b8299113de3",
+    "git_blob": "603e4c0d9005e47cb6c742582785ebbe8d28b958"
+  },
+  "executed_transit": {
+    "size_bytes": 155994,
+    "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+    "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+  },
+  "metadata": {
+    "native_command_step": 7,
+    "native_command_conclusion": "success",
+    "strict_verifier_step": 8,
+    "strict_verifier_conclusion": "failure"
+  },
+  "direct_log_findings": {
+    "fixture_failure_marker_line": 7181,
+    "fixture_failure_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "exception": "Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "fixture_failure_stack_lines": [
+      7183,
+      7184,
+      7185,
+      7186,
+      7187
+    ],
+    "gradle_success_line": 7343,
+    "verifier_trace_lines": [
+      7361,
+      7377
+    ],
+    "verifier_failed_predicate": "result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int",
+    "complete_report_artifact_not_yet_recovered": true
+  },
+  "source_excerpts": [
+    {
+      "start_line": 548,
+      "end_line": 569,
+      "text": "    private boolean walkIntoVehicle(Ride ride,Leg leg){\n        boolean rail=ride.filter.equals(\"RAIL\")||ride.filter.equals(\"METRO\");\n        boolean ferry=ride.filter.equals(\"FERRY\");\n        if(RailPassengerProtocolObservation.enabled()){\n            int selectedCar=leg.door.get(\"car\") instanceof Number value?value.intValue():-1;\n            RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals(\"FERRY\"),\n                    mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,\n                    leg.vehicle,selectedCar,leg.nativeModel);\n        }\n        if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}\n        require(mc.player==null||mc.player.isAlive(),\"The disposable native passenger died during boarding\");\n        boolean bounded=boundedNativeWait(ride);\n        if(bounded&&!nativeWait(ride,leg))return false;\n        if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){\n            if(ferry)resetFerryPreparation(ride,leg,\"native_local_attachment_observed\");\n            if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){\n                continueRailRiderInput(ride,leg);return false;\n            }\n            if(rail&&!leg.railRiderInputEvents.isEmpty())recordRailRiderInput(ride,leg,\"server_riding_acknowledged\",null,null);\n            stopWalking();\n            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));\n        }\n"
+    },
+    {
+      "start_line": 671,
+      "end_line": 687,
+      "text": "        if(selected==null){\n            if(rail){\n                observeRailGuide(ride,leg,null,\"invalidate_no_current_eligible_door\",null,null,null);\n                invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());\n                boolean heightLost=mc.player.getY()<anchor.y-.65;\n                if(heightLost||!leg.railWaitDriftRecorded&&mc.player.position().distanceToSqr(anchor)>.25*.25){\n                    leg.railWaitDriftRecorded=true;leg.railWaitHeightLost=heightLost;\n                    leg.railForcedReason=heightLost?\"platform_height_lost\":\"first_wait_drift\";\n                    var trigger=new LinkedHashMap<>(railClientPosture());trigger.put(\"validated_platform\",point(anchor));\n                    leg.railForcedClient=Map.copyOf(trigger);\n                }else if(leg.railForcedReason==null&&!leg.railWaitPostureRecorded&&mc.player.isShiftKeyDown()&&mc.player.isCrouching()){\n                    leg.railWaitPostureRecorded=true;leg.railForcedReason=\"client_wait_crouch_observed\";\n                    leg.railForcedClient=railClientPosture();\n                }\n                return false;\n"
+    },
+    {
+      "start_line": 1525,
+      "end_line": 1528,
+      "text": "            h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_boarding\",receipt);\n            LOG.info(\"Native rail boarding diagnostic {} {}\",ride.name,serialized);\n            require(!\"platform_height_lost\".equals(sample.get(\"observation_reason\")),\n                    \"Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\");\n"
+    }
+  ],
+  "interpretation": "Command exit zero does not establish native fixture acceptance. The logged fixture fails its platform-height guard; the following strict verifier rejects its input at the schema predicate. The selected-null rail branch compares current feet to the original boarding anchor after invalidating current approach state. Local riding, authoritative riding and native door selection are distinct observations whose chronology requires source-bound review.",
+  "limits": [
+    "No cause is assigned from an empty sampled nearby-body list.",
+    "The native report's actual JSON contents remain unknown until separately recovered.",
+    "No platform-height tolerance, native boarding requirement, actor, physics, schedule or deadline change is justified by this receipt alone.",
+    "The earlier charter-total-timeout episode is separate and is not reinterpreted as this metro failure."
+  ]
+}

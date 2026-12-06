@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "independent_cp13_concrete_composition_review",
+  "verdict": "CLEAR",
+  "candidate_commit": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "candidate_tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+  "ordered_parents": [
+    "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+  ],
+  "parent_commit": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "parent_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "parent_ordered_parents": [
+    "1e3567f3a65934cd07c76aa8c74f1759e95d120e"
+  ],
+  "counts": {
+    "base_leaves": 11809,
+    "candidate_leaves": 12137,
+    "base_directories": 1770,
+    "candidate_directories": 1812,
+    "preserved": 11809,
+    "replacements": 0,
+    "additions": 328,
+    "deletions": 0
+  },
+  "findings": [
+    "Complete schema2 arrays were explicitly expanded by their [path,mode,type,sha] columns before analysis.",
+    "An independent bottom-up Git tree encoder reconstructed all 1,770 parent and 1,812 candidate directory hashes including the roots; every directory equals the full plan and both roots equal freshly retrieved immutable commit metadata.",
+    "All 11,809 parent path/mode/type/SHA tuples are identical in the candidate. Exactly 328 new 100644 blob paths match the complete final declaration: 327 payload rows plus the declaration's own MANIFEST.json.",
+    "All additions are confined to docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/. There are no replacements or deletions. All 4,299 pre-existing non-doc leaves and all 19 workflow leaves are unchanged.",
+    "The candidate has exactly the sole parent 682c65f1b5ffbb3500d5eb33261ba314f9a913fc; that parent has exactly sole parent 1e3567f3a65934cd07c76aa8c74f1759e95d120e.",
+    "Final manifest, complete execution options, root proof and full plan declare precisely the same 328 changes and bind the reviewed composer and provenance records."
+  ],
+  "preservation_method": {
+    "plan": "The peer's one direct saved-plan attempt produced no usable verified body, and its full envelope was not retained. No transport failure detail is asserted. It was not repeated. The peer fetched the 16 fixed saved Git parts once each and reassembled exactly 4,040,336 bytes to Git fa2ddfb36db6d37e29a42ba96fff813da643bb53 and SHA-256 be5cf5f8871169dde628d67a4d6c2c479198a47084c01b6e5476bbbf50062bff. Root's successful direct full readback is separately bound.",
+    "partition_responses": "The peer did not fetch the 9,333,680-byte complete partition-response body or repeat recursive-root or hundreds of partition requests. Its exact identity and complete 36-part <=256 KiB preservation metadata are bound. The complete leaf vectors are independently anchored by exact Git-root reconstruction to freshly retrieved commit metadata.",
+    "large_temporary_data": "Full parsed vectors, directory trees and complete reconstructed plan raw were released after verification."
+  },
+  "qualification_limits": [
+    "This review clears the evidence-only composition, not a gameplay change, test pass, merge, branch publication, or release.",
+    "The frozen evidence preserves the canonical 18-success/3-failure state and the c5526 in-progress registration. It does not invent a later terminal outcome.",
+    "No source behavior was edited; no original log/ZIP/copy endpoint, report decoder, native runtime, ref mutation or tree mutation was invoked."
+  ],
+  "proof": {
+    "size_bytes": 4975,
+    "sha256": "ae0b6f8133ff5f05e4a895fe6a5958f990f894f299ae6bbe254d4b35e44546c1",
+    "git_blob": "557bdf4843bb5cca15326c36948e6ddfe06de2ff"
+  },
+  "checker": {
+    "size_bytes": 10663,
+    "sha256": "1857942fb86ae89c95b2526cc73a8f37fc2d28c963dc1a27303b5f88e21ba85a",
+    "git_blob": "54c16e71942ce31ea72f61cd9d4e179125dd208d"
+  },
+  "inputs": {
+    "size_bytes": 3784,
+    "sha256": "3dfa82c4ea9c9894e67962fb9aa24f8b9605dda4b456679bfe8232e5d9169cf1",
+    "git_blob": "34ccf6fc2def2271af17124870fe401ccf8d9c2a"
+  },
+  "plan_reconstruction": {
+    "size_bytes": 4769,
+    "sha256": "154c73c8bc868d24b828932958aa3306e0fff98cbc7447056d1f0140737f98a2",
+    "git_blob": "c8131ea733626af8b3bc408bc2551574e607310e"
+  },
+  "checks": 323611
+}

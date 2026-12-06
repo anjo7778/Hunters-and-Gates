@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "charter_offer_eligibility_conditional_three_source_map",
+  "ready": false,
+  "selected": false,
+  "parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "parent_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+      "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    }
+  ],
+  "derivation": {
+    "size_bytes": 20348,
+    "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+    "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+  },
+  "scope": "Source-only proposal; no ref, native run or original endpoint. No workflow/build flag change. Existing default-off charter observation property gates the caller and main seam."
+}

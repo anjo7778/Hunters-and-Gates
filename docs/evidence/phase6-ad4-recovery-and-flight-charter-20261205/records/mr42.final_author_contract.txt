@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "peer_bound_corrected_modern42f07_one_original_artifact_reader_pending_contract",
+  "ready": false,
+  "source": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "source_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+  "source_parents": [
+    "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+  ],
+  "helper_parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "helper_branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+  "path": ".github/workflows/phase6-modern42f07-lifecycle-promotion-originals.yml",
+  "producer": {
+    "size_bytes": 32683,
+    "sha256": "8d5c78c13001bc8a1cf095de38117a4e53017de49670d2f7374f775f5ee63748",
+    "git_blob": "c2de28253dd2d52922b067260c7e2e30f64f5441"
+  },
+  "workflow": {
+    "size_bytes": 43137,
+    "sha256": "c09776ebdea2788dc7e7a262338018181cc8d06c365167fa378c8e5946202215",
+    "git_blob": "7ecbd9ae3bd31efd53cb38470fcc7ce88f03c6d0"
+  },
+  "spec": {
+    "size_bytes": 2795,
+    "sha256": "c4b37b20cc8e171388d9ed46925c13a46fb810f2c3b9e4e00a87bb7b33bd2a57",
+    "git_blob": "218cab8c82e29c7947288e4a56789a216bffb059"
+  },
+  "decoder": {
+    "size_bytes": 31039,
+    "sha256": "03f3df16bbd181fef8eb3c6aeca27d41ba21b39543a498076770e6dde63f4ad6",
+    "git_blob": "0d9aeaebc4d2e5b18a7cfeb46fad1995ed3848a9"
+  },
+  "source_map": {
+    "size_bytes": 1447,
+    "sha256": "6ce9b78672555fcddbe071a92a1b8f7f8b74608613464f4aad1bc4046497d3ab",
+    "git_blob": "aa57799e247b319f693d4a3099bc257e4f75c562"
+  },
+  "derivation": {
+    "size_bytes": 99683,
+    "sha256": "9180595d7d3bc8f074897a5a33038cb5e5663025d4fdf3588a76b56fc3fdccbc",
+    "git_blob": "8dcc79f2c132196c7805abfd08df2516dc9d8923"
+  },
+  "patch": {
+    "size_bytes": 112927,
+    "sha256": "3f5ee826d52dad62519e1113705aaa4d0c4f0c8907b2e70d59e4dafb62db17b7",
+    "git_blob": "928a787b01a6d94da5ad56d15953fbc41b0e7458"
+  },
+  "checker": {
+    "size_bytes": 30279,
+    "sha256": "4ecb554f59933c73f5a04b570b632a370fb82d5eb13f4d9ead4183d0302c2ef6",
+    "git_blob": "a9afafcdb18ea92ee3f3e4b7971d57e5378129e5"
+  },
+  "proof": {
+    "size_bytes": 60413,
+    "sha256": "3f0ded020c17927c0b0a49a7d58cb85883955043947d70756c75d28e7b5f7972",
+    "git_blob": "4a8a034cb8bcc7781a5b972707fc225cc12119ca"
+  },
+  "inputs": {
+    "size_bytes": 17558,
+    "sha256": "a3c41732ba3d7bf2c34b830da6353fadd0b2884aacc28bde1a04f5178eeb9dba",
+    "git_blob": "d64af73079d914733f402d8a1dfb5f5d76a32367"
+  },
+  "source_binding": {
+    "size_bytes": 45775,
+    "sha256": "f4e4a6d3779da7fb7ccaff0ed1d5a7e79ceb6568251ef56986dcc898a6e609eb",
+    "git_blob": "173777279e9252216d591e40d2cf52006823c787"
+  },
+  "source_pins": 35,
+  "source_bytes": 480281,
+  "indexed_spans": 111,
+  "unified_hunks": 35,
+  "protected_python_definitions": 14,
+  "protected_javascript_definitions": 10,
+  "parse_control_prefix_bytes": 3781,
+  "original_run": 47519931456,
+  "original_job": 145673767055,
+  "original_status": "completed_success_metadata_only",
+  "original_log": {
+    "available": false,
+    "retrieval_receipt": "b777b672b8599dbb2803100d144f8d312b395553",
+    "consumed_marker": "8cb9b1e0b74b3a80a5a4f417a5b15a17f06d708a",
+    "retry_allowed": false
+  },
+  "original_artifact": {
+    "id": 15933227433,
+    "bytes": 35699,
+    "sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+    "allocated": false,
+    "requested": false,
+    "allocation_scope": "Unallocated/unrequested in the last supplied owner metadata and source freeze; this author made no requests. Root must perform the fresh allocation check."
+  },
+  "selection": "Seven fixed full-profile paths and two fixed-output, exact source-pattern promotion selectors. Only one regular actual origin match is selected; missing/ambiguous are explicit. Whole originals remain opaque and unchanged.",
+  "limits": {
+    "zip": 134217728,
+    "member": 33554432,
+    "expanded": 536870912,
+    "members": 1024,
+    "receipt": 1048576,
+    "payload": 4194304,
+    "reader_log": 16777216,
+    "retained_days": 90
+  },
+  "producer_peer": {
+    "review": {
+      "size_bytes": 8816,
+      "sha256": "546e288f8f4b0b0babbd6679456e1327d4ca7bbcedb6395f7456fb285b7cd23f",
+      "git_blob": "21af6e71be0781a059cc437d9ff5764716d7a0e7"
+    },
+    "proof": {
+      "size_bytes": 128335,
+      "sha256": "66f01d3cfdd0b2d13e793810b402d838e483f9e6fe605e35b85408b96e9716d8",
+      "git_blob": "876914941135986d66a7a0fdc5354443a47fb4c9"
+    },
+    "checker": {
+      "size_bytes": 39333,
+      "sha256": "63c5220f7cc3774f50baf69d7daf4c48df3c88d5f038c88327da70b33a8c2aa7",
+      "git_blob": "4f2210287dabd4f0d16bdea86ebb23b441a8e27f"
+    },
+    "inputs": {
+      "size_bytes": 16241,
+      "sha256": "8964c361b1cb83ef86d41ac646d8f774dee0fd09bef1428355b687f9015bf658",
+      "git_blob": "12db4241749c2627279df71651fc1ab963a566ff"
+    },
+    "binding": {
+      "size_bytes": 41895,
+      "sha256": "7de54011878b7645743bda493c27093bea9939029ae1da244fbfb78b7a99360b",
+      "git_blob": "433a252615a6152a4a63dd939f0c65f00e12fdda"
+    },
+    "map": {
+      "size_bytes": 8894,
+      "sha256": "4318c6390756dfa5bfef19890e863c93fb70827f954bb9a8d0fe1348dc25aac6",
+      "git_blob": "cab18cd4e11b44591ec747ec27c5ab262e0d0614"
+    }
+  },
+  "decoder_peer": {
+    "review": {
+      "size_bytes": 8913,
+      "sha256": "343bb74f90b5ee7c5eaaec8156c7eaf5ab697b10dde6d78fb249eea5c0b7fc73",
+      "git_blob": "147d9b7b71bd2adf9edb9f2609fc5a5547a39379"
+    },
+    "proof": {
+      "size_bytes": 74357,
+      "sha256": "284b436271621e1bebdebb3551232760b0fc3c5faa3bb4efc4bdf4daefd42c6d",
+      "git_blob": "d61fe2d3398041d8e54de595356d89159ceb2edd"
+    },
+    "checker": {
+      "size_bytes": 20546,
+      "sha256": "78934bd93d125842a1592cefca3e4e4feab6d5af5d2cdaadc357ab36db36afa9",
+      "git_blob": "a6c3ae56eae9f014f93ea45bfd13990dbe2d129d"
+    },
+    "inputs": {
+      "size_bytes": 19108,
+      "sha256": "42d6e7198392278cdca38cbf4d7438ed0146dc29c3427423be1b62b9bb58c21c",
+      "git_blob": "7e20137c4dc19f5e9a9a534cedcb7b74e15a57df"
+    },
+    "binding": {
+      "size_bytes": 58902,
+      "sha256": "45267e2c70f59f4d2d01688dd3e145a78424b235d18a6433230dfbcd66be3527",
+      "git_blob": "c1e61de7a8cf5b477cfc583cbd8d38506fd64c61"
+    },
+    "map": {
+      "size_bytes": 2505,
+      "sha256": "82cb1ee7b9937fceeb0290d8ba753eed296f9c6e706eb1b5e6aecf756d80f002",
+      "git_blob": "a6f24fe371a0e403ac78b590a553f91c4865b6a2"
+    }
+  },
+  "root_review": null,
+  "candidate": null,
+  "tree": null,
+  "run": null,
+  "job": null,
+  "actual_helper_log": null,
+  "root_owns_single_artifact_allocation_branch_launch_and_log": true,
+  "no_native_case_or_sidecar_presence_claim": true,
+  "no_factory_or_log_parser_execution": true,
+  "no_original_requests": true,
+  "no_ref_actions": true,
+  "supersedes_pending_contract": {
+    "size_bytes": 4190,
+    "sha256": "830fcda7d7e5412366d1863e47ed4193830b8d0d098ff038bce940d03fefa5a2",
+    "git_blob": "4816ec2afcc706c2f969ff1a2072e2f8bda8fa07"
+  },
+  "source_binding_original_proof_input": {
+    "size_bytes": 44865,
+    "sha256": "1e018c7bde5c857dccddc7a4fd28aa69fa8c243161ed6b78c8c3b0a4175f5f25",
+    "git_blob": "e5e0d8c6ea6015e81a4ce23aa2662a89ef992c96"
+  },
+  "literal_precision_correction": {
+    "size_bytes": 5897,
+    "sha256": "b9af35b33031c671a0026491f5fc8a17edf0848f75a817358e6ae104ff94d3a0",
+    "git_blob": "779ddb15e6aeb114409885ba2f53dc7e5227e0d4"
+  },
+  "author_check_scope": "The unchanged 558-check proof reproduces its exact 64 frozen inputs, including the historical Arsenal EOF line projection. Corrected exact bytes are supplied by the additive binding/precision receipt and independent CI547 proof; code and full-source identities never changed.",
+  "peers_clear": true,
+  "ready_fill_requirements": [
+    "Change only standalone spec.ready false to true and the exact embedded compact copy.",
+    "Change only the workflow's existing job if:false to if:true; preserve complete producer and all other workflow bytes.",
+    "Bind the actual helper commit/tree/sole parent, helper terminal metadata and exact saved original helper-log identity before decoder use."
+  ],
+  "remaining_gates": [
+    "Root exact source/proof/readiness review and full actual candidate tree/ordered-parent check",
+    "Fresh source/run/job/artifact metadata and expiry",
+    "Root one-shot ZIP and helper-log budget reservation and consumed markers before each endpoint",
+    "Full unchanged original helper-log save/hash/full saved-Git readback before parser/analysis"
+  ]
+}

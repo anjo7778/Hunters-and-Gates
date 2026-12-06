@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "CP15_physical_publication_status",
+  "status": "partial",
+  "payload_catalog_complete": false,
+  "original_preparation_parent_commit": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
+  "original_preparation_parent_tree": "e248bdd491e7f066834bf7227db6c2b650a496be",
+  "original_manifest": {
+    "size_bytes": 850492,
+    "sha256": "9debc3c1fc8794aa90849d7f31d1d673f29c2eb6406aec055afc49949144fda8",
+    "git_blob": "4eac48014fc8c467f413175aef61d13892f78231"
+  },
+  "historical_readme": {
+    "size_bytes": 3781,
+    "sha256": "b6c0cd5de3dbe3b2d7b24e70555ef03917aa4037c70cadcd96861b68a9f45938",
+    "git_blob": "59a00cc614f7d0a1889741a64d5d8885dfd7195d"
+  },
+  "historical_index": {
+    "size_bytes": 849051,
+    "sha256": "d2f3f18686573c10fd9f3b2f74f4fb2d10e608755189ee6957d618fd83831a9e",
+    "git_blob": "7543f8db5d0db047e170a06e3180206821a04159"
+  },
+  "historical_catalog_scope": "README.md and publication-index.json preserve preparation-era descriptions and logical paths. They are not a current availability or native-acceptance statement.",
+  "present_payloads": 300,
+  "present_original_manifest_rows": 299,
+  "present_restoration_history_rows": 1,
+  "pending_original_manifest_rows": 168,
+  "pending_original_manifest_positions": {
+    "first": 300,
+    "last": 467,
+    "one_based": true
+  },
+  "verified_stage3_payload_root": "62b0e1de653cff3027aa9dd6da675adc3e3bd592",
+  "stage3_actual_closure": {
+    "size_bytes": 1769,
+    "sha256": "42df929e0a04805b706ab8641124c340cf9cf90376d84919f9bcb3f335d7d94b",
+    "git_blob": "a5ac5fdbcf7de11789be4eee20266c4cd90f6289"
+  },
+  "root_replay": {
+    "size_bytes": 4592,
+    "sha256": "22269456db2e3b79f24a421d7e04ce819e852a36365da297ea797cf5f3b3a247",
+    "git_blob": "f6c8d70c0e18a3dc3702d2762aea39497f7f401b"
+  },
+  "stopped_flat_continuation": {
+    "size_bytes": 13211,
+    "sha256": "a2ab4201992cbcb98c983cd34b30e20e70941cf1b20ae1452f9014a34cfbcb2f",
+    "git_blob": "b0e944cfeb2751d06f253072dc6801ede25d4098"
+  },
+  "failed_unknown_effect_root_read": {
+    "size_bytes": 583,
+    "sha256": "96e76b90235a8b46493e5203fa4c8e56dfbabe3e19750157b65da33dc0eb9582",
+    "git_blob": "4174ceb5a911a1440ba822c4c5ad32a4db9a4d33"
+  },
+  "prior_guards_remain_spent": true,
+  "no_error_cause_inferred": true,
+  "partial_status_leaf_is_metadata_not_a_payload": true,
+  "native_acceptance": false,
+  "merge_release_activation": false,
+  "scope": "This partial checkpoint retains complete existing bytes for 300 payloads and labels the other 168 as pending. A later separately reviewed physical layout may place those unchanged record payloads in bounded sibling directories."
+}

@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "kind": "conditional_offer_eligibility_final_evidence_map",
+  "ready": false,
+  "selected": false,
+  "sources_unchanged": true,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/sources/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f61ad89330e192bd3a483a2dc801cd69fbb734e6",
+      "size_bytes": 22902,
+      "sha256": "9d6cc28dbeb117c199663162d250b5f893b61859c47cdd3c6921c337bcbdbf19",
+      "git_blob": "f61ad89330e192bd3a483a2dc801cd69fbb734e6"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/baselines/PrivateAirService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/sources/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c",
+      "size_bytes": 26576,
+      "sha256": "ade74e7425544760e2a09c1968042d7028ef79d73b3b555ac84812678598e3eb",
+      "git_blob": "d0233eff24a49df5fe9d6d4456c0ecd818f4ba8c"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/baselines/JourneyCharterAvailabilityObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5",
+      "size_bytes": 23420,
+      "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+      "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/sources/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87",
+      "size_bytes": 166117,
+      "sha256": "bc9f69fb711a3fa88cea4e44581fe786b31de32534fa44822af7b1c5dbc08984",
+      "git_blob": "a55c80e21fcf5bb0a85456c9d67cdae8fafbed87"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/baselines/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ef1ccc30539bfcee93ca96cbb3b098651367880",
+      "size_bytes": 2018,
+      "sha256": "66a0d2c4c4f94b951a4863a109cdb5a93372f4db378dac81e04ae7c1f3591c06",
+      "git_blob": "9ef1ccc30539bfcee93ca96cbb3b098651367880"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9dc1720687d4a864b6525e2a3155a223631409",
+      "size_bytes": 20348,
+      "sha256": "d8eb7daa5783b72b6dcd54b73e5ccfe7246ea227840e87491abee5ca42ba6dd5",
+      "git_blob": "5f9dc1720687d4a864b6525e2a3155a223631409"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1b339beda629d659cf01b59238a6256f64f8e56",
+      "size_bytes": 18480,
+      "sha256": "a6bcec1cc46c04dbeacd998a15b8dcef12d466efe48c3304e8be68ff9af97344",
+      "git_blob": "d1b339beda629d659cf01b59238a6256f64f8e56"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/check.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab9614f01a7a4130919de9915cc1416db8b7ca92",
+      "size_bytes": 11327,
+      "sha256": "4a6b7da7d51012ce8111bab71eda9331f0bffb9cc407888dd448c5a2841ebd3a",
+      "git_blob": "ab9614f01a7a4130919de9915cc1416db8b7ca92"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/check-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e02be71d38a065f187c20a20e80571dc9c578f1",
+      "size_bytes": 2996,
+      "sha256": "895383c2641ba21f1967539c7b6e40591d2555a7f758e41b5e0689fa03fd10fc",
+      "git_blob": "0e02be71d38a065f187c20a20e80571dc9c578f1"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/check-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb183d3e3ddf836b7d30c5706c3d982795ea133d",
+      "size_bytes": 10523,
+      "sha256": "76d7d0e1cf165470c78534c1092d84a2aa323129634ecafdc08c49a4c52db9ae",
+      "git_blob": "eb183d3e3ddf836b7d30c5706c3d982795ea133d"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/project.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b1b9968ec49a72b6500d36b59b63ce12804c1cf",
+      "size_bytes": 2707,
+      "sha256": "7e6dd703ed4e9c69c1e822b64d66c183bd0b9564235597c34f09e71ee7edb1c8",
+      "git_blob": "3b1b9968ec49a72b6500d36b59b63ce12804c1cf"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61c4aa71257d97f841c5eb8754434a58348fdb50",
+      "size_bytes": 7742,
+      "sha256": "5724df1818526533c1213f008fedba7d861afbe669ff82eaf1fa7ce195a0b211",
+      "git_blob": "61c4aa71257d97f841c5eb8754434a58348fdb50"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/rationale.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "592571c6d9891d52274d558f386c7d727ef4966f",
+      "size_bytes": 19249,
+      "sha256": "d3274b9e58dcb474bf2e628b3ac5bbad60f09c1979fc28f4bccf0e981597f8ab",
+      "git_blob": "592571c6d9891d52274d558f386c7d727ef4966f"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f12d379298de44d19486623ba2cc34d6e0805794",
+      "size_bytes": 2829,
+      "sha256": "0f34cd47282316216e8986a2b496685630aff5cb52af6656b61e5e47313c76cb",
+      "git_blob": "f12d379298de44d19486623ba2cc34d6e0805794"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection/actual_recovered_plus_max_ascii.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b36465271dcace3efa6ee1c9e1453d9030463d2",
+      "size_bytes": 4711,
+      "sha256": "d739165e487178c0cad0b803a6d0c497fb0d07b45aba1c14cbbae5f8de176e7d",
+      "git_blob": "4b36465271dcace3efa6ee1c9e1453d9030463d2"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection/actual_recovered_plus_max_escaped.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9acad79e60357dd48b251c128ecb139e5661583a",
+      "size_bytes": 5191,
+      "sha256": "21f1f31b1b7756fc8a097d2f3869cf0c9ea4b572dfa40e0e18dae711c8790ed3",
+      "git_blob": "9acad79e60357dd48b251c128ecb139e5661583a"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection/old_all_fields_wide_ascii_plus_max.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d549fbf3523168a8dfd50e6e02107fd407d3ccf",
+      "size_bytes": 9227,
+      "sha256": "bda39408fe79121d6766009b3daa3496dbd500efd845fcd4e3312f1b86a748e8",
+      "git_blob": "8d549fbf3523168a8dfd50e6e02107fd407d3ccf"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection/old_all_fields_wide_ascii_plus_max.refused.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9f38772f3acd0009336afacfd701b6b342b7e87",
+      "size_bytes": 411,
+      "sha256": "8de3eafd1a6606f67b620071a39b031b94c56f79d006d53a837564c2b0b74526",
+      "git_blob": "b9f38772f3acd0009336afacfd701b6b342b7e87"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection/old_all_fields_wide_escaped_plus_max.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7619ce432947ff38145e870fc6b49723d37d2c2a",
+      "size_bytes": 20027,
+      "sha256": "63eb7733e14e317835ae110cdb0b801c3654f5ef23f2eaecada41221ea768b50",
+      "git_blob": "7619ce432947ff38145e870fc6b49723d37d2c2a"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/projection/old_all_fields_wide_escaped_plus_max.refused.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f6cfa98acf4c6ea9d80b4715858fcf5ee5b53d2",
+      "size_bytes": 412,
+      "sha256": "91938cde86025e9ac45bebbe1ef93c1b53037c49effa7f9edf3eaf6b126015f7",
+      "git_blob": "0f6cfa98acf4c6ea9d80b4715858fcf5ee5b53d2"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b393ecd05b5b3052c98f4c688bab508024cc20f0",
+      "size_bytes": 5982,
+      "sha256": "581c4adc94d55fe58640c3219142d1b7c29c7cd5fe081cf7865b941284fd3da0",
+      "git_blob": "b393ecd05b5b3052c98f4c688bab508024cc20f0"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca72cfe588313733ba0bcf8c45ddd4bcb2900e29",
+      "size_bytes": 19475,
+      "sha256": "8c83125b2fe64ba25a07d2704104e5d07809ee10de881d67af0a560f3539650b",
+      "git_blob": "ca72cfe588313733ba0bcf8c45ddd4bcb2900e29"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da40923d3708e95fa25f71647c23f4262ecc2587",
+      "size_bytes": 13440,
+      "sha256": "b3d6c745e4fb341703a3ca745f20ed4451affa515780fef5ae3ea0ddd4397bb8",
+      "git_blob": "da40923d3708e95fa25f71647c23f4262ecc2587"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f21f21aa79e226df75fb35ecb6cb448e8b717c18",
+      "size_bytes": 7706,
+      "sha256": "d75a9531b3bbda20c07b90cdd9722aed479a49a8705556cf9bbf3874150e7531",
+      "git_blob": "f21f21aa79e226df75fb35ecb6cb448e8b717c18"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-offer-source-peer-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21c9f9fda377cd542dadcb3e23be045561d4b4f7",
+      "size_bytes": 4036,
+      "sha256": "c5f5d74d6b6aedf364aaa97e59532e93753b9006db70b4013f3b33c019ce258e",
+      "git_blob": "21c9f9fda377cd542dadcb3e23be045561d4b4f7"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/peers/nativePeerMap.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ab0dacbbdb9d2559a79d32aa407cb51cda92c7a",
+      "size_bytes": 1978,
+      "sha256": "9f9c441e2f9b9cad59991e3c72af9c8374258fac2168faad31ba4dbec66e73ae",
+      "git_blob": "4ab0dacbbdb9d2559a79d32aa407cb51cda92c7a"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5622,
+      "sha256": "a4d15c22bae0d8156b95b722308eca11d3ef94489d061b8160c9c988e2137e4d",
+      "git_blob": "bad1cd4a418aa2188a36314649efad90ea3523dc"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3179,
+      "sha256": "d81d96e4b6da00e6c7c9f185730e4dbfb7a4d3c541a3b224459311f66d6d4bba",
+      "git_blob": "7455776aeedb365f18b05093af84f1b4991e8528"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10239,
+      "sha256": "56655e5163765dbbf0933de4130c9fa7fe471661a7dc33f79d1c04c98ab764ba",
+      "git_blob": "31388ad9e3eeaa292a34064b4d103c798dcb4219"
+    },
+    {
+      "path": "docs/evidence/phase6-flight-charter-observations-20261205/offer-lifecycle-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3234,
+      "sha256": "0fb29325e525f90c1026af003011f55bcc79b02a77522f3b1fab7cceb80a39d7",
+      "git_blob": "ef73073621f309cff29eed69309c4771d3b020d8"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/peers/ciPeerMap.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8621a547b848c5401c4ce9d96035d112d4e64ea",
+      "size_bytes": 1436,
+      "sha256": "569092980a1a586dec89f1cbc381ae9e6dfbc2726f044a35db0176dd92a1e58b",
+      "git_blob": "a8621a547b848c5401c4ce9d96035d112d4e64ea"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/author-evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6805aa1b7986ac49013c4fd7c491c75e7b3c8141",
+      "size_bytes": 8896,
+      "sha256": "3c9889fa189011109e355db1e856e5f66d0ac5f2487ec1a178db4282641611d7",
+      "git_blob": "6805aa1b7986ac49013c4fd7c491c75e7b3c8141"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b754fc37c3a1fb112c14733ed9d1bf6e180a58f",
+      "size_bytes": 1386,
+      "sha256": "a3c25d4abc7c3e457889c69fd840a16c2bcc9d8529b746de201ed13ae977eca7",
+      "git_blob": "2b754fc37c3a1fb112c14733ed9d1bf6e180a58f"
+    },
+    {
+      "path": "docs/evidence/phase6-ad4-charter-offer-eligibility-20261205/final-pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d56de634565bf154974204c0050af9118e3f7c15",
+      "size_bytes": 4232,
+      "sha256": "b4ee1ee57f1457c14869f62bdf0dbdd4684eef74bd0f098467d0403a5974d530",
+      "git_blob": "d56de634565bf154974204c0050af9118e3f7c15"
+    }
+  ]
+}

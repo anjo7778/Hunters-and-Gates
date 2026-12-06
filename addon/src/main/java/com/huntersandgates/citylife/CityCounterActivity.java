@@ -5,6 +5,8 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.citylife.CityLifeState.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -46,20 +48,56 @@ public final class CityCounterActivity {
         var pos=CityTerminalAccess.interiorPosition(facility).orElse(null);
         return pos!=null&&level.hasChunkAt(pos)&&level.getBlockState(pos).is(Blocks.LECTERN)?pos:null;
     }
-    /** Only the existing local walking scheduler calls this. A blocked or unloaded
-     * counter returns no target, rather than forcing chunks, teleporting or admitting a service. */
-    static BlockPos destination(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,Civilian person,Entity body){
+    /** Safe standing positions, in the original deterministic preference order.
+     * Standing clearance alone is not a proof that a native walker can reach it. */
+    private static List<BlockPos> targets(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,Civilian person,Entity body){
         Role role=role(level,state,facility,person);
-        if(role==Role.NONE)return null;
-        BlockPos counter=counter(level,facility);if(counter==null)return null;
+        if(role==Role.NONE)return List.of();
+        BlockPos counter=counter(level,facility);if(counter==null)return List.of();
         int[][] choices=role==Role.STAFF?STAFF:CUSTOMER;
         int start=Math.floorMod(person.id().hashCode(),choices.length);
+        List<BlockPos> points=new ArrayList<>(choices.length);
         for(int i=0;i<choices.length;i++){
             int[] offset=choices[(start+i)%choices.length];
             BlockPos pos=counter.offset(offset[0],0,offset[1]);
-            if(facility.usableBounds().contains(Vec3.atBottomCenterOf(pos))&&CityLifeService.safeSpawn(level,pos,body))return pos;
+            if(facility.usableBounds().contains(Vec3.atBottomCenterOf(pos))&&CityLifeService.safeSpawn(level,pos,body))points.add(pos);
         }
-        return null;
+        return points;
+    }
+    static BlockPos destination(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,Civilian person,Entity body){
+        var points=targets(level,state,facility,person,body);
+        return points.isEmpty()?null:points.getFirst();
+    }
+    /** Consume only the existing local walking turn. Never teleport or claim
+     * arrival from a partial native path. Keep ordinary room fallback if the
+     * original counter is missing or no usable standing position remains. */
+    static boolean navigate(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,Civilian person,Villager body){
+        if(!body.isAlive()||body.isRemoved()||body.isPassenger()
+                ||body.level()!=level||!body.getUUID().equals(person.id())
+                ||level.getEntity(body.getUUID())!=body
+                ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))return false;
+        var points=targets(level,state,facility,person,body);
+        if(points.isEmpty())return false;
+        var navigation=body.getNavigation();
+        // A currently owned path is not replaced on each scheduler turn.
+        if(!navigation.isDone()){
+            var current=navigation.getPath();
+            BlockPos end=current==null?points.getFirst():current.getTarget();
+            if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),Vec3.atBottomCenterOf(end)))
+                navigation.stop();
+            return true;
+        }
+        for(BlockPos point:points){
+            if(body.distanceToSqr(Vec3.atBottomCenterOf(point))<=1)return true;
+        }
+        // At most four staff or five customer native path attempts; never use
+        // a path that only approaches an unreachable target.
+        for(BlockPos point:points){
+            if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),Vec3.atBottomCenterOf(point)))continue;
+            var path=navigation.createPath(point,0);
+            if(path!=null&&path.canReach()&&navigation.moveTo(path,.65))return true;
+        }
+        return true;
     }
     /**
      * Local physical arrival gates the original daily necessities payment.

@@ -710,6 +710,53 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Native path selection component, not a claim about a completed walk. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void nativeCounterNavigationRejectsEnclosedPreferredStandingPoint(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;var shop=fixture.shop;var state=fixture.state;
+            var counter=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(shop).orElseThrow();
+            // A disposable level floor, open public approach, and original lectern.
+            for(int dx=-3;dx<=6;dx++)for(int dz=-5;dz<=5;dz++){
+                var cell=counter.offset(dx,0,dz);
+                level.setBlock(cell.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                for(int dy=0;dy<=3;dy++)level.setBlock(cell.above(dy),Blocks.AIR.defaultBlockState(),3);
+            }
+            level.setBlock(counter,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(shop,counter.getX(),counter.getY(),counter.getZ()),3);
+            var shopper=state.civilians().stream().findFirst().orElseThrow();
+            setCityField(shopper,"location",shop.id());setCityField(shopper,"routine",CityLifeState.Routine.SHOPPING);
+            var activity=com.huntersandgates.citylife.CityCounterActivity.class;
+            var destination=activity.getDeclaredMethod("destination",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,net.minecraft.world.entity.Entity.class);
+            var navigate=activity.getDeclaredMethod("navigate",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,net.minecraft.world.entity.npc.Villager.class);
+            destination.setAccessible(true);navigate.setAccessible(true);
+            var preferred=(BlockPos)destination.invoke(null,level,state,shop,shopper,null);
+            helper.assertTrue(preferred!=null&&preferred.getX()>counter.getX(),"Original preferred public-side point is safe");
+            // Leave its standing space clear but surround it with real impassable walls.
+            for(var direction:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)){
+                var wall=preferred.relative(direction);
+                for(int dy=wall.equals(counter)?1:0;dy<=3;dy++)level.setBlock(wall.above(dy),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+            }
+            // Prevent diagonal ingress at the two native foot/head levels;
+            // the adjacent cardinal walls already block the corner transitions.
+            var body=EntityType.VILLAGER.create(level);body.setUUID(shopper.id());
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            var start=Vec3.atBottomCenterOf(counter.offset(5,0,-3));
+            body.setPos(start);body.setOnGround(true);
+            helper.assertTrue(level.addFreshEntity(body),"Original native shopper is present away from the counter");
+            try{
+                helper.assertTrue(preferred.equals(destination.invoke(null,level,state,shop,shopper,body)),
+                        "Enclosed point still passes standing-space validation");
+                var inaccessible=body.getNavigation().createPath(preferred,0);
+                helper.assertTrue(inaccessible==null||!inaccessible.canReach(),"Actual native pathfinder rejects the enclosed preferred point");
+                helper.assertTrue((Boolean)navigate.invoke(null,level,state,shop,shopper,body),"Local counter activity owns the existing navigation turn");
+                var selected=body.getNavigation().getPath();
+                helper.assertTrue(selected!=null&&selected.canReach()&&!selected.getTarget().equals(preferred)
+                        &&selected.getTarget().getX()>counter.getX()&&body.position().equals(start),
+                        "An alternate reachable public-side path is issued without teleporting the original body");
+            }finally{body.discard();}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "kind": "pending_ra4_one_shot_whole_report_reader_contract",
+  "ready": false,
+  "status": "REGISTERED_SOURCE_ONLY_TERMINAL_ARTIFACT_UNBOUND",
+  "original_source": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "sole_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "run_id": 47562980461,
+    "job_id": 145808269739,
+    "attempt": 1,
+    "event": "push",
+    "branch": "diagnostic/phase6-journey-rider-input-20261205",
+    "workflow": ".github/workflows/phase6-journey-rider-input.yml",
+    "registration": "a7acf36a9f9cf17f176a934c205f7e17f4dd0fa6"
+  },
+  "helper": {
+    "branch": "diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "workflow": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+    "job_name": "inspect-original-ad4e80-rider",
+    "sole_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "commit": null,
+    "run_id": null,
+    "job_id": null
+  },
+  "artifacts": {
+    "producer": {
+      "size_bytes": 32602,
+      "sha256": "c9fca6563ac832ef4008eaf0d2b1bb11fb13c9498a22317f267eeef6ca4c92f0",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d"
+    },
+    "workflow": {
+      "size_bytes": 40635,
+      "sha256": "5584cc48a799a36e528403dff6bd62b0c0cabeef0ca0e0fe0db89fb94c5867cf",
+      "git_blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285"
+    },
+    "spec": {
+      "size_bytes": 1111,
+      "sha256": "1e35e17bf530c1462cf54bab265d8a5f401ab51ca0ebaf9370b53b6803a76632",
+      "git_blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4"
+    },
+    "decoder": {
+      "size_bytes": 35139,
+      "sha256": "9f71a9e36d16e59f2e4b05d5eccfe017dcb62835e571d334ae8531ee39fbc21e",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284"
+    },
+    "derivation": {
+      "size_bytes": 126945,
+      "sha256": "928113220ce6a819ce4c10d22e22cd04d57527bc5380f6aa8aba8204849fd5f3",
+      "git_blob": "0a7cd95b9a1a9f8ecd0797a14ddfa7f7baf7db03"
+    }
+  },
+  "source_binding": {
+    "size_bytes": 83984,
+    "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+    "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+  },
+  "unified_patch": {
+    "size_bytes": 46359,
+    "sha256": "39d7025dcb634371b8de0829aa90d009eb20b4b1d6824739c085cc7ffe070d58",
+    "git_blob": "6f61602fa4a520abb155d839378f5f2a9576448b"
+  },
+  "static_author": {
+    "checker": {
+      "size_bytes": 9583,
+      "sha256": "6c1faedf2fac0e786e7051edcc75b0e699402502ff637f4c76a320f069bc723f",
+      "git_blob": "9e5bd135ad831a3a581b94b3d04a9ae377bd755e"
+    },
+    "proof": {
+      "size_bytes": 30836,
+      "sha256": "f1efe11039f64d965eb49ca3c4d20713755061c28e3eeffa4b0e9577e1509501",
+      "git_blob": "2a39136cf3c4f1ab6c86452752d1e67499085985"
+    },
+    "inputs": {
+      "size_bytes": 13760,
+      "sha256": "a2c13e3bc283f46c2208ff2820f41376947ec5dd1a31ecb5aadf59a224f861c6",
+      "git_blob": "f3120208fb3a0754fcb0bc1cd258a08f7a3018ae"
+    }
+  },
+  "terminal_fields": {
+    "run_conclusion": null,
+    "job_conclusion": null,
+    "artifact_id": null,
+    "artifact_name": null,
+    "artifact_bytes": null,
+    "artifact_sha256": null,
+    "original_full_job_log": null,
+    "terminal_metadata_blob": null,
+    "artifact_metadata_blob": null
+  },
+  "preservation": {
+    "original_report": "whole original result.json unchanged",
+    "watchdog": "existing optional exact watchdog member",
+    "derived": "unchanged opaque whole original movement section only",
+    "new_prefix": "opaque inside whole raw report; no extraction/parser change",
+    "source_pins": 39,
+    "source_bytes": 965902,
+    "selectors_unchanged": true,
+    "zip_bytes": 134217728,
+    "member_and_report_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "portable_bytes": 4194304,
+    "helper_log_bytes": 16777216,
+    "retention_days": 90
+  },
+  "gates": [
+    "Actual terminal run/job snapshot and original job-log custody or literal failure state supplied by root",
+    "Actual unallocated original artifact ID/name/size/digest/expiry supplied by root",
+    "Exact terminal fill of all25 executable FIXED values and both standalone/embedded/decoder spec copies with type equality",
+    "Actual-outcome compatibility review: inherited original-job failure comparisons/tags remain until terminal outcome is known; a success needs an explicit reviewed delta",
+    "Root-only original ZIP budget allocation, ready-only source composition, complete actual-tree peer and fresh ref/launch guards"
+  ],
+  "ownership": "Root exclusively owns original native log, any future original ZIP/copy, refs and runtime. This author prepared immutable source only.",
+  "no_acquisition_or_runtime": true
+}

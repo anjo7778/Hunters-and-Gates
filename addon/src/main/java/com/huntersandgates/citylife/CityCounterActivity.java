@@ -17,6 +17,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.pathfinder.Path;
 import com.huntersandgates.transport.roads.RoadFurnitureServer;
 import net.minecraft.world.phys.Vec3;
@@ -88,11 +90,15 @@ public final class CityCounterActivity {
         Role role=role(level,state,facility,person);
         if(role==Role.NONE)return false;
         BlockPos counter=counter(level,facility);if(counter==null)return false;
-        if(body.isRemoved()||!body.isAlive()||body.isPassenger()||body.isNoAi()
-                ||body.getLastHurtByMob()!=null||body.hurtTime>0
-                ||!facility.usableBounds().contains(body.position())
+        if(body.level()!=level||!body.getUUID().equals(person.id())
+                ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                ||body.isRemoved()||!body.isAlive()||body.isPassenger()
+                ||!groundFloorApproach(facility,body.blockPosition())
                 ||!level.hasChunkAt(body.blockPosition()))return false;
-        if(body.distanceToSqr(Vec3.atBottomCenterOf(counter))>24*24)return false;
+        // A valid local task must not fall through to generic navigation during
+        // a native emergency, an existing passenger task, or disabled AI.
+        if(body.isNoAi()||body.getLastHurtByMob()!=null||body.hurtTime>0)return true;
+        boolean inside=insideGroundShell(facility,body.blockPosition());
         List<BlockPos> targets=candidates(counter,role==Role.STAFF,person.id().hashCode()).stream()
                 .filter(pos->facility.usableBounds().contains(Vec3.atBottomCenterOf(pos))
                         &&CityLifeService.safeSpawn(level,pos,body)).toList();
@@ -112,10 +118,66 @@ public final class CityCounterActivity {
             // This is reached only after the previous native task is already done.
             navigation.stop();
             Path path=navigation.createPath(goal,0);
-            if(!exactPath(path,goal,level::hasChunkAt))continue;
+            if(!localRoute(path,goal,facility,inside,level::hasChunkAt,
+                    pos->openEntranceDoor(level,facility,pos)))continue;
             if(navigation.moveTo(path,.65))return true;
         }
         return true;
+    }
+
+    /** Ground-floor local work is confined to the reserved facility and the
+     * original four-block passenger-arrival approach. No new road graph. */
+    static boolean groundFloorApproach(InfrastructurePlan.Facility facility,BlockPos pos){
+        if(pos.getY()!=facility.groundY()+1)return false;
+        if(facility.footprint().contains(pos.getX(),pos.getZ()))return true;
+        BlockPos entrance=facility.entrance();
+        long dx=(long)pos.getX()-entrance.getX(),dz=(long)pos.getZ()-entrance.getZ();
+        return Math.abs(dx)<=4&&Math.abs(dz)<=4&&dx*dx+dz*dz<=16;
+    }
+    static boolean insideGroundShell(InfrastructurePlan.Facility facility,BlockPos pos){
+        var f=facility.footprint();
+        return pos.getY()==facility.groundY()+1
+                &&pos.getX()>=f.minX()+3&&pos.getX()<=f.maxX()-3
+                &&pos.getZ()>=f.minZ()+3&&pos.getZ()<=f.maxZ()-3;
+    }
+    static boolean entranceCell(InfrastructurePlan.Facility facility,BlockPos pos){
+        BlockPos middle=facility.entrance().relative(facility.facing().getOpposite(),2);
+        var across=facility.facing().getClockWise();
+        return pos.equals(middle)||pos.equals(middle.relative(across))||pos.equals(middle.relative(across.getOpposite()));
+    }
+    private static boolean openEntranceDoor(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos pos){
+        if(!entranceCell(facility,pos)||!level.hasChunkAt(pos)||!level.hasChunkAt(pos.above()))return false;
+        var lower=level.getBlockState(pos);var upper=level.getBlockState(pos.above());
+        return lower.is(Blocks.IRON_DOOR)&&upper.is(Blocks.IRON_DOOR)
+                &&lower.getValue(DoorBlock.HALF)==DoubleBlockHalf.LOWER
+                &&upper.getValue(DoorBlock.HALF)==DoubleBlockHalf.UPPER
+                &&lower.getValue(DoorBlock.FACING)==facility.facing()
+                &&upper.getValue(DoorBlock.FACING)==facility.facing()
+                &&lower.getValue(DoorBlock.OPEN)&&upper.getValue(DoorBlock.OPEN);
+    }
+    /** Native path only: a sidewalk arrival must cross the actual original open
+     * doorway before the interior. An already-inside route stays inside.
+     * Wrong-floor shortcuts, wall breaks and leaving the reserved property do
+     * not grant counter admission. This changes neither blocks nor AI. */
+    static boolean localRoute(Path path,BlockPos goal,InfrastructurePlan.Facility facility,boolean startsInside,
+                              Predicate<BlockPos> loaded,Predicate<BlockPos> openDoor){
+        if(!insideGroundShell(facility,goal)||!exactPath(path,goal,loaded))return false;
+        boolean entered=startsInside,seenDoor=false;
+        for(int i=0;i<path.getNodeCount();i++){
+            var node=path.getNode(i);var pos=new BlockPos(node.x,node.y,node.z);
+            if(!groundFloorApproach(facility,pos))return false;
+            if(insideGroundShell(facility,pos)){
+                if(!entered&&!seenDoor)return false;
+                entered=true;
+            }else{
+                if(entered)return false;
+                if(entranceCell(facility,pos)&&openDoor.test(pos))seenDoor=true;
+                // After crossing a real doorway, do not admit a path that goes
+                // back outside and later enters through a different opening.
+                else if(seenDoor&&!entranceCell(facility,pos))return false;
+            }
+        }
+        return entered;
     }
 
     static boolean exactPath(Path path,BlockPos goal,Predicate<BlockPos> loaded){

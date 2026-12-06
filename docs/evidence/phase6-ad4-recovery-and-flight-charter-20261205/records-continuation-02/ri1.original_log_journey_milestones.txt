@@ -1,0 +1,1999 @@
+{
+  "schema": 1,
+  "kind": "phase6_ad4_exact_original_journey_milestone_subset",
+  "complete_milestone_spans": {
+    "size_bytes": 265020,
+    "sha256": "f886b1224d353eb99c91e11c2007bfcd73dbae7268edf04ee38b4a43d4ce44ff",
+    "git_blob": "677247624df621774af8e366185ad867b422f964"
+  },
+  "original": {
+    "size_bytes": 5067979,
+    "sha256": "c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a",
+    "git_blob": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00"
+  },
+  "selection": "First eight marker lines, or explicit select/selected/walk/walking/continuous/arrival/arrive/arrived/real empty charter/fixture/new-world/create world/journey/known journey label text.",
+  "scope": "Exact original line text and offsets; selection is not a completeness claim for all meaningful step changes.",
+  "count": 396,
+  "rows": [
+    {
+      "start_utf16": 274135,
+      "end_utf16_exclusive": 274292,
+      "line": "2026-12-05T20:04:55.2631105Z [20:04:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: displaying native MTR beta warning"
+    },
+    {
+      "start_utf16": 274293,
+      "end_utf16_exclusive": 274480,
+      "line": "2026-12-05T20:05:16.3630823Z [20:05:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: lighting-free A320 geometry matches the original native renderer"
+    },
+    {
+      "start_utf16": 274481,
+      "end_utf16_exclusive": 274622,
+      "line": "2026-12-05T20:05:16.3631858Z [20:05:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: title screen ready"
+    },
+    {
+      "start_utf16": 274623,
+      "end_utf16_exclusive": 274803,
+      "line": "2026-12-05T20:05:16.3632325Z [20:05:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open ordinary new-world screen with exact native runtimes"
+    },
+    {
+      "start_utf16": 314236,
+      "end_utf16_exclusive": 314386,
+      "line": "2026-12-05T20:05:18.8631785Z [20:05:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native world settings ready"
+    },
+    {
+      "start_utf16": 314387,
+      "end_utf16_exclusive": 314577,
+      "line": "2026-12-05T20:05:18.8632963Z [20:05:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose reproducible normal terrain and disposable observation rules"
+    },
+    {
+      "start_utf16": 314578,
+      "end_utf16_exclusive": 314736,
+      "line": "2026-12-05T20:05:19.0654470Z [20:05:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open Hunters and Gates creation tab"
+    },
+    {
+      "start_utf16": 314737,
+      "end_utf16_exclusive": 314882,
+      "line": "2026-12-05T20:05:19.0655298Z [20:05:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open creation settings"
+    },
+    {
+      "start_utf16": 454634,
+      "end_utf16_exclusive": 454794,
+      "line": "2026-12-05T20:06:40.6654524Z [20:06:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned RAIL_STATION"
+    },
+    {
+      "start_utf16": 456707,
+      "end_utf16_exclusive": 456867,
+      "line": "2026-12-05T20:07:22.7664356Z [20:07:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned BUS_TERMINAL"
+    },
+    {
+      "start_utf16": 458314,
+      "end_utf16_exclusive": 458469,
+      "line": "2026-12-05T20:07:51.0632221Z [20:07:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned AIRPORT"
+    },
+    {
+      "start_utf16": 460067,
+      "end_utf16_exclusive": 460224,
+      "line": "2026-12-05T20:08:48.0655771Z [20:08:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned PENTHOUSE"
+    },
+    {
+      "start_utf16": 461796,
+      "end_utf16_exclusive": 461959,
+      "line": "2026-12-05T20:08:55.4694508Z [20:08:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned TRAINING_CENTER"
+    },
+    {
+      "start_utf16": 463594,
+      "end_utf16_exclusive": 463750,
+      "line": "2026-12-05T20:09:58.6654490Z [20:09:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned HOSPITAL"
+    },
+    {
+      "start_utf16": 464998,
+      "end_utf16_exclusive": 465157,
+      "line": "2026-12-05T20:10:03.8674456Z [20:10:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned SUPERMARKET"
+    },
+    {
+      "start_utf16": 466678,
+      "end_utf16_exclusive": 466833,
+      "line": "2026-12-05T20:10:12.7673720Z [20:10:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned PARKING"
+    },
+    {
+      "start_utf16": 468073,
+      "end_utf16_exclusive": 468233,
+      "line": "2026-12-05T20:10:17.0663945Z [20:10:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical PENTHOUSE counter"
+    },
+    {
+      "start_utf16": 474190,
+      "end_utf16_exclusive": 474352,
+      "line": "2026-12-05T20:10:20.8631846Z [20:10:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical SUPERMARKET counter"
+    },
+    {
+      "start_utf16": 480652,
+      "end_utf16_exclusive": 480811,
+      "line": "2026-12-05T20:10:23.3752600Z [20:10:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical HOSPITAL counter"
+    },
+    {
+      "start_utf16": 487251,
+      "end_utf16_exclusive": 487417,
+      "line": "2026-12-05T20:10:26.4642805Z [20:10:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical TRAINING_CENTER counter"
+    },
+    {
+      "start_utf16": 493847,
+      "end_utf16_exclusive": 494004,
+      "line": "2026-12-05T20:10:31.6633161Z [20:10:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: begin observed journey cost window"
+    },
+    {
+      "start_utf16": 494005,
+      "end_utf16_exclusive": 494194,
+      "line": "2026-12-05T20:10:31.6673964Z [20:10:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: protect the disposable noncombat journey observer from mob attacks"
+    },
+    {
+      "start_utf16": 494195,
+      "end_utf16_exclusive": 494362,
+      "line": "2026-12-05T20:10:31.7671458Z [20:10:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select bus from the actual frozen road graph"
+    },
+    {
+      "start_utf16": 500816,
+      "end_utf16_exclusive": 500999,
+      "line": "2026-12-05T20:11:22.0687397Z [20:11:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: start native road directions to the selected bus destination"
+    },
+    {
+      "start_utf16": 506969,
+      "end_utf16_exclusive": 507136,
+      "line": "2026-12-05T20:11:46.6695459Z [20:11:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe initial continuous bus road movement"
+    },
+    {
+      "start_utf16": 526393,
+      "end_utf16_exclusive": 526568,
+      "line": "2026-12-05T20:12:20.2664702Z [20:12:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select border_taxi from the actual frozen road graph"
+    },
+    {
+      "start_utf16": 533913,
+      "end_utf16_exclusive": 534088,
+      "line": "2026-12-05T20:12:33.5640970Z [20:12:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe initial continuous border_taxi road movement"
+    },
+    {
+      "start_utf16": 668145,
+      "end_utf16_exclusive": 668324,
+      "line": "2026-12-05T20:18:51.2630881Z [20:18:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select an actual generated dealership and public parking"
+    },
+    {
+      "start_utf16": 773560,
+      "end_utf16_exclusive": 773734,
+      "line": "2026-12-05T20:20:02.0662274Z [20:20:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated international_train stops"
+    },
+    {
+      "start_utf16": 773735,
+      "end_utf16_exclusive": 773910,
+      "line": "2026-12-05T20:20:02.1685234Z [20:20:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only international_train endpoint footprints"
+    },
+    {
+      "start_utf16": 776284,
+      "end_utf16_exclusive": 776453,
+      "line": "2026-12-05T20:20:03.4631517Z [20:20:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed international_train endpoints"
+    },
+    {
+      "start_utf16": 776454,
+      "end_utf16_exclusive": 776642,
+      "line": "2026-12-05T20:20:03.5630639Z [20:20:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before international_train tickets"
+    },
+    {
+      "start_utf16": 776643,
+      "end_utf16_exclusive": 776819,
+      "line": "2026-12-05T20:20:03.6634455Z [20:20:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real international_train tickets lectern"
+    },
+    {
+      "start_utf16": 777144,
+      "end_utf16_exclusive": 777324,
+      "line": "2026-12-05T20:20:03.7634942Z [20:20:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets physical lectern synchronized"
+    },
+    {
+      "start_utf16": 779350,
+      "end_utf16_exclusive": 779532,
+      "line": "2026-12-05T20:20:03.9631394Z [20:20:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets native counter approach settled"
+    },
+    {
+      "start_utf16": 780109,
+      "end_utf16_exclusive": 780297,
+      "line": "2026-12-05T20:20:04.0660132Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets actual client ray reaches its lectern"
+    },
+    {
+      "start_utf16": 780298,
+      "end_utf16_exclusive": 780471,
+      "line": "2026-12-05T20:20:04.0675489Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual international_train tickets lectern"
+    },
+    {
+      "start_utf16": 781021,
+      "end_utf16_exclusive": 781197,
+      "line": "2026-12-05T20:20:04.1643931Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets authenticated menu opened"
+    },
+    {
+      "start_utf16": 781198,
+      "end_utf16_exclusive": 781383,
+      "line": "2026-12-05T20:20:04.2631076Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for international_train tickets"
+    },
+    {
+      "start_utf16": 781384,
+      "end_utf16_exclusive": 781558,
+      "line": "2026-12-05T20:20:04.3650583Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets requested section ready"
+    },
+    {
+      "start_utf16": 781559,
+      "end_utf16_exclusive": 781726,
+      "line": "2026-12-05T20:20:04.4678842Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual international_train departures"
+    },
+    {
+      "start_utf16": 781986,
+      "end_utf16_exclusive": 782170,
+      "line": "2026-12-05T20:20:04.7639166Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record international_train native wallet and existing tickets"
+    },
+    {
+      "start_utf16": 782171,
+      "end_utf16_exclusive": 782331,
+      "line": "2026-12-05T20:20:04.8655938Z [20:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual international_train ticket"
+    },
+    {
+      "start_utf16": 782644,
+      "end_utf16_exclusive": 782809,
+      "line": "2026-12-05T20:20:05.3656686Z [20:20:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid international_train ticket"
+    },
+    {
+      "start_utf16": 783361,
+      "end_utf16_exclusive": 783529,
+      "line": "2026-12-05T20:20:05.5684278Z [20:20:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_ticket screenshot"
+    },
+    {
+      "start_utf16": 783530,
+      "end_utf16_exclusive": 783699,
+      "line": "2026-12-05T20:20:05.6644714Z [20:20:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_ticket screenshot captured"
+    },
+    {
+      "start_utf16": 783878,
+      "end_utf16_exclusive": 784038,
+      "line": "2026-12-05T20:20:06.2704019Z [20:20:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close international_train ticket menu"
+    },
+    {
+      "start_utf16": 784341,
+      "end_utf16_exclusive": 784522,
+      "line": "2026-12-05T20:20:06.4661520Z [20:20:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated international_train origin platform"
+    },
+    {
+      "start_utf16": 784523,
+      "end_utf16_exclusive": 784694,
+      "line": "2026-12-05T20:20:06.4662698Z [20:20:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train actual platform synchronized"
+    },
+    {
+      "start_utf16": 784695,
+      "end_utf16_exclusive": 784871,
+      "line": "2026-12-05T20:20:06.4663901Z [20:20:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid international_train leg 1 departure"
+    },
+    {
+      "start_utf16": 784872,
+      "end_utf16_exclusive": 785066,
+      "line": "2026-12-05T20:20:06.5636484Z [20:20:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for international_train leg 1"
+    },
+    {
+      "start_utf16": 1076815,
+      "end_utf16_exclusive": 1077004,
+      "line": "2026-12-05T20:23:11.5665732Z [20:23:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for international_train leg 1"
+    },
+    {
+      "start_utf16": 1077005,
+      "end_utf16_exclusive": 1077191,
+      "line": "2026-12-05T20:23:11.6630674Z [20:23:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for international_train leg 1"
+    },
+    {
+      "start_utf16": 1077192,
+      "end_utf16_exclusive": 1077366,
+      "line": "2026-12-05T20:23:11.6631598Z [20:23:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_boarded screenshot"
+    },
+    {
+      "start_utf16": 1077367,
+      "end_utf16_exclusive": 1077542,
+      "line": "2026-12-05T20:23:11.7631142Z [20:23:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_boarded screenshot captured"
+    },
+    {
+      "start_utf16": 1077727,
+      "end_utf16_exclusive": 1077914,
+      "line": "2026-12-05T20:23:12.8667792Z [20:23:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for international_train leg 1"
+    },
+    {
+      "start_utf16": 1082102,
+      "end_utf16_exclusive": 1082275,
+      "line": "2026-12-05T20:23:18.1654668Z [20:23:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_moving screenshot"
+    },
+    {
+      "start_utf16": 1082276,
+      "end_utf16_exclusive": 1082450,
+      "line": "2026-12-05T20:23:18.1668138Z [20:23:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_moving screenshot captured"
+    },
+    {
+      "start_utf16": 1150086,
+      "end_utf16_exclusive": 1150266,
+      "line": "2026-12-05T20:23:19.3632057Z [20:23:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 256m"
+    },
+    {
+      "start_utf16": 1154929,
+      "end_utf16_exclusive": 1155109,
+      "line": "2026-12-05T20:23:28.8632234Z [20:23:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 512m"
+    },
+    {
+      "start_utf16": 1159601,
+      "end_utf16_exclusive": 1159781,
+      "line": "2026-12-05T20:23:38.2631316Z [20:23:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 768m"
+    },
+    {
+      "start_utf16": 1164174,
+      "end_utf16_exclusive": 1164355,
+      "line": "2026-12-05T20:23:47.4630318Z [20:23:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1024m"
+    },
+    {
+      "start_utf16": 1168766,
+      "end_utf16_exclusive": 1168947,
+      "line": "2026-12-05T20:23:56.7711679Z [20:23:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1280m"
+    },
+    {
+      "start_utf16": 1173349,
+      "end_utf16_exclusive": 1173530,
+      "line": "2026-12-05T20:24:05.8695048Z [20:24:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1536m"
+    },
+    {
+      "start_utf16": 1178274,
+      "end_utf16_exclusive": 1178455,
+      "line": "2026-12-05T20:24:16.1631086Z [20:24:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1792m"
+    },
+    {
+      "start_utf16": 1182801,
+      "end_utf16_exclusive": 1182982,
+      "line": "2026-12-05T20:24:20.4651896Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2048m"
+    },
+    {
+      "start_utf16": 1182983,
+      "end_utf16_exclusive": 1183164,
+      "line": "2026-12-05T20:24:20.4653499Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2304m"
+    },
+    {
+      "start_utf16": 1183165,
+      "end_utf16_exclusive": 1183346,
+      "line": "2026-12-05T20:24:20.6637829Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "start_utf16": 1183347,
+      "end_utf16_exclusive": 1183528,
+      "line": "2026-12-05T20:24:20.7637205Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2816m"
+    },
+    {
+      "start_utf16": 1183529,
+      "end_utf16_exclusive": 1183710,
+      "line": "2026-12-05T20:24:20.8630852Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3072m"
+    },
+    {
+      "start_utf16": 1183711,
+      "end_utf16_exclusive": 1183892,
+      "line": "2026-12-05T20:24:20.9647379Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3328m"
+    },
+    {
+      "start_utf16": 1183893,
+      "end_utf16_exclusive": 1184074,
+      "line": "2026-12-05T20:24:21.0631823Z [20:24:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3584m"
+    },
+    {
+      "start_utf16": 1184075,
+      "end_utf16_exclusive": 1184256,
+      "line": "2026-12-05T20:24:21.1674522Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3840m"
+    },
+    {
+      "start_utf16": 1184257,
+      "end_utf16_exclusive": 1184438,
+      "line": "2026-12-05T20:24:21.2654875Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4096m"
+    },
+    {
+      "start_utf16": 1184439,
+      "end_utf16_exclusive": 1184620,
+      "line": "2026-12-05T20:24:21.3654559Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4352m"
+    },
+    {
+      "start_utf16": 1184621,
+      "end_utf16_exclusive": 1184802,
+      "line": "2026-12-05T20:24:21.4637524Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4608m"
+    },
+    {
+      "start_utf16": 1184803,
+      "end_utf16_exclusive": 1184984,
+      "line": "2026-12-05T20:24:21.5630652Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4864m"
+    },
+    {
+      "start_utf16": 1184985,
+      "end_utf16_exclusive": 1185166,
+      "line": "2026-12-05T20:24:21.6638932Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5120m"
+    },
+    {
+      "start_utf16": 1185167,
+      "end_utf16_exclusive": 1185348,
+      "line": "2026-12-05T20:24:21.7630779Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5376m"
+    },
+    {
+      "start_utf16": 1185349,
+      "end_utf16_exclusive": 1185530,
+      "line": "2026-12-05T20:24:21.7631822Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5632m"
+    },
+    {
+      "start_utf16": 1185531,
+      "end_utf16_exclusive": 1185712,
+      "line": "2026-12-05T20:24:21.9655438Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5888m"
+    },
+    {
+      "start_utf16": 1185713,
+      "end_utf16_exclusive": 1185894,
+      "line": "2026-12-05T20:24:22.0630902Z [20:24:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6144m"
+    },
+    {
+      "start_utf16": 1185895,
+      "end_utf16_exclusive": 1186076,
+      "line": "2026-12-05T20:24:22.1635607Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6400m"
+    },
+    {
+      "start_utf16": 1186077,
+      "end_utf16_exclusive": 1186258,
+      "line": "2026-12-05T20:24:22.2630874Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6656m"
+    },
+    {
+      "start_utf16": 1186259,
+      "end_utf16_exclusive": 1186440,
+      "line": "2026-12-05T20:24:22.3690591Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6912m"
+    },
+    {
+      "start_utf16": 1186441,
+      "end_utf16_exclusive": 1186622,
+      "line": "2026-12-05T20:24:22.4630663Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7168m"
+    },
+    {
+      "start_utf16": 1186623,
+      "end_utf16_exclusive": 1186804,
+      "line": "2026-12-05T20:24:22.5630887Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7424m"
+    },
+    {
+      "start_utf16": 1186805,
+      "end_utf16_exclusive": 1186986,
+      "line": "2026-12-05T20:24:22.6636861Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7680m"
+    },
+    {
+      "start_utf16": 1186987,
+      "end_utf16_exclusive": 1187168,
+      "line": "2026-12-05T20:24:22.7652776Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7936m"
+    },
+    {
+      "start_utf16": 1187169,
+      "end_utf16_exclusive": 1187350,
+      "line": "2026-12-05T20:24:22.8630365Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 8192m"
+    },
+    {
+      "start_utf16": 1187351,
+      "end_utf16_exclusive": 1187542,
+      "line": "2026-12-05T20:24:22.9655687Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for international_train leg 1"
+    },
+    {
+      "start_utf16": 1187543,
+      "end_utf16_exclusive": 1187717,
+      "line": "2026-12-05T20:24:23.0630738Z [20:24:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native client disembarked"
+    },
+    {
+      "start_utf16": 1187718,
+      "end_utf16_exclusive": 1187902,
+      "line": "2026-12-05T20:24:23.0632157Z [20:24:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for international_train leg 1"
+    },
+    {
+      "start_utf16": 1188637,
+      "end_utf16_exclusive": 1188811,
+      "line": "2026-12-05T20:24:23.1644723Z [20:24:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_arrival screenshot"
+    },
+    {
+      "start_utf16": 1188812,
+      "end_utf16_exclusive": 1188987,
+      "line": "2026-12-05T20:24:23.2632428Z [20:24:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_arrival screenshot captured"
+    },
+    {
+      "start_utf16": 1189172,
+      "end_utf16_exclusive": 1189341,
+      "line": "2026-12-05T20:24:24.2633952Z [20:24:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed international_train itinerary"
+    },
+    {
+      "start_utf16": 1189342,
+      "end_utf16_exclusive": 1189512,
+      "line": "2026-12-05T20:24:24.2635345Z [20:24:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after international_train"
+    },
+    {
+      "start_utf16": 1189513,
+      "end_utf16_exclusive": 1189680,
+      "line": "2026-12-05T20:24:24.3631248Z [20:24:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated return_train stops"
+    },
+    {
+      "start_utf16": 1189681,
+      "end_utf16_exclusive": 1189849,
+      "line": "2026-12-05T20:24:24.4644496Z [20:24:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only return_train endpoint footprints"
+    },
+    {
+      "start_utf16": 1192222,
+      "end_utf16_exclusive": 1192384,
+      "line": "2026-12-05T20:24:25.2630495Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed return_train endpoints"
+    },
+    {
+      "start_utf16": 1192385,
+      "end_utf16_exclusive": 1192566,
+      "line": "2026-12-05T20:24:25.3644046Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before return_train tickets"
+    },
+    {
+      "start_utf16": 1192567,
+      "end_utf16_exclusive": 1192736,
+      "line": "2026-12-05T20:24:25.3674398Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real return_train tickets lectern"
+    },
+    {
+      "start_utf16": 1193052,
+      "end_utf16_exclusive": 1193225,
+      "line": "2026-12-05T20:24:25.4645587Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets physical lectern synchronized"
+    },
+    {
+      "start_utf16": 1193226,
+      "end_utf16_exclusive": 1193401,
+      "line": "2026-12-05T20:24:25.5654759Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets native counter approach settled"
+    },
+    {
+      "start_utf16": 1193967,
+      "end_utf16_exclusive": 1194148,
+      "line": "2026-12-05T20:24:25.6630852Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets actual client ray reaches its lectern"
+    },
+    {
+      "start_utf16": 1194149,
+      "end_utf16_exclusive": 1194315,
+      "line": "2026-12-05T20:24:25.6632023Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual return_train tickets lectern"
+    },
+    {
+      "start_utf16": 1194854,
+      "end_utf16_exclusive": 1195023,
+      "line": "2026-12-05T20:24:25.6634833Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets authenticated menu opened"
+    },
+    {
+      "start_utf16": 1195024,
+      "end_utf16_exclusive": 1195202,
+      "line": "2026-12-05T20:24:25.8651322Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for return_train tickets"
+    },
+    {
+      "start_utf16": 1195203,
+      "end_utf16_exclusive": 1195370,
+      "line": "2026-12-05T20:24:25.9644196Z [20:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets requested section ready"
+    },
+    {
+      "start_utf16": 1195371,
+      "end_utf16_exclusive": 1195531,
+      "line": "2026-12-05T20:24:26.0636880Z [20:24:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual return_train departures"
+    },
+    {
+      "start_utf16": 1195784,
+      "end_utf16_exclusive": 1195961,
+      "line": "2026-12-05T20:24:26.2631754Z [20:24:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record return_train native wallet and existing tickets"
+    },
+    {
+      "start_utf16": 1195962,
+      "end_utf16_exclusive": 1196115,
+      "line": "2026-12-05T20:24:26.4630718Z [20:24:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual return_train ticket"
+    },
+    {
+      "start_utf16": 1196421,
+      "end_utf16_exclusive": 1196579,
+      "line": "2026-12-05T20:24:26.9663932Z [20:24:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid return_train ticket"
+    },
+    {
+      "start_utf16": 1197124,
+      "end_utf16_exclusive": 1197285,
+      "line": "2026-12-05T20:24:27.0703296Z [20:24:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_ticket screenshot"
+    },
+    {
+      "start_utf16": 1197286,
+      "end_utf16_exclusive": 1197448,
+      "line": "2026-12-05T20:24:27.1637145Z [20:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_ticket screenshot captured"
+    },
+    {
+      "start_utf16": 1197620,
+      "end_utf16_exclusive": 1197773,
+      "line": "2026-12-05T20:24:27.5663873Z [20:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close return_train ticket menu"
+    },
+    {
+      "start_utf16": 1198076,
+      "end_utf16_exclusive": 1198250,
+      "line": "2026-12-05T20:24:27.6695337Z [20:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated return_train origin platform"
+    },
+    {
+      "start_utf16": 1198251,
+      "end_utf16_exclusive": 1198415,
+      "line": "2026-12-05T20:24:27.6696230Z [20:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train actual platform synchronized"
+    },
+    {
+      "start_utf16": 1198416,
+      "end_utf16_exclusive": 1198585,
+      "line": "2026-12-05T20:24:27.7652649Z [20:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid return_train leg 1 departure"
+    },
+    {
+      "start_utf16": 1198586,
+      "end_utf16_exclusive": 1198773,
+      "line": "2026-12-05T20:24:27.8674736Z [20:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for return_train leg 1"
+    },
+    {
+      "start_utf16": 1974004,
+      "end_utf16_exclusive": 1974186,
+      "line": "2026-12-05T20:33:18.9654330Z [20:33:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for return_train leg 1"
+    },
+    {
+      "start_utf16": 1974187,
+      "end_utf16_exclusive": 1974366,
+      "line": "2026-12-05T20:33:19.0630806Z [20:33:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for return_train leg 1"
+    },
+    {
+      "start_utf16": 1974367,
+      "end_utf16_exclusive": 1974534,
+      "line": "2026-12-05T20:33:19.0631989Z [20:33:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_boarded screenshot"
+    },
+    {
+      "start_utf16": 1974535,
+      "end_utf16_exclusive": 1974703,
+      "line": "2026-12-05T20:33:19.1630896Z [20:33:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_boarded screenshot captured"
+    },
+    {
+      "start_utf16": 1974881,
+      "end_utf16_exclusive": 1975061,
+      "line": "2026-12-05T20:33:19.9646188Z [20:33:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for return_train leg 1"
+    },
+    {
+      "start_utf16": 1979243,
+      "end_utf16_exclusive": 1979409,
+      "line": "2026-12-05T20:33:25.4654552Z [20:33:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_moving screenshot"
+    },
+    {
+      "start_utf16": 1979410,
+      "end_utf16_exclusive": 1979577,
+      "line": "2026-12-05T20:33:25.4708565Z [20:33:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_moving screenshot captured"
+    },
+    {
+      "start_utf16": 2047263,
+      "end_utf16_exclusive": 2047436,
+      "line": "2026-12-05T20:33:26.3665096Z [20:33:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 256m"
+    },
+    {
+      "start_utf16": 2051920,
+      "end_utf16_exclusive": 2052093,
+      "line": "2026-12-05T20:33:36.1630419Z [20:33:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 512m"
+    },
+    {
+      "start_utf16": 2056503,
+      "end_utf16_exclusive": 2056676,
+      "line": "2026-12-05T20:33:45.3654679Z [20:33:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 768m"
+    },
+    {
+      "start_utf16": 2061005,
+      "end_utf16_exclusive": 2061179,
+      "line": "2026-12-05T20:33:54.3630617Z [20:33:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1024m"
+    },
+    {
+      "start_utf16": 2065852,
+      "end_utf16_exclusive": 2066026,
+      "line": "2026-12-05T20:34:03.8630976Z [20:34:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1280m"
+    },
+    {
+      "start_utf16": 2070524,
+      "end_utf16_exclusive": 2070698,
+      "line": "2026-12-05T20:34:13.0631162Z [20:34:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1536m"
+    },
+    {
+      "start_utf16": 2075635,
+      "end_utf16_exclusive": 2075809,
+      "line": "2026-12-05T20:34:23.0659766Z [20:34:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1792m"
+    },
+    {
+      "start_utf16": 2080359,
+      "end_utf16_exclusive": 2080533,
+      "line": "2026-12-05T20:34:27.7632751Z [20:34:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2048m"
+    },
+    {
+      "start_utf16": 2080534,
+      "end_utf16_exclusive": 2080708,
+      "line": "2026-12-05T20:34:27.8631082Z [20:34:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2304m"
+    },
+    {
+      "start_utf16": 2080709,
+      "end_utf16_exclusive": 2080883,
+      "line": "2026-12-05T20:34:27.9640359Z [20:34:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "start_utf16": 2080884,
+      "end_utf16_exclusive": 2081058,
+      "line": "2026-12-05T20:34:28.0646146Z [20:34:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2816m"
+    },
+    {
+      "start_utf16": 2081059,
+      "end_utf16_exclusive": 2081233,
+      "line": "2026-12-05T20:34:28.1634745Z [20:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3072m"
+    },
+    {
+      "start_utf16": 2081234,
+      "end_utf16_exclusive": 2081408,
+      "line": "2026-12-05T20:34:28.2664675Z [20:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3328m"
+    },
+    {
+      "start_utf16": 2081409,
+      "end_utf16_exclusive": 2081583,
+      "line": "2026-12-05T20:34:28.3642405Z [20:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3584m"
+    },
+    {
+      "start_utf16": 2081584,
+      "end_utf16_exclusive": 2081758,
+      "line": "2026-12-05T20:34:28.4630900Z [20:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3840m"
+    },
+    {
+      "start_utf16": 2081759,
+      "end_utf16_exclusive": 2081933,
+      "line": "2026-12-05T20:34:28.5630945Z [20:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4096m"
+    },
+    {
+      "start_utf16": 2081934,
+      "end_utf16_exclusive": 2082108,
+      "line": "2026-12-05T20:34:28.6675424Z [20:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4352m"
+    },
+    {
+      "start_utf16": 2082109,
+      "end_utf16_exclusive": 2082283,
+      "line": "2026-12-05T20:34:29.1635011Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4608m"
+    },
+    {
+      "start_utf16": 2082284,
+      "end_utf16_exclusive": 2082458,
+      "line": "2026-12-05T20:34:29.1650651Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4864m"
+    },
+    {
+      "start_utf16": 2082459,
+      "end_utf16_exclusive": 2082633,
+      "line": "2026-12-05T20:34:29.2643507Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5120m"
+    },
+    {
+      "start_utf16": 2082634,
+      "end_utf16_exclusive": 2082808,
+      "line": "2026-12-05T20:34:29.3645274Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5376m"
+    },
+    {
+      "start_utf16": 2082809,
+      "end_utf16_exclusive": 2082983,
+      "line": "2026-12-05T20:34:29.4665496Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5632m"
+    },
+    {
+      "start_utf16": 2082984,
+      "end_utf16_exclusive": 2083158,
+      "line": "2026-12-05T20:34:29.5630469Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5888m"
+    },
+    {
+      "start_utf16": 2083159,
+      "end_utf16_exclusive": 2083333,
+      "line": "2026-12-05T20:34:29.6693562Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6144m"
+    },
+    {
+      "start_utf16": 2083334,
+      "end_utf16_exclusive": 2083508,
+      "line": "2026-12-05T20:34:29.7630924Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6400m"
+    },
+    {
+      "start_utf16": 2083509,
+      "end_utf16_exclusive": 2083683,
+      "line": "2026-12-05T20:34:29.8631319Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6656m"
+    },
+    {
+      "start_utf16": 2083684,
+      "end_utf16_exclusive": 2083858,
+      "line": "2026-12-05T20:34:29.9630856Z [20:34:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6912m"
+    },
+    {
+      "start_utf16": 2083859,
+      "end_utf16_exclusive": 2084033,
+      "line": "2026-12-05T20:34:30.0630907Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7168m"
+    },
+    {
+      "start_utf16": 2084034,
+      "end_utf16_exclusive": 2084208,
+      "line": "2026-12-05T20:34:30.1634061Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7424m"
+    },
+    {
+      "start_utf16": 2084209,
+      "end_utf16_exclusive": 2084383,
+      "line": "2026-12-05T20:34:30.2665335Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7680m"
+    },
+    {
+      "start_utf16": 2084384,
+      "end_utf16_exclusive": 2084558,
+      "line": "2026-12-05T20:34:30.3632464Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7936m"
+    },
+    {
+      "start_utf16": 2084559,
+      "end_utf16_exclusive": 2084733,
+      "line": "2026-12-05T20:34:30.4631822Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 8192m"
+    },
+    {
+      "start_utf16": 2084734,
+      "end_utf16_exclusive": 2084918,
+      "line": "2026-12-05T20:34:30.5631597Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for return_train leg 1"
+    },
+    {
+      "start_utf16": 2084919,
+      "end_utf16_exclusive": 2085086,
+      "line": "2026-12-05T20:34:30.6631652Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native client disembarked"
+    },
+    {
+      "start_utf16": 2085087,
+      "end_utf16_exclusive": 2085264,
+      "line": "2026-12-05T20:34:30.7632684Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for return_train leg 1"
+    },
+    {
+      "start_utf16": 2085994,
+      "end_utf16_exclusive": 2086161,
+      "line": "2026-12-05T20:34:30.8695388Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_arrival screenshot"
+    },
+    {
+      "start_utf16": 2086162,
+      "end_utf16_exclusive": 2086330,
+      "line": "2026-12-05T20:34:30.8696061Z [20:34:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_arrival screenshot captured"
+    },
+    {
+      "start_utf16": 2086508,
+      "end_utf16_exclusive": 2086670,
+      "line": "2026-12-05T20:34:31.9661707Z [20:34:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed return_train itinerary"
+    },
+    {
+      "start_utf16": 2086671,
+      "end_utf16_exclusive": 2086834,
+      "line": "2026-12-05T20:34:32.0655269Z [20:34:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after return_train"
+    },
+    {
+      "start_utf16": 2086835,
+      "end_utf16_exclusive": 2087004,
+      "line": "2026-12-05T20:34:32.0684294Z [20:34:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated metro_transfer stops"
+    },
+    {
+      "start_utf16": 2087005,
+      "end_utf16_exclusive": 2087175,
+      "line": "2026-12-05T20:34:32.2631078Z [20:34:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only metro_transfer endpoint footprints"
+    },
+    {
+      "start_utf16": 2089945,
+      "end_utf16_exclusive": 2090109,
+      "line": "2026-12-05T20:34:33.6654226Z [20:34:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed metro_transfer endpoints"
+    },
+    {
+      "start_utf16": 2090110,
+      "end_utf16_exclusive": 2090293,
+      "line": "2026-12-05T20:34:33.7655678Z [20:34:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before metro_transfer tickets"
+    },
+    {
+      "start_utf16": 2090294,
+      "end_utf16_exclusive": 2090465,
+      "line": "2026-12-05T20:34:33.8654841Z [20:34:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real metro_transfer tickets lectern"
+    },
+    {
+      "start_utf16": 2090784,
+      "end_utf16_exclusive": 2090959,
+      "line": "2026-12-05T20:34:33.9635319Z [20:34:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets physical lectern synchronized"
+    },
+    {
+      "start_utf16": 2092972,
+      "end_utf16_exclusive": 2093149,
+      "line": "2026-12-05T20:34:34.0637270Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets native counter approach settled"
+    },
+    {
+      "start_utf16": 2093717,
+      "end_utf16_exclusive": 2093900,
+      "line": "2026-12-05T20:34:34.2635495Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets actual client ray reaches its lectern"
+    },
+    {
+      "start_utf16": 2093901,
+      "end_utf16_exclusive": 2094069,
+      "line": "2026-12-05T20:34:34.2679402Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual metro_transfer tickets lectern"
+    },
+    {
+      "start_utf16": 2094610,
+      "end_utf16_exclusive": 2094781,
+      "line": "2026-12-05T20:34:34.3636929Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets authenticated menu opened"
+    },
+    {
+      "start_utf16": 2094782,
+      "end_utf16_exclusive": 2094962,
+      "line": "2026-12-05T20:34:34.3638759Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for metro_transfer tickets"
+    },
+    {
+      "start_utf16": 2094963,
+      "end_utf16_exclusive": 2095132,
+      "line": "2026-12-05T20:34:34.5631406Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets requested section ready"
+    },
+    {
+      "start_utf16": 2095133,
+      "end_utf16_exclusive": 2095295,
+      "line": "2026-12-05T20:34:34.7639153Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual metro_transfer departures"
+    },
+    {
+      "start_utf16": 2095552,
+      "end_utf16_exclusive": 2095731,
+      "line": "2026-12-05T20:34:34.9655873Z [20:34:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record metro_transfer native wallet and existing tickets"
+    },
+    {
+      "start_utf16": 2095732,
+      "end_utf16_exclusive": 2095887,
+      "line": "2026-12-05T20:34:35.1634528Z [20:34:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual metro_transfer ticket"
+    },
+    {
+      "start_utf16": 2096197,
+      "end_utf16_exclusive": 2096357,
+      "line": "2026-12-05T20:34:35.7639901Z [20:34:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid metro_transfer ticket"
+    },
+    {
+      "start_utf16": 2096907,
+      "end_utf16_exclusive": 2097070,
+      "line": "2026-12-05T20:34:35.9639888Z [20:34:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_ticket screenshot"
+    },
+    {
+      "start_utf16": 2097071,
+      "end_utf16_exclusive": 2097235,
+      "line": "2026-12-05T20:34:36.1655728Z [20:34:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_ticket screenshot captured"
+    },
+    {
+      "start_utf16": 2097409,
+      "end_utf16_exclusive": 2097564,
+      "line": "2026-12-05T20:34:36.5701593Z [20:34:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close metro_transfer ticket menu"
+    },
+    {
+      "start_utf16": 2097867,
+      "end_utf16_exclusive": 2098043,
+      "line": "2026-12-05T20:34:36.7686798Z [20:34:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated metro_transfer origin platform"
+    },
+    {
+      "start_utf16": 2098044,
+      "end_utf16_exclusive": 2098210,
+      "line": "2026-12-05T20:34:36.8630667Z [20:34:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer actual platform synchronized"
+    },
+    {
+      "start_utf16": 2098211,
+      "end_utf16_exclusive": 2098382,
+      "line": "2026-12-05T20:34:36.8670362Z [20:34:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid metro_transfer leg 1 departure"
+    },
+    {
+      "start_utf16": 2098383,
+      "end_utf16_exclusive": 2098572,
+      "line": "2026-12-05T20:34:37.0632250Z [20:34:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for metro_transfer leg 1"
+    },
+    {
+      "start_utf16": 4276489,
+      "end_utf16_exclusive": 4276673,
+      "line": "2026-12-05T20:58:59.2630456Z [20:58:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for metro_transfer leg 1"
+    },
+    {
+      "start_utf16": 4276674,
+      "end_utf16_exclusive": 4276855,
+      "line": "2026-12-05T20:58:59.3634569Z [20:58:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for metro_transfer leg 1"
+    },
+    {
+      "start_utf16": 4276856,
+      "end_utf16_exclusive": 4277025,
+      "line": "2026-12-05T20:58:59.3653750Z [20:58:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg1_boarded screenshot"
+    },
+    {
+      "start_utf16": 4277026,
+      "end_utf16_exclusive": 4277196,
+      "line": "2026-12-05T20:58:59.4630863Z [20:58:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg1_boarded screenshot captured"
+    },
+    {
+      "start_utf16": 4277377,
+      "end_utf16_exclusive": 4277559,
+      "line": "2026-12-05T20:59:00.4654493Z [20:59:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for metro_transfer leg 1"
+    },
+    {
+      "start_utf16": 4281748,
+      "end_utf16_exclusive": 4281916,
+      "line": "2026-12-05T20:59:06.9642622Z [20:59:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg1_moving screenshot"
+    },
+    {
+      "start_utf16": 4281917,
+      "end_utf16_exclusive": 4282086,
+      "line": "2026-12-05T20:59:06.9645037Z [20:59:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg1_moving screenshot captured"
+    },
+    {
+      "start_utf16": 4349717,
+      "end_utf16_exclusive": 4349892,
+      "line": "2026-12-05T20:59:08.0674060Z [20:59:07] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 256m"
+    },
+    {
+      "start_utf16": 4354868,
+      "end_utf16_exclusive": 4355043,
+      "line": "2026-12-05T20:59:17.2674409Z [20:59:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 512m"
+    },
+    {
+      "start_utf16": 4359534,
+      "end_utf16_exclusive": 4359709,
+      "line": "2026-12-05T20:59:25.9630500Z [20:59:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 768m"
+    },
+    {
+      "start_utf16": 4369001,
+      "end_utf16_exclusive": 4369177,
+      "line": "2026-12-05T20:59:35.3695157Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 1024m"
+    },
+    {
+      "start_utf16": 4369178,
+      "end_utf16_exclusive": 4369354,
+      "line": "2026-12-05T20:59:35.4630730Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 1280m"
+    },
+    {
+      "start_utf16": 4369355,
+      "end_utf16_exclusive": 4369531,
+      "line": "2026-12-05T20:59:35.5630717Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 1536m"
+    },
+    {
+      "start_utf16": 4369532,
+      "end_utf16_exclusive": 4369708,
+      "line": "2026-12-05T20:59:35.6630827Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 1792m"
+    },
+    {
+      "start_utf16": 4369709,
+      "end_utf16_exclusive": 4369885,
+      "line": "2026-12-05T20:59:35.7630867Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 2048m"
+    },
+    {
+      "start_utf16": 4369886,
+      "end_utf16_exclusive": 4370062,
+      "line": "2026-12-05T20:59:35.8654978Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 2304m"
+    },
+    {
+      "start_utf16": 4370063,
+      "end_utf16_exclusive": 4370239,
+      "line": "2026-12-05T20:59:35.9644643Z [20:59:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "start_utf16": 4370240,
+      "end_utf16_exclusive": 4370416,
+      "line": "2026-12-05T20:59:36.0630504Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 2816m"
+    },
+    {
+      "start_utf16": 4370417,
+      "end_utf16_exclusive": 4370593,
+      "line": "2026-12-05T20:59:36.1665290Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 3072m"
+    },
+    {
+      "start_utf16": 4370594,
+      "end_utf16_exclusive": 4370770,
+      "line": "2026-12-05T20:59:36.2630915Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 3328m"
+    },
+    {
+      "start_utf16": 4370771,
+      "end_utf16_exclusive": 4370947,
+      "line": "2026-12-05T20:59:36.3634567Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 3584m"
+    },
+    {
+      "start_utf16": 4370948,
+      "end_utf16_exclusive": 4371124,
+      "line": "2026-12-05T20:59:36.4633787Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 3840m"
+    },
+    {
+      "start_utf16": 4371125,
+      "end_utf16_exclusive": 4371301,
+      "line": "2026-12-05T20:59:36.5637307Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 4096m"
+    },
+    {
+      "start_utf16": 4371302,
+      "end_utf16_exclusive": 4371478,
+      "line": "2026-12-05T20:59:36.6630405Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 4352m"
+    },
+    {
+      "start_utf16": 4371479,
+      "end_utf16_exclusive": 4371655,
+      "line": "2026-12-05T20:59:36.7638374Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 4608m"
+    },
+    {
+      "start_utf16": 4371656,
+      "end_utf16_exclusive": 4371832,
+      "line": "2026-12-05T20:59:36.8630637Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 4864m"
+    },
+    {
+      "start_utf16": 4371833,
+      "end_utf16_exclusive": 4372009,
+      "line": "2026-12-05T20:59:36.9647417Z [20:59:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 5120m"
+    },
+    {
+      "start_utf16": 4372010,
+      "end_utf16_exclusive": 4372186,
+      "line": "2026-12-05T20:59:37.0632338Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 5376m"
+    },
+    {
+      "start_utf16": 4372187,
+      "end_utf16_exclusive": 4372363,
+      "line": "2026-12-05T20:59:37.1664527Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 5632m"
+    },
+    {
+      "start_utf16": 4372364,
+      "end_utf16_exclusive": 4372540,
+      "line": "2026-12-05T20:59:37.2644011Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 5888m"
+    },
+    {
+      "start_utf16": 4372541,
+      "end_utf16_exclusive": 4372717,
+      "line": "2026-12-05T20:59:37.3630705Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 6144m"
+    },
+    {
+      "start_utf16": 4372718,
+      "end_utf16_exclusive": 4372894,
+      "line": "2026-12-05T20:59:37.5630432Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 6400m"
+    },
+    {
+      "start_utf16": 4372895,
+      "end_utf16_exclusive": 4373071,
+      "line": "2026-12-05T20:59:37.6631637Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 6656m"
+    },
+    {
+      "start_utf16": 4373072,
+      "end_utf16_exclusive": 4373248,
+      "line": "2026-12-05T20:59:37.6632264Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 6912m"
+    },
+    {
+      "start_utf16": 4373249,
+      "end_utf16_exclusive": 4373425,
+      "line": "2026-12-05T20:59:37.7630669Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 7168m"
+    },
+    {
+      "start_utf16": 4373426,
+      "end_utf16_exclusive": 4373602,
+      "line": "2026-12-05T20:59:37.8630145Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 7424m"
+    },
+    {
+      "start_utf16": 4373603,
+      "end_utf16_exclusive": 4373779,
+      "line": "2026-12-05T20:59:37.9640155Z [20:59:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 7680m"
+    },
+    {
+      "start_utf16": 4373780,
+      "end_utf16_exclusive": 4373956,
+      "line": "2026-12-05T20:59:38.0630438Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 7936m"
+    },
+    {
+      "start_utf16": 4373957,
+      "end_utf16_exclusive": 4374133,
+      "line": "2026-12-05T20:59:38.1630362Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native movement checkpoint 8192m"
+    },
+    {
+      "start_utf16": 4374134,
+      "end_utf16_exclusive": 4374320,
+      "line": "2026-12-05T20:59:38.2650165Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for metro_transfer leg 1"
+    },
+    {
+      "start_utf16": 4374321,
+      "end_utf16_exclusive": 4374490,
+      "line": "2026-12-05T20:59:38.3630568Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 1 native client disembarked"
+    },
+    {
+      "start_utf16": 4374491,
+      "end_utf16_exclusive": 4374670,
+      "line": "2026-12-05T20:59:38.4630608Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for metro_transfer leg 1"
+    },
+    {
+      "start_utf16": 4375399,
+      "end_utf16_exclusive": 4375568,
+      "line": "2026-12-05T20:59:38.4634941Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg1_arrival screenshot"
+    },
+    {
+      "start_utf16": 4375569,
+      "end_utf16_exclusive": 4375739,
+      "line": "2026-12-05T20:59:38.5646050Z [20:59:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg1_arrival screenshot captured"
+    },
+    {
+      "start_utf16": 4375919,
+      "end_utf16_exclusive": 4376090,
+      "line": "2026-12-05T20:59:39.4655138Z [20:59:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid metro_transfer leg 2 departure"
+    },
+    {
+      "start_utf16": 4376091,
+      "end_utf16_exclusive": 4376280,
+      "line": "2026-12-05T20:59:39.5630667Z [20:59:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for metro_transfer leg 2"
+    },
+    {
+      "start_utf16": 4524247,
+      "end_utf16_exclusive": 4524431,
+      "line": "2026-12-05T21:00:54.6658232Z [21:00:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for metro_transfer leg 2"
+    },
+    {
+      "start_utf16": 4524432,
+      "end_utf16_exclusive": 4524613,
+      "line": "2026-12-05T21:00:54.7659412Z [21:00:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for metro_transfer leg 2"
+    },
+    {
+      "start_utf16": 4524614,
+      "end_utf16_exclusive": 4524783,
+      "line": "2026-12-05T21:00:54.7660094Z [21:00:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg2_boarded screenshot"
+    },
+    {
+      "start_utf16": 4524784,
+      "end_utf16_exclusive": 4524954,
+      "line": "2026-12-05T21:00:54.8630209Z [21:00:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg2_boarded screenshot captured"
+    },
+    {
+      "start_utf16": 4525134,
+      "end_utf16_exclusive": 4525316,
+      "line": "2026-12-05T21:00:55.8630984Z [21:00:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for metro_transfer leg 2"
+    },
+    {
+      "start_utf16": 4529488,
+      "end_utf16_exclusive": 4529656,
+      "line": "2026-12-05T21:01:01.2630901Z [21:01:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg2_moving screenshot"
+    },
+    {
+      "start_utf16": 4529657,
+      "end_utf16_exclusive": 4529826,
+      "line": "2026-12-05T21:01:01.2631943Z [21:01:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg2_moving screenshot captured"
+    },
+    {
+      "start_utf16": 4597510,
+      "end_utf16_exclusive": 4597685,
+      "line": "2026-12-05T21:01:02.1694834Z [21:01:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 256m"
+    },
+    {
+      "start_utf16": 4602745,
+      "end_utf16_exclusive": 4602920,
+      "line": "2026-12-05T21:01:12.8647099Z [21:01:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 512m"
+    },
+    {
+      "start_utf16": 4611865,
+      "end_utf16_exclusive": 4612040,
+      "line": "2026-12-05T21:01:17.8666178Z [21:01:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 768m"
+    },
+    {
+      "start_utf16": 4612041,
+      "end_utf16_exclusive": 4612217,
+      "line": "2026-12-05T21:01:17.9631500Z [21:01:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 1024m"
+    },
+    {
+      "start_utf16": 4612218,
+      "end_utf16_exclusive": 4612394,
+      "line": "2026-12-05T21:01:18.0630821Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 1280m"
+    },
+    {
+      "start_utf16": 4612395,
+      "end_utf16_exclusive": 4612571,
+      "line": "2026-12-05T21:01:18.1633674Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 1536m"
+    },
+    {
+      "start_utf16": 4612572,
+      "end_utf16_exclusive": 4612748,
+      "line": "2026-12-05T21:01:18.2634617Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 1792m"
+    },
+    {
+      "start_utf16": 4612749,
+      "end_utf16_exclusive": 4612925,
+      "line": "2026-12-05T21:01:18.3704792Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 2048m"
+    },
+    {
+      "start_utf16": 4612926,
+      "end_utf16_exclusive": 4613102,
+      "line": "2026-12-05T21:01:18.5646013Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 2304m"
+    },
+    {
+      "start_utf16": 4613103,
+      "end_utf16_exclusive": 4613279,
+      "line": "2026-12-05T21:01:18.5683212Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 2560m"
+    },
+    {
+      "start_utf16": 4613280,
+      "end_utf16_exclusive": 4613456,
+      "line": "2026-12-05T21:01:18.6634121Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 2816m"
+    },
+    {
+      "start_utf16": 4613457,
+      "end_utf16_exclusive": 4613633,
+      "line": "2026-12-05T21:01:18.7636502Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 3072m"
+    },
+    {
+      "start_utf16": 4613634,
+      "end_utf16_exclusive": 4613810,
+      "line": "2026-12-05T21:01:18.8630769Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 3328m"
+    },
+    {
+      "start_utf16": 4613811,
+      "end_utf16_exclusive": 4613987,
+      "line": "2026-12-05T21:01:18.9635269Z [21:01:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 3584m"
+    },
+    {
+      "start_utf16": 4613988,
+      "end_utf16_exclusive": 4614164,
+      "line": "2026-12-05T21:01:19.1664957Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 3840m"
+    },
+    {
+      "start_utf16": 4614165,
+      "end_utf16_exclusive": 4614341,
+      "line": "2026-12-05T21:01:19.1694273Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 4096m"
+    },
+    {
+      "start_utf16": 4614342,
+      "end_utf16_exclusive": 4614518,
+      "line": "2026-12-05T21:01:19.2634495Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 4352m"
+    },
+    {
+      "start_utf16": 4614519,
+      "end_utf16_exclusive": 4614695,
+      "line": "2026-12-05T21:01:19.3630444Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 4608m"
+    },
+    {
+      "start_utf16": 4614696,
+      "end_utf16_exclusive": 4614872,
+      "line": "2026-12-05T21:01:19.4642715Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 4864m"
+    },
+    {
+      "start_utf16": 4614873,
+      "end_utf16_exclusive": 4615049,
+      "line": "2026-12-05T21:01:19.5630384Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 5120m"
+    },
+    {
+      "start_utf16": 4615050,
+      "end_utf16_exclusive": 4615226,
+      "line": "2026-12-05T21:01:19.6686599Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 5376m"
+    },
+    {
+      "start_utf16": 4615227,
+      "end_utf16_exclusive": 4615403,
+      "line": "2026-12-05T21:01:19.7630655Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 5632m"
+    },
+    {
+      "start_utf16": 4615404,
+      "end_utf16_exclusive": 4615580,
+      "line": "2026-12-05T21:01:19.8648828Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 5888m"
+    },
+    {
+      "start_utf16": 4615581,
+      "end_utf16_exclusive": 4615757,
+      "line": "2026-12-05T21:01:19.9634433Z [21:01:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 6144m"
+    },
+    {
+      "start_utf16": 4615758,
+      "end_utf16_exclusive": 4615934,
+      "line": "2026-12-05T21:01:20.0630903Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 6400m"
+    },
+    {
+      "start_utf16": 4615935,
+      "end_utf16_exclusive": 4616111,
+      "line": "2026-12-05T21:01:20.1684711Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 6656m"
+    },
+    {
+      "start_utf16": 4616112,
+      "end_utf16_exclusive": 4616288,
+      "line": "2026-12-05T21:01:20.2638665Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 6912m"
+    },
+    {
+      "start_utf16": 4616289,
+      "end_utf16_exclusive": 4616465,
+      "line": "2026-12-05T21:01:20.3632649Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 7168m"
+    },
+    {
+      "start_utf16": 4616466,
+      "end_utf16_exclusive": 4616642,
+      "line": "2026-12-05T21:01:20.4643758Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 7424m"
+    },
+    {
+      "start_utf16": 4616643,
+      "end_utf16_exclusive": 4616819,
+      "line": "2026-12-05T21:01:20.5630499Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 7680m"
+    },
+    {
+      "start_utf16": 4616820,
+      "end_utf16_exclusive": 4616996,
+      "line": "2026-12-05T21:01:20.6630864Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 7936m"
+    },
+    {
+      "start_utf16": 4616997,
+      "end_utf16_exclusive": 4617173,
+      "line": "2026-12-05T21:01:20.7630589Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native movement checkpoint 8192m"
+    },
+    {
+      "start_utf16": 4617174,
+      "end_utf16_exclusive": 4617360,
+      "line": "2026-12-05T21:01:20.8644642Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for metro_transfer leg 2"
+    },
+    {
+      "start_utf16": 4617361,
+      "end_utf16_exclusive": 4617530,
+      "line": "2026-12-05T21:01:20.9630603Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer leg 2 native client disembarked"
+    },
+    {
+      "start_utf16": 4617531,
+      "end_utf16_exclusive": 4617710,
+      "line": "2026-12-05T21:01:21.0634564Z [21:01:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for metro_transfer leg 2"
+    },
+    {
+      "start_utf16": 4618440,
+      "end_utf16_exclusive": 4618609,
+      "line": "2026-12-05T21:01:21.1634570Z [21:01:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg2_arrival screenshot"
+    },
+    {
+      "start_utf16": 4618610,
+      "end_utf16_exclusive": 4618780,
+      "line": "2026-12-05T21:01:21.1667745Z [21:01:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg2_arrival screenshot captured"
+    },
+    {
+      "start_utf16": 4618960,
+      "end_utf16_exclusive": 4619124,
+      "line": "2026-12-05T21:01:21.9642605Z [21:01:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed metro_transfer itinerary"
+    },
+    {
+      "start_utf16": 4619125,
+      "end_utf16_exclusive": 4619290,
+      "line": "2026-12-05T21:01:22.0644542Z [21:01:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after metro_transfer"
+    },
+    {
+      "start_utf16": 4619291,
+      "end_utf16_exclusive": 4619462,
+      "line": "2026-12-05T21:01:22.0653860Z [21:01:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated passenger_flight stops"
+    },
+    {
+      "start_utf16": 4619463,
+      "end_utf16_exclusive": 4619635,
+      "line": "2026-12-05T21:01:22.1630754Z [21:01:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only passenger_flight endpoint footprints"
+    },
+    {
+      "start_utf16": 4648232,
+      "end_utf16_exclusive": 4648398,
+      "line": "2026-12-05T21:01:40.9644343Z [21:01:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed passenger_flight endpoints"
+    },
+    {
+      "start_utf16": 4648399,
+      "end_utf16_exclusive": 4648584,
+      "line": "2026-12-05T21:01:41.0646898Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before passenger_flight tickets"
+    },
+    {
+      "start_utf16": 4648585,
+      "end_utf16_exclusive": 4648758,
+      "line": "2026-12-05T21:01:41.1630947Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real passenger_flight tickets lectern"
+    },
+    {
+      "start_utf16": 4649076,
+      "end_utf16_exclusive": 4649253,
+      "line": "2026-12-05T21:01:41.2665263Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight tickets physical lectern synchronized"
+    },
+    {
+      "start_utf16": 4651271,
+      "end_utf16_exclusive": 4651450,
+      "line": "2026-12-05T21:01:41.5630324Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight tickets native counter approach settled"
+    },
+    {
+      "start_utf16": 4652025,
+      "end_utf16_exclusive": 4652210,
+      "line": "2026-12-05T21:01:41.6631167Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight tickets actual client ray reaches its lectern"
+    },
+    {
+      "start_utf16": 4652211,
+      "end_utf16_exclusive": 4652381,
+      "line": "2026-12-05T21:01:41.6632613Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual passenger_flight tickets lectern"
+    },
+    {
+      "start_utf16": 4652929,
+      "end_utf16_exclusive": 4653102,
+      "line": "2026-12-05T21:01:41.7654435Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight tickets authenticated menu opened"
+    },
+    {
+      "start_utf16": 4653103,
+      "end_utf16_exclusive": 4653285,
+      "line": "2026-12-05T21:01:41.7673779Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for passenger_flight tickets"
+    },
+    {
+      "start_utf16": 4653286,
+      "end_utf16_exclusive": 4653457,
+      "line": "2026-12-05T21:01:41.8664559Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight tickets requested section ready"
+    },
+    {
+      "start_utf16": 4653458,
+      "end_utf16_exclusive": 4653622,
+      "line": "2026-12-05T21:01:42.0631800Z [21:01:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual passenger_flight departures"
+    },
+    {
+      "start_utf16": 4653883,
+      "end_utf16_exclusive": 4654064,
+      "line": "2026-12-05T21:01:42.6653861Z [21:01:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record passenger_flight native wallet and existing tickets"
+    },
+    {
+      "start_utf16": 4654065,
+      "end_utf16_exclusive": 4654222,
+      "line": "2026-12-05T21:01:42.7634868Z [21:01:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual passenger_flight ticket"
+    },
+    {
+      "start_utf16": 4654529,
+      "end_utf16_exclusive": 4654691,
+      "line": "2026-12-05T21:01:43.6701524Z [21:01:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid passenger_flight ticket"
+    },
+    {
+      "start_utf16": 4655232,
+      "end_utf16_exclusive": 4655397,
+      "line": "2026-12-05T21:01:43.8634231Z [21:01:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_ticket screenshot"
+    },
+    {
+      "start_utf16": 4655398,
+      "end_utf16_exclusive": 4655564,
+      "line": "2026-12-05T21:01:44.1637674Z [21:01:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight_ticket screenshot captured"
+    },
+    {
+      "start_utf16": 4655740,
+      "end_utf16_exclusive": 4655897,
+      "line": "2026-12-05T21:01:44.6642271Z [21:01:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close passenger_flight ticket menu"
+    },
+    {
+      "start_utf16": 4656399,
+      "end_utf16_exclusive": 4656577,
+      "line": "2026-12-05T21:01:44.8674413Z [21:01:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated passenger_flight origin platform"
+    },
+    {
+      "start_utf16": 4656578,
+      "end_utf16_exclusive": 4656746,
+      "line": "2026-12-05T21:01:44.8675718Z [21:01:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight actual platform synchronized"
+    },
+    {
+      "start_utf16": 4656747,
+      "end_utf16_exclusive": 4656920,
+      "line": "2026-12-05T21:01:44.8677131Z [21:01:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid passenger_flight leg 1 departure"
+    },
+    {
+      "start_utf16": 4656921,
+      "end_utf16_exclusive": 4657112,
+      "line": "2026-12-05T21:01:45.1646375Z [21:01:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for passenger_flight leg 1"
+    },
+    {
+      "start_utf16": 4774031,
+      "end_utf16_exclusive": 4774217,
+      "line": "2026-12-05T21:03:20.9630290Z [21:03:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for passenger_flight leg 1"
+    },
+    {
+      "start_utf16": 4774218,
+      "end_utf16_exclusive": 4774401,
+      "line": "2026-12-05T21:03:21.0641491Z [21:03:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for passenger_flight leg 1"
+    },
+    {
+      "start_utf16": 4774402,
+      "end_utf16_exclusive": 4774573,
+      "line": "2026-12-05T21:03:21.0642826Z [21:03:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_leg1_boarded screenshot"
+    },
+    {
+      "start_utf16": 4774574,
+      "end_utf16_exclusive": 4774746,
+      "line": "2026-12-05T21:03:21.1635119Z [21:03:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight_leg1_boarded screenshot captured"
+    },
+    {
+      "start_utf16": 4774928,
+      "end_utf16_exclusive": 4775112,
+      "line": "2026-12-05T21:03:21.8630966Z [21:03:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for passenger_flight leg 1"
+    },
+    {
+      "start_utf16": 4779297,
+      "end_utf16_exclusive": 4779467,
+      "line": "2026-12-05T21:03:26.9630705Z [21:03:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_leg1_moving screenshot"
+    },
+    {
+      "start_utf16": 4779468,
+      "end_utf16_exclusive": 4779639,
+      "line": "2026-12-05T21:03:26.9631858Z [21:03:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight_leg1_moving screenshot captured"
+    },
+    {
+      "start_utf16": 4779820,
+      "end_utf16_exclusive": 4779997,
+      "line": "2026-12-05T21:03:27.7630527Z [21:03:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 256m"
+    },
+    {
+      "start_utf16": 4852156,
+      "end_utf16_exclusive": 4852363,
+      "line": "2026-12-05T21:03:39.9684703Z [21:03:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 256m checkpoint"
+    },
+    {
+      "start_utf16": 4852364,
+      "end_utf16_exclusive": 4852541,
+      "line": "2026-12-05T21:03:40.0630601Z [21:03:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 512m"
+    },
+    {
+      "start_utf16": 4865894,
+      "end_utf16_exclusive": 4866101,
+      "line": "2026-12-05T21:04:08.4681726Z [21:04:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 512m checkpoint"
+    },
+    {
+      "start_utf16": 4866102,
+      "end_utf16_exclusive": 4866279,
+      "line": "2026-12-05T21:04:08.5654435Z [21:04:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 768m"
+    },
+    {
+      "start_utf16": 4866280,
+      "end_utf16_exclusive": 4866487,
+      "line": "2026-12-05T21:04:08.7634994Z [21:04:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 768m checkpoint"
+    },
+    {
+      "start_utf16": 4866488,
+      "end_utf16_exclusive": 4866666,
+      "line": "2026-12-05T21:04:08.8638207Z [21:04:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 1024m"
+    },
+    {
+      "start_utf16": 4866667,
+      "end_utf16_exclusive": 4866875,
+      "line": "2026-12-05T21:04:08.9654875Z [21:04:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 1024m checkpoint"
+    },
+    {
+      "start_utf16": 4866876,
+      "end_utf16_exclusive": 4867054,
+      "line": "2026-12-05T21:04:08.9674427Z [21:04:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 1280m"
+    },
+    {
+      "start_utf16": 4876180,
+      "end_utf16_exclusive": 4876388,
+      "line": "2026-12-05T21:04:31.8701922Z [21:04:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 1280m checkpoint"
+    },
+    {
+      "start_utf16": 4876389,
+      "end_utf16_exclusive": 4876567,
+      "line": "2026-12-05T21:04:32.0630812Z [21:04:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 1536m"
+    },
+    {
+      "start_utf16": 4881027,
+      "end_utf16_exclusive": 4881235,
+      "line": "2026-12-05T21:05:22.6656737Z [21:05:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 1536m checkpoint"
+    },
+    {
+      "start_utf16": 4881236,
+      "end_utf16_exclusive": 4881414,
+      "line": "2026-12-05T21:05:22.8635892Z [21:05:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 1792m"
+    },
+    {
+      "start_utf16": 4881415,
+      "end_utf16_exclusive": 4881623,
+      "line": "2026-12-05T21:05:22.9634923Z [21:05:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 1792m checkpoint"
+    },
+    {
+      "start_utf16": 4881624,
+      "end_utf16_exclusive": 4881802,
+      "line": "2026-12-05T21:05:23.0630632Z [21:05:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 2048m"
+    },
+    {
+      "start_utf16": 4890683,
+      "end_utf16_exclusive": 4890891,
+      "line": "2026-12-05T21:06:29.8630667Z [21:06:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 2048m checkpoint"
+    },
+    {
+      "start_utf16": 4890892,
+      "end_utf16_exclusive": 4891070,
+      "line": "2026-12-05T21:06:29.8654534Z [21:06:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 2304m"
+    },
+    {
+      "start_utf16": 4891071,
+      "end_utf16_exclusive": 4891279,
+      "line": "2026-12-05T21:06:29.9644586Z [21:06:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 2304m checkpoint"
+    },
+    {
+      "start_utf16": 4891280,
+      "end_utf16_exclusive": 4891458,
+      "line": "2026-12-05T21:06:30.0644606Z [21:06:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "start_utf16": 4896060,
+      "end_utf16_exclusive": 4896268,
+      "line": "2026-12-05T21:07:05.5674722Z [21:07:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 2560m checkpoint"
+    },
+    {
+      "start_utf16": 4896269,
+      "end_utf16_exclusive": 4896447,
+      "line": "2026-12-05T21:07:05.6664587Z [21:07:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 2816m"
+    },
+    {
+      "start_utf16": 4901244,
+      "end_utf16_exclusive": 4901452,
+      "line": "2026-12-05T21:07:28.7686042Z [21:07:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 2816m checkpoint"
+    },
+    {
+      "start_utf16": 4901453,
+      "end_utf16_exclusive": 4901631,
+      "line": "2026-12-05T21:07:28.8654572Z [21:07:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 3072m"
+    },
+    {
+      "start_utf16": 4910513,
+      "end_utf16_exclusive": 4910721,
+      "line": "2026-12-05T21:08:13.1704186Z [21:08:13] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 3072m checkpoint"
+    },
+    {
+      "start_utf16": 4910722,
+      "end_utf16_exclusive": 4910900,
+      "line": "2026-12-05T21:08:13.2633595Z [21:08:13] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 3328m"
+    },
+    {
+      "start_utf16": 4915334,
+      "end_utf16_exclusive": 4915542,
+      "line": "2026-12-05T21:08:33.3702889Z [21:08:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 3328m checkpoint"
+    },
+    {
+      "start_utf16": 4915543,
+      "end_utf16_exclusive": 4915721,
+      "line": "2026-12-05T21:08:33.5656498Z [21:08:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 3584m"
+    },
+    {
+      "start_utf16": 4915722,
+      "end_utf16_exclusive": 4915930,
+      "line": "2026-12-05T21:08:33.8630699Z [21:08:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 3584m checkpoint"
+    },
+    {
+      "start_utf16": 4915931,
+      "end_utf16_exclusive": 4916109,
+      "line": "2026-12-05T21:08:33.8654040Z [21:08:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 3840m"
+    },
+    {
+      "start_utf16": 4920711,
+      "end_utf16_exclusive": 4920919,
+      "line": "2026-12-05T21:08:49.6634739Z [21:08:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 3840m checkpoint"
+    },
+    {
+      "start_utf16": 4920920,
+      "end_utf16_exclusive": 4921098,
+      "line": "2026-12-05T21:08:49.7630560Z [21:08:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4096m"
+    },
+    {
+      "start_utf16": 4925541,
+      "end_utf16_exclusive": 4925749,
+      "line": "2026-12-05T21:08:58.8715829Z [21:08:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4096m checkpoint"
+    },
+    {
+      "start_utf16": 4925750,
+      "end_utf16_exclusive": 4925928,
+      "line": "2026-12-05T21:08:58.9630953Z [21:08:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4352m"
+    },
+    {
+      "start_utf16": 4925929,
+      "end_utf16_exclusive": 4926137,
+      "line": "2026-12-05T21:08:59.4630932Z [21:08:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4352m checkpoint"
+    },
+    {
+      "start_utf16": 4926138,
+      "end_utf16_exclusive": 4926316,
+      "line": "2026-12-05T21:08:59.4654363Z [21:08:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4608m"
+    },
+    {
+      "start_utf16": 4926317,
+      "end_utf16_exclusive": 4926525,
+      "line": "2026-12-05T21:09:00.5634798Z [21:09:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4608m checkpoint"
+    },
+    {
+      "start_utf16": 4926526,
+      "end_utf16_exclusive": 4926704,
+      "line": "2026-12-05T21:09:00.6654635Z [21:09:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4864m"
+    },
+    {
+      "start_utf16": 4926705,
+      "end_utf16_exclusive": 4926913,
+      "line": "2026-12-05T21:09:01.0644589Z [21:09:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4864m checkpoint"
+    },
+    {
+      "start_utf16": 4926914,
+      "end_utf16_exclusive": 4927092,
+      "line": "2026-12-05T21:09:01.1654482Z [21:09:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5120m"
+    },
+    {
+      "start_utf16": 4927093,
+      "end_utf16_exclusive": 4927301,
+      "line": "2026-12-05T21:09:02.1631356Z [21:09:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5120m checkpoint"
+    },
+    {
+      "start_utf16": 4927302,
+      "end_utf16_exclusive": 4927480,
+      "line": "2026-12-05T21:09:02.1632760Z [21:09:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5376m"
+    },
+    {
+      "start_utf16": 4927481,
+      "end_utf16_exclusive": 4927689,
+      "line": "2026-12-05T21:09:05.5634671Z [21:09:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5376m checkpoint"
+    },
+    {
+      "start_utf16": 4927690,
+      "end_utf16_exclusive": 4927868,
+      "line": "2026-12-05T21:09:05.6675041Z [21:09:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5632m"
+    },
+    {
+      "start_utf16": 4937175,
+      "end_utf16_exclusive": 4937383,
+      "line": "2026-12-05T21:09:33.2642723Z [21:09:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5632m checkpoint"
+    },
+    {
+      "start_utf16": 4937384,
+      "end_utf16_exclusive": 4937562,
+      "line": "2026-12-05T21:09:33.2664204Z [21:09:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5888m"
+    },
+    {
+      "start_utf16": 4946429,
+      "end_utf16_exclusive": 4946637,
+      "line": "2026-12-05T21:10:49.5654551Z [21:10:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5888m checkpoint"
+    },
+    {
+      "start_utf16": 4946638,
+      "end_utf16_exclusive": 4946816,
+      "line": "2026-12-05T21:10:49.6630738Z [21:10:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6144m"
+    },
+    {
+      "start_utf16": 4946817,
+      "end_utf16_exclusive": 4947025,
+      "line": "2026-12-05T21:10:56.2635455Z [21:10:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6144m checkpoint"
+    },
+    {
+      "start_utf16": 4947026,
+      "end_utf16_exclusive": 4947204,
+      "line": "2026-12-05T21:10:56.3664840Z [21:10:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6400m"
+    },
+    {
+      "start_utf16": 4947205,
+      "end_utf16_exclusive": 4947413,
+      "line": "2026-12-05T21:10:56.7634621Z [21:10:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6400m checkpoint"
+    },
+    {
+      "start_utf16": 4947414,
+      "end_utf16_exclusive": 4947592,
+      "line": "2026-12-05T21:10:56.8672954Z [21:10:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6656m"
+    },
+    {
+      "start_utf16": 4961070,
+      "end_utf16_exclusive": 4961278,
+      "line": "2026-12-05T21:11:48.2635791Z [21:11:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6656m checkpoint"
+    },
+    {
+      "start_utf16": 4961279,
+      "end_utf16_exclusive": 4961457,
+      "line": "2026-12-05T21:11:48.3644604Z [21:11:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6912m"
+    },
+    {
+      "start_utf16": 4961458,
+      "end_utf16_exclusive": 4961666,
+      "line": "2026-12-05T21:11:48.5643799Z [21:11:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6912m checkpoint"
+    },
+    {
+      "start_utf16": 4961667,
+      "end_utf16_exclusive": 4961845,
+      "line": "2026-12-05T21:11:48.6643183Z [21:11:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 7168m"
+    },
+    {
+      "start_utf16": 4970688,
+      "end_utf16_exclusive": 4970896,
+      "line": "2026-12-05T21:12:34.9642746Z [21:12:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 7168m checkpoint"
+    },
+    {
+      "start_utf16": 4970897,
+      "end_utf16_exclusive": 4971075,
+      "line": "2026-12-05T21:12:34.9645596Z [21:12:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 7424m"
+    },
+    {
+      "start_utf16": 4988757,
+      "end_utf16_exclusive": 4988965,
+      "line": "2026-12-05T21:13:46.1657546Z [21:13:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 7424m checkpoint"
+    },
+    {
+      "start_utf16": 4988966,
+      "end_utf16_exclusive": 4989144,
+      "line": "2026-12-05T21:13:46.2644526Z [21:13:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 7680m"
+    },
+    {
+      "start_utf16": 4989145,
+      "end_utf16_exclusive": 4989353,
+      "line": "2026-12-05T21:13:51.6635127Z [21:13:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 7680m checkpoint"
+    },
+    {
+      "start_utf16": 4989354,
+      "end_utf16_exclusive": 4989532,
+      "line": "2026-12-05T21:13:51.6654595Z [21:13:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 7936m"
+    },
+    {
+      "start_utf16": 5003002,
+      "end_utf16_exclusive": 5003210,
+      "line": "2026-12-05T21:14:18.1699007Z [21:14:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 7936m checkpoint"
+    },
+    {
+      "start_utf16": 5003211,
+      "end_utf16_exclusive": 5003389,
+      "line": "2026-12-05T21:14:18.1724204Z [21:14:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 8192m"
+    },
+    {
+      "start_utf16": 5003390,
+      "end_utf16_exclusive": 5003598,
+      "line": "2026-12-05T21:14:24.4644785Z [21:14:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 8192m checkpoint"
+    },
+    {
+      "start_utf16": 5003599,
+      "end_utf16_exclusive": 5003787,
+      "line": "2026-12-05T21:14:24.5644798Z [21:14:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for passenger_flight leg 1"
+    },
+    {
+      "start_utf16": 5018102,
+      "end_utf16_exclusive": 5018273,
+      "line": "2026-12-05T21:14:42.9633397Z [21:14:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native client disembarked"
+    },
+    {
+      "start_utf16": 5018274,
+      "end_utf16_exclusive": 5018455,
+      "line": "2026-12-05T21:14:42.9635045Z [21:14:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for passenger_flight leg 1"
+    },
+    {
+      "start_utf16": 5019184,
+      "end_utf16_exclusive": 5019355,
+      "line": "2026-12-05T21:14:43.1630657Z [21:14:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_leg1_arrival screenshot"
+    },
+    {
+      "start_utf16": 5019356,
+      "end_utf16_exclusive": 5019528,
+      "line": "2026-12-05T21:14:43.1654391Z [21:14:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight_leg1_arrival screenshot captured"
+    },
+    {
+      "start_utf16": 5019710,
+      "end_utf16_exclusive": 5019876,
+      "line": "2026-12-05T21:14:44.2630616Z [21:14:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed passenger_flight itinerary"
+    },
+    {
+      "start_utf16": 5019877,
+      "end_utf16_exclusive": 5020044,
+      "line": "2026-12-05T21:14:44.2632658Z [21:14:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after passenger_flight"
+    },
+    {
+      "start_utf16": 5020045,
+      "end_utf16_exclusive": 5020215,
+      "line": "2026-12-05T21:14:44.3630377Z [21:14:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated private_charter stops"
+    },
+    {
+      "start_utf16": 5020216,
+      "end_utf16_exclusive": 5020387,
+      "line": "2026-12-05T21:14:44.4656014Z [21:14:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only private_charter endpoint footprints"
+    },
+    {
+      "start_utf16": 5049339,
+      "end_utf16_exclusive": 5049504,
+      "line": "2026-12-05T21:14:57.6714684Z [21:14:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed private_charter endpoints"
+    },
+    {
+      "start_utf16": 5049505,
+      "end_utf16_exclusive": 5049689,
+      "line": "2026-12-05T21:14:57.7630598Z [21:14:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before private_charter tickets"
+    },
+    {
+      "start_utf16": 5049690,
+      "end_utf16_exclusive": 5049862,
+      "line": "2026-12-05T21:14:57.8630830Z [21:14:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real private_charter tickets lectern"
+    },
+    {
+      "start_utf16": 5050175,
+      "end_utf16_exclusive": 5050351,
+      "line": "2026-12-05T21:14:57.9645076Z [21:14:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets physical lectern synchronized"
+    },
+    {
+      "start_utf16": 5050352,
+      "end_utf16_exclusive": 5050530,
+      "line": "2026-12-05T21:14:57.9674452Z [21:14:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets native counter approach settled"
+    },
+    {
+      "start_utf16": 5051096,
+      "end_utf16_exclusive": 5051280,
+      "line": "2026-12-05T21:14:58.0699449Z [21:14:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets actual client ray reaches its lectern"
+    },
+    {
+      "start_utf16": 5051281,
+      "end_utf16_exclusive": 5051450,
+      "line": "2026-12-05T21:14:58.1643170Z [21:14:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual private_charter tickets lectern"
+    },
+    {
+      "start_utf16": 5051989,
+      "end_utf16_exclusive": 5052161,
+      "line": "2026-12-05T21:14:58.1647418Z [21:14:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets authenticated menu opened"
+    },
+    {
+      "start_utf16": 5052162,
+      "end_utf16_exclusive": 5052343,
+      "line": "2026-12-05T21:14:58.2654591Z [21:14:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for private_charter tickets"
+    },
+    {
+      "start_utf16": 5052344,
+      "end_utf16_exclusive": 5052514,
+      "line": "2026-12-05T21:14:58.3630850Z [21:14:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets requested section ready"
+    },
+    {
+      "start_utf16": 5052515,
+      "end_utf16_exclusive": 5052678,
+      "line": "2026-12-05T21:14:58.5644562Z [21:14:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual private_charter departures"
+    },
+    {
+      "start_utf16": 5052948,
+      "end_utf16_exclusive": 5053125,
+      "line": "2026-12-05T21:14:59.3683347Z [21:14:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for a real empty charter aircraft with open doors"
+    }
+  ]
+}

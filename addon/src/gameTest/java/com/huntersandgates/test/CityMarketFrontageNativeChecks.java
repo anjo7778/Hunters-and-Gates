@@ -55,8 +55,20 @@ final class CityMarketFrontageNativeChecks {
                 "native_public_api","PlatMap.placeSpecificClip(CityWorldGenerator,Odds,Clipboard)","fixture_seed",SEED,
                 "terrain_fixture","detached native ShapeProvider_Normal subclass; river and deep-ocean extensions are not active"));
 
-        var layout=discoverLayout(market);
+        var discovered=discoverLayout(market);
         var base=new Fixture(CityWorldSettingsData.DEFAULT);
+        // Give the refused role to the site the real native control selects. Consecutive fresh seeds do
+        // not guarantee selection of a preassigned site; no private fit-list or RNG model is substituted.
+        long selectingSeed=0L;
+        var candidates=List.of(discovered.first,discovered.second);
+        var control=arrange(base,discovered,candidates,true);
+        var controlBefore=Snapshot.capture(control);
+        require(control.placeSpecificClip(control.generator,new Odds(selectingSeed),market),"Two legal native candidates were not selectable");
+        var selected=selectedSite(control,market);
+        placed(control,controlBefore,market,selected,true);
+        require(selected.equals(discovered.first)||selected.equals(discovered.second),"Native selection escaped the two prepared candidates");
+        var other=selected.equals(discovered.first)?discovered.second:discovered.first;
+        var layout=new Layout(discovered.originX,discovered.originZ,selected,other);
         var noRoad=arrange(base,layout,List.of(layout.first),false);
         require(count(noRoad,RoadLot.class)==0&&count(noRoad,RoundaboutCenterLot.class)==0,"No-road control contains a native road");
         rejected(checks,"no_road_rejected_without_mutation",noRoad,market,layout.first,Map.of("actual_road_lots",0,"roundabout_centers",0));
@@ -97,21 +109,10 @@ final class CityMarketFrontageNativeChecks {
         require(legal.placeSpecificClip(legal.generator,new Odds(0),market),"Legal actual-road market placement returned false");
         record(checks,"actual_road_places_complete_market",placed(legal,legalBefore,market,layout.first,true));
 
-        // Observe a native seed that really chooses the first of two legal sites, then make only that site
-        // unavailable. This is a black-box selection control, not a reconstruction of the private fit list.
-        long selectingSeed=-1;
-        for(int seed=0;seed<32&&selectingSeed<0;seed++){
-            var control=arrange(base,layout,List.of(layout.first,layout.second),true);
-            var before=Snapshot.capture(control);
-            require(control.placeSpecificClip(control.generator,new Odds(seed),market),"Two legal native candidates were not selectable");
-            var selected=selectedSite(control,market);
-            placed(control,before,market,selected,true);
-            require(selected.equals(layout.first)||selected.equals(layout.second),"Native selection escaped the two prepared candidates");
-            if(selected.equals(layout.first))selectingSeed=seed;
-        }
-        require(selectingSeed>=0,"Bounded native control never selected the candidate used for the refusal regression");
+        // Repeat the observed native selection with the same seed, making only its selected site
+        // unavailable. The other candidate must pass the original complete-footprint/mutation checks.
         var competing=new Fixture(CityWorldSettingsData.DEFAULT);
-        var competition=arrange(competing,layout,List.of(layout.first,layout.second),true);
+        var competition=arrange(competing,layout,candidates,true);
         try(var reservation=reserve(competing,layout,layout.first.last())){
             require(refusedCount(competition,layout.first,2)==1&&refusedCount(competition,layout.second,2)==0,"Competition must retain one fully unreserved native candidate");
             var before=Snapshot.capture(competition);

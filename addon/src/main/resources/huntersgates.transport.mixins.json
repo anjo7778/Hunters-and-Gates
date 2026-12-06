@@ -9,6 +9,8 @@
     "MtrSimulatorsAccessor",
     "MtrServerClockMixin",
     "MtrVehicleSnapshotClockMixin",
+    "MtrPathDataFallbackGeometryMixin",
+    "MtrRailFallbackGeometryMixin",
     "MtrPassengerPacketMixin",
     "MtrTrainDepartureMixin",
     "MtrPlayerTickMixin"
@@ -19,6 +21,7 @@
   "client": [
     "MtrClientClockMixin",
     "MtrClientVehicleClockMixin",
-    "MtrClientRidingAccessor"
+    "MtrClientRidingAccessor",
+    "MtrClientBoardingMixin"
   ]
 }

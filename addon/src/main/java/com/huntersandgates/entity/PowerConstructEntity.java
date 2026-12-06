@@ -1,5 +1,8 @@
 package com.huntersandgates.entity;
 
+import com.huntersandgates.destruction.DestructionProfile;
+import com.huntersandgates.destruction.DestructionService;
+import java.nio.charset.StandardCharsets;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.integration.NativeHunterAccess;
@@ -374,7 +377,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
         setPos(end);
         projectilePathLeft=Math.max(0,projectilePathLeft-start.distanceTo(end));
         face(getDeltaMovement());
-        if (end.distanceToSqr(fullEnd) > .0001) { discard(); return; }
+        if (end.distanceToSqr(fullEnd) > .0001) {
+            terrainImpact(player,end,getDeltaMovement());
+            discard(); return;
+        }
         if (age % 2 == 0) level.sendParticles(kind()==SPELL?com.huntersandgates.platform.FamilyParticles.ambient(family()):kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
                 getX(), getY(), getZ(), kind()==SPELL?3:1, .04, .04, .04, .01);
     }
@@ -396,7 +402,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
         }
         projectileCorridors.addAll(advance.crossed());projectilePathLeft=Math.max(0,projectilePathLeft-advance.consumed());
         setPos(advance.end());setDeltaMovement(advance.direction().scale(speed));face(advance.direction());
-        if(advance.ended()){discard();return;}
+        if(advance.ended()){
+            // Route exhaustion is not a collision. Only an actual clipped terminal face may breach.
+            Vec3 probe=advance.end().add(advance.direction().scale(.05));
+            if(projectilePathLeft>.0001&&PowerCombat.blockedEnd(level,this,advance.end(),probe).distanceToSqr(probe)>.000001)
+                terrainImpact(player,advance.end(),advance.direction());
+            discard();return;
+        }
         if(age%2==0)level.sendParticles(ParticleTypes.END_ROD,getX(),getY(),getZ(),1,.04,.04,.04,.01);
     }
 
@@ -450,9 +462,29 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 victims.values().forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);
                             else if(profiled)SansBlasterProfiles.aroundHit(player,target,lease,slot,()->com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease));
                             else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);});
+                // Queue the admitted shot after entity combat; keep routed legs separate.
+                if(terrainActive(player))for(int i=0;i<paths.size();i++){
+                    var path=paths.get(i);
+                    DestructionService.beam(player,terrainId("beam:"+slot+":"+i),path.start(),path.end(),
+                            DestructionProfile.BEAM,Math.max(.35,.45*width),damage);
+                }
             }
         }
         if (age >= chargeTicks+durationTicks) discard();
+    }
+
+    private boolean terrainActive(LivingEntity player){
+        return !isRemoved()&&player.isAlive()&&(lease==null||lease.valid(player))
+                &&PowerCombat.isCurrentSession(player,castSession)&&PowerCombat.canUseAbility(player,abilityId);
+    }
+    private UUID terrainId(String phase){
+        return UUID.nameUUIDFromBytes((getUUID()+":"+phase).getBytes(StandardCharsets.UTF_8));
+    }
+    private void terrainImpact(LivingEntity player,Vec3 contact,Vec3 direction){
+        if(!terrainActive(player))return;
+        boolean fire=familyId.equals("fire");
+        DestructionService.impact(player,terrainId("projectile"),contact.add(direction.normalize().scale(.02)),
+                fire?DestructionProfile.FIRE:DestructionProfile.FRAIL_BREACH,fire?.9:.6,damage);
     }
 
     private void face(Vec3 direction) {

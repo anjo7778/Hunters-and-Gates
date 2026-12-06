@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source_commit": "50afdd63e75d337c14952903e9c6c541a41483d2",
+  "source_tree": "a2cfd686ebb781a86fc8976c4469d30774953ebe",
+  "base_commit": "e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28",
+  "native_cases": 454,
+  "native_failures": 0,
+  "unit_cases": 433,
+  "unit_failures": 0,
+  "python_cases": 361,
+  "python_failures": 0,
+  "native_process_exit": 0,
+  "profile": "fullPackRuntime=true, ordinary native runtime, optional Society present",
+  "max_native_heap_bytes": 2147483648,
+  "native_active_processors": 2,
+  "original_log_sha256": "f31ce2669bdc717cf49e136265200e9f006cb69506b1ff92317429db01a89470",
+  "original_xml_sha256": "12855313a84bcc693e55e40101851a2ade6e7b60005544ff474e07361d2c0b18",
+  "retained_scrubbed_log_sha256": "2ba96fa3e925b7467b5269f327684997871dce228e59e1d0b4792c64060cb3f4",
+  "scope": "Initial source before final measurement-freshness hardening; no rendered-client or Phase8 final acceptance"
+}

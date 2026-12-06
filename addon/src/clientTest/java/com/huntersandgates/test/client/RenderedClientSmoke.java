@@ -474,6 +474,7 @@ public final class RenderedClientSmoke {
         countryPlan();
         action("audit actual native key mappings", () -> Phase2AppearanceProbe.auditControls(mc));
         controlReviewPlan();
+        integrationDiagnosticsPlan();
         action("import classic 64px fixture", () -> Phase2AppearanceProbe.install(mc, output, 64, false));
         waitTicks("render 64px appearance", 30);
         action("capture classic 64px appearance", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_64_classic"));
@@ -1213,6 +1214,11 @@ public final class RenderedClientSmoke {
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
+        action("request diagnostics through actual rejoined connection", () -> IntegrationDiagnosticClientProbe.rejoin(mc));
+        waitFor("rejoined diagnostics receive current owner observations", () -> IntegrationDiagnosticClientProbe.ready(mc));
+        action("show rejoined diagnostics at ordinary GUI scale", () -> IntegrationDiagnosticClientProbe.scale(mc, 2));
+        screenCapture("integration_diagnostics_rejoined");
+        action("restore rejoined diagnostics view without edits", () -> IntegrationDiagnosticClientProbe.finishRejoin(mc));
         serverAction("native emergency quest rule survives actual rejoin", p -> observeNativeEmergencyQuestFixture(p,"rejoined"));
         waitFor("saved selected appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
         serverAction("equip rejoined unarmored contour fixture",p->Phase2AppearanceProbe.equipContour(p,false));
@@ -3790,6 +3796,37 @@ public final class RenderedClientSmoke {
         waitFor(captureId + " rendered screenshot", () -> screenshots.containsKey(captureId));
     }
 
+    private void integrationDiagnosticsPlan() {
+        action("request diagnostics through actual native command", () -> IntegrationDiagnosticClientProbe.begin(mc));
+        waitFor("diagnostics receive authenticated owner observations", () -> IntegrationDiagnosticClientProbe.ready(mc));
+        action("check native diagnostics are read only and non pausing", () -> IntegrationDiagnosticClientProbe.opened(mc));
+        action("show diagnostics at desktop GUI scale", () -> IntegrationDiagnosticClientProbe.scale(mc, 1));
+        screenCapture("integration_diagnostics_wide");
+        action("show diagnostics at ordinary GUI scale", () -> IntegrationDiagnosticClientProbe.scale(mc, 2));
+        screenCapture("integration_diagnostics_compact");
+        action("page actual native diagnostic rows", () -> IntegrationDiagnosticClientProbe.page(mc, true));
+        screenCapture("integration_diagnostics_page2");
+        action("return to first native diagnostic page", () -> IntegrationDiagnosticClientProbe.page(mc, false));
+        action("select native transport diagnostics", () -> IntegrationDiagnosticClientProbe.section(mc, "TRANSPORT"));
+        screenCapture("integration_diagnostics_transport");
+        action("select native saved state observations", () -> IntegrationDiagnosticClientProbe.section(mc, "SAVES"));
+        screenCapture("integration_diagnostics_saves");
+        action("select actual native key conflicts", () -> IntegrationDiagnosticClientProbe.section(mc, "CONTROLS"));
+        screenCapture("integration_diagnostics_controls");
+        action("filter actual diagnostic issues", () -> {
+            IntegrationDiagnosticClientProbe.section(mc, "ALL"); IntegrationDiagnosticClientProbe.issues(mc, true);
+        });
+        screenCapture("integration_diagnostics_issues");
+        action("refresh diagnostics through production correlated payload", () -> {
+            IntegrationDiagnosticClientProbe.issues(mc, false); IntegrationDiagnosticClientProbe.refresh(mc);
+        });
+        waitFor("current diagnostic reply replaces retained snapshot", () -> IntegrationDiagnosticClientProbe.refreshed(mc));
+        action("verify real refresh and rejected stale handler identity", () -> IntegrationDiagnosticClientProbe.recordRefresh(mc));
+        screenCapture("integration_diagnostics_refreshed");
+        action("open native key editor from diagnostics without edits", () -> IntegrationDiagnosticClientProbe.nativeEditor(mc));
+        action("restore diagnostic viewport and original bindings", () -> IntegrationDiagnosticClientProbe.finish(mc));
+    }
+
     private void controlReviewPlan(){
         action("open settings for native control review",()->ControlReviewProbe.begin(mc));
         waitFor("control review settings receive native world snapshot",()->mc.screen instanceof PowerSettingsScreen screen
@@ -4724,6 +4761,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof com.huntersandgates.client.PhoneMapScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.IntegrationDiagnosticScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
@@ -5213,6 +5251,8 @@ public final class RenderedClientSmoke {
                         capture.put("source_ability",familyCaptureAbility);
                         capture.put("family_screen",Map.copyOf(details));
                         capture.put("viewpoint","actual production family management screen");
+                    } else if (mc.screen instanceof com.huntersandgates.client.settings.IntegrationDiagnosticScreen) {
+                        capture.putAll(IntegrationDiagnosticClientProbe.frame(mc));
                     } else if (mc.screen instanceof PowerSettingsScreen screen) {
                         capture.put("screen", "huntersgates_settings");
                         capture.put("page", screen.page().name());
@@ -5547,6 +5587,7 @@ public final class RenderedClientSmoke {
         restoreLootCamera();
         restoreArenaCamera();
         NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
+        IntegrationDiagnosticClientProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -5615,6 +5656,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase2_live_defense",LiveDefenseProbe.evidence());
             evidence.put("phase2_hand_lifecycle",NativeHandLifecycleProbe.evidence());
             evidence.put("phase2_controls",ControlReviewProbe.evidence());
+            evidence.put("integration_diagnostics", IntegrationDiagnosticClientProbe.evidence());
             evidence.put("phase2_appearance_panel",AppearancePanelProbe.evidence());
             evidence.put("phase2_render_budget",Phase2RenderBudgetProbe.evidence());
             evidence.put("checks", passed);

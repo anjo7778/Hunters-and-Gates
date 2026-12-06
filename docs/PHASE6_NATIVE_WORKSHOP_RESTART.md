@@ -162,6 +162,27 @@ qualification requires a clean checkout of the exact PR head, all six cuts and
 the requested actual Linux or Windows provider. A source review, partial matrix,
 timed-out JVM or killed host process cannot produce a complete acceptance.
 
+#### Original generation policy
+
+The controlled flat-world workshop fixture records an explicit disabled
+`ModernWorldSavedData` policy before creating its physical input checkpoint.
+That policy belongs to the original baseline and is saved before any custody
+work begins. Setup refuses an existing activation, an unreadable primary or
+recovery copy, or orphaned physical checkpoints. The production modern-world
+admission and save guards remain unchanged.
+
+Each reopened process must load the same healthy disabled policy from native
+SavedData. Its full decoded tag must equal the original fixture tag, and the
+original `data/huntersgates_modern_world.dat` hash must survive the baseline,
+interruption, host handoff, reload, verification and graceful shutdown. A missing,
+enabled, corrupt, reconstructed or changed policy fails qualification. The
+existing six crash cuts, original inventories and wallets, physical custody,
+independent process identities and replay windows retain their original checks.
+This policy describes controlled initial inputs; it does not claim a generated
+modern city or authorize retroactive construction. The added policy checks need
+fresh native runs on both required file providers; prior receipts are historical
+evidence for their recorded source only.
+
 #### Invocation
 
 From `addon/`, using the pinned Java 21 toolchain:

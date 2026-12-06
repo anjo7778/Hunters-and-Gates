@@ -24,7 +24,7 @@ class PreparationTests(unittest.TestCase):
         def generate(command, **kwargs):
             target = Path(command[-1])
             target.mkdir()
-            (target / "Staff.java").write_text("generated source\n")
+            (target / "Staff.java").write_bytes(b"generated source\n")
 
         with patch.object(provider, "git", side_effect=[provider.SOURCE, ""]), \
                 patch.object(provider.shutil, "which", return_value="node"), \
@@ -57,7 +57,12 @@ class PreparationTests(unittest.TestCase):
     def test_output_symlink_is_rejected_even_when_target_is_empty_or_missing(self):
         target = self.root / "elsewhere"
         target.mkdir()
-        self.output.symlink_to(target, target_is_directory=True)
+        try:
+            self.output.symlink_to(target, target_is_directory=True)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows symlink privilege is unavailable; native loader checks remain required")
+            raise
         with self.assertRaisesRegex(RuntimeError, "not owned"):
             self.prepare()
         self.assertEqual(list(target.iterdir()), [])

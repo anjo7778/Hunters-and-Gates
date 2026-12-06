@@ -308,6 +308,48 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryRecordsFundedSansOnlyAfterActualNativePayment(GameTestHelper helper)throws Exception{
+        fundedLaboratoryExperiment(helper,false);helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryCannotRecordARealPostAdmissionNativePaymentFailure(GameTestHelper helper)throws Exception{
+        fundedLaboratoryExperiment(helper,true);helper.succeed();
+    }
+
+    /** Qualification is initial component setup; payment is the genuine transformed SLR cast. */
+    private static void fundedLaboratoryExperiment(GameTestHelper helper,boolean drain)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.MASTER)){
+            fixture.buildArena();actor.state().Level=100;actor.state().prevLevel=100;
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(actor.player);
+            actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));
+            net.solocraft.util.CooldownManager.set(actor.player,"mana_refresh",12000);
+            actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
+            helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"A qualified Sans opens a real native laboratory session");
+            fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+            String id="sans_battle_trance";double before=net.solocraft.api.HunterMana.current(actor.player);int[] joined={0};
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> listener=event->{
+                if(event.getEntity() instanceof com.huntersandgates.families.sans.SansStanceController stance&&stance.ownedBy(actor.player)){
+                    joined[0]++;
+                    if(drain)helper.assertTrue(net.solocraft.api.HunterMana.spend(actor.player,(int)net.solocraft.api.HunterMana.current(actor.player)),"The join callback spends the real remaining native reserve");
+                }
+            };
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,listener);
+            try{
+                net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).name());
+            }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);}
+            var sources=fixture.level.getEntitiesOfClass(com.huntersandgates.families.sans.SansStanceController.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
+            boolean cooldown=net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id);
+            helper.assertTrue(joined[0]==1,"The actual native cast attempts exactly one counted stance admission");
+            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown");
+            else helper.assertTrue(sources.size()==1&&cooldown&&Math.abs(net.solocraft.api.HunterMana.current(actor.player)-(before-Math.ceil(net.solocraft.api.HunterMana.maximum(actor.player)*.1)))<.001,"One funded stance pays its exact native ten-percent price before cooldown and laboratory evidence");
+            TrainingService.stop(actor.player,true,"Funded laboratory integration complete");
+            var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();
+            helper.assertTrue(report.reason().contains(id)!=drain&&sources.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),"Only an actually paid ability enters this actor's report; session cleanup removes its source");
+        }
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void medicalDispatchCodecPreservesCrewPrivatePickupAndVehicleThroughBothLegs(GameTestHelper helper){
         var s=new TransportState();
@@ -549,7 +591,7 @@ public final class NativeSocietyCityLifeGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void civilianViewsKeepOneIndependentIdentityAcrossProximityAndNativeReload(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(2);
@@ -574,7 +616,7 @@ public final class NativeSocietyCityLifeGameTests {
         });
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(1);var person=fixture.state.civilians().iterator().next();
@@ -617,7 +659,7 @@ public final class NativeSocietyCityLifeGameTests {
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
-        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
+        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();var required=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
@@ -630,18 +672,16 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
-            helper.onEachTick(()->{
+            long readinessStarted=System.nanoTime();
+            NativeFixtureReadiness.run(helper,"native_residence",()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))),20,()->{
                 if(done[0])return;
-                try{
-                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
-                    if(!ready){helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status");return;}
-                    assertion.check(fixture,observer);cleanup.run();helper.succeed();
-                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
-            });
+                try{assertion.check(fixture,observer);cleanup.run();helper.succeed();}
+                catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
+            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,readinessStarted));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 

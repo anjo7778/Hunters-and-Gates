@@ -39,6 +39,7 @@
     "CivicHunterAuthorizationMixin",
     "CivicRaidOutcomeMixin",
     "CivicPlayerClearMixin",
+    "NativeGateCompletionHandoffMixin",
     "CivicOperationObservationMixin",
     "CommerceEquipmentMixin",
     "NpcArtifactGroundJumpMixin",

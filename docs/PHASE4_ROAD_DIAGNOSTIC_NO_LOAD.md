@@ -39,3 +39,9 @@ retains original XML/logs, exact fixture/source snapshots and SHA-256 digests.
 This bounded native observation test covers the sampler. Complete generated
 travel, all final-source acceptance jobs, publication and activation remain
 their separate required gates.
+
+The later complete optional-runtime batch found and corrected a test-only
+reflective lookup problem when Hunter Society is absent. Its
+[separate follow-up record](PHASE4_ROAD_DIAGNOSTIC_OPTIONAL_FIXTURE.md) preserves
+the failed batches and exact-signature fixture correction; the production
+sampler and all of this regression's assertions remain unchanged.

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "status": "EXPERIMENTAL - not an installed or published generator",
+  "license": "GPL-3.0-only",
+  "upstream": "https://github.com/Sablednah/CityWorld-ReForged",
+  "revision": "96353dc12247ed15cefcc4385f59e9b03e29149c",
+  "version": "7.3.1+hg.terrain.1",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "patch_sha256": "217906d407995300ff76184a726ca5b6cafebc5c103e383f95c7994394d2f303",
+  "modified_source_sha256": {
+    "build.gradle": "07c68989ed8d3919531bcbe65b2dd1f0e80ef78568097f53d721623ea1e11774",
+    "gradle.properties": "1df76f6e96d9cb09abee7866be9809a65e2bc4c3b4e7797a10755bc22474e9c8",
+    "src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java": "dbfed14261e3a6bbd1702d326dbead64b98c114ba1ab36ab1bbf6a03dd4ba218",
+    "src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java": "b8e4f750c58c8f8f73841006f2e865d05caee2e20fd7ee81bbb3e8b8b1f1e5e4",
+    "src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java": "cf28eb9e2d0978ea39252884664cdb76a9d8d8d12ccd9745b787946105be09d3",
+    "src/main/java/me/daddychurchill/CityWorld/worldgen/TellusTerrainBridge.java": "a6c136ce9345487bc81c34cb51b5ec5a5d0ee03445b22d3056222cece8163ab8",
+    "src/main/templates/META-INF/neoforge.mods.toml": "9421ab5460a98beb72cb5cf30e1f1c7e33a4e07ffef744ec86ceafe8e1e9182e"
+  }
+}

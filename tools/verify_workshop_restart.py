@@ -12,7 +12,10 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 CUTS = ("furnishing_intent", "fuel_witness", "staged_witness", "collecting_intent", "capture_witness", "released_markers")
 SHA = re.compile(r"[0-9a-f]{64}")
-PROFILE = "pack-cities-transport-society-no-tacz"
+PROFILE = "pack-cities-transport-society-legacy-city-provider-no-tacz"
+MODERN_POLICY_OWNER = "data/huntersgates_modern_world.dat"
+DISABLED_MODERN_POLICY = {"schema": 3, "policy": "modern_world_v3_ordered_feature_inputs", "enabled": False,
+                          "healthy": True, "cities": "", "roads": "", "facilities": "", "construction": "", "rail": ""}
 
 
 def require(condition: bool, message: str) -> None:
@@ -108,8 +111,15 @@ def verify_pair(fault: dict, resume: dict, host: dict, required_os: str | None =
     require(integer(resume, "finished_tick", 0, 2**63 - 1) >= cut_time,
             "Native world ticks did not recover the original custody clock")
     for field in ("same_native_world", "exact_native_owners_loaded", "exact_controller_checkpoint_loaded",
-                  "supplier_playerdata_loaded", "supplier_observer_loaded", "original_body_loaded"):
+                  "supplier_playerdata_loaded", "supplier_observer_loaded", "original_body_loaded", "modern_policy_loaded_exactly"):
         require(resume.get(field) is True, "Missing actual reload proof: " + field)
+    for row in (fault, resume):
+        policy = row.get("modern_generation_policy")
+        require(type(policy) is dict and policy == DISABLED_MODERN_POLICY
+                and type(policy.get("schema")) is int and policy.get("enabled") is False and policy.get("healthy") is True,
+                "Missing exact healthy disabled modern generation policy")
+    require(fault.get("modern_policy_saved_before_work") is True,
+            "Controlled physical setup did not retain its original generation policy before work")
     for field in ("original_hunter", "original_body", "original_supplier"):
         require(exact_uuid(fault.get(field)) == exact_uuid(resume.get(field)), "Native identity changed during restart: " + field)
     if cut not in {"furnishing_intent", "fuel_witness"}:
@@ -117,14 +127,18 @@ def verify_pair(fault: dict, resume: dict, host: dict, required_os: str | None =
     lots = fault.get("original_lots")
     require(type(lots) is list and len(lots) == 3 and len({exact_uuid(value) for value in lots}) == 3
             and lots == resume.get("original_lots"), "Paid original lot identities changed")
-    original = hashes(fault.get("fault_owner_sha256"), 7)
+    original = hashes(fault.get("fault_owner_sha256"), 8)
     require("level.dat" in original and any(key.startswith("playerdata/") for key in original)
             and "data/huntersgates_countries.dat" in original and "data/huntersgates_infrastructure.dat" in original
+            and MODERN_POLICY_OWNER in original
             and any(key.startswith("region/") for key in original) and any(key.startswith("entities/") for key in original),
-            "Missing native world, player, country or infrastructure owner")
-    require(original == hashes(host.get("before_resume_owner_sha256"), 7),
+            "Missing native world, player, country, infrastructure or generation policy owner")
+    baseline_owners = hashes(fault.get("baseline_owner_sha256"), 8)
+    require(baseline_owners.get(MODERN_POLICY_OWNER) == original[MODERN_POLICY_OWNER],
+            "Original generation policy changed before the custody interruption")
+    require(original == hashes(host.get("before_resume_owner_sha256"), 8),
             "Original native files were changed or replaced before the second JVM opened them")
-    loaded = hashes(resume.get("resume_owner_sha256"), 7)
+    loaded = hashes(resume.get("resume_owner_sha256"), 8)
     require(original.keys() == loaded.keys()
             and all(checksum == loaded[name] for name, checksum in original.items() if name != "level.dat"),
             "Original native owner, player or region files changed during actual reload")
@@ -138,8 +152,10 @@ def verify_pair(fault: dict, resume: dict, host: dict, required_os: str | None =
             "Missing exact native level.dat comparison across dedicated startup")
     last_played = integer(startup, "original_last_played", 1, 2**63 - 1)
     integer(startup, "loaded_last_played", last_played, 2**63 - 1)
-    hashes(resume.get("verified_pre_shutdown_owner_sha256"), 7)
-    hashes(host.get("after_resume_owner_sha256"), 5)
+    verified = hashes(resume.get("verified_pre_shutdown_owner_sha256"), 8)
+    shutdown = hashes(host.get("after_resume_owner_sha256"), 6)
+    require(verified.get(MODERN_POLICY_OWNER) == shutdown.get(MODERN_POLICY_OWNER) == original[MODERN_POLICY_OWNER],
+            "Original disabled generation policy changed during recovery or native shutdown")
     require(SHA.fullmatch(str(fault.get("fault_nbt_sha256", ""))) is not None
             and SHA.fullmatch(str(resume.get("result_nbt_sha256", ""))) is not None, "Missing original custody NBT receipt")
     integer(resume, "hunter_gold", 997, 997); integer(resume, "supplier_gold", 503, 503); integer(resume, "combat_xp", 0, 0)

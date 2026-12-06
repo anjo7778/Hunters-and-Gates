@@ -256,6 +256,64 @@ public final class NativeTransportRailInfrastructureGameTests {
         }
         helper.assertTrue(checked==10,"The quay proof must cover four port facings and the surveyed island in both travel directions");helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=1200)
+    public static void actualA320DoorApproachesUseTheExistingStairsInBothNativeStoppingDirections(GameTestHelper helper)throws Exception{
+        com.google.gson.JsonObject model,properties;
+        try(var stream=org.mtr.MTR.class.getResourceAsStream("/assets/mtr/models/vehicle/a320.bbmodel")){
+            helper.assertTrue(stream!=null,"The exact pinned A320 model is required");
+            model=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        try(var stream=org.mtr.MTR.class.getResourceAsStream("/assets/mtr/properties/vehicle/a320.json")){
+            helper.assertTrue(stream!=null,"The exact pinned A320 native properties are required");
+            properties=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        Set<String> ids=new HashSet<>();
+        for(var item:model.getAsJsonArray("outliner"))if(item.isJsonObject()&&item.getAsJsonObject().get("name").getAsString().startsWith("doorway_"))
+            for(var child:item.getAsJsonObject().getAsJsonArray("children"))ids.add(child.getAsString());
+        var doors=new ArrayList<AABB>();double offset=properties.get("modelYOffset").getAsDouble();
+        for(var item:model.getAsJsonArray("elements")){
+            var element=item.getAsJsonObject();if(!ids.contains(element.get("uuid").getAsString()))continue;
+            var a=element.getAsJsonArray("from");var b=element.getAsJsonArray("to");
+            doors.add(new AABB(a.get(0).getAsDouble()/16,a.get(1).getAsDouble()/16+offset,-a.get(2).getAsDouble()/16,
+                    b.get(0).getAsDouble()/16,b.get(1).getAsDouble()/16+offset,-b.get(2).getAsDouble()/16));
+        }
+        helper.assertTrue(doors.size()==2,"Both actual original A320 side-door boxes are required");
+        int checked=0,aroundTheStairs=0;
+        for(int layout:new int[]{-1,1}){
+            var f=facility(FacilityKind.AIRPORT,Direction.NORTH,71);var facilities=facilities(f);var plan=rail(f,layout);var world=new World();
+            for(int z=0;z<f.kind().depth()/16;z++)for(int x=0;x<f.kind().width()/16;x++){
+                var chunk=chunk(helper,new ChunkPos(x,z),60);InfrastructureGeneration.build(chunk,facilities);RailInfrastructureGeneration.build(chunk,plan);world.chunks.put(chunk.getPos().toLong(),chunk);
+            }
+            var stop=plan.stops().getFirst();var start=Vec3.atBottomCenterOf(stop.boarding());double length=stop.track().railMath.getLength();
+            // Native rail math supplies the actual platform axis; use its endpoint
+            // difference to transform the original resource box in either direction.
+            var first=stop.track().railMath.getPosition(0,false);var last=stop.track().railMath.getPosition(length,false);
+            for(int travel:new int[]{-1,1}){
+                double half=MtrNativeAdapter.car(TransportMode.AIRPLANE).getLength()/2;
+                var nativeCenter=stop.track().railMath.getPosition(travel>0?length-half:half,false);
+                var center=new Vec3(nativeCenter.x(),nativeCenter.y(),nativeCenter.z());
+                float yaw=(float)Math.atan2(-(last.x()-first.x())*travel,-(last.z()-first.z())*travel);
+                int usable=0;
+                for(var box:doors){
+                    var door=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2).yRot(yaw).add(center);
+                    var path=BoardingApproachPath.find(world,pos->world.chunks.containsKey(ChunkPos.asLong(pos.getX()>>4,pos.getZ()>>4)),start,door,.6,1.8,
+                            state->state.getBlock() instanceof org.mtr.block.PlatformHelper);
+                    if(path.isEmpty())continue;usable++;checked++;
+                    var points=path.orElseThrow();helper.assertTrue(!points.isEmpty()&&points.size()<=256,"The loaded native stair route is bounded");
+                    for(var point:points)helper.assertTrue(BoardingApproachPath.supported(world,pos->world.chunks.containsKey(ChunkPos.asLong(pos.getX()>>4,pos.getZ()>>4)),point,.6,1.8),
+                            "A waypoint cannot cross unsupported air or obstructed generated terrain");
+                    if(start.distanceToSqr(points.getLast())>20*20){
+                        helper.assertTrue(points.stream().anyMatch(point->point.y<=start.y-2.9),"Changing jetbridges must use their real ground-level stairs");
+                        aroundTheStairs++;
+                    }
+                    helper.assertTrue(BoardingApproachPath.find(world,pos->false,start,door,.6,1.8,state->true).isEmpty(),"Guidance cannot assume or request unloaded terrain");
+                }
+                helper.assertTrue(usable==1,"Exactly one actual A320 door side must lead to its existing supported airport platform");
+            }
+        }
+        helper.assertTrue(checked==4&&aroundTheStairs==2,"Cover both airport layouts and native stopping directions, including both non-straight stair approaches");
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=200)
     public static void elevatedRailHasBoundedDeepOceanSupportsAndExactNativeReservation(GameTestHelper helper)throws Exception{
         var f=facility(FacilityKind.RAIL_STATION,Direction.NORTH,192);var plan=rail(f);var pos=new ChunkPos(1,1);var chunk=chunk(helper,pos,-64);

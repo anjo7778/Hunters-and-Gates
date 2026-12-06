@@ -18,6 +18,10 @@ from test_pack import fixture, release_entry, released_jar, p
 import fetch_addon_dependencies as dependencies
 import patch_automobility
 
+# These regressions exercise the original transport profile. The shared Studio
+# library also knows its separately reviewed, opt-in food/currency policies.
+TRANSPORT_PROJECTS = (658286, 388908)
+
 
 def native_archive():
     output = io.BytesIO()
@@ -49,12 +53,12 @@ class RuntimeDeliveryTests(unittest.TestCase):
         patch.object(patch_automobility, 'SOURCE_SHA256', self.source_hash).start()
         self.transformed = patch_automobility.patch(self.source_bytes)
         self.plane_bytes = released_jar('simpleplanes', '5.3.9')
-        self.reviewed = deepcopy(p.REVIEWED_EXTERNAL_RUNTIME)
+        self.reviewed = {project: deepcopy(p.REVIEWED_EXTERNAL_RUNTIME[project]) for project in TRANSPORT_PROJECTS}
         auto, plane = self.reviewed[658286], self.reviewed[388908]
         auto.update(sha256=p.digest(self.transformed), size=len(self.transformed))
         auto['sourceArtifact'].update(sha256=self.source_hash, size=len(self.source_bytes))
         plane.update(sha256=p.digest(self.plane_bytes), size=len(self.plane_bytes))
-        patch.object(p, 'REVIEWED_EXTERNAL_RUNTIME', self.reviewed).start()
+        patch.object(p, 'REVIEWED_EXTERNAL_RUNTIME', {**deepcopy(p.REVIEWED_EXTERNAL_RUNTIME), **self.reviewed}).start()
         self.blobs[auto['url']], self.blobs[plane['url']] = self.source_bytes, self.plane_bytes
 
     def sync(self, commit='a' * 40, fetch=None):
@@ -222,7 +226,7 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         self.root = Path(self.temp.name).resolve() / 'definition'
         fixture(self.root)
         self.lock = p.read_json(self.root / 'pack.lock.json')
-        self.lock.update(schema=3, first_party=[], external_runtime=deepcopy(list(p.REVIEWED_EXTERNAL_RUNTIME.values())))
+        self.lock.update(schema=3, first_party=[], external_runtime=[deepcopy(p.REVIEWED_EXTERNAL_RUNTIME[project]) for project in TRANSPORT_PROJECTS])
 
     def validate(self, lock):
         p.write_json(self.root / 'pack.lock.json', lock)
@@ -234,7 +238,7 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         combined = dependencies.dependencies(source, current)
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         external = [m for m in extra['mods'] if 'fileID' not in m]
-        self.assertEqual({m['projectID'] for m in external}, set(p.REVIEWED_EXTERNAL_RUNTIME))
+        self.assertEqual({m['projectID'] for m in external}, set(TRANSPORT_PROJECTS))
         for mod in external:
             self.assertEqual(mod, p.REVIEWED_EXTERNAL_RUNTIME[mod['projectID']])
         for mod in combined:

@@ -26,3 +26,6 @@ runtime/
 .wukong-upstream/
 .wukong-port-work/
 wukong-port-compile/build/
+
+# Local generator research, worlds and receipts stay outside commits.
+/work/

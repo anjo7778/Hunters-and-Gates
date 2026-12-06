@@ -1,0 +1,66 @@
+name: Diagnostic border taxi after original bus
+on:
+  push:
+    branches: ['diagnostic/phase4-taxi-road']
+permissions:
+  contents: read
+concurrency:
+  group: taxi-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  taxi-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare the same verified native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Observe only the real paid border taxi with loaded-column diagnostics
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 33m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PmodernTaxiDiagnostic=true -PmodernTaxiBusPreparation=true runModernClientSmoke 2>&1 | tee ../taxi-diagnostic.log
+      - name: Check diagnostic identity without claiming full acceptance
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('addon/build/modern-test-world/modern-evidence/result.json').read_text())
+          assert r['source_commit'] == os.environ['GITHUB_SHA']
+          assert r['fixture'] == 'modern_taxi_after_bus_diagnostic' and r['status'] == 'diagnostic_passed'
+          assert r['world']['identities']['construction'] == 'fa9dfc61379ce161d221b647fe7304b76f97ae1d320b8df4d515a0d1c15deb24'
+          assert set(r['journeys']) == {'road_navigation', 'bus_journey', 'border_taxi_journey'}
+          assert r['journeys']['bus_journey']['mode'] == 'BUS' and r['journeys']['bus_journey']['road_distance'] == 210
+          t = r['journeys']['border_taxi_journey']
+          assert t['mode'] == 'TAXI' and t['origin'] == 'f/0/1/bus_terminal/0' and t['destination'] == 'f/1/0/rail_station/0'
+          assert t['road_distance'] == 1743 and t['gold_before'] - t['gold_after'] == t['fare'] == 14
+          assert t['observed_distance'] >= .7 * t['road_distance'] and t['native_ticks'] > 20
+          print('DIAGNOSTIC ONLY: the original real bus preparation and paid native taxi route completed; all other journeys/reload/final acceptance remain separate.')
+          PY
+      - name: Preserve bounded original diagnostic evidence
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: huntersgates-taxi-diagnostic-${{ github.sha }}
+          path: |
+            addon/build/modern-test-world/modern-evidence/
+            taxi-diagnostic.log
+          if-no-files-found: warn
+          retention-days: 14

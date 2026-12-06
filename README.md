@@ -1,10 +1,13 @@
 # Hunters & Gates
 
-The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6
-source is an unreleased 0.6.0-alpha.2 candidate** in
-[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190).
-Its [completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) records the
-required final qualification, immutable publication and separate pack activation.
+The managed pack currently selects **0.6.0-alpha.1**. The system-integration
+continuation targets the unreleased **0.6.0-alpha.5** candidate. Its
+[scope and acceptance record](docs/SYSTEM_INTEGRATION_STABILITY.md) covers the
+shared system owners and optional native parking pilot while preserving the
+separate Phase 7 and Food/Credits feature lanes. Final source qualification,
+immutable publication and pack activation remain separate gates. The
+[Phase 6 completion history](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) retains its
+original source and release-candidate identities.
 
 The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
 around the native Hunter Society population: careers and academies, relationships

@@ -1,0 +1,25 @@
+{
+  "source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "exact_pr_merge": "060c622b7a264152aaa4f91997c744b046b3a0f9",
+  "pr_merge_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "run_id": 46929313473,
+  "job_id": 143633089140,
+  "workflow": ".github/workflows/modern-world.yml",
+  "job": "rendered-journeys",
+  "workflow_job_body_sha256": "660558ef21b260e5bdbbb4222abdd28a9c579c63c193852bf84accbf725c8f61",
+  "unchanged_from_saved_checkpoint": true,
+  "expected_world": {
+    "seed": 24,
+    "countries": 2,
+    "country_size": 1024,
+    "regional_sites_per_country": 1
+  },
+  "limits": {
+    "job_minutes": 60,
+    "process_minutes": 48,
+    "java_minutes": 45,
+    "native_clock_stall_wall_ms": 240000
+  },
+  "scope": "Awaiting original final job output; this authenticates source/workflow only, not execution or acceptance."
+}

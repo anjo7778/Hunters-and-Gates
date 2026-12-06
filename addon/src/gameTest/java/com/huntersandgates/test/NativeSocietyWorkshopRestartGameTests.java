@@ -3,9 +3,12 @@ package com.huntersandgates.test;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldSavedData;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.country.CountrySavedData;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.equipment.NativeStationWorkPlan;
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesStorage;
@@ -176,6 +179,7 @@ public final class NativeSocietyWorkshopRestartGameTests {
         }
 
         void prepare() throws Exception {
+            var modernPolicy = establishControlledGenerationPolicy();
             preparation = new NativeSocietyWorkshopSchedulerGameTests.Fixture(helper);
             commerce = preparation.commerce;
             station = preparation.station; pylon = preparation.pylon;
@@ -198,6 +202,7 @@ public final class NativeSocietyWorkshopRestartGameTests {
             fixture.putInt("mana_cost", stage.mana()); fixture.putLong("country_seed", 606);
             fixture.put("countries", preparation.countryCache.get(server).save(new CompoundTag(), level.registryAccess()));
             fixture.put("infrastructure", preparation.infrastructureCache.get(level).save(new CompoundTag(), level.registryAccess()));
+            fixture.put("modern_policy", modernPolicy.save(new CompoundTag(), level.registryAccess()));
             var originals = new ListTag();
             for (var lot : preparation.originals) {
                 var row = new CompoundTag(); row.putUUID("id", lot.id); row.put("stack", lot.stack.copy()); originals.add(row);
@@ -213,14 +218,47 @@ public final class NativeSocietyWorkshopRestartGameTests {
             check(read(ownerFile(CountrySavedData.NAME)).getCompound("data").equals(fixture.getCompound("countries"))
                             && read(ownerFile(InfrastructureSavedData.NAME)).getCompound("data").equals(fixture.getCompound("infrastructure")),
                     "Country and infrastructure owners were actually written before arming the fault");
+            check(read(ownerFile(ModernWorldSavedData.NAME)).getCompound("data").equals(fixture.getCompound("modern_policy")),
+                    "The original explicit disabled generation policy was durably retained before arming the fault");
             check(Files.isRegularFile(world.resolve("playerdata").resolve(seller + ".dat")), "The original supplier uses native playerdata");
             writeNbt(directory.resolve("fixture.nbt"), fixture);
             report.put("baseline_time", fixture.getLong("baseline_time"));
             report.put("setup", "Controlled paid original input setup only; subsequent processing uses ordinary native ticks");
             report.put("baseline_owner_sha256", ownerHashes());
+            report.put("modern_generation_policy", policyObservation(modernPolicy));
+            report.put("modern_policy_saved_before_work", true);
             System.clearProperty(ENABLE);
             check(WorkshopScheduler.enabled(), "Both native owners enable the production default without a JVM opt-in");
             enabled = true;
+        }
+
+        ModernWorldSavedData establishControlledGenerationPolicy() throws Exception {
+            // This flat-world fixture owns controlled physical inputs, not a
+            // generated modern city. Declare that existing disabled policy
+            // before creating any dependent fixture checkpoint. The ordinary
+            // orphan/corrupt-save guards remain active on the second JVM.
+            var factory = new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,
+                    ModernWorldSavedData::load, null);
+            check(level.getDataStorage().get(factory, ModernWorldSavedData.NAME) == null
+                            && !SaveCheckpointGuard.mayHaveCheckpoint(world.resolve("data"), ModernWorldSavedData.NAME)
+                            && !SaveCheckpointGuard.hasModernDependents(world.resolve("data")) && !ModernWorldServer.enabled(level),
+                    "Fresh controlled setup refuses any existing, unreadable or orphaned modern generation owner");
+            var policy = ModernWorldSavedData.disabled();
+            level.getDataStorage().set(ModernWorldSavedData.NAME, policy);
+            level.getDataStorage().save(); IOUtilities.waitUntilIOWorkerComplete();
+            check(read(ownerFile(ModernWorldSavedData.NAME)).getCompound("data")
+                            .equals(policy.save(new CompoundTag(), level.registryAccess())),
+                    "Explicit disabled generation policy is durable before controlled physical setup");
+            return policy;
+        }
+
+        Map<String, Object> policyObservation(ModernWorldSavedData policy) {
+            var tag = policy.save(new CompoundTag(), level.registryAccess());
+            return Map.of("schema", tag.getInt("schema"), "policy", tag.getString("policy"),
+                    "enabled", policy.enabled(), "healthy", policy.healthy(),
+                    "cities", tag.getString("cities"), "roads", tag.getString("roads"),
+                    "facilities", tag.getString("facilities"), "construction", tag.getString("construction"),
+                    "rail", tag.getString("rail"));
         }
 
         @SuppressWarnings("unchecked")
@@ -230,6 +268,15 @@ public final class NativeSocietyWorkshopRestartGameTests {
                             && cut.equals(fixture.getString("cut")) && cut.equals(fault.getString("cut")), "Same persisted fixture and interruption identity");
             check(bootTime == fixture.getLong("baseline_time") && level.getSeed() == fixture.getLong("seed"),
                     "Normal dedicated startup reopened the original saved level.dat clock and seed");
+            var modernFactory = new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,
+                    ModernWorldSavedData::load, null);
+            var modernPolicy = level.getDataStorage().get(modernFactory, ModernWorldSavedData.NAME);
+            check(modernPolicy != null && modernPolicy.healthy() && !modernPolicy.enabled() && !ModernWorldServer.enabled(level)
+                            && fixture.contains("modern_policy", Tag.TAG_COMPOUND)
+                            && modernPolicy.save(new CompoundTag(), level.registryAccess()).equals(fixture.getCompound("modern_policy")),
+                    "Reopen requires the exact original healthy disabled generation policy, never a rebuilt or enabled owner");
+            report.put("modern_generation_policy", policyObservation(modernPolicy));
+            report.put("modern_policy_loaded_exactly", true);
             station = BlockPos.of(fixture.getLong("station")); pylon = BlockPos.of(fixture.getLong("pylon"));
             hunter = fixture.getUUID("hunter"); body = fixture.getUUID("body"); seller = fixture.getUUID("seller");
             stage = NativeStationWorkPlan.requirements(ResourceLocation.parse(fixture.getString("recipe"))).orElseThrow();
@@ -553,7 +600,8 @@ public final class NativeSocietyWorkshopRestartGameTests {
         Map<String, String> ownerHashes() throws Exception {
             var hashes = new LinkedHashMap<String, String>();
             for (var path : List.of(world.resolve("level.dat"), societyPath(), ownerFile(CountrySavedData.NAME),
-                    ownerFile(InfrastructureSavedData.NAME), world.resolve("playerdata").resolve(seller + ".dat")))
+                    ownerFile(InfrastructureSavedData.NAME), ownerFile(ModernWorldSavedData.NAME),
+                    world.resolve("playerdata").resolve(seller + ".dat")))
                 hashes.put(world.relativize(path.toAbsolutePath().normalize()).toString().replace('\\', '/'), sha(path));
             var chunk = new ChunkPos(station);
             String region = "r." + chunk.getRegionX() + "." + chunk.getRegionZ() + ".mca";

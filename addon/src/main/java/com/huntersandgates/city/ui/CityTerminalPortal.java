@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class CityTerminalPortal {
     private static final Map<ServerPlayer,TravelChoice> TRAVEL_CHOICES=new WeakHashMap<>();
     private static final Map<ServerPlayer,UUID> VEHICLE_OWNERS=new WeakHashMap<>();
+    private static final Map<ServerPlayer,CityServiceDirectory.Category> DIRECTORY_CHOICES=new WeakHashMap<>();
     private enum TravelChoice {
         ALL("All services",EnumSet.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT)),
         BUS("Bus",EnumSet.of(Mode.BUS)),TAXI("Taxi",EnumSet.of(Mode.TAXI)),
@@ -45,10 +46,10 @@ public final class CityTerminalPortal {
             case TRAINING -> training(player,facility,property);
             case GARAGE -> garage(player,facility,plan);
             case SERVICES -> services(player,facility,state);
-            case DIRECTORY -> directory(player,facility,plan);
+            case DIRECTORY -> directory(player,facility,plan,state);
         };
         if(rows.size()>16384)rows=rows.subList(0,16384);
-        int offset=Math.min(request.offset(),Math.max(0,rows.size()-1));if(rows.isEmpty())offset=0;
+        int offset=Math.min(request.section()==Section.DIRECTORY&&request.verb().equals("directory_filter")?0:request.offset(),Math.max(0,rows.size()-1));if(rows.isEmpty())offset=0;
         return new Snapshot(facility.id(),facility.kind().label(),facility.address(),request.section(),message,
                 Math.max(0,PlayerGuildFunds.balance(player)),property==null?0:property.version(),offset,rows.size(),rows.subList(offset,Math.min(rows.size(),offset+CityTerminalNetwork.PAGE_SIZE)));
     }
@@ -85,6 +86,11 @@ public final class CityTerminalPortal {
             case "shop_buy" -> CityLifeService.buyGoods(player,f.id(),r.target(),Integer.parseInt(r.value())).message();
             case "press_buy" -> com.huntersandgates.society.commerce.CityPressService.buy(player,f.id(),UUID.fromString(r.target())).message();
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
+            case "directory_filter" -> {
+                if(r.section()!=Section.DIRECTORY)yield "Use the city directory to select a service category.";
+                var choice=CityServiceDirectory.Category.valueOf(r.value());DIRECTORY_CHOICES.put(player,choice);
+                yield "Directory · "+choice.label;
+            }
             case "navigate" -> CityNavigationService.start(player,f.id(),r.target());
             case "stop_navigation" -> CityNavigationService.stop(player);
             case "freight_send" -> CityFreightService.send(player,f.id(),r.target(),r.value().isBlank()?player.getUUID():UUID.fromString(r.value()),PlayerGuildFunds.balance(player)).message();
@@ -300,7 +306,13 @@ public final class CityTerminalPortal {
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
-        for(var offer:CityLifeService.shopOffers(player.server,f.id()))rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.available()+" in stock"),offer.available()>0?List.of(new Action("Buy one","shop_buy",offer.id(),"1")):List.of()));
+        for(var offer:CityLifeService.shopOffers(player.server,f.id())){
+            boolean retail=Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind())
+                    &&Good.valueOf(offer.id().toUpperCase(Locale.ROOT)).admitted(f.kind().name());
+            List<Action> purchases=retail?CityServiceDirectory.purchaseQuantities(offer.available()).stream()
+                    .map(quantity->new Action("Buy "+quantity+" · "+offer.price()*quantity+" gold","shop_buy",offer.id(),Integer.toString(quantity))).toList():List.of();
+            rows.add(new Row(offer.label(),List.of(offer.price()+" gold per item · "+offer.available()+" in stock"),purchases));
+        }
         if(f.kind()==FacilityKind.SHOP)for(var print:com.huntersandgates.society.commerce.CityPressService.offers(player,f.id()))
             rows.add(new Row(print.title(),List.of(print.price()+" gold · one original consigned print","Historical collectible; no power or membership bonus"),
                     List.of(new Action("Buy print","press_buy",print.id().toString(),""))));
@@ -328,9 +340,54 @@ public final class CityTerminalPortal {
         }
         return rows.isEmpty()?List.of(row("Public services",List.of("This facility is registered in the shared city economy.","Local staff follow their work and household routines."))):rows;
     }
-    private static List<Row> directory(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan){
-        List<Row> rows=new ArrayList<>();if(CityNavigationService.active(player))rows.add(new Row("Active road directions",List.of("Guidance follows the saved road network and does not load distant chunks."),List.of(new Action("End directions","stop_navigation","",""))));
-        for(var v:plan.bySite(f.site()))rows.add(new Row(v.kind().label(),List.of(v.address(),coordinates(v.entrance())+" · "+(InfrastructureServer.isReady(player.serverLevel(),v.id())?"open":"construction pending exploration"),v.kind()==FacilityKind.ISLAND_ESTATE?"Offshore estate · private helicopter apron":"Connected city address"),v.id().equals(f.id())||v.kind()==FacilityKind.ISLAND_ESTATE?List.of():List.of(new Action("Road directions","navigate",v.id(),""))));
+    private static List<Row> directory(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan,CityLifeState state){
+        var choice=DIRECTORY_CHOICES.getOrDefault(player,CityServiceDirectory.Category.ALL);
+        List<Row> rows=new ArrayList<>();
+        var categories=CityServiceDirectory.Category.values();
+        for(int first=0;first<categories.length;first+=3){
+            List<Action> actions=new ArrayList<>();
+            for(int index=first;index<Math.min(first+3,categories.length);index++){
+                var category=categories[index];
+                if(category!=choice)actions.add(new Action(category.label,"directory_filter","",category.name()));
+            }
+            if(!actions.isEmpty())rows.add(new Row("Find local services · "+choice.label,
+                    List.of("Registered facilities first; distance is straight-line, not a route quote."),actions));
+        }
+        if(CityNavigationService.active(player))rows.add(new Row("Active road directions",List.of("Guidance follows the saved road network and does not load distant chunks."),List.of(new Action("End directions","stop_navigation","",""))));
+        Map<String,InfrastructurePlan.Facility> facilities=new HashMap<>();
+        List<CityServiceDirectory.Entry> entries=new ArrayList<>();
+        for(var v:plan.bySite(f.site())){
+            facilities.put(v.id(),v);
+            boolean built=InfrastructureServer.isReady(player.serverLevel(),v.id());
+            var property=state.property(v.id());
+            boolean registered=property!=null&&property.kind().equals(v.kind().name())&&property.country()==v.countryId()&&property.city()==v.cityId();
+            long dx=(long)v.entrance().getX()-player.blockPosition().getX(),dz=(long)v.entrance().getZ()-player.blockPosition().getZ();
+            entries.add(new CityServiceDirectory.Entry(v.id(),v.kind(),CityServiceDirectory.status(built,registered),dx*dx+dz*dz));
+        }
+        var selected=CityServiceDirectory.select(entries,choice);
+        if(selected.isEmpty())rows.add(row("No matching facilities",List.of("This city has no saved site for the selected category.")));
+        for(var entry:selected){
+            var v=facilities.get(entry.id());
+            String detail=v.kind()==FacilityKind.ISLAND_ESTATE?"Offshore estate · private helicopter apron":"Visit the physical terminal for available services.";
+            if(entry.status()==CityServiceDirectory.Status.REGISTERED){
+                var property=state.property(v.id());
+                if(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(v.kind())){
+                    var business=state.business(v.id());
+                    if(business==null)detail="No registered business account yet.";
+                    else {
+                        long goods=business.stock().entrySet().stream().filter(e->e.getKey().admitted(v.kind().name())&&!e.getKey().pressSupply())
+                                .mapToLong(Map.Entry::getValue).sum();
+                        detail=goods+" food items recorded in stock; purchase at the local counter.";
+                    }
+                }else if(v.kind()==FacilityKind.HOSPITAL||v.kind()==FacilityKind.CLINIC)
+                    detail="Request treatment at the local counter; ordinary limits apply.";
+                else if(v.kind().residential()&&property.listed())detail="Property listed; visit the local counter for the current terms.";
+            }
+            List<Action> actions=v.id().equals(f.id())||v.kind()==FacilityKind.ISLAND_ESTATE?List.of():
+                    List.of(new Action(entry.status()==CityServiceDirectory.Status.PLANNED?"Route to planned site":"Road directions","navigate",v.id(),""));
+            rows.add(new Row(v.kind().label(),List.of(v.address(),coordinates(v.entrance())+" · "+Math.round(Math.sqrt(entry.distanceSquared()))+" blocks away",
+                    entry.status().label+" · "+detail),actions));
+        }
         return rows;
     }
     private static String coordinates(net.minecraft.core.BlockPos p){return p.getX()+", "+p.getY()+", "+p.getZ();}

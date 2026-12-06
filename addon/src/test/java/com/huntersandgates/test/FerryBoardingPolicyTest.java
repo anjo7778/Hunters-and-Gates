@@ -247,6 +247,123 @@ class FerryBoardingPolicyTest {
                 p->p,p->new Point(p.x(),Double.POSITIVE_INFINITY,p.z())));
     }
 
+    @Test void originalAlternatingBerthsKeepOnePierPointAcrossClosedAndMissingPasses() {
+        // PR232 original windows: west boat A, east boat B, then A and B again.
+        Frame west=nativeFrame(new Point(2939.3053608309897,63,-1671.5),Math.PI/2,0,0);
+        Box westDoor=new Box(1.125,1,-1,1.5,1,.75);
+        Target first=target(westDoor,west,QUAY,.3,WAITING);
+        Target far=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        Staging stage=retainStaging(null,2678528336466909941L,0,924,924,true,true,first,true);
+        assertNotNull(stage);
+        assertEquals(2939.1803608309897,stage.feet().x(),1e-9);
+        assertSame(stage,retainStaging(stage,7772489551318326391L,0,2182,2182,true,true,far,true));
+        assertSame(stage,retainStaging(stage,0,0,2183,0,false,false,null,false));
+        assertFalse(sameBerth(stage,far));
+        for(boolean completed:new boolean[]{false,true}) {
+            assertEquals(new Decision(true,true,Reason.APPROACH_PIER),
+                    decide(false,stage.sourceVehicle(),0,2183,0,completed,false,true,true,
+                            WAITING,null,List.of(),.3,stage,true));
+        }
+        Frame laterWest=nativeFrame(new Point(2939.3869982895444,63,-1671.5),Math.PI/2,0,0);
+        assertTrue(sameBerth(stage,target(westDoor,laterWest,QUAY,.3,WAITING)),
+                "The original later west stop still includes the fixed point despite its small native pose shift");
+    }
+
+    @Test void stagingCaptureRequiresTheActualCompleteOpenSupportedObservation() {
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        assertNull(retainStaging(null,10,0,100,99,true,true,target,true));
+        assertNull(retainStaging(null,10,0,100,100,false,true,target,true));
+        assertNull(retainStaging(null,10,0,100,100,true,false,target,true));
+        assertNull(retainStaging(null,10,0,100,100,true,true,target,false));
+        assertNull(retainStaging(null,10,0,100,100,true,true,null,true));
+        Staging stage=retainStaging(null,10,0,100,100,true,true,target,true);
+        assertNotNull(stage);assertEquals(target.feet(),stage.feet());assertEquals(100,stage.sourcePass());
+        // A new leg starts without a stage. It cannot acquire one from the old
+        // coordinates alone after the original open observation disappears.
+        assertNull(retainStaging(null,0,0,101,0,true,false,null,true));
+    }
+
+    @Test void arrivalAtPierIsNotBoardingAuthorityAndAnotherBoatCanUseTheSameBerth() {
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        Staging stage=retainStaging(null,10,0,100,100,true,true,target,true);
+        for(Decision unavailable:List.of(
+                decide(false,10,10,101,100,true,true,true,true,stage.feet(),target,QUAY,.3,stage,true),
+                decide(false,10,10,101,101,true,false,true,true,stage.feet(),target,QUAY,.3,stage,true),
+                decide(false,10,10,101,101,false,true,true,true,stage.feet(),target,QUAY,.3,stage,true)))
+            assertEquals(new Decision(false,true,Reason.WAIT_AT_PIER),unavailable);
+        // Source vehicle 10 is provenance, not a reservation. Current vehicle
+        // 11 still needs its own fresh completed pass and the exact native box.
+        assertEquals(new Decision(false,true,Reason.INSIDE_NATIVE_DOOR),
+                decide(false,11,11,200,200,true,true,true,true,stage.feet(),target,QUAY,.3,stage,true));
+        assertEquals(new Decision(false,true,Reason.WAIT_AT_PIER),
+                decide(false,11,12,200,200,true,true,true,true,stage.feet(),target,QUAY,.3,stage,true));
+    }
+
+    @Test void retainedPierApproachStillRequiresCurrentPostureAndSafeLoadedGeometry() {
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        Staging stage=retainStaging(null,10,0,100,100,true,true,target,true);
+        assertEquals(Reason.WAIT_CROUCH,decide(false,10,0,101,0,false,false,false,true,
+                WAITING,null,List.of(),.3,stage,true).reason());
+        assertEquals(Reason.WAIT_SUPPORTED_FOOTING,decide(false,10,0,101,0,false,false,true,false,
+                WAITING,null,List.of(),.3,stage,true).reason());
+        assertEquals(new Decision(false,true,Reason.WAIT_SAFE_APPROACH),
+                decide(false,10,0,101,0,false,false,true,true,WAITING,null,List.of(),.3,stage,false));
+        Point near=stage.feet().add(new Point(-.08,0,0));
+        assertEquals(new Decision(false,true,Reason.WAIT_AT_PIER),
+                decide(false,10,0,101,0,false,false,true,true,near,null,List.of(),.3,stage,true));
+        assertEquals(new Decision(false,false,Reason.ACTUAL_RIDER),
+                decide(true,10,11,101,0,false,false,false,false,WAITING,null,List.of(),.3,stage,false));
+    }
+
+    @Test void freshThinDoorResumesInputWhenPierBrakeStoppedJustLandwardOfNativeBounds() {
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        Staging stage=retainStaging(null,10,0,100,100,true,true,target,true);
+        Point justLandward=stage.feet().add(new Point(0,0,-.075));
+        assertTrue(justLandward.distanceSquared(stage.feet())<STAGING_ARRIVAL_DISTANCE*STAGING_ARRIVAL_DISTANCE);
+        assertFalse(DOOR.containsNative(ORIGINAL.local(justLandward)));
+        assertEquals(SegmentSafety.SAFE,segmentSafety(justLandward,stage.feet(),QUAY,List.of(),.3,1.8));
+        assertEquals(new Decision(false,true,Reason.WAIT_AT_PIER),
+                decide(false,10,10,101,101,true,false,true,true,justLandward,target,QUAY,.3,stage,true));
+        assertEquals(new Decision(true,true,Reason.APPROACH_PIER),
+                decide(false,10,10,102,102,true,true,true,true,justLandward,target,QUAY,.3,stage,true));
+        assertEquals(new Decision(false,true,Reason.INSIDE_NATIVE_DOOR),
+                decide(false,10,10,102,102,true,true,true,true,stage.feet(),target,QUAY,.3,stage,true));
+    }
+
+    @Test void continuousPlatformCoverageRejectsAnInteriorGapDespiteSafeEndpoints() {
+        Point from=new Point(.5,64,0),to=new Point(2,64,0);
+        var gap=List.of(new Box(0,63,-1,1,64,1),new Box(1.21,63,-1,3,64,1));
+        assertTrue(supportDepth(from,gap,.3)>=MIN_SUPPORT_DEPTH);
+        assertTrue(supportDepth(to,gap,.3)>=MIN_SUPPORT_DEPTH);
+        assertEquals(SegmentSafety.SUPPORT_GAP,segmentSafety(from,to,gap,List.of(),.3,1.8),
+                "Endpoint support cannot authorize crossing the interior gap in minimum support coverage");
+        var adjacent=List.of(new Box(0,63,-1,1,64,1),new Box(1,63,-1,3,64,1));
+        assertEquals(SegmentSafety.SAFE,segmentSafety(from,to,adjacent,List.of(),.3,1.8));
+        assertEquals(SegmentSafety.SAFE,segmentSafety(to,from,adjacent,List.of(),.3,1.8));
+    }
+
+    @Test void sweptStandingClearanceRejectsThinAndOverheadObstructionsBetweenEndpoints() {
+        Point from=new Point(.5,64,0),to=new Point(2,64,0);
+        var support=List.of(new Box(0,63,-1,3,64,1));
+        assertEquals(SegmentSafety.OBSTRUCTED,segmentSafety(from,to,support,
+                List.of(new Box(1.24,64,-.1,1.25,65.8,.1)),.3,1.8));
+        assertEquals(SegmentSafety.OBSTRUCTED,segmentSafety(from,to,support,
+                List.of(new Box(1.24,65.5,-.1,1.25,66,.1)),.3,1.8),"Crouch does not replace standing clearance");
+        assertEquals(SegmentSafety.SAFE,segmentSafety(from,to,support,
+                List.of(new Box(1.24,64,1,1.25,65.8,2)),.3,1.8),"An obstacle away from the swept body is not a collision");
+    }
+
+    @Test void originalLandwardStagingSegmentKeepsHeightSupportAndBoundedGeometry() {
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        assertEquals(SegmentSafety.SAFE,segmentSafety(WAITING,target.feet(),QUAY,List.of(),.3,1.8));
+        assertEquals(SegmentSafety.SAFE,segmentSafety(target.feet(),target.feet(),QUAY,List.of(),.3,1.8));
+        assertEquals(SegmentSafety.SUPPORT_GAP,segmentSafety(WAITING,target.feet(),List.of(),List.of(),.3,1.8));
+        assertEquals(SegmentSafety.INVALID_GEOMETRY,segmentSafety(WAITING,target.feet().add(new Point(0,-1,0)),QUAY,List.of(),.3,1.8));
+        assertEquals(SegmentSafety.INVALID_GEOMETRY,segmentSafety(WAITING,WAITING.add(new Point(65,0,0)),QUAY,List.of(),.3,1.8));
+        assertEquals(SegmentSafety.INVALID_GEOMETRY,segmentSafety(WAITING,target.feet(),
+                java.util.Collections.nCopies(129,QUAY.getFirst()),List.of(),.3,1.8));
+    }
+
     // Pinned MTR PositionAndRotation invokes the actual mapped Vec3 rotations
     // in these orders, narrowing every angle to float. This CPU oracle uses
     // Minecraft's real Mth lookup without constructing a client-lighting pose,

@@ -97,6 +97,40 @@ and client controls run on the same client thread in the pinned event path;
 no partial inventory is exposed. This repair requires a new original
 rendered execution before actual boarding can be claimed.
 
+### Original alternating-berth failure
+
+PR232 head `f7f4626db584a5c9d13f05f38351b8d090e81373` produced original
+artifact `15973906118`, executing merge
+`71d7279aa3374ef0dc4eb93dead66fd33cb08bbb` with the same complete tree.
+The first boarding step again reached its original native-schedule deadline.
+It completed 47 checks and paid two gold, with no authenticated boarding,
+completed journey or reopen. The downstream acceptance verifier was skipped.
+
+This original trace establishes a different input-control defect. Four
+observed open-door approach episodes alternate between boats
+`2678528336466909941` and `7772489551318326391`, at opposite ends of the
+same platform. Their supported target X coordinates alternate near 2939.2
+and 2950.0. Each episode ends with the controller stopping on door closure
+before a recorded native containment or mount. The next boat redirects the
+passenger towards the other end, abandoning the preceding approach.
+The sampled approach-to-stop intervals are not measurements of the entire
+native dwell; the original source still specifies a ten-second dwell.
+
+All 264 retained decision rows show health 20 and grounded posture. The 56
+sampled original native calls have checked local tuples with zero reported
+residual. The last completed result reports no observer fault, mount or server
+rejection. That report precedes approximately ten seconds of later retained
+log samples, so its counters are not asserted as post-timeout totals. These
+observations establish the alternating approach, not successful boarding or
+a native admission defect.
+
+Both boats legitimately serve the booked origin, destination and route.
+`MtrTicketGuard` binds an ordinary public ticket to a vehicle when the native
+request materializes the trip. The exact-vehicle restriction applies after
+that binding; the first rendered boat is not a reservation. The generated
+16-metre platform already accommodates the native five-metre ferry at either
+end. No dock widening or timetable change follows from this failure.
+
 The pinned MTR renderer obtains smoothed car positions. Its smoothing getter
 mutates persistent smoothing state, including when called with zero elapsed
 time. The fixture therefore observes the renderer's existing call instead of
@@ -138,14 +172,51 @@ height must satisfy the original native doorway's inclusive bounds and its
 
 The controller requests the ordinary crouch key and waits for the actual
 crouching posture before requesting forward input. Vanilla crouching supplies
-its own edge protection. Forward input stops as soon as the real foot position
-enters the observed native doorway, or the usable boarding window disappears.
-An airborne or unsupported passenger cannot continue chasing the door.
+its own edge protection. The first usable open-door observation selects one
+fixed pier staging point only after the current approach is safe. The retained
+record contains world feet and source vehicle/car/render-pass identifiers as
+provenance. It contains no old doorway or affine frame and imposes no native
+vehicle reservation. A later door must include that same point in its fresh
+native bounds; the far opposite berth cannot redirect the approach.
+
+Ordinary input may continue towards the pier point while doors are closed,
+the boat is omitted, or the current render pass is unfinished. Every input
+poll rechecks already-loaded native platform support and full standing-body
+clearance across the straight segment. Coverage of the support intervals must
+be continuous, with the same minimum 0.20-metre overlap; checking only the two
+ends would miss an interior gap. Swept standing-body intersections reject
+thin or overhead obstacles, and fluid occupying that body space is rejected.
+The approach stays on the current level support plane within 0.65 metres of
+the original boarding-platform height. It cannot add stairs, jumps or a lower
+route around an obstruction.
+
+The shape query is bounded to the existing 64-metre approach reach, 4,096
+already-loaded block positions and at most 128 support and 128 obstruction
+shapes. Missing chunks, an exceeded bound, changed height, missing support or
+blocked standing clearance stop forward input. No chunks are loaded by this
+check. Support and clearance are recomputed; a formerly safe saved point is
+not authority to cross changed or unloaded terrain.
+
+At the pier point, a 0.10-metre navigation brake stops closed-window approach.
+That tolerance is not a native doorway expansion. If a fresh matching door
+opens while the actual feet remain just outside its thin box, safe ordinary
+input resumes until the exact original containment predicate is satisfied.
+Only then does the controller stop for the original native mount operation.
+An airborne or unsupported passenger cannot keep approaching. Staging belongs
+to one leg, level and player; acknowledgement, normal cleanup, failure cleanup
+or a changed level/player clears it, and the return leg starts independently.
 
 When native client boarding occurs, the controller immediately releases forward,
 jump and crouch keys, before waiting for the original server acknowledgement.
 This avoids holding MTR's normal shift-to-dismount control while the server
-read is pending. Actual native boarding, paid admission, movement, alighting,
+read is pending. Release also applies to an unexpected actual rider, which
+remains unqualified. A different boat can be recorded as the leg's actual
+vehicle only when a completed original matching-itinerary boarding call
+reports that same native rider and the current client still identifies it.
+This is observation of an original operation, not adoption from an arbitrary
+riding ID. The unchanged server check must still authenticate the materialized
+paid ticket and exact native vehicle before boarding completes.
+Actual native boarding, paid admission, movement, alighting,
 the return trip, clock-pause observation and saved-world reopen remain required.
 All existing native deadlines and fixture/process limits remain unchanged.
 
@@ -166,6 +237,17 @@ Five render-inventory regressions cover sparse client ticks, replacement of
 omitted cars and empty passes, closed-door replacement, unfinished or
 mismatched passes, immutable snapshots and overflow without publishing a
 usable partial inventory. These cases do not advance any native clock.
+
+Eight staging regressions retain all nineteen preceding policy cases. They
+cover the original alternating berths without replacing the fixed point;
+capture only from a complete open supported observation; a different boat at
+the same berth without turning provenance into a reservation; current
+posture, safe geometry and actual-rider input release; the 0.075-metre landward
+case where the pier brake lies outside the thin native doorway; continuous
+support gaps despite safe endpoints; swept thin and overhead obstructions;
+and the original landward geometry, unchanged level plane and finite shape
+bounds. Missing or stale native geometry can guide navigation to an already
+validated pier point, but cannot produce `INSIDE_NATIVE_DOOR` or grant a ride.
 
 Native-math regressions use the actual mapped Minecraft `Vec3`/`Mth` operations
 with MTR's pinned order and float angle conversion: forward roll, pitch, yaw
@@ -191,8 +273,12 @@ Original source analysis, class hashes, callsite bytecode, failure evidence and
 execution records are retained under
 `native-weapon-contract-validation/signal-ferry-preparation/` and
 `native-weapon-contract-validation/ferry-transform-preparation/`, with original
-CI results under `hosted-pr229/`, `hosted-pr230/` and `hosted-pr231/`. The
+CI results under `hosted-pr229/`, `hosted-pr230/`, `hosted-pr231/` and
+`hosted-pr232/`. The
 render-pass callsite and cadence records are in
 `hosted-pr231/ferry-failure-15970858758/independent-boarding-review/`.
+The original alternating-berth audit is in
+`hosted-pr232/ferry-failure-15973906118/independent-review/`, and the scoped
+staging source review is in `boarding-attribution-preparation/`.
 Later results do not reclassify the original drowning, observer or deadline
 failures.

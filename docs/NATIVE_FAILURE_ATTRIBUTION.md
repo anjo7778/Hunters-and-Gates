@@ -123,6 +123,51 @@ review do not substitute for an original rendered rail journey. Whether the
 generated scene supplies a route inside the unchanged height envelope and
 whether the original native boarding completes remain execution questions.
 
+### Original final-waypoint arrival dead zone
+
+PR232 journey artifact `15975261107`, executing merge
+`71d7279aa3374ef0dc4eb93dead66fd33cb08bbb` for published head
+`f7f4626db584a5c9d13f05f38351b8d090e81373`, failed at the first
+international-train boarding step with the original native-schedule deadline.
+Its complete retained job log exposes an approach defect that was absent from
+the final sixteen-row history. This original failed outcome remains unchanged.
+
+In two same-side open-door windows, the grounded, crouching passenger stopped
+near `(-773.431232, 85, -428.777503)` and
+`(-773.464847, 85, -428.799237)`. The selected native-valid door target was
+`(-774.125, 85.05, -427)`. The log repeatedly reports one supported waypoint; the original planner and
+logged feet coordinates identify its source-derived current cell center as
+`(-773.5, 85, -428.5)`. The log does not print that waypoint tuple.
+
+| Horizontal squared distance | First window | Second window | Existing condition |
+|---|---:|---:|---|
+| Actual feet to door | 3.640830448 | 3.673056689 | Pad arrival requires at most 3.24 |
+| Actual feet to goal center | 0.081736863 | 0.090778725 | Loose waypoint advance requires less than 0.16 |
+| Goal center to door | 2.640625 | 2.640625 | Planner accepts a goal at most 3.24 away |
+
+The goal center satisfies the planner, while the actual feet do not satisfy
+`atPad`. Consuming that final waypoint with the intermediate-node tolerance
+empties the path before arrival. Replanning selects the same one-point path,
+which is consumed again, leaving forward input off. The log records this
+sequence in both windows. A separate far-side window lacks enough path
+information to assign it this same cause.
+
+Only intermediate waypoints now use the existing loose advance tolerance.
+The final supported waypoint remains active until the unchanged actual-feet
+pad predicate takes over. Existing crouch, current support, standing clearance,
+height, collision, step/jump and native doorway checks remain in their original
+order. The generic A* helper, AIR guidance, native operations, schedules and
+all acceptance deadlines are unchanged. The rail observation metadata now
+reports `computed_timetable_deadline_is_diagnostic_only=false`, matching the
+already enforced finite native bound; this is not a timeout-policy change.
+
+This narrow wiring correction adds no test that merely repeats its Boolean
+condition. The existing planner has native generated-terrain coverage, and
+exact original coordinates and source predicates form the retained regression
+witness. The original rendered rail exercise must still establish actual paid
+boarding and movement; source arithmetic is not a replay or a passing journey.
+
+
 ## Required validation
 
 The source must compile in the full profile, and the Treasury mixins must
@@ -132,3 +177,69 @@ concurrent native fixture context. A separate NPC acquisition execution must
 provide original branch/custody evidence. Passive records explain observed
 operations; compilation, a previous profile's pass or the presence of a
 sidecar cannot certify the still-unresolved outcome.
+
+## PR232 Arsenal and Red Gate failures
+
+The first original PR232 execution used merge commit
+`71d7279aa3374ef0dc4eb93dead66fd33cb08bbb`, whose complete tree matches head
+`f7f4626db584a5c9d13f05f38351b8d090e81373`. City artifact `15973296879`
+contains 1,114 cases and one failed Arsenal mastery playthrough. After ten
+completed encounters, pinning lances left mana at 11,000 instead of paying
+the original 440 cost; no tracked construct remained. The message's
+`outcome=10` is the completed encounter count, not a native result code.
+The original learned/cooldown precondition passed. Its combined post-cast
+payment/cooldown assertion failed, but the retained artifact does not
+identify the original rejection or exception branch.
+
+Modern-native artifact `15973407507` contains 1,178 cases and one failure:
+the surprise Red Gate case exceeded its unchanged 30,000-tick test bound.
+The original result did not retain the current wait or phase. Both fixtures
+passed in other original profiles, including PR232's main run. Those
+passes do not establish the causes of the failed executions. The reviewed
+fixture and owner sources were unchanged between PR231 and PR232.
+
+The continuation records Arsenal's original returned/handled Boolean and
+the original assertion inputs. The native registry can report handled
+after a refusal or a caught executor exception, so that Boolean never
+qualifies a cast. Only the existing exact mana debit and cooldown assertion
+does. On failure, the fixture reads its current player/witness state and
+already loaded regional formations before the existing cleanup. Optional
+combat/traversal state is read only from an already existing attachment via
+`getExistingDataOrNull`; absence is recorded explicitly. The usual creating
+getters and cast-admission bridges are not invoked. Pinned bytecode confirms
+the selected existing state getters are passive. Exact owner types and the
+declaring class of `isDoing` exclude unsupported third-party overrides from
+invocation. Traversal observation scans at most 64 existing actions and
+retains at most eight active names, with explicit omissions. Current state is explicitly labeled as a
+post-failure observation; it does not claim which earlier guard executed.
+All casts, encounter delays, mana preparation, progression milestones and
+native acceptance conditions remain unchanged.
+
+The Red Gate fixture caches its current wait label and the Boolean returned
+by its original stage-one `holds` call. Its failure listener records the
+original stage, clocks, entry inputs, loaded chunk readiness, retained
+instance counters, cached decision and native return counters. A callback
+failure caches these facts before the original cleanup; a framework timeout
+captures them before that listener's cleanup. Observation does not create
+SavedData, poll admission again, load chunks, advance the native queue,
+change eligibility or extend any clock. Capital readiness is limited to
+nine chunks, dungeon readiness to 64 owned chunks, with explicit omissions.
+
+The shared test-only failure writer emits at most 48 fields with 640-byte
+JSON payloads, plus at most two diagnostic-fault rows. It writes the first
+failure for each of these two fixtures once per process, using `CREATE_NEW`
+and a 128 KiB file limit. The existing native run manifest supplies the
+source, profile, nonce and manifest hash; unavailable or mismatching stamps
+remain explicit. It logs the same bounded rows, and Arsenal also appends
+them to its unchanged failed assertion message. Observation failures cannot
+replace the original GameTest failure.
+
+City, main and modern-native collection retain those original sidecars,
+their hashes and the small original run manifest. A bounded scan also keeps
+original `Contributed ability ... failed` and failure-observation log lines
+with up to 32 following lines, so the native exception context can survive
+even when the full log is too large for the ordinary artifact. Each source
+log is scanned for at most 128 MiB, with a 16 KiB line limit and 256 KiB
+retention limit; omissions and conflicting previous destinations are
+reported. These records never replace the original XML or turn an
+unobserved execution into a passing case.

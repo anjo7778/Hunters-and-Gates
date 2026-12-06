@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -12,6 +14,7 @@ import java.util.function.UnaryOperator;
 public final class FerryBoardingPolicy {
     public static final double ENTRY_INSET = .05;
     public static final double MIN_SUPPORT_DEPTH = .20;
+    public static final double STAGING_ARRIVAL_DISTANCE = .10;
     private FerryBoardingPolicy() {}
 
     /** An original RenderVehicles.render inventory. Client ticks do not advance
@@ -149,8 +152,38 @@ public final class FerryBoardingPolicy {
         return Math.max(Math.abs(point.x), Math.max(Math.abs(point.y), Math.abs(point.z)));
     }
     public record Target(Point feet, double supportDepth, Box doorway, Frame frame) {}
-    public enum Reason { ACTUAL_RIDER, WAIT_OPEN_DOOR, WAIT_CROUCH, WAIT_SUPPORTED_FOOTING, INSIDE_NATIVE_DOOR, APPROACH_NATIVE_DOOR }
+    /** A pier destination, not a cached door or a reserved vehicle. The source
+     * IDs only identify the original open-door observation that selected it. */
+    public record Staging(Point feet, long sourceVehicle, int sourceCar, long sourcePass) {
+        public Staging {
+            Objects.requireNonNull(feet);
+            if (sourceVehicle == 0 || sourceCar < 0 || sourcePass <= 0)
+                throw new IllegalArgumentException("Missing original staging provenance");
+        }
+    }
+    public enum Reason { ACTUAL_RIDER, WAIT_OPEN_DOOR, WAIT_CROUCH, WAIT_SUPPORTED_FOOTING,
+        WAIT_SAFE_APPROACH, WAIT_AT_PIER, INSIDE_NATIVE_DOOR, APPROACH_NATIVE_DOOR, APPROACH_PIER }
     public record Decision(boolean forward, boolean crouch, Reason reason) {}
+    public enum SegmentSafety { SAFE, INVALID_GEOMETRY, SUPPORT_GAP, OBSTRUCTED }
+
+    /** Once selected, a pier point does not oscillate with the fleet. Keeping
+     * it never makes its original render pass usable for boarding again. */
+    public static Staging retainStaging(Staging current, long vehicle, int car,
+            long currentPass, long observedPass, boolean complete, boolean open, Target target, boolean safeApproach) {
+        if (current != null) return current;
+        if (vehicle == 0 || car < 0 || currentPass <= 0 || observedPass != currentPass
+                || !complete || !open || target == null || !safeApproach
+                || target.supportDepth < MIN_SUPPORT_DEPTH
+                || !target.doorway.containsNative(target.frame.local(target.feet))) return null;
+        return new Staging(target.feet, vehicle, car, observedPass);
+    }
+
+    /** Fresh native geometry must still include the retained pier point. A
+     * different boat can serve this berth; a distant berth cannot redirect it. */
+    public static boolean sameBerth(Staging staging, Target currentDoor) {
+        return staging == null || currentDoor != null
+                && currentDoor.doorway.containsNative(currentDoor.frame.local(staging.feet));
+    }
 
     /** Choose the supported side of the original thin doorway, slightly inside
      * its edge. The center can leave too little foot overlap with the quay. */
@@ -191,22 +224,95 @@ public final class FerryBoardingPolicy {
         return best;
     }
 
+    /** Continuous straight-segment checks over copied, currently loaded block
+     * shapes. Interval coverage avoids sampling across a narrow support gap;
+     * swept standing-body intersections also reject obstacles between ends.
+     * The caller checks chunk availability and the original platform height.
+     * These are input-safety checks, never native doorway padding. */
+    public static SegmentSafety segmentSafety(Point from, Point to, List<Box> supports,
+            List<Box> obstacles, double halfWidth, double standingHeight) {
+        if (!Double.isFinite(halfWidth) || halfWidth <= 0 || halfWidth > 1
+                || !Double.isFinite(standingHeight) || standingHeight <= 0 || standingHeight > 4
+                || halfWidth * 2 < MIN_SUPPORT_DEPTH || supports.size() > 128 || obstacles.size() > 128
+                || Math.abs(from.y - to.y) > 1e-5 || from.distanceSquared(to) > 64 * 64)
+            return SegmentSafety.INVALID_GEOMETRY;
+        var coverage = new ArrayList<double[]>();
+        for (Box support : supports) {
+            if (Math.abs(support.maxY - from.y) > 1e-5
+                    || support.maxX - support.minX < MIN_SUPPORT_DEPTH
+                    || support.maxZ - support.minZ < MIN_SUPPORT_DEPTH) continue;
+            var interval = segmentInterval(from, to,
+                    support.minX - halfWidth + MIN_SUPPORT_DEPTH, support.maxX + halfWidth - MIN_SUPPORT_DEPTH,
+                    support.minZ - halfWidth + MIN_SUPPORT_DEPTH, support.maxZ + halfWidth - MIN_SUPPORT_DEPTH, false);
+            if (interval != null) coverage.add(interval);
+        }
+        coverage.sort(Comparator.comparingDouble(interval -> interval[0]));
+        double through = 0;
+        boolean starts = false;
+        for (var interval : coverage) {
+            if (interval[0] > through) break;
+            starts = true; through = Math.max(through, interval[1]);
+        }
+        if (!starts || through < 1) return SegmentSafety.SUPPORT_GAP;
+        for (Box obstacle : obstacles) {
+            if (obstacle.maxY > from.y && obstacle.minY < from.y + standingHeight
+                    && segmentInterval(from, to, obstacle.minX - halfWidth, obstacle.maxX + halfWidth,
+                            obstacle.minZ - halfWidth, obstacle.maxZ + halfWidth, true) != null)
+                return SegmentSafety.OBSTRUCTED;
+        }
+        return SegmentSafety.SAFE;
+    }
+
+    private static double[] segmentInterval(Point from, Point to, double minX, double maxX,
+            double minZ, double maxZ, boolean open) {
+        double start = 0, end = 1;
+        for (double[] axis : new double[][]{{from.x, to.x - from.x, minX, maxX},
+                {from.z, to.z - from.z, minZ, maxZ}}) {
+            if (axis[1] == 0) {
+                if (open ? axis[0] <= axis[2] || axis[0] >= axis[3]
+                        : axis[0] < axis[2] || axis[0] > axis[3]) return null;
+            } else {
+                double a = (axis[2] - axis[0]) / axis[1], b = (axis[3] - axis[0]) / axis[1];
+                start = Math.max(start, Math.min(a, b)); end = Math.min(end, Math.max(a, b));
+            }
+            if (open ? start >= end : start > end) return null;
+        }
+        return new double[]{start, end};
+    }
+
     public static Decision decide(boolean actualRider, long expectedVehicle, long observedVehicle,
             long currentPass, long observedPass, boolean completedPass, boolean open, boolean actualCrouch, boolean onGround,
             Point feet, Target target, List<Box> supports, double halfWidth) {
+        return decide(actualRider, expectedVehicle, observedVehicle, currentPass, observedPass, completedPass,
+                open, actualCrouch, onGround, feet, target, supports, halfWidth, null, true);
+    }
+
+    public static Decision decide(boolean actualRider, long expectedVehicle, long observedVehicle,
+            long currentPass, long observedPass, boolean completedPass, boolean open, boolean actualCrouch, boolean onGround,
+            Point feet, Target target, List<Box> supports, double halfWidth, Staging staging, boolean safeApproach) {
         // Native client boarding wins immediately, even while the ordinary
         // server acknowledgement is still pending. Never hold native dismount.
         if (actualRider) return new Decision(false, false, Reason.ACTUAL_RIDER);
-        if (expectedVehicle == 0 || expectedVehicle != observedVehicle || !open || target == null
-                || !completedPass || currentPass <= 0 || observedPass != currentPass)
+        boolean currentDoor = expectedVehicle != 0 && expectedVehicle == observedVehicle && open && target != null
+                && completedPass && currentPass > 0 && observedPass == currentPass && sameBerth(staging, target);
+        if (staging == null && !currentDoor)
             return new Decision(false, true, Reason.WAIT_OPEN_DOOR);
         if (!actualCrouch) return new Decision(false, true, Reason.WAIT_CROUCH);
-        if (!onGround || supportDepth(feet, supports, halfWidth) <= 0)
+        if (!onGround || staging == null && supportDepth(feet, supports, halfWidth) <= 0)
             return new Decision(false, true, Reason.WAIT_SUPPORTED_FOOTING);
+        if (!safeApproach) return new Decision(false, true, Reason.WAIT_SAFE_APPROACH);
         // Stop chasing the point as soon as the real foot position overlaps
         // the exact observed native door. MTR alone decides whether to mount.
-        if (target.doorway.containsNative(target.frame.local(feet)))
+        if (currentDoor && target.doorway.containsNative(target.frame.local(feet)))
             return new Decision(false, true, Reason.INSIDE_NATIVE_DOOR);
+        if (staging != null) {
+            // The navigation brake is not native containment. If a current
+            // door opens while feet remain just landward of its thin box,
+            // continue ordinary safe input until that exact box contains them.
+            if (!currentDoor && feet.distanceSquared(staging.feet) <= STAGING_ARRIVAL_DISTANCE * STAGING_ARRIVAL_DISTANCE)
+                return new Decision(false, true, Reason.WAIT_AT_PIER);
+            return new Decision(true, true, Reason.APPROACH_PIER);
+        }
         return new Decision(true, true, Reason.APPROACH_NATIVE_DOOR);
     }
 }

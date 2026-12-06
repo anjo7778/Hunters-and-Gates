@@ -119,6 +119,9 @@ public final class RenderedModernTransitJourneys {
         long diagnosticAt;
         int diagnosticSamples;
         String ferryDecisionReason;
+        FerryBoardingPolicy.Staging ferryStaging;
+        Object ferryStagingLevel;
+        UUID ferryStagingPlayer;
         final ArrayDeque<Map<String,Object>> boardingDecisions=new ArrayDeque<>();
         NativeTimetableObservation nativeObserver;
         NativeAirTimetableObservation airWaitObserver;
@@ -164,6 +167,7 @@ public final class RenderedModernTransitJourneys {
     private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
     private record FerryDoor(NativeFerryBoardingObservation.Reading reading,FerryBoardingPolicy.Target target,
             List<FerryBoardingPolicy.Box> supports){}
+    private record FerryApproach(boolean safe,String reason,int blocks,int supports,int obstacles){}
     private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
             Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
     private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
@@ -330,7 +334,9 @@ public final class RenderedModernTransitJourneys {
             ride.saved=trip;ride.endTick=p.serverLevel().getGameTime();inJourney=false;completed.add(ride);h.receipt(ride.name+"_journey",receipt(ride));
             if(boundedNativeWait(ride))h.nativeWaitEvidence(ride.name,Map.of());
         });
-        h.action("restore normal camera after "+ride.name,()->{stopWalking();NativeFerryBoardingObservation.stop();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});
+        h.action("restore normal camera after "+ride.name,()->{stopWalking();NativeFerryBoardingObservation.stop();
+            if(ride.filter.equals("FERRY"))ride.legs.forEach(RenderedModernTransitJourneys::clearFerryStaging);
+            mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});
     }
 
     private void appendLeg(Ride ride,int index){
@@ -486,6 +492,7 @@ public final class RenderedModernTransitJourneys {
     void abandonEndpointExploration(){
         stopWalking();
         NativeFerryBoardingObservation.stop();
+        for(var ride:List.of(ferry,returnFerry))ride.legs.forEach(RenderedModernTransitJourneys::clearFerryStaging);
         var server=mc.getSingleplayerServer();
         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
     }
@@ -495,19 +502,21 @@ public final class RenderedModernTransitJourneys {
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
         boolean ferry=ride.filter.equals("FERRY");
+        boolean anyFerryRiding=ferry&&!VehicleRidingMovement.isRiding(0);
         if(ferry&&mc.player!=null&&mc.level!=null){
             NativeFerryBoardingObservation.watch(mc.level,mc.getSingleplayerServer(),mc.player.getUUID(),
                     leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
             // A real local ride must release the crouch key before any pending
             // authoritative timetable read can return early. Native MTR owns
             // shift-to-dismount; the fixture never holds it aboard.
-            if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            if(anyFerryRiding){
+                observeActualFerryRider(leg);
                 boolean held=ferryBoardingCrouch||mc.options.keyUp.isDown()||mc.options.keyJump.isDown();
                 var release=FerryBoardingPolicy.decide(true,leg.vehicle,leg.vehicle,0,0,false,
                         false,false,false,NativeFerryBoardingObservation.point(mc.player.position()),null,List.of(),mc.player.getBbWidth()/2d);
                 applyFerryDecision(release,null);
                 if(held)NativeFerryBoardingObservation.decision(Map.of("event","native_rider_keys_released",
-                        "client_tick",mc.level.getGameTime(),"vehicle",Long.toString(leg.vehicle),
+                        "client_tick",mc.level.getGameTime(),"expected_vehicle",Long.toString(leg.vehicle),
                         "decision",release.reason().name(),"forward_key",mc.options.keyUp.isDown(),
                         "crouch_key",mc.options.keyShift.isDown(),"jump_key",mc.options.keyJump.isDown()));
             }
@@ -543,11 +552,13 @@ public final class RenderedModernTransitJourneys {
         }
         if(leg.vehicle!=0&&(rail?railRiding:VehicleRidingMovement.isRiding(leg.vehicle))){
             stopWalking();
-            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+            boolean acknowledged=!bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+            if(ferry&&acknowledged)clearFerryStaging(leg);
+            return acknowledged;
         }
         // An unexpected native rider is never adopted as this paid vehicle or
         // steered as an unmounted passenger. Keep the original finite wait.
-        if(anyRailRiding)return false;
+        if(anyRailRiding||anyFerryRiding)return false;
         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
         if(ferry)return walkIntoFerry(ride,leg);
         long now=System.nanoTime();
@@ -712,7 +723,11 @@ public final class RenderedModernTransitJourneys {
         }
         while(leg.railApproachPoint<leg.railApproachPath.size()){
             Vec3 point=leg.railApproachPath.get(leg.railApproachPoint),delta=point.subtract(feet);
-            if(delta.horizontalDistanceSqr()<.16&&Math.abs(delta.y)<.2){leg.railApproachPoint++;continue;}
+            // A goal cell can be inside the pad radius while the actual feet
+            // remain outside it. Only intermediate points use the loose .4m
+            // advance tolerance; the final point remains until atPad above.
+            boolean intermediate=leg.railApproachPoint<leg.railApproachPath.size()-1;
+            if(intermediate&&delta.horizontalDistanceSqr()<.16&&Math.abs(delta.y)<.2){leg.railApproachPoint++;continue;}
             boolean upward=delta.y>.45&&delta.horizontalDistanceSqr()<2.25;
             if(point.y<minimumY||delta.horizontalDistanceSqr()>1.8*1.8||Math.abs(delta.y)>1.01
                     ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,
@@ -760,19 +775,22 @@ public final class RenderedModernTransitJourneys {
         return supported;
     }
 
-    /** Ordinary crouch/forward keys approach only geometry already used by
-     * the original renderer. Crouch retains vanilla quay-edge protection; no
-     * jump is invented across water when a supported native entry is absent. */
+    /** A fixed, originally observed pier point guides ordinary walking through
+     * door closures. Only the latest completed original pass supplies boarding
+     * geometry; no cached pose, boat reservation or replacement mount is used. */
     private boolean walkIntoFerry(Ride ride,Leg leg){
         require(NativeFerryBoardingObservation.fault().isEmpty(),
                 "Original rendered ferry observation failed: "+NativeFerryBoardingObservation.fault());
         require(!(mc.player.getMainHandItem().getItem() instanceof org.mtr.item.ItemDriverKey)
                         &&!(mc.player.getOffhandItem().getItem() instanceof org.mtr.item.ItemDriverKey),
                 "The paid ferry observer must use native passenger doors without a driver key");
+        if(leg.ferryStagingLevel!=mc.level||!mc.player.getUUID().equals(leg.ferryStagingPlayer)){
+            clearFerryStaging(leg);leg.ferryStagingLevel=mc.level;leg.ferryStagingPlayer=mc.player.getUUID();
+        }
         long tick=mc.level.getGameTime();double halfWidth=mc.player.getBbWidth()/2d;
         var feet=NativeFerryBoardingObservation.point(mc.player.position());
         var pass=NativeFerryBoardingObservation.renderPass();
-        FerryDoor selected=null;NativeFerryBoardingObservation.Reading latest=null;
+        FerryDoor selected=null;NativeFerryBoardingObservation.Reading latest=null;int otherBerths=0;
         for(var reading:pass.readings()){
             if(!pass.complete()||reading.renderPass()!=pass.epoch())continue;
             if(latest==null||reading.tick()>latest.tick())latest=reading;
@@ -782,25 +800,32 @@ public final class RenderedModernTransitJourneys {
                 var center=reading.frame().world(new FerryBoardingPolicy.Point((box.minX()+box.maxX())/2,box.minY(),(box.minZ()+box.maxZ())/2));
                 var supports=ferrySupports(mc.player.position(),new Vec3(center.x(),center.y(),center.z()));
                 var target=FerryBoardingPolicy.target(box,reading.frame(),supports,halfWidth,feet);
-                if(target!=null&&(selected==null||target.feet().distanceSquared(feet)<selected.target().feet().distanceSquared(feet)))
+                if(target==null)continue;
+                if(!FerryBoardingPolicy.sameBerth(leg.ferryStaging,target)){otherBerths++;continue;}
+                if(selected==null||target.feet().distanceSquared(feet)<selected.target().feet().distanceSquared(feet))
                     selected=new FerryDoor(reading,target,supports);
             }
         }
         var reading=selected==null?latest:selected.reading();
         var target=selected==null?null:selected.target();
         var supports=selected==null?List.<FerryBoardingPolicy.Box>of():selected.supports();
+        var destination=leg.ferryStaging!=null?leg.ferryStaging.feet():target==null?null:target.feet();
+        var approach=destination==null?new FerryApproach(false,"no_staging_point",0,0,0):ferryApproach(leg,feet,destination);
         if(selected!=null){
+            leg.ferryStaging=FerryBoardingPolicy.retainStaging(leg.ferryStaging,reading.vehicle(),reading.car(),
+                    pass.epoch(),reading.renderPass(),pass.complete(),reading.open(),target,approach.safe());
             leg.vehicle=reading.vehicle();leg.nativeModel=reading.model();
             leg.door=Map.of("native_model",reading.model(),"car",reading.car(),
                     "native_door_box",NativeFerryBoardingObservation.bounds(target.doorway()),
                     "world_target",NativeFerryBoardingObservation.point(target.feet()),"native_platform_validation",true,
                     "original_render_call_tick",reading.tick(),"original_render_pass_epoch",reading.renderPass(),
-                    "supported_foot_overlap",target.supportDepth());
+                    "supported_foot_overlap",target.supportDepth(),"pier_staging",ferryStagingFacts(leg));
         }
         var decision=FerryBoardingPolicy.decide(false,leg.vehicle,reading==null?0:reading.vehicle(),pass.epoch(),
                 reading==null?0:reading.renderPass(),pass.complete(),reading!=null&&reading.open(),
-                mc.player.isShiftKeyDown()&&mc.player.isCrouching(),mc.player.onGround(),feet,target,supports,halfWidth);
-        applyFerryDecision(decision,target==null?null:target.feet());
+                mc.player.isShiftKeyDown()&&mc.player.isCrouching(),mc.player.onGround(),feet,target,supports,halfWidth,
+                leg.ferryStaging,approach.safe());
+        applyFerryDecision(decision,leg.ferryStaging!=null?leg.ferryStaging.feet():destination);
         long now=System.nanoTime();
         if(leg.diagnosticAt==0||now-leg.diagnosticAt>=BOARDING_DECISION_NANOS
                 ||!decision.reason().name().equals(leg.ferryDecisionReason)){
@@ -811,6 +836,9 @@ public final class RenderedModernTransitJourneys {
             facts.put("shift_down",mc.player.isShiftKeyDown());facts.put("crouching",mc.player.isCrouching());
             facts.put("forward_key",mc.options.keyUp.isDown());facts.put("crouch_key",mc.options.keyShift.isDown());facts.put("jump_key",mc.options.keyJump.isDown());
             facts.put("decision",decision.reason().name());facts.put("supported_entry",target!=null);
+            facts.put("pier_staging",ferryStagingFacts(leg));facts.put("ignored_other_berths",otherBerths);
+            facts.put("current_approach_safety",Map.of("safe",approach.safe(),"reason",approach.reason(),
+                    "loaded_blocks",approach.blocks(),"support_shapes",approach.supports(),"obstacle_shapes",approach.obstacles()));
             facts.put("native_render_pass_epoch",pass.epoch());facts.put("native_render_pass_complete",pass.complete());
             if(reading!=null){
                 facts.put("original_render_call",NativeFerryBoardingObservation.facts(reading));
@@ -828,13 +856,75 @@ public final class RenderedModernTransitJourneys {
                     !reading.open()?"original_itinerary_door_closed":
                     reading.mountBlocked()||TransportPassengerClient.mountBlocked(reading.vehicle())?"original_mount_rejected":
                     mc.player.isPassenger()||mc.player.isSpectator()?"current_player_ineligible":
-                    "no_supported_entry_inside_original_native_bounds");
+                    otherBerths>0?"different_berth_ignored":"no_supported_entry_inside_original_native_bounds");
             NativeFerryBoardingObservation.decision(facts);
             LOG.info("Native rendered ferry boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
         }
         publishFerryBoarding(ride,leg);
         return false;
     }
+    /** Read only already-loaded shapes each input poll. The straight approach
+     * stays on the original platform's level plane; no path, stair, jump or
+     * chunk-load fallback is introduced when support or headroom is absent. */
+    private FerryApproach ferryApproach(Leg leg,FerryBoardingPolicy.Point from,FerryBoardingPolicy.Point to){
+        if(mc.player.isPassenger()||mc.player.isSpectator())
+            return new FerryApproach(false,"current_player_ineligible",0,0,0);
+        double half=mc.player.getBbWidth()/2d,height=mc.player.getDimensions(net.minecraft.world.entity.Pose.STANDING).height();
+        double platformY=Vec3.atBottomCenterOf(leg.origin.boarding()).y;
+        if(!Double.isFinite(half)||half<=0||half>1||!Double.isFinite(height)||height<=0||height>4
+                ||Math.abs(from.y()-platformY)>.65||Math.abs(to.y()-platformY)>.65
+                ||Math.abs(from.y()-to.y())>1e-5||from.distanceSquared(to)>64*64)
+            return new FerryApproach(false,"invalid_or_changed_platform_height",0,0,0);
+        int minX=(int)Math.floor(Math.min(from.x(),to.x())-half),maxX=(int)Math.floor(Math.max(from.x(),to.x())+half);
+        int minZ=(int)Math.floor(Math.min(from.z(),to.z())-half),maxZ=(int)Math.floor(Math.max(from.z(),to.z())+half);
+        int minY=(int)Math.floor(from.y())-1,maxY=(int)Math.floor(from.y()+height);
+        long count=((long)maxX-minX+1)*(maxZ-minZ+1)*(maxY-minY+1);
+        if(count<=0||count>4096)return new FerryApproach(false,"loaded_shape_query_bound",0,0,0);
+        var supports=new ArrayList<FerryBoardingPolicy.Box>();var obstacles=new ArrayList<FerryBoardingPolicy.Box>();int blocks=0;
+        for(var pos:BlockPos.betweenClosed(minX,minY,minZ,maxX,maxY,maxZ)){
+            if(!mc.level.hasChunkAt(pos))return new FerryApproach(false,"approach_chunk_not_loaded",blocks,supports.size(),obstacles.size());
+            blocks++;var state=mc.level.getBlockState(pos);
+            for(var local:state.getCollisionShape(mc.level,pos).toAabbs()){
+                var box=NativeFerryBoardingObservation.box(local.move(pos));
+                if(state.getBlock() instanceof org.mtr.block.PlatformHelper&&Math.abs(box.maxY()-from.y())<=1e-5)supports.add(box);
+                if(box.maxY()>from.y()&&box.minY()<from.y()+height)obstacles.add(box);
+            }
+            if(!state.getFluidState().isEmpty()&&pos.getY()+1>from.y()&&pos.getY()<from.y()+height)
+                obstacles.add(new FerryBoardingPolicy.Box(pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1,pos.getY()+1,pos.getZ()+1));
+            if(supports.size()>128||obstacles.size()>128)
+                return new FerryApproach(false,"loaded_shape_inventory_bound",blocks,supports.size(),obstacles.size());
+        }
+        var safety=FerryBoardingPolicy.segmentSafety(from,to,supports,obstacles,half,height);
+        return new FerryApproach(safety==FerryBoardingPolicy.SegmentSafety.SAFE,safety.name(),blocks,supports.size(),obstacles.size());
+    }
+    /** Observe an actual original matching-itinerary call, never adopt an
+     * arbitrary current riding ID. The unchanged paid server receipt remains
+     * mandatory before this leg can report authenticated boarding. */
+    private void observeActualFerryRider(Leg leg){
+        var pass=NativeFerryBoardingObservation.renderPass();if(!pass.complete())return;
+        for(var reading:pass.readings()){
+            if(reading.renderPass()!=pass.epoch()||!reading.after()||!VehicleRidingMovement.isRiding(reading.vehicle())
+                    ||reading.vanillaPassenger()||reading.spectator()||mc.player.isPassenger()||mc.player.isSpectator()
+                    ||reading.mountBlocked()||TransportPassengerClient.mountBlocked(reading.vehicle()))continue;
+            if(leg.vehicle!=reading.vehicle()){
+                var evidence=new LinkedHashMap<String,Object>();evidence.put("event","original_matching_itinerary_rider_observed");
+                evidence.put("previous_observed_vehicle",Long.toString(leg.vehicle));evidence.put("vehicle",Long.toString(reading.vehicle()));
+                evidence.put("client_tick",mc.level.getGameTime());evidence.put("original_render_call",NativeFerryBoardingObservation.facts(reading));
+                evidence.put("pier_staging",ferryStagingFacts(leg));evidence.put("paid_server_acknowledgement_required",true);
+                leg.vehicle=reading.vehicle();leg.nativeModel=reading.model();
+                var door=new LinkedHashMap<>(leg.door);door.put("original_native_rider_attribution",Map.copyOf(evidence));leg.door=Map.copyOf(door);
+                NativeFerryBoardingObservation.decision(evidence);
+            }
+            return;
+        }
+    }
+    private static Map<String,Object> ferryStagingFacts(Leg leg){
+        var stage=leg.ferryStaging;if(stage==null)return Map.of();
+        return Map.of("feet",NativeFerryBoardingObservation.point(stage.feet()),"source_vehicle",Long.toString(stage.sourceVehicle()),
+                "source_car",stage.sourceCar(),"source_render_pass_epoch",stage.sourcePass(),
+                "scope","Fixed pier navigation point; no cached door authority or vehicle reservation");
+    }
+    private static void clearFerryStaging(Leg leg){leg.ferryStaging=null;leg.ferryStagingLevel=null;leg.ferryStagingPlayer=null;}
     private List<FerryBoardingPolicy.Box> ferrySupports(Vec3 player,Vec3 door){
         Set<BlockPos> visited=new HashSet<>();List<FerryBoardingPolicy.Box> supports=new ArrayList<>();
         for(Vec3 anchor:List.of(player,door)){
@@ -983,7 +1073,7 @@ public final class RenderedModernTransitJourneys {
             if(leg.railHistory.size()==8)leg.railHistory.removeFirst();leg.railHistory.addLast(safe);
             if(!"periodic_wait_posture".equals(leg.railPendingReason))leg.railWaitingEvidence.putIfAbsent(leg.railPendingReason,safe);
             var receipt=Map.<String,Object>of("policy","read_only_native_rail_boarding_v2","watchdog_unchanged",false,
-                    "native_transport_mode","TRAIN","computed_timetable_deadline_is_diagnostic_only",true,
+                    "native_transport_mode","TRAIN","computed_timetable_deadline_is_diagnostic_only",false,
                     "boarding_wait_policy",NativeTimetableBound.TRAIN_POLICY,
                     "interval_millis",10_000,"history_limit",8,"entry",leg.railEntry,"history",List.copyOf(leg.railHistory),
                     "waiting_posture_events",Map.copyOf(leg.railWaitingEvidence));

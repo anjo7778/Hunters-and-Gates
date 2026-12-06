@@ -1,0 +1,4931 @@
+{
+  "schema": 1,
+  "kind": "authenticated-hosted-original-npc-log-evidence",
+  "source": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "head": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "parent": "7c0a346224596cc393c461975fdf9851b160afb0",
+    "fixture_blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "workflow_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+    "branch": "diagnostic/food-credits-npc-supported-fall-20261204"
+  },
+  "run_id": 47365386916,
+  "run_attempt": 1,
+  "provider": "windows",
+  "original_job": {
+    "id": 145153684426,
+    "run_id": 47365386916,
+    "workflow_name": "Food and Credits original NPC supported falling recovery",
+    "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47365386916",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAhy9Vzyg",
+    "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145153684426",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47365386916/job/145153684426",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-04T15:29:28Z",
+    "started_at": "2026-12-04T15:29:30Z",
+    "completed_at": "2026-12-04T15:35:04Z",
+    "name": "npc-aegis-original (windows-latest)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T15:29:31Z",
+        "completed_at": "2026-12-04T15:29:32Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T15:29:32Z",
+        "completed_at": "2026-12-04T15:29:42Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T15:29:42Z",
+        "completed_at": "2026-12-04T15:29:42Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T15:29:42Z",
+        "completed_at": "2026-12-04T15:29:43Z"
+      },
+      {
+        "name": "Require the exact pushed source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T15:29:43Z",
+        "completed_at": "2026-12-04T15:29:46Z"
+      },
+      {
+        "name": "Verify strict NPC evidence schema regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T15:29:46Z",
+        "completed_at": "2026-12-04T15:29:50Z"
+      },
+      {
+        "name": "Verify bounded supported ground-route evidence regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T15:29:50Z",
+        "completed_at": "2026-12-04T15:29:50Z"
+      },
+      {
+        "name": "Verify bounded original entrant-approach evidence regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T15:29:50Z",
+        "completed_at": "2026-12-04T15:29:50Z"
+      },
+      {
+        "name": "Prepare verified native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T15:29:50Z",
+        "completed_at": "2026-12-04T15:30:04Z"
+      },
+      {
+        "name": "Run only the original fresh-world NPC acquisition",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10,
+        "started_at": "2026-12-04T15:30:04Z",
+        "completed_at": "2026-12-04T15:34:53Z"
+      },
+      {
+        "name": "Require the original single NPC acquisition and custody receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 11,
+        "started_at": "2026-12-04T15:34:53Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Require original-world supported ground-route evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Require original-world entrant approach diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Require bounded original target health and native damage observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Require and retain exact original companion restoration observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Require and retain original native spawn provenance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Require and retain bounded original entrant combat observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:54Z"
+      },
+      {
+        "name": "Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-04T15:34:54Z",
+        "completed_at": "2026-12-04T15:34:58Z"
+      },
+      {
+        "name": "Upload bounded NPC diagnostic evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-04T15:34:58Z",
+        "completed_at": "2026-12-04T15:35:00Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 38,
+        "started_at": "2026-12-04T15:35:00Z",
+        "completed_at": "2026-12-04T15:35:00Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 39,
+        "started_at": "2026-12-04T15:35:00Z",
+        "completed_at": "2026-12-04T15:35:00Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 40,
+        "started_at": "2026-12-04T15:35:00Z",
+        "completed_at": "2026-12-04T15:35:02Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-04T15:35:02Z",
+        "completed_at": "2026-12-04T15:35:02Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145153684426",
+    "labels": [
+      "windows-latest"
+    ],
+    "runner_id": 1000008664,
+    "runner_name": "GitHub Actions 1000008664",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "official_artifact": {
+    "id": 15857630381,
+    "name": "food-credits-native-npc-windows-latest-aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "size_in_bytes": 663348,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381/zip",
+    "expired": false,
+    "created_at": "2026-12-04T15:35:00Z",
+    "expires_at": "2026-12-11T15:34:59Z",
+    "updated_at": "2026-12-04T15:35:00Z",
+    "digest": "sha256:db1a8b31eb7048c5138d6a9db1eb83ca7b414487b0eccf766d4b1af7019b1e88",
+    "workflow_run": {
+      "id": 47365386916,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+      "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558"
+    }
+  },
+  "artifact_digest_matches_original_upload_log": true,
+  "original_tool_decoded_log": {
+    "utf8_bytes": 633141,
+    "sha256": "309742d7cd61de862794f6fd386431a4f1ddcae76db7767c6a57277e9e7cc373"
+  },
+  "actual_original_failure": "2026-12-04T15:34:50.9480032Z net.minecraft.gametest.framework.GameTestAssertException: Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=5f8561ff-43d2-4911-b570-06270a0194ad boss=0.0/5672.8 attacks=99 hits=94 damage=5332.431701660156 attackEvents=0 canceledAttacks=0 incomingEvents=122 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=129 altarGeometryRecoveries=13 raidBody=4eb6d663-f4c9-47fc-92fe-a7b999f5ad06 health=616.30817 removed=null nativeBodyLoaded=true",
+  "actual_python_test_counts": [
+    "2026-12-04T15:29:49.9411441Z Ran 20 tests in 0.120s",
+    "2026-12-04T15:29:50.3325644Z Ran 17 tests in 0.013s",
+    "2026-12-04T15:29:50.6830488Z Ran 6 tests in 0.008s"
+  ],
+  "actual_scalar_markers": {
+    "entrant_combat": "2026-12-04T15:34:50.9314528Z [15:34:50] [Server thread/INFO] [co.hu.te.NpcEntrantCombatObservation/]: HG_NPC_ENTRANT_COMBAT_OBSERVATION attempts=200 native_hits=200 damage=23198.728275299072 errors=0",
+    "native_spawn_provenance": "2026-12-04T15:34:50.9314049Z [15:34:50] [Server thread/INFO] [co.hu.te.NpcNativeSpawnProvenanceObservation$Scope/]: HG_NPC_NATIVE_SPAWN_PROVENANCE attempts=16 inserted=16 false=0 throws=0 healthy=true"
+  },
+  "receipt_blocks": {
+    "route": {
+      "marker": "HG_NPC_ALTAR_GROUND_ROUTE_OBSERVATION",
+      "decoded_json_utf8_bytes": 31419,
+      "decoded_json_sha256": "db22aa1c4924e22c5f8254ba337bc98b05bd56c871141b5966ec0351b8334d18",
+      "value": {
+        "schema": 1,
+        "policy": "supported_block_waypoints_then_original_altar_scan",
+        "source_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "fresh_world_run": "2ec6a66b-c24e-4587-b289-7a0fccf7f236",
+        "scope": "original_native_altar_ground_route",
+        "diagnostic_only": true,
+        "stage": 5,
+        "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+        "finder": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+        "lair_min": [
+          4191,
+          96,
+          4142
+        ],
+        "lair_max": [
+          4221,
+          109,
+          4172
+        ],
+        "caps": {
+          "waypoints": 128,
+          "nodes": 1024,
+          "bytes": 32768,
+          "player_segment": 4,
+          "rows": 16,
+          "support_levels_per_probe": 16,
+          "edges": 8192,
+          "support_faces_per_probe": 128,
+          "replan_ticks": 20,
+          "drop": 1
+        },
+        "original_scan_positions_per_altar": 49,
+        "original_scan_ray_pairs": 392,
+        "route_prospective_pick_rays": 0,
+        "plans": 15,
+        "moves": 154,
+        "invalidations": 0,
+        "minimum_replan_interval": 20,
+        "minimum_move_interval": 1,
+        "transitions_started": 118,
+        "completed_transitions": 118,
+        "downward_projections": 6,
+        "waits": 70,
+        "maximum_nodes": 94,
+        "maximum_edges": 623,
+        "maximum_neighbor_support_probes": 440,
+        "maximum_waypoints": 29,
+        "maximum_segment": 1.4142135623730951,
+        "maximum_rise": 1,
+        "maximum_drop": 1,
+        "maximum_finder_displacement": 0,
+        "first_plan": {
+          "reach": 3,
+          "nodes": 31,
+          "neighbor_support_probes": 64,
+          "waypoints": 8,
+          "result": "found",
+          "plan": 1,
+          "expanded_nodes": 9,
+          "game_time": 136,
+          "combat_elapsed_ticks": 17,
+          "ready_altars": 3,
+          "start": [
+            4208.2359649806585,
+            97,
+            4161.7640350193415
+          ],
+          "native_max_up_step": 2.200000047683716,
+          "tried_goals": 0,
+          "edge_candidates": 81,
+          "blocked_edges": 22,
+          "support_faces_examined": 285,
+          "goal": [
+            4206.2359649806585,
+            97.4375,
+            4153.7640350193415
+          ],
+          "prospective_pick_rays": 0
+        },
+        "last_plan": {
+          "reach": 3,
+          "nodes": 6,
+          "neighbor_support_probes": 8,
+          "waypoints": 1,
+          "result": "found",
+          "plan": 15,
+          "expanded_nodes": 2,
+          "game_time": 2466,
+          "combat_elapsed_ticks": 2347,
+          "ready_altars": 1,
+          "start": [
+            4209.900000023842,
+            98,
+            4153.5
+          ],
+          "native_max_up_step": 2.200000047683716,
+          "tried_goals": 2,
+          "edge_candidates": 22,
+          "blocked_edges": 17,
+          "support_faces_examined": 41,
+          "goal": [
+            4208.900000023842,
+            97.5,
+            4153.5
+          ],
+          "prospective_pick_rays": 0
+        },
+        "last_wait": {
+          "game_time": 2471,
+          "combat_elapsed_ticks": 2352,
+          "reason": "no_clear_supported_descent_within_one_metre",
+          "pending_transition": false,
+          "recovery_required": true,
+          "player": [
+            4208.900000023842,
+            97.5,
+            4153.5
+          ]
+        },
+        "pending_transition": false,
+        "recovery_required": false,
+        "vertical_recovery": {
+          "caps": {
+            "search_ticks": 20,
+            "downward_segment": 1,
+            "support_windows": 16,
+            "segments_per_landing": 16,
+            "rows": 2
+          },
+          "searches": 1,
+          "support_windows": 2,
+          "maximum_support_windows": 2,
+          "started": 1,
+          "completed": 1,
+          "invalidations": 0,
+          "pending": false,
+          "moves": 2,
+          "minimum_search_interval": 0,
+          "minimum_move_interval": 1,
+          "maximum_segment": 1,
+          "maximum_descent": 1.5,
+          "first_search": {
+            "search": 1,
+            "game_time": 686,
+            "combat_elapsed_ticks": 567,
+            "from": [
+              4219.5,
+              98.5,
+              4165.350000023842
+            ],
+            "player_bounds": [
+              4219.199999988079,
+              98.5,
+              4165.050000011921,
+              4219.800000011921,
+              100.29999995231628,
+              4165.650000035763
+            ],
+            "support_windows": 2,
+            "window_height": 1,
+            "room_min_y": 96,
+            "landing": [
+              4219.5,
+              97,
+              4165.350000023842
+            ],
+            "landing_support": [
+              4219,
+              96,
+              4165,
+              4220,
+              97,
+              4166
+            ],
+            "segments": 2,
+            "result": "landing_found"
+          },
+          "last_search": {
+            "search": 1,
+            "game_time": 686,
+            "combat_elapsed_ticks": 567,
+            "from": [
+              4219.5,
+              98.5,
+              4165.350000023842
+            ],
+            "player_bounds": [
+              4219.199999988079,
+              98.5,
+              4165.050000011921,
+              4219.800000011921,
+              100.29999995231628,
+              4165.650000035763
+            ],
+            "support_windows": 2,
+            "window_height": 1,
+            "room_min_y": 96,
+            "landing": [
+              4219.5,
+              97,
+              4165.350000023842
+            ],
+            "landing_support": [
+              4219,
+              96,
+              4165,
+              4220,
+              97,
+              4166
+            ],
+            "segments": 2,
+            "result": "landing_found"
+          },
+          "first_segment": {
+            "sequence": 1,
+            "fall": 1,
+            "search": 1,
+            "segment": 1,
+            "segments": 2,
+            "complete": false,
+            "game_time": 686,
+            "combat_elapsed_ticks": 567,
+            "start": [
+              4219.5,
+              98.5,
+              4165.350000023842
+            ],
+            "landing": [
+              4219.5,
+              97,
+              4165.350000023842
+            ],
+            "landing_support": [
+              4219,
+              96,
+              4165,
+              4220,
+              97,
+              4166
+            ],
+            "from": [
+              4219.5,
+              98.5,
+              4165.350000023842
+            ],
+            "to": [
+              4219.5,
+              97.5,
+              4165.350000023842
+            ],
+            "player_bounds_before": [
+              4219.199999988079,
+              98.5,
+              4165.050000011921,
+              4219.800000011921,
+              100.29999995231628,
+              4165.650000035763
+            ],
+            "from_supported": false,
+            "to_supported": false,
+            "displacement": 1,
+            "remaining_original_sweeps_revalidated": true,
+            "actual_landing_revalidated": true,
+            "npc_displacement": 0,
+            "npc_motion_target_ai_unchanged": true,
+            "ticket_count": 10
+          },
+          "last_segment": {
+            "sequence": 2,
+            "fall": 1,
+            "search": 1,
+            "segment": 2,
+            "segments": 2,
+            "complete": true,
+            "game_time": 687,
+            "combat_elapsed_ticks": 568,
+            "start": [
+              4219.5,
+              98.5,
+              4165.350000023842
+            ],
+            "landing": [
+              4219.5,
+              97,
+              4165.350000023842
+            ],
+            "landing_support": [
+              4219,
+              96,
+              4165,
+              4220,
+              97,
+              4166
+            ],
+            "from": [
+              4219.5,
+              97.5,
+              4165.350000023842
+            ],
+            "to": [
+              4219.5,
+              97,
+              4165.350000023842
+            ],
+            "player_bounds_before": [
+              4219.199999988079,
+              97.5,
+              4165.050000011921,
+              4219.800000011921,
+              99.29999995231628,
+              4165.650000035763
+            ],
+            "from_supported": false,
+            "to_supported": true,
+            "displacement": 0.5,
+            "remaining_original_sweeps_revalidated": true,
+            "actual_landing_revalidated": true,
+            "npc_displacement": 0,
+            "npc_motion_target_ai_unchanged": true,
+            "ticket_count": 10
+          }
+        },
+        "recovery_attempts": 200,
+        "recovery_rejections": 70,
+        "recovery_observation_errors": 0,
+        "recovery_observation_caps": {
+          "bytes_per_rejection": 6144,
+          "diagnostic_faces_per_attempt": 8,
+          "samples": 2
+        },
+        "first_recovery_rejection": {
+          "attempt": 43,
+          "game_time": 1282,
+          "combat_elapsed_ticks": 1163,
+          "kind": "start_projection",
+          "player": [
+            4209.5,
+            97,
+            4169.350000023842
+          ],
+          "player_bounds": [
+            4209.199999988079,
+            97,
+            4169.050000011921,
+            4209.800000011921,
+            98.79999995231628,
+            4169.650000035763
+          ],
+          "pending_transition": false,
+          "invalidations": 0,
+          "transitions_started": 37,
+          "completed_transitions": 37,
+          "recovery_required_on_entry": false,
+          "rejection": 1,
+          "outcome": "no_clear_supported_descent_within_one_metre",
+          "original_guard_counts": {
+            "support_room_min:true": 2,
+            "support_room_max:true": 2,
+            "support_entities_loaded:true": 2,
+            "support_entity_ticking:true": 2,
+            "body_room_min:true": 1,
+            "body_room_max:true": 1,
+            "body_entities_loaded:true": 1,
+            "body_entity_ticking:true": 1,
+            "native_no_collision:true": 1,
+            "original_pickable_query_empty:false": 1
+          },
+          "first_original_false_guard": {
+            "guard": "original_pickable_query_empty",
+            "original_return": false,
+            "volume": [
+              4209.199999988079,
+              97,
+              4169.050000011921,
+              4209.800000011921,
+              98.79999995231628,
+              4169.650000035763
+            ]
+          },
+          "last_original_false_guard": {
+            "guard": "original_pickable_query_empty",
+            "original_return": false,
+            "volume": [
+              4209.199999988079,
+              97,
+              4169.050000011921,
+              4209.800000011921,
+              98.79999995231628,
+              4169.650000035763
+            ]
+          },
+          "support_queries": 2,
+          "support_samples": [
+            {
+              "query": 1,
+              "minimum": 97,
+              "maximum": 97,
+              "probe": [
+                4209.200000988079,
+                96.999999,
+                4169.050001011921,
+                4209.799999011921,
+                97.000001,
+                4169.649999035762
+              ],
+              "outcome": "returned",
+              "faces_examined": 1,
+              "returned_levels": 1,
+              "samples": [
+                {
+                  "descent_from_actual_player": 0,
+                  "point": [
+                    4209.5,
+                    97,
+                    4169.350000023842
+                  ],
+                  "shape": [
+                    4209,
+                    96,
+                    4169,
+                    4210,
+                    97,
+                    4170
+                  ]
+                }
+              ],
+              "omitted_levels": 0
+            },
+            {
+              "query": 2,
+              "minimum": 96,
+              "maximum": 97,
+              "probe": [
+                4209.200000988079,
+                96,
+                4169.050001011921,
+                4209.799999011921,
+                97.000001,
+                4169.649999035762
+              ],
+              "outcome": "returned",
+              "faces_examined": 1,
+              "returned_levels": 1,
+              "samples": [
+                {
+                  "descent_from_actual_player": 0,
+                  "point": [
+                    4209.5,
+                    97,
+                    4169.350000023842
+                  ],
+                  "shape": [
+                    4209,
+                    96,
+                    4169,
+                    4210,
+                    97,
+                    4170
+                  ]
+                }
+              ],
+              "omitted_levels": 0
+            }
+          ],
+          "support_queries_omitted": 0,
+          "descent_candidates": 1,
+          "descent_samples": [
+            {
+              "outcome": "original_downward_limit_refused",
+              "to": [
+                4209.5,
+                97,
+                4169.350000023842
+              ],
+              "candidate": 1,
+              "descent": 0
+            }
+          ],
+          "descent_candidates_omitted": 0,
+          "original_pickable_overlap": {
+            "total": 1,
+            "volume": [
+              4209.199999988079,
+              97,
+              4169.050000011921,
+              4209.800000011921,
+              98.79999995231628,
+              4169.650000035763
+            ],
+            "original_query": true,
+            "omitted": 0,
+            "samples": [
+              {
+                "bounds": [
+                  4207.518119597892,
+                  98,
+                  4168.467960799744,
+                  4209.318119550208,
+                  100,
+                  4170.26796075206
+                ],
+                "uuid": "14f533dc-d519-416a-b78d-9b5b81c3e37e",
+                "type": "entity.slrdungeons.first_draft"
+              }
+            ],
+            "snapshot": "last_nonempty_original_query"
+          },
+          "diagnostic_block_faces": {},
+          "pickable_query_evaluated": true
+        },
+        "last_recovery_rejection": {
+          "attempt": 199,
+          "game_time": 2471,
+          "combat_elapsed_ticks": 2352,
+          "kind": "recovery_projection",
+          "player": [
+            4208.900000023842,
+            97.5,
+            4153.5
+          ],
+          "player_bounds": [
+            4208.600000011921,
+            97.5,
+            4153.199999988079,
+            4209.200000035763,
+            99.29999995231628,
+            4153.800000011921
+          ],
+          "pending_transition": false,
+          "invalidations": 0,
+          "transitions_started": 118,
+          "completed_transitions": 118,
+          "recovery_required_on_entry": true,
+          "rejection": 70,
+          "outcome": "no_clear_supported_descent_within_one_metre",
+          "original_guard_counts": {
+            "support_room_min:true": 2,
+            "support_room_max:true": 2,
+            "support_entities_loaded:true": 2,
+            "support_entity_ticking:true": 2,
+            "body_room_min:true": 2,
+            "body_room_max:true": 2,
+            "body_entities_loaded:true": 2,
+            "body_entity_ticking:true": 2,
+            "native_no_collision:true": 1,
+            "original_pickable_query_empty:false": 1,
+            "native_no_collision:false": 1
+          },
+          "first_original_false_guard": {
+            "guard": "original_pickable_query_empty",
+            "original_return": false,
+            "volume": [
+              4208.600000011921,
+              97.5,
+              4153.199999988079,
+              4209.200000035763,
+              99.29999995231628,
+              4153.800000011921
+            ]
+          },
+          "last_original_false_guard": {
+            "guard": "native_no_collision",
+            "original_return": false,
+            "volume": [
+              4208.600000011921,
+              97,
+              4153.199999988079,
+              4209.200000035763,
+              99.29999995231628,
+              4153.800000011921
+            ]
+          },
+          "support_queries": 2,
+          "support_samples": [
+            {
+              "query": 1,
+              "minimum": 97.5,
+              "maximum": 97.5,
+              "probe": [
+                4208.600001011921,
+                97.499999,
+                4153.200000988079,
+                4209.199999035763,
+                97.500001,
+                4153.799999011921
+              ],
+              "outcome": "returned",
+              "faces_examined": 2,
+              "returned_levels": 1,
+              "samples": [
+                {
+                  "descent_from_actual_player": 0,
+                  "point": [
+                    4208.900000023842,
+                    97.5,
+                    4153.5
+                  ],
+                  "shape": [
+                    4209,
+                    97,
+                    4153,
+                    4210,
+                    97.5,
+                    4154
+                  ]
+                }
+              ],
+              "omitted_levels": 0
+            },
+            {
+              "query": 2,
+              "minimum": 96.5,
+              "maximum": 97.5,
+              "probe": [
+                4208.600001011921,
+                96.499999,
+                4153.200000988079,
+                4209.199999035763,
+                97.500001,
+                4153.799999011921
+              ],
+              "outcome": "returned",
+              "faces_examined": 4,
+              "returned_levels": 2,
+              "samples": [
+                {
+                  "descent_from_actual_player": 0,
+                  "point": [
+                    4208.900000023842,
+                    97.5,
+                    4153.5
+                  ],
+                  "shape": [
+                    4209,
+                    97,
+                    4153,
+                    4210,
+                    97.5,
+                    4154
+                  ]
+                },
+                {
+                  "descent_from_actual_player": 0.5,
+                  "point": [
+                    4208.900000023842,
+                    97,
+                    4153.5
+                  ],
+                  "shape": [
+                    4208,
+                    96,
+                    4153,
+                    4209,
+                    97,
+                    4154
+                  ]
+                }
+              ],
+              "omitted_levels": 0
+            }
+          ],
+          "support_queries_omitted": 0,
+          "descent_candidates": 2,
+          "descent_samples": [
+            {
+              "outcome": "original_downward_limit_refused",
+              "to": [
+                4208.900000023842,
+                97.5,
+                4153.5
+              ],
+              "candidate": 1,
+              "descent": 0
+            },
+            {
+              "outcome": "original_sweep_refused",
+              "to": [
+                4208.900000023842,
+                97,
+                4153.5
+              ],
+              "candidate": 2,
+              "descent": 0.5
+            }
+          ],
+          "descent_candidates_omitted": 0,
+          "original_pickable_overlap": {
+            "total": 1,
+            "volume": [
+              4208.600000011921,
+              97.5,
+              4153.199999988079,
+              4209.200000035763,
+              99.29999995231628,
+              4153.800000011921
+            ],
+            "original_query": true,
+            "omitted": 0,
+            "samples": [
+              {
+                "bounds": [
+                  4207.981179224123,
+                  99,
+                  4153.701846025239,
+                  4211.837747083772,
+                  102.85656785964966,
+                  4157.558413884889
+                ],
+                "uuid": "4737fab7-6a63-49df-b116-5276d51bf184",
+                "type": "entity.slrdungeons.unnamed_thing"
+              }
+            ],
+            "snapshot": "last_nonempty_original_query"
+          },
+          "diagnostic_block_faces": {
+            "omitted_from_examined": 0,
+            "count_complete": true,
+            "faces_examined": 2,
+            "volume": [
+              4208.600000011921,
+              97,
+              4153.199999988079,
+              4209.200000035763,
+              99.29999995231628,
+              4153.800000011921
+            ],
+            "additional_read_only_query": true,
+            "samples": [
+              [
+                4209,
+                97,
+                4153,
+                4210,
+                97.5,
+                4154
+              ],
+              [
+                4209.5,
+                97.5,
+                4153,
+                4210,
+                98,
+                4154
+              ]
+            ]
+          },
+          "pickable_query_evaluated": true
+        },
+        "segments": [
+          {
+            "kind": "start_projection",
+            "transition_start": [
+              4208.2359649806585,
+              97.75,
+              4161.7640350193415
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4208.2359649806585,
+              97,
+              4161.7640350193415
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": false,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4207.935964968738,
+              97.75,
+              4161.4640350074205,
+              4208.5359649925795,
+              99.54999995231628,
+              4162.064035031262
+            ],
+            "to": [
+              4208.2359649806585,
+              97,
+              4161.7640350193415
+            ],
+            "segment": 1,
+            "end_support": [
+              4207,
+              96,
+              4161,
+              4208,
+              97,
+              4162
+            ],
+            "invalidations_before": 0,
+            "segments": 1,
+            "plan": 0,
+            "from": [
+              4208.2359649806585,
+              97.75,
+              4161.7640350193415
+            ],
+            "game_time": 134,
+            "transition": 1,
+            "start_support": [],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 0.75,
+            "complete": true,
+            "to_supported": true,
+            "npc_displacement": 0,
+            "sequence": 1,
+            "combat_elapsed_ticks": 15,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4208.2359649806585,
+              97,
+              4161.7640350193415
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4208.2359649806585,
+              98,
+              4160.7640350193415
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": true,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4207.935964968738,
+              97,
+              4161.4640350074205,
+              4208.5359649925795,
+              98.79999995231628,
+              4162.064035031262
+            ],
+            "to": [
+              4208.2359649806585,
+              98,
+              4161.7640350193415
+            ],
+            "segment": 1,
+            "end_support": [
+              4208.4375,
+              97,
+              4160.4375,
+              4208.5625,
+              98,
+              4160.5625
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 1,
+            "from": [
+              4208.2359649806585,
+              97,
+              4161.7640350193415
+            ],
+            "game_time": 136,
+            "transition": 2,
+            "start_support": [
+              4207,
+              96,
+              4161,
+              4208,
+              97,
+              4162
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 1,
+            "complete": false,
+            "to_supported": false,
+            "npc_displacement": 0,
+            "sequence": 2,
+            "combat_elapsed_ticks": 17,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4208.2359649806585,
+              97,
+              4161.7640350193415
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4208.2359649806585,
+              98,
+              4160.7640350193415
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": false,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4207.935964968738,
+              98,
+              4161.4640350074205,
+              4208.5359649925795,
+              99.79999995231628,
+              4162.064035031262
+            ],
+            "to": [
+              4208.2359649806585,
+              98,
+              4160.7640350193415
+            ],
+            "segment": 2,
+            "end_support": [
+              4208.4375,
+              97,
+              4160.4375,
+              4208.5625,
+              98,
+              4160.5625
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 1,
+            "from": [
+              4208.2359649806585,
+              98,
+              4161.7640350193415
+            ],
+            "game_time": 137,
+            "transition": 2,
+            "start_support": [
+              4207,
+              96,
+              4161,
+              4208,
+              97,
+              4162
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 1,
+            "complete": true,
+            "to_supported": true,
+            "npc_displacement": 0,
+            "sequence": 3,
+            "combat_elapsed_ticks": 18,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "start_projection",
+            "transition_start": [
+              4206.5,
+              97.75,
+              4154.099999976158
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4206.5,
+              97.4375,
+              4154.099999976158
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": false,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4206.199999988079,
+              97.75,
+              4153.799999964237,
+              4206.800000011921,
+              99.54999995231628,
+              4154.399999988079
+            ],
+            "to": [
+              4206.5,
+              97.4375,
+              4154.099999976158
+            ],
+            "segment": 1,
+            "end_support": [
+              4206.1875,
+              97,
+              4153.1875,
+              4206.8125,
+              97.4375,
+              4153.8125
+            ],
+            "invalidations_before": 0,
+            "segments": 1,
+            "plan": 1,
+            "from": [
+              4206.5,
+              97.75,
+              4154.099999976158
+            ],
+            "game_time": 150,
+            "transition": 3,
+            "start_support": [],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 0.3125,
+            "complete": true,
+            "to_supported": true,
+            "npc_displacement": 0,
+            "sequence": 4,
+            "combat_elapsed_ticks": 31,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4211.900000023842,
+              99,
+              4153.5
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4210.900000023842,
+              98.5,
+              4153.5
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": true,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4211.600000011921,
+              99,
+              4153.199999988079,
+              4212.200000035763,
+              100.79999995231628,
+              4153.800000011921
+            ],
+            "to": [
+              4210.900000023842,
+              99,
+              4153.5
+            ],
+            "segment": 1,
+            "end_support": [
+              4211,
+              98,
+              4153,
+              4212,
+              98.5,
+              4154
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 14,
+            "from": [
+              4211.900000023842,
+              99,
+              4153.5
+            ],
+            "game_time": 2462,
+            "transition": 116,
+            "start_support": [
+              4211.5,
+              98.5,
+              4153,
+              4212,
+              99,
+              4154
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 1,
+            "complete": false,
+            "to_supported": false,
+            "npc_displacement": 0,
+            "sequence": 149,
+            "combat_elapsed_ticks": 2343,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4211.900000023842,
+              99,
+              4153.5
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4210.900000023842,
+              98.5,
+              4153.5
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": false,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4210.600000011921,
+              99,
+              4153.199999988079,
+              4211.200000035763,
+              100.79999995231628,
+              4153.800000011921
+            ],
+            "to": [
+              4210.900000023842,
+              98.5,
+              4153.5
+            ],
+            "segment": 2,
+            "end_support": [
+              4211,
+              98,
+              4153,
+              4212,
+              98.5,
+              4154
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 14,
+            "from": [
+              4210.900000023842,
+              99,
+              4153.5
+            ],
+            "game_time": 2463,
+            "transition": 116,
+            "start_support": [
+              4211.5,
+              98.5,
+              4153,
+              4212,
+              99,
+              4154
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 0.5,
+            "complete": true,
+            "to_supported": true,
+            "npc_displacement": 0,
+            "sequence": 150,
+            "combat_elapsed_ticks": 2344,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4210.900000023842,
+              98.5,
+              4153.5
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4209.900000023842,
+              98,
+              4153.5
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": true,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4210.600000011921,
+              98.5,
+              4153.199999988079,
+              4211.200000035763,
+              100.29999995231628,
+              4153.800000011921
+            ],
+            "to": [
+              4209.900000023842,
+              98.5,
+              4153.5
+            ],
+            "segment": 1,
+            "end_support": [
+              4209.5,
+              97.5,
+              4153,
+              4210,
+              98,
+              4154
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 14,
+            "from": [
+              4210.900000023842,
+              98.5,
+              4153.5
+            ],
+            "game_time": 2464,
+            "transition": 117,
+            "start_support": [
+              4211,
+              98,
+              4153,
+              4212,
+              98.5,
+              4154
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 1,
+            "complete": false,
+            "to_supported": false,
+            "npc_displacement": 0,
+            "sequence": 151,
+            "combat_elapsed_ticks": 2345,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4210.900000023842,
+              98.5,
+              4153.5
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4209.900000023842,
+              98,
+              4153.5
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": false,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4209.600000011921,
+              98.5,
+              4153.199999988079,
+              4210.200000035763,
+              100.29999995231628,
+              4153.800000011921
+            ],
+            "to": [
+              4209.900000023842,
+              98,
+              4153.5
+            ],
+            "segment": 2,
+            "end_support": [
+              4209.5,
+              97.5,
+              4153,
+              4210,
+              98,
+              4154
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 14,
+            "from": [
+              4209.900000023842,
+              98.5,
+              4153.5
+            ],
+            "game_time": 2465,
+            "transition": 117,
+            "start_support": [
+              4211,
+              98,
+              4153,
+              4212,
+              98.5,
+              4154
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 0.5,
+            "complete": true,
+            "to_supported": true,
+            "npc_displacement": 0,
+            "sequence": 152,
+            "combat_elapsed_ticks": 2346,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4209.900000023842,
+              98,
+              4153.5
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4208.900000023842,
+              97.5,
+              4153.5
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": true,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4209.600000011921,
+              98,
+              4153.199999988079,
+              4210.200000035763,
+              99.79999995231628,
+              4153.800000011921
+            ],
+            "to": [
+              4208.900000023842,
+              98,
+              4153.5
+            ],
+            "segment": 1,
+            "end_support": [
+              4209,
+              97,
+              4153,
+              4210,
+              97.5,
+              4154
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 15,
+            "from": [
+              4209.900000023842,
+              98,
+              4153.5
+            ],
+            "game_time": 2466,
+            "transition": 118,
+            "start_support": [
+              4209.5,
+              97.5,
+              4153,
+              4210,
+              98,
+              4154
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 1,
+            "complete": false,
+            "to_supported": false,
+            "npc_displacement": 0,
+            "sequence": 153,
+            "combat_elapsed_ticks": 2347,
+            "standing_endpoints_revalidated": true
+          },
+          {
+            "kind": "standing_edge",
+            "transition_start": [
+              4209.900000023842,
+              98,
+              4153.5
+            ],
+            "captured_max_up_step": 2.200000047683716,
+            "transition_end": [
+              4208.900000023842,
+              97.5,
+              4153.5
+            ],
+            "npc_motion_target_ai_unchanged": true,
+            "from_supported": false,
+            "remaining_sweeps_revalidated": true,
+            "player_bounds_before": [
+              4208.600000011921,
+              98,
+              4153.199999988079,
+              4209.200000035763,
+              99.79999995231628,
+              4153.800000011921
+            ],
+            "to": [
+              4208.900000023842,
+              97.5,
+              4153.5
+            ],
+            "segment": 2,
+            "end_support": [
+              4209,
+              97,
+              4153,
+              4210,
+              97.5,
+              4154
+            ],
+            "invalidations_before": 0,
+            "segments": 2,
+            "plan": 15,
+            "from": [
+              4208.900000023842,
+              98,
+              4153.5
+            ],
+            "game_time": 2467,
+            "transition": 118,
+            "start_support": [
+              4209.5,
+              97.5,
+              4153,
+              4210,
+              98,
+              4154
+            ],
+            "native_max_up_step": 2.200000047683716,
+            "ticket_count": 10,
+            "displacement": 0.5,
+            "complete": true,
+            "to_supported": true,
+            "npc_displacement": 0,
+            "sequence": 154,
+            "combat_elapsed_ticks": 2348,
+            "standing_endpoints_revalidated": true
+          }
+        ],
+        "omitted_segments": 144
+      }
+    },
+    "approach": {
+      "marker": "HG_NPC_ENTRANT_APPROACH_OBSERVATION",
+      "decoded_json_utf8_bytes": 1455,
+      "decoded_json_sha256": "4185ea65526e226f4f954164062384de9009e1f0d152420331bf330fd684dce5",
+      "value": {
+        "schema": 1,
+        "scope": "original_native_entrant_approach",
+        "source_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "fresh_world_run": "2ec6a66b-c24e-4587-b289-7a0fccf7f236",
+        "diagnostic_only": true,
+        "stage": 5,
+        "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+        "finder": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+        "lair_min": [
+          4191,
+          96,
+          4142
+        ],
+        "lair_max": [
+          4221,
+          109,
+          4172
+        ],
+        "caps": {
+          "bytes": 16384,
+          "rejected_candidate_samples_per_call": 2,
+          "false_guard_keys": 12,
+          "failed_call_samples": 2,
+          "positions_per_call": 24,
+          "blocked_clip_samples_per_failed_call": 1
+        },
+        "calls": 17,
+        "completed_calls": 17,
+        "aborted_calls": 0,
+        "no_candidate_calls": 0,
+        "selected_calls": 17,
+        "candidate_counts": {
+          "outside_native_reach": 0,
+          "endpoint_volume_refused": 36,
+          "full_sweep_refused": 110,
+          "native_clip_blocked": 0,
+          "eligible": 262
+        },
+        "false_guards": {
+          "endpoint.room_min": 0,
+          "endpoint.room_max": 0,
+          "endpoint.core_clear": 6,
+          "endpoint.entities_loaded": 0,
+          "endpoint.entity_ticking": 0,
+          "endpoint.no_collision": 30,
+          "sweep.room_min": 0,
+          "sweep.room_max": 0,
+          "sweep.core_clear": 27,
+          "sweep.entities_loaded": 0,
+          "sweep.entity_ticking": 0,
+          "sweep.no_collision": 83
+        },
+        "observation_errors": 0,
+        "first_no_candidate": {},
+        "last_no_candidate": {}
+      }
+    },
+    "nav": {
+      "marker": "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+      "decoded_json_utf8_bytes": 4316,
+      "decoded_json_sha256": "c26cb6f4dead5aea29fe0cb811cf9d2cf51f096d05cc4d6bd3959c65ba3ddacc",
+      "value": {
+        "source_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "fresh_world_run": "2ec6a66b-c24e-4587-b289-7a0fccf7f236",
+        "scope": "original_native_altar_navigation",
+        "unavailable_observations": 129,
+        "recoveries": 13,
+        "stand_off_moves": 0,
+        "maximum_player_stand_off_step": 0,
+        "maximum_finder_stand_off_step": 0,
+        "first_unavailable": {
+          "boss": "239e3496-e217-4e0c-810e-6259f5a3265d",
+          "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "npc_bounds": [
+            4209.8729039981845,
+            98,
+            4159.260037352103,
+            4210.472904022026,
+            99.79999995231628,
+            4159.860037375945
+          ],
+          "altar": "5deaddf0-6a5d-4af3-ba35-46147dd5cbf1",
+          "original_capped_range": 3,
+          "first_blocked_native_returns": [],
+          "live_altar_count": 3,
+          "player_pose": "STANDING",
+          "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+          "combat_elapsed_ticks": 15,
+          "player_eye": [
+            4208.2359649806585,
+            99.37000000476837,
+            4161.7640350193415
+          ],
+          "npc_eye_height": 1.53,
+          "altar_bounds": [
+            4219.850000023842,
+            98,
+            4162.850000023842,
+            4221.149999976158,
+            100.20000004768372,
+            4164.149999976158
+          ],
+          "altar_position": [
+            4220.5,
+            98,
+            4163.5
+          ],
+          "npc_eye": [
+            4210.172904010105,
+            99.52999997138977,
+            4159.560037364024
+          ],
+          "altar_loaded": true,
+          "elapsed_ticks": 100,
+          "altar_index": 0,
+          "altar_open": false,
+          "boss_position": [
+            4213.839606165272,
+            99,
+            4158.3233202156525
+          ],
+          "native_player_range": 3,
+          "candidates": {
+            "unclear_candidate": 60,
+            "selectable": 0,
+            "positions": 147,
+            "ray_pairs_max": 392,
+            "unready_altars": 0,
+            "outside_native_reach": 27,
+            "native_pick_blocked": 0,
+            "unclear_swept_path": 60,
+            "ray_pairs": 0,
+            "positions_per_altar_max": 49
+          },
+          "npc_body": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "native_window_ticks_left": 0,
+          "boss_alive": true,
+          "boss_eye": [
+            4213.839606165272,
+            104.73954772949219,
+            4158.3233202156525
+          ],
+          "npc_body_loaded": true,
+          "player_eye_height": 1.62,
+          "original_altar": true,
+          "altar_removed": false,
+          "altar_scans": [
+            {
+              "altar_index": 0,
+              "ready": true,
+              "altar": "5deaddf0-6a5d-4af3-ba35-46147dd5cbf1",
+              "candidates": {
+                "outside_native_reach": 9,
+                "positions": 49,
+                "selectable": 0,
+                "unclear_candidate": 24,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 16
+              }
+            },
+            {
+              "altar_index": 1,
+              "ready": true,
+              "altar": "960afac0-39df-4ac3-95de-761e6866320f",
+              "candidates": {
+                "outside_native_reach": 9,
+                "positions": 49,
+                "selectable": 0,
+                "unclear_candidate": 24,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 16
+              }
+            },
+            {
+              "altar_index": 2,
+              "ready": true,
+              "altar": "f2649407-5a74-4d91-a3c9-becff30d0fac",
+              "candidates": {
+                "outside_native_reach": 9,
+                "positions": 49,
+                "selectable": 0,
+                "unclear_candidate": 12,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 28
+              }
+            }
+          ],
+          "lair_max": [
+            4221,
+            109,
+            4172
+          ],
+          "player_bounds": [
+            4207.935964968738,
+            97.75,
+            4161.4640350074205,
+            4208.5359649925795,
+            99.54999995231628,
+            4162.064035031262
+          ],
+          "npc_position": [
+            4210.172904010105,
+            98,
+            4159.560037364024
+          ],
+          "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+          "ready_altar_count": 3,
+          "boss_bounds": [
+            4211.74957477985,
+            99,
+            4156.233288830231,
+            4215.929637550694,
+            105.75240898132324,
+            4160.413351601074
+          ],
+          "altar_count": 3,
+          "player_position": [
+            4208.2359649806585,
+            97.75,
+            4161.7640350193415
+          ],
+          "boss_no_ai": true,
+          "lair_min": [
+            4191,
+            96,
+            4142
+          ],
+          "altar_eye": [
+            4220.5,
+            98,
+            4163.5
+          ]
+        },
+        "first_stand_off": {},
+        "last_stand_off": {}
+      }
+    },
+    "companions": {
+      "marker": "HG_NPC_ORIGINAL_COMPANIONS_RESUMED",
+      "decoded_json_utf8_bytes": 4410,
+      "decoded_json_sha256": "ad0c0f89dc00f1d2d1f4f28b9770a868f201de144cae22baa135bae212bb7edd",
+      "value": {
+        "schema": 1,
+        "scope": "original_native_companions_after_discovery",
+        "source_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "fresh_world_run": "2ec6a66b-c24e-4587-b289-7a0fccf7f236",
+        "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "status": "restoration_guards_passed",
+        "full_acceptance": false,
+        "native_tick": 2845,
+        "stage": 5,
+        "boss_dead": true,
+        "original_deaths": 1,
+        "original_drops": 1,
+        "finder": "c3310de0-3809-46cf-84aa-089a2d217acc",
+        "finder_body": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "original_core_owner": "c3310de0-3809-46cf-84aa-089a2d217acc",
+        "finder_core_owner_after": "c3310de0-3809-46cf-84aa-089a2d217acc",
+        "resumed": [
+          {
+            "body": "22cedea3-f762-4379-99bc-662bfdc9792b",
+            "profile": "f447ea3d-7f47-4ba0-89f7-97fb90ca23c0",
+            "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "gate": "434ce061-d351-4be8-995d-aae3322af4ce",
+            "party": "01b59abd-232f-4d09-9f49-f5e4e54928dc",
+            "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+            "position": [
+              4102.873631374951,
+              97,
+              4100.282636814294
+            ],
+            "no_ai": false,
+            "public_party_verified": true,
+            "private_aegis_admission": "revoked",
+            "original_core_denied": true
+          },
+          {
+            "body": "65bf5953-e2c0-4a03-ae9d-028786d620ca",
+            "profile": "d79b08eb-a822-41eb-9d17-6e9c045991ee",
+            "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "gate": "434ce061-d351-4be8-995d-aae3322af4ce",
+            "party": "01b59abd-232f-4d09-9f49-f5e4e54928dc",
+            "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+            "position": [
+              4104.802166110141,
+              97,
+              4101.6230431048025
+            ],
+            "no_ai": false,
+            "public_party_verified": true,
+            "private_aegis_admission": "original",
+            "original_core_denied": true
+          },
+          {
+            "body": "ab21a517-de02-447d-a62c-20bf0d57a604",
+            "profile": "8d5b8ea6-49cb-410b-b06c-d196ee16e712",
+            "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "gate": "434ce061-d351-4be8-995d-aae3322af4ce",
+            "party": "01b59abd-232f-4d09-9f49-f5e4e54928dc",
+            "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+            "position": [
+              4105.465991632115,
+              97,
+              4100.235824417504
+            ],
+            "no_ai": false,
+            "public_party_verified": true,
+            "private_aegis_admission": "original",
+            "original_core_denied": true
+          },
+          {
+            "body": "bab84922-42d4-4817-8ff7-d26773f22562",
+            "profile": "8224564f-e3cb-4723-8b0f-484d5b874f61",
+            "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "gate": "434ce061-d351-4be8-995d-aae3322af4ce",
+            "party": "01b59abd-232f-4d09-9f49-f5e4e54928dc",
+            "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+            "position": [
+              4104.5,
+              97,
+              4098.15
+            ],
+            "no_ai": false,
+            "public_party_verified": true,
+            "private_aegis_admission": "original",
+            "original_core_denied": true
+          },
+          {
+            "body": "bc5f86ad-50f7-42db-8506-f5b091f11372",
+            "profile": "aa8bdb50-824d-4103-b4a4-44feae0cd1d7",
+            "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "gate": "434ce061-d351-4be8-995d-aae3322af4ce",
+            "party": "01b59abd-232f-4d09-9f49-f5e4e54928dc",
+            "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+            "position": [
+              4105.41426477644,
+              97,
+              4098.975778486689
+            ],
+            "no_ai": false,
+            "public_party_verified": true,
+            "private_aegis_admission": "revoked",
+            "original_core_denied": true
+          },
+          {
+            "body": "f9fdfded-e5b3-4d28-b36e-26385501d9bb",
+            "profile": "4bb6e3d9-5d2d-45a1-bdcf-6eb912b3d4e0",
+            "player": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "gate": "434ce061-d351-4be8-995d-aae3322af4ce",
+            "party": "01b59abd-232f-4d09-9f49-f5e4e54928dc",
+            "instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+            "position": [
+              4102.415983064811,
+              97,
+              4100.948332625905
+            ],
+            "no_ai": false,
+            "public_party_verified": true,
+            "private_aegis_admission": "revoked",
+            "original_core_denied": true
+          }
+        ],
+        "excluded": [
+          {
+            "reason": "DISCARDED",
+            "body": "f5bbeb6a-4878-44e2-aea2-72c10f41fcac",
+            "profile": "0b1f6627-9944-4ca4-ae58-df39aa771e9b",
+            "removed": true
+          }
+        ]
+      }
+    },
+    "core": {
+      "marker": "HG_NPC_CORE_COLLECTION_OBSERVATION",
+      "decoded_json_utf8_bytes": 63602,
+      "decoded_json_sha256": "c732dc681374945a594f5a9a35aee2029c899ad5298e2ae2e2ab8e4e3710720a",
+      "value": {
+        "schema": 1,
+        "body": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "finder": "c3310de0-3809-46cf-84aa-089a2d217acc",
+        "source_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "scope": "original-native-npc-aegis-phase0-collection",
+        "sample_limit": 16,
+        "calls_per_sample_limit": 32,
+        "byte_limit": 65536,
+        "native_post_hook_calls": 3999,
+        "original_escrow_tick_calls": 200,
+        "call_counts": {
+          "eligible:true": 200,
+          "profileFor:value": 200,
+          "identity:true": 200,
+          "sessionParty.exact_body_row:true": 382,
+          "npcParty.accepted:true": 382,
+          "npcCoreOwner:value": 182,
+          "admitted_drop_count:value": 200,
+          "getTarget:value": 364
+        },
+        "dropped_call_rows": 0,
+        "observation_errors": 0,
+        "collected": false,
+        "damage_event_limit": 32,
+        "target_limit": 16,
+        "damage_event_count": 4447,
+        "damage_events_omitted_by_row_cap": 4415,
+        "untracked_target_observations": 6,
+        "damage_counts": {
+          "incoming_lowest.original_body": 238,
+          "pre_lowest.original_body": 141,
+          "post.original_body": 141,
+          "incoming_lowest.other_source": 1681,
+          "pre_lowest.other_source": 1123,
+          "post.other_source": 1123
+        },
+        "damage_amounts": {
+          "incoming_lowest.original_body": 13376.53136062622,
+          "pre_lowest.original_body": 4131.399446286261,
+          "post.original_body": 4131.399446286261,
+          "incoming_lowest.other_source": 108681.22146320343,
+          "pre_lowest.other_source": 41577.206340540375,
+          "post.other_source": 41577.206340540375
+        },
+        "damage_events": [
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2783,
+            "game_time": 2858,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 74.59718,
+            "amount": 74.59718,
+            "cancelled": false,
+            "health": 1514.0172,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 8,
+            "body_distance_squared": 15.382116030207186,
+            "body_position": [
+              4207.789863162422,
+              97,
+              4157.647542310873
+            ],
+            "target_position": [
+              4204.588075671382,
+              97.4375,
+              4159.869988405254
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2783,
+            "game_time": 2858,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 74.59718,
+            "amount": 61.46808,
+            "cancelled": false,
+            "health": 1514.0172,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 15.382116030207186,
+            "body_position": [
+              4207.789863162422,
+              97,
+              4157.647542310873
+            ],
+            "target_position": [
+              4204.588075671382,
+              97.4375,
+              4159.869988405254
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2783,
+            "game_time": 2858,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 74.59718,
+            "amount": 61.46808,
+            "cancelled": false,
+            "health": 1452.5491,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 15.382116030207186,
+            "body_position": [
+              4207.789863162422,
+              97,
+              4157.647542310873
+            ],
+            "target_position": [
+              4204.588075671382,
+              97.4375,
+              4159.869988405254
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2790,
+            "game_time": 2865,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "player",
+            "source_actor": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "original_amount": 238.96,
+            "amount": 238.96,
+            "cancelled": false,
+            "health": 1452.5491,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 12.384995293478458,
+            "body_position": [
+              4206.581863058196,
+              97,
+              4157.274967921363
+            ],
+            "target_position": [
+              4204.382700733978,
+              97.4375,
+              4159.987397480857
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2790,
+            "game_time": 2865,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "player",
+            "source_actor": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "original_amount": 238.96,
+            "amount": 135.43497,
+            "cancelled": false,
+            "health": 1452.5491,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 12.384995293478458,
+            "body_position": [
+              4206.581863058196,
+              97,
+              4157.274967921363
+            ],
+            "target_position": [
+              4204.382700733978,
+              97.4375,
+              4159.987397480857
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2790,
+            "game_time": 2865,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "player",
+            "source_actor": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "original_amount": 238.96,
+            "amount": 135.43497,
+            "cancelled": false,
+            "health": 1317.1141,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 12.384995293478458,
+            "body_position": [
+              4206.581863058196,
+              97,
+              4157.274967921363
+            ],
+            "target_position": [
+              4204.382700733978,
+              97.4375,
+              4159.987397480857
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2800,
+            "game_time": 2875,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "bab84922-42d4-4817-8ff7-d26773f22562",
+            "original_amount": 59.357178,
+            "amount": 59.357178,
+            "cancelled": false,
+            "health": 1317.1141,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 3,
+            "body_distance_squared": 7.810276926776142,
+            "body_position": [
+              4205.169356286002,
+              97,
+              4157.952471634005
+            ],
+            "target_position": [
+              4203.723719086267,
+              97,
+              4160.344209498721
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2800,
+            "game_time": 2875,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "bab84922-42d4-4817-8ff7-d26773f22562",
+            "original_amount": 59.357178,
+            "amount": 48.910313,
+            "cancelled": false,
+            "health": 1317.1141,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 7.810276926776142,
+            "body_position": [
+              4205.169356286002,
+              97,
+              4157.952471634005
+            ],
+            "target_position": [
+              4203.723719086267,
+              97,
+              4160.344209498721
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2800,
+            "game_time": 2875,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "bab84922-42d4-4817-8ff7-d26773f22562",
+            "original_amount": 59.357178,
+            "amount": 48.910313,
+            "cancelled": false,
+            "health": 1268.2039,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 7.810276926776142,
+            "body_position": [
+              4205.169356286002,
+              97,
+              4157.952471634005
+            ],
+            "target_position": [
+              4203.723719086267,
+              97,
+              4160.344209498721
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2803,
+            "game_time": 2878,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 50.11926,
+            "amount": 50.11926,
+            "cancelled": false,
+            "health": 1268.2039,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 17,
+            "body_distance_squared": 5.591347795796122,
+            "body_position": [
+              4204.597713899061,
+              97,
+              4158.158480130661
+            ],
+            "target_position": [
+              4203.44522053069,
+              97,
+              4160.2232093699695
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "30dc7239-228d-4ac4-a70c-69b787d13c34",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3316.7817,
+            "maximum_health": 3588,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 1.4420935319597705,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4202.2722117093845,
+              97,
+              4157.931750371358
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "4737fab7-6a63-49df-b116-5276d51bf184",
+            "target_type": "entity.slrdungeons.unnamed_thing",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3608.625,
+            "maximum_health": 3670,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 30.006476512281075,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4203.961894349366,
+              97.4375,
+              4153.056970777559
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3470.4468,
+            "maximum_health": 3588,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 10.372677664512837,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4205.507519453078,
+              97,
+              4156.099835813296
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "18e470cc-992e-40e8-8120-db4e1944479c",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3426.6155,
+            "maximum_health": 3597.2,
+            "invulnerable_ticks": 11,
+            "body_distance_squared": 16.14581382755839,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4207.330308551546,
+              97,
+              4158.011430016783
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+            "target_type": "entity.slrdungeons.the_last_experiment",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3829.932,
+            "maximum_health": 3868,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 25.664203056483835,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4206.13891572606,
+              97,
+              4162.704147239498
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 66.93775,
+            "amount": 66.93775,
+            "cancelled": false,
+            "health": 1268.2039,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 5.733971542100631,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4204.051824159004,
+              97,
+              4160.7679716614975
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 66.93775,
+            "amount": 1.8291106,
+            "cancelled": false,
+            "health": 1268.2039,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 5.733971542100631,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4204.051824159004,
+              97,
+              4160.7679716614975
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 66.93775,
+            "amount": 1.8291106,
+            "cancelled": false,
+            "health": 1266.3748,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 5.733971542100631,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4204.051824159004,
+              97,
+              4160.7679716614975
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "0031416b-35ec-4a86-b6ce-93379c4bfc84",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3385.5908,
+            "maximum_health": 3611,
+            "invulnerable_ticks": 0,
+            "body_distance_squared": 29.200237317699866,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4208.155488915069,
+              97.5,
+              4156.081977413946
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "0031416b-35ec-4a86-b6ce-93379c4bfc84",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 38.86041,
+            "cancelled": false,
+            "health": 3385.5908,
+            "maximum_health": 3611,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 29.200237317699866,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4208.155488915069,
+              97.5,
+              4156.081977413946
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "0031416b-35ec-4a86-b6ce-93379c4bfc84",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 38.86041,
+            "cancelled": false,
+            "health": 3346.7305,
+            "maximum_health": 3611,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 29.200237317699866,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4208.155488915069,
+              97.5,
+              4156.081977413946
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "14f533dc-d519-416a-b78d-9b5b81c3e37e",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3356.2717,
+            "maximum_health": 3606.4,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 24.535777126765765,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4208.185938665026,
+              97.5,
+              4159.376234132033
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2808,
+            "game_time": 2883,
+            "target": "f4f018d3-b2e9-46e0-86d6-12d6e043c724",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": true,
+            "damage_type": "mob",
+            "source_actor": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+            "original_amount": 47.16069,
+            "amount": 47.16069,
+            "cancelled": false,
+            "health": 3444.785,
+            "maximum_health": 3606.4,
+            "invulnerable_ticks": 12,
+            "body_distance_squared": 30.26004344172948,
+            "body_position": [
+              4203.339740510159,
+              97,
+              4158.48172836317
+            ],
+            "target_position": [
+              4208.188964362996,
+              98,
+              4160.878616234308
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2810,
+            "game_time": 2885,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "player",
+            "source_actor": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "original_amount": 238.96,
+            "amount": 238.96,
+            "cancelled": false,
+            "health": 1266.3748,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 9,
+            "body_distance_squared": 5.733173437225684,
+            "body_position": [
+              4202.832176662189,
+              97,
+              4158.800498334688
+            ],
+            "target_position": [
+              4204.0986759485995,
+              97,
+              4160.832530075274
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2810,
+            "game_time": 2885,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "player",
+            "source_actor": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "original_amount": 238.96,
+            "amount": 196.90305,
+            "cancelled": false,
+            "health": 1266.3748,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 5.733173437225684,
+            "body_position": [
+              4202.832176662189,
+              97,
+              4158.800498334688
+            ],
+            "target_position": [
+              4204.0986759485995,
+              97,
+              4160.832530075274
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2810,
+            "game_time": 2885,
+            "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "player",
+            "source_actor": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+            "original_amount": 238.96,
+            "amount": 196.90305,
+            "cancelled": false,
+            "health": 1069.4717,
+            "maximum_health": 3601.8,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 5.733173437225684,
+            "body_position": [
+              4202.832176662189,
+              97,
+              4158.800498334688
+            ],
+            "target_position": [
+              4204.0986759485995,
+              97,
+              4160.832530075274
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2814,
+            "game_time": 2890,
+            "target": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "ab21a517-de02-447d-a62c-20bf0d57a604",
+            "original_amount": 33.111473,
+            "amount": 33.111473,
+            "cancelled": false,
+            "health": 3470.4468,
+            "maximum_health": 3588,
+            "invulnerable_ticks": 5,
+            "body_distance_squared": 9.670680236115967,
+            "body_position": [
+              4203.21987119452,
+              97,
+              4158.6377508866035
+            ],
+            "target_position": [
+              4205.272678684446,
+              97,
+              4156.301801048653
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2814,
+            "game_time": 2890,
+            "target": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "ab21a517-de02-447d-a62c-20bf0d57a604",
+            "original_amount": 33.111473,
+            "amount": 21.515291,
+            "cancelled": false,
+            "health": 3470.4468,
+            "maximum_health": 3588,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 9.670680236115967,
+            "body_position": [
+              4203.21987119452,
+              97,
+              4158.6377508866035
+            ],
+            "target_position": [
+              4205.272678684446,
+              97,
+              4156.301801048653
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 2814,
+            "game_time": 2890,
+            "target": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "ab21a517-de02-447d-a62c-20bf0d57a604",
+            "original_amount": 33.111473,
+            "amount": 21.515291,
+            "cancelled": false,
+            "health": 3448.9314,
+            "maximum_health": 3588,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 9.670680236115967,
+            "body_position": [
+              4203.21987119452,
+              97,
+              4158.6377508866035
+            ],
+            "target_position": [
+              4205.272678684446,
+              97,
+              4156.301801048653
+            ]
+          },
+          {
+            "phase": "incoming_lowest",
+            "native_tick": 2819,
+            "game_time": 2894,
+            "target": "18e470cc-992e-40e8-8120-db4e1944479c",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "22cedea3-f762-4379-99bc-662bfdc9792b",
+            "original_amount": 31.348627,
+            "amount": 31.348627,
+            "cancelled": false,
+            "health": 3426.6155,
+            "maximum_health": 3597.2,
+            "invulnerable_ticks": 0,
+            "body_distance_squared": 2.42284071479681,
+            "body_position": [
+              4204.71622323777,
+              97,
+              4158.432213047047
+            ],
+            "target_position": [
+              4206.222115943434,
+              97,
+              4158.038350286909
+            ]
+          },
+          {
+            "phase": "pre_lowest",
+            "native_tick": 2819,
+            "game_time": 2894,
+            "target": "18e470cc-992e-40e8-8120-db4e1944479c",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "22cedea3-f762-4379-99bc-662bfdc9792b",
+            "original_amount": 31.348627,
+            "amount": 19.485619,
+            "cancelled": false,
+            "health": 3426.6155,
+            "maximum_health": 3597.2,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 2.42284071479681,
+            "body_position": [
+              4204.71622323777,
+              97,
+              4158.432213047047
+            ],
+            "target_position": [
+              4206.222115943434,
+              97,
+              4158.038350286909
+            ]
+          },
+          {
+            "phase": "post",
+            "native_tick": 6755,
+            "game_time": 6831,
+            "target": "18e470cc-992e-40e8-8120-db4e1944479c",
+            "target_type": "entity.slrdungeons.first_draft",
+            "original_body_outgoing": false,
+            "damage_type": "mob",
+            "source_actor": "ab21a517-de02-447d-a62c-20bf0d57a604",
+            "original_amount": 29.111475,
+            "amount": 17.053024,
+            "cancelled": false,
+            "health": 278.06964,
+            "maximum_health": 3597.2,
+            "invulnerable_ticks": 20,
+            "body_distance_squared": 35.296113387502615,
+            "body_position": [
+              4219.359868649394,
+              99,
+              4152.380835361599
+            ],
+            "target_position": [
+              4218.100000023842,
+              100,
+              4158.100000023842
+            ]
+          }
+        ],
+        "target_aggregates": [
+          {
+            "id": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2855,
+            "first_health": 1514.0172,
+            "first_maximum_health": 3601.8,
+            "damage_counts": {
+              "incoming_lowest.original_body": 6,
+              "pre_lowest.original_body": 5,
+              "post.original_body": 5,
+              "incoming_lowest.other_source": 20,
+              "pre_lowest.other_source": 13,
+              "post.other_source": 13
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 342.01197052001953,
+              "pre_lowest.original_body": 149.14094352722168,
+              "post.original_body": 149.14094352722168,
+              "incoming_lowest.other_source": 2554.0178813934326,
+              "pre_lowest.other_source": 1551.52201795578,
+              "post.other_source": 1551.52201795578
+            },
+            "target_reads": 14,
+            "last_game_time": 3005,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3601.8,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "30dc7239-228d-4ac4-a70c-69b787d13c34",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2883,
+            "first_health": 3316.7817,
+            "first_maximum_health": 3588,
+            "damage_counts": {
+              "incoming_lowest.original_body": 12,
+              "incoming_lowest.other_source": 91,
+              "pre_lowest.other_source": 68,
+              "post.other_source": 68,
+              "pre_lowest.original_body": 8,
+              "post.original_body": 8
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 701.7961502075195,
+              "incoming_lowest.other_source": 5631.867790222168,
+              "pre_lowest.other_source": 2954.429841518402,
+              "post.other_source": 2954.429841518402,
+              "pre_lowest.original_body": 375.83510971069336,
+              "post.original_body": 375.83510971069336
+            },
+            "target_reads": 16,
+            "last_game_time": 6260,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3588,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "4737fab7-6a63-49df-b116-5276d51bf184",
+            "type": "entity.slrdungeons.unnamed_thing",
+            "first_game_time": 2883,
+            "first_health": 3608.625,
+            "first_maximum_health": 3670,
+            "damage_counts": {
+              "incoming_lowest.original_body": 8,
+              "incoming_lowest.other_source": 51,
+              "pre_lowest.other_source": 43,
+              "post.other_source": 43,
+              "pre_lowest.original_body": 7,
+              "post.original_body": 7
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 392.3410339355469,
+              "incoming_lowest.other_source": 2258.825984954834,
+              "pre_lowest.other_source": 537.6596829295158,
+              "post.other_source": 537.6596829295158,
+              "pre_lowest.original_body": 96.1008604541421,
+              "post.original_body": 96.1008604541421
+            },
+            "target_reads": 0,
+            "last_game_time": 6565,
+            "last_health": 2974.865,
+            "minimum_health": 2974.865,
+            "last_maximum_health": 3670,
+            "last_alive": true,
+            "last_removed": false
+          },
+          {
+            "id": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2883,
+            "first_health": 3470.4468,
+            "first_maximum_health": 3588,
+            "damage_counts": {
+              "incoming_lowest.original_body": 11,
+              "incoming_lowest.other_source": 139,
+              "pre_lowest.other_source": 108,
+              "post.other_source": 108,
+              "pre_lowest.original_body": 8,
+              "post.original_body": 8
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 571.608757019043,
+              "incoming_lowest.other_source": 6455.589256286621,
+              "pre_lowest.other_source": 3324.329553425312,
+              "post.other_source": 3324.329553425312,
+              "pre_lowest.original_body": 264.88126373291016,
+              "post.original_body": 264.88126373291016
+            },
+            "target_reads": 12,
+            "last_game_time": 6385,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3588,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "18e470cc-992e-40e8-8120-db4e1944479c",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2883,
+            "first_health": 3426.6155,
+            "first_maximum_health": 3597.2,
+            "damage_counts": {
+              "incoming_lowest.original_body": 10,
+              "incoming_lowest.other_source": 187,
+              "pre_lowest.other_source": 160,
+              "post.other_source": 160,
+              "pre_lowest.original_body": 9,
+              "post.original_body": 9
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 486.66241455078125,
+              "incoming_lowest.other_source": 6495.432685852051,
+              "pre_lowest.other_source": 2817.8800409436226,
+              "post.other_source": 2817.8800409436226,
+              "pre_lowest.original_body": 330.6673107147217,
+              "post.original_body": 330.6673107147217
+            },
+            "target_reads": 0,
+            "last_game_time": 6831,
+            "last_health": 278.06964,
+            "minimum_health": 278.06964,
+            "last_maximum_health": 3597.2,
+            "last_alive": true,
+            "last_removed": false
+          },
+          {
+            "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+            "type": "entity.slrdungeons.the_last_experiment",
+            "first_game_time": 2883,
+            "first_health": 3829.932,
+            "first_maximum_health": 3868,
+            "damage_counts": {
+              "incoming_lowest.original_body": 55,
+              "incoming_lowest.other_source": 131,
+              "pre_lowest.other_source": 100,
+              "post.other_source": 100,
+              "pre_lowest.original_body": 26,
+              "post.original_body": 26
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 3231.9440307617188,
+              "incoming_lowest.other_source": 18253.394941329956,
+              "pre_lowest.other_source": 3508.308387883182,
+              "post.other_source": 3508.308387883182,
+              "pre_lowest.original_body": 326.7155721783638,
+              "post.original_body": 326.7155721783638
+            },
+            "target_reads": 98,
+            "last_game_time": 4305,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3868,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "0031416b-35ec-4a86-b6ce-93379c4bfc84",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2883,
+            "first_health": 3385.5908,
+            "first_maximum_health": 3611,
+            "damage_counts": {
+              "incoming_lowest.original_body": 15,
+              "pre_lowest.original_body": 11,
+              "post.original_body": 11,
+              "incoming_lowest.other_source": 95,
+              "pre_lowest.other_source": 56,
+              "post.other_source": 56
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 833.5043411254883,
+              "pre_lowest.original_body": 384.4978313446045,
+              "post.original_body": 384.4978313446045,
+              "incoming_lowest.other_source": 5995.012231826782,
+              "pre_lowest.other_source": 3026.5289269685745,
+              "post.other_source": 3026.5289269685745
+            },
+            "target_reads": 18,
+            "last_game_time": 5145,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3611,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "14f533dc-d519-416a-b78d-9b5b81c3e37e",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2883,
+            "first_health": 3356.2717,
+            "first_maximum_health": 3606.4,
+            "damage_counts": {
+              "incoming_lowest.original_body": 20,
+              "incoming_lowest.other_source": 94,
+              "pre_lowest.other_source": 59,
+              "post.other_source": 59,
+              "pre_lowest.original_body": 9,
+              "post.original_body": 9
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 1052.4165077209473,
+              "incoming_lowest.other_source": 6187.645402908325,
+              "pre_lowest.other_source": 3228.770212173462,
+              "post.other_source": 3228.770212173462,
+              "pre_lowest.original_body": 253.78318738937378,
+              "post.original_body": 253.78318738937378
+            },
+            "target_reads": 22,
+            "last_game_time": 5365,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3606.4,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "f4f018d3-b2e9-46e0-86d6-12d6e043c724",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 2883,
+            "first_health": 3444.785,
+            "first_maximum_health": 3606.4,
+            "damage_counts": {
+              "incoming_lowest.original_body": 4,
+              "incoming_lowest.other_source": 222,
+              "pre_lowest.other_source": 136,
+              "post.other_source": 136,
+              "pre_lowest.original_body": 3,
+              "post.original_body": 3
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 196.17051696777344,
+              "incoming_lowest.other_source": 9240.693687438965,
+              "pre_lowest.other_source": 3332.4535363912582,
+              "post.other_source": 3332.4535363912582,
+              "pre_lowest.original_body": 122.78409957885742,
+              "post.original_body": 122.78409957885742
+            },
+            "target_reads": 0,
+            "last_game_time": 4811,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3606.4,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "6fdd4d30-08d4-4646-95ea-85df41aeefaf",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 3213,
+            "first_health": 3583.4,
+            "first_maximum_health": 3583.4,
+            "damage_counts": {
+              "incoming_lowest.original_body": 14,
+              "pre_lowest.original_body": 9,
+              "post.original_body": 9,
+              "incoming_lowest.other_source": 108,
+              "pre_lowest.other_source": 69,
+              "post.other_source": 69
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 789.6957664489746,
+              "pre_lowest.original_body": 402.6211814880371,
+              "post.original_body": 402.6211814880371,
+              "incoming_lowest.other_source": 6666.377586364746,
+              "pre_lowest.other_source": 3361.2683811187744,
+              "post.other_source": 3361.2683811187744
+            },
+            "target_reads": 22,
+            "last_game_time": 6085,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3583.4,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "b9543060-31c1-493c-a57e-703f7452c9aa",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 3213,
+            "first_health": 3484.0085,
+            "first_maximum_health": 3620.2,
+            "damage_counts": {
+              "incoming_lowest.original_body": 31,
+              "pre_lowest.original_body": 17,
+              "post.original_body": 17,
+              "incoming_lowest.other_source": 249,
+              "pre_lowest.other_source": 140,
+              "post.other_source": 140
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 1797.5908393859863,
+              "pre_lowest.original_body": 290.7266169786453,
+              "post.original_body": 290.7266169786453,
+              "incoming_lowest.other_source": 17151.020040512085,
+              "pre_lowest.other_source": 3214.6144340522587,
+              "post.other_source": 3214.6144340522587
+            },
+            "target_reads": 66,
+            "last_game_time": 4965,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3620.2,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "2a2149a0-2c75-4d21-bd94-cd6ab1a8f592",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 5375,
+            "first_health": 5289.5767,
+            "first_maximum_health": 5368.2,
+            "damage_counts": {
+              "incoming_lowest.other_source": 124,
+              "incoming_lowest.original_body": 24,
+              "pre_lowest.original_body": 10,
+              "post.original_body": 10,
+              "pre_lowest.other_source": 61,
+              "post.other_source": 61
+            },
+            "damage_amounts": {
+              "incoming_lowest.other_source": 10229.205213546753,
+              "incoming_lowest.original_body": 1419.7794075012207,
+              "pre_lowest.original_body": 406.25123596191406,
+              "post.original_body": 406.25123596191406,
+              "pre_lowest.other_source": 4990.507942907512,
+              "post.other_source": 4990.507942907512
+            },
+            "target_reads": 50,
+            "last_game_time": 5865,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 5368.2,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "572127e8-e660-4fdd-8d58-dd9658c48152",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 5903,
+            "first_health": 3588,
+            "first_maximum_health": 3588,
+            "damage_counts": {
+              "incoming_lowest.original_body": 7,
+              "pre_lowest.original_body": 3,
+              "post.original_body": 3,
+              "incoming_lowest.other_source": 97,
+              "pre_lowest.other_source": 63,
+              "post.other_source": 63
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 441.603816986084,
+              "pre_lowest.original_body": 151.95063018798828,
+              "post.original_body": 151.95063018798828,
+              "incoming_lowest.other_source": 5085.678301811218,
+              "pre_lowest.other_source": 2174.353630542755,
+              "post.other_source": 2174.353630542755
+            },
+            "target_reads": 12,
+            "last_game_time": 6835,
+            "last_health": 1261.6953,
+            "minimum_health": 1261.6953,
+            "last_maximum_health": 3588,
+            "last_alive": true,
+            "last_removed": false
+          },
+          {
+            "id": "7b14828c-a07c-4f22-b840-e8e702c3bffe",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 6233,
+            "first_health": 3500.9028,
+            "first_maximum_health": 3606.4,
+            "damage_counts": {
+              "incoming_lowest.original_body": 2,
+              "pre_lowest.original_body": 2,
+              "post.original_body": 2,
+              "incoming_lowest.other_source": 8,
+              "pre_lowest.other_source": 8,
+              "post.other_source": 8
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 98.08525848388672,
+              "pre_lowest.original_body": 80.8222541809082,
+              "post.original_body": 80.8222541809082,
+              "incoming_lowest.other_source": 374.02626037597656,
+              "pre_lowest.other_source": 207.0730710029602,
+              "post.other_source": 207.0730710029602
+            },
+            "target_reads": 0,
+            "last_game_time": 6790,
+            "last_health": 3213.0073,
+            "minimum_health": 3213.0073,
+            "last_maximum_health": 3606.4,
+            "last_alive": true,
+            "last_removed": false
+          },
+          {
+            "id": "6e043daf-fdb5-4426-af79-0e3aaa95d62a",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 6386,
+            "first_health": 3476.2998,
+            "first_maximum_health": 3601.8,
+            "damage_counts": {
+              "incoming_lowest.original_body": 16,
+              "pre_lowest.original_body": 11,
+              "post.original_body": 11,
+              "incoming_lowest.other_source": 62,
+              "pre_lowest.other_source": 36,
+              "post.other_source": 36
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 868.5468444824219,
+              "pre_lowest.original_body": 368.735812664032,
+              "post.original_body": 368.735812664032,
+              "incoming_lowest.other_source": 5952.825975418091,
+              "pre_lowest.other_source": 3269.9893052577972,
+              "post.other_source": 3269.9893052577972
+            },
+            "target_reads": 34,
+            "last_game_time": 6725,
+            "last_health": 0,
+            "minimum_health": 0,
+            "last_maximum_health": 3601.8,
+            "last_alive": false,
+            "last_removed": false
+          },
+          {
+            "id": "2b70bbd4-14b2-41a5-9086-c9c35d00759d",
+            "type": "entity.slrdungeons.first_draft",
+            "first_game_time": 6563,
+            "first_health": 3550.3286,
+            "first_maximum_health": 3592.6,
+            "damage_counts": {
+              "incoming_lowest.original_body": 1,
+              "pre_lowest.original_body": 1,
+              "post.original_body": 1,
+              "incoming_lowest.other_source": 3,
+              "pre_lowest.other_source": 3,
+              "post.other_source": 3
+            },
+            "damage_amounts": {
+              "incoming_lowest.original_body": 50.92456817626953,
+              "pre_lowest.original_body": 41.96184539794922,
+              "post.original_body": 41.96184539794922,
+              "incoming_lowest.other_source": 149.60822296142578,
+              "pre_lowest.other_source": 77.51737546920776,
+              "post.other_source": 77.51737546920776
+            },
+            "target_reads": 0,
+            "last_game_time": 6815,
+            "last_health": 3430.8494,
+            "minimum_health": 3430.8494,
+            "last_maximum_health": 3592.6,
+            "last_alive": true,
+            "last_removed": false
+          }
+        ],
+        "samples": [
+          {
+            "native_tick": 2960,
+            "game_time": 3035,
+            "body_position": [
+              4201.68829671629,
+              97,
+              4163.664032696459
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              0.10419965521502052,
+              -0.0784000015258789,
+              -0.021069531465057564
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 2887,
+            "native_navigation": {
+              "done": false,
+              "stuck": false,
+              "has_path": true,
+              "nodes": 3,
+              "next_node": 1,
+              "can_reach": true,
+              "distance_to_target": 1,
+              "target": [
+                4204,
+                97,
+                4164
+              ]
+            },
+            "drop_age": 191,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 8.101434169601996,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4203.560182542323,
+                    97,
+                    4161.519859750099
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3747.441,
+                  "invulnerable_ticks": 14,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 8.101434169601996,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4203.560182542323,
+                    97,
+                    4161.519859750099
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3747.441,
+                  "invulnerable_ticks": 14,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              }
+            ]
+          },
+          {
+            "native_tick": 2980,
+            "game_time": 3055,
+            "body_position": [
+              4204.700545941598,
+              97,
+              4169.472256760222
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              0.09241324414479385,
+              -0.0784000015258789,
+              0.16156976806915913
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 2887,
+            "native_navigation": {
+              "done": false,
+              "stuck": false,
+              "has_path": true,
+              "nodes": 4,
+              "next_node": 2,
+              "can_reach": false,
+              "distance_to_target": 15,
+              "target": [
+                4206,
+                111,
+                4172
+              ]
+            },
+            "drop_age": 211,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 56.15850790278934,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4203.119896621798,
+                    97,
+                    4162.146954334342
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3690.664,
+                  "invulnerable_ticks": 11,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 56.15850790278934,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4203.119896621798,
+                    97,
+                    4162.146954334342
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3690.664,
+                  "invulnerable_ticks": 11,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              }
+            ]
+          },
+          {
+            "native_tick": 3000,
+            "game_time": 3075,
+            "body_position": [
+              4201.9932234005655,
+              97,
+              4164.66295924447
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              -0.04654057730659477,
+              -0.0784000015258789,
+              -0.02696153057652812
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 2887,
+            "native_navigation": {
+              "done": false,
+              "stuck": false,
+              "has_path": true,
+              "nodes": 5,
+              "next_node": 1,
+              "can_reach": true,
+              "distance_to_target": 1,
+              "target": [
+                4200,
+                97,
+                4160
+              ]
+            },
+            "drop_age": 231,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 8.195545868259192,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4203.781536566085,
+                    97,
+                    4162.42745440433
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3637.7664,
+                  "invulnerable_ticks": 3,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 8.195545868259192,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4203.781536566085,
+                    97,
+                    4162.42745440433
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3637.7664,
+                  "invulnerable_ticks": 3,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              }
+            ]
+          },
+          {
+            "native_tick": 3020,
+            "game_time": 3095,
+            "body_position": [
+              4200.717308536985,
+              97,
+              4162.336866814653
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              0.06478709276172592,
+              -0.0784000015258789,
+              -0.1341122127347781
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 2887,
+            "native_navigation": {
+              "done": false,
+              "stuck": false,
+              "has_path": true,
+              "nodes": 3,
+              "next_node": 1,
+              "can_reach": true,
+              "distance_to_target": 1,
+              "target": [
+                4202,
+                97,
+                4159
+              ]
+            },
+            "drop_age": 251,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 18.109338276070638,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4204.970296557934,
+                    97,
+                    4162.4832607002445
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3586.9785,
+                  "invulnerable_ticks": 3,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 18.109338276070638,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4204.970296557934,
+                    97,
+                    4162.4832607002445
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3586.9785,
+                  "invulnerable_ticks": 3,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              }
+            ]
+          },
+          {
+            "native_tick": 3040,
+            "game_time": 3115,
+            "body_position": [
+              4203.218261419349,
+              97,
+              4160.245822871516
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              0.01628303080078039,
+              -0.0784000015258789,
+              -0.13559937066162922
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 2887,
+            "native_navigation": {
+              "done": false,
+              "stuck": false,
+              "has_path": true,
+              "nodes": 4,
+              "next_node": 2,
+              "can_reach": true,
+              "distance_to_target": 1,
+              "target": [
+                4206,
+                97,
+                4160
+              ]
+            },
+            "drop_age": 271,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 13.531039642284183,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4205.229157541999,
+                    97.4375,
+                    4163.294745660994
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3515.2136,
+                  "invulnerable_ticks": 11,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 13.531039642284183,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4205.229157541999,
+                    97.4375,
+                    4163.294745660994
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3515.2136,
+                  "invulnerable_ticks": 11,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              }
+            ]
+          },
+          {
+            "native_tick": 3060,
+            "game_time": 3135,
+            "body_position": [
+              4203.683540978873,
+              97,
+              4161.964084936768
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              -0.13188920148969158,
+              -0.0784000015258789,
+              -0.007170662372590043
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 2887,
+            "native_navigation": {
+              "done": false,
+              "stuck": false,
+              "has_path": true,
+              "nodes": 2,
+              "next_node": 1,
+              "can_reach": true,
+              "distance_to_target": 1,
+              "target": [
+                4203,
+                97,
+                4163
+              ]
+            },
+            "drop_age": 291,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 7.194131005703828,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4206.170936516595,
+                    98.00133597911214,
+                    4162.029816980382
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3452.7793,
+                  "invulnerable_ticks": 11,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3868,
+                  "body_distance_squared": 7.194131005703828,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4206.170936516595,
+                    98.00133597911214,
+                    4162.029816980382
+                  ],
+                  "id": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+                  "health": 3452.7793,
+                  "invulnerable_ticks": 11,
+                  "type": "entity.slrdungeons.the_last_experiment"
+                }
+              }
+            ]
+          },
+          {
+            "native_tick": 6760,
+            "game_time": 6835,
+            "body_position": [
+              4218.696121667463,
+              98.23152379758702,
+              4151.594304049587
+            ],
+            "drop_position": [
+              4212.121600757819,
+              99,
+              4159.364944595461
+            ],
+            "body_velocity": [
+              -0.08077206860598388,
+              -0.37663049823865513,
+              -0.09150331712271796
+            ],
+            "body_swinging": true,
+            "body_swing_time": -1,
+            "last_hurt_mob": "none",
+            "last_hurt_mob_timestamp": 6645,
+            "native_navigation": {
+              "done": true,
+              "stuck": false,
+              "has_path": false
+            },
+            "drop_age": 3991,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3588,
+                  "body_distance_squared": 6.882785262601527,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4216.537500023842,
+                    99,
+                    4152.872029445992
+                  ],
+                  "id": "572127e8-e660-4fdd-8d58-dd9658c48152",
+                  "health": 1261.6953,
+                  "invulnerable_ticks": 8,
+                  "type": "entity.slrdungeons.first_draft"
+                }
+              },
+              {
+                "call": "getTarget",
+                "result": {
+                  "maximum_health": 3588,
+                  "body_distance_squared": 6.882785262601527,
+                  "alive": true,
+                  "removed": false,
+                  "position": [
+                    4216.537500023842,
+                    99,
+                    4152.872029445992
+                  ],
+                  "id": "572127e8-e660-4fdd-8d58-dd9658c48152",
+                  "health": 1261.6953,
+                  "invulnerable_ticks": 8,
+                  "type": "entity.slrdungeons.first_draft"
+                }
+              }
+            ]
+          }
+        ],
+        "file_samples_dropped": 9,
+        "file_damage_events_dropped": 0
+      }
+    }
+  },
+  "custody_snapshots": [
+    {
+      "decoded_json_utf8_bytes": 2666,
+      "decoded_json_sha256": "3fc7a2c569c095db593eca502fbcb77bc33b3ef219a2ca5a9a5c2753dd341cec",
+      "value": {
+        "kind": "read_only_native_npc_custody_wait_v1",
+        "diagnostic_only": true,
+        "snapshot": 1,
+        "snapshot_limit": 6,
+        "before_original_bound_assertion": false,
+        "after_phase": 0,
+        "phase0_last_wait": "original_native_combat",
+        "wait_observed_tick": 2845,
+        "sample_tick": 2845,
+        "stage_elapsed_ticks": 1,
+        "original_stage_tick_limit": 4000,
+        "stage_wall_elapsed_nanos": 19735500,
+        "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "player": {
+          "present": true,
+          "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "position": [
+            4208.964580587719,
+            99,
+            4157.487742149542
+          ],
+          "ticks": 2811,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 25.499998
+        },
+        "raid_body": {
+          "present": true,
+          "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "position": [
+            4209.624580586974,
+            98.92159999847412,
+            4158.147742148797
+          ],
+          "ticks": 2770,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 616.30817,
+          "no_ai": false,
+          "target": "b6233e2a-4131-4166-84d6-6d8c1540644a",
+          "target_alive": true
+        },
+        "drop": {
+          "present": true,
+          "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+          "position": [
+            4211.396510134376,
+            99.4768,
+            4159.67437232785
+          ],
+          "ticks": 2,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true
+        },
+        "drop_is_core": true,
+        "drop_item_count": 1,
+        "drop_has_pickup_delay": true,
+        "body_drop_distance_squared": 5.778581066243338,
+        "core_present_at_existing_lookup": false,
+        "player_core_count": 0,
+        "finder_status": "ACTIVE",
+        "finder_operation": "RAIDING",
+        "finder_retirement_requested": false,
+        "portal_query_tick": -1,
+        "original_portal_query_radius": 192,
+        "original_scoped_portal_count": -1,
+        "portal_sample_limit": 2,
+        "portal_sample": [],
+        "stored_instance_exit_present": true,
+        "stored_instance_exit_block": [
+          4101,
+          97,
+          4098
+        ],
+        "stored_instance_exit_chunk": 1099511628032,
+        "stored_exit_listed_in_fixture_tickets": true,
+        "stored_exit_entities_loaded_at_sample": true,
+        "stored_exit_entity_ticking_at_sample": true,
+        "next_chunk_observed_tick": -1,
+        "navigation_wait": "not_observed",
+        "held_fixture_ticket_count": 10,
+        "original_fixture_ticket_limit": 16,
+        "navigation_steps": 315,
+        "maximum_navigation_step": 4
+      }
+    },
+    {
+      "decoded_json_utf8_bytes": 2945,
+      "decoded_json_sha256": "f4fd98a21bea52938b9f0a9401cb38aaf02afce1a1ade7409370a75844df8cb4",
+      "value": {
+        "kind": "read_only_native_npc_custody_wait_v1",
+        "diagnostic_only": true,
+        "snapshot": 2,
+        "snapshot_limit": 6,
+        "before_original_bound_assertion": false,
+        "after_phase": 0,
+        "phase0_last_wait": "original_native_combat",
+        "wait_observed_tick": 3844,
+        "sample_tick": 3844,
+        "stage_elapsed_ticks": 1000,
+        "original_stage_tick_limit": 4000,
+        "stage_wall_elapsed_nanos": 3914472700,
+        "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "player": {
+          "present": true,
+          "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "position": [
+            4215.385464304832,
+            99.5,
+            4151.941736353875
+          ],
+          "ticks": 3810,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 25.499998
+        },
+        "raid_body": {
+          "present": true,
+          "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "position": [
+            4214.273806193276,
+            98.10001130869672,
+            4146.011555057632
+          ],
+          "ticks": 3769,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 616.30817,
+          "no_ai": false,
+          "target": "a487c3b0-51fa-4e7d-b01a-b17bb994e33b",
+          "target_alive": true
+        },
+        "drop": {
+          "present": true,
+          "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+          "position": [
+            4212.121600757819,
+            99,
+            4159.364944595461
+          ],
+          "ticks": 1001,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true
+        },
+        "drop_is_core": true,
+        "drop_item_count": 1,
+        "drop_has_pickup_delay": false,
+        "body_drop_distance_squared": 183.75498002987766,
+        "core_present_at_existing_lookup": false,
+        "player_core_count": 0,
+        "finder_status": "ACTIVE",
+        "finder_operation": "RAIDING",
+        "finder_retirement_requested": false,
+        "portal_query_tick": -1,
+        "original_portal_query_radius": 192,
+        "original_scoped_portal_count": -1,
+        "portal_sample_limit": 2,
+        "portal_sample": [],
+        "stored_instance_exit_present": true,
+        "stored_instance_exit_block": [
+          4101,
+          97,
+          4098
+        ],
+        "stored_instance_exit_chunk": 1099511628032,
+        "stored_exit_listed_in_fixture_tickets": true,
+        "stored_exit_entities_loaded_at_sample": true,
+        "stored_exit_entity_ticking_at_sample": true,
+        "next_chunk_observed_tick": 3531,
+        "navigation_wait": "advancing_original_party",
+        "observed_next_position": [
+          4215.385464304832,
+          99.5,
+          4151.941736353875
+        ],
+        "observed_next_chunk": 1112396529927,
+        "observed_entities_loaded": true,
+        "position_entity_ticking_was_checked": true,
+        "observed_position_entity_ticking": true,
+        "held_fixture_ticket_count": 10,
+        "original_fixture_ticket_limit": 16,
+        "navigation_steps": 325,
+        "maximum_navigation_step": 4
+      }
+    },
+    {
+      "decoded_json_utf8_bytes": 2937,
+      "decoded_json_sha256": "d2cd7548197ce05ccf6c1ced1e324c1d2e30b255b71f509db6d8f81da8213633",
+      "value": {
+        "kind": "read_only_native_npc_custody_wait_v1",
+        "diagnostic_only": true,
+        "snapshot": 3,
+        "snapshot_limit": 6,
+        "before_original_bound_assertion": false,
+        "after_phase": 0,
+        "phase0_last_wait": "original_native_combat",
+        "wait_observed_tick": 5844,
+        "sample_tick": 5844,
+        "stage_elapsed_ticks": 3000,
+        "original_stage_tick_limit": 4000,
+        "stage_wall_elapsed_nanos": 10042067900,
+        "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "player": {
+          "present": true,
+          "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "position": [
+            4213.5899314508115,
+            99,
+            4152.7022783261655
+          ],
+          "ticks": 5810,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 25.499998
+        },
+        "raid_body": {
+          "present": true,
+          "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "position": [
+            4212.578157341737,
+            99,
+            4154.565662355816
+          ],
+          "ticks": 5769,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 616.30817,
+          "no_ai": false,
+          "target": "2a2149a0-2c75-4d21-bd94-cd6ab1a8f592",
+          "target_alive": true
+        },
+        "drop": {
+          "present": true,
+          "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+          "position": [
+            4212.121600757819,
+            99,
+            4159.364944595461
+          ],
+          "ticks": 3001,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true
+        },
+        "drop_is_core": true,
+        "drop_item_count": 1,
+        "drop_has_pickup_delay": false,
+        "body_drop_distance_squared": 23.241553930086646,
+        "core_present_at_existing_lookup": false,
+        "player_core_count": 0,
+        "finder_status": "ACTIVE",
+        "finder_operation": "RAIDING",
+        "finder_retirement_requested": false,
+        "portal_query_tick": -1,
+        "original_portal_query_radius": 192,
+        "original_scoped_portal_count": -1,
+        "portal_sample_limit": 2,
+        "portal_sample": [],
+        "stored_instance_exit_present": true,
+        "stored_instance_exit_block": [
+          4101,
+          97,
+          4098
+        ],
+        "stored_instance_exit_chunk": 1099511628032,
+        "stored_exit_listed_in_fixture_tickets": true,
+        "stored_exit_entities_loaded_at_sample": true,
+        "stored_exit_entity_ticking_at_sample": true,
+        "next_chunk_observed_tick": 5578,
+        "navigation_wait": "advancing_original_party",
+        "observed_next_position": [
+          4213.5899314508115,
+          99,
+          4152.7022783261655
+        ],
+        "observed_next_chunk": 1112396529927,
+        "observed_entities_loaded": true,
+        "position_entity_ticking_was_checked": true,
+        "observed_position_entity_ticking": true,
+        "held_fixture_ticket_count": 10,
+        "original_fixture_ticket_limit": 16,
+        "navigation_steps": 329,
+        "maximum_navigation_step": 4
+      }
+    },
+    {
+      "decoded_json_utf8_bytes": 2887,
+      "decoded_json_sha256": "7a0ddb4e0adb0885a9d8667ed1aa2e3b6d97ab2cfa6a79bf20f2947d2f5bcb90",
+      "value": {
+        "kind": "read_only_native_npc_custody_wait_v1",
+        "diagnostic_only": true,
+        "snapshot": 4,
+        "snapshot_limit": 6,
+        "before_original_bound_assertion": false,
+        "after_phase": 0,
+        "phase0_last_wait": "original_core_escrow",
+        "wait_observed_tick": 6260,
+        "sample_tick": 6260,
+        "stage_elapsed_ticks": 3416,
+        "original_stage_tick_limit": 4000,
+        "stage_wall_elapsed_nanos": 12066187100,
+        "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "player": {
+          "present": true,
+          "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "position": [
+            4214.832209862097,
+            99.75,
+            4153.959364726895
+          ],
+          "ticks": 6226,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 25.499998
+        },
+        "raid_body": {
+          "present": true,
+          "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "position": [
+            4212.121600757819,
+            99,
+            4159.364944595461
+          ],
+          "ticks": 6185,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 616.30817,
+          "no_ai": false,
+          "target": "none",
+          "target_alive": false
+        },
+        "drop": {
+          "present": true,
+          "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+          "position": [
+            4212.121600757819,
+            99,
+            4159.364944595461
+          ],
+          "ticks": 3417,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true
+        },
+        "drop_is_core": true,
+        "drop_item_count": 1,
+        "drop_has_pickup_delay": false,
+        "body_drop_distance_squared": 0,
+        "core_present_at_existing_lookup": false,
+        "player_core_count": 0,
+        "finder_status": "ACTIVE",
+        "finder_operation": "RAIDING",
+        "finder_retirement_requested": false,
+        "portal_query_tick": -1,
+        "original_portal_query_radius": 192,
+        "original_scoped_portal_count": -1,
+        "portal_sample_limit": 2,
+        "portal_sample": [],
+        "stored_instance_exit_present": true,
+        "stored_instance_exit_block": [
+          4101,
+          97,
+          4098
+        ],
+        "stored_instance_exit_chunk": 1099511628032,
+        "stored_exit_listed_in_fixture_tickets": true,
+        "stored_exit_entities_loaded_at_sample": true,
+        "stored_exit_entity_ticking_at_sample": true,
+        "next_chunk_observed_tick": 6209,
+        "navigation_wait": "advancing_original_party",
+        "observed_next_position": [
+          4214.832209862097,
+          99.75,
+          4153.959364726895
+        ],
+        "observed_next_chunk": 1112396529927,
+        "observed_entities_loaded": true,
+        "position_entity_ticking_was_checked": true,
+        "observed_position_entity_ticking": true,
+        "held_fixture_ticket_count": 10,
+        "original_fixture_ticket_limit": 16,
+        "navigation_steps": 332,
+        "maximum_navigation_step": 4
+      }
+    },
+    {
+      "decoded_json_utf8_bytes": 2934,
+      "decoded_json_sha256": "756efd9ef611604ff09c6854cebff4aad03432ad56e9e1b0a96fc74b99fa2703",
+      "value": {
+        "kind": "read_only_native_npc_custody_wait_v1",
+        "diagnostic_only": true,
+        "snapshot": 5,
+        "snapshot_limit": 6,
+        "before_original_bound_assertion": false,
+        "after_phase": 0,
+        "phase0_last_wait": "original_native_combat",
+        "wait_observed_tick": 6261,
+        "sample_tick": 6261,
+        "stage_elapsed_ticks": 3417,
+        "original_stage_tick_limit": 4000,
+        "stage_wall_elapsed_nanos": 12075235800,
+        "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "player": {
+          "present": true,
+          "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "position": [
+            4214.832209862097,
+            99.75,
+            4153.959364726895
+          ],
+          "ticks": 6227,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 25.499998
+        },
+        "raid_body": {
+          "present": true,
+          "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "position": [
+            4211.973800761684,
+            99,
+            4159.193232667021
+          ],
+          "ticks": 6186,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 616.30817,
+          "no_ai": false,
+          "target": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+          "target_alive": true
+        },
+        "drop": {
+          "present": true,
+          "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+          "position": [
+            4212.121600757819,
+            99,
+            4159.364944595461
+          ],
+          "ticks": 3418,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true
+        },
+        "drop_is_core": true,
+        "drop_item_count": 1,
+        "drop_has_pickup_delay": false,
+        "body_drop_distance_squared": 0.051329825225713,
+        "core_present_at_existing_lookup": false,
+        "player_core_count": 0,
+        "finder_status": "ACTIVE",
+        "finder_operation": "RAIDING",
+        "finder_retirement_requested": false,
+        "portal_query_tick": -1,
+        "original_portal_query_radius": 192,
+        "original_scoped_portal_count": -1,
+        "portal_sample_limit": 2,
+        "portal_sample": [],
+        "stored_instance_exit_present": true,
+        "stored_instance_exit_block": [
+          4101,
+          97,
+          4098
+        ],
+        "stored_instance_exit_chunk": 1099511628032,
+        "stored_exit_listed_in_fixture_tickets": true,
+        "stored_exit_entities_loaded_at_sample": true,
+        "stored_exit_entity_ticking_at_sample": true,
+        "next_chunk_observed_tick": 6209,
+        "navigation_wait": "advancing_original_party",
+        "observed_next_position": [
+          4214.832209862097,
+          99.75,
+          4153.959364726895
+        ],
+        "observed_next_chunk": 1112396529927,
+        "observed_entities_loaded": true,
+        "position_entity_ticking_was_checked": true,
+        "observed_position_entity_ticking": true,
+        "held_fixture_ticket_count": 10,
+        "original_fixture_ticket_limit": 16,
+        "navigation_steps": 332,
+        "maximum_navigation_step": 4
+      }
+    },
+    {
+      "decoded_json_utf8_bytes": 2933,
+      "decoded_json_sha256": "ce51c89a0993a46b52633f0dfd0fc8e9aa61e9bb6f0e82ac732e937c56b9895c",
+      "value": {
+        "kind": "read_only_native_npc_custody_wait_v1",
+        "diagnostic_only": true,
+        "snapshot": 6,
+        "snapshot_limit": 6,
+        "before_original_bound_assertion": true,
+        "after_phase": 0,
+        "phase0_last_wait": "original_native_combat",
+        "wait_observed_tick": 6843,
+        "sample_tick": 6844,
+        "stage_elapsed_ticks": 4000,
+        "original_stage_tick_limit": 4000,
+        "stage_wall_elapsed_nanos": 13861961000,
+        "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+        "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "player": {
+          "present": true,
+          "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+          "position": [
+            4214.832209862097,
+            99.75,
+            4153.959364726895
+          ],
+          "ticks": 6810,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 25.499998
+        },
+        "raid_body": {
+          "present": true,
+          "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+          "position": [
+            4216.529509933103,
+            98,
+            4150.445183273132
+          ],
+          "ticks": 6769,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true,
+          "alive": true,
+          "health": 616.30817,
+          "no_ai": false,
+          "target": "572127e8-e660-4fdd-8d58-dd9658c48152",
+          "target_alive": true
+        },
+        "drop": {
+          "present": true,
+          "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+          "position": [
+            4212.121600757819,
+            99,
+            4159.364944595461
+          ],
+          "ticks": 4001,
+          "dimension": "sololeveling:dungeon_dimension_s",
+          "removed": false,
+          "removal_reason": "null",
+          "loaded_identity": true
+        },
+        "drop_is_core": true,
+        "drop_item_count": 1,
+        "drop_has_pickup_delay": false,
+        "body_drop_distance_squared": 99.99180534486915,
+        "core_present_at_existing_lookup": false,
+        "player_core_count": 0,
+        "finder_status": "ACTIVE",
+        "finder_operation": "RAIDING",
+        "finder_retirement_requested": false,
+        "portal_query_tick": -1,
+        "original_portal_query_radius": 192,
+        "original_scoped_portal_count": -1,
+        "portal_sample_limit": 2,
+        "portal_sample": [],
+        "stored_instance_exit_present": true,
+        "stored_instance_exit_block": [
+          4101,
+          97,
+          4098
+        ],
+        "stored_instance_exit_chunk": 1099511628032,
+        "stored_exit_listed_in_fixture_tickets": true,
+        "stored_exit_entities_loaded_at_sample": true,
+        "stored_exit_entity_ticking_at_sample": true,
+        "next_chunk_observed_tick": 6209,
+        "navigation_wait": "advancing_original_party",
+        "observed_next_position": [
+          4214.832209862097,
+          99.75,
+          4153.959364726895
+        ],
+        "observed_next_chunk": 1112396529927,
+        "observed_entities_loaded": true,
+        "position_entity_ticking_was_checked": true,
+        "observed_position_entity_ticking": true,
+        "held_fixture_ticket_count": 10,
+        "original_fixture_ticket_limit": 16,
+        "navigation_steps": 332,
+        "maximum_navigation_step": 4
+      }
+    }
+  ],
+  "conclusions": [
+    "Original native and strict custody gates failed at unchanged stage5 phase0 4000-tick bound; no acceptance.",
+    "One actual fall completed with two downward segments <=1m; all118 standing transitions completed and no pending/recovery remained.",
+    "All17 entrant approach calls selected a candidate; there were200 actual entrant hits. This is distinct from Ubuntu approach starvation and is not explained by a detour correction alone.",
+    "Final collector still refused a live original target; core remained uncollected and player core count remained0."
+  ],
+  "limits": [
+    "Original hosted source/compiled/pin manifest retention and strict-validator step verdicts are authenticated, but the original ZIP has not been locally decoded or independently replayed in this record.",
+    "Entrant-combat and spawn-provenance are scalar log summaries only here; their complete retained artifact JSON is not claimed.",
+    "Core observer retains bounded samples/targets/events; omitted and untracked counts remain explicit. Later first observations alone do not establish exact entity spawn times.",
+    "No original failure is converted to a pass; no native rerun or behavior/ref mutation was performed."
+  ],
+  "digest_correction": {
+    "supersedes_git_blob": "2d0da677ed4663ad3e423c496ef47eec53d59ef1",
+    "reason": "The superseded record's locally computed SHA256 fields incorrectly passed text to a byte-oriented helper. This record explicitly hashes UTF8 bytes; observed JSON values, official ZIP metadata, original job/source identities and Git blob verification are unchanged.",
+    "sha256_known_vector_verified": "abc -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  }
+}

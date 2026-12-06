@@ -1,0 +1,888 @@
+{
+  "schema": 1,
+  "kind": "retained_original_npc_artifact_audit_v1",
+  "full_source_acceptance": false,
+  "native_execution_performed": false,
+  "full_strict_cli_replayed": false,
+  "compiled_class_bytes_rehashed": false,
+  "audit_authenticated": true,
+  "source": {
+    "commit": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+    "tree": "fb781729fca7faa456ac4d16c55ec5958831973f",
+    "run": 47347091041,
+    "job": 145089510603,
+    "attempt": 1,
+    "branch": "diagnostic/food-credits-npc-ground-route-20261204",
+    "target_os": "windows-latest"
+  },
+  "audit_execution": {
+    "run_id": "47349843430",
+    "attempt": "1",
+    "workflow_commit": "bf395fa6492b309c856947c244ddf1dc47c2bf92",
+    "runner_workflow_head": "bf395fa6492b309c856947c244ddf1dc47c2bf92"
+  },
+  "original_job": {
+    "conclusion": "failure",
+    "started_at": "2026-12-04T13:46:39Z",
+    "completed_at": "2026-12-04T13:53:54Z",
+    "native_step": "failure",
+    "strict_cli_step": "failure",
+    "schema_step": "success",
+    "route_schema_step": "success",
+    "steps": {
+      "Verify strict NPC evidence schema regressions": "success",
+      "Verify bounded supported ground-route evidence regressions": "success",
+      "Run only the original fresh-world NPC acquisition": "failure",
+      "Require the original single NPC acquisition and custody receipts": "failure",
+      "Require original-world supported ground-route evidence": "failure",
+      "Require bounded original target health and native damage observations": "failure",
+      "Require and retain exact original companion restoration observations": "failure",
+      "Require and retain original native spawn provenance": "success",
+      "Require and retain bounded original entrant combat observations": "failure"
+    },
+    "scope": "Actual original hosted outcomes, independent of this read-only audit result."
+  },
+  "artifact": {
+    "id": 15849435780,
+    "name": "food-credits-native-npc-windows-latest-a9293fa34a5ccb7d02faf9f5911c556998288463",
+    "bytes": 634407,
+    "official_digest": "sha256:de470797435f1dbf3a02bd51bf3f7e030686b509dbf73445d458cd4b1944437e",
+    "actual_sha256": "de470797435f1dbf3a02bd51bf3f7e030686b509dbf73445d458cd4b1944437e"
+  },
+  "archive": {
+    "entries": 9,
+    "expanded_bytes": 2537198
+  },
+  "provenance": {
+    "diagnostic_source_files_rehashed": 3668,
+    "native_selected_source_files_rehashed": 3054,
+    "diagnostic_manifest_sha256": "10c003131535dde11585eadb1cc123ea3eb0876db77e3dcdbf66f4d4f50645bd",
+    "native_manifest_sha256": "f1b4a1131cb84943908da3b27d63a1b7de70c5e18cae8eb2cd1c90ec4272067d",
+    "native_fresh_world_run": "b3d80a0c-6ab5-469e-8198-aeb79f6e65c8",
+    "native_fresh_marker_sha256": "3e9e958bc842e80cb6992578086aae54809cbfd883c230bf8711a90fc25c1357",
+    "cached_artifact_pin_records_verified": 25,
+    "loaded_runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "cached_artifact_scope": "Available fetched files, not a claim that all25 mods were loaded.",
+    "native_class_hash_records": 3394,
+    "diagnostic_class_hash_records": 3394,
+    "compiled_class_bytes_rehashed": false,
+    "class_scope": "Original hosted hash records agree; class bytes are absent from retained artifacts.",
+    "upstream": {
+      "present": true,
+      "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+      "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+      "clean": true
+    }
+  },
+  "retention": {
+    "sha256": "f48f6fe2e534197a18e1a74317d980fb373a25f199facd3f3bbadc64906a25d7",
+    "receipts_rehashed": 5,
+    "unavailable": {
+      "evidence.json": "missing_or_linked",
+      "npc-core-collection-observation.json": "missing_or_linked",
+      "npc-companion-restoration.json": "missing_or_linked",
+      "npc-entrant-combat-observation.json": "missing_or_linked",
+      "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+      "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+      "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+      "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked",
+      "native-data/huntersgates_unique_aegis.dat": "missing_or_linked"
+    }
+  },
+  "native": {
+    "cases": 1,
+    "case_names": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "huntersgates:npc_aegis_native_acquisition",
+        "time": "36.3"
+      }
+    ],
+    "issue_cases": 1,
+    "issues": [
+      {
+        "case": {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "time": "36.3"
+        },
+        "details": [
+          {
+            "tag": "failure",
+            "message": "(-6315946, -60, -5492777) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=eaa8f616-5af1-4318-89eb-3ff26bb6b97a boss=5683.44/5683.44 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=10 helpers=8 altarGeometryUnavailable=4637 altarGeometryRecoveries=0 raidBody=38ac2cd1-9ccd-4a34-9b48-09c699a9ad36 health=615.5033 removed=null nativeBodyLoaded=true",
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "issues_omitted": 0,
+    "sha256": "294a826ed6e6b82ad3bd3a62d396b462807735a1e6524bda7fb7de74485664af",
+    "scope": "Raw original XML summary; unchanged receipt verifier remains authoritative."
+  },
+  "retained_native_log": {
+    "present": true,
+    "bytes": 200007,
+    "sha256": "7c7020070fc15e73de06d368378f1873d518ff64876c02b318dfc608e39ef1f5",
+    "scope": "Original retained scrubbed native log; no new native observation.",
+    "records": {
+      "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY": {
+        "occurrences_in_retained_log": 1,
+        "records": [
+          {
+            "bytes": 3100,
+            "sha256": "d9e91fedf9e498e89548033c3de240897a71748b057e5fd8e71561b0decd8d24",
+            "retained_file": "npc-artifact-audit-evidence/original-altar/first-unavailable-altar-1.json",
+            "original_value": {
+              "elapsed_ticks": 102,
+              "combat_elapsed_ticks": 30,
+              "instance": "[UUID]",
+              "npc_body": "[UUID]",
+              "player": "[UUID]",
+              "boss": "[UUID]",
+              "altar": "[UUID]",
+              "altar_index": 0,
+              "altar_count": 2,
+              "original_altar": true,
+              "altar_loaded": true,
+              "altar_removed": false,
+              "npc_position": [
+                4037.9963375182065,
+                97,
+                4142.4696608893755
+              ],
+              "player_position": [
+                4026.099999976158,
+                97.75,
+                4147.5
+              ],
+              "boss_position": [
+                4030.5,
+                99,
+                4154.5
+              ],
+              "altar_position": [
+                4036.5,
+                98,
+                4161.5
+              ],
+              "npc_eye": [
+                4037.9963375182065,
+                98.52999997138977,
+                4142.4696608893755
+              ],
+              "player_eye": [
+                4026.099999976158,
+                99.37000000476837,
+                4147.5
+              ],
+              "boss_eye": [
+                4030.5,
+                104.45651769638062,
+                4154.5
+              ],
+              "altar_eye": [
+                4036.5,
+                98,
+                4161.5
+              ],
+              "npc_bounds": [
+                4037.6963375062855,
+                97,
+                4142.169660877455,
+                4038.2963375301274,
+                98.79999995231628,
+                4142.769660901296
+              ],
+              "player_bounds": [
+                4025.799999964237,
+                97.75,
+                4147.199999988079,
+                4026.399999988079,
+                99.54999995231628,
+                4147.800000011921
+              ],
+              "boss_bounds": [
+                4028.513032913208,
+                99,
+                4152.513032913208,
+                4032.486967086792,
+                105.41943216323853,
+                4156.486967086792
+              ],
+              "altar_bounds": [
+                4035.850000023842,
+                98,
+                4160.850000023842,
+                4037.149999976158,
+                100.20000004768372,
+                4162.149999976158
+              ],
+              "player_pose": "STANDING",
+              "npc_eye_height": 1.53,
+              "player_eye_height": 1.62,
+              "native_player_range": 3,
+              "original_capped_range": 3,
+              "lair_min": [
+                4015,
+                96,
+                4132
+              ],
+              "lair_max": [
+                4045,
+                109,
+                4162
+              ],
+              "boss_alive": true,
+              "boss_no_ai": true,
+              "npc_body_loaded": true,
+              "altar_open": false,
+              "native_window_ticks_left": 0,
+              "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+              "candidates": {
+                "unready_altars": 0,
+                "outside_native_reach": 18,
+                "native_pick_blocked": 0,
+                "unclear_swept_path": 32,
+                "ray_pairs": 0,
+                "positions_per_altar_max": 49,
+                "unclear_candidate": 48,
+                "selectable": 0,
+                "positions": 98,
+                "ray_pairs_max": 392
+              },
+              "live_altar_count": 2,
+              "ready_altar_count": 2,
+              "altar_scans": [
+                {
+                  "altar": "[UUID]",
+                  "candidates": {
+                    "unclear_candidate": 24,
+                    "native_pick_blocked": 0,
+                    "ray_pairs": 0,
+                    "unclear_swept_path": 16,
+                    "outside_native_reach": 9,
+                    "positions": 49,
+                    "selectable": 0
+                  },
+                  "altar_index": 0,
+                  "ready": true
+                },
+                {
+                  "altar": "[UUID]",
+                  "candidates": {
+                    "unclear_candidate": 24,
+                    "native_pick_blocked": 0,
+                    "ray_pairs": 0,
+                    "unclear_swept_path": 16,
+                    "outside_native_reach": 9,
+                    "positions": 49,
+                    "selectable": 0
+                  },
+                  "altar_index": 1,
+                  "ready": true
+                }
+              ],
+              "first_blocked_native_returns": []
+            }
+          }
+        ],
+        "additional_occurrences_omitted": 0
+      },
+      "HG_NPC_ALTAR_NAVIGATION_OBSERVATION": {
+        "occurrences_in_retained_log": 1,
+        "records": [
+          {
+            "bytes": 3790,
+            "sha256": "6e9adaaa015bc00e3fb4fa4f5a6876063f5489657d6c04a4fde7cf46a159af2d",
+            "retained_file": "npc-artifact-audit-evidence/original-altar/final-altar-navigation-1.json",
+            "original_value": {
+              "source_commit": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+              "fresh_world_run": "[UUID]",
+              "scope": "original_native_altar_navigation",
+              "unavailable_observations": 4637,
+              "recoveries": 0,
+              "stand_off_moves": 0,
+              "maximum_player_stand_off_step": 0,
+              "maximum_finder_stand_off_step": 0,
+              "first_unavailable": {
+                "candidates": {
+                  "unready_altars": 0,
+                  "outside_native_reach": 18,
+                  "native_pick_blocked": 0,
+                  "unclear_swept_path": 32,
+                  "ray_pairs": 0,
+                  "positions_per_altar_max": 49,
+                  "unclear_candidate": 48,
+                  "selectable": 0,
+                  "positions": 98,
+                  "ray_pairs_max": 392
+                },
+                "npc_body": "[UUID]",
+                "native_window_ticks_left": 0,
+                "boss_alive": true,
+                "boss_eye": [
+                  4030.5,
+                  104.45651769638062,
+                  4154.5
+                ],
+                "npc_body_loaded": true,
+                "player_eye_height": 1.62,
+                "original_altar": true,
+                "altar_removed": false,
+                "altar_scans": [
+                  {
+                    "altar": "[UUID]",
+                    "candidates": {
+                      "unclear_candidate": 24,
+                      "native_pick_blocked": 0,
+                      "ray_pairs": 0,
+                      "unclear_swept_path": 16,
+                      "outside_native_reach": 9,
+                      "positions": 49,
+                      "selectable": 0
+                    },
+                    "altar_index": 0,
+                    "ready": true
+                  },
+                  {
+                    "altar": "[UUID]",
+                    "candidates": {
+                      "unclear_candidate": 24,
+                      "native_pick_blocked": 0,
+                      "ray_pairs": 0,
+                      "unclear_swept_path": 16,
+                      "outside_native_reach": 9,
+                      "positions": 49,
+                      "selectable": 0
+                    },
+                    "altar_index": 1,
+                    "ready": true
+                  }
+                ],
+                "lair_max": [
+                  4045,
+                  109,
+                  4162
+                ],
+                "player_bounds": [
+                  4025.799999964237,
+                  97.75,
+                  4147.199999988079,
+                  4026.399999988079,
+                  99.54999995231628,
+                  4147.800000011921
+                ],
+                "npc_position": [
+                  4037.9963375182065,
+                  97,
+                  4142.4696608893755
+                ],
+                "instance": "[UUID]",
+                "ready_altar_count": 2,
+                "boss_bounds": [
+                  4028.513032913208,
+                  99,
+                  4152.513032913208,
+                  4032.486967086792,
+                  105.41943216323853,
+                  4156.486967086792
+                ],
+                "altar_count": 2,
+                "player_position": [
+                  4026.099999976158,
+                  97.75,
+                  4147.5
+                ],
+                "boss_no_ai": true,
+                "lair_min": [
+                  4015,
+                  96,
+                  4132
+                ],
+                "altar_eye": [
+                  4036.5,
+                  98,
+                  4161.5
+                ],
+                "boss": "[UUID]",
+                "player": "[UUID]",
+                "npc_bounds": [
+                  4037.6963375062855,
+                  97,
+                  4142.169660877455,
+                  4038.2963375301274,
+                  98.79999995231628,
+                  4142.769660901296
+                ],
+                "altar": "[UUID]",
+                "original_capped_range": 3,
+                "first_blocked_native_returns": [],
+                "live_altar_count": 2,
+                "player_pose": "STANDING",
+                "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+                "combat_elapsed_ticks": 30,
+                "player_eye": [
+                  4026.099999976158,
+                  99.37000000476837,
+                  4147.5
+                ],
+                "npc_eye_height": 1.53,
+                "altar_bounds": [
+                  4035.850000023842,
+                  98,
+                  4160.850000023842,
+                  4037.149999976158,
+                  100.20000004768372,
+                  4162.149999976158
+                ],
+                "altar_position": [
+                  4036.5,
+                  98,
+                  4161.5
+                ],
+                "npc_eye": [
+                  4037.9963375182065,
+                  98.52999997138977,
+                  4142.4696608893755
+                ],
+                "altar_loaded": true,
+                "elapsed_ticks": 102,
+                "altar_index": 0,
+                "altar_open": false,
+                "boss_position": [
+                  4030.5,
+                  99,
+                  4154.5
+                ],
+                "native_player_range": 3
+              },
+              "first_stand_off": {},
+              "last_stand_off": {}
+            }
+          }
+        ],
+        "additional_occurrences_omitted": 0
+      }
+    }
+  },
+  "original_receipt_files_staged": {
+    "native.xml": {
+      "bytes": 782,
+      "sha256": "294a826ed6e6b82ad3bd3a62d396b462807735a1e6524bda7fb7de74485664af"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "3e9e958bc842e80cb6992578086aae54809cbfd883c230bf8711a90fc25c1357"
+    },
+    "source-manifest.json": {
+      "bytes": 1124591,
+      "sha256": "f1b4a1131cb84943908da3b27d63a1b7de70c5e18cae8eb2cd1c90ec4272067d"
+    },
+    "npc-altar-ground-route-observation.json": {
+      "bytes": 4080,
+      "sha256": "3a53d08e5dc349a655a2dc375a1670974b828811d5adb3f4aeccc63eccd72755"
+    },
+    "npc-native-spawn-provenance-observation.json": {
+      "bytes": 3399,
+      "sha256": "eabb5cf72125561f88388a9afc84682274eacc39ec3200c2e90e122352a91108"
+    }
+  },
+  "ground_route_original_world_schema": {
+    "status": "pass",
+    "validator_blob": "f0b6d9666aa30b37d9d5a8d9a94b982c3898cadc",
+    "api": "unchanged verify_file(receipt, source, require_complete=False)",
+    "receipt_sha256": "3a53d08e5dc349a655a2dc375a1670974b828811d5adb3f4aeccc63eccd72755",
+    "original_marker_sha256": "3e9e958bc842e80cb6992578086aae54809cbfd883c230bf8711a90fc25c1357",
+    "source_and_original_world_verified": true,
+    "original_hosted_complete_step": "failure",
+    "native_or_custody_success_inferred": false
+  },
+  "receipt_replay": {
+    "status": "rejected",
+    "type": "ValueError",
+    "message": "Native NPC acquisition did not pass",
+    "api": "unchanged verify_run(run_dir, None)",
+    "full_strict_cli_replayed": false
+  },
+  "hosted_strict_result": {
+    "present": false
+  },
+  "original_observation_step_replays": [
+    {
+      "name": "Require original-world supported ground-route evidence",
+      "source_code_sha256": "5d8ffcb9c7d8c4313736e8ef86cc68de791b9c2cc77c820ba1f4d4873fc9cc9c",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_npc_altar_ground_route.py\", line 277, in <module>\n    main()\n  File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_npc_altar_ground_route.py\", line 272, in main\n    verify_file(args.receipt, args.source_sha, args.require_complete)\n  File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_npc_altar_ground_route.py\", line 262, in verify_file\n    verify_receipt(row, source_sha, require_complete)\n  File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_npc_altar_ground_route.py\", line 101, in verify_receipt\n    require(stage == 5 and not pending and not recovery, \"Acquisition leaves an unfinished navigation transition\")\n  File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_npc_altar_ground_route.py\", line 25, in require\n    raise ValueError(message)\nValueError: Acquisition leaves an unfinished navigation transition\nTraceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'tools/verify_npc_altar_ground_route.py', 'addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json', '--source-sha', 'a9293fa34a5ccb7d02faf9f5911c556998288463', '--require-complete']' returned non-zero exit status 1.\n"
+    },
+    {
+      "name": "Require bounded original target health and native damage observations",
+      "source_code_sha256": "502c93eea286617855e769d7333f2f9334c0644eb571a4b382446dc1b90ee434",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError: Original NPC collection observation is missing or linked\n"
+    },
+    {
+      "name": "Require and retain exact original companion restoration observations",
+      "source_code_sha256": "ff362fd26c14166726d169670a190c50dd35b4ff60cba9a460ac833cf120406a",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Missing original companion restoration observation.\n"
+    },
+    {
+      "name": "Require and retain original native spawn provenance",
+      "source_code_sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Require and retain bounded original entrant combat observations",
+      "source_code_sha256": "e398563db599e92d15efad7cae911baf09589e002734e3683f3a6ec135331c9d",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError: Original entrant observation is missing or linked\n"
+    }
+  ],
+  "observations": {
+    "npc-altar-ground-route-observation.json": {
+      "present": true,
+      "bytes": 4080,
+      "sha256": "3a53d08e5dc349a655a2dc375a1670974b828811d5adb3f4aeccc63eccd72755",
+      "scalars": {
+        "schema": 1,
+        "policy": "supported_block_waypoints_then_original_altar_scan",
+        "source_commit": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+        "fresh_world_run": "b3d80a0c-6ab5-469e-8198-aeb79f6e65c8",
+        "scope": "original_native_altar_ground_route",
+        "diagnostic_only": true,
+        "stage": 4,
+        "instance": "eaa8f616-5af1-4318-89eb-3ff26bb6b97a",
+        "player": "cc971040-9431-4505-952e-e99c094138ef",
+        "finder": "38ac2cd1-9ccd-4a34-9b48-09c699a9ad36",
+        "original_scan_positions_per_altar": 49,
+        "original_scan_ray_pairs": 392,
+        "route_prospective_pick_rays": 0,
+        "plans": 471,
+        "moves": 1,
+        "invalidations": 0,
+        "minimum_replan_interval": 20,
+        "minimum_move_interval": 0,
+        "transitions_started": 1,
+        "completed_transitions": 1,
+        "downward_projections": 1,
+        "waits": 743,
+        "maximum_nodes": 1,
+        "maximum_edges": 0,
+        "maximum_neighbor_support_probes": 8,
+        "maximum_waypoints": 0,
+        "maximum_segment": 0.75,
+        "maximum_rise": 0,
+        "maximum_drop": 0.75,
+        "maximum_finder_displacement": 0,
+        "pending_transition": false,
+        "recovery_required": false,
+        "omitted_segments": 0
+      },
+      "bounded_details": {
+        "segments": {
+          "total": 1,
+          "retained_edges": [
+            {
+              "native_max_up_step": 2.200000047683716,
+              "ticket_count": 10,
+              "displacement": 0.75,
+              "complete": true,
+              "to_supported": true,
+              "npc_displacement": 0,
+              "sequence": 1,
+              "combat_elapsed_ticks": 30,
+              "standing_endpoints_revalidated": true,
+              "kind": "start_projection",
+              "transition_start": [
+                4026.099999976158,
+                97.75,
+                4147.5
+              ],
+              "captured_max_up_step": 2.200000047683716,
+              "transition_end": [
+                4026.099999976158,
+                97,
+                4147.5
+              ],
+              "npc_motion_target_ai_unchanged": true,
+              "from_supported": false,
+              "remaining_sweeps_revalidated": true,
+              "player_bounds_before": [
+                4025.799999964237,
+                97.75,
+                4147.199999988079,
+                4026.399999988079,
+                99.54999995231628,
+                4147.800000011921
+              ],
+              "to": [
+                4026.099999976158,
+                97,
+                4147.5
+              ],
+              "segment": 1,
+              "end_support": [
+                4025,
+                96,
+                4147,
+                4026,
+                97,
+                4148
+              ],
+              "invalidations_before": 0,
+              "segments": 1,
+              "plan": 0,
+              "from": [
+                4026.099999976158,
+                97.75,
+                4147.5
+              ],
+              "game_time": 124,
+              "transition": 1,
+              "start_support": []
+            }
+          ]
+        },
+        "first_plan": {
+          "plan": 1,
+          "waypoints": 0,
+          "prospective_pick_rays": 0,
+          "edge_candidates": 0,
+          "tried_goals": 0,
+          "nodes": 1,
+          "start": [
+            4026.099999976158,
+            97,
+            4147.5
+          ],
+          "result": "no_route",
+          "native_max_up_step": 2.200000047683716,
+          "expanded_nodes": 1,
+          "ready_altars": 2,
+          "game_time": 126,
+          "support_faces_examined": 0,
+          "combat_elapsed_ticks": 32,
+          "blocked_edges": 0,
+          "reach": 3,
+          "neighbor_support_probes": 8
+        },
+        "last_plan": {
+          "plan": 471,
+          "waypoints": 0,
+          "prospective_pick_rays": 0,
+          "edge_candidates": 0,
+          "tried_goals": 0,
+          "nodes": 1,
+          "start": [
+            4026.099999976158,
+            97,
+            4147.5
+          ],
+          "result": "no_route",
+          "native_max_up_step": 2.200000047683716,
+          "expanded_nodes": 1,
+          "ready_altars": 2,
+          "game_time": 10076,
+          "support_faces_examined": 0,
+          "combat_elapsed_ticks": 9982,
+          "blocked_edges": 0,
+          "reach": 3,
+          "neighbor_support_probes": 8
+        },
+        "last_wait": {
+          "recovery_required": true,
+          "player": [
+            4026.099999976158,
+            97,
+            4147.5
+          ],
+          "game_time": 3422,
+          "combat_elapsed_ticks": 3328,
+          "reason": "no_clear_supported_descent_within_one_metre",
+          "pending_transition": false
+        },
+        "caps": {
+          "waypoints": 128,
+          "nodes": 1024,
+          "bytes": 32768,
+          "player_segment": 4,
+          "rows": 16,
+          "support_levels_per_probe": 16,
+          "edges": 8192,
+          "support_faces_per_probe": 128,
+          "replan_ticks": 20,
+          "drop": 1
+        }
+      }
+    },
+    "npc-core-collection-observation.json": {
+      "present": false
+    },
+    "npc-companion-restoration.json": {
+      "present": false
+    },
+    "npc-entrant-combat-observation.json": {
+      "present": false
+    },
+    "npc-native-spawn-provenance-observation.json": {
+      "present": true,
+      "bytes": 3399,
+      "sha256": "eabb5cf72125561f88388a9afc84682274eacc39ec3200c2e90e122352a91108",
+      "scalars": {
+        "schema": 1,
+        "scope": "original_native_summon_rally_spawn_provenance",
+        "source_commit": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+        "full_acceptance": false,
+        "fresh_world_run": "b3d80a0c-6ab5-469e-8198-aeb79f6e65c8",
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "original_instance": "eaa8f616-5af1-4318-89eb-3ff26bb6b97a",
+        "owner_thread": "Server thread",
+        "scope_healthy": true,
+        "observer_errors": 0,
+        "overflowed": false,
+        "first_scope_failure": "",
+        "calls_seen": 2,
+        "captured_attempts": 2,
+        "unobserved_calls": 0,
+        "original_true_returns": 2,
+        "original_false_returns": 0,
+        "original_throws": 0,
+        "unfinished_calls": 0,
+        "successful_child_records": 2,
+        "exact_identity_records": 4,
+        "maximum_chain_depth": 1,
+        "lookups": 0,
+        "witnessed_lookups": 0,
+        "last_lookup_reason": "not_queried",
+        "byte_limit": 65536,
+        "first_row_limit": 8,
+        "last_row_limit": 24,
+        "successful_child_limit": 256,
+        "identity_limit": 512,
+        "chain_limit": 16,
+        "attempt_limit": 2048,
+        "events_seen": 2,
+        "retained_events": 2,
+        "omitted_events": 0,
+        "rows_removed_for_byte_limit": 0
+      },
+      "bounded_details": {
+        "events": {
+          "total": 2,
+          "retained_edges": [
+            {
+              "attempt": 1,
+              "native_game_time": 422,
+              "ability_runtime_class": "fr.saruki.slrdungeons.combat.ability.common.SummonAbility",
+              "caster_before": {
+                "native_origin": {
+                  "encounter": "r8:lair_adds:lair_adds_wave",
+                  "runtime_spawn": true,
+                  "instance": "eaa8f616-5af1-4318-89eb-3ff26bb6b97a",
+                  "marker": "lair_2_2",
+                  "ability_add": false
+                },
+                "exact_loaded": true,
+                "entity_id": 32,
+                "uuid": "45f327ad-7a99-43b4-8730-1188b307c20c",
+                "type": "slrdungeons:first_draft",
+                "removed": false
+              },
+              "child_before": {
+                "native_origin": {
+                  "encounter": "",
+                  "runtime_spawn": false,
+                  "instance": "",
+                  "marker": "",
+                  "ability_add": true
+                },
+                "exact_loaded": false,
+                "entity_id": 74,
+                "uuid": "f13fb74d-3957-4804-8596-b7858699b32b",
+                "type": "slrdungeons:first_draft",
+                "removed": false
+              },
+              "original_outcome": "returned_true",
+              "original_return": true,
+              "exact_original_child_loaded_after_return": true,
+              "successful_original_child_retained": true,
+              "origin_reason": "captured_native_origin",
+              "parent_attempt": 0,
+              "chain_depth": 1,
+              "captured_root": {
+                "present": true,
+                "original_body": "45f327ad-7a99-43b4-8730-1188b307c20c",
+                "native_origin_at_original_call": {
+                  "encounter": "r8:lair_adds:lair_adds_wave",
+                  "runtime_spawn": true,
+                  "instance": "eaa8f616-5af1-4318-89eb-3ff26bb6b97a",
+                  "marker": "lair_2_2",
+                  "ability_add": false
+                }
+              },
+              "scope_invalid": false
+            },
+            {
+              "attempt": 2,
+              "native_game_time": 1167,
+              "ability_runtime_class": "fr.saruki.slrdungeons.combat.ability.common.SummonAbility",
+              "caster_before": {
+                "native_origin": {
+                  "encounter": "r8:lair_adds:lair_adds_wave",
+                  "runtime_spawn": true,
+                  "instance": "eaa8f616-5af1-4318-89eb-3ff26bb6b97a",
+                  "marker": "lair_0_0",
+                  "ability_add": false
+                },
+                "exact_loaded": true,
+                "entity_id": 65,
+                "uuid": "4497bcfb-c143-42c6-8875-af3cba243b69",
+                "type": "slrdungeons:first_draft",
+                "removed": false
+              },
+              "child_before": {
+                "native_origin": {
+                  "encounter": "",
+                  "runtime_spawn": false,
+                  "instance": "",
+                  "marker": "",
+                  "ability_add": true
+                },
+                "exact_loaded": false,
+                "entity_id": 122,
+                "uuid": "5e3d7d29-b521-40d2-8d07-2735a76ea7dd",
+                "type": "slrdungeons:first_draft",
+                "removed": false
+              },
+              "original_outcome": "returned_true",
+              "original_return": true,
+              "exact_original_child_loaded_after_return": true,
+              "successful_original_child_retained": true,
+              "origin_reason": "captured_native_origin",
+              "parent_attempt": 0,
+              "chain_depth": 1,
+              "captured_root": {
+                "present": true,
+                "original_body": "4497bcfb-c143-42c6-8875-af3cba243b69",
+                "native_origin_at_original_call": {
+                  "encounter": "r8:lair_adds:lair_adds_wave",
+                  "runtime_spawn": true,
+                  "instance": "eaa8f616-5af1-4318-89eb-3ff26bb6b97a",
+                  "marker": "lair_0_0",
+                  "ability_add": false
+                }
+              },
+              "scope_invalid": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

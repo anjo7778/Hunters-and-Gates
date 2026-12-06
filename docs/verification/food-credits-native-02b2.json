@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "kind": "native-transaction-boundary-correction-and-garage-rejection-observation",
+  "status": "failed-source-evidence-not-successor-acceptance",
+  "source": {
+    "head": "02b2b23e8d5b590b2b08ba6b9d69166837148f82",
+    "tested_pr_merge": "7eb7c388313e652e291005fa542f7fe235d85a92",
+    "tree": "9935c27cd19eae8870297eaa27ece3a745599633",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "pull_request": 200
+  },
+  "artifacts": [
+    {
+      "artifact_id": 15810798254,
+      "workflow_run": 47267033702,
+      "job": 144820219748,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47267033702/job/144820219748",
+      "checkout": "7eb7c388313e652e291005fa542f7fe235d85a92",
+      "zip_size": 33717,
+      "zip_sha256": "76e2312751fedc81e37c8c41434d5f0802cd29ecb01deff9ceeed3d2782bbb94",
+      "job_conclusion": "failure",
+      "report": {
+        "path": "addon/build/gametest-food-world/gametest-results.xml",
+        "sha256": "3a4e04e072e4e61ec6c6d5fba6cb19d6a4d822cc25c563fb3e7bd0ddf050037f",
+        "native_cases": 1122,
+        "failures": [
+          {
+            "name": "nativetankerusespaidwornpolearmthroughnativemelee",
+            "kind": "failure",
+            "message": "(7575870, -60, -8527087) The original funded transaction conserves actual native gold: item=argentite_spear role=Tanker sellerGold=20.0 profileGold=3446 total=3466.0 nativeCycle=8 fixtureCycle=7"
+          }
+        ]
+      },
+      "targeted_legacy_coverage": [
+        {
+          "name": "installinglightmanpreservestheexistingnativewalletanditsfractionalmoney",
+          "source": "addon/src/gameTest/java/com/huntersandgates/test/LegacyCurrencyGameTests.java",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "name": "legacyinvestigationrefundretainsescrowuntilthenativewalletcanreceiveitexactly",
+          "source": "addon/src/gameTest/java/com/huntersandgates/test/LegacyCurrencyGameTests.java",
+          "occurrences": 1,
+          "passed": true
+        }
+      ],
+      "legacy_observations": {
+        "nativeGoldBefore": 1000.25,
+        "nativeGoldAfterDebit": 963.25,
+        "nativeGoldAfterCredit": 974.25,
+        "spent": 37,
+        "credited": 11,
+        "publicBalance": 974,
+        "nativeBankBefore": 50,
+        "nativeBankAfter": 50,
+        "builtInMirrorAccounts": 0,
+        "authorityPersisted": true,
+        "configuration": "preserve",
+        "backend": "legacy"
+      },
+      "loaded_currency_pin": {
+        "modId": "lightmanscurrency",
+        "modVersion": "1.21-2.3.0.6",
+        "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+        "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+        "size": 8073221
+      },
+      "previously_failing_cases_observed_passed": [
+        {
+          "name": "npcfixedpriceresaleusesoriginallotandnativewallet",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "name": "laboratorycannotrecordordinarycastwhenactualnativepaymentfails",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "name": "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+          "occurrences": 1,
+          "passed": true
+        }
+      ],
+      "funds_retention": {
+        "kind": "bounded_native_weapon_funds_log_retention_v1",
+        "source_commit": "7eb7c388313e652e291005fa542f7fe235d85a92",
+        "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+        "profiles": {
+          "preserved-legacy": {
+            "source": "addon/build/gametest-food-world/logs/latest.log",
+            "source_present": true,
+            "limits": {
+              "scan_bytes": 134217728,
+              "line_bytes": 32768,
+              "retained_bytes": 262144,
+              "retained_lines": 64
+            },
+            "source_bytes": 29355804,
+            "scanned_bytes": 29355804,
+            "matched_lines": 42,
+            "retained_lines": 42,
+            "retained_bytes": 131126,
+            "oversized_matches_dropped": 0,
+            "capacity_matches_dropped": 0,
+            "partial_line_dropped": false,
+            "scan_limit_reached": false
+          }
+        }
+      },
+      "funds_trace_scope": {
+        "retained_cases": [
+          "argentite_mace / Tanker",
+          "primordium_worldsplitter / Tanker"
+        ],
+        "failed_spear_trace_retained": false,
+        "observation_limit": "The 42 retained money rows cover only the passing mace and X-grade axe; they do not identify the failed spear wallet writer."
+      }
+    },
+    {
+      "artifact_id": 15810878214,
+      "workflow_run": 47267033702,
+      "job": 144820219584,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47267033702/job/144820219584",
+      "checkout": "7eb7c388313e652e291005fa542f7fe235d85a92",
+      "zip_size": 7838947,
+      "zip_sha256": "f72fb72ef8784ccbaace4d62a16ad9232b5ba2028d3be7f26a82bd106a6d10f8",
+      "job_conclusion": "failure",
+      "report": {
+        "path": "result.json",
+        "sha256": "e37f991a846eb77a22769d8b79f9a50c6e45fbec8168b61bfb68fa38a9ec2eb4",
+        "failed_step": "verify exact delivery_van storage and preserved native components",
+        "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native storage did not retire precisely the owned vehicle and preserve its components",
+        "native_action_reply": "Park at your garage and leave the vehicle before storing it.",
+        "registration": "3b3811a0-cf7e-4ff5-8566-adb76651225b",
+        "garage": "f/0/1/parking/0",
+        "rendered_body": "c556de58-886c-3c60-b4b1-4cb2fca6f6b9",
+        "completed_check_count": 491,
+        "earlier_completed_milestones": [
+          "verify actual bus alighting at the generated destination",
+          "verify actual border_taxi alighting at the generated destination",
+          "verify exact city_car storage and preserved native components",
+          "verify exact city_taxi storage and preserved native components"
+        ],
+        "rail_or_air_started": false
+      },
+      "production_store_identical_to_accepted_main": true,
+      "source_files": {
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+          "sha256": "871983ac71e3533d9eaca9df619a4b94cd89c8027bf5298022bd0c1edc1fa36e",
+          "git_blob": "fdabb7a1ae7ccb7437eed283847253e8e2a4c92c"
+        },
+        "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": {
+          "sha256": "5dcb25e6041ac10ca103bd4db699b578a2aa0349ecd72f984c6eed0e3cacfcf2",
+          "git_blob": "931580878182e97b961d43fd932ea62d0d15e0e5"
+        },
+        "addon/src/main/java/com/huntersandgates/transport/vehicle/AutomobilityAdapter.java": {
+          "sha256": "46b2fb581f0b2371376c8c1b843395e014d1b52b3a490b5ece86099b443eab79",
+          "git_blob": "e9acb1de2ddc0ecbe13557c49175c16e28c37842"
+        },
+        "addon/src/main/java/com/huntersandgates/citylife/CityLifeService.java": {
+          "sha256": "20cd2fc9e2871a67d285f6ffa3271ec54cfcb9dc48afbe37427e75600b5fb505",
+          "git_blob": "23fcdbbd338b51d717fcf731a9ddbe186052fdfe"
+        }
+      },
+      "unresolved_guard_conjuncts": [
+        "registered body currently available and AutomobileEntity",
+        "saved garage resolved",
+        "canUseGarage access/readiness",
+        "player-to-vehicle squared distance <=144",
+        "vehicle-to-garage-entrance squared distance <=1024",
+        "passenger list empty"
+      ],
+      "evidence_boundary": "Neither action reply nor retained result logs actual van coordinates, loaded state, garage access or passengers at the rejected action. Screenshot is earlier and insufficient to identify a specific conjunct."
+    }
+  ],
+  "observed_financial_boundary": {
+    "purchase_hunter_before": 1000,
+    "purchase_hunter_after": 980,
+    "seller_after_claim": 20.0,
+    "hunter_after_claim": 3446,
+    "intervening_hunter_delta": 2466,
+    "fixture_native_cycle": 7,
+    "claim_native_cycle": 8,
+    "exact_intervening_writer_observed": false,
+    "native_economy_review": {
+      "jar": "SLHS-1.0.11.jar",
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "ordinary_daily_trigger": "overworld gameTime minus lastSimulationTick >= 24000",
+      "supported_paths": "HunterMarketManager.runDaily may credit income and perform purchases for live registered profiles; disabled addon career automation does not exclude the original Hunter.",
+      "causal_limit": "The observed cycle change and available native income paths do not identify the historical2466 writer."
+    },
+    "authority_audit": "The preserved-legacy profile excludes all focused Food*GameTests and Credits*GameTests; its two selected LegacyCurrencyGameTests neither change the backend nor replace the saved currency authority. No bank/numeric-mirror authority change was observed."
+  },
+  "followup": {
+    "weapon_fixture": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+      "git_blob": "5c9569fcbabfefefb71cffaed01d20562249b923",
+      "sha256": "a5df32a5b2c42f2876e285cba4014408d76afd6fb6d313776de99beddd0b8208",
+      "coverage": [
+        "Exact initial native seller0 + Hunter980 + immutable original payable20 equals1000",
+        "Same original Payment id, owner, amount20 and reason survive actual combat and restored custody",
+        "Claim credits native seller exactly20, preserves canonical native Hunter balance, clears seller escrow; repeated original claim is rejected without any wallet or payable change",
+        "Only spear/Tanker executes genuine independent resale in fixture setup: marked original stock, public buy/list/buy, checked4-times-quote native initial buyer balance, actual NPC proceeds delivery through at most64 unchanged-cycle8-work advances",
+        "Independent resale preserves all finite counterparty funds, changes Tanker balance by exactly quote-minus1, prevents a repeated purchase, and leaves original seller payable20 untouched",
+        "All original paid weapon ownership, native combat, wear, saved custody, redraw, vanilla break, no-regrowth, rank, XP, level, power ceiling, and timing assertions remain"
+      ],
+      "limits": [
+        "Controlled resale proves legitimate unrelated funded income between purchase and claim; it does not identify the writer of the historical2466 native-cycle delta",
+        "No broad native daily simulation, clock change, rank change, direct wallet assignment after fixture initialization, lot backdating, eligibility exemption, production edit or native economy policy change; subsequent wallet changes use actual public commerce APIs.",
+        "Static/API review and diff preservation checks only; hosted native execution is still required"
+      ],
+      "original_annotations_unchanged": true,
+      "native_combat_limit_ticks": 700,
+      "game_test_timeout_ticks": 800,
+      "original_observer_stage_calls": 19
+    },
+    "garage_observer": {
+      "source_set": "clientTest only",
+      "invocation": "Immediately before the original second fail(String) call in RoadTrafficServer.store; original vehicle, entity and garage locals are observed.",
+      "authority": "Wrap the one original CityLifeService.canUseGarage call once, return its original boolean, and report not-evaluated separately from false.",
+      "pure_predicates": "Position, both squared distances and bounded passengers are re-read from the original locals in that same rejected server call.",
+      "limits": {
+        "rejection_snapshots": 4,
+        "passenger_details_per_snapshot": 8
+      },
+      "preserved": [
+        "original native store action and all guard predicates",
+        "existing12-block player range and32-block garage range",
+        "vehicle and player movement",
+        "chunk requests",
+        "native and game clocks",
+        "journey deadlines and assertions",
+        "existing log privacy scrubber and retention limits"
+      ],
+      "diagnostic_failure": "RuntimeException produces a bounded unavailable marker and allows the original rejection to continue.",
+      "identity_after_scrubbing": "Read-only equality flags preserve registration, player-owner and native-body correspondence after UUID redaction.",
+      "acceptance": "Cached API compilation and source review do not prove runtime injection; complete hosted client execution remains required.",
+      "files": {
+        "addon/src/clientTest/java/com/huntersandgates/test/client/NativeGarageStorageObservation.java": {
+          "size": 6319,
+          "sha256": "6c1aa3f38a9b433760b5a0ba18da689dc3aac7d5db7554f819c468036bf6f803",
+          "git_blob": "050be56a1217e93c5e005ae348403b1c914dc65a"
+        },
+        "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeGarageStorageObservationMixin.java": {
+          "size": 3034,
+          "sha256": "cea3ce7994d98e0d18a626bf8ea74e6ba50c325fa9258d0ddd671d17391fac24",
+          "git_blob": "da3c9b5d3d1c74a250ccd97d5e7b596ee9e09bdc"
+        },
+        "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeCostMixinPlugin.java": {
+          "size": 1552,
+          "sha256": "a91cac08ca80fe26223f77d3c20c50644bf35664d668f70fcd04f3176b466b4b",
+          "git_blob": "2dc8b70e87816a6cc5ccd31e7b65cf74a57a5dd0"
+        },
+        "addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json": {
+          "size": 435,
+          "sha256": "4e8a26b2bfdb55c93030b8983a68f5de9e004d208807ff4bfd90d1c01857920d",
+          "git_blob": "8ea3ba45a14a3f830b6b61edbaecc07cc014fe9b"
+        }
+      },
+      "validation": {
+        "cached_api_compile": "final three Java sources passed javac --release 21 -proc:none against cached pinned API; no game or Gradle",
+        "mixin_local_target": "confirmed at second fail(String) in cached bytecode of unchanged store method",
+        "existing_mixin_gates": "unchanged for all existing mixins; new mixin additionally requires Automobility",
+        "original_authority_call": "one operation.call, original boolean returned unchanged",
+        "snapshot_bound": 4,
+        "passenger_detail_bound": 8,
+        "production_and_journey_actions": "byte-identical to frozen HEAD",
+        "native_transform_execution": "not run; remains part of hosted client gate",
+        "retention_probe": "passed with existing collect(): pretty JSON and all predicate/identity-match fields preserved; existing UUID redaction preserved"
+      }
+    },
+    "no_production_currency_or_vehicle_policy_change": true,
+    "no_prior_success_substituted_for_fresh_acceptance": true
+  },
+  "publication_coordination": {
+    "observed_at": "2026-12-04T05:09:09Z",
+    "alpha2_attempts": [
+      {
+        "run": 47241328903,
+        "conclusion": "failure",
+        "publisher_job": 144786831255,
+        "publisher_conclusion": "skipped"
+      },
+      {
+        "run": 47242255457,
+        "conclusion": "failure",
+        "publisher_job": 144832947002,
+        "publisher_conclusion": "skipped"
+      }
+    ],
+    "active_alpha2_attempts": 0,
+    "alpha2_tag_or_release_exists": false,
+    "alpha2_or_alpha3_draft_exists": false,
+    "scope": "Historical coordination clears the active-publisher hold. Recheck actual refs, releases and live attempts immediately before any future merge or publication."
+  }
+}

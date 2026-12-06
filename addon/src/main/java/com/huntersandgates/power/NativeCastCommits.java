@@ -321,6 +321,7 @@ public final class NativeCastCommits {
     private static boolean valid(Frame frame){return owningThread(frame.actor)&&frame.actor.level()==frame.level&&canonical(frame.ability)
             &&Objects.equals(frame.fingerprint,PowerCatalog.fingerprint())&&PowerCombat.isCurrentSession(frame.actor,frame.session)
             &&Objects.equals(frame.holder,holder(frame.actor))&&PowerCombat.canUseAbility(frame.actor,frame.ability.id())
+            &&com.huntersandgates.citylife.TrainingService.permits(frame.actor,frame.ability)
             &&frame.blasters.eligible(frame.actor)&&frame.refinement.eligible(frame.actor)
             &&PowerCombat.eligible(frame.actor,PowerFamily.fromId(frame.ability.family()).orElse(null))
             &&(!(frame.actor instanceof ServerPlayer)||HunterSkills.hasLearned(frame.actor,frame.ability.name()))
@@ -426,12 +427,9 @@ public final class NativeCastCommits {
                 ?frame.context!=null&&frame.executed&&frame.useful&&frame.context.executionModifierUsed()>0&&frame.spent&&frame.cooldown
                 :frame.managedCommitted)){
             if(frame.funding!=null)frame.funding.committed=true;
+            com.huntersandgates.citylife.TrainingService.executed(frame.actor,frame.ability);
             deliver(frame);
             if(frame.profileCommitted)for(var allocation:frame.profileAllocations)if(allocation.lease.valid(frame.actor)&&!allocation.entity.isRemoved())allocation.committed.run();
-            // Staging an inert funded/profile body is not a laboratory experiment.
-            // The exact original actor/ability records it once, only after paid commit.
-            if(valid(frame)&&(frame.profileCommitted||frame.funded&&frame.funding!=null&&frame.funding.active()))
-                com.huntersandgates.citylife.TrainingService.executed(frame.actor,frame.ability);
             // Funded plans produce no cast cosmetics before payment. Commit
             // observers still run first, before any optional feedback callback.
             if(frame.funded&&valid(frame)&&frame.funding!=null&&frame.funding.active()){

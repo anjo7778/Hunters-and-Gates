@@ -93,6 +93,17 @@ class FerryEvidenceContractTest(unittest.TestCase):
     def test_distinct_paid_return_tickets_require_native_door_movement_and_reload(self):
         self.assertEqual(2, gate.validate(fixture(), "a" * 40, 23)["ferry_journeys"])
 
+    def test_geometry_diagnostics_are_separate_from_actual_journey_receipts(self):
+        value = fixture()
+        geometry = {"cases": 54, "points_per_case": 3, "maximum_error": 0,
+                    "scope": "Geometry equivalence only; no native journey or movement acceptance"}
+        value["journeys"]["air_pose_math"] = geometry
+        with self.assertRaisesRegex(ValueError, "exactly the two actual native journeys"):
+            gate.validate(value, "a" * 40, 23)
+        del value["journeys"]["air_pose_math"]
+        value["native_journey_observations"] = {"air_pose_math": geometry}
+        self.assertEqual(2, gate.validate(value, "a" * 40, 23)["ferry_journeys"])
+
     def test_semantically_false_success_records_are_rejected(self):
         changes = (
             lambda r: r.update(fixture="modern_complete"),
@@ -235,7 +246,7 @@ class NativeTimetableEvidenceContractTest(unittest.TestCase):
                     with self.assertRaises(ValueError): self.validate(wait)
         for key, value in (
             ("policy", "another_policy"), ("quantum_millis", 100), ("stop_grace_millis", 20_000),
-            ("stall_wall_limit_millis", 600_000), ("fixture_total_limit_millis", 3_600_000),
+            ("stall_wall_limit_millis", 600_000), ("fixture_total_limit_millis", 3_600_000), ("fixture_total_limit_millis", 4_500_000),
             ("schema", True), ("entry_native_millis", 2**63 - 1),
         ):
             with self.subTest(key=key):

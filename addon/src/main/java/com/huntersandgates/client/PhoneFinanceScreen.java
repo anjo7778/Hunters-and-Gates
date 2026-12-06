@@ -1,5 +1,7 @@
 package com.huntersandgates.client;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.phone.PhoneFinance;
 import com.huntersandgates.phone.PhoneCurrency;
 import com.huntersandgates.phone.PhoneNetwork;
@@ -47,12 +49,12 @@ final class PhoneFinanceScreen extends Screen {
         if(!view.rows().isEmpty()){
             var r=view.rows().get(page);
             add(lines,r.title());add(lines,r.detail());
-            add(lines,"Maximum "+r.maximum()+(r.action()==PhoneFinance.Action.BUY_GOODS?" items":" gold"));
+            add(lines,"Maximum "+r.maximum()+(r.action()==PhoneFinance.Action.BUY_GOODS?" items":CurrencyClientLabels.text(" Credits")));
         }
         add(lines,pending?"Submitting to the native service...":view.message());
         if(view.available()){
             var external=view.external();
-            add(lines,"Lightman's Currency · separate read-only funds");
+            add(lines,"Lightman's Currency · holdings preview");
             switch(external.status()){
                 case NOT_INSTALLED->add(lines,"Optional currency mod not installed.");
                 case UNSUPPORTED_VERSION->add(lines,"Unsupported optional currency version; values not read.");
@@ -63,7 +65,7 @@ final class PhoneFinanceScreen extends Screen {
                     if(external.partial())add(lines,"Partial preview; review your LC wallet/ATM for the full balance.");
                 }
             }
-            add(lines,"Native fares, savings and purchases use native gold only. No exchange rate or conversion enabled.");
+            add(lines,"Public payments use this world's saved currency. No automatic conversion or exchange rate is enabled.");
         }
         content=List.copyOf(lines);move(0);
     }
@@ -72,12 +74,12 @@ final class PhoneFinanceScreen extends Screen {
         if(!action.active)return;
         var r=view.rows().get(page);int index=page;
         minecraft.setScreen(new PhoneTransactionScreen(this,r.title(),List.of(new PhoneTransactionScreen.Field(
-                r.action()==PhoneFinance.Action.BUY_GOODS?"Quantity":"Gold amount",1,r.maximum(),Math.min(r.maximum(),r.action()==PhoneFinance.Action.BUY_GOODS?1:100))),
+                r.action()==PhoneFinance.Action.BUY_GOODS?"Quantity":CurrencyClientLabels.text("Credits amount"),1,r.maximum(),Math.min(r.maximum(),r.action()==PhoneFinance.Action.BUY_GOODS?1:100))),
                 v->switch(r.action()){
-                    case DEPOSIT->"Reserve "+v[0]+" gold. Savings are not spendable until withdrawn.";
-                    case WITHDRAW->"Return "+v[0]+" saved gold to the native wallet.";
-                    case TRANSFER->r.title()+": fund "+v[0]+" gold in their native payment escrow.";
-                    case BUY_GOODS->r.title()+" ×"+v[0]+" for "+r.cost(v[0])+" gold. Actual stock and card rechecked.";
+                    case DEPOSIT->"Reserve "+v[0]+CurrencyClientLabels.text(" Credits. Savings are not spendable until withdrawn.");
+                    case WITHDRAW->"Return "+v[0]+CurrencyClientLabels.text(" saved Credits to the native wallet.");
+                    case TRANSFER->r.title()+": fund "+v[0]+CurrencyClientLabels.text(" Credits in their native payment escrow.");
+                    case BUY_GOODS->r.title()+" ×"+v[0]+" for "+r.cost(v[0])+CurrencyClientLabels.text(" Credits. Actual stock and card rechecked.");
                 },v->send(index,r.action(),v[0])));
     }
     private void send(int index,PhoneFinance.Action kind,long quantity){
@@ -96,8 +98,8 @@ final class PhoneFinanceScreen extends Screen {
         g.fill(0,0,width,height,0x88050910);g.fill(left,top,left+frameWidth,top+frameHeight,0xff0b1524);
         g.drawString(font,"BANK / PAYMENTS",left+8,top+6,0xffdceeff,false);
         if(view.available()){
-            g.drawString(font,font.plainSubstrByWidth("Spendable: "+view.wallet()+" gold",Math.max(1,frameWidth-16)),left+8,top+18,0xff91dbb8,false);
-            g.drawString(font,font.plainSubstrByWidth(view.savingsAvailable()?"Savings: "+view.savings()+" gold":"Savings data unavailable",Math.max(1,frameWidth-16)),left+8,top+29,0xffffca85,false);
+            g.drawString(font,font.plainSubstrByWidth("Spendable: "+view.wallet()+CurrencyClientLabels.text(" Credits"),Math.max(1,frameWidth-16)),left+8,top+18,0xff91dbb8,false);
+            g.drawString(font,font.plainSubstrByWidth(view.savingsAvailable()?"Savings: "+view.savings()+CurrencyClientLabels.text(" Credits"):"Savings data unavailable",Math.max(1,frameWidth-16)),left+8,top+29,0xffffca85,false);
         }
         int yy=top+44;
         for(int i=scroll;i<Math.min(content.size(),scroll+capacity());i++){

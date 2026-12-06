@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "kind": "authenticated_read_only_mtr_dwell_contract",
+  "workflow_commit": "d74fa55d95c17bdd8236702d267ce19bfaf0345d",
+  "workflow_tree": "f595af1f8b39b750d39eb69f5ec2c7b166e94afb",
+  "source_commit": "45577f024d52feb2871c95f86ac47dce8ab17114",
+  "source_tree": "a14538cf93ae9960f059bee474c068c71775076a",
+  "run_id": 47365414911,
+  "job_id": 145153778578,
+  "attempt": 1,
+  "job_conclusion": "success",
+  "unique_actual_marker_count": 1,
+  "original_log": {
+    "bytes": 119675,
+    "sha256": "d78caccc510ce20b8fe15c1d3975cd33a04769a24187dd9940021781b3a25c67"
+  },
+  "jar": {
+    "projectID": 266707,
+    "fileID": 8371973,
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "size": 110673298,
+    "side": "both",
+    "actual_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "actual_size": 110673298
+  },
+  "source_files_independently_hashed": [
+    {
+      "path": "addon/dependencies.lock.json",
+      "blob": "d9925f654f54886fdb4c87b3eeeb9c1eb2489855",
+      "sha256": "f6fd71c4627bcaf679f0d6b03765e47e72b2dc3335085a3c7fb35073fb543fe7",
+      "bytes": 13443
+    },
+    {
+      "path": "docs/release-candidates/0.6.0-alpha.4/pack.lock.template.json",
+      "blob": "ccc4ada8cbd9ad9538696ad99af7bc614a735074",
+      "sha256": "21fb5170dada895892f6f89de9871a395c9f9d092ba4c0cad84216e014e9636b",
+      "bytes": 17702
+    },
+    {
+      "path": "tools/packlib.py",
+      "blob": "63cda9c01ca2f2757d04979da25d01f0903baed4",
+      "sha256": "9993c28f7595181022dd1d9611f78ba74be69b6a1bf2f47a9df5d85050a1c402",
+      "bytes": 53089
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+      "blob": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+      "sha256": "b363e1b0dc180844c3f49ce1243f543ea4b80a629fa7b5c63302ee8a8237b0d5",
+      "bytes": 25040
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "blob": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+      "sha256": "b3531a7ad8be3dd873d7602b5711b566959cc253f0264c9a303e03bbeb89767b",
+      "bytes": 99611
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "bytes": 18998
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrServerClockMixin.java",
+      "blob": "97c8c68ce78bc3e0a281d693ac2dcc9eec698cda",
+      "sha256": "697ec238a81aab4b2b1d1ab1467af2196960329917c804ee406f84fa87dbe9ca",
+      "bytes": 931
+    }
+  ],
+  "artifact": {
+    "id": 15855249081,
+    "name": "mtr-dwell-contract-d74fa55d95c17bdd8236702d267ce19bfaf0345d",
+    "size_in_bytes": 99391,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15855249081",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15855249081/zip",
+    "expired": false,
+    "created_at": "2026-12-04T15:29:55Z",
+    "expires_at": "2026-12-18T15:29:53Z",
+    "updated_at": "2026-12-04T15:29:55Z",
+    "digest": "sha256:95fe4550fe4a1bea8aae450696eece8a1c19519bf051af5157c3b5d426ac90dc",
+    "workflow_run": {
+      "id": 47365414911,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-mtr-dwell-contract-20261204",
+      "head_sha": "d74fa55d95c17bdd8236702d267ce19bfaf0345d"
+    }
+  },
+  "selected": {
+    "strategy": "four_original_apis_plus_actual_native_lifecycle_writers_and_one_direct_call_edge",
+    "all_class_members": 244,
+    "derived_members": 50,
+    "selected_members": 50,
+    "unselected_derived_members": 0,
+    "outside_derived_members": 194,
+    "recursive_expansion_performed": false,
+    "identity_hash_inventory": "selected-member-inventory.json",
+    "bytecode_bytes": 134332,
+    "bytecode_sha256": "1c76291743412d77db405171f484cd6c3bc5de4640d4eafe3b58c82c5669b77d",
+    "mandatory_complete": true,
+    "all_selected_logged": false,
+    "optional_logged": [
+      "0:Vehicle.simulateStopped(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V",
+      "1:Vehicle.startUp(JJ)V",
+      "3:Vehicle.simulate(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V",
+      "4:VehicleExtraData.checkForUpdate()Z",
+      "5:VehicleExtraData.toggleDoors()V",
+      "6:Platform.setDwellTime(J)V",
+      "7:VehicleExtraData.closeDoors()V",
+      "8:VehicleExtraData.openDoors()V",
+      "9:Platform.lambda$new$0(I)V"
+    ],
+    "optional_omitted": [
+      "2:VehicleExtraData.setRoutePlatformInfo(Lorg/mtr/core/data/Depot;I)V",
+      "10:Vehicle.getTimeAlongRoute(D)J",
+      "11:Vehicle.lambda$updateRidingEntities$1(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/core/simulation/Simulator;Lorg/mtr/core/data/VehicleRidingEntity;)V",
+      "12:Vehicle.simulateMoving(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V",
+      "13:VehicleExtraData.containsDriverAndDoorOverride()Lorg/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair;",
+      "14:Vehicle.setNextStoppingIndex()V",
+      "15:Vehicle.simulateInDepot()V",
+      "16:Vehicle.isCurrentlyManual()Z",
+      "17:Vehicle.railBlockedDistance(IDDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;ZZ)D",
+      "18:Vehicle.updateDeviation()V",
+      "19:Vehicle.writeVehiclePositions(ILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectAVLTreeMap;)V",
+      "20:Vehicle.getIsOnRoute()Z",
+      "21:VehicleExtraData.getColor(Lorg/mtr/core/data/NameColorDataBase;)I",
+      "22:VehicleExtraData.getName(Lorg/mtr/core/data/NameColorDataBase;)Ljava/lang/String;",
+      "23:VehicleExtraData.getRouteDestination(Lorg/mtr/core/data/Route;I)Ljava/lang/String;",
+      "24:VehicleExtraData.getRouteNumber(Lorg/mtr/core/data/Route;)Ljava/lang/String;",
+      "25:VehicleExtraData.getStationName(Lorg/mtr/core/data/Platform;)Ljava/lang/String;",
+      "26:VehicleExtraData.getId(Lorg/mtr/core/data/NameColorDataBase;)J",
+      "27:VehicleExtraData.getStationId(Lorg/mtr/core/data/Platform;)J",
+      "28:VehicleExtraData.getRouteCircularState(Lorg/mtr/core/data/Route;)Lorg/mtr/core/data/Route$CircularState;",
+      "29:VehicleExtraData.getRouteType(Lorg/mtr/core/data/Route;)Lorg/mtr/core/data/RouteType;",
+      "30:VehicleExtraData.getRailLength()D",
+      "31:VehicleExtraData.getTotalDistance()D",
+      "32:VehicleExtraData.getRepeatIndex1()I",
+      "33:VehicleExtraData.getRepeatIndex2()I",
+      "34:VehicleExtraData.getManualToAutomaticTime()J",
+      "35:VehicleExtraData.setIsCurrentlyManual(Z)V",
+      "36:VehicleExtraData.setPowerLevel(I)V",
+      "37:VehicleExtraData.setSpeedTarget(D)V",
+      "38:VehicleExtraData.setStoppingPoint(D)V",
+      "39:VehicleExtraData.getIsManualAllowed()Z",
+      "40:VehicleExtraData.getTotalVehicleLength()D",
+      "41:VehicleExtraData.getPowerLevel()I",
+      "42:VehicleExtraData.getNextRouteId()J",
+      "43:VehicleExtraData.getPreviousRouteId()J",
+      "44:VehicleExtraData.getThisRouteId()J",
+      "45:VehicleExtraData.removeRidingEntitiesIf(Ljava/util/function/Predicate;)V"
+    ]
+  },
+  "findings": [
+    {
+      "method": "Vehicle.isMoving()Z",
+      "offsets": "0-14",
+      "fact": "Returns speed != 0; stopped and door-target-open are separate predicates."
+    },
+    {
+      "method": "VehicleExtraData.getThisPlatformId()J",
+      "offsets": "0-4",
+      "fact": "Reads thisPlatformId directly. Its mutating setRoutePlatformInfo body was omitted from this bounded log and is not interpreted."
+    },
+    {
+      "method": "VehicleExtraData.getDoorMultiplier()I; openDoors()V; closeDoors()V",
+      "offsets": "getter0-12; writers0-5",
+      "fact": "Returns +1 if doorTarget is true, -1 otherwise. The getter is a target flag, not an animated openness fraction; open/close write only that boolean."
+    },
+    {
+      "method": "Platform.getDwellTime()J",
+      "offsets": "0-22",
+      "fact": "Continuous movement returns1; otherwise returns max(1,dwellTime). Current source configures platform.setDwellTime(10000)."
+    },
+    {
+      "method": "Vehicle.simulateStopped(...)",
+      "offsets": "328-807, especially469-627",
+      "fact": "In the non-manual stopped branch at a path start, D is the preceding PathData dwell. Closing/start-up threshold C=max(D/2,D-3200-1000). Positive D opens the door target when elapsedDwellTime>=1000 and<C; at>=C and a negative original railBlockedDistance return it calls startUp. No railBlockedDistance body was logged, so its internal decision is not inferred."
+    },
+    {
+      "method": "Vehicle.simulateStopped(...)",
+      "offsets": "630-770",
+      "fact": "Elapsed dwell is incremented by the supplied native quantum plus a siding-deviation adjustment and capped at D. With a siding, at elapsed>=4200 and<C, positive deviation may shorten the remaining dwell according to the existing percentage; negative deviation can offset a quantum when the existing early-vehicle setting permits. No historical deviation/settings were measured."
+    },
+    {
+      "method": "Vehicle.startUp(JJ)V",
+      "offsets": "18-96",
+      "fact": "Closes doors before checking doorCooldown. It advances railProgress/resets elapsed dwell/starts nonzero speed only when that cooldown is zero."
+    },
+    {
+      "method": "Vehicle.simulate(...)",
+      "offsets": "51-86",
+      "fact": "An open door target or driver override refreshes doorCooldown to4200; otherwise it decreases by the supplied quantum toward0."
+    },
+    {
+      "method": "MtrServerClockMixin source",
+      "fact": "The existing non-threaded integration supplies tick(50) once per Minecraft server tick; no timing change was made."
+    }
+  ],
+  "inference": "For configured D=10000, the automatic branch's threshold is5800, so the authored10-second dwell is not10seconds with a positive door target. Exact observed readiness must drive the control. This supports the event-based placement correction; it does not identify the old compound false conjunct.",
+  "limits": [
+    "No Minecraft or Gradle execution.",
+    "No native call sites executed; javap and authenticated binary/source reads only.",
+    "Official ZIP metadata/digest authenticated, but no independent ZIP download/replay in this unavailable executor.",
+    "50methods selected in retained134332-byte artifact; only4mandatory APIs and9whole optional methods plus field headers fit the bounded log.37optional method bodies omitted;194members outside the derived selection. All omissions explicitly recorded.",
+    "Historical45577 arming predicate components were not retained; no claim that its failure was definitively door close, motion or platform change."
+  ]
+}

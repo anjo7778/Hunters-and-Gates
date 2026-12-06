@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "recovery_status": "Summary reconstructed from investigator/parent messages and compacted context. Original assessment JSON, XML bytes and complete cached bytecode are not recovered here.",
+  "source": {
+    "head": "144d9335d152a938d8c1fbe82a306f029887f500",
+    "tree": "ef20120389de58ae6bf19773878c7c7fa59004c5",
+    "run_id": 47321564925,
+    "job_id": 145002084344,
+    "artifact_id": 15836331969,
+    "artifact_bytes": 402740,
+    "artifact_sha256": "a9c5a8a78d6e4c95c0f22674a7f84eb015996302bbf95c0dcaed213065c4ae65"
+  },
+  "original_report_identities": [
+    {
+      "name": "diagnosis.json",
+      "recorded_sha256": "61c3a4478895dda09aa66e45569b72c66762d168acd4183b1b24370a2edbd076"
+    },
+    {
+      "name": "readiness-precondition-assessment.json",
+      "recorded_sha256": "ee218983dc9c578aaf78f1dd78209ae4bad1b7fe9cc2edc41735e7ee8c2a4970"
+    }
+  ],
+  "original_result": {
+    "native_cases": 1122,
+    "failures": 1,
+    "failed_case": "firsttrialarsenalacceptstwelvenativemeleehitsandthreeactualguards",
+    "seconds": 1.382,
+    "melee_objective": "12/12",
+    "guard_objective": "3/3",
+    "duelist_defeat_objective_not_complete": true
+  },
+  "failure_message_from_agent_original_evidence_handoff": "Native room did not complete within its bounded fixture: Arsenal:12/12 melee hits;3/3 real guards; defeat the duelist.; last action wait=none; health=15.283204; last damage=source=mob, aggressor=Arsenal Duelist, damage=1.0736, before=16.356804/20.0, position=(40.5,80.0,-1.5), fallDistance=0.0, observed=true, readiness=owner=true; guardians=[413:ticks=353,ticking=true,noAi=true,pos=(40.5,80.0,0.30000000000000004)]; owner=true; guardians=[413:ticks=377,ticking=true,noAi=true,pos=(40.5,80.0,0.30000000000000004)]",
+  "source_hashes": {
+    "JudgmentRoomReachabilityGameTests.java": "0081cccbacc186e7d423f22875a3323c2607673f966e7a6ca22521728156f058",
+    "JudgmentHall.java": "fab8247de0d7080568522abbbfb78916de0b7ad34f2913c7d7f776eb7db49a23",
+    "OsteoforgeNativeSwitchWindow.java": "b145fcc1d01ceb8a53f208ae02ae94ecaac5ab8159edfaa98aec439dae8105c7",
+    "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526"
+  },
+  "read_only_findings": [
+    "The15.283204 health is the PLAYER health, not duelist health.",
+    "Hall objective counters cap at12melee/3guards, so their displayed totals do not prove only12attacks happened. After these objectives the Arsenal damage cap/floor no longer restricts finishing.",
+    "stageOpponents intentionally sets the original duelist NoAI=true and zero motion. Its state is not a new production AI failure.",
+    "Native Combo requestCasting's return is ignored; atrue result means executeOnServer was called but does not rule out a later ComboAttackEvent cancellation. No failed-case combo/readiness timeline or duelist health sequence was retained.",
+    "The final377guardian ticks against the990callback deadline do not identify first-ready time. Missing DUELIST_DEFEAT does not by itself distinguish a living body from uncredited death.",
+    "Original line(target,1.8) exactly gives player(40.5,80,-1.5) and guardian(40.5,80,0.3), straddling chunks(2,-1)/(2,0). Existing Hall ticket center(2,0),radius3 covers both.",
+    "Pinned ChunkMap.prepareEntityTickingChunk requires radius-two FULL prerequisites. Existing completeRoomChunkDependencies() handles this before timed callbacks for rooms3/5 but notroom1.",
+    "Reusing the same unchanged helper for room1 would prepare42FULL chunks,x-1..5,z-3..2, while retaining existing Hall tickets, original entity-ticking gate, AI/actions/stats, and deadlines. This is a supported precondition correction, not proof of historical delay."
+  ],
+  "unrelated_passing_evidence_limits": [
+    "Rain family_npc_gate_of_babylon passed1.794s in this source, but this later pass does not identify the earlier Rain failure cause.",
+    "arsenal-cast-observation.json42casts belongs to a DIFFERENT passing mastery playthrough(24.304s), not this failed FirstTrial; it cannot attribute its failure."
+  ],
+  "no_new_source_or_native_execution": true,
+  "proposal_ownership": "Root subsequently assigned FirstTrial/Rain preparation to currency_pack_wiring."
+}

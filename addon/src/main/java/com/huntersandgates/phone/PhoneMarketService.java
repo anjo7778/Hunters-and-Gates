@@ -6,7 +6,6 @@ import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.commerce.CommerceRules;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.CommerceState;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -129,7 +128,7 @@ public final class PhoneMarketService {
         var lease = LEASES.get(viewer);
         if (lease == null || !lease.token().equals(request.token()))
             return new PhoneNetwork.MarketReply(request.token(), PhoneMarket.unavailable("Offer expired or already used. Reopen your phone."),
-                    PhoneBank.unavailable("Reopen the phone to refresh your native wallet."));
+                    PhoneBank.unavailable("Reopen the phone to refresh your public account."));
         invalidate(viewer); // consume before any native mutation
         if (!lease.owner().equals(viewer.getUUID()) || !viewer.isAlive() || viewer.isSpectator() || viewer.isRemoved()
                 || !(SmartphoneItem.ownedBy(viewer.getMainHandItem(), viewer) || SmartphoneItem.ownedBy(viewer.getOffhandItem(), viewer))
@@ -137,7 +136,7 @@ public final class PhoneMarketService {
                 || request.index() < 0 || request.index() >= lease.offers().size()
                 || !PhoneMarket.validRequest(request.action(),request.amount(),request.days())) {
             return new PhoneNetwork.MarketReply(request.token(), PhoneMarket.unavailable("Offer expired. Hold your own phone and reopen the app."),
-                    PhoneBank.unavailable("Reopen the phone to refresh your native wallet."));
+                    PhoneBank.unavailable("Reopen the phone to refresh your public account."));
         }
         var services = SocietyServices.state(viewer.getServer());
         if (services == null) return new PhoneNetwork.MarketReply(request.token(), PhoneMarket.unavailable("Native marketplace unavailable."),
@@ -172,10 +171,7 @@ public final class PhoneMarketService {
         }
         // One action per held-item open. Both apps require fresh quotes after any market request.
         PhoneBankSessions.invalidate(viewer);PhoneFinanceService.invalidate(viewer);
-        var bank = PhoneBank.view(PhoneBank.quote(viewer.getUUID(), PlayerGuildFunds.balance(viewer),
-                services.commerce().payments().stream().filter(p -> p.owner.equals(CommerceState.Owner.player(viewer.getUUID())))
-                        .map(p -> new PhoneBank.Receipt(viewer.getUUID(), p.id, p.amount, p.reason)).toList()),
-                null, "Reopen your phone before collecting proceeds.");
+        var bank = PhoneBankService.refreshed(viewer,services,"Reopen your phone before collecting proceeds.");
         return new PhoneNetwork.MarketReply(request.token(), snapshot(viewer, services, false, message), bank);
     }
 }

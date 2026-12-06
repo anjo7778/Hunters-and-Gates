@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "kind": "independent-static-review-native-charge-and-detour-composition",
+  "reviewer": "original_acceptance_watch",
+  "base_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "base_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "proposal_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "decision": "approved for one focused native qualification",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "key": "npc_charge_detour_combined_java",
+      "sha": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+      "utf8_bytes": 215830,
+      "sha256": "fc2a6bf92308fae9108969835536f4a9dada971583140d9de9ba67bc37c98368",
+      "added": 249,
+      "removed": 8
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "key": "npc_charge_review_observer",
+      "sha": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "utf8_bytes": 11646,
+      "sha256": "7f846fbacb84a64f74e284399eee55a1f0ff256e3a7694f4eb61f7a38d83136e",
+      "added": 32,
+      "removed": 5
+    },
+    {
+      "path": "tools/verify_npc_entrant_detour.py",
+      "key": "npc_aa2_detour_validator",
+      "sha": "d1478d3ec695fc31e88e198464722f66a19ea8e1",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 19318,
+      "sha256": "504bc68caf28808587bc45a1aafa03f2ec288e5f9998381d52faa55413afe889",
+      "added": 327,
+      "removed": 0
+    },
+    {
+      "path": "tests/test_npc_entrant_detour.py",
+      "key": "npc_aa2_detour_tests",
+      "sha": "56e6cb0c045b7500c559f540989ba0ad69977e62",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 11103,
+      "sha256": "cd6442e5281aaf5423cdd463b8b2b0a207fc40feafd658f7181e953d9319dbda",
+      "added": 184,
+      "removed": 0
+    },
+    {
+      "path": "tools/verify_npc_entrant_cadence.py",
+      "key": "npc_charge_review_validator",
+      "sha": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 5827,
+      "sha256": "36971772cc8e93883dc9f5d7ace310cffc7301c2318760b85a8676dbe7db54d1",
+      "added": 102,
+      "removed": 0
+    },
+    {
+      "path": "tests/test_npc_entrant_cadence.py",
+      "key": "npc_charge_review_tests",
+      "sha": "1cea68908a9ed4ee28e972185e4a9150feaff66a",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 5042,
+      "sha256": "bba2210c9bd358b8ee4d8d69b07485ad48ef5e49b6364b86027b41de12c82162",
+      "added": 110,
+      "removed": 0
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "key": "npc_charge_review_workflow",
+      "sha": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "utf8_bytes": 35822,
+      "sha256": "b089f24042b613b7f80c36fa8ff80df5ca4108daaf2b71e999b690169ad45bf2",
+      "added": 17,
+      "removed": 5
+    }
+  ],
+  "java_composition": {
+    "base_fixture": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "detour_fixture": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+    "cadence_fixture": "ffedbc2474ea15d0180b103463a74f639bfb7027",
+    "combined_fixture": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+    "combined_utf8_bytes": 215830,
+    "combined_sha256": "fc2a6bf92308fae9108969835536f4a9dada971583140d9de9ba67bc37c98368",
+    "both_application_orders_byte_identical": true,
+    "cadence_semantic_replacements": 2,
+    "overlapping_semantic_fragments": false,
+    "original_native_attack_call_unchanged": true,
+    "java_compile": false,
+    "native_run": false
+  },
+  "workflow_normalization": {
+    "base_blob": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+    "final_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+    "forward_exact": true,
+    "reverse_exact": true,
+    "operations": [
+      "Truthful combined qualification name",
+      "Single combined diagnostic branch",
+      "Eight separate native cadence controls; original control steps unchanged",
+      "Only original diagnostic cadence policy changes in exact existing schema program",
+      "Bind new cadence validator and controls in original source inventory"
+    ],
+    "old_step_count": 21,
+    "new_step_count": 22,
+    "steps": [
+      {
+        "label": "- uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "unchanged": true,
+        "oldBlob": "d63b0932a286d74f351fc5eee727a8683ad1f576",
+        "newBlob": "d63b0932a286d74f351fc5eee727a8683ad1f576"
+      },
+      {
+        "label": "- uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "unchanged": true,
+        "oldBlob": "61c4e4b8dd9c052c0dd1aebe30d2139539ceb38b",
+        "newBlob": "61c4e4b8dd9c052c0dd1aebe30d2139539ceb38b"
+      },
+      {
+        "label": "- uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "unchanged": true,
+        "oldBlob": "869f44a92321ddc6e011d575b3249245da250783",
+        "newBlob": "869f44a92321ddc6e011d575b3249245da250783"
+      },
+      {
+        "label": "- name: Require the exact pushed source",
+        "unchanged": true,
+        "oldBlob": "e9a59bba57ecae9619d62b812a46d4f75c20ebdb",
+        "newBlob": "e9a59bba57ecae9619d62b812a46d4f75c20ebdb"
+      },
+      {
+        "label": "- name: Verify strict NPC evidence schema regressions",
+        "unchanged": true,
+        "oldBlob": "68b29fa020a1c4cd8cf1a7cfb19e9beaaeb94cf4",
+        "newBlob": "68b29fa020a1c4cd8cf1a7cfb19e9beaaeb94cf4"
+      },
+      {
+        "label": "- name: Verify bounded supported ground-route evidence regressions",
+        "unchanged": true,
+        "oldBlob": "43751f188407134423f288fc970f25ed7808ed8a",
+        "newBlob": "43751f188407134423f288fc970f25ed7808ed8a"
+      },
+      {
+        "label": "- name: Verify bounded original entrant-approach evidence regressions",
+        "unchanged": true,
+        "oldBlob": "f7b2d7d71abf0dc43791edee17804ca05ae96946",
+        "newBlob": "f7b2d7d71abf0dc43791edee17804ca05ae96946"
+      },
+      {
+        "label": "- name: Verify bounded original entrant-detour evidence regressions",
+        "unchanged": true,
+        "oldBlob": "af63d4371b1c838d685a8424842a726745b936a1",
+        "newBlob": "af63d4371b1c838d685a8424842a726745b936a1"
+      },
+      {
+        "label": "- name: Prepare verified native dependencies",
+        "unchanged": true,
+        "oldBlob": "f3f60979d9ca3eeae3650e0a4f21590ca200d7dc",
+        "newBlob": "f3f60979d9ca3eeae3650e0a4f21590ca200d7dc"
+      },
+      {
+        "label": "- name: Run only the original fresh-world NPC acquisition",
+        "unchanged": true,
+        "oldBlob": "334a7d3907a0e963c48a0a45c6db046b55166c9e",
+        "newBlob": "334a7d3907a0e963c48a0a45c6db046b55166c9e"
+      },
+      {
+        "label": "- name: Require the original single NPC acquisition and custody receipts",
+        "unchanged": true,
+        "oldBlob": "d4513213c5490fa8b370c4bafc540df6ca40897f",
+        "newBlob": "d4513213c5490fa8b370c4bafc540df6ca40897f"
+      },
+      {
+        "label": "- name: Require original-world supported ground-route evidence",
+        "unchanged": true,
+        "oldBlob": "f32f27eddd570377acb0453e6ac3e2352174ae36",
+        "newBlob": "f32f27eddd570377acb0453e6ac3e2352174ae36"
+      },
+      {
+        "label": "- name: Require original-world entrant approach diagnostics",
+        "unchanged": true,
+        "oldBlob": "e9077840e1044a630b5b52946a3206ba093a4c79",
+        "newBlob": "e9077840e1044a630b5b52946a3206ba093a4c79"
+      },
+      {
+        "label": "- name: Require original-world supported entrant-detour evidence",
+        "unchanged": true,
+        "oldBlob": "587fb63f3a17b04a7a7c5e96e03636b28b4ba7e2",
+        "newBlob": "587fb63f3a17b04a7a7c5e96e03636b28b4ba7e2"
+      },
+      {
+        "label": "- name: Require bounded original target health and native damage observations",
+        "unchanged": true,
+        "oldBlob": "6d82b78996c4066d97482d6d3039bcefbc0857eb",
+        "newBlob": "6d82b78996c4066d97482d6d3039bcefbc0857eb"
+      },
+      {
+        "label": "- name: Require and retain exact original companion restoration observations",
+        "unchanged": true,
+        "oldBlob": "cc21a71ab8e2b10740d07f2a222eade11d8ba996",
+        "newBlob": "cc21a71ab8e2b10740d07f2a222eade11d8ba996"
+      },
+      {
+        "label": "- name: Require and retain original native spawn provenance",
+        "unchanged": true,
+        "oldBlob": "2bc9d294d5203dff77ab80c6ec63abea60a2d651",
+        "newBlob": "2bc9d294d5203dff77ab80c6ec63abea60a2d651"
+      },
+      {
+        "label": "- name: Require and retain bounded original entrant combat observations",
+        "unchanged": false,
+        "oldBlob": "5eaa187e208c902d0d4db11cb923f086636f09a7",
+        "newBlob": "4e91c1afed2fd6f39dbc7831982c9f3421ae7fa7"
+      },
+      {
+        "label": "- name: Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "unchanged": true,
+        "oldBlob": "f52ac4a714b3b20f36cacbb1c81f814a32a2c480",
+        "newBlob": "f52ac4a714b3b20f36cacbb1c81f814a32a2c480"
+      },
+      {
+        "label": "- name: Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+        "unchanged": false,
+        "oldBlob": "e400a2f6b6fe78cf1a70532244d6e04a7caeceab",
+        "newBlob": "0e2c2212cee2c346a17efea5f89ab725bb18f985"
+      },
+      {
+        "label": "- name: Upload bounded NPC diagnostic evidence",
+        "unchanged": true,
+        "oldBlob": "97bbb9888791831b5d062089abb2b76f1c3ad548",
+        "newBlob": "97bbb9888791831b5d062089abb2b76f1c3ad548"
+      }
+    ],
+    "added_steps": [
+      {
+        "label": "- name: Verify actual native entrant-cadence evidence controls",
+        "blob": "64fe5390315b4a3646b7e944758c020809ec9d6c"
+      }
+    ]
+  },
+  "inline_policy_normalization": {
+    "base_blob": "c4325328a03151c7ab5476eea6368c7a5dbd4b4a",
+    "final_blob": "8b6d3e7264ae90c2294f873b09b86e6f2c2f4397",
+    "operation_count": 7,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "policy_changes": [
+      "Import cadence-only validator without native execution",
+      "Keep byte/row limits and validate actual all-attempt native cadence",
+      "Replace fixture20-derived count with at most one call per original custody tick",
+      "Actual strictly increasing native game ticks",
+      "Retained rows keep native once-per-tick lower bound",
+      "No repeated retained native game tick",
+      "Truthful charged admission and separate actual damage receipt"
+    ]
+  },
+  "contract_assessment": [
+    "Cadence replaces only the added 20-game-tick throttle with the actual original Player.getAttackStrengthScale(.5F) result, required finite and at least 1, plus a strictly later actual player-level game tick. No fixed 5-tick or damage-throughput promise is inferred.",
+    "The original Player.attack call remains unchanged. Equipment/frame, target/current original hostile and nonboss authority, native reach/LOS, core clearance, NPC-only original boss kill and original 4000-tick custody bound remain authoritative.",
+    "No cooldown reset, health/invulnerability, damage, AI, target priority, ability, item, resource, population, original clock or deadline changes are introduced by cadence.",
+    "The passive observer aggregates charge, actual game tick and previous interval for every attempted call before bounded row trimming. The independent native damage callbacks remain distinct; zero actual damage with legitimate charged attempts is permitted.",
+    "Zero attempts remain valid for this diagnostic; missing Gson null extrema are handled. Every admitted attempt must contribute to fully-charged aggregates, no duplicate/regressed native ticks, and the final retained row must identify the actual final attempt.",
+    "The detour is invoked only after the unchanged direct 24-candidate scan returns null. Original endpoint/swept core, room, collision, readiness and pickable checks remain required for every executed supported horizontal or downward segment. Navigation never authorizes an attack.",
+    "Cadence and detour semantic changes commute byte-for-byte, so composing them neither replaces the successful direct path nor imports an obsolete fixture version.",
+    "Focused workflow alters only declared diagnostic name/branch, separate test steps, cadence policy assertions, bounded detour retention/validation and exact source inventory. Native task, strict original acquisition/custody gate, two OS providers and time limits remain unchanged."
+  ],
+  "validation_controls": {
+    "old_modules_unchanged": [
+      20,
+      17,
+      6
+    ],
+    "detour_new_controls": 8,
+    "cadence_new_controls": 8,
+    "total_expected_methods": 59,
+    "tests_executed": false,
+    "java_compile": false,
+    "native_run": false,
+    "readers_lexically_reviewed": true,
+    "full_yaml_parser_executed": false,
+    "raw_step_normalization": true,
+    "damage_equals_attempts_required": false
+  },
+  "limits": [
+    "Static source and exact byte comparisons do not establish Java/API compilation or Python/native execution. Hosted qualification remains necessary.",
+    "The detour addresses observed Ubuntu whole-sweep core exclusion; it does not claim to cure Windows recursive native replenishment.",
+    "Cadence addresses an additional fixture throttle below observed native full-charge readiness. It does not promise that the original native population can be completed within the unchanged bound.",
+    "Original aa2 failed native/custody verdicts and both corrected source-bound records remain preserved; no focused or final28 acceptance is inferred."
+  ],
+  "evidence": {
+    "ubuntu_corrected_record": "7c2bae8afe5886c3b33bbded4d5c650de17d8394",
+    "windows_corrected_record": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+    "original_windows_spawn": "0ad0befe1c389c83d79e5b28b7c96cdf68060a37",
+    "original_windows_entrant": "3e96fd3c94cf54fb77d77f3eac26c4eb3ab789db",
+    "detour_independent_review": "bc40ba0da12b36ed182b28d05fcaafab085dd669"
+  }
+}

@@ -17,7 +17,7 @@ public final class PhoneSociety {
         var services = SocietyServices.state(viewer.server);
         var profile = PhoneProfiles.read(viewer);
         if (services == null) return new PhoneNetwork.Open(PhoneFeed.unavailable(),
-                PhoneInbox.unavailable(profile.map(PhoneInbox.State::alerts).orElse(false)));
+                PhoneInbox.unavailable(profile.map(PhoneInbox.State::alerts).orElse(false))).withBank(PhoneCredits.snapshot(viewer));
         var snapshot = CivicService.snapshot(viewer, services.civic());
         var feed = PhoneFeed.project(snapshot.news().stream().map(n -> new PhoneFeed.Source(
                 n.id(), n.topic().name().replace('_', ' '), n.name(), n.detail(),

@@ -10,12 +10,16 @@ import json
 import math
 import re
 import struct
+import sys
 import zipfile
 from pathlib import Path
 
 from generate_city_packs import png, json_bytes, metadata, write_zip, preview, clamp
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tools"))
+from packlib import PackError, dependency_identity
+
 PACK_NAME="HG-SLR-Skill-Art.zip"
 PROJECT_ID=1003429
 DONOR_FILENAME="SLR1.3.3.jar"
@@ -148,17 +152,25 @@ def load_pinned(root):
         return original_specs(archive)
 
 
-def inventory(root):
-    """Bounded read-only inventory of the actually locked mod files."""
+def locked_mods(root):
+    """Merge exact donor pins without treating a Modrinth ID as a CurseForge ID."""
     mods={}
     for path in ("pack.lock.json","addon/dependencies.lock.json"):
-        for m in json.loads((root/path).read_text(encoding="utf-8"))["mods"]:
-            previous=mods.get(m["projectID"])
+        lock=json.loads((root/path).read_text(encoding="utf-8"))
+        for m in lock["mods"]+lock.get("external_runtime",[]):
+            try:identity=dependency_identity(m)
+            except PackError as error:raise ValueError("Invalid visual donor project identity") from error
+            previous=mods.get(identity)
             if previous and any(m[k]!=previous[k] for k in ("filename","size","sha256")):
-                raise ValueError("Conflicting visual inventory donor pin")
-            mods[m["projectID"]]=m
+                raise ValueError("Conflicting donor lock identity")
+            mods[identity]=m
+    return mods
+
+
+def inventory(root):
+    """Bounded read-only inventory of the actually locked mod files."""
     records=[]
-    for m in sorted(mods.values(),key=lambda m:m["projectID"]):
+    for identity,m in sorted(locked_mods(root).items()):
         name=m["filename"]
         if Path(name).name!=name or not re.fullmatch(r"[a-f0-9]{64}",m["sha256"]):
             raise ValueError("Unsafe donor pin")
@@ -173,7 +185,7 @@ def inventory(root):
             geos=[n for n in names if ("/geo/" in n or "/geckolib/models/" in n) and n.endswith(".json")]
         textures=[n for n in names if "/textures/" in n and n.endswith(".png")]
         computer_audit=None
-        if m["projectID"]==1686831:
+        if identity==("curseforge",1686831):
             model_path="assets/hunter_society/models/block/guild_computer.json"
             with zipfile.ZipFile(path) as archive:
                 model=json.loads(archive.read(model_path))
@@ -197,7 +209,7 @@ def inventory(root):
                 computer_audit={"model":model_path,"bindings":bindings,"face_count":face_count,
                                 "face_texture_keys":sorted(keys),"uv_range":[uv_min,uv_max],
                                 "images":images,"status":"inspection_only_no_overrides"}
-        records.append({"project_id":m["projectID"],"filename":name,"sha256":m["sha256"],
+        record={"project_id":m.get("projectID"),"filename":name,"sha256":m["sha256"],
                         "namespaces":sorted({n.split("/")[1] for n in names if len(n.split("/"))>2}),
                         "asset_count":len(names),"texture_count":len(textures),
                         "guild_computer_audit":computer_audit,
@@ -206,7 +218,10 @@ def inventory(root):
                         "material_name_candidates":[n for n in textures if re.search(r"(?:floor|wall|brick|stone|tile|pillar|plank|metal|wood|pavement)",n.rsplit("/",1)[-1],re.I)][:80],
                         "block_candidates":[n for n in textures if "/textures/block/" in n][:64],
                         "gui_candidates":[n for n in textures if any(p in n for p in
-                                          ("/textures/gui/","/textures/screens/","/textures/hud/"))][:64]})
+                                          ("/textures/gui/","/textures/screens/","/textures/hud/"))][:64]}
+        if "modrinthProjectID" in m:
+            record.update(modrinth_project_id=m["modrinthProjectID"],modrinth_version_id=m["modrinthVersionID"])
+        records.append(record)
     return {"schema":1,"scope":"read-only names/counts from exact locked JARs; not approved overrides","mods":records}
 
 

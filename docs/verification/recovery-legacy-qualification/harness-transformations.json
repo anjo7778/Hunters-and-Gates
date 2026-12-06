@@ -1,0 +1,34 @@
+[
+  {
+    "base": "        String lastReport=\"before admission\";",
+    "proposal": "        String lastReport=\"before admission\";\n        FirstTrialArsenalObservation arsenalObservation;"
+  },
+  {
+    "base": "            stageOpponents(session().enemies().values());\n            if(room()==3||room()==5)completeRoomChunkDependencies();",
+    "proposal": "            var originalOpponents=session().enemies().values();\n            stageOpponents(originalOpponents);\n            if(room()==1||room()==3||room()==5)completeRoomChunkDependencies();"
+  },
+  {
+    "base": "            started=p.level().getGameTime();",
+    "proposal": "            started=p.level().getGameTime();\n            if(room()==1)arsenalObservation=FirstTrialArsenalObservation.start(h,p,originalOpponents,started,roomDependencyChunks);"
+  },
+  {
+    "base": "            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0)){",
+    "proposal": "            boolean ownerTicking=p.serverLevel().isPositionEntityTicking(p.blockPosition());\n            Boolean anyZeroTickMob=ownerTicking?mobs.stream().anyMatch(m->m.tickCount==0):null;\n            if(arsenalObservation!=null)arsenalObservation.readiness(ownerTicking,anyZeroTickMob,lastReport);\n            if(!ownerTicking||Boolean.TRUE.equals(anyZeroTickMob)){"
+  },
+  {
+    "base": "                        if(OsteoforgeNativeSwitchWindow.ready(p)){\n                            patch.setAttackTarget(target);\n                            patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());\n                        }",
+    "proposal": "                        boolean switchReady=OsteoforgeNativeSwitchWindow.ready(p);\n                        if(arsenalObservation!=null)arsenalObservation.switchWindow(target,patch,switchReady);\n                        if(switchReady){\n                            patch.setAttackTarget(target);\n                            boolean requested=patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());\n                            if(arsenalObservation!=null)arsenalObservation.comboRequest(target,patch,requested);\n                        }"
+  },
+  {
+    "base": "            // The accelerated Space and Colossus fixtures cross room chunk edges\n            // at seals, blink destinations and actual warning-escape movement.",
+    "proposal": "            // The accelerated Arsenal, Space and Colossus fixtures cross room chunk\n            // edges during the original melee line, seals, blinks and warning escapes."
+  },
+  {
+    "base": "                    room()==3?\"JUDGMENT_SPACE_NATIVE\":\"JUDGMENT_COLOSSUS_NATIVE\",roomDependencyChunks);",
+    "proposal": "                    room()==1?\"JUDGMENT_ARSENAL_NATIVE\":room()==3?\"JUDGMENT_SPACE_NATIVE\":\"JUDGMENT_COLOSSUS_NATIVE\",roomDependencyChunks);"
+  },
+  {
+    "base": "            if(closed)return;closed=true;\n            if(room()==3)LOGGER.info",
+    "proposal": "            if(closed)return;closed=true;\n            if(arsenalObservation!=null)arsenalObservation.close(lastReport);\n            if(room()==3)LOGGER.info"
+  }
+]

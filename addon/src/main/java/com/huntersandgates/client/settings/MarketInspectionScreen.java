@@ -1,5 +1,7 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.society.network.SocietyView.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -97,8 +99,8 @@ public final class MarketInspectionScreen extends Screen {
         append(out,"Quantity: "+entry.count()+" · Condition: "+entry.condition());
         var auction=entry.auction();
         if(auction!=null){
-            append(out,String.format(Locale.ROOT,"Auction reserve: %,d gold · Funded bid: %s",auction.reserve(),
-                    auction.fundedBid()==0?"None":String.format(Locale.ROOT,"%,d gold",auction.fundedBid())));
+            append(out,String.format(Locale.ROOT,CurrencyClientLabels.text("Auction reserve: %,d Credits · Funded bid: %s"),auction.reserve(),
+                    auction.fundedBid()==0?"None":String.format(Locale.ROOT,CurrencyClientLabels.text("%,d Credits"),auction.fundedBid())));
             append(out,"Closes on society day "+auction.closes()+(auction.ownAuction()?" · Your auction":""));
         }else if(entry.claimable())append(out,"Your collectable warehouse item · Not an auction price.");
         for(String line:entry.lines())append(out,line);

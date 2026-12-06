@@ -1,0 +1,144 @@
+{
+  "Chains": [
+    {
+      "chain": "main",
+      "name": {
+        "text": "World Credits"
+      },
+      "displayType": "lightmanscurrency:number",
+      "displayFormat": {
+        "text": "{value} Credits"
+      },
+      "displayFormatWordy": {
+        "text": "{value} Credits"
+      },
+      "InputType": "TEXT",
+      "CoreChain": [
+        {
+          "Coin": "lightmanscurrency:coin_copper",
+          "baseUnit": true
+        },
+        {
+          "Coin": "lightmanscurrency:coin_iron",
+          "exchangeRate": 10
+        },
+        {
+          "Coin": "lightmanscurrency:coin_gold",
+          "exchangeRate": 10
+        },
+        {
+          "Coin": "lightmanscurrency:coin_emerald",
+          "exchangeRate": 10
+        },
+        {
+          "Coin": "lightmanscurrency:coin_diamond",
+          "exchangeRate": 10
+        },
+        {
+          "Coin": "lightmanscurrency:coin_netherite",
+          "exchangeRate": 10
+        }
+      ],
+      "SideChains": [
+        [
+          {
+            "Coin": "lightmanscurrency:coinpile_copper",
+            "exchangeRate": 9,
+            "ParentCoin": "lightmanscurrency:coin_copper"
+          },
+          {
+            "Coin": "lightmanscurrency:coinblock_copper",
+            "exchangeRate": 4
+          }
+        ],
+        [
+          {
+            "Coin": "lightmanscurrency:coinpile_iron",
+            "exchangeRate": 9,
+            "ParentCoin": "lightmanscurrency:coin_iron"
+          },
+          {
+            "Coin": "lightmanscurrency:coinblock_iron",
+            "exchangeRate": 4
+          }
+        ],
+        [
+          {
+            "Coin": "lightmanscurrency:coinpile_gold",
+            "exchangeRate": 9,
+            "ParentCoin": "lightmanscurrency:coin_gold"
+          },
+          {
+            "Coin": "lightmanscurrency:coinblock_gold",
+            "exchangeRate": 4
+          }
+        ],
+        [
+          {
+            "Coin": "lightmanscurrency:coinpile_emerald",
+            "exchangeRate": 9,
+            "ParentCoin": "lightmanscurrency:coin_emerald"
+          },
+          {
+            "Coin": "lightmanscurrency:coinblock_emerald",
+            "exchangeRate": 4
+          }
+        ],
+        [
+          {
+            "Coin": "lightmanscurrency:coinpile_diamond",
+            "exchangeRate": 9,
+            "ParentCoin": "lightmanscurrency:coin_diamond"
+          },
+          {
+            "Coin": "lightmanscurrency:coinblock_diamond",
+            "exchangeRate": 4
+          }
+        ],
+        [
+          {
+            "Coin": "lightmanscurrency:coinpile_netherite",
+            "exchangeRate": 9,
+            "ParentCoin": "lightmanscurrency:coin_netherite"
+          },
+          {
+            "Coin": "lightmanscurrency:coinblock_netherite",
+            "exchangeRate": 4
+          }
+        ]
+      ],
+      "ATMData": {
+        "ExchangeButtons": [
+          {
+            "x": 5,
+            "y": 34,
+            "width": 82,
+            "command": "exchangeAllUp",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": 0,
+                "y": 0,
+                "item": "lightmanscurrency:coin_netherite"
+              }
+            ]
+          },
+          {
+            "x": 89,
+            "y": 34,
+            "width": 82,
+            "command": "exchangeAllDown",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": 0,
+                "y": 0,
+                "item": "lightmanscurrency:coin_copper"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

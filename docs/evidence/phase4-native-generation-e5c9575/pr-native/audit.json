@@ -1,0 +1,32 @@
+{
+  "source_commit": "060c622b7a264152aaa4f91997c744b046b3a0f9",
+  "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "workflow_run": 46932755847,
+  "job_id": 143645946393,
+  "job_conclusion": "failure",
+  "artifact_id": 15635996079,
+  "artifact_name": "huntersgates-modern-native-060c622b7a264152aaa4f91997c744b046b3a0f9",
+  "artifact_sha256": "0d4db0b60cb08ff0e744c8d718712833e405e663304ec7114e3881acf9a8f36d",
+  "artifact_size": 24093,
+  "full_native": {
+    "tests": 574,
+    "unique_test_names": 574,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_names": []
+  },
+  "without_society": {
+    "tests": 384,
+    "unique_test_names": 384,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failed_names": [
+      "actualroaddiagnosticretainsloadedobstaclewithoutloadingabsenttargetchunk"
+    ]
+  },
+  "city_only_isolation_holders": 71,
+  "full_profile_restoration": "skipped after failed absence; not accepted",
+  "scope": "Original native XML and authenticated log excerpt. The complete remote log was inspected but only the explicitly named excerpt is retained here. The original native archive is retained byte-for-byte."
+}

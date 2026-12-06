@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "purpose": "currency-runtime-defaults",
+  "modId": "lightmanscurrency",
+  "modVersion": "1.21-2.3.0.6",
+  "sourceCommit": "4d9579a572d2238004f6be621b68845e730c3c11",
+  "backendSelection": "preserve-saved-world-authority",
+  "files": {
+    "config/lightmanscurrency-common.txt": "6a5b41487631370c63f9d85da705f8187d14511380ae90510c173760714aa38e",
+    "config/lightmanscurrency-server.txt": "1952abb38fc4c0f4244e17bd2807cb74b567b5fc644250d3c89307a9849740de",
+    "config/lightmanscurrency/MasterCoinList.json": "dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "focused_vs_source_component": {
+    "before_tree": "8925c45f3897ab1c3a13e1299cc1021abf395ae5",
+    "after_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+    "before_files": 5781,
+    "after_files": 5782,
+    "changes": [
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "before": {
+          "sha": "5c726ad37712dddab4bac89747872b3c001822fd",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "tests/test_npc_ground_columns.py",
+        "before": null,
+        "after": {
+          "sha": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644",
+          "type": "blob"
+        }
+      }
+    ]
+  },
+  "focused_vs_original_6cef": {
+    "before_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "after_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+    "before_files": 5780,
+    "after_files": 5782,
+    "changes": [
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "before": {
+          "sha": "5c726ad37712dddab4bac89747872b3c001822fd",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "before": {
+          "sha": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+        "before": null,
+        "after": {
+          "sha": "06caf975259cb992afe90432df4f5c830b2e01c6",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "tests/test_npc_ground_columns.py",
+        "before": null,
+        "after": {
+          "sha": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644",
+          "type": "blob"
+        }
+      }
+    ]
+  },
+  "normal_wiring_component": {
+    "before_tree": "6b0f8498fa50e886c551a46dabfa6142fdadf455",
+    "after_tree": "ec1d8bf9c82fb83af3545f0401aa3b0e83ba2f86",
+    "before_files": 5901,
+    "after_files": 5902,
+    "changes": [
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "before": {
+          "sha": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "before": {
+          "sha": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "tests/test_npc_ground_columns.py",
+        "before": null,
+        "after": {
+          "sha": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644",
+          "type": "blob"
+        }
+      }
+    ]
+  }
+}

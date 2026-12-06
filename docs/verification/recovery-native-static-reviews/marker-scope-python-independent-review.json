@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "independent_native_entrant_marker_scope_correction_review",
+  "observed_at": "2026-12-04T18:05:31Z",
+  "reviewer": "currency_acceptance_watch",
+  "verdict": "approved",
+  "blockers": [],
+  "repository": "anjo7778/Hunters-and-Gates",
+  "reviewed_components": {
+    "normal": {
+      "base_tree": "44da677a3a5f00f2f25d05bd50b44f789cb9a57f",
+      "candidate_tree": "cb2f8e8f26af732562481e549fe1d25ca5720c2b",
+      "non_tree_paths": 5970,
+      "changed_files": 5
+    },
+    "focused": {
+      "base_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+      "candidate_tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+      "non_tree_paths": 5782,
+      "changed_files": 4
+    },
+    "semantic_operations": "997b7a2497eed8ea5ac225878829dfee81279eef",
+    "all_12_operations_independently_replayed_and_reversed": true,
+    "complete_recursive_comparison": true,
+    "additions": 0,
+    "removals": 0,
+    "mode_or_type_changes": 0,
+    "focused_and_normal_shared_python_bytes_identical": true,
+    "normal_fixture_equals_focused_plus_exact_three_existing_source_label_substitutions": true
+  },
+  "evidence_basis": {
+    "original_source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "original_run": 47374094694,
+    "original_job": 145184463411,
+    "original_artifact": {
+      "id": 15864044726,
+      "bytes": 664636,
+      "sha256": "9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9"
+    },
+    "independent_local_original_receipt_review": "21ff4e3549de5dde520f9a811ba8482f4dc3546d",
+    "original_entrant_receipt": {
+      "bytes": 30519,
+      "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a"
+    },
+    "actual_evidence": "3092 aggregate ineligible observations; the retained first and last refusals identify the same current loaded hostile nonboss native hall-origin body in the original lair, with the correct instance and unique original encounter/marker, rejected by original_marker_outside_lair. The actual false origin-marker location field remains false. Retained boundary samples do not prove every intermediate target or reason.",
+    "preserved_original_outcome": "Native phase5 custody failed its original 4000-tick bound; original strict custody verification failed. No historical outcome is reclassified."
+  },
+  "java_scope": {
+    "normal_fixture": "35b56d46219af71522126dd272dac7201dea5858",
+    "focused_fixture": "97ebe2e5784be4bee5f023b0e2b334be0e5586de",
+    "exact_change": "Remove only the birth-marker-location refusal conjunct and add its explanatory comment. Keep the original markerInLair native-record read and receipt output unchanged.",
+    "preserved": [
+      "same original instance",
+      "actual encounter and unique original marker",
+      "current native finder target",
+      "current body inside the original lair",
+      "exact loaded body identity",
+      "alive and entity-ticking",
+      "native hostility",
+      "nonboss and post-boss",
+      "original tagged-root or immutable successful insertion provenance",
+      "native attack cadence and all geometry/resource/movement guards"
+    ],
+    "independent_java_review_by_original": "354d854c31cdbd7b3ad9054705e0a3c896a0682c"
+  },
+  "reader_and_callers": {
+    "shared_verifier": "532161c1befca742a83ae02de5db23774f4c7c0f",
+    "tests": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+    "normal_powers": "bd1259e5923a590308853004a9dc48a02e197f9e",
+    "normal_workshop": "a468a3cf0e6b5312adbae7e262f1e637b9575ee3",
+    "focused_workflow": "ad35814cdf1fc11d7c70db28dd39678578f089f0",
+    "helper": "verify_entrant_target_scope",
+    "helper_contract": "Require exact admitted/current-target identity, eligible reason, original instance, nonboss tier, tracking-as-diagnostic flag, and all eleven mandatory scope booleans. Require origin_marker_in_original_lair to be an actual Boolean, allowing its observed false value without mutating it.",
+    "normal_calls": "Existing cadence readers import the helper and apply it to each retained admitted row in all three normal acquisition jobs; existing cadence/source/fresh-marker/cap checks remain unchanged.",
+    "focused_delta": "Decoded observer Python adds the helper import and replaces only the old admitted-target scope assertion block with one helper call (+2/-6). All following native tagged-origin, original encounter/marker, successful insertion witness-chain, bounded receipt/source/fresh-marker and actual attack guards remain byte-identical.",
+    "preserved_original_custody_and_nbt_verifier": true,
+    "original_test_methods_unchanged": true,
+    "commands_job_properties_triggers_and_budgets_unchanged": true,
+    "existing_late_powers_collectors_unchanged": true,
+    "pack_independent_static_step_inventory": {
+      "normal_powers_unchanged_steps": 38,
+      "workshop_unchanged_steps": 45,
+      "focused_unchanged_steps": 22,
+      "modified_existing_diagnostic_run_blocks": "1 + 2 + 1",
+      "proof": "d1c5ea380e24ef225d066bf3378033baec432303"
+    }
+  },
+  "actual_local_execution": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "unittest_elapsed_seconds": 0.001,
+    "process_elapsed_seconds": 0.10481023788452148,
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_npc_aegis_evidence.py",
+      "-k",
+      "EntrantTargetScopeTests",
+      "-v"
+    ],
+    "test_methods": [
+      "test_same_instance_hall_origin_is_admitted_without_rewriting_location",
+      "test_current_body_and_original_provenance_guards_remain_mandatory",
+      "test_wrong_instance_target_boss_or_fabricated_admission_is_rejected",
+      "test_marker_location_cannot_be_omitted_or_replaced_with_truthy_metadata"
+    ],
+    "exact_changed_inputs_verified_before_and_after": true,
+    "unchanged_base_import": "cfdb21c6da7adb175f7a8b7d9809a975e1a25bc0",
+    "source_snapshot_is_partial_not_clean_checkout": true,
+    "original59_controls_not_rerun": true,
+    "records": {
+      "execution-record.json": {
+        "git_blob": "def8ddf44c7c7e8eee0d9de45fc168c7a7551ac1",
+        "bytes": 2554,
+        "sha256": "d017bc298aa87737d7cbd8d070be21f857d6e1a3714712756d5a6880d530a48d"
+      },
+      "stderr.log": {
+        "git_blob": "b04e08f608e5c6eab8768eec95ade65bf93e3a52",
+        "bytes": 878,
+        "sha256": "c489d5a8e5c00669051aa5f74145c7d48eac45645c1039a65e2b56be75e89498"
+      },
+      "reversal-proof.json": {
+        "git_blob": "0af719bda98c02b17357d876c951b75007a426c7",
+        "bytes": 2643,
+        "sha256": "efe18e8fc8de7a7c66c41a83139802937af7aaf56e7a8570cfc73bf8833fa471"
+      },
+      "tree-comparison.json": {
+        "git_blob": "a440fa6227792106d7ce7bbc88035dd8eb28261a",
+        "bytes": 4301,
+        "sha256": "3d3ee9fcb7e698d91a822fbdf747d5dc0dbe14f3d4a687f623822b21c494ba61"
+      }
+    }
+  },
+  "qualification_limits": {
+    "native_gameplay_not_executed": true,
+    "java_fixture_not_compiled_locally": true,
+    "eight_jdk_geometry_controls_not_passed_locally": "The separate prior unchanged --release21 attempt stopped in setUpClass before any tests because this restored runtime lacks release21 compiler support. It is preserved as an environment failure; no flags were weakened and no retry was made.",
+    "prior_jdk_attempt_record": "bc50b88a40ce6c7bb089adb49815c6efafbe15fb",
+    "prior_jdk_environment_boundary": "44b7dc00dee38011ffa9e096757c0f49d5be36dd",
+    "focused_runtime_qualification_pending": true,
+    "all28_normal_gates_still_require_fresh_final_source": true,
+    "no_ref_commit_pr_tag_release_or_native_run_created_by_this_review": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "root_native_charge_component_static_review",
+  "execution": false,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+      "after": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "exact_operations": 2,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "before": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "after": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "exact_operations": 3,
+      "reverse_exact": true
+    }
+  ],
+  "findings": [
+    "Actual finite full native charge and strictly later actual game tick replace the fixture-added twenty-tick throttle.",
+    "Same current actor, items, target provenance, movement, sole-NPC boss kill and original custody bounds are preserved.",
+    "All admitted charge/tick observations are aggregated before row truncation; ordinary native refusals and zero damage remain valid."
+  ],
+  "workflow": {
+    "before": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+    "after": "5c726ad37712dddab4bac89747872b3c001822fd",
+    "exact_operations": 5,
+    "observer_changes": 7,
+    "reverse_exact": true
+  },
+  "normal_source_labels": [
+    {
+      "key": "fixture",
+      "focused": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "normal": "305e3bed365e7b460554f041f7e6344a8c3f532d",
+      "changed_labels": 3,
+      "reverse_exact": true
+    },
+    {
+      "key": "entrant",
+      "focused": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "normal": "d711393bdd47dd6f0f05791d70bb68940d109f16",
+      "changed_labels": 1,
+      "reverse_exact": true
+    }
+  ]
+}

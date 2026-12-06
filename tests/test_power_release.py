@@ -267,6 +267,9 @@ class ReleaseTests(unittest.TestCase):
         metadata = (resources / "META-INF/neoforge.mods.toml").read_text().replace("${version}", VERSION)
         files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
         files[release.SLS_MIXIN_CLASS] = CLASS
+        files["com/huntersandgates/food/mixin/FoodExhaustionMixin.class"] = CLASS
+        for name in (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE):
+            files[name] = CLASS
         config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
@@ -376,6 +379,43 @@ class ReleaseTests(unittest.TestCase):
         duplicate=json.dumps(config).replace('"required": false','"required": true, "required": false')
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
+
+
+    def test_food_mixin_requires_exact_owned_class_and_metadata(self):
+        name = "huntersgates.food.mixins.json"
+        config = json.loads((Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_text())
+        metadata = METADATA + '\n[[mixins]]\nconfig="huntersgates.food.mixins.json"\n'
+        contents = {name: json.dumps(config), "com/huntersandgates/food/mixin/FoodExhaustionMixin.class": CLASS}
+        release.inspect_jar(make_jar(contents, metadata=metadata), VERSION)
+        for invalid in (dict(contents, **{name: json.dumps(dict(config, package="foreign.mixins"))}),
+                        {name: json.dumps(config)}):
+            with self.assertRaisesRegex(release.ReleaseError, "Food mixin"):
+                release.inspect_jar(make_jar(invalid, metadata=metadata), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "sole metadata"):
+            release.inspect_jar(make_jar(contents), VERSION)
+
+    def test_korean_presser_requires_exact_optional_metadata_and_owned_classes(self):
+        name = release.KOREAN_PRESSER_CONFIG
+        config = release.KOREAN_PRESSER_DEFINITION
+        metadata = METADATA + '\n[[mixins]]\nconfig="' + name + '"\nrequiredMods=["korean_food"]\n'
+        paths = (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE)
+        files = {name: json.dumps(config), **{path: CLASS for path in paths}}
+        release.inspect_jar(make_jar(files, metadata=metadata), VERSION)
+        for missing in (name, *paths):
+            incomplete = {key: value for key, value in files.items() if key != missing}
+            with self.subTest(missing=missing), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete, metadata=metadata), VERSION)
+        for bad in (dict(config, required=False), dict(config, mixins=["Unexpected"]),
+                    dict(config, injectors={"defaultRequire": True}), dict(config, client=["Unexpected"])):
+            with self.subTest(config=bad), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(bad)}), metadata=metadata), VERSION)
+        for bad_metadata in (METADATA, metadata.replace('requiredMods=["korean_food"]', ''),
+                             metadata.replace('["korean_food"]', '["korean_food","unexpected"]')):
+            with self.subTest(metadata=bad_metadata), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(files, metadata=bad_metadata), VERSION)
+        duplicate = json.dumps(config).replace('"required": true', '"required": false, "required": true')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata=metadata), VERSION)
 
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)

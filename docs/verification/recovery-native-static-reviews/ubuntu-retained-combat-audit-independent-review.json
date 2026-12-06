@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "verdict": "APPROVED for the scoped read-only retained-artifact audit; no static blocker found",
+  "reviewer": "currency_acceptance_watch",
+  "scope": "Independent source and official-binding review only; no Python execution, artifact download/replay, Minecraft/Gradle, ref or workflow launch.",
+  "source": {
+    "head": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "run": 47374094694,
+    "job": 145184463411,
+    "official_job_conclusion": "failure",
+    "official_step_conclusions": [
+      {
+        "name": "Verify strict NPC evidence schema regressions",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run only the original fresh-world NPC acquisition",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Require the original single NPC acquisition and custody receipts",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Require and retain original native spawn provenance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Require and retain bounded original entrant combat observations",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "proposal": {
+    "tree": "e39c716440cb982d8b296b6b9d4f225741d78845",
+    "workflow": {
+      "bytes": 33063,
+      "sha256": "72fe87a02884d777d342bb84ba28995f2d39306443e3d7b4661960d564bd7709",
+      "git_blob": "0da4f7ab297f401ec2ddc74efb93a93c10c06bbd",
+      "sha1": "1ffc4400dfd203d2927b1d91ffcdbcac05329ec9"
+    },
+    "program": {
+      "bytes": 29664,
+      "sha256": "985ec31329a7c46550a509adfadb806988ac704a53a651827341eff1f488f2b1",
+      "git_blob": "da93444d0b4b7581124f9435204f0c976e6b86cb",
+      "sha1": "91c1f9888c2f429d12a8c621e731406f030bc14a"
+    },
+    "ops_blob": "26870a092e3ce9a0f89669b55a957d93edbac69c",
+    "patch_blob": "c2dadfb9c35f28962f82eb78eed182be7f9b8cc9",
+    "tree_comparison": {
+      "before_files": 5780,
+      "after_files": 5781,
+      "changes": [
+        {
+          "path": ".github/workflows/food-credits-npc-cadence-artifact-audit.yml",
+          "before": null,
+          "after": "0da4f7ab297f401ec2ddc74efb93a93c10c06bbd",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ],
+      "no_other_path_mode_or_type_changes": true
+    }
+  },
+  "checks": {
+    "reversible_operations": 17,
+    "program_exact_replay_and_reversal": true,
+    "workflow_embedded_python_exact": true,
+    "original_observer_code_hashes": [
+      {
+        "name": "Require and retain original native spawn provenance",
+        "bytes": 5225,
+        "sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+        "git_blob": "e234d48524eaf573589978b693a6fb66f4c203ce",
+        "sha1": "c5d739d315b23d5da73ec53cce083c25b7adc208"
+      },
+      {
+        "name": "Require and retain bounded original entrant combat observations",
+        "bytes": 9380,
+        "sha256": "f70727933ec14dedf4c740e6c1fb63edb2b74cd9b64cd69c315c58d8407c1c45",
+        "git_blob": "8b6d3e7264ae90c2294f873b09b86e6f2c2f4397",
+        "sha1": "738e565d054a71217e9a0b74e128f1902a87cad5"
+      }
+    ],
+    "cadence_input": {
+      "path": "tools/verify_npc_entrant_cadence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37",
+      "size": 5827,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/c0ea149caf6eef0b269036a6e5102d95c5ab2a37"
+    },
+    "source_manifest_four_additions_match_frozen_workflow": true
+  },
+  "official_artifact": {
+    "id": 15864044726,
+    "name": "food-credits-native-npc-ubuntu-latest-6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "size_in_bytes": 664636,
+    "digest": "sha256:9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9",
+    "expired": false,
+    "workflow_run": {
+      "id": 47374094694,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-npc-detour-native-cadence-20261204",
+      "head_sha": "6cef8686b6941021e3a6d3f0d0c28d046678d771"
+    },
+    "actual_archive_bytes_replayed_by_this_review": false
+  },
+  "security_and_truthfulness": {
+    "original_approved_network_zip_source_hash_and_pin_helper_code_preserved_by_exact_17_operation_reversal": true,
+    "contents_and_actions_permissions": "read",
+    "branch_limited_push": true,
+    "checkout": "exact original6cef",
+    "timeout_minutes": 8,
+    "token_removed_from_environment_and_not_sent_to_signed_redirects": true,
+    "archive_entry_expansion_and_output_caps_unchanged": true,
+    "original_native_and_strict_failures_required": true,
+    "original_successful_observer_sources_authenticated_and_replayed_unchanged": true,
+    "full_custody_or_native_acceptance_not_regenerated": true,
+    "class_bytes_absent_and_full_strict_cli_not_replayed": true,
+    "bounded_full_actual_receipts_only": true,
+    "scope_limits_explicit": true
+  },
+  "remaining": "Hosted audit execution must authenticate actual ZIP bytes and replay the frozen original observers; it cannot repair or replace the original failed native/custody result."
+}

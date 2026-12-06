@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "base_commit": "e2c09d8334a04125ec740811ee6b1b8103ca2f7d",
+  "base_tree": "2557b548574c3dfd644c988142c22a8b71b745ba",
+  "status": "review_only_proposal",
+  "native_execution": false,
+  "documented_contract_assessment": {
+    "entirely_autonomous_npc_raid_requirement_found": false,
+    "basis": "The original dedicated fixture explicitly uses a controlled qualified public-party player who strikes actual Divine Altars, controls player/helper survival and navigation, and pauses companions for exact NPC boss attribution. The original acceptance README discloses these controls. It proves NPC-first native boss discovery and custody, not a player-free or difficulty-balanced autonomous expedition.",
+    "new_scope_disclosure": "Post-boss player-assisted ordinary nonboss combat, limited to the existing entrant and equipment. It cannot be reported as autonomous NPC combat or full acceptance.",
+    "preserved_proof": [
+      "Only the original NPC damages/kills the original boss for the real death/drop proof.",
+      "The one native core remains fixed to the original finder and exact physical drop.",
+      "Production native collection/return, funded frame, ownership, use, resale, reload and every private-authority negative remain unchanged."
+    ]
+  },
+  "existing_player_survival_audit": {
+    "initial_setup": "Parent Fixture.prepare already sets abilities.invulnerable=true for the real survival ServerPlayer. Its unchanged tick guard requires alive, not removed, exact registered player object and a connected native connection. Civic fixture already disables gravity.",
+    "helper_cancellation_scope": "The preexisting LivingIncomingDamageEvent cancellation only matches the exact home body or observed native helper bodies. It does not match the player.",
+    "new_behavior": "New incoming/Post listeners only count actual events and read current values. No damage cancellation, healing, health/iframes/AI/invulnerability edits or timer reset is added."
+  },
+  "existing_player_combat_contract": {
+    "stats": "Existing parent native Level350, Strength/Vitality/Intelligence/Speed/perception3000 and actual S licence remain untouched. The old parent sword was already replaced by the child with the original Guardian Pendant main hand and Aegis Frame offhand.",
+    "held_item": "GuardianPendantItem has ordinary base Item melee behavior and no attack-attribute or hurtEnemy override; the proposal never equips or grants an item or invokes its use ability.",
+    "actual_attribute": "Pinned StrengthUpdateProcedure derives actual ATTACK_DAMAGE from native effective Strength; the proposal records the actual current attribute and native damage rather than assuming the nominal226 calculation.",
+    "attack": "Exactly one Player.attack(current finder target) per eligible invocation, full getAttackStrengthScale(.5F)>=1 and at least20 actual game ticks since the preceding invocation. No direct hurt, combat stat or resource changes."
+  },
+  "native_target_binding": {
+    "required": "Current original finder target, original exact loaded and ticking DungeonMobEntity in the same original lair, native hostile, not the original boss or any observed original boss or any BOSS tier; actual native runtime spawn tag, exact original instance tag, and actual native encounter record containing its exact UUID.",
+    "primary_source": "Pinned DungeonMobLevelAdapter.writeRuntimeMetadata writes SpawnSpec instance/encounter/marker to slr_dungeon_instance/slr_dungeon_encounter/slr_dungeon_marker and sets slr_dungeon_spawned. Guard reads those values and the original instance encounter record only.",
+    "unattributed_adds": "Pinned SummonAbility and RallyAbility mark newly added entities slrdungeons_ability_add=true without visibly copying native instance/encounter metadata. Such untagged adds stay ineligible. Historical e2c09 traces did not retain these tags; no historical target is classified by inference.",
+    "bounded_rejection_evidence": "Reuse each captured guard result for first/last rejected current-target facts and a count: original tags, ability-add flag, exact UUID/type/tier/position, evaluated tracked membership and failed reason. No new authority or admission query/mutation."
+  },
+  "movement_preservation": [
+    "Only existing moveWithinOriginalParty(candidate,false), with its original one-step-per-tick, <=4m step, readiness and16-ticket contracts.",
+    "Candidate body volume and conservative full straight swept volume must be loaded/ticking, collision-free, within the original lair and horizontally beyond the original pickup prism plus its existing one-block margin.",
+    "Actual <=4m next point and swept intermediate footprint are separately recomputed/validated immediately before calling the mover; final actual position/footprint and unchanged NPC position/motion/target/NoAI are asserted.",
+    "No NPC movement, target, AI, health, damage, stock, resource, gate, core, admission or timer writes are added."
+  ],
+  "receipt": {
+    "file": "npc-entrant-combat-observation.json",
+    "byte_limit": 32768,
+    "retained_attempt_rows": 16,
+    "ineligible_rows": 2,
+    "lifetime": "After original witnessed discovery through physical production collection, with idempotent all-terminal-path cleanup",
+    "actual_events": "Exact original player outgoing PLAYER_ATTACK Post events on the active attempted target, player incoming and Post totals; callbacks do not mutate events. Initial/current attributes, hands, health, native reach/LOS and actual before/after damage retained.",
+    "zero_attempts_allowed": true
+  },
+  "limitations": [
+    "No native run has executed this proposal. API compilation proves only syntax/API linkage.",
+    "Strict target provenance may intentionally refuse untagged native ability adds; this proposal does not assert it will clear every native fight.",
+    "Both original e2c09 Linux/Windows4000-tick failures remain preserved, with actual18\u201324k native damage; no historical arbitrary stall or exact missing-player cause is proven.",
+    "The original strict acquisition verifier remains authoritative; new observation validation cannot turn a failed original test into success."
+  ],
+  "source_evidence": [
+    {
+      "path": "docs/PHASE6_NPC_UNIQUE_ACQUISITION.md",
+      "bytes": 15326,
+      "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+      "git_blob": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe"
+    },
+    {
+      "path": "docs/PHASE6_UNIQUE_NPC_CUSTODY.md",
+      "bytes": 4206,
+      "sha256": "3242f6f7b9994a014d6c2ff14c9ee87272430d0484089f91b79551289b47abb4",
+      "git_blob": "be6c63c187d49d63d5520b4f02188a669a7796a8"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-ec6a1507/README.md",
+      "bytes": 4751,
+      "sha256": "11c05c1ec97d5b68cf4d4c8f82242ab51fb2a2ef8929f51da6ad75dc06569229",
+      "git_blob": "c6f649efcb2b859ba3ccdcec2e612c9837900a5c"
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "bytes": 40666,
+      "sha256": "aca43a3b627d0893cc0c41208eb2a5af7acb93ee16083661f051897f4a186f9f",
+      "git_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 56689,
+      "sha256": "ea11eeaa609d12294d4d2951e9d86f98a6ca0f754258f72845fabd0ff4b0432c",
+      "git_blob": "a4092356c0d22c50348b9c7c7955d0ab5334dc35"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/GuardianPendantItem.java",
+      "bytes": 1590,
+      "sha256": "2e5cca1cbf43ee8260c68000fc39c3bd9269d6a4826cc24db86a5297c7d165f8",
+      "git_blob": "feee51d4fe0f6a03e9b9ff297a0415537264da97"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/ArtifactContent.java",
+      "bytes": 2611,
+      "sha256": "250c450ae26b90d5dc013d25259c5b7b265b150dc1da9ce9ecf80fb155f4161d",
+      "git_blob": "5a8123fab5027afd952942e366b1ec4f552b49fb"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    }
+  ],
+  "retained_readonly_api_report": "/dev/shm/hg-npc-entrant-combat-contract-review/contract-review.json"
+}

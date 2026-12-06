@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "root_original_npc_log_authentication",
+  "source": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+  "tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+  "run": 47357833510,
+  "providers": {
+    "ubuntu": {
+      "job": 145127016477,
+      "conclusion": "failure",
+      "log": {
+        "sha256": "46da8559ba9a75ca5bf163871c22a7472f3baf4cdf48f4af0dd20803d7d13d10",
+        "bytes": 490861
+      },
+      "route_and_approach_actual_records_matched": true,
+      "summary_blob": "73b754d3bcebc03d3103c577554b60923c5de324",
+      "artifact": {
+        "id": 15852643402,
+        "name": "food-credits-native-npc-ubuntu-latest-73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+        "bytes": 640773,
+        "official_sha256": "a9f9bc28d4d71eda52a4c9c9a4790567733ea1808de8331b81fdf247c8ef1221",
+        "official_run": {
+          "id": 47357833510,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/food-credits-npc-recovery-approach-20261204",
+          "head_sha": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37"
+        },
+        "upload_log_sha256_matches": true
+      }
+    },
+    "windows": {
+      "job": 145127015973,
+      "conclusion": "failure",
+      "log": {
+        "sha256": "cb9f260ad0132fec459e53f285d87e0d06e7ca440790c910d46dcfc4b68935a8",
+        "bytes": 502498
+      },
+      "route_and_approach_actual_records_matched": true,
+      "summary_blob": "88cef4b1bed883f9066e4795b1f7ce97f2a16a08",
+      "artifact": {
+        "id": 15852028841,
+        "name": "food-credits-native-npc-windows-latest-73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+        "bytes": 642914,
+        "official_sha256": "7b14429477b186a44ebf7e55fa0b507d59d88b8775d14ae4a366b58e9391a513",
+        "official_run": {
+          "id": 47357833510,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/food-credits-npc-recovery-approach-20261204",
+          "head_sha": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37"
+        },
+        "upload_log_sha256_matches": true
+      }
+    }
+  },
+  "limits": [
+    "Actual route and entrant-approach JSON records were independently read from each completed original job log and matched to the retained summaries.",
+    "Initial binding fields inside the historical summary were captured while pending; the terminal job conclusions are failure on both providers.",
+    "No independent ZIP download, source-manifest rehash or full strict CLI replay was performed by this authentication."
+  ]
+}

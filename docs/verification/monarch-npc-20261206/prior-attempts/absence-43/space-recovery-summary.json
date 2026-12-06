@@ -1,0 +1,83 @@
+{
+  "observed_utc": "2026-12-06T23:08:38.701526+00:00",
+  "redundant_download_recovery": {
+    "utc": "2026-12-06T23:03:47.093713+00:00",
+    "action": "remove_redundant_download_archive",
+    "removed_path": "/workspace/scratch/91228df107c9/monarch-build-cache/jdk/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "size": 207869899,
+    "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+    "retained_jdk": "/workspace/scratch/91228df107c9/monarch-build-cache/jdk/jdk-21.0.13.1+2",
+    "retained_original_receipt": "/workspace/scratch/91228df107c9/monarch-build-cache/jdk/receipt.json",
+    "scope": "Reproducible download cache only. Extracted verified toolchain, repository, test evidence and all preserved worlds are unchanged."
+  },
+  "lossless_owned_world_archives": [
+    {
+      "utc": "2026-12-06T23:06:37.282910+00:00",
+      "original_directory": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-03026255-20261206T222033",
+      "lossless_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-03026255-20261206T222033.tar.gz",
+      "archive_bytes": 29370327,
+      "archive_sha256": "442ddca923759856b38937e32b8d1a0285574969e893f797cbed20231b413655",
+      "verified_file_count": 1424,
+      "original_directory_removed_after_exact_verification": true,
+      "scope": "Previously preserved disposable native test world only. All regular-file bytes and modes verified from the completed gzip tar; archive retains original path and PAX metadata. No source, logs, test receipts or current build world changed.",
+      "original_regular_file_bytes": 312640806,
+      "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-03026255-20261206T222033.archive.json",
+      "manifest_sha256": "465081e93e21ad28da2f786cd24a4fd012323555f5ca4eb72d2fd47ed5dc4758"
+    },
+    {
+      "utc": "2026-12-06T23:06:40.007830+00:00",
+      "original_directory": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T215440",
+      "lossless_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T215440.tar.gz",
+      "archive_bytes": 19678267,
+      "archive_sha256": "aa9292c630fa10851c57752f7c2be82c8e0dbc7678b02ee025e6c014fa70082c",
+      "verified_file_count": 1081,
+      "original_directory_removed_after_exact_verification": true,
+      "scope": "Previously preserved disposable native test world only. All regular-file bytes and modes verified from the completed gzip tar; archive retains original path and PAX metadata. No source, logs, test receipts or current build world changed.",
+      "original_regular_file_bytes": 197310947,
+      "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T215440.archive.json",
+      "manifest_sha256": "d33b5843a425729364f538cc6de5aae7ea1f8dff7b42ada9c07907834758ca87"
+    },
+    {
+      "utc": "2026-12-06T23:06:34.727831+00:00",
+      "original_directory": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T220831",
+      "lossless_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T220831.tar.gz",
+      "archive_bytes": 28927379,
+      "archive_sha256": "67ae88d5c74d72615699eda61224629feb9acaf4f1069c59c53b76008c2a70f5",
+      "verified_file_count": 1431,
+      "original_directory_removed_after_exact_verification": true,
+      "scope": "Previously preserved disposable native test world only. All regular-file bytes and modes verified from the completed gzip tar; archive retains original path and PAX metadata. No source, logs, test receipts or current build world changed.",
+      "original_regular_file_bytes": 311315000,
+      "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T220831.archive.json",
+      "manifest_sha256": "ea597e489893b8cb9408cee128b5a1bbe98ab8090c27d68395acd76217b8c0d1"
+    },
+    {
+      "utc": "2026-12-06T23:05:39.970277+00:00",
+      "original_directory": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T211826",
+      "lossless_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T211826.tar.gz",
+      "archive_bytes": 57471816,
+      "archive_sha256": "43fdfe317788d9d7969df537061f9b7a91163447f8d48a03f049692905139275",
+      "verified_file_count": 3145,
+      "original_directory_removed_after_exact_verification": true,
+      "scope": "Previously preserved disposable native test world only. All regular-file bytes and modes verified from the completed gzip tar; archive retains original path and PAX metadata. No source, logs, test receipts or current build world changed.",
+      "original_regular_file_bytes": 648141794,
+      "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T211826.archive.json",
+      "manifest_sha256": "cab71e3474a59bdd65a642246a51e41aa190f040c200d4baa622f3e9a9841d55"
+    },
+    {
+      "utc": "2026-12-06T23:05:42.595381+00:00",
+      "original_directory": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T212854",
+      "lossless_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T212854.tar.gz",
+      "archive_bytes": 28679964,
+      "archive_sha256": "4fe3f14a33f448409be88521e469c7753fc778fe77f5a89b7922cd6797748536",
+      "verified_file_count": 1430,
+      "original_directory_removed_after_exact_verification": true,
+      "scope": "Previously preserved disposable native test world only. All regular-file bytes and modes verified from the completed gzip tar; archive retains original path and PAX metadata. No source, logs, test receipts or current build world changed.",
+      "original_regular_file_bytes": 311777311,
+      "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T212854.archive.json",
+      "manifest_sha256": "e331f951da97643abcae837a7725fc0258c5507aa107fa88a8c4783c86b177d3"
+    }
+  ],
+  "free_bytes_after_focus44": 1878757376,
+  "preflight_minimum_free_bytes": 1610612736,
+  "scope": "Only redundant reproducible toolchain download and closed preserved disposable test worlds were compacted. World file bytes were verified before expanded directory removal. Primary receipts, current worlds, code, other worktrees and user worlds were untouched."
+}

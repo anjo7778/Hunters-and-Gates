@@ -1,0 +1,30 @@
+{
+  "profile": "gallery",
+  "exit": 0,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-rendered-29-20261206T211627",
+  "source_digest": "641a03ed6d0b3230387974edb16575314995945f8c3cfbf500eec126952addeb",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "passed": true,
+  "gallery_validation": {
+    "status": "pass",
+    "scope": "focused_monarch_gallery",
+    "selected_abilities": 21,
+    "player_native_casts": 19,
+    "npc_native_casts": 2,
+    "verified_ability_frames": 21,
+    "complete_client_acceptance": false,
+    "progression_playthrough": false,
+    "human_visual_acceptance": false
+  },
+  "checks": 332,
+  "screenshots": 30,
+  "world_frames": 554,
+  "rendered_frames": 807,
+  "verified_screenshot_hashes": 30
+}

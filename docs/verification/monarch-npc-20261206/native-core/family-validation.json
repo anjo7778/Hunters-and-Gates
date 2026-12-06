@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "families": 74,
+  "player_abilities": 336,
+  "player_native_qualification_denied": 5,
+  "npc_abilities": 294,
+  "npc_authority_denied": 16,
+  "npc_only_capabilities": 2
+}

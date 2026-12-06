@@ -1,0 +1,39 @@
+{
+  "scope": "Targeted final-source generation and runtime-package checks; not a rerun of the complete 1,067-test Python suite.",
+  "gates": [
+    {
+      "gate": "generation",
+      "command": [
+        "python",
+        "tools/family_content.py",
+        "generate",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.164,
+      "source_commit": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+      "source_digest": "e3fdebf0253a2cfca2c916e60eecf24b46f57afe19011fb997ac8e3ffcc524e8",
+      "log": "generation.log",
+      "log_sha256": "4cbe79772fcee7a6cb2fad6d6e141f1651534609e58e3232b873c243e293243c"
+    },
+    {
+      "gate": "runtime-package-isolation",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runtime_test_packages.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.158,
+      "source_commit": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+      "source_digest": "e3fdebf0253a2cfca2c916e60eecf24b46f57afe19011fb997ac8e3ffcc524e8",
+      "log": "runtime-package-isolation.log",
+      "log_sha256": "c4dcc6746a9685d7866e962209e25c6aa18c4fc7675589c4771b2420838c567e"
+    }
+  ]
+}

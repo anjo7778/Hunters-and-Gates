@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/monarch-npc-progression-20261206",
+  "pull_request": "https://github.com/anjo7778/Hunters-and-Gates/pull/242",
+  "baseline_commit": "83018d47e24310c6add022f7ed8db5d2216584bb",
+  "local_implementation_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+  "local_qualification_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "published_code_commit": "35163f940ccf04701fe7eff80091b53a70d0a0ba",
+  "identical_code_tree": "384065314021dfb63a3450b0e7aa8ac6484d3c05",
+  "remote_tree_matches_local_qualification_tree": true,
+  "method": "Authenticated GitHub Git-data API. Published trees were checked against local Git tree hashes before branch advancement; each update required the expected preceding head.",
+  "identity_scope": "The API creates its own commit metadata, so the published commit identity differs from the actual local execution commit. Original execution tags remain intact; qualification.bundle preserves their local history.",
+  "evidence_commit_scope": "This record is included by a subsequent documentation/evidence-only commit. The enclosing Git commit identifies that publication without a circular self-hash. Its runtime, catalogue, game-test, client and validator inputs remain those of the qualification commit.",
+  "release_scope": "Draft review branch; no merge, release pin, installed pack or user-world deployment.",
+  "core_and_build_execution_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "published_core_and_build_code_commit": "115e4b3ddb0d24174506a21c1b16eaf713f8c278",
+  "core_and_build_identical_tree": "aa617784e6cf919b80152d1af1034d83797cdab8",
+  "final_diagnostic_binding": "source-binding-5d199100-to-a02f433f.json"
+}

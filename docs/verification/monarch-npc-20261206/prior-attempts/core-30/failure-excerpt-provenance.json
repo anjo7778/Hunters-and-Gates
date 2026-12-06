@@ -1,0 +1,18 @@
+{
+  "original_filename": "latest.log",
+  "original_sha256": "bc88d77bb5c56e552c92f70d33ff8f402c8785659154a0f4745d6558ee8a00ef",
+  "excerpts": [
+    {
+      "start_line": 2722,
+      "end_line": 2746,
+      "test": "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+    },
+    {
+      "start_line": 3758,
+      "end_line": 3782,
+      "test": "judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn"
+    }
+  ],
+  "excerpt_sha256": "5e8aabbb755e8b6ddbe1ef5d2cd50933756efeadb2563bb0bf49e0824b9f7a3d",
+  "text_transform": "Unchanged full source lines, separated by one additional blank line."
+}

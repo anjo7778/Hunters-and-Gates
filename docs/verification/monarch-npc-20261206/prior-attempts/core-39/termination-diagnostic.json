@@ -1,0 +1,15 @@
+{
+  "native_process_exit": 137,
+  "fresh_xml_present": false,
+  "source_stable": true,
+  "last_observed_progress": {
+    "passed": 874,
+    "failed": 1,
+    "unfinished": 174
+  },
+  "full_native_acceptance": false,
+  "out_of_memory_logged": false,
+  "cause": "Process termination cause unproven; a real Plague assertion failure preceded termination.",
+  "original_gradle_log_sha256": "e5dd7b9853936bd3a04ad79493f511883e81d2c47d96cd82ad603e7b3cd39c10",
+  "partial_native_log_sha256": "927c02fe5fbb66de1448ac676bb60ce46682c01e2782cc6c4785a4d0b049ec9a"
+}

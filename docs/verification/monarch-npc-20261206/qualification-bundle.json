@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-12-06T23:14:28.718059+00:00",
+  "bundle": "qualification.bundle",
+  "scope": "Actual local Git qualification history, preserving local commit hashes, authors and dates. This records source provenance and is not a claim that every historical validation attempt passed.",
+  "packaging_status": "Captured through the final reviewed qualification code commit. Full passing-gate receipts are recorded separately.",
+  "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+  "local_tip": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "local_tip_tree": "384065314021dfb63a3450b0e7aa8ac6484d3c05",
+  "qualification_source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "excluded_baseline": "83018d47e24310c6add022f7ed8db5d2216584bb",
+  "bundle_format": "# v2 git bundle",
+  "heads": [
+    {
+      "commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+      "ref": "HEAD"
+    }
+  ],
+  "prerequisites": [
+    {
+      "commit": "83018d47e24310c6add022f7ed8db5d2216584bb",
+      "subject": "Integrate Phase 4.19 food and public Credits (PR #200)"
+    }
+  ],
+  "size_bytes": 352274,
+  "sha256": "32df77532ceba062df9fe5f9510959358733da8a0b020471ae60ce56364f173a",
+  "included_commit_count": 7,
+  "included_commits_oldest_first": [
+    {
+      "commit": "a50a124c56451581a190004409b07a02de1e2769",
+      "tree": "f5e2563194eb212a46dc502aa320d62e39ef5d50",
+      "subject": "Add bounded NPC progression and earned Frost and Iron Monarch paths"
+    },
+    {
+      "commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+      "tree": "bbb0476440e5040693e2a42d489c34e000ccbeea",
+      "subject": "Complete nine Monarch core kits and native progression adapters"
+    },
+    {
+      "commit": "a711a8853df085803e0414ed08e9fcfa757eb742",
+      "tree": "8d2f6677d8c7923938eb763698072ea7654dee16",
+      "subject": "Harden native Monarch interruption fixtures and causal diagnostics"
+    },
+    {
+      "commit": "03026255268e0fdec0b1bb9075f37929b5df1998",
+      "tree": "08baea5a0ecac978fe3a663b82acf1a5069feeaa",
+      "subject": "Keep native Monarch encounters inside their reserved test arena"
+    },
+    {
+      "commit": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+      "tree": "82a7b3b846c14cf1781725ac5ef4ca468239f3cb",
+      "subject": "Observe native Destruction outcomes in a bounded ranged encounter"
+    },
+    {
+      "commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+      "tree": "aa617784e6cf919b80152d1af1034d83797cdab8",
+      "subject": "Observe actual native Plague seeds and bounded infection generations"
+    },
+    {
+      "commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+      "tree": "384065314021dfb63a3450b0e7aa8ac6484d3c05",
+      "subject": "Record causal native remote-warning diagnostics without changing eligibility"
+    }
+  ],
+  "creation_command": [
+    "git",
+    "bundle",
+    "create",
+    "qualification.bundle",
+    "HEAD",
+    "^83018d47e24310c6add022f7ed8db5d2216584bb"
+  ],
+  "verification": {
+    "command": [
+      "git",
+      "bundle",
+      "verify",
+      "qualification.bundle"
+    ],
+    "exit_code": 0,
+    "stdout": "The bundle contains this ref:\na02f433f7b0b74c5daacf88df7bf7b59e7025c56 HEAD\nThe bundle requires this ref:\n83018d47e24310c6add022f7ed8db5d2216584bb \nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/workspace/scratch/91228df107c9/hunters-monarchs/docs/verification/monarch-npc-20261206/qualification.bundle is okay\n",
+    "advertised_heads_checked": true,
+    "single_prerequisite_matches_excluded_baseline": true,
+    "baseline_is_ancestor_of_local_tip": true,
+    "repository_head_unchanged": true,
+    "repository_index_unchanged": true,
+    "repository_index_sha256": "41f982eff1dacb472366eaecffd8473124f8e46684b513f7994f8a8da6318067"
+  },
+  "import_command": "git fetch docs/verification/monarch-npc-20261206/qualification.bundle HEAD:refs/heads/verification/monarch-npc-qualification",
+  "restore_note": "The bundle is incremental. The exact baseline commit and its reachable history must already be available before fetching the advertised HEAD.",
+  "diagnostic_tip_scope": {
+    "previous_qualification_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+    "changed_file": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+    "scope": "Read-only fixture diagnostics. Full core41 and build42 receipts retain their actual 5d199100 execution source. Focused44 ran the matching uncommitted diagnostic source, recorded separately; this bundle does not relabel any execution."
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.generation.SocietyGenerationSettingsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:54.195Z" hostname="652b197e67a4" time="0.026">
+  <properties/>
+  <testcase name="roundTripsEverySettingWithExtremeSeeds()" classname="com.huntersandgates.society.generation.SocietyGenerationSettingsTest" time="0.024"/>
+  <testcase name="versionOneBinaryContractIsFrozen()" classname="com.huntersandgates.society.generation.SocietyGenerationSettingsTest" time="0.001"/>
+  <testcase name="malformedUnknownAndFutureRecordsFailClosed()" classname="com.huntersandgates.society.generation.SocietyGenerationSettingsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

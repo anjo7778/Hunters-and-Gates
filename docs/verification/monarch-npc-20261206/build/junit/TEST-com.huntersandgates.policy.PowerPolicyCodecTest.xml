@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.policy.PowerPolicyCodecTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:51.831Z" hostname="652b197e67a4" time="0.017">
+  <properties/>
+  <testcase name="corruptNumericBooleanAndFutureSchemaFieldsAreRejected()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.008"/>
+  <testcase name="persistenceRoundTripPreservesIndependentSettingsAndRetiredFamilies()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.001"/>
+  <testcase name="strictJsonValidationBoundsDepthTokenCountAndNumericLiterals()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.002"/>
+  <testcase name="settingsCannotGrantRestrictedTranscendenceOrImpossibleReservations()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.001"/>
+  <testcase name="duplicateRootFamilyAndNestedNamesAreRejectedBeforeTreeNormalization()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.002"/>
+  <testcase name="catalogGrowthAddsDefaultsWithoutReplacingPriorRules()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.0"/>
+  <testcase name="mathematicallyExactIntegerNotationRemainsValid()" classname="com.huntersandgates.policy.PowerPolicyCodecTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

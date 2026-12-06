@@ -1,0 +1,17 @@
+{
+  "from_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "to_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "actual_head": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "to_tree": "384065314021dfb63a3450b0e7aa8ac6484d3c05",
+  "from_source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+  "to_source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "changed_files": [
+    "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+  ],
+  "validation_digest_unchanged": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+  "unchanged_production_client_catalog_inputs": true,
+  "unchanged_tools_and_python_test_source_files": true,
+  "scope": "Separate content-delta binding, not a relabeled execution. Core41 and build42 remain executed at 5d199100; focused44 executed the uncommitted diagnostic snapshot; gallery29 and full 1,067-test Python retain their original source tags/commits. Current committed source will be exercised by the final full absence profile.",
+  "original_gallery_source_tag": "local",
+  "diagnostic_delta": "SansRemoteCueGameTests adds bounded read-only decoded-packet/source/body-geometry observations and short failure context. Original +2/+7/+18 callbacks, native cast, placement, admission, expiry and cleanup assertions are unchanged."
+}

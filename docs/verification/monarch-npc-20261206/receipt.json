@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "planned_local_core_gates_passed_with_explicit_source_bindings",
+  "scope": "Nine Monarch core kits and bounded ordinary NPC progression; draft review implementation, not full endgame or installed-pack release acceptance.",
+  "baseline_commit": "83018d47e24310c6add022f7ed8db5d2216584bb",
+  "implementation_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+  "qualification_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "qualification_source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "source_files": 4166,
+  "validation_source_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+  "validation_source_files": 263,
+  "completed_native_and_build_gates": [
+    {
+      "profile": "core",
+      "directory": "native-core",
+      "passed": true,
+      "cases": 1049,
+      "source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+      "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+      "qualification_changed_files": [
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "summary": "native-core/summary.json",
+      "archive_index": "native-core/archive-index.json"
+    },
+    {
+      "profile": "build",
+      "directory": "build",
+      "passed": true,
+      "cases": 1102,
+      "source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+      "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+      "qualification_changed_files": [
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "summary": "build/summary.json",
+      "archive_index": "build/archive-index.json"
+    },
+    {
+      "profile": "absence",
+      "directory": "without-society",
+      "passed": true,
+      "cases": 607,
+      "source_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+      "source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+      "qualification_changed_files": [],
+      "summary": "without-society/summary.json",
+      "archive_index": "without-society/archive-index.json"
+    }
+  ],
+  "family_coverage": {
+    "core": {
+      "status": "pass",
+      "families": 74,
+      "player_abilities": 336,
+      "player_native_qualification_denied": 5,
+      "npc_abilities": 294,
+      "npc_authority_denied": 16,
+      "npc_only_capabilities": 2
+    },
+    "without_society": {
+      "status": "pass",
+      "families": 74,
+      "player_abilities": 336,
+      "player_native_qualification_denied": 5,
+      "npc_only_capabilities": 2,
+      "mode": "without_optional_society",
+      "npc_cast_receipts": 0,
+      "npc_only_capabilities_scope": "Capability declarations only; no NPC gameplay execution is claimed in the absence profile."
+    }
+  },
+  "python": {
+    "tests_passed": 1067,
+    "execution_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+    "summary": "python/summary.json",
+    "full_rerun_at_qualification": false,
+    "targeted_generation_and_package_checks": "python/final-source-checks.json"
+  },
+  "focused_rendering": {
+    "source_tag": "local",
+    "content_bound_implementation_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+    "summary": "rendered/summary.json",
+    "checks": 332,
+    "screenshots": 30,
+    "player_native_casts": 19,
+    "npc_native_casts": 2,
+    "rendered_frames": 807,
+    "world_frames": 554,
+    "automatic_human_visual_acceptance": false,
+    "complete_client_acceptance": false,
+    "progression_playthrough": false,
+    "separate_limited_manual_review": "visual-review.json"
+  },
+  "source_bindings": {
+    "implementation_to_core_and_build": "source-binding-c9da-to-5d199100.json",
+    "implementation_to_qualification": "source-binding-c9da-to-a02f433f.json",
+    "core_and_build_to_final_diagnostics": "source-binding-5d199100-to-a02f433f.json",
+    "scope": "Four native GameTest files changed after implementation. The last delta adds read-only Sans packet/source/geometry diagnostics, preserving original timing and safety assertions. Production/client/catalogue and tools/Python source files remain unchanged; Python checks that inspect Java retain their actual execution scope."
+  },
+  "final_build_artifact": {
+    "name": "huntersgates-0.6.0-alpha.4.jar",
+    "size": 21306002,
+    "sha256": "60f8cd6d35dee6ff8fd5c475f2c68fad25c19be3a3b794957ca3c8d27993d04b"
+  },
+  "artifact_storage_scope": "The exact JAR is retained in the original build archive; this repository bundle retains its verified name, size and hash, not another 21 MB binary copy.",
+  "historical_attempts": "prior-attempts/index.json",
+  "focused_fixture_followups": "fixture-followup/index.json",
+  "historical_scope": "Failed, refused or incomplete invocations are not added to passing totals. Preserved incomplete attempts include unproven exit137, demonstrated 2 GiB Java heap OOME, and native/wrapper filesystem ENOSPC. Absence43 retains its original empty partial after-manifest separately from recovery metadata. Its original Sans failure cause remains unproven; unchanged safety timing passes with diagnostics in focused44 and the complete absence46 run.",
+  "native_runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "native_environment_scope": "Fresh disposable native worlds. Resource caps and sampled RSS are execution observations, not an installed-client performance claim. Owned closed test worlds were losslessly archived with per-file verification when disk headroom was needed.",
+  "local_history": "qualification-bundle.json",
+  "publication": "publication.json",
+  "artifact_index": "artifact-index.json",
+  "remaining_acceptance": {
+    "complete_natural_progression_playthrough": false,
+    "measured_endgame_parity_with_shadow": false,
+    "full_later_authorities_and_large_armies": false,
+    "frost_guardians_and_fortifications": false,
+    "world_wars_and_succession": false,
+    "complete_client_reconnect_and_visual_acceptance": false,
+    "full_performance_and_all_optional_dependency_combinations": false,
+    "installed_pack_release_acceptance": false
+  },
+  "execution_notes": "execution-notes.md",
+  "external_archive_index": "external-archive-index.json"
+}

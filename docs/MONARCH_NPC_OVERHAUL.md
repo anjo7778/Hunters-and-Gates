@@ -363,6 +363,72 @@ No release pin, user world, installed pack or independent development branch is
 changed by this candidate. Test receipts below must distinguish baseline,
 working-tree, exact-commit and full-release evidence.
 
+### Verified nine-Monarch core implementation
+
+The completed local core gates are recorded in the
+[verification bundle](verification/monarch-npc-20261206/README.md) and its
+[machine-readable receipt](verification/monarch-npc-20261206/receipt.json).
+Original XML, source manifests, validator results, focused screenshots and
+historical failure provenance remain separately identifiable.
+
+| Gate | Completed result | Execution scope |
+| --- | --- | --- |
+| Full native core | **1,049 / 1,049 cases passed** | Fresh full-pack world at `5d199100`; no failed, errored or skipped XML entries. |
+| Family gameplay validation | **74 player and 74 NPC family entries passed** | 336 positive player abilities, 294 NPC abilities and two explicit NPC-only Shadow capabilities; expected admission denials remain separately recorded. |
+| Build and client test compilation | **Passed; 1,102 JVM tests passed** | Original build at `5d199100`, with all 253 JUnit XML files retained. |
+| Complete Society-absence runtime | **607 / 607 cases passed** | Fresh world at `a02f433f`, with all 74 player-family entries and no NPC gameplay claim. |
+| Complete Python suite | **1,067 tests passed** | Actual execution at implementation commit `c9da05ef`; later targeted generation and runtime-package checks retain their own receipts. |
+| Focused rendered Monarch gallery | **332 checks, 30 hash-verified PNGs** | 19 genuinely paid player casts and two genuinely paid native NPC Shadow casts across 807 rendered frames and 554 world frames. |
+| Deterministic generation | **74 preserved families / 343 abilities; no drift** | Catalogue and generated provider checks passed; retained legacy IDs are compatibility data. |
+
+The complete core and build used commit
+`5d199100af46e2a45ecd12e0af2e81d5478363ff`, with 4,166 addon/powers inputs and
+source digest
+`8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f`.
+The final Society-absence run used
+`a02f433f7b0b74c5daacf88df7bf7b59e7025c56`, with digest
+`9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96`.
+Their only difference is read-only packet/source/geometry diagnostics in one
+existing Sans GameTest. Its original warning timing and safety assertions remain
+intact. The earlier complete core/build executions are not relabeled as later
+runs; the exact diagnostic delta and passing focused follow-up are preserved.
+
+Across implementation `c9da05ef` through final diagnostic qualification, only
+four native GameTest files changed. Production, client, catalogue, and all 263
+files under `tools/` and `tests/` remain identical. Some Python tests inspect Java
+sources, so the complete Python execution keeps its original commit rather than
+claiming another complete run at the final diagnostic head.
+
+The gallery retains its original `local` source tag. Its before/after content
+manifests are identical and bind the actual captured inputs to `c9da05ef`, even
+though HEAD changed from the earlier checkpoint during capture. Separate manual
+inspection confirmed the final Void orbit ribbons after their winding correction.
+The automatic full-client and human-visual-acceptance flags remain false;
+Judgment framing, cohort-label overlap and partial NPC Shadow occlusion remain
+presentation limitations.
+
+The verified addon is `huntersgates-0.6.0-alpha.4.jar`, **21,306,002 bytes**,
+with SHA-256:
+
+```text
+60f8cd6d35dee6ff8fd5c475f2c68fad25c19be3a3b794957ca3c8d27993d04b
+```
+
+Final native invocations used a 3 GiB native heap, a 512 MiB Gradle heap, two
+reported native processors and one Gradle worker. Earlier attempts include a
+proven 2 GiB Java heap OOME, exits 137 with unproven causes, and an absence run
+interrupted by filesystem ENOSPC. Those are preserved as failed/incomplete
+attempts. Closed disposable worlds were losslessly archived with per-file
+verification to restore disk headroom; code, primary receipts and user worlds
+were not removed. The original Sans warning failure lacked causal observations;
+its cause is not inferred from the subsequent passing diagnostic and full runs.
+
+These gates establish the implemented core behavior and its stated compatibility
+scope. They do not establish a complete natural earning playthrough, polished
+full-client/reconnect acceptance, installed-pack performance, every dependency
+combination, or measured endgame equality with Shadow. The later design and
+release boundaries above remain in force.
+
 ### First playable checkpoint
 
 The two-path checkpoint was verified before the remaining roster work. Its

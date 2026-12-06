@@ -40,6 +40,7 @@ import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -75,6 +76,7 @@ public final class NativeSocietyPopulationGameTests {
                             helper.assertTrue(false, fixture.preparationDiagnostic());
                         return;
                     }
+                    fixture.reportPreparation("entity_ready");
                     fixture.populate();
                 }
                 fixture.tick();
@@ -118,10 +120,12 @@ public final class NativeSocietyPopulationGameTests {
         final Consumer<LivingIncomingDamageEvent> afterDamage = this::afterDamage;
         TestHunters observer;
         CountryState countries;
+        NativeCountryWorkObservation.Session countryWork;
         Set<Long> allowedForced = Set.of();
+        int dependencyChunksRequired, dependencyChunksCompleted;
         int enrolledBefore, maxEnrollmentsPerTick, replacements, maxConstructs, maxEffects, maxRuntime;
         int minLoaded = LOADED, maxLoaded, nativeGuardCredits;
-        int countryCitizensBefore, maxCountryRegistrationsPerTick;
+        int countryCitizensBefore, maxGlobalCountryAdditions;
         long activeSince=-1;
         long tickStarted, nativeDailyNanos;
         boolean closed, listeners, active, populated;
@@ -169,11 +173,41 @@ public final class NativeSocietyPopulationGameTests {
                 arenaTickets.add(key); level.getChunk(x, z); level.setChunkForced(x, z, true);
             }
             allowedForced = new HashSet<>(originalForced); allowedForced.addAll(arenaTickets);
+            completeNativeChunkDependencies();
             for (int x = -30; x <= 30; x++) for (int z = -30; z <= 30; z++) {
                 level.setBlock(center.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
                 if (Math.abs(x) == 30 || Math.abs(z) == 30)
                     for (int y = 0; y < 7; y++) level.setBlock(center.offset(x, y, z), Blocks.STONE.defaultBlockState(), 2);
             }
+        }
+
+        void completeNativeChunkDependencies() {
+            // Native entity-ticking admission requires the radius-two FULL
+            // neighbourhood of each existing forced arena chunk. Complete only
+            // those block-chunk prerequisites; the original entity-loaded and
+            // entity-ticking predicates must still admit the arena afterwards.
+            var required = new java.util.TreeSet<Long>();
+            for (long chunk : arenaTickets) {
+                int x = ChunkPos.getX(chunk), z = ChunkPos.getZ(chunk);
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                    required.add(ChunkPos.asLong(x + dx, z + dz));
+            }
+            dependencyChunksRequired = required.size();
+            helper.assertTrue(arenaTickets.size() == 25 && dependencyChunksRequired == 81,
+                    "Native cohort preparation retains 25 forced arena chunks and their 81 FULL dependencies");
+            reportPreparation("full_dependencies_begin");
+            for (long chunk : required) {
+                level.getChunk(ChunkPos.getX(chunk), ChunkPos.getZ(chunk), ChunkStatus.FULL, true);
+                dependencyChunksCompleted++;
+            }
+            reportPreparation("full_dependencies_complete");
+        }
+
+        void reportPreparation(String phase) {
+            LogUtils.getLogger().info(
+                    "HG_POPULATION_ARENA_PREP phase={} forced_chunks={} full_dependencies={}/{} preparation_ticks={} elapsed_ms={}",
+                    phase, arenaTickets.size(), dependencyChunksCompleted, dependencyChunksRequired, age(),
+                    Math.max(0, System.nanoTime() - preparationStarted) / 1_000_000L);
         }
 
         int readyChunks() {
@@ -205,6 +239,7 @@ public final class NativeSocietyPopulationGameTests {
                     + readyChunks() + "/" + arenaTickets.size() + ", loaded=" + loaded
                     + ", entity-ticking=" + ticking + ", preparation ticks=" + age()
                     + ", elapsed ms=" + Math.max(0, System.nanoTime() - preparationStarted) / 1_000_000L
+                    + ", FULL dependencies=" + dependencyChunksCompleted + "/" + dependencyChunksRequired
                     + ", pending=" + pending;
         }
 
@@ -259,6 +294,7 @@ public final class NativeSocietyPopulationGameTests {
             for (int i = 0; i < HOSTILES; i++) hostiles.add(spawnHostile(i));
             enrolledBefore = countEnrolled();
             countryCitizensBefore = countries.citizenCount();
+            countryWork = NativeCountryWorkObservation.open(level.getServer(), countries);
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, ServerTickEvent.Pre.class, beforeTick);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ServerTickEvent.Post.class, afterTick);
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingIncomingDamageEvent.class, beforeDamage);
@@ -295,12 +331,17 @@ public final class NativeSocietyPopulationGameTests {
         }
         void tick() {
             long age = age();
+            countryWork.assertThrough(level.getServer().getTickCount());
+            helper.assertTrue(countryWork.faults().isEmpty(),
+                    "Original regional worker observations are complete and retain the 16-profile tick budget: "
+                            + countryWork.faults());
             int countryCitizens = countries.citizenCount();
-            int countryRegistrations = countryCitizens - countryCitizensBefore;
-            maxCountryRegistrationsPerTick = Math.max(maxCountryRegistrationsPerTick, countryRegistrations);
-            helper.assertTrue(countryRegistrations >= 0
-                            && countryRegistrations <= NativeSocietyCountryBridge.PROFILES_PER_TICK,
-                    "Country registration keeps native identities within its 16-profile tick budget: " + countryRegistrations);
+            int globalAdditions = countryCitizens - countryCitizensBefore;
+            maxGlobalCountryAdditions = Math.max(maxGlobalCountryAdditions, globalAdditions);
+            // Civic work may also register native identities. Global ledger growth
+            // is a diagnostic, not the regional worker's processed-profile count.
+            helper.assertTrue(globalAdditions >= 0,
+                    "Ordinary registration retains existing country identities: " + globalAdditions);
             countryCitizensBefore = countryCitizens;
             if (!active) {
                 int enrolled = countEnrolled();
@@ -311,7 +352,7 @@ public final class NativeSocietyPopulationGameTests {
             }
             // Sixteen is a maximum, not a promised throughput: the production
             // regional bridge also stops at its one-millisecond deadline. Wait
-            // for its actual bounded reconciliation before the measured battle;
+            // for actual native enrollment and country records before the measured battle;
             // never seed records directly or increase that production budget.
             if (!active && age >= WARMUP && countEnrolled()==OFFSCREEN
                     &&profiles.stream().allMatch(p->countries.citizen(p.hunterId)!=null)) {
@@ -392,6 +433,9 @@ public final class NativeSocietyPopulationGameTests {
         }
         void finish() {
             inspect();
+            helper.assertTrue(countryWork.observedTicks() >= ACTIVE_TICKS
+                            && countryWork.processedIdentities() > 0 && countryWork.faults().isEmpty(),
+                    "Sustained original regional work is observed, complete and bounded without an inactive-probe pass");
             helper.assertTrue(activeNanos.size() >= ACTIVE_TICKS - 2 && nativeGuardCredits > 0,
                     "The workload observes sustained real server ticks and naturally earned native Kinetic blocks");
             for (String family : FAMILIES) helper.assertTrue(customCasts.get(family) > 0,
@@ -428,7 +472,7 @@ public final class NativeSocietyPopulationGameTests {
                 else loadedCountryCitizens++;
             }
             helper.assertTrue(offscreenCountryCitizens == OFFSCREEN && loadedCountryCitizens == LOADED,
-                    "Bounded regional reconciliation reaches all 1,024 offscreen and 48 loaded native characters");
+                    "Ordinary registration reaches all 1,024 offscreen and 48 loaded native characters while regional work stays bounded");
             for (var profile : offscreen) {
                 var growth = ((NativeGrowthCarrier) (Object) profile).hg$getGrowth();
                 helper.assertTrue(growth != null && growth.sequence() == 0
@@ -441,7 +485,7 @@ public final class NativeSocietyPopulationGameTests {
             HunterSocietySimulation.runCycle(level.getServer(), false, false);
             nativeDailyNanos = Math.max(0, System.nanoTime() - started);
             var result = new LinkedHashMap<String, Object>();
-            result.put("schema", 1); result.put("fixture", "native_phase3_population");
+            result.put("schema", 2); result.put("fixture", "native_phase3_population");
             result.put("loaded_hunters", LOADED); result.put("hostile_limit", HOSTILES); result.put("offscreen_profiles", OFFSCREEN);
             result.put("native_registered_rank", "B"); result.put("native_mastery_level", 61);
             result.put("warmup_ticks", activeSince);result.put("minimum_warmup_ticks",WARMUP);result.put("warmup_waits_for_bounded_reconciliation",true);result.put("active_ticks", ACTIVE_TICKS); result.put("sampled_active_ticks", activeNanos.size());
@@ -450,7 +494,10 @@ public final class NativeSocietyPopulationGameTests {
             result.put("native_daily_cycle_budgeted", false);
             result.put("max_offscreen_enrollments_per_tick", maxEnrollmentsPerTick);
             result.put("country_profile_budget_per_tick", NativeSocietyCountryBridge.PROFILES_PER_TICK);
-            result.put("max_country_registrations_per_tick", maxCountryRegistrationsPerTick);
+            result.put("observed_country_worker_ticks", countryWork.observedTicks());
+            result.put("country_worker_processed_identities", countryWork.processedIdentities());
+            result.put("max_country_profiles_processed_per_tick", countryWork.maxProcessedPerTick());
+            result.put("max_global_country_additions_between_fixture_callbacks", maxGlobalCountryAdditions);
             result.put("offscreen_country_citizens", offscreenCountryCitizens);
             result.put("loaded_country_citizens", loadedCountryCitizens);
             result.put("loaded_uuid_and_country_location_proofs", loadedLocationProofs);
@@ -479,6 +526,7 @@ public final class NativeSocietyPopulationGameTests {
                 NeoForge.EVENT_BUS.unregister(beforeTick); NeoForge.EVENT_BUS.unregister(afterTick);
                 NeoForge.EVENT_BUS.unregister(beforeDamage); NeoForge.EVENT_BUS.unregister(afterDamage);
             }
+            if (countryWork != null) countryWork.close();
             beforeGuard.clear();
             for (var hunter : hunters) { PowerCombat.clear(hunter); PowerRuntime.clear(hunter); hunter.discard(); }
             for (var target : hostiles) target.discard();
@@ -500,6 +548,10 @@ public final class NativeSocietyPopulationGameTests {
                 level.setChunkForced(ChunkPos.getX(chunk), ChunkPos.getZ(chunk), false);
         }
         void assertClean() {
+            helper.assertTrue(countryWork != null && countryWork.faults().isEmpty()
+                            && Boolean.TRUE.equals(countryWork.snapshot().get("closed")),
+                    "The regional worker observer closes with complete retained evidence and no lifecycle faults: "
+                            + (countryWork == null ? "missing observer" : countryWork.faults()));
             helper.assertTrue(hunters.stream().allMatch(Entity::isRemoved)
                             && hunters.stream().allMatch(hunter -> PowerRuntime.activeCount(hunter) == 0 && PowerCombat.kineticEnergy(hunter) == 0)
                             && level.getEntitiesOfClass(PowerConstructEntity.class, arena, construct -> hunters.stream().anyMatch(construct::ownedBy)).isEmpty()

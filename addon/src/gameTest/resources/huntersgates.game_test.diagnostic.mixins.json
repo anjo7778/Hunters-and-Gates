@@ -10,6 +10,7 @@
     "NativeGateClearConsumptionObservationMixin",
     "NativeWeaponRollObservationMixin",
     "NativeWeaponFundsMarketObservationMixin",
+    "NativeCountryWorkObservationMixin",
     "NativeStopEvidenceMixin"
   ],
   "injectors": {

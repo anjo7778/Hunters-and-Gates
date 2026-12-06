@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "conditional_static_getter_primary_peer_map",
+  "scope": "Five immutable source-review artifacts; conditional unselected preparation only.",
+  "files": [
+    {
+      "path": "conditional-static-getter-primary-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8416,
+      "sha256": "538d90a426ce1691ddbf650558f7d9acd61da3c6f7b211feabbaa4ccb9834062",
+      "git_blob": "685732d983bf30b6ecc6d0d4bf49d6312cd8596c"
+    },
+    {
+      "path": "conditional-static-getter-primary-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7506,
+      "sha256": "247603af5038d07d33813c14bc860af194523fa78a6c73c1cb5fee201d8f4867",
+      "git_blob": "77335326cb9066155518e7c765b6ae53b365a8af"
+    },
+    {
+      "path": "conditional-static-getter-primary-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 17113,
+      "sha256": "97c155ebdf96268bdb99815cfc8f2999cece623bc45ab7b8bdc88ea178f4bb1a",
+      "git_blob": "cbb0840e91f15e0519d81834e074924cd8b267c0"
+    },
+    {
+      "path": "conditional-static-getter-primary-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4531,
+      "sha256": "248eddc28fcb1d3b67f83345b017392ed5adcdb003984478eecde76b78479935",
+      "git_blob": "f8111c24cb90b7555ce1635f8fec8ba9503d1d38"
+    },
+    {
+      "path": "conditional-static-getter-primary-peer/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6838,
+      "sha256": "dce5ce96106902a3f4b5ee9fb6d8cd95a9e3bcc13a44a0ea1196f3be1be0a1d1",
+      "git_blob": "eb0ff99ccdde4a01bf44d787f23fe905fae69845"
+    }
+  ]
+}

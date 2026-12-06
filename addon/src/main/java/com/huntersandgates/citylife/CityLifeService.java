@@ -371,11 +371,10 @@ public final class CityLifeService {
             active.add(person.id);
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
             person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
-            BlockPos counterPoint=CityCounterActivity.destination(level,state,location,person,villager);
-            BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager):counterPoint;
-            double arrivalDistance=counterPoint==null?4:1;
+            if(CityCounterActivity.navigate(level,state,location,person,villager))return;
+            BlockPos workplacePoint=activityPoint(level,location,person.id,villager);
             if(workplacePoint!=null&&!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,villager.position(),Vec3.atBottomCenterOf(workplacePoint)))villager.getNavigation().stop();
-            else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>arrivalDistance)
+            else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>4)
                 villager.getNavigation().moveTo(workplacePoint.getX()+.5,workplacePoint.getY(),workplacePoint.getZ()+.5,.65);
             return;
         }

@@ -238,6 +238,7 @@ public final class CityLifeState {
         final List<RepairBlock> blocks;
         final long observedCycle;
         int cursor, restored;
+        UUID repairWorker;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
             if(blocks.isEmpty()||blocks.size()>128||blocks.stream().map(RepairBlock::position).distinct().count()!=blocks.size())throw new IllegalArgumentException("Invalid reconstruction job");
@@ -245,6 +246,7 @@ public final class CityLifeState {
         public UUID id(){return id;}public String facility(){return facility;}public List<RepairBlock> blocks(){return blocks;}
         public long observedCycle(){return observedCycle;}public int cursor(){return cursor;}public int restored(){return restored;}
         public boolean complete(){return cursor==blocks.size();}
+        public UUID repairWorker(){return repairWorker;}
     }
     public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {
         public ParcelRecovery {

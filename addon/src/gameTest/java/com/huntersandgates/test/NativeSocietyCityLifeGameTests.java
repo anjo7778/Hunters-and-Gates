@@ -593,6 +593,92 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void utilityRepairConsumesNativeSupplyAndRequiresEngineerAttendance(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,InfrastructurePlan.MATERIAL_REPAIR_TEMPLATE_POLICY,FacilityKind.GOVERNMENT);
+                var sponsor=TestHunters.awakened(helper)){
+            var level=fixture.level;var state=fixture.state;var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var locker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(source);
+            var storageBlock=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(source,locker.getX(),locker.getY(),locker.getZ());
+            helper.assertTrue(storageBlock!=null&&storageBlock.is(Blocks.BARREL),"The exact saved template provides a real public material barrel");
+            level.setBlock(locker,storageBlock,3);
+            var storage=(net.minecraft.world.level.block.entity.BarrelBlockEntity)level.getBlockEntity(locker);
+            helper.assertTrue(storage!=null,"Native barrel inventory exists");
+            storage.clearContent();
+            var point=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source).stream()
+                    .filter(c->c.block()==Blocks.REDSTONE_BLOCK).findFirst().orElseThrow().position();
+            level.setBlock(point,Blocks.REDSTONE_BLOCK.defaultBlockState(),3);
+            CityReconstruction.observe(level,List.of(point));
+            level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var repair=state.repairs().stream().filter(j->j.facility().equals(source.id())).findFirst().orElseThrow();
+            long cycle=CityLifeService.cycle(server),treasury=state.publicBalance(0),total=state.totalGold();
+            storage.setItem(0,new ItemStack(Items.REDSTONE,4));
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(!repair.complete()&&repair.repairWorker()==null&&storage.getItem(0).getCount()==4
+                    &&state.publicBalance(0)==treasury&&level.getBlockState(point).isAir(),"Money and unrelated physical stock cannot repair the utility");
+            storage.setItem(1,new ItemStack(Items.REDSTONE_BLOCK,2));
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(repair.repairWorker()==null&&!repair.complete()&&storage.getItem(1).getCount()==2,"Material alone cannot perform autonomous construction");
+            var engineer=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.workplace().isEmpty()).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(engineer.id(),fixture.workshop.id()),"An existing household identity becomes a real workshop employee");
+            setCityField(engineer,"location",fixture.workshop.id());setCityField(engineer,"routine",CityLifeState.Routine.WORKING);
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(engineer.id().equals(repair.repairWorker())&&!repair.complete()&&state.publicBalance(0)==treasury,
+                    "Reservation of an eligible engineer does not charge the treasury or create an arrival");
+            var saved=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(saved.hg$getServices().cityLife().repairs().stream().anyMatch(j->j.id().equals(repair.id())&&engineer.id().equals(j.repairWorker())),
+                    "The existing native Society save retains the single repair assignment");
+            // Explicit component fixture for attendance; not evidence of a
+            // physically completed commute or automatically delivered cargo.
+            setCityField(engineer,"location",source.id());
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(!repair.complete()&&storage.getItem(1).getCount()==2,"Saved worksite location alone does not establish actual attendance");
+            var standing=point.offset(0,0,-2);
+            level.setBlock(standing.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+            for(int i=0;i<2;i++){level.setBlock(standing.offset(0,i,0),Blocks.AIR.defaultBlockState(),3);level.setBlock(standing.offset(0,i,1),Blocks.AIR.defaultBlockState(),3);}
+            var body=EntityType.VILLAGER.create(level);body.setUUID(engineer.id());body.setNoAi(true);body.setNoGravity(true);
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);body.setPos(Vec3.atBottomCenterOf(standing));
+            helper.assertTrue(level.addFreshEntity(body),"The original native worker body is present at the site");
+            long gold=engineer.gold();
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(repair.complete()&&repair.repairWorker()==null&&level.getBlockState(point).is(Blocks.REDSTONE_BLOCK)
+                    &&storage.getItem(1).getCount()==1&&state.publicBalance(0)==treasury-1&&state.totalGold()==total
+                    &&engineer.gold()==gold+CityLifeState.wage(CityLifeState.Job.ENGINEER),
+                    "One actual repair consumes one native item, pays the existing provider and wage ledger, and releases the worker");
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(storage.getItem(1).getCount()==1&&state.publicBalance(0)==treasury-1,"Repeated processing cannot consume or pay again");
+            body.discard();
+
+            var tank=com.huntersandgates.city.infrastructure.MunicipalWaterFixtures.cells(source).stream()
+                    .filter(c->c.block()==Blocks.WATER_CAULDRON).findFirst().orElseThrow().position();
+            level.setBlock(tank,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(source,tank.getX(),tank.getY(),tank.getZ()),3);
+            CityReconstruction.observe(level,List.of(tank));level.setBlock(tank,Blocks.AIR.defaultBlockState(),3);
+            var cistern=state.repairs().stream().filter(j->!j.complete()&&j.facility().equals(source.id())).findFirst().orElseThrow();
+            sponsor.state().golds=100;sponsor.player.setPos(Vec3.atBottomCenterOf(tank.offset(2,0,0)));
+            storage.setItem(2,new ItemStack(Items.CAULDRON,1));
+            var prepare=CityReconstruction.class.getDeclaredMethod("sponsorTarget",ServerLevel.class,CityLifeState.class,CityLifeState.RepairJob.class,long.class);
+            prepare.setAccessible(true);var quote=prepare.invoke(null,level,state,cistern,cycle+1);
+            helper.assertTrue(quote!=null,"Existing sponsor path requires the actual cauldron item");
+            var perform=CityReconstruction.class.getDeclaredMethod("sponsor",net.minecraft.server.level.ServerPlayer.class,CityLifeState.class,quote.getClass(),long.class);
+            perform.setAccessible(true);
+            var occupied=EntityType.HUSK.create(level);occupied.setNoAi(true);occupied.setNoGravity(true);
+            occupied.setPos(Vec3.atBottomCenterOf(tank));level.addFreshEntity(occupied);
+            long wallet=PlayerGuildFunds.balance(sponsor.player);
+            try{
+                helper.assertTrue(!(boolean)perform.invoke(null,sponsor.player,state,quote,cycle+1)
+                        &&PlayerGuildFunds.balance(sponsor.player)==wallet&&storage.getItem(2).getCount()==1
+                        &&level.getBlockState(tank).isAir()&&!cistern.complete(),
+                        "A blocked sponsored repair returns the exact reserved item and payment");
+            }finally{occupied.discard();}
+            helper.assertTrue((boolean)perform.invoke(null,sponsor.player,state,quote,cycle+1)
+                    &&PlayerGuildFunds.balance(sponsor.player)==wallet-1&&storage.getItem(2).isEmpty()
+                    &&level.getBlockState(tank).is(Blocks.CAULDRON)&&cistern.complete(),
+                    "A real cauldron item rebuilds the cistern empty; water must be refilled separately");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

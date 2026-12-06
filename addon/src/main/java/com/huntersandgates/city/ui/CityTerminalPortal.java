@@ -318,6 +318,10 @@ public final class CityTerminalPortal {
                     water.capacity()<0?"Capacity not yet observed":water.allocated()+" / "+water.capacity()+" observed water units allocated",
                     water.demand()>0?"Ordinary retail connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
         }
+        if(f.municipalMaterialRepairPilot()){
+            var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
+            for(int i=0;i<supply.size();i+=2)rows.add(row("Utility reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
+        }
         if(state.ordinaryRetailRepairPending(f.id()))rows.add(row("Ordinary retail temporarily paused",List.of("Public repair records await inspection or restoration.","Ordinary purchases resume when the existing reconstruction queue clears this facility.")));
         for(var offer:CityLifeService.shopOffers(player.server,f.id())){
             boolean retail=Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind())

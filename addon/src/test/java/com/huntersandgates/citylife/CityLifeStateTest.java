@@ -141,6 +141,24 @@ final class CityLifeStateTest {
         assertEquals(-1,CityLifeCodec.decode(CityLifeCodec.encode(restored)).municipalWaterObservation(source));
         assertEquals(7,restored.municipalPowerObservation(source),"Water loss cannot create electrical failure data");
     }
+    @Test void repairCrewAssignmentsAreOptionalAndCannotBeDuplicatedAcrossJobs(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var worker=state.civilians().iterator().next();
+        var block=new RepairBlock(new Position(5,80,9),"minecraft:redstone_block",java.util.Map.of());
+        var first=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        first.repairWorker=worker.id();state.repairs.put(first.id,first);
+        String saved=CityLifeCodec.encode(state);
+        var restored=CityLifeCodec.decode(saved);
+        assertEquals(worker.id(),restored.repairs.get(first.id).repairWorker());
+        var duplicate=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        duplicate.repairWorker=worker.id();state.repairs.put(duplicate.id,duplicate);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        state.repairs.remove(duplicate.id);
+        first.cursor=1;
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        first.repairWorker=null;
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

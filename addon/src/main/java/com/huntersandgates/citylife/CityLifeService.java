@@ -210,6 +210,7 @@ public final class CityLifeService {
                                       long now, InfrastructurePlan plan) {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
         if(CityMedicalResponse.reserved(server,state,person))return;
+        if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -278,7 +279,7 @@ public final class CityLifeService {
         materialize(server, state, person, plan);
     }
 
-    private static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
+    static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
         if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
         person.destination = destination;
         long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
@@ -295,7 +296,7 @@ public final class CityLifeService {
             state.changed();
         }
     }
-    private static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
+    static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
         var trip = com.huntersandgates.transport.service.TransportService.trip(server, person.trip);
         if (trip == null) { person.trip = null; person.destination = ""; person.lastRoutineSlot = -1; state.changed(); return; }
         String status = trip.status().name();
@@ -363,7 +364,7 @@ public final class CityLifeService {
         // may unload after the worker leaves; it does not own the scene's view.
         if(person.trip==null&&state.density>0&&existing instanceof Villager responder&&responder.isAlive()
                 &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
-                &&CityDisasterService.physicalResponse(level,state,person,responder)){
+                &&(CityDisasterService.physicalResponse(level,state,person,responder)||CityRepairCrew.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -410,7 +411,7 @@ public final class CityLifeService {
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
-        if(person!=null&&CityDisasterService.physicalResponse(level,state,person,villager)){state.changed();SocietyServices.changed(level.getServer());return;}
+        if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)||CityRepairCrew.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }

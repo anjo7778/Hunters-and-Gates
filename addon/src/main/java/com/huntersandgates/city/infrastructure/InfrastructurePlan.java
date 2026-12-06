@@ -20,6 +20,7 @@ public final class InfrastructurePlan {
     public static final String TEMPLATE_POLICY="modern_furnished_v4";
     public static final String POWER_TEMPLATE_POLICY="modern_furnished_v4_power_pilot";
     public static final String UTILITY_TEMPLATE_POLICY="modern_furnished_v4_utility_pilot";
+    public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -47,7 +48,7 @@ public final class InfrastructurePlan {
             Objects.requireNonNull(site);Objects.requireNonNull(kind);Objects.requireNonNull(footprint);Objects.requireNonNull(facing);
             if(id==null||!id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
                     ||groundY<0||groundY>255||!facing.getAxis().isHorizontal()
-                    ||!(TEMPLATE_POLICY.equals(templateId)||(POWER_TEMPLATE_POLICY.equals(templateId)||UTILITY_TEMPLATE_POLICY.equals(templateId))
+                    ||!(TEMPLATE_POLICY.equals(templateId)||(POWER_TEMPLATE_POLICY.equals(templateId)||UTILITY_TEMPLATE_POLICY.equals(templateId)||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
                     ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -56,7 +57,8 @@ public final class InfrastructurePlan {
                     ||room.minY<groundY-16||room.maxY>groundY+64)throw new IllegalArgumentException("Room escapes facility reservation");
         }
         public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId)||municipalWaterPilot();}
-        public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
+        public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -263,7 +265,7 @@ public final class InfrastructurePlan {
                 .min(Comparator.comparingInt(Facility::countryId).thenComparingInt(Facility::cityId).thenComparing(Facility::id)).orElse(null);
         if(source==null)return List.copyOf(placed);
         return placed.stream().map(f->f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())
-                ?new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),UTILITY_TEMPLATE_POLICY,f.rooms()):f).toList();
+                ?new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),MATERIAL_REPAIR_TEMPLATE_POLICY,f.rooms()):f).toList();
     }
     public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,String expectedFingerprint) {
         return restore(seed,geometry,road,facilities,omissions,List.of(),expectedFingerprint);

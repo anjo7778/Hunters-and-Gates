@@ -66,8 +66,8 @@ if (slrAddonTrialEnabled && !fullPackRuntime)
     throw new GradleException('SLR addon qualification requires the existing full pack.')
 // Include the selected content hashes in the disposable directories so a
 // changed upstream binary cannot accidentally reuse a different trial's world.
-def slrAddonTrialKey = slrAddonTrialEnabled ? slrAddonTrial + '-' +
-        slrAddonCandidates.collect { it.sha256 }.join('-') : 'off'
+def slrAddonTrialKey = slrAddonTrialEnabled ? slrAddonTrial + '-' + MessageDigest.getInstance('SHA-256')
+        .digest(slrAddonCandidates.collect { it.sha256 }.join(':').getBytes('UTF-8')).encodeHex().toString().substring(0, 24) : 'off'
 // Optional local diagnosis reuses selected real gallery scenarios. Its receipt
 // is deliberately not a complete client acceptance result.
 def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull

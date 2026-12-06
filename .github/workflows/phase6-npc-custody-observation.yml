@@ -1,0 +1,339 @@
+name: Phase 6 NPC custody observation
+
+on:
+  push:
+    branches:
+      - 'diagnostic/phase6-npc-custody-observation-20261206'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-npc-custody-observation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  npc-custody-linux:
+    if: true && github.repository == 'anjo7778/Hunters-and-Gates' && github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-npc-custody-observation-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind exact Linux source and selected NPC observation paths
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          import platform
+          import re
+          import subprocess
+          
+          parent = "d31860beee24d0ef0c3ae480420f96045b035c69"
+          workflow = ".github/workflows/phase6-npc-custody-observation.yml"
+          selected = [{"path":"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java","before":{"size_bytes":41247,"sha256":"42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882","git_blob":"8d8ade910ad0403b3910a8525416ce17e0cb0078"},"after":{"size_bytes":46389,"sha256":"984deb04d4a98a3283ccd7c2b7c93c27a239f9f0b0f82d8cdf21d33f7db90b77","git_blob":"8edaa35f227d48b776fe91efdc603a796c40bc93"}},{"path":"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java","before":{"size_bytes":1435,"sha256":"9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f","git_blob":"6c01e10fb00c79e44a663bc809554217785e98b8"},"after":{"size_bytes":1277,"sha256":"7671eea6e83e0d5550c3f42492b139cfc37407fc7b49bee6ca349c04fab1a499","git_blob":"f2f31c9570d8f5657910ae9360a8e396d1a85dad"}},{"path":"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java","before":{"size_bytes":85947,"sha256":"226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc","git_blob":"64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"},"after":{"size_bytes":94011,"sha256":"b232137ed5818e5df49e3c9263b9a2a579d19bd5e7e89bcb60e3c715a577c79f","git_blob":"8a5c8569d58329bf3f69f5254245a95d40893a86"}}]
+          assert platform.system() == "Linux", 'Wrong operating system'
+          assert os.environ['GITHUB_REPOSITORY'] == 'anjo7778/Hunters-and-Gates', 'Wrong repository'
+          assert os.environ['GITHUB_EVENT_NAME'] == 'push', 'Wrong event'
+          assert os.environ['GITHUB_REF'] == "refs/heads/diagnostic/phase6-npc-custody-observation-20261206", 'Wrong branch'
+          head = os.environ['EXACT_SOURCE']
+          assert re.fullmatch(r'[0-9a-f]{40}', head), 'Missing exact source'
+          assert head == os.environ['GITHUB_SHA'], 'Source must be the actual pushed SHA'
+          def git(*args):
+              return subprocess.run(['git', *args], check=True, stdout=subprocess.PIPE).stdout
+          assert git('rev-parse', 'HEAD').decode('ascii').strip() == head, 'Wrong checkout'
+          parents = git('show', '-s', '--format=%P', 'HEAD').decode('ascii').strip().split()
+          assert parents == [parent], 'Wrong ordered sole parent'
+          git('diff', '--exit-code', '--quiet', 'HEAD')
+          changed = git('diff-tree', '--no-commit-id', '--name-only', '--no-renames', '-r', parent, head).decode('utf-8').splitlines()
+          assert sorted(changed) == sorted([row['path'] for row in selected] + [workflow]), 'Unexpected changed path'
+          def leaf(ref, path):
+              rows = git('ls-tree', '-z', ref, '--', path).split(b'\0')
+              assert len(rows) == 2 and rows[1] == b'', 'Missing or multiple exact leaf'
+              metadata, actual_path = rows[0].split(b'\t', 1)
+              mode, kind, sha = metadata.decode('ascii').split()
+              assert actual_path.decode('utf-8') == path and mode == '100644' and kind == 'blob', 'Wrong leaf tuple'
+              raw = git('show', ref + ':' + path)
+              identity = {'size_bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'git_blob': hashlib.sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()}
+              assert sha == identity['git_blob'], 'Leaf bytes disagree with tree'
+              return identity
+          for row in selected:
+              assert leaf(parent, row['path']) == row['before'], 'Wrong baseline source'
+              assert leaf(head, row['path']) == row['after'], 'Wrong selected source'
+          assert git('ls-tree', '-z', parent, '--', workflow) == b'', 'Diagnostic workflow must be new'
+          workflow_identity = leaf(head, workflow)
+          binding = {'schema': 1, 'status': 'exact_source_bound', 'scope': 'nonqualifying_npc_custody_observation', 'source_commit': head, 'ordered_parents': parents, 'tree': git('rev-parse', 'HEAD^{tree}').decode('ascii').strip(), 'platform': platform.system(), 'selected_sources': selected, 'workflow_path': workflow, 'workflow_identity': workflow_identity}
+          encoded = json.dumps(binding, indent=2) + '\n'
+          assert len(encoded.encode('utf-8')) <= 16384 and all(len(line) <= 512 for line in encoded.splitlines()), 'Source binding output bound'
+          print('HG_NPC_DIAGNOSTIC_SOURCE')
+          print(encoded, end='')
+      - name: Prepare verified native dependencies
+        id: deps
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile exact combined source, unit and native fixture classes
+        id: compile
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :assemble :compileTestJava :compileGameTestJava :compileClientTestJava
+      - name: Acquire the NPC-first Aegis in its own fresh native world
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest
+      - name: Independently require the single NPC acquisition and original custody receipts
+        if: always()
+        run: python tools/verify_npc_aegis_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/npc-aegis-acquisition
+      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          NPC_EVIDENCE_OUTPUT: test-results/phase6-preflight/npc-aegis-acquisition
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
+              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
+              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
+              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(8 * 1024 * 1024 + 1)
+              if len(data) > 8 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-npc-custody-linux-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-preflight/
+          if-no-files-found: warn
+          retention-days: 7
+
+  npc-custody-windows:
+    if: true && github.repository == 'anjo7778/Hunters-and-Gates' && github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-npc-custody-observation-20261206'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind exact Windows source and selected NPC observation paths
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          import platform
+          import re
+          import subprocess
+          
+          parent = "d31860beee24d0ef0c3ae480420f96045b035c69"
+          workflow = ".github/workflows/phase6-npc-custody-observation.yml"
+          selected = [{"path":"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java","before":{"size_bytes":41247,"sha256":"42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882","git_blob":"8d8ade910ad0403b3910a8525416ce17e0cb0078"},"after":{"size_bytes":46389,"sha256":"984deb04d4a98a3283ccd7c2b7c93c27a239f9f0b0f82d8cdf21d33f7db90b77","git_blob":"8edaa35f227d48b776fe91efdc603a796c40bc93"}},{"path":"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java","before":{"size_bytes":1435,"sha256":"9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f","git_blob":"6c01e10fb00c79e44a663bc809554217785e98b8"},"after":{"size_bytes":1277,"sha256":"7671eea6e83e0d5550c3f42492b139cfc37407fc7b49bee6ca349c04fab1a499","git_blob":"f2f31c9570d8f5657910ae9360a8e396d1a85dad"}},{"path":"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java","before":{"size_bytes":85947,"sha256":"226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc","git_blob":"64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"},"after":{"size_bytes":94011,"sha256":"b232137ed5818e5df49e3c9263b9a2a579d19bd5e7e89bcb60e3c715a577c79f","git_blob":"8a5c8569d58329bf3f69f5254245a95d40893a86"}}]
+          assert platform.system() == "Windows", 'Wrong operating system'
+          assert os.environ['GITHUB_REPOSITORY'] == 'anjo7778/Hunters-and-Gates', 'Wrong repository'
+          assert os.environ['GITHUB_EVENT_NAME'] == 'push', 'Wrong event'
+          assert os.environ['GITHUB_REF'] == "refs/heads/diagnostic/phase6-npc-custody-observation-20261206", 'Wrong branch'
+          head = os.environ['EXACT_SOURCE']
+          assert re.fullmatch(r'[0-9a-f]{40}', head), 'Missing exact source'
+          assert head == os.environ['GITHUB_SHA'], 'Source must be the actual pushed SHA'
+          def git(*args):
+              return subprocess.run(['git', *args], check=True, stdout=subprocess.PIPE).stdout
+          assert git('rev-parse', 'HEAD').decode('ascii').strip() == head, 'Wrong checkout'
+          parents = git('show', '-s', '--format=%P', 'HEAD').decode('ascii').strip().split()
+          assert parents == [parent], 'Wrong ordered sole parent'
+          git('diff', '--exit-code', '--quiet', 'HEAD')
+          changed = git('diff-tree', '--no-commit-id', '--name-only', '--no-renames', '-r', parent, head).decode('utf-8').splitlines()
+          assert sorted(changed) == sorted([row['path'] for row in selected] + [workflow]), 'Unexpected changed path'
+          def leaf(ref, path):
+              rows = git('ls-tree', '-z', ref, '--', path).split(b'\0')
+              assert len(rows) == 2 and rows[1] == b'', 'Missing or multiple exact leaf'
+              metadata, actual_path = rows[0].split(b'\t', 1)
+              mode, kind, sha = metadata.decode('ascii').split()
+              assert actual_path.decode('utf-8') == path and mode == '100644' and kind == 'blob', 'Wrong leaf tuple'
+              raw = git('show', ref + ':' + path)
+              identity = {'size_bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'git_blob': hashlib.sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()}
+              assert sha == identity['git_blob'], 'Leaf bytes disagree with tree'
+              return identity
+          for row in selected:
+              assert leaf(parent, row['path']) == row['before'], 'Wrong baseline source'
+              assert leaf(head, row['path']) == row['after'], 'Wrong selected source'
+          assert git('ls-tree', '-z', parent, '--', workflow) == b'', 'Diagnostic workflow must be new'
+          workflow_identity = leaf(head, workflow)
+          binding = {'schema': 1, 'status': 'exact_source_bound', 'scope': 'nonqualifying_npc_custody_observation', 'source_commit': head, 'ordered_parents': parents, 'tree': git('rev-parse', 'HEAD^{tree}').decode('ascii').strip(), 'platform': platform.system(), 'selected_sources': selected, 'workflow_path': workflow, 'workflow_identity': workflow_identity}
+          encoded = json.dumps(binding, indent=2) + '\n'
+          assert len(encoded.encode('utf-8')) <= 16384 and all(len(line) <= 512 for line in encoded.splitlines()), 'Source binding output bound'
+          print('HG_NPC_DIAGNOSTIC_SOURCE')
+          print(encoded, end='')
+      - name: Prepare hash-verified pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile exact combined production and fixture classes
+        id: compile
+        working-directory: addon
+        run: >-
+          .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          :assemble :compileTestJava :compileGameTestJava :compileClientTestJava
+      - name: Acquire the NPC-first Aegis in its own fresh Windows native world
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: >-
+          .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          :runNpcAegisAcquisitionGameTest
+      - name: Independently require the single Windows NPC acquisition and original custody receipts
+        if: always()
+        run: >-
+          python tools/verify_npc_aegis_acquisition.py --source "$env:EXACT_SOURCE"
+          --output test-results/phase6-windows/npc-aegis-acquisition
+      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          NPC_EVIDENCE_OUTPUT: test-results/phase6-windows/npc-aegis-acquisition
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
+              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
+              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
+              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(8 * 1024 * 1024 + 1)
+              if len(data) > 8 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-npc-custody-windows-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-windows/
+          if-no-files-found: error
+          retention-days: 7

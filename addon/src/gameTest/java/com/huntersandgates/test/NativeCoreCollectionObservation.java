@@ -33,7 +33,6 @@ import net.solocraft.entity.HunterEntity;
 public final class NativeCoreCollectionObservation {
     private static final int MAX_CALLS=256;
     private static final int MAX_TARGET_SETTER_STACKS=32,MAX_TARGET_STACK_FRAMES=8,MAX_HELPER_REFERENCES=16;
-    private static final String TARGET_ASSIGNMENTS="huntersgates.npcCoreTargetAssignments";
     private static volatile Watch armed;
     private static final ThreadLocal<Call> current=new ThreadLocal<>();
     private static final Consumer<ItemEntityPickupEvent.Pre> DROP_PRE=event->observeDropEvent(0,event);
@@ -49,6 +48,8 @@ public final class NativeCoreCollectionObservation {
         final CommerceState fixtureCommerce;
         final long armedAtExistingFixtureTick;
         long calls,otherObjectCalls,droppedCalls,errors,collectionReturns,collectionTrue;
+        final Map<String,Long> tickReturnCounts=new LinkedHashMap<>();
+        long capturedTickCompletions,classificationErrors;
         Map<String,Object> first,last;
         boolean closed,reported;
         LivingEntity originalBoss,originalPlayer;
@@ -68,13 +69,15 @@ public final class NativeCoreCollectionObservation {
     }
     public static final class Call {
         final Watch watch;
+        final long sequence,observationErrorsAtEntry;
+        boolean nestedTickObserved,completionRecorded;
         final Map<String,Object> facts=new LinkedHashMap<>();
         String phase="tick";
         int ownerDepth;
         boolean watchedOwner;
         CommerceState actualCommerce;
         LivingEntity lastReturnedTarget;
-        Call(Watch watch){this.watch=watch;}
+        Call(Watch watch){this.watch=watch;sequence=watch.calls;observationErrorsAtEntry=watch.errors;}
     }
     public record Scope(Call call,String phase,int ownerDepth,boolean watchedOwner){}
     public record TargetAssignment(Watch watch,LivingEntity argument,String argumentUuid,long sequence,
@@ -92,7 +95,8 @@ public final class NativeCoreCollectionObservation {
                 for(var helper:originalHelpers){if(held.size()==MAX_HELPER_REFERENCES)break;held.add(helper);}
                 watch.originalHelpers=List.copyOf(held);
                 watch.omittedHelperReferences=Math.max(0,originalHelpers.size()-held.size());
-                watch.observeTargetAssignments=Boolean.getBoolean(TARGET_ASSIGNMENTS);
+                // The genuine-NPC caller arms only this exact original body and thread.
+                watch.observeTargetAssignments=true;
                 watch.targetContextCaptured=true;
             }catch(Throwable unavailable){watch.targetErrors++;}
             armed=watch;NativeCoreDamageObservation.arm(watch);armDropObservation(watch);return watch;
@@ -101,7 +105,9 @@ public final class NativeCoreCollectionObservation {
     public static Call begin(HunterEntity body){
         try{
             var watch=armed;
-            if(watch==null||watch.closed||watch.thread!=Thread.currentThread()||current.get()!=null)return null;
+            if(watch==null||watch.closed||watch.thread!=Thread.currentThread())return null;
+            var enclosing=current.get();
+            if(enclosing!=null){enclosing.nestedTickObserved=true;return null;}
             if(body!=watch.body){
                 if(body!=null&&body.getUUID().equals(watch.body.getUUID()))watch.otherObjectCalls++;
                 return null; // Observe discontinuity; never follow a replacement body.
@@ -121,6 +127,7 @@ public final class NativeCoreCollectionObservation {
     public static void end(Call call,boolean returnedNormally){
         if(call==null)return;
         try{
+            recordTickCompletion(call,returnedNormally);
             call.facts.put("native_tick_returned_normally",returnedNormally);
             if(call.actualCommerce!=null){
                 // Pure map reads, explicitly after the original call; no service/authority lookup.
@@ -131,6 +138,64 @@ public final class NativeCoreCollectionObservation {
             call.watch.last=new LinkedHashMap<>(call.facts);
         }catch(Throwable unavailable){call.watch.errors++;}
         finally{if(current.get()==call)current.remove();}
+    }
+    // Derive only from values already returned to the original invocation.
+    private static String tickReturnClass(Call call,boolean returnedNormally){
+        if(!returnedNormally)return "native_abrupt";
+        if(call.nestedTickObserved)return "unclassified_nested_tick";
+        if(call.watch.errors!=call.observationErrorsAtEntry)return "observer_incomplete";
+        if(!call.phase.equals("tick")||call.ownerDepth!=0)return "unclassified_scope";
+        var facts=call.facts;
+        if(!facts.containsKey("tick.eligible"))return "entry_guard_unobserved";
+        if(Boolean.FALSE.equals(facts.get("tick.eligible")))return "ineligible";
+        if(Boolean.FALSE.equals(facts.get("tick.discovery_present")))return "discovery_absent";
+        if(Boolean.TRUE.equals(facts.get("tick.issued")))return "already_issued";
+        if(Boolean.FALSE.equals(facts.get("tick.services_present")))return "services_absent";
+        if(Boolean.FALSE.equals(facts.get("tick.profile_present")))return "profile_absent";
+        if(Boolean.FALSE.equals(facts.get("tick.identity")))return "identity_rejected";
+        var cores=facts.get("tick.existing_authentic_cores");
+        if(!(cores instanceof Number count))return "before_core_list_unclassified";
+        if(count.intValue()>1)return "multiple_original_cores";
+        if(count.intValue()==1)return "existing_core_branch";
+        if(count.intValue()!=0)return "core_count_unclassified";
+        if(Boolean.FALSE.equals(facts.get("tick.party_present")))return "party_absent";
+        var drops=facts.get("tick.filtered_drop_count");
+        if(!(drops instanceof Number size))return "query_unobserved";
+        if(size.intValue()==0)return "filtered_query_empty";
+        if(size.intValue()>1)return "filtered_query_multiple";
+        if(size.intValue()!=1)return "query_count_unclassified";
+        var distance=facts.get("tick.distance_squared");
+        if(!(distance instanceof Number squared))return "distance_unobserved";
+        if(squared.doubleValue()>4){
+            if(Boolean.TRUE.equals(facts.get("tick.target_alive")))return "far_live_target";
+            if(Boolean.FALSE.equals(facts.get("tick.line_of_sight")))return "far_line_of_sight_false";
+            if(Boolean.TRUE.equals(facts.get("tick.line_of_sight")))return "far_navigation_returned";
+            return "far_return_unclassified";
+        }
+        if(Boolean.TRUE.equals(facts.get("collect.returned")))return "near_collect_true";
+        if(!Boolean.FALSE.equals(facts.get("collect.returned")))return "near_collect_return_unobserved";
+        if(Boolean.TRUE.equals(facts.get("collect.pickup_delay")))return "near_collect_pickup_delay";
+        var collectDistance=facts.get("collect.distance_squared");
+        if(collectDistance instanceof Number value&&value.doubleValue()>4)return "near_collect_distance";
+        if(Boolean.FALSE.equals(facts.get("collect.line_of_sight")))return "near_collect_line_of_sight";
+        if("none".equals(facts.get("collect.owner.owner")))return "near_collect_owner_absent";
+        if(Boolean.FALSE.equals(facts.get("collect.services_present")))return "near_collect_services_absent";
+        if(Boolean.TRUE.equals(facts.get("collect.issued")))return "near_collect_issued";
+        if(Boolean.FALSE.equals(facts.get("collect.identity")))return "near_collect_identity";
+        return "near_collect_false_unclassified";
+    }
+    private static void recordTickCompletion(Call call,boolean returnedNormally){
+        try{
+            var watch=call.watch;
+            if(call.completionRecorded||watch.closed||armed!=watch||current.get()!=call
+                    ||watch.thread!=Thread.currentThread())return;
+            call.completionRecorded=true;
+            String classification=tickReturnClass(call,returnedNormally);
+            call.facts.put("captured_call",call.sequence);
+            call.facts.put("native_tick_return_class",classification);
+            watch.tickReturnCounts.merge(classification,1L,Long::sum);
+            watch.capturedTickCompletions++;
+        }catch(Throwable unavailable){try{call.watch.classificationErrors++;}catch(Throwable ignored){}}
     }
     private static void observe(Consumer<Call> observation){
         Call call=null;
@@ -338,6 +403,10 @@ public final class NativeCoreCollectionObservation {
             row.put("observed_collection_true_returns",watch.collectionTrue);
             row.put("capture_limit",MAX_CALLS);row.put("uncaptured_calls",watch.droppedCalls);
             row.put("observation_errors",watch.errors);
+            row.put("captured_tick_completions",watch.capturedTickCompletions);
+            row.put("return_classification_errors",watch.classificationErrors);
+            row.put("tick_return_counts",new LinkedHashMap<>(watch.tickReturnCounts));
+            row.put("return_class_scope","Original completion classified from already captured tap values within first256 calls; grouped branches stay grouped. Missing, abrupt, nested and observer-incomplete states are explicit. First/last rows retain their own class and call sequence; no new authority or accepted-target query.");
             row.put("semantics","First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.");
             row.put("first",watch.first==null?Map.of():watch.first);row.put("last",watch.last==null?Map.of():watch.last);
             String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);

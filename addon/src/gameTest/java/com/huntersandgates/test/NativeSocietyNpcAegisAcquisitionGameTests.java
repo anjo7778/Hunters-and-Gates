@@ -157,6 +157,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int phase0LastPortalCount=-1;
         Phase0PortalQuery phase0LastPortalQuery;
         boolean phase0TerminalLogged;
+        final Phase3Observation phase3Observation=Phase3Observation.create();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
@@ -670,6 +671,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             boolean withinPostDiscoveryBound=now-stageTick<4000;
             String originalBoundMessage="Native post-discovery custody completes within its bounded journey: "+status();
             if(!withinPostDiscoveryBound&&afterPhase==0)reportPhase0Terminal("post_discovery_deadline",now);
+            if(!withinPostDiscoveryBound&&afterPhase==3)Phase3Observation.failure(phase3Observation,now,stageTick,usedAt);
             helper.assertTrue(withinPostDiscoveryBound,originalBoundMessage);
             if(afterPhase==0){
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
@@ -832,11 +834,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 afterPhase=3;return false;
             }
             if(afterPhase==3){
-                if(home.getGameTime()-usedAt<=220||homeBody.hasEffect(MobEffects.ABSORPTION))return false;
+                var phase3Call=Phase3Observation.begin(phase3Observation,now,stageTick,usedAt);
+                HunterEntity phase3EffectBody;
+                if(Phase3Observation.test(phase3Observation,phase3Call,2,Phase3Observation.clock(phase3Observation,phase3Call,home.getGameTime())-usedAt<=220)
+                        ||Phase3Observation.effect(phase3Observation,phase3Call,(phase3EffectBody=homeBody).hasEffect(MobEffects.ABSORPTION),phase3EffectBody.tickCount)){
+                    Phase3Observation.waitReturned(phase3Observation,phase3Call,false);return false;
+                }
                 helper.assertTrue(homeBody.getAbsorptionAmount()==0&&homeBody.getTarget()==null,"The original finite ward expires normally before idle resale");
                 while(civic.data.getSimulationCycle()<Math.max(frame.ownedSinceCycle,frame.endsCycle)+7)civic.data.nextSimulationCycle();
                 drain();
-                if(frame.status!=LotStatus.AUCTION)return false;
+                if(Phase3Observation.test(phase3Observation,phase3Call,8,frame.status!=LotStatus.AUCTION)){
+                    Phase3Observation.waitReturned(phase3Observation,phase3Call,true);return false;
+                }
                 var listed=UniqueAegisLedger.get(server).current().orElseThrow();
                 helper.assertTrue(frame.accessorySlot.isEmpty()&&alternative.status==LotStatus.STORED
                     &&frame.reserve==framePaid&&listed.readyAt()==readyAt&&listed.revision()==uniqueRevision+1,
@@ -1032,6 +1041,102 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         private static String sha256(Path file)throws Exception{
             return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+        }
+    }
+    /** Only scalar copies of original phase-3 operands; the original deadline/assertion remains authoritative. */
+    private static final class Phase3Observation {
+        private long calls,normalWaits,errors,omitted;
+        private final long[] reasons=new long[4];
+        private boolean saturated,emitted;
+        private Wait first,last;
+        private static final class Call {
+            final long sequence,outerNow,stageTick,usedAt;
+            long waitClock;int mask,trueMask,bodyTick;boolean error;
+            Call(long sequence,long outerNow,long stageTick,long usedAt){
+                this.sequence=sequence;this.outerNow=outerNow;this.stageTick=stageTick;this.usedAt=usedAt;
+            }
+        }
+        private record Wait(long sequence,long outerNow,long stageTick,long usedAt,long waitClock,
+                            int mask,int trueMask,int bodyTick,int reason,boolean error){}
+        private static Phase3Observation create(){
+            try{return new Phase3Observation();}catch(Throwable ignored){return null;}
+        }
+        private static long increment(Phase3Observation owner,long value){
+            if(value==Long.MAX_VALUE){owner.saturated=true;return value;}return value+1;
+        }
+        private static void error(Phase3Observation owner,Call call){
+            try{if(call!=null)call.error=true;if(owner!=null)owner.errors=increment(owner,owner.errors);}catch(Throwable ignored){}
+        }
+        private static Call begin(Phase3Observation owner,long now,long stageTick,long usedAt){
+            try{if(owner==null||owner.emitted)return null;
+                owner.calls=increment(owner,owner.calls);return new Call(owner.calls,now,stageTick,usedAt);
+            }catch(Throwable ignored){error(owner,null);return null;}
+        }
+        private static long clock(Phase3Observation owner,Call call,long original){
+            try{if(call!=null){call.waitClock=original;call.mask|=1;}}catch(Throwable ignored){error(owner,call);}
+            return original;
+        }
+        private static boolean test(Phase3Observation owner,Call call,int bit,boolean original){
+            try{if(call!=null){if(original)call.trueMask|=bit;call.mask|=bit;}}catch(Throwable ignored){error(owner,call);}
+            return original;
+        }
+        private static boolean effect(Phase3Observation owner,Call call,boolean original,int bodyTick){
+            test(owner,call,4,original);
+            try{if(call!=null){call.bodyTick=bodyTick;call.mask|=16;}}catch(Throwable ignored){error(owner,call);}
+            return original;
+        }
+        private static void waitReturned(Phase3Observation owner,Call call,boolean auction){
+            try{
+                if(owner==null||owner.emitted)return;
+                owner.normalWaits=increment(owner,owner.normalWaits);
+                int reason=auction?2:call!=null&&(call.mask&2)!=0&&(call.trueMask&2)!=0?0:
+                        call!=null&&(call.mask&4)!=0&&(call.trueMask&4)!=0?1:3;
+                owner.reasons[reason]=increment(owner,owner.reasons[reason]);
+                if(call==null){owner.omitted=increment(owner,owner.omitted);return;}
+                var row=new Wait(call.sequence,call.outerNow,call.stageTick,call.usedAt,call.waitClock,
+                        call.mask,call.trueMask,call.bodyTick,reason,call.error);
+                if(owner.first==null||row.sequence<owner.first.sequence)owner.first=row;
+                if(owner.last==null||row.sequence>=owner.last.sequence)owner.last=row;
+            }catch(Throwable ignored){
+                error(owner,call);try{if(owner!=null)owner.omitted=increment(owner,owner.omitted);}catch(Throwable ignoredAgain){}
+            }
+        }
+        private static Object sample(Wait row){
+            if(row==null)return null;
+            var value=new LinkedHashMap<String,Object>();
+            value.put("sequence",Long.toString(row.sequence));value.put("after_drops_now",Long.toString(row.outerNow));
+            value.put("stage_tick",Long.toString(row.stageTick));value.put("used_at",Long.toString(row.usedAt));
+            value.put("evaluated_mask",Integer.toString(row.mask));value.put("true_mask",Integer.toString(row.trueMask));
+            value.put("wait_clock",(row.mask&1)==0?null:Long.toString(row.waitClock));
+            value.put("time_wait",(row.mask&2)==0?null:(row.trueMask&2)!=0);
+            value.put("absorption_present",(row.mask&4)==0?null:(row.trueMask&4)!=0);
+            value.put("body_tick_after_effect",(row.mask&16)==0?null:Integer.toString(row.bodyTick));
+            value.put("auction_pending",(row.mask&8)==0?null:(row.trueMask&8)!=0);
+            value.put("reason",switch(row.reason){case 0->"time_wait";case 1->"absorption_wait";case 2->"auction_wait";default->"unclassified_capture";});
+            value.put("capture_error",row.error);return value;
+        }
+        private static void failure(Phase3Observation owner,long now,long stageTick,long usedAt){
+            try{
+                if(owner!=null){if(owner.emitted)return;owner.emitted=true;}
+                var row=new LinkedHashMap<String,Object>();
+                row.put("schema","1");row.put("kind","npc_phase3_original_waits");
+                row.put("state",owner==null?"unavailable":owner.errors==0?"captured":"partial");
+                row.put("scope","Prior normal phase3 waits; fatal callback stops at the original shared bound");
+                row.put("original_bound_pass",false);row.put("original_bound_ticks","4000");
+                row.put("terminal_after_drops_now",Long.toString(now));row.put("terminal_stage_tick",Long.toString(stageTick));
+                row.put("terminal_used_at",Long.toString(usedAt));row.put("terminal_phase3_operands_evaluated",false);
+                row.put("calls",owner==null?null:Long.toString(owner.calls));row.put("normal_waits",owner==null?null:Long.toString(owner.normalWaits));
+                row.put("time_waits",owner==null?null:Long.toString(owner.reasons[0]));row.put("absorption_waits",owner==null?null:Long.toString(owner.reasons[1]));
+                row.put("auction_waits",owner==null?null:Long.toString(owner.reasons[2]));row.put("unclassified_waits",owner==null?null:Long.toString(owner.reasons[3]));
+                row.put("capture_errors",owner==null?null:Long.toString(owner.errors));row.put("omitted_rows",owner==null?null:Long.toString(owner.omitted));
+                row.put("counter_saturated",owner!=null&&owner.saturated);
+                row.put("first",owner==null?null:sample(owner.first));row.put("latest",owner==null?null:sample(owner.last));
+                String json=new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(row);
+                if(json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>8192||json.lines().anyMatch(line->line.length()>512)){
+                    LogUtils.getLogger().warn("HG_NPC_PHASE3_TERMINAL_UNAVAILABLE payload_bound");return;
+                }
+                LogUtils.getLogger().info("HG_NPC_PHASE3_TERMINAL {}",json);
+            }catch(Throwable ignored){try{LogUtils.getLogger().warn("HG_NPC_PHASE3_TERMINAL_UNAVAILABLE observer_failure");}catch(Throwable ignoredAgain){}}
         }
     }
     private NativeSocietyNpcAegisAcquisitionGameTests(){}

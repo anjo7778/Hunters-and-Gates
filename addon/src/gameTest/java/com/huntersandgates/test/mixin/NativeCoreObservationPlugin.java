@@ -11,8 +11,6 @@ public final class NativeCoreObservationPlugin implements IMixinConfigPlugin {
     public void onLoad(String name){}
     public boolean shouldApplyMixin(String target,String mixin){
         return Boolean.getBoolean("huntersgates.npcAegisAcquisition")
-            &&(!mixin.endsWith(".NativeSocietyCoreTargetObservationGameTests")
-                ||Boolean.getBoolean("huntersgates.npcCoreTargetAssignments"))
             &&(!(mixin.endsWith(".NativeSocietyCoreDamageObservationGameTests")
                     ||mixin.endsWith(".NativeSocietyCoreCombatObservationGameTests")
                     ||mixin.endsWith(".NativeCorePickupVerdictObservationMixin"))

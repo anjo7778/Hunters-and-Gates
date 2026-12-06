@@ -62,4 +62,5 @@ jobs:
             addon/build/slr-addon-client-*/client-evidence/result.json
             addon/build/slr-addon-client-*/client-evidence/slr_auras_on.png
             addon/build/slr-addon-client-*/client-evidence/slr_auras_off.png
+            addon/build/slr-addon-client-*/client-evidence/failure-frame.png
           if-no-files-found: warn

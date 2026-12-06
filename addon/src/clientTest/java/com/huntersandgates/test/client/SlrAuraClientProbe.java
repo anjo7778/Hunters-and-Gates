@@ -1,8 +1,7 @@
 package com.huntersandgates.test.client;
 
-import java.lang.reflect.Modifier;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Objects;
 import net.minecraft.client.CameraType;
@@ -12,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.ModList;
 import net.solocraft.api.vessel.VesselRegistry;
-import net.solocraft.init.SololevelingModKeyMappings;
 import net.solocraft.network.SololevelingModVariables;
 
 /** Optional rendered fixture only. Uses native key input, never grants a vessel or writes aura state. */
@@ -36,21 +34,16 @@ final class SlrAuraClientProbe {
 
     KeyMapping mapping() {
         if (key != null) return key;
-        var matches = new LinkedHashSet<KeyMapping>();
-        try {
-            for (var field : SololevelingModKeyMappings.class.getFields()) {
-                if (Modifier.isStatic(field.getModifiers()) && KeyMapping.class.isAssignableFrom(field.getType())) {
-                    var mapping = (KeyMapping) field.get(null);
-                    if (mapping != null && (field.getName().toLowerCase(java.util.Locale.ROOT).contains("aura")
-                            || mapping.getName().toLowerCase(java.util.Locale.ROOT).contains("aura")))
-                        matches.add(mapping);
-                }
-            }
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Cannot resolve native aura key", e);
-        }
-        require(matches.size() == 1, "Expected one native SLR aura key, found " + matches.size());
-        key = matches.iterator().next();
+        // Exact registered ID from the retained original client control
+        // inventory (run 47695665922, artifact 16007057013). The native
+        // translation is "Quick Skill: Aura"; the ID has no "aura" substring.
+        // Follow the actual mapping, including any user-selected key code.
+        var matches = Arrays.stream(mc.options.keyMappings)
+                .filter(mapping -> mapping.getName().equals("key.sololeveling.ability_4"))
+                .toList();
+        require(matches.size() == 1, "Expected one registered SLR Quick Skill: Aura, found " + matches.size());
+        key = matches.getFirst();
+        require(!key.isUnbound(), "Native aura mapping is unbound in disposable fixture");
         return key;
     }
 
@@ -101,7 +94,14 @@ final class SlrAuraClientProbe {
     void observeOff() {
         require(on && !visible(), "Native aura did not deactivate");
         off = true;
-        mc.options.setCameraType(originalCamera);
+    }
+
+    void restoreCamera() {
+        if (key != null) key.setDown(false);
+        if (originalCamera != null) {
+            mc.options.setCameraType(originalCamera);
+            originalCamera = null;
+        }
     }
 
     void verifyUnchanged(ServerPlayer player) {

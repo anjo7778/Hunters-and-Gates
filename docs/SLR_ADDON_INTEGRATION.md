@@ -244,3 +244,26 @@ coverage and exact runtime proof. The 1016/1016 logs are historical component
 evidence; the corrected workflow must run again on its exact source.
 The workflow now retains both original native XML/family reports even on
 failure. No test is removed or counted once when it runs multiple times.
+
+
+## Rendered native-input failure and narrow correction
+
+Run [47695665922](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47695665922)
+on 827d14911c433b8ade933ab505834c82692ab0d9 loaded the exact Auras archive but
+failed the native-input fixture: no native mapping name contained "aura".
+The retained original result (artifact 16007057013) contains the complete
+phase2_controls.original_snapshot.bindings inventory: the native ID is
+`key.sololeveling.ability_4`, label "Quick Skill: Aura", default
+`key.keyboard.b`, modifier NONE. The same identity is present in the
+restored controls. Use that exact registered mapping rather than a guessed
+field name, keep both on/off captures in the same third-person camera,
+and restore input/camera on success or failure.
+
+The previous progress reporter also called the completion hash witness
+on every running/failure receipt. Move it to a single explicit action
+after all original rendered checks and before shutdown; retain its result
+in the evidence map. This preserves strict once-per-stage verification
+rather than relaxing the verifier to ignore repeated or premature logs.
+The rendered workflow now retains the failure framebuffer too. The prior
+Gradle process exited successfully, but its client evidence was FAILED;
+do not treat it as a successful rendered qualification.

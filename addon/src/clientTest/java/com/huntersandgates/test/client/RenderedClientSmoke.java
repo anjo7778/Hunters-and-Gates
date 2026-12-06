@@ -169,6 +169,7 @@ public final class RenderedClientSmoke {
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final SlrAuraClientProbe auraTrial=new SlrAuraClientProbe(mc);
+    private Map<String,Map<String,String>> slrAddonCompletion=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
@@ -625,8 +626,9 @@ public final class RenderedClientSmoke {
             screenshot("slr_auras_on", -1);
             pressMapping("deactivate aura through native SLR key", auraTrial::mapping);
             waitFor("actual Auras client recognizes inactive aura", () -> !auraTrial.visible());
-            action("record inactive aura and restore camera", auraTrial::observeOff);
+            action("record inactive native aura", auraTrial::observeOff);
             screenshot("slr_auras_off", -1);
+            action("restore original camera after comparable aura captures", auraTrial::restoreCamera);
             serverAction("aura input preserves native vessel and progression", auraTrial::verifyUnchanged);
         }
         serverAction("enable real modern HUD in disposable native fixture",p->{
@@ -1689,6 +1691,9 @@ public final class RenderedClientSmoke {
                     "Missing a synchronized construct renderer in actual world frames");
             check(screenshots.size() >= 8, "Missing client frame evidence");
         });
+        if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
+            action("verify exact SLR trial runtime at completion", () ->
+                    slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
         action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
 
@@ -5564,6 +5569,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
+        auraTrial.restoreCamera();
         NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
@@ -5597,8 +5603,10 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
+            // Running/failure receipts must not manufacture a completion
+            // witness or repeatedly hash the archive at every client step.
             if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
-                evidence.put("slr_addon_runtime",com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
+                evidence.put("slr_addon_runtime",slrAddonCompletion);
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_gallery_color_evidence",galleryColorEvidence);

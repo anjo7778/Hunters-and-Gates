@@ -5,24 +5,31 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.city.infrastructure.MunicipalPowerFixtures;
 import com.huntersandgates.city.infrastructure.MunicipalWaterFixtures;
+import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** The original public facility barrel is the worksite's material inventory.
  * No stock is created from a treasury payment. Versioned utility and approved
- * full-block structural cells use this contract; other repairs retain theirs. */
+ * structural-repair cohort use this contract; earlier policies retain theirs. */
 public final class MunicipalRepairSupply {
-    record Required(Item item,BlockState replacement){}
+    record Required(Item item,BlockState replacement,int count){
+        Required(Item item,BlockState replacement){this(item,replacement,1);}
+        Required{if(item==null||item==Items.AIR||replacement==null||count<1||count>2)throw new IllegalArgumentException("Invalid finite repair material");}
+    }
     record Input(BlockPos locker,BarrelBlockEntity barrel,int slot,Required required){}
     private MunicipalRepairSupply(){}
 
@@ -41,16 +48,26 @@ public final class MunicipalRepairSupply {
                 ||!RepairMaterialPolicy.structural(BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString()))return null;
         return original.getBlock();
     }
-    static boolean required(InfrastructurePlan.Facility f,BlockPos pos){return expected(f,pos)!=null;}
+    /** Every recorded repair in the supplied structural cohort must resolve
+     * a finite material. Unsupported records must never use the legacy branch. */
+    static boolean required(InfrastructurePlan.Facility f,BlockPos pos){return f.municipalStructuralRepairPilot()||expected(f,pos)!=null;}
     static Required requiredItem(InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
+        if(original==null||original.isAir()||original.hasBlockEntity()||!original.getFluidState().isEmpty())return null;
         Block expected=expected(f,pos);
-        if(expected==null)return null;
+        if(expected==null&&!f.municipalStructuralRepairPilot())return null;
+        if(!f.footprint().contains(pos.getX(),pos.getZ())||pos.getY()<f.minimumY()||pos.getY()>f.maximumY()
+                ||com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(f,pos)!=null)return null;
         // A cauldron item does not contain water. A destroyed cistern is
         // reconstructed dry and needs an actual separate refill.
-        if(expected==Blocks.WATER_CAULDRON&&(original.is(Blocks.WATER_CAULDRON)||original.is(Blocks.CAULDRON)))
+        if((expected==Blocks.WATER_CAULDRON||f.municipalStructuralRepairPilot()&&original.is(Blocks.WATER_CAULDRON))
+                &&(original.is(Blocks.WATER_CAULDRON)||original.is(Blocks.CAULDRON)))
             return new Required(Items.CAULDRON,Blocks.CAULDRON.defaultBlockState());
-        if(!original.is(expected)||original.hasBlockEntity()||!original.getFluidState().isEmpty()||expected.asItem()==Items.AIR)return null;
-        return new Required(expected.asItem(),original);
+        if(expected!=null&&!original.is(expected))return null;
+        var item=original.getBlock().asItem();
+        if(!(item instanceof BlockItem blockItem)||blockItem.getBlock()!=original.getBlock()
+                ||!BuiltInRegistries.ITEM.getKey(item).toString().equals(RepairMaterialPolicy.itemFor(BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString())))return null;
+        int count=original.getBlock() instanceof SlabBlock&&original.getValue(SlabBlock.TYPE)==SlabType.DOUBLE?2:1;
+        return new Required(item,original,count);
     }
     public static BlockPos locker(InfrastructurePlan.Facility f){
         var box=f.footprint();
@@ -77,36 +94,55 @@ public final class MunicipalRepairSupply {
         Required required=requiredItem(f,pos,original);
         if(required==null)return null;
         BarrelBlockEntity barrel=storage(level,state,f);
-        if(barrel==null)return null;
+        if(barrel==null||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(barrel),required.item())<required.count())return null;
         for(int slot=0;slot<barrel.getContainerSize();slot++)
             if(matches(barrel.getItem(slot),required.item()))return new Input(locker(f),barrel,slot,required);
         return null;
     }
-    /** Reserve exactly one ordinary native item before the real world write.
-     * All operations run on the server thread. Failed writes return that item,
-     * preferring its original slot, without overwriting a changed stack. */
+    /** Reserve the exact ordinary native quantity before the real world write.
+     * All operations run on the server thread. A failed legacy utility write
+     * returns its item, preferring the original slot without overwriting stock. */
     static boolean consumeForWrite(ServerLevel level,Input input,BooleanSupplier write){
         return consumeForWrite(level,input,ItemStack.EMPTY,write);
+    }
+    /** The supplied cohort can leave a changed native fragment that cannot be
+     * rolled back safely. That actual material keeps its input; failed work
+     * still receives no fee or cursor credit. This transient outcome also
+     * remains available when the native writer throws. */
+    static boolean consumeForWrite(ServerLevel level,Input input,MunicipalRepairUnit.WriteAttempt write){
+        return consumeForWrite(level,input,ItemStack.EMPTY,
+                ()->write.write()==MunicipalRepairUnit.WriteOutcome.COMPLETED,
+                ()->write.outcome()==MunicipalRepairUnit.WriteOutcome.ROLLED_BACK);
     }
     /** A native recipe remainder, such as a bucket, must fit before work.
      * Ordinary block repairs continue to use the no-remainder overload. */
     static boolean consumeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write){
+        return consumeForWrite(level,input,remainder,write,()->true);
+    }
+    private static boolean consumeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write,BooleanSupplier refundFailure){
         if(input==null||!level.getServer().isSameThread()||!level.hasChunkAt(input.locker())
                 ||level.getBlockEntity(input.locker())!=input.barrel()
                 ||!matches(input.barrel().getItem(input.slot()),input.required().item()))return false;
-        if(!remainder.isEmpty()){
-            var after=MunicipalRawSupply.snapshot(input.barrel());var held=after.get(input.slot());
-            after.set(input.slot(),held.getCount()==1?ItemStack.EMPTY:held.copyWithCount(held.getCount()-1));
-            if(!MunicipalRawSupply.insert(after,remainder))return false;
+        var before=MunicipalRawSupply.snapshot(input.barrel());var after=new ArrayList<>(before);
+        int left=input.required().count();
+        for(int offset=0;offset<after.size()&&left>0;offset++){
+            int slot=(input.slot()+offset)%after.size();var held=after.get(slot);
+            if(!matches(held,input.required().item()))continue;
+            int used=Math.min(left,held.getCount());left-=used;
+            after.set(slot,used==held.getCount()?ItemStack.EMPTY:held.copyWithCount(held.getCount()-used));
         }
-        ItemStack reserved=input.barrel().removeItem(input.slot(),1);
-        if(reserved.isEmpty())return false;
+        if(left!=0)return false;
+        if(!remainder.isEmpty()&&!MunicipalRawSupply.insert(new ArrayList<>(after),remainder))return false;
+        if(!MunicipalRawSupply.unchanged(input.barrel(),before))return false;
+        // These exact plain items leave the real inventory before native work.
+        // The saved courier remains one item; a double slab can take two trips.
+        MunicipalRawSupply.commit(input.barrel(),before,after);
+        ItemStack reserved=new ItemStack(input.required().item(),input.required().count());
         boolean completed=false;
         try{
-            if(!matches(reserved,input.required().item())||reserved.getCount()!=1)return false;
             completed=write.getAsBoolean();return completed;
         }finally{
-            if(!completed)refund(level,input,reserved);
+            if(!completed){if(refundFailure.getAsBoolean())refund(level,input,reserved);}
             else if(!remainder.isEmpty())refund(level,input,remainder.copy());
             if(!input.barrel().isRemoved())input.barrel().setChanged();
         }
@@ -148,6 +184,6 @@ public final class MunicipalRepairSupply {
         if(required==null)return "Original block state has no supported material-backed repair.";
         String item=BuiltInRegistries.ITEM.getKey(required.item()).toString();
         var locker=locker(f);
-        return (prepare(level,state,f,pos,original)==null?"Awaiting ":"Available: ")+item+" ×1; public supply barrel "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+"."+(required.replacement().is(Blocks.CAULDRON)?" Refill the repaired cistern separately.":"");
+        return (prepare(level,state,f,pos,original)==null?"Awaiting ":"Available: ")+item+" ×"+required.count()+"; public supply barrel "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+"."+(required.replacement().is(Blocks.CAULDRON)?" Refill the repaired cistern separately.":"");
     }
 }

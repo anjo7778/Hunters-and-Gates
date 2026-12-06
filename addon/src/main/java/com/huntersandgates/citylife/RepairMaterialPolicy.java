@@ -3,7 +3,7 @@ package com.huntersandgates.citylife;
 import java.util.Map;
 import java.util.Set;
 
-/** Bounded quotes for exactly one plain native utility replacement item.
+/** Bounded quotes for plain native original construction materials.
  * Prices are provisional game balance, not resource generation. */
 final class RepairMaterialPolicy {
     private static final Map<String,Long> PRICES=Map.ofEntries(
@@ -11,7 +11,22 @@ final class RepairMaterialPolicy {
             Map.entry("minecraft:iron_block",72L),Map.entry("minecraft:iron_bars",8L),Map.entry("minecraft:cauldron",56L),
             Map.entry("minecraft:white_concrete",8L),Map.entry("minecraft:gray_concrete",8L),
             Map.entry("minecraft:smooth_stone",6L),Map.entry("minecraft:smooth_quartz",12L),
-            Map.entry("minecraft:light_blue_stained_glass",8L),Map.entry("minecraft:water_bucket",26L));
+            Map.entry("minecraft:light_blue_stained_glass",8L),Map.entry("minecraft:water_bucket",26L),
+            // Original authored non-container materials. There is no default
+            // quote for an arbitrary registry item or a replacement container.
+            Map.entry("minecraft:smooth_quartz_slab",4L),Map.entry("minecraft:smooth_stone_slab",4L),
+            Map.entry("minecraft:smooth_quartz_stairs",10L),Map.entry("minecraft:iron_door",64L),
+            Map.entry("minecraft:sea_lantern",24L),Map.entry("minecraft:crafting_table",8L),
+            Map.entry("minecraft:oak_fence",4L),Map.entry("minecraft:oak_stairs",4L),
+            Map.entry("minecraft:oak_log",4L),Map.entry("minecraft:oak_pressure_plate",4L),
+            Map.entry("minecraft:bookshelf",12L),Map.entry("minecraft:smithing_table",16L),
+            Map.entry("minecraft:anvil",72L),Map.entry("minecraft:flower_pot",6L),
+            Map.entry("minecraft:azalea_leaves",2L),Map.entry("minecraft:dandelion",2L),
+            Map.entry("minecraft:dirt",2L),Map.entry("minecraft:grass_block",4L),
+            Map.entry("minecraft:stone",4L),Map.entry("minecraft:polished_andesite",4L),
+            Map.entry("minecraft:yellow_concrete",8L),Map.entry("minecraft:lodestone",32L),
+            Map.entry("minecraft:target",8L),Map.entry("minecraft:redstone_lamp",16L),
+            Map.entry("minecraft:reinforced_deepslate",32L));
     private static final Set<String> STRUCTURE=Set.of("minecraft:white_concrete","minecraft:gray_concrete",
             "minecraft:smooth_stone","minecraft:smooth_quartz","minecraft:light_blue_stained_glass");
     static boolean structural(String item){return item!=null&&STRUCTURE.contains(item);}

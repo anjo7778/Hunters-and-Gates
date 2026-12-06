@@ -38,6 +38,12 @@ final class CityRepairProcurement {
                 ?MunicipalWaterMaintenance.required(f,position)?new MunicipalRepairSupply.Required(Items.WATER_BUCKET,MunicipalWaterMaintenance.filled()):null
                 :block==null?null:MunicipalRepairSupply.requiredItem(f,position,block);
         if(required==null)return null;
+        if(job.work==RepairWork.RESTORE_BLOCK&&f.municipalStructuralRepairPilot()){
+            var unit=MunicipalRepairUnit.resolve(f,position,required.replacement());
+            // An incompatible partial unit is an inspection hold, not a new
+            // material demand. Existing unpaid cargo takes the return path.
+            if(unit==null||level.hasChunkAt(position)&&!MunicipalRepairUnit.needsWork(level,unit))return null;
+        }
         String item=BuiltInRegistries.ITEM.getKey(required.item()).toString();
         if(!item.equals(job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(original.block())))return null;
         return new Destination(job,f,position,required,item);
@@ -60,7 +66,12 @@ final class CityRepairProcurement {
                 &&RepairMaterialPolicy.canPay(state.publicBalance(f.countryId()),company.cash,company.totalSales,item);
     }
     static boolean alreadySupplied(ServerLevel level,CityLifeState state,Destination d){
-        return slot(MunicipalRepairSupply.storage(level,state,d.facility()),d.required().item())>=0;
+        return missingSupply(level,state,d)==0;
+    }
+    static int missingSupply(ServerLevel level,CityLifeState state,Destination d){
+        var stock=MunicipalRepairSupply.storage(level,state,d.facility());
+        int available=stock==null?0:MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),d.required().item());
+        return Math.max(0,d.required().count()-available);
     }
     static boolean request(ServerLevel level,CityLifeState state,RepairJob job){
         if(job.repairCargo!=null)return true;
@@ -119,7 +130,8 @@ final class CityRepairProcurement {
     static boolean needsWork(ServerLevel level,Destination d){
         return d!=null&&level.hasChunkAt(d.position())&&level.getBlockEntity(d.position())==null
                 &&(d.job().work==RepairWork.WATER_REFILL?MunicipalWaterMaintenance.needsWater(level.getBlockState(d.position()))
-                    :level.getBlockState(d.position()).isAir());
+                    :d.facility().municipalStructuralRepairPilot()?MunicipalRepairUnit.needsWork(level,MunicipalRepairUnit.resolve(d.facility(),d.position(),d.required().replacement()))
+                        :level.getBlockState(d.position()).isAir());
     }
     private static boolean stillNeeded(ServerLevel level,Destination d,RepairCargo cargo){
         return d!=null&&d.job().cursor==cargo.cursor()&&d.item().equals(cargo.item())

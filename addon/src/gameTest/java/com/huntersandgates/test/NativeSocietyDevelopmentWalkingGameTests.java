@@ -147,11 +147,12 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                 body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"Native path probe body is available");
                 // One declared component spawn at the failed doorway cell;
                 // ordinary native gravity establishes support on a later tick.
-                body.setNoAi(true);initial=Vec3.atBottomCenterOf(point.offset(4,-5,0));body.setPos(initial);
+                initial=Vec3.atBottomCenterOf(point.offset(4,-5,0));body.setPos(initial);
                 helper.assertTrue(level.addFreshEntity(body),"The native path probe starts once beside the original three-block wall");
                 return;
             }
             if(!body.onGround())return;
+            Vec3 queryPosition=body.position();
             var wall=point.offset(3,-2,0);var floor=point.offset(0,-5,-1);
             var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,net.minecraft.world.entity.Entity.class);safe.setAccessible(true);
             helper.assertTrue(level.getBlockState(wall.below()).is(Blocks.WHITE_CONCRETE)
@@ -179,7 +180,7 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             var navigate=CityDevelopment.class.getDeclaredMethod("navigate",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);navigate.setAccessible(true);
             navigate.invoke(null,level,body,target,point);
             helper.assertTrue(exactPath(body.getNavigation().getPath(),selected),"The original movement owner receives the selected reachable path rather than its stale partial route");
-            helper.assertTrue(body.position().equals(initial)&&project.cursor()==first&&project.escrow()==reserved
+            helper.assertTrue(body.position().equals(queryPosition)&&project.cursor()==first&&project.escrow()==reserved
                     &&fixture.state.totalGold()==funds&&level.getBlockState(point).isAir(),
                     "Path selection neither relocates the native body nor places, consumes or pays for a construction step");
             close();helper.succeed();

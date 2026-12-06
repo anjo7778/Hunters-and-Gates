@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
+import java.util.ArrayList;
 import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,6 +61,7 @@ final class CityRepairCrew {
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))
                 &&(job.work()!=RepairWork.WATER_REFILL||MunicipalWaterMaintenance.required(f,point(job)))
+                &&(job.work()==RepairWork.WATER_REFILL||MunicipalRepairSupply.requiredItem(f,point(job),CityReconstruction.restore(job.blocks.get(job.cursor)))!=null)
                 &&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
                 &&(worker.trip==null||job.facility.equals(worker.destination)
                     ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination));
@@ -126,11 +128,15 @@ final class CityRepairCrew {
         if(body==null||!body.isAlive()||body.isRemoved()||body.isPassenger()||body.level()!=level
                 ||!level.hasChunkAt(body.blockPosition())||!level.hasChunkAt(target)
                 ||!facility.usableBounds().contains(body.position())||body.distanceToSqr(Vec3.atCenterOf(target))>36)return false;
-        for(int x=Math.floorDiv(Math.min(body.getBlockX(),target.getX()),16);x<=Math.floorDiv(Math.max(body.getBlockX(),target.getX()),16);x++)
-            for(int z=Math.floorDiv(Math.min(body.getBlockZ(),target.getZ()),16);z<=Math.floorDiv(Math.max(body.getBlockZ(),target.getZ()),16);z++)
-                if(!level.hasChunk(x,z))return false;
+        if(!loadedBetween(level,body.blockPosition(),target))return false;
         var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
+    }
+    private static boolean loadedBetween(ServerLevel level,BlockPos first,BlockPos last){
+        for(int x=Math.floorDiv(Math.min(first.getX(),last.getX()),16);x<=Math.floorDiv(Math.max(first.getX(),last.getX()),16);x++)
+            for(int z=Math.floorDiv(Math.min(first.getZ(),last.getZ()),16);z<=Math.floorDiv(Math.max(first.getZ(),last.getZ()),16);z++)
+                if(!level.hasChunk(x,z))return false;
+        return true;
     }
     /** Preserve real nearby movement; a blocked path leaves the job waiting.
      * No teleport, creation of a second body, forced chunk or simulated repair. */
@@ -155,17 +161,29 @@ final class CityRepairCrew {
         // Material-backed floors and ceilings need an adjacent safe stance at
         // a different elevation. Search only this loaded reserved building;
         // native navigation still decides whether the actual route is usable.
-        BlockPos best=null;double closest=Double.POSITIVE_INFINITY;
+        var candidates=new ArrayList<BlockPos>();
         int[] rises=facility.municipalStructuralRepairPilot()?new int[]{0,1,-1,-2,-3,-4}:new int[]{0};
         for(int rise:rises)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=2;distance<=4;distance++){
             var approach=target.relative(direction,distance).above(rise);
             var feet=Vec3.atBottomCenterOf(approach);
             if(!facility.usableBounds().contains(feet)||feet.distanceToSqr(Vec3.atCenterOf(target))>36
-                    ||!CityLifeService.safeSpawn(level,approach,body))continue;
-            double score=body.distanceToSqr(feet);
-            if(score<closest){closest=score;best=approach;}
+                    ||!CityLifeService.safeSpawn(level,approach,body)||!loadedBetween(level,approach,target))continue;
+            var hit=level.clip(new ClipContext(feet.add(0,body.getEyeHeight(),0),Vec3.atCenterOf(target),
+                    ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+            if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(target))continue;
+            candidates.add(approach);
         }
-        if(best!=null){HunterCityTravel.navigateTransit(level,body,best);return true;}
+        candidates.sort(Comparator.comparingDouble(pos->body.distanceToSqr(Vec3.atBottomCenterOf(pos))));
+        for(var best:candidates){
+            var reachable=body.getNavigation().createPath(best,0);
+            if(reachable==null||!reachable.canReach()||!reachable.getTarget().equals(best)||reachable.getEndNode()==null
+                    ||!reachable.getEndNode().asBlockPos().equals(best))continue;
+            var active=body.getNavigation().getPath();
+            if(active!=null&&!active.getTarget().equals(best))body.getNavigation().stop();
+            // A broad transit radius can stop behind the valve that obscures
+            // the cistern. The existing native worksite arrival remains exact.
+            HunterCityTravel.navigateTransit(level,body,best,.25);return true;
+        }
         body.getNavigation().stop();return true;
     }
 }

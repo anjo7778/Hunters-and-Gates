@@ -8,7 +8,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -262,8 +261,11 @@ public final class CityDevelopment {
         if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
                 &&present(level,body,block))return feet;
         var candidates=new ArrayList<BlockPos>();
-        for(int rise=0;rise>=-5;rise--)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=1;distance<=4;distance++){
-            var pos=block.relative(direction,distance).above(rise);
+        // Corner work can be attended from an interior diagonal floor even
+        // when the cardinal lines contain walls or exterior forecourts.
+        for(int rise=0;rise>=-5;rise--)for(int dz=-4;dz<=4;dz++)for(int dx=-4;dx<=4;dx++){
+            if(dx==0&&dz==0)continue;
+            var pos=block.offset(dx,rise,dz);
             if(!target.footprint().contains(pos.getX(),pos.getZ())||!CityLifeService.safeSpawn(level,pos,body)
                     ||Vec3.atBottomCenterOf(pos).distanceToSqr(Vec3.atCenterOf(block))>36)continue;
             var eye=Vec3.atBottomCenterOf(pos).add(0,body.getEyeHeight(),0);

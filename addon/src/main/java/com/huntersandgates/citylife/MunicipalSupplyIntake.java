@@ -54,7 +54,7 @@ public final class MunicipalSupplyIntake {
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
             if(desired<=0)continue;
-            if(item.equals(d.item()))finished++;
+            if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0
                     &&!MunicipalRepairProduction.available(level,state,source,d.item()))
                 inputTarget=Math.max(inputTarget,desired);

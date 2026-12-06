@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "kind": "conditional_installed_offset_getter_static_recovery_plan",
+  "status": "UNSELECTED_MISSING_REVIEWED_EXTRACTION_ADAPTER",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "decision": {
+    "trigger": "Root may select this work only if the fully preserved actual ad4 report and same-call rider prefix leave the installed offset getter's normal null/offset decision as a material unresolved discriminator.",
+    "current_result": "Existing immutable dependency acquisition and bounded text transport can be reused as components. No complete reviewed installed-MTR class decoder or hosted class-disassembly adapter was located in the inspected packages; there is no ready end-to-end extraction to launch.",
+    "current_diagnostic_source": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "current_run": 47562980461,
+    "current_job": 145808269739,
+    "outcome": null,
+    "actual_prefix": null,
+    "selected": false,
+    "priority": "Actual preserved ad4 evidence supersedes this conditional preparation."
+  },
+  "exact_target": {
+    "lock_file": {
+      "path": "addon/dependencies.lock.json",
+      "immutable_ref": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+      "size_bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    },
+    "locked_artifact": {
+      "name": "Minecraft Transit Railway",
+      "projectID": 266707,
+      "fileID": 8371973,
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "size": 110673298,
+      "side": "both",
+      "runtimeGroup": "transport",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
+    },
+    "installed_provenance": {
+      "size_bytes": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    "class": {
+      "member": "org/mtr/client/VehicleRidingMovement.class",
+      "size_bytes": 19746,
+      "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73"
+    },
+    "method_name": "getRidingVehicleCarNumberAndOffset",
+    "parameter_kind": "one long argument",
+    "return_descriptor": null,
+    "method_code_hash": null,
+    "normal_null_conditions": null,
+    "limits": "A caller's method name and long argument do not authenticate the getter body. Return descriptor and complete control flow must come from the exact pinned class if extraction is later authorized."
+  },
+  "existing_components": {
+    "dependency_acquisition": {
+      "fetcher": {
+        "path": "tools/fetch_addon_dependencies.py",
+        "size_bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+      },
+      "packlib": {
+        "path": "tools/packlib.py",
+        "immutable_ref": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+        "size_bytes": 36561,
+        "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+        "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+      },
+      "reuse": "The existing packlib._curseforge row validation and packlib.mod_bytes hash/size/ZIP verification are the minimal candidate acquisition components. The pinned 110673298-byte MTR JAR fits the existing 128 MiB file limit.",
+      "limitation": "fetch_addon_dependencies.py has no single-mod CLI; prepare() selects a required set or the whole pack. A future single-row adapter would need its own exact source review. This plan does not authorize calling either function or downloading anything."
+    },
+    "hosted_wrapper_and_text_transport": {
+      "contract": {
+        "size_bytes": 13865,
+        "sha256": "905eb53740a9e607c68b48895397514e961110bfa30e896640a62b4c3ab9ac73",
+        "git_blob": "e591f20ec95b173fd58744c428df05723e7642bd"
+      },
+      "workflow": {
+        "path": ".github/workflows/phase6-pinned-io-source-result.yml",
+        "size_bytes": 39880,
+        "sha256": "2e29773610ff97b09afd4df497ea8e6e5add9c79fc5ecd94764cb959265fff0f",
+        "git_blob": "4c41de46bdd5b1c090198264e6640929a1c22468"
+      },
+      "producer": {
+        "size_bytes": 24274,
+        "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+        "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+      },
+      "decoder": {
+        "size_bytes": 33186,
+        "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+        "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+      },
+      "peer_references": {
+        "producer": "c08a8fc8357490cbbcb9b86ab4492579d5794aad",
+        "decoder": "8e438c7885c424daad066414841737bfad39e8c9"
+      },
+      "reusable_parts": [
+        "Immutable source/sole-parent/checkout binding",
+        "Pinned checkout, Python and Java 21 actions; 30-minute job and 90-day retention",
+        "Stopped-process/EOF/overflow/reader-error custody and bounded complete text hashing",
+        "Existing 768-character base64 frames, full identity/footer verification and explicit omission reporting"
+      ],
+      "existing_text_bounds": {
+        "selected_text_member_bytes": 2097152,
+        "portable_total_bytes": 4194304,
+        "receipt_bytes": 262144,
+        "materialization_log_bytes": 4194304,
+        "shutdown_seconds": 10
+      },
+      "non_drop_in_reason": "The exact producer requires :createMinecraftArtifacts, a fixed sourcesWithNeoForge.zip, 20 Java-source selectors and a 16 MiB source archive limit. The decoder requires javap_used=false and original_java_source roles. It cannot truthfully read a 110673298-byte MTR JAR or accept disassembly by changing only a selector or ready flag.",
+      "prior_outcome": "The inspected historical source-recovery episode did not yield an accepted exact historical source archive. Its protocol provenance is not proof of an MTR extraction result."
+    }
+  },
+  "minimum_conditional_sequence": [
+    "Root first reviews actual ad4 prefix evidence and explicitly selects static recovery only if the installed getter remains decision-relevant.",
+    "Freeze a ready-false source-only adapter based on the exact existing wrapper/producer/decoder; bind the current immutable lock and acquisition code. Preserve the reviewed text transport rather than introducing a new framing or decoder protocol.",
+    "If separately authorized later, acquire only the unique locked MTR row through the existing bounded acquisition function. Require exact JAR length, SHA-256 and ZIP validity before reading any class.",
+    "Select exactly org/mtr/client/VehicleRidingMovement.class; reject missing or duplicate entries and require its complete CRC-valid 19746 bytes and SHA-256 9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73.",
+    "Use an independently reviewed static class decoder/disassembly adapter, whose durable source locator is currently missing. Require the full declaration, descriptor, all code/branches and exception table for the unique getter. If the retained tool requires full-class text, retain that complete bounded output and derive the method span afterward. No guessed return descriptor or upstream replacement is acceptable.",
+    "Preserve complete receipt, stopped-process result and bounded original generated text through the existing framing. Rehash all saved text before interpretation; any mismatch, overflow, incomplete body, ambiguous overload or missing extraction adapter is a closed failure, not a getter result."
+  ],
+  "missing_before_executable_proposal": [
+    "No saved original pure-Python class-decoder script or complete approved hosted class-disassembly adapter was located; CI's retained handoff also supplied no additional locator.",
+    "The exact single-artifact selector/command/decoder role delta has not been authored, reviewed or approved.",
+    "No helper commit/tree/branch, run, job, acquisition budget, artifact, generated text identity or outcome has been assigned."
+  ],
+  "preservation": {
+    "availability_claim_scope": "No additional body locator was found in the inspected durable metadata only; not a global nonexistence proof.",
+    "inventory_receipt": {
+      "size_bytes": 7914,
+      "sha256": "25390dd8ff492481e164e063131a7a3891f2c94a0fc261f627b12ffa1321d266",
+      "git_blob": "20aa58576317db0bd6c4adfc4b6332ab0e275a3f"
+    },
+    "selected_native_disassembly": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+    "selected_native_binding": "e93a3257e4c0266a181b5423c69ec0841b26d69f",
+    "excluded_equivalence": "Upstream 14e4 and supporting 017dcb are not installed-class equivalence and cannot answer the installed getter's normal-return conditions.",
+    "additional_installed_class_body_located": false
+  },
+  "source_inputs": [
+    {
+      "key": "pinned_source_producer",
+      "size_bytes": 24274,
+      "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+      "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+    },
+    {
+      "key": "pinned_source_decoder",
+      "size_bytes": 33186,
+      "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+      "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+    },
+    {
+      "key": "existing_source_contract",
+      "size_bytes": 13865,
+      "sha256": "905eb53740a9e607c68b48895397514e961110bfa30e896640a62b4c3ab9ac73",
+      "git_blob": "e591f20ec95b173fd58744c428df05723e7642bd"
+    },
+    {
+      "key": "existing_source_workflow",
+      "size_bytes": 39880,
+      "sha256": "2e29773610ff97b09afd4df497ea8e6e5add9c79fc5ecd94764cb959265fff0f",
+      "git_blob": "4c41de46bdd5b1c090198264e6640929a1c22468"
+    },
+    {
+      "key": "modern_reader_pin_source",
+      "size_bytes": 29272,
+      "sha256": "3df1e756f6e18c952b7686ff65343598ee6487b8dbbf8693f76c1287553cdaa2",
+      "git_blob": "46547b535e74c4be2539210117314ccf4bac7793"
+    },
+    {
+      "key": "pinned_dependency_fetcher",
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "key": "dependency_lock",
+      "size_bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    },
+    {
+      "key": "packlib",
+      "size_bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "key": "installed_provenance",
+      "size_bytes": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    }
+  ],
+  "validation": {
+    "checker": {
+      "size_bytes": 4907,
+      "sha256": "b0350b49cf951a11600c92cde657d426dc7528919873c6c9de43abec23457034",
+      "git_blob": "8500e16421dfccd011875261f86f98efc5e4dee1"
+    },
+    "proof": {
+      "size_bytes": 3644,
+      "sha256": "e962dab7ec0595bc6dd86513b6d39d2c0546c1e78589c8347ab0d6582f361365",
+      "git_blob": "9a0fdeece1b18df0e8ba586465861e25a5855b08"
+    },
+    "checks": 38,
+    "scope": "Immutable text/metadata checks only. No complete adapter or execution is certified."
+  },
+  "actions": {
+    "saved_git_text_reads": true,
+    "immutable_plan_blobs": true,
+    "dependency_download": false,
+    "original_endpoint": false,
+    "retained_copy_endpoint": false,
+    "binary_git_fetch": false,
+    "new_source_archive": false,
+    "jvm_or_javap": false,
+    "native_world": false,
+    "parser_invocation": false,
+    "tree_or_ref_action": false,
+    "budget_allocation": false,
+    "launch": false,
+    "production_or_fixture_edit": false
+  }
+}

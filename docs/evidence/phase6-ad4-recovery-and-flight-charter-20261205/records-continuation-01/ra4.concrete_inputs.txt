@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "independent_ra4_actual_tree_peer_inputs",
+  "utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": [
+    {
+      "key": "plan",
+      "identity": {
+        "size_bytes": 3295391,
+        "sha256": "4e649ef8dc6f1b26bcdde2b40f28186284e3b7754fcd8f603c897a93d363de2e",
+        "git_blob": "9d020b4240f13ba230fc46d32644f1db13604e5f"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/9d020b4240f13ba230fc46d32644f1db13604e5f",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "root_proof",
+      "identity": {
+        "size_bytes": 1716,
+        "sha256": "bc8186a0ed9be0736d0df9073cb613a21fe5628ebf0d0c860ba63e511d111912",
+        "git_blob": "51d8ff8c234018747c9ef3b2496da921b9278311"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/51d8ff8c234018747c9ef3b2496da921b9278311",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "source_manifest",
+      "identity": {
+        "size_bytes": 889,
+        "sha256": "044a1b75f44117ae59e4519fed5aa68d35cb269c6dd041bcec54bb9e6adb376a",
+        "git_blob": "a5b366122b96b5218e93090c9bb1c0118077dac4"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/a5b366122b96b5218e93090c9bb1c0118077dac4",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "contract",
+      "identity": {
+        "size_bytes": 2840,
+        "sha256": "9303e202ab5ecc3754a4eb002b7fc266076b54d47962010346774fd9eaad4215",
+        "git_blob": "f1104c17fbee8d9c88942869088090d5626fd5bd"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/f1104c17fbee8d9c88942869088090d5626fd5bd",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "candidate_commit_api",
+      "identity": {
+        "size_bytes": 1231,
+        "sha256": "2cda1801d8dffa2a74e28bb6d2be824e7efa482394d57684dde7955f2281d90c",
+        "git_blob": "e529f2f26f10dce951eb89de73680f0bedce5304"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "parent_commit_api",
+      "identity": {
+        "size_bytes": 1238,
+        "sha256": "05f8a756c51134d22a9a59062293768ff8a98c07601f3ba34d3e62d5c159e34e",
+        "git_blob": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "candidate_tree_api",
+      "identity": {
+        "size_bytes": 2432306,
+        "sha256": "84d4286f763815f80c3c1fd0bfe9cd8f86733309ebf3155e5fbe8e8fb4b590f2",
+        "git_blob": "a3658f685f021daa8ab6cd75ee7aa214f5f97f0b"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/278c69fd8879230932b1351ef615a0c1f0c53b91?recursive=1",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "parent_tree_api",
+      "identity": {
+        "size_bytes": 2432036,
+        "sha256": "116900457803e3d3aa46224f3b5c5c911514e5cf02232819a2f3e10d63747803",
+        "git_blob": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/15c459566f0d7ca062353745132aa289043fa442?recursive=1",
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "ready_spec",
+      "identity": {
+        "size_bytes": 1953,
+        "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+        "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+      },
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "ready_workflow",
+      "identity": {
+        "size_bytes": 41782,
+        "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+        "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+      },
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "producer",
+      "identity": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "decoder",
+      "identity": {
+        "size_bytes": 35954,
+        "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+        "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+      },
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "source_peer",
+      "identity": {
+        "size_bytes": 5969,
+        "sha256": "e4491f2a567061d3c2bd541437cbdcf65cdec1e6dad3cce582925d5d18aac7d1",
+        "git_blob": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff"
+      },
+      "complete_body_readback_exact": true
+    },
+    {
+      "key": "source_proof",
+      "identity": {
+        "size_bytes": 16594,
+        "sha256": "b06ca51b31950c2f0b35e7add2fa94f894da3b4e8b9bd731f3e6845b1a96ca56",
+        "git_blob": "7c688e2ae337ceeb86f6e43ec149510a3da645b4"
+      },
+      "complete_body_readback_exact": true
+    }
+  ],
+  "scope": "Complete saved source/plan and independently fetched complete immutable commit/tree API bodies. No original/artifact/log endpoint or tree/ref mutation."
+}

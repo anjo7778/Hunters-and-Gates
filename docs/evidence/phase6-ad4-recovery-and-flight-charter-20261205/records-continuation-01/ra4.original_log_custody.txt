@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "complete-original-job-log-preservation",
+  "owner": "/root",
+  "run_id": 47572657449,
+  "job_id": 145838792922,
+  "original": {
+    "size_bytes": 339350,
+    "sha256": "1c712316066e20ed0c9fe75976c72c84f89177edaf3c03da5335c8dd02eeb308",
+    "git_blob": "5717537847536116cb6f0a208b1b03338e9d2838"
+  },
+  "whole_body_unmodified": true,
+  "full_readback_exact": true,
+  "original_endpoint_requests": 1,
+  "retry_allowed": false,
+  "intent": {
+    "size_bytes": 917,
+    "sha256": "51a3c439b01368f5f5d969036334b4e9f2d89a2fe9b0a7955f3483918bca1368",
+    "git_blob": "bdca19994416fb81ea78462c216f523c6a7978ff"
+  },
+  "consumed": {
+    "size_bytes": 499,
+    "sha256": "abdb6c4a14ddbf717560f7d544216bb1bc2748b26ccfbefc6606f6d49ff68762",
+    "git_blob": "9e2db9dbd14a8cfaa29e1344242b8b85f81d4e89"
+  },
+  "pre_request_custody": {
+    "size_bytes": 142340,
+    "sha256": "a492cc90676969797f383f296510e42b1e84430eebf8ef974ea22524d909e76c",
+    "git_blob": "cf40e69e6f43b864ed943a71e55259aa8685e524"
+  },
+  "terminal": {
+    "size_bytes": 20258,
+    "sha256": "4257a760f9e288cb028543c6cc83f27c7effbb2acc6448b7d269a594fce607ab",
+    "git_blob": "f3bdaff0d345433a3f9970d5dcc3972ac2d9b1c2"
+  },
+  "source_binding": {
+    "size_bytes": 4408,
+    "sha256": "a4e13dd8a03b664611db2835c5269374265ec627fde83e49fd05bad68abd3f2f",
+    "git_blob": "ed1afcee082484f2eedc0cf7d50826cc4b7d4ac1"
+  },
+  "no_native_analysis_yet": true
+}

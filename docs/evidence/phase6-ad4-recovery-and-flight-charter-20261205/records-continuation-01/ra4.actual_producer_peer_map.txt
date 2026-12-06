@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "independent_ra4_terminal_producer_peer_evidence_map",
+  "verdict": "CLEAR",
+  "prefix": "docs/evidence/phase6-ad4e80-rider-originals-20261205/native-terminal-peer/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/native-terminal-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff",
+      "size_bytes": 5969,
+      "sha256": "e4491f2a567061d3c2bd541437cbdcf65cdec1e6dad3cce582925d5d18aac7d1",
+      "git_blob": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/native-terminal-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c688e2ae337ceeb86f6e43ec149510a3da645b4",
+      "size_bytes": 16594,
+      "sha256": "b06ca51b31950c2f0b35e7add2fa94f894da3b4e8b9bd731f3e6845b1a96ca56",
+      "git_blob": "7c688e2ae337ceeb86f6e43ec149510a3da645b4",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/native-terminal-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcf1b3de68684cf4e90591cb40e6c7314c844aa3",
+      "size_bytes": 16167,
+      "sha256": "47c0bbb6aeda75fc4925c9f25432c0d82d57e44bb324fc6414b4d2e53cc4a79d",
+      "git_blob": "dcf1b3de68684cf4e90591cb40e6c7314c844aa3",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/native-terminal-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a570db914d3beb48080cdf1a4f4af501127f2ba7",
+      "size_bytes": 5466,
+      "sha256": "b0ca70fe253a7ef482847750c867d8bc0849103843035e45bf3f95dd3006d0ab",
+      "git_blob": "a570db914d3beb48080cdf1a4f4af501127f2ba7",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/native-terminal-peer/literal-source-custody-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34d72716bead2300466ac866e9da639a4f8f2007",
+      "size_bytes": 19434,
+      "sha256": "57b251d30df34824899fd6e46086625aa111c899c46394ebb3a8d3ce1ad91f46",
+      "git_blob": "34d72716bead2300466ac866e9da639a4f8f2007",
+      "full_readback_exact": true
+    }
+  ],
+  "total_bytes": 63630,
+  "source_quartet": {
+    "producer": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154",
+    "workflow": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe",
+    "spec": "7febab5ae5539b60491e3b808acddd3d5800efff",
+    "decoder": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+  },
+  "readiness_proposal": {
+    "spec": "9002be226a55513fbea5043eb2aa8f19283028e5",
+    "workflow": "6934210dc21441194fa85ff30c28ac254563eab7",
+    "selected": false
+  },
+  "map_excluded_from_own_rows": true,
+  "original_or_archive_requests": 0
+}

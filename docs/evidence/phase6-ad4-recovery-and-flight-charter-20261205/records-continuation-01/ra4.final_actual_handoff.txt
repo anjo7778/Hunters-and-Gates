@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "ra4_final_terminal_bound_source_handoff",
+  "verdict": "SOURCE_AND_SEPARATE_READINESS_PROPOSAL_CLEAR",
+  "final_contract": {
+    "size_bytes": 11810,
+    "sha256": "a1f1103ca6d81c81233f23669e9ee2b1c706733cd640a2f14a192c2f35ba36e0",
+    "git_blob": "7d2093ef53791494d5ee7d0861fc5692ba1b3966"
+  },
+  "source": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "original_run": 47562980461,
+  "original_job": 145808269739,
+  "actual_outcome": "failure",
+  "final_pending_sources": {
+    "producer": {
+      "size_bytes": 32928,
+      "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+      "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+    },
+    "workflow": {
+      "size_bytes": 41780,
+      "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+      "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+    },
+    "spec": {
+      "size_bytes": 1954,
+      "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+      "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+    },
+    "decoder": {
+      "size_bytes": 35954,
+      "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+      "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+    }
+  },
+  "final_derivation": {
+    "size_bytes": 93836,
+    "sha256": "e3302838bca87cb92d45019841060d02e634c0dade4eb8041a41622d0a5cf65d",
+    "git_blob": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086"
+  },
+  "unified_patch": {
+    "size_bytes": 25885,
+    "sha256": "4784de11474a8fceeedbf4a67230ca74585ae22c2064e1449d978554762c617d",
+    "git_blob": "527c4ff79e16a9471b37ade1b17e404f93cb68d1"
+  },
+  "separate_ready_proposal": {
+    "selected": false,
+    "spec": {
+      "size_bytes": 1953,
+      "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+      "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+    },
+    "workflow": {
+      "size_bytes": 41782,
+      "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+      "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+    },
+    "derivation": {
+      "size_bytes": 5970,
+      "sha256": "24c32751dd41952a94c18a99b05304403a1961a0dbbe8cffddf78614fdf25e4b",
+      "git_blob": "2e00b265fa0195f0e565ba193156e71d46b7a8ca"
+    }
+  },
+  "runtime_source_manifest": {
+    "size_bytes": 889,
+    "sha256": "044a1b75f44117ae59e4519fed5aa68d35cb269c6dd041bcec54bb9e6adb376a",
+    "git_blob": "a5b366122b96b5218e93090c9bb1c0118077dac4"
+  },
+  "author": {
+    "checks": 256,
+    "proof": "34beee566d3f881dfa82dffde2cc934939c63679",
+    "checker": "cd8e806afa72680aae260518a717f0ff3bf3113a",
+    "inputs": "b2044bf9ce3385a1f05d8bd9e7fac3e8cb458b67",
+    "binding": "d0df72620277b863a7181a2a49b8a684221d6adc"
+  },
+  "independent_reviews": {
+    "producer_source_custody": {
+      "verdict": "CLEAR",
+      "checks": 285,
+      "review": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff",
+      "map": "bd68cbb519df904e1d4e887cb89a40bc71347bff"
+    },
+    "decoder_spec_pairing": {
+      "verdict": "CLEAR",
+      "checks": 507,
+      "review": "9438b46274f41ace7811d22ebfcdf8e49aafda34",
+      "map": "ca4322cad27974cfc4a2c86e8286504cb9035955"
+    },
+    "root_replay": "62177eafc1629c665712d88d032f2541930c4f6d"
+  },
+  "exact_preservation": [
+    "All 25 executable FIXED fields match the exact standalone/embedded/decoder specification values and types. The six previously pending outcome/artifact fields are bound to actual saved metadata.",
+    "The complete 14-span/11-hunk terminal derivation reconstructs both ways. The separate readiness proposal has exactly three reversible Boolean/comment spans.",
+    "All 39 source pins, 19 inherited Python declarations, whole-report/optional-watchdog transport, caps, selectors, strict validation and framing remain unchanged. One truthful custody/scope sentence is the only change to the validated transport tail.",
+    "Actual failure matches the inherited failure-only receipt comparisons and protocol tags. No success variant was selected, and failure_status_matches remains factual.",
+    "The one-workflow source manifest is separate from this documentation-only evidence map. Pending files remain named pending; ready variants remain separately named proposals."
+  ],
+  "custody_boundary": {
+    "log": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00",
+    "root_custody": "6626b195cab993a75659095a137c406c748518f7",
+    "part_manifest": "9f9a58997a2836ab812f57665d2939aeaadcd4ee",
+    "scope": "Root preserved the complete untouched BOM-bearing 5,067,979-byte log through 21 contiguous verified parts. This author and both peers fetched no log or part. Whole-log fetch is forbidden; the original endpoint is already spent.",
+    "artifact": 15954425877,
+    "archive_state_in_saved_metadata": "unallocated"
+  },
+  "package": {
+    "payload_files": 28,
+    "prefix": "docs/evidence/phase6-ad4e80-rider-originals-20261205/",
+    "map_saved_separately": true,
+    "map_excluded_from_own_rows": true,
+    "historical_pending_map": "bf41c6148106e566db8e6512df342e2fa289ca8b",
+    "native_paths": "preserved exactly",
+    "ci_relative_paths": "prefixed once by the package root; original four peer payloads and original peer map remain unchanged"
+  },
+  "remaining_authority": "Root owns actual composition and its independent tree gate, fresh availability and branch checks, original ZIP allocation/consumption, refs, launch, preservation and subsequent report analysis.",
+  "no_claims": [
+    "No original archive or report was requested or decoded.",
+    "No gameplay cause, repair, route acceptance or native acceptance is inferred.",
+    "The separate static MTR getter adapter remains unselected."
+  ],
+  "correction_record": "Use dc1d75c916f7fb47c8255f56bcc11b30bebd6086. It supersedes the stale sequential-index derivation 81a6c1755d307db783b5ee861c8a76761e7c66d7; the final quartet and unified patch were unchanged by that correction."
+}

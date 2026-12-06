@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "conditional_installed_offset_getter_preparation_map",
+  "ready": false,
+  "selected": false,
+  "rows": [
+    {
+      "path": "docs/evidence/phase6-conditional-installed-offset-getter-20261205/inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20aa58576317db0bd6c4adfc4b6332ab0e275a3f",
+      "size_bytes": 7914,
+      "sha256": "25390dd8ff492481e164e063131a7a3891f2c94a0fc261f627b12ffa1321d266",
+      "git_blob": "20aa58576317db0bd6c4adfc4b6332ab0e275a3f"
+    },
+    {
+      "path": "docs/evidence/phase6-conditional-installed-offset-getter-20261205/conditional-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d525e9cb1cc743c6b9c1c48f3c2ed91f470ecdd2",
+      "size_bytes": 12051,
+      "sha256": "32a907da1c43f65be4a0e80dc354fec6513a6844d4fe215d5134e0d95cb14916",
+      "git_blob": "d525e9cb1cc743c6b9c1c48f3c2ed91f470ecdd2"
+    },
+    {
+      "path": "docs/evidence/phase6-conditional-installed-offset-getter-20261205/metadata-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8500e16421dfccd011875261f86f98efc5e4dee1",
+      "size_bytes": 4907,
+      "sha256": "b0350b49cf951a11600c92cde657d426dc7528919873c6c9de43abec23457034",
+      "git_blob": "8500e16421dfccd011875261f86f98efc5e4dee1"
+    },
+    {
+      "path": "docs/evidence/phase6-conditional-installed-offset-getter-20261205/metadata-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a0fdeece1b18df0e8ba586465861e25a5855b08",
+      "size_bytes": 3644,
+      "sha256": "e962dab7ec0595bc6dd86513b6d39d2c0546c1e78589c8347ab0d6582f361365",
+      "git_blob": "9a0fdeece1b18df0e8ba586465861e25a5855b08"
+    }
+  ],
+  "manifest_path_excluded": true,
+  "scope": "Four exact immutable planning/metadata bodies; no extraction adapter, workflow, launch, budget, original acquisition or native result."
+}

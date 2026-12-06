@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "pending_ra4_author_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "size_bytes": 32602,
+      "sha256": "c9fca6563ac832ef4008eaf0d2b1bb11fb13c9498a22317f267eeef6ca4c92f0",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "role": "pending producer",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/workflow.pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e294d5e8b3c34102c564d2f23d7af4fe66bca285",
+      "size_bytes": 40635,
+      "sha256": "5584cc48a799a36e528403dff6bd62b0c0cabeef0ca0e0fe0db89fb94c5867cf",
+      "git_blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285",
+      "role": "pending helper workflow",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/spec.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4",
+      "size_bytes": 1111,
+      "sha256": "1e35e17bf530c1462cf54bab265d8a5f401ab51ca0ebaf9370b53b6803a76632",
+      "git_blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4",
+      "role": "pending fixed specification",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "size_bytes": 35139,
+      "sha256": "9f71a9e36d16e59f2e4b05d5eccfe017dcb62835e571d334ae8531ee39fbc21e",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "role": "pending paired decoder",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a7cd95b9a1a9f8ecd0797a14ddfa7f7baf7db03",
+      "size_bytes": 126945,
+      "sha256": "928113220ce6a819ce4c10d22e22cd04d57527bc5380f6aa8aba8204849fd5f3",
+      "git_blob": "0a7cd95b9a1a9f8ecd0797a14ddfa7f7baf7db03",
+      "role": "exact derivation from corrected successful c5526 reader",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/changes.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f61602fa4a520abb155d839378f5f2a9576448b",
+      "size_bytes": 46359,
+      "sha256": "39d7025dcb634371b8de0829aa90d009eb20b4b1d6824739c085cc7ffe070d58",
+      "git_blob": "6f61602fa4a520abb155d839378f5f2a9576448b",
+      "role": "complete lineage diff",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/source-registration-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "587cafe7258c27873d92e6673e3fce874bc18359",
+      "size_bytes": 83984,
+      "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+      "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359",
+      "role": "actual source and registered run, outcome unbound",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e5bd135ad831a3a581b94b3d04a9ae377bd755e",
+      "size_bytes": 9583,
+      "sha256": "6c1faedf2fac0e786e7051edcc75b0e699402502ff637f4c76a320f069bc723f",
+      "git_blob": "9e5bd135ad831a3a581b94b3d04a9ae377bd755e",
+      "role": "pure static checker",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a39136cf3c4f1ab6c86452752d1e67499085985",
+      "size_bytes": 30836,
+      "sha256": "f1efe11039f64d965eb49ca3c4d20713755061c28e3eeffa4b0e9577e1509501",
+      "git_blob": "2a39136cf3c4f1ab6c86452752d1e67499085985",
+      "role": "338-check author proof",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/checker-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3120208fb3a0754fcb0bc1cd258a08f7a3018ae",
+      "size_bytes": 13760,
+      "sha256": "a2c13e3bc283f46c2208ff2820f41376947ec5dd1a31ecb5aadf59a224f861c6",
+      "git_blob": "f3120208fb3a0754fcb0bc1cd258a08f7a3018ae",
+      "role": "complete immutable artifact/source input identities",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69acf0c609202c049b8a35474cf8048ca0a8a0a8",
+      "size_bytes": 4720,
+      "sha256": "71248de697db84338ba5c2d7f934240531551191e82390355d25bd033efef620",
+      "git_blob": "69acf0c609202c049b8a35474cf8048ca0a8a0a8",
+      "role": "root operational gates pending",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d8dee4f1ecea549304a7ec3144bbfff149a7fad",
+      "size_bytes": 3401,
+      "sha256": "0a75089cf97f319f2d0d7b1fb9c80d9158d44f7f7b6af5878d5cebeeb83f24f5",
+      "git_blob": "2d8dee4f1ecea549304a7ec3144bbfff149a7fad",
+      "role": "author handoff",
+      "full_readback_exact": true
+    }
+  ],
+  "count": 12,
+  "scope": "Evidence-only map; no actual .github workflow has been added by this author. The pending source is not runnable and does not authorize an original request."
+}

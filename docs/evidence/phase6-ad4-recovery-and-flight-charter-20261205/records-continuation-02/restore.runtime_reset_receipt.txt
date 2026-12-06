@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "root-runtime-reset-and-explicit-custody-reconstruction",
+  "at_utc": "2026-12-05 13:26:48 UTC",
+  "tool_failure": "gRPC code-mode session closed; next exec reported runtime replaced and stored values/running cells lost.",
+  "last_recovered_full_custody": {
+    "size_bytes": 123652,
+    "sha256": "bebfdb1833eea727050f93752aa675f312b130c5d211b1502b1d411f3cceb2e8",
+    "git_blob": "ae2ff33b71bbd6887553b6491c5e042bd190fc05"
+  },
+  "completed_external_operations_after_snapshot": {
+    "registration": {
+      "size_bytes": 19328,
+      "sha256": "ac0670e04f343a5f5b9199e4a8a791c12d36631d905fe2b50b643d4e505813fe",
+      "git_blob": "82560c9adcea86be34b1b41b2202272d9dbf72f1"
+    },
+    "terminal": {
+      "size_bytes": 19807,
+      "sha256": "b26d35d89a368e48ae79e02940af532eb3990749a920f6da094f6927500d260b",
+      "git_blob": "da3f9a345383e18b62bdbe6da4e93005079c7017"
+    },
+    "terminal_source_binding": {
+      "size_bytes": 3225,
+      "sha256": "215efad48624543dba3e2e5c5bb53c98e07d844d8c9347ae3f0304172c2d5c3c",
+      "git_blob": "ab1b1a423ad0bb749c0bdfd9bfdfab4106737cbc"
+    },
+    "original_helper_log": {
+      "job": 145688565569,
+      "run": 47524724301,
+      "git_blob": "cf14989f5aa576f0ab98077fb645f91dbe39c184",
+      "bytes": 420479,
+      "sha256": "0526050b119b970d1553cb65f98412506b80b7677f7f220d04f9897f44d6d46e",
+      "complete_save_and_full_readback_observed_before_reset": true,
+      "original_request_count": 1,
+      "retry_allowed": false
+    }
+  },
+  "pre_request_custody_limitation": "The already reviewed preservation function durably saved intent, consumed marker and global custody before the original endpoint. Those receipt identities were in the lost runtime and were not printed; this reconstruction does not invent their hashes or repeat the endpoint.",
+  "interrupted_cell": "Pure V8 parsing/inflation of saved helper log, with no external tool calls. No complete decode result survived. An independent worker will resume from the saved Git blob only.",
+  "budgets_after_reconstruction": {
+    "root_logs_consumed": 58,
+    "root_logs_pending": [
+      145679491520
+    ],
+    "original_ZIPs_consumed": 24,
+    "retained_copy_ZIPs_consumed": 4
+  },
+  "native_acceptance": false
+}

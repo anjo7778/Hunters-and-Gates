@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "root_unreferenced_original_report_reader_composition",
+  "source_proposal": {
+    "size_bytes": 889,
+    "sha256": "044a1b75f44117ae59e4519fed5aa68d35cb269c6dd041bcec54bb9e6adb376a",
+    "git_blob": "a5b366122b96b5218e93090c9bb1c0118077dac4"
+  },
+  "source_peers": {
+    "producer": {
+      "size_bytes": 5969,
+      "sha256": "e4491f2a567061d3c2bd541437cbdcf65cdec1e6dad3cce582925d5d18aac7d1",
+      "git_blob": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff"
+    },
+    "decoder": {
+      "size_bytes": 8082,
+      "sha256": "c737b1755409a7c27707564345bdd6b2833afee2b3daf6f0a31d4865ec1873a4",
+      "git_blob": "9438b46274f41ace7811d22ebfcdf8e49aafda34"
+    }
+  },
+  "options": {
+    "prefix": "ra4",
+    "kind": "original_ad4_rider_report_reader",
+    "baseCommit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "baseTree": "15c459566f0d7ca062353745132aa289043fa442",
+    "expectedBaseParents": [
+      "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    ],
+    "changes": [
+      {
+        "path": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6934210dc21441194fa85ff30c28ac254563eab7",
+        "beforeSha": null
+      }
+    ],
+    "message": "Recover the original rider-input diagnostic report without native replay",
+    "branch": "diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "workflow": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+    "bindings": {
+      "terminal": "bac6eb3fcf95cb6847d2ea5c903cd5ed7ff4874e",
+      "terminal_source": "c0c31f19bc0c1803c71ff250bd705468278e76b2",
+      "original_log_custody": "6626b195cab993a75659095a137c406c748518f7",
+      "artifact_metadata": "2aa142fa5460807503f854fe25889d514685c899",
+      "original_artifact_id": 15954425877,
+      "original_artifact_bytes": 15697824,
+      "original_artifact_sha256": "eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f",
+      "producer": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154",
+      "spec": "9002be226a55513fbea5043eb2aa8f19283028e5",
+      "decoder": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc",
+      "source_manifest": "a5b366122b96b5218e93090c9bb1c0118077dac4",
+      "producer_peer": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff",
+      "decoder_peer": "9438b46274f41ace7811d22ebfcdf8e49aafda34",
+      "root_replay": "62177eafc1629c665712d88d032f2541930c4f6d"
+    },
+    "scope": "Unreferenced single-workflow composition only. Preserve every parent leaf, directory-derived root and ordered source parent and all21 existing workflows. This performs no original request, allocation, ref update, launch, native replay or acceptance; separate actual-tree peer and fresh source/terminal/artifact/ref/budget gates remain."
+  },
+  "original_artifact_budget": "unallocated",
+  "original_requests": 0,
+  "ref_actions": 0
+}

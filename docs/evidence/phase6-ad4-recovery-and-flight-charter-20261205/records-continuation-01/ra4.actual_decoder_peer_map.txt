@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "ra4_terminal_decoder_pairing_peer_map",
+  "files": [
+    {
+      "path": "ra4-terminal-decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8082,
+      "sha256": "c737b1755409a7c27707564345bdd6b2833afee2b3daf6f0a31d4865ec1873a4",
+      "git_blob": "9438b46274f41ace7811d22ebfcdf8e49aafda34"
+    },
+    {
+      "path": "ra4-terminal-decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11062,
+      "sha256": "c32bd6aebba68e435fd3ffdf4efb2503ac73d3fa230a95e87f7306b12f6886a9",
+      "git_blob": "690575972ae9a00297ebeabf20b66e38555d4c50"
+    },
+    {
+      "path": "ra4-terminal-decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16314,
+      "sha256": "0803ced826d3656a21d7930cd00ea25552969a47727e82fb3433ef2b2f8f4c3e",
+      "git_blob": "81f37e0eabd79afa74f771ac3f1645990c56d709"
+    },
+    {
+      "path": "ra4-terminal-decoder-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4706,
+      "sha256": "d22716cf1214825f0ea76c35eabad3774d974e4aae20286bcd8b2f0eca0738c8",
+      "git_blob": "fda483148e791c48dac923c57a29365c05d66b01"
+    }
+  ],
+  "scope": "Static terminal metadata/source pairing and separate readiness-only delta; no original content or runtime action."
+}

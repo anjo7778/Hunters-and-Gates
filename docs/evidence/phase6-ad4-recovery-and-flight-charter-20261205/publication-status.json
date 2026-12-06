@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "kind": "CP15_physical_publication_status",
-  "status": "partial",
-  "payload_catalog_complete": false,
+  "status": "complete",
+  "payload_catalog_complete": true,
   "original_preparation_parent_commit": "4fa86c2b3164b35aaa40769d3c0c3d04aba0396b",
   "original_preparation_parent_tree": "e248bdd491e7f066834bf7227db6c2b650a496be",
   "original_manifest": {
@@ -20,16 +20,12 @@
     "sha256": "d2f3f18686573c10fd9f3b2f74f4fb2d10e608755189ee6957d618fd83831a9e",
     "git_blob": "7543f8db5d0db047e170a06e3180206821a04159"
   },
-  "historical_catalog_scope": "README.md and publication-index.json preserve preparation-era descriptions and logical paths. They are not a current availability or native-acceptance statement.",
-  "present_payloads": 300,
-  "present_original_manifest_rows": 299,
+  "historical_catalog_scope": "README.md and publication-index.json preserve preparation-era descriptions and logical paths. publication-layout.json maps all logical payloads to this tree's actual physical paths.",
+  "present_payloads": 468,
+  "present_original_manifest_rows": 467,
   "present_restoration_history_rows": 1,
-  "pending_original_manifest_rows": 168,
-  "pending_original_manifest_positions": {
-    "first": 300,
-    "last": 467,
-    "one_based": true
-  },
+  "pending_original_manifest_rows": 0,
+  "pending_original_manifest_positions": null,
   "verified_stage3_payload_root": "62b0e1de653cff3027aa9dd6da675adc3e3bd592",
   "stage3_actual_closure": {
     "size_bytes": 1769,
@@ -56,5 +52,14 @@
   "partial_status_leaf_is_metadata_not_a_payload": true,
   "native_acceptance": false,
   "merge_release_activation": false,
-  "scope": "This partial checkpoint retains complete existing bytes for 300 payloads and labels the other 168 as pending. A later separately reviewed physical layout may place those unchanged record payloads in bounded sibling directories."
+  "scope": "Complete physical publication of all 468 unchanged payloads plus two current metadata leaves. 168 records use two bounded sibling directories; all original CP14 leaves and all 300 partial payload paths remain exact. No native acceptance, merge, release or activation claim.",
+  "physical_layout": {
+    "size_bytes": 235457,
+    "sha256": "3a7fe56af453775658778c0cd343246a280a9d5db9c691f025f6ffb0f24ecaac",
+    "git_blob": "2bd8f949a68dbee29570b92092929de532ee4993"
+  },
+  "physical_layout_path": "docs/evidence/phase6-ad4-recovery-and-flight-charter-20261205/publication-layout.json",
+  "prior_expected_final_root_superseded": "8d0fde265b1626feec547a5dee33e2f29315aad4",
+  "prior_sole_parent_contract_superseded": "The completed checkpoint will have the new truthful partial checkpoint as sole parent; the old sole-CP14 final-commit assumption is retired.",
+  "metadata_leaf_count": 2
 }

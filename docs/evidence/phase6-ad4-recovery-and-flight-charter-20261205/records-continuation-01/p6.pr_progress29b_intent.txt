@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "phase6_progress29_prose_digest_typo_correction",
+  "previous": {
+    "size_bytes": 23330,
+    "sha256": "56a2aad0de3f4e0f0b2d839da188bf61e50748cd95fb07aad9b74dba344663b3",
+    "git_blob": "0db04969c0829d969c23d81a6e7858a51cbdebdc"
+  },
+  "next": {
+    "size_bytes": 23330,
+    "sha256": "0423e39847445cb17dea48ed17f2daa902a78adc1c33a35756d8fb5680f0c019",
+    "git_blob": "33d8347cdb61d37b1686ab7c1fdab56b032ff208"
+  },
+  "authoritative_digest_source": {
+    "size_bytes": 1953,
+    "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+    "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+  },
+  "old": "eb244da65d2db017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f",
+  "correct": "eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f",
+  "changed_occurrences": 1,
+  "protected_suffix_exact": true,
+  "source_ref_changes": 0
+}

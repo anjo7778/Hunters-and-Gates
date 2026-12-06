@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "root_ad4_reader_single_atomic_branch_launch_intent",
+  "at_utc": "2026-12-05 21:41:49 UTC",
+  "contract": {
+    "size_bytes": 4775,
+    "sha256": "8f98eb7b3001bd271f07c6f5c9818de2e251105a8acaff4a468cc33888c79569",
+    "git_blob": "608d6f1f79cd3e1a5f9f7371626248c52e54e605"
+  },
+  "branch": "diagnostic/phase6-ad4e80-rider-originals-20261205",
+  "sha": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+  "expected_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "final_ref_check": {
+    "size_bytes": 700,
+    "sha256": "4104e1ac01e7b05f30bad9758a6c1449dbbec41301278d852f8c4e337c9025fa",
+    "git_blob": "7e8cadc06a8aba121d8d47b64a114163dfdb1638"
+  },
+  "atomic_create_only": true,
+  "force": false,
+  "original_artifact_id": 15954425877,
+  "original_ZIP_consumption_receipt_required_before_create": true,
+  "original_requests_by_root_so_far": 0,
+  "native_execution": false
+}

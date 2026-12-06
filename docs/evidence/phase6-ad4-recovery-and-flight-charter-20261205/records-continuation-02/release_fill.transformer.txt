@@ -1,0 +1,64 @@
+function fillReleasePackageSpec(base, bindings, G) {
+"use strict";
+const EXPECTED={producer:"ad781ec75118f2b4f5d2e33d2ba476cc8660163b",workflow:"72dffd8ddeadcf4f051505b022a047b178928eba",spec:"055c30f90b5988d5dee346344b6b38c0474adb0b"};
+const FIELDS=["source.commit","source.tree","source.version","source.version_blob","release.branch","release.tag","run.id","run.attempt","run.conclusion","build_job.id","build_job.conclusion","publisher_job.id","publisher_job.conclusion","artifact.id","artifact.name","artifact.bytes","artifact.sha256","expected_addon.filename","expected_addon.bytes","expected_addon.sha256","expected_addon.original_build_outputs_receipt_blob"];
+function need(ok,label){if(!ok)throw Error("RELEASE_SPEC_FILL_"+label);}
+function record(v){return v!==null&&typeof v==="object"&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);}
+function sameKeys(v,keys){return record(v)&&JSON.stringify(Object.keys(v).sort())===JSON.stringify(keys.slice().sort());}
+need(sameKeys(base,Object.keys(EXPECTED)),"BASE_KEYS");
+for(const [role,sha]of Object.entries(EXPECTED))need(typeof base[role]==="string"&&G.identity(base[role]).git_blob===sha,"BASE_IDENTITY_"+role);
+need(sameKeys(bindings,FIELDS),"EXACT_21_BINDING_KEYS");
+const spec=JSON.parse(base.spec);
+need(JSON.stringify(spec,null,2)+"\n"===base.spec&&spec.ready===false,"CANONICAL_PENDING_SPEC");
+const nulls=[];
+(function walk(x,path){if(x===null)nulls.push(path);else if(record(x))for(const [k,v]of Object.entries(x))walk(v,path?path+"."+k:k);})(spec,"");
+need(JSON.stringify(nulls)===JSON.stringify(FIELDS),"ONLY_EXPECTED_NULL_LEAVES");
+const pending=FIELDS.every(k=>bindings[k]===null),bound=FIELDS.every(k=>bindings[k]!==null);
+need(pending||bound,"NO_PARTIAL_FILL");
+if(bound){
+ const sha=(v,n)=>typeof v==="string"&&v.length===n&&new RegExp("^[0-9a-f]{"+n+"}$").test(v);
+ const positive=v=>Number.isSafeInteger(v)&&v>0;
+ for(const k of ["source.commit","source.tree","source.version_blob","expected_addon.original_build_outputs_receipt_blob"])need(sha(bindings[k],40),"SHA1_"+k);
+ for(const k of ["artifact.sha256","expected_addon.sha256"])need(sha(bindings[k],64),"SHA256_"+k);
+ const version=bindings["source.version"];
+ const versionMatch=typeof version==="string"?/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.exec(version):null;
+ need(versionMatch!==null&&versionMatch[0]===version,"EXACT_VERSION_SYNTAX");
+ for(const k of ["run.id","run.attempt","build_job.id","publisher_job.id","artifact.id"])need(positive(bindings[k]),"SAFE_INTEGER_"+k);
+ need(bindings["build_job.id"]!==bindings["publisher_job.id"],"DISTINCT_JOBS");
+ const terminal=new Set(["success","failure","cancelled","timed_out","skipped","neutral","action_required"]);
+ for(const k of ["run.conclusion","build_job.conclusion","publisher_job.conclusion"])need(typeof bindings[k]==="string"&&terminal.has(bindings[k]),"OBSERVED_TERMINAL_"+k);
+ need(bindings["release.tag"]==="huntersgates-v"+version&&bindings["release.branch"]==="release/"+bindings["release.tag"],"RELEASE_VERSION_RELATION");
+ need(bindings["artifact.name"]==="huntersgates-"+bindings["source.commit"],"ARTIFACT_SOURCE_NAME");
+ need(positive(bindings["artifact.bytes"])&&bindings["artifact.bytes"]<=spec.artifact.bounds.zip_bytes_max,"EXACT_ZIP_SIZE");
+ need(bindings["expected_addon.filename"]==="huntersgates-"+version+".jar","ADDON_VERSION_NAME");
+ need(positive(bindings["expected_addon.bytes"])&&bindings["expected_addon.bytes"]<=spec.artifact.bounds.member_bytes_max,"EXACT_ADDON_SIZE");
+}
+for(const path of FIELDS){
+ const parts=path.split(".");let parent=spec;
+ for(const part of parts.slice(0,-1)){need(record(parent[part]),"EXISTING_PATH_"+path);parent=parent[part];}
+ need(parent[parts.at(-1)]===null,"PENDING_LEAF_"+path);
+ parent[parts.at(-1)]=bindings[path];
+}
+need(spec.ready===false,"READY_IS_NEVER_ENABLED");
+const filledSpec=JSON.stringify(spec,null,2)+"\n";
+const open="SPEC = decode(r'''",close="''')",at=base.producer.indexOf(open);
+need(at>=0&&at===base.producer.lastIndexOf(open),"UNIQUE_EXECUTABLE_SPEC");
+const start=at+open.length,end=base.producer.indexOf(close,start);
+need(end>=start&&base.producer.slice(start,end)===base.spec,"LITERAL_EQUALS_STANDALONE");
+const producer=base.producer.slice(0,start)+filledSpec+base.producer.slice(end);
+const indent=text=>{need(text.endsWith("\n"),"PRODUCER_FINAL_LF");return text.slice(0,-1).split("\n").map(line=>"          "+line).join("\n")+"\n";};
+const oldEmbedded=indent(base.producer),newEmbedded=indent(producer),embeddedAt=base.workflow.indexOf(oldEmbedded);
+need(embeddedAt>=0&&embeddedAt===base.workflow.lastIndexOf(oldEmbedded),"UNIQUE_COMPLETE_PRODUCER_EMBEDDING");
+const workflow=base.workflow.slice(0,embeddedAt)+newEmbedded+base.workflow.slice(embeddedAt+oldEmbedded.length);
+const outputs={producer,workflow,spec:filledSpec};
+function change(role,index,before,after,label){
+ const edits=before===after?[]:[{label,at:index,before,after}];
+ return {role,before:G.identity(base[role]),after:G.identity(outputs[role]),edits};
+}
+const derivation={schema:1,kind:"identity_only_release_spec_fill",index_units:"UTF16 sequential source indices",ready:false,binding_keys:FIELDS,files:[
+ change("spec",0,base.spec,filledSpec,"complete_exact_21_leaf_spec_fill"),
+ change("producer",start,base.spec,filledSpec,"same_exact_executable_SPEC_literal"),
+ change("workflow",embeddedAt,oldEmbedded,newEmbedded,"complete_paired_producer_embedding")
+]};
+return {schema:1,status:pending?"PENDING_IDENTITY_NO_CHANGE":"BOUND_IDENTITIES_READY_FALSE",ready:false,bindings:Object.fromEntries(FIELDS.map(k=>[k,bindings[k]])),outputs,derivation,identities:Object.fromEntries(Object.entries(outputs).map(([k,v])=>[k,G.identity(v)])),authentication:"This pure transformer checks identity/type consistency only. Root must authenticate all actual receipts, including the independent original build-output receipt, before any acquisition; no readiness, budget, ref, or runtime authorization is conferred."};
+}

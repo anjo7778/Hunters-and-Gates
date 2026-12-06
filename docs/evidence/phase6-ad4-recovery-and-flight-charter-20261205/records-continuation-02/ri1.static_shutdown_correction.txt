@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "restore_exact_reviewed_shutdown_fallback",
+  "reason": "Restore the baseline finally stop_group() call before joining a still-live reader; a copied omission was identified by CI before conditional source clearance.",
+  "files": [
+    {
+      "key": "producer",
+      "before": {
+        "size_bytes": 24206,
+        "sha256": "0d7be43350091e47e8e7f21671861fea9d024c8c7cc2a097fdc1932f502c8524",
+        "git_blob": "b75708adce39fbada0e36996b536ea734f8c2d28"
+      },
+      "after": {
+        "size_bytes": 24231,
+        "sha256": "d9bea9a49c03894a53715deebc9a1566ca4c9bc57f17319919fbc3a0f2f52ddb",
+        "git_blob": "97d194fd7085dc90c0f829e8a1bd1a1728f37ab8"
+      },
+      "insert_before_char": 15798,
+      "added": "            stop_group()\n"
+    },
+    {
+      "key": "workflow",
+      "before": {
+        "size_bytes": 31690,
+        "sha256": "b70cb14ee3d5b59829597e68de23040dd8e12adcd1cf8f678349a5681caae226",
+        "git_blob": "7be9299c5833d10fdd1f2b61715ab7673d182042"
+      },
+      "after": {
+        "size_bytes": 31725,
+        "sha256": "a144af88afcb52f791e9bcc62fe10c8f5f117754fadc54bdfff5c69351a47659",
+        "git_blob": "213e715afa0a7d9c67ae8de2cd9484cbc8555282"
+      },
+      "embedded_producer_only": true
+    }
+  ],
+  "decoder_unchanged": {
+    "size_bytes": 24586,
+    "sha256": "558a184b9f80fbe18055c2e60c5d02683caba625bd436af8f360960f59421724",
+    "git_blob": "cce36cfca7dd458fea98607541c38124ba51a62a"
+  },
+  "spec_unchanged": {
+    "size_bytes": 2433,
+    "sha256": "87be9c75c5aa34b825ed22b4c2e7d20502d003456322b560931265f3a26502a3",
+    "git_blob": "bd057943a8aa037cb69afbc89046e32400f4d2f9"
+  },
+  "ready": false,
+  "selected": false
+}

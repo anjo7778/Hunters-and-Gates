@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "preserved_rider_input_terminal_log_facts",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "run_id": 47562980461,
+  "job_id": 145808269739,
+  "original": {
+    "size_bytes": 5067979,
+    "sha256": "c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a",
+    "git_blob": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00"
+  },
+  "custody": {
+    "size_bytes": 1873,
+    "sha256": "236e8cd2e54bed4f0b3e5cb0d165068d70ccd857c54331ce2b9cc639c4675ff8",
+    "git_blob": "6626b195cab993a75659095a137c406c748518f7"
+  },
+  "chunk_manifest": {
+    "size_bytes": 10563,
+    "sha256": "d521bf1dff18094b386b8868672e07a88bb9df872ff1dbc892c423cfdb2c345f",
+    "git_blob": "9f9a58997a2836ab812f57665d2939aeaadcd4ee"
+  },
+  "line_count": 9998,
+  "lines": [
+    {
+      "line": 9904,
+      "text": "2026-12-05T21:19:40.0630634Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke total deadline; step=wait for a real empty charter aircraft with open doors; diagnostic=diagnostic-watchdog-modern-smoke.txt"
+    },
+    {
+      "line": 9907,
+      "text": "2026-12-05T21:19:41.1634146Z FAILURE: Build failed with an exception."
+    },
+    {
+      "line": 9908,
+      "text": "2026-12-05T21:19:41.1634600Z > Task :runModernClientSmoke FAILED"
+    },
+    {
+      "line": 9920,
+      "text": "2026-12-05T21:19:41.1642038Z Execution failed for task ':runModernClientSmoke'."
+    },
+    {
+      "line": 9921,
+      "text": "2026-12-05T21:19:41.1642551Z > Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 124"
+    },
+    {
+      "line": 9929,
+      "text": "2026-12-05T21:19:41.1644839Z BUILD FAILED in 1h 17m 17s"
+    },
+    {
+      "line": 9930,
+      "text": "2026-12-05T21:19:41.5025372Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "observed": "The original watchdog names the modern-smoke total deadline at the step waiting for a real empty charter aircraft with open doors. The Java child exits124; Gradle fails; collection/upload succeed in separate terminal metadata.",
+  "scope": "Terminal text facts only. No charter-wait duration, earlier route success, native predicate, cause, correction, or gameplay acceptance is inferred. The complete original report is still unrecovered."
+}

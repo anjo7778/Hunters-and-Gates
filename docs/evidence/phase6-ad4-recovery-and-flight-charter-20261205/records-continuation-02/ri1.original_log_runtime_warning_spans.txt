@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "kind": "phase6_ad4_original_log_bounded_runtime_warning_spans",
+  "original": {
+    "size_bytes": 5067979,
+    "sha256": "c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a",
+    "git_blob": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00"
+  },
+  "whole_fetch_forbidden": true,
+  "scope": "Exact already-preserved original spans; these strings alone do not establish performance causation. No extra endpoint or archive retrieval.",
+  "rows": [
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 455426,
+      "end_utf16_exclusive": 455592,
+      "line": "2026-12-05T20:07:17.5665851Z [20:07:17] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 37282ms or 745 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 457982,
+      "end_utf16_exclusive": 458148,
+      "line": "2026-12-05T20:07:50.4644792Z [20:07:50] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 17951ms or 359 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 458820,
+      "end_utf16_exclusive": 458986,
+      "line": "2026-12-05T20:08:29.6634569Z [20:08:29] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 24185ms or 483 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 462127,
+      "end_utf16_exclusive": 462291,
+      "line": "2026-12-05T20:08:57.9654162Z [20:08:57] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2104ms or 42 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 462943,
+      "end_utf16_exclusive": 463109,
+      "line": "2026-12-05T20:09:56.5664645Z [20:09:56] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 43648ms or 872 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 495014,
+      "end_utf16_exclusive": 495180,
+      "line": "2026-12-05T20:11:14.9644916Z [20:11:14] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 43084ms or 861 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 1530344,
+      "end_utf16_exclusive": 1530509,
+      "line": "2026-12-05T20:28:18.6633006Z [20:28:18] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5357ms or 107 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 3023771,
+      "end_utf16_exclusive": 3023937,
+      "line": "2026-12-05T20:44:39.9684837Z [20:44:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11210ms or 224 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 3617468,
+      "end_utf16_exclusive": 3617632,
+      "line": "2026-12-05T20:51:34.8637400Z [20:51:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4932ms or 98 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4851991,
+      "end_utf16_exclusive": 4852155,
+      "line": "2026-12-05T21:03:39.6630732Z [21:03:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3207ms or 64 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4871529,
+      "end_utf16_exclusive": 4871695,
+      "line": "2026-12-05T21:04:19.7654588Z [21:04:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 25096ms or 501 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4895891,
+      "end_utf16_exclusive": 4896059,
+      "line": "2026-12-05T21:07:00.8667580Z [21:07:00] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 146203ms or 2924 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4920543,
+      "end_utf16_exclusive": 4920710,
+      "line": "2026-12-05T21:08:46.2634395Z [21:08:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 90343ms or 1806 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4927869,
+      "end_utf16_exclusive": 4928033,
+      "line": "2026-12-05T21:09:09.0630690Z [21:09:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3651ms or 73 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4952022,
+      "end_utf16_exclusive": 4952189,
+      "line": "2026-12-05T21:11:03.8633833Z [21:11:03] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 99780ms or 1995 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 4993980,
+      "end_utf16_exclusive": 4994148,
+      "line": "2026-12-05T21:14:00.0655987Z [21:14:00] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 161277ms or 3225 ticks behind"
+    },
+    {
+      "pattern": "Can't keep up!",
+      "start_utf16": 5008218,
+      "end_utf16_exclusive": 5008384,
+      "line": "2026-12-05T21:14:32.7630378Z [21:14:32] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 17699ms or 353 ticks behind"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 164591,
+      "end_utf16_exclusive": 164701,
+      "line": "2026-12-05T20:04:41.5754385Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 219787,
+      "end_utf16_exclusive": 219855,
+      "line": "2026-12-05T20:04:41.8653819Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 220046,
+      "end_utf16_exclusive": 220114,
+      "line": "2026-12-05T20:04:41.8774088Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 220324,
+      "end_utf16_exclusive": 220392,
+      "line": "2026-12-05T20:04:41.8804648Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 223839,
+      "end_utf16_exclusive": 223907,
+      "line": "2026-12-05T20:04:41.8843537Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 224114,
+      "end_utf16_exclusive": 224182,
+      "line": "2026-12-05T20:04:41.8844574Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 224390,
+      "end_utf16_exclusive": 224458,
+      "line": "2026-12-05T20:04:41.8845621Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 224650,
+      "end_utf16_exclusive": 224718,
+      "line": "2026-12-05T20:04:41.8893565Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 228147,
+      "end_utf16_exclusive": 228215,
+      "line": "2026-12-05T20:04:42.0106452Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 231641,
+      "end_utf16_exclusive": 231709,
+      "line": "2026-12-05T20:04:42.0120257Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 235136,
+      "end_utf16_exclusive": 235204,
+      "line": "2026-12-05T20:04:42.0138090Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 239105,
+      "end_utf16_exclusive": 239173,
+      "line": "2026-12-05T20:04:42.5693858Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 239174,
+      "end_utf16_exclusive": 239242,
+      "line": "2026-12-05T20:04:42.5720459Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 242886,
+      "end_utf16_exclusive": 242954,
+      "line": "2026-12-05T20:04:42.5861544Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 244354,
+      "end_utf16_exclusive": 244422,
+      "line": "2026-12-05T20:04:42.5929685Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 245300,
+      "end_utf16_exclusive": 245368,
+      "line": "2026-12-05T20:04:42.6084077Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 246278,
+      "end_utf16_exclusive": 246346,
+      "line": "2026-12-05T20:04:42.6264947Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 247107,
+      "end_utf16_exclusive": 247175,
+      "line": "2026-12-05T20:04:42.6735604Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 250602,
+      "end_utf16_exclusive": 250670,
+      "line": "2026-12-05T20:04:42.6749041Z \t-> Failed to parse expression 'linear'"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 1082565,
+      "end_utf16_exclusive": 1082675,
+      "line": "2026-12-05T20:23:18.5631541Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 1979692,
+      "end_utf16_exclusive": 1979802,
+      "line": "2026-12-05T20:33:25.7703573Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 4282201,
+      "end_utf16_exclusive": 4282311,
+      "line": "2026-12-05T20:59:07.3648911Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 4529941,
+      "end_utf16_exclusive": 4530051,
+      "line": "2026-12-05T21:01:01.5674204Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite"
+    },
+    {
+      "pattern": "Failed to",
+      "start_utf16": 4780112,
+      "end_utf16_exclusive": 4780222,
+      "line": "2026-12-05T21:03:29.6719636Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite"
+    }
+  ]
+}

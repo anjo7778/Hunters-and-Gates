@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "root_optional_rider_prefix_parser_source_review",
+  "verdict": "CLEAR_FOR_ONE_LATER_SOURCE_BOUND_REPORT_ANALYSIS",
+  "parser": {
+    "size_bytes": 44375,
+    "sha256": "c0a60d688d958b7d6689e88295e8db95f70d6e27b2221f8956635120ba4830ad",
+    "git_blob": "cb4425525f0940ac8c1245e6b39533977609f270"
+  },
+  "baseline_parser": {
+    "size_bytes": 37026,
+    "sha256": "20562ece29e760b8424b6f30f7ec21c229c30cdf727b000ae9a76a2f94fdaf9e",
+    "git_blob": "dae50568d28566ec31e06e2ff3cca7bd73770826"
+  },
+  "derivation": {
+    "size_bytes": 21833,
+    "sha256": "a25505d5d7ee128dee9be05ea243dcd1ffabda25b8926fee3943bb466bed597d",
+    "git_blob": "d2a508508973ea1ccba6f3c966fc2f3e3fa8f528"
+  },
+  "native_peer": {
+    "size_bytes": 6141,
+    "sha256": "c321c6d0135fadc903a8ddc6e478cd9c6642b000bcd071faa9823af4f1410d12",
+    "git_blob": "e950a05bd9377380663f3bf6d2fd5284afc9e790"
+  },
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "current_schema": {
+    "size_bytes": 8974,
+    "sha256": "a57f9bc23a83826ec76e8f5d3a3d70923cf7a858d4e999233fe2b6d1b84f1cfa",
+    "git_blob": "69262822fa7ef1eb683066ce1a1e675f08bc7c2d"
+  },
+  "exact_forward_reverse": true,
+  "spans": 7,
+  "findings": [
+    "Only source provenance/pins and optional context-prefix interpretation change; original native/posture/row decoding and116-candidate chronology are retained.",
+    "Prefix validates fixed7-field tuple and12-field last tuple, at most32 fragments of256 UTF16 units, signed exact integer strings and bounded counts.",
+    "Actual offset argument evaluation/value remains distinct from prior local-query argument; true/evaluated requested0 is valid.",
+    "Null last and normal reason0 remain explicit partial states; malformed optional prefix adds a scoped issue while preserving all valid inherited controller rows.",
+    "Aggregate times are not projected onto its first-local-true anchor row, and no actor identity or native packet causality is inferred.",
+    "Source report status/failure remains authoritative; no parser source change supplies an acceptance result."
+  ],
+  "factory_invocations": 0,
+  "report_analysis_invocations": 0,
+  "existing_c5526_parser_invocations_unchanged": 1,
+  "actual_use_gates": [
+    "Terminal run/job/source binding",
+    "One-shot original preserved and full readback before analysis",
+    "Complete report recovered through reviewed transport with source identity",
+    "Exactly one guarded invocation for ad4 report"
+  ]
+}

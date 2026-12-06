@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "kind": "ra4_terminal_independent_source_custody_binding",
+  "at_utc": "2026-12-05 21:31:47 UTC",
+  "final": {
+    "producer": {
+      "size_bytes": 32928,
+      "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+      "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+    },
+    "workflow": {
+      "size_bytes": 41780,
+      "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+      "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+    },
+    "spec": {
+      "size_bytes": 1954,
+      "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+      "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+    },
+    "decoder": {
+      "size_bytes": 35954,
+      "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+      "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+    },
+    "derivation": {
+      "size_bytes": 93836,
+      "sha256": "e3302838bca87cb92d45019841060d02e634c0dade4eb8041a41622d0a5cf65d",
+      "git_blob": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086"
+    },
+    "patch": {
+      "size_bytes": 25885,
+      "sha256": "4784de11474a8fceeedbf4a67230ca74585ae22c2064e1449d978554762c617d",
+      "git_blob": "527c4ff79e16a9471b37ade1b17e404f93cb68d1"
+    }
+  },
+  "readiness_proposal": {
+    "ready_spec": {
+      "size_bytes": 1953,
+      "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+      "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+    },
+    "ready_workflow": {
+      "size_bytes": 41782,
+      "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+      "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+    },
+    "ready_derivation": {
+      "size_bytes": 5970,
+      "sha256": "24c32751dd41952a94c18a99b05304403a1961a0dbbe8cffddf78614fdf25e4b",
+      "git_blob": "2e00b265fa0195f0e565ba193156e71d46b7a8ca"
+    }
+  },
+  "prior_source_binding": {
+    "size_bytes": 83984,
+    "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+    "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359"
+  },
+  "prior_independent_review": {
+    "size_bytes": 5874,
+    "sha256": "04e125cf6967642f900c7377edb88435bc8dc4dd1f7f9e07955e58d51e73a0b6",
+    "git_blob": "4bee0db71dfbc3ee9a8569de70827ede0c17ea6b"
+  },
+  "prior_independent_proof": {
+    "size_bytes": 24649,
+    "sha256": "57bcc617e0d4d62104269f9d4f10c57be58729ed93599acc621ad395636098ed",
+    "git_blob": "6993d236aa5f833e43995d003fe8968810adbb99"
+  },
+  "source_reuse": {
+    "canonical_pins": 39,
+    "complete_bound_bytes": 965902,
+    "exact_identity_block_unchanged": true,
+    "new_bulk_source_or_tree_reads": 0,
+    "qualification": "This terminal fill reuses the previous independent current-source review. Its eight directory response hashes were computed-only, with exact selected path tuples retained; no claim of new full-directory response readback is made."
+  },
+  "saved_metadata": {
+    "terminal": {
+      "size_bytes": 21973,
+      "sha256": "bf3c696e18d8fe2ec100c6836af30d5f832d929b0372971fc0c4be321e0837d2",
+      "git_blob": "bac6eb3fcf95cb6847d2ea5c903cd5ed7ff4874e"
+    },
+    "source": {
+      "size_bytes": 4397,
+      "sha256": "b12db1bfe2390e97a73af83f0a1234633747611c355aacdb8a6e241ced917a81",
+      "git_blob": "c0c31f19bc0c1803c71ff250bd705468278e76b2"
+    },
+    "artifact": {
+      "size_bytes": 1334,
+      "sha256": "01501e7520036b920ec93d1e657f97dee2d0c68f2fe042b60005927c8f4a9b95",
+      "git_blob": "2aa142fa5460807503f854fe25889d514685c899"
+    },
+    "custody": {
+      "size_bytes": 1873,
+      "sha256": "236e8cd2e54bed4f0b3e5cb0d165068d70ccd857c54331ce2b9cc639c4675ff8",
+      "git_blob": "6626b195cab993a75659095a137c406c748518f7"
+    },
+    "log_manifest": {
+      "size_bytes": 10563,
+      "sha256": "d521bf1dff18094b386b8868672e07a88bb9df872ff1dbc892c423cfdb2c345f",
+      "git_blob": "9f9a58997a2836ab812f57665d2939aeaadcd4ee"
+    }
+  },
+  "terminal": {
+    "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "source_tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "source_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "run_id": 47562980461,
+    "job_id": 145808269739,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "steps": [
+      {
+        "number": 7,
+        "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 8,
+        "name": "Independently verify original frames, every paid leg and native reload evidence",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 9,
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15954425877,
+    "name": "huntersgates-modern-journeys-ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "bytes": 15697824,
+    "digest": "sha256:eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f",
+    "expired": false,
+    "workflow_run": {
+      "id": 47562980461,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-journey-rider-input-20261205",
+      "head_sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+    },
+    "frozen_budget": "unallocated; root alone owns later allocation"
+  },
+  "log_custody": {
+    "original": {
+      "size_bytes": 5067979,
+      "sha256": "c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a",
+      "git_blob": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00"
+    },
+    "root_owner": "/root",
+    "endpoint_requests": 1,
+    "retry_allowed": false,
+    "root_readback_method": "verified_complete_contiguous_utf8_parts",
+    "root_complete_content_readback_exact": true,
+    "root_whole_fetch_attempted": false,
+    "whole_fetch_forbidden": true,
+    "part_count": 21,
+    "metadata_parts_contiguous": true,
+    "declared_total_bytes": 5067979,
+    "independent_part_body_reads": 0,
+    "independent_whole_log_reads": 0,
+    "independent_endpoint_requests": 0,
+    "qualification": "Root's complete content readback is attributed to the durable custody/part manifest. This peer independently read and checked only those small metadata bodies; it did not reassemble or read any part."
+  },
+  "supersession": {
+    "corrected_derivation": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086",
+    "superseded_derivation": "81a6c1755d307db783b5ee861c8a76761e7c66d7",
+    "only_changed_metadata": "files[2].edits[2].at: 3690 -> 3742",
+    "source_change": false
+  },
+  "literals": [
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "All25 fixed metadata constants",
+      "char_start": 7919,
+      "char_end_exclusive": 9119,
+      "start_line": 122,
+      "literal": "FIXED = {\n    \"schema\": 1,\n    \"repository\": \"anjo7778/Hunters-and-Gates\",\n    \"source_commit\": \"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\n    \"source_tree\": \"15c459566f0d7ca062353745132aa289043fa442\",\n    \"event_head\": \"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\n    \"source_parent\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n    \"source_role\": \"push_head\",\n    \"source_event\": \"push\",\n    \"source_branch\": \"diagnostic/phase6-journey-rider-input-20261205\",\n    \"source_workflow\": \".github/workflows/phase6-journey-rider-input.yml\",\n    \"run_id\": 47562980461,\n    \"run_attempt\": 1,\n    \"run_terminal_required\": True,\n    \"run_conclusion\": \"failure\",\n    \"job_id\": 145808269739,\n    \"job_name\": \"rendered-journeys\",\n    \"job_conclusion\": \"failure\",\n    \"artifact_id\": 15954425877,\n    \"artifact_name\": \"huntersgates-modern-journeys-ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\n    \"artifact_bytes\": 15697824,\n    \"artifact_sha256\": \"eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f\",\n    \"expected_seed\": 24,\n    \"expected_country_size\": 1024,\n    \"helper_branch\": \"diagnostic/phase6-ad4e80-rider-originals-20261205\",\n    \"helper_parent\": \"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\"\n}\n",
+      "literal_identity": {
+        "size_bytes": 1200,
+        "sha256": "ffdfaeca3fe2e9d26c07188c1d0640ac16c2ed4b5af35c2e402ac72d6c913ba8",
+        "git_blob": "4b9ad8762bfb9440d4b7d17ce2400ebcb60b7a8a"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "Existing strict scalar-type and ready gate",
+      "char_start": 9120,
+      "char_end_exclusive": 9688,
+      "start_line": 150,
+      "literal": "def validate_spec():\n    require(type(SPEC.get(\"schema\")) is int and SPEC.get(\"ready\") is True, \"UNFILLED_TEMPLATE_NOT_RUNNABLE\")\n    require(all(SPEC.get(key) == value and type(SPEC.get(key)) is type(value) for key, value in FIXED.items()),\n            \"Fixed original journey specification differs\")\n    require(SPEC[\"artifact_bytes\"] <= MAX_ZIP, \"Original ZIP exceeds inspection bound\")\n    require(os.environ.get(\"GITHUB_EVENT_NAME\") == \"push\" and os.environ.get(\"GITHUB_REF\") == \"refs/heads/\" + SPEC[\"helper_branch\"],\n            \"Wrong inspection event or ref\")\n",
+      "literal_identity": {
+        "size_bytes": 568,
+        "sha256": "3b77b71a5e7e4777eb71b440a5801d4480dcbf939ae51f0bf128af83daaf5638",
+        "git_blob": "154759dbedf06225181a335bc85da339cf7bf181"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "Existing exact tested-source checkout and39pins",
+      "char_start": 9850,
+      "char_end_exclusive": 10486,
+      "start_line": 162,
+      "literal": "def source_proof():\n    require(git(\"rev-parse\", \"HEAD\") == SPEC[\"source_commit\"], \"Checkout differs from tested source\")\n    require(git(\"rev-parse\", \"HEAD^{tree}\") == SPEC[\"source_tree\"], \"Checkout tree differs\")\n    require(git(\"status\", \"--porcelain\", \"--untracked-files=all\") == \"\", \"Original checkout is not clean\")\n    rows = []\n    for path, expected in CANONICAL_SOURCES.items():\n        raw = read_bounded(ROOT / path, 1 << 20)\n        found = identity(raw)\n        require(found[\"git_blob\"] == expected, \"Canonical original collector/report source bytes changed\")\n        rows.append({\"path\": path, **found})\n    return rows\n",
+      "literal_identity": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "Original source/helper/run/job/artifact gate",
+      "char_start": 20487,
+      "char_end_exclusive": 22928,
+      "start_line": 330,
+      "literal": "def main():\n    validate_spec()\n    source_rows = source_proof()\n    original_commit = api(\"/git/commits/\" + SPEC[\"source_commit\"])\n    helper = api(\"/git/commits/\" + os.environ[\"GITHUB_SHA\"])\n    require(SPEC[\"source_role\"] == \"push_head\" and SPEC[\"source_commit\"] == SPEC[\"event_head\"],\n            \"Original source is not the fixed push head\")\n    require(original_commit[\"sha\"] == SPEC[\"source_commit\"] and original_commit[\"tree\"][\"sha\"] == SPEC[\"source_tree\"],\n            \"Original push-source API tree differs\")\n    require([p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n            \"Original push-source sole parent differs\")\n    require(helper[\"sha\"] == os.environ[\"GITHUB_SHA\"] and [p[\"sha\"] for p in helper[\"parents\"]] == [SPEC[\"helper_parent\"]],\n            \"Inspector is not an exact single-parent child of the original push source\")\n    run = api(\"/actions/runs/\" + str(SPEC[\"run_id\"]))\n    job = api(\"/actions/jobs/\" + str(SPEC[\"job_id\"]))\n    artifact = api(\"/actions/artifacts/\" + str(SPEC[\"artifact_id\"]))\n    require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"event_head\"] and run[\"event\"] == SPEC[\"source_event\"]\n            and run[\"run_attempt\"] == SPEC[\"run_attempt\"] and run[\"head_branch\"] == SPEC[\"source_branch\"]\n            and run[\"path\"] == SPEC[\"source_workflow\"] and SPEC[\"run_terminal_required\"] is True\n            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"],\n            \"Original terminal push run identity or conclusion differs\")\n    require(job[\"id\"] == SPEC[\"job_id\"] and job[\"run_id\"] == SPEC[\"run_id\"] and job[\"name\"] == SPEC[\"job_name\"]\n            and job[\"status\"] == \"completed\" and job[\"conclusion\"] == SPEC[\"job_conclusion\"]\n            and job[\"head_sha\"] == SPEC[\"event_head\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n            \"Original job identity, source, attempt or conclusion differs\")\n    require(artifact[\"id\"] == SPEC[\"artifact_id\"] and artifact[\"name\"] == SPEC[\"artifact_name\"]\n            and artifact[\"size_in_bytes\"] == SPEC[\"artifact_bytes\"] and artifact[\"digest\"] == \"sha256:\" + SPEC[\"artifact_sha256\"]\n            and not artifact[\"expired\"] and artifact[\"workflow_run\"][\"id\"] == SPEC[\"run_id\"]\n            and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"event_head\"]\n            and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Original artifact metadata differs\")\n",
+      "literal_identity": {
+        "size_bytes": 2441,
+        "sha256": "611dbf91ce4700c727055141c6dc4ba807488d85c231b75e32597c85505aab45",
+        "git_blob": "60ec26f13069a61d55a114d4dfb7a9f52630ad65"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "Single inherited original archive acquisition call",
+      "char_start": 23226,
+      "char_end_exclusive": 23323,
+      "start_line": 364,
+      "literal": "    zip_identity = download_original(OUT / \"original.zip\")  # Exactly one attempt; no retry loop.",
+      "literal_identity": {
+        "size_bytes": 97,
+        "sha256": "06e134c2cac0d63f963641201cd022061fce2eab21f39adb5d2d51a852d6ce2c",
+        "git_blob": "4cc8959cc346b70d1284fb0cdead1da72efaf536"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "Failed report is a literal comparison, not a native result substitution",
+      "char_start": 24350,
+      "char_end_exclusive": 24439,
+      "start_line": 379,
+      "literal": "            result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"",
+      "literal_identity": {
+        "size_bytes": 89,
+        "sha256": "d6ba01242c057aae77c4f747e1d4bd3379560b3a0d9670e899172e2f9aed0cf9",
+        "git_blob": "6a96d57923fd5f1e25ae4dff8899303115c7d4f4"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 32928,
+        "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+        "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+      },
+      "label": "Timeless root allocation and launch scope",
+      "char_start": 29990,
+      "char_end_exclusive": 30495,
+      "start_line": 445,
+      "literal": "The exact original ad4e80 push run and journey job completed failure: original native-command step7 failed, strict step8 was skipped, and collector9/upload10 succeeded. Root preserved the complete untouched original job log and verified all 21 contiguous parts before this terminal fill; this helper makes no job-log request. This terminal-bound preparation grants no original-archive allocation or launch authority; those gates belong to root. No unrecovered report contents or native cause are inferred.",
+      "literal_identity": {
+        "size_bytes": 505,
+        "sha256": "fb2086a92727c0068ae149adfd5958e11351d11fdbe81827f888d777f9e0b9b4",
+        "git_blob": "6712fcf9e7ab48a732cd80e970a58857414e43bb"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 41780,
+        "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+        "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+      },
+      "label": "Existing initial ready and identity assertions",
+      "char_start": 2376,
+      "char_end_exclusive": 3184,
+      "start_line": 22,
+      "literal": "      - name: Validate the fixed terminal-evidence specification\n        shell: python {0}\n        run: |\n          import json, os, re\n          spec = json.loads(os.environ['TERMINAL_SPEC_JSON'])\n          assert spec.get('ready') is True, 'UNFILLED_TEMPLATE_NOT_RUNNABLE'\n          assert spec.get('repository') == 'anjo7778/Hunters-and-Gates'\n          for key in ('source_commit', 'source_tree', 'event_head', 'source_parent'):\n              assert isinstance(spec.get(key), str) and re.fullmatch(r'[0-9a-f]{40}', spec[key])\n          for key in ('run_id', 'run_attempt', 'job_id', 'artifact_id', 'artifact_bytes'):\n              assert type(spec.get(key)) is int and spec[key] > 0\n          assert isinstance(spec.get('artifact_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', spec['artifact_sha256'])\n",
+      "literal_identity": {
+        "size_bytes": 808,
+        "sha256": "dad70cd0ccd6c92c4f3fbfa06acf87bb1b9986b15ad9de0f56161f6cdbe67934",
+        "git_blob": "0aed384c31735c4e09db4d0d175393f74a75ef61"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 35954,
+        "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+        "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+      },
+      "label": "Existing exact external ready-spec gate",
+      "char_start": 14000,
+      "char_end_exclusive": 14101,
+      "start_line": 29,
+      "literal": " const s=e.originalSpec;need(s.ready===true&&same(s,{...FIXED_SPEC,ready:true}),\"FIXED_FILLED_SPEC\");",
+      "literal_identity": {
+        "size_bytes": 101,
+        "sha256": "b5108037f387735e74a4da2f774c80ec42a8a926e3a9d6670048de87a0e17e67",
+        "git_blob": "23046effb0839ffc02c15bc1d537744b17bf24e1"
+      }
+    }
+  ],
+  "limits": {
+    "reader_factory_invocations": 0,
+    "report_parser_invocations": 0,
+    "original_or_archive_requests": 0,
+    "ref_actions": 0,
+    "source_behavior_change": false,
+    "native_outcome_or_cause_claim": false,
+    "ready_proposal_selected": false
+  }
+}

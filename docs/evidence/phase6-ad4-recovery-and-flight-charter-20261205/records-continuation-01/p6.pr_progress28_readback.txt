@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr_progress28_exact_readback",
+  "pr": 206,
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "updated_at": "2026-12-05T20:38:36Z",
+  "body": {
+    "size_bytes": 26777,
+    "sha256": "ad18d7f769bf7f5fd3ddc26cc57a5a7108a6886790b11b13fdc4edaa13397158",
+    "git_blob": "ab2202fba105ac41da17252b74391ba0727f35df"
+  },
+  "intent": {
+    "size_bytes": 3390,
+    "sha256": "363b624f1450cb2f7d2f27f81cb04eed2e81685b1c9c2cf69156f26295bfb1f5",
+    "git_blob": "0ab4d08f3d11af689b9a22ea6dfcfe56f5b4628e"
+  },
+  "complete_body_readback": true,
+  "protected_suffix_exact": true,
+  "protected_suffix_chars": 13217,
+  "protected_final_chars": 6179,
+  "source_ref_changes": 0
+}

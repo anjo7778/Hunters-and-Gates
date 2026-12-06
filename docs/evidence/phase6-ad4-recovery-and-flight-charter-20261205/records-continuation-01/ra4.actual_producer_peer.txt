@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "independent_ra4_terminal_producer_source_custody_review",
+  "verdict": "CLEAR",
+  "scope": "Final failure-bound producer/workflow/spec and source/custody fill, plus exact separate readiness-only proposal. Decoder reconstruction and spec pairing are checked; CI retains the complementary full decoder review.",
+  "at_utc": "2026-12-05 21:31:47 UTC",
+  "final": {
+    "producer": {
+      "size_bytes": 32928,
+      "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+      "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+    },
+    "workflow": {
+      "size_bytes": 41780,
+      "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+      "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+    },
+    "spec": {
+      "size_bytes": 1954,
+      "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+      "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+    },
+    "decoder": {
+      "size_bytes": 35954,
+      "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+      "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+    },
+    "derivation": {
+      "size_bytes": 93836,
+      "sha256": "e3302838bca87cb92d45019841060d02e634c0dade4eb8041a41622d0a5cf65d",
+      "git_blob": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086"
+    },
+    "patch": {
+      "size_bytes": 25885,
+      "sha256": "4784de11474a8fceeedbf4a67230ca74585ae22c2064e1449d978554762c617d",
+      "git_blob": "527c4ff79e16a9471b37ade1b17e404f93cb68d1"
+    }
+  },
+  "separate_ready_proposal": {
+    "ready_spec": {
+      "size_bytes": 1953,
+      "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+      "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+    },
+    "ready_workflow": {
+      "size_bytes": 41782,
+      "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+      "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+    },
+    "ready_derivation": {
+      "size_bytes": 5970,
+      "sha256": "24c32751dd41952a94c18a99b05304403a1961a0dbbe8cffddf78614fdf25e4b",
+      "git_blob": "2e00b265fa0195f0e565ba193156e71d46b7a8ca"
+    }
+  },
+  "proof": {
+    "size_bytes": 16594,
+    "sha256": "b06ca51b31950c2f0b35e7add2fa94f894da3b4e8b9bd731f3e6845b1a96ca56",
+    "git_blob": "7c688e2ae337ceeb86f6e43ec149510a3da645b4"
+  },
+  "checker": {
+    "size_bytes": 16167,
+    "sha256": "47c0bbb6aeda75fc4925c9f25432c0d82d57e44bb324fc6414b4d2e53cc4a79d",
+    "git_blob": "dcf1b3de68684cf4e90591cb40e6c7314c844aa3"
+  },
+  "inputs": {
+    "size_bytes": 5466,
+    "sha256": "b0ca70fe253a7ef482847750c867d8bc0849103843035e45bf3f95dd3006d0ab",
+    "git_blob": "a570db914d3beb48080cdf1a4f4af501127f2ba7"
+  },
+  "findings": [
+    "All 14 sequential indexed edits and 11 unified hunks reconstruct the complete reviewed pending quartet both ways. The corrected derivation changes only the sequential workflow-embedding offset; source bytes are unchanged by that metadata correction.",
+    "Exactly six previously null Python FIXED values are filled. Every one of all 25 FIXED fields is non-null and equals the final spec in scalar type and value; positive numeric values are exact safe integers.",
+    "The full 39-source identity blocks are byte-preserved. Nineteen complete Python declarations, all selector/archive/UTF-8/ZIP/CRC/hash/framing/gzip logic, and the complete main body except the one truthful custody sentence are exact. The full decoder selectors-through-footer is unchanged.",
+    "The complete producer and final spec are embedded exactly in the workflow. Final decoder FIXED_SPEC equals the ready-false standalone spec; its inherited external-spec gate requires exactly that object with ready=true.",
+    "Saved source metadata binds ad4e80/tree15c459/solec5526. Run 47562980461 and job 145808269739 both completed failure; step 7 failed, step 8 skipped, steps 9–10 succeeded. Artifact 15954425877 matches name, 15,697,824-byte size, digest, non-expiry and original run/head.",
+    "The complete original log identity is consistent across spec and both root custody receipts. The small 21-part manifest has exact contiguous indices/byte ranges covering 5,067,979 declared bytes. Root's complete part-content readback and BOM preservation are attributed; neither whole log nor any part was fetched here.",
+    "The separate ready proposal has exactly three edits: standalone ready Boolean, embedded ready Boolean, and one explanatory header comment. Producer and decoder are unchanged. There is no inherited job-if gate to toggle; existing ready assertions remain.",
+    "128 MiB ZIP, 16 MiB member/report, 512 MiB expanded total, 512 members, 4 MiB portable payload, 15-minute helper timeout and 90-day retention remain unchanged. Source readback is not native execution or acceptance."
+  ],
+  "limitations": [
+    "Clearance is source-level preparation for root-gated composition. It does not allocate an original archive, authorize a ref or launch, or establish a future helper identity.",
+    "This peer reuses the prior independent 337-check current-source binding for the unchanged 39 pins; no large source/tree reread was performed.",
+    "The original report remains unrecovered at this review. No report content, gameplay cause, repair or acceptance is inferred from terminal metadata.",
+    "The source-only static getter adapter remains unselected. This reader review does not select it."
+  ],
+  "actions": {
+    "saved_git_source_and_metadata_reads": true,
+    "source_checker_only": true,
+    "reader_factory_invocations": 0,
+    "report_parser_invocations": 0,
+    "original_log_or_part_fetches": 0,
+    "original_zip_or_copy_requests": 0,
+    "native_calls": 0,
+    "tree_or_ref_actions": 0
+  },
+  "binding": {
+    "size_bytes": 19434,
+    "sha256": "57b251d30df34824899fd6e46086625aa111c899c46394ebb3a8d3ce1ad91f46",
+    "git_blob": "34d72716bead2300466ac866e9da639a4f8f2007"
+  }
+}

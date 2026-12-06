@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "kind": "ra4_conditional_success_outcome_source_decision",
+  "status": "SOURCE_ONLY_DECISION_NOTE_NO_VARIANT_OR_OUTCOME_SELECTED",
+  "ready": false,
+  "source_quartet": {
+    "producer": {
+      "size_bytes": 32602,
+      "sha256": "c9fca6563ac832ef4008eaf0d2b1bb11fb13c9498a22317f267eeef6ca4c92f0",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d"
+    },
+    "decoder": {
+      "size_bytes": 35139,
+      "sha256": "9f71a9e36d16e59f2e4b05d5eccfe017dcb62835e571d334ae8531ee39fbc21e",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284"
+    },
+    "workflow": {
+      "size_bytes": 40635,
+      "sha256": "5584cc48a799a36e528403dff6bd62b0c0cabeef0ca0e0fe0db89fb94c5867cf",
+      "git_blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285"
+    },
+    "spec": {
+      "size_bytes": 1111,
+      "sha256": "1e35e17bf530c1462cf54bab265d8a5f401ab51ca0ebaf9370b53b6803a76632",
+      "git_blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4"
+    }
+  },
+  "source_package": {
+    "map": "bf41c6148106e566db8e6512df342e2fa289ca8b",
+    "contract": "c4a5d0fc8f4303885967a3f212a262a0163b98f7",
+    "handoff": "77d7dd9bf06b007288686a029a6d49a716ee0d67"
+  },
+  "registered_original": {
+    "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "run_id": 47562980461,
+    "job_id": 145808269739,
+    "run_attempt": 1,
+    "event": "push",
+    "terminal_outcome_selected": false
+  },
+  "decision": [
+    {
+      "condition": "The actual terminal original job conclusion is failure, with independently observed terminal run conclusion.",
+      "action": "Fill only the exact actual metadata and terminal-custody prose in every fixed/spec copy. Keep the current failure-specific receipt and parsed-result labels and both decoder failure comparisons unchanged. Review all fills before root allocation."
+    },
+    {
+      "condition": "The actual terminal original job conclusion is success, with independently observed terminal run conclusion.",
+      "action": "Use the exact metadata fill plus the narrow paired success-compatible changes listed below. They remain bound to the immutable actual spec; they do not infer successful report contents or native acceptance."
+    },
+    {
+      "condition": "Terminal data remains unavailable, or the actual job has another conclusion.",
+      "action": "Keep ready=false and do not select either branch. Another conclusion needs an explicit review; it is not silently converted to failure or success."
+    }
+  ],
+  "terminal_fill_copy_inventory": [
+    {
+      "copy": "Standalone pending JSON",
+      "blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4",
+      "locations": [
+        "/run_conclusion",
+        "/job_conclusion",
+        "/artifact_id",
+        "/artifact_name",
+        "/artifact_bytes",
+        "/artifact_sha256",
+        "/original_full_job_log",
+        "/terminal_metadata_blob",
+        "/artifact_metadata_blob"
+      ],
+      "rule": "Use only root-supplied actual terminal/artifact/log-custody receipts. Preserve exact JSON types; ready remains false until separately reviewed root activation."
+    },
+    {
+      "copy": "Workflow compact TERMINAL_SPEC_JSON",
+      "blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285",
+      "line": 20,
+      "rule": "Replace with the exact compact serialization of the filled standalone spec; no independent value edits."
+    },
+    {
+      "copy": "Decoder FIXED_SPEC",
+      "blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "line": 11,
+      "rule": "Replace with the exact filled standalone spec object. It must agree with the caller's expected spec, apart from the existing reviewed readiness treatment."
+    },
+    {
+      "copy": "Producer Python FIXED",
+      "blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines": [
+        122,
+        148
+      ],
+      "terminal_lines": {
+        "run_conclusion": 136,
+        "job_conclusion": 139,
+        "artifact_id": 140,
+        "artifact_name": 141,
+        "artifact_bytes": 142,
+        "artifact_sha256": 143
+      },
+      "rule": "Fill all six executable None values from the same actual spec and prove equality and Python/JSON scalar types for all 25 FIXED fields. JSON-only filling is invalid."
+    },
+    {
+      "copy": "Workflow embedded complete producer",
+      "blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285",
+      "producer_line_offset": 47,
+      "rule": "Embed the entire final producer exactly, including its FIXED fill and any selected receipt-kind change. Prove full-body equality."
+    }
+  ],
+  "success_only_proposed_replacements": [
+    {
+      "source": "decoder",
+      "line": 105,
+      "old": "r.original_job_conclusion===\"failure\"",
+      "proposed": "r.original_job_conclusion===s.job_conclusion",
+      "reason": "Bind the receipt to the actual immutable original job conclusion; preserve both no-replay operands.",
+      "paired_diagnostic_label": {
+        "old": "ORIGINAL_FAILURE_NO_REPLAY",
+        "proposed": "ORIGINAL_TERMINAL_NO_REPLAY"
+      }
+    },
+    {
+      "source": "decoder",
+      "line": 112,
+      "old": "scope.original_job===\"failure\"",
+      "proposed": "scope.original_job===s.job_conclusion",
+      "reason": "Bind the emitted scope to the same actual job conclusion; preserve native_acceptance_granted=false, strict_replay and archive equality."
+    },
+    {
+      "sources": [
+        {
+          "source": "producer",
+          "line": 420
+        },
+        {
+          "source": "decoder",
+          "line": 103
+        }
+      ],
+      "old": "original_failed_journey_movement_chunk_report_custody_only",
+      "proposed": "original_journey_movement_chunk_report_custody_only",
+      "reason": "Pair the emitted receipt kind and required receipt kind with a neutral terminal-outcome label. The complete workflow embedding carries the producer change."
+    },
+    {
+      "sources": [
+        {
+          "source": "decoder",
+          "line": 218
+        },
+        {
+          "source": "decoder",
+          "line": 228
+        },
+        {
+          "source": "decoder",
+          "line": 233
+        }
+      ],
+      "old": "verified_original_failed_journey_movement_report_transport",
+      "proposed": "verified_original_journey_movement_report_transport",
+      "reason": "Keep the returned parsed-result kind and both original-byte accessor checks identical. These are transport labels, not report or native verdicts."
+    }
+  ],
+  "producer_outcome_comparisons_and_tags": {
+    "run": {
+      "lines": [
+        346,
+        350
+      ],
+      "comparison": "run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"]",
+      "change": "None; fill the fixed spec from actual run metadata."
+    },
+    "job": {
+      "lines": [
+        351,
+        354
+      ],
+      "comparison": "job[\"status\"] == \"completed\" and job[\"conclusion\"] == SPEC[\"job_conclusion\"]",
+      "change": "None; fill the fixed spec from actual job metadata independently of the run."
+    },
+    "receipt_job": {
+      "line": 427,
+      "value": "job[\"conclusion\"]",
+      "change": "None."
+    },
+    "emitted_scope_job": {
+      "line": 456,
+      "value": "job[\"conclusion\"]",
+      "change": "None."
+    },
+    "report_summary": {
+      "line": 379,
+      "value": "result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"",
+      "change": "None. False is valid when the report status is not failed; the transport must retain the actual status."
+    },
+    "inspection_error_path": {
+      "lines": [
+        464,
+        471
+      ],
+      "change": "None. HG_RAIL_INSPECTION_FAILED and its local failure object describe an error in this helper, not the source job outcome."
+    }
+  },
+  "decoder_facts_to_preserve": [
+    {
+      "line": 106,
+      "fact": "The actual terminal run remains independently bound to s.run_conclusion; do not substitute job conclusion."
+    },
+    {
+      "line": 177,
+      "fact": "summary.failure_status_matches === (report.status === \"failed\") remains exact. It validates a truthful Boolean, not failure, success or acceptance."
+    },
+    {
+      "line": 100,
+      "fact": "failed_capture:false is unrelated screenshot-capture metadata and is not an outcome adaptation site."
+    },
+    {
+      "lines": [
+        218,
+        225
+      ],
+      "fact": "native_acceptance_granted:false, original raw-byte custody, explicit missing/parse/refusal states and all limitations remain exact."
+    }
+  ],
+  "verification_after_actual_fill": [
+    "Authenticate the terminal, artifact and log-custody receipts supplied by root; do not infer one outcome from another.",
+    "Prove exact all-25 Python FIXED value/type equality, standalone/compact/decoder spec equality and complete embedded producer equality.",
+    "Reconstruct full forward/reverse changes from the frozen quartet. If success is observed, allow only the two outcome predicates, paired labels, exact metadata and terminal-custody prose.",
+    "Retain all source pins, selectors, raw-report/watchdog transport, recursive comparisons, JSON/UTF-8/gzip/framing logic, archive/member/portable/log bounds, one-shot acquisition and no-retry behavior.",
+    "Have the paired producer/decoder peers review the actual final fill and the selected outcome branch before root-only readiness/allocation/composition/launch."
+  ],
+  "source_checks": {
+    "count": 30,
+    "checks": [
+      {
+        "name": "producer_whole_identity",
+        "pass": true
+      },
+      {
+        "name": "workflow_whole_identity",
+        "pass": true
+      },
+      {
+        "name": "spec_whole_identity",
+        "pass": true
+      },
+      {
+        "name": "decoder_whole_identity",
+        "pass": true
+      },
+      {
+        "name": "all25_FIXED_values_and_JSON_types_match_pending_spec",
+        "pass": true
+      },
+      {
+        "name": "workflow_compact_spec_exact",
+        "pass": true
+      },
+      {
+        "name": "decoder_fixed_spec_exact",
+        "pass": true
+      },
+      {
+        "name": "ready_is_false",
+        "pass": true
+      },
+      {
+        "name": "all_nine_terminal_fields_null",
+        "pass": true
+      },
+      {
+        "name": "all_six_executable_terminal_fields_null",
+        "pass": true
+      },
+      {
+        "name": "whole_producer_embedded_exact",
+        "pass": true
+      },
+      {
+        "name": "two_decoder_failure_guards",
+        "pass": true
+      },
+      {
+        "name": "producer_receipt_kind",
+        "pass": true
+      },
+      {
+        "name": "decoder_receipt_kind",
+        "pass": true
+      },
+      {
+        "name": "all_three_result_kind_sites",
+        "pass": true
+      },
+      {
+        "name": "producer_factual_report_status",
+        "pass": true
+      },
+      {
+        "name": "decoder_factual_report_status",
+        "pass": true
+      },
+      {
+        "name": "producer_actual_job_receipt",
+        "pass": true
+      },
+      {
+        "name": "producer_actual_scope_job",
+        "pass": true
+      },
+      {
+        "name": "producer_lines_136_143_exact",
+        "pass": true
+      },
+      {
+        "name": "producer_lines_150_156_exact",
+        "pass": true
+      },
+      {
+        "name": "producer_lines_346_359_exact",
+        "pass": true
+      },
+      {
+        "name": "producer_lines_379_379_exact",
+        "pass": true
+      },
+      {
+        "name": "producer_lines_420_427_exact",
+        "pass": true
+      },
+      {
+        "name": "producer_lines_455_457_exact",
+        "pass": true
+      },
+      {
+        "name": "decoder_lines_103_106_exact",
+        "pass": true
+      },
+      {
+        "name": "decoder_lines_111_112_exact",
+        "pass": true
+      },
+      {
+        "name": "decoder_lines_175_177_exact",
+        "pass": true
+      },
+      {
+        "name": "decoder_lines_218_218_exact",
+        "pass": true
+      },
+      {
+        "name": "decoder_lines_227_235_exact",
+        "pass": true
+      }
+    ]
+  },
+  "exact_source_spans": [
+    {
+      "source": "producer",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines_1_based_inclusive": [
+        136,
+        143
+      ],
+      "utf8_byte_start": 8534,
+      "utf8_byte_end_exclusive": 8764,
+      "identity": {
+        "size_bytes": 230,
+        "sha256": "2850a233d0dbaf5c889e6b6232a00b43d23b7d30fb6ef251e2ec5645de417362",
+        "git_blob": "ddee9258f610c5472432731c3745d53868bd4d4d"
+      },
+      "role": "Six executable terminal constants plus unchanged intervening job identity; all six remain None.",
+      "text": "    \"run_conclusion\": None,\n    \"job_id\": 145808269739,\n    \"job_name\": \"rendered-journeys\",\n    \"job_conclusion\": None,\n    \"artifact_id\": None,\n    \"artifact_name\": None,\n    \"artifact_bytes\": None,\n    \"artifact_sha256\": None,\n"
+    },
+    {
+      "source": "producer",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines_1_based_inclusive": [
+        150,
+        156
+      ],
+      "utf8_byte_start": 8965,
+      "utf8_byte_end_exclusive": 9533,
+      "identity": {
+        "size_bytes": 568,
+        "sha256": "3b77b71a5e7e4777eb71b440a5801d4480dcbf939ae51f0bf128af83daaf5638",
+        "git_blob": "154759dbedf06225181a335bc85da339cf7bf181"
+      },
+      "role": "Existing strict ready/value/type validation; preserve exactly.",
+      "text": "def validate_spec():\n    require(type(SPEC.get(\"schema\")) is int and SPEC.get(\"ready\") is True, \"UNFILLED_TEMPLATE_NOT_RUNNABLE\")\n    require(all(SPEC.get(key) == value and type(SPEC.get(key)) is type(value) for key, value in FIXED.items()),\n            \"Fixed original journey specification differs\")\n    require(SPEC[\"artifact_bytes\"] <= MAX_ZIP, \"Original ZIP exceeds inspection bound\")\n    require(os.environ.get(\"GITHUB_EVENT_NAME\") == \"push\" and os.environ.get(\"GITHUB_REF\") == \"refs/heads/\" + SPEC[\"helper_branch\"],\n            \"Wrong inspection event or ref\")\n"
+    },
+    {
+      "source": "producer",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines_1_based_inclusive": [
+        346,
+        359
+      ],
+      "utf8_byte_start": 21384,
+      "utf8_byte_end_exclusive": 22773,
+      "identity": {
+        "size_bytes": 1389,
+        "sha256": "b8a1167f296f9cf294fbe8a614f9a8a279b7b07800f011b05b7b7b49a8fdad4c",
+        "git_blob": "8b85783e7297cdc531827216dd23a587e13ed6e2"
+      },
+      "role": "Existing actual terminal run/job and exact artifact comparisons; preserve exactly.",
+      "text": "    require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"event_head\"] and run[\"event\"] == SPEC[\"source_event\"]\n            and run[\"run_attempt\"] == SPEC[\"run_attempt\"] and run[\"head_branch\"] == SPEC[\"source_branch\"]\n            and run[\"path\"] == SPEC[\"source_workflow\"] and SPEC[\"run_terminal_required\"] is True\n            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"],\n            \"Original terminal push run identity or conclusion differs\")\n    require(job[\"id\"] == SPEC[\"job_id\"] and job[\"run_id\"] == SPEC[\"run_id\"] and job[\"name\"] == SPEC[\"job_name\"]\n            and job[\"status\"] == \"completed\" and job[\"conclusion\"] == SPEC[\"job_conclusion\"]\n            and job[\"head_sha\"] == SPEC[\"event_head\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n            \"Original job identity, source, attempt or conclusion differs\")\n    require(artifact[\"id\"] == SPEC[\"artifact_id\"] and artifact[\"name\"] == SPEC[\"artifact_name\"]\n            and artifact[\"size_in_bytes\"] == SPEC[\"artifact_bytes\"] and artifact[\"digest\"] == \"sha256:\" + SPEC[\"artifact_sha256\"]\n            and not artifact[\"expired\"] and artifact[\"workflow_run\"][\"id\"] == SPEC[\"run_id\"]\n            and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"event_head\"]\n            and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Original artifact metadata differs\")\n"
+    },
+    {
+      "source": "producer",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines_1_based_inclusive": [
+        379,
+        379
+      ],
+      "utf8_byte_start": 24195,
+      "utf8_byte_end_exclusive": 24285,
+      "identity": {
+        "size_bytes": 90,
+        "sha256": "8b2e3a03e616ecf4da3ba081512c0f554b29ba892ed372944b0d05e8b70bb0d3",
+        "git_blob": "30f98c814368b60655aeaab7b94f261e0563e3a3"
+      },
+      "role": "Factual report status comparison; preserve exactly.",
+      "text": "            result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n"
+    },
+    {
+      "source": "producer",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines_1_based_inclusive": [
+        420,
+        427
+      ],
+      "utf8_byte_start": 26919,
+      "utf8_byte_end_exclusive": 27824,
+      "identity": {
+        "size_bytes": 905,
+        "sha256": "cc500866ecda173a53f4d656c347a60bdef3a28817284c67562f75696ff93544",
+        "git_blob": "3886645b238ea5c8060b837dd3b1a1f98c4da55d"
+      },
+      "role": "Receipt kind and actual run/job conclusions.",
+      "text": "    summary = {\"schema\": 1, \"kind\": \"original_failed_journey_movement_chunk_report_custody_only\",\n               \"inspection_complete\": True, \"native_acceptance_granted\": False,\n               \"source\": SPEC[\"source_commit\"], \"source_tree\": SPEC[\"source_tree\"],\n               \"event_head\": SPEC[\"event_head\"], \"source_parent\": SPEC[\"source_parent\"], \"source_role\": SPEC[\"source_role\"],\n               \"inspection_commit\": os.environ[\"GITHUB_SHA\"], \"fixed_original_spec\": SPEC,\n               \"original_run_snapshot\": {\"status\": run[\"status\"], \"conclusion\": run[\"conclusion\"],\n                                         \"terminal_required\": True, \"scope\": \"The fixed original push run and exact journey job must match their terminal-bound conclusions; original_steps preserves each actual step outcome.\"},\n               \"original_job_conclusion\": job[\"conclusion\"], \"original_steps\": job.get(\"steps\", []),\n"
+    },
+    {
+      "source": "producer",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d",
+      "lines_1_based_inclusive": [
+        455,
+        457
+      ],
+      "utf8_byte_start": 31740,
+      "utf8_byte_end_exclusive": 31983,
+      "identity": {
+        "size_bytes": 243,
+        "sha256": "2d28f314c0c35bde8fa0255d63cd42b79120228df7c9df26501194d61f0e7260",
+        "git_blob": "4434d88142b862111ffa7d21fe4f7da0d08da552"
+      },
+      "role": "Scope publishes actual job conclusion; no failure literal.",
+      "text": "    print(\"HG_RAIL_INSPECTION_SCOPE \" + json.dumps(\n        {\"native_acceptance_granted\": False, \"original_job\": job[\"conclusion\"], \"strict_replay\": \"not_requested\",\n         \"archive\": zip_identity, \"members\": len(members)}, sort_keys=True))\n"
+    },
+    {
+      "source": "decoder",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "lines_1_based_inclusive": [
+        103,
+        106
+      ],
+      "utf8_byte_start": 19544,
+      "utf8_byte_end_exclusive": 20373,
+      "identity": {
+        "size_bytes": 829,
+        "sha256": "e5f6ec509b6ce62af0ebe749ff3fd7f3f649d0d6f1b3cf902b51503be3da0ed0",
+        "git_blob": "a9cf59242c4468494c5a8975a3f5277d97f43d61"
+      },
+      "role": "Paired receipt kind, hardcoded job failure comparison, and independently fixed run conclusion.",
+      "text": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_journey_movement_chunk_report_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.source_parent===s.source_parent&&r.source_role===\"push_head\"&&s.source_commit===s.event_head&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");\n need(r.original_job_conclusion===\"failure\"&&r.strict_replay?.status===\"not_requested\"&&r.strict_replay.executed===false,\"ORIGINAL_FAILURE_NO_REPLAY\");\n need(obj(r.original_run_snapshot)&&r.original_run_snapshot.terminal_required===true&&r.original_run_snapshot.status===\"completed\"&&r.original_run_snapshot.conclusion===s.run_conclusion,\"TERMINAL_PUSH_RUN_SCOPE\");\n"
+    },
+    {
+      "source": "decoder",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "lines_1_based_inclusive": [
+        111,
+        112
+      ],
+      "utf8_byte_start": 21055,
+      "utf8_byte_end_exclusive": 21329,
+      "identity": {
+        "size_bytes": 274,
+        "sha256": "3a3aae07a10945428a728a7c1932d60c278ee52e8fb43ee3e627e9f25982763a",
+        "git_blob": "1f59317057d4ad50a027de01553b7dde3ef4a960"
+      },
+      "role": "Scope key set and second hardcoded job failure comparison.",
+      "text": " keys(scope,[\"native_acceptance_granted\",\"original_job\",\"strict_replay\",\"archive\",\"members\"],\"SCOPE\");\n need(scope.native_acceptance_granted===false&&scope.original_job===\"failure\"&&scope.strict_replay===\"not_requested\"&&same(scope.archive,r.original_zip),\"SCOPE_BINDING\");\n"
+    },
+    {
+      "source": "decoder",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "lines_1_based_inclusive": [
+        175,
+        177
+      ],
+      "utf8_byte_start": 27892,
+      "utf8_byte_end_exclusive": 28297,
+      "identity": {
+        "size_bytes": 405,
+        "sha256": "f555d00f510886ebec5e3a67bd48f53d347bd79215a6570a1a3707926c6442d5",
+        "git_blob": "89bb9aa9561e2ba81057db7322858c04fd618455"
+      },
+      "role": "Report-summary equality, including truthful failure-status Boolean.",
+      "text": " if(report!==null){\n  for(const k of [\"schema\",\"status\",\"source_commit\",\"recorded_at\",\"current_step\",\"error\",\"fixture\"])need(same(summary[k],report[k]??null),\"RESULT_SUMMARY_\"+k);\n  need(summary.source_matches===(report.source_commit===s.source_commit)&&summary.fixture_matches===(report.fixture===\"modern_complete\")&&summary.failure_status_matches===(report.status===\"failed\"),\"RESULT_SUMMARY_MATCHES\");\n"
+    },
+    {
+      "source": "decoder",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "lines_1_based_inclusive": [
+        218,
+        218
+      ],
+      "utf8_byte_start": 32499,
+      "utf8_byte_end_exclusive": 32616,
+      "identity": {
+        "size_bytes": 117,
+        "sha256": "a696a3fa7e7e07137c889335aab0bb5fc9cf2a47f0cef6662225ba4565e7e390",
+        "git_blob": "e9edc779394b72608c7a8580b104d8376581f4f2"
+      },
+      "role": "Returned parsed-result tag.",
+      "text": " return {schema:1,kind:\"verified_original_failed_journey_movement_report_transport\",native_acceptance_granted:false,\n"
+    },
+    {
+      "source": "decoder",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284",
+      "lines_1_based_inclusive": [
+        227,
+        235
+      ],
+      "utf8_byte_start": 34248,
+      "utf8_byte_end_exclusive": 34902,
+      "identity": {
+        "size_bytes": 654,
+        "sha256": "826a920305b5dff69a1b32e69f8e6fa49622b25f15aca6814281568ee0d6e4db",
+        "git_blob": "5351c76b0fc7757acfaa3e01d768413480e4cacc"
+      },
+      "role": "Both public accessors require the same parsed-result tag.",
+      "text": "function originalReportBytes(parsed){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_journey_movement_report_transport\",\"PARSED_RESULT_REQUIRED\");\n const frame=parsed.frames.find(x=>x.header.name===\"original-result.json.gz\");need(frame,\"REPORT_NOT_TRANSPORTED\");\n return reportBytesFromFrame(frame);\n}\nfunction derivedObserverBytes(parsed){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_journey_movement_report_transport\",\"PARSED_RESULT_REQUIRED\");\n const frame=parsed.frames.find(x=>x.header.name===\"derived-movement-sections.json.gz\");need(frame,\"DERIVED_SECTION_NOT_TRANSPORTED\");\n return derivedSectionBytesFromFrame(frame);\n"
+    }
+  ],
+  "independent_site_challenge": {
+    "agent": "phase6_ci_audit",
+    "scope": "Source-only confirmation of decoder lines 103,105,112,177,218,228,233 against the exact frozen body; factual failure_status_matches and unrelated failed_capture are explicitly preserved.",
+    "previous_conditional_review": "64bc0f3438de3f41be5bad50a59a5ae70af3bca6"
+  },
+  "limits": "No source quartet was modified; no success variant, executable fill routine, spec fill, parser/report invocation, original endpoint, runtime or ref action occurred. Actual job success alone grants no report-schema, fixture, strict-verifier, native-case or release acceptance."
+}

@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "kind": "conditional_static_getter_complete_source_package",
+  "ready": false,
+  "selected": false,
+  "proposed_workflow_path": ".github/workflows/phase6-pinned-offset-getter-static.yml",
+  "workflow_is_not_installed": true,
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "rows": [
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/author-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "681417d6ae91398031a946e3bf2aa073e5e6d4c9",
+      "size_bytes": 13011,
+      "sha256": "6222b4cf92ba1150afd1d9c0395125f7e367a9cea77846d4db25bc3aeb1cbec9",
+      "git_blob": "681417d6ae91398031a946e3bf2aa073e5e6d4c9",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/author-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a49b9ab4f31b47709edf1982e229ffbb0f38b25",
+      "size_bytes": 4922,
+      "sha256": "b90e18330f13e1a28ef7b8e9472ac403c2f7deb1b46eb4863f238003cc245c16",
+      "git_blob": "8a49b9ab4f31b47709edf1982e229ffbb0f38b25",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/author-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deebf53274d559e3c296832bf1c6438b5bae4c36",
+      "size_bytes": 8492,
+      "sha256": "1522cb964ec757208881c87ae5a522b3a03fc248e72b902645b62a0ff6dec615",
+      "git_blob": "deebf53274d559e3c296832bf1c6438b5bae4c36",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/ci-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34cbf249c31d89153023802792c16a36daf0bf46",
+      "size_bytes": 1684,
+      "sha256": "e49785b5f08eff9783d035eb361091069ddb823781cedf1737de903ea4090f32",
+      "git_blob": "34cbf249c31d89153023802792c16a36daf0bf46",
+      "role": "complete unchanged independent peer map"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf64bd8864edb75ac4e0b2c70a0f448c82011c86",
+      "size_bytes": 8750,
+      "sha256": "db3edc7d1d46755f06462069d502f28fd68d3420a271086e16365e2706eecca0",
+      "git_blob": "cf64bd8864edb75ac4e0b2c70a0f448c82011c86",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "248776ff6f8fe6d44b91883b843412630806e2a0",
+        "original_path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/checker.js",
+        "namespaced_relative_path": false
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4aad7ee4fee1cdf67b74604cd7e0b1db0f118c0",
+      "size_bytes": 1695,
+      "sha256": "98fb2cb17601e05ef3cdc17e6115f61032958d4d47995936fad09956be7c334e",
+      "git_blob": "a4aad7ee4fee1cdf67b74604cd7e0b1db0f118c0",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "248776ff6f8fe6d44b91883b843412630806e2a0",
+        "original_path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/inputs.json",
+        "namespaced_relative_path": false
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfefc9e9ec9e71e48922ab99dbf7ca506c1eb3b9",
+      "size_bytes": 6894,
+      "sha256": "cdba74e362e6b4b908818a8be93b4f18e4fab8df8a98c3ae44a5a80f06d4da4c",
+      "git_blob": "dfefc9e9ec9e71e48922ab99dbf7ca506c1eb3b9",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "248776ff6f8fe6d44b91883b843412630806e2a0",
+        "original_path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/proof.json",
+        "namespaced_relative_path": false
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a4c6cff53f0abe186031a56c38284a07124aca8",
+      "size_bytes": 7456,
+      "sha256": "ca185541b69482c4635a00e4f0a4fa54d0ca3996db9d9cac6bfab2abbaa6fcb6",
+      "git_blob": "0a4c6cff53f0abe186031a56c38284a07124aca8",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "248776ff6f8fe6d44b91883b843412630806e2a0",
+        "original_path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/review.json",
+        "namespaced_relative_path": false
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "248776ff6f8fe6d44b91883b843412630806e2a0",
+      "size_bytes": 1436,
+      "sha256": "679c4cb4befb1dcb7a8184cb2553e5b36074f8f9dd6da94b56e1eae3812f9324",
+      "git_blob": "248776ff6f8fe6d44b91883b843412630806e2a0",
+      "role": "complete unchanged independent peer map"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/complete-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7f2f708b7e9753732e794a28ff57264b2506f3d",
+      "size_bytes": 241452,
+      "sha256": "6a3979bb29a997778a05f8f4b8b3731f3b5cf8c3652afd42a73565b667668f53",
+      "git_blob": "a7f2f708b7e9753732e794a28ff57264b2506f3d",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/complete.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecf3276d5706ddbff6c8d7533e60e938fdcb6fcc",
+      "size_bytes": 148590,
+      "sha256": "36ddf876dfb18d1b2197abdbd8c7bff4ac8b0ad62d64df7f806b359adca5eb3d",
+      "git_blob": "ecf3276d5706ddbff6c8d7533e60e938fdcb6fcc",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/conditional-static-getter-primary-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbb0840e91f15e0519d81834e074924cd8b267c0",
+      "size_bytes": 17113,
+      "sha256": "97c155ebdf96268bdb99815cfc8f2999cece623bc45ab7b8bdc88ea178f4bb1a",
+      "git_blob": "cbb0840e91f15e0519d81834e074924cd8b267c0",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "34cbf249c31d89153023802792c16a36daf0bf46",
+        "original_path": "conditional-static-getter-primary-peer/checker.js",
+        "namespaced_relative_path": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/conditional-static-getter-primary-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8111c24cb90b7555ce1635f8fec8ba9503d1d38",
+      "size_bytes": 4531,
+      "sha256": "248eddc28fcb1d3b67f83345b017392ed5adcdb003984478eecde76b78479935",
+      "git_blob": "f8111c24cb90b7555ce1635f8fec8ba9503d1d38",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "34cbf249c31d89153023802792c16a36daf0bf46",
+        "original_path": "conditional-static-getter-primary-peer/inputs.json",
+        "namespaced_relative_path": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/conditional-static-getter-primary-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77335326cb9066155518e7c765b6ae53b365a8af",
+      "size_bytes": 7506,
+      "sha256": "247603af5038d07d33813c14bc860af194523fa78a6c73c1cb5fee201d8f4867",
+      "git_blob": "77335326cb9066155518e7c765b6ae53b365a8af",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "34cbf249c31d89153023802792c16a36daf0bf46",
+        "original_path": "conditional-static-getter-primary-peer/proof.json",
+        "namespaced_relative_path": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/conditional-static-getter-primary-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "685732d983bf30b6ecc6d0d4bf49d6312cd8596c",
+      "size_bytes": 8416,
+      "sha256": "538d90a426ce1691ddbf650558f7d9acd61da3c6f7b211feabbaa4ccb9834062",
+      "git_blob": "685732d983bf30b6ecc6d0d4bf49d6312cd8596c",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "34cbf249c31d89153023802792c16a36daf0bf46",
+        "original_path": "conditional-static-getter-primary-peer/review.json",
+        "namespaced_relative_path": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/conditional-static-getter-primary-peer/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb0ff99ccdde4a01bf44d787f23fe905fae69845",
+      "size_bytes": 6838,
+      "sha256": "dce5ce96106902a3f4b5ee9fb6d8cd95a9e3bcc13a44a0ea1196f3be1be0a1d1",
+      "git_blob": "eb0ff99ccdde4a01bf44d787f23fe905fae69845",
+      "role": "unchanged independent source peer",
+      "origin": {
+        "map": "34cbf249c31d89153023802792c16a36daf0bf46",
+        "original_path": "conditional-static-getter-primary-peer/source-bindings.json",
+        "namespaced_relative_path": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cce36cfca7dd458fea98607541c38124ba51a62a",
+      "size_bytes": 24586,
+      "sha256": "558a184b9f80fbe18055c2e60c5d02683caba625bd436af8f360960f59421724",
+      "git_blob": "cce36cfca7dd458fea98607541c38124ba51a62a",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/base-decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d715c89627b60b4e6d380bc906836080c3f60518",
+      "size_bytes": 33186,
+      "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+      "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/base-producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d3e201b6c59dd141047a47525228288115194ec",
+      "size_bytes": 24274,
+      "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+      "git_blob": "6d3e201b6c59dd141047a47525228288115194ec",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/base-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f",
+      "size_bytes": 11802,
+      "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+      "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/base-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c41de46bdd5b1c090198264e6640929a1c22468",
+      "size_bytes": 39880,
+      "sha256": "2e29773610ff97b09afd4df497ea8e6e5add9c79fc5ecd94764cb959265fff0f",
+      "git_blob": "4c41de46bdd5b1c090198264e6640929a1c22468",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/current-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "587cafe7258c27873d92e6673e3fce874bc18359",
+      "size_bytes": 83984,
+      "sha256": "af114abba56b7d2dbda705c755e6398c1ead54105505aff1d9386b3adf33949f",
+      "git_blob": "587cafe7258c27873d92e6673e3fce874bc18359",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/git-hash-helper.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+      "role": "exact static hashing dependency"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+      "size_bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/native-provenance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+      "size_bytes": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/inputs/packlib.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "size_bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "role": "complete replay input"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ff4585650e911e811290f1103d33ec7c7e08045",
+      "size_bytes": 4044,
+      "sha256": "1ca8450221ad253aadf082d7a1ae6bf4ebe7944067e4e363fcce040ff271cf53",
+      "git_blob": "4ff4585650e911e811290f1103d33ec7c7e08045",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/prior-conditional-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d525e9cb1cc743c6b9c1c48f3c2ed91f470ecdd2",
+      "size_bytes": 12051,
+      "sha256": "32a907da1c43f65be4a0e80dc354fec6513a6844d4fe215d5134e0d95cb14916",
+      "git_blob": "d525e9cb1cc743c6b9c1c48f3c2ed91f470ecdd2",
+      "role": "prior no-adapter plan before source-extension authorization"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97d194fd7085dc90c0f829e8a1bd1a1728f37ab8",
+      "size_bytes": 24231,
+      "sha256": "d9bea9a49c03894a53715deebc9a1566ca4c9bc57f17319919fbc3a0f2f52ddb",
+      "git_blob": "97d194fd7085dc90c0f829e8a1bd1a1728f37ab8",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc64858e4e632a9e1082107344d71234fc3c05c4",
+      "size_bytes": 3684,
+      "sha256": "cb947218e8fd1d2aa7fc36dcdd77aad780122e488bd5e89ac699d5818a5ddc78",
+      "git_blob": "cc64858e4e632a9e1082107344d71234fc3c05c4",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/scoped-installed-body-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20aa58576317db0bd6c4adfc4b6332ab0e275a3f",
+      "size_bytes": 7914,
+      "sha256": "25390dd8ff492481e164e063131a7a3891f2c94a0fc261f627b12ffa1321d266",
+      "git_blob": "20aa58576317db0bd6c4adfc4b6332ab0e275a3f",
+      "role": "bounded saved-metadata inventory"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/shutdown-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61b3d5eb6768fe5257f59effe7a19fde3a16762d",
+      "size_bytes": 1700,
+      "sha256": "ba09c4470d07c6111a0b327c2dcb4d635b0ceb51e72fde0dc0c9b49c04a0655b",
+      "git_blob": "61b3d5eb6768fe5257f59effe7a19fde3a16762d",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/source-transport-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89ba7f01982b2eb039514c812ef30b4aeafe197f",
+      "size_bytes": 10129,
+      "sha256": "f234f546a73abf7e7906c1692830e570311e658b64973497a4a1c40b2c8071f9",
+      "git_blob": "89ba7f01982b2eb039514c812ef30b4aeafe197f",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/spec.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd057943a8aa037cb69afbc89046e32400f4d2f9",
+      "size_bytes": 2433,
+      "sha256": "87be9c75c5aa34b825ed22b4c2e7d20502d003456322b560931265f3a26502a3",
+      "git_blob": "bd057943a8aa037cb69afbc89046e32400f4d2f9",
+      "role": "source-only preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/superseded/producer-before-shutdown-restoration.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b75708adce39fbada0e36996b536ea734f8c2d28",
+      "size_bytes": 24206,
+      "sha256": "0d7be43350091e47e8e7f21671861fea9d024c8c7cc2a097fdc1932f502c8524",
+      "git_blob": "b75708adce39fbada0e36996b536ea734f8c2d28",
+      "role": "superseded preparation only"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/superseded/workflow-before-shutdown-restoration.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7be9299c5833d10fdd1f2b61715ab7673d182042",
+      "size_bytes": 31690,
+      "sha256": "b70cb14ee3d5b59829597e68de23040dd8e12adcd1cf8f678349a5681caae226",
+      "git_blob": "7be9299c5833d10fdd1f2b61715ab7673d182042",
+      "role": "superseded preparation only"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/workflow.pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213e715afa0a7d9c67ae8de2cd9484cbc8555282",
+      "size_bytes": 31725,
+      "sha256": "a144af88afcb52f791e9bcc62fe10c8f5f117754fadc54bdfff5c69351a47659",
+      "git_blob": "213e715afa0a7d9c67ae8de2cd9484cbc8555282",
+      "role": "source-only preparation"
+    }
+  ],
+  "counts": {
+    "files": 37,
+    "total_mapped_utf8_bytes": 931648
+  },
+  "manifest_path_excluded": true,
+  "scope": "All mapped payloads are exact existing Git UTF-8 bodies. No workflow installed, selection, dependency acquisition, original endpoint, runtime, budget, tree, ref or launch. Relative CI peer paths are namespaced without altering their original map or body identities."
+}

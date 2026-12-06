@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "final_optional_ad4_prefix_parser_handoff",
+  "status": "SOURCE_READY_WITH_INDEPENDENT_CLEAR",
+  "parser": {
+    "size_bytes": 44375,
+    "sha256": "c0a60d688d958b7d6689e88295e8db95f70d6e27b2221f8956635120ba4830ad",
+    "git_blob": "cb4425525f0940ac8c1245e6b39533977609f270"
+  },
+  "review": {
+    "size_bytes": 5580,
+    "sha256": "d78b6dc1ba38b0885074440aae8b11d6ba4ab8ca0cc48419c9c5937a4bfd5651",
+    "git_blob": "3c4189569a935410900e27df767f8ae1fc21e43e"
+  },
+  "derivation": {
+    "size_bytes": 21833,
+    "sha256": "a25505d5d7ee128dee9be05ea243dcd1ffabda25b8926fee3943bb466bed597d",
+    "git_blob": "d2a508508973ea1ccba6f3c966fc2f3e3fa8f528"
+  },
+  "proof": {
+    "size_bytes": 6215,
+    "sha256": "21142a2fac628ddbf1238897121c972736e2c20185e248140fe281d6ac63ea04",
+    "git_blob": "a7494f93dae53a94c08e17df675e322d4dd7bae7"
+  },
+  "checker": {
+    "size_bytes": 9141,
+    "sha256": "fe9e66f18b1e564fbcc3b3e0795a57a38f69597276d0ffc89480659c341eba87",
+    "git_blob": "d8e51b2f65ac17047c76aeb33b2fcc84cc77112b"
+  },
+  "inputs": {
+    "size_bytes": 2885,
+    "sha256": "0a8d807b20c25566a76e778cf6ed1efae8fc3bba6dc896734ab0a239527e9839",
+    "git_blob": "45bea0ffad41121c2c34f529e2e279ef8e7fd473"
+  },
+  "source_binding": {
+    "size_bytes": 7408,
+    "sha256": "f312102b7f252732edb50939f9e38d710fc81c82c97e25b125d2c4e03f431c2a",
+    "git_blob": "cbe3ec8359bef8ac0bf96ffdf8a929e1a9bc5804"
+  },
+  "independent_peer": {
+    "size_bytes": 6141,
+    "sha256": "c321c6d0135fadc903a8ddc6e478cd9c6642b000bcd071faa9823af4f1410d12",
+    "git_blob": "e950a05bd9377380663f3bf6d2fd5284afc9e790"
+  },
+  "independent_peer_map": {
+    "size_bytes": 1896,
+    "sha256": "447a87851bea05593d42663f5d1603efd0e3dbfd3190a3b37bb691f591620ede",
+    "git_blob": "bd2b0ff91a342bec5c4e6a2b399ca87b21a07a76"
+  },
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_helper": "5ec8fcef1238577d08e899420fa7e8dca94e80b6",
+  "source_transit": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+  "corrected_schema": {
+    "size_bytes": 8974,
+    "sha256": "a57f9bc23a83826ec76e8f5d3a3d70923cf7a858d4e999233fe2b6d1b84f1cfa",
+    "git_blob": "69262822fa7ef1eb683066ce1a1e675f08bc7c2d"
+  },
+  "prior_parser_preserved": "dae50568d28566ec31e06e2ff3cca7bd73770826",
+  "execution": {
+    "syntax_only": true,
+    "parser_factory_calls": 0,
+    "report_calls": 0,
+    "original_requests": 0,
+    "native_actions": 0
+  },
+  "next_use": "After root preserves the complete actual ad4 report, bind its exact bytes/source/custody before any requested analysis invocation. This handoff does not acquire or interpret a report."
+}

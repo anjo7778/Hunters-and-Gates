@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "final_conditional_ra4_source_handoff",
+  "status": "CONDITIONAL_SOURCE_CLEAR_NOT_RUNNABLE",
+  "ready": false,
+  "source_files": {
+    "producer": {
+      "size_bytes": 32602,
+      "sha256": "c9fca6563ac832ef4008eaf0d2b1bb11fb13c9498a22317f267eeef6ca4c92f0",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d"
+    },
+    "workflow": {
+      "size_bytes": 40635,
+      "sha256": "5584cc48a799a36e528403dff6bd62b0c0cabeef0ca0e0fe0db89fb94c5867cf",
+      "git_blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285"
+    },
+    "spec": {
+      "size_bytes": 1111,
+      "sha256": "1e35e17bf530c1462cf54bab265d8a5f401ab51ca0ebaf9370b53b6803a76632",
+      "git_blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4"
+    },
+    "decoder": {
+      "size_bytes": 35139,
+      "sha256": "9f71a9e36d16e59f2e4b05d5eccfe017dcb62835e571d334ae8531ee39fbc21e",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284"
+    },
+    "derivation": {
+      "size_bytes": 126945,
+      "sha256": "928113220ce6a819ce4c10d22e22cd04d57527bc5380f6aa8aba8204849fd5f3",
+      "git_blob": "0a7cd95b9a1a9f8ecd0797a14ddfa7f7baf7db03"
+    }
+  },
+  "author_map": {
+    "size_bytes": 5753,
+    "sha256": "0856e42d1db81ae8179b9585fd9216bab276d6892763c22ef742b9ba65c82918",
+    "git_blob": "06f96653027754b99075291ff4179b8523a6116a"
+  },
+  "author_handoff": {
+    "size_bytes": 3401,
+    "sha256": "0a75089cf97f319f2d0d7b1fb9c80d9158d44f7f7b6af5878d5cebeeb83f24f5",
+    "git_blob": "2d8dee4f1ecea549304a7ec3144bbfff149a7fad"
+  },
+  "peer_bound_contract": {
+    "size_bytes": 5582,
+    "sha256": "5c82385c7e319dde24ee1f996bc30417b8aad121b80078e4a414d5beca22d0fe",
+    "git_blob": "c4a5d0fc8f4303885967a3f212a262a0163b98f7"
+  },
+  "peers": {
+    "producer": {
+      "review": "4bee0db71dfbc3ee9a8569de70827ede0c17ea6b",
+      "proof": "6993d236aa5f833e43995d003fe8968810adbb99",
+      "checks": 337,
+      "map": "d8b756be709408f4707f1b945f29348521ad20d8"
+    },
+    "decoder": {
+      "review": "64bc0f3438de3f41be5bad50a59a5ae70af3bca6",
+      "proof": "419a521bd1accb83706c392c322f0e3064ca91b4",
+      "checks": 283,
+      "map": "36cdae39fa7c477b21f6c56d2e530db415fe9d75"
+    }
+  },
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "run_id": 47562980461,
+  "job_id": 145808269739,
+  "finalization_required": [
+    "Actual terminal run/job snapshot and original job-log custody or literal failure state supplied by root",
+    "Actual unallocated original artifact ID/name/size/digest/expiry supplied by root",
+    "Exact terminal fill of all25 executable FIXED values and both standalone/embedded/decoder spec copies with type equality",
+    "Actual-outcome compatibility review: inherited original-job failure comparisons/tags remain until terminal outcome is known; a success needs an explicit reviewed delta",
+    "Root-only original ZIP budget allocation, ready-only source composition, complete actual-tree peer and fresh ref/launch guards"
+  ],
+  "unchanged_sources": true,
+  "exact_readbacks": "Author12 package and all eight peer payloads/maps were fetched or saved and fully rehashed; no peer body rewritten.",
+  "optional_analysis_parser": "cb4425525f0940ac8c1245e6b39533977609f270 is separately reviewed source-only preparation for a later already-preserved report. It is not part of this unchanged archive decoder and has not been invoked here.",
+  "no_original_native_or_ref_action": true
+}

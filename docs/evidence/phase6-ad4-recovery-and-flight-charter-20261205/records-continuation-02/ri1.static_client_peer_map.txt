@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "conditional_static_getter_decoder_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a4c6cff53f0abe186031a56c38284a07124aca8",
+      "bytes": 7456,
+      "sha256": "ca185541b69482c4635a00e4f0a4fa54d0ca3996db9d9cac6bfab2abbaa6fcb6"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfefc9e9ec9e71e48922ab99dbf7ca506c1eb3b9",
+      "bytes": 6894,
+      "sha256": "cdba74e362e6b4b908818a8be93b4f18e4fab8df8a98c3ae44a5a80f06d4da4c"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf64bd8864edb75ac4e0b2c70a0f448c82011c86",
+      "bytes": 8750,
+      "sha256": "db3edc7d1d46755f06462069d502f28fd68d3420a271086e16365e2706eecca0"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-offset-getter-static-20261205/client-decoder-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4aad7ee4fee1cdf67b74604cd7e0b1db0f118c0",
+      "bytes": 1695,
+      "sha256": "98fb2cb17601e05ef3cdc17e6115f61032958d4d47995936fad09956be7c334e"
+    }
+  ],
+  "ready": false,
+  "selected": false
+}

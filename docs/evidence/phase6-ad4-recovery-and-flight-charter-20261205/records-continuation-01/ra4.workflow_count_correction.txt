@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "reader_preparation_workflow_count_prose_correction",
+  "preparation_contract": {
+    "size_bytes": 2840,
+    "sha256": "9303e202ab5ecc3754a4eb002b7fc266076b54d47962010346774fd9eaad4215",
+    "git_blob": "f1104c17fbee8d9c88942869088090d5626fd5bd"
+  },
+  "full_plan": {
+    "size_bytes": 3295391,
+    "sha256": "4e649ef8dc6f1b26bcdde2b40f28186284e3b7754fcd8f603c897a93d363de2e",
+    "git_blob": "9d020b4240f13ba230fc46d32644f1db13604e5f"
+  },
+  "concrete_peer": {
+    "size_bytes": 5790,
+    "sha256": "b02c4e249101837df6c5033f8999b227e03da9f0bf0d62f7ffd58c70a5b46b9a",
+    "git_blob": "8c092c0091f0967e9959c2d9b31f79663a82f3d5"
+  },
+  "concrete_proof": {
+    "size_bytes": 5354,
+    "sha256": "da6b8397cbccfa85f10d84c1a576e51591030b13fde672b409e87451a5cb6055",
+    "git_blob": "91e240e8f8f6cb984d2e1758e9419d05070fee26"
+  },
+  "prior_scope_wording": "all21 existing workflows",
+  "actual_parent_workflow_files": 22,
+  "actual_candidate_workflow_files": 23,
+  "all_parent_workflow_tuples_preserved": true,
+  "all_parent_leaves_preserved": 7540,
+  "sole_addition": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+  "source_or_tree_change": false,
+  "scope": "The actual complete tree count corrects stale descriptive prose only. Every parent leaf and directory/root invariant was verified without relying on the stale count."
+}

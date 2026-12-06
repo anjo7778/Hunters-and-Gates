@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "ra4_separate_readiness_only_proposal",
+  "selected": false,
+  "root_gates_required": true,
+  "files": [
+    {
+      "role": "spec",
+      "path": "spec.ready.proposal.json",
+      "before": {
+        "size_bytes": 1954,
+        "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+        "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+      },
+      "edits": [
+        {
+          "label": "only_ready_boolean",
+          "at": 19,
+          "before": "\"ready\": false",
+          "after": "\"ready\": true"
+        }
+      ],
+      "after": {
+        "size_bytes": 1953,
+        "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+        "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+      }
+    },
+    {
+      "role": "workflow",
+      "path": "workflow.ready.proposal.yml",
+      "before": {
+        "size_bytes": 41780,
+        "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+        "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+      },
+      "edits": [
+        {
+          "label": "ready_candidate_header",
+          "at": 55,
+          "before": "# PENDING: ready=false; exact terminal/artifact/custody fields bound; root allocation and launch gates remain.",
+          "after": "# READY CANDIDATE: exact terminal/artifact/custody fields bound; root allocation and launch gates still required."
+        },
+        {
+          "label": "only_embedded_ready_boolean",
+          "at": 564,
+          "before": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_tree\":\"15c459566f0d7ca062353745132aa289043fa442\",\"event_head\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_parent\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-rider-input-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-rider-input.yml\",\"run_id\":47562980461,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145808269739,\"job_name\":\"rendered-journeys\",\"job_conclusion\":\"failure\",\"artifact_id\":15954425877,\"artifact_name\":\"huntersgates-modern-journeys-ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"artifact_bytes\":15697824,\"artifact_sha256\":\"eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f\",\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-ad4e80-rider-originals-20261205\",\"helper_parent\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"original_full_job_log\":{\"git_blob\":\"46fea3144f26ede0b8b30ca195f62cdc3ef56d00\",\"bytes\":5067979,\"sha256\":\"c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a\",\"scope\":\"Complete untouched BOM-preserved original job log was saved by root and fully read back through 21 contiguous verified UTF-8 parts, manifest 9f9a58997a2836ab812f57665d2939aeaadcd4ee; no whole-blob readback was attempted, and fetching that whole original blob is forbidden. Its sole original endpoint is permanently consumed. This helper makes no job-log request.\",\"retrieval_receipt_blob\":\"6626b195cab993a75659095a137c406c748518f7\"},\"terminal_metadata_blob\":\"bac6eb3fcf95cb6847d2ea5c903cd5ed7ff4874e\",\"artifact_metadata_blob\":\"2aa142fa5460807503f854fe25889d514685c899\"}",
+          "after": "{\"schema\":1,\"ready\":true,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_tree\":\"15c459566f0d7ca062353745132aa289043fa442\",\"event_head\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"source_parent\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-rider-input-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-rider-input.yml\",\"run_id\":47562980461,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145808269739,\"job_name\":\"rendered-journeys\",\"job_conclusion\":\"failure\",\"artifact_id\":15954425877,\"artifact_name\":\"huntersgates-modern-journeys-ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"artifact_bytes\":15697824,\"artifact_sha256\":\"eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f\",\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-ad4e80-rider-originals-20261205\",\"helper_parent\":\"ad4e80d58376cf4ca5306a96729d7fa7132cdb66\",\"original_full_job_log\":{\"git_blob\":\"46fea3144f26ede0b8b30ca195f62cdc3ef56d00\",\"bytes\":5067979,\"sha256\":\"c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a\",\"scope\":\"Complete untouched BOM-preserved original job log was saved by root and fully read back through 21 contiguous verified UTF-8 parts, manifest 9f9a58997a2836ab812f57665d2939aeaadcd4ee; no whole-blob readback was attempted, and fetching that whole original blob is forbidden. Its sole original endpoint is permanently consumed. This helper makes no job-log request.\",\"retrieval_receipt_blob\":\"6626b195cab993a75659095a137c406c748518f7\"},\"terminal_metadata_blob\":\"bac6eb3fcf95cb6847d2ea5c903cd5ed7ff4874e\",\"artifact_metadata_blob\":\"2aa142fa5460807503f854fe25889d514685c899\"}"
+        }
+      ],
+      "after": {
+        "size_bytes": 41782,
+        "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+        "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+      }
+    }
+  ],
+  "scope": "Only standalone/embedded ready false-to-true and one descriptive header comment. There is no job-if gate in the inherited workflow; its existing ready assertion remains unchanged. Producer and decoder exact final blobs stay unchanged. This unreferenced proposal does not allocate an original or authorize launch."
+}

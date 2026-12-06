@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "root_rf1_registered_conditional_preparation_review",
+  "verdict": "CLEAR_PREPARATION_ONLY",
+  "ready": false,
+  "selected": false,
+  "source": {
+    "commit": "9038074f33fff741ebacb11b3d75c119d7d33cff",
+    "tree": "f43c0dc9216c4a9677723c0f0363bc61a27842ed",
+    "parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "run_id": 47577552331,
+    "job_id": 145854239599,
+    "run_attempt": 1
+  },
+  "quartet": {
+    "producer": {
+      "size_bytes": 33056,
+      "sha256": "dc78f20be1670b7561929b183c566ccd5a9c31dfc0fd20426d520a4708cf165a",
+      "git_blob": "f8dfd0e8b5afa90f2db0686095bb73c5805fc155"
+    },
+    "workflow": {
+      "size_bytes": 41156,
+      "sha256": "81402128b440ba8268e6ccd74471545314c586cbff7733ed775a9458aac6cf10",
+      "git_blob": "b7c6dc8a1a1ab63f9c6f40eb12b25adaac6b2aca"
+    },
+    "spec": {
+      "size_bytes": 1129,
+      "sha256": "3f8412c5bc8665850da558fc44f18cb28140421431c219b236e1d11918acc1c8",
+      "git_blob": "bf5f31c6fed39e453f7c51d8b46a734bba7f0093"
+    },
+    "decoder": {
+      "size_bytes": 35824,
+      "sha256": "df93e5b230d7a750ee554875040bf043e699f084b8d84b30c5989cbec7bcf4d7",
+      "git_blob": "77fc62bbc702ec8b4bb1851f3dc4460e6ac2618c"
+    }
+  },
+  "author_package": {
+    "size_bytes": 4646,
+    "sha256": "a6a8644d71d0013394a3566ab3296f398446ead98c993ed85e9e197a2705a32e",
+    "git_blob": "7b5e675efdf9c4367774cc11a2f813d72a13cea4"
+  },
+  "contract": {
+    "size_bytes": 4148,
+    "sha256": "ff68468d36ed347a85a3b98fa9ce9d6034fc723dc203080782f8f5ecc44df9c1",
+    "git_blob": "563dff6c07975323ffaddc6d653a905ddd96ba23"
+  },
+  "native_peer": {
+    "size_bytes": 7456,
+    "sha256": "24c62b55e6d66989e3ff0275eb4892a3fb6af8ad42b246786a6fb4188c068a85",
+    "git_blob": "ace9be349b05ab646cd7dad895a8490dbc0ab6ea"
+  },
+  "decoder_peer": {
+    "size_bytes": 9203,
+    "sha256": "8050005d0c300d5d73affe15a84464589dced1df309b5140ecc0241c818c7213",
+    "git_blob": "2d1d234ab441db03bea051d02b23a78672f10c60"
+  },
+  "review_basis": [
+    "Known native registration and source identity agree; every terminal/artifact/log-custody field remains null.",
+    "Both independent source/decoder peers replayed the entire derivation and registration deltas; root confirms prepared identities and readiness guards in the first workflow step and producer. There is no job-level if:false gate in this reader.",
+    "The two inherited failure-only decoder comparisons remain explicit. Actual successful outcome requires reviewed compatibility changes before selection.",
+    "All 42 source pins and complete original report plus optional watchdog transport are covered by source peers; limits and one-shot acquisition remain unchanged."
+  ],
+  "before_acquisition": [
+    "Preserved actual terminal and source binding metadata",
+    "Root consumed-and-preserved complete original-log custody",
+    "Actual artifact metadata and observed outcome compatible with final producer/decoder",
+    "All fixed copies consistently filled; terminal-bound independent peer",
+    "Actual complete helper tree/parents and fresh branch absence",
+    "Root allocates and consumes the original ZIP exactly once before activation"
+  ],
+  "original_endpoints": 0,
+  "factory_invocations": 0,
+  "report_parser_invocations": 0,
+  "tree_ref_actions": 0,
+  "native_acceptance": false
+}

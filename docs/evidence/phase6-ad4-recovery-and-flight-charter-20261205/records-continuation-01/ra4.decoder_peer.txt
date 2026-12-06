@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "independent_pending_ra4_decoder_and_pairing_review",
+  "verdict": "CONDITIONAL_CLEAR_PREPARATION_ONLY",
+  "source": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "sole_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "run": 47562980461,
+    "job": 145808269739,
+    "registration": {
+      "size_bytes": 20729,
+      "sha256": "3cf88b1f3445595e44cd326a12487824ba60bbb3da5c3ed6408269ef67f932f7",
+      "git_blob": "a7acf36a9f9cf17f176a934c205f7e17f4dd0fa6"
+    }
+  },
+  "artifacts": {
+    "producer": {
+      "size_bytes": 32602,
+      "sha256": "c9fca6563ac832ef4008eaf0d2b1bb11fb13c9498a22317f267eeef6ca4c92f0",
+      "git_blob": "30220f378e9a0f225eaacc4d7ff7e80fa925e25d"
+    },
+    "workflow": {
+      "size_bytes": 40635,
+      "sha256": "5584cc48a799a36e528403dff6bd62b0c0cabeef0ca0e0fe0db89fb94c5867cf",
+      "git_blob": "e294d5e8b3c34102c564d2f23d7af4fe66bca285"
+    },
+    "spec": {
+      "size_bytes": 1111,
+      "sha256": "1e35e17bf530c1462cf54bab265d8a5f401ab51ca0ebaf9370b53b6803a76632",
+      "git_blob": "38f01bc74740c7b77d5552fb5a165a4b5b826ac4"
+    },
+    "decoder": {
+      "size_bytes": 35139,
+      "sha256": "9f71a9e36d16e59f2e4b05d5eccfe017dcb62835e571d334ae8531ee39fbc21e",
+      "git_blob": "1c8f32e5ba1e5a1754ea17865851ca1450285284"
+    },
+    "derivation": {
+      "size_bytes": 126945,
+      "sha256": "928113220ce6a819ce4c10d22e22cd04d57527bc5380f6aa8aba8204849fd5f3",
+      "git_blob": "0a7cd95b9a1a9f8ecd0797a14ddfa7f7baf7db03"
+    },
+    "patch": {
+      "size_bytes": 46359,
+      "sha256": "39d7025dcb634371b8de0829aa90d009eb20b4b1d6824739c085cc7ffe070d58",
+      "git_blob": "6f61602fa4a520abb155d839378f5f2a9576448b"
+    }
+  },
+  "proof": {
+    "size_bytes": 19750,
+    "sha256": "2ed855ae270fe2af74ba2426bd74a42c91b571fbb966ab5bccd6ffc5be316309",
+    "git_blob": "419a521bd1accb83706c392c322f0e3064ca91b4"
+  },
+  "checker": {
+    "size_bytes": 11221,
+    "sha256": "7ef9feed666dd454745cd5b70097549ab6c615a91b09107d7e56a52bbd6fd27c",
+    "git_blob": "0308dfef4f16621e64ba57e8f471c6f061f24475"
+  },
+  "inputs": {
+    "size_bytes": 4238,
+    "sha256": "8dcfd5533d618c6d79e77d1e2a5e2ef168e0251e2f45ba85f8cb067c9ba359c2",
+    "git_blob": "d285c16496e0ae96d14a5e85aec3d04d7c865c09"
+  },
+  "findings": [
+    "All four complete artifacts reconstruct in both directions through 17 indexed spans and 14 unified hunks. The workflow and standalone spec deliberately use the prior reviewed ready variants 8be447/c981 as their baselines; producer b51 and decoder a68 are the corrected prior pair.",
+    "The decoder has exactly three metadata/comment/source-pin edits. Its entire 24,192-byte const SELECTED-through-EOF processing suffix, raw framing, strict byte/JSON/gzip checks, optional watchdog handling, whole-report preservation and recursive movement-section comparison are byte-identical.",
+    "Every one of the 25 literal Python FIXED values and scalar types agrees with the standalone pending spec. The decoder spec and the compact embedded workflow spec are JSON-identical to it, and the workflow embeds the complete producer exactly once. This explicitly checks the prior placeholder-binding failure mode.",
+    "All nine terminal/artifact/custody fields are null, ready is false, and the original readiness preflight remains exact. The actual saved registration binds ad4, attempt 1, push, the intended branch/workflow, run and job; it supplies no terminal outcome or original artifact allocation.",
+    "All 39 canonical identity records agree across producer, decoder and source binding. Thirty-six identity tuples are unchanged; only the exact final helper and Transit bodies are rebound, and the isolated rider-input wrapper is added. Those three full bodies were independently rehashed here and match the previously complete actual ad4 tree peer.",
+    "The additive rider-input prefix remains opaque inside the entire original report. This transport introduces no prefix decoder, new selector, schema-success requirement or changed size/custody limit."
+  ],
+  "source_binding_scope": "All 39 paired identity records and narrow-tuple claims are compared. Three changed full bodies are rehashed here; the other 36 retain exact previously reviewed identities. The prior complete ad4 actual-tree peer independently binds the full unchanged parent and exactly these three changes; no repeated tree API or blanket new 39-body rehash is claimed.",
+  "unchanged_limits": {
+    "original_zip": 134217728,
+    "member_and_original_report": 16777216,
+    "expanded_archive": 536870912,
+    "members": 512,
+    "portable_aggregate": 4194304,
+    "helper_log": 16777216,
+    "watchdog_selected": 1048576,
+    "retention_days": 90
+  },
+  "future_gates": [
+    "Root must supply actual terminal run/job, original-log custody or literal failure receipt, and exact unallocated artifact metadata. Fill and independently compare every Python FIXED value/type, standalone spec, compact embedded spec and decoder spec; filling only the outer JSON is insufficient.",
+    "The inherited original-job and scope comparisons explicitly require failure. A terminal success requires a separate minimal paired compatibility edit before any final clearance; the truthful report.status===failed summary observation must not be relabeled as an assumed outcome.",
+    "Root separately owns the final ready-only fill, complete actual candidate tree/parent peer, fresh source/terminal/artifact/ref checks, consumed-before-acquisition receipt, single original request and launch."
+  ],
+  "execution": {
+    "static_checks": 283,
+    "producer_or_decoder_factory_invoked": false,
+    "report_parsed": false,
+    "original_endpoint": false,
+    "archive_acquired": false,
+    "native_runtime": false,
+    "ref_action": false
+  }
+}

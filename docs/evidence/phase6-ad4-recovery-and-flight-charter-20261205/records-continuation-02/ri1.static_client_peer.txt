@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "kind": "conditional_static_getter_decoder_pairing_peer",
+  "verdict": "CLEAR_SOURCE_ONLY_UNSELECTED",
+  "reviewed_sources": {
+    "decoder": {
+      "size_bytes": 24586,
+      "sha256": "558a184b9f80fbe18055c2e60c5d02683caba625bd436af8f360960f59421724",
+      "git_blob": "cce36cfca7dd458fea98607541c38124ba51a62a"
+    },
+    "baselineDecoder": {
+      "size_bytes": 33186,
+      "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+      "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+    },
+    "producer": {
+      "size_bytes": 24231,
+      "sha256": "d9bea9a49c03894a53715deebc9a1566ca4c9bc57f17319919fbc3a0f2f52ddb",
+      "git_blob": "97d194fd7085dc90c0f829e8a1bd1a1728f37ab8"
+    },
+    "workflow": {
+      "size_bytes": 31725,
+      "sha256": "a144af88afcb52f791e9bcc62fe10c8f5f117754fadc54bdfff5c69351a47659",
+      "git_blob": "213e715afa0a7d9c67ae8de2cd9484cbc8555282"
+    },
+    "spec": {
+      "size_bytes": 2433,
+      "sha256": "87be9c75c5aa34b825ed22b4c2e7d20502d003456322b560931265f3a26502a3",
+      "git_blob": "bd057943a8aa037cb69afbc89046e32400f4d2f9"
+    },
+    "derivation": {
+      "size_bytes": 241452,
+      "sha256": "6a3979bb29a997778a05f8f4b8b3731f3b5cf8c3652afd42a73565b667668f53",
+      "git_blob": "a7f2f708b7e9753732e794a28ff57264b2506f3d"
+    },
+    "patch": {
+      "size_bytes": 148590,
+      "sha256": "36ddf876dfb18d1b2197abdbd8c7bff4ac8b0ad62d64df7f806b359adca5eb3d",
+      "git_blob": "ecf3276d5706ddbff6c8d7533e60e938fdcb6fcc"
+    }
+  },
+  "checker": {
+    "size_bytes": 8750,
+    "sha256": "db3edc7d1d46755f06462069d502f28fd68d3420a271086e16365e2706eecca0",
+    "git_blob": "cf64bd8864edb75ac4e0b2c70a0f448c82011c86"
+  },
+  "proof": {
+    "size_bytes": 6894,
+    "sha256": "cdba74e362e6b4b908818a8be93b4f18e4fab8df8a98c3ae44a5a80f06d4da4c",
+    "git_blob": "dfefc9e9ec9e71e48922ab99dbf7ca506c1eb3b9"
+  },
+  "input_manifest": {
+    "size_bytes": 1695,
+    "sha256": "98fb2cb17601e05ef3cdc17e6115f61032958d4d47995936fad09956be7c334e",
+    "git_blob": "a4aad7ee4fee1cdf67b74604cd7e0b1db0f118c0"
+  },
+  "scope": "Complementary decoder/framing/metadata/output review. CI owns the producer acquisition, pinned-class extraction, process shutdown and wrapper primary review. No installed class, JAR, javap output or native observation was acquired or executed here.",
+  "findings": [
+    {
+      "topic": "Final pairing and disabled gates",
+      "source": "decoder:8,64-75,149,261-266; producer:10,75-85; workflow:12,18",
+      "finding": "Standalone spec, decoder pending spec, producer fixed fields and complete embedded producer agree. ready=false, selected=false, selection_evidence=null and job if:false remain exact. No actual helper/run/job/attempt/log/outcome/artifact identity is invented."
+    },
+    {
+      "topic": "Reversible decoder derivation",
+      "finding": "All 24 indexed changes and four unified hunks independently reconstruct the entire baseline and final decoder both ways. Full producer-side derivation is outside this complementary proof."
+    },
+    {
+      "topic": "Preserved transport",
+      "finding": "Nine complete helper/accessor functions and the exact 4,451-byte original-log/framing/receipt dispatch segment are byte-identical. bindHeader changes only the fixed archive-hash path SPEC.archive.sha256 to SPEC.dependency.sha256. The entire current decoder was read."
+    },
+    {
+      "topic": "Two raw text frames",
+      "source": "decoder:10-14,36-44,120-145,163-226; producer:307-352",
+      "finding": "Only inspection.json and class-disassembly.txt are admitted in exact order. Complete raw hashes, base64 widths/order, timestamp/BOM/line-CR handling, footer accounting and strict receipt JSON remain enforced. Payload bytes are not rewritten."
+    },
+    {
+      "topic": "Caps and omission accounting",
+      "source": "decoder:12-14,120-145,171-225",
+      "finding": "16 MiB hosted-log, 150,000-line, 16 KiB header, 256 KiB receipt, 2 MiB complete process-output and 4 MiB aggregate payload bounds agree with the frozen spec. The exact receipt-reserve/output-export decision is replayed; omitted or absent output does not become a complete recovery."
+    },
+    {
+      "topic": "Retained bytes versus process completion",
+      "source": "decoder:99-161; producer:307-329",
+      "finding": "A whole stopped retained output file may represent a partial process capture. Timeout, overflow, reader error, nonzero process result and invalid UTF-8 remain explicit; they cannot verify complete static recovery. Invalid non-receipt UTF-8 remains preserved base64 with no replacement decoding."
+    },
+    {
+      "topic": "Actual static method metadata",
+      "source": "decoder:45-63,136-145; producer:268-304",
+      "finding": "The decoder independently re-derives one named long-parameter declaration, the observed (J)-prefixed descriptor, complete method-block boundaries, UTF-8 byte offsets and method hash from the full authenticated disassembly text. Class owner and a Code block beginning at offset zero are required. It reports whether an exception-table heading exists without claiming its absence proves no exceptional path."
+    },
+    {
+      "topic": "New schema is explicit",
+      "source": "decoder:67-161,227-246",
+      "finding": "Old Java-source/member semantics are deliberately replaced by fixed installed-class/static-process receipt semantics. The new parser does not assert Java-source equivalence, getter behavior or a causal correction. Whole-JAR/class equality, source checkout and JDK/process facts remain exact hosted claims, not a second download by this decoder."
+    },
+    {
+      "topic": "External selection and helper identity",
+      "source": "decoder:64-75,163-175,238-245",
+      "finding": "The caller must independently authenticate any non-null selection-evidence hash and actual helper tree/sole parent/run/job/log custody. The decoder requires their exact binding but cannot authenticate the referenced selection record itself. Numeric helper job identity remains external, as stated. No readiness or launch authority follows from this review."
+    },
+    {
+      "topic": "Corrected producer pair",
+      "finding": "Final paired producer97d194 and workflow213e715 include Native/CI's restored shutdown fallback. The independently rehashed correction61b3 is recorded; this review does not duplicate CI's process-lifecycle proof. Specbd057 and decodercce36 are unchanged."
+    }
+  ],
+  "unchanged_strict_framing": {
+    "size_bytes": 4451,
+    "sha256": "682bdbff7040523ccbfd272ccb6a9ac12fdf2effafac931d69a6b250335c81fd",
+    "git_blob": "9d370530461576ae90a82dbee11b95adb9ce37b5"
+  },
+  "unchanged_complete_functions": [
+    "need",
+    "obj",
+    "same",
+    "keys",
+    "integer",
+    "digest",
+    "triplet",
+    "parseJson",
+    "frameBytes"
+  ],
+  "correction_receipt": {
+    "size_bytes": 1700,
+    "sha256": "ba09c4470d07c6111a0b327c2dcb4d635b0ceb51e72fde0dc0c9b49c04a0655b",
+    "git_blob": "61b3d5eb6768fe5257f59effe7a19fde3a16762d"
+  },
+  "limits": [
+    "No factory, report/log parser, Python/JDK/native execution, original endpoint, dependency archive, class body, copy, tree or ref action occurred.",
+    "No fixture/pass/fix/release acceptance is granted. The adapter remains conditional and unselected.",
+    "The 162 checks are source/string reconstruction and metadata-pairing checks, not generated disassembly or fabricated native test observations."
+  ]
+}

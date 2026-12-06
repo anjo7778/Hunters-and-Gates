@@ -1,0 +1,1 @@
+function printSmall(v){const t=JSON.stringify(v);if(t.length>6500)throw Error("Oversized output refused "+t.length);text(t)}

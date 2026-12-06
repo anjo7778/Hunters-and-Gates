@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "ra4_terminal_decoder_spec_pairing_review",
+  "verdict": "CLEAR_TERMINAL_BOUND_SOURCE_AND_READINESS_DELTA",
+  "scope": "Independent static pairing review of the actual failed ad4 diagnostic's whole-report reader, plus the separate unselected readiness-only proposal. No original report or archive has been acquired or decoded by this review.",
+  "final_sources": {
+    "producer": {
+      "size_bytes": 32928,
+      "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+      "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+    },
+    "workflow": {
+      "size_bytes": 41780,
+      "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+      "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+    },
+    "spec": {
+      "size_bytes": 1954,
+      "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+      "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+    },
+    "decoder": {
+      "size_bytes": 35954,
+      "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+      "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+    }
+  },
+  "derivation": {
+    "size_bytes": 93836,
+    "sha256": "e3302838bca87cb92d45019841060d02e634c0dade4eb8041a41622d0a5cf65d",
+    "git_blob": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086"
+  },
+  "patch": {
+    "size_bytes": 25885,
+    "sha256": "4784de11474a8fceeedbf4a67230ca74585ae22c2064e1449d978554762c617d",
+    "git_blob": "527c4ff79e16a9471b37ade1b17e404f93cb68d1"
+  },
+  "proof": {
+    "size_bytes": 11062,
+    "sha256": "c32bd6aebba68e435fd3ffdf4efb2503ac73d3fa230a95e87f7306b12f6886a9",
+    "git_blob": "690575972ae9a00297ebeabf20b66e38555d4c50"
+  },
+  "checker": {
+    "size_bytes": 16314,
+    "sha256": "0803ced826d3656a21d7930cd00ea25552969a47727e82fb3433ef2b2f8f4c3e",
+    "git_blob": "81f37e0eabd79afa74f771ac3f1645990c56d709"
+  },
+  "inputs": {
+    "size_bytes": 4706,
+    "sha256": "d22716cf1214825f0ea76c35eabad3774d974e4aae20286bcd8b2f0eca0738c8",
+    "git_blob": "fda483148e791c48dac923c57a29365c05d66b01"
+  },
+  "checks": 507,
+  "conclusions": [
+    "The final four artifacts reconstruct exactly from the already-reviewed pending ra4 quartet using 14 indexed edits and 11 unified hunks. The decoder changes only its terminal-failure provenance header and complete FIXED_SPEC.",
+    "All 25 executable Python FIXED scalar values and types match the final standalone JSON. The complete embedded workflow spec and complete producer bytes match their standalone files. The six formerly-null executable terminal/artifact fields are all populated; the earlier multi-copy placeholder defect is not present.",
+    "All 39 complete decoder source tuples and the whole producer source-pin block remain byte-identical. The complete 33,165-byte CANONICAL-through-footer remainder and 24,192-byte SELECTED-through-footer suffix are exact. Seventeen non-main Python definitions and both inherited classes are unchanged. The main function differs only in its explicitly indexed custody/scope prose.",
+    "Saved terminal metadata binds attempt 1 push run 47562980461 and job 145808269739 to source ad4e80d58376cf4ca5306a96729d7fa7132cdb66. Both run and job failed. Native step 7 failed, strict step 8 was skipped, and collector/upload steps 9 and 10 succeeded. The preserved reader retains these actual step outcomes; it does not require the old step-7-success pattern.",
+    "The exact archive metadata is artifact 15954425877, 15,697,824 bytes, SHA-256 eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f, not expired in the saved response. Its run/head/branch/name agree with the fixed spec. This verifies saved metadata, not archive bytes or fresh launch-time availability.",
+    "Both inherited failure-only receipt comparisons and paired failure-named protocol tags match the actual job/run outcome and remain unchanged. The failure_status_matches field remains an equality against the original report's status, rather than a requirement that the report itself be failed or a success/acceptance gate.",
+    "Whole raw report and optional watchdog transport, opaque observation copying and recursive comparisons, selectors, strict decoding, ZIP/member/aggregate/gzip/framing bounds, source checks and original acquisition behavior remain unchanged. The additive rider-input prefix needs no change to this custody decoder.",
+    "The original native log's complete identity is bound only through root's immutable custody and 21-part manifest. Those records distinguish complete reconstructed content from an unattempted and forbidden whole-blob fetch. This peer fetched neither the whole log nor any part and makes no independent content-reconstruction or native-cause claim."
+  ],
+  "readiness_proposal": {
+    "selected": false,
+    "spec": {
+      "size_bytes": 1953,
+      "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+      "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+    },
+    "workflow": {
+      "size_bytes": 41782,
+      "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+      "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+    },
+    "derivation": {
+      "size_bytes": 5970,
+      "sha256": "24c32751dd41952a94c18a99b05304403a1961a0dbbe8cffddf78614fdf25e4b",
+      "git_blob": "2e00b265fa0195f0e565ba193156e71d46b7a8ca"
+    },
+    "exact_changes": "Standalone ready Boolean, embedded ready Boolean, and one matching header comment: three complete reversible spans.",
+    "embedded_producer_unchanged": true,
+    "decoder_unchanged": true,
+    "all_FIXED_values_and_types_still_match": true,
+    "inherited_job_if_gate_present": false,
+    "existing_ready_assertions_preserved": true,
+    "decoder_expected_ready_true_spec_preserved": true,
+    "allocation_or_launch_authority": false
+  },
+  "correction": {
+    "superseded_derivation": "81a6c1755d307db783b5ee861c8a76761e7c66d7",
+    "corrected_derivation": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086",
+    "issue": "After adding the explicit 52-byte forbidden-whole-log-fetch prose to the embedded spec, the workflow's third sequential embedding edit retained offset 3690. The actual original embedding begins at 3742.",
+    "resolution": "Client regenerated the sequential indices. The final quartet and unified patch were unchanged; the exact corrected 14-span forward/reverse replay passes."
+  },
+  "native_log_custody": {
+    "root_receipt": {
+      "size_bytes": 1873,
+      "sha256": "236e8cd2e54bed4f0b3e5cb0d165068d70ccd857c54331ce2b9cc639c4675ff8",
+      "git_blob": "6626b195cab993a75659095a137c406c748518f7"
+    },
+    "manifest": {
+      "size_bytes": 10563,
+      "sha256": "d521bf1dff18094b386b8868672e07a88bb9df872ff1dbc892c423cfdb2c345f",
+      "git_blob": "9f9a58997a2836ab812f57665d2939aeaadcd4ee"
+    },
+    "original": {
+      "git_blob": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00",
+      "size_bytes": 5067979,
+      "sha256": "c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a"
+    },
+    "complete_root_content_readback": "21 contiguous verified UTF-8 parts, including BOM",
+    "direct_whole_blob_fetch_attempted": false,
+    "direct_whole_blob_fetch_forbidden": true,
+    "original_endpoint_requests": 1,
+    "retry_allowed": false,
+    "this_peer_log_or_part_fetches": 0,
+    "this_peer_independent_log_reconstruction": false
+  },
+  "boundaries": [
+    "The final reader spec remains ready=false. The ready variant is a separate unreferenced proposal.",
+    "Root still owns fresh source/run/job/artifact verification, concrete composition and independent tree review, branch absence, one-shot allocation and consumed-before-endpoint custody.",
+    "The original archive remains unallocated in the saved metadata. No reader, decoder, report-parser factory, original endpoint, archive, native runtime, ref mutation or launch was invoked here.",
+    "No charter duration, rejecting predicate, route acceptance, gameplay repair or qualifying-run result is inferred from this source/metadata review."
+  ]
+}

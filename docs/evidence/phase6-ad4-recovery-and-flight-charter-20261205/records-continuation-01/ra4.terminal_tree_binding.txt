@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "original_ad4_reader_terminal_immutable_source_binding",
+  "candidate": {
+    "sha": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+    "node_id": "C_kwDOWB8r6NoAKDZkMGVkNmVhOGE0YzFlYTAwODJkNDBmZWNlZGE0ODkyM2M1NjU5YTA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T21:34:28Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T21:34:28Z"
+    },
+    "tree": {
+      "sha": "278c69fd8879230932b1351ef615a0c1f0c53b91",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/278c69fd8879230932b1351ef615a0c1f0c53b91"
+    },
+    "message": "Recover the original rider-input diagnostic report without native replay",
+    "parents": [
+      {
+        "sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "base": {
+    "sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "node_id": "C_kwDOWB8r6NoAKGFkNGU4MGQ1ODM3NmNmNGNhNTMwNmE5NjcyOWQ3ZmE3MTMyY2RiNjY",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T18:30:21Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T18:30:21Z"
+    },
+    "tree": {
+      "sha": "15c459566f0d7ca062353745132aa289043fa442",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/15c459566f0d7ca062353745132aa289043fa442"
+    },
+    "message": "Observe original rider input return boundaries without changing native behavior",
+    "parents": [
+      {
+        "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtYWQ0ZTgwLXJpZGVyLW9yaWdpbmFscy0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "object": {
+      "sha": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6d0ed6ea8a4c1ea0082d40feceda48923c5659a0"
+    }
+  },
+  "full_plan": {
+    "size_bytes": 3295391,
+    "sha256": "4e649ef8dc6f1b26bcdde2b40f28186284e3b7754fcd8f603c897a93d363de2e",
+    "git_blob": "9d020b4240f13ba230fc46d32644f1db13604e5f"
+  },
+  "root_proof": {
+    "size_bytes": 1716,
+    "sha256": "bc8186a0ed9be0736d0df9073cb613a21fe5628ebf0d0c860ba63e511d111912",
+    "git_blob": "51d8ff8c234018747c9ef3b2496da921b9278311"
+  },
+  "concrete_peer": {
+    "size_bytes": 5790,
+    "sha256": "b02c4e249101837df6c5033f8999b227e03da9f0bf0d62f7ffd58c70a5b46b9a",
+    "git_blob": "8c092c0091f0967e9959c2d9b31f79663a82f3d5"
+  },
+  "terminal": {
+    "size_bytes": 20258,
+    "sha256": "4257a760f9e288cb028543c6cc83f27c7effbb2acc6448b7d269a594fce607ab",
+    "git_blob": "f3bdaff0d345433a3f9970d5dcc3972ac2d9b1c2"
+  },
+  "qualifying_run": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "root_conditional_static_getter_source_review",
+  "status": "SOURCE_PREPARATION_CLEAR_UNSELECTED",
+  "code": {
+    "producer": {
+      "size_bytes": 24231,
+      "sha256": "d9bea9a49c03894a53715deebc9a1566ca4c9bc57f17319919fbc3a0f2f52ddb",
+      "git_blob": "97d194fd7085dc90c0f829e8a1bd1a1728f37ab8"
+    },
+    "workflow": {
+      "size_bytes": 31725,
+      "sha256": "a144af88afcb52f791e9bcc62fe10c8f5f117754fadc54bdfff5c69351a47659",
+      "git_blob": "213e715afa0a7d9c67ae8de2cd9484cbc8555282"
+    },
+    "spec": {
+      "size_bytes": 2433,
+      "sha256": "87be9c75c5aa34b825ed22b4c2e7d20502d003456322b560931265f3a26502a3",
+      "git_blob": "bd057943a8aa037cb69afbc89046e32400f4d2f9"
+    },
+    "decoder": {
+      "size_bytes": 24586,
+      "sha256": "558a184b9f80fbe18055c2e60c5d02683caba625bd436af8f360960f59421724",
+      "git_blob": "cce36cfca7dd458fea98607541c38124ba51a62a"
+    }
+  },
+  "package": {
+    "size_bytes": 18887,
+    "sha256": "1d37c63df370d2f0084800b4d3c6a1e09843f94431e1c8ea13a6c40b08cbf7e9",
+    "git_blob": "cdd9ea952bd3e9b05c0a3bb24c0eabc0cfa20c5e"
+  },
+  "handoff": {
+    "size_bytes": 4188,
+    "sha256": "3f98efb23417c50ef61794ec72f9f17b2c36431bc72de382fe9277cb392ea381",
+    "git_blob": "91ea61c5a03290f171f3ed9bf7318af9c55d3bcf"
+  },
+  "contract": {
+    "size_bytes": 4044,
+    "sha256": "1ca8450221ad253aadf082d7a1ae6bf4ebe7944067e4e363fcce040ff271cf53",
+    "git_blob": "4ff4585650e911e811290f1103d33ec7c7e08045"
+  },
+  "peers": {
+    "primary": {
+      "size_bytes": 8416,
+      "sha256": "538d90a426ce1691ddbf650558f7d9acd61da3c6f7b211feabbaa4ccb9834062",
+      "git_blob": "685732d983bf30b6ecc6d0d4bf49d6312cd8596c"
+    },
+    "decoder": {
+      "size_bytes": 7456,
+      "sha256": "ca185541b69482c4635a00e4f0a4fa54d0ca3996db9d9cac6bfab2abbaa6fcb6",
+      "git_blob": "0a4c6cff53f0abe186031a56c38284a07124aca8"
+    }
+  },
+  "root_read_scope": [
+    "Exact source/parent/clean checkout and full lock/packlib pins before any acquisition",
+    "Unique locked MTR row, one guarded download-function call, selected class bytes/hash/CRC and isolated extraction",
+    "Hosted-only fixed javap command, restricted child environment, output cap/EOF/timeouts/stopped process+reader and exact restored finally cleanup",
+    "Complete retained UTF-8 output and method-span metadata, with no control-flow or exception-table-absence inference",
+    "Exact spec/readiness pairing, source reconstruction/framing peer reports and whole source identities"
+  ],
+  "limitations": [
+    "No producer/import/Python AST/JDK/decoder factory or report invocation occurred; no actual getter body or result exists.",
+    "One guarded download-function call may follow the existing guarded HTTP redirects; it is not a one-HTTP-request claim.",
+    "The root source review relies on the complete independent producer and decoder peers for full derivation and framing proofs; root did not re-execute their checkers.",
+    "No native acceptance, canonical source selection, budget, tree, ref or launch follows from this preparation."
+  ],
+  "remaining_gates": [
+    "Preserve and interpret actual ad4 report once; select this static work only if the installed getter remains a material discriminator.",
+    "Save and authenticate an explicit selection receipt; produce reviewed readiness-only changes; verify complete actual source tree and ordered parent; bind any hosted request budgets and fresh ref absence.",
+    "Preserve complete actual hosted output and identities before interpreting the installed getter."
+  ],
+  "ready": false,
+  "selected": false,
+  "selection_evidence": null,
+  "acquisitions": 0,
+  "original_requests": 0,
+  "tree_ref_actions": 0,
+  "native_acceptance": false
+}

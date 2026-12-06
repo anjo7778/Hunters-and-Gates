@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "kind": "future_release_original_zip_identity_fill_input_contract",
+  "ready": false,
+  "status": "ALL_21_VALUES_CURRENTLY_NULL",
+  "transformer": {
+    "size_bytes": 6065,
+    "sha256": "19222bad3ea0b3dce5faa1066334e24bc6bd406e22b3b6cf1ab751eccb725585",
+    "git_blob": "5aa76736746d2d2360248337a8cb37dd68be77ad"
+  },
+  "checker": {
+    "size_bytes": 7616,
+    "sha256": "c0577b4b991744ab4f857821888072abd3cd26ee4c48eea33c985323993a3ebe",
+    "git_blob": "ce96418d0017bb88ed9bbd84a226616619b87f98"
+  },
+  "baselines": {
+    "producer": {
+      "size_bytes": 26952,
+      "sha256": "1d2fca20a5d5a86c462ce0b02c2c9d64136877f0242576bc7165386f3a0b1f98",
+      "git_blob": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b"
+    },
+    "workflow": {
+      "size_bytes": 33196,
+      "sha256": "0fcfbf4b5869a0ab440b7f24ccfb39299a53fe68b56dfefd57c76f6eb42d5b7b",
+      "git_blob": "72dffd8ddeadcf4f051505b022a047b178928eba"
+    },
+    "spec": {
+      "size_bytes": 1382,
+      "sha256": "94072ff8e4dc801a71b21682e5f2d73218cd057dea2d7f834a8bf0cf5a770654",
+      "git_blob": "055c30f90b5988d5dee346344b6b38c0474adb0b"
+    }
+  },
+  "prior_audit": {
+    "size_bytes": 9221,
+    "sha256": "0379f5bc5df3be867e61dee5f33b59a9d4acc0723173650dad7a771b2751c7b4",
+    "git_blob": "920f38fc636078a11d747b8dc31a1e591adf5e86"
+  },
+  "hash_utility": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "call_contract": {
+    "transformer": "fillReleasePackageSpec(base, bindings, G)",
+    "checker": "checkReleasePackageFill(base, bindings, result, G)",
+    "base": "Exactly three full immutable strings keyed producer, workflow and spec.",
+    "bindings": "Exactly the 21 dotted leaf keys listed below, supplied as JSON scalar values. All null retains the pending files; all non-null performs one complete identity binding. Missing, extra or partially populated keys are rejected.",
+    "integer_policy": "Numbers must be positive safe JavaScript integers; strings are not coerced. Boolean values are not integers. No unsafe JSON number may be accepted as an ID.",
+    "outputs": "Complete spec, producer and workflow strings; their identities; and a full indexed forward/reverse derivation. No I/O, acquisition, commit, ref or runtime action.",
+    "ready_policy": "Always false. There is deliberately no ready=true parameter or activation helper."
+  },
+  "fields": [
+    {
+      "path": "source.commit",
+      "type": "sha1",
+      "requirement": "Exact actual release source commit; bind to the future published main/release source before use.",
+      "authoritative_input": "source commit metadata"
+    },
+    {
+      "path": "source.tree",
+      "type": "sha1",
+      "requirement": "Exact tree of source.commit.",
+      "authoritative_input": "source commit metadata"
+    },
+    {
+      "path": "source.version",
+      "type": "string",
+      "requirement": "Exact mod_version from addon/gradle.properties, matching the unchanged VERSION full-match syntax.",
+      "authoritative_input": "version source body"
+    },
+    {
+      "path": "source.version_blob",
+      "type": "sha1",
+      "requirement": "Exact addon/gradle.properties blob at source.tree.",
+      "authoritative_input": "source path tuple and version source body"
+    },
+    {
+      "path": "release.branch",
+      "type": "string",
+      "requirement": "Exactly release/ + release.tag, and the actual original push-run branch.",
+      "authoritative_input": "original run metadata"
+    },
+    {
+      "path": "release.tag",
+      "type": "string",
+      "requirement": "Exactly huntersgates-v + source.version; this field alone establishes no public tag or asset equality.",
+      "authoritative_input": "release/source context"
+    },
+    {
+      "path": "run.id",
+      "type": "positive_safe_integer",
+      "requirement": "Actual original release push run ID.",
+      "authoritative_input": "original run metadata"
+    },
+    {
+      "path": "run.attempt",
+      "type": "positive_safe_integer",
+      "requirement": "Actual original run attempt; never inferred from a previous run.",
+      "authoritative_input": "original run metadata"
+    },
+    {
+      "path": "run.conclusion",
+      "type": "terminal_string",
+      "requirement": "Actual completed run conclusion from the unchanged terminal set.",
+      "authoritative_input": "original run metadata"
+    },
+    {
+      "path": "build_job.id",
+      "type": "positive_safe_integer",
+      "requirement": "Actual build-and-test job ID for the same run, attempt and source; distinct from publisher_job.id.",
+      "authoritative_input": "complete attempt job metadata"
+    },
+    {
+      "path": "build_job.conclusion",
+      "type": "terminal_string",
+      "requirement": "Actual completed build-and-test conclusion.",
+      "authoritative_input": "complete attempt job metadata"
+    },
+    {
+      "path": "publisher_job.id",
+      "type": "positive_safe_integer",
+      "requirement": "Actual publish-prerelease job ID for the same run, attempt and source; distinct from build_job.id.",
+      "authoritative_input": "complete attempt job metadata"
+    },
+    {
+      "path": "publisher_job.conclusion",
+      "type": "terminal_string",
+      "requirement": "Actual completed publish-prerelease conclusion.",
+      "authoritative_input": "complete attempt job metadata"
+    },
+    {
+      "path": "artifact.id",
+      "type": "positive_safe_integer",
+      "requirement": "Exact original unexpired candidate-package artifact ID for the bound run/source.",
+      "authoritative_input": "original artifact metadata"
+    },
+    {
+      "path": "artifact.name",
+      "type": "string",
+      "requirement": "Exactly huntersgates- + source.commit and equal to the actual artifact name.",
+      "authoritative_input": "original artifact metadata"
+    },
+    {
+      "path": "artifact.bytes",
+      "type": "positive_safe_integer",
+      "requirement": "Exact original ZIP size, at most 134217728 bytes.",
+      "authoritative_input": "original artifact metadata"
+    },
+    {
+      "path": "artifact.sha256",
+      "type": "sha256",
+      "requirement": "Bare lowercase 64-digit digest from the actual sha256: artifact digest.",
+      "authoritative_input": "original artifact metadata"
+    },
+    {
+      "path": "expected_addon.filename",
+      "type": "string",
+      "requirement": "Exactly huntersgates- + source.version + .jar and equal to the independently preserved build output.",
+      "authoritative_input": "authenticated original build-output receipt"
+    },
+    {
+      "path": "expected_addon.bytes",
+      "type": "positive_safe_integer",
+      "requirement": "Exact independently preserved original JAR byte count, at most 33554432.",
+      "authoritative_input": "authenticated original build-output receipt"
+    },
+    {
+      "path": "expected_addon.sha256",
+      "type": "sha256",
+      "requirement": "Exact independently preserved original JAR SHA-256.",
+      "authoritative_input": "authenticated original build-output receipt"
+    },
+    {
+      "path": "expected_addon.original_build_outputs_receipt_blob",
+      "type": "sha1",
+      "requirement": "Actual preserved receipt blob, authenticated by root against source/run/job and the other three expected_addon fields; format alone is insufficient.",
+      "authoritative_input": "authenticated original build-output receipt"
+    }
+  ],
+  "terminal_set": [
+    "success",
+    "failure",
+    "cancelled",
+    "timed_out",
+    "skipped",
+    "neutral",
+    "action_required"
+  ],
+  "immutable_values": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "helper_branch": "diagnostic/phase6-release-package-custody-20261204",
+    "source_workflow": ".github/workflows/powers.yml",
+    "build_job": "build-and-test",
+    "publisher_job": "publish-prerelease",
+    "canonical_source": {
+      ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "tools/publish_power_release.py": "593ef578c0d444dbd994600b6351d3a2efffde76"
+    },
+    "bounds": {
+      "zip_bytes_max": 134217728,
+      "member_bytes_max": 33554432,
+      "expanded_bytes_max": 536870912,
+      "members_max": 1024
+    }
+  },
+  "root_authentication": [
+    "Use only actual saved, fully authenticated source, run/attempt/job, artifact and independent build-output evidence. The pure functions validate format, equality and relationships; they cannot establish that supplied facts came from those originals.",
+    "Authenticate expected_addon.original_build_outputs_receipt_blob and its source/run/job/filename/size/digest relationship before any acquisition. The unchanged reader checks the receipt ID's syntax, not its provenance.",
+    "Canonical workflow/publisher divergence or a different helper branch is outside this fill contract and requires its own reviewed source derivation. The exact fixed helper branch still needs the root's fresh absence/ownership gate.",
+    "After a real complete binding is checked and reviewed, any later ready=true transition must update the standalone spec and both executable copies consistently and receive its own exact delta check. This tool does not enable it.",
+    "Actual helper sole parent/source composition, fresh terminal/source/artifact metadata, one-shot budget consumption and launch remain separate root gates. No prior spent budget is reopened."
+  ],
+  "preservation": {
+    "executable_spec": "The standalone pretty JSON including final LF replaces only the literal content of producer SPEC = decode(r'''...''').",
+    "workflow_embedding": "The whole regenerated producer replaces its unique exact ten-space-indented embedding. All wrapper prefix/suffix bytes remain exact.",
+    "source_proof": "Every non-placeholder spec leaf remains identical. Full validation/transport before the literal and the original main invocation suffix remain exact.",
+    "derivation": "Zero spans while all values remain null. A complete future binding creates exactly three reversible spans: standalone spec, producer literal and whole embedded producer."
+  },
+  "current_state": {
+    "bindings": {
+      "size_bytes": 607,
+      "sha256": "cd1d74a7b7fe48dd3189cd59e384f5a847d82f8df4599fa118e55aca935b217d",
+      "git_blob": "a923d4e2597ed8fe6a97d6601f1a636811b70214"
+    },
+    "pending_check": {
+      "size_bytes": 6484,
+      "sha256": "d7062320cbdd9b7f4eca46ec60f3f3482c17d90068bb1426bdd4b8514351be88",
+      "git_blob": "00c82004118faeac676f93ae1e7ab85555654bc0"
+    },
+    "all_null": true,
+    "readers_changed": false,
+    "actual_release_metadata_bound": false,
+    "ready": false,
+    "acquisitions": 0
+  }
+}

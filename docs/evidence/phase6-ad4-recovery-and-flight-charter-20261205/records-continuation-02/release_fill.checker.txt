@@ -1,0 +1,70 @@
+function checkReleasePackageFill(base, bindings, result, G) {
+"use strict";
+const checks=[];function check(label,ok){if(!ok)throw Error("RELEASE_SPEC_CHECK_"+label);checks.push(label);}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const SHA={producer:"ad781ec75118f2b4f5d2e33d2ba476cc8660163b",workflow:"72dffd8ddeadcf4f051505b022a047b178928eba",spec:"055c30f90b5988d5dee346344b6b38c0474adb0b"};
+for(const [role,sha]of Object.entries(SHA))check("base_identity:"+role,typeof base[role]==="string"&&G.identity(base[role]).git_blob===sha);
+const initial=JSON.parse(base.spec),next=JSON.parse(result.outputs.spec),paths=[];
+function compare(before,after,path){
+ if(before===null){paths.push(path);check("exact_leaf_value_type:"+path,Object.hasOwn(bindings,path)&&after===bindings[path]&&(after===null||typeof after===typeof bindings[path]));return;}
+ if(before!==null&&typeof before==="object"){check("exact_object_keys:"+path,after!==null&&typeof after==="object"&&!Array.isArray(after)&&same(Object.keys(before),Object.keys(after)));for(const k of Object.keys(before))compare(before[k],after[k],path?path+"."+k:k);}
+ else check("immutable_leaf:"+path,before===after&&typeof before===typeof after);
+}
+compare(initial,next,"");
+check("all_21_exact_binding_keys",paths.length===21&&same(Object.keys(bindings).sort(),paths.slice().sort()));
+const pending=paths.every(p=>bindings[p]===null),complete=paths.every(p=>bindings[p]!==null);
+check("all_pending_or_all_bound",pending||complete);
+check("ready_remains_false",initial.ready===false&&next.ready===false&&result.ready===false);
+check("canonical_spec_serialization",JSON.stringify(next,null,2)+"\n"===result.outputs.spec);
+check("result_bindings_exact",same(result.bindings,Object.fromEntries(paths.map(p=>[p,bindings[p]]))));
+check("honest_state",result.schema===1&&result.status===(pending?"PENDING_IDENTITY_NO_CHANGE":"BOUND_IDENTITIES_READY_FALSE"));
+if(complete){
+ const exactHash=(v,n)=>typeof v==="string"&&v.length===n&&new RegExp("^[0-9a-f]{"+n+"}$").test(v),positive=v=>Number.isSafeInteger(v)&&v>0;
+ for(const p of ["source.commit","source.tree","source.version_blob","expected_addon.original_build_outputs_receipt_blob"])check("bound_sha1:"+p,exactHash(bindings[p],40));
+ for(const p of ["artifact.sha256","expected_addon.sha256"])check("bound_sha256:"+p,exactHash(bindings[p],64));
+ for(const p of ["run.id","run.attempt","build_job.id","publisher_job.id","artifact.id"])check("bound_integer:"+p,positive(bindings[p]));
+ for(const p of ["run.conclusion","build_job.conclusion","publisher_job.conclusion"])check("bound_terminal:"+p,typeof bindings[p]==="string"&&["success","failure","cancelled","timed_out","skipped","neutral","action_required"].includes(bindings[p]));
+ const vm=typeof next.source.version==="string"?/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.exec(next.source.version):null;
+ check("bound_version",vm!==null&&vm[0]===next.source.version);
+ check("distinct_build_publisher",next.build_job.id!==next.publisher_job.id);
+ check("release_version_names",next.release.tag==="huntersgates-v"+next.source.version&&next.release.branch==="release/"+next.release.tag);
+ check("artifact_identity_limits",next.artifact.name==="huntersgates-"+next.source.commit&&positive(next.artifact.bytes)&&next.artifact.bytes<=134217728);
+ check("addon_identity_limits",next.expected_addon.filename==="huntersgates-"+next.source.version+".jar"&&positive(next.expected_addon.bytes)&&next.expected_addon.bytes<=33554432);
+}
+const marker="SPEC = decode(r'''",close="''')";
+function literal(p,label){
+ const at=p.indexOf(marker);check("unique_spec_marker:"+label,at>=0&&at===p.lastIndexOf(marker));
+ const start=at+marker.length,end=p.indexOf(close,start);check("spec_close:"+label,end>=start);
+ return{at:start,end,text:p.slice(start,end),prefix:p.slice(0,start),suffix:p.slice(end)};
+}
+const old=literal(base.producer,"base"),now=literal(result.outputs.producer,"result");
+check("base_literal_standalone_bytes",old.text===base.spec);
+check("result_literal_standalone_bytes",now.text===result.outputs.spec);
+check("all_original_validation_transport_prefix_exact",old.prefix===now.prefix);
+check("all_original_invocation_suffix_exact",old.suffix===now.suffix);
+const indent=text=>text.slice(0,-1).split("\n").map(line=>"          "+line).join("\n")+"\n";
+check("producer_final_LF",base.producer.endsWith("\n")&&result.outputs.producer.endsWith("\n"));
+const beforeEmbed=indent(base.producer),afterEmbed=indent(result.outputs.producer),beforeAt=base.workflow.indexOf(beforeEmbed),afterAt=result.outputs.workflow.indexOf(afterEmbed);
+check("unique_base_whole_embedding",beforeAt>=0&&beforeAt===base.workflow.lastIndexOf(beforeEmbed));
+check("unique_result_whole_embedding",afterAt>=0&&afterAt===result.outputs.workflow.lastIndexOf(afterEmbed));
+check("wrapper_prefix_unchanged",base.workflow.slice(0,beforeAt)===result.outputs.workflow.slice(0,afterAt));
+check("wrapper_suffix_unchanged",base.workflow.slice(beforeAt+beforeEmbed.length)===result.outputs.workflow.slice(afterAt+afterEmbed.length));
+const expectedSpans={
+ spec:{at:0,before:base.spec,after:result.outputs.spec},
+ producer:{at:old.at,before:old.text,after:now.text},
+ workflow:{at:beforeAt,before:beforeEmbed,after:afterEmbed}
+};
+check("exact_derivation_header",result.derivation.schema===1&&result.derivation.kind==="identity_only_release_spec_fill"&&result.derivation.index_units==="UTF16 sequential source indices"&&result.derivation.ready===false&&same(result.derivation.binding_keys,paths)&&same(result.derivation.files.map(f=>f.role),["spec","producer","workflow"]));
+for(const f of result.derivation.files){
+ const expected=expectedSpans[f.role];check("derivation_identity:"+f.role,same(f.before,G.identity(base[f.role]))&&same(f.after,G.identity(result.outputs[f.role])));
+ check("only_spec_or_embedding_span:"+f.role,Array.isArray(f.edits)&&f.edits.length===(pending?0:1)&&f.edits.every(e=>e.at===expected.at&&e.before===expected.before&&e.after===expected.after));
+ let text=base[f.role];
+ for(const e of f.edits){check("forward_before:"+f.role,text.slice(e.at,e.at+e.before.length)===e.before);text=text.slice(0,e.at)+e.after+text.slice(e.at+e.before.length);}
+ check("whole_forward:"+f.role,text===result.outputs[f.role]);
+ for(const e of [...f.edits].reverse()){check("reverse_after:"+f.role,text.slice(e.at,e.at+e.after.length)===e.after);text=text.slice(0,e.at)+e.before+text.slice(e.at+e.after.length);}
+ check("whole_reverse:"+f.role,text===base[f.role]);
+ check("output_identity:"+f.role,same(result.identities[f.role],G.identity(result.outputs[f.role])));
+}
+if(pending)for(const role of Object.keys(SHA))check("pending_complete_byte_identity:"+role,result.outputs[role]===base[role]);
+return{schema:1,kind:"pure_release_identity_fill_check",status:result.status,ready:false,checks:checks.length,all_passed:true,checked:checks,binding_fields:paths,binding_values:result.bindings,outputs:result.identities,indexed_spans:result.derivation.files.reduce((n,f)=>n+f.edits.length,0),unchanged:{producer_validation_transport_prefix:G.identity(now.prefix),producer_invocation_suffix:G.identity(now.suffix),wrapper_prefix:G.identity(result.outputs.workflow.slice(0,afterAt)),wrapper_suffix:G.identity(result.outputs.workflow.slice(afterAt+afterEmbed.length))},scope:"Deterministic source binding only. Actual evidence authentication, complete actual source/helper composition, readiness and one-shot acquisition gates remain with root. No producer execution, archive, original endpoint, native action or ref mutation occurs."};
+}

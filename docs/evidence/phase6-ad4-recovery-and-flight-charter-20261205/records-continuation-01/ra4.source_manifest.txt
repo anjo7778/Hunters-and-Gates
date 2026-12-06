@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "ra4_root_composition_source_proposal",
+  "selected": false,
+  "parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "parent_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "changes": [
+    {
+      "path": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6934210dc21441194fa85ff30c28ac254563eab7",
+      "bytes": 41782,
+      "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+      "before": null
+    }
+  ],
+  "expected_replacements": 0,
+  "expected_deletions": 0,
+  "scope": "A single new ready-variant workflow is proposed for root's unreferenced composition and complete actual-tree review. It changes no native source. This source manifest does not allocate the original ZIP, create/update any ref or authorize launch; root owns those independent gates."
+}

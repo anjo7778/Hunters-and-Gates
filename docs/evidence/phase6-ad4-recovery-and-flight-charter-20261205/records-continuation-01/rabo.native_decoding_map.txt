@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "source_only_native_rail_decoding_contract_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/decoding-contract.json",
+      "key": "contract",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22304,
+      "sha256": "b39a4210110b5dd114351ad441c54d620f1890342a484089e64647f9afa38fa3",
+      "git_blob": "0f8fc98ed63944815d222d3273309040a0e4f43e",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/source-spans.json",
+      "key": "binding",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 67777,
+      "sha256": "4b6d8507330324f9d3f4f02af6c29ddbda9732c9307c89d5995f3efbc43da623",
+      "git_blob": "267d9af84ed0e6462543001d46849b8c65cbe523",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/verify-source-contract.js",
+      "key": "checker",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5568,
+      "sha256": "b51f81b8e9236466f87ac360c13c44977f569d7f8c25a6f4652efd143d0d8c54",
+      "git_blob": "c69894fa32680a83bb243680b903b5b264d61429",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/source-proof.json",
+      "key": "proof",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1548,
+      "sha256": "42e948ba47131b985b468ba34dbe6897380783ff04aeb1f217ae8b5c4bbef8c8",
+      "git_blob": "787a11b786854bd9431b5907ed5ce430a9384c69",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/inputs/RailAdmissionBoundaryObservation.java",
+      "key": "helper",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/inputs/RailPassengerProtocolObservation.java",
+      "key": "parent",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/inputs/RailBoardingControllerObservation.java",
+      "key": "controller",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-analysis-contract/native/inputs/hash-helper.js",
+      "key": "hash_utility",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    }
+  ],
+  "checks": 125,
+  "spans": 18,
+  "observations_used": 0,
+  "report_parser_implemented": false,
+  "original_requests": 0,
+  "decodes": 0,
+  "refs": 0,
+  "native_execution": false,
+  "scope": "Analysis format/type/join contract only; no new observer code, invented record, runtime result, or acceptance claim."
+}

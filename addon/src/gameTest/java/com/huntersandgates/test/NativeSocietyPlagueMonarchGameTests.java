@@ -16,8 +16,10 @@ import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.progression.FamilyProgress;
 import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.SocietyPowerAccess;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -67,7 +69,15 @@ public final class NativeSocietyPlagueMonarchGameTests {
     public static void briefHeatAndExitBreakBothCarriersBeforeTheirNextPulse(GameTestHelper helper) {
         new Plague(helper, Counter.HEAT_AND_EXIT).start();
     }
-    private enum Counter { NONE, CLEANSE, HEAT_AND_EXIT }
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_recovery_locked", timeoutTicks = 260)
+    public static void paidPlagueEarnsRecoveryEvidenceButCannotReseedBeforeLearning(GameTestHelper helper) {
+        new Plague(helper, Counter.RECOVERY_LOCKED).start();
+    }
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_recovery_learned", timeoutTicks = 260)
+    public static void learnedRecoveryReseedsOneFreshCarrierAfterExtinction(GameTestHelper helper) {
+        new Plague(helper, Counter.RECOVERY_LEARNED).start();
+    }
+    private enum Counter { NONE, CLEANSE, HEAT_AND_EXIT, RECOVERY_LOCKED, RECOVERY_LEARNED }
 
     private static final class Plague implements AutoCloseable {
         private static final ResourceKey<DamageType> NATIVE_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -90,7 +100,10 @@ public final class NativeSocietyPlagueMonarchGameTests {
         final Consumer<MobEffectEvent.Added> poisonObserver = this::poisonAdded;
         ManagedFamilyFixture fixture;
         NativeCastCommits.Subscription paymentObserver;
-        LivingEntity seed, second, third, ally, foreignCarrier;
+        LivingEntity seed, second, third, ally, foreignCarrier, recovered;
+        long recoveryTick = -1;
+        int oldMagicCount;
+        boolean freshReleased, recoveredCleansed;
         long castTick, deadline, nativeSkillsBefore, seedTick = -1, secondTick = -1;
         int initiallyEligible, outsideTicks, burningTicks;
         boolean listening, cleanseApplied, heatStarted, heatReturned, closed;
@@ -112,12 +125,13 @@ public final class NativeSocietyPlagueMonarchGameTests {
                 fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());
                 var ability = PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_DOMAIN);
                 helper.assertTrue(fixture.prepareForAbility(ability), "The real saved Hunter qualifies its genuine Plague identity and native claim");
-                if (counter == Counter.NONE) {
+                if (counter == Counter.NONE || recoveryCase()) {
                     update(PowerPolicyServer.policy(helper.getLevel().getServer())
                             .withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0)));
                     helper.assertTrue(MonarchResearch.mayEarn(fixture.hunter, "plague"),
                             "The genuine native Plague identity can earn research through the active original world owner");
                 }
+                if (recoveryCase()) supplyRecoveryPrerequisites();
                 prepareArena();
                 paymentObserver = NativeCastCommits.observe(fixture.hunter, 200, payments::add).orElseThrow();
                 if (counter == Counter.NONE) {
@@ -159,12 +173,35 @@ public final class NativeSocietyPlagueMonarchGameTests {
                                 && payments.getFirst().holder().equals(PowerHolder.nativeHunter(profile().hunterId))
                                 && profile().combatSkillsUsed == nativeSkillsBefore + 1,
                         "One exact native fatigue payment starts the genuine owned Plague field" + brief());
-                deadline = castTick + 175;
+                if (recoveryCase()) helper.assertTrue(PowerRuntime.hasPaidMonarchOutcomeSource(fixture.hunter, ability.id()),
+                        "The actual original Plague payment registers the exact live source for later research and recovery");
+                deadline = castTick + (recoveryCase() ? 210 : 175);
                 trace("paid field; initial eligible=" + initiallyEligible);
                 // One observer is registered up front. Transitions use recorded infection times,
                 // never newly inserted callbacks or an assumed cast-relative pulse phase.
                 helper.onEachTick(() -> { if (!closed) guard(this::observe); });
             });
+        }
+
+        boolean recoveryCase() {
+            return counter == Counter.RECOVERY_LOCKED || counter == Counter.RECOVERY_LEARNED;
+        }
+
+        void supplyRecoveryPrerequisites() {
+            var portfolio = PowerProgression.get(fixture.hunter).orElseThrow();
+            var progress = portfolio.families().get("poison");
+            var completed = new HashSet<>(progress.completed());
+            helper.assertTrue(!completed.contains(MonarchResearch.PLAGUE_RECOVERY),
+                    "A fresh qualified test sovereign has no learned Recovery certificate");
+            completed.add(MonarchResearch.PLAGUE_SYMBIOSIS);
+            completed.add(MonarchResearch.PLAGUE_ORGANISMS);
+            if (counter == Counter.RECOVERY_LEARNED) completed.add(MonarchResearch.PLAGUE_RECOVERY);
+            helper.assertTrue(SocietyPowerAccess.updatePortfolio(fixture.hunter, portfolio.revision(), portfolio.progress("poison",
+                    new FamilyProgress(progress.earned(), completed, progress.evidence(), progress.legacyAbilities(), progress.lastOutcomeTick()))),
+                    "Explicit synthetic prerequisite setup isolates the actual native paid research or learned benefit; not a natural earning playthrough");
+            helper.assertTrue(MonarchResearch.has(fixture.hunter, MonarchResearch.PLAGUE_RECOVERY)
+                            == (counter == Counter.RECOVERY_LEARNED),
+                    "Only the learned fixture has the actual recovery privilege");
         }
 
         void prepareArena() {
@@ -299,6 +336,13 @@ public final class NativeSocietyPlagueMonarchGameTests {
                 third = foreignCarrier != null ? foreignCarrier : remaining.getLast();
                 second = remaining.stream().filter(target -> target != third).findFirst().orElseThrow();
                 trace("actual seed=" + label(seed) + "; establish real two-link chain");
+                if (counter == Counter.RECOVERY_LOCKED) {
+                    var progress = PowerProgression.get(fixture.hunter).orElseThrow().families().get("poison");
+                    var evidence = progress.evidence().get(MonarchResearch.PLAGUE_RECOVERY);
+                    helper.assertTrue(evidence != null && evidence.outcomes() == 1
+                                    && !progress.completed().contains(MonarchResearch.PLAGUE_RECOVERY),
+                            "Actual native paid domain damage begins the new certificate but cannot grant it after one outcome" + brief());
+                }
                 if (counter == Counter.NONE) {
                     var progress = PowerProgression.get(fixture.hunter).orElseThrow().families().get("poison");
                     var evidence = progress.evidence().get(MonarchResearch.PLAGUE_SYMBIOSIS);
@@ -323,6 +367,73 @@ public final class NativeSocietyPlagueMonarchGameTests {
             }
             if (counter == Counter.CLEANSE) observeCleanse();
             if (counter == Counter.HEAT_AND_EXIT) observeHeatAndExit();
+            if (recoveryCase()) observeRecovery();
+        }
+
+        void observeRecovery() {
+            helper.assertTrue(sourceActive() && PowerRuntime.hasPaidMonarchOutcomeSource(fixture.hunter, MonarchTechniques.PLAGUE_DOMAIN),
+                    "All recovery observations remain inside the original paid domain lifetime" + brief());
+            if (!cleanseApplied && now() >= seedTick + 5) {
+                helper.assertTrue(infections.size() == 1 && PowerTargets.cleanse(seed) && !seed.hasEffect(MobEffects.POISON),
+                        "Extinguish the only real carrier between native pulses" + brief());
+                oldMagicCount = magicReceipts(seed);
+                cleanseApplied = true;
+                if (counter == Counter.RECOVERY_LEARNED) {
+                    // Keep the two never-infected hostiles unavailable until the old carrier's
+                    // normal cleansing cooldown expires. This tests identity exclusion, not just cooldown.
+                    for (var fresh : List.of(second, third)) {
+                        fresh.addEffect(new MobEffectInstance(MobEffects.POISON, 200), fixture.target);
+                        helper.assertTrue(fresh.hasEffect(MobEffects.POISON),
+                                "Foreign poison blocks recovery onto a fresh candidate" + brief());
+                    }
+                }
+            }
+            if (!cleanseApplied) return;
+            helper.assertTrue(magicReceipts(seed) == oldMagicCount && !seed.hasEffect(MobEffects.POISON),
+                    "A cleansed previous carrier cannot be the recovery seed" + brief());
+            if (counter == Counter.RECOVERY_LOCKED) {
+                helper.assertTrue(infections.size() == 1 && magicReceipts(second) == 0 && magicReceipts(third) == 0,
+                        "Prerequisites and partial research alone cannot restart an extinct domain" + brief());
+                if (now() >= seedTick + 85) finish();
+                return;
+            }
+            if (!freshReleased) {
+                helper.assertTrue(infections.size() == 1 && magicReceipts(second) == 0 && magicReceipts(third) == 0,
+                        "No recovery may use old carriers or foreign poison, even after extinction and cleansing cooldowns" + brief());
+                if (now() >= seedTick + 85) {
+                    helper.assertTrue(MonarchFields.infectable(seed) && !seed.hasEffect(MobEffects.POISON),
+                            "The old carrier is susceptible again but has not been reinfected" + brief());
+                    for (var fresh : List.of(second, third))
+                        helper.assertTrue(PowerTargets.cleanse(fresh) && MonarchFields.infectable(fresh),
+                                "Release both susceptible, never-infected hostiles at once" + brief());
+                    freshReleased = true;
+                }
+                return;
+            }
+            if (recovered == null) {
+                if (infections.size() == 1) {
+                    helper.assertTrue(now() < seedTick + 110, "A paid learned field must recover once eligible fresh targets appear" + brief());
+                    return;
+                }
+                helper.assertTrue(infections.size() == 2, "One recovery pulse admits exactly one fresh carrier, never both" + brief());
+                recovered = infections.containsKey(second.getUUID()) ? second : third;
+                recoveryTick = infections.get(recovered.getUUID());
+                helper.assertTrue(recoveryTick >= seedTick + 85 && recovered.hasEffect(MobEffects.POISON),
+                        "The new carrier has real damage and source-owned poison after the extinction delay" + brief());
+            }
+            var untouched = recovered == second ? third : second;
+            helper.assertTrue(infections.size() == 2 && magicReceipts(untouched) == 0 && !untouched.hasEffect(MobEffects.POISON),
+                    "The recovery seed does not cause a same-pulse cascade or a second extinction restart" + brief());
+            if (!recoveredCleansed && now() >= recoveryTick + 5) {
+                helper.assertTrue(PowerTargets.cleanse(recovered) && !recovered.hasEffect(MobEffects.POISON),
+                        "Extinguish the recovered colony before its next pulse" + brief());
+                recoveredCleansed = true;
+            }
+            if (recoveredCleansed && now() >= recoveryTick + 65) {
+                helper.assertTrue(!recovered.hasEffect(MobEffects.POISON) && MonarchFields.infectable(untouched),
+                        "The unused third hostile remains eligible after a second extinction but the single recovery is spent" + brief());
+                finish();
+            }
         }
 
         void observeCleanse() {
@@ -387,7 +498,7 @@ public final class NativeSocietyPlagueMonarchGameTests {
                             && profile().combatSkillsUsed == nativeSkillsBefore + 1 && !fixture.hunter.isNoAi()
                             && fixture.cooldown(MonarchTechniques.PLAGUE_DOMAIN) && sourceActive(),
                     "All generations and counterplay retain the same single native payment and active source, without recasts or disabling native AI" + brief());
-            if (counter == Counter.NONE) {
+            if (counter == Counter.NONE || recoveryCase()) {
                 var loaded = SocietyHunterProfile.load(profile().save());
                 helper.assertTrue(((NativeGrowthCarrier) (Object) loaded).hg$getPowers().portfolio()
                                 .equals(((NativeGrowthCarrier) fixture.profile).hg$getPowers().portfolio()),

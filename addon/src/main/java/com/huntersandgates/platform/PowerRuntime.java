@@ -120,6 +120,11 @@ public final class PowerRuntime {
                 &&abilityId.equals(state.lease.abilityId())&&state.level==level
                 &&level.getGameTime()<state.until&&state.lease.valid(actor));
     }
+    /** A recovery allowance belongs to the original paid field, never a reconstructed helper. */
+    public static boolean ownsPaidMonarchField(LivingEntity actor,PowerEngine.StepLease lease,MonarchFields field){
+        return field!=null&&ownsPaidMonarchLease(actor,lease)
+                &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.monarchField==field);
+    }
     /** A second helper around an observed lease cannot duplicate its paid constructs. */
     public static boolean ownsFrostState(LivingEntity actor,PowerEngine.StepLease lease,MonarchFrostState source){
         return source!=null&&ownsPaidMonarchLease(actor,lease)
@@ -301,7 +306,8 @@ public final class PowerRuntime {
         var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs);
         states.add(state);
         if(Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
-                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId())){
+                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION,
+                MonarchTechniques.PLAGUE_DOMAIN).contains(lease.abilityId())){
             NativeCastCommits.afterCommit(actor,lease,receipt->{
                 if(paid(actor,lease,receipt)&&ACTIVE.get(actor)==states&&states.contains(state)
                         &&valid(actor,state,actor.level().getGameTime())){

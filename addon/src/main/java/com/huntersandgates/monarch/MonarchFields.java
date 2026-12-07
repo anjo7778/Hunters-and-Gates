@@ -95,23 +95,32 @@ public final class MonarchFields {
         for(var id:List.copyOf(carriers.keySet())){
             if(!live())return;
             var target=target(id);if(target==null)continue;
-            spreadFrom.add(target);float before=target.getHealth()+target.getAbsorptionAmount();
+            float before=target.getHealth()+target.getAbsorptionAmount();
             PowerTargets.hit(actor,target,PowerEngine.damage(actor,lease.step().number("damage",1.5)),lease.step(),lease);
             actual+=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
+            // A pulse may itself kill, displace or cleanse its carrier. Only surviving
+            // source-owned carriers can transmit after that damage resolves.
+            if(target(id)==target&&!target.isOnFire()&&PowerRuntime.ownsStatus(actor,target,MobEffects.POISON,lease))
+                spreadFrom.add(target);
+            else {carriers.remove(id);cooldown(id,level.getGameTime()+60);}
         }
+        recovery.observe(level.getGameTime(),seeded,carriers.isEmpty());
         int admitted=0;
         // Recovery is a single paid-cast privilege, never a new free field or a same-pulse cascade.
         boolean mayRecover=seeded&&carriers.isEmpty()&&MonarchResearch.has(actor,MonarchResearch.PLAGUE_RECOVERY)
-                &&PowerRuntime.ownsPaidMonarchLease(actor,lease);
+                &&PowerRuntime.ownsPaidMonarchField(actor,lease,this);
         for(var candidate:nearby){
             if(!live()||carriers.size()>=8||admitted>=2)break;
             if(carriers.containsKey(candidate.getUUID())||cleansedUntil.containsKey(candidate.getUUID())||!infectable(candidate))continue;
             boolean recovering=mayRecover&&recovery.canReseed(level.getGameTime(),candidate.getUUID());
-            if(seeded&&!recovering&&spreadFrom.stream().noneMatch(origin->origin.distanceToSqr(candidate)<=9&&PowerCombat.hasLoadedLineOfSight(origin,candidate)))continue;
+            if(seeded&&!recovering&&spreadFrom.stream().noneMatch(origin->target(origin.getUUID())==origin
+                    &&!origin.isOnFire()&&PowerRuntime.ownsStatus(actor,origin,MobEffects.POISON,lease)
+                    &&origin.distanceToSqr(candidate)<=9&&PowerCombat.hasLoadedLineOfSight(origin,candidate)))continue;
             float before=candidate.getHealth()+candidate.getAbsorptionAmount();
             PowerTargets.hit(actor,candidate,PowerEngine.damage(actor,lease.step().number("damage",1.5)),lease.step(),lease);
             float confirmed=Math.max(0,before-candidate.getHealth()-candidate.getAbsorptionAmount());
-            if(confirmed>0&&PowerRuntime.ownsStatus(actor,candidate,MobEffects.POISON,lease)){
+            if(confirmed>0&&target(candidate.getUUID())==candidate&&!candidate.isOnFire()
+                    &&PowerRuntime.ownsStatus(actor,candidate,MobEffects.POISON,lease)){
                 carriers.put(candidate.getUUID(),true);admitted++;actual+=confirmed;
                 if(recovering)recovery.consume();
                 recovery.recordCarrier(candidate.getUUID());

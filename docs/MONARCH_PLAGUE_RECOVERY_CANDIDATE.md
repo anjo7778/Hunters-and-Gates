@@ -21,6 +21,25 @@ spread from the new seed. Per-cast history is bounded at 32 identities and
 fails closed on overflow. Fire, immunity, foreign poison, exit and cleansing
 still break carriers. No entity, territory or permanent colony is created.
 
+## Native payment and counterplay follow-up
+
+The original candidate's recovery checks depended on native payment attribution,
+but the runtime's paid-state registration previously covered only Frost and Iron.
+This follow-up registers Plague Domain with the same original payment owner and
+requires the exact original field instance for the recovery privilege. A pulse
+that kills or loses an existing carrier cannot use that body as a spread origin.
+
+Two native Society GameTests are added: one starts with explicitly supplied
+Symbiosis/Organisms and observes one genuine paid Recovery research outcome
+without granting the certificate; the other supplies the learned certificate
+and tests the actual recovery benefit. The second extinguishes the first seed,
+keeps new targets foreign-poisoned beyond the old carrier's cleanse cooldown,
+then opens two fresh eligible targets and requires exactly one new seed.
+A second extinction must not restart the field again. Both require one actual
+native payment, genuine damage and source poison, no passive-target damage,
+and saved portfolio equality after serialization. These are fixture-authored
+scenarios, not completed natural earning journeys or passing native receipts.
+
 ## Qualification before integration
 
 - Run addon JVM suite including MonarchPlagueRecoveryTest.

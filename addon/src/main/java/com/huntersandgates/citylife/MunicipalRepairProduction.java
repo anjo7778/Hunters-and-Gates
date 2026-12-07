@@ -155,30 +155,70 @@ final class MunicipalRepairProduction {
         return repairDemand(level,state,demand,source,worker)
                 &&commit(level,state,source,nextBatch(level,state,source,demand.item()));
     }
-    /** One mixed native lectern recipe, with both inputs reserved together in
-     * a private snapshot. A failed match, insufficient second ingredient or
-     * lack of output space never changes the live stock. No generic recipe
-     * admission or upstream material creation is introduced. */
+    /** Closed, terminal-only prerequisite graph. Every grid is a registered
+     * native recipe and the exact plain inputs are derived from that same grid.
+     * No arbitrary recipe discovery or general development admission. */
+    private enum TerminalRecipe {
+        PLANKS("oak_planks",Items.OAK_PLANKS,4,1,1,Items.OAK_LOG,null,"#"),
+        SLABS("oak_slab",Items.OAK_SLAB,6,3,1,Items.OAK_PLANKS,null,"###"),
+        SHELF("bookshelf",Items.BOOKSHELF,1,3,3,Items.OAK_PLANKS,Items.BOOK,"###+++###"),
+        LECTERN("lectern",Items.LECTERN,1,3,3,Items.OAK_SLAB,Items.BOOKSHELF,"###.+..#.");
+        final String id,pattern;final Item output,primary,secondary;final int count,width,height;
+        TerminalRecipe(String id,Item output,int count,int width,int height,Item primary,Item secondary,String pattern){
+            this.id="minecraft:"+id;this.output=output;this.count=count;this.width=width;this.height=height;
+            this.primary=primary;this.secondary=secondary;this.pattern=pattern;
+        }
+    }
+    /** Plan a single exact batch on a detached snapshot. Failure, including a
+     * missing second input or full output inventory, never changes live stock
+     * or the caller's snapshot. Modified and unrelated items remain intact. */
+    private static List<ItemStack> terminalBatch(ServerLevel level,List<ItemStack> before,TerminalRecipe spec){
+        var grid=new ArrayList<ItemStack>();
+        var inputs=new java.util.LinkedHashMap<Item,Integer>();
+        for(int i=0;i<spec.pattern.length();i++){
+            char symbol=spec.pattern.charAt(i);
+            Item input=symbol=='#'?spec.primary:symbol=='+'?spec.secondary:null;
+            grid.add(input==null?ItemStack.EMPTY:new ItemStack(input));
+            if(input!=null)inputs.merge(input,1,Integer::sum);
+        }
+        if(before.stream().anyMatch(s->!s.isEmpty()&&s.getCount()>Math.min(64,s.getMaxStackSize())
+                &&(MunicipalRepairSupply.matches(s,spec.output)
+                    ||inputs.keySet().stream().anyMatch(i->MunicipalRepairSupply.matches(s,i)))))return null;
+        var result=nativeResult(level,spec.id,spec.output,spec.count,CraftingInput.of(spec.width,spec.height,grid));
+        if(result.isEmpty())return null;
+        var after=new ArrayList<>(before);
+        for(var input:inputs.entrySet())
+            if(!MunicipalRawSupply.remove(after,input.getKey(),input.getValue()))return null;
+        if(!MunicipalRawSupply.insert(after,result))return null;
+        return List.copyOf(after);
+    }
+    /** Admit only a path that can finish the one current original lectern
+     * from stock already held, in a maximum of six native recipe batches.
+     * Simulation is read-only; return only the FIRST batch for actual duty.
+     * The next invocation re-plans from real stock, never from saved promises.
+     * Finished stock wins. Slabs precede shelf; no alternate speculative paths. */
     private static Batch prepareLectern(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
         if(!level.getServer().isSameThread()||!station(level,source))return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null||barrel.getContainerSize()!=27)return null;
-        var before=MunicipalRawSupply.snapshot(barrel);
+        var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
         if(MunicipalRawSupply.count(before,Items.LECTERN)>0)return null;
-        // Reject corrupt overstacked exact inputs rather than normalizing or
-        // consuming them. Other items, including modified inputs, are untouched.
-        if(before.stream().anyMatch(s->(MunicipalRepairSupply.matches(s,Items.OAK_SLAB)
-                ||MunicipalRepairSupply.matches(s,Items.BOOKSHELF))&&s.getCount()>Math.min(64,s.getMaxStackSize())))return null;
-        var grid=CraftingInput.of(3,3,List.of(new ItemStack(Items.OAK_SLAB),new ItemStack(Items.OAK_SLAB),
-                new ItemStack(Items.OAK_SLAB),ItemStack.EMPTY,new ItemStack(Items.BOOKSHELF),ItemStack.EMPTY,
-                ItemStack.EMPTY,new ItemStack(Items.OAK_SLAB),ItemStack.EMPTY));
-        var result=nativeResult(level,"minecraft:lectern",Items.LECTERN,1,grid);
-        if(result.isEmpty())return null;
-        var after=new ArrayList<>(before);
-        if(!MunicipalRawSupply.remove(after,Items.OAK_SLAB,4)
-                ||!MunicipalRawSupply.remove(after,Items.BOOKSHELF,1)
-                ||!MunicipalRawSupply.insert(after,result))return null;
-        return new Batch(barrel,List.copyOf(before),List.copyOf(after));
+        List<ItemStack> current=before,first=null;
+        for(int step=0;step<6;step++){
+            TerminalRecipe next;
+            if(MunicipalRawSupply.count(current,Items.OAK_SLAB)<4)
+                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=3?TerminalRecipe.SLABS:TerminalRecipe.PLANKS;
+            else if(MunicipalRawSupply.count(current,Items.BOOKSHELF)<1){
+                if(MunicipalRawSupply.count(current,Items.BOOK)<3)return null;
+                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=6?TerminalRecipe.SHELF:TerminalRecipe.PLANKS;
+            }else next=TerminalRecipe.LECTERN;
+            var after=terminalBatch(level,current,next);
+            if(after==null)return null;
+            if(first==null)first=after;
+            if(next==TerminalRecipe.LECTERN)return new Batch(barrel,before,first);
+            current=after;
+        }
+        return null;
     }
     /** Only current missing original furnace or intake-terminal hardware
      * may be produced at the surviving original bench. Production is not

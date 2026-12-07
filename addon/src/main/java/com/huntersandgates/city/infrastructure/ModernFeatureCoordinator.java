@@ -291,6 +291,10 @@ public final class ModernFeatureCoordinator {
         var c=SESSIONS.get(level);if(c==null||c.stopped)return;c.requireMain();c.draining=true;
         for(var t:c.tickets.values())c.add(t);c.publish();
     }
+    /** Read-only ownership query for the separate native shutdown retry fallback. */
+    public static boolean ownsShutdownDrain(ServerLevel level){
+        var c=SESSIONS.get(level);return c!=null&&c.draining&&!c.stopped;
+    }
     public static BooleanSupplier limitUnloadPass(ServerLevel level,BooleanSupplier nativeBudget){
         var c=SESSIONS.get(level);if(c==null||!c.draining||c.stopped)return nativeBudget;c.requireMain();
         return new BooleanSupplier(){int remaining=UNLOAD_BUDGET;public boolean getAsBoolean(){return remaining-->0&&nativeBudget.getAsBoolean();}};

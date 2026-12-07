@@ -192,7 +192,9 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                     field(member,"destination","");field(member,"trip",null);}
                 var complete=CityLifeState.class.getDeclaredMethod("completeHousingOccupancy",long.class,Set.class);
                 complete.setAccessible(true);
-                h.assertTrue((Boolean)complete.invoke(state,CityLifeService.cycle(level.getServer()),members)
+                // The authored fixture reserves at cycle 3 and commissions at 4.
+                // Use that existing transaction cycle without changing any clock.
+                h.assertTrue((Boolean)complete.invoke(state,4L,members)
                         &&state.housing().occupied()&&person.home().equals(target.id())&&state.totalGold()==gold,
                         "Actual saved occupancy owner migrates the declared original household and conserves funds");
                 var former=state.property(origin.id());

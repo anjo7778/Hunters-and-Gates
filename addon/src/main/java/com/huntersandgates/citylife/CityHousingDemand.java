@@ -40,7 +40,7 @@ public final class CityHousingDemand {
         // path. No other target, activity, navigation or body position is set.
     }
     /** AcquirePoi may run later in the same native tick. Keep actual native
-     * sleep admission from aligning the pending mover with its former bed. */
+     * sleep admission from aligning the settled mover with its former bed. */
     public static boolean mayStartNativeSleep(ServerLevel level,LivingEntity entity){
         if(!(entity instanceof Villager body))return true;
         return !formerHomeOfArrivedMover(level,body,body.getBrain().getMemory(MemoryModuleType.HOME).orElse(null));
@@ -59,7 +59,7 @@ public final class CityHousingDemand {
                 ||!demand.facility.equals(person.location)||person.trip!=null||!person.destination.isEmpty()
                 ||person.health<16||person.recoveryUntil>=0
                 ||person.routine!=Routine.HOME&&person.routine!=Routine.COMMUTING
-                ||!demand.occupied&&!state.housingApplicantIntact()||!CityRepairCrew.incidentFree(state,person)
+                ||(!demand.occupied&&!state.housingApplicantIntact())||!CityRepairCrew.incidentFree(state,person)
                 ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
                 ||state.repairs.values().stream().anyMatch(job->person.id.equals(job.repairWorker)))return false;
         if(demand.occupied){

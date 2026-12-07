@@ -17,6 +17,8 @@ public interface FamilyClientProbe {
      * firing frame first. The host keeps every original gameplay assertion. */
     default boolean runAfterOriginalGameplay(PowerCatalog.Ability ability){return false;}
     interface Host {
+        /** A separately attributed scene may use another canonical root in this same authored family. */
+        default Host related(PowerCatalog.Ability ability){throw new UnsupportedOperationException("This host does not support related family scenes");}
         void action(String name,Runnable action);
         void serverAction(String name,Consumer<ServerPlayer> action);
         void serverAwait(String name,Predicate<ServerPlayer> condition);

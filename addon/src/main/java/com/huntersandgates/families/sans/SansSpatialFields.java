@@ -26,12 +26,13 @@ public final class SansSpatialFields {
         if(instigator==null||traveller==null||destination==null||source==null||!source.planningValid(instigator)
                 ||!Double.isFinite(destination.lengthSqr())||instigator.level().isClientSide)return false;
         for(var field:List.copyOf(FIELDS))if(field.blocksTeleport(instigator,traveller,destination))return true;
-        return false;
+        return com.huntersandgates.platform.PowerRuntime.authorityBlocksTeleport(instigator,traveller,destination,source);
     }
     /** Cross-world arrival cannot infer allegiance from an entity in another level. Respect the live bounded field. */
     public static boolean interdictedDestination(net.minecraft.server.level.ServerLevel destination,Vec3 at){
         if(destination==null||at==null||!destination.getServer().isSameThread()||!Double.isFinite(at.lengthSqr()))return true;
-        return FIELDS.stream().anyMatch(field->field.level()==destination&&field.active()&&field.contains(at)&&field.visible(at));
+        return FIELDS.stream().anyMatch(field->field.level()==destination&&field.active()&&field.contains(at)&&field.visible(at))
+                ||com.huntersandgates.platform.PowerRuntime.authorityInterdictedArrival(destination,at);
     }
     private static void refresh(MinecraftServer server){
         Map<LivingEntity,Double> strongest=new IdentityHashMap<>();

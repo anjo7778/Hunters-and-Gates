@@ -1,0 +1,620 @@
+package com.huntersandgates.test;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.equipment.ExceptionalCrystalLedger;
+import com.huntersandgates.equipment.ExceptionalTreasureLedger;
+import com.huntersandgates.equipment.GateDepositLedger;
+import com.huntersandgates.equipment.GateDepositPlan;
+import com.huntersandgates.equipment.NativeAegisDiscovery;
+import com.huntersandgates.equipment.UniqueAegisLedger;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.monarch.AuthorityFragmentCustody;
+import com.huntersandgates.monarch.AuthorityFragmentRules;
+import com.huntersandgates.monarch.MonarchAuthorityProof;
+import com.huntersandgates.monarch.MonarchAuthorityTrials;
+import com.huntersandgates.monarch.MonarchRules;
+import com.huntersandgates.monarch.MonarchTechniques;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerTargets;
+import com.huntersandgates.policy.AuthorityLedger;
+import com.huntersandgates.policy.AuthorityLedgerCodec;
+import com.huntersandgates.policy.AuthoritySettings;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.policy.PowerPolicySavedData;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.power.NativeCastCommits;
+import com.huntersandgates.power.PowerAbilities;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.power.PowerProfiles;
+import com.huntersandgates.progression.PowerProgression;
+import com.huntersandgates.test.equipment.AuthorityFragmentFixture;
+import com.huntersandgates.test.monarch.MonarchQualificationFixture;
+import com.mojang.logging.LogUtils;
+import fr.saruki.slrdungeons.api.DungeonRank;
+import fr.saruki.slrdungeons.config.SlrGameRules;
+import fr.saruki.slrdungeons.compat.solocraft.GateOpener;
+import fr.saruki.slrdungeons.entity.mob.DungeonMobEntity;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
+import net.minecraft.gametest.framework.GameTestGenerator;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.IOUtilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.HunterMana;
+import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
+import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
+import net.solocraft.entity.DatapackGateEntity;
+import net.solocraft.entity.Portal12Entity;
+import static com.huntersandgates.policy.AuthorityLedger.Stage;
+
+/**
+ * Opt-in, fresh-world proof of two actual continuous native Authority expeditions.
+ * Earned Transcendent/System/Job Change, the starting physical Fragment, high entrant
+ * stats, invulnerability, a native Divine Blade and player navigation are explicit
+ * fixture prerequisites. Every later trial fact/payment, generated instance/deposit,
+ * original hostile, boss death and newly discovered Fragment is a production outcome.
+ * This proves the progression integration, not encounter difficulty or default rarity.
+ */
+@GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
+public final class NativeSocietyMonarchVoidExpeditionGameTests {
+    public static final String PROPERTY = "huntersgates.monarchAuthorityExpedition";
+    public static final String TEST = "huntersgates:monarch_void_native_authority_expeditions";
+    private static final String BATCH = "huntersgates_monarch_void_authority_expeditions";
+    private static final String FAMILY = "dimensional_manipulation";
+    private static final ResourceLocation DUNGEON = ResourceLocation.parse("slrdungeons:the_absolute_being");
+    private static final Path EVIDENCE = Path.of("monarch-authority-expedition-evidence.json");
+
+    @GameTestGenerator public static Collection<TestFunction> actualAuthorityExpeditions() {
+        return Boolean.getBoolean(PROPERTY) ? List.of(new TestFunction(BATCH, TEST, "huntersgates:empty", 24_000, 0, true,
+                NativeSocietyMonarchVoidExpeditionGameTests::run)) : List.of();
+    }
+    @BeforeBatch(batch = BATCH) public static void prepareCapital(ServerLevel level) {
+        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);
+    }
+    @AfterBatch(batch = BATCH) public static void restoreCapital(ServerLevel level) {
+        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);
+    }
+    private static void run(GameTestHelper helper) {
+        Fixture[] current = {null}; boolean[] closed = {false}; long started = System.nanoTime();
+        Runnable close = () -> { if (!closed[0]) { closed[0] = true; if (current[0] != null) current[0].close(); } };
+        helper.testInfo.addListener(new GameTestListener() {
+            public void testStructureLoaded(GameTestInfo info) {}
+            public void testPassed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testFailed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close.run(); }
+        });
+        // Register once; native scheduled-task iteration must never be mutated from a delayed callback.
+        helper.onEachTick(() -> {
+            if (closed[0]) return;
+            try {
+                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(480),
+                        "Two real expeditions stay within their finite wall-clock bound: " + (current[0] == null ? "capital" : current[0].status()));
+                if (current[0] == null) {
+                    if (!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel())) return;
+                    current[0] = new Fixture(helper); current[0].prepare();
+                } else if (current[0].tick()) { close.run(); helper.succeed(); }
+            } catch (Throwable failure) {
+                try { close.run(); } catch (Throwable cleanup) { failure.addSuppressed(cleanup); }
+                if (failure instanceof RuntimeException runtime) throw runtime;
+                if (failure instanceof Error error) throw error;
+                throw new IllegalStateException("Native Void Authority expedition failed", failure);
+            }
+        });
+    }
+
+    static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
+        final PowerPolicy originalPolicy;
+        final AuthoritySettings originalAuthoritySettings;
+        final Set<LivingEntity> nativeOriginals = Collections.newSetFromMap(new IdentityHashMap<>());
+        final List<UUID> instances = new ArrayList<>();
+        final List<DungeonInstanceSavedData.Instance> originalInstances = new ArrayList<>();
+        final List<ItemEntity> allDrops = new ArrayList<>();
+        final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
+        final List<Map<String, Object>> casts = new ArrayList<>(), completed = new ArrayList<>(), discoveries = new ArrayList<>();
+        MonarchQualificationFixture.Scope qualification;
+        Consumer<EntityJoinLevelEvent> originalObserver;
+        UUID startingFragment, attunement, consumption, currentAttempt, firstCore;
+        Stage authorityStage = Stage.PARTIAL;
+        int expedition = 1, poseSearches, navigationMoves;
+        long lastDomainPayment = Long.MIN_VALUE, trialStarted = -1, trialLocalStarted = -1, lastPoseSearch = Long.MIN_VALUE;
+        boolean returned, requestedReturn, verifiedRound, finalEvidence, subclassClosed;
+        String waiting = "native admission";
+        record Evasion(Vec3 start, Vec3 end, float yaw, LivingEntity threat) {}
+        Fixture(GameTestHelper helper) {
+            super(helper); originalPolicy = PowerPolicyServer.policy(server);
+            originalAuthoritySettings = PowerPolicyServer.authorityLedger(server).settings();
+        }
+        @Override String runProperty() { return PROPERTY; }
+        @Override String runDirectory() { return "gametest-monarch-authority-expedition"; }
+        @Override Path evidenceFile() { return EVIDENCE; }
+        @Override boolean firstCoreExpected() { return expedition == 1; }
+        @Override int expectedDepositCount() { return expedition; }
+        @Override boolean expectedInstanceInventory() {
+            if (expedition == 1) return super.expectedInstanceInventory();
+            var saved = DungeonInstanceSavedData.get(server).listInstances();
+            // The native return owner may prune its completed first instance; its deposit remains durable.
+            return saved.stream().anyMatch(i -> i == instance) && saved.stream().allMatch(i -> i == instance
+                    || instances.getFirst().equals(i.id()) && i.completed()) && saved.size() <= 2;
+        }
+
+        @Override void beforeEntry() {
+            helper.assertTrue(PowerPolicyServer.authorityHealthy(server)
+                            && PowerPolicyServer.authorityLedger(server).fragments().isEmpty()
+                            && PowerPolicyServer.authorityLedger(server).attempts().isEmpty(),
+                    "The isolated run begins with no Authority history; it never resets a consumed world owner");
+            var families = new LinkedHashMap<>(originalPolicy.families()); var old = families.get(FAMILY);
+            families.put(FAMILY, new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED, old.rarity(), old.playerWeight(),
+                    old.npcWeight(), true, false, new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.TRANSCENDENT)));
+            policy(new PowerPolicy(families, originalPolicy.playerPools(), originalPolicy.npcPools(), originalPolicy.npcMastery(),
+                    originalPolicy.playerStart(), new MonarchRules(MonarchRules.Mode.LEGACY, false, 0)));
+            PowerProfiles.assignForTest(hunter.player, PowerFamily.fromId(FAMILY).orElseThrow());
+            var portfolio = PowerProgression.get(hunter.player).orElseThrow(); var family = portfolio.families().get(FAMILY);
+            helper.assertTrue(PowerProgression.updatePlayer(hunter.player, portfolio.revision(), portfolio.progress(FAMILY,
+                            family.preserveLegacy(PowerMastery.TRANSCENDENT, family.legacyAbilities()))),
+                    "Earned Transcendent is explicit prerequisite setup, never claimed as this trial's reward");
+            qualification = MonarchQualificationFixture.prepare(hunter.player, MonarchTechniques.VOID_DOMAIN);
+            policy(PowerPolicyServer.policy(server).withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0)));
+            PowerProfiles.ensureAwakening(hunter.player);
+            hunter.state().Mana = HunterMana.maximum(hunter.player); hunter.state().MP = hunter.state().Mana;
+            hunter.state().syncPlayerVariables(hunter.player);
+            helper.assertTrue(HunterMana.current(hunter.player) > 0 && !HunterMana.isFree(hunter.player),
+                    "A single initial native mana pool funds all later spells, with only ordinary native regeneration");
+            var issued = AuthorityFragmentFixture.issue(helper, hunter.player, "void"); startingFragment = issued.id();
+            String result = MonarchAuthorityTrials.attune(hunter.player);
+            var ledger = PowerPolicyServer.authorityLedger(server); var progress = ledger.progress(holder(), "void").orElseThrow();
+            var attempt = ledger.attempts().get(progress.attunement()); attunement = attempt.id(); consumption = attempt.consumedBy();
+            helper.assertTrue(progress.stage() == Stage.ATTUNED && progress.fragment().equals(startingFragment)
+                            && ledger.fragments().get(startingFragment).consumed() && copies(startingFragment) == 0
+                            && ledger.transactions().get(consumption).status() == AuthorityLedger.TxStatus.COMMITTED
+                            && MonarchAuthorityProof.qualified(ledger, holder(), "void", Stage.ATTUNED),
+                    "Production attunement consumes the one original physical prerequisite and saves its native receipt: " + result);
+            var settings = ledger.settings();
+            updateSettings(new AuthoritySettings(settings.npcFragmentOwnership(), settings.npcTrading(), settings.npcPartial(),
+                    settings.npcComplete(), 1_000_000, settings.npcAccess()));
+            // The prerequisite item moved the old sword to another native slot; no spell has run yet.
+            hunter.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_SWORD));
+        }
+        void policy(PowerPolicy next) {
+            PowerPolicyServer.update(server, PowerPolicyServer.revision(server), next);
+            helper.assertTrue(PowerPolicyServer.policy(server).equals(next), "The explicit disposable policy is applied through its original owner");
+        }
+        void updateSettings(AuthoritySettings settings) {
+            long revision = PowerPolicyServer.revision(server); var ledger = PowerPolicyServer.authorityLedger(server);
+            helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(server, revision, ledger, ledger.withSettings(settings)),
+                    "The disclosed discovery odds are saved by the original Authority owner");
+        }
+        PowerHolder holder() { return PowerHolder.player(hunter.player.getUUID()); }
+        AuthorityLedger.Attempt attempt() { return PowerPolicyServer.authorityLedger(server).attempts().get(currentAttempt); }
+        int copies(UUID fragment) {
+            int total = 0;
+            for (int slot = 0; slot < hunter.player.getInventory().getContainerSize(); slot++)
+                total += AuthorityFragmentCustody.stackCopies(hunter.player.getInventory().getItem(slot), fragment);
+            return total;
+        }
+        @Override void observe() {
+            super.observe();
+            originalObserver = event -> {
+                if (event.getLevel() != dungeon || !(event.getEntity() instanceof DungeonMobEntity body)) return;
+                boolean original = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
+                        frame.getClassName().equals(DungeonMobLevelAdapter.class.getName()) && frame.getMethodName().equals("spawnExact")));
+                if (original) {
+                    helper.assertTrue(nativeOriginals.size() < 512, "The passive native-spawn observation remains bounded");
+                    nativeOriginals.add(body);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, originalObserver);
+        }
+        @Override boolean readyForBoss() {
+            if (!instances.contains(instance.id())) {
+                helper.assertTrue(instances.size() == expedition - 1, "Each later stage has exactly one new original native admission");
+                instances.add(instance.id()); originalInstances.add(instance);
+            }
+            return true;
+        }
+        @Override boolean tick() throws Exception {
+            hunter.acknowledgeNativeKeepAlives();
+            hunter.acknowledgeNativeTeleports();
+            if (returned) {
+                hunter.acknowledgeNativeKeepAlives();
+                helper.assertTrue(home.getGameTime() - stageTick < 600, "The actual native return and original gate cleanup finish: " + status());
+                if (hunter.player.serverLevel() != home || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
+                helper.assertTrue(MonarchAuthorityTrials.partialQualified(hunter.player)
+                                && (expedition == 1 || MonarchAuthorityTrials.completeQualified(hunter.player)),
+                        "Actual native world return retains completed proof without preserving a live expedition session");
+                if (expedition == 2) {
+                    writeJourneyEvidence(); finalEvidence = true; return true;
+                }
+                if (home.getEntity(gate.getUUID()) != null) return false;
+                openSecond(); return false;
+            }
+            return super.tick();
+        }
+
+        @Override void acknowledgeTravel() {
+            // This journey also observes paid spatial casts between ordinary
+            // fixture moves. Keep a single packet-driven acknowledgement owner:
+            // vanilla rejects a second acknowledgement of the current ID after
+            // it has cleared the pending destination, even for a valid teleport.
+            hunter.acknowledgeNativeTeleports();
+            helper.assertTrue(!hunter.player.isChangingDimension(),
+                    "Actual issued teleport packets release native dimension-transition immunity exactly once");
+        }
+
+        @Override void fight(long now) throws Exception {
+            if (!ordinaryMeleeRefused) { super.fight(now); return; }
+            if (currentAttempt == null) {
+                waiting = "safe native evasion geometry before admission";
+                if (now == lastPoseSearch) return;
+                lastPoseSearch = now;
+                var pose = evasion(null); if (pose == null) return;
+                navigate(pose.start());
+                String started = MonarchAuthorityTrials.begin(hunter.player, authorityStage);
+                var candidates = PowerPolicyServer.authorityLedger(server).attempts().values().stream()
+                        .filter(a -> a.holder().equals(holder()) && a.monarch().equals("void") && a.stage() == authorityStage
+                                && a.status() == AuthorityLedger.AttemptStatus.ACTIVE).toList();
+                helper.assertTrue(candidates.size() == 1 && MonarchAuthorityTrials.observing(hunter.player),
+                        "The production adapter admits one real original-body expedition: " + started);
+                currentAttempt = candidates.getFirst().id(); trialStarted = now; trialLocalStarted = dungeon.getGameTime();
+                helper.assertTrue(candidates.getFirst().facts().size() == 1
+                                && MonarchAuthorityProof.headerFact(candidates.getFirst()).encounter().equals(instance.id()),
+                        "Admission creates only its original-instance header; all objectives remain unearned");
+                return; // The first real payment must occur strictly after admission on a later native tick.
+            }
+            helper.assertTrue(attempt().status() == AuthorityLedger.AttemptStatus.ACTIVE
+                            && MonarchAuthorityTrials.observing(hunter.player) && now > trialStarted,
+                    "The same live original body retains an unbroken, current-policy trial: " + status());
+            var next = MonarchAuthorityProof.next(attempt()).orElse(null);
+            if (next != null) {
+                waiting = next.name();
+                if (next.ability().equals(MonarchAuthorityProof.VOID_EVASION)) {
+                    if (AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", next.ability())) return;
+                    UUID excluded = next.targetReference() < 0 ? null : goalFact(next.targetReference()).target();
+                    var pose = evasion(excluded); if (pose == null) return;
+                    navigate(pose.start()); hunter.player.setYRot(pose.yaw()); hunter.player.setXRot(0);
+                    Vec3 before = hunter.player.position(); paid(next.ability());
+                    hunter.acknowledgeNativeTeleports();
+                    helper.assertTrue(before.distanceTo(hunter.player.position()) >= 4
+                                    && nativeTarget(pose.threat()) && goalFact(next.name()) != null,
+                            "Actual native Folded Refuge moves at least four blocks and records its paid original hostile relationship");
+                } else {
+                    var targetId = goalFact(next.targetReference()).target();
+                    var entity = dungeon.getEntity(targetId);
+                    helper.assertTrue(entity instanceof LivingEntity && nativeTarget((LivingEntity) entity),
+                            "The boundary objective follows the same actual original tracked enemy, without a replacement body");
+                    var target = (LivingEntity) entity; Vec3 standing = near(target);
+                    if (standing == null) return;
+                    navigate(standing);
+                    if (!AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", next.ability())) paid(next.ability());
+                    // The existing field pulses during ordinary native ticks; no outcome callback is invoked here.
+                }
+                return;
+            }
+            helper.assertTrue(MonarchAuthorityProof.readyForBoss(attempt()), "Every authored ordered objective is complete before the terminal battle");
+            if (now - lastDomainPayment <= PowerCatalog.get().abilities().get(MonarchTechniques.VOID_DOMAIN).steps().getFirst().integer("duration_ticks", 200)) {
+                waiting = "original paid field lifetime"; return;
+            }
+            // A long native cinematic/combat must still contain actual paid Void work; ordinary waiting earns nothing.
+            if (now - MonarchAuthorityProof.lastProvenActivity(attempt()) >= 600
+                    && !AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", MonarchAuthorityProof.VOID_EVASION)) {
+                var pose = evasion(null);
+                if (pose != null) {
+                    navigate(pose.start()); hunter.player.setYRot(pose.yaw()); hunter.player.setXRot(0);
+                    paid(MonarchAuthorityProof.VOID_EVASION); hunter.acknowledgeNativeTeleports(); return;
+                }
+            }
+            waiting = "original native boss melee"; super.fight(now);
+        }
+        AuthorityLedger.Fact goalFact(int index) { return goalFact(MonarchAuthorityProof.goals("void", authorityStage).get(index).name()); }
+        AuthorityLedger.Fact goalFact(String name) {
+            var goal = MonarchAuthorityProof.goals("void", authorityStage).stream().filter(g -> g.name().equals(name)).findFirst().orElseThrow();
+            String objective = MonarchAuthorityProof.objective("void", authorityStage, goal);
+            return attempt().facts().values().stream().filter(f -> f.objective().equals(objective)).findFirst().orElse(null);
+        }
+        void paid(String ability) {
+            helper.assertTrue(!AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", ability), "Every spell waits for its original native cooldown");
+            double before = HunterMana.current(hunter.player); int count = payments.size(); Vec3 position = hunter.player.position();
+            try (var subscription = NativeCastCommits.observe(hunter.player, 1, payments::add).orElseThrow()) {
+                HunterAbilityRegistry.cast(hunter.player, PowerAbilities.byId(ability).name());
+            }
+            helper.assertTrue(payments.size() == count + 1 && payments.getLast().abilityId().equals(ability)
+                            && payments.getLast().holder().equals(holder()) && payments.getLast().paidAmount() > 0
+                            && payments.getLast().paymentKind() == NativeCastCommits.PaymentKind.PLAYER_MANA
+                            && !payments.getLast().borrowed() && HunterMana.current(hunter.player) < before
+                            && AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", ability),
+                    "The real native registry commits exactly one original mana payment and cooldown for " + ability);
+            var receipt = payments.getLast();
+            helper.assertTrue(receipt.tick() > trialLocalStarted && receipt.level() == dungeon,
+                    "This actual native payment belongs to the admitted current expedition and follows its start");
+            if (ability.equals(MonarchTechniques.VOID_DOMAIN)) lastDomainPayment = home.getGameTime();
+            casts.add(Map.of("expedition", expedition, "ability", ability, "native_cast", receipt.eventId().toString(),
+                    "native_tick", receipt.tick(), "world_tick", home.getGameTime(), "mana_before", before,
+                    "mana_after", HunterMana.current(hunter.player), "paid", receipt.paidAmount(),
+                    "actual_movement", position.distanceTo(hunter.player.position())));
+        }
+
+        boolean nativeTarget(LivingEntity target) {
+            if (target == null || !nativeOriginals.contains(target) || target.level() != dungeon || !target.isAlive() || target.isRemoved()
+                    || !NativeHunterAccess.isValidTarget(hunter.player, target)) return false;
+            var tag = target.getPersistentData();
+            if (!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    || !tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())) return false;
+            var owner = instance.encounter(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)).orElse(null);
+            return owner != null && owner.activated() && !owner.completed() && owner.trackedMobs().contains(target.getUUID())
+                    && owner.markers().stream().anyMatch(m -> m.id().equals(tag.getString(DungeonMobLevelAdapter.MARKER_TAG)))
+                    && instance.rooms().stream().anyMatch(r -> r.bounds().contains(target.blockPosition()));
+        }
+        List<LivingEntity> targets(UUID excluded) {
+            return nativeOriginals.stream().filter(this::nativeTarget).filter(t -> excluded == null || !excluded.equals(t.getUUID()))
+                    .sorted(java.util.Comparator.<LivingEntity>comparingInt(t -> t == boss ? 1 : 0)
+                            .thenComparingDouble(hunter.player::distanceToSqr)).limit(16).toList();
+        }
+        boolean inside(Vec3 point) { return instance.rooms().stream().anyMatch(room -> room.bounds().contains(BlockPos.containing(point))); }
+        boolean sight(Vec3 feet, LivingEntity target) {
+            Vec3 eye = feet.add(0, hunter.player.getEyeHeight(), 0), end = target.getEyePosition();
+            return PowerCombat.blockedEnd(dungeon, hunter.player, eye, end).distanceToSqr(end) < .00001;
+        }
+        LivingEntity nearest(Vec3 feet) {
+            AABB bounds = hunter.player.getBoundingBox().move(feet.subtract(hunter.player.position())).inflate(24);
+            return dungeon.getEntitiesOfClass(LivingEntity.class, bounds, t -> NativeHunterAccess.isValidTarget(hunter.player, t)
+                            && t.position().distanceToSqr(feet) <= 24 * 24 && sight(feet, t)).stream()
+                    .min(java.util.Comparator.comparingDouble(t -> t.position().distanceToSqr(feet))).orElse(null);
+        }
+        Evasion evasion(UUID excluded) {
+            poseSearches++;
+            // A finite read-only search over real floor/collision shapes. It never moves a hostile or edits terrain.
+            int probes = 0;
+            for (var threat : targets(excluded)) {
+                for (int y : new int[]{0, -1, 1, -2, 2}) for (int endDirection = 0; endDirection < 8; endDirection++) {
+                    double angle = endDirection * Math.PI / 4;
+                    Vec3 finish = new Vec3(threat.getX() + Math.cos(angle) * 3.5,
+                            threat.blockPosition().getY() + y, threat.getZ() + Math.sin(angle) * 3.5);
+                    if (!inside(finish) || !PowerTargets.standable(hunter.player, finish) || !sight(finish, threat)) continue;
+                    for (int facing = 0; facing < 8; facing++) {
+                        if (++probes > 512) return null;
+                        double radians = facing * Math.PI / 4; Vec3 direction = new Vec3(Math.cos(radians), 0, Math.sin(radians));
+                        Vec3 start = finish.subtract(direction.scale(9.6));
+                        if (!inside(start) || !PowerTargets.standable(hunter.player, start)) continue;
+                        Vec3 eye = start.add(0, hunter.player.getEyeHeight(), 0);
+                        Vec3 clipped = PowerCombat.blockedEnd(dungeon, hunter.player, eye, eye.add(direction.scale(10)));
+                        double distance = Math.min(10, eye.distanceTo(clipped) - .4);
+                        Vec3 actual = start.add(direction.scale(distance));
+                        if (distance < 4 || !inside(actual) || !PowerTargets.standable(hunter.player, actual)
+                                || actual.distanceToSqr(threat.position()) > 36 || nearest(actual) != threat) continue;
+                        return new Evasion(start, actual, (float) Math.toDegrees(Math.atan2(-direction.x, direction.z)), threat);
+                    }
+                }
+            }
+            return null;
+        }
+        Vec3 near(LivingEntity target) {
+            if (hunter.player.distanceToSqr(target) <= 36 && inside(hunter.player.position())
+                    && PowerTargets.standable(hunter.player, hunter.player.position()) && hunter.player.hasLineOfSight(target)) return hunter.player.position();
+            for (int y : new int[]{0, -1, 1, -2, 2}) for (int angle = 0; angle < 16; angle++) {
+                double radians = angle * Math.PI / 8;
+                Vec3 feet = new Vec3(target.getX() + Math.cos(radians) * 3.5,
+                        target.blockPosition().getY() + y, target.getZ() + Math.sin(radians) * 3.5);
+                if (inside(feet) && feet.distanceToSqr(target.position()) <= 36 && PowerTargets.standable(hunter.player, feet) && sight(feet, target)) return feet;
+            }
+            return null;
+        }
+        void navigate(Vec3 position) throws Exception {
+            helper.assertTrue(inside(position) && PowerTargets.standable(hunter.player, position),
+                    "Explicit player navigation uses only loaded native room footing, never terrain edits or a hostile displacement");
+            if (hunter.player.position().distanceToSqr(position) > .01) { move(position); navigationMoves++; }
+        }
+
+        @Override void verifyDeathAndDrops() {
+            if (expedition == 1) {
+                super.verifyDeathAndDrops(); firstCore = UniqueAegisLedger.get(server).discovery().orElseThrow().identity();
+            } else {
+                helper.assertTrue(nativeHits > 0 && attacks > 0 && damage > 0 && realDeaths == 1 && realDrops == 1
+                                && observedDeath != null && observedDrops != null && !observedDeath.isCanceled() && !observedDrops.isCanceled()
+                                && boss.isDeadOrDying() && originalNativeBosses.contains(boss)
+                                && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
+                        "The distinct second untouched native boss dies to actual attributed native melee");
+                var unique = UniqueAegisLedger.get(server).discovery().orElseThrow();
+                helper.assertTrue(unique.identity().equals(firstCore) && unique.instance().equals(instances.getFirst())
+                                && !UniqueAegisLedger.get(server).issued()
+                                && originalDrops.stream().noneMatch(d -> d.getItem().is(com.huntersandgates.equipment.ArtifactContent.AEGIS_CORE.get())),
+                        "The second victory preserves the original unique core and cannot issue another");
+                var crystal = ExceptionalCrystalLedger.get(server).receipt(instance.id()).orElseThrow();
+                var treasure = ExceptionalTreasureLedger.get(server).receipt(instance.id()).orElseThrow();
+                helper.assertTrue(ExceptionalCrystalLedger.get(server).size() == 2 && ExceptionalTreasureLedger.get(server).size() == 2
+                                && crystal.finder().equals(finder()) && treasure.finder().equals(finder())
+                                && crystal.seed() == instance.seed() && treasure.seed() == instance.seed()
+                                && crystal.encounter().equals(encounter.key()) && treasure.encounter().equals(encounter.key())
+                                && crystal.marker().equals(marker.id()) && treasure.marker().equals(marker.id()),
+                        "The second native encounter independently records its actual exceptional rolls without changing the first");
+            }
+            allDrops.addAll(originalDrops);
+            var ledger = PowerPolicyServer.authorityLedger(server); var earned = ledger.attempts().get(currentAttempt);
+            helper.assertTrue(earned != null && earned.status() == AuthorityLedger.AttemptStatus.COMPLETED
+                            && earned.fragment().equals(startingFragment) && earned.consumedBy().equals(consumption)
+                            && MonarchAuthorityProof.qualified(ledger, holder(), "void", authorityStage)
+                            && !MonarchAuthorityTrials.observing(hunter.player) && MonarchAuthorityTrials.partialQualified(hunter.player)
+                            && (authorityStage == Stage.PARTIAL ? !MonarchAuthorityTrials.completeQualified(hunter.player)
+                                : MonarchAuthorityTrials.completeQualified(hunter.player)),
+                    "The original opaque native boss death/drop receipt completes exactly this authored paid expedition: " + status());
+            var terminal = earned.facts().values().stream().filter(f -> f.objective().equals(MonarchAuthorityProof.terminal("void", authorityStage))).findFirst().orElseThrow();
+            helper.assertTrue(terminal.target().equals(boss.getUUID()) && terminal.encounter().equals(instance.id())
+                            && terminal.nativeCast() == null && earned.endedAt() == terminal.tick(),
+                    "Terminal proof names the actually dead original native boss, not a synthetic cast or trial completion marker");
+            var facts = new ArrayList<Map<String, Object>>();
+            for (var fact : earned.facts().values()) {
+                var row = new LinkedHashMap<String, Object>(); row.put("event", fact.event().toString()); row.put("objective", fact.objective());
+                row.put("encounter", fact.encounter().toString()); row.put("target", fact.target() == null ? null : fact.target().toString());
+                row.put("native_cast", fact.nativeCast() == null ? null : fact.nativeCast().toString()); row.put("tick", fact.tick()); facts.add(row);
+            }
+            var row = new LinkedHashMap<String, Object>(); row.put("stage", authorityStage.name()); row.put("attempt", currentAttempt.toString());
+            row.put("instance", instance.id().toString()); row.put("gate", gate.getStringUUID()); row.put("boss", boss.getStringUUID());
+            row.put("boss_original_health", initialBossHealth); row.put("boss_original_max_health", initialBossMaxHealth);
+            row.put("boss_ai_and_health_unmodified", true); row.put("native_hits", nativeHits); row.put("native_melee_damage", damage);
+            row.put("native_deaths", realDeaths); row.put("native_drops", realDrops); row.put("native_ticks", earned.endedAt() - earned.startedAt());
+            row.put("facts", facts); completed.add(row);
+            verifyDiscoveredOriginal(); verifiedRound = true;
+            LogUtils.getLogger().info("HG_AUTHORITY_NATIVE_EXPEDITION stage={} instance={} attempt={} boss={} payments={} facts={}",
+                    authorityStage, instance.id(), currentAttempt, boss.getUUID(), payments.size(), earned.facts().size());
+        }
+        void verifyDiscoveredOriginal() {
+            var ledger = PowerPolicyServer.authorityLedger(server); var event = AuthorityFragmentRules.event(instance.id());
+            var discovered = ledger.discoveries().get(event);
+            helper.assertTrue(discovered != null && discovered.fragment() != null && discovered.transaction() != null
+                            && discovered.provenance().source().equals("native_absolute_being_boss_v1")
+                            && discovered.provenance().encounter().equals(instance.id())
+                            && discovered.provenance().dimension().equals(dungeon.dimension().location().toString()),
+                    "The actual native original death/drop pair discovers one new Fragment at explicitly configured 1,000,000 ppm");
+            var fragment = ledger.fragments().get(discovered.fragment()); var transaction = ledger.transactions().get(discovered.transaction());
+            helper.assertTrue(fragment.available() && fragment.revision() == 1 && !fragment.id().equals(startingFragment)
+                            && fragment.monarch().equals(AuthorityFragmentRules.monarch(instance.seed(), instance.id()))
+                            && fragment.custody().holder().filter(holder()::equals).isPresent() && copies(fragment.id()) == 1
+                            && AuthorityFragmentCustody.authentic(server, fragment, true)
+                            && transaction.kind() == AuthorityLedger.TxKind.ISSUE && transaction.status() == AuthorityLedger.TxStatus.COMMITTED
+                            && transaction.nativeReceipt() != null,
+                    "The authentic new random-identity Fragment reaches the original player's actual inventory with one committed native custody receipt");
+            discoveries.add(Map.of("instance", instance.id().toString(), "fragment", fragment.id().toString(), "monarch", fragment.monarch(),
+                    "native_transaction", transaction.id().toString(), "native_receipt", transaction.nativeReceipt().toString(),
+                    "configured_chance_per_million", 1_000_000, "default_rarity_test", false));
+        }
+        @Override boolean afterDrops(long now) throws Exception {
+            helper.assertTrue(verifiedRound, "Actual completed Authority was verified before any native return");
+            if (now - stageTick < 12) return false;
+            // Only replay the exact observed real events after completion. This can never authorize a fresh instance.
+            var ledger = PowerPolicyServer.authorityLedger(server); long revision = ledger.revision(); int inventoryCopies = ledger.fragments().values().stream()
+                    .filter(f -> f.provenance().source().equals("native_absolute_being_boss_v1")).mapToInt(f -> copies(f.id())).sum();
+            NativeAegisDiscovery.beforeDeath(observedDeath); NativeAegisDiscovery.drops(observedDrops);
+            MonarchAuthorityTrials.begin(hunter.player, authorityStage);
+            helper.assertTrue(PowerPolicyServer.authorityLedger(server) == ledger && ledger.revision() == revision
+                            && ledger.fragments().values().stream().filter(f -> f.provenance().source().equals("native_absolute_being_boss_v1"))
+                                .mapToInt(f -> copies(f.id())).sum() == inventoryCopies,
+                    "Re-delivery of the observed native death/drop and an already-earned trial request cannot reroll, consume or duplicate anything");
+            var exitPosition = instance.exit().orElse(null);
+            if (exitPosition == null) return false;
+            var exits = dungeon.getEntitiesOfClass(Portal12Entity.class, new AABB(exitPosition).inflate(8),
+                    portal -> portal.isAlive() && instance.id().toString().equals(portal.getPersistentData().getString("slr_dungeon_instance")));
+            if (exits.isEmpty()) return false;
+            helper.assertTrue(exits.size() == 1 && instance.completed(), "Native boss completion creates its own one scoped return portal");
+            var exit = exits.getFirst(); move(exit.position());
+            exit.mobInteract(hunter.player, InteractionHand.MAIN_HAND);
+            requestedReturn = true; returned = true; stageTick = now; waiting = "original native return";
+            return false;
+        }
+        void openSecond() throws Exception {
+            helper.assertTrue(expedition == 1 && requestedReturn && completed.size() == 1 && discoveries.size() == 1
+                            && GateDepositLedger.get(server).receipt(instances.getFirst()).isPresent(),
+                    "Only a completed first native expedition and its actual return can precede the fresh Complete expedition");
+            PowerCombat.clear(hunter.player); // No live trial remains, and no resource or cooldown is reset.
+            for (var ticket : tickets.entrySet()) if (!ticket.getValue()) dungeon.setChunkForced(
+                    net.minecraft.world.level.ChunkPos.getX(ticket.getKey()), net.minecraft.world.level.ChunkPos.getZ(ticket.getKey()), false);
+            tickets.clear();
+            expedition = 2; authorityStage = Stage.COMPLETE; currentAttempt = null; trialStarted = -1;
+            lastDomainPayment = Long.MIN_VALUE; returned = requestedReturn = verifiedRound = false;
+            instance = null; lair = null; encounter = null; marker = null; boss = null; observedDeath = null; observedDrops = null;
+            originalDrops.clear(); nativeHits = attacks = realDeaths = realDrops = attackEvents = canceledAttacks = incomingEvents = canceledIncoming = 0;
+            damage = initialBossHealth = initialBossMaxHealth = 0; lastAttack = Long.MIN_VALUE; entryAcknowledged = false;
+            var at = civic.fixtureOrigin.offset(1, 0, 0);
+            helper.assertTrue(home.getEntitiesOfClass(DatapackGateEntity.class, new AABB(at).inflate(8)).isEmpty(),
+                    "The native owner has consumed the original completed entrance before another gate opens");
+            helper.assertTrue(GateOpener.openAt(home, at, 0, DUNGEON, DungeonRank.GOD),
+                    "The same public native opener creates a genuinely fresh second exceptional gate");
+            var gates = home.getEntitiesOfClass(DatapackGateEntity.class, new AABB(at).inflate(8));
+            helper.assertTrue(gates.size() == 1, "The second original native gate is unambiguous");
+            gate = gates.getFirst(); civic.gates.add(gate); civic.near(hunter.player, gate);
+            stage = 0; stageTick = home.getGameTime(); waiting = "second native admission";
+        }
+        void writeJourneyEvidence() throws Exception {
+            helper.assertTrue(completed.size() == 2 && discoveries.size() == 2 && instances.size() == 2
+                            && !instances.getFirst().equals(instances.getLast()) && copies(startingFragment) == 0
+                            && MonarchAuthorityTrials.completeQualified(hunter.player),
+                    "Two distinct real native expeditions complete one original consumed Fragment's Authority chain");
+            helper.assertTrue(PowerPolicyServer.checkpointAuthority(server), "Actual completed proof reaches the original world SavedData file");
+            var storage = home.getDataStorage(); storage.save(); IOUtilities.waitUntilIOWorkerComplete();
+            int version = SharedConstants.getCurrentVersion().getDataVersion().getVersion();
+            var saved = PowerPolicySavedData.load(storage.readTagFromDisk(PowerPolicySavedData.NAME, null, version).getCompound("data"), server.registryAccess());
+            var deposits = GateDepositLedger.load(storage.readTagFromDisk(GateDepositLedger.NAME, null, version).getCompound("data"), server.registryAccess());
+            var current = PowerPolicyServer.authorityLedger(server);
+            helper.assertTrue(saved.healthy() && AuthorityLedgerCodec.write(saved.authority()).equals(AuthorityLedgerCodec.write(current))
+                            && MonarchAuthorityProof.qualified(saved.authority(), holder(), "void", Stage.COMPLETE)
+                            && deposits.healthy() && instances.stream().allMatch(id -> deposits.receipt(id)
+                                .filter(r -> r.nativeThreat() == 9 && r.plannedBlocks() == GateDepositPlan.count(9)
+                                        && r.dimension().equals(dungeon.dimension().location().toString())).isPresent()),
+                    "Readback from the actual compressed native SavedData files retains the completed semantic chain and both original deposit receipts");
+            var result = new LinkedHashMap<String, Object>(); result.put("schema", 1); result.put("run", runId.toString());
+            result.put("holder", holder().key()); result.put("monarch", "void"); result.put("result", "pass");
+            result.put("prerequisites", Map.of("earned_transcendent_system_job_change", "explicit_fixture",
+                    "starting_fragment", "explicit_fixture_native_physical_issue", "native_divine_blade", "explicit_fixture",
+                    "entrant_stats", "explicit_fixture_3000", "entrant_invulnerability", true, "navigation", "explicit_player_only",
+                    "difficulty_acceptance", false, "default_rarity_acceptance", false));
+            result.put("starting_fragment", startingFragment.toString()); result.put("original_attunement", attunement.toString());
+            result.put("original_consumption", consumption.toString()); result.put("starting_fragment_consumed_once", true);
+            result.put("stages", completed); result.put("actual_paid_casts", casts); result.put("actual_native_discoveries", discoveries);
+            result.put("native_instances_distinct", true); result.put("native_time_unmodified", true);
+            result.put("boss_health_ai_protection_unmodified", true); result.put("trial_facts_synthetic", false);
+            result.put("world_owner_disk_readback", true); result.put("native_deposit_disk_readback", true);
+            result.put("full_server_restart", false); result.put("navigation_moves", navigationMoves); result.put("bounded_pose_searches", poseSearches);
+            Files.writeString(EVIDENCE, new GsonBuilder().setPrettyPrinting().create().toJson(result));
+        }
+        @Override String status() {
+            return super.status() + " expedition=" + expedition + " authority=" + authorityStage + " waiting=" + waiting
+                    + " attempt=" + currentAttempt + " facts=" + (currentAttempt == null || attempt() == null ? 0 : attempt().facts().size())
+                    + " paid=" + payments.size() + " poseSearches=" + poseSearches;
+        }
+        @Override public void close() {
+            if (subclassClosed) return; subclassClosed = true;
+            if (originalObserver != null) NeoForge.EVENT_BUS.unregister(originalObserver);
+            PvpBatchFixture.cleanupAll(
+                    () -> { if (hunter != null) MonarchAuthorityTrials.abandon(hunter.player); },
+                    () -> { if (qualification != null) qualification.close(); },
+                    () -> { if (PowerPolicyServer.authorityHealthy(server)) updateSettings(originalAuthoritySettings); },
+                    () -> policy(originalPolicy),
+                    () -> {
+                        for (var old : originalInstances) if (old != instance) {
+                            for (var encounter : old.encounters()) for (var id : List.copyOf(encounter.trackedMobs())) {
+                                Entity body = dungeon.getEntity(id); if (body != null) body.discard();
+                            }
+                            DungeonInstanceSavedData.get(server).remove(old.id());
+                        }
+                        for (var drop : allDrops) if (!drop.isRemoved()) drop.discard();
+                    }, super::close);
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "source_commit": "9d4d5c2fb56b820d61db964ac55c413cbe7811d5",
+  "source_tree": "362f74fbb6590cf678481409086488695f8cdd7c",
+  "tests": 1,
+  "passed": 0,
+  "failures": [
+    {
+      "name": "huntersgates:monarch_void_native_authority_expeditions",
+      "message": "(12966167, -60, -892286) The exact registered survival entrant remains connected: stage=3 dimension=sololeveling:dungeon_dimension_s generated=true active=false instance=149b0d51-d935-4d2c-8b10-95858cdd0454 boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 expedition=1 authority=PARTIAL waiting=native admission attempt=null facts=0 paid=0 poseSearches=0"
+    }
+  ],
+  "status": "failed",
+  "scope": "Original connected test entrant disconnected during native generation/entry, before Authority trial or payments. No earning/discovery accepted.",
+  "native_report_sha256": "12aef6e10f26661baeeabf956a7ad3c0d6a7a4cd9f09e52cabbb9180508d4907"
+}

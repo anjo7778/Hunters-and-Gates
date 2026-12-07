@@ -21,7 +21,7 @@ public final class MonarchJudgmentRegistration {
     public static final class JudgmentHandler implements FamilyModule.Handler {
         public Set<String> parameters() { return Set.of("mode", "damage", "range", "duration_ticks", "pulse_ticks", "target_limit"); }
         public FamilyModule.Limits limits() { return new FamilyModule.Limits(1, 0, 180, 7); }
-        public Set<String> controls() { return Set.of("blue_soul"); }
+        public Set<String> controls() { return Set.of("blue_soul", "root"); }
         public MasteryEvidence.Kind damageKind() { return MasteryEvidence.Kind.DOMAIN; }
         public void validate(PowerCatalog.Step step) {
             if (!step.text("mode", "").equals("monarch_judgment") || step.number("damage", 0) != 6

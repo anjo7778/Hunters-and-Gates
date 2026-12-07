@@ -1,0 +1,22 @@
+{
+  "source_commit": "f4a289fdbc707a01e868f231e48a9e09c147cdef",
+  "source_tree": "b00f53351df4849e97b7724a365bd928e2de3f62",
+  "tests": 15,
+  "passed": 12,
+  "failures": [
+    {
+      "name": "originalconsumedfragmentandallcontinuousnativeroomsearncompleteauthority",
+      "message": "(-1681003, -60, 8264192) No value present; native Authority status=before admission"
+    },
+    {
+      "name": "genuinelyearnedauthorityownspaidfinitefieldsroutesfinisherandselectedstance",
+      "message": "(-1680966, -60, 8264192) No value present; native Authority status=before admission"
+    },
+    {
+      "name": "exactfragmentattunementandactualconcordanceearnonlypartialauthority",
+      "message": "(-1680929, -60, 8264192) No value present; native Authority status=before admission"
+    }
+  ],
+  "status": "failed",
+  "scope": "Actual fragment/admission and NPC Judgment effects passed; native player Hall entry refused before observed trial outcome."
+}

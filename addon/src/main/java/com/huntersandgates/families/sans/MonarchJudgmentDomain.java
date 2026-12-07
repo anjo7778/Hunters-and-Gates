@@ -28,7 +28,8 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
     private FamilyExecution source;
     private MonarchJudgmentRules receipts;
     private final MonarchJudgmentAid aid = new MonarchJudgmentAid();
-    private boolean nativePaid, aidLearned;
+    private boolean nativePaid, aidLearned, nativePartialAuthority, nativeCompleteAuthority;
+    private MonarchJudgmentAuthorityRules authority;
     private PowerEffectEntity field;
     private int discharges;
     private double returned;
@@ -40,6 +41,12 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
         if (execution.hostiles(7, 1).isEmpty() || ACTIVE.size() >= 64 || ACTIVE.containsKey(execution.actor())) return false;
         source = execution;
         receipts = new MonarchJudgmentRules(MonarchLineages.has(execution.actor(), MonarchLineages.VERDICT));
+        authority = new MonarchJudgmentAuthorityRules(receipts);
+        // Player Judgment retains its separate Hall progression and paid combat stances.
+        nativePartialAuthority = execution.actor() instanceof net.solocraft.entity.HunterEntity
+                && com.huntersandgates.monarch.MonarchAuthorityTrials.partialQualified(execution.actor());
+        nativeCompleteAuthority = execution.actor() instanceof net.solocraft.entity.HunterEntity
+                && com.huntersandgates.monarch.MonarchAuthorityTrials.completeQualified(execution.actor());
         aidLearned = com.huntersandgates.monarch.MonarchResearch.has(execution.actor(),
                 com.huntersandgates.monarch.MonarchResearch.JUDGMENT_AID);
         ACTIVE.put(execution.actor(), this);
@@ -151,10 +158,42 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
         // Both receipts are consumed before a native healing callback can reenter the domain.
         if (amount <= 0 || !aid.commit(attacker, patient.getUUID(), now, missing, reserve, amount)
                 || !receipts.spendAid(amount)) return;
+        float before = patient.getHealth();
         patient.heal((float) amount);
+        float restored = Math.max(0, patient.getHealth() - before);
+        com.huntersandgates.progression.PowerMasteryEvents.healed(execution.actor(), patient, execution.lease(), restored);
+        authorityAfterRestitution(execution, attacker, patient, restored);
         execution.effect(PowerEffectEntity.TETHER, execution.actor().getEyePosition(), patient.getEyePosition(), .1f, 12);
     }
 
+    private boolean nativeAuthorityContext(FamilyExecution execution, LivingEntity patient) {
+        return execution != null && execution.actor() instanceof net.solocraft.entity.HunterEntity && aidAllowed()
+                && source != null && execution.actor() == source.actor() && execution.lease() == source.lease()
+                && execution.valid() && ownsPaidSource(execution.actor(), execution.lease()) && eligiblePatient(patient);
+    }
+
+    /** Real ally restitution can clear one poison and sentence its actual aggressor, using this original paid return budget. */
+    private void authorityAfterRestitution(FamilyExecution execution, UUID aggressor, LivingEntity patient, float restored) {
+        if (!Float.isFinite(restored) || restored <= 0 || !nativeAuthorityContext(execution, patient)) return;
+        if (nativePartialAuthority && com.huntersandgates.monarch.MonarchAuthorityTrials.partialQualified(execution.actor())
+                && patient.hasEffect(net.minecraft.world.effect.MobEffects.POISON)
+                && authority.reserve(MonarchJudgmentAuthorityRules.Action.REPRIEVE, restored)) {
+            // Native effect-removal cancellation is authoritative; a refused attempt never restores this reserve.
+            patient.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+        }
+        // The native removal callback may retire the field, revoke its holder, move the patient or change control policy.
+        if (!nativeAuthorityContext(execution, patient) || !nativeCompleteAuthority
+                || !com.huntersandgates.monarch.MonarchAuthorityTrials.completeQualified(execution.actor())) return;
+        var entity = execution.level().getEntity(aggressor);
+        if (!(entity instanceof LivingEntity attacker) || !visibleHostile(attacker)
+                || com.huntersandgates.platform.extensions.NewControlAdmission.quote(execution, attacker,
+                        MonarchJudgmentAuthorityRules.SENTENCE_TICKS) <= 0
+                || !authority.reserve(MonarchJudgmentAuthorityRules.Action.SENTENCE, restored)) return;
+        execution.controlNew(attacker, "root", MonarchJudgmentAuthorityRules.SENTENCE_TICKS);
+    }
+
+    public boolean authorityReserved(MonarchJudgmentAuthorityRules.Action action) { return authority != null && authority.reserved(action); }
+    public double remainingReturn() { return receipts == null ? 0 : receipts.remainingReturn(); }
     public int discharges() { return discharges; }
     public double returned() { return returned; }
     @Override protected void cleanup(FamilyExecution execution) {
@@ -163,6 +202,7 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
         if (field != null) field.discard();
         if (receipts != null) receipts.clear();
         aid.clear();
+        if (authority != null) authority.close();
         nativePaid = false;
         source = null;
     }

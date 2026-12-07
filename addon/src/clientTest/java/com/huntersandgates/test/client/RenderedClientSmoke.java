@@ -2067,6 +2067,11 @@ public final class RenderedClientSmoke {
 
     private com.huntersandgates.test.client.extensions.FamilyClientProbe.Host familyProbeHost(PowerCatalog.Ability skill){
         return new com.huntersandgates.test.client.extensions.FamilyClientProbe.Host(){
+            @Override public com.huntersandgates.test.client.extensions.FamilyClientProbe.Host related(PowerCatalog.Ability related){
+                if(related==null||PowerCatalog.get().abilities().get(related.id())!=related||!related.family().equals(skill.family()))
+                    throw new IllegalArgumentException("Related client scenes require an actual canonical root in the same family");
+                return familyProbeHost(related);
+            }
             @Override public void action(String name,Runnable task){RenderedClientSmoke.this.action(name,task);}
             @Override public void serverAction(String name,Consumer<ServerPlayer> task){RenderedClientSmoke.this.serverAction(name,task);}
             @Override public void serverAwait(String name,java.util.function.Predicate<ServerPlayer> condition){RenderedClientSmoke.this.serverAwait(name,condition::test);}
@@ -3831,12 +3836,22 @@ public final class RenderedClientSmoke {
     }
 
     private void prepareFamily(PowerFamily family) {
+        var expectedNativeSkills=new java.util.concurrent.atomic.AtomicReference<java.util.Set<String>>(java.util.Set.of());
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
             clearTargets(p);
             resetPosition(p);
             PowerProfiles.assignForTest(p, family);
             grantFixtureMastery(p,family.id());PowerProfiles.ensureAwakening(p);
+            // The ordinary family fixture has no Monarch claim or Authority trial. Await every
+            // actually eligible native skill, using the same admission that owns learning.
+            // Separately qualified Monarch/Authority scenes retain their own positive and denial checks.
+            var admitted=PowerAbilities.forFamily(family).stream()
+                    .filter(ability->PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id())))
+                    .map(ability->ability.name()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            check(!admitted.isEmpty()&&admitted.stream().allMatch(name->NativeHunterAccess.hasLearned(p,name)),
+                    "The native family owner must learn every actually eligible root before client synchronization");
+            expectedNativeSkills.set(admitted);
             int slot=1;
             for(var ability:PowerAbilities.forFamily(family))if(PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id()))&&slot<=16)
                 check(NativeHunterAccess.equip(p,ability.name(),slot++),"Cannot equip the selected fixture family's native slots");
@@ -3846,9 +3861,8 @@ public final class RenderedClientSmoke {
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
         });
         waitFor(family.id() + " native skills synchronized", () -> clientVars() != null && clientVars().combatmode
-                && clientVars().PskillPage == 1 && PowerAbilities.forFamily(family).stream()
-                        .filter(a->!com.huntersandgates.platform.PowerCatalog.get().abilities().get(a.id()).tier().equals("authority"))
-                        .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
+                && clientVars().PskillPage == 1 && !expectedNativeSkills.get().isEmpty()
+                && expectedNativeSkills.get().stream().allMatch(name -> NativeHunterAccess.hasLearned(mc.player, name)));
     }
 
     private void planSansFacingDirections(){

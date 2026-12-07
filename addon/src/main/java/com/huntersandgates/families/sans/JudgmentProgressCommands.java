@@ -18,9 +18,11 @@ public final class JudgmentProgressCommands {
         event.getDispatcher().register(Commands.literal("hunterjudgment")
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
+                .then(Commands.literal("attune").executes(c->{tell(c.getSource(),JudgmentAuthorityAttunement.attune(c.getSource().getPlayerOrException()));return 1;}))
                 .then(Commands.literal("enter").executes(c->enter(c.getSource()))
                         .then(Commands.literal("job").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
                         .then(Commands.literal("transcendent").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE)))
+                        .then(Commands.literal("partial").executes(c->{tell(c.getSource(),JudgmentHall.enterPartialAuthority(c.getSource().getPlayerOrException()));return 1;}))
                         .then(Commands.literal("authority").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.AUTHORITY)))
                         .then(Commands.literal("ascension").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.ASCENSION))))
                 .then(Commands.literal("practice")
@@ -83,11 +85,14 @@ public final class JudgmentProgressCommands {
         tell(source,"Native job threshold: level "+job.jobLevel()+" (current "+job.level()+"); selection pending="+job.selectionPending()+", native points met="+job.nativePointsMet());
         tell(source,"New Transcendent threshold: effective level "+SansQualification.effectiveLevel(owner,100)+"; qualification="+SansQualification.newTranscendent(owner)+"; independent of native job.");
         tell(source,"Native lineage stage: "+SansQualification.stage(owner)+".");
+        tell(source,JudgmentAuthorityProgress.describe(owner));
         for(String warning:SansQualification.configurationWarnings(owner))tell(source,warning);
-        for(var kind:JudgmentTrialProgress.Trial.values())tell(source,kind+": "+(save.certified(kind)?"certified":save.activeTrial()==kind?"active, "+save.chambers()+"/"+JudgmentTrialRules.chamberCount(kind)+" rooms completed":SansQualification.lockReason(owner,kind).isEmpty()?"ready":SansQualification.lockReason(owner,kind)));
+        for(var kind:JudgmentTrialProgress.Trial.values())tell(source,kind+": "+(save.certified(kind)
+                ?kind==JudgmentTrialProgress.Trial.AUTHORITY&&!JudgmentAuthorityProgress.completeQualified(owner)?"saved certificate; the complete physical attunement and authored trial chain is still required":"certified"
+                :save.activeTrial()==kind?"active, "+save.chambers()+"/"+JudgmentTrialRules.chamberCount(kind)+" rooms completed":SansQualification.lockReason(owner,kind).isEmpty()?"ready":SansQualification.lockReason(owner,kind)));
         tell(source,JudgmentHall.status(owner));
         tell(source,"Soul Warden: "+(job.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
-        tell(source,"/hunterjudgment enter job|transcendent | practice job|transcendent | leave | abandon | claim. Authority and Ascension report the actual missing native prerequisite.");
+        tell(source,"/hunterjudgment attune | enter job|transcendent|partial|authority | practice job|transcendent | leave | abandon | claim. Ascension remains locked.");
         return 1;
     }
     private static void tell(CommandSourceStack source,String text){source.sendSuccess(()->Component.literal(text),false);}

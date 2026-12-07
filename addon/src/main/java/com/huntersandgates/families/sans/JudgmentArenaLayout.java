@@ -4,7 +4,7 @@ import java.util.List;
 
 /** Original, bounded rooms in the dedicated Judgment dimension. No overworld coordinates. */
 public final class JudgmentArenaLayout {
-    public static final int FLOOR=79, FEET=80, ROOF=88, RADIUS=12, SPACING=40, ROOMS=13;
+    public static final int FLOOR=79, FEET=80, ROOF=88, RADIUS=12, SPACING=40, ROOMS=14;
     public static final int ENDURANCE_TICKS=1800, HAZARD_WARNING=24;
     private JudgmentArenaLayout(){}
     public record Cell(int x,int y,int z){}

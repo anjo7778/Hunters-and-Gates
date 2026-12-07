@@ -48,6 +48,26 @@ public final class NativeAegisDiscovery {
     /** A native helper has a stable profile and a separate, native-recorded raid body. */
     public record NpcParty(UUID finder,UUID player,UUID gate,UUID party,UUID instance,UUID body){}
     private record Pending(UUID instance,long seed,String encounter,String marker,UUID finder,UUID actor,NpcParty npc,long tick){}
+    /** Opaque witness from this listener's actual authenticated native death/drop pair. */
+    public static final class ExceptionalDefeat {
+        private final LivingEntity boss, actor;
+        private final Pending proof;
+        private ExceptionalDefeat(LivingEntity boss,LivingEntity actor,Pending proof){this.boss=boss;this.actor=actor;this.proof=proof;}
+        public LivingEntity actor(){return actor;}
+        public UUID bossId(){return boss.getUUID();}
+        public UUID instance(){return proof.instance();}
+        public UUID finder(){return proof.finder();}
+        public long seed(){return proof.seed();}
+        public boolean npc(){return proof.npc()!=null;}
+        public boolean valid(){
+            if(!(boss.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                    ||actor.level()!=level||!boss.isDeadOrDying()||!actor.isAlive()||actor.isRemoved()
+                    ||level.getEntity(actor.getUUID())!=actor||!proof.actor().equals(actor.getUUID())
+                    ||level.getGameTime()!=proof.tick()||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return false;
+            return proof.npc()==null?actor instanceof ServerPlayer player&&UniqueAegisService.survival(player)
+                    :actor instanceof HunterEntity hunter&&proof.npc().equals(npcParty(hunter,proof.instance()));
+        }
+    }
     private static final Map<LivingEntity,Pending> PENDING=new WeakHashMap<>();
     private static final class Admission {
         final WeakReference<HunterEntity> body;
@@ -83,9 +103,6 @@ public final class NativeAegisDiscovery {
         }else if(killer instanceof HunterEntity hunter&&ModList.get().isLoaded("hunter_society")){
             npc=npcParty(hunter,id);if(npc==null)return null;finder=npc.finder();
         }else return null;
-        var ledger=UniqueAegisLedger.get(level.getServer());
-        if(ledger.discovered()&&!ExceptionalCrystalLedger.get(level.getServer()).available(id)
-            &&!ExceptionalTreasureLedger.get(level.getServer()).available(id))return null;
         var deposits=GateDepositLedger.get(level.getServer());
         if(!deposits.healthy()||deposits.receipt(id).filter(r->r.nativeThreat()==9
             &&r.dimension().equals(CARRIER)&&r.plannedBlocks()==GateDepositPlan.count(9)).isEmpty())return null;
@@ -293,6 +310,10 @@ public final class NativeAegisDiscovery {
             if(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key))
                 addDrop(event,level,mob,new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key)));
         }
+        // Its independent one-instance roll never consumes or replaces the original loot receipts above.
+        var authorityProof=new ExceptionalDefeat(mob,killer,approved);
+        NativeAuthorityFragmentDiscovery.defeated(authorityProof);
+        com.huntersandgates.monarch.MonarchAuthorityTrials.exceptionalDefeat(authorityProof);
     }
     private static ItemEntity addDrop(LivingDropsEvent event,ServerLevel level,LivingEntity mob,ItemStack stack){
         var drop=new ItemEntity(level,mob.getX(),mob.getY()+.2,mob.getZ(),stack);

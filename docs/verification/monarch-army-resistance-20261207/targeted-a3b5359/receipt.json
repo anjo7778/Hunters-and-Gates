@@ -1,0 +1,11 @@
+{
+  "source_commit": "a3b53597fc6f3dde5ea688303499c6bc3dea09ab",
+  "source_tree": "5dd99d0cdeaac1d3b8b46bff14f19b237cfafcb3",
+  "profile": "fullPackRuntime=true, root :runGameTestServer, 19 exact method names",
+  "native_cases": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "status": "passed",
+  "scope": "targeted native core; Authority development worktree excluded"
+}

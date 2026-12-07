@@ -1,0 +1,237 @@
+package com.huntersandgates.monarch;
+
+import com.huntersandgates.policy.AuthorityLedger;
+import com.huntersandgates.policy.AuthoritySettings;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.progression.MasteryEvidence.Kind;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static com.huntersandgates.policy.AuthorityLedger.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Synthetic proof fixtures test journal validation; they do not claim to earn a native trial. */
+final class MonarchAuthorityProofTest {
+    private static final PowerHolder PLAYER = PowerHolder.player(id(1)), NPC = PowerHolder.nativeHunter(id(2));
+    private static final UUID FRAGMENT = id(3), BODY = id(4), CONSUME = id(8);
+    private static UUID id(long value) { return new UUID(0x415554484f524954L, value); }
+    private static UUID random() { return UUID.randomUUID(); }
+
+    private static AuthorityLedger attuned(PowerHolder holder, String identity) {
+        var defaults = AuthoritySettings.defaults();
+        var settings = new AuthoritySettings(true, true, true, true, 100, defaults.npcAccess());
+        var custody = new Custody(holder.npc() ? CustodyKind.HUNTER_LOT : CustodyKind.PLAYER_INVENTORY,
+                holder.id(), holder.npc() ? id(5) : holder.id());
+        UUID attune = id(6), factId = id(7);
+        var ledger = AuthorityLedger.empty().withSettings(settings)
+                .prepareDiscovery(new Provenance(id(10), "slr_dungeon:exceptional_boss", "sololeveling:dungeon_dimension_s", id(11), 10),
+                        FRAGMENT, identity, custody, id(12)).commit(id(12), id(13), 11)
+                .beginAttempt(attune, holder, identity, Stage.ATTUNED, FRAGMENT, 20)
+                .recordFact(attune, new Fact(factId, MonarchAuthorityProof.attunement(identity),
+                        MonarchAuthorityProof.attunementEncounter(attune), FRAGMENT, null, 21))
+                .prepareConsumption(CONSUME, FRAGMENT, 1, attune, 22).commit(CONSUME, id(9), 23);
+        return ledger.completeAttempt(attune, Set.of(factId), CONSUME, 24);
+    }
+    private static Attempt header(PowerHolder holder, String identity, Stage stage, UUID instance, long started) {
+        UUID attempt = random();
+        var header = new Fact(attempt, MonarchAuthorityProof.header(identity, stage), instance,
+                holder.npc() ? BODY : holder.id(), null, started);
+        return new Attempt(attempt, holder, identity, stage, FRAGMENT, started, Map.of(attempt, header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+    }
+    private static Attempt with(Attempt original, Fact... additions) {
+        var facts = new LinkedHashMap<>(original.facts()); for (var fact : additions) facts.put(fact.event(), fact);
+        return new Attempt(original.id(), original.holder(), original.monarch(), original.stage(), original.fragment(),
+                original.startedAt(), facts, original.status(), original.endedAt(), original.qualifyingFacts(), original.consumedBy());
+    }
+    private static Attempt without(Attempt original, UUID event) {
+        var facts = new LinkedHashMap<>(original.facts()); facts.remove(event);
+        return new Attempt(original.id(), original.holder(), original.monarch(), original.stage(), original.fragment(),
+                original.startedAt(), facts, original.status(), original.endedAt(), original.qualifyingFacts(), original.consumedBy());
+    }
+    private static Fact replace(Fact original, String objective, UUID encounter, UUID target, UUID cast, long tick) {
+        return new Fact(original.event(), objective, encounter, target, cast, tick);
+    }
+    private static Attempt objectives(PowerHolder holder, String identity, Stage stage, UUID instance, long started) {
+        var attempt = header(holder, identity, stage, instance, started); var prior = new ArrayList<Fact>(); long tick = started + 10;
+        for (var goal : MonarchAuthorityProof.goals(identity, stage)) {
+            UUID target = goal.targetReference() >= 0 && goal.sameTarget() ? prior.get(goal.targetReference()).target() : random();
+            UUID cast = goal.incoming() ? null : goal.castReference() >= 0 && goal.sameCast() ? prior.get(goal.castReference()).nativeCast() : random();
+            assertTrue(MonarchAuthorityProof.matches(attempt, goal, target, cast, goal.ability(), goal.kinds().iterator().next(),
+                    goal.minimum(), tick, goal.incoming()), identity + " " + stage + " " + goal.name());
+            if (cast != null && !attempt.facts().containsKey(MonarchAuthorityProof.paymentEvent(cast)))
+                attempt = with(attempt, new Fact(MonarchAuthorityProof.paymentEvent(cast), MonarchAuthorityProof.paymentObjective(holder, goal.ability()),
+                        instance, holder.npc() ? BODY : holder.id(), cast, tick - 1));
+            var outcome = new Fact(random(), MonarchAuthorityProof.objective(identity, stage, goal), instance, target, cast, tick);
+            attempt = with(attempt, outcome); prior.add(outcome); tick += 10;
+        }
+        assertTrue(MonarchAuthorityProof.readyForBoss(attempt), identity + " " + stage);
+        return attempt;
+    }
+    private static Attempt terminal(Attempt attempt, long tick) {
+        var header = MonarchAuthorityProof.headerFact(attempt);
+        return with(attempt, new Fact(MonarchAuthorityProof.terminalEvent(attempt.holder(), header.encounter()),
+                MonarchAuthorityProof.terminal(attempt.monarch(), attempt.stage()), header.encounter(), random(), null, tick));
+    }
+    private static AuthorityLedger earn(AuthorityLedger ledger, Attempt attempt) {
+        ledger = ledger.beginAttempt(attempt.id(), attempt.holder(), attempt.monarch(), attempt.stage(), attempt.fragment(), attempt.startedAt());
+        for (var fact : attempt.facts().values()) ledger = ledger.recordFact(attempt.id(), fact);
+        long ended = attempt.facts().values().stream().mapToLong(Fact::tick).max().orElseThrow();
+        return ledger.completeAttempt(attempt.id(), MonarchAuthorityProof.qualifyingFacts(attempt), CONSUME, ended);
+    }
+    private static Fact goalFact(Attempt attempt, int index) {
+        var goal = MonarchAuthorityProof.goals(attempt.monarch(), attempt.stage()).get(index);
+        return attempt.facts().values().stream().filter(f -> f.objective().equals(MonarchAuthorityProof.objective(attempt.monarch(), attempt.stage(), goal))).findFirst().orElseThrow();
+    }
+
+    @Test void allNineNativeIdentitiesHaveDistinctPaidPartialAndCompleteSequences() {
+        var partialShapes = new java.util.HashSet<List<String>>(); var fullShapes = new java.util.HashSet<List<String>>();
+        for (String identity : MonarchAuthorityProof.IDENTITIES) {
+            var first = objectives(NPC, identity, Stage.PARTIAL, random(), 100);
+            var full = objectives(NPC, identity, Stage.COMPLETE, random(), 1000);
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(first, 300)).size() >= 5);
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(full, 1300)).size() >= 8);
+            partialShapes.add(MonarchAuthorityProof.goals(identity, Stage.PARTIAL).stream().map(g -> g.ability() + g.kinds()).toList());
+            fullShapes.add(MonarchAuthorityProof.goals(identity, Stage.COMPLETE).stream().map(g -> g.ability() + g.kinds()).toList());
+        }
+        assertEquals(9, partialShapes.size()); assertEquals(9, fullShapes.size());
+    }
+    @Test void allSupportedCompleteChainsRetainOriginalConsumedFragmentAndDistinctAttempts() {
+        for (String identity : MonarchAuthorityProof.IDENTITIES) {
+            var ledger = attuned(NPC, identity);
+            assertTrue(MonarchAuthorityProof.qualified(ledger, NPC, identity, Stage.ATTUNED));
+            assertFalse(MonarchAuthorityProof.qualified(ledger, NPC, identity, Stage.PARTIAL));
+            ledger = earn(ledger, terminal(objectives(NPC, identity, Stage.PARTIAL, random(), 100), 300));
+            assertTrue(MonarchAuthorityProof.qualified(ledger, NPC, identity, Stage.PARTIAL));
+            assertFalse(MonarchAuthorityProof.qualified(ledger, NPC, identity, Stage.COMPLETE));
+            ledger = earn(ledger, terminal(objectives(NPC, identity, Stage.COMPLETE, random(), 1000), 1300));
+            assertTrue(MonarchAuthorityProof.qualified(ledger, NPC, identity, Stage.COMPLETE), identity);
+            assertEquals(1, ledger.transactions().values().stream().filter(t -> t.kind() == TxKind.CONSUME).count());
+        }
+    }
+    @Test void playerShadowAndPlayerJudgmentNeverUseTheBattlefieldAdapter() {
+        assertFalse(MonarchAuthorityProof.supported(PLAYER, "shadow")); assertFalse(MonarchAuthorityProof.supported(PLAYER, "judgment"));
+        assertTrue(MonarchAuthorityProof.supported(NPC, "shadow")); assertTrue(MonarchAuthorityProof.supported(NPC, "judgment"));
+        assertFalse(MonarchAuthorityProof.supported(PowerHolder.entityHunter(id(70)), "frost"));
+        for (String identity : List.of("destruction", "frost", "evolution", "plague", "iron_body", "creation", "void")) {
+            var ledger = earn(attuned(PLAYER, identity), terminal(objectives(PLAYER, identity, Stage.PARTIAL, random(), 100), 300));
+            assertTrue(MonarchAuthorityProof.qualified(ledger, PLAYER, identity, Stage.PARTIAL));
+        }
+    }
+    @Test void voidUsesNativeShortSpatialEvasionAndPreservesRestrictedRoutes() {
+        for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
+            var goals = MonarchAuthorityProof.goals("void", stage);
+            assertTrue(goals.stream().noneMatch(g -> g.ability().equals(MonarchTechniques.VOID_ROUTE)));
+            assertTrue(goals.stream().anyMatch(g -> g.ability().equals("dimensional_manipulation_2") && g.kinds().contains(Kind.TELEPORT)));
+        }
+    }
+    @Test void savedMasterCertificateOrAttunedLabelCannotReplaceOriginalProof() {
+        var original = attuned(PLAYER, "frost"); var progress = original.progress(PLAYER, "frost").orElseThrow();
+        var attempt = original.attempts().get(progress.attunement()); var fact = attempt.facts().values().iterator().next();
+        var bad = replace(fact, "monarch_frost_master_certificate", fact.encounter(), fact.target(), null, fact.tick());
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(with(attempt, bad)).isEmpty());
+        assertFalse(MonarchAuthorityProof.qualified(original, PLAYER, "frost", Stage.PARTIAL));
+    }
+    @Test void missingUnpaidOrForeignPaymentCannotValidateAnOutcome() {
+        var attempt = objectives(PLAYER, "frost", Stage.PARTIAL, random(), 100); var fact = goalFact(attempt, 0);
+        var payment = attempt.facts().get(MonarchAuthorityProof.paymentEvent(fact.nativeCast()));
+        assertTrue(MonarchAuthorityProof.next(without(attempt, payment.event())).isEmpty());
+        assertFalse(MonarchAuthorityProof.readyForBoss(without(attempt, payment.event())));
+        for (Fact altered : List.of(replace(payment, payment.objective(), payment.encounter(), random(), payment.nativeCast(), payment.tick()),
+                replace(payment, MonarchAuthorityProof.paymentObjective(NPC, MonarchTechniques.FROST_DOMAIN), payment.encounter(), payment.target(), payment.nativeCast(), payment.tick()),
+                replace(payment, payment.objective(), payment.encounter(), payment.target(), random(), payment.tick()),
+                replace(payment, payment.objective(), payment.encounter(), null, payment.nativeCast(), payment.tick())))
+            assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, altered)));
+    }
+    @Test void paymentAtAdmissionOrAfterOutcomeIsDenied() {
+        var attempt = objectives(PLAYER, "plague", Stage.PARTIAL, random(), 100); var fact = goalFact(attempt, 0);
+        var payment = attempt.facts().get(MonarchAuthorityProof.paymentEvent(fact.nativeCast()));
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(payment, payment.objective(), payment.encounter(), payment.target(), payment.nativeCast(), 100))));
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(payment, payment.objective(), payment.encounter(), payment.target(), payment.nativeCast(), fact.tick() + 1))));
+    }
+    @Test void sameCastAndDistinctTargetRequirementsSurviveReloadReview() {
+        var attempt = objectives(PLAYER, "destruction", Stage.PARTIAL, random(), 100);
+        var first = goalFact(attempt, 0); var second = goalFact(attempt, 1);
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(second, second.objective(), second.encounter(), first.target(), second.nativeCast(), second.tick()))));
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(second, second.objective(), second.encounter(), second.target(), random(), second.tick()))));
+    }
+    @Test void incorrectOrderSkippedObjectiveAndOverlongCombinationAreDenied() {
+        var attempt = objectives(PLAYER, "evolution", Stage.COMPLETE, random(), 100); var first = goalFact(attempt, 0); var second = goalFact(attempt, 1);
+        assertFalse(MonarchAuthorityProof.readyForBoss(without(attempt, first.event())));
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(second, second.objective(), second.encounter(), second.target(), second.nativeCast(), first.tick() - 1))));
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(second, second.objective(), second.encounter(), second.target(), second.nativeCast(), first.tick() + 121))));
+    }
+    @Test void wrongNativeInstanceAndWrongPlayerBodyDenyTheWholeProof() {
+        var attempt = objectives(PLAYER, "iron_body", Stage.PARTIAL, random(), 100); var fact = goalFact(attempt, 0);
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(fact, fact.objective(), random(), fact.target(), fact.nativeCast(), fact.tick()))));
+        var header = MonarchAuthorityProof.headerFact(attempt);
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(header, header.objective(), header.encounter(), BODY, null, header.tick()))));
+    }
+    @Test void originalPhysicalHarmNeverFabricatesASpellPayment() {
+        var attempt = objectives(NPC, "judgment", Stage.PARTIAL, random(), 100); var harm = goalFact(attempt, 0);
+        assertNull(harm.nativeCast());
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(harm, harm.objective(), harm.encounter(), harm.target(), random(), harm.tick()))));
+        var first = header(NPC, "judgment", Stage.PARTIAL, random(), 100); var goal = MonarchAuthorityProof.next(first).orElseThrow();
+        assertFalse(MonarchAuthorityProof.matches(first, goal, random(), null, goal.ability(), Kind.HIT, 5, 110, false));
+    }
+    @Test void creationCompleteRequiresARealOtherPatientAndTwoDifferentPatients() {
+        var attempt = objectives(NPC, "creation", Stage.COMPLETE, random(), 100); var first = goalFact(attempt, 0); var second = goalFact(attempt, 2);
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(first, first.objective(), first.encounter(), BODY, first.nativeCast(), first.tick()))));
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, replace(second, second.objective(), second.encounter(), first.target(), second.nativeCast(), second.tick()))));
+    }
+    @Test void nativeLiveMatchRequiresActualKindMagnitudeAbilityAndNextObjective() {
+        var attempt = header(PLAYER, "void", Stage.PARTIAL, random(), 100); var goal = MonarchAuthorityProof.next(attempt).orElseThrow();
+        assertFalse(MonarchAuthorityProof.matches(attempt, goal, random(), random(), goal.ability(), Kind.HIT, 10, 110, false));
+        assertFalse(MonarchAuthorityProof.matches(attempt, goal, random(), random(), goal.ability(), Kind.TELEPORT, 3.99, 110, false));
+        assertFalse(MonarchAuthorityProof.matches(attempt, goal, random(), random(), MonarchTechniques.VOID_ROUTE, Kind.TELEPORT, 10, 110, false));
+        assertFalse(MonarchAuthorityProof.matches(attempt, goal, random(), random(), goal.ability(), Kind.TELEPORT, Double.NaN, 110, false));
+        assertFalse(MonarchAuthorityProof.matches(attempt, goal, random(), random(), goal.ability(), Kind.TELEPORT, 10, 2501, false));
+    }
+    @Test void terminalRequiresAllObjectivesExactHolderInstanceEventAndRecentRealActivity() {
+        var attempt = objectives(PLAYER, "frost", Stage.PARTIAL, random(), 100);
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(attempt).isEmpty());
+        assertFalse(MonarchAuthorityProof.qualifyingFacts(terminal(attempt, 300)).isEmpty());
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(attempt, 3000)).isEmpty());
+        var completed = terminal(attempt, 300); var terminal = completed.facts().get(MonarchAuthorityProof.terminalEvent(PLAYER, MonarchAuthorityProof.headerFact(attempt).encounter()));
+        var forged = new Fact(random(), terminal.objective(), terminal.encounter(), terminal.target(), null, terminal.tick());
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(with(without(completed, terminal.event()), forged)).isEmpty());
+    }
+    @Test void continuousPaidCombatExtendsBossWindowButIdleOrMissingPaymentCannot() {
+        var attempt = objectives(PLAYER, "frost", Stage.PARTIAL, random(), 100); var header = MonarchAuthorityProof.headerFact(attempt);
+        String ability = MonarchTechniques.FROST_DOMAIN; UUID cast = random();
+        var payment = new Fact(MonarchAuthorityProof.paymentEvent(cast), MonarchAuthorityProof.paymentObjective(PLAYER, ability), header.encounter(), PLAYER.id(), cast, 1999);
+        var activity = new Fact(random(), MonarchAuthorityProof.continuation("frost", Stage.PARTIAL, 1, ability), header.encounter(), random(), cast, 2000);
+        var continued = with(attempt, payment, activity);
+        assertEquals(1, MonarchAuthorityProof.continuationCount(continued));
+        assertFalse(MonarchAuthorityProof.qualifyingFacts(terminal(continued, 3000)).isEmpty());
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(without(continued, payment.event()), 3000)).isEmpty());
+        var idle = replace(activity, activity.objective(), activity.encounter(), activity.target(), cast, 2600);
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(with(attempt, payment, idle), 3000)).isEmpty());
+        var skipped = replace(activity, MonarchAuthorityProof.continuation("frost", Stage.PARTIAL, 2, ability), activity.encounter(), activity.target(), cast, activity.tick());
+        assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, payment, skipped)));
+    }
+    @Test void completeCannotReusePartialInstanceEvenWithDifferentAttemptAndBossEvent() {
+        UUID instance = random();
+        var ledger = earn(attuned(PLAYER, "frost"), terminal(objectives(PLAYER, "frost", Stage.PARTIAL, instance, 100), 300));
+        var complete = terminal(objectives(PLAYER, "frost", Stage.COMPLETE, instance, 1000), 1300);
+        // The global original terminal event is itself single-use, before any native adapter award.
+        var original = ledger;
+        assertThrows(IllegalArgumentException.class, () -> earn(original, complete));
+    }
+    @Test void abandonedFutureOrExtraneousFactsNeverBecomeACompletedTrial() {
+        var attempt = objectives(PLAYER, "frost", Stage.PARTIAL, random(), 100);
+        var extra = new Fact(random(), "made_up_grant", random(), random(), null, 200);
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(with(attempt, extra), 300)).isEmpty());
+        var ended = terminal(attempt, 300);
+        var abandoned = new Attempt(ended.id(), ended.holder(), ended.monarch(), ended.stage(), ended.fragment(), ended.startedAt(),
+                ended.facts(), AttemptStatus.ABANDONED, 300, Set.of(), null);
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(abandoned).isEmpty());
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(terminal(attempt, 18_101)).isEmpty());
+        assertFalse(MonarchAuthorityProof.qualified(null, PLAYER, "frost", Stage.PARTIAL));
+        assertFalse(MonarchAuthorityProof.supported(null, "frost")); assertFalse(MonarchAuthorityProof.supported(PLAYER, null));
+        assertTrue(MonarchAuthorityProof.goals("frost", null).isEmpty());
+    }
+}

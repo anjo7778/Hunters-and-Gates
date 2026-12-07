@@ -162,6 +162,15 @@ public final class MonarchRetainers {
         return binding != null && binding.live() ? Optional.of(binding.deployment.id()) : Optional.empty();
     }
 
+    /** All three cohort tactics require the exact original paid runtime binding, never an entity tag or a copied plan. */
+    public static Optional<Deployment> boundDeployment(LivingEntity actor, LivingEntity body, PowerEngine.StepLease lease) {
+        if (!qualified(actor, lease) || body == null || body.level() != actor.level()
+                || !com.huntersandgates.platform.PowerRuntime.ownsPaidMonarchLease(actor, lease)) return Optional.empty();
+        var binding = BODIES.get(body);
+        return binding != null && binding.actor.get() == actor && binding.body.get() == body && binding.lease == lease && binding.live()
+                ? Optional.of(binding.deployment) : Optional.empty();
+    }
+
     /** Native target/melee paths do not pass through addon effect targeting.
      * Only the actual owner's still-live, paid NPC Shadow binding is protected.
      * Copied tags, other casters and expired sources never gain this permission. */

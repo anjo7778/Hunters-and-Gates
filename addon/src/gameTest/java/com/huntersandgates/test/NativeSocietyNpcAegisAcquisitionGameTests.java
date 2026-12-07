@@ -156,7 +156,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean altarDefenseLogged;
         final java.util.Map<Integer,java.util.Map<String,Object>> latestAltarReadiness=new LinkedHashMap<>();
         java.util.Map<String,Object> firstUnreadyAltarSet=java.util.Map.of(),lastUnreadyAltarSet=java.util.Map.of();
-        java.util.Map<String,Object> firstUnavailableAltarGeometry=java.util.Map.of();
+        java.util.Map<String,Object> firstUnavailableAltarGeometry=java.util.Map.of(),lastUnavailableAltarGeometry=java.util.Map.of();
         int unavailableAltarObservations,altarGeometryRecoveries;
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
@@ -171,6 +171,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static final double ALTAR_SUPPORT_EPS=1.0e-6;
         final List<GroundSupport> altarGroundPath=new ArrayList<>();
         final List<Vec3> unavailableGroundGoals=new ArrayList<>();
+        // Failed native receipt ede91f40, npc-aegis-acquisition/native.xml
+        // sha256 fb84de451818056c978ae205ef1ce302ffadd52736d177ac580495d0cc18cb27.
+        // It stalled after 74 real hits. The fixture kept rejected standing goals
+        // across later native altar restorations. A refusal describes only its observed
+        // original bodies/geometry; never carry it into a different altar set.
+        record AltarGeometry(Entity body,Vec3 position,net.minecraft.world.phys.AABB bounds){}
+        List<AltarGeometry> groundGoalGeometry=List.of();
+        int groundGoalGeometryChanges,groundGoalsRetired;
         final List<java.util.Map<String,Object>> altarGroundSegments=new ArrayList<>();
         java.util.Map<String,Object> firstGroundPlan=java.util.Map.of(),lastGroundPlan=java.util.Map.of(),lastGroundWait=java.util.Map.of();
         GroundTransition altarGroundTransition;
@@ -584,6 +592,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 var body=DivineAltars.interaction(god,i);
                 if(body!=null&&!body.isRemoved())values.add(new AltarTarget(body,i));
             }
+            var geometry=values.stream().map(value->new AltarGeometry(value.body(),value.body().position(),value.body().getBoundingBox())).toList();
+            if(!geometry.equals(groundGoalGeometry)){
+                groundGoalGeometryChanges++;groundGoalsRetired+=unavailableGroundGoals.size();
+                groundGoalGeometry=geometry;unavailableGroundGoals.clear();altarGroundPath.clear();
+            }
             return values;
         }
         boolean originalAltarReady(DungeonMobEntity god,AltarTarget target){
@@ -712,6 +725,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             // One unavailable observation describes the whole original-altar scan,
             // never an individual rejection before a later altar is selectable.
             unavailableAltarObservations++;waitingForAltarGeometry=true;
+            // Retain only the latest bounded scan as well as the original first
+            // refusal. The old receipt lacked the geometry of its final stall.
+            var latest=new LinkedHashMap<String,Object>();latest.put("game_time",home.getGameTime());
+            latest.put("combat_elapsed_ticks",home.getGameTime()-stageTick);latest.put("player",coordinates(hunter.player.position()));
+            latest.put("boss",coordinates(boss.position()));latest.put("ground_goal_geometry_changes",groundGoalGeometryChanges);
+            latest.put("tried_ground_goals",unavailableGroundGoals.size());
+            latest.put("candidates",java.util.Map.of("positions",candidates.size(),"unready_altars",counts[0],
+                "outside_native_reach",counts[1],"unclear_candidate",counts[2],"unclear_swept_path",counts[3],
+                "native_pick_blocked",counts[6],"ray_pairs",counts[4],"selectable",counts[5]));
+            latest.put("original_altars",altars.stream().map(value->java.util.Map.of("index",value.index(),
+                "id",value.body().getStringUUID(),"position",coordinates(value.body().position()),
+                "bounds",boxCoordinates(value.body().getBoundingBox()),"ready",ready[value.index()])).toList());
+            latest.put("first_blocked_native_returns",List.copyOf(blocked));lastUnavailableAltarGeometry=java.util.Map.copyOf(latest);
             if(firstUnavailableAltarGeometry.isEmpty()&&!altars.isEmpty()){
                 var target=altars.getFirst();var altar=target.body();var facts=new LinkedHashMap<String,Object>();
                 facts.put("elapsed_ticks",home.getGameTime()-startedTick);facts.put("combat_elapsed_ticks",home.getGameTime()-stageTick);
@@ -1214,6 +1240,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     "player_segment",4,"drop",1,"replan_ticks",20,"bytes",32768));
                 facts.put("original_scan_positions_per_altar",49);facts.put("original_scan_ray_pairs",392);facts.put("route_prospective_pick_rays",0);
                 facts.put("plans",groundPlans);facts.put("moves",groundMoves);facts.put("invalidations",groundInvalidations);
+                facts.put("ground_goal_geometry_changes",groundGoalGeometryChanges);facts.put("old_geometry_goals_retired",groundGoalsRetired);
                 facts.put("minimum_replan_interval",groundPlans<2?0:minimumGroundPlanInterval);
                 facts.put("minimum_move_interval",groundMoves<2?0:minimumGroundMoveInterval);
                 facts.put("transitions_started",groundTransitionSequence);facts.put("completed_transitions",groundCompletedTransitions);facts.put("downward_projections",groundProjections);facts.put("waits",groundWaits);
@@ -1221,6 +1248,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 facts.put("maximum_waypoints",groundMaxWaypoints);facts.put("maximum_segment",groundMaxSegment);
                 facts.put("maximum_rise",groundMaxRise);facts.put("maximum_drop",groundMaxDrop);facts.put("maximum_finder_displacement",groundMaxFinderDisplacement);
                 facts.put("first_plan",firstGroundPlan);facts.put("last_plan",lastGroundPlan);facts.put("last_wait",lastGroundWait);
+                facts.put("last_unavailable_altar_geometry",lastUnavailableAltarGeometry);
                 facts.put("pending_transition",altarGroundTransition!=null);facts.put("recovery_required",groundRecoveryRequired);
                 var falling=new LinkedHashMap<String,Object>();
                 falling.put("caps",java.util.Map.of("support_windows",ALTAR_FALL_WINDOWS,"segments_per_landing",ALTAR_FALL_SEGMENTS,"downward_segment",1,"search_ticks",20,"rows",2));
@@ -1257,7 +1285,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 facts.put("unavailable_observations",unavailableAltarObservations);facts.put("recoveries",altarGeometryRecoveries);
                 facts.put("stand_off_moves",altarStandOffMoves);facts.put("maximum_player_stand_off_step",largestAltarStandOffPlayerStep);
                 facts.put("maximum_finder_stand_off_step",largestAltarStandOffFinderStep);
-                facts.put("first_unavailable",firstUnavailableAltarGeometry);facts.put("first_stand_off",firstAltarStandOff);facts.put("last_stand_off",lastAltarStandOff);
+                facts.put("first_unavailable",firstUnavailableAltarGeometry);facts.put("last_unavailable",lastUnavailableAltarGeometry);
+                facts.put("ground_goal_geometry_changes",groundGoalGeometryChanges);facts.put("old_geometry_goals_retired",groundGoalsRetired);
+                facts.put("first_stand_off",firstAltarStandOff);facts.put("last_stand_off",lastAltarStandOff);
                 String text=new GsonBuilder().setPrettyPrinting().create().toJson(facts);
                 if(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length<=32768)LogUtils.getLogger().info("HG_NPC_ALTAR_NAVIGATION_OBSERVATION {}",text);
                 else LogUtils.getLogger().warn("HG_NPC_ALTAR_NAVIGATION_UNAVAILABLE payload_exceeds_32768_bytes");

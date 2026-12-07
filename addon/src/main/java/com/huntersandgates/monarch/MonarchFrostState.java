@@ -36,8 +36,12 @@ public final class MonarchFrostState {
     private final ServerLevel level;
     private final boolean bastion;
     private final Vec3 anchor;
+    private final boolean partialAuthority, completeAuthority;
     private final List<FrostConstructEntity> bodies = new ArrayList<>();
+    private final java.util.Map<UUID, Vec3> reforming = new java.util.HashMap<>();
     private boolean committed, closed, transferring;
+    private boolean holding, reformed;
+    private Vec3 heldPosition;
     private UUID targetId;
     private long nextTarget, nextAttack;
 
@@ -45,6 +49,8 @@ public final class MonarchFrostState {
         this.actor = actor; this.lease = lease; level = (ServerLevel) actor.level();
         bastion = MonarchTechniques.FROST_DOMAIN.equals(lease.abilityId());
         anchor = actor.position();
+        partialAuthority = MonarchAuthorityTrials.partialQualified(actor);
+        completeAuthority = MonarchAuthorityTrials.completeQualified(actor);
     }
 
     /** Pure admission: no body or protection exists before the runtime's matching paid callback. */
@@ -134,6 +140,57 @@ public final class MonarchFrostState {
     }
     public void removed(FrostConstructEntity body) { bodies.remove(body); }
 
+    /** Partial Authority directs the original guardian; it creates no new body, health or source lifetime. */
+    public boolean hold(boolean enabled) {
+        if (bastion || !live() || !partialAuthority || !MonarchAuthorityTrials.partialQualified(actor)
+                || com.huntersandgates.tournament.TournamentSuppression.limited(actor) || bodies.isEmpty()) return false;
+        var guardian = bodies.getFirst();
+        if (!liveBody(guardian) || guardian.isOnFire() || enabled == holding) return false;
+        holding = enabled; heldPosition = enabled ? guardian.position() : null; targetId = null;
+        return true;
+    }
+
+    /** Complete Authority reforms the existing wall once, through collision-aware movement and unchanged pillar health. */
+    public boolean reform() {
+        if (!bastion || !live() || !completeAuthority || !MonarchAuthorityTrials.completeQualified(actor) || reformed
+                || com.huntersandgates.tournament.TournamentSuppression.limited(actor)) return false;
+        var living = bodies();
+        if (living.isEmpty() || living.stream().anyMatch(LivingEntity::isOnFire)) return false;
+        var forward = PowerTargets.aim(actor).multiply(1, 0, 1).normalize();
+        if (forward.lengthSqr() < .5) return false;
+        var side = new Vec3(forward.z, 0, -forward.x);
+        var planned = new java.util.LinkedHashMap<UUID, Vec3>();
+        boolean moved = false;
+        for (int i = 0; i < living.size(); i++) {
+            var body = living.get(i);
+            var destination = anchor.add(forward.scale(2.6)).add(side.scale((i - (living.size() - 1) * .5) * 1.05));
+            if (!PowerTargets.standable(body, destination)
+                    || PowerCombat.blockedEnd(level, body, body.getEyePosition(), destination.add(0, body.getEyeHeight(), 0))
+                        .distanceToSqr(destination.add(0, body.getEyeHeight(), 0)) > .001) return false;
+            moved |= body.position().distanceToSqr(destination) > .25;
+            planned.put(body.getUUID(), destination);
+        }
+        if (!moved) return false;
+        reformed = true; reforming.putAll(planned);
+        return true;
+    }
+
+    private void reformTick() {
+        if (!completeAuthority || !MonarchAuthorityTrials.completeQualified(actor)
+                || com.huntersandgates.tournament.TournamentSuppression.limited(actor)) { reforming.clear(); return; }
+        for (var body : bodies()) {
+            var destination = reforming.get(body.getUUID());
+            if (destination == null || body.isOnFire()) continue;
+            var delta = destination.subtract(body.position()).multiply(1, 0, 1);
+            if (delta.lengthSqr() < .01) { reforming.remove(body.getUUID()); continue; }
+            var movement = delta.normalize().scale(Math.min(.12, delta.length()));
+            var feet = net.minecraft.core.BlockPos.containing(body.position().add(movement));
+            if (!level.hasChunkAt(feet.below()) || !level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)
+                    || !PowerCombat.isLoadedAndUnobstructed(level, body, body.getBoundingBox().move(movement))) continue;
+            body.move(MoverType.SELF, movement);
+        }
+    }
+
     /** Called only by the original runtime tick; target scans and commands have finite limits. */
     public void tick() {
         if (!live()) { close(); return; }
@@ -143,7 +200,14 @@ public final class MonarchFrostState {
                     || !PowerCombat.hasLoadedLineOfSight(actor, body)
                     || !PowerCombat.isLoadedAndUnobstructed(level, body, body.getBoundingBox())) body.discard();
         }
-        if (bastion || bodies.isEmpty()) return;
+        if (bastion) {
+            if (actor instanceof net.solocraft.entity.HunterEntity && actor.getHealth() < actor.getMaxHealth() * .5) reform();
+            reformTick(); return;
+        }
+        if (bodies.isEmpty()) return;
+        if (holding && (!partialAuthority || !MonarchAuthorityTrials.partialQualified(actor)
+                || com.huntersandgates.tournament.TournamentSuppression.limited(actor))) { holding = false; heldPosition = null; }
+        if (!holding && actor instanceof net.solocraft.entity.HunterEntity && actor.getHealth() < actor.getMaxHealth() * .5) hold(true);
         var guardian = bodies.getFirst();
         if (!liveBody(guardian) || guardian.isOnFire()) { targetId = null; return; }
         long now = level.getGameTime();
@@ -161,7 +225,7 @@ public final class MonarchFrostState {
                     .min(Comparator.comparingDouble(guardian::distanceToSqr)).map(LivingEntity::getUUID).orElse(null);
         }
         LivingEntity target = target();
-        Vec3 goal = target == null ? actor.position().add(1.8, 0, 1.8) : target.position();
+        Vec3 goal = holding && heldPosition != null ? heldPosition : target == null ? actor.position().add(1.8, 0, 1.8) : target.position();
         Vec3 delta = goal.subtract(guardian.position()).multiply(1, 0, 1);
         if (delta.lengthSqr() > 4) {
             Vec3 move = delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor, .18));
@@ -232,7 +296,7 @@ public final class MonarchFrostState {
     /** No health refunds, terrain rollback, lingering protection or new body after source retirement. */
     public void close() {
         if (closed) return;
-        closed = true; targetId = null;
+        closed = true; targetId = null; reforming.clear(); heldPosition = null;
         var retired = List.copyOf(bodies); bodies.clear(); retired.forEach(FrostConstructEntity::discard);
     }
 }

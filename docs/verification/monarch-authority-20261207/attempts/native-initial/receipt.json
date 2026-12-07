@@ -1,0 +1,9 @@
+{
+  "source_commit": "824d0682408c6dd2b683fac9e23a18c22e6fadda",
+  "source_tree": "c39996b7f147ca54a3064b33cb10c73e5fc00b24",
+  "status": "server_crashed",
+  "selected_tests": 11,
+  "completed_before_crash": "Eight plus markers after admission and custody batches; no final XML acceptance report.",
+  "failure": "Unexpected UnconfiguredPipelineHandler protocol task in TestHunters mock transport when Judgment journey starts.",
+  "native_log": "gradle-native.log.gz"
+}

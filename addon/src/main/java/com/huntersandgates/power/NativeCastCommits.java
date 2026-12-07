@@ -228,6 +228,16 @@ public final class NativeCastCommits {
                 &&now-r.tick()<=PAID_PROOF_TICKS&&Objects.equals(r.holder(),holder(actor))
                 &&PowerCombat.isCurrentSession(actor,r.castSession()));
     }
+    /** Read-only original payment details for a later authored trial; retaining the receipt grants no execution or spend. */
+    public static Optional<Receipt> paidReceipt(LivingEntity actor,PowerEngine.StepLease lease){
+        if(!paidLease(actor,lease))return Optional.empty();
+        var proofs=(actor instanceof ServerPlayer?PAID_PROOFS:NPC_PAID_PROOFS).get(actor);
+        if(proofs==null)return Optional.empty();
+        return proofs.stream().filter(receipt->receipt.actorId().equals(actor.getUUID())
+                &&receipt.eventId().equals(lease.nativeCastIdentity())&&receipt.abilityId().equals(lease.abilityId())
+                &&receipt.paidAmount()>0&&!receipt.borrowed()&&receipt.level()==actor.level()
+                &&Objects.equals(receipt.holder(),holder(actor))&&PowerCombat.isCurrentSession(actor,receipt.castSession())).findFirst();
+    }
     /** A root funded execution never obtains an effect permission, even after its controller activates. */
     public static BooleanSupplier effectPermission(LivingEntity actor,String id,PowerCatalog.Step step){
         var ability=PowerCombat.operationAbility(id);

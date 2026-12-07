@@ -294,6 +294,13 @@ public final class NativeSocietyGodAcquisitionGameTests {
         void beforeEntry() throws Exception {}
         void confirmEntry(){GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"solo");}
         boolean readyForBoss(){return true;}
+        /** A later genuine expedition may retain its earlier completed native records. */
+        boolean expectedInstanceInventory(){return DungeonInstanceSavedData.get(server).listInstances().size()==1;}
+        int expectedDepositCount(){return 1;}
+        boolean firstCoreExpected(){return true;}
+        void acknowledgeTravel()throws ReflectiveOperationException {
+            SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);
+        }
         boolean moveToEncounter(Vec3 position)throws Exception {move(position);return true;}
         LivingEntity damageActor(){return hunter.player;}
         UUID finder(){return hunter.player.getUUID();}
@@ -311,6 +318,14 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if (originalSpawn) {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
+                    // Native generation can spawn this exact body before stage 2 pins its lair.
+                    // Keep the already-observed original loaded during entry/helper readiness;
+                    // a later same-UUID body loaded from disk is deliberately not accepted.
+                    // CI13c npc-aegis-acquisition/native.xml retained correct spawn tags and
+                    // full health but originalJoinObserved=false; its old-body removal was
+                    // not recorded. The bounded diagnostics below keep that distinction visible.
+                    // This uses the existing sixteen-ticket owner and its original cleanup.
+                    force(body.chunkPosition().x, body.chunkPosition().z);
                 }
             };
             attackListener = event -> {
@@ -391,16 +406,16 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 helper.assertTrue(now - stageTick < 1800, "Actual God generation/entry must finish: " + status());
                 if (hunter.player.serverLevel() != dungeon || !DatapackDungeonGateHandler.isGenerated(gate)
                         || !hunter.player.getPersistentData().getBoolean("hs_active_gate_entered")) return false;
-                if(!entryAcknowledged){SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);entryAcknowledged=true;}
+                if(!entryAcknowledged){acknowledgeTravel();entryAcknowledged=true;}
                 var id = UUID.fromString(hunter.player.getPersistentData().getString("slr_dungeon_instance"));
                 instance = DungeonInstanceSavedData.get(server).getInstance(id).orElseThrow();
                 helper.assertTrue(instance.dungeonId().equals(DUNGEON) && instance.dimension().equals(DESTINATION)
                                 && !instance.completed() && instance.participants().equals(Set.of(hunter.player.getUUID()))
                                 && id.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
-                                && DungeonInstanceSavedData.get(server).listInstances().size() == 1,
+                                && expectedInstanceInventory(),
                         "The real God gate generates one fresh native instance and admits exactly its authorized participant");
                 var deposits = GateDepositLedger.get(server);
-                helper.assertTrue(deposits.healthy() && deposits.size() == 1 && deposits.receipt(id)
+                helper.assertTrue(deposits.healthy() && deposits.size() == expectedDepositCount() && deposits.receipt(id)
                                 .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)
                                         && value.dimension().equals(DESTINATION.location().toString())).isPresent()
                                 && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),
@@ -458,9 +473,10 @@ public final class NativeSocietyGodAcquisitionGameTests {
                                 + ", inLair=" + lair.bounds().contains(boss.blockPosition())
                                 + ", position=" + boss.blockPosition()
                                 + ", alive=" + boss.isAlive()
-                                + ", health=" + boss.getHealth() + ", maxHealth=" + boss.getMaxHealth());
+                                + ", health=" + boss.getHealth() + ", maxHealth=" + boss.getMaxHealth()
+                                + ", observedOriginals=" + originalBossObservations());
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
-                helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
+                helper.assertTrue(initialBossHealth > 20 && (!firstCoreExpected() || !UniqueAegisLedger.get(server).discovered())
                                 && ExceptionalCrystalLedger.get(server).available(instance.id())
                                 && ExceptionalTreasureLedger.get(server).available(instance.id()),
                         "No reward or exceptional receipt exists before any real boss damage");
@@ -594,7 +610,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
 
         void move(Vec3 position) throws Exception {
             hunter.player.connection.teleport(position.x, position.y, position.z, 0, 0);
-            SanctuaryRecoveryControls.acknowledgeTravel(helper, hunter.player);
+            acknowledgeTravel();
             hunter.player.setDeltaMovement(Vec3.ZERO);
         }
 
@@ -690,6 +706,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             row.put("boss_initial_health", initialBossHealth); row.put("boss_initial_max_health", initialBossMaxHealth);
             row.put("boss_health_unmodified", true); row.put("boss_ai_unmodified", true); row.put("native_player_attacks", attacks);
             row.put("original_native_spawn_observed", originalNativeBosses.contains(boss));
+            row.put("original_native_spawn_observations", originalBossObservations());
             row.put("native_damage_hits", nativeHits); row.put("native_damage", damage); row.put("native_attack_attribute", lastAttackAttribute);
             row.put("native_attack_events", attackEvents); row.put("native_attack_cancellations", canceledAttacks);
             row.put("native_incoming_events", incomingEvents); row.put("native_incoming_cancellations", canceledIncoming);
@@ -719,6 +736,21 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     + " attacks=" + attacks + " hits=" + nativeHits + " damage=" + damage
                     + " attackEvents=" + attackEvents + " canceledAttacks=" + canceledAttacks
                     + " incomingEvents=" + incomingEvents + " canceledIncoming=" + canceledIncoming;
+        }
+
+        List<Map<String, Object>> originalBossObservations() {
+            var rows = new ArrayList<Map<String, Object>>();
+            for (var original : originalNativeBosses.stream().sorted(java.util.Comparator.comparing(Entity::getUUID)).limit(8).toList()) {
+                var row = new LinkedHashMap<String, Object>();
+                row.put("uuid", original.getStringUUID()); row.put("same_body", original == boss);
+                row.put("same_uuid", boss != null && original.getUUID().equals(boss.getUUID()));
+                row.put("loaded_same_body", dungeon.getEntity(original.getUUID()) == original);
+                row.put("removed", original.isRemoved()); row.put("removal", String.valueOf(original.getRemovalReason()));
+                row.put("alive", original.isAlive()); row.put("position", original.blockPosition().toShortString());
+                row.put("chunk", original.chunkPosition().toLong());
+                row.put("fixture_ticket", tickets.containsKey(original.chunkPosition().toLong())); rows.add(row);
+            }
+            return List.copyOf(rows);
         }
 
         void force(int x, int z) {

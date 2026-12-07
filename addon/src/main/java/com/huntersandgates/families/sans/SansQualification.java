@@ -55,8 +55,8 @@ public final class SansQualification {
     }
     public static boolean trueAuthority(ServerPlayer player) { return stage(player).ordinal() >= Stage.ABSOLUTE_JUDGMENT.ordinal(); }
     public static boolean godQualified(ServerPlayer player) { return stage(player) == Stage.GOD_OF_JUDGMENT; }
-    /** The pinned API has no verified family-specific fragment/attunement owner. Never fabricate one from level or an addon flag. */
-    static boolean nativeAuthorityAttuned(ServerPlayer player) { return false; }
+    /** The real consumed-fragment and continuous trial chain belongs to the existing world-power owner. */
+    static boolean nativeAuthorityAttuned(ServerPlayer player) { return JudgmentAuthorityProgress.completeQualified(player); }
     static boolean nativeGodQualification(ServerPlayer player) { return false; }
     /** Read actual gate metadata: a compressed new milestone does not lower a preserved legacy prerequisite. */
     public static List<String> transcendentConfigurationWarnings(ServerPlayer player) {
@@ -106,7 +106,7 @@ public final class SansQualification {
             case TRANSCENDENCE -> mayEnterTranscendent(player) ? "" : !transcendentConfigurationWarnings(player).isEmpty()
                     ?String.join(" ",transcendentConfigurationWarnings(player))
                     :"Requires effective level " + effectiveLevel(player,100) + ", existing Transcendent mastery and all six Master certificates; no job required.";
-            case AUTHORITY -> "Native Sans fragment and Authority attunement integration is unavailable; no substitute entitlement is granted.";
+            case AUTHORITY -> JudgmentAuthorityProgress.lockReason(player,com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE);
             case ASCENSION -> "Native God-class ascension integration is unavailable; display rank alone cannot authorize it.";
         };
     }

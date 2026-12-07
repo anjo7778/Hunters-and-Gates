@@ -51,7 +51,7 @@ public record JudgmentTrialProgress(UUID owner, int certificateMask, Trial activ
                 : Optional.of(JudgmentTrialRules.Attempt.resume(owner,attempt,activeTrial,chambers));
     }
     Optional<JudgmentTrialProgress> advance(JudgmentTrialRules.Attempt proof) {
-        if (proof == null || attempt == null || !owner.equals(proof.owner()) || !attempt.equals(proof.id())
+        if (proof == null || proof.partial() || attempt == null || !owner.equals(proof.owner()) || !attempt.equals(proof.id())
                 || activeTrial != proof.trial() || !proof.advancedFrom(chambers)) return Optional.empty();
         return Optional.of(proof.complete()
                 ? new JudgmentTrialProgress(owner,certificateMask | activeTrial.bit(),null,null,0)

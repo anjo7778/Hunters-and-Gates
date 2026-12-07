@@ -72,7 +72,9 @@ public final class MonarchSovereignResistanceGameTests {
             helper.runAfterDelay(65, () -> scene.guard(() -> {
                 scene.qualified(true);
                 scene.attacker.state().Intelligence = 100;
-                scene.attacker.state().MP = HunterMana.maximum(scene.attacker.player);
+                // Initialize both original native fields once, before any payment. Player maintenance clamps MP to Mana.
+                scene.attacker.state().Mana = HunterMana.maximum(scene.attacker.player);
+                scene.attacker.state().MP = scene.attacker.state().Mana;
                 net.solocraft.util.CooldownManager.set(scene.attacker.player, "mana_refresh", 12000);
                 scene.line();
                 helper.assertTrue(NativeHunterAccess.isValidTarget(scene.attacker.player, scene.player())
@@ -112,7 +114,11 @@ public final class MonarchSovereignResistanceGameTests {
                                     && AbilityCooldowns.isOnCooldown(scene.attacker.player, "huntersgates", ROOT)
                                     && !PowerOperations.controlled(scene.player(), "root")
                                     && PowerRuntime.sovereignResponsesRemaining(scene.player()) == 3,
-                            "Cancellation by a real commit observer retires the incoming source before deferred resistance can spend");
+                            "Cancellation by a real commit observer retires the incoming source before deferred resistance can spend: receipts="
+                                    + (scene.payments.size() - receipts) + ", mana=" + mana + "->" + HunterMana.current(scene.attacker.player)
+                                    + ", cooldown=" + AbilityCooldowns.remainingTicks(scene.attacker.player, "huntersgates", ROOT)
+                                    + ", controlled=" + PowerOperations.controlled(scene.player(), "root")
+                                    + ", responses=" + PowerRuntime.sovereignResponsesRemaining(scene.player()));
                 });
                 timeline.put(210, () -> {
                     scene.line(); scene.paid(scene.attacker, ROOT);
@@ -238,6 +244,8 @@ public final class MonarchSovereignResistanceGameTests {
         PvpBatchFixture.Registration registration;
         boolean closed, listening;
         long lastPlayerTick = -1;
+        long timelineStarted = -1;
+        TreeMap<Integer, Runnable> timelineWork;
         double nativeMelee;
         final Consumer<LivingDamageEvent.Post> damage = event -> {
             if (!closed && defender != null && event.getNewDamage() > 0 && extras.contains(event.getEntity())
@@ -260,8 +268,12 @@ public final class MonarchSovereignResistanceGameTests {
                             progress.preserveLegacy(PowerMastery.MASTER, progress.legacyAbilities()))),
                     "The isolated scenario explicitly supplies ordinary Master prerequisites through the existing portfolio");
             place(player(), helper.absoluteVec(new Vec3(12.5, 2, 12.5)));
+            // Install while the initial GameTest body runs, before its scheduler starts iterating.
+            // Registering onEachTick inside a delayed callback rehashes that same native task map.
+            helper.onEachTick(() -> { if (!closed && timelineWork != null) guard(this::tickTimeline); });
         }
         void qualified(boolean learned) {
+            helper.assertTrue(qualification == null, "This scenario retains exactly one original native qualification scope");
             qualification = MonarchQualificationFixture.prepare(player(), FORM);
             PowerProfiles.ensureAwakening(player()); defender.state().Intelligence = 100;
             defender.state().Mana = HunterMana.maximum(player()); defender.state().MP = defender.state().Mana;
@@ -324,16 +336,18 @@ public final class MonarchSovereignResistanceGameTests {
         }
         void listen() { NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damage); listening = true; }
         void timeline(TreeMap<Integer, Runnable> work) {
-            long began = helper.getLevel().getGameTime();
-            helper.onEachTick(() -> { if (!closed) guard(() -> {
-                long now = helper.getLevel().getGameTime();
-                if (lastPlayerTick != now) {
-                    lastPlayerTick = now;
-                    // Embedded test transports need the normal native network-owned player maintenance once per real server tick.
-                    player().doTick(); if (attacker != null) attacker.player.doTick();
-                }
-                while (!work.isEmpty() && now - began >= work.firstKey()) work.pollFirstEntry().getValue().run();
-            }); });
+            helper.assertTrue(timelineWork == null, "The original native scenario timeline starts exactly once");
+            timelineStarted = helper.getLevel().getGameTime();
+            timelineWork = new TreeMap<>(work);
+        }
+        void tickTimeline() {
+            long now = helper.getLevel().getGameTime();
+            if (lastPlayerTick == now) return;
+            lastPlayerTick = now;
+            // Embedded test transports need the normal native network-owned player maintenance once per real server tick.
+            player().doTick(); if (attacker != null) attacker.player.doTick();
+            while (!timelineWork.isEmpty() && now - timelineStarted >= timelineWork.firstKey())
+                timelineWork.pollFirstEntry().getValue().run();
         }
         void guard(Runnable work) { if (closed) return; try { work.run(); } catch (RuntimeException | Error failure) { close(); throw failure; } }
         void finish() { close(); helper.succeed(); }

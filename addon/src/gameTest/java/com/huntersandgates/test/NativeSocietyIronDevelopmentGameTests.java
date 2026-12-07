@@ -22,6 +22,10 @@ import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.test.monarch.MonarchLineageFixture;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -405,6 +409,47 @@ public final class NativeSocietyIronDevelopmentGameTests {
         private static Object readCounterField(Object owner, String name) throws ReflectiveOperationException {
             Field field = owner.getClass().getDeclaredField(name); field.setAccessible(true); return field.get(owner);
         }
+        /** Preserve the existing bounded passive trace when hosted log transport is unavailable.
+         * Failure-only output cannot alter an assertion, payment, actor or finite source. */
+        void retainCounterFailure(Throwable failure) {
+            if (counterTrace.isEmpty() || fixture == null) return;
+            try {
+                Path cwd = Path.of("").toAbsolutePath().normalize();
+                String profile = switch (cwd.getFileName().toString()) {
+                    case "gametest-world" -> "full";
+                    case "gametest-without-society" -> "without-society";
+                    case "gametest-food-world" -> "legacy-food";
+                    default -> null;
+                };
+                if (profile == null) return;
+                var report = new LinkedHashMap<String, Object>();
+                report.put("schema", 1);
+                report.put("kind", "native_iron_self_counter_failure_v1");
+                report.put("scope", "Failure-only passive observations; original native assertion remains authoritative");
+                report.put("source_commit", System.getenv("GITHUB_SHA"));
+                report.put("profile", profile);
+                report.put("test", helper.testInfo.getTestName());
+                String message = String.valueOf(failure.getMessage());
+                report.put("failure", message.substring(0, Math.min(4096, message.length())));
+                report.put("native_game_time", now());
+                report.put("game_test_tick", helper.getTick());
+                report.put("owner", fixture.hunter.getUUID().toString());
+                report.put("aggressor", fixture.target.getUUID().toString());
+                report.put("event_limit", 256);
+                report.put("retained_events", counterTrace.size());
+                report.put("capture_limit_reached", counterTrace.size() == 256);
+                report.put("timeline", counterTrace);
+                byte[] bytes = (new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create()
+                        .toJson(report) + "\n").getBytes(StandardCharsets.UTF_8);
+                if (bytes.length > 512 * 1024) return;
+                Path output = cwd.getParent().resolve("modern-native-evidence");
+                Files.createDirectories(output);
+                Files.write(output.resolve(profile + "-native-iron-self-counter-failure-" + fixture.hunter.getUUID() + ".json"),
+                        bytes, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+            } catch (Exception observationFailure) {
+                LOGGER.warn("HG_NATIVE_IRON_SELF_COUNTER_FILE_UNAVAILABLE {}", observationFailure.toString());
+            }
+        }
         Incoming last() { return incoming.getLast(); }
         long now() { return helper.getLevel().getGameTime(); }
         void saved() {
@@ -430,6 +475,7 @@ public final class NativeSocietyIronDevelopmentGameTests {
                 LOGGER.error("HG_NATIVE_IRON_TRACE failure={} incoming={} breach={} forces={} native={}", failure.getMessage(), incoming, breachDamage, counterForces,
                         fixture == null ? "none" : fixture.diagnostic(MonarchTechniques.IRON_REBUKE));
                 if (!counterTrace.isEmpty()) LOGGER.error("HG_NATIVE_IRON_SELF_COUNTER_TIMELINE {}", counterTrace);
+                retainCounterFailure(failure);
                 close(); throw failure;
             }
         }

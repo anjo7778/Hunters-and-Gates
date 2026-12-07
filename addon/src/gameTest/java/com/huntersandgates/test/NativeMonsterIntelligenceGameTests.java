@@ -724,6 +724,8 @@ public final class NativeMonsterIntelligenceGameTests {
         double[] largestLateralMotion = {0}, distanceAtCast = {0};
         long[] castAt = {0};
         long[] nativeFacingSince = {-1};
+        var readinessObservation = new BeamReadinessObservation();
+        cleanup(helper, readinessObservation::emit);
         var observations = new ArrayList<String>();
         var navigationSnapshots = new ArrayList<String>();
         // Sequence polling does not add thousands of scheduled tasks while the
@@ -759,6 +761,42 @@ public final class NativeMonsterIntelligenceGameTests {
                     && decision.filter(chosen -> chosen.action() == Action.CONTINUE_NATIVE
                             && caster.player.getUUID().equals(chosen.targetId())
                             && chosen.reason().equals("native_attack_opportunity")).isPresent();
+            readinessObservation.sample(now, engaged && observedWhileFacing, () -> {
+                var facts = new java.util.LinkedHashMap<String, Object>();
+                long decisionTick = MonsterIntelligenceRuntime.lastDecisionTick(observer);
+                facts.put("clock", "gameTick=" + now + " fixtureTick=" + helper.getTick()
+                        + " decisionTick=" + decisionTick + " decisionAge="
+                        + (decisionTick < 0 ? "unavailable" : Long.toString(now - decisionTick))
+                        + " facingSince=" + nativeFacingSince[0]);
+                facts.put("readiness", "engaged=" + engaged + " observedWhileFacing=" + observedWhileFacing
+                        + " distance=" + distance + " facing=" + facing
+                        + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
+                facts.put("observer", "uuid=" + observer.getUUID() + " alive=" + observer.isAlive()
+                        + " removed=" + observer.isRemoved() + " noAi=" + observer.isNoAi()
+                        + " ground=" + observer.onGround() + " entityTick=" + observer.tickCount + " health=" + observer.getHealth()
+                        + " swinging=" + observer.swinging + " hurtTime=" + observer.hurtTime);
+                facts.put("caster", "uuid=" + caster.player.getUUID() + " alive=" + caster.player.isAlive()
+                        + " removed=" + caster.player.isRemoved() + " entityTick=" + caster.player.tickCount
+                        + " health=" + caster.player.getHealth()
+                        + " creative=" + caster.player.isCreative() + " spectator=" + caster.player.isSpectator());
+                var target = observer.getTarget();
+                facts.put("target", target == null ? "none" : "uuid=" + target.getUUID()
+                        + " type=" + target.getType() + " alive=" + target.isAlive()
+                        + " sameCaster=" + (target == caster.player));
+                facts.put("look", "active=" + look.isLookingAtTarget() + " wanted=" + look.getWantedX()
+                        + "," + look.getWantedY() + "," + look.getWantedZ()
+                        + " casterEye=" + caster.player.getEyePosition() + " head=" + observer.getYHeadRot()
+                        + " body=" + observer.yBodyRot + " pitch=" + observer.getXRot());
+                facts.put("native", "patch=" + nativePatch.getClass().getName() + " stunned=" + nativePatch.isStunned()
+                        + " attacking=" + nativeState.attacking() + " inaction=" + nativeState.inaction()
+                        + " hurt=" + nativeState.hurt() + " knockDown=" + nativeState.knockDown());
+                facts.put("decision", decision.toString());
+                facts.put("navigation", "position=" + observer.position() + " velocity=" + observer.getDeltaMovement()
+                        + " done=" + observer.getNavigation().isDone() + " moveWanted=" + observer.getMoveControl().hasWanted());
+                BeamReadinessObservation.goals(facts, "goal", observer.goalSelector);
+                BeamReadinessObservation.goals(facts, "target_goal", observer.targetSelector);
+                return facts;
+            });
             helper.assertTrue(engaged && observedWhileFacing,
                     "The ordinary native look and cognition owners must engage the visible ranged opponent before casting"
                             + "; distance=" + distance + " facing=" + facing + " tracking=" + trackingCaster
@@ -859,6 +897,68 @@ public final class NativeMonsterIntelligenceGameTests {
                                 && observer.getMaxHealth() == 100,
                         "The decision uses native locomotion without speed, damage or health promotion");
         }).thenSucceed();
+    }
+
+    /** Passive first/tail samples; cleanup emits only stored facts after the original test ends. */
+    private static final class BeamReadinessObservation {
+        private static final int FIRST = 32, TAIL = 8, TAIL_INTERVAL = 10, GOALS = 12, VALUE_CHARS = 512;
+        private final java.util.List<java.util.Map<String, ?>> first = new ArrayList<>();
+        private final java.util.ArrayDeque<java.util.Map<String, ?>> tail = new java.util.ArrayDeque<>();
+        private long polls, lastTick = Long.MIN_VALUE;
+        private boolean readinessReached, emitted;
+
+        void sample(long tick, boolean ready, java.util.function.Supplier<java.util.Map<String, Object>> read) {
+            polls++;
+            readinessReached |= ready;
+            if (tick == lastTick || first.size() == FIRST && !ready && tick > lastTick
+                    && tick - lastTick < TAIL_INTERVAL) return;
+            lastTick = tick;
+            java.util.Map<String, Object> facts = new java.util.LinkedHashMap<>();
+            try {
+                for (var fact : read.get().entrySet()) {
+                    String value = String.valueOf(fact.getValue());
+                    facts.put(fact.getKey(), value.length() <= VALUE_CHARS ? value
+                            : value.substring(0, VALUE_CHARS - 14) + "...[truncated]");
+                }
+            } catch (RuntimeException failure) {
+                facts.put("observation_read_failure", failure.getClass().getName());
+            }
+            facts.put("poll", polls);
+            var snapshot = java.util.Collections.unmodifiableMap(facts);
+            if (first.size() < FIRST) first.add(snapshot);
+            else {
+                if (tail.size() == TAIL) tail.removeFirst();
+                tail.addLast(snapshot);
+            }
+        }
+
+        static void goals(java.util.Map<String, Object> facts, String prefix,
+                          net.minecraft.world.entity.ai.goal.GoalSelector selector) {
+            var goals = selector.getAvailableGoals().stream()
+                    .map(goal -> goal.getPriority() + ":" + goal.isRunning() + ":" + goal.getGoal().getClass().getName())
+                    .sorted().toList();
+            facts.put(prefix + "_count", goals.size());
+            for (int i = 0; i < Math.min(GOALS, goals.size()); i++) facts.put(prefix + "_" + i, goals.get(i));
+        }
+
+        void emit() {
+            if (emitted) return;
+            emitted = true;
+            new NativeFailureObservation("monster_intelligence_beam_precast/summary", System.out::println).capture(() ->
+                    java.util.Map.of("polls", polls, "readiness_reached", readinessReached,
+                            "first_limit", FIRST, "tail_limit", TAIL, "tail_interval_ticks", TAIL_INTERVAL,
+                            "goal_limit_per_selector", GOALS, "value_char_limit", VALUE_CHARS,
+                            "retained_samples", first.size() + tail.size(),
+                            "scope", "Stored pre-cast observations only; no cleanup world reads or acceptance"));
+            int index = 0;
+            for (var snapshot : first)
+                new NativeFailureObservation("monster_intelligence_beam_precast/first/" + index++, System.out::println)
+                        .capture(() -> snapshot);
+            index = 0;
+            for (var snapshot : tail)
+                new NativeFailureObservation("monster_intelligence_beam_precast/tail/" + index++, System.out::println)
+                        .capture(() -> snapshot);
+        }
     }
 
     private static String nativeActionSnapshot(LivingEntityPatch<?> patch) {

@@ -371,9 +371,13 @@ public final class CityDevelopment {
         if(reconsider){
             BlockPos best=workStance(level,body,target,block,step);
             if(best!=null){
-                if(approach!=null)approach.finishAt(best);
+                // Direct admission must belong to the same transient intent
+                // as intermediate approaches. Otherwise the next update
+                // searches again even while its valid native route is active.
+                if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
+                approach.finishAt(best);
                 if(travelToWork(level,body,best))return;
-                if(approach!=null)approach.invalidate();
+                approach.invalidate();
             }
         }
         if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);

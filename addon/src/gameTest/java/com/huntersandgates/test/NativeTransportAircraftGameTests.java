@@ -309,9 +309,17 @@ public final class NativeTransportAircraftGameTests {
                     // and lifecycle tick limits; never manufacture visibility.
                     if(++waited[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30))
                         helper.fail("Native aircraft fixture entity chunks did not become ready: "+fixture.facility.id()
-                                +", elapsed_ms="+(System.nanoTime()-started)/1_000_000+", "+fixture.readiness());
+                                +", polls="+waited[0]+", elapsed_ms="+(System.nanoTime()-started)/1_000_000+", "+fixture.readiness());
+                    // Match the existing native traffic-spacing preparation:
+                    // service queued native work for at most one ordinary tick,
+                    // then let the next normal entity-manager tick admit its IO.
+                    // Neither the original 4000 polls nor the 30-second cap changes.
+                    long sliceEnd=Math.min(started+java.util.concurrent.TimeUnit.SECONDS.toNanos(30),System.nanoTime()+50_000_000L);
+                    fixture.level.getServer().managedBlock(()->fixture.entityChunksReady()||System.nanoTime()>=sliceEnd);
                     return;
                 }
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIRCRAFT_READY facility={} polls={} elapsed_ms={} {}",
+                        fixture.facility.id(),waited[0],(System.nanoTime()-started)/1_000_000,fixture.readiness());
                 ticking[0]=action.run();
             }catch(Exception|Error failure){stopped[0]=true;fixture.close();rethrow(failure);}
         });

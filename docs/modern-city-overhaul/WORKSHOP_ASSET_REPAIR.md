@@ -611,3 +611,43 @@ and player-donation controls remain. Tests declare endpoints, not naturally
 traveled journeys, and do not certify crash atomicity or a new JVM restart.
 Fresh compilation, actual native results and combined acceptance remain
 pending. Parent branches, main, the active pack and player saves are untouched.
+
+## Finite emergency reserve production — successor review
+
+Stacked on exact PR #283 head `7fda4f00a5d97b2c59c5e15e48e5b5b35ed20f47`.
+All twenty predecessor focused jobs were queued at inspection; no new
+baseline qualification is implied.
+
+The original government template has no crafting table. Rather than add
+a free station or change saved geometry, the existing storage recovery
+claim can now fall back to the same city's already enrolled public shop,
+supermarket or restaurant municipal repair locker and its intact original
+crafting table. These are the original managed repair inventories, not
+arbitrary retail or private containers. Finished government reserves win,
+then other finished public reserves, then a complete feasible native recipe.
+Selection is bounded to the saved municipal cohort. The donor and workpoint
+must remain loaded, public, ready and outside active protections.
+
+The existing engineer uses the registered native barrel recipe (six oak
+planks and two oak slabs). A closed recipe path can first make planks
+from at most three ordinary logs and one native slab batch. A detached
+inventory simulation must prove a complete feasible path, including output
+capacity, before any intermediate batch is admitted. Only one batch
+commits per existing attended duty, re-planning from actual stock.
+Modified items and unrelated stock remain untouched. Production itself
+creates no cargo, payment, material seed, new stock owner or saved plan.
+The existing exact native pickup, cargo, travel, installation and return
+owners remain authoritative. Saved cargo admits only the same restricted
+single original workshop barrel claim and eligible public donor kinds;
+no field or price is added. Older binaries do not understand the new
+donor meaning.
+
+Two native components check the full finite log-to-barrel chain, insufficient
+stock, missing station, locked property, absent attendance, exact surplus,
+original Society decoding, dry installation, one payment, replay refusal
+and government finished-stock priority. The original twenty cases remain
+required. These are declared native endpoints, not naturally traveled
+journeys or crash-atomic persistence. No local compilation or native
+execution was available. No autonomous lumber harvesting, continual
+reserve stocking, cross-city freight or full-city recovery is claimed.
+Main, active pack, predecessor branches and existing saves are untouched.

@@ -163,8 +163,14 @@ public final class IronBodyDevelopmentGameTests {
             });
             timeline.put(35, () -> {
                 scene.place(hostile, scene.fixture.player.position().add(0, 0, 2));
+                // Observe the unchanged scheduled opportunity before either readiness assertion or attack.
+                String readiness = scene.formSnapshot(hostile) + ",elapsed=" + (helper.getLevel().getGameTime() - scene.began)
+                        + ",playerTicks=" + scene.fixture.player.tickCount + ",targetTicks=" + hostile.tickCount
+                        + ",targetEntityTicking=" + helper.getLevel().isPositionEntityTicking(hostile.blockPosition())
+                        + ",targetEntitiesLoaded=" + helper.getLevel().areEntitiesLoaded(new ChunkPos(hostile.blockPosition()).toLong());
+                LOGGER.info("HG_IRON_WEAPON_TIMELINE unpaid_readiness={}", readiness);
                 helper.assertTrue(scene.fixture.player.getAttackStrengthScale(.5f) >= .95f && hostile.invulnerableTime <= 0,
-                        "The unpaid negative case still waits for the original native melee opportunity");
+                        "The unpaid negative case still waits for the original native melee opportunity; " + readiness);
                 helper.assertTrue(MonarchResearch.mayEarn(scene.fixture.player, "iron_body")
                                 && PowerRuntime.activeTechniques(scene.fixture.player, PowerCatalog.Operator.TRANSFORMATION).contains(MonarchTechniques.IRON_MANIFESTATION)
                                 && !PowerRuntime.hasPaidMonarchOutcomeSource(scene.fixture.player, MonarchTechniques.IRON_MANIFESTATION)

@@ -1700,7 +1700,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         ||!observeEntrantApproachGuard("entity_ticking",ChunkPos.asLong(x,z),dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4))))return false;
             return observeEntrantApproachGuard("no_collision",0,dungeon.noCollision(hunter.player,volume));
         }
-        Vec3 entrantApproach(LivingEntity target,ItemEntity drop,long now){
+        record EntrantApproachChoice(Vec3 inward,Vec3 nearest,int eligible,int inwardCount){}
+        EntrantApproachChoice entrantApproach(LivingEntity target,ItemEntity drop,long now){
             var before=hunter.player.position();var bounds=target.getBoundingBox();
             double radius=Math.max(bounds.getXsize(),bounds.getZsize())*.5+hunter.player.getBbWidth()*.5+.5;
             double range=hunter.player.entityInteractionRange();var candidates=new ArrayList<Vec3>();
@@ -1727,8 +1728,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     finishEntrantApproachCandidate(visible?"eligible":"native_clip_blocked");
                     if(visible)candidates.add(candidate);
                 }
-                var selected=candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(before))).orElse(null);
-                finishEntrantApproachObservation(selected);return selected;
+                var nearest=candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(before))).orElse(null);
+                var inward=candidates.stream().filter(value->{
+                    var projection=NpcEntrantCombatObservation.inwardProjection(value,target.position(),drop.position());
+                    return projection!=null&&projection>NpcEntrantCombatObservation.STANCE_EPS;
+                }).toList();
+                var preferred=inward.stream().min(java.util.Comparator.comparingDouble((Vec3 value)->
+                    -NpcEntrantCombatObservation.inwardProjection(value,target.position(),drop.position()))
+                    .thenComparingDouble(value->value.distanceToSqr(before))).orElse(null);
+                // The same 24 admitted endpoints supply both the declared preference
+                // and the original nearest fallback. No extra geometry is searched.
+                finishEntrantApproachObservation(preferred!=null?preferred:nearest);
+                return new EntrantApproachChoice(preferred,nearest,candidates.size(),inward.size());
             }finally{if(entrantApproachObservation!=null&&!entrantApproachObservation.completed)entrantApproachAborted++;entrantApproachObservation=null;}
         }
         void beginEntrantApproachObservation(LivingEntity target,ItemEntity drop,long now,Vec3 before,
@@ -2049,32 +2060,64 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(drop.isRemoved()||!drop.isAlive()){
                 entrantCombatObservation.waiting("no_eligible_original_finder_target");return;
             }
-            if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
-                    ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
-                var candidate=entrantApproach(target,drop,now);
-                if(candidate==null){ordinaryEntrantDetour(target,drop,now);entrantCombatObservation.waiting("no_safe_player_approach");return;}
-                entrantDetourPath.clear();
-                if(lastNavigationTick==now){entrantCombatObservation.waiting("original_one_step_per_tick");return;}
-                var before=hunter.player.position();var delta=candidate.subtract(before);double distance=delta.length();
-                if(distance<.001){entrantCombatObservation.waiting("native_reach_or_sight_unavailable");return;}
-                var step=delta.scale(Math.min(4,distance)/distance);var next=before.add(step);
-                // Check the actual bounded next step and its entire swept pickup/collision
-                // volume as well as the destination; an admissible endpoint is not enough.
-                helper.assertTrue(clearEntrantVolume(hunter.player.getBoundingBox().move(step),drop)
-                        &&clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(step),drop)
-                        &&clearEntrantVolume(hunter.player.getBoundingBox().move(delta),drop),
-                    "Ordinary entrant assistance advances only through ready collision-free lair space horizontally clear of the original core");
-                var bodyPosition=raidBody.position();var bodyMotion=raidBody.getDeltaMovement();var bodyTarget=raidBody.getTarget();
-                boolean bodyNoAi=raidBody.isNoAi();moveWithinOriginalParty(candidate,false);
-                if(hunter.player.position().equals(before)){entrantCombatObservation.waiting("original_navigation_wait");return;}
-                helper.assertTrue(hunter.player.position().distanceToSqr(next)<1.0E-10
-                        &&hunter.player.position().distanceToSqr(before)<=16.000001
-                        &&clearEntrantVolume(hunter.player.getBoundingBox(),drop)
-                        &&raidBody.position().equals(bodyPosition)&&raidBody.getDeltaMovement().equals(bodyMotion)
-                        &&raidBody.getTarget()==bodyTarget&&raidBody.isNoAi()==bodyNoAi,
-                    "The actual at-most-four-metre player-only step preserves original NPC movement, target, AI and core clearance");
-                entrantCombatObservation.moved(hunter.player.position().distanceTo(before));
-            }
+            boolean geometryReady=hunter.player.canInteractWithEntity(target,0)&&hunter.player.hasLineOfSight(target)
+                &&clearEntrantVolume(hunter.player.getBoundingBox(),drop);
+            var currentProjection=NpcEntrantCombatObservation.inwardProjection(hunter.player.position(),target.position(),drop.position());
+            boolean reorient=currentProjection!=null&&currentProjection<=NpcEntrantCombatObservation.STANCE_EPS;
+            String stanceOutcome=geometryReady&&!reorient?(currentProjection==null?"kept_degenerate":"kept_inward"):"aborted";
+            entrantCombatObservation.beginStance(target,now-stageTick,geometryReady,lastNavigationTick);
+            try{
+                if(!geometryReady||reorient){
+                    var choices=entrantApproach(target,drop,now);
+                    var candidate=choices.inward()!=null?choices.inward():geometryReady?null:choices.nearest();
+                    entrantCombatObservation.stanceScan(choices.eligible(),choices.inwardCount(),candidate);
+                    if(candidate==null){
+                        if(geometryReady){
+                            // A blocked preferred side must not suppress an already
+                            // valid ordinary attack or start an extra detour search.
+                            stanceOutcome="kept_no_inward_candidate";
+                        }else{
+                            stanceOutcome="detour_fallback";ordinaryEntrantDetour(target,drop,now);
+                            entrantCombatObservation.waiting("no_safe_player_approach");return;
+                        }
+                    }else{
+                        entrantDetourPath.clear();
+                        if(lastNavigationTick==now){
+                            stanceOutcome=geometryReady?"kept_move_budget":"wait_one_step";
+                            if(!geometryReady){entrantCombatObservation.waiting("original_one_step_per_tick");return;}
+                        }else{
+                            var before=hunter.player.position();var delta=candidate.subtract(before);double distance=delta.length();
+                            if(distance<.001){
+                                stanceOutcome=geometryReady?"kept_submillimetre":"wait_geometry";
+                                if(!geometryReady){entrantCombatObservation.waiting("native_reach_or_sight_unavailable");return;}
+                            }else{
+                                var step=delta.scale(Math.min(4,distance)/distance);var next=before.add(step);
+                                // Preserve the original actual-step, full-sweep and endpoint
+                                // checks. A preferred destination grants no intermediate reach.
+                                helper.assertTrue(clearEntrantVolume(hunter.player.getBoundingBox().move(step),drop)
+                                        &&clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(step),drop)
+                                        &&clearEntrantVolume(hunter.player.getBoundingBox().move(delta),drop),
+                                    "Ordinary entrant assistance advances only through ready collision-free lair space horizontally clear of the original core");
+                                var bodyPosition=raidBody.position();var bodyMotion=raidBody.getDeltaMovement();var bodyTarget=raidBody.getTarget();
+                                boolean bodyNoAi=raidBody.isNoAi();moveWithinOriginalParty(candidate,false);
+                                if(hunter.player.position().equals(before)){
+                                    stanceOutcome=geometryReady?"kept_navigation_wait":"wait_navigation";
+                                    if(!geometryReady){entrantCombatObservation.waiting("original_navigation_wait");return;}
+                                }else{
+                                    helper.assertTrue(hunter.player.position().distanceToSqr(next)<1.0E-10
+                                            &&hunter.player.position().distanceToSqr(before)<=16.000001
+                                            &&clearEntrantVolume(hunter.player.getBoundingBox(),drop)
+                                            &&raidBody.position().equals(bodyPosition)&&raidBody.getDeltaMovement().equals(bodyMotion)
+                                            &&raidBody.getTarget()==bodyTarget&&raidBody.isNoAi()==bodyNoAi,
+                                        "The actual at-most-four-metre player-only step preserves original NPC movement, target, AI and core clearance");
+                                    stanceOutcome=choices.inward()!=null?"approach_inward":"approach_nearest_fallback";
+                                    entrantCombatObservation.moved(hunter.player.position().distanceTo(before));
+                                }
+                            }
+                        }
+                    }
+                }
+            }finally{entrantCombatObservation.endStance(stanceOutcome);}
             guard=entrantTarget(target);
             if(!guard.eligible()){entrantCombatObservation.ineligible(guard.facts());return;}
             if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
@@ -2193,6 +2236,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }finally{if(!companionsResumed)for(var body:companions)body.setNoAi(true);}
         }
         @Override boolean afterDrops(long now)throws Exception{
+            if(entrantCombatObservation!=null)entrantCombatObservation.observeNativeTick();
             helper.assertTrue(altarGroundTransition==null&&altarFallRecovery==null&&!groundRecoveryRequired,
                 "The original boss custody starts without an unfinished ground navigation transition");
             if(custodyDiagnosticStarted<0)custodyDiagnosticStarted=System.nanoTime();
@@ -2226,7 +2270,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     observation.put("finder_body",raidBody.getStringUUID());observation.put("original_boss",boss.getStringUUID());
                     observation.put("original_drop",originalDrop.toString());observation.put("instance",instance.id().toString());
                     observation.put("stage",stage);observation.put("original_deaths",realDeaths);observation.put("original_drops",realDrops);
-                    observation.put("custody_tick_bound",4000);entrantCombatObservation=NpcEntrantCombatObservation.watch(hunter.player,observation);
+                    observation.put("custody_tick_bound",4000);entrantCombatObservation=NpcEntrantCombatObservation.watch(hunter.player,raidBody,drop,observation);
                 }
                 core=commerce.lot(originalDrop);
                 if(entrantDetourFall!=null){

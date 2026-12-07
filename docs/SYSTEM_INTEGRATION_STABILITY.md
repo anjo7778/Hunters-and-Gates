@@ -64,10 +64,271 @@ late trade observations invalidate the audit. A new complete source-bound run is
 [Powers attempt](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47722472583)
 cannot be completed by borrowing successful leaves from its successor.
 
+### Controlled entrant positioning trials
+
+The next hosted candidate, head `8e99696b0ba32a3b17a748e523228169df73d97a`,
+ran as merge `36d10b98767dc61646e42afebc06d6ae69b4da8e`, tree
+`6266f224e0b28534eac91a2801df2c3a84e28786`. Its original main job passed
+all 1,064 ordinary native cases, 626 Society-absent cases, the dedicated God
+and NPC acquisitions, and 1,369 JVM cases. Main's NPC genuinely collected its
+original core during live combat at distance squared 0.4854802931, retaining
+the same target, native motion, path and AI. The Windows workshop also passed
+all 55 ordinary native cases and nine file-provider controls, so the funded
+resale correction is independently exercised on the combined source.
+
+The same source's original Windows NPC acquisition nevertheless failed the
+unchanged 4,000-tick post-discovery custody limit. Its original finder and core
+remained loaded, identity checks admitted the drop, and live native combat
+continued. There was no eligible retained pickup sample. The entrant made 716
+fully charged native attack attempts and delivered 375 native damage events;
+the fixture did not exhaust a wall-clock or observation budget. Native children
+continued to spawn. This is a real failed assisted acquisition, not a reader
+mismatch or evidence of a missed eligible pickup. The original archive is
+artifact `16021738399`, SHA-256
+`413ec93e31e5d3e50670139c1c1b5a04e9a4cced262657b9cd0db80cb5c28415`.
+
+The local successor trials an explicit player-controller policy. Among the
+same 24 already-admissible approach points, it prefers an attack stance whose
+ordinary horizontal knockback direction points toward the actual original
+core, with travel distance as a tie-breaker. It also considers repositioning
+when the current attack geometry is valid but the stance is not inward. If no
+inward point is admissible, valid existing attacks continue; invalid geometry
+retains the original nearest-point and supported-detour fallback. Every move
+retains the original player-only, four-metre, once-per-tick, collision, sight,
+readiness and core-clearance restrictions. The NPC, core, combat target,
+native abilities, attributes, inventory, charge policy and deadlines are not
+rewritten. Degenerate horizontal geometry carries no directional preference.
+
+This is a new controlled-player strategy, not a demonstrated cause-specific
+repair of the failed run or a claim of autonomous NPC retrieval. Native damage
+can impart an inward impulse, but prior velocity, collision, native AI and new
+summons can prevent inward travel or timely custody. A defensible trial must
+retain an actually exercised non-inward-to-inward stance change, a genuine
+damaging full-charge attack, inward native velocity change, and subsequent
+target displacement toward the same unmoved original core. The witness must
+fit the original 16-row/32-KiB bounds and account for every omitted observation.
+It cannot replace the complete original custody, use, resale and reload gate.
+An unexercised strategy or an unproved mechanism does not establish a repair;
+successful leaves from the failed source remain source-specific diagnostics.
+The local trial therefore uses an explicit mechanism-required reader mode.
+The ordinary acquisition reader still accepts genuine quick native pickup
+without extra player combat, validates every claimed policy witness, and reports
+an absent mechanism as unproved. The fixture must never delay an eligible
+native pickup or force extra combat solely to manufacture that witness.
+
+The first local trial was committed before execution as
+`4e731d0af283826430b2bd7ab600e8356b811469`, tree
+`a1c4f527842c08c3c10619c8cd06aa3d5e8d65f4`. Its one fresh world,
+`88739d39-77fa-4b19-93ea-f295fe1a2968`, passed the original native acquisition,
+custody, use, resale, reload, ground, approach and detour readers. Production
+collected the original core during live combat at native tick 3,941 and distance
+squared 3.8553432403, without moving the finder or replacing its current target.
+The entrant made six full-charge attacks, producing five native damage events.
+The required policy-mechanism reader nevertheless rejected this trial: all 139
+direct scans had no eligible point, and there were zero inward corrections or
+correlated attacks. The 29,844-byte observation retained five of six attack rows,
+truthfully accounting for the single byte-cap eviction. This is an unproved
+strategy with a successful original acquisition, not a demonstrated correction.
+
+The original geometry explains why the direct preference did not act. Across
+3,336 points, 1,149 failed endpoint core clearance, 443 endpoint collision,
+648 swept core clearance and 1,096 swept collision. The first and last retained
+far-side endpoints individually passed their native volume checks, but their
+direct swept prisms crossed the protected core area. The existing supported
+planner found seven short routes, yet stopped at the first in-range goal without
+an inward preference. Neither a clear endpoint at a different height nor those
+nearby routes proves that a supported route to the far side exists.
+
+The second local experiment, committed before execution as
+`9f1f166d958b1394ecdd6ce5a946416faef6926d`, tree
+`775b381d6af543f43ce57f1ae163ab7cb6d4440a`, extended the same supported route
+search's goal preference. Its declared contract kept the original node ordering
+and remembered the first
+original in-range, untried fallback while continuing that single search for an
+inward supported goal. The original limits remain 1,024 nodes, 8,192 edges,
+128 waypoints and 20 ticks between plans; no second search, extra direct points
+or prospective attack rays are added. A new route plan still requires an actual
+all-24-points-refused direct scan; continuation of an existing inward route does
+not grant another search. Invalid geometry may use the saved
+original fallback even when the preference search reaches its limit. Already
+valid geometry retains its ordinary guarded attack when no inward route or
+optional movement is available. An inward route must continue through its
+intermediate waypoints while its target, current goal direction, range, support
+and each original collision/core-clear segment remain valid. Every attack still
+needs current native target authority, reach, sight and full charge.
+
+This distinct experiment must retain an actual supported step that changes the
+player's stance from non-inward to inward, bound to its original plan, current
+goal, support and segment. A planned destination alone supplies no mechanism.
+The same real damage, inward velocity change, next-native-tick displacement,
+complete original acquisition and unchanged evidence limits remain mandatory.
+The second trial uses a route-specific mechanism-required reader mode: a
+direct-only correction cannot qualify the newly extended supported route.
+It must also demonstrate a changed route choice or optional step: the selected
+goal differs from the saved original first fallback, or the plan or actual
+correcting step begins with already-valid geometry. Relabeling an identical
+original recovery route as preferred does not establish the extension.
+Its bounded receipt declares a deterministic proof category before execution:
+when any route mechanism exists, retain the first and last route mechanisms plus
+the final attack; otherwise retain the first and last generic mechanisms plus
+the final attack. A route witness includes the full generic physical mechanism.
+Complete generic and route counters remain separate and truthful, and omitted
+generic endpoints are never described as retained under the route category.
+No native authority, equipment or raw geometry field is removed to fit; if the
+three required rows and their envelope exceed 32 KiB, evidence fails closed.
+The first trial is preserved under its original source and world; its success
+cannot be borrowed by the successor or used to justify a random retry.
+
+The first execution of that source ended with process exit 137 during original
+boss combat, before boss death or any post-boss policy evaluation. It produced
+no native XML or acquisition verdict. The interrupted world
+`c1b8a9fd-9c6f-47fb-93a8-381dfd4e9e9c`, original log and source manifest are
+preserved. Exit 137 did not establish an out-of-memory cause. One prospectively
+declared resource-only replacement retained the same clean source, original
+task, runtime profile and gameplay/wall limits, while reducing the native heap
+ceiling from 2,048 to 1,280 MiB and Gradle from 1,024 to 384 MiB, with Serial GC.
+
+That replacement's original world,
+`729344f2-3906-4556-b118-9d9778b0db1d`, completed one native case and passed the
+original acquisition, custody, use, resale, reload, ground, approach and detour
+readers. Its 3,208 source hashes and 3,739 compiled hashes were verified before
+subsequent edits. The entrant made 55 fully charged attacks and 30 genuine
+native damage events. Nine actual direct stance corrections produced eleven
+source-observed generic physical mechanisms. The bounded 29,418-byte receipt
+retained their deterministic first and last raw witnesses, attacks 14 and 52;
+both were independently recomputed from original geometry, damage, velocity
+and exact-next-tick target positions. The first witness changes projection from
+-0.337330686 to +0.337330686, adds inward velocity 0.020485045 and observes
+0.020326473 metres of subsequent inward target displacement. The final witness
+also independently satisfies the complete physical chain. These are two retained
+raw witnesses and an eleven-mechanism aggregate, not eleven retained rows.
+
+The immutable first trial's direct-mechanism reader also accepts this original
+replacement observation while retaining its actual `9f1f166d` source identity.
+Its original direct-proof criterion is therefore exercised on that source.
+Production then collects the original core during live combat at native tick
+4,551, custody tick 283, distance squared 2.738594579, without collector
+navigation commands or changes to the finder's target, motion, path or AI.
+That pickup target differs from the last retained mechanism target; the evidence
+does not attribute all subsequent native motion or final pickup to one attack.
+
+The supported extension nevertheless remains unproved: there were zero route
+plans, route movements or changed-route mechanisms, so its strict reader
+correctly rejected the trial. One unchanged original downward-support search
+refused a descent, and ten original invalid-geometry waits made no movement.
+The extension is removed from the candidate. Its two Java files, direct cadence
+reader and reader tests are restored byte-for-byte to the simpler `4e731d0a`
+implementation; the experiment and its explicit failed route criterion remain
+historical. No further local worlds are selected to obtain a favorable route.
+
+The `9f1f166d` direct-mechanism evidence motivates the simpler strategy; it does
+not qualify the restored files or any new candidate, prove the cause of the
+original Windows failure, or establish a reliability rate. The simplified
+candidate must complete all original 32 Powers leaves and independent
+compatibility in its own authenticated source-bound workflow attempts.
+
 The current source still requires its own complete native/rendered/Windows
 qualification, independent compatibility, paired packaging, review and delivery.
 No previous source's pass authorizes this candidate's release or activation.
 The older release/status sections below preserve their original scope.
+
+### Completed original qualification and remaining failures
+
+Original Powers run `47727192799`, attempt 1, completed all 32 execution
+leaves on head `8e99696b`, merge `36d10b98`, tree `6266f224`: 29 passed and
+three failed. The failures are Windows NPC custody described above, rendered
+journeys, and provider-present native city regressions. Provider-absent native
+regressions passed. The independent compatibility run `47727192754` passed
+its original execution and acceptance collector. Its authenticated receipt
+binds the same PR/base/head/merge/tree and all three required compatibility
+steps, but there is no successful paired integration acceptance.
+
+The original rendered journey paid and boarded its actual border taxi, then
+stopped after 131.4304686674 metres and failed the unchanged 256-metre checkpoint
+at 240,047 milliseconds against its 240,000-millisecond limit. The last retained
+available-route sample is native game tick 4,907; the first unavailable sample
+is 5,009. The taxi repeatedly receives an explicit stop command after that.
+Both native vehicle tick counters continue through the final hold. Earlier
+samples also show a native entity-ticking pause; its exact unsampled start and
+end are not known. The final reciprocal vehicle-obstruction labels cannot
+identify the deciding availability guard: the native driver may report an
+obstacle while an existing commanded stop already prohibits movement.
+
+The original 26-member archive contains 21 authenticated 1280-by-720 frames,
+the result and bounded diagnostics, but no saved world, road-closure owner,
+incident or recovery ledger. Its original log has no deciding closure event.
+Neither a missing ACTIVE-backed trip nor a stale command proves that the
+blocking body is unowned: normal incident recovery can intentionally retain
+an original parked vehicle. No collision bypass, body deletion, route reopening
+or causal repair claim is justified by this record. Artifact `16025343909`
+has SHA-256 `017a63f5f432d23ce5b54a6449107aff3f79c58ce2f4daa0423d849d12113598`.
+The original full preparation, seed, route, fare, deadlines and actual native
+actors remain necessary for the next diagnostic execution.
+
+The provider-present native XML passed 1,146 of 1,147 cases. Its only failure,
+`usedCarTransfersOriginalPartsAndFiniteGoldToNativeGuildWithoutCargoDuplication`,
+exhausted 280 false fixture-readiness polls in 0.856 seconds before any ownership
+transaction ran. The original log does not distinguish unfinished entity IO
+from a non-ticking required chunk. Its separate provider-component receipt
+passed. Artifact `16026831120` has SHA-256
+`779a1b61354515b9cfe6888a2caac4084e1b018e20f4bfe41983dd15b2072f8f`.
+
+The ownership fixture now checks every required chunk in its original exit
+footprint, including chunks whose forced lease already belongs to another
+owner. Cleanup still releases only leases acquired by this fixture. Each
+unready poll before the original 280th-poll refusal allows ordinary server
+completion work until readiness or a 50-millisecond slice predicate is reached,
+using the existing residence-fixture pattern. The original 320-tick overall
+bound, both entity-IO/entity-ticking predicates, transaction body, financial
+and cargo assertions remain unchanged. One successful-readiness record and
+bounded refusal details expose the actual polls and pending predicates. This
+corrects setup scheduling and observation; it does not establish the original
+provider or IO cause, and the existing native case must pass on the new source.
+
+One fresh local execution of that unchanged ownership case passed under the
+original provider-present `cityProviderPreview/fullPackRuntime/transportRuntime`
+profile on clean commit `3347746e0e528c293e1f7791bc00a04b22585432`, tree
+`ae230b11bd2a4e27ed857dacdc0bbd430834be56`. Its actual readiness receipt records
+two false setup polls, then all nine required chunks with entity IO complete,
+entity ticking and distance admission, after 759 milliseconds of preparation.
+The native XML contains exactly one successful case, no errors or skips, with
+SHA-256 `b9cfeb967ce97dba569b572f7940e8113ccffe1c4e5466fc22d11261bc6c35a2`.
+The original transaction code and assertions executed; this focused local
+result does not replace the complete hosted provider-present leaf.
+
+The isolated `diagnostic/system-integration-journey-20261207` branch invokes
+the existing `modern-world.yml` with `journeys_only: true`. This preserves the
+entire original rendered-journey preparation, seed 24, full runtime, native
+client and Gradle heaps, renderer settings, 78-minute process wrapper,
+240-second step deadline, 75-minute fixture deadline and independent reader.
+The shorter taxi-only fixture is not used. This declares one prospective
+diagnostic execution with additional passive ownership and availability observations; it cannot
+provide the missing complete 32-leaf acceptance or a cause-specific repair
+claim. A success that never samples an unavailable route still leaves the
+original route-hold cause unresolved.
+
+The added road context reads the existing published Society owners rather
+than calling a normal service getter that may initialize state or reconcile
+destruction closures. It preserves each native driver command and obstacle
+label while separately exposing the actual ACTIVE entry, native identity tags,
+saved registration/owner/status and existing incident/recovery facts. It mirrors
+the exact original availability guards and their order, reading raw closure
+records without populating the effective-closure cache. At most eight matching
+raw closure records retain their independent owner and normalized edge; total
+matches and omissions remain explicit. An incident that owns a route closure
+is distinguished from the blocker's own native incident tag. Missing publication,
+missing registration and an unobserved ACTIVE-trip context remain distinct;
+an unobserved route cannot claim `routeAvailable=false`. Recovery decoding is
+only observed with the optional native vehicle runtime present.
+
+At the original once-per-100-tick observation cadence, each of the two road
+rides also retains its first sampled unavailable-route observation before
+updating the existing latest sample. These are the same immutable facts from
+one read, at most two extra names within the original 32-name limit. They are
+not exact transition timestamps. No new world read, polling cadence, route
+mutation, cleanup, payment, driver input, deadline or acceptance shortcut is
+introduced. Source review and bounded diagnostic controls are separate from
+compilation, native inspection-purity checks and the actual rendered execution.
 
 ## Release identity — December 5, 2026
 

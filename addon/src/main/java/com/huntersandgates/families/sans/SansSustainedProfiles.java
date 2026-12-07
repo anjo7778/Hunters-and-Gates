@@ -39,6 +39,12 @@ public final class SansSustainedProfiles {
     private static final String KEY="huntersgates_sans_refinements_v1";
     private SansSustainedProfiles(){}
     public static Mode forRoot(String id){return Arrays.stream(Mode.values()).filter(mode->mode!=Mode.NONE&&mode.root.equals(id)).findFirst().orElse(Mode.NONE);}
+    /** Decode only a matching admitted source's visual mode; this never supplies a gameplay quote. */
+    public static Mode presentedMode(String root,String encodedMode,boolean admitted){
+        if(!admitted)return Mode.NONE;
+        Mode expected=forRoot(root);
+        return expected!=Mode.NONE&&expected.id().equals(encodedMode)?expected:Mode.NONE;
+    }
     public static Quote local(LivingEntity actor){return new Quote(actor.getUUID(),Mode.NONE);}
     public static Quote snapshot(LivingEntity actor,PowerCatalog.Ability ability){
         if(!(actor instanceof ServerPlayer player)||ability==null||!ability.family().equals("sans"))return local(actor);

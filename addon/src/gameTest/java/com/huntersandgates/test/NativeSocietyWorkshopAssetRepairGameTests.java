@@ -750,7 +750,7 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                 ChangingNotificationBarrel(){super(destination,f.level.getBlockState(destination));}
                 @Override public void setChanged(){
                     super.setChanged();
-                    if(armed&&count(this,Items.IRON_INGOT)==1){
+                    if(armed&&NativeSocietyMunicipalWaterReturnGameTests.count(this,Items.IRON_INGOT)==1){
                         armed=false;
                         getItem(8).shrink(1);
                         throw new IllegalStateException("Declared notification after reserve deposit");
@@ -777,8 +777,9 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             var loaded=decoded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
             h.assertTrue(loaded.repairCargo()==null&&loaded.cursor()==0&&decoded.totalGold()==before.total(),
                     "Saved original repair cannot replay the accepted ingot");
-            // The next ordinary extraction still requires a real new
-            // source visit. It cannot duplicate the delivered item in situ.
+            // Hold the next real source visit while checking that no
+            // stale retained cargo can deposit again at the timber locker.
+            var property=f.state.property(f.civic.id());field(property,"locked",true);
             f.duty();
             h.assertTrue(count(stock,Items.IRON_INGOT)==1&&count(stock,Items.GOLD_INGOT)==1
                     &&f.destination.getItem(0).getCount()==3&&job.repairCargo()==null&&accounts(f).equals(before),

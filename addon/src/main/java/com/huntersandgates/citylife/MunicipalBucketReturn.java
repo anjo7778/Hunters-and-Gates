@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Items;
 
@@ -27,6 +28,8 @@ final class MunicipalBucketReturn {
         var civic=plan.facility(job.facility).orElse(null);
         if(source==null||civic==null||civic.kind()!=FacilityKind.GOVERNMENT||!civic.municipalStructuralRepairPilot()
                 ||!source.site().equals(civic.site())||!source.id().equals(worker.workplace))return null;
+        var point=job.blocks.getFirst().position();
+        if(!MunicipalWaterMaintenance.required(civic,new BlockPos(point.x(),point.y(),point.z())))return null;
         var company=state.business(source.id());var a=state.property(source.id());var b=state.property(civic.id());
         if(company==null||company.job!=Job.ENGINEER||!company.employees.contains(worker.id)
                 ||a==null||b==null||!a.kind.equals("WORKSHOP")||!b.kind.equals("GOVERNMENT")
@@ -54,6 +57,7 @@ final class MunicipalBucketReturn {
     /** Lost employment or incompatible ownership cancels only uncollected
      * duty. The actual bucket is still in its original native inventory. */
     static void releaseInvalid(ServerLevel level,CityLifeState state,RepairJob job){
+        if(!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return;
         if(job.bucketReturnPending()&&endpoints(level,state,job,state.civilian(job.repairWorker))==null)
             CityRepairCrew.release(level,state,job);
     }
@@ -64,7 +68,8 @@ final class MunicipalBucketReturn {
         return new CityRepairProcurement.Approach(e.civic,MunicipalRepairSupply.locker(e.civic));
     }
     static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
-        if(!job.bucketReturnPending()||!job.completedWaterRefill()||job.writing)return false;
+        if(!job.bucketReturnPending()||!job.completedWaterRefill()||job.writing
+                ||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return false;
         var e=endpoints(level,state,job,worker);
         if(e==null){CityRepairCrew.release(level,state,job);return false;}
         if(!availableWorker(state,worker)||!open(level,state,e))return false;

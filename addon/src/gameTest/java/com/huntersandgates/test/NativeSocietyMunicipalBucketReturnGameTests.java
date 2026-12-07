@@ -6,6 +6,7 @@ import com.huntersandgates.society.SocietyServicesCarrier;
 import java.lang.reflect.Method;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -69,6 +70,24 @@ public final class NativeSocietyMunicipalBucketReturnGameTests {
             CityReconstruction.advance(run.level,run.state,run.cycle+32,8);run.duty();
             helper.assertTrue(count(run.origin,Items.BUCKET)==1&&count(run.destination,Items.BUCKET)==0
                     &&run.state.publicBalance(0)==run.treasury-27,"Repeated work and ordinary expiry cannot create another returned container");
+            // New genuine dry-cistern demand, with one explicitly supplied full
+            // collector as an input. No additional bucket, iron or payment.
+            var plan=InfrastructureServer.planFor(run.level).orElseThrow();
+            var collector=MunicipalRainCollector.position(run.source);
+            run.author(run.source,collector);
+            run.level.setBlock(collector,Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3),3);
+            run.level.setBlock(run.tank,Blocks.CAULDRON.defaultBlockState(),3);
+            var observe=MunicipalWaterMaintenance.class.getDeclaredMethod("observe",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,long.class);
+            observe.setAccessible(true);observe.invoke(null,run.level,run.state,plan,run.cycle+32);
+            var next=run.state.repairs().stream().filter(j->!j.complete()&&j.work()==CityLifeState.RepairWork.WATER_REFILL).findFirst().orElseThrow();
+            CityReconstruction.advance(run.level,run.state,run.cycle+33,8);
+            helper.assertTrue(run.workerId.equals(next.repairWorker()),"The original engineer can take a second real refill demand after return");
+            run.stance(collector,Direction.EAST);run.duty();
+            helper.assertTrue(count(run.origin,Items.BUCKET)==0&&count(run.origin,Items.WATER_BUCKET)==1
+                            &&count(run.origin,Items.IRON_INGOT)==0&&count(run.origin,Items.COBBLESTONE)==26*64
+                            &&run.level.getBlockState(collector).is(Blocks.CAULDRON)
+                            &&next.repairCargo()==null&&run.state.totalGold()==run.total&&run.state.publicBalance(0)==run.treasury-27,
+                    "The actual returned bucket can be filled a second time, without more iron or any extra payment");
         }
         helper.succeed();
     }
@@ -173,9 +192,10 @@ public final class NativeSocietyMunicipalBucketReturnGameTests {
         }
         void author(InfrastructurePlan.Facility f,BlockPos p){level.setBlock(p,ModernFacilityTemplates.block(f,p.getX(),p.getY(),p.getZ()),3);}
         BarrelBlockEntity locker(InfrastructurePlan.Facility f){var p=MunicipalRepairSupply.locker(f);author(f,p);return (BarrelBlockEntity)level.getBlockEntity(p);}
-        void stance(BlockPos target){
-            var feet=target.offset(0,0,-2);level.setBlock(feet.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
-            for(int h=0;h<2;h++)for(int d=0;d<2;d++)level.setBlock(feet.offset(0,h,d),Blocks.AIR.defaultBlockState(),3);
+        void stance(BlockPos target){stance(target,Direction.NORTH);}
+        void stance(BlockPos target,Direction side){
+            var feet=target.relative(side,2);level.setBlock(feet.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+            for(int h=0;h<2;h++)for(int d=1;d<=2;d++)level.setBlock(target.relative(side,d).above(h),Blocks.AIR.defaultBlockState(),3);
             body.setPos(Vec3.atBottomCenterOf(feet));
         }
         @Override public void close(){if(body!=null)body.discard();fixture.close();}

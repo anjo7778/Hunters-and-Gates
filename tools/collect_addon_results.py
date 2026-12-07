@@ -22,6 +22,7 @@ SOCIETY_TESTS = {
     "municipal_reserve": "NativeSocietyMunicipalReserveGameTests",
     "municipal_water": "NativeSocietyMunicipalWaterMaintenanceGameTests",
     "municipal_water_exchange": "NativeSocietyMunicipalWaterExchangeGameTests",
+    "municipal_furnace_custody": "NativeSocietyRawSupplyCustodyGameTests",
     "city_development_journey": "NativeSocietyDevelopmentJourneyGameTests",
     "city_development_entry": "NativeSocietyDevelopmentEntryDelayGameTests",
     "city_development_supplier_return": "NativeSocietyDevelopmentSupplierReturnGameTests",

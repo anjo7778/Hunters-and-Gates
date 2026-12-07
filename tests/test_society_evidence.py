@@ -150,6 +150,9 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_municipal_water_exchange_requires_each_actual_annotated_case(self):
         self.assert_actual_domain_required("municipal_water_exchange", 3)
 
+    def test_municipal_furnace_custody_requires_each_actual_annotated_case(self):
+        self.assert_actual_domain_required("municipal_furnace_custody", 5)
+
     def test_municipal_water_requires_each_actual_annotated_case(self):
         self.assert_actual_domain_required("municipal_water", 4)
 

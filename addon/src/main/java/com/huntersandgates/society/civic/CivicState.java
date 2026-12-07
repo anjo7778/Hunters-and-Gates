@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.policy.PowerHolder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -496,12 +497,18 @@ public final class CivicState {
 
     /** Only the native service may supply an authenticated, voluntarily disclosed original discovery.
      * The permanent receipt and public counter belong to this same civic transaction. */
-    boolean discloseAuthorityDiscovery(UUID discovery, UUID subject, int country, long cycle) {
+    boolean discloseAuthorityDiscovery(UUID discovery, PowerHolder finder, int country, long cycle) {
+        if (finder == null || finder.kind() == PowerHolder.Kind.ENTITY_HUNTER) return false;
+        UUID subject = finder.id();
         Registration current = people.get(subject);
         if (discovery == null || discovery.equals(new UUID(0, 0)) || current == null
-                || !current.player() || current.concealed() || current.status() != LicenseStatus.ACTIVE
+                || current.player() != (finder.kind() == PowerHolder.Kind.PLAYER)
+                || current.concealed() || current.status() != LicenseStatus.ACTIVE
                 || current.country() != country || cycle < current.registeredCycle()
                 || authorityDisclosures.size() >= MAX_AUTHORITY_DISCLOSURES) return false;
+        // Ordinary NPC civic reporting is limited to one original disclosure per native day.
+        if (!current.player() && authorityDisclosures.values().stream()
+                .anyMatch(r -> r.subject().equals(subject) && r.cycle() >= cycle)) return false;
         UUID event = authorityDisclosureEvent(discovery);
         if (authorityDisclosures.containsKey(event) || news.stream().anyMatch(n -> n.id().equals(event))) return false;
         Registration next = current.achievement(Topic.DISCOVERY);
@@ -754,10 +761,12 @@ public final class CivicState {
         Set<UUID> headlines = new LinkedHashSet<>();
         for (News value : saved.news()) { if (!headlines.add(value.id())) invalid("Duplicate headline"); result.news.add(value); }
         var disclosureCounts = new LinkedHashMap<UUID, Long>();
+        var npcDisclosureDays = new LinkedHashSet<String>();
         for (var disclosure : saved.authorityDisclosures()) {
             var person = result.people.get(disclosure.subject());
-            if (person == null || !person.player() || disclosure.cycle() < person.registeredCycle()
-                    || disclosureCounts.merge(person.id(), 1L, Long::sum) > person.discoveries())
+            if (person == null || disclosure.cycle() < person.registeredCycle()
+                    || disclosureCounts.merge(person.id(), 1L, Long::sum) > person.discoveries()
+                    || !person.player() && !npcDisclosureDays.add(person.id() + ":" + disclosure.cycle()))
                 invalid("Unsupported Authority disclosure history");
             var recent = result.events.get(disclosure.event());
             if (disclosure.cycle() > result.eventFloor

@@ -63,8 +63,20 @@ observers receive the same committed civic event. A bounded permanent civic
 receipt (one per original discovery) prevents repeat awards after the ordinary
 news and event windows expire. Worlds without disclosures retain the previous
 civic save shape; a first actual disclosure writes schema 4, with strict
-migration from schemas 1–3. This is a player opt-in path, not autonomous NPC
-publication. Native gameplay and combined-save qualification are still required.
+migration from schemas 1–3. Players opt in explicitly. Native NPCs report through the existing bounded
+civic actor cursor, not from dungeon combat or a new global tick. An eligible
+original finder must be noncanonical, active, uninjured, operationally idle,
+not travelling, not on independent activity or a public contract, not reserved
+for security, not manually affiliated, publicly registered without concealment,
+and not wanted by the applicable civic policy. As a provisional personality
+rule, reporting requires nonnegative public reputation, morality at least 50,
+and greed below 50. At most one previously unreported original discovery is
+reported per NPC per ordinary Society cycle, oldest first. The original
+discovery survives sale, donation and consumption; ownership of an acquired
+fragment does not create discovery knowledge. No news claim grants a reward,
+changes NPC rank or consumes a professional work slot. The immutable ledger
+lazily indexes original discoveries by typed finder, avoiding a full discovery
+scan for each NPC. Native gameplay and combined-save qualification remain required.
 
 Each fragment has an original identity, provenance, custody revision and exact
 physical component. It is nonstackable and has no crafting recipe or creative

@@ -3,6 +3,8 @@ package com.huntersandgates.society.civic;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.society.NativeSocietyPresentationBridge;
 import com.huntersandgates.society.SocietyServices;
@@ -75,6 +77,7 @@ public final class CivicService {
             if (profile != null && id.equals(profile.hunterId)) {
                 observeHunter(server, nativeData, state, countries, profile, workCycle);
                 reconcileStaff(server, state, profile);
+                reportNpcAuthorityDiscovery(server, nativeData, state, countries, profile, workCycle);
             } else {
                 Registration removed = state.registration(id);
                 if (removed != null) {
@@ -305,6 +308,38 @@ public final class CivicService {
         boolean changed = services.civic().achievement(event, hunter, country, topic, cycle, disclosed);
         if (services.civic().changes() != before) SocietyServices.changed(server); return changed;
     }
+    /** A bounded administrative choice during the existing native civic cursor, not a new job or raid. */
+    private static void reportNpcAuthorityDiscovery(MinecraftServer server, HunterSocietySavedData data,
+                                                     CivicState state, CountryState countries,
+                                                     SocietyHunterProfile profile, long cycle) {
+        if (cycle < 0 || cycle != data.getSimulationCycle()
+                || profile.canonical || profile.status != HunterLifeStatus.ACTIVE || profile.retirementRequested
+                || profile.injuryDaysRemaining > 0 || !profile.isOperationallyIdle()
+                || profile.hasIndependentWorldActivity()
+                || profile.hasActivePublicContractReservation(server.overworld().getGameTime())
+                || profile.operatorAffiliationOverride || profile.careerAffiliationOverride
+                || profile.publicReputation < 0 || profile.morality < 50 || profile.greed >= 50) return;
+        var person = state.registration(profile.hunterId);
+        var citizen = countries.citizen(profile.hunterId);
+        if (person == null || person.player() || person.concealed() || person.status() != LicenseStatus.ACTIVE
+                || citizen == null || !citizen.active() || citizen.residence() != person.country()
+                || state.crimeIntensity() > 0 && state.wanted(profile.hunterId, person.country(), countries, cycle)
+                || !PowerPolicyServer.authorityHealthy(server)) return;
+        var holder = PowerHolder.nativeHunter(profile.hunterId);
+        var known = PowerPolicyServer.authorityLedger(server).knownDiscoveries(holder);
+        var next = known.stream().filter(discovery -> !state.authorityDisclosed(discovery.event()))
+                .min(Comparator.comparingLong(com.huntersandgates.policy.AuthorityLedger.KnownDiscovery::discoveredAt)
+                        .thenComparing(com.huntersandgates.policy.AuthorityLedger.KnownDiscovery::event)).orElse(null);
+        if (next == null) return;
+        var services = SocietyServices.state(server);
+        if (services == null || services.civic() != state || SocietyServices.nativeData(server) != data
+                || com.huntersandgates.society.commerce.CommerceService.securityReserved(profile.hunterId)) return;
+        var journey = services.cityLife().hunterJourney(profile.hunterId);
+        if (journey != null && !journey.terminal()) return;
+        if (state.discloseAuthorityDiscovery(next.event(), holder, person.country(), cycle))
+            SocietyServices.changed(server);
+    }
+
     /** Opt-in report from the original finder, never the buyer, a private Monarch claim or a client-supplied proof. */
     public static DiscoveryDisclosureResult discloseAuthorityDiscovery(ServerPlayer player, UUID discovery) {
         MinecraftServer server = player.getServer(); requireThread(server);
@@ -324,7 +359,7 @@ public final class CivicService {
         if (state.authorityDisclosed(discovery))
             return new DiscoveryDisclosureResult(false, "This original discovery was already disclosed.");
         var data = SocietyServices.nativeData(server); long cycle = data.getSimulationCycle();
-        if (cycle < 0 || !state.discloseAuthorityDiscovery(discovery, player.getUUID(), person.country(), cycle))
+        if (cycle < 0 || !state.discloseAuthorityDiscovery(discovery, holder, person.country(), cycle))
             return new DiscoveryDisclosureResult(false, "The civic report cannot be accepted at the current cycle or capacity.");
         SocietyServices.changed(server);
         return new DiscoveryDisclosureResult(true, "Your verified discovery was recorded in public Association news and research. Fragment type, current owner and private powers remain undisclosed.");

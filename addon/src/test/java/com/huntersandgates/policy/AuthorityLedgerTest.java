@@ -10,6 +10,24 @@ import static com.huntersandgates.policy.AuthorityLedgerFixtures.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class AuthorityLedgerTest {
+    @Test void knownNpcDiscoveriesStayWithTheOriginalTypedFinderAcrossTransfersAndSnapshots() {
+        var finder = PowerHolder.nativeHunter(id(80));
+        var nativeLot = new Custody(CustodyKind.HUNTER_LOT, finder.id(), id(81));
+        var pending = AuthorityLedger.empty().prepareDiscovery(PROOF, FRAGMENT, "judgment", nativeLot, ISSUE);
+        assertTrue(pending.knownDiscoveries(finder).isEmpty());
+        var issued = pending.commit(ISSUE, ISSUE_RECEIPT, 101);
+        var expected = java.util.List.of(new KnownDiscovery(PROOF.event(), "judgment", PROOF.tick()));
+        assertEquals(expected, issued.knownDiscoveries(finder));
+        assertSame(issued.knownDiscoveries(finder), issued.knownDiscoveries(finder));
+        assertTrue(pending.knownDiscoveries(finder).isEmpty());
+        assertTrue(issued.knownDiscoveries(PowerHolder.player(finder.id())).isEmpty());
+        assertTrue(issued.knownDiscoveries(PowerHolder.entityHunter(finder.id())).isEmpty());
+        var moved = issued.prepareTransfer(id(82), FRAGMENT, 1, nativeLot, GUILD_LOT, 110)
+                .commit(id(82), id(83), 111);
+        assertEquals(expected, moved.knownDiscoveries(finder));
+        assertTrue(moved.knownDiscoveries(PowerHolder.nativeHunter(GUILD_LOT.owner())).isEmpty());
+    }
+
     @Test void privateDiscoveryResearchRequiresCommittedOriginalIssuance() {
         assertTrue(AuthorityLedger.empty().knownDiscoveries(PLAYER).isEmpty());
         assertTrue(AuthorityLedger.empty().discoverNone(PROOF).knownDiscoveries(PLAYER).isEmpty());

@@ -4,6 +4,7 @@ import com.google.gson.JsonParser;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.policy.PowerHolder;
 import com.huntersandgates.society.civic.CivicState.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -24,12 +25,12 @@ final class CivicStateTest {
         state.observe(WITNESS,true,"Player",0,"S",LicenseStatus.ACTIVE,0);
         state.observe(HUNTER,false,"NPC",0,"A",LicenseStatus.ACTIVE,0);
         assertEquals(3, JsonParser.parseString(state.toJson()).getAsJsonObject().get("schema").getAsInt());
-        assertFalse(state.discloseAuthorityDiscovery(discovery,HUNTER,0,1));
-        assertFalse(state.discloseAuthorityDiscovery(discovery,WITNESS,1,1));
+        assertFalse(state.discloseAuthorityDiscovery(discovery,PowerHolder.player(HUNTER),0,1));
+        assertFalse(state.discloseAuthorityDiscovery(discovery,PowerHolder.player(WITNESS),1,1));
         state.conceal(WITNESS,true);
-        assertFalse(state.discloseAuthorityDiscovery(discovery,WITNESS,0,1));
+        assertFalse(state.discloseAuthorityDiscovery(discovery,PowerHolder.player(WITNESS),0,1));
         state.conceal(WITNESS,false);
-        assertTrue(state.discloseAuthorityDiscovery(discovery,WITNESS,0,1));
+        assertTrue(state.discloseAuthorityDiscovery(discovery,PowerHolder.player(WITNESS),0,1));
         assertEquals(1,state.registration(WITNESS).discoveries());
         assertEquals(1,state.news().size());
         var headline = state.news().getFirst();
@@ -37,7 +38,7 @@ final class CivicStateTest {
         assertEquals("Disclosed a verified Authority Fragment discovery.",headline.detail());
         assertTrue(headline.verified()); assertFalse(headline.anonymous());
         assertFalse(state.toJson().contains(discovery.toString()),"Private discovery ID is not published or stored by civic");
-        assertFalse(state.discloseAuthorityDiscovery(discovery,WITNESS,0,2));
+        assertFalse(state.discloseAuthorityDiscovery(discovery,PowerHolder.player(WITNESS),0,2));
 
         var saved = JsonParser.parseString(state.toJson()).getAsJsonObject();
         assertEquals(4,saved.get("schema").getAsInt());
@@ -48,7 +49,7 @@ final class CivicStateTest {
         saved.add("news",new com.google.gson.JsonArray());
         var restored = CivicState.fromJson(saved.toString());
         assertTrue(restored.authorityDisclosed(discovery));
-        assertFalse(restored.discloseAuthorityDiscovery(discovery,WITNESS,0,200));
+        assertFalse(restored.discloseAuthorityDiscovery(discovery,PowerHolder.player(WITNESS),0,200));
         assertEquals(1,restored.registration(WITNESS).discoveries());
         assertTrue(restored.news().isEmpty());
 
@@ -62,6 +63,34 @@ final class CivicStateTest {
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(unknown.toString()));
         var missing = saved.deepCopy(); missing.remove("authorityDisclosures");
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));
+    }
+
+    @Test void nativeNpcDisclosureUsesTypedIdentityAndOneReportPerDayAcrossReload() {
+        var state = new CivicState();
+        state.observe(HUNTER,false,"NPC",0,"A",LicenseStatus.ACTIVE,0);
+        state.observe(WITNESS,true,"Player",0,"S",LicenseStatus.ACTIVE,0);
+        var holder = PowerHolder.nativeHunter(HUNTER);
+        UUID first = new UUID(31, 910), second = new UUID(31, 911);
+        assertFalse(state.discloseAuthorityDiscovery(first, PowerHolder.player(HUNTER), 0, 1));
+        assertFalse(state.discloseAuthorityDiscovery(first, PowerHolder.nativeHunter(WITNESS), 0, 1));
+        assertFalse(state.discloseAuthorityDiscovery(first, PowerHolder.entityHunter(HUNTER), 0, 1));
+        state.conceal(HUNTER,true);
+        assertFalse(state.discloseAuthorityDiscovery(first, holder, 0, 1));
+        state.conceal(HUNTER,false);
+        assertTrue(state.discloseAuthorityDiscovery(first, holder, 0, 1));
+        assertFalse(state.discloseAuthorityDiscovery(second, holder, 0, 1));
+        var restored = CivicState.fromJson(state.toJson());
+        assertFalse(restored.discloseAuthorityDiscovery(first, holder, 0, 2));
+        assertFalse(restored.discloseAuthorityDiscovery(second, holder, 0, 1));
+        assertTrue(restored.discloseAuthorityDiscovery(second, holder, 0, 2));
+        assertEquals(2, restored.registration(HUNTER).discoveries());
+        assertEquals(2, restored.news().size());
+        assertEquals(restored.toJson(), CivicState.fromJson(restored.toJson()).toJson());
+        var duplicateDay = JsonParser.parseString(restored.toJson()).getAsJsonObject();
+        duplicateDay.getAsJsonArray("authorityDisclosures").get(1).getAsJsonObject().addProperty("cycle",1);
+        duplicateDay.getAsJsonArray("events").get(1).getAsJsonObject().addProperty("cycle",1);
+        duplicateDay.getAsJsonArray("news").get(1).getAsJsonObject().addProperty("cycle",1);
+        assertThrows(IllegalArgumentException.class, () -> CivicState.fromJson(duplicateDay.toString()));
     }
 
     @Test void onlyUnambiguousActualPublicStaffReceiveDepartmentNameplates() {

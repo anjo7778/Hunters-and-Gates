@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
  * demand. The existing Society save owns funding, workforce and custody;
  * InfrastructureGeneration owns every block write and final readiness. */
 public final class CityDevelopment {
+    private static final double WORK_ARRIVAL_RADIUS=.25;
     private CityDevelopment(){}
     public static boolean serviceReady(ServerLevel level,String id){
         var f=InfrastructureServer.facility(level,id).orElse(null);
@@ -250,16 +251,17 @@ public final class CityDevelopment {
             // route before the existing movement owner requests this stance.
             var path=body.getNavigation().getPath();
             if(path!=null&&!path.getTarget().equals(best))body.getNavigation().stop();
-            HunterCityTravel.navigateTransit(level,body,best,.25);
+            HunterCityTravel.navigateTransit(level,body,best,WORK_ARRIVAL_RADIUS);
         }else body.getNavigation().stop();
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
         if(!loaded(level,target))return null;
         var feet=body.blockPosition();
+        boolean attended=present(level,body,block);
         // Already attended work needs no travel, including a native body
         // positioned on supported ground before its first physics tick.
         if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
-                &&present(level,body,block))return feet;
+                &&attended)return feet;
         var candidates=new ArrayList<BlockPos>();
         // Corner work can be attended from an interior diagonal floor even
         // when the cardinal lines contain walls or exterior forecourts.
@@ -268,6 +270,10 @@ public final class CityDevelopment {
             var pos=block.offset(dx,rise,dz);
             if(!target.footprint().contains(pos.getX(),pos.getZ())||!CityLifeService.safeSpawn(level,pos,body)
                     ||Vec3.atBottomCenterOf(pos).distanceToSqr(Vec3.atCenterOf(block))>36)continue;
+            // An ideal center can see past a glass corner while the actual
+            // eye is still blocked inside native arrival tolerance. That
+            // already-arrived stance cannot move this body into attendance.
+            if(!attended&&body.distanceToSqr(Vec3.atBottomCenterOf(pos))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)continue;
             var eye=Vec3.atBottomCenterOf(pos).add(0,body.getEyeHeight(),0);
             var hit=level.clip(new ClipContext(eye,Vec3.atCenterOf(block),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
             if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(block))continue;

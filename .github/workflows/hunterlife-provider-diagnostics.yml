@@ -1,0 +1,74 @@
+name: HunterLife provider conflict diagnostics
+
+on:
+  push:
+    branches: ['checkpoint/slr-hunterlife-provider-diagnostics']
+    paths:
+      - '.github/workflows/hunterlife-provider-diagnostics.yml'
+      - 'addon/hunterlife-dependency-trial.audit.json'
+      - 'tools/prepare_hunterlife_trial.py'
+      - 'tools/verify_hunterlife_native.py'
+      - 'tests/test_hunterlife_provider_diagnostics.py'
+      - 'addon/build.gradle'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    if: github.ref == 'refs/heads/checkpoint/slr-hunterlife-provider-diagnostics'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [hunterlife-providers, hunterlife-revive, hunterlife-mca, hunterlife-crime]
+    env:
+      PROFILE: ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Offline audit and evidence controls
+        run: |
+          python -m unittest discover -s tests -p 'test_hunterlife*.py' -v
+          python -m unittest discover -s tests -p 'test_slr_addon*.py' -v
+      - name: Verify recursive dependency presence and exact bytes
+        run: python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
+      - name: Prepare exact baseline
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+      - name: Same-source baseline native GameTests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+      - name: Full native regression with exact provider subset (HunterLife absent)
+        working-directory: addon
+        run: |
+          ./gradlew --no-daemon -PfullPackRuntime=true "-PslrAddonTrial=$PROFILE" \
+            "-PhunterLifeTrialDir=$RUNNER_TEMP/hunterlife-trial" runGameTestServer
+      - name: Require unchanged native coverage and exact loaded provider hashes
+        run: |
+          python tools/verify_hunterlife_native.py --source "$GITHUB_SHA" --profile "$PROFILE" > "$RUNNER_TEMP/hunterlife-native.json"
+          cat "$RUNNER_TEMP/hunterlife-native.json"
+      - name: Retain evidence only, never mod JARs or worlds
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hunterlife-providers-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
+            ${{ runner.temp }}/hunterlife-native.json
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/family-evidence.json
+            addon/build/slr-addon-gametest-*/gametest-results.xml
+            addon/build/slr-addon-gametest-*/family-evidence.json
+          if-no-files-found: warn

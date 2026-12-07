@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.client.mixin",
+  "plugin": "com.huntersandgates.test.client.mixin.NativeAuraObservationMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["NativeAuraWispObservationMixin", "NativeAuraSmokeObservationMixin"],
+  "injectors": {"defaultRequire": 1}
+}

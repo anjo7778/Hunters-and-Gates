@@ -52,6 +52,25 @@ def make_jar(extra=None, metadata=METADATA, bytecode=CLASS):
     return stream.getvalue()
 
 
+SLR_COMPAT_PROVIDERS = {
+    "huntersgates.mca_revive.mixins.json": ["mcacrime", "playerrevive"],
+    "huntersgates.mca_population.mixins.json": ["mca", "hunter_society"],
+    "huntersgates.hunterlife.mixins.json": ["hunterbond", "hunter_society"],
+    "huntersgates.slr_aura.mixins.json": ["slr_aura", "sololeveling"],
+}
+
+
+def compatibility_fixture(name):
+    resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+    config = json.loads((resources / name).read_bytes())
+    classes = [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]
+    files = {item.replace(".", "/") + ".class": CLASS for item in classes}
+    files[name] = json.dumps(config)
+    metadata = (METADATA + '\n[[mixins]]\nconfig="' + name + '"\nrequiredMods='
+                + json.dumps(SLR_COMPAT_PROVIDERS[name]) + '\n')
+    return files, metadata, config
+
+
 class FakeGitHub:
     """In-memory release API: tests never contact GitHub or publish anything."""
     def __init__(self):
@@ -274,6 +293,9 @@ class ReleaseTests(unittest.TestCase):
         config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
+        for name in SLR_COMPAT_PROVIDERS:
+            compatibility_files, _, _ = compatibility_fixture(name)
+            files.update(compatibility_files)
         release.inspect_jar(make_jar(files, metadata), VERSION)
 
     def test_every_bundled_native_mixin_rejects_duplicate_keys_and_class_entries(self):
@@ -287,6 +309,9 @@ class ReleaseTests(unittest.TestCase):
         lost = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [lost["plugin"]] + [lost["package"] + "." + item for item in lost["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
+        for name in SLR_COMPAT_PROVIDERS:
+            compatibility_files, _, _ = compatibility_fixture(name)
+            files.update(compatibility_files)
         release.inspect_jar(make_jar(files, metadata), VERSION)
         for name in sorted(release.REVIEWED_MIXIN_DECLARATIONS):
             config = json.loads(files[name])
@@ -300,6 +325,60 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(config=name, kind="duplicate native class"), self.assertRaisesRegex(
                     release.ReleaseError, "Duplicate addon mixin class declaration"):
                 release.inspect_jar(make_jar(dict(files, **{name: json.dumps(config)}), metadata), VERSION)
+
+    def test_slr_compatibility_configs_require_exact_owned_classes_and_metadata(self):
+        for name in SLR_COMPAT_PROVIDERS:
+            files, metadata, _ = compatibility_fixture(name)
+            with self.subTest(config=name):
+                release.inspect_jar(make_jar(files, metadata), VERSION)
+            for missing in files:
+                with self.subTest(config=name, missing=missing), self.assertRaisesRegex(
+                        release.ReleaseError, "SLR compatibility"):
+                    release.inspect_jar(make_jar({key: value for key, value in files.items() if key != missing}, metadata), VERSION)
+            with self.subTest(config=name, missing="metadata"), self.assertRaisesRegex(
+                    release.ReleaseError, "SLR compatibility"):
+                release.inspect_jar(make_jar(files, METADATA), VERSION)
+
+    def test_slr_compatibility_configs_reject_changed_hooks_plugins_and_injector_types(self):
+        for name in SLR_COMPAT_PROVIDERS:
+            files, metadata, config = compatibility_fixture(name)
+            changes = (dict(config, required=False), dict(config, required=1),
+                       dict(config, plugin=config["plugin"] + "Other"),
+                       dict(config, mixins=config["mixins"] + ["UnreviewedMixin"]),
+                       dict(config, client=["UnreviewedClientMixin"]),
+                       dict(config, injectors={"defaultRequire": 0}),
+                       dict(config, injectors={"defaultRequire": True}),
+                       {key: value for key, value in config.items() if key != "injectors"})
+            for changed in changes:
+                with self.subTest(config=name, changed=changed), self.assertRaisesRegex(
+                        release.ReleaseError, "SLR compatibility"):
+                    release.inspect_jar(make_jar(dict(files, **{name: json.dumps(changed)}), metadata), VERSION)
+
+    def test_slr_compatibility_configs_reject_changed_or_duplicate_provider_conditions(self):
+        for name, providers in SLR_COMPAT_PROVIDERS.items():
+            files, metadata, _ = compatibility_fixture(name)
+            conditions = ([], providers[:1], providers + ["unexpected"], providers + providers[:1],
+                          ["unexpected", providers[1]], providers[0])
+            for changed in conditions:
+                altered = metadata.replace(json.dumps(providers), json.dumps(changed))
+                with self.subTest(config=name, providers=changed), self.assertRaisesRegex(
+                        release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                    release.inspect_jar(make_jar(files, altered), VERSION)
+            with self.subTest(config=name, duplicate=True), self.assertRaisesRegex(
+                    release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                release.inspect_jar(make_jar(files, metadata + metadata[len(METADATA):]), VERSION)
+
+    def test_slr_compatibility_configs_reject_duplicate_json_keys_and_unreviewed_root_paths(self):
+        for name in SLR_COMPAT_PROVIDERS:
+            files, metadata, config = compatibility_fixture(name)
+            duplicate = json.dumps(config).replace('"required": true', '"required": true, "required": true')
+            with self.subTest(config=name, duplicate=True), self.assertRaisesRegex(
+                    release.ReleaseError, "Duplicate addon mixin configuration key"):
+                release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata), VERSION)
+            unreviewed = name.replace(".mixins.json", ".test.mixins.json")
+            with self.subTest(config=name, unreviewed=unreviewed), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar(dict(files, **{unreviewed: json.dumps(config)}), metadata), VERSION)
 
     def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
         declarations = (

@@ -73,6 +73,17 @@ public final class FoodRuntime {
             return saved;
         });
     }
+    /** Existing ownership only, including disabled ledgers and admission before ServerStarted. */
+    public static FoodSavedData existingData(MinecraftServer server){
+        requireThread(server);
+        var active=ACTIVE.get(server);
+        if(active!=null)return active;
+        var level=server.overworld();
+        // get loads an existing native save but never invokes the missing-data
+        // constructor used by computeIfAbsent, and never enables the controller.
+        return level==null?null:level.getDataStorage().get(
+                new SavedData.Factory<>(FoodSavedData::new,FoodSavedData::load),FoodSavedData.NAME);
+    }
     public static boolean enabled(MinecraftServer server){
         if(server==null||!server.isSameThread())return false;
         var saved=ACTIVE.get(server);return saved!=null&&saved.healthy()&&saved.settings.enabled();

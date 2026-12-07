@@ -166,7 +166,11 @@ history, stale source rejection, actual retreat movement, native coalition and
 clearance ownership, all species renderers, public Association cards and a real
 save/disconnect/rejoin of an injured production sentry.
 
-The saturated schema-9 fixture round-trips 1,425,470 bytes, below the 4 MB ceiling.
+The historical saturated schema-9 fixture round-trips 1,425,470 bytes. Schema 11
+also preserves bounded group knowledge and every retained elite objective
+history; the combined capacity fixture exceeds the former 4 MB ceiling. Its
+finite checkpoint ceiling is 8,000,000 bytes, with strict oversize rejection and
+exact round-trip checks for both ledgers.
 The 360-day / 1,024-region simulation fixture retained 30,182 managed members in
 a 349,556-byte checkpoint before adding the fixed-size civil episode field.
 These are bounded Java simulation measurements, not Minecraft FPS or a human

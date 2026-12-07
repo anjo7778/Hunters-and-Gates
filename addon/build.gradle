@@ -77,6 +77,8 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// Local diagnostic profile; release evidence still requires the complete native suites.
+def intelligenceOnly = providers.gradleProperty('intelligenceOnly').map { it.toBoolean() }.getOrElse(false)
 // Separate opt-in fixture. Never modifies the managed pack or its delivery pins.
 def foodRuntime = providers.gradleProperty('foodRuntime').map { it.toBoolean() }.getOrElse(false)
 // Dedicated food CI can exercise every food regression without loading the
@@ -168,7 +170,9 @@ def phase4CurrencyTests = currencyTestsOnly && fullPackRuntime && cityRuntime &&
 if ((currencyCandidate || taczCandidate != null) &&
         (foodRuntime || foodTestsOnly || currencyRuntime || currencyTestsOnly))
     throw new GradleException('Keep optional candidate trials separate from food and currency runtime fixtures.')
-def gameTestDirectory = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+if (intelligenceOnly && (focusedEconomyTests || currencyCandidate || taczCandidate != null))
+    throw new GradleException('Keep the focused intelligence profile separate from economy and optional candidate fixtures.')
+def gameTestDirectory = intelligenceOnly ? (withoutSociety ? 'intelligence-without-society' : 'intelligence-world') : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
         currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
@@ -183,7 +187,8 @@ def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (foodRuntime ? '-food-mods' : '-no-food-mods') +
         (currencyRuntime ? '-currency-mod' : '-no-currency-mod') + '-' + currencyBackend +
         (currencyTestsOnly ? '-currency-tests' : foodTestsOnly ? '-food-tests' : '-baseline') +
-        (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz') +
+        (intelligenceOnly ? '-intelligence-only' : '')
 def focusedClasses = 'gameTest-' + gameTestProfile
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
@@ -252,6 +257,9 @@ sourceSets {
         if (!phase4CurrencyTests) java.exclude '**/CreditsPhase4GameTests.java'
         if (!currencyRuntime || focusedEconomyTests || withoutSociety || !(currencyBackend in ['preserve', 'legacy']))
             java.exclude '**/LegacyCurrency*GameTests.java'
+        if (intelligenceOnly) java.exclude { details ->
+            details.name.endsWith('GameTests.java') && !details.name.endsWith('IntelligenceGameTests.java')
+        }
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
@@ -597,6 +605,16 @@ neoForge {
             systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
             systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
             programArguments.addAll('--username', 'HG_Food_Test', '--width', '960', '--height', '540')
+        }
+        npcLocomotionSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('npc-locomotion-world').get().asFile
+            systemProperty 'huntersgates.npcLocomotionSmoke', 'true'
+            systemProperty 'huntersgates.npcLocomotionSource', providers.gradleProperty('npcLocomotionSource')
+                    .getOrElse(providers.environmentVariable('GITHUB_SHA').getOrElse('local'))
+            programArguments.addAll('--username', 'HG_Npc_Test', '--width', '1280', '--height', '720')
         }
         cityClientSmoke {
             client()
@@ -1253,6 +1271,31 @@ def prepareFoodClientEnvironment = tasks.register('prepareFoodClientEnvironment'
     }
 }
 tasks.named('runFoodClientSmoke').configure { dependsOn prepareFoodClientEnvironment }
+def prepareNpcLocomotionEnvironment = tasks.register('prepareNpcLocomotionEnvironment') {
+    group = 'verification'
+    description = 'Prepares an isolated rendered NPC locomotion fixture without changing launcher profiles.'
+    doLast {
+        if (!fullPackRuntime) throw new GradleException('NPC locomotion smoke requires -PfullPackRuntime=true.')
+        def directory = layout.buildDirectory.dir('npc-locomotion-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes NPC locomotion directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+
+tasks.named('runNpcLocomotionSmoke').configure {
+    dependsOn prepareNpcLocomotionEnvironment
+}
 
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
     group = 'verification'

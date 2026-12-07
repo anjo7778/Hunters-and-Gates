@@ -51,7 +51,9 @@ public final class MonsterDiplomacy {
         Relation next = new Relation(key.first, key.second, Math.max(-6, Math.min(6, trust + change)),
                 prior == null ? day : prior.firstDay, day, prior == null ? 1 : prior.meetings + 1,
                 prior == null ? shared : Math.min(Long.MAX_VALUE - shared, prior.suppliesShared) + shared);
-        relations.put(key, next); return next;
+        relations.put(key, next);
+        if (next.stance()==Stance.COOPERATIVE) state.shareGroupKnowledge(a,b,day);
+        return next;
     }
     void write(DataOutputStream out) throws IOException {
         out.writeInt(relations.size());

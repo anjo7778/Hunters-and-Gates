@@ -75,6 +75,12 @@ public final class PowerOperations {
                 (state.spec.type()==PowerCatalog.Operator.DASH||state.spec.type()==PowerCatalog.Operator.PHASE)
                         &&!expired(target,state));
     }
+    /** Read-only movement ownership for native AI; intelligence cannot override an active control lease. */
+    public static boolean movementControlled(LivingEntity actor){
+        if(externalMotionBlocked(actor))return true;
+        var control=CONTROLS.get(actor);
+        return control!=null&&valid(actor,control)&&Set.of("root","stasis","tether","suppress","pull","metal_pull","lift","confuse","interrupt").contains(control.mode);
+    }
     private static boolean add(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||STATES.size()>=256)return false;
         if((spec.type()==PowerCatalog.Operator.DASH||spec.type()==PowerCatalog.Operator.PORTAL)&&!mayAdvance(actor))return false;

@@ -165,7 +165,8 @@ public final class MonsterCampaigns {
         var mission = state.expedition(home).orElse(null);
         if (c.extinct()) objective = Objective.EXTINCT;
         else if (mission != null && mission.status() == MonsterExpeditions.Status.OCCUPYING) { objective = Objective.OCCUPY; target = mission.target(); }
-        else if (state.occupied(home) || state.strategy(home).orElseThrow().alert() >= 50) objective = Objective.DEFEND;
+        else if (state.occupied(home) || state.strategy(home).orElseThrow().alert() >= 50
+                || state.preparingDefense(home,day)) objective = Objective.DEFEND;
         else if (ruined(home) || scarcity >= 3) objective = Objective.RECOVER;
         else if (mission != null && mission.kind() == MonsterExpeditions.Kind.RAID && mission.active()) { objective = Objective.CONQUER; target = mission.target(); }
         else if (c.stage() >= 2 && c.species().colonizes && c.workers() >= 24) objective = Objective.EXPAND;

@@ -57,10 +57,24 @@ public final class CityLifeCommands {
         root.then(Commands.literal("equipment").then(facility().executes(ctx->equipmentCounter(ctx.getSource().getPlayerOrException(),id(ctx)))));
         root.then(Commands.literal("equipmentbuy").then(Commands.argument("token",UuidArgument.uuid())
                 .then(Commands.argument("row",IntegerArgumentType.integer(0,CityEquipmentCounter.MAX_ROWS-1)).executes(ctx->{
-                    var result=CityEquipmentCounter.purchase(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"token"),IntegerArgumentType.getInteger(ctx,"row"));
-                    if(result.ok())ctx.getSource().sendSuccess(()->Component.literal(result.message()),false);
+                    var player=ctx.getSource().getPlayerOrException();var token=UuidArgument.getUuid(ctx,"token");
+                    var facility=CityEquipmentCounter.quotedFacility(player,token);
+                    var result=CityEquipmentCounter.purchase(player,token,IntegerArgumentType.getInteger(ctx,"row"));
+                    if(result.ok()){
+                        ctx.getSource().sendSuccess(()->Component.literal(result.message()),false);
+                        if(result.id()!=null)facility.ifPresent(id->player.sendSystemMessage(button("[Collect purchased item]",
+                                "/huntercity equipmentclaim "+quote(id)+" "+result.id())));
+                    }
                     else ctx.getSource().sendFailure(Component.literal(result.message()));return result.ok()?1:0;
                 }))));
+        root.then(Commands.literal("equipmentclaim").then(facility().then(Commands.argument("lot",UuidArgument.uuid()).executes(ctx->{
+            var player=ctx.getSource().getPlayerOrException();var facility=id(ctx);
+            var result=CityEquipmentCounter.collect(player,facility,UuidArgument.getUuid(ctx,"lot"));
+            if(result.ok())ctx.getSource().sendSuccess(()->Component.literal(result.message()),false);
+            else ctx.getSource().sendFailure(Component.literal(result.message()));
+            player.sendSystemMessage(button("[Refresh counter]","/huntercity equipment "+quote(facility)));
+            return result.ok()?1:0;
+        }))));
         var freight=Commands.literal("freight").executes(ctx->parcels(ctx.getSource().getPlayerOrException()));
         freight.then(Commands.literal("claim").then(Commands.argument("parcel",UuidArgument.uuid()).executes(ctx->result(ctx.getSource(),CityFreightService.claim(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"parcel"))))));
         freight.then(Commands.literal("cancel").then(Commands.argument("parcel",UuidArgument.uuid()).executes(ctx->result(ctx.getSource(),CityFreightService.cancel(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"parcel"))))));
@@ -111,6 +125,13 @@ public final class CityLifeCommands {
                     +" · "+row.totalPrice()+" gold"));
             if(view.token()!=null)player.sendSystemMessage(button("[Buy entire original stack · "+row.totalPrice()+" gold]",
                     "/huntercity equipmentbuy "+view.token()+" "+i));
+        }
+        if(view.open()){
+            player.sendSystemMessage(Component.literal("Your shared Market warehouse · "+(view.pickups().isEmpty()
+                    ?"no items ready for collection.":"up to 16 items ready for collection at this counter.")));
+            for(var pickup:view.pickups())player.sendSystemMessage(button("[Collect · "+pickup.title()+"]",
+                    "/huntercity equipmentclaim "+quote(id)+" "+pickup.id()));
+            player.sendSystemMessage(button("[Refresh counter]","/huntercity equipment "+quote(id)));
         }
         return view.open()?1:0;
     }

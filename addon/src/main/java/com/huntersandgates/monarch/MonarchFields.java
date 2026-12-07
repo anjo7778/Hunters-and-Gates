@@ -32,9 +32,12 @@ public final class MonarchFields {
     private boolean seeded;
     private final MonarchPlagueRecovery recovery=new MonarchPlagueRecovery();
     private int repairReserve;
+    private final boolean maintenanceLearned;
 
     private MonarchFields(LivingEntity actor,PowerEngine.StepLease lease){
         this.actor=actor;this.lease=lease;level=(ServerLevel)actor.level();
+        maintenanceLearned=MonarchTechniques.CREATION_WORKSHOP.equals(lease.abilityId())
+                &&MonarchResearch.has(actor,MonarchResearch.CREATION_ARTIFICER);
         repairReserve=MonarchTechniques.CREATION_WORKSHOP.equals(lease.abilityId())
                 ?Math.min(48,lease.step().integer("amount",24)+(MonarchResearch.has(actor,MonarchResearch.CREATION_WORKSHOP)?12:0)):-1;
     }
@@ -149,7 +152,14 @@ public final class MonarchFields {
         }
         positions.keySet().retainAll(present);
     }
+    private static List<LivingEntity> repairableGuardians(LivingEntity actor,double range){
+        return PowerRuntime.livePaidCreationGuardians(actor).stream()
+                .filter(body->body.distanceToSqr(actor)<=range*range&&PowerCombat.hasLoadedLineOfSight(actor,body)
+                        &&MonarchCreationRepairRules.healthForBudget(4,body.getHealth(),body.getMaxHealth())>0).toList();
+    }
     public static boolean hasRepairTarget(LivingEntity actor,double range){
+        if(MonarchResearch.has(actor,MonarchResearch.CREATION_ARTIFICER)
+                &&!repairableGuardians(actor,range).isEmpty())return true;
         return PowerTargets.allies(actor,range).stream().anyMatch(ally->{
             for(var stack:ally.getAllSlots())if(stack.isDamageableItem()&&stack.getDamageValue()>0)return true;
             return false;
@@ -157,7 +167,24 @@ public final class MonarchFields {
     }
     private void workshop(){
         int budget=Math.min(4,repairReserve),repaired=0;
-        for(var ally:PowerTargets.allies(actor,lease.step().number("radius",6))){
+        double range=lease.step().number("radius",6);
+        // Artificer maintenance spends the same finite pool as equipment, never a second healing reserve.
+        if(maintenanceLearned&&MonarchResearch.has(actor,MonarchResearch.CREATION_ARTIFICER)
+                &&PowerRuntime.ownsPaidMonarchField(actor,lease,this)){
+            for(var body:repairableGuardians(actor,range)){
+                if(!live()||budget<2||!PowerRuntime.livePaidCreationGuardians(actor).contains(body)
+                        ||body.distanceToSqr(actor)>range*range||!PowerCombat.hasLoadedLineOfSight(actor,body))break;
+                int restored=MonarchCreationRepairRules.healthForBudget(budget,body.getHealth(),body.getMaxHealth());
+                if(restored<=0)continue;
+                // Mechanical maintenance of a verified construct, not a heal spell or mastery source.
+                int spent=MonarchCreationRepairRules.unitsForHealth(restored);
+                budget-=spent;repairReserve-=spent;
+                body.setHealth(body.getHealth()+restored);
+                com.huntersandgates.entity.PowerEffectEntity.spawn(actor,lease.abilityId(),com.huntersandgates.entity.PowerEffectEntity.TETHER,
+                        actor.getEyePosition(),body.getEyePosition(),.05f,12);
+            }
+        }
+        for(var ally:PowerTargets.allies(actor,range)){
             if(!live()||budget<=0)break;
             int changed=0;
             for(var stack:ally.getAllSlots()){

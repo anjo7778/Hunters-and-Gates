@@ -82,6 +82,80 @@ public final class MonarchResourceAndRouteGameTests {
         });
     }
 
+    @GameTest(template = "formation_arena", batch = "monarch_creation_maintenance_locked", timeoutTicks = 330)
+    public static void guardianMaintenanceRequiresTheLearnedArtificerCertificate(GameTestHelper helper) {
+        maintenanceScene(helper, false);
+    }
+
+    @GameTest(template = "formation_arena", batch = "monarch_creation_maintenance_learned", timeoutTicks = 330)
+    public static void guardianMaintenanceSharesTheOriginalEquipmentRepairReserve(GameTestHelper helper) {
+        maintenanceScene(helper, true);
+    }
+
+    private static void maintenanceScene(GameTestHelper helper, boolean learned) {
+        var scene = new Scene(helper, "creation", MonarchTechniques.CREATION_WORKSHOP);
+        scene.guard(() -> {
+            scene.setup();
+            var player = scene.fixture.player;
+            var portfolio = PowerProgression.get(player).orElseThrow();
+            var progress = portfolio.families().get(scene.family);
+            var certificates = new HashSet<>(progress.completed());
+            certificates.add(MonarchResearch.CREATION_BLUEPRINT);
+            certificates.add(MonarchResearch.CREATION_WORKSHOP);
+            if (learned) certificates.add(MonarchResearch.CREATION_ARTIFICER);
+            helper.assertTrue(PowerProgression.updatePlayer(player, portfolio.revision(),
+                    portfolio.progress(scene.family, new FamilyProgress(progress.earned(), certificates,
+                            progress.evidence(), progress.legacyAbilities(), progress.lastOutcomeTick()))),
+                    "Explicit synthetic certificates isolate the learned benefit, not a natural progression playthrough");
+            helper.assertTrue(MonarchResearch.has(player, MonarchResearch.CREATION_ARTIFICER) == learned,
+                    "The qualified player has exactly the expected Artificer access");
+            for (var stack : player.getAllSlots()) if (stack.isDamageableItem()) stack.setDamageValue(0);
+            helper.assertTrue(scene.iron() == 0, "The disposable player has no pre-existing iron");
+            int slot = player.getInventory().getFreeSlot();
+            helper.assertTrue(slot >= 0, "Original finite material stock fits an inventory slot");
+            player.getInventory().setItem(slot, new ItemStack(Items.IRON_INGOT, 3));
+            player.getInventory().setChanged();
+            scene.paid(MonarchTechniques.CREATION_CONSTRUCT);
+            var guardian = scene.guardians().stream().findFirst().orElseThrow();
+            helper.assertTrue(guardian.getMaxHealth() == 64 && scene.iron() == 1
+                            && PowerRuntime.livePaidCreationGuardians(player).equals(List.of(guardian)),
+                    "One actual Blueprint guardian exists under its original paid material-funded source");
+            var sword = new ItemStack(Items.IRON_SWORD);
+            sword.setDamageValue(100);
+            scene.later(10, () -> {
+                scene.denied(MonarchTechniques.CREATION_WORKSHOP);
+                helper.assertTrue(scene.iron() == 1, "A pristine guardian and equipment cannot charge for empty maintenance");
+                // Controlled damage setup, not claimed as native hostile evidence.
+                guardian.setHealth(58);
+                if (!learned) {
+                    scene.denied(MonarchTechniques.CREATION_WORKSHOP);
+                    helper.assertTrue(scene.iron() == 1 && guardian.getHealth() == 58,
+                            "The damaged guardian alone cannot admit an unlearned repair field");
+                    player.setItemInHand(InteractionHand.MAIN_HAND, sword);
+                }
+                scene.paid(MonarchTechniques.CREATION_WORKSHOP);
+                helper.assertTrue(scene.iron() == 0 && PowerRuntime.hasPaidMonarchOutcomeSource(player, MonarchTechniques.CREATION_WORKSHOP),
+                        "Exactly one original iron ingot funds the actual workshop and its paid source is registered");
+            });
+            scene.later(80, () -> {
+                helper.assertTrue(guardian.getHealth() == (learned ? 64 : 58),
+                        "Only learned maintenance restores its own live guardian health through finite paid pulses");
+                if (learned) player.setItemInHand(InteractionHand.MAIN_HAND, sword);
+            });
+            scene.later(215, () -> {
+                helper.assertTrue(guardian.isAlive() && guardian.getHealth() == (learned ? 64 : 58)
+                                && sword.getDamageValue() == (learned ? 76 : 64) && scene.iron() == 0,
+                        "Six restored guardian health costs twelve of the original thirty-six repair units; the remainder repairs equipment");
+            });
+            scene.later(280, () -> {
+                helper.assertTrue(scene.guardians().isEmpty() && PowerRuntime.activeCount(player) == 0
+                                && scene.iron() == 0 && sword.getDamageValue() == (learned ? 76 : 64),
+                        "Both finite sources expire without material refunds, spare repairs or replacement bodies");
+                scene.finish();
+            });
+        });
+    }
+
     @GameTest(template = "formation_arena", batch = "monarch_void_paid_route", timeoutTicks = 760)
     public static void voidRoutesTravelAfterRealCooldownAndPreserveBlockedForeignAndFutureSaves(GameTestHelper helper) {
         var scene = new Scene(helper, "dimensional_manipulation", MonarchTechniques.VOID_ROUTE);

@@ -21,11 +21,12 @@ public final class MonarchResearch {
     public static final String PLAGUE_RECOVERY="monarch_plague_colony_recovery";
     public static final String CREATION_BLUEPRINT="monarch_creation_blueprint";
     public static final String CREATION_WORKSHOP="monarch_creation_workshop_craft";
+    public static final String CREATION_ARTIFICER="monarch_creation_field_artificer";
     public static final String VOID_FOLD="monarch_void_fold";
     public static final String VOID_BOUNDARY="monarch_void_boundary";
     private static final Map<String,String> FAMILIES=Map.of(
             PLAGUE_SYMBIOSIS,"poison",PLAGUE_ORGANISMS,"poison",PLAGUE_RECOVERY,"poison",
-            CREATION_BLUEPRINT,"creation",CREATION_WORKSHOP,"creation",
+            CREATION_BLUEPRINT,"creation",CREATION_WORKSHOP,"creation",CREATION_ARTIFICER,"creation",
             VOID_FOLD,"dimensional_manipulation",VOID_BOUNDARY,"dimensional_manipulation");
     private static final Map<String,List<MasteryChallenge>> CHALLENGES=Map.of(
             "plague",List.of(
@@ -34,7 +35,8 @@ public final class MonarchResearch {
                     challenge(PLAGUE_RECOVERY,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.PLAGUE_DOMAIN,12,4,3)),
             "creation",List.of(
                     challenge(CREATION_BLUEPRINT,MasteryEvidence.Kind.SUMMON_ASSIST,MonarchTechniques.CREATION_CONSTRUCT,12,3,3),
-                    challenge(CREATION_WORKSHOP,MasteryEvidence.Kind.REPAIR,MonarchTechniques.CREATION_WORKSHOP,8,1,3)),
+                    challenge(CREATION_WORKSHOP,MasteryEvidence.Kind.REPAIR,MonarchTechniques.CREATION_WORKSHOP,8,1,3),
+                    challenge(CREATION_ARTIFICER,MasteryEvidence.Kind.REPAIR,MonarchTechniques.CREATION_WORKSHOP,10,3,3)),
             "void",List.of(
                     challenge(VOID_FOLD,MasteryEvidence.Kind.TELEPORT,MonarchTechniques.VOID_ROUTE,8,2,3),
                     challenge(VOID_BOUNDARY,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.VOID_DOMAIN,12,3,3)));
@@ -74,6 +76,8 @@ public final class MonarchResearch {
         for(var challenge:added){
             if(challenge.id().equals(PLAGUE_RECOVERY)&&(!has(actor,PLAGUE_SYMBIOSIS)||!has(actor,PLAGUE_ORGANISMS)
                     ||!com.huntersandgates.platform.PowerRuntime.hasPaidMonarchOutcomeSource(actor,MonarchTechniques.PLAGUE_DOMAIN)))continue;
+            if(challenge.id().equals(CREATION_ARTIFICER)&&(!has(actor,CREATION_BLUEPRINT)||!has(actor,CREATION_WORKSHOP)
+                    ||!com.huntersandgates.platform.PowerRuntime.hasPaidMonarchOutcomeSource(actor,MonarchTechniques.CREATION_WORKSHOP)))continue;
             if(result.size()<64&&result.stream().noneMatch(c->c.id().equals(challenge.id())))result.add(challenge);
         }
         return List.copyOf(result);
@@ -86,6 +90,11 @@ public final class MonarchResearch {
                 ||!PowerProgression.owns(actor,"poison")||PowerProgression.earned(actor,"poison").ordinal()<PowerMastery.MASTER.ordinal()
                 ||PowerProgression.effective(actor,"poison").ordinal()<PowerMastery.MASTER.ordinal()
                 ||!has(actor,PLAGUE_SYMBIOSIS)||!has(actor,PLAGUE_ORGANISMS)))return false;
+        if(certificate.equals(CREATION_ARTIFICER)&&(actor.getServer()==null||!actor.getServer().isSameThread()
+                ||!PowerPolicyServer.healthy(actor.getServer())||MonarchNativeAccess.identity(actor).filter("creation"::equals).isEmpty()
+                ||!PowerProgression.owns(actor,"creation")||PowerProgression.earned(actor,"creation").ordinal()<PowerMastery.MASTER.ordinal()
+                ||PowerProgression.effective(actor,"creation").ordinal()<PowerMastery.MASTER.ordinal()
+                ||!has(actor,CREATION_BLUEPRINT)||!has(actor,CREATION_WORKSHOP)))return false;
         String family=FAMILIES.get(certificate);
         return family!=null&&PowerProgression.get(actor).map(p->p.families().get(family))
                 .map(p->p.completed().contains(certificate)).orElse(false);

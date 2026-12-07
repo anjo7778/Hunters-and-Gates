@@ -156,6 +156,15 @@ public final class PowerRuntime {
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
     }
+    /** Exact live material-funded guardians, not other summons or bodies with copied tags. */
+    public static List<LivingEntity> livePaidCreationGuardians(LivingEntity actor){
+        if(actor==null||!actor.isAlive()||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
+        var owned=liveOwnedSummons(actor);
+        return ACTIVE.getOrDefault(actor,List.of()).stream()
+                .filter(state->state.nativePaid&&state.spec.type()==PowerCatalog.Operator.SUMMON
+                        &&MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())&&valid(actor,state,level.getGameTime()))
+                .flatMap(state->state.summons.stream()).filter(owned::contains).distinct().toList();
+    }
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
         if(actor==null||effect==null||lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
@@ -254,8 +263,11 @@ public final class PowerRuntime {
             if(lease==null||material.isEmpty()||!material.get().ready()||!canStartTimed(actor,id)
                     ||!MonarchFields.hasRepairTarget(actor,spec.number("radius",6)))return false;
             return NativeCastCommits.afterCommit(actor,lease,receipt->{
-                if(paid(actor,lease,receipt)&&canStartTimed(actor,id)&&material.get().spend())
-                    timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease);
+                if(paid(actor,lease,receipt)&&canStartTimed(actor,id)&&material.get().spend()
+                        &&timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease)){
+                    for(var state:ACTIVE.getOrDefault(actor,List.of()))
+                        if(state.lease==lease&&state.spec.type()==PowerCatalog.Operator.AURA)state.nativePaid=true;
+                }
             });
         }
         if(SansAdvancedTechniqueRules.DOMINION.equals(id)){
@@ -530,7 +542,8 @@ public final class PowerRuntime {
                 if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
                     prepared.forEach(p->p.body().discard());return;
                 }
-                if(admitSummons(actor,id,spec,lease,prepared)&&roster){
+                if(admitSummons(actor,id,spec,lease,prepared)
+                        &&(roster||MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId()))){
                     // The original positive, unborrowed receipt was checked above. Only the
                     // successfully admitted SUMMON state of this exact lease becomes paid.
                     for(var state:ACTIVE.getOrDefault(actor,List.of()))

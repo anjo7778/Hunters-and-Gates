@@ -2025,7 +2025,12 @@ public final class NativeSocietyCityLifeGameTests {
         Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY,additional);
         }
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,FacilityKind...additional)throws Exception{
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,supplierTemplate,null,additional);
+        }
+        /** Explicit test-only reservation for fixtures which must not reuse a
+         * remote native inventory when the GameTest grid origin is recycled. */
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,BlockPos fixtureOrigin,FacilityKind...additional)throws Exception{
             this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
             this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -2033,8 +2038,8 @@ public final class NativeSocietyCityLifeGameTests {
             state=SocietyServices.state(level.getServer()).cityLife();
             var field=InfrastructureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);active=(Map<ServerLevel,InfrastructureSavedData>)field.get(null);oldInfrastructure=active.remove(level);
             if(!facilities)return;
-            int x=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512;
-            int z=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512;
+            int x=fixtureOrigin==null?100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512:fixtureOrigin.getX();
+            int z=fixtureOrigin==null?100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512:fixtureOrigin.getZ();
             home=facility(FacilityKind.PENTHOUSE,x,z);training=facility(FacilityKind.TRAINING_CENTER,x+64,z);
             workshop=facility(FacilityKind.WORKSHOP,x+144,z);hotel=facility(FacilityKind.HOTEL,x+208,z);
             shop=facility(FacilityKind.SHOP,x+256,z);hospital=facility(FacilityKind.HOSPITAL,x+304,z);

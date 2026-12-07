@@ -462,3 +462,38 @@ cobblestone intake; quote replay refusal; actual subsequent engineer recipe
 and pristine restoration; total funds conservation. The eight earlier cases
 remain required. No fresh compilation, native pass, naturally walked route or
 new process restart is claimed. Main, parents, installation and saves untouched.
+
+
+## Native fixture inventory isolation — successor review
+
+Stacked on exact PR #278 head `dd87af4d6443aa854b00b7d88fe375922be2f438`.
+At inspection the isolated furnace case passed on #272 and #276, as did
+the overlapping-damage regression on both. Other recent cases remain
+pending; full addon qualification is not established.
+
+The ordinary full-pack #270 run 47907550718, job 146935998836, reports
+`originalwaterdemandminesitsmissingironandwaitsfornativecooking` failed
+before its first work duty at the original assertion "Declared original
+native lockers begin empty." The same-block author operation does not
+reset an existing native barrel, and the shared remote coordinates are
+derived from the GameTest helper's modulo grid origin. Different cases
+may reuse that origin. This is a concrete fixture-isolation vulnerability;
+its exact causal relationship to the observed failure remains unconfirmed.
+
+The shared municipal water/workshop endpoint fixture now requests a
+unique bounded test-only remote lane per fixture instance. The existing
+base city fixture retains its original default address calculation for
+all other callers. Earlier native inventories are never cleared to meet
+the existing empty-stock assertion. That assertion retains both operands
+and now prints the two exact coordinates and their empty states on failure.
+An additional native regression creates two sequential fixtures with the
+same helper and verifies independent initialized stock and the earlier
+actual native inventory NBT unchanged. The original elapsed mining and
+native cooking case is also independently selected under its original
+ordinary full-pack runtime profile. The ten existing focused cases retain
+their full legacy city/transport profile and original assertions. No
+production code, native timing, economy, saved schema or deployment is
+changed. The new fixture addresses are a test-only design choice, bounded
+within the infrastructure coordinate limit. Compilation and fresh native
+validation are pending; no claims about other full-suite failures or
+citywide acceptance follow from this isolated correction.

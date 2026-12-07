@@ -115,14 +115,11 @@ final class MunicipalStorageRecovery {
         var source=workshop(level,state,job);var plan=InfrastructureServer.planFor(level).orElse(null);
         if(source==null||plan==null)return null;
         var donor=plan.facility(id).orElse(null);
-        return donor!=null&&reserveDonorKind(donor.kind().name())&&donor.municipalMaterialRepairPilot()
+        return donor!=null&&RepairMaterialPolicy.reserveDonorKind(donor.kind().name())&&donor.municipalMaterialRepairPilot()
                 &&donor.site().equals(source.site())&&!donor.id().equals(source.id())?donor:null;
     }
-    static boolean reserveDonorKind(String kind){
-        return java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(kind);
-    }
     private static boolean retailDonor(InfrastructurePlan.Facility donor){
-        return !donor.kind().name().equals("GOVERNMENT")&&reserveDonorKind(donor.kind().name());
+        return !donor.kind().name().equals("GOVERNMENT")&&RepairMaterialPolicy.reserveDonorKind(donor.kind().name());
     }
     private static BlockPos reserveBench(InfrastructurePlan.Facility donor){
         return new BlockPos(donor.footprint().minX()+8,donor.groundY()+1,donor.footprint().maxZ()-4);

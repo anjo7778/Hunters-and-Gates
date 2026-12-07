@@ -11,6 +11,7 @@ import com.huntersandgates.society.SocietyPowerAccess;
 import com.huntersandgates.monarch.MonarchCombatRules;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.monarch.MonarchFields;
+import com.huntersandgates.monarch.MonarchFormationRules;
 import com.huntersandgates.monarch.MonarchLineages;
 import com.huntersandgates.monarch.MonarchMaterials;
 import com.huntersandgates.monarch.MonarchResearch;
@@ -119,6 +120,14 @@ public final class PowerRuntime {
         return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.nativePaid
                 &&abilityId.equals(state.lease.abilityId())&&state.level==level
                 &&level.getGameTime()<state.until&&state.lease.valid(actor));
+    }
+    /** Command research is witnessed by a paid SUMMON step, not an adjacent form or fabricated invocation. */
+    public static boolean hasPaidMonarchSummonOutcomeSource(LivingEntity actor,String abilityId){
+        if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||!actor.isAlive()||actor.isRemoved())return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.nativePaid
+                &&state.spec.type()==PowerCatalog.Operator.SUMMON&&abilityId.equals(state.lease.abilityId())
+                &&valid(actor,state,level.getGameTime())&&state.summons.stream().anyMatch(body->body.isAlive()&&!body.isRemoved()));
     }
     /** A recovery allowance belongs to the original paid field, never a reconstructed helper. */
     public static boolean ownsPaidMonarchField(LivingEntity actor,PowerEngine.StepLease lease,MonarchFields field){
@@ -506,7 +515,9 @@ public final class PowerRuntime {
             if(MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent()&&living.getAttribute(Attributes.MAX_HEALTH)!=null){
                 double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())
                         &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?16:0;
-                living.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.clamp(spec.number("health",32)+refinement,1,64));living.setHealth(living.getMaxHealth());
+                double health=spec.number("health",32)+refinement;
+                if(deployment!=null)health=MonarchFormationRules.health(deployment.role(),health);
+                living.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.clamp(health,1,64));living.setHealth(living.getMaxHealth());
             }
             if(!PowerCombat.isLoadedAndUnobstructed(level,living,living.getBoundingBox())){living.discard();continue;}
             if(!markTemporarySummon(actor,living)){living.discard();continue;}
@@ -519,7 +530,12 @@ public final class PowerRuntime {
                 if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
                     prepared.forEach(p->p.body().discard());return;
                 }
-                admitSummons(actor,id,spec,lease,prepared);
+                if(admitSummons(actor,id,spec,lease,prepared)&&roster){
+                    // The original positive, unborrowed receipt was checked above. Only the
+                    // successfully admitted SUMMON state of this exact lease becomes paid.
+                    for(var state:ACTIVE.getOrDefault(actor,List.of()))
+                        if(state.lease==lease&&state.spec.type()==PowerCatalog.Operator.SUMMON)state.nativePaid=true;
+                }
             });
             if(!staged)prepared.forEach(p->p.body().discard());
             return staged;
@@ -672,7 +688,11 @@ public final class PowerRuntime {
         for(var pet:state.summons){
             if(!pet.isAlive()||pet.isRemoved())continue;
             com.huntersandgates.tournament.TournamentSuppression.maintain(pet);
-            pet.clearFire();LivingEntity target=PowerTargets.hostiles(actor,12,8).stream().filter(t->t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
+            pet.clearFire();
+            var role=MonarchRetainers.role(pet);
+            LivingEntity target=PowerTargets.hostiles(actor,12,8).stream()
+                    .filter(t->MonarchFormationRules.pursues(role,actor.distanceToSqr(t))
+                            &&t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
             boolean healer=state.spec.text("mode","").equals("healer");
             Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
             Vec3 delta=goal.subtract(pet.position());
@@ -680,7 +700,7 @@ public final class PowerRuntime {
                 creature.commanded(delta.lengthSqr()>3,false);
                 Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
             }
-            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
+            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role)));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
             if(healer){
@@ -693,7 +713,7 @@ public final class PowerRuntime {
                     pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
                     double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;
-                    PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)+refinement),state.spec,state.lease);
+                    PowerTargets.hit(actor,target,PowerEngine.damage(actor,MonarchFormationRules.damage(role,state.spec.number("damage",3)+refinement)),state.spec,state.lease);
                     float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
                     if(actual>0&&state.lease.valid(actor)&&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.PLAGUE_ORGANISMS)){

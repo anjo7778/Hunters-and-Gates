@@ -6,6 +6,8 @@ import com.huntersandgates.families.sans.MonarchJudgmentDomain;
 import com.huntersandgates.families.sans.MonarchJudgmentRules;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.MonarchLineages;
+import com.huntersandgates.monarch.MonarchFormationRules;
+import com.huntersandgates.monarch.MonarchRetainers;
 import com.huntersandgates.monarch.MonarchResearch;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.platform.PowerCatalog;
@@ -19,6 +21,7 @@ import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.progression.FamilyProgress;
 import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.SocietyPowerAccess;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.huntersandgates.test.monarch.MonarchLineageFixture;
 import java.util.HashSet;
@@ -148,6 +151,87 @@ public final class NativeSocietyMonarchLineageGameTests {
                                 && scene.fixture.fatigue() == paid && scene.progress().evidence().containsKey(MonarchLineages.PREDATOR),
                         "Clearing temporary form effects neither refunds payment nor deletes actual learned evidence");
                 scene.finish();
+            });
+        });
+    }
+
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_beast_command_research", timeoutTicks = 150)
+    public static void paidBeastCombatStartsCommandResearchWithoutGrantingReserves(GameTestHelper helper) {
+        commandScene(helper, "adaptation", false, false);
+    }
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_beast_command_guard", timeoutTicks = 150)
+    public static void learnedBeastCommandChoosesGuardAtLowHealth(GameTestHelper helper) {
+        commandScene(helper, "adaptation", true, true);
+    }
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_dragon_command_assault", timeoutTicks = 150)
+    public static void learnedDragonCommandChoosesAssaultAtHighHealth(GameTestHelper helper) {
+        commandScene(helper, "destruction", true, false);
+    }
+    private static void commandScene(GameTestHelper helper, String family, boolean learned, boolean defensive) {
+        var scene = new Scene(helper, family);
+        scene.guard(() -> {
+            scene.setup();
+            boolean dragon = family.equals("destruction");
+            String identity = dragon ? "destruction" : "evolution";
+            String certificate = dragon ? MonarchLineages.DRAGON_COMMAND : MonarchLineages.PACK_COMMAND;
+            var ability = scene.ability(dragon ? "monarch_destruction_manifestation" : "monarch_evolution_pack");
+            scene.qualify(ability);
+            scene.prepareBreathGeometry();
+            var target = scene.fixture.hunter.position().add(new Vec3(1,0,1).normalize().scale(3.5));
+            scene.moveBreathBody(scene.fixture.target, target, "summon encounter");
+            scene.fixture.hunter.setTarget(scene.fixture.target);
+            // Explicit synthetic prerequisites; not a completed natural trial.
+            var portfolio = PowerProgression.get(scene.fixture.hunter).orElseThrow();
+            var progress = portfolio.families().get(family);
+            var completed = new HashSet<>(progress.completed());
+            MonarchLineages.certificates().stream().filter(c -> c.monarch().equals(identity))
+                    .forEach(c -> completed.add(c.challenge().id()));
+            if (learned) completed.add(certificate);
+            helper.assertTrue(SocietyPowerAccess.updatePortfolio(scene.fixture.hunter, portfolio.revision(),
+                    portfolio.progress(family, new FamilyProgress(progress.earned(), completed, progress.evidence(),
+                            progress.legacyAbilities(), progress.lastOutcomeTick()))), "Synthetic prerequisites enter the original native portfolio");
+            helper.assertTrue(MonarchLineages.deployments(scene.fixture.hunter, identity, 5).size() == (learned ? 5 : 3)
+                            && MonarchLineages.has(scene.fixture.hunter, certificate) == learned,
+                    "The stored roster has exactly its earned lineage and no unearned reserve");
+            scene.fixture.hunter.setHealth(defensive ? scene.fixture.hunter.getMaxHealth() * .4f : scene.fixture.hunter.getMaxHealth());
+            scene.cast(ability);
+            var bodies = PowerRuntime.liveOwnedSummons(scene.fixture.hunter);
+            helper.assertTrue(!bodies.isEmpty() && bodies.size() <= 3
+                            && PowerRuntime.hasPaidMonarchSummonOutcomeSource(scene.fixture.hunter, ability.id()),
+                    "Only a genuinely paid original native summon step admits a finite cohort");
+            var desired = defensive ? MonarchFormationRules.Role.GUARD : MonarchFormationRules.Role.ASSAULT;
+            var opposite = defensive ? MonarchFormationRules.Role.ASSAULT : MonarchFormationRules.Role.GUARD;
+            helper.assertTrue(bodies.stream().noneMatch(body -> MonarchRetainers.role(body) == opposite)
+                            && bodies.stream().filter(body -> MonarchRetainers.role(body) == desired).count() == (learned ? 1 : 0),
+                    "The actual live bindings reflect the learned command and chosen formation");
+            if (learned) {
+                var reserve = bodies.stream().filter(body -> MonarchRetainers.role(body) == desired).findFirst().orElseThrow();
+                helper.assertTrue(reserve.getMaxHealth() == (defensive ? 48 : 24),
+                        "The reserve has the reviewed role health rather than an extra free body");
+                scene.assertSavedEvidence();
+                PowerRuntime.clear(scene.fixture.hunter);
+                helper.assertTrue(bodies.stream().allMatch(LivingEntity::isRemoved)
+                                && PowerRuntime.liveOwnedSummons(scene.fixture.hunter).isEmpty(),
+                        "Original source cleanup removes physical bodies, not the earned roster");
+                scene.finish();
+                return;
+            }
+            long start = helper.getLevel().getGameTime();
+            helper.onEachTick(() -> {
+                if (scene.closed) return;
+                scene.guard(() -> {
+                    var evidence = scene.progress().evidence().get(certificate);
+                    if (evidence == null) {
+                        helper.assertTrue(helper.getLevel().getGameTime() - start < 100,
+                                "A genuine paid beast attack must witness Command research");
+                        return;
+                    }
+                    helper.assertTrue(evidence.outcomes() == 1 && !scene.progress().completed().contains(certificate)
+                                    && MonarchLineages.deployments(scene.fixture.hunter, identity, 5).size() == 3,
+                            "A confirmed summon outcome earns evidence but not an unearned reserve");
+                    scene.assertSavedEvidence();
+                    scene.finish();
+                });
             });
         });
     }

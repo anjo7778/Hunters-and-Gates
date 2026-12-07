@@ -16,9 +16,11 @@ public final class MonarchDevelopment {
             Map.entry(MonarchLineages.DRAGON_HEART, new Description("Dragon Heart", "Earn a first dragon and strengthen your manifested armor through Ruin Breath.")),
             Map.entry(MonarchLineages.DRAGON_VANGUARD, new Description("Ruin Vanguard", "Earn a second dragon and stronger manifested melee through attacks in your Monarch form.")),
             Map.entry(MonarchLineages.DRAGON_LEGION, new Description("Dragon Legion", "Earn a third dragon and greater manifested stability through your dragons' actual hits.")),
+            Map.entry(MonarchLineages.DRAGON_COMMAND, new Description("Dragon Command", "After Heart, Vanguard and Legion, earn Siege and Bastion Dragon reserves through genuine paid summon combat.")),
             Map.entry(MonarchLineages.PREDATOR, new Description("Predator", "Earn a wolf and improve manifested movement and melee through attacks in your Monarch form.")),
             Map.entry(MonarchLineages.CARAPACE, new Description("Carapace", "Earn an armored bear and stronger manifested defenses through Adaptive Carapace.")),
             Map.entry(MonarchLineages.PACK, new Description("Pack Lineage", "Earn another wolf through your deployed pack's actual hits.")),
+            Map.entry(MonarchLineages.PACK_COMMAND, new Description("Beast Command", "After Predator, Carapace and Pack, earn Hunt Wolf and Sentinel Bear reserves through genuine paid pack combat.")),
             Map.entry(MonarchLineages.VERDICT, new Description("Measured Verdict", "Increase the Judgment field's finite retaliation budget and manifested melee through real verdicts.")),
             Map.entry(MonarchLineages.GUARD, new Description("Sovereign Guard", "Strengthen manifested armor through actual guards or interceptions by your Monarch form.")),
             Map.entry(MonarchLineages.DISCIPLINE, new Description("Soul Discipline", "Improve manifested movement through successful Judgment control.")),
@@ -48,6 +50,8 @@ public final class MonarchDevelopment {
         var challenges = new ArrayList<MasteryChallenge>();
         for (var certificate : MonarchLineages.certificates())
             if (certificate.monarch().equals(identity)) challenges.add(certificate.challenge());
+        for (var certificate : MonarchLineages.advancedCertificates())
+            if (certificate.monarch().equals(identity)) challenges.add(certificate.challenge());
         challenges.addAll(MonarchResearch.challenges(identity));
         if (identity.equals("frost")) challenges.addAll(MonarchFrostDevelopment.challenges());
         if (identity.equals("iron_body")) challenges.addAll(MonarchIronDevelopment.challenges());
@@ -74,6 +78,10 @@ public final class MonarchDevelopment {
                 lines.add(description.name() + ": " + status + ". " + benefit);
             }
         }
+        if (identity.equals("destruction") || identity.equals("evolution"))
+            lines.add(actor instanceof ServerPlayer
+                    ? "After Command is learned, crouch while casting the original summon technique to select its defensive reserve; otherwise deploy its assault reserve. Maximum three active retainers."
+                    : "After Command is learned, this Hunter chooses its defensive reserve at half health or lower, otherwise its assault reserve. Maximum three active retainers.");
         if (identity.equals("creation")) lines.add("Each workshop consumes one owned iron ingot; each guardian consumes two. Repairs and constructs never create replacement materials.");
         if (identity.equals("void")) lines.add("Use /huntermonarch routes to inspect and select owned locations. Sneak-cast to record a safe endpoint; cast normally to travel.");
         if (identity.equals("frost")) lines.add("Guardian and pillars last only for their original cast. Pillars stay where Winter was cast; moving too far away, fire, destruction or losing the source ends their protection. No terrain blocks are changed.");

@@ -5,6 +5,7 @@ import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
 import com.huntersandgates.power.NativeCastCommits;
 import net.solocraft.api.HunterMana;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.monster.intelligence.OwnedSummonIntelligence;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.society.SocietyPowerAccess;
@@ -62,6 +63,7 @@ public final class PowerRuntime {
     private static final class Active {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
+        final OwnedSummonIntelligence summonIntelligence;
         final List<DebuffLease> debuffs;
         final MonarchFields monarchField;
         final MonarchFrostState frostState;
@@ -79,6 +81,7 @@ public final class PowerRuntime {
             frostState=MonarchFrostState.create(actor,lease);
             ironDefense=IronDefense.create(actor,lease);
             ironReserve=MonarchTechniques.IRON_REBUKE.equals(lease.abilityId())?spec.number("capacity",0):-1;
+            this.summonIntelligence=new OwnedSummonIntelligence(actor,summons);
         }
     }
     private static final class DebuffLease {
@@ -141,6 +144,13 @@ public final class PowerRuntime {
                 &&SUMMON_SESSION.equals(s.getPersistentData().getString("huntersgates_summon_session"))
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
+    }
+    /** Read-only diagnostics remain attached to the currently valid paid summon lease. */
+    public static Optional<OwnedSummonIntelligence.Snapshot> summonIntelligence(LivingEntity actor,UUID petId){
+        for(var state:ACTIVE.getOrDefault(actor,List.of()))if(valid(actor,state,actor.level().getGameTime())){
+            var snapshot=state.summonIntelligence.snapshot(petId);if(snapshot.isPresent())return snapshot;
+        }
+        return Optional.empty();
     }
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
@@ -493,7 +503,7 @@ public final class PowerRuntime {
             if(!(entity instanceof LivingEntity living))continue;
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature&&!creature.bind(actor,id,spec)){creature.discard();continue;}
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
-            living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
+            living.setPos(pos);living.setYRot(actor.getYRot());living.setYHeadRot(actor.getYHeadRot());if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
@@ -663,19 +673,46 @@ public final class PowerRuntime {
         }
     }
     private static void tickSummons(LivingEntity actor,Active state){
+        if(state.summons.isEmpty())return;
+        String mode=state.spec.text("mode","");
         for(var pet:state.summons){
-            if(!pet.isAlive()||pet.isRemoved())continue;
+            if(!pet.isAlive()||pet.isRemoved()){state.summonIntelligence.retire(pet.getUUID());continue;}
             com.huntersandgates.tournament.TournamentSuppression.maintain(pet);
-            pet.clearFire();LivingEntity target=PowerTargets.hostiles(actor,12,8).stream().filter(t->t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
-            boolean healer=state.spec.text("mode","").equals("healer");
-            Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
-            Vec3 delta=goal.subtract(pet.position());
-            if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature){
-                creature.commanded(delta.lengthSqr()>3,false);
-                Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
+            pet.clearFire();
+            LivingEntity target;
+            boolean healer=mode.equals("healer");
+            if(state.summonIntelligence.supports(pet)){
+                String summonMode=healer?"healer":mode.equals("ranged")||MonarchRetainers.ranged(pet)?"ranged":mode;
+                var plan=state.summonIntelligence.plan(actor,pet,PowerTargets.hostiles(actor,12,8),summonMode);
+                target=plan.target();
+                Vec3 delta=plan.destination().subtract(pet.position());
+                if(delta.lengthSqr()>plan.stopDistanceSquared()){
+                    Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));
+                    if(!pet.isNoGravity())move=move.multiply(1,0,1);
+                    if(OwnedSummonIntelligence.safeStep(pet,move))pet.move(MoverType.SELF,move);
+                }
+                // NoAI summons have no ticking LookControl. The paid owner turns reviewed bodies gradually.
+                Vec3 look=plan.lookAt().subtract(pet.getEyePosition());
+                if(look.lengthSqr()>.001){
+                    float yaw=(float)Math.toDegrees(Math.atan2(-look.x,look.z));
+                    float pitch=(float)-Math.toDegrees(Math.atan2(look.y,Math.hypot(look.x,look.z)));
+                    pet.setYRot(net.minecraft.util.Mth.approachDegrees(pet.getYRot(),yaw,20));
+                    pet.setYHeadRot(pet.getYRot());
+                    pet.setXRot(net.minecraft.util.Mth.approachDegrees(pet.getXRot(),pitch,15));
+                }
+                if(pet instanceof Mob mob)mob.setAggressive(target!=null);
+            }else{
+                // Newer Monarch/model-specific bodies retain their existing paid controller until reviewed.
+                target=PowerTargets.hostiles(actor,12,8).stream().filter(t->t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
+                Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
+                Vec3 delta=goal.subtract(pet.position());
+                if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature){
+                    creature.commanded(delta.lengthSqr()>3,false);
+                    Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
+                }
+                if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
+                if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             }
-            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
-            if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
             if(healer){
                 var patient=PowerTargets.allies(actor,6).stream().filter(a->a.getHealth()<a.getMaxHealth()).min(Comparator.comparingDouble(a->a.getHealth()/Math.max(1,a.getMaxHealth()))).orElse(null);
@@ -698,7 +735,7 @@ public final class PowerRuntime {
                     PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);
                 }
             }
-            if(state.spec.text("mode","").equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
+            if(mode.equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
         }
     }
     @SubscribeEvent public static void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setCanceled(true);}
@@ -707,6 +744,7 @@ public final class PowerRuntime {
         if(!event.getEntity().level().isClientSide&&event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon")){
             // Defeated constructs disappear before native/addon death rewards.
             // Cancelling only vanilla XP drops would leave custom progression payouts.
+            for(var states:ACTIVE.values())for(var state:states)state.summonIntelligence.retire(event.getEntity().getUUID());
             event.setCanceled(true);event.getEntity().discard();
         }
     }
@@ -736,6 +774,7 @@ public final class PowerRuntime {
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
+        state.summonIntelligence.clear();
         state.summons.forEach(Entity::discard);
         MonarchRetainers.release(actor,state.lease);
         state.debuffs.forEach(PowerRuntime::cleanupDebuff);

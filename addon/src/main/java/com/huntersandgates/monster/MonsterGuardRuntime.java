@@ -19,6 +19,18 @@ public final class MonsterGuardRuntime {
     private static final Map<MinecraftServer, Map<MonsterSocietyState.Region, Core>> CORES = new WeakHashMap<>();
     private static final int[][] OFFSETS = {{6,0},{-6,0},{0,6},{0,-6},{8,0},{0,8},{-8,0},{0,-8}};
     private MonsterGuardRuntime() {}
+    /** Durable identity is authenticated by the current physical lease, not an entity tag alone. */
+    public static Optional<UUID> activeIdentity(MonsterGuardEntity guard) {
+        if(!(guard.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||!guard.isAlive()||guard.isRemoved()||!guard.isAddedToLevel()||guard.lease()==null)return Optional.empty();
+        var records=ACTIVE.get(level.getServer());var active=records==null?null:records.get(guard.lease().id());
+        var saved=MonsterSocietyServer.existingData(level.getServer());
+        if(active==null||active.entity()!=guard||level.getEntity(guard.getUUID())!=guard
+                ||saved==null||!saved.healthy(level.getServer().overworld().getSeed())
+                ||saved.state().presence(guard.lease().home()).filter(guard.lease()::equals).isEmpty())return Optional.empty();
+        return saved.state().presenceVitals(guard.lease().home()).map(MonsterPresences.Vitals::individualId)
+                .filter(guard.individualId()::equals);
+    }
     private static boolean authorized(ServerPlayer player, MonsterSocietySavedData saved) {
         MinecraftServer server=player.getServer();
         return server!=null && server.isSameThread() && com.huntersandgates.country.CountryServer.canEdit(player)
@@ -159,6 +171,7 @@ public final class MonsterGuardRuntime {
     public static boolean finish(MonsterSocietyState state, MonsterGuardEntity guard) {
         var lease=guard.lease(); if (lease==null) return false;
         boolean dead=guard.confirmedDead();
+        if(!dead)com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.debrief(state,guard);
         if (!dead) state.updatePresenceHealth(lease.home(),lease.id(),Math.max(Float.MIN_VALUE,guard.getHealth()/guard.getMaxHealth()));
         if(dead){
             var killer=guard.getLastHurtByMob();

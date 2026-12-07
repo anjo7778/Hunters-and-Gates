@@ -57,6 +57,8 @@ REVIEWED_MIXIN_DECLARATIONS = {
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
     "huntersgates.society.mixins.json": {
         "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
+    "huntersgates.npc-locomotion.mixins.json": {
+        "config": "huntersgates.npc-locomotion.mixins.json", "requiredMods": ["epicfight"]},
     "huntersgates.client.mixins.json": {"config": "huntersgates.client.mixins.json"},
     "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
     "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
@@ -184,6 +186,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "META-INF/licenses/Food-Original.txt",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
+                                 "huntersgates.npc-locomotion.mixins.json",
                                  "huntersgates.lostcities.mixins.json",
                                  "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt",

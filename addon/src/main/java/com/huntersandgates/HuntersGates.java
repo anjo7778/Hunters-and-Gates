@@ -69,6 +69,9 @@ public final class HuntersGates {
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(AppearanceNetwork::register);
+        if (ModList.get().isLoaded("epicfight")) {
+            com.huntersandgates.integration.epic.NativeNpcLocomotion.init(modBus);
+        }
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.SUMMON.get(),com.huntersandgates.entity.PowerSummonEntity.attributes().build()));

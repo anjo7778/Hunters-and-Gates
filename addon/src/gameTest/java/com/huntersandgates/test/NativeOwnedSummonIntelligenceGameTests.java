@@ -1,0 +1,160 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
+import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.power.PowerAbilities;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.power.PowerProfiles;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.HunterMana;
+import net.solocraft.api.skill.HunterAbilityRegistry;
+
+/** Paid temporary creatures use bounded ephemeral cognition under their existing lease owner. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeOwnedSummonIntelligenceGameTests {
+    private static final String BATCH = "monster_intelligence_native";
+    private static final String ABILITY = "beast_summoning_1";
+
+    private NativeOwnedSummonIntelligenceGameTests() {}
+
+    @GameTest(template = "empty", timeoutTicks = 270, batch = BATCH)
+    public static void ownedSummonIntelligenceDiesWithPaidLeaseAndNeverClonesLearning(GameTestHelper helper) {
+        var fixture = summoner(helper);
+        List<Mob> original = castPack(helper, fixture);
+        Set<UUID> oldIdentities = original.stream().map(Mob::getUUID).collect(Collectors.toSet());
+        var injured = original.getFirst();
+        helper.assertTrue(injured.hurt(injured.damageSources().generic(), 1),
+                "A real accepted impact is the only source of the temporary creature's experience");
+        helper.runAfterDelay(20, () -> {
+            var learned = PowerRuntime.summonIntelligence(fixture.player, injured.getUUID()).orElseThrow();
+            helper.assertTrue(learned.learnedExposures() > 0 && learned.opponentCount() == 0,
+                    "A summon can remember its felt impact without learning an unidentified attacker's UUID");
+            PowerRuntime.clear(fixture.player);
+            helper.assertTrue(original.stream().allMatch(LivingEntity::isRemoved)
+                            && oldIdentities.stream().allMatch(id -> PowerRuntime.summonIntelligence(fixture.player, id).isEmpty()),
+                    "The existing dismissal path discards both the physical summons and their cognition immediately");
+            helper.assertTrue(oldIdentities.stream().allMatch(id -> MonsterIntelligenceRuntime.data(helper.getLevel()).find(id).isEmpty()),
+                    "A temporary summon never becomes a saved monster identity or population");
+
+            // Test setup advances native eligibility only; the second registry cast must pay again.
+            AbilityCooldowns.clear(fixture.player, "huntersgates", ABILITY);
+            fixture.state().MP = HunterMana.maximum(fixture.player);
+            List<Mob> replacement = castPack(helper, fixture);
+            helper.assertTrue(replacement.stream().noneMatch(pet -> oldIdentities.contains(pet.getUUID()))
+                            && replacement.stream().allMatch(pet -> PowerRuntime.summonIntelligence(fixture.player,
+                                    pet.getUUID()).orElseThrow().learnedExposures() == 0),
+                    "A new paid cast creates new minds rather than cloning the dismissed creature's learning");
+            helper.runAfterDelay(205, () -> {
+                helper.assertTrue(replacement.stream().allMatch(LivingEntity::isRemoved)
+                                && PowerRuntime.activeCount(fixture.player) == 0
+                                && replacement.stream().allMatch(pet -> PowerRuntime.summonIntelligence(fixture.player,
+                                        pet.getUUID()).isEmpty()),
+                        "The ordinary 200-tick summon lease expires through native ticks with no cognition extension");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 90, batch = BATCH)
+    public static void ownedSummonIntelligenceLearnsOnlyActualVisibleCommittedAttacks(GameTestHelper helper) {
+        var fixture = summoner(helper);
+        List<Mob> pack = castPack(helper, fixture);
+        var shooter = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(3, 2, 7));
+        shooter.setNoGravity(true);
+        cleanup(helper, shooter::discard);
+        wall(helper, true);
+        arrow(helper, shooter, new BlockPos(3, 2, 6));
+        helper.runAfterDelay(15, () -> {
+            helper.assertTrue(pack.stream().allMatch(pet -> PowerRuntime.summonIntelligence(fixture.player,
+                            pet.getUUID()).orElseThrow().learnedExposures() == 0),
+                    "An actual committed projectile behind opaque cover does not teach a summon its hidden attack");
+            wall(helper, false);
+            for (var pet : pack) { pet.setYRot(0); pet.setYHeadRot(0); pet.setXRot(0); }
+            var visible = arrow(helper, shooter, new BlockPos(3, 2, 6));
+            helper.assertTrue(visible.isAlive(), "The second cue belongs to a real currently loaded projectile");
+            helper.runAfterDelay(15, () -> {
+                helper.assertTrue(pack.stream().anyMatch(pet -> PowerRuntime.summonIntelligence(fixture.player,
+                                pet.getUUID()).orElseThrow().learnedExposures() > 0),
+                        "The paid pack's actual runtime learns after seeing a genuinely launched native arrow");
+                helper.assertTrue(pack.stream().allMatch(pet -> pet.isNoAi()
+                                && MonsterIntelligenceRuntime.mind(pet).isEmpty()
+                                && MonsterIntelligenceRuntime.data(helper.getLevel()).find(pet.getUUID()).isEmpty()),
+                        "The scripted paid owner remains authoritative; no generic goal or persistent brain takes over");
+                helper.succeed();
+            });
+        });
+    }
+
+    private static TestHunters summoner(GameTestHelper helper) {
+        var fixture = TestHunters.awakened(helper);
+        cleanup(helper, () -> { PowerCombat.clear(fixture.player); fixture.close(); });
+        fixture.player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 2, 1))));
+        fixture.player.setYRot(0); fixture.player.setYHeadRot(0); fixture.player.setXRot(0);
+        fixture.player.setNoGravity(true);
+        helper.getLevel().addNewPlayer(fixture.player);
+        PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId("beast_summoning").orElseThrow());
+        fixture.state().MP = HunterMana.maximum(fixture.player);
+        return fixture;
+    }
+
+    private static List<Mob> castPack(GameTestHelper helper, TestHunters fixture) {
+        double mana = fixture.state().MP;
+        HunterAbilityRegistry.cast(fixture.player, PowerAbilities.byId(ABILITY).name());
+        var pets = helper.getLevel().getEntitiesOfClass(Mob.class, fixture.player.getBoundingBox().inflate(10),
+                mob -> mob.getPersistentData().getBoolean("huntersgates_temporary_summon")
+                        && mob.getPersistentData().getString("huntersgates_summoner").equals(fixture.player.getUUID().toString()));
+        helper.assertTrue(pets.size() == 3 && fixture.state().MP < mana
+                        && AbilityCooldowns.isOnCooldown(fixture.player, "huntersgates", ABILITY),
+                "A real learned native cast pays mana and cooldown for exactly the existing three summons");
+        helper.assertTrue(pets.stream().allMatch(pet -> PowerRuntime.summonIntelligence(fixture.player,
+                        pet.getUUID()).orElseThrow().identity().equals(pet.getUUID())),
+                "Every temporary mind is attached to the actual paid body UUID");
+        return pets;
+    }
+
+    private static Arrow arrow(GameTestHelper helper, LivingEntity shooter, BlockPos position) {
+        Arrow arrow = EntityType.ARROW.create(helper.getLevel());
+        helper.assertTrue(arrow != null, "The native arrow type is available");
+        arrow.setOwner(shooter);
+        arrow.setPos(Vec3.atBottomCenterOf(helper.absolutePos(position)).add(0, .5, 0));
+        arrow.setNoGravity(true);
+        arrow.setDeltaMovement(0, 0, -.12);
+        cleanup(helper, arrow::discard);
+        helper.assertTrue(helper.getLevel().addFreshEntity(arrow), "A genuinely launched native projectile creates the observation");
+        return arrow;
+    }
+    private static void wall(GameTestHelper helper, boolean present) {
+        for (int x = 0; x <= 7; x++) for (int y = 2; y <= 5; y++)
+            helper.setBlock(new BlockPos(x, y, 5), (present ? Blocks.STONE : Blocks.AIR).defaultBlockState());
+    }
+    private static void cleanup(GameTestHelper helper, Runnable action) {
+        helper.testInfo.addListener(new GameTestListener() {
+            private boolean closed;
+            private void close() { if (!closed) { closed = true; action.run(); } }
+            @Override public void testStructureLoaded(GameTestInfo info) {}
+            @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { close(); }
+            @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { close(); }
+            @Override public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close(); }
+        });
+    }
+}

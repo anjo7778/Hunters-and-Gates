@@ -26,6 +26,10 @@ config="huntersgates.food.mixins.json"
 config="huntersgates.korean_presser.mixins.json"
 requiredMods=["korean_food"]
 
+[[mixins]]
+config="huntersgates.npc-locomotion.mixins.json"
+requiredMods=["epicfight"]
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"

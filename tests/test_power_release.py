@@ -241,10 +241,11 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(payload=payload),self.assertRaisesRegex(release.ReleaseError,"battleaxe"):
                 release.inspect_jar(make_jar({name:payload}), VERSION)
 
-    def test_archive_accepts_our_native_society_mixin_configuration(self):
-        name = "huntersgates.society.mixins.json"
-        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
-        release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+    def test_archive_accepts_our_registered_native_mixin_configurations(self):
+        for name in ("huntersgates.society.mixins.json", "huntersgates.npc-locomotion.mixins.json"):
+            config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+            with self.subTest(name=name):
+                release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
     def test_archive_accepts_exact_production_aircraft_config_without_admitting_other_root_configs(self):
         name = "huntersgates.aircraft.mixins.json"
@@ -282,6 +283,8 @@ class ReleaseTests(unittest.TestCase):
             'config="huntersgates.society.mixins.json"\nrequiredMods=["unexpected"]',
             'config="huntersgates.society.mixins.json"\nrequiredMods=["hunter_society","unexpected"]',
             'config="huntersgates.society.mixins.json"\nrequiredMods="hunter_society"',
+            'config="huntersgates.npc-locomotion.mixins.json"',
+            'config="huntersgates.npc-locomotion.mixins.json"\nrequiredMods=["hunter_society"]',
             'config="huntersgates.lostcities.mixins.json"\nrequiredMods=["lostcities"]',
             'config="huntersgates.mixins.json"\npriority=1000',
             'config="huntersgates.lostcities.mixins.json"\n[[mixins]]\nconfig="huntersgates.lostcities.mixins.json"',

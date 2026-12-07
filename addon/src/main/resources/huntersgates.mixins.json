@@ -43,7 +43,25 @@
     "TournamentSkillRegistryMixin",
     "CityFireObservationMixin",
     "TournamentProjectileOwnerAccess",
-    "NativeActionCastMixin"
+    "NativeActionCastMixin",
+    "NativeMeleePerceptionMixin",
+    "NativeRangedPerceptionMixin",
+    "NativeBowPerceptionMixin",
+    "NativeCrossbowPerceptionMixin",
+    "NativeCachedRangedPerceptionMixin",
+    "NativeLookGoalPerceptionMixin",
+    "NativeNavigationPerceptionMixin",
+    "NativeGroundNavigationPerceptionMixin",
+    "NativeClimberPerceptionMixin",
+    "NativeLookControlPerceptionMixin",
+    "NativeMobAimPerceptionMixin",
+    "NativeLeapPerceptionMixin",
+    "NativeBlazePerceptionMixin",
+    "NativeEndermanPerceptionMixin",
+    "NativeEndermanLookPerceptionMixin",
+    "NativeEndermanAggroPerceptionMixin",
+    "EpicChasePerceptionMixin",
+    "EpicAttackPerceptionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -270,7 +270,14 @@ final class GateRightsStateTest {
         assertTrue(encodedSize(guild) <= GateRightsState.GRANT_RECORD_BYTES);
         assertTrue(encodedSize(authority) <= GateRightsState.GRANT_RECORD_BYTES);
         assertEquals(9_437_312L, GateRightsState.maximumValidJsonBytes());
-        assertEquals(50_510_528L, CivicState.maximumValidJsonBytes());
+        // Schema 4 adds permanent Authority disclosure receipts. Verify their
+        // maximum encoded width, the full cap and the combined checkpoint bound.
+        var disclosure = new CivicState.AuthorityDisclosure(
+                new UUID(-1L, -1L), new UUID(-1L, -2L), Long.MAX_VALUE);
+        assertTrue(encodedSize(disclosure) <= 144L);
+        assertEquals(4_096, CivicState.MAX_AUTHORITY_DISCLOSURES);
+        assertEquals(51_100_352L, CivicState.maximumValidJsonBytes());
+        assertEquals(50_510_528L + 4_096L * 144L, CivicState.maximumValidJsonBytes());
         assertTrue(CivicState.maximumValidJsonBytes() < CivicState.MAX_BYTES);
         var civic = new CivicState(); civic.gateRights().configure(key, 31, Restriction.ASSOCIATION, Long.MAX_VALUE - 30);
         assertTrue(civic.gateRights().grant(guild, Long.MAX_VALUE - 1));

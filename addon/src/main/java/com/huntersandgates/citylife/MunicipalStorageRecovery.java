@@ -115,8 +115,35 @@ final class MunicipalStorageRecovery {
         var source=workshop(level,state,job);var plan=InfrastructureServer.planFor(level).orElse(null);
         if(source==null||plan==null)return null;
         var donor=plan.facility(id).orElse(null);
-        return donor!=null&&donor.kind().name().equals("GOVERNMENT")&&donor.municipalMaterialRepairPilot()
+        return donor!=null&&reserveDonorKind(donor.kind().name())&&donor.municipalMaterialRepairPilot()
                 &&donor.site().equals(source.site())&&!donor.id().equals(source.id())?donor:null;
+    }
+    static boolean reserveDonorKind(String kind){
+        return java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(kind);
+    }
+    private static boolean retailDonor(InfrastructurePlan.Facility donor){
+        return !donor.kind().name().equals("GOVERNMENT")&&reserveDonorKind(donor.kind().name());
+    }
+    private static BlockPos reserveBench(InfrastructurePlan.Facility donor){
+        return new BlockPos(donor.footprint().minX()+8,donor.groundY()+1,donor.footprint().maxZ()-4);
+    }
+    /** No retrofit, portable station, or arbitrary nearby table: the exact
+     * original public retail crafting table must be loaded and intact. */
+    private static boolean reserveStation(ServerLevel level,InfrastructurePlan.Facility donor){
+        if(!retailDonor(donor))return false;
+        var p=reserveBench(donor);var expected=ModernFacilityTemplates.block(donor,p.getX(),p.getY(),p.getZ());
+        return expected!=null&&expected.is(Blocks.CRAFTING_TABLE)&&level.hasChunkAt(p)
+                &&level.getBlockState(p).equals(expected)&&level.getBlockEntity(p)==null
+                &&level.getWorldBorder().isWithinBounds(p)&&!level.isOutsideBuildHeight(p)
+                &&!TrainingService.blocksAt(level,p)&&!TournamentService.protectedBlock(level,p);
+    }
+    private static MunicipalRepairProduction.Batch reserveBatch(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
+        if(!reserveStation(level,donor))return null;
+        var stock=MunicipalRepairSupply.storage(level,state,donor);
+        if(stock==null||stock.getContainerSize()!=27)return null;
+        var before=java.util.List.copyOf(MunicipalRawSupply.snapshot(stock));
+        var after=MunicipalRepairProduction.reserveBarrelFirstBatch(level,before);
+        return after==null?null:new MunicipalRepairProduction.Batch(stock,before,after);
     }
     private static int spare(BarrelBlockEntity barrel){
         if(barrel==null)return -1;
@@ -129,9 +156,15 @@ final class MunicipalStorageRecovery {
     private static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,RepairJob job){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||workshop(level,state,job)==null)return null;
-        return plan.facilities().stream().filter(f->donorIdentity(level,state,job,f.id())!=null
-                    &&spare(MunicipalRepairSupply.storage(level,state,f))>=0)
-                .sorted(java.util.Comparator.comparing(InfrastructurePlan.Facility::id)).findFirst().orElse(null);
+        // The saved municipal cohort is bounded to five facilities. Keep
+        // existing government spare priority, then other real finished
+        // stock, then a complete recipe at an intact original retail bench.
+        var donors=plan.powerFacilities().stream().filter(f->donorIdentity(level,state,job,f.id())!=null)
+                .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
+                        .thenComparing(InfrastructurePlan.Facility::id)).toList();
+        for(var f:donors)if(spare(MunicipalRepairSupply.storage(level,state,f))>=0)return f;
+        for(var f:donors)if(reserveBatch(level,state,f)!=null)return f;
+        return null;
     }
     static boolean donorTrip(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         return claim(job)&&job.repairCargo==null&&!worker.destination.isEmpty()
@@ -198,9 +231,31 @@ final class MunicipalStorageRecovery {
         }
         var donor=donor(level,state,job);
         if(donor==null){CityRepairCrew.release(level,state,job);return true;}
-        if(settled(worker,donor)){worker.routine=Routine.WORKING;pickup(level,state,job,worker,donor);}
+        if(settled(worker,donor)){
+            worker.routine=Routine.WORKING;
+            if(spare(MunicipalRepairSupply.storage(level,state,donor))>=0)pickup(level,state,job,worker,donor);
+            else produceReserve(level,state,job,worker,donor);
+        }
         else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,donor.id());}
         return true;
+    }
+    /** One attended native batch against the same managed repair stock.
+     * No cargo or payment is created by production. The next ordinary duty
+     * re-plans from live stock and uses the existing pickup when ready. */
+    private static boolean produceReserve(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,InfrastructurePlan.Facility donor){
+        if(state.reconstructionCommit||target(level,state,job)==null||job.repairCargo!=null
+                ||!worker.id.equals(job.repairWorker)||CityRepairProcurement.carriedJob(state,worker)!=null
+                ||!settled(worker,donor)||!donor.equals(donor(level,state,job))
+                ||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),donor,reserveBench(donor)))return false;
+        var batch=reserveBatch(level,state,donor);
+        if(batch==null||MunicipalRepairSupply.storage(level,state,donor)!=batch.barrel()
+                ||!MunicipalRawSupply.unchanged(batch.barrel(),batch.before()))return false;
+        state.reconstructionCommit=true;
+        try{
+            MunicipalRawSupply.commit(batch.barrel(),batch.before(),batch.after());return true;
+        }finally{
+            try{changed(level,state);}finally{state.reconstructionCommit=false;}
+        }
     }
     static boolean returnDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(!cargo(job)||!job.repairCargo.carrier().equals(worker.id))return false;
@@ -232,7 +287,10 @@ final class MunicipalStorageRecovery {
         if(!claim(job))return null;
         var f=cargo(job)?assigned&&target(level,state,job)!=null?workshop(level,state,job)
                 :donorIdentity(level,state,job,job.repairCargo.supplier()):assigned?donor(level,state,job):null;
-        return f!=null&&settled(worker,f)?new CityRepairProcurement.Approach(f,MunicipalRepairSupply.locker(f)):null;
+        if(f==null||!settled(worker,f))return null;
+        var point=!cargo(job)&&spare(MunicipalRepairSupply.storage(level,state,f))<0&&reserveBatch(level,state,f)!=null
+                ?reserveBench(f):MunicipalRepairSupply.locker(f);
+        return new CityRepairProcurement.Approach(f,point);
     }
     /** The native unit owns the write outcome, including failed callbacks.
      * Keep cargo only when the native unit proves its attempted write rolled back. */

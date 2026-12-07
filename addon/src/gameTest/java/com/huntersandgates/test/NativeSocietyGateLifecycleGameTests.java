@@ -39,6 +39,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ForcedChunksSavedData;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeManager;
@@ -52,6 +53,7 @@ import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.world.chunk.ForcedChunkManager;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -945,6 +947,20 @@ public final class NativeSocietyGateLifecycleGameTests {
             });
             levels.put(DESTINATION, nativeLevel); server.markWorldsDirty();
             NeoForge.EVENT_BUS.post(new LevelEvent.Load(nativeLevel));
+            // MinecraftServer.prepareLevels normally restores these live tickets
+            // after level creation. A saved forced bit alone does not re-add its
+            // loading/ticking ticket when setChunkForced(true) is a no-op.
+            var savedForcedChunks = nativeLevel.getDataStorage().get(ForcedChunksSavedData.factory(), "chunks");
+            if (savedForcedChunks != null) {
+                for (long key : savedForcedChunks.getChunks())
+                    nativeLevel.getChunkSource().updateChunkForced(new ChunkPos(key), true);
+                ForcedChunkManager.reinstatePersistentChunks(nativeLevel, savedForcedChunks);
+            }
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_NATIVE_DUNGEON_LEVEL_RESTORED dimension={} savedForcedChunks={} persistentOwnerRestoration={} sampledKeys={}",
+                    DESTINATION.location(), savedForcedChunks == null ? 0 : savedForcedChunks.getChunks().size(),
+                    savedForcedChunks != null, savedForcedChunks == null ? List.of()
+                            : savedForcedChunks.getChunks().stream().limit(64).toList());
             return nativeLevel;
         }
 

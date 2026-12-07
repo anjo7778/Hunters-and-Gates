@@ -74,6 +74,37 @@ not substituted for diagnosing an observed native-state loss. The other three
 full rendered profiles encountered the same equipment camera cleanup exception
 addressed above. These failed outcomes remain attached to `fc9333a8`.
 
+### Native dimension startup diagnosis at 071986f3
+
+At `071986f3448902b56cd16ebc60ca4b9e2b2a0e76`, the complete Auras native
+comparison passed, but the HunterLife candidate again timed out in the buried
+annex. The new observations establish that every original ticket remained
+forced and entity-loaded with all 25 radius-two chunks FULL. The non-ticking
+chunk `(1501, 1500)` already had its saved forced flag before fixture acquisition.
+Missing chunk generation and removal of that saved flag therefore do not explain
+this failure. The original 30,000-tick deadline rejected it before any boss kill.
+
+The temporary native dimension used the actual `ServerLevel` constructor and
+load event, but omitted the subsequent forced-ticket restoration normally done
+by `MinecraftServer.prepareLevels`. The constructor creates fresh ticket
+trackers; `setChunkForced(true)` does not restore a live ticket when the saved
+flag is already true. The follow-up mirrors native startup on the newly created
+disposable-level path: read existing `ForcedChunksSavedData`, restore its saved
+keys with `updateChunkForced`, then invoke NeoForge's persistent-owner ticket
+restoration. It does not create or toggle saved flags. The existing-level path,
+fixture ownership and cleanup, chunk-readiness predicate, deadline, actual boss
+deaths and return assertions remain unchanged. Fresh qualification must establish
+the corrected startup behavior; the original failed receipt is preserved.
+
+The same `071986f3` source passed the complete HunterLife rendered and Wukong
+verifiers with 5,970 root checks / 657 captures and 216 Wukong checks / 29 captures.
+The gallery camera/HUD/quality and physical backdrop restored exactly; the real
+short Levitation source frame was captured. Passive Eye getters worked without
+errors: all 18 observed receives were accepted, no snapshot was removed, and all
+15 captured scenario records had no missing-cue span. Five observed game-time
+decreases left cached ages positive. This supports those rendered fixes without
+proving the cause of the earlier combined Eye failure or overall matrix acceptance.
+
 ## Original hosted compatibility run — dda87f8b
 
 The original hosted compatibility run has completed at

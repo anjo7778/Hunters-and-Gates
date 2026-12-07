@@ -62,7 +62,7 @@ public final class MunicipalPowerService {
             var cells=MunicipalPowerFixtures.cells(f);
             if(cells.isEmpty()||cells.stream().anyMatch(c->!level.hasChunkAt(c.position())))continue;
             int mask=f.kind()==FacilityKind.GOVERNMENT?(1<<MunicipalPowerFixtures.FEEDS)-1:1;
-            for(var c:cells)if(!level.getBlockState(c.position()).is(c.block()))mask&=~(1<<c.bit());
+            for(var c:cells)if(!MunicipalPowerFixtures.intact(level.getBlockState(c.position()),c.block()))mask&=~(1<<c.bit());
             changed|=state.recordPowerObservation(f.id(),mask);
         }
         if(changed)SocietyServices.changed(level.getServer());

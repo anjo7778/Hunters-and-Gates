@@ -36,6 +36,11 @@ public final class NativeSocietyDevelopmentFloorDetourGameTests {
     public static void engineerWalksOriginalFloorDetourAroundLecternToPaidUpperTrim(GameTestHelper helper)throws Exception{
         new Work(helper).start();
     }
+    @GameTest(template="empty",batch="huntersgates_development_shallow_descent",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void engineerFinishesRetiredFloorEndpointAfterShallowLecternDescent(GameTestHelper helper)throws Exception{
+        new Work(helper).startDescent();
+    }
     private static final class Work implements AutoCloseable {
         static final int PREFIX=178;
         final GameTestHelper helper;
@@ -142,6 +147,78 @@ public final class NativeSocietyDevelopmentFloorDetourGameTests {
                             com.mojang.logging.LogUtils.getLogger().error("HG_DEVELOPMENT_FLOOR_DETOUR_FAILURE {}",diagnostics());throw failure;
                         }
                     },this::close,this::diagnostics);
+        }
+        /** Explicit paid prefix and a completed native path are component
+         * inputs. The body starts at the saved sub-block pose on the lectern
+         * edge; every subsequent motion uses the existing native controller. */
+        void startDescent(){
+            NativeFixtureReadiness.run(helper,"development_shallow_descent",()->NativeFixtureReadiness.ready(level,readiness,target.groundY()+1),600,
+                    ()->{try{stepDescent();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
+                    this::close,this::diagnostics);
+        }
+        private void stepDescent()throws ReflectiveOperationException{
+            if(closed)return;
+            var box=target.footprint();
+            if(body==null){
+                body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"The original engineer has a real native body");
+                body.setUUID(worker.id());body.setPersistenceRequired();
+                initial=new Vec3(box.minX()+5.9275028568,target.groundY()+1.125,box.minZ()+10.121599719);
+                body.setPos(initial);previous=initial;
+                firstEndpoint=new BlockPos(box.minX()+5,target.groundY()+1,box.minZ()+10);
+                helper.assertTrue(level.addFreshEntity(body),"Initial placement reproduces the retained shallow-edge pose");
+                return;
+            }
+            helper.assertTrue(body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&level.getEntity(worker.id())==body,
+                    "The same actual native engineer remains independently mobile");
+            double delta=body.position().distanceTo(previous);walked+=delta;largestStep=Math.max(largestStep,delta);previous=body.position();
+            minimumY=Math.min(minimumY,body.getY());
+            helper.assertTrue(delta<=1.5&&body.getY()>=target.groundY()+1-.001,"No teleport or fall replaces ordinary native descent");
+            var navigate=com.huntersandgates.citylife.HunterCityTravel.class.getDeclaredMethod("navigateTransit",ServerLevel.class,
+                    net.minecraft.world.entity.Mob.class,BlockPos.class,double.class);navigate.setAccessible(true);
+            if(!walking){
+                if(!body.onGround())return;
+                var center=Vec3.atBottomCenterOf(firstEndpoint);
+                helper.assertTrue(Math.abs(body.getY()-center.y-.125)<.01
+                        &&body.distanceToSqr(center)>.25*.25&&body.distanceToSqr(center)<=1
+                        &&(Boolean)safe.invoke(null,level,firstEndpoint,body)
+                        &&!(Boolean)present.invoke(null,level,body,point),
+                        "The actual grounded shallow-edge pose is outside precise arrival and work reach, with an intact clear floor endpoint");
+                var path=body.getNavigation().createPath(firstEndpoint,0);
+                helper.assertTrue(exactPath(path,firstEndpoint)&&supported(path),"The original native navigator reaches the exact supported floor node");
+                helper.assertTrue(body.getNavigation().moveTo(path,1.05),"The exact native path is installed before declaring its retired endpoint");
+                // Component input only: reproduce the original completed
+                // native path without replaying earlier construction travel.
+                path.setNextNodeIndex(path.getNodeCount());
+                helper.assertTrue(body.getNavigation().getPath()==path&&body.getNavigation().isDone(),"The actual completed path remains available for the final native movement");
+                Vec3 query=body.position();navigate.invoke(null,level,body,firstEndpoint,.25);
+                helper.assertTrue(body.position().equals(query)&&project.cursor()==PREFIX&&cargoCount()==19&&project.escrow()==escrow,
+                        "Finishing selection itself neither relocates the body nor pays for work");
+                walking=true;workStarted=level.getGameTime();return;
+            }
+            if(!firstReached){
+                helper.assertTrue(project.cursor()==PREFIX&&cargoCount()==19&&project.escrow()==escrow&&fixture.state.totalGold()==money,
+                        "Intermediate descent cannot consume materials or settle work");
+                var center=Vec3.atBottomCenterOf(firstEndpoint);
+                if(body.onGround()&&Math.abs(body.getY()-center.y)<.01&&body.distanceToSqr(center)<=.25*.25){
+                    firstReached=true;
+                    helper.assertTrue(walked>0,"The same engineer physically descends onto the original floor");
+                    fixture.state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
+                }else if((level.getGameTime()-workStarted)%10==0&&body.onGround())navigate.invoke(null,level,body,firstEndpoint,.25);
+                return;
+            }
+            if((level.getGameTime()-workStarted)%10==0)physical.invoke(null,level,fixture.state,worker,body);
+            helper.assertTrue(fixture.state.totalGold()==money&&project.escrow()==escrow-(project.cursor()-PREFIX)
+                    &&company.cash()+company.totalWages()+stockValue()==supplierValue+(project.cursor()-PREFIX),
+                    "Native work following descent retains exact original funds and material accounting");
+            if(project.cursor()==PREFIX)return;
+            helper.assertTrue(project.cursor()==PREFIX+1&&cargoCount()==18&&stock.isEmpty()&&body.onGround()
+                    &&(Boolean)present.invoke(null,level,body,point),
+                    "After the real descent and subsequent original work approach, exactly one paid placement consumes one slab");
+            for(var cell:steps.get(PREFIX).cells())helper.assertTrue(DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state()),
+                    "The original paid upper slab actually survives the native write");
+            helper.assertTrue(!InfrastructureServer.isReady(level,target.id())&&fixture.state.business(target.id())==null,
+                    "A local resumed work step does not commission the incomplete building");
+            close();helper.succeed();
         }
         private void step()throws ReflectiveOperationException{
             if(closed)return;

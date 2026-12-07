@@ -62,7 +62,7 @@ public final class MunicipalRepairSupply {
         if((expected==Blocks.WATER_CAULDRON||f.municipalStructuralRepairPilot()&&original.is(Blocks.WATER_CAULDRON))
                 &&(original.is(Blocks.WATER_CAULDRON)||original.is(Blocks.CAULDRON)))
             return new Required(Items.CAULDRON,Blocks.CAULDRON.defaultBlockState());
-        if(expected!=null&&!original.is(expected))return null;
+        if(expected!=null&&!MunicipalPowerFixtures.intact(original,expected))return null;
         var item=original.getBlock().asItem();
         if(!(item instanceof BlockItem blockItem)||blockItem.getBlock()!=original.getBlock()
                 ||!BuiltInRegistries.ITEM.getKey(item).toString().equals(RepairMaterialPolicy.itemFor(BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString())))return null;

@@ -50,6 +50,13 @@ public final class DevelopmentBlueprint {
         if(result.isEmpty()||result.size()>MAX_STEPS)throw new IllegalArgumentException("Unbounded development blueprint");
         return List.copyOf(result);
     }
+    /** Inspection of an already installed original cell allows intact
+     * full-block copper surface aging. Immediate write and rollback must
+     * still use matches(), which requires the original block identity. */
+    public static boolean matchesInstalled(BlockState actual,BlockState original){
+        return matches(actual,original)||original.is(Blocks.COPPER_BLOCK)
+                &&MunicipalPowerFixtures.fullCopper(actual.getBlock());
+    }
     /** Native connection/door states may change normally after placement;
      * construction acceptance does not reset those gameplay states. */
     public static boolean matches(BlockState actual,BlockState original){

@@ -116,6 +116,43 @@ public final class NativeSocietyDevelopmentWriteGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void callbackChangedCopperIsNotRollbackOwnedDespiteInstalledSurfaceCompatibility(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,Items.COPPER_BLOCK)){
+            boolean[] fired={false};
+            Consumer<BlockEvent.NeighborNotifyEvent> callback=event->{
+                if(!fired[0]&&event.getLevel()==f.level&&event.getPos().equals(f.point)&&f.level.getBlockState(f.point).is(Blocks.COPPER_BLOCK)){
+                    fired[0]=true;f.level.setBlock(f.point,Blocks.EXPOSED_COPPER.defaultBlockState(),18);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(BlockEvent.NeighborNotifyEvent.class,callback);
+            try{f.work();}finally{NeoForge.EVENT_BUS.unregister(callback);}
+            f.record("changed-copper",fired[0],null);
+            h.assertTrue(fired[0]&&f.level.getBlockState(f.point).is(Blocks.EXPOSED_COPPER)
+                    &&f.cargo()==0&&f.unchangedPayment(),
+                    "Callback-changed block identity cannot authorize immediate success or rollback refund even though its surface can serve installed utilities");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void nestedDevelopmentWorkCannotReplayOneNativePlacementOrFee(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h)){
+            boolean[] fired={false};
+            Consumer<BlockEvent.NeighborNotifyEvent> callback=event->{
+                if(!fired[0]&&event.getLevel()==f.level&&event.getPos().equals(f.point)&&f.level.getBlockState(f.point).is(Blocks.IRON_DOOR)){
+                    fired[0]=true;
+                    try{f.work();}catch(Exception failure){throw new IllegalStateException(failure);}
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(BlockEvent.NeighborNotifyEvent.class,callback);
+            try{f.work();}finally{NeoForge.EVENT_BUS.unregister(callback);}
+            h.assertTrue(fired[0]&&f.project.cursor()==f.prefix+1&&f.cargo()==0&&f.project.escrow()==f.escrow-1
+                    &&f.state.totalGold()==f.money&&f.company.cash()+f.company.totalWages()==f.providerValue+1
+                    &&f.step.cells().stream().allMatch(c->DevelopmentBlueprint.matches(f.level.getBlockState(c.position()),c.state())),
+                    "A nested native callback cannot replay the same reserved item, placement or labor fee");
+        }h.succeed();
+    }
+
     private static final class Fixture implements AutoCloseable {
         final NativeSocietyCityLifeGameTests.Fixture original;
         final net.minecraft.server.level.ServerLevel level;
@@ -132,7 +169,8 @@ public final class NativeSocietyDevelopmentWriteGameTests {
         final int prefix;
         final long escrow,money,providerValue,workerGold,wages;
 
-        Fixture(GameTestHelper h)throws Exception {
+        Fixture(GameTestHelper h)throws Exception {this(h,Items.IRON_DOOR);}
+        Fixture(GameTestHelper h,net.minecraft.world.item.Item input)throws Exception {
             original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             try {
                 state.density(0);
@@ -160,16 +198,16 @@ public final class NativeSocietyDevelopmentWriteGameTests {
                 CityDevelopment.advance(level,state,3);project=state.development();
                 h.assertTrue(project!=null&&worker.id().equals(project.worker()),"Original utility, land, treasury and worker gates admit this controlled project");
                 var steps=DevelopmentBlueprint.steps(target);int door=0;
-                while(door<steps.size()&&steps.get(door).item()!=Items.IRON_DOOR)door++;
-                h.assertTrue(door<steps.size(),"Original blueprint contains an actual paired iron door");
+                while(door<steps.size()&&steps.get(door).item()!=input)door++;
+                h.assertTrue(door<steps.size(),"Original blueprint contains the actual declared native material");
                 prefix=door;step=steps.get(prefix);point=step.position();
                 long total=state.totalGold();
                 for(int i=0;i<prefix;i++)h.assertTrue(InfrastructureGeneration.placeDevelopmentStep(level,target,steps.get(i)),"Declared paid prefix uses only the original native writer");
                 company=state.business(source.id());field(project,"cursor",prefix);field(project,"escrow",project.escrow()-prefix);field(company,"cash",company.cash()+prefix);
                 stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
                 h.assertTrue(stock!=null&&stock.isEmpty(),"This fixture has no hidden native material stock");
-                stock.setItem(0,new ItemStack(Items.IRON_DOOR));var cargo=stock.removeItem(0,1);stock.setChanged();
-                h.assertTrue(cargo.is(Items.IRON_DOOR)&&cargo.getCount()==1&&stock.isEmpty(),"One declared real door enters existing carried custody once");
+                stock.setItem(0,new ItemStack(input));var cargo=stock.removeItem(0,1);stock.setChanged();
+                h.assertTrue(cargo.is(input)&&cargo.getCount()==1&&stock.isEmpty(),"One declared real input enters existing carried custody once");
                 field(project,"cargoItem",BuiltInRegistries.ITEM.getKey(cargo.getItem()).toString());field(project,"cargoCount",1);
                 field(worker,"location",project.anchor());field(worker,"destination","");
                 h.assertTrue(state.totalGold()==total,"The declared prefix transfers original escrow and cannot mint funds");

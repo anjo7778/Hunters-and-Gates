@@ -25,6 +25,18 @@ public final class MunicipalPowerFixtures {
         case SUPERMARKET->0;case RESTAURANT->1;case SHOP->2;default->3;
     };}
     public record Cell(BlockPos position,Block block,int bit){}
+    /** Only the eight ordinary full copper blocks represent the original
+     * conductor. Natural oxidation and waxing change its surface, not its
+     * electrical connection. Cut copper, grates and other shapes do not. */
+    public static boolean fullCopper(Block block){
+        return block==Blocks.COPPER_BLOCK||block==Blocks.EXPOSED_COPPER
+                ||block==Blocks.WEATHERED_COPPER||block==Blocks.OXIDIZED_COPPER
+                ||block==Blocks.WAXED_COPPER_BLOCK||block==Blocks.WAXED_EXPOSED_COPPER
+                ||block==Blocks.WAXED_WEATHERED_COPPER||block==Blocks.WAXED_OXIDIZED_COPPER;
+    }
+    public static boolean intact(BlockState actual,Block original){
+        return actual.is(original)||original==Blocks.COPPER_BLOCK&&fullCopper(actual.getBlock());
+    }
     static BlockState block(InfrastructurePlan.Facility f,int x,int h,int z){
         if(!f.municipalPowerPilot()||h!=1)return null;
         if(f.kind()==FacilityKind.GOVERNMENT){

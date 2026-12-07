@@ -544,6 +544,52 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void intactCopperAgingAndWaxingPreserveRealPowerButNotDamagedConnections(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var shop=fixture.shop.id();
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f))
+                level.setBlock(cell.position(),cell.block().defaultBlockState(),3);
+            var feeds=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source).stream()
+                    .filter(c->c.block()==Blocks.COPPER_BLOCK).toList();
+            var meters=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(fixture.shop).stream()
+                    .filter(c->c.block()==Blocks.COPPER_BLOCK).toList();
+            for(var copper:List.of(Blocks.COPPER_BLOCK,Blocks.EXPOSED_COPPER,Blocks.WEATHERED_COPPER,Blocks.OXIDIZED_COPPER,
+                    Blocks.WAXED_COPPER_BLOCK,Blocks.WAXED_EXPOSED_COPPER,Blocks.WAXED_WEATHERED_COPPER,Blocks.WAXED_OXIDIZED_COPPER)){
+                feeds.forEach(c->level.setBlock(c.position(),copper.defaultBlockState(),3));
+                meters.forEach(c->level.setBlock(c.position(),copper.defaultBlockState(),3));
+                var reading=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+                helper.assertTrue(reading.available()&&reading.capacity()==6&&reading.allocated()==5,
+                        "Intact native full copper, regardless of surface, keeps its original finite power allocation");
+                helper.assertTrue(com.huntersandgates.city.infrastructure.DevelopmentBlueprint.matchesInstalled(copper.defaultBlockState(),Blocks.COPPER_BLOCK.defaultBlockState())
+                        &&com.huntersandgates.city.infrastructure.DevelopmentBlueprint.matches(copper.defaultBlockState(),Blocks.COPPER_BLOCK.defaultBlockState())==(copper==Blocks.COPPER_BLOCK),
+                        "Installed inspection recognizes copper aging without widening immediate write identity");
+            }
+            customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long wallet=PlayerGuildFunds.balance(customer.player);
+            for(var foreign:List.of(Blocks.CUT_COPPER,Blocks.COPPER_GRATE,Blocks.AIR)){
+                level.setBlock(meters.getFirst().position(),foreign.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                        &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==wallet,
+                        "Non-full or missing copper cannot supply the original meter or settle a sale");
+            }
+            level.setBlock(meters.getFirst().position(),Blocks.WAXED_OXIDIZED_COPPER.defaultBlockState(),3);
+            level.setBlock(feeds.getFirst().position(),Blocks.AIR.defaultBlockState(),3);
+            var shortage=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(!shortage.available()&&shortage.capacity()==4,
+                    "A genuinely removed full copper feed loses its original two units");
+            level.setBlock(feeds.getFirst().position(),Blocks.WEATHERED_COPPER.defaultBlockState(),3);
+            helper.assertTrue(com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                    &&CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4,
+                    "A real restored full copper feed resumes the original paid retail operation");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void municipalWaterCisternContentsAndValveRepairControlRealRetail(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.UTILITY_TEMPLATE_POLICY,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){

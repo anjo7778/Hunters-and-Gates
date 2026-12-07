@@ -10,7 +10,21 @@ This continues the user-approved “Prioritize Gameplay Systems” work. The obj
 - PR218, the market/frontage review branches, Dev006 and player saves remain separately owned. No main merge, production release or activation is authorized before combined acceptance.
 - Existing dependency pins, native clocks, transport admission, payments, collision, worker identities and original mandatory tests remain authoritative.
 
-## Current acceptance checkpoint: candidate 15
+## Current continuation: exact published source recovered
+
+Published candidate18 is `896e2be60e2652314876a20ac25b20aaf6f97203`, tree `a23007b74c532cf5fbc9f0245f356cb2189e66b3`. Its exact complete tree was recovered locally as `a0900b5d580be1b8501ebf0c81ca841cf5b40b1b`; all28 changed Git blobs were independently verified. The earlier unexecuted candidate17 was preserved separately as `366d52a` before reconciliation.
+
+Candidate18's full build passed **1,038 JVM tests in249 suites**, zero failures/errors/skips, plus native/client compilation, runtime isolation and dedicated profile preparation. The first native launch rejected its oversized4,294-character selection expression before running any test. The second launch used a3283-character equivalent selector, independently matched to the same67 source methods, and the native registry admitted exactly67 of1181 cases. It ended after150.3seconds with nativeexit137/Gradleexit1 while the full-shop case was active, before final XML, a full-shop receipt or normal shutdown. Its cause is unproved; there was no retained JVM out-of-memory trace or crash file. Neither native attempt is a pass. All249 JVM XML files and both33/99-file native archives were independently rehashed; verification SHA256 `9a6f0d5099f6ee2478c29b06f5aa41a1167e2e1b8b62642193f76c12e2f0d2ca`.
+
+Candidate18 includes finite workshop water collection from two actual full cauldrons, exact empty-bucket intake, conserved native water/container exchange and copper-compatible fixture observations. It does not replenish those covered reservoirs or return the actual empties automatically. See `FINITE_WATER_COLLECTION.md`. Hosted candidate18 city/powers jobs remained pending/queued at the last read; skipped restart workflows are not restart passes.
+
+The next locally reconciled source restores stronger original construction custody, callback/survival checks, whole-lot material holds and the bounded native shallow descent. It restores21 original additional copper/custody/real-retirement controls and adds read-only resumed-world failure observation while keeping the complete393-step shop and both restart clocks/assertions unchanged. These restored changes are pending exact-source compilation/native execution.
+
+The last completed full-shop native result still belongs to candidate16:178 of393 paid placements at the original deadline, with19 slabs carried and196 input items in source. Its six successful and four failed focused cases, actual raised lectern-edge pose, retained callback fragments and complete failed world remain preserved. Candidate18's killed run supplies no replacement progress measurement.
+
+Remaining implementation includes actual recurring water/container supply, broader material-backed reconstruction and unavailable-carrier recovery, residential/district development and regional supply. Remaining acceptance includes the complete naturally traveled shop, water journey on the final source, actual unfinished-development and three-process recorded-support restarts, the exact optional-absence/pinned-fork profile and original combined native/transport/performance/visual gates. PR218 remains separately owned, draft and unmerged at `de4a3b1b229c634f7bc6f52787d097b79c18d2a8`; its current failed integration gates prevent final combined acceptance. No production merge, release or activation.
+
+## Historical acceptance checkpoint: candidate15
 
 Candidate 15 is local `89bfe2b898ebc045e163087e3ead0f95de9c8874`, tree `acaf9713750f824c7d9bbf26aa1c53c038c1824e`, published to draft PR241 as `bdb58b8d9fddec792c3fcbc8ac84d6bfdd3badb8`. Its full build, native/client compilation and runtime isolation passed. All **1,037 actual JVM cases across 249 suites** passed, with zero failures, errors or skips. The prepared restart manifest hashes 3,029 source files, 4,938 compiled files and all 15 locked runtime JARs; SHA-256 `038266f016b791b676a51f0a676e8c1933108553e74cebf7c28ab36e418dd7ef`.
 

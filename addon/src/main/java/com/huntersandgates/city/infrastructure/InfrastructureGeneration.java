@@ -130,10 +130,18 @@ public final class InfrastructureGeneration {
             if(started)throw new IllegalStateException("A native development write cannot be replayed");
             started=true;
             if(!admitted())return outcome;
+            Throwable failure=null;
             try{
                 if(writeCells())outcome=DevelopmentWriteOutcome.COMPLETED;
+            }catch(RuntimeException|Error thrown){failure=thrown;throw thrown;
             }finally{
-                if(outcome!=DevelopmentWriteOutcome.COMPLETED)rollback();
+                if(outcome!=DevelopmentWriteOutcome.COMPLETED){
+                    try{rollback();}
+                    catch(RuntimeException|Error rollbackFailure){
+                        if(failure==null)throw rollbackFailure;
+                        if(failure!=rollbackFailure)failure.addSuppressed(rollbackFailure);
+                    }
+                }
             }
             return outcome;
         }
@@ -157,7 +165,8 @@ public final class InfrastructureGeneration {
                 var p=cell.position();
                 // A synchronous callback from the previous cell may have
                 // changed this cell since initial preflight. Never overwrite it.
-                if(!level.hasChunkAt(p)||!level.getBlockState(p).isAir()||level.getBlockEntity(p)!=null
+                if(!level.hasChunkAt(p)||!level.getWorldBorder().isWithinBounds(p)
+                        ||!level.getBlockState(p).isAir()||level.getBlockEntity(p)!=null
                         ||!cell.state().canSurvive(level,p)
                         ||com.huntersandgates.citylife.TrainingService.blocksAt(level,p)
                         ||com.huntersandgates.tournament.TournamentService.protectedBlock(level,p)
@@ -174,7 +183,9 @@ public final class InfrastructureGeneration {
             }
             for(var cell:step.cells()){
                 var p=cell.position();
-                if(!level.hasChunkAt(p)||!DevelopmentBlueprint.matches(level.getBlockState(p),cell.state()))return false;
+                if(!level.hasChunkAt(p))return false;
+                var actual=level.getBlockState(p);
+                if(!DevelopmentBlueprint.matches(actual,cell.state())||!actual.canSurvive(level,p))return false;
                 var entity=level.getBlockEntity(p);
                 if(cell.state().hasBlockEntity()?(entity==null||entity.isRemoved()):entity!=null)return false;
             }

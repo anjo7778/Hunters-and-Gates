@@ -98,6 +98,8 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         boolean armed,stopping,finished;
         long lastProgressTick=-1;
         int progressRecords;
+        final Deque<Map<String,Object>> resumeMovement=new ArrayDeque<>();
+        long lastResumeObservation=-1;
 
         Scenario(MinecraftServer server) throws Exception {
             this.server=server;level=server.overworld();bootTime=level.getGameTime();
@@ -117,6 +119,8 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             report.put("scope","Authored finite full-shop input; normal stop/reopen of partial project and unpaid cargo; exact loaded infrastructure view reattachment only");
             report.put("placements",placements);
             check(!Files.exists(directory.resolve(stage+"-result.json")),"A process may not overwrite a prior result");
+            if(stage.equals("resume"))for(String name:List.of("resume-progress.jsonl","resume-movement-latest.json","resume-movement-latest.tmp"))
+                check(!Files.exists(directory.resolve(name)),"Resume evidence refuses an earlier run's file: "+name);
             if(stage.equals("checkpoint"))for(String name:List.of("checkpoint-progress.jsonl","checkpoint-movement-latest.json","checkpoint-movement-latest.tmp"))
                 check(!Files.exists(directory.resolve(name)),"Fresh progress evidence refuses an earlier run's file: "+name);
         }
@@ -222,6 +226,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         }
 
         void observeResume() throws Exception {
+            resumeProgress(false,null);
             long now=level.getGameTime();
             check(now-bootTime<RESUME_TICKS&&now-buildStarted<BUILD_TICKS&&CityLifeService.cycle(server)==buildCycle,
                     "Recovery must consume the saved stack within 2400 new real ticks and the unchanged original 23999-tick build window");
@@ -423,10 +428,123 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             com.mojang.logging.LogUtils.getLogger().info("HG_DEVELOPMENT_RESTART_PROGRESS {}",line.strip());
         }
 
+        /** Resume has no Journey fixture. Capture its actual loaded owners
+         * and current body before the original assertions, so a failed guard
+         * or host timeout cannot discard transient movement evidence. */
+        void resumeProgress(boolean forceCapture,Throwable failure)throws Exception{
+            if(!stage.equals("resume"))return;
+            long now=level.getGameTime();
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("run",run);row.put("stage",stage);row.put("tick",now);
+            row.put("event",forceCapture?"existing_failure":"ordinary_progress");
+            row.put("elapsed_resume",now-bootTime);row.put("elapsed_build",now-buildStarted);
+            if(failure!=null)row.put("failure",failure.toString());
+            var current=state==null?null:state.development();
+            row.put("project",current==null?Map.of("present",false):Map.of("present",true,"cursor",current.cursor(),
+                    "cargo",number(current,"cargoCount"),"cargo_item",value(current,"cargoItem"),"escrow",current.escrow(),
+                    "worker",String.valueOf(current.worker()),"last_build_tick",number(current,"lastBuildTick"),
+                    "same_loaded_owner",current==project));
+            if(worker!=null)row.put("worker",Map.of("id",worker.id().toString(),"location",worker.location(),
+                    "destination",worker.destination(),"trip",String.valueOf(worker.trip()),"routine",worker.routine().name(),
+                    "health",worker.health(),"gold",worker.gold(),"logical_position",String.valueOf(worker.position())));
+            if(state!=null)row.put("city_accounts",Map.of("total",state.totalGold(),"initial",state.initialCapital(),
+                    "inflow",state.externalInflow(),"outflow",state.externalOutflow()));
+            if(company!=null)row.put("supplier_accounts",Map.of("cash",company.cash(),"wages",company.totalWages(),"sales",company.totalSales()));
+            if(stock!=null)row.put("source",Map.of("removed",stock.isRemoved(),"items",sourceMaterials()));
+            var entity=worker==null?null:level.getEntity(worker.id());
+            var actual=entity instanceof Villager villager?villager:null;
+            row.put("body",actual==null?Map.of("present",false,"lookup_type",entity==null?"absent":entity.getType().toString())
+                    :Map.of("present",true,"id",actual.getUUID().toString(),"position",vector(actual.position()),
+                    "on_ground",actual.onGround(),"alive",actual.isAlive(),"removed",actual.isRemoved(),
+                    "passenger",actual.isPassenger(),"no_ai",actual.isNoAi(),"no_gravity",actual.isNoGravity(),"same_body",actual==body));
+            if(actual!=null){
+                row.put("preceding_observed_position",previousPosition==null?List.of():vector(previousPosition));
+                row.put("observed_tick_displacement",previousPosition==null?0:actual.position().distanceTo(previousPosition));
+                row.put("delta_movement",vector(actual.getDeltaMovement()));row.put("yaw",actual.getYRot());
+                row.put("jumping",resumeField(actual,"jumping"));row.put("forward_input",resumeField(actual,"zza"));
+                row.put("fall_distance",resumeField(actual,"fallDistance"));
+                row.put("native_profession",String.valueOf(BuiltInRegistries.VILLAGER_PROFESSION.getKey(actual.getVillagerData().getProfession())));
+                var navigation=actual.getNavigation();var movement=actual.getMoveControl();
+                row.put("navigation_done",navigation.isDone());row.put("native_cache_target",String.valueOf(navigation.getTargetPos()));
+                row.put("navigation_path",resumePath(navigation.getPath()));
+                row.put("move_control",Map.of("has_wanted",movement.hasWanted(),"operation",resumeField(movement,"operation"),"wanted",List.of(movement.getWantedX(),movement.getWantedY(),movement.getWantedZ()),"speed_modifier",movement.getSpeedModifier()));
+                var brain=actual.getBrain();var walk=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+                row.put("brain_walk_target",walk==null?Map.of("present",false):Map.of("present",true,"position",vector(walk.getTarget().currentPosition()),"speed_modifier",walk.getSpeedModifier(),"close_enough",walk.getCloseEnoughDist()));
+                row.put("brain_path",resumePath(brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).orElse(null)));
+                row.put("brain_cannot_reach_since",brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE).orElse(-1L));
+                row.put("feet",resumeBlock(actual.blockPosition()));row.put("underfoot",resumeBlock(actual.blockPosition().below()));
+            }
+            if(current!=null&&steps!=null&&current.cursor()<steps.size())row.put("work_target",resumeBlock(steps.get(current.cursor()).position()));
+            row.put("players",players.stream().map(player->Map.of("id",player.getUUID().toString(),"position",vector(player.position()),
+                    "alive",player.isAlive(),"removed",player.isRemoved(),"spectator",player.isSpectator())).toList());
+            if(infrastructure!=null&&infrastructure.healthy()&&state!=null){
+                var plan=infrastructure.plan();
+                row.put("saved_utility_observations",plan.powerFacilities().stream().map(facility->Map.of("facility",facility.id(),
+                        "power_mask",state.municipalPowerObservation(facility.id()),"water",state.municipalWaterObservation(facility.id()))).toList());
+                var feeds=new ArrayList<Map<String,Object>>();
+                for(var civic:plan.powerFacilities())if(civic.kind()==FacilityKind.GOVERNMENT)for(var cell:MunicipalPowerFixtures.cells(civic)){
+                    var feed=new LinkedHashMap<>(resumeBlock(cell.position()));feed.put("bit",cell.bit());
+                    feed.put("expected",BuiltInRegistries.BLOCK.getKey(cell.block()).toString());feeds.add(feed);
+                }
+                row.put("government_feed_cells",feeds);
+                var water=new ArrayList<Map<String,Object>>();
+                for(var civic:plan.powerFacilities())if(civic.kind()==FacilityKind.GOVERNMENT)for(var cell:MunicipalWaterFixtures.cells(civic))water.add(resumeBlock(cell.position()));
+                row.put("government_water_cells",water);
+            }
+            // Replace the same tick on failure, retaining its pre-assertion
+            // predecessor without counting two native observations.
+            if(lastResumeObservation==now&&!resumeMovement.isEmpty())resumeMovement.removeLast();
+            resumeMovement.addLast(row);while(resumeMovement.size()>256)resumeMovement.removeFirst();lastResumeObservation=now;
+            if(!forceCapture&&(now%100!=0||now==lastProgressTick))return;
+            if(progressRecords>=32)throw new java.io.IOException("Resume progress exceeded its bounded record count");
+            var compact=new LinkedHashMap<>(row);
+            for(String key:List.of("navigation_path","brain_path"))if(compact.get(key) instanceof Map<?,?> path){
+                var summary=new LinkedHashMap<Object,Object>(path);summary.remove("nodes");compact.put(key,summary);
+            }
+            var gson=new GsonBuilder().create();String line=gson.toJson(compact)+"\n";
+            if(line.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>16*1024)throw new java.io.IOException("Resume progress row exceeded 16KiB");
+            var snapshot=new LinkedHashMap<>(compact);snapshot.put("last_native_movement_ticks",List.copyOf(resumeMovement));
+            snapshot.put("observation_scope","Read-only loaded owners, native body/path/memories and already-loaded cells; no Journey fixture or path query");
+            String full=gson.toJson(snapshot)+"\n";
+            if(full.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>32*1024*1024)throw new java.io.IOException("Resume movement receipt exceeded32MiB");
+            var temporary=directory.resolve("resume-movement-latest.tmp");
+            Files.writeString(temporary,full,StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING,StandardOpenOption.WRITE);force(temporary);
+            Files.move(temporary,directory.resolve("resume-movement-latest.json"),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            var journal=directory.resolve("resume-progress.jsonl");
+            if(progressRecords==0)Files.writeString(journal,line,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+            else Files.writeString(journal,line,StandardOpenOption.APPEND,StandardOpenOption.WRITE);
+            force(journal);lastProgressTick=now;progressRecords++;
+            com.mojang.logging.LogUtils.getLogger().info("HG_DEVELOPMENT_RESTART_RESUME_PROGRESS {}",line.strip());
+        }
+        Map<String,Object> resumeBlock(BlockPos position){
+            var row=new LinkedHashMap<String,Object>();row.put("position",List.of(position.getX(),position.getY(),position.getZ()));
+            var chunk=level.getChunkSource().getChunkNow(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+            row.put("loaded",chunk!=null);
+            if(chunk!=null){row.put("state",chunk.getBlockState(position).toString());row.put("block_entity",chunk.getBlockEntities().containsKey(position));}
+            return row;
+        }
+        Map<String,Object> resumePath(net.minecraft.world.level.pathfinder.Path path){
+            var row=new LinkedHashMap<String,Object>();row.put("present",path!=null);if(path==null)return row;
+            row.put("identity",System.identityHashCode(path));row.put("target",String.valueOf(path.getTarget()));
+            row.put("end",path.getEndNode()==null?"absent":String.valueOf(path.getEndNode().asBlockPos()));
+            row.put("can_reach",path.canReach());row.put("done",path.isDone());row.put("node_count",path.getNodeCount());row.put("next_node_index",path.getNextNodeIndex());
+            var nodes=new ArrayList<String>();for(int i=0;i<Math.min(512,path.getNodeCount());i++)nodes.add(String.valueOf(path.getNode(i).asBlockPos()));
+            row.put("nodes",nodes);row.put("all_nodes_recorded",path.getNodeCount()<=512);return row;
+        }
+        private static Object resumeField(Object object,String name){
+            for(Class<?> type=object.getClass();type!=null;type=type.getSuperclass()){
+                try{var field=type.getDeclaredField(name);field.setAccessible(true);var value=field.get(object);return value==null?"null":value instanceof Enum<?>?value.toString():value;}
+                catch(NoSuchFieldException next){/* Read the original declaring superclass only. */}
+                catch(ReflectiveOperationException|RuntimeException failure){return "unreadable: "+failure;}
+            }
+            return "unavailable field: "+name;
+        }
+        private static List<Double> vector(Vec3 point){return List.of(point.x,point.y,point.z);}
+
         void writeReport()throws Exception{var path=directory.resolve(stage+"-result.json");Files.writeString(path,new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");force(path);}
         void fail(Throwable failure){
             if(finished)return;stopping=true;failure.printStackTrace();
-            try{checkpointProgress(true,failure);}catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);evidenceFailure.printStackTrace();}
+            try{checkpointProgress(true,failure);resumeProgress(true,failure);}catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);evidenceFailure.printStackTrace();}
             try{report.put("status","failed");report.put("failure",failure.toString());report.put("failed_time",level.getGameTime());writeReport();}
             catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);}
             Runtime.getRuntime().halt(74);

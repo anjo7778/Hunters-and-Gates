@@ -179,10 +179,9 @@ public final class CityDevelopment {
         if(p.cargoCount==0){
             DevelopmentFloorApproach.clear(body);
             if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0)return true;
-            // An unsuccessful write may have retained a material fragment.
-            // Do not procure another item for an already occupied next cell.
-            if(steps.get(workIndex(p)).cells().stream().anyMatch(c->level.hasChunkAt(c.position())
-                    &&(!level.getBlockState(c.position()).isAir()||level.getBlockEntity(c.position())!=null)))return true;
+            // No new cargo is acquired while retained fragments or changed
+            // paid cells hold the original whole-lot inspection.
+            if(!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex))return true;
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
                 var wanted=steps.get(workIndex(p)).item();int desired=p.repairIndex>=0?1:0;
@@ -229,7 +228,8 @@ public final class CityDevelopment {
                 try{
                     if(attempt.outcome()==InfrastructureGeneration.DevelopmentWriteOutcome.ROLLED_BACK){
                         p.cargoCount++;p.cargoItem=reservedItem;
-                    }else changed(level,state);
+                    }
+                    changed(level,state);
                 }finally{state.reconstructionCommit=false;}
             }
             return true;
@@ -245,7 +245,7 @@ public final class CityDevelopment {
      * undoing its already settled cursor or creating fresh escrow. Partial
      * two-cell doors and foreign replacements hold the project for inspection. */
     private static void refreshDamage(ServerLevel level,CityLifeState state,DevelopmentProject project,List<DevelopmentBlueprint.Step> steps){
-        if(project.commissioned||project.cargoReturn&&project.cargoCount>0)return;
+        if(state.reconstructionCommit||project.commissioned||project.cargoReturn&&project.cargoCount>0)return;
         int missing=-1;
         for(int i=0;i<project.cursor;i++){
             var step=steps.get(i);
@@ -380,9 +380,10 @@ public final class CityDevelopment {
         return true;
     }
     static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
-        var p=state==null?null:state.development;if(p==null||p.commissioned||!p.supplier.equals(source.id()))return 0;
+        var p=state==null?null:state.development;if(p==null||state.reconstructionCommit||p.commissioned||!p.supplier.equals(source.id()))return 0;
         var f=InfrastructureServer.facility(level,p.facility).orElse(null);if(f==null)return 0;
         int count=0;var steps=DevelopmentBlueprint.steps(f);
+        if(!InfrastructureGeneration.developmentClear(level,f,steps,p.cursor,p.repairIndex))return 0;
         for(int i=p.cursor;i<steps.size();i++)if(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString().equals(item))count++;
         if(p.repairIndex>=0&&!p.cargoReturn&&BuiltInRegistries.ITEM.getKey(steps.get(p.repairIndex).item()).toString().equals(item))count++;
         if(p.cargoItem.equals(item))count-=p.cargoCount;
@@ -398,11 +399,12 @@ public final class CityDevelopment {
                 "Funding, loaded clear land, an admitted nearby stop and spare electricity/water are required before construction.");
         if(p.commissioned)return List.of("New shop commissioned after "+p.steps+" funded material placements: "+target.address()+".");
         var rows=new ArrayList<String>();rows.add("Shop construction: "+p.cursor+"/"+p.steps+" placements; "+p.escrow+" gold committed.");
-        if(p.cursor<p.steps||p.repairIndex>=0){var step=DevelopmentBlueprint.steps(target).get(workIndex(p));rows.add((p.repairIndex>=0?"Repair of installed work: ":"Next material: ")+BuiltInRegistries.ITEM.getKey(step.item())+"; funded intake at the public workshop.");}
         var current=DevelopmentBlueprint.steps(target);
-        if(loaded(level,target)&&!InfrastructureGeneration.developmentClear(level,target,current,p.cursor,p.repairIndex))
+        boolean held=loaded(level,target)&&!InfrastructureGeneration.developmentClear(level,target,current,p.cursor,p.repairIndex);
+        if(p.cursor<p.steps||p.repairIndex>=0){var step=current.get(workIndex(p));rows.add((p.repairIndex>=0?"Repair of installed work: ":"Next material: ")+BuiltInRegistries.ITEM.getKey(step.item())+(held?"; inspection required before further supply.":"; funded intake at the public workshop."));}
+        if(held)
             rows.add("Construction held: changed or partially destroyed cells require inspection; no replacement block is overwritten.");
-        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
+        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+(held?"; awaiting site inspection.":" via the existing route."):held?"Engineer awaiting site inspection before collecting more stock.":"Engineer collecting actual workshop stock.");
         if(!spareUtilities(level,state,plan,target))rows.add("Construction paused: existing utilities cannot admit the new shop.");
         return List.copyOf(rows);
     }

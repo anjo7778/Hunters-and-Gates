@@ -209,7 +209,7 @@ final class CityRepairProcurement {
         if(state.reconstructionCommit)return job!=null;
         if(job==null||worker.health<16||worker.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,worker)
                 ||worker.routine==Routine.EVACUATING||worker.routine==Routine.SHELTERED||worker.routine==Routine.RESPONDING)return false;
-        if(MunicipalStorageRecovery.cargo(job))return MunicipalStorageRecovery.returnDuty(level,state,job,worker);
+        if(MunicipalStorageRecovery.reserveCargo(job))return MunicipalStorageRecovery.returnDuty(level,state,job,worker);
         var source=supplier(level,state,job.repairCargo);
         if(source==null||!InfrastructureServer.isReady(level,source.id()))return false;
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
@@ -225,7 +225,7 @@ final class CityRepairProcurement {
                 ||worker.routine==Routine.EVACUATING||worker.routine==Routine.SHELTERED||worker.routine==Routine.RESPONDING)return null;
         var carried=carriedJob(state,worker);
         if(carried!=null){
-            if(MunicipalStorageRecovery.cargo(carried))return MunicipalStorageRecovery.approach(level,state,worker,carried,assigned==carried);
+            if(MunicipalStorageRecovery.reserveCargo(carried))return MunicipalStorageRecovery.approach(level,state,worker,carried,assigned==carried);
             var cargo=carried.repairCargo;var d=destination(level,state,carried);
             var f=assigned==carried&&stillNeeded(level,d,cargo)&&!alreadySupplied(level,state,d)?d.facility():supplier(level,state,cargo);
             return f!=null&&settledAt(worker,f)?new Approach(f,MunicipalRepairSupply.locker(f)):null;

@@ -81,6 +81,7 @@ public final class CityDevelopment {
         return total;
     }
     public static void advance(ServerLevel level,CityLifeState state,long cycle){
+        if(state.reconstructionCommit)return;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan))return;
         var target=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalDevelopmentLot).findFirst().orElse(null);
@@ -136,6 +137,7 @@ public final class CityDevelopment {
         project.worker=null;state.changed();
     }
     static boolean duty(ServerLevel level,CityLifeState state,Civilian worker){
+        if(state.reconstructionCommit)return assigned(state,worker);
         if(!assigned(state,worker))return false;
         var p=state.development;var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||!eligible(state,worker,state.business(p.supplier)))return false;
@@ -151,6 +153,7 @@ public final class CityDevelopment {
         state.changed();return true;
     }
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
+        if(state.reconstructionCommit)return assigned(state,worker);
         if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body){DevelopmentFloorApproach.clear(body);return false;}
         var p=state.development;var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||!eligible(state,worker,state.business(p.supplier))){DevelopmentFloorApproach.clear(body);return false;}
@@ -176,6 +179,10 @@ public final class CityDevelopment {
         if(p.cargoCount==0){
             DevelopmentFloorApproach.clear(body);
             if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0)return true;
+            // An unsuccessful write may have retained a material fragment.
+            // Do not procure another item for an already occupied next cell.
+            if(steps.get(workIndex(p)).cells().stream().anyMatch(c->level.hasChunkAt(c.position())
+                    &&(!level.getBlockState(c.position()).isAir()||level.getBlockEntity(c.position())!=null)))return true;
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
                 var wanted=steps.get(workIndex(p)).item();int desired=p.repairIndex>=0?1:0;
@@ -203,12 +210,27 @@ public final class CityDevelopment {
             if(tick<=p.lastBuildTick||p.lastBuildTick>=0&&tick-p.lastBuildTick<20||company.cash>=CityLifeState.MAX_MONEY
                     ||p.repairIndex>=0&&state.publicBalance(source.countryId())<1
                     ||!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex))return true;
-            if(InfrastructureGeneration.placeDevelopmentStep(level,target,step)){
-                if(p.repairIndex>=0){
-                    state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-1);p.repairIndex=-1;
-                }else{p.cursor++;p.escrow--;}
-                p.cargoCount--;if(p.cargoCount==0)p.cargoItem="";p.lastBuildTick=tick;company.cash++;
-                state.payWork(worker.id,CityLifeService.cycle(level.getServer()));changed(level,state);
+            var attempt=InfrastructureGeneration.developmentAttempt(level,target,step);
+            // Share the existing reconstruction commit guard: a native
+            // callback cannot enter another automatic/sponsored repair or
+            // development work pass and consume the same treasury/provider.
+            state.reconstructionCommit=true;
+            String reservedItem=p.cargoItem;
+            p.cargoCount--;if(p.cargoCount==0)p.cargoItem="";
+            try{
+                if(attempt.write()==InfrastructureGeneration.DevelopmentWriteOutcome.COMPLETED){
+                    if(p.repairIndex>=0){
+                        state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-1);p.repairIndex=-1;
+                    }else{p.cursor++;p.escrow--;}
+                    p.lastBuildTick=tick;company.cash++;
+                    state.payWork(worker.id,CityLifeService.cycle(level.getServer()));
+                }
+            }finally{
+                try{
+                    if(attempt.outcome()==InfrastructureGeneration.DevelopmentWriteOutcome.ROLLED_BACK){
+                        p.cargoCount++;p.cargoItem=reservedItem;
+                    }else changed(level,state);
+                }finally{state.reconstructionCommit=false;}
             }
             return true;
         }

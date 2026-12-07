@@ -267,8 +267,8 @@ final class CityRepairProcurement {
             return MunicipalWaterSupply.hasWater(level,state,source)
                     ?"Actual water is available; waiting for an ordinary empty bucket or its materials and room for the filled result."
                     :"Awaiting finished water stock or an available original collector or intake. Empty sources do not refill on a timer.";
-        var recipe=RepairProductionPlan.Recipe.find(d.item()).orElse(null);
-        return recipe==null?status(job):"Awaiting finished stock or "+recipe.inputCount+" "+recipe.input+" at the commissioned supplier; intact bench and output space required.";
+        var recipe=RepairProductionPlan.specification(d.item()).orElse(null);
+        return recipe==null?status(job):"Awaiting finished stock or "+recipe.describe()+" at the commissioned supplier; intact bench and output space required.";
     }
     static String status(RepairJob job){
         if(job.bucketReturnPending())return "Refill complete; an assigned engineer must collect one actual empty bucket from the civic locker.";

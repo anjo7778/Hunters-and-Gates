@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 
@@ -39,26 +40,32 @@ final class MunicipalRepairProduction {
                 &&level.getBlockState(p).is(Blocks.CRAFTING_TABLE);
     }
     private static Item item(String id){return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
-    private static RepairProductionPlan.Slot describe(ItemStack stack,Item input,Item output){
+    private static RepairProductionPlan.MaterialSlot describe(ItemStack stack,RepairProductionPlan.Specification spec,Item output){
         var kind=RepairProductionPlan.Kind.OTHER;
+        String material="";
         if(stack.isEmpty())kind=RepairProductionPlan.Kind.EMPTY;
         else if(stack.getCount()<=64&&stack.getCount()<=stack.getMaxStackSize()){
-            if(MunicipalRepairSupply.matches(stack,input))kind=RepairProductionPlan.Kind.RAW;
-            else if(MunicipalRepairSupply.matches(stack,output))kind=RepairProductionPlan.Kind.PRODUCT;
+            String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            if(spec.requirement(id)>0&&MunicipalRepairSupply.matches(stack,stack.getItem())){kind=RepairProductionPlan.Kind.RAW;material=id;}
+            else if(MunicipalRepairSupply.matches(stack,output)){kind=RepairProductionPlan.Kind.PRODUCT;material=spec.product();}
         }
-        return new RepairProductionPlan.Slot(kind,kind==RepairProductionPlan.Kind.RAW||kind==RepairProductionPlan.Kind.PRODUCT?stack.getCount():0);
+        return new RepairProductionPlan.MaterialSlot(kind,material,kind==RepairProductionPlan.Kind.RAW||kind==RepairProductionPlan.Kind.PRODUCT?stack.getCount():0);
     }
-    private static ItemStack recipeOutput(ServerLevel level,RepairProductionPlan.Recipe spec){
-        Item input=item(spec.input),output=item(spec.product);
-        if(input==Items.AIR||output==Items.AIR||input==output)return ItemStack.EMPTY;
-        var recipe=level.getServer().getRecipeManager().byKey(ResourceLocation.parse(spec.product)).orElse(null);
-        if(recipe==null||!(recipe.value() instanceof CraftingRecipe nativeRecipe)||nativeRecipe.isSpecial())return ItemStack.EMPTY;
+    private static ItemStack recipeOutput(ServerLevel level,RepairProductionPlan.Specification spec){
+        Item output=item(spec.product());if(output==Items.AIR)return ItemStack.EMPTY;
+        var recipe=level.getServer().getRecipeManager().byKey(ResourceLocation.parse(spec.product())).orElse(null);
+        if(recipe==null||!(recipe.value() instanceof CraftingRecipe nativeRecipe)||nativeRecipe.isSpecial()
+                ||spec.shaped()&&!(nativeRecipe instanceof ShapedRecipe))return ItemStack.EMPTY;
         var grid=new ArrayList<ItemStack>();
-        for(int i=0;i<spec.pattern.length();i++)grid.add(spec.pattern.charAt(i)=='#'?new ItemStack(input):ItemStack.EMPTY);
-        var nativeInput=CraftingInput.of(spec.width,spec.height,grid);
+        for(var ingredient:spec.grid()){
+            if(ingredient.isEmpty()){grid.add(ItemStack.EMPTY);continue;}
+            var input=item(ingredient);if(input==Items.AIR||input==output)return ItemStack.EMPTY;
+            grid.add(new ItemStack(input));
+        }
+        var nativeInput=CraftingInput.of(spec.width(),spec.height(),grid);
         if(!nativeRecipe.matches(nativeInput,level))return ItemStack.EMPTY;
         var result=nativeRecipe.assemble(nativeInput,level.registryAccess());
-        return result.isEmpty()||!ItemStack.matches(result,new ItemStack(output,spec.outputCount))
+        return result.isEmpty()||!ItemStack.matches(result,new ItemStack(output,spec.outputCount()))
                 ||nativeRecipe.getRemainingItems(nativeInput).stream().anyMatch(stack->!stack.isEmpty())?ItemStack.EMPTY:result;
     }
     private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
@@ -75,35 +82,33 @@ final class MunicipalRepairProduction {
             if(!MunicipalWaterSupply.needsBucket(level,state,source))return null;
             product=MunicipalWaterSupply.BUCKET;
         }
-        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+        var spec=RepairProductionPlan.specification(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null||barrel.getContainerSize()!=27)return null;
-        Item input=item(spec.input),output=item(spec.product);
+        Item output=item(spec.product());
         var result=recipeOutput(level,spec);if(result.isEmpty())return null;
-        List<ItemStack> before=new ArrayList<>();List<RepairProductionPlan.Slot> slots=new ArrayList<>();
+        List<ItemStack> before=new ArrayList<>();List<RepairProductionPlan.MaterialSlot> slots=new ArrayList<>();
         for(int i=0;i<barrel.getContainerSize();i++){
-            var stack=barrel.getItem(i).copy();before.add(stack);slots.add(describe(stack,input,output));
+            var stack=barrel.getItem(i).copy();before.add(stack);slots.add(describe(stack,spec,output));
         }
         // The procurement owner should collect finished stock first.
         if(slots.stream().anyMatch(s->s.kind()==RepairProductionPlan.Kind.PRODUCT))return null;
         var planned=RepairProductionPlan.plan(spec,slots,Math.min(64,result.getMaxStackSize())).orElse(null);
         if(planned==null)return null;
         var after=new ArrayList<ItemStack>();var reserved=new ArrayList<ItemStack>();
-        for(int i=0;i<planned.size();i++){
-            var slot=planned.get(i);
-            after.add(switch(slot.kind()){
-                case EMPTY->ItemStack.EMPTY;
-                case OTHER->before.get(i);
-                case RAW->before.get(i).copyWithCount(slot.count());
-                case PRODUCT->result.copyWithCount(slot.count());
-            });
-            // Remove every ingredient before exposing any result, including
-            // when a free output slot precedes a later ingredient slot.
-            reserved.add(slots.get(i).kind()==RepairProductionPlan.Kind.RAW
-                    ?slot.kind()==RepairProductionPlan.Kind.RAW?before.get(i).copyWithCount(slot.count()):ItemStack.EMPTY
-                    :before.get(i).copy());
+        for(int i=0;i<before.size();i++){
+            after.add(plannedStack(planned.after().get(i),before.get(i),result));
+            // Every kind of actual ingredient leaves stock before any result
+            // is exposed, including ingredients in later native barrel slots.
+            reserved.add(plannedStack(planned.reserved().get(i),before.get(i),result));
         }
         return new Batch(barrel,List.copyOf(before),List.copyOf(reserved),List.copyOf(after));
+    }
+    private static ItemStack plannedStack(RepairProductionPlan.MaterialSlot slot,ItemStack original,ItemStack result){
+        return switch(slot.kind()){
+            case EMPTY->ItemStack.EMPTY;case OTHER->original.copy();
+            case RAW->original.copyWithCount(slot.count());case PRODUCT->result.copyWithCount(slot.count());
+        };
     }
     static boolean available(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         return prepare(level,state,source,product)!=null;
@@ -118,7 +123,7 @@ final class MunicipalRepairProduction {
                 if(!MunicipalWaterSupply.needsBucket(level,state,source))return false;
                 product=MunicipalWaterSupply.BUCKET;
             }
-            var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+            var spec=RepairProductionPlan.specification(product).orElse(null);
             return spec!=null&&!recipeOutput(level,spec).isEmpty();
         }finally{state.reconstructionCommit=previous;}
     }
@@ -221,21 +226,22 @@ final class MunicipalRepairProduction {
                 ||!InfrastructureGeneration.developmentClear(level,target,steps,project.cursor,project.repairIndex))return null;
         return BuiltInRegistries.ITEM.getKey(steps.get(index).item()).toString();
     }
-    /** One direct recipe's standing ingredient requirement. Existing finished
-     * stock wins; unavailable upstream recipes create no recursive demand. */
+    /** One direct recipe's standing requirement for the offered ingredient.
+     * Intake subtracts actual existing stock. This never creates recursive
+     * demand for the ingredients of an absent intermediate material. */
     static int developmentInputDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String offered){
         if(state==null||source==null||!level.getServer().isSameThread())return 0;
         boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
         try{
             var project=state.development();String product=developmentProduct(level,state,project,source);
-            var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+            var spec=RepairProductionPlan.specification(product).orElse(null);
             var stock=MunicipalRepairSupply.storage(level,state,source);
-            if(spec==null||stock==null||!spec.input.equals(offered)
+            if(spec==null||stock==null||spec.requirement(offered)==0
                     ||recipeOutput(level,spec).isEmpty()
-                    ||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),item(spec.product))>0
+                    ||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),item(spec.product()))>0
                     ||MunicipalRepairSupply.storage(level,state,source)!=stock
                     ||!Objects.equals(product,developmentProduct(level,state,project,source)))return 0;
-            return spec.inputCount;
+            return spec.requirement(offered);
         }finally{state.reconstructionCommit=previous;}
     }
     static boolean developmentAvailable(ServerLevel level,CityLifeState state,DevelopmentProject project,

@@ -47,7 +47,9 @@ final class RepairMaterialPolicy {
             case "minecraft:copper_ingot"->2;
             case "minecraft:raw_copper","minecraft:redstone"->1;
             case "minecraft:coal"->2;
-            case "minecraft:oak_planks"->1;
+            case "minecraft:oak_planks","minecraft:oak_slab","minecraft:prismarine_shard","minecraft:prismarine_crystals"->1;
+            case "minecraft:glass","minecraft:light_blue_dye"->2;
+            case "minecraft:furnace"->4;
             default->0;
         };
     }
@@ -56,9 +58,13 @@ final class RepairMaterialPolicy {
     static int intakeTarget(String product,String offered){
         if(product==null||offered==null||intakePrice(offered)<=0)return 0;
         if(product.equals(offered)&&price(product)>0)return 1;
+        var specification=RepairProductionPlan.specification(product).orElse(null);
+        if(specification==null)return 0;
+        int direct=specification.requirement(offered);if(direct>0)return direct;
+        // Only the original single-input metal recipes have the existing
+        // raw-ore/fuel intake path. Mixed recipes add no recursive sources.
         var recipe=RepairProductionPlan.Recipe.find(product).orElse(null);
         if(recipe==null)return 0;
-        if(recipe.input.equals(offered))return recipe.inputCount;
         if(recipe.input.equals("minecraft:iron_ingot")||recipe.input.equals("minecraft:copper_ingot")){
             if(recipe.input.equals("minecraft:iron_ingot")&&offered.equals("minecraft:raw_iron")
                     ||recipe.input.equals("minecraft:copper_ingot")&&offered.equals("minecraft:raw_copper"))

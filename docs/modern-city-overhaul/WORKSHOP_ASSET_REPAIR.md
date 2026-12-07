@@ -358,3 +358,37 @@ refusal. Component endpoint setup does not certify a naturally walked route,
 a fresh native JVM restart or whole-city reconstruction. Existing five cases
 remain required. No autonomous timber, bookshelf, slab or barrel sourcing is
 claimed; no existing main, playable version or original city parent is changed.
+
+
+## Bounded upstream terminal ingredients — successor review
+
+Stacked on exact PR #274 head `075545b2d1bd7742ce1cca63add0e61cc95499ee`.
+Its six-case and the #272 five-case focused workflows remained queued at
+inspection. No new native pass is claimed.
+
+The existing terminal-only production can now use already held plain oak
+logs, planks and books to obtain the immediate slab and bookshelf inputs.
+The closed four-recipe graph validates native oak planks, oak slabs, bookshelf
+and lectern recipes, their exact ordinary outputs and empty remainders. It
+simulates at most six batches on detached original stock before admitting
+any intermediate work; missing books, insufficient logs/planks, modified
+inputs or insufficient output capacity cannot initiate speculative production.
+Only the first planned batch is committed per attended engineer duty. The next
+invocation rechecks actual native stock and current original job; there is no
+saved plan, new resource owner, recursive arbitrary recipe graph, or synthetic
+inventory. Finished lectern stock takes precedence. The deterministic order
+makes slabs before the shelf; no search for alternate packing is attempted.
+With three ordinary logs and three ordinary books the six batches leave three
+planks and two slabs alongside one lectern. The original paid placement then
+consumes only the lectern. No autonomous tree harvesting, paper/leather/book
+production, procurement from other facilities or destroyed-barrel recovery is
+claimed.
+
+The new seventh focused native component case verifies full-chain refusal with
+insufficient logs, modified books and no output capacity, six exact native
+stock transitions, unchanged funds before placement, intermediate Society
+decoding, surplus conservation, original empty terminal repair, and replay
+refusal. All six predecessor cases remain required. These are declared native
+endpoints, not actual walked routes or a fresh native process restart. No
+fresh compilation or acceptance of this successor is claimed. Main, existing
+city parents, playable installation and player saves remain untouched.

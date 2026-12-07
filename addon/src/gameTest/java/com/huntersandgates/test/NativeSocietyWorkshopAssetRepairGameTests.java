@@ -451,6 +451,59 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedTerminalCanProcessFiniteUpstreamIngredients(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var terminal=f.source.terminal();prepareTerminalBoundary(h,f);var expected=f.level.getBlockState(terminal);
+            var job=damage(f,terminal);var before=accounts(f);
+            var namedBooks=new ItemStack(Items.BOOK,3);namedBooks.set(DataComponents.CUSTOM_NAME,Component.literal("Modified books"));
+            f.origin.setItem(0,new ItemStack(Items.OAK_LOG,2));f.origin.setItem(1,new ItemStack(Items.BOOK,3));
+            f.at(f.source,bench(f.source));f.advance();f.duty();
+            h.assertTrue(job.cursor()==0&&job.repairWorker()==null&&count(f.origin,Items.OAK_LOG)==2
+                    &&count(f.origin,Items.OAK_PLANKS)==0&&count(f.origin,Items.BOOK)==3&&accounts(f).equals(before),
+                    "Two logs cannot finish the nine-plank prerequisite chain; no speculative intermediate production");
+            f.origin.setItem(0,new ItemStack(Items.OAK_LOG,3));f.origin.setItem(1,namedBooks);
+            f.advance();f.duty();
+            h.assertTrue(job.repairWorker()==null&&count(f.origin,Items.OAK_LOG)==3
+                    &&count(f.origin,Items.OAK_PLANKS)==0&&ItemStack.matches(f.origin.getItem(1),namedBooks)&&accounts(f).equals(before),
+                    "The entire chain must have actual ordinary books, not modified substitutes");
+            f.origin.setItem(1,new ItemStack(Items.BOOK,3));
+            for(int i=0;i<f.origin.getContainerSize();i++)if(f.origin.getItem(i).isEmpty())
+                f.origin.setItem(i,new ItemStack(Items.STONE,64));
+            f.advance();f.duty();
+            h.assertTrue(job.repairWorker()==null&&count(f.origin,Items.OAK_LOG)==3
+                    &&count(f.origin,Items.OAK_PLANKS)==0&&count(f.origin,Items.BOOK)==3&&accounts(f).equals(before),
+                    "No output space for the first plank batch means no live material or monetary mutation");
+            for(int i=0;i<f.origin.getContainerSize();i++)if(f.origin.getItem(i).is(Items.STONE))f.origin.setItem(i,ItemStack.EMPTY);
+            f.advance();h.assertTrue(f.worker.id().equals(job.repairWorker()),"Complete finite chain reserves the same original engineer");
+            // Ordered expectations: log, slab, log, log, bookshelf, lectern.
+            int[][] expectedStock={{2,4,0,3,0,0},{2,1,6,3,0,0},{1,5,6,3,0,0},
+                    {0,9,6,3,0,0},{0,3,6,0,1,0},{0,3,2,0,0,1}};
+            var items=List.of(Items.OAK_LOG,Items.OAK_PLANKS,Items.OAK_SLAB,Items.BOOK,Items.BOOKSHELF,Items.LECTERN);
+            for(int stage=0;stage<expectedStock.length;stage++){
+                f.duty();
+                for(int i=0;i<items.size();i++)h.assertTrue(count(f.origin,items.get(i))==expectedStock[stage][i],
+                        "Exactly one native batch at stage "+stage+" for "+items.get(i));
+                h.assertTrue(job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                        &&f.worker.id().equals(job.repairWorker())&&f.level.getBlockState(terminal).isAir()
+                        &&accounts(f).equals(before),"Intermediate production never counts as reconstruction, sale or paid work");
+                if(stage==1)job=f.checkpoint(job);
+            }
+            f.duty();h.assertTrue(count(f.origin,Items.LECTERN)==1&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&count(f.origin,Items.OAK_SLAB)==2&&accounts(f).equals(before),"Finished stock prevents production replay");
+            attendTerminal(h,f);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(terminal).equals(expected)
+                    &&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restored&&restored.getBook().isEmpty()
+                    &&count(f.origin,Items.LECTERN)==0&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&count(f.origin,Items.OAK_SLAB)==2&&count(f.origin,Items.GOLD_INGOT)==5,
+                    "Only original attended placement consumes the one completed terminal, preserving all real surplus");
+            var paid=accounts(f);job=f.checkpoint(job);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.restored()==1&&accounts(f).equals(paid)
+                    &&count(f.origin,Items.OAK_PLANKS)==3&&count(f.origin,Items.OAK_SLAB)==2,
+                    "Original job completion and save decoding cannot replay production or settlement");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void donatedNativeBarrelRestartsIntakeWithoutReplayingDestroyedStock(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
             var locker=MunicipalRepairSupply.locker(f.source);var floor=locker.below();

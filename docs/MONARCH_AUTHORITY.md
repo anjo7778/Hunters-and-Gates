@@ -197,17 +197,29 @@ their original cleanup semantics across death, source expiry and world changes.
 ## Qualification and remaining release gates
 
 The implementation and its verification are tracked separately. The
-[Authority evidence directory](verification/monarch-authority-20261207/attempts/)
+[Authority evidence index](verification/monarch-authority-20261207/README.md)
 retains failures as well as passes, bound to their actual source commits.
 Earlier core results in the overhaul document do not qualify later Authority
 changes.
 
-At this development checkpoint, native fragment/admission and four NPC Judgment
-effect cases have passed; all six field cases have passed; the two repaired army
-cases also passed. Player Hall journeys are still under qualification. The
-isolated two-expedition Void journey, new autonomous guild donation, actual Iron
-shield event, current-source optional-dependency profile and rendered Authority
-gallery require their own successful receipts.
+The actual consumed-fragment and continuous player Judgment Hall journey passed
+at `51d40669`, as did the unchanged original NPC Aegis acquisition. Earlier native
+runs retain passing fragment/admission, six field, four NPC Judgment, repaired
+army, and autonomous guild-donation cases. At `c1ff90b0`, the separate earned
+Judgment effects scenario and the original paid native Iron shield comparison
+both passed. The former earns its Complete stage through the real Hall journey;
+the latter explicitly supplies earlier Complete history before testing the real
+paid companion protection, impact and native shield event.
+
+The two-expedition Void journey and its strict saved-checkpoint verifier passed
+at `c1ff90b0`: two actual native instances, eight real paid casts, one original
+fragment consumption, two native discovery callbacks, and retained attuned,
+Partial and Complete player checkpoints. The earlier `c1eb23c1` and `61b8d376`
+failures remain preserved. They exposed the test transport's missing ordinary
+client position response after travel; restoring that packet let the original
+native chunk tracking follow the player. No target, native timer, boss health or
+trial objective was changed. Final-source combined native, optional-dependency,
+idle-expiry and rendered Authority receipts remain required.
 
 Component tests explicitly identify supplied historical mastery and Authority
 stages. Those tests establish actual payment, controller ownership, targeting,

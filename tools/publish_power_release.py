@@ -182,6 +182,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "huntersgates.mixins.json",
                                  "huntersgates.food.mixins.json", KOREAN_PRESSER_CONFIG,
                                  "META-INF/licenses/Food-Original.txt",
+                                 "META-INF/licenses/Monarch-Original.txt",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
                                  "huntersgates.lostcities.mixins.json",

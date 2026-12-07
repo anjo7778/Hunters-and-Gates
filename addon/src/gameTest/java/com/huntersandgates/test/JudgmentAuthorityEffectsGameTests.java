@@ -9,6 +9,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
 import com.huntersandgates.platform.PowerOperations;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.platform.extensions.FamilyExecution;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerAbilities;
@@ -18,6 +19,7 @@ import com.huntersandgates.power.PowerProfiles;
 import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -36,12 +39,15 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 /** Positive later-effect qualification only after the actual native attunement/Partial/full Hall journey.
  * Opponent positions are controlled fixtures; payments, source clocks, movement, hits and expiry are native.
- * Mana is never assigned here: ordinary native recovery may fund later independent casts. */
+ * The earned owner's mana is never reassigned; the new traveller receives one initial pool. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentAuthorityEffectsGameTests {
     @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,setupTicks=4,timeoutTicks=18000)
     public static void genuinelyEarnedAuthorityOwnsPaidFiniteFieldsRoutesFinisherAndSelectedStance(GameTestHelper h){
         var scene=new Effects(h);scene.registration=PvpBatchFixture.observe(h,true,scene::close);
+        // Install the sole effects driver before the journey starts. Its actual
+        // earned handoff must not append scheduled work during a tick callback.
+        h.onEachTick(()->{if(!scene.closed&&scene.owner!=null)scene.guard(scene::tick);});
         JudgmentAuthorityGameTests.earnThen(h,scene::start);
     }
     private static final class Effects implements AutoCloseable {
@@ -49,26 +55,30 @@ public final class JudgmentAuthorityEffectsGameTests {
         Husk target,resistant;SansGasterController finisher;PowerFormationEntity stance;PowerConstructEntity blaster;
         SansSpatialFieldController field;SansCorridorController corridor;ColossusBody body;
         boolean closed,watching,denialChecked,resistanceChecked,consentChecked,bodyStaged,bodyMoved,blasterCast,blasterLanded;
-        int phase;long started,phaseStarted,firstFinalAt,blasterAt,bodyStageAt;Vec3 origin,entry,exit;
+        int phase;long started,phaseStarted,firstFinalAt,blasterAt,bodyStageAt;Vec3 origin,entry,exit,bodyExit,bodyBefore;
         double finalSubmitted,finalBudget,initialSpeed,interruptedBefore;float targetBefore,interruptTargetBefore;
         final Consumer<LivingDamageEvent.Post> damage=e->{if(owner!=null&&e.getEntity()==target&&e.getSource().getEntity()==owner&&phase==1)finalSubmitted+=e.getOriginalDamage();};
         Effects(GameTestHelper h){this.h=h;}
         void start(ServerPlayer owner,Runnable cleanup){guard(()->{
             this.owner=owner;journeyClose=cleanup;started=phaseStarted=owner.level().getGameTime();origin=owner.position();
             h.assertTrue(SansQualification.trueAuthority(owner)&&!SansQualification.godQualified(owner),"This component qualification starts with the genuinely completed original chain");
+            h.assertTrue(owner.serverLevel()==h.getLevel()&&h.getBounds().contains(origin),"The actual completed Hall returns its owner to this reserved native arena");
+            // Match the one real return support's elevation across the bounded
+            // fixture scene. Both corridor endpoints and the full native body
+            // must pass production standability/collision checks on this floor.
+            for(int x=3;x<=28;x++)for(int z=3;z<=28;z++)h.setBlock(new BlockPos(x,1,z),Blocks.STONE);
             PowerProfiles.ensureAwakening(owner);
             for(String id:List.of("sans_absolute_dominion","sans_final_judgment","sans_infinite_corridor","sans_authority","gaster_blaster","sans_gaster_colossus"))
                 NativeHunterAccess.learn(owner,PowerCatalog.get().abilities().get(id).name());
             SansAutomaticControls.configure(owner,0,false);SansAutomaticControls.configureBones(owner,false);
             SansBlasterProfiles.preferred(owner,SansBlasterProfiles.Profile.STANDARD);SansBlasterProfiles.extended(owner,false);
-            traveller=TestHunters.opposing(h);traveller.observeNativePresences();PowerProfiles.assignForTest(traveller.player,PowerFamily.SANS);
+            traveller=TestHunters.opposing(h);traveller.observeNativePresences();traveller.acknowledgeNativeTeleports();PowerProfiles.assignForTest(traveller.player,PowerFamily.SANS);
             traveller.state().Level=traveller.state().prevLevel=100;traveller.state().Intelligence=100;PowerProfiles.ensureAwakening(traveller.player);
             NativeHunterAccess.learn(traveller.player,PowerCatalog.get().abilities().get("shortcut").name());
             traveller.state().Mana=HunterMana.maximum(traveller.player);traveller.state().MP=traveller.state().Mana;
-            traveller.player.setPos(origin.add(12,0,0));traveller.player.setNoGravity(true);
+            traveller.player.connection.teleport(origin.x+12,origin.y,origin.z,0,0);traveller.acknowledgeNativeTeleports();traveller.player.setNoGravity(true);
             target=enemy(origin.add(0,0,5));target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,damage);watching=true;
-            h.onEachTick(()->{if(!closed)guard(this::tick);});
         });}
         void tick(){
             owner.doTick();owner.setOnGround(true);traveller.acknowledgeNativeKeepAlives();traveller.acknowledgeNativeTeleports();traveller.player.doTick();
@@ -182,16 +192,36 @@ public final class JudgmentAuthorityEffectsGameTests {
                                 "An actual native party ally without consent is not transported");SansCorridorController.consent(traveller.player,true);
                         h.assertTrue(SansCorridorController.useClosest(traveller.player)&&traveller.player.position().distanceToSqr(exit)<4,
                                 "Explicit ally consent permits real native connection teleport through the owned pair");
-                        traveller.player.setPos(origin.add(14,0,0));consentChecked=true;
+                        // Finish the actual route ACK before staging the ally
+                        // elsewhere. A pending arrival must not put them back
+                        // inside the later Colossus destination on the next tick.
+                        traveller.acknowledgeNativeTeleports();
+                        traveller.player.connection.teleport(origin.x+14,origin.y,origin.z,0,0);traveller.acknowledgeNativeTeleports();consentChecked=true;
                         paid(owner,"sans_gaster_colossus",18);return;
                     }
                     var bodies=owner.serverLevel().getEntitiesOfClass(ColossusBody.class,owner.getBoundingBox().inflate(40),b->b.getPersistentData().getString("huntersgates_summoner").equals(owner.getUUID().toString()));
                     if(bodies.isEmpty())return;body=bodies.getFirst();if(body.visualFrame().getString("phase").equals("assemble"))return;
-                    if(!bodyStaged){command("huntercolossus repair false");command("huntercolossus beam disabled");command("huntercolossus guard");
-                        body.setPos(entry.add(0,0,-1.8));bodyStaged=true;bodyStageAt=now;return;}
-                    if(!bodyMoved&&now>bodyStageAt+1){body.move(MoverType.SELF,new Vec3(0,0,2.2));bodyMoved=true;bodyStageAt=now;return;}
+                    if(!bodyStaged){command("huntercolossus repair false");command("huntercolossus beam disabled");command("huntercolossus hold");
+                        var entrance=corridor.visualEndpoints().getFirst();var destination=corridor.visualEndpoints().get(1);
+                        bodyExit=SansCorridorGeometry.exitPoint(entrance.feet().add(0,body.getBbHeight()/2,0),entrance,destination)
+                                .add(destination.normal().scale(body.getBbWidth()/2+.15)).add(0,-body.getBbHeight()/2,0);
+                        owner.setPos(entry.add(-4,0,0));body.setPos(entrance.feet().add(entrance.normal().scale(1.8)));
+                        h.assertTrue(PowerTargets.standable(body,bodyExit)&&owner.serverLevel().getEntitiesOfClass(LivingEntity.class,
+                                        ColossusBody.boundsAt(bodyExit),e->e.isAlive()&&e!=body).isEmpty(),
+                                "The actual complete Colossus arrival volume is supported and clear after the ally's acknowledged departure");
+                        bodyStaged=true;bodyStageAt=now;return;}
+                    if(!bodyMoved&&now>bodyStageAt+1){
+                        var entrance=corridor.visualEndpoints().getFirst();bodyBefore=body.position();
+                        body.move(MoverType.SELF,entrance.normal().scale(-2.2));var actual=body.position().subtract(bodyBefore);
+                        h.assertTrue(actual.lengthSqr()>0&&SansCorridorGeometry.crossing(entrance,bodyBefore.add(0,body.getBbHeight()/2,0),
+                                        actual.normalize(),actual.length(),body.getBbWidth()/2)>=0,
+                                "The actual native body movement crosses the live aperture with its complete physical radius: "+bodyBefore+" -> "+body.position());
+                        bodyMoved=true;bodyStageAt=now;return;}
                     if(!bodyMoved||now<=bodyStageAt+2)return;
-                    h.assertTrue(body.position().distanceToSqr(exit)<12,"The actual owned funded unmounted Colossus body crossed the aperture and reached its physical exit");
+                    h.assertTrue(body.position().distanceToSqr(bodyExit)<.01,
+                            "The actual owned funded unmounted Colossus body reached its exact native exit; actual="+body.position()+"; expected="+bodyExit
+                                    +"; before="+bodyBefore+"; owner="+owner.position()+"; ally="+traveller.player.position()
+                                    +"; route removed/funded/leased="+corridor.isRemoved()+"/"+corridor.fundedActive()+"/"+corridor.leaseValid());
                     PowerCombat.clear(owner);
                     h.assertTrue(corridor.isRemoved()&&body.isRemoved()&&!SansCorridorController.useClosest(traveller.player),
                             "Exact source cleanup retires both the corridor and its owned body; no stale route remains");
@@ -231,7 +261,9 @@ public final class JudgmentAuthorityEffectsGameTests {
         Object read(Object object,String field){try{var f=object.getClass().getDeclaredField(field);f.setAccessible(true);return f.get(object);}catch(ReflectiveOperationException unavailable){throw new AssertionError(unavailable);}}
         void command(String text){try{h.assertTrue(owner.server.getCommands().getDispatcher().execute(text,owner.createCommandSourceStack().withPermission(0))==1,"Actual owner input "+text);}
             catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){throw new IllegalStateException(invalid);}}
-        void guard(Runnable action){try{action.run();}catch(RuntimeException|Error failure){int failed=phase;close();h.fail(failure.getMessage()+"; earned Authority effect phase="+failed);}}
+        void guard(Runnable action){try{action.run();}catch(RuntimeException|Error failure){int failed=phase;
+            try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            var reported=new GameTestAssertException(failure.getMessage()+"; earned Authority effect phase="+failed);reported.initCause(failure);throw reported;}}
         @Override public void close(){if(closed)return;closed=true;try{
             if(watching)NeoForge.EVENT_BUS.unregister(damage);if(target!=null)target.discard();if(resistant!=null)resistant.discard();
             if(owner!=null)PowerCombat.clear(owner);if(traveller!=null){PowerCombat.clear(traveller.player);traveller.close();}if(journeyClose!=null)journeyClose.run();

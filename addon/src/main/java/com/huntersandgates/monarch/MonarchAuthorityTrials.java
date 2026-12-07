@@ -407,7 +407,8 @@ public final class MonarchAuthorityTrials {
         } catch (IllegalArgumentException | IllegalStateException rejected) { /* Preserve the last durable journal; it cannot resume. */ }
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof LivingEntity actor) || actor.level().isClientSide || actor.tickCount % 20 != 0) return;
+        if (!(event.getEntity() instanceof LivingEntity actor) || actor instanceof ServerPlayer
+                || actor.level().isClientSide || actor.tickCount % 20 != 0) return;
         var session = SESSIONS.get(actor);
         if (session != null) { if (!live(session, false)) retire(actor); return; }
         // Native NPCs follow the same original custody and trial path in their real raid body. No offscreen advancement.
@@ -428,6 +429,13 @@ public final class MonarchAuthorityTrials {
                     && MonarchAuthorityProof.headerFact(a).encounter().equals(id));
             if (!attempted && id != null && expedition(actor, id, false) != null) begin(actor, stage);
         }
+    }
+    /** Registered players run their living tick through the native connection's doTick owner.
+     * Use its actual player event and the world clock, including when no useful cast occurs. */
+    @SubscribeEvent public static void playerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !player.server.isSameThread() || clock(player) % 20 != 0) return;
+        var session = SESSIONS.get(player);
+        if (session != null && !live(session, false)) retire(player);
     }
     @SubscribeEvent(priority = EventPriority.LOWEST) public static void died(LivingDeathEvent event) { retire(event.getEntity()); }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) { retire(event.getEntity()); }

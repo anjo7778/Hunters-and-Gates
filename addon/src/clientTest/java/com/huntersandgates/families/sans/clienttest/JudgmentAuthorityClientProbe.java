@@ -25,23 +25,31 @@ import net.minecraft.world.phys.Vec3;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.util.CooldownManager;
 
 /** Separate positive production-rendered sources, after the unearned gallery/UI checks.
  * Historical qualification is explicitly synthetic in every capture. No trial achievement is
  * inferred from these frames; the separate native earning journey must qualify independently. */
 final class JudgmentAuthorityClientProbe {
     private static final int JUDGMENT_CHARGE = 29, JUDGMENT_DURATION = 7;
+    private static final int INHERITED_MANA_PAUSE_LIMIT = 12_000, NATIVE_WAIT_STEP = 200;
     private final Map<String,Source> sources = new ConcurrentHashMap<>();
     private JudgmentAuthorityClientFixture fixture;
     private volatile Map<String,Object> qualification = Map.of();
     private Husk target;
     private Vec3 origin, entrance, exit;
-    private long preparedAt;
+    private long preparedAt, manaPauseDeadline;
     private float healthBefore;
     private JudgmentAuthorityClientProbe() {}
 
     static void plan(Host host) {
         var probe = new JudgmentAuthorityClientProbe();
+        host.serverAction("observe the earlier gallery's original native regeneration deadline", p -> {
+            int remaining = CooldownManager.getRemainingTicks(p, "mana_refresh");
+            host.check(remaining >= 0 && remaining <= INHERITED_MANA_PAUSE_LIMIT,
+                    "The inherited native regeneration pause stays within the earlier fixture's original twelve-thousand-tick bound");
+            probe.manaPauseDeadline = p.level().getGameTime() + remaining;
+        });
         // A focused fresh world waits ordinary ticks, in bounded steps. It never changes world time
         // or records future facts just to fit the explicit synthetic historical fixture.
         for (long threshold = 200; threshold < JudgmentAuthorityClientFixture.HISTORY_TICKS; threshold += 200) {
@@ -51,7 +59,19 @@ final class JudgmentAuthorityClientProbe {
         }
         host.serverAwait("ordinary world clock admits all ordered Authority fixture facts",
                 p -> p.server.overworld().getGameTime() >= JudgmentAuthorityClientFixture.HISTORY_TICKS);
+        // The preceding gallery pauses regeneration to isolate its own debit checks. The five
+        // later paid roots need ordinary native regeneration as well as the one initial pool.
+        // Observe that exact deadline before the history wait so both waits share elapsed ticks.
+        // Sixty bounded steps admit at most 12,000 ordinary ticks (10 minutes at 20 TPS), each
+        // at most 200 ticks (10 seconds), without clearing a timer or changing the host timeout.
+        for (int allowance = INHERITED_MANA_PAUSE_LIMIT - NATIVE_WAIT_STEP; allowance >= 0; allowance -= NATIVE_WAIT_STEP) {
+            final int remainingAllowance = allowance;
+            host.serverAwait("ordinary native regeneration pause reaches " + allowance + " remaining ticks",
+                    p -> p.level().getGameTime() >= probe.manaPauseDeadline - remainingAllowance);
+        }
         host.serverAction("prepare explicitly synthetic later-stage client qualification", p -> {
+            host.check(CooldownManager.getRemainingTicks(p, "mana_refresh") == 0,
+                    "The exact inherited native regeneration pause expires naturally before the one finite Authority resource setup");
             probe.fixture = JudgmentAuthorityClientFixture.prepare(p); probe.qualification = probe.fixture.evidence();
             probe.origin = p.position(); probe.preparedAt = p.level().getGameTime();
             host.check(SansQualification.trueAuthority(p) && !SansQualification.godQualified(p),

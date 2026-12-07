@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "run": "a9d5b62f-76ac-4c8e-bd78-958adfb9ad3d",
+  "scope": "native_monarch_authority_expeditions",
+  "test": "huntersgates:monarch_void_native_authority_expeditions",
+  "world_directory": "gametest-monarch-authority-expedition",
+  "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+  "monarch": "void",
+  "result": "pass",
+  "prerequisites": {
+    "difficulty_acceptance": false,
+    "default_rarity_acceptance": false,
+    "starting_fragment": "explicit_fixture_native_physical_issue",
+    "native_divine_blade": "explicit_fixture",
+    "entrant_stats": "explicit_fixture_3000",
+    "navigation": "explicit_player_only",
+    "earned_transcendent_system_job_change": "explicit_fixture",
+    "entrant_invulnerability": true
+  },
+  "starting_fragment": "518c909a-a557-448a-9541-7f72ce039314",
+  "original_attunement": "3f04422a-fcff-46cc-9ab8-9b5520f32745",
+  "original_consumption": "06b885ba-d110-4136-8876-70c62a057979",
+  "starting_fragment_consumed_once": true,
+  "stages": [
+    {
+      "stage": "PARTIAL",
+      "attempt": "8aaebce4-77a7-45bf-92ea-c9d77db6d976",
+      "instance": "29178bed-3036-4d86-a343-b81ccdf36580",
+      "gate": "218715e6-c135-4a21-8e61-063d92268d37",
+      "boss": "6e57fb56-d95a-4868-a5ae-58453c655d54",
+      "seed": -5771904039716141290,
+      "dungeon": "slrdungeons:the_absolute_being",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "encounter": "r8:boss:boss_wave",
+      "marker": "boss_spawn_0",
+      "boss_original_health": 5683.43994140625,
+      "boss_original_max_health": 5683.43994140625,
+      "boss_ai_and_health_unmodified": true,
+      "native_hits": 36,
+      "native_melee_damage": 5871.336647033691,
+      "native_deaths": 1,
+      "native_drops": 1,
+      "native_ticks": 1083,
+      "started_at": 83,
+      "ended_at": 1166,
+      "native_started_at": 83,
+      "native_player_attacks": 46,
+      "native_solo_power": 338824,
+      "native_solo_requirement": 1,
+      "facts": [
+        {
+          "event": "8aaebce4-77a7-45bf-92ea-c9d77db6d976",
+          "objective": "authority_void_partial/expedition_v1",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "tick": 83
+        },
+        {
+          "event": "3d33c74d-94e0-3802-b7e3-92dea9ff6efc",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "3a901d01-3cf2-4647-8a1a-3d53f9120912",
+          "tick": 84
+        },
+        {
+          "event": "1535c4ce-21c3-3a24-8460-4abcc8886cbb",
+          "objective": "authority_void_partial/exceptional_defeat_v1",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "6e57fb56-d95a-4868-a5ae-58453c655d54",
+          "tick": 1166
+        },
+        {
+          "event": "27d8ecd6-8b02-4774-ace4-773f62636f7d",
+          "objective": "authority_void_partial/continuation_1/dimensional_manipulation_2",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "958d2e98-529c-4950-ba64-67ce0d9e2c79",
+          "native_cast": "cae0ea8a-d52c-414e-846c-eb4b83d42489",
+          "tick": 700
+        },
+        {
+          "event": "596a4ed6-a22b-4f02-9d0d-e4d8a14c376d",
+          "objective": "authority_void_partial/boundary_contains",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "958d2e98-529c-4950-ba64-67ce0d9e2c79",
+          "native_cast": "e12f3cf7-93ce-4a61-b3c0-db496240327c",
+          "tick": 100
+        },
+        {
+          "event": "f666da70-c4e9-3519-97f6-bdc5bbb2f92e",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "cae0ea8a-d52c-414e-846c-eb4b83d42489",
+          "tick": 700
+        },
+        {
+          "event": "4a8f2245-21f5-3067-8ec5-48054e322244",
+          "objective": "authority_paid_mana/monarch_void_domain",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "e12f3cf7-93ce-4a61-b3c0-db496240327c",
+          "tick": 85
+        },
+        {
+          "event": "532d4ed4-0945-4193-a12a-c12c25fcedfc",
+          "objective": "authority_void_partial/spatial_evasion",
+          "encounter": "29178bed-3036-4d86-a343-b81ccdf36580",
+          "target": "958d2e98-529c-4950-ba64-67ce0d9e2c79",
+          "native_cast": "3a901d01-3cf2-4647-8a1a-3d53f9120912",
+          "tick": 84
+        }
+      ]
+    },
+    {
+      "stage": "COMPLETE",
+      "attempt": "f8a066e8-252e-465e-a7a2-37c5c5bc0082",
+      "instance": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+      "gate": "b7a439bf-7702-49da-b747-ce284eb211ec",
+      "boss": "facf5730-1ae3-47e2-adcf-31c31fa14035",
+      "seed": 64167048593299510,
+      "dungeon": "slrdungeons:the_absolute_being",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "encounter": "r9:boss:boss_wave",
+      "marker": "boss_spawn_0",
+      "boss_original_health": 5683.43994140625,
+      "boss_original_max_health": 5683.43994140625,
+      "boss_ai_and_health_unmodified": true,
+      "native_hits": 34,
+      "native_melee_damage": 5566.639923095703,
+      "native_deaths": 1,
+      "native_drops": 1,
+      "native_ticks": 1403,
+      "started_at": 1222,
+      "ended_at": 2625,
+      "native_started_at": 1222,
+      "native_player_attacks": 43,
+      "native_solo_power": 338824,
+      "native_solo_requirement": 1,
+      "facts": [
+        {
+          "event": "e751eb32-2773-3305-aeca-0189cbb7a8fc",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "adeb1604-4679-4293-ab10-da119ec19388",
+          "tick": 2200
+        },
+        {
+          "event": "6d905efd-11dc-4cac-862f-acc2bba72949",
+          "objective": "authority_void_complete/second_boundary",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "08000b7d-8c82-472f-8f9c-1d14822c3741",
+          "native_cast": "4fd9cf24-876a-4a0a-8bb0-83dd740f4866",
+          "tick": 1600
+        },
+        {
+          "event": "a7528633-1e25-4d4b-a159-7079f3d72d43",
+          "objective": "authority_void_complete/first_spatial_evasion",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "f8861ea3-2099-4374-a117-a616e7ff01d8",
+          "native_cast": "a6213d3d-ba0a-44a7-bb39-6e96da5e7afd",
+          "tick": 1223
+        },
+        {
+          "event": "27440919-a63b-37bd-b776-7c09ee9e8e7e",
+          "objective": "authority_void_complete/exceptional_defeat_v1",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "facf5730-1ae3-47e2-adcf-31c31fa14035",
+          "tick": 2625
+        },
+        {
+          "event": "6ee8955c-7373-4736-8990-a7349c3f50be",
+          "objective": "authority_void_complete/continuation_1/dimensional_manipulation_2",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "08000b7d-8c82-472f-8f9c-1d14822c3741",
+          "native_cast": "adeb1604-4679-4293-ab10-da119ec19388",
+          "tick": 2200
+        },
+        {
+          "event": "f8a066e8-252e-465e-a7a2-37c5c5bc0082",
+          "objective": "authority_void_complete/expedition_v1",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "tick": 1222
+        },
+        {
+          "event": "3bfa453b-ca54-396a-abed-790644653f4d",
+          "objective": "authority_paid_mana/monarch_void_domain",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "27a82a4b-4c5e-4986-b188-38d912e7367e",
+          "tick": 1224
+        },
+        {
+          "event": "63d2b6ef-2ae3-36e0-b316-79026f78cf6a",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "a6213d3d-ba0a-44a7-bb39-6e96da5e7afd",
+          "tick": 1223
+        },
+        {
+          "event": "1234ef12-0f26-4ef2-b1cb-d42713c0809e",
+          "objective": "authority_void_complete/second_spatial_evasion",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "08000b7d-8c82-472f-8f9c-1d14822c3741",
+          "native_cast": "fd7f0aa3-8bc1-4a80-9edd-0a2a8cbc337c",
+          "tick": 1323
+        },
+        {
+          "event": "b2897639-eb04-3b29-8870-927e79f70a3d",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "fd7f0aa3-8bc1-4a80-9edd-0a2a8cbc337c",
+          "tick": 1323
+        },
+        {
+          "event": "2062fd1a-38c8-36da-80fe-c9ba0073609f",
+          "objective": "authority_paid_mana/monarch_void_domain",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+          "native_cast": "4fd9cf24-876a-4a0a-8bb0-83dd740f4866",
+          "tick": 1584
+        },
+        {
+          "event": "826bb379-2eab-4114-8a03-444475af3b4f",
+          "objective": "authority_void_complete/first_boundary",
+          "encounter": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+          "target": "f8861ea3-2099-4374-a117-a616e7ff01d8",
+          "native_cast": "27a82a4b-4c5e-4986-b188-38d912e7367e",
+          "tick": 1240
+        }
+      ]
+    }
+  ],
+  "actual_paid_casts": [
+    {
+      "expedition": 1,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "3a901d01-3cf2-4647-8a1a-3d53f9120912",
+      "native_tick": 84,
+      "world_tick": 84,
+      "mana_before": 301000.0,
+      "mana_after": 288960.0,
+      "paid": 12040,
+      "actual_movement": 9.599999999999909,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 1,
+      "ability": "monarch_void_domain",
+      "native_cast": "e12f3cf7-93ce-4a61-b3c0-db496240327c",
+      "native_tick": 85,
+      "world_tick": 85,
+      "mana_before": 289260.0,
+      "mana_after": 262170.0,
+      "paid": 27090,
+      "actual_movement": 0.0,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 1,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "cae0ea8a-d52c-414e-846c-eb4b83d42489",
+      "native_tick": 700,
+      "world_tick": 700,
+      "mana_before": 301000.0,
+      "mana_after": 288960.0,
+      "paid": 12040,
+      "actual_movement": 9.599999999999909,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 2,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "a6213d3d-ba0a-44a7-bb39-6e96da5e7afd",
+      "native_tick": 1223,
+      "world_tick": 1223,
+      "mana_before": 301000.0,
+      "mana_after": 288960.0,
+      "paid": 12040,
+      "actual_movement": 9.600000000000364,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 2,
+      "ability": "monarch_void_domain",
+      "native_cast": "27a82a4b-4c5e-4986-b188-38d912e7367e",
+      "native_tick": 1224,
+      "world_tick": 1224,
+      "mana_before": 289260.0,
+      "mana_after": 262170.0,
+      "paid": 27090,
+      "actual_movement": 0.0,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 2,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "fd7f0aa3-8bc1-4a80-9edd-0a2a8cbc337c",
+      "native_tick": 1323,
+      "world_tick": 1323,
+      "mana_before": 291870.0,
+      "mana_after": 279830.0,
+      "paid": 12040,
+      "actual_movement": 9.600000000000364,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 2,
+      "ability": "monarch_void_domain",
+      "native_cast": "4fd9cf24-876a-4a0a-8bb0-83dd740f4866",
+      "native_tick": 1584,
+      "world_tick": 1584,
+      "mana_before": 301000.0,
+      "mana_after": 273910.0,
+      "paid": 27090,
+      "actual_movement": 0.0,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 2,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "adeb1604-4679-4293-ab10-da119ec19388",
+      "native_tick": 2200,
+      "world_tick": 2200,
+      "mana_before": 301000.0,
+      "mana_after": 288960.0,
+      "paid": 12040,
+      "actual_movement": 9.600000000000364,
+      "holder": "PLAYER:aec71605-3ebb-4f34-9d06-eb6fbc199d5f",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    }
+  ],
+  "actual_native_discoveries": [
+    {
+      "configured_chance_per_million": 1000000,
+      "default_rarity_test": false,
+      "fragment": "1d704cca-65d5-43f8-aab2-12a47952a993",
+      "instance": "29178bed-3036-4d86-a343-b81ccdf36580",
+      "monarch": "destruction",
+      "native_transaction": "f3d4850f-1147-40dd-bc7e-ae4081f4d5a6",
+      "native_receipt": "1f2e9745-bdae-4ae2-9f45-0e96eac260d5"
+    },
+    {
+      "configured_chance_per_million": 1000000,
+      "default_rarity_test": false,
+      "fragment": "3df8706c-0220-429d-98ff-6d0f95fd3ad1",
+      "instance": "cda301d6-57ec-4b00-beb1-2f3351f1d138",
+      "monarch": "plague",
+      "native_transaction": "3a4f6cc9-6a69-4ebe-bc97-337feee668f4",
+      "native_receipt": "25f5914c-4c68-4a25-b7a4-b241670437f4"
+    }
+  ],
+  "native_instances_distinct": true,
+  "native_time_unmodified": true,
+  "boss_health_ai_protection_unmodified": true,
+  "trial_facts_synthetic": false,
+  "world_owner_disk_readback": true,
+  "native_deposit_disk_readback": true,
+  "full_server_restart": false,
+  "navigation_moves": 5,
+  "bounded_pose_searches": 7,
+  "native_checkpoints": {
+    "attuned-player.dat": {
+      "native_path": "world/playerdata/aec71605-3ebb-4f34-9d06-eb6fbc199d5f.dat",
+      "sha256": "18809756aa5666453bd56c6cbf58218fe831e8150281580b187ce1a497c00c98",
+      "nbt_accounted_bytes": 36611,
+      "bytes": 3756
+    },
+    "partial-player.dat": {
+      "native_path": "world/playerdata/aec71605-3ebb-4f34-9d06-eb6fbc199d5f.dat",
+      "sha256": "810b1a78fcdf3fb69293f017b5395ee53ad99f6847bf0a01b11921e646e27595",
+      "nbt_accounted_bytes": 56857,
+      "bytes": 5856
+    },
+    "complete-player.dat": {
+      "native_path": "world/playerdata/aec71605-3ebb-4f34-9d06-eb6fbc199d5f.dat",
+      "sha256": "0a85badfaf41fe0516369e0eb7cb7f5f5e2e445c9f5b8877585e55af0eb24df3",
+      "nbt_accounted_bytes": 61929,
+      "bytes": 6358
+    },
+    "world-policy.dat": {
+      "native_path": "world/data/huntersgates_world_powers.dat",
+      "sha256": "43f34f3d7b97d324d3290f2f711d2da667ce40be2a4fba3be4cc3134ab4b4d9e",
+      "nbt_accounted_bytes": 46554,
+      "bytes": 3459
+    },
+    "gate-deposits.dat": {
+      "native_path": "world/data/huntersgates_gate_deposits.dat",
+      "sha256": "1fc045a0bab29df5867fdc8fb0759debe9e8c494aa5bf5ce0bfb48e5f379bc48",
+      "nbt_accounted_bytes": 23385,
+      "bytes": 606
+    }
+  }
+}

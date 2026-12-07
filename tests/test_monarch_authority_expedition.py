@@ -299,6 +299,38 @@ class ExpeditionEvidenceTests(unittest.TestCase):
         transaction["native_receipt"] = uid(ident("substituted-consumption-receipt"))
         self.rejected()
 
+    def test_issuance_and_consumption_cannot_happen_after_completed_attunement(self):
+        transactions = self.fixture.authority["transactions"].value
+        for index in (0, 1):
+            with self.subTest(transaction=index):
+                row = transactions[index].value
+                original = copy.deepcopy(row)
+                row["started_at"], row["ended_at"] = n(4, 1_000_000), n(4, 1_000_001)
+                self.rejected()
+                row.clear(); row.update(original)
+
+    def test_consumption_cannot_precede_its_original_attunement_fact(self):
+        row = self.fixture.authority["transactions"].value[1].value
+        row["started_at"] = n(4, 14)
+        self.rejected()
+
+    def test_starting_discovery_requires_its_own_actual_issuance(self):
+        row = self.fixture.authority["discoveries"].value[0].value
+        row["transaction"] = uid(ident("absent-starting-issuance"))
+        self.rejected()
+
+    def test_attunement_cannot_reuse_a_later_native_fact_event(self):
+        attempt = self.fixture.authority["attempts"].value[0].value
+        reused = uid(self.fixture.row["stages"][0]["attempt"])
+        attempt["facts"].value[0].value["event"] = reused
+        attempt["qualifying"].value[0].value["event"] = reused
+        self.rejected()
+
+    def test_discovery_custody_cannot_be_committed_after_its_terminal_callback(self):
+        row = self.fixture.authority["transactions"].value[2].value
+        row["ended_at"] = n(4, 210)
+        self.rejected()
+
     def test_second_physical_original_is_not_duplicated_or_revised(self):
         inventory = self.fixture.saves["complete-player.dat"]["Inventory"].value
         inventory[0].value["count"] = n(3, 2)

@@ -459,6 +459,13 @@ def verify_native_saves(row: dict, saves: dict[str, dict]):
     transaction(start_issues[0], row["starting_fragment"], "ISSUE", owner, 0)
     attuned = attempts.get(row["original_attunement"])
     require(attuned is not None, "Original native attunement attempt is missing")
+    require(field(start_issues[0], "started_at", 4) == field(field(fragment, "provenance", 10), "tick", 4)
+            and field(start_issues[0], "ended_at", 4) <= field(attuned, "started_at", 4)
+            <= field(consumed, "started_at", 4) <= field(consumed, "ended_at", 4) <= field(attuned, "ended_at", 4),
+            "Original provenance, issuance, consumption and attunement completion are out of order")
+    require(len({uid(tx, "native_receipt") for tx in transactions.values()}) == len(transactions),
+            "A native custody receipt was reused by another transaction")
+    all_saved_events = set()
     for ident, attempt in attempts.items():
         require(field(attempt, "holder", 8) == row["holder"] and field(attempt, "monarch", 8) == "void"
                 and uid(attempt, "fragment") == row["starting_fragment"] and field(attempt, "status", 8) == "COMPLETED"
@@ -468,6 +475,9 @@ def verify_native_saves(row: dict, saves: dict[str, dict]):
         require(len({item["event"] for item in saved_facts}) == len(saved_facts)
                 and len(set(qualifiers)) == len(qualifiers) and set(qualifiers) == {item["event"] for item in saved_facts},
                 "Completed native attempt does not freeze all and only its actual proof facts")
+        events = {item["event"] for item in saved_facts}
+        require(not all_saved_events.intersection(events), "A native proof event was reused across attunement and later trials")
+        all_saved_events.update(events)
         if ident == row["original_attunement"]:
             require(field(attempt, "stage", 8) == "ATTUNED" and len(saved_facts) == 1,
                     "Starting Fragment consumption was substituted for a later trial")
@@ -476,6 +486,7 @@ def verify_native_saves(row: dict, saves: dict[str, dict]):
                     and first["encounter"] == derived("authority_attunement:" + ident)
                     and first["target"] == row["starting_fragment"] and first["native_cast"] is None
                     and field(attempt, "started_at", 4) <= first["tick"] <= field(attempt, "ended_at", 4)
+                    and first["tick"] <= field(consumed, "started_at", 4)
                     and field(attempt, "ended_at", 4) < row["stages"][0]["started_at"], "Original attunement proof is not bound to physical consumption")
         else:
             observed = next((stage for stage in row["stages"] if stage["attempt"] == ident), None)
@@ -490,6 +501,11 @@ def verify_native_saves(row: dict, saves: dict[str, dict]):
         event = uid(field(item, "provenance", 10), "event")
         require(event not in discoveries, "Duplicate original native discovery event")
         discoveries[event] = item
+    original_discovery = discoveries.get(uid(field(fragment, "provenance", 10), "event"))
+    require(original_discovery is not None and field(original_discovery, "provenance", 10) == field(fragment, "provenance", 10)
+            and uid(original_discovery, "fragment") == row["starting_fragment"]
+            and uid(original_discovery, "transaction") == uid(start_issues[0], "id"),
+            "Starting discovery is not bound to the original physical Fragment and its actual issuance")
     expected_physical = set()
     for index, (stage, observed) in enumerate(zip(row["stages"], row["actual_native_discoveries"], strict=True)):
         event = derived("huntersgates:authority_exceptional_boss_v1/" + stage["instance"])
@@ -508,7 +524,10 @@ def verify_native_saves(row: dict, saves: dict[str, dict]):
         tx = transactions.get(observed["native_transaction"])
         require(tx is not None, "Original discovery issuance transaction is absent")
         transaction(tx, observed["fragment"], "ISSUE", owner, 0)
-        require(uid(tx, "native_receipt") == observed["native_receipt"], "Original native discovery receipt was replaced")
+        require(uid(tx, "native_receipt") == observed["native_receipt"]
+                and field(tx, "started_at", 4) == field(provenance, "tick", 4)
+                and field(tx, "ended_at", 4) == stage["ended_at"],
+                "Original native discovery receipt was replaced or detached from its same-callback issuance")
         player = saves["partial-player.dat" if index == 0 else "complete-player.dat"]
         physical = player_fragments(player, owner)
         expected_physical.add(observed["fragment"])
@@ -538,15 +557,18 @@ def verify_native_saves(row: dict, saves: dict[str, dict]):
                 "Native deposit witnesses do not retain the original exceptional quotas or world bounds")
 
 
-def verify_manifest(directory: Path, run: str, source_root: Path | None) -> dict:
+def verify_manifest(directory: Path, run: str, source_root: Path | None, *, manifest_name: str = MANIFEST,
+                    additional_sources: tuple[str, ...] = (), additional_test_classes: tuple[str, ...] = ()) -> dict:
     # Reject duplicate JSON keys before the shared full hash/path verifier reads it.
-    manifest = document(shared.bounded_bytes(directory / MANIFEST, FILE_LIMIT))
-    result = shared.verify_source_manifest(directory / MANIFEST, run, source_root, additional_sources=EXTRA_SOURCES)
+    sources = EXTRA_SOURCES + additional_sources
+    manifest = document(shared.bounded_bytes(directory / manifest_name, FILE_LIMIT))
+    result = shared.verify_source_manifest(directory / manifest_name, run, source_root, additional_sources=sources)
     compiled = manifest["compiled_files"]
     test_prefix = "addon/build/classes/java/gameTest-" + result["runtime_profile"] + "/com/huntersandgates/test/"
     required = {test_prefix + "NativeSocietyMonarchVoidExpeditionGameTests.class",
                 test_prefix + "NativeSocietyMonarchVoidExpeditionGameTests$Fixture.class"}
-    for relative in EXTRA_SOURCES:
+    required.update(test_prefix + name for name in additional_test_classes)
+    for relative in sources:
         if relative.startswith("addon/src/main/java/") and relative.endswith(".java"):
             required.add(relative.replace("addon/src/main/java/", "addon/build/classes/java/main/")[:-5] + ".class")
     require(required.issubset(compiled), "Actual Authority runtime and expedition class hashes are absent")

@@ -13,6 +13,10 @@ on:
       - 'tools/audit_phase6_native_resources.py'
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_monarch_authority_expedition.py'
+      - 'tools/verify_monarch_authority_expiry.py'
+      - 'tools/verify_judgment_authority_gallery.py'
+      - 'tools/judgment_authority_evidence.py'
+      - 'tools/verify_monarch_gallery.py'
       - 'tools/verify_npc_aegis_acquisition.py'
       - 'tools/verify_npc_altar_defense.py'
       - 'tools/verify_npc_core_pickup.py'
@@ -85,6 +89,97 @@ jobs:
   client-smoke:
     uses: ./.github/workflows/client.yml
 
+  judgment-authority-gallery:
+    name: Focused Judgment Authority render diagnostic
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require original Authority receipt and focused image tamper controls
+        run: python -B -m unittest discover -s tests -p 'test_judgment_authority*.py' -v
+      - name: Install the standard virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete client pack
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Assemble source-only family PR contributions
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require current family sources and provider indexes
+        run: python tools/family_content.py generate --check
+      - name: Inspect exact pinned SLS artwork resolver
+        run: python tools/inspect_sls_icons.py
+      - name: Render the supported Constellation gallery and all nine Authority frames
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PclientSmokeGallery=sans_gaster_constellation :runClientSmoke
+      - name: Require exact focused source, nine original PNGs and five paid sources
+        if: always()
+        run: >-
+          python tools/verify_judgment_authority_gallery.py
+          --evidence addon/build/client-gallery-test-world/client-evidence
+          --source '${{ github.sha }}'
+          --output test-results/powers/judgment-authority-gallery/verified
+      - name: Retain bounded focused frames and scrubbed client diagnostics
+        if: always()
+        env:
+          EVIDENCE_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from judgment_authority_evidence import CAPTURES
+          from verify_client_smoke import collect
+          world = Path('addon/build/client-gallery-test-world')
+          source = world / 'client-evidence'
+          output = Path('test-results/powers/judgment-authority-gallery/originals')
+          output.mkdir(parents=True, exist_ok=True)
+          names = ['result.json'] + [name + '.png' for name in CAPTURES]
+          retained, unavailable, total = {}, {}, 0
+          for name in names:
+              path = source / name
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              limit = 8 * 1024 * 1024 if name == 'result.json' else 4_000_000
+              if not 0 < path.stat().st_size <= limit:
+                  unavailable[name] = 'empty_or_exceeds_bound'
+                  continue
+              data = path.read_bytes()
+              if len(data) > limit or total + len(data) > 48 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_retention_bound'
+                  continue
+              (output / name).write_bytes(data)
+              total += len(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          collect(world, output.parent / 'diagnostic')
+          receipt = {'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ['EVIDENCE_SOURCE_COMMIT'],
+              'file_limit': len(names), 'total_byte_limit': 48 * 1024 * 1024,
+              'retained_bytes': total, 'retained': retained, 'unavailable': unavailable,
+              'complete_client_acceptance': False, 'progression_playthrough': False}
+          (output / 'retention.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Upload the bounded focused Authority diagnostic
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-judgment-authority-gallery-${{ github.sha }}
+          path: test-results/powers/judgment-authority-gallery/
+          if-no-files-found: error
+          retention-days: 7
+
   city-smoke:
     uses: ./.github/workflows/city-client.yml
 
@@ -99,7 +194,9 @@ jobs:
 
   monarch-authority-expedition:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Preserve the original 22-minute expedition limit; allow the separate
+    # five-minute idle-expiry process after its original verification.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -116,6 +213,7 @@ jobs:
         run: |
           python tools/family_content.py generate --check
           python -B -m unittest tests.test_monarch_authority_expedition -v
+          python -B -m unittest tests.test_monarch_authority_expiry -v
       - name: Prepare the pinned original native runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Complete two distinct actual native Authority expeditions in a fresh world
@@ -127,6 +225,15 @@ jobs:
           python tools/verify_monarch_authority_expedition.py
           --source '${{ github.sha }}'
           --output test-results/powers/monarch-authority-expedition/verified
+      - name: Observe paid Authority progress expiring through ordinary native idle ticks in its own fresh world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 5m ./gradlew --no-daemon -PfullPackRuntime=true :runMonarchAuthorityExpiryGameTest
+      - name: Require the separate idle-expiry case and exact original source and saved state
+        if: always()
+        run: >-
+          python tools/verify_monarch_authority_expiry.py
+          --source '${{ github.sha }}'
+          --output test-results/powers/monarch-authority-expiry/verified
       - name: Retain bounded original expedition diagnostics on success or failure
         if: always()
         env:
@@ -172,12 +279,66 @@ jobs:
               'retained_bytes': total, 'retained': retained, 'unavailable': unavailable}
           (output / 'retention.json').write_text(json.dumps(receipt, indent=2) + '\n')
           PY
+      - name: Retain bounded original idle-expiry diagnostics on success or failure
+        if: always()
+        env:
+          EVIDENCE_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+          source = Path('addon/build/gametest-monarch-authority-expiry')
+          output = Path('test-results/powers/monarch-authority-expiry/diagnostic')
+          output.mkdir(parents=True, exist_ok=True)
+          limits = {'gametest-results.xml': 2 * 1024 * 1024,
+              'monarch-authority-expiry-evidence.json': 2 * 1024 * 1024,
+              'monarch-authority-expiry-source.json': 8 * 1024 * 1024,
+              'fresh-world.marker': 128, 'attuned-player.dat': 8 * 1024 * 1024,
+              'world-policy.dat': 8 * 1024 * 1024, 'logs/latest.log': 2 * 1024 * 1024}
+          retained, unavailable, total = {}, {}, 0
+          for name, limit in limits.items():
+              path = source / name
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              if not 0 < path.stat().st_size <= limit:
+                  unavailable[name] = 'empty_or_exceeds_bound'
+                  continue
+              data = path.read_bytes()
+              if name.endswith('.log'):
+                  data = scrub(data.decode('utf-8', errors='replace')).encode('utf-8')
+              if len(data) > limit or total + len(data) > 32 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_retention_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              total += len(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          receipt = {'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ['EVIDENCE_SOURCE_COMMIT'],
+              'file_limit': len(limits), 'total_byte_limit': 32 * 1024 * 1024,
+              'retained_bytes': total, 'retained': retained, 'unavailable': unavailable,
+              'progression_playthrough': False, 'scope': 'separate_native_idle_expiry'}
+          (output / 'retention.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
       - name: Upload original Authority expedition receipts
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: huntersgates-monarch-authority-expedition-${{ github.sha }}
           path: test-results/powers/monarch-authority-expedition/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload separate original Authority idle-expiry receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-monarch-authority-expiry-${{ github.sha }}
+          path: test-results/powers/monarch-authority-expiry/
           if-no-files-found: error
           retention-days: 7
 

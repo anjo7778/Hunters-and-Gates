@@ -36,6 +36,7 @@ OSTEOFORGE_KEYS = {
     'key.huntersgates.soul_up',
     'message.huntersgates.soul_control_inputs',
     'item.huntersgates.smartphone',
+    'item.huntersgates.authority_fragment',
 }
 
 PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
@@ -195,6 +196,10 @@ FOOD_PATHS.add(PREFIX + "assets/huntersgates/blockstates/coffee_crop.json")
 FOOD_PATHS.update(PREFIX + "assets/huntersgates/models/block/coffee_crop_age" + str(age) + ".json" for age in range(8))
 PROJECT_ORIGINALS[FOOD_SOURCE] = FOOD_PATHS
 NOTICES[FOOD_SOURCE] = "Food-Original.txt"
+MONARCH_SOURCE = "Hunters & Gates original Monarch resources"
+MONARCH_FRAGMENT_MODEL = PREFIX + "assets/huntersgates/models/item/authority_fragment.json"
+PROJECT_ORIGINALS[MONARCH_SOURCE] = {MONARCH_FRAGMENT_MODEL}
+NOTICES[MONARCH_SOURCE] = "Monarch-Original.txt"
 
 
 def original_asset_allowed(record, path):

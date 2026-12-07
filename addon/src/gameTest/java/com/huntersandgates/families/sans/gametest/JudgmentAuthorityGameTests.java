@@ -51,12 +51,20 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * Fixture placement controls opponents; this is reachability, not a balance playtest. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentAuthorityGameTests {
+    // The pinned fixture's empowered boss has 2,160 HP; phase three retains
+    // 756. The native diagnostic reached that phase at journey tick ~9,799.
+    // Its sweep/reversal and eruption pair takes 232 ticks, including two
+    // forty-tick recoveries. Seven full pairs allow 42 ordinary melee windows
+    // (three per recovery), covering the remaining health at the observed
+    // approximately twenty damage per hit. This bound leaves another pair and
+    // transition margin; all encounter clocks, health and objectives stay native.
+    private static final int COMPLETE_JOURNEY_TICKS=12000;
     private JudgmentAuthorityGameTests() {}
     @GameTest(template="formation_arena",batch="judgment_authority_partial",setupTicks=4,timeoutTicks=2200)
     public static void exactFragmentAttunementAndActualConcordanceEarnOnlyPartialAuthority(GameTestHelper h){
         new Journey(h,false,(player,close)->{close.run();h.succeed();}).start();
     }
-    @GameTest(template="formation_arena",batch="judgment_authority_complete",setupTicks=4,timeoutTicks=10000)
+    @GameTest(template="formation_arena",batch="judgment_authority_complete",setupTicks=4,timeoutTicks=COMPLETE_JOURNEY_TICKS)
     public static void originalConsumedFragmentAndAllContinuousNativeRoomsEarnCompleteAuthority(GameTestHelper h){
         earnThen(h,(player,close)->{close.run();h.succeed();});
     }
@@ -94,7 +102,7 @@ public final class JudgmentAuthorityGameTests {
                 owner.setItemSlot(slot,new ItemStack(switch(slot){case HEAD->Items.DIAMOND_HELMET;case CHEST->Items.DIAMOND_CHESTPLATE;case LEGS->Items.DIAMOND_LEGGINGS;default->Items.DIAMOND_BOOTS;}));
             h.runAfterDelay(65,()->guard(this::admit));
             h.onEachTick(()->{if(!closed)guard(()->{fixture.acknowledgeNativeKeepAlives();fixture.acknowledgeNativeTeleports();if(!handedOff&&room!=null)tick();});});
-            h.runAfterDelay(complete?9900:2100,()->{if(!closed&&!handedOff)guard(()->{throw new AssertionError("Bounded native Authority journey incomplete: "+lastStatus);});});
+            h.runAfterDelay(complete?COMPLETE_JOURNEY_TICKS-100:2100,()->{if(!closed&&!handedOff)guard(()->{throw new AssertionError("Bounded native Authority journey incomplete: "+lastStatus);});});
         });}
         void admit(){
             lastStatus="actual native Soul Warden selection";

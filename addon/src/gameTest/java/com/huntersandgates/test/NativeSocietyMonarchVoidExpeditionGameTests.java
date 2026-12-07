@@ -15,6 +15,7 @@ import com.huntersandgates.monarch.MonarchAuthorityTrials;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerRuntime;
 import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.policy.AuthorityLedger;
 import com.huntersandgates.policy.AuthorityLedgerCodec;
@@ -146,7 +147,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         });
     }
 
-    static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
+    static class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
         final PowerPolicy originalPolicy;
         final AuthoritySettings originalAuthoritySettings;
         final Set<LivingEntity> nativeOriginals = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -158,6 +159,13 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         final Map<String, Map<String, Object>> checkpoints = new LinkedHashMap<>();
         MonarchQualificationFixture.Scope qualification;
         Consumer<EntityJoinLevelEvent> originalObserver;
+        Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> boundaryIncomingObserver;
+        Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> boundaryDamageObserver;
+        UUID boundaryTarget;
+        int boundaryIncoming, boundaryCanceled, boundaryPosts;
+        float boundaryLastAmount;
+        double boundaryActualDamage;
+        long objectiveDeadline = -1;
         UUID startingFragment, attunement, consumption, currentAttempt, firstCore;
         Stage authorityStage = Stage.PARTIAL;
         int expedition = 1, poseSearches, navigationMoves;
@@ -249,6 +257,20 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                 }
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, originalObserver);
+            boundaryIncomingObserver = event -> {
+                if (hunter == null || boundaryTarget == null || !boundaryTarget.equals(event.getEntity().getUUID())
+                        || event.getSource().getEntity() != hunter.player) return;
+                boundaryIncoming++; if (event.isCanceled()) boundaryCanceled++;
+                boundaryLastAmount = event.getAmount();
+            };
+            boundaryDamageObserver = event -> {
+                if (hunter == null || boundaryTarget == null || !boundaryTarget.equals(event.getEntity().getUUID())
+                        || event.getSource().getEntity() != hunter.player) return;
+                boundaryPosts++; boundaryActualDamage += event.getNewDamage();
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true,
+                    net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, boundaryIncomingObserver);
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class, boundaryDamageObserver);
         }
         @Override boolean readyForBoss() {
             if (!instances.contains(instance.id())) {
@@ -260,6 +282,16 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         @Override boolean tick() throws Exception {
             hunter.acknowledgeNativeKeepAlives();
             hunter.acknowledgeNativeTeleports();
+            // A real client follows a teleport ACK with an ordinary position
+            // response. ACK alone clears travel protection but never updates
+            // ChunkMap's player-distance owner. The original connection has
+            // already ticked before GameTestTicker, so this reports its current
+            // position without bypassing vanilla's movement validation.
+            hunter.player.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                    hunter.player.getX(), hunter.player.getY(), hunter.player.getZ(),
+                    hunter.player.getYRot(), hunter.player.getXRot(), hunter.player.onGround()));
+            helper.assertTrue(hunter.player.getLastSectionPos().equals(net.minecraft.core.SectionPos.of(hunter.player)),
+                    "The original accepted position packet updates native player chunk tracking after travel");
             if (returned) {
                 hunter.acknowledgeNativeKeepAlives();
                 helper.assertTrue(home.getGameTime() - stageTick < 600, "The actual native return and original gate cleanup finish: " + status());
@@ -312,6 +344,11 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             var next = MonarchAuthorityProof.next(attempt()).orElse(null);
             if (next != null) {
                 waiting = next.name();
+                objectiveDeadline = MonarchAuthorityProof.lastProvenActivity(attempt()) +
+                        (next.equals(MonarchAuthorityProof.goals("void", authorityStage).getFirst())
+                                ? MonarchAuthorityProof.MAX_IDLE_TICKS : next.maximumGap());
+                helper.assertTrue(now <= objectiveDeadline,
+                        "The original authored objective deadline cannot be repaired by more payments or an idle loop: " + status());
                 if (next.ability().equals(MonarchAuthorityProof.VOID_EVASION)) {
                     if (AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", next.ability())) return;
                     UUID excluded = next.targetReference() < 0 ? null : goalFact(next.targetReference()).target();
@@ -327,10 +364,17 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                     var entity = dungeon.getEntity(targetId);
                     helper.assertTrue(entity instanceof LivingEntity && nativeTarget((LivingEntity) entity),
                             "The boundary objective follows the same actual original tracked enemy, without a replacement body");
+                    if (!targetId.equals(boundaryTarget)) {
+                        boundaryTarget = targetId; boundaryIncoming = boundaryCanceled = boundaryPosts = 0;
+                        boundaryLastAmount = 0; boundaryActualDamage = 0;
+                    }
                     var target = (LivingEntity) entity; Vec3 standing = near(target);
                     if (standing == null) return;
                     navigate(standing);
-                    if (!AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", next.ability())) paid(next.ability());
+                    if (!AbilityCooldowns.isOnCooldown(hunter.player, "huntersgates", next.ability())) {
+                        paid(next.ability());
+                        LogUtils.getLogger().info("HG_AUTHORITY_BOUNDARY_PAYMENT {}", boundaryDiagnostic());
+                    }
                     // The existing field pulses during ordinary native ticks; no outcome callback is invoked here.
                 }
                 return;
@@ -437,12 +481,14 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         }
         Vec3 near(LivingEntity target) {
             if (hunter.player.distanceToSqr(target) <= 36 && inside(hunter.player.position())
-                    && PowerTargets.standable(hunter.player, hunter.player.position()) && hunter.player.hasLineOfSight(target)) return hunter.player.position();
+                    && PowerTargets.standable(hunter.player, hunter.player.position()) && hunter.player.hasLineOfSight(target)
+                    && nearest(hunter.player.position()) == target) return hunter.player.position();
             for (int y : new int[]{0, -1, 1, -2, 2}) for (int angle = 0; angle < 16; angle++) {
                 double radians = angle * Math.PI / 8;
                 Vec3 feet = new Vec3(target.getX() + Math.cos(radians) * 3.5,
                         target.blockPosition().getY() + y, target.getZ() + Math.sin(radians) * 3.5);
-                if (inside(feet) && feet.distanceToSqr(target.position()) <= 36 && PowerTargets.standable(hunter.player, feet) && sight(feet, target)) return feet;
+                if (inside(feet) && feet.distanceToSqr(target.position()) <= 36 && PowerTargets.standable(hunter.player, feet)
+                        && sight(feet, target) && nearest(feet) == target) return feet;
             }
             return null;
         }
@@ -592,6 +638,8 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                     net.minecraft.world.level.ChunkPos.getX(ticket.getKey()), net.minecraft.world.level.ChunkPos.getZ(ticket.getKey()), false);
             tickets.clear();
             expedition = 2; authorityStage = Stage.COMPLETE; currentAttempt = null; trialStarted = -1;
+            boundaryTarget = null; boundaryIncoming = boundaryCanceled = boundaryPosts = 0;
+            boundaryLastAmount = 0; boundaryActualDamage = 0; objectiveDeadline = -1;
             lastDomainPayment = Long.MIN_VALUE; returned = requestedReturn = verifiedRound = false;
             instance = null; lair = null; encounter = null; marker = null; boss = null; observedDeath = null; observedDrops = null;
             originalDrops.clear(); nativeHits = attacks = realDeaths = realDrops = attackEvents = canceledAttacks = incomingEvents = canceledIncoming = 0;
@@ -646,11 +694,34 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         @Override String status() {
             return super.status() + " expedition=" + expedition + " authority=" + authorityStage + " waiting=" + waiting
                     + " attempt=" + currentAttempt + " facts=" + (currentAttempt == null || attempt() == null ? 0 : attempt().facts().size())
-                    + " paid=" + payments.size() + " poseSearches=" + poseSearches;
+                    + " paid=" + payments.size() + " poseSearches=" + poseSearches + " deadline=" + objectiveDeadline
+                    + " attemptState=" + (currentAttempt == null || attempt() == null ? "none" : attempt().status())
+                    + " boundary=" + boundaryDiagnostic();
+        }
+        String boundaryDiagnostic() {
+            if (hunter == null || dungeon == null || boundaryTarget == null) return "none";
+            var body = dungeon.getEntity(boundaryTarget);
+            if (!(body instanceof LivingEntity target)) return "missing:" + boundaryTarget;
+            return BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()) + ":" + target.getUUID()
+                    + ",hp=" + target.getHealth() + "/" + target.getMaxHealth() + ",distance=" + hunter.player.distanceTo(target)
+                    + ",sight=" + hunter.player.hasLineOfSight(target)
+                    + ",selected=" + PowerTargets.hostiles(hunter.player, 8, 8).contains(target)
+                    + ",source=" + PowerRuntime.hasPaidMonarchOutcomeSource(hunter.player, MonarchTechniques.VOID_DOMAIN)
+                    + ",incoming=" + boundaryIncoming + ",canceled=" + boundaryCanceled + ",lastAmount=" + boundaryLastAmount
+                    + ",posts=" + boundaryPosts + ",actual=" + boundaryActualDamage
+                    + ",worldTick=" + home.getGameTime() + ",localTick=" + dungeon.getGameTime() + ",playerTick=" + hunter.player.tickCount
+                    + ",targetTick=" + target.tickCount + ",targetInvulnerability=" + target.invulnerableTime
+                    + ",playerTicking=" + dungeon.isPositionEntityTicking(hunter.player.blockPosition())
+                    + ",targetTicking=" + dungeon.isPositionEntityTicking(target.blockPosition())
+                    + ",playerSection=" + net.minecraft.core.SectionPos.of(hunter.player)
+                    + ",trackedSection=" + hunter.player.getLastSectionPos()
+                    + ",targetForced=" + dungeon.getForcedChunks().contains(target.chunkPosition().toLong());
         }
         @Override public void close() {
             if (subclassClosed) return; subclassClosed = true;
             if (originalObserver != null) NeoForge.EVENT_BUS.unregister(originalObserver);
+            if (boundaryIncomingObserver != null) NeoForge.EVENT_BUS.unregister(boundaryIncomingObserver);
+            if (boundaryDamageObserver != null) NeoForge.EVENT_BUS.unregister(boundaryDamageObserver);
             PvpBatchFixture.cleanupAll(
                     () -> { if (hunter != null) MonarchAuthorityTrials.abandon(hunter.player); },
                     () -> { if (qualification != null) qualification.close(); },

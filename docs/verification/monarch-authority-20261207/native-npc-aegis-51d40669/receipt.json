@@ -1,0 +1,30 @@
+{
+  "source_commit": "51d406696f4551b16545c6ce6a037c8324faf0cf",
+  "source_tree": "7290842efb2d53f5d009284bc8c955cdfd6ff922",
+  "tests": 1,
+  "passed": 1,
+  "failures": [],
+  "status": "passed",
+  "scope": "One unchanged original NPC Aegis acquisition through its actual native exceptional instance, original native boss identity and core custody. Test fixture pins the observed original boss chunk and releases its ticket at cleanup.",
+  "cases": [
+    {
+      "name": "huntersgates:npc_aegis_native_acquisition",
+      "seconds": "31.592",
+      "passed": true
+    }
+  ],
+  "retained_native_identity_audit": "identity-audit.json",
+  "verification_limits": {
+    "controlled_helper_survival": true,
+    "helper_survival_interventions": 338,
+    "controlled_navigation": true,
+    "maximum_player_navigation_step": 4.0,
+    "prerequisite_stock_preprovisioned": true,
+    "controlled_native_commerce_cycles": true,
+    "native_cycle_before": 1,
+    "native_cycle_after": 18,
+    "unassisted_combat_qualified": false,
+    "seven_elapsed_gameplay_days": false,
+    "current_source_requalification": false
+  }
+}

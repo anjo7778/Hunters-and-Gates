@@ -1,0 +1,30 @@
+{
+  "source_commit": "00257cc77938054ee124ad27b226f93bb4f92553",
+  "source_tree": "6198cae6376abe75ca1120bc4be708bc8aaebb5c",
+  "tests": 4,
+  "passed": 4,
+  "status": "passed",
+  "cases": [
+    {
+      "classname": "huntersgates:formation_arena",
+      "name": "completeironbreaksoneacceptednativeshieldwithitsownpaidimpact",
+      "time": "6.644"
+    },
+    {
+      "classname": "huntersgates:formation_arena",
+      "name": "completevoidrecallsonlyafterrealharmandrechecksnativeteleportlisteners",
+      "time": "4.527"
+    },
+    {
+      "classname": "huntersgates:formation_arena",
+      "name": "enabledbatchallowsrealpaidopponenttetherafterlogin",
+      "time": "0.307"
+    },
+    {
+      "classname": "huntersgates:formation_arena",
+      "name": "learnedresistanceusesonlytheexactpaidformandcommittedhostilecontrol",
+      "time": "1.456"
+    }
+  ],
+  "scope": "The original Iron native shield and Void defensive recall run together with both original legacy-family PvP regressions. Iron policy is in a separate PvP-enabled batch. Void observes the actual accepted native hit using the same bounded native defense-roll control as the existing Kinetic fixture. No production policy, defense timer, damage, payment, recall, or shield admission changes."
+}

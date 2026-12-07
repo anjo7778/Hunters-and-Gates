@@ -13,6 +13,7 @@ import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
 from test_sans_remote_evidence import receipt as synthetic_remote_receipt
+from test_judgment_authority_evidence import receipt as synthetic_authority_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
@@ -691,6 +692,10 @@ class ClientEvidenceTests(unittest.TestCase):
             for name, metadata in remote["screenshots"].items():
                 self.result["screenshots"][name].update({key: value for key, value in metadata.items() if key != "sha256"})
             self.result["world_frames"] = max(self.result["world_frames"], remote["world_frames"])
+            authority = synthetic_authority_receipt()
+            for name, metadata in authority["screenshots"].items():
+                self.result["screenshots"][name].update({key: value for key, value in metadata.items() if key != "sha256"})
+            self.result["world_frames"] = max(self.result["world_frames"], authority["world_frames"])
         # Synthetic verifier fixture only, never a runtime acceptance receipt.
         if "sans_osteoforge" in client.GALLERY:
             osteoforge=synthetic_osteoforge_receipt()

@@ -24,10 +24,12 @@ class AssetTests(unittest.TestCase):
             shutil.copytree(ROOT / "visuals/resourcepack", root / "visuals/resourcepack")
             manifest=root/"asset-library/manifest.json"
             data=json.loads(manifest.read_text())
-            data["assets"][0]["source"]=assets.ORIGINAL_SOURCE
             data["assets"][0]["license"]="PROJECT-ORIGINAL"
-            manifest.write_text(json.dumps(data))
-            with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
+            for source in (assets.ORIGINAL_SOURCE, assets.MONARCH_SOURCE):
+                with self.subTest(source=source):
+                    data["assets"][0]["source"]=source
+                    manifest.write_text(json.dumps(data))
+                    with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
 
     def test_medical_siren_is_original_tracked_vorbis_with_subtitle(self):
         relative = "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg"
@@ -279,7 +281,7 @@ class AssetTests(unittest.TestCase):
         phase6 = json.loads((ROOT / assets.PHASE6_LANGUAGE_KEYS).read_bytes())
         food_keys = set(food["keys"])
         self.assertEqual(set(values), assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]))
-        self.assertEqual(len(values), 646)
+        self.assertEqual(len(values), 647)
         self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

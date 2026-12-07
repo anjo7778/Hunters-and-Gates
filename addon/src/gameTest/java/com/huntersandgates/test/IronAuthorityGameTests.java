@@ -27,10 +27,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
@@ -42,8 +44,9 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * weapon attacks, shield admissions, payment, expiry and cooldowns use their native owners. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class IronAuthorityGameTests {
+    private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
     private IronAuthorityGameTests() {}
-    @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,timeoutTicks=450)
+    @GameTest(template="formation_arena",batch=PvpBatchFixture.IRON_AUTHORITY_BATCH,timeoutTicks=450)
     public static void completeIronBreaksOneAcceptedNativeShieldWithItsOwnPaidImpact(GameTestHelper h){new Scene(h).start();}
 
     private record Block(UUID defender,boolean original,boolean blocked,boolean canceled,float amount) {}
@@ -51,17 +54,29 @@ public final class IronAuthorityGameTests {
         final GameTestHelper h;final PowerPolicy policyBefore;final List<TestHunters> players=new ArrayList<>();
         final Set<ChunkPos> forced=new HashSet<>();final List<NativeCastCommits.Receipt> payments=new ArrayList<>();
         final List<Block> blocks=new ArrayList<>();final TreeMap<Long,Runnable> actions=new TreeMap<>();
+        final List<String> attackTrace=new ArrayList<>();ServerPlayer observedAttacker;LivingEntity observedTarget;
         TestHunters fixture;ServerPlayer owner,first,second;Wolf ally;Vec3 origin;
         MonarchQualificationFixture.Scope qualification;MonarchLineageFixture.Scope lineage;
         MonarchAuthorityRuntimeFixture.PendingStage pending;NativeCastCommits.Subscription paymentObserver;
         PvpBatchFixture.Registration registration;IronDefense source;PowerEngine.StepLease lease;
-        long started,comparisonAt,paidAt;int phase;boolean closed,listening,cancelNext,canceled;
+        long started,comparisonAt,paidAt;int phase;boolean closed,listening,cancelNext,canceled,observedOwnerHit;
         double nativeDamage;String action="setup";
         final Consumer<LivingShieldBlockEvent> shield=e->{if(!closed&&owner!=null&&e.getDamageSource().getEntity()==owner)
             blocks.add(new Block(e.getEntity().getUUID(),e.getOriginalBlock(),e.getBlocked(),e.isCanceled(),e.getBlockedDamage()));};
         final Consumer<LivingIncomingDamageEvent> veto=e->{if(cancelNext&&e.getEntity()==first&&e.getSource().getEntity()==owner){e.setCanceled(true);canceled=true;}};
-        final Consumer<LivingDamageEvent.Post> damage=e->{if(owner!=null&&e.getSource().getEntity()==owner
-                &&e.getSource().getDirectEntity()==owner&&(e.getEntity()==first||e.getEntity()==second))nativeDamage+=e.getNewDamage();};
+        final Consumer<AttackEntityEvent> attacks=e->{if(e.getEntity()==observedAttacker&&e.getTarget()==observedTarget)
+            trace("attack canceled="+e.isCanceled());};
+        final Consumer<LivingIncomingDamageEvent> incoming=e->{if(observedAttacker!=null&&(e.getEntity()==observedTarget
+                ||e.getEntity()==owner&&e.getSource().getEntity()==observedAttacker)){
+            if(observedAttacker!=owner&&e.getEntity()==owner)observedOwnerHit=true;
+            trace("incoming target="+identity(e.getEntity())+",amount="+e.getAmount()+",canceled="+e.isCanceled()+",kind="+e.getSource().getMsgId()
+                    +",actor="+identity(e.getSource().getEntity())+",direct="+identity(e.getSource().getDirectEntity()));}};
+        final Consumer<LivingDamageEvent.Post> damage=e->{
+            if(observedAttacker!=null&&(e.getEntity()==observedTarget||e.getEntity()==owner&&e.getSource().getEntity()==observedAttacker))
+                trace("post target="+identity(e.getEntity())+",damage="+e.getNewDamage()+",kind="+e.getSource().getMsgId()
+                    +",actor="+identity(e.getSource().getEntity())+",direct="+identity(e.getSource().getDirectEntity()));
+            if(owner!=null&&e.getSource().getEntity()==owner&&e.getSource().getDirectEntity()==owner
+                    &&(e.getEntity()==first||e.getEntity()==second))nativeDamage+=e.getNewDamage();};
         Scene(GameTestHelper h){this.h=h;policyBefore=PowerPolicyServer.policy(h.getLevel().getServer());}
         void start(){guard(()->{
             registration=PvpBatchFixture.observe(h,true,this::close);
@@ -96,7 +111,10 @@ public final class IronAuthorityGameTests {
             MonarchAuthorityRuntimeFixture.attuned(h,owner);
             pending=MonarchAuthorityRuntimeFixture.beginSyntheticStage(h,owner,AuthorityLedger.Stage.PARTIAL);phase=1;
             for(var p:players){p.player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(256);p.player.setHealth(p.player.getMaxHealth());
-                p.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.WOODEN_SWORD));
+                // Native trace 51d4066: an aggressor's sword also swept the interposing owner,
+                // legitimately spending its own barrier reserve after the full companion hit.
+                // Pickaxes isolate the companion attack; the owner keeps its original shield-test sword.
+                p.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(p.player==owner?Items.WOODEN_SWORD:Items.WOODEN_PICKAXE));
                 if(p.player!=owner)p.player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.SHIELD));}
             ally=EntityType.WOLF.create(h.getLevel());h.assertTrue(ally!=null,"A real native allied body exists");
             ally.setTame(true,false);ally.setOwnerUUID(owner.getUUID());ally.setNoAi(true);ally.getAttribute(Attributes.MAX_HEALTH).setBaseValue(256);
@@ -104,6 +122,8 @@ public final class IronAuthorityGameTests {
             h.assertTrue(h.getLevel().addFreshEntity(ally)&&PowerTargets.ally(owner,ally),"Native ownership recognizes the actual allied companion");
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,LivingShieldBlockEvent.class,shield);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,LivingIncomingDamageEvent.class,veto);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,AttackEntityEvent.class,attacks);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,LivingIncomingDamageEvent.class,incoming);
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,damage);listening=true;
             paymentObserver=NativeCastCommits.observe(owner,200,payments::add).orElseThrow();
         }
@@ -189,12 +209,20 @@ public final class IronAuthorityGameTests {
             aggressor.stopUsingItem();move(owner,origin);move(aggressor,origin.add(0,0,1.4));move(ally,origin.add(0,0,-1.4));
             move(aggressor==first?second:first,origin.add(4,0,0));
             aggressor.lookAt(EntityAnchorArgument.Anchor.EYES,ally.getEyePosition());
+            h.assertTrue(aggressor.getMainHandItem().is(Items.WOODEN_PICKAXE)
+                    &&!aggressor.getMainHandItem().canPerformAction(ItemAbilities.SWORD_SWEEP),
+                    "The real opposing weapon isolates its direct companion attack without an owner sweep");
             h.assertTrue(aggressor.distanceTo(ally)<3&&PowerTargets.ally(owner,ally)&&NativeHunterAccess.isValidTarget(owner,aggressor)
                     &&PowerCombat.hasLoadedLineOfSight(aggressor,ally)&&ally.invulnerableTime<=0
                     &&aggressor.getAttackStrengthScale(.5f)>=.95f,"Actual direct native ally attack has ordinary reach, sight and attack readiness: "+diagnostic());
-            double reserve=((Number)active("ironReserve")).doubleValue();float health=ally.getHealth();aggressor.attack(ally);
+            h.assertTrue(NativeHunterAccess.isValidTarget(aggressor,ally),"The actual opposing native player may attack this owned companion: "
+                    +identity(aggressor)+" -> "+identity(ally)+"; owner="+identity(ally.getOwner()));
+            double reserve=((Number)active("ironReserve")).doubleValue();float health=ally.getHealth();nativeAttack(aggressor,ally);
             double spent=reserve-((Number)active("ironReserve")).doubleValue();
-            h.assertTrue(ally.getHealth()<health&&(paid?spent>0&&impacts(source).aggressors().contains(aggressor.getUUID()):spent==0),
+            trace("protection health="+health+"->"+ally.getHealth()+",reserve="+reserve+"->"+(reserve-spent));
+            h.assertTrue(!observedOwnerHit,"The actual companion attack caused no separate owner self-defense event: "+diagnostic());
+            h.assertTrue(ally.getHealth()<health,"The original native opposing-player weapon causes real companion health loss: "+diagnostic());
+            h.assertTrue(paid?spent>0&&impacts(source).aggressors().contains(aggressor.getUUID()):spent==0,
                     "Only original paid interposition banks a genuine native hostile reduction: "+diagnostic());
         }
         void blocking(ServerPlayer defender,boolean facing){
@@ -213,8 +241,25 @@ public final class IronAuthorityGameTests {
         void weaponAttack(ServerPlayer defender){
             h.assertTrue(owner.getAttackStrengthScale(.5f)>=.95f&&defender.invulnerableTime<=0&&NativeActionCastGate.reason(owner)==null
                     &&owner.distanceTo(defender)<3&&NativeHunterAccess.isValidTarget(owner,defender),"Original native weapon opportunity is ready without resetting combat clocks: "+diagnostic());
-            owner.lookAt(EntityAnchorArgument.Anchor.EYES,defender.getEyePosition());owner.attack(defender);
+            owner.lookAt(EntityAnchorArgument.Anchor.EYES,defender.getEyePosition());nativeAttack(owner,defender);
         }
+        void nativeAttack(ServerPlayer attacker,LivingEntity target){
+            attackTrace.clear();observedOwnerHit=false;observedAttacker=attacker;observedTarget=target;
+            var patch=EpicFightCapabilities.getServerPlayerPatch(attacker);
+            trace("before attacker="+identity(attacker)+",target="+identity(target)+",strength="+attacker.getAttackStrengthScale(.5f)
+                    +",attack="+attacker.getAttributeValue(Attributes.ATTACK_DAMAGE)+",vanilla="+(patch!=null&&patch.isVanillaMode())
+                    +",ground="+attacker.onGround()+",sprinting="+attacker.isSprinting()
+                    +",action="+NativeActionCastGate.reason(attacker)+",held="+attacker.getMainHandItem()
+                    +",health="+target.getHealth()+",absorption="+target.getAbsorptionAmount()+",armor="+target.getArmorValue()
+                    +",invulnerable="+target.isInvulnerableTo(attacker.damageSources().playerAttack(attacker))+",iframes="+target.invulnerableTime);
+            try{attacker.attack(target);}finally{
+                trace("after health="+target.getHealth()+",absorption="+target.getAbsorptionAmount()+",iframes="+target.invulnerableTime
+                        +",strength="+attacker.getAttackStrengthScale(.5f));
+                observedAttacker=null;observedTarget=null;
+            }
+        }
+        void trace(String value){if(attackTrace.size()<12)attackTrace.add(value);}
+        String identity(Entity body){return body==null?"none":body.getType()+"/"+body.getUUID();}
         void move(Entity body,Vec3 at){body.setPos(at);body.setDeltaMovement(Vec3.ZERO);}
         long now(){return h.getLevel().getGameTime();}
         void later(int ticks,Runnable work){h.assertTrue(actions.putIfAbsent(paidAt+ticks,work)==null,"Each native action has its own actual world tick");}
@@ -230,13 +275,19 @@ public final class IronAuthorityGameTests {
         Object field(Class<?> type,Object object,String name){try{Field value=type.getDeclaredField(name);value.setAccessible(true);return value.get(object);}
             catch(ReflectiveOperationException failure){throw new AssertionError("Read-only original source observation failed",failure);}}
         String diagnostic(){return action+"; tick="+now()+"; paid age="+(paidAt==0?-1:now()-paidAt)+"; mana="+(owner==null?-1:HunterMana.current(owner))
-                +"; weapon="+(owner==null?-1:owner.getAttackStrengthScale(.5f))+"; first shield="+(first!=null&&first.isBlocking());}
+                +"; weapon="+(owner==null?-1:owner.getAttackStrengthScale(.5f))+"; first shield="+(first!=null&&first.isBlocking())
+                +"; attack events="+attackTrace.size()+"; owner hit="+observedOwnerHit+"; trace in HG_IRON_AUTHORITY_FAILURE log";}
         void policy(PowerPolicy value){var server=h.getLevel().getServer();PowerPolicyServer.update(server,PowerPolicyServer.revision(server),value);
             h.assertTrue(PowerPolicyServer.policy(server).equals(value),"Disposable fixture policy reaches the original world owner");}
-        void guard(Runnable work){try{work.run();}catch(RuntimeException|Error failure){try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}throw failure;}}
+        void guard(Runnable work){try{work.run();}catch(RuntimeException|Error failure){
+            // GameTest's failure book has a 1024-character page limit. Preserve the full bounded
+            // native trace in the server log without placing it in every assertion or saved book.
+            LOG.error("HG_IRON_AUTHORITY_FAILURE owner={} context={} native_attack={}",identity(owner),diagnostic(),List.copyOf(attackTrace));
+            try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}throw failure;}}
         @Override public void close(){if(closed)return;closed=true;
             PvpBatchFixture.cleanupAll(()->{if(paymentObserver!=null)paymentObserver.close();},
-                    ()->{if(listening){NeoForge.EVENT_BUS.unregister(shield);NeoForge.EVENT_BUS.unregister(veto);NeoForge.EVENT_BUS.unregister(damage);}},
+                    ()->{if(listening){NeoForge.EVENT_BUS.unregister(shield);NeoForge.EVENT_BUS.unregister(veto);NeoForge.EVENT_BUS.unregister(damage);
+                        NeoForge.EVENT_BUS.unregister(attacks);NeoForge.EVENT_BUS.unregister(incoming);}},
                     ()->{if(owner!=null)PowerCombat.clear(owner);},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();},
                     ()->{if(ally!=null)ally.discard();},()->players.forEach(TestHunters::close),
                     ()->forced.forEach(c->h.getLevel().setChunkForced(c.x,c.z,false)),()->policy(policyBefore),()->{if(registration!=null)registration.close();});

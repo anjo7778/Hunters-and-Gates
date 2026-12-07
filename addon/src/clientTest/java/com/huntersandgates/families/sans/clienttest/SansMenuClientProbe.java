@@ -2,8 +2,16 @@ package com.huntersandgates.families.sans.clienttest;
 
 import com.huntersandgates.families.sans.SansMenuNetwork;
 import com.huntersandgates.families.sans.SansQualification;
+import com.huntersandgates.families.sans.JudgmentAuthorityProgress;
+import com.huntersandgates.families.sans.SansBlasterProfiles;
+import com.huntersandgates.families.sans.SansRoadmapRules;
+import com.huntersandgates.families.sans.SansSustainedProfiles;
 import com.huntersandgates.families.sans.client.SansControlScreen;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEvolution;
+import com.huntersandgates.policy.AuthorityLedger;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.test.client.extensions.FamilyClientProbe.Host;
 import java.util.*;
@@ -12,6 +20,7 @@ import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 
 /** The production screen opens only from the real owner command and decoded
  * server packet. Page clicks use the actual widgets and all captures use the framebuffer. */
@@ -38,10 +47,19 @@ final class SansMenuClientProbe {
             "sans_soul_overdrive","sans_soul_restoration","sans_soul_slam","sans_spatial_exchange",
             "sans_spatial_prison","sans_spatial_pursuit","sans_tracking_blasters","sans_twin_blasters","shortcut");
     private static final Set<String> MONARCH_ROOT_IDS=Set.of("monarch_judgment_domain","monarch_judgment_manifestation");
+    private static final Set<String> QUALIFIED_ROOT_IDS=Set.of("sans_absolute_dominion","sans_final_judgment",
+            "sans_infinite_corridor","sans_gaster_armageddon");
+    private record AuthorityReadout(Optional<AuthorityLedger.Progress> progress,String blocker,String nativeStage,
+                                    boolean partial,boolean complete,boolean authority,boolean god) {
+        String stage(){return progress.map(value->value.stage().name()).orElse("NONE");}
+    }
     private SansMenuClientProbe() {}
     static void plan(Host host){
         CompoundTag[] progression={null};
         var expectedRoots=new AtomicReference<Map<String,String>>(Map.of());
+        var expectedMenu=new AtomicReference<SansMenuNetwork.State>();
+        var expectedAuthority=new AtomicReference<AuthorityReadout>();
+        var expectedLocks=new AtomicReference<Map<String,String>>(Map.of());
         host.serverAction("retain actual qualification before opening Sans controls",p->{
             progression[0]=p.getData(PowerProfiles.PROGRESSION).copy();
             var roots=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans"))
@@ -49,6 +67,15 @@ final class SansMenuClientProbe {
             host.check(roots.keySet().containsAll(LEGACY_ROOT_IDS)&&roots.keySet().containsAll(MONARCH_ROOT_IDS),
                     "The original Sans roots and both Monarch techniques remain registered before native menu transport");
             expectedRoots.set(roots);
+            var authority=authorityReadout(p);var menu=SansMenuNetwork.snapshot(p,false);
+            host.check(authority.progress().isEmpty()&&!authority.partial()&&!authority.complete()&&!authority.authority()&&!authority.god(),
+                    "This menu negative begins with the actual unattuned owner and no Partial, Complete, native Authority or God qualification");
+            host.check(menu.progression().contains(JudgmentAuthorityProgress.describe(p))
+                    &&(authority.blocker().isEmpty()||JudgmentAuthorityProgress.describe(p).equals(authority.blocker()))
+                    &&!SansBlasterProfiles.available(p,SansBlasterProfiles.Profile.JUDGMENT)
+                    &&!SansSustainedProfiles.available(p,SansSustainedProfiles.Mode.AUTHORITY),
+                    "The production readout retains this owner's real attunement blocker or next step and rejects both unearned Authority profiles");
+            expectedAuthority.set(authority);expectedMenu.set(menu);expectedLocks.set(lockedRoots(host,p,menu));
         });
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
@@ -74,14 +101,45 @@ final class SansMenuClientProbe {
                 "The production screen exposes the separately earned original-root profiles"));
         capture(host,SansControlScreen.Page.COLOSSUS);
         page(host,SansControlScreen.Page.PROGRESSION,"Progression");
-        host.action("assert the genuine Authority limitation is visible",()->host.check(screen().observedState().progression().contains("Authority")
-                &&screen().observedState().progression().contains("unavailable"),"The native progress readout explains unavailable Authority without granting it"));
-        capture(host,SansControlScreen.Page.PROGRESSION);
+        host.action("assert the exact native Authority progress and locks are visible",()->{
+            var actual=screen().observedState();var expected=expectedMenu.get();
+            host.check(actual.progression().equals(expected.progression())&&actual.certificates()==expected.certificates()
+                    &&actual.availableVariants()==expected.availableVariants()&&actual.availableProfiles()==expected.availableProfiles()
+                    &&(actual.availableVariants()&(1<<SansBlasterProfiles.Profile.JUDGMENT.ordinal()))==0
+                    &&(actual.availableProfiles()&(1<<SansSustainedProfiles.Mode.AUTHORITY.ordinal()))==0
+                    &&actual.abilities().stream().filter(a->QUALIFIED_ROOT_IDS.contains(a.id()))
+                        .collect(Collectors.toUnmodifiableMap(SansMenuNetwork.Ability::id,SansMenuNetwork.Ability::lock)).equals(expectedLocks.get()),
+                    "The decoded production page matches the actual native attunement/Partial/Complete progress, eligibility and locked unsupported roots");
+        });
+        host.captureScreen(PREFIX+"progression",ID,()->screen()!=null&&screen().page()==SansControlScreen.Page.PROGRESSION,
+                ()->{var facts=new LinkedHashMap<>(details(screen().observedState(),SansControlScreen.Page.PROGRESSION));
+                    var state=expectedAuthority.get();facts.put("authority_stage",state.stage());facts.put("attunement_blocked",!state.blocker().isEmpty());
+                    facts.put("partial_qualified",state.partial());facts.put("complete_qualified",state.complete());
+                    facts.put("true_authority",state.authority());facts.put("god_qualified",state.god());return facts;});
         host.action("close the production Sans control screen",()->click("Close"));
         host.await("production menu returns to native gameplay",()->Minecraft.getInstance().screen==null);
         host.serverAction("menu navigation preserves the actual qualification",p->host.check(
-                progression[0].equals(p.getData(PowerProfiles.PROGRESSION))&&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
-                "Opening and navigating the production menu grants no skill, certificate, Authority, or God qualification"));
+                progression[0].equals(p.getData(PowerProfiles.PROGRESSION))&&authorityReadout(p).equals(expectedAuthority.get())
+                    &&lockedRoots(host,p,SansMenuNetwork.snapshot(p,false)).equals(expectedLocks.get()),
+                "Opening and navigating the production menu changes no actual attunement, stage, native eligibility, skill or certificate"));
+    }
+    private static AuthorityReadout authorityReadout(ServerPlayer player){
+        return new AuthorityReadout(PowerPolicyServer.authorityLedger(player.server).progress(PowerHolder.player(player.getUUID()),"judgment"),
+                JudgmentAuthorityProgress.attunementBlocker(player),SansQualification.stage(player).name(),
+                JudgmentAuthorityProgress.partialQualified(player),JudgmentAuthorityProgress.completeQualified(player),
+                SansQualification.trueAuthority(player),SansQualification.godQualified(player));
+    }
+    private static Map<String,String> lockedRoots(Host host,ServerPlayer player,SansMenuNetwork.State state){
+        var locks=new LinkedHashMap<String,String>();
+        for(var id:QUALIFIED_ROOT_IDS){
+            var ability=PowerCatalog.get().abilities().get(id);
+            var observed=state.abilities().stream().filter(value->value.id().equals(id)).findFirst().orElseThrow();
+            host.check(ability!=null&&(SansRoadmapRules.requiresTrueAuthority(id)||SansRoadmapRules.requiresGodQualification(id))
+                    &&!PowerEvolution.canUse(player,ability)&&!observed.lock().isBlank(),
+                    "The actual native admission and owner readout both keep this unearned root locked: "+id);
+            locks.put(id,observed.lock());
+        }
+        return Map.copyOf(locks);
     }
     private static void page(Host host,SansControlScreen.Page page,String button){
         host.action("click the real Sans "+button+" page widget",()->click(button));

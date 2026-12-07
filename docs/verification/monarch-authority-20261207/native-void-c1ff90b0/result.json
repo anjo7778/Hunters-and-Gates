@@ -1,0 +1,31 @@
+{
+  "test": "huntersgates:monarch_void_native_authority_expeditions",
+  "expected": 1,
+  "passed": 1,
+  "xml_sha256": "3e767b35721f5a3a67fe0428c998e241d146094c5a5ec326e9e7046b5ee9642e",
+  "source_manifest_sha256": "b83a43ef272c12715531a34759d9f4695064c47ed0bf23566e83f75ff4c22bc1",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "source_files": 3161,
+  "compiled_files": 3586,
+  "workspace_bytes_verified": true,
+  "schema": 1,
+  "scope": "native_monarch_authority_expeditions",
+  "status": "pass",
+  "fresh_world_run": "a9d5b62f-76ac-4c8e-bd78-958adfb9ad3d",
+  "evidence_sha256": "ce29b1ecea563a7aa0a436041276f437010f476f82d9c656924c2c42d63a40cb",
+  "earned_stages": [
+    "PARTIAL",
+    "COMPLETE"
+  ],
+  "actual_native_instances": 2,
+  "actual_native_discoveries": 2,
+  "configured_discovery_per_million": 1000000,
+  "original_fragment_consumptions": 1,
+  "actual_paid_casts": 8,
+  "native_checkpoint_semantics_verified": true,
+  "difficulty_acceptance": false,
+  "default_rarity_acceptance": false,
+  "full_server_restart": false,
+  "source_commit": "c1ff90b027c61e55adb392a02d0b1af290a641fd",
+  "committed_source_clean": true
+}

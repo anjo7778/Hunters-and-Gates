@@ -366,6 +366,16 @@ neoForge {
             systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             gameDirectory = layout.buildDirectory.dir('gametest-monarch-authority-expedition').get().asFile
         }
+        monarchAuthorityExpiryGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.monarchAuthorityExpiry', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:monarch_void_native_authority_idle_expiry$'
+            systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
+            gameDirectory = layout.buildDirectory.dir('gametest-monarch-authority-expiry').get().asFile
+        }
         workshopRestart {
             // Normal dedicated Main reopens saved level.dat. GameTestServer
             // creates new PrimaryLevelData and cannot prove process recovery.
@@ -838,6 +848,66 @@ def prepareMonarchAuthorityExpeditionEnvironment = tasks.register('prepareMonarc
 
 tasks.named('runMonarchAuthorityExpeditionGameTest').configure {
     dependsOn prepareMonarchAuthorityExpeditionEnvironment
+}
+
+def prepareMonarchAuthorityExpiryEnvironment = tasks.register('prepareMonarchAuthorityExpiryEnvironment') {
+    group = 'verification'
+    description = 'Creates a separate fresh native player idle-expiry regression world; preserves the completed expedition evidence.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Native Authority idle expiry requires the pinned full pack with Hunter Society and no optional candidate runtime.')
+        def directory = layout.buildDirectory.dir('gametest-monarch-authority-expiry').get().asFile
+        delete directory
+        directory.mkdirs()
+        def freshWorldRun = UUID.randomUUID().toString()
+        new File(directory, 'fresh-world.marker').text = freshWorldRun + '\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes fresh Authority idle-expiry directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def repository = file('..').toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> files ->
+            def result = new TreeMap<String, String>()
+            files.findAll { it.isFile() }.each { source ->
+                def absolute = source.toPath().toAbsolutePath().normalize()
+                if (!absolute.startsWith(repository)) throw new GradleException('Authority idle-expiry evidence source escapes the repository.')
+                def name = repository.relativize(absolute).toString().replace(File.separatorChar, '/' as char)
+                def digest = MessageDigest.getInstance('SHA-256')
+                source.withInputStream { stream ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                }
+                result.put(name, digest.digest().encodeHex().toString())
+            }
+            result
+        }
+        def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json')])
+        def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        if (compiled.isEmpty()) throw new GradleException('Authority idle expiry has no actual compiled classes.')
+        def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
+                        source_files: hashes(sources), compiled_files: hashes(compiled)]
+        new File(directory, 'monarch-authority-expiry-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
+tasks.named('runMonarchAuthorityExpiryGameTest').configure {
+    dependsOn prepareMonarchAuthorityExpiryEnvironment
 }
 
 tasks.register('prepareWorkshopRestartEnvironment') {
@@ -1355,6 +1425,7 @@ tasks.named('check').configure { dependsOn verifyGameTestRuntimeIsolation }
 tasks.named('runGameTestServer').configure { dependsOn verifyGameTestRuntimeIsolation }
 tasks.named('runGodAcquisitionGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }
 tasks.named('runNpcAegisAcquisitionGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }
+tasks.named('runMonarchAuthorityExpiryGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }
 
 // No Minecraft launch: the parent checks independent disposable JVM timeouts,
 // atomic completion and bounded diagnostics. These classes stay in clientTest.

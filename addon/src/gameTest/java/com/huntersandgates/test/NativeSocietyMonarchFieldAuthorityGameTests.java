@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -167,8 +168,30 @@ public final class NativeSocietyMonarchFieldAuthorityGameTests {
             s.cast(s.ability);Vec3 anchor=s.actor().position();
             s.move(s.actor(),anchor.add(4,0,0));
             h.assertTrue(!PowerRuntime.authorityCommand(s.actor(),"void_recall"),"Paid Authority cannot recall without a real subsequent hostile wound");
-            float before=s.actor().getHealth();s.actor().hurt(s.actor().damageSources().mobAttack(s.fixture.target),12);
-            h.assertTrue(before-s.actor().getHealth()>=1,"Actual uncancelled native hostile damage funds this defensive return");
+            float before=s.actor().getHealth();int iframes=s.actor().invulnerableTime;
+            int defense=s.actor().getPersistentData().getInt("slr_hunter_defense_cd");
+            LivingIncomingDamageEvent[] incoming={null};float[] damage={0};
+            Consumer<LivingIncomingDamageEvent> reaction=e->{
+                if(e.getEntity()!=s.actor()||e.getSource().getEntity()!=s.fixture.target)return;
+                incoming[0]=e;
+                // Control only the pinned SLR defense roll at its genuine incoming boundary,
+                // as NativeSocietyKineticGameTests does for the non-defense branch. A Fighter
+                // otherwise randomly blocks/dodges this one hit. No timer or damage is edited.
+                s.actor().level().random.setSeed(2048L);
+            };
+            Consumer<LivingDamageEvent.Post> witness=e->{
+                if(e.getEntity()==s.actor()&&e.getSource().getEntity()==s.fixture.target)damage[0]+=e.getNewDamage();
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,LivingIncomingDamageEvent.class,reaction);
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,witness);
+            boolean accepted;
+            try {accepted=s.actor().hurt(s.actor().damageSources().mobAttack(s.fixture.target),12);}
+            finally {NeoForge.EVENT_BUS.unregister(reaction);NeoForge.EVENT_BUS.unregister(witness);}
+            h.assertTrue(accepted&&incoming[0]!=null&&!incoming[0].isCanceled()&&damage[0]>=1&&before-s.actor().getHealth()>=1,
+                    "Actual uncancelled native hostile damage funds this defensive return: accepted="+accepted
+                            +" incoming="+(incoming[0]==null?"absent":"cancelled="+incoming[0].isCanceled()+", amount="+incoming[0].getAmount())
+                            +" post="+damage[0]+" health="+before+"->"+s.actor().getHealth()
+                            +" original_iframes="+iframes+" defense="+defense+"->"+s.actor().getPersistentData().getInt("slr_hunter_defense_cd"));
             Vec3 displaced=s.actor().position();
             Consumer<EntityTeleportEvent> veto=e->{if(e.getEntity()==s.actor())e.setCanceled(true);};
             NeoForge.EVENT_BUS.addListener(EntityTeleportEvent.class,veto);

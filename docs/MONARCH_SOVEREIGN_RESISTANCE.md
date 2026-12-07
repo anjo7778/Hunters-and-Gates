@@ -54,10 +54,10 @@ The new native scenarios are authored in:
 
 Source presence is not evidence that a scenario passed. Build and native test results belong in the current change's validation report; these scenarios do not establish balance acceptance, a full nine-identity player/NPC campaign, or genuine Authority completion.
 
-## Remaining true Authority work
+## Relationship to later Authority
 
-`POWER_EXPANSION_CONTRACTS.md` assigns real fragment instances, attunement and Authority grants to the **existing world-power owner**, with durable transactions and item-instance UUIDs bound to the same typed holder and native inventories. That is the accepted implementation route. No such completed fragment-custody/attunement transaction loop is supplied by this resistance change.
+`POWER_EXPANSION_CONTRACTS.md` assigns real fragment instances, attunement and Authority grants to the **existing world-power owner**, with durable transactions and item-instance UUIDs bound to the same typed holder and native inventories. The later [earned Authority implementation](MONARCH_AUTHORITY.md) supplies that separate custody, attunement and trial path. Resistance itself grants none of those stages and cannot substitute for their original proof chain.
 
-In the current Judgment qualification path, `SansQualification.nativeAuthorityAttuned` and `nativeGodQualification` deliberately return false. Distinct Authority and Ascension trials are additional gates; a level, generic mastery value, historical ability name or optional portfolio certificate cannot replace them. The missing work is the accepted real item custody and validated transfer/claim lifecycle, durable holder-specific attunement, the distinct playable trials, and the integration that can prove those gates for the supported families and native actors. The absence of an upstream API does not make that contract impossible; it makes an unverified local Boolean or certificate shortcut insufficient.
+The supported [Judgment Authority controls](JUDGMENT_AUTHORITY.md) now require actual holder-specific attunement and the later continuous Partial/Complete Hall chain. Unsupported God and Ascension roots remain locked. A level, generic mastery value, historical ability name or optional portfolio certificate cannot replace a missing physical fragment, transaction, native owner or trial fact.
 
-This implementation leaves unsupported Sans Authority/Ascension roots locked and does not claim that war, succession, cross-family Authority or the rest of the accepted Monarch roadmap is complete.
+The source-bound Authority evidence is recorded separately from these resistance tests. Neither implementation claims measured endgame parity, unbounded active armies, or completion of war, succession and cross-family Authority.

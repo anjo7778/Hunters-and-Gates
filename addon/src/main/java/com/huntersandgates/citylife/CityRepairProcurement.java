@@ -251,8 +251,13 @@ final class CityRepairProcurement {
         if(MunicipalRepairProduction.available(level,state,source,d.item()))
             return "Raw materials and native recipe ready; assigned engineer must reach the workshop bench.";
         var raw=MunicipalRawSupply.task(level,state,source,d.item());
-        if(raw!=null)return raw.kind()==MunicipalRawSupply.Kind.MINE?"Finite public ore stock available; assigned engineer must extract it with the actual stock tool."
-                :"Native furnace material processing or collection pending; ordinary burn and cooking time required.";
+        if(raw!=null)return switch(raw.kind()){
+            case MINE->"Finite public ore stock available; assigned engineer must extract it with the actual stock tool.";
+            case FURNACE->"Native furnace material processing or collection pending; ordinary burn and cooking time required.";
+            case WATER->"Full workshop collection tank and actual empty bucket ready; assigned engineer must attend the tank.";
+        };
+        if(MunicipalRainSupply.WATER.equals(d.item())&&source.municipalRainSupplier())
+            return "Awaiting finished water stock or a full collection tank, real bucket materials and output space. Native precipitation supplies the tank.";
         var recipe=RepairProductionPlan.Recipe.find(d.item()).orElse(null);
         return recipe==null?status(job):"Awaiting finished stock or "+recipe.inputCount+" "+recipe.input+" at the commissioned supplier; intact bench and output space required.";
     }

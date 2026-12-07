@@ -12,7 +12,8 @@ final class RepairProductionPlan {
         COPPER("copper_ingot", "copper_block", 3, 3, "#########", 1),
         IRON("iron_ingot", "iron_block", 3, 3, "#########", 1),
         BARS("iron_ingot", "iron_bars", 3, 2, "######", 16),
-        CISTERN("iron_ingot", "cauldron", 3, 3, "#.##.####", 1);
+        CISTERN("iron_ingot", "cauldron", 3, 3, "#.##.####", 1),
+        BUCKET("iron_ingot", "bucket", 3, 2, "#.#.#.", 1);
         final String input, product, pattern;
         final int width,height,outputCount,inputCount;
         Recipe(String input,String product,int width,int height,String pattern,int outputCount){

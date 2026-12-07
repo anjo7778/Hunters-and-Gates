@@ -1,0 +1,17 @@
+# Native municipal rainwater supply
+
+This is a separate candidate stacked on PR241's exact candidate16 source, not a replacement for its ongoing construction, copper-aging or custody corrections. The city lane and PR251 remain independent.
+
+## Gameplay
+
+An explicitly new fresh-plan supplier template preserves the existing finite ore stockyard, furnace, initial tool, crafting bench and stock barrel and adds exactly one empty open-air vanilla cauldron next to its existing entrance. Older saved supplier templates do not gain a new block or water supply. Native precipitation can fill the collector when actually simulated; the code never fills it on a timer. External actual filling also counts. No new reservoir, pipe network, water treatment, continuous household consumption or weather manipulation is introduced.
+
+The existing dry-civic-cistern repair demand first uses finished water stock. If the new source actually contains a full native water cauldron and the stock lacks a plain empty bucket, the existing engineer may craft one using the registered vanilla bucket recipe and three real iron ingots. The existing ore/furnace path can obtain those ingots from finite raw material, and the existing intake can quote the original priced raw inputs against that demand. No new price or currency is introduced. Earlier ore-only suppliers still require finished water buckets.
+
+With a real empty bucket, output capacity and the assigned worker physically attending the collector, the existing native material reservation path empties that full cauldron and retains a filled bucket. A dry, partial, replaced, protected or unloaded collector cannot supply water. The ordinary repair courier then collects the item from the original stock barrel and follows the existing delivery, payment and attended civic-refill flow. Collection and crafting themselves create no money. The existing public water delivery is 26 gold plus one gold for refill labor. The worksite retains the empty bucket; automatic return of that bucket is still absent. Drought, missing iron, damaged equipment, unready terrain and blocked routes can pause work. A failed write does not mint a water bucket; the original reservation helper owns return of the plain input or output, and crash-atomic cross-domain recovery is not claimed.
+
+## Acceptance
+
+The new detached common native template case checks actual original writer output, all four orientations, the sole changed cell, original policy save/load and no retrofit. Two required Society native cases check native bucket recipe, attended collection, original courier/delivery/refill and water allocation, as well as partial/lava/foreign contents, custom buckets, full inventory and replay. Explicitly supplied full collector contents and positioned workers are component inputs, not proof of natural rain accrual, natural walking or process restart. A JVM bucket-input/output control extends the existing slot model; a missing-case evidence control requires both native Society methods. Actual native compilation/execution and original CI gates are required. No earlier source pass qualifies this candidate.
+
+Do not merge this stacked candidate as an independent city release. Reconcile with the final accepted PR241 and PR218 sources, retain earlier successful and failing runs, preserve existing saves and Dev006, and do not activate or publish a managed pack before combined acceptance.

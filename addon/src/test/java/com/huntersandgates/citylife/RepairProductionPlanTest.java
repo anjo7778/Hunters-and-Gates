@@ -20,6 +20,16 @@ final class RepairProductionPlanTest {
         assertEquals(new Slot(Kind.RAW,6),before.getFirst());
         assertTrue(Recipe.find("minecraft:diamond_block").isEmpty());
     }
+    @Test void nativeBucketPlanNeedsThreeActualIngotsAndOutputSpace(){
+        assertEquals(3,Recipe.BUCKET.inputCount);
+        assertEquals(1,Recipe.BUCKET.outputCount);
+        assertEquals("#.#.#.",Recipe.BUCKET.pattern);
+        assertEquals(Recipe.BUCKET,Recipe.find("minecraft:bucket").orElseThrow());
+        assertTrue(plan(Recipe.BUCKET,List.of(new Slot(Kind.RAW,2)),16).isEmpty());
+        assertTrue(plan(Recipe.BUCKET,List.of(new Slot(Kind.RAW,4),new Slot(Kind.OTHER,0)),16).isEmpty());
+        assertEquals(List.of(new Slot(Kind.PRODUCT,1),new Slot(Kind.OTHER,0)),
+                plan(Recipe.BUCKET,List.of(new Slot(Kind.RAW,3),new Slot(Kind.OTHER,0)),16).orElseThrow());
+    }
     @Test void generatedSlotCasesPreserveEveryUnrelatedSlotAndConserveMaterial(){
         var random=new Random(6105);
         for(var recipe:Recipe.values())for(int n=0;n<1000;n++){

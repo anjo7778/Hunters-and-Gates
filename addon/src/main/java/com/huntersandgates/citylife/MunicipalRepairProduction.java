@@ -62,8 +62,11 @@ final class MunicipalRepairProduction {
     }
     private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product,
                                  boolean mergeIntermediate){
+        return prepare(level,state,source,RepairProductionPlan.Recipe.find(product).orElse(null),mergeIntermediate);
+    }
+    private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                 RepairProductionPlan.Recipe spec,boolean mergeIntermediate){
         if(!level.getServer().isSameThread()||!station(level,source))return null;
-        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null||barrel.getContainerSize()!=27
                 ||mergeIntermediate&&spec!=RepairProductionPlan.Recipe.OAK_PLANKS)return null;
@@ -149,6 +152,54 @@ final class MunicipalRepairProduction {
                            InfrastructurePlan.Facility source,Civilian worker){
         return repairDemand(level,state,demand,source,worker)
                 &&commit(level,state,source,nextBatch(level,state,source,demand.item()));
+    }
+    /** Only the original public workshop's current missing furnace may
+     * produce its own replacement at the surviving original bench. This
+     * deliberately bypasses no storage, worksite, material or payment owner.
+     * Production is not a courier transaction or a completed repair. */
+    private static Batch workshopFurnaceBatch(ServerLevel level,CityLifeState state,RepairJob job,
+                                             InfrastructurePlan.Facility source){
+        if(source==null||!source.municipalWorkshopAssetRepair()||job==null
+                ||state.repairs.get(job.id)!=job||job.complete()||job.writing||job.repairCargo!=null
+                ||job.work!=RepairWork.RESTORE_BLOCK||job.supportState()||job.paidAhead.contains(job.cursor)
+                ||!source.id().equals(job.facility)||state.publicBalance(source.countryId())<1)return null;
+        var company=state.business(source.id());
+        if(company==null||company.cash>=CityLifeState.MAX_MONEY)return null;
+        var original=job.blocks.get(job.cursor);var point=original.position();
+        var position=new BlockPos(point.x(),point.y(),point.z());
+        var required=MunicipalWorkshopAssets.required(source,position,CityReconstruction.restore(original));
+        if(required==null||required.item()!=Items.FURNACE
+                ||MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))!=null)
+            return null;
+        return prepare(level,state,source,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,false);
+    }
+    /** Called from the bounded reconstruction pass. Reserve the original
+     * local engineer, never create a new worker or carry stock to itself. */
+    static boolean requestWorkshopFurnace(ServerLevel level,CityLifeState state,RepairJob job){
+        if(!state.reconstructionCommit)return false;
+        var source=CityRepairProcurement.supplier(level,state);
+        return workshopFurnaceBatch(level,state,job,source)!=null
+                &&CityRepairCrew.reserveWorker(level,state,job,state.property(job.facility),state.business(source.id()))!=null;
+    }
+    private static boolean localWorkshopEngineer(CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,Civilian worker){
+        return source!=null&&job!=null&&worker!=null&&state.civilian(worker.id)==worker
+                &&worker.id.equals(job.repairWorker)&&worker.trip==null&&worker.destination.isEmpty()
+                &&worker.routine==Routine.WORKING&&source.id().equals(worker.location)&&source.id().equals(worker.workplace);
+    }
+    static CityRepairProcurement.Approach workshopFurnaceApproach(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        if(state.reconstructionCommit)return null;
+        var source=CityRepairProcurement.supplier(level,state);
+        return localWorkshopEngineer(state,job,source,worker)&&workshopFurnaceBatch(level,state,job,source)!=null
+                ?new CityRepairProcurement.Approach(source,bench(source)):null;
+    }
+    static boolean workshopFurnaceDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        if(state.reconstructionCommit)return false;
+        var source=CityRepairProcurement.supplier(level,state);
+        if(!localWorkshopEngineer(state,job,source,worker))return false;
+        var batch=workshopFurnaceBatch(level,state,job,source);
+        if(batch==null)return false;
+        if(workerAtBench(level,state,source,worker))commit(level,state,source,batch);
+        return true;
     }
     /** A water job can make an empty container only from the registered
      * native iron recipe and while an actual full reservoir exists. */

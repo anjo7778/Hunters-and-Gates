@@ -289,3 +289,41 @@ the actual result, held stock, inventory, account deltas and repair status
 on failure. No proven causal attribution or native pass yet. The new
 focused CI is additive and cannot substitute for any full gate. No existing
 test or gameplay clock, deadline, owner or payment assertion is removed.
+
+
+## Bounded autonomous replacement furnace — successor review
+
+The exact PR #270 head `1ac0b54f0a49f696262a0bcd501381255bd3fa4e`
+passed all four original focused native cases in push run 47907482753 and
+its NeoForge compatibility workflow. The full addon qualification was still
+running when this successor was prepared.
+
+A current recorded missing original furnace at the workshop-asset supplier
+can now use eight plain cobblestone already held in the surviving original
+managed stock barrel, if the original crafting bench survives, the existing
+public account can pay the eventual repair fee, and a real eligible local
+engineer is reserved. The original registered Minecraft furnace recipe is
+matched, assembled and checked for exact plain output and no container
+remainders. The existing bounded slot plan requires room for the full batch;
+modified cobblestone and unrelated inventory remain untouched. General repair
+and development production do not acquire this hardware recipe. No future
+record or unrecorded furnace can initiate the operation.
+
+The existing repair assignment directs the same worker to the original bench
+using the ordinary native navigation owner. Actual attendance is required for
+one recipe batch, and the original barrel retains the output. That operation
+never pays a sale, wage or fee, creates cargo, places a block or advances the
+repair cursor. Finished stock takes precedence over further production; the
+normal attended reconstruction pass consumes the one furnace, checks pristine
+native state and settles its existing fee/wage. If the bench, storage, material,
+funding, worker or safe loaded repair cell is unavailable, the original job
+waits. No change to the existing sole-worker development handover or intake
+price. The increment does not mine cobblestone, construct a replacement bench
+without a bench, replace the storage autonomously or craft a lectern.
+
+A new native component case exercises insufficient and modified stock, absent
+attendance, one real recipe, intermediate Society decoding, no duplicate
+crafting, subsequent pristine reconstruction and replay refusal. Endpoint
+attendance is declared, not evidence of a naturally walked route or a new-JVM
+restart. The fifth focused case is additive; full native/addon acceptance is
+still required. Compilation and native execution of this successor are pending.

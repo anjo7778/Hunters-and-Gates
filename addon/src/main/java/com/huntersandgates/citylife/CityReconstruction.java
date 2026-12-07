@@ -164,7 +164,11 @@ public final class CityReconstruction {
                 MunicipalRepairSupply.Input input=null;
                 if(materialBacked){
                     input=MunicipalRepairSupply.prepare(level,state,facility,pos,previous);
-                    if(input==null){if(!CityRepairProcurement.request(level,state,job))CityRepairCrew.release(level,state,job);break;}
+                    if(input==null){
+                        if(!MunicipalRepairProduction.requestWorkshopFurnace(level,state,job)
+                                &&!CityRepairProcurement.request(level,state,job))CityRepairCrew.release(level,state,job);
+                        break;
+                    }
                     worker=CityRepairCrew.readyWorker(level,state,job,property,company);
                     if(worker==null)break;
                 }

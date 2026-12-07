@@ -1,7 +1,6 @@
 package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
-import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.infrastructure.DevelopmentBlueprint;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState;
@@ -32,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /** Opt-in, bounded observation of the original development worker. This
  * GameTest-source listener never drives work or queries a new native path.
  * The original full-shop test and its acceptance contract remain unchanged. */
-@EventBusSubscriber(modid=HuntersGates.ID)
+@EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID)
 public final class NativeDevelopmentMovementObservation {
     private static final boolean ENABLED=Boolean.getBoolean("huntersgates.development.observeMovement53");
     private static final int FIRST=64,TAIL=256,NODES=64;
@@ -42,6 +41,7 @@ public final class NativeDevelopmentMovementObservation {
     private static List<DevelopmentBlueprint.Step> steps=List.of();
     private static UUID observedWorker;
     private static long firstTick=-1,lastTick=-1;
+    private static long entityPreCalls,entityPostCalls,serverPostCalls;
     private static String observationError="";
     private static java.lang.reflect.Field savedDataCache;
     private NativeDevelopmentMovementObservation(){}
@@ -59,17 +59,23 @@ public final class NativeDevelopmentMovementObservation {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST,receiveCanceled=true)
     public static void beforeEntity(EntityTickEvent.Pre event){
-        if(ENABLED&&event.getEntity() instanceof Villager body&&body.level() instanceof ServerLevel level)
+        if(ENABLED&&event.getEntity() instanceof Villager body&&body.level() instanceof ServerLevel level){
+            entityPreCalls++;
             observe("entity_pre_lowest",level,body,event.isCanceled());
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void afterEntity(EntityTickEvent.Post event){
-        if(ENABLED&&event.getEntity() instanceof Villager body&&body.level() instanceof ServerLevel level)
+        if(ENABLED&&event.getEntity() instanceof Villager body&&body.level() instanceof ServerLevel level){
+            entityPostCalls++;
             observe("entity_post_lowest",level,body,false);
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void afterServer(ServerTickEvent.Post event){
-        if(!ENABLED||!ModList.get().isLoaded("hunter_society"))return;
+        if(!ENABLED)return;
+        serverPostCalls++;if(observedServer==null)observedServer=event.getServer();
+        if(!ModList.get().isLoaded("hunter_society"))return;
         var state=existingState(event.getServer());var project=state==null?null:state.development();
         if(project==null||project.worker()==null)return;
         var level=event.getServer().overworld();
@@ -165,10 +171,12 @@ public final class NativeDevelopmentMovementObservation {
     private static List<Integer> position(BlockPos value){return List.of(value.getX(),value.getY(),value.getZ());}
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void stopped(ServerStoppedEvent event){
-        if(!ENABLED||observedServer!=event.getServer())return;
+        if(!ENABLED||observedServer!=null&&observedServer!=event.getServer())return;
         try{
             var result=new LinkedHashMap<String,Object>();result.put("scope","Read-only actual worker observations around cursors52-54; no path query, work call, movement, Brain/clock mutation or acceptance change.");
             result.put("property","huntersgates.development.observeMovement53");result.put("event_priority","LOWEST; relative order among LOWEST city/observer listeners is unspecified. Cursor and last-paid-tick fields record the observed phase.");
+            result.put("project_observed",observedProject!=null);
+            result.put("listener_calls",Map.of("villager_pre",entityPreCalls,"villager_post",entityPostCalls,"server_post",serverPostCalls));
             result.put("worker",String.valueOf(observedWorker));result.put("first_tick",firstTick);result.put("last_tick",lastTick);
             result.put("limits",Map.of("first_per_phase",FIRST,"tail_per_phase",TAIL,"path_nodes",NODES));
             result.put("observation_error",observationError);var windows=new LinkedHashMap<String,Object>();
@@ -176,6 +184,6 @@ public final class NativeDevelopmentMovementObservation {
             var folder=Path.of("development-journey-evidence");Files.createDirectories(folder);
             Files.writeString(folder.resolve("movement-53-phases.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result)+"\n");
         }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not save optional development movement observations",failure);}
-        finally{WINDOWS.clear();observedServer=null;observedProject=null;observedWorker=null;steps=List.of();firstTick=-1;lastTick=-1;observationError="";}
+        finally{WINDOWS.clear();observedServer=null;observedProject=null;observedWorker=null;steps=List.of();firstTick=-1;lastTick=-1;observationError="";entityPreCalls=0;entityPostCalls=0;serverPostCalls=0;}
     }
 }

@@ -18,6 +18,7 @@ SOCIETY_TESTS = {
     "civic": "NativeSocietyCivicGameTests", "commerce": "NativeSocietyCommerceGameTests",
     "guild": "NativeSocietyGuildGameTests", "wire": "SocietyWireGameTests",
     "municipal_rain": "NativeSocietyMunicipalRainGameTests",
+    "municipal_bucket_return": "NativeSocietyMunicipalBucketReturnGameTests",
     "tournament": "NativeSocietyTournamentGameTests",
     "tournament_sponsorship": "NativeSocietyTournamentSponsorshipGameTests",
     "tournament_suppression": "TournamentSuppressionGameTests",

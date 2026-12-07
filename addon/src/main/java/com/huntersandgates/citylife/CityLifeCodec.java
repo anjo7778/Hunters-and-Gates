@@ -156,7 +156,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -165,6 +165,7 @@ public final class CityLifeCodec {
             }
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK);
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
+            if(row.has("bucketReturn")){if(!flag(row,"bucketReturn"))throw invalid();job.bucketReturn=true;}
             job.supportIndex=row.has("supportIndex")?integer(row,"supportIndex",-1,blocks.size()-1):-1;
             if(row.has("paidAhead"))for(var value:array(row,"paidAhead",128)){
                 var index=new JsonObject();index.add("index",value);
@@ -286,7 +287,9 @@ public final class CityLifeCodec {
         Set<UUID> repairCrew=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();
-            if(job.repairWorker!=null&&(job.complete()||!s.civilians.containsKey(job.repairWorker)||!repairCrew.add(job.repairWorker)))throw invalid();
+            if(job.bucketReturnPending()&&(!job.completedWaterRefill()||job.repairWorker==null||job.repairCargo!=null
+                    ||!s.property(job.facility).kind.equals("GOVERNMENT")))throw invalid();
+            if(job.repairWorker!=null&&(job.complete()&&!job.bucketReturnPending()||!s.civilians.containsKey(job.repairWorker)||!repairCrew.add(job.repairWorker)))throw invalid();
         }
         Set<UUID> materialCarriers=new HashSet<>();
         for(RepairJob job:s.repairs.values())if(job.repairCargo!=null){
@@ -296,7 +299,9 @@ public final class CityLifeCodec {
                     ||source.id.equals(destination.id)||!s.civilians.containsKey(cargo.carrier())
                     ||cargo.cursor()>job.cursor&&cargo.cursor()!=job.supportIndex||cargo.cursor()>=job.blocks.size()
                     ||job.paidAhead.contains(cargo.cursor())
-                    ||!cargo.item().equals(job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(job.blocks.get(cargo.cursor()).block()))
+                    ||(job.emptyBucketCargo()?(!job.completedWaterRefill()||job.bucketReturnPending()
+                        ||job.repairWorker!=null||cargo.cursor()!=0||!destination.kind.equals("GOVERNMENT"))
+                        :!cargo.item().equals(job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(job.blocks.get(cargo.cursor()).block())))
                     ||!materialCarriers.add(cargo.carrier())
                     ||job.repairWorker!=null&&!job.repairWorker.equals(cargo.carrier())
                     ||repairCrew.contains(cargo.carrier())&&!cargo.carrier().equals(job.repairWorker))throw invalid();

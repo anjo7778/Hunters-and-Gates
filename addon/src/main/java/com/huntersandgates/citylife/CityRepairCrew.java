@@ -46,7 +46,7 @@ final class CityRepairCrew {
     }
     static void release(ServerLevel level,CityLifeState state,RepairJob job){
         if(job.repairWorker==null)return;
-        var person=state.civilian(job.repairWorker);job.repairWorker=null;
+        var person=state.civilian(job.repairWorker);job.repairWorker=null;job.bucketReturn=null;
         if(person!=null&&(person.routine==Routine.WORKING||person.routine==Routine.COMMUTING)){
             // Do not cancel, refund, move or erase an active native trip.
             if(person.trip==null&&person.destination.equals(job.facility))person.destination="";
@@ -112,6 +112,7 @@ final class CityRepairCrew {
         var job=assigned(state,person);
         if(job==null)return CityRepairProcurement.recoveryDuty(level,state,person);
         if(job.writing)return true;
+        if(job.bucketReturnPending())return MunicipalBucketReturn.duty(level,state,job,person);
         var company=state.business(person.workplace);
         if(!valid(level,state,job,person,company)){release(level,state,job);return CityRepairProcurement.recoveryDuty(level,state,person);}
         if(CityRepairProcurement.duty(level,state,job,person))return true;
@@ -146,7 +147,7 @@ final class CityRepairCrew {
         if(body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body)return false;
         var job=assigned(state,worker);
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
-        var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
+        var supply=CityRepairProcurement.approach(level,state,worker,validJob||job!=null&&job.bucketReturnPending()?job:null);
         if(supply!=null){
             if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);
             return navigate(level,worker,body,supply.facility(),supply.position());

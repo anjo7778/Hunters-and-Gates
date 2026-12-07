@@ -300,6 +300,7 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     public static void destroyedOriginalTerminalCanBeRebuiltThroughOneRestrictedNativeSale(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
             var terminal=f.source.terminal();var locker=MunicipalRepairSupply.locker(f.source);
+            prepareTerminalBoundary(h,f);
             var expected=f.level.getBlockState(terminal);
             h.assertTrue(expected.is(Blocks.LECTERN)&&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity,
                     "The real authored original terminal has a native lectern owner");
@@ -332,13 +333,17 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                     &&accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet,
                     "Modified replacement stock is denied without paying or consuming it");
             seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LECTERN,2));
-            h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+            var sale=MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id());
+            h.assertTrue(sale.ok()
                     &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,Items.LECTERN)==1
                     &&f.state.publicBalance(0)==before.treasury()-12&&PlayerGuildFunds.balance(seller.player)==wallet+12,
-                    "The surviving original stock owner buys exactly one plain replacement at the existing development intake price");
+                    "The surviving original stock owner buys exactly one plain replacement at the existing development intake price: result="
+                    +sale+", hand="+seller.player.getMainHandItem().getCount()+", stock="+count(f.origin,Items.LECTERN)
+                    +", treasuryDelta="+(f.state.publicBalance(0)-before.treasury())+", walletDelta="+(PlayerGuildFunds.balance(seller.player)-wallet)
+                    +", shift="+seller.player.isShiftKeyDown()+", status="+CityReconstruction.supplyStatus(f.level,f.state,f.source));
             h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
                     &&count(f.origin,Items.LECTERN)==1,"Retained stock prevents repeating the emergency purchase");
-            f.at(f.source,terminal);f.advance();var after=accounts(f);
+            attendTerminal(h,f);f.advance();var after=accounts(f);
             h.assertTrue(job.complete()&&job.restored()==1&&job.repairCargo()==null&&count(f.origin,Items.LECTERN)==0
                     &&f.level.getBlockState(terminal).equals(expected)
                     &&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restored
@@ -424,6 +429,7 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     public static void orderedWorkshopDamageCanRecoverIntakeWithoutSkippingAnyRepair(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
             var furnace=MunicipalOreYard.furnace(f.source);var bench=bench(f.source);var terminal=f.source.terminal();
+            prepareTerminalBoundary(h,f);
             var locker=MunicipalRepairSupply.locker(f.source);
             var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
             seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));
@@ -458,7 +464,8 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                 h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
                         &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,item)==1,
                         "An existing replacement reservation denies replay of the emergency sale");
-                f.at(f.source,point);f.advance();
+                if(point.equals(terminal))attendTerminal(h,f);else f.at(f.source,point);
+                f.advance();
                 h.assertTrue(job.cursor()==i+1&&job.restored()==i+1&&count(f.origin,item)==0
                         &&job.blocks().equals(records)&&job.id().equals(originalId),
                         "The same engineer consumes the actual material and advances exactly one original record");
@@ -484,6 +491,35 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             f.advance();h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
                     &&accounts(f).equals(after),"Restored terminal closes emergency intake without a second payment");
         }h.succeed();
+    }
+
+    /** The existing component fixture loads the exact footprint, not the
+     * external neighbors of a north-edge terminal. Declare the original
+     * inspection halo as setup; production still never forces chunks. */
+    private static void prepareTerminalBoundary(GameTestHelper h,NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
+        var terminal=f.source.terminal();
+        for(int dx:new int[]{-2,0,2})for(int dz:new int[]{-2,0,2}){
+            var position=terminal.offset(dx,0,dz);
+            f.level.getChunk(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+            h.assertTrue(f.level.hasChunkAt(position),"Original native placement inspection halo is loaded");
+        }
+        author(f,terminal.below());
+        var stand=terminal.relative(f.source.facing().getOpposite());
+        author(f,stand.below());author(f,stand);author(f,stand.above());
+        // The template facade remains at the original two-block inward cell.
+        var wall=stand.relative(f.source.facing().getOpposite());
+        author(f,wall);author(f,wall.above());
+    }
+    /** This is declared endpoint attendance, not a walked route. Stand at
+     * the real one-block interior forecourt rather than outside the deed. */
+    private static void attendTerminal(GameTestHelper h,NativeSocietyMunicipalWaterReturnGameTests.Fixture f)throws Exception{
+        var stand=f.source.terminal().relative(f.source.facing().getOpposite());
+        h.assertTrue(f.worker.trip()==null&&f.source.usableBounds().contains(Vec3.atBottomCenterOf(stand))
+                &&f.level.getBlockState(stand).isAir()&&f.level.getBlockState(stand.above()).isAir(),
+                "Actual supported original forecourt stance is inside the usable property");
+        field(f.worker,"location",f.source.id());field(f.worker,"destination","");
+        field(f.worker,"routine",CityLifeState.Routine.WORKING);
+        f.body.setPos(Vec3.atBottomCenterOf(stand));f.body.setDeltaMovement(Vec3.ZERO);
     }
 
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}

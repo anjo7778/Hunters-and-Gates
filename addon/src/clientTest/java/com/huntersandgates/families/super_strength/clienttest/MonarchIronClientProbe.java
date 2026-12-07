@@ -59,13 +59,14 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {
         host.observeFrames(event -> {
             if (FamilyRenderAudit.inFrame(ability.id(), "super_strength", "effect_" + PowerEffectEntity.BURST)) drawn = true;
         });
-        host.armCasterFrameCapture(CAPTURE, ability.id(), () -> clientBurst() != null
-                        && !outcome.isEmpty() && FamilyRenderAudit.inFrame(ability.id(), "super_strength", "effect_" + PowerEffectEntity.BURST),
-                this::details);
     }
 
     public void plan(Host host, PowerCatalog.Ability ability) {
         host.awaitCapture("family_" + ability.id());
+        // The paid source frame must precede the counter capture that depends on the later hit.
+        host.armCasterFrameCapture(CAPTURE, ability.id(), () -> clientBurst() != null
+                        && !outcome.isEmpty() && FamilyRenderAudit.inFrame(ability.id(), "super_strength", "effect_" + PowerEffectEntity.BURST),
+                this::details);
         host.serverAction("observe one real hostile hit against the paid Iron source", actor -> {
             var target = target(actor);
             host.check(actor.invulnerableTime == 0 && actor.distanceToSqr(target) <= 25,

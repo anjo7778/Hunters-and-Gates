@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "failure_diagnosed_fix_pending_complete_qualification",
+  "head_commit": "47ecd36584d8050c6ed3abec515ae9bc24488fe0",
+  "executed_source_commit": "82635f3c27292d53c5e4cbd82adb06e94545fde1",
+  "workflow_run": 47875040641,
+  "run_attempt": 1,
+  "job_id": 146824351287,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824351287",
+  "job_conclusion": "failure",
+  "failed_step": "Require current successful client evidence",
+  "artifact": {
+    "id": 16086258882,
+    "name": "huntersgates-rendered-client-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+    "created_at": "2026-12-07T17:32:10Z",
+    "archive_bytes": 100721372,
+    "github_sha256": "80485d3aa777c01239e1dd5631c36b388f88af8d1c4ef722f3f793764562f692",
+    "download_sha256": "80485d3aa777c01239e1dd5631c36b388f88af8d1c4ef722f3f793764562f692",
+    "complete_archive_verified": true
+  },
+  "result": {
+    "status": "failed",
+    "recorded_at": "2026-12-07T17:32:03.184344149Z",
+    "current_step": "family prerequisite frame saved family_monarch_iron_rebuke",
+    "error": "java.lang.IllegalStateException: Timed out: family prerequisite frame saved family_monarch_iron_rebuke; screen=none",
+    "timeout_millis": 120000,
+    "capture_diagnostics": {
+      "captured": false,
+      "frames_considered": 3558,
+      "frame_limit": 20000,
+      "saturated": false,
+      "first_rejection_counts": {"FAMILY_CONDITION": 3558},
+      "source_draw_frames": 257
+    },
+    "paid_source_observed": {
+      "mana_before": 11000.0,
+      "mana_after": 10010.0,
+      "runtime_states": 1,
+      "source_fx": 1
+    }
+  },
+  "diagnosis": {
+    "probe": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+    "shared_capture_host": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+    "dependency_cycle": [
+      "beforeCast armed the future same-source counter frame before the paid cast.",
+      "The shared renderer deferred the ordinary family frame while that caster-frame request was armed.",
+      "The counter request required a production burst and a nonempty native outcome.",
+      "plan awaited the ordinary family frame before performing the guarded hit and native melee that produce that outcome."
+    ],
+    "correction": "Move the unchanged counter capture arm after the ordinary family await and before the original guarded hit.",
+    "preserved": [
+      "The original frame observer remains installed before the paid cast.",
+      "Shared renderer deferral, capture readiness predicates and captured details are unchanged.",
+      "Native payments, actual guarded damage, same-aggressor melee and finite source/counter lifetimes are unchanged.",
+      "All assertions, capture limits and the original 120-second step timeout are unchanged."
+    ]
+  },
+  "qualification": {
+    "fixed_source_native_or_rendered_execution": "not_run_by_this_change",
+    "required_followup": "Compile the exact corrected source and qualify a fresh complete hosted attempt; this failed artifact is diagnostic evidence only.",
+    "prior_shadow_case_in_this_failed_run": {
+      "functional_outcome": "saved_retainer_deployed_and_damaged_hostile",
+      "native_cast_path": "paid_native_npc_adapter",
+      "target_health_before": 500.0,
+      "target_health_after": 495.08,
+      "native_fatigue_before": 0,
+      "native_fatigue_after": 31,
+      "deployed_body_types": ["minecraft:skeleton"],
+      "capture_recorded": true,
+      "full_client_acceptance": false
+    }
+  }
+}

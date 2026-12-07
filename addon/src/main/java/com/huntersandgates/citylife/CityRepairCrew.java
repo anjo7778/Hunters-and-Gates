@@ -49,7 +49,7 @@ final class CityRepairCrew {
         var person=state.civilian(job.repairWorker);job.repairWorker=null;
         if(person!=null&&(person.routine==Routine.WORKING||person.routine==Routine.COMMUTING)){
             // Do not cancel, refund, move or erase an active native trip.
-            if(person.trip==null&&person.destination.equals(job.facility))person.destination="";
+            if(person.trip==null&&(person.destination.equals(job.facility)||MunicipalStorageRecovery.donorTrip(level,state,job,person)))person.destination="";
             person.lastRoutineSlot=-1;
         }
         state.changed();SocietyServices.changed(level.getServer());
@@ -68,7 +68,8 @@ final class CityRepairCrew {
                 &&(job.work()==RepairWork.WATER_REFILL||MunicipalRepairSupply.requiredItem(f,point(job),CityReconstruction.restore(job.blocks.get(job.workIndex())))!=null)
                 &&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
                 &&(worker.trip==null||job.facility.equals(worker.destination)
-                    ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination));
+                    ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination)
+                    ||MunicipalStorageRecovery.donorTrip(level,state,job,worker));
     }
     static Business provider(ServerLevel level,CityLifeState state,RepairJob job,Property site){
         var worker=job.repairWorker==null?null:state.civilian(job.repairWorker);
@@ -124,6 +125,7 @@ final class CityRepairCrew {
         if(job.writing)return true;
         var company=state.business(person.workplace);
         if(!valid(level,state,job,person,company)){release(level,state,job);return CityRepairProcurement.recoveryDuty(level,state,person);}
+        if(MunicipalStorageRecovery.duty(level,state,job,person))return true;
         if(MunicipalRepairProduction.workshopHardwareDuty(level,state,job,person))return true;
         if(CityRepairProcurement.duty(level,state,job,person))return true;
         var server=level.getServer();

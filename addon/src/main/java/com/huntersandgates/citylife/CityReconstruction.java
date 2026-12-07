@@ -39,7 +39,8 @@ public final class CityReconstruction {
                 if(!existing.paidAhead.contains(index))claims.add(existing.blocks.get(index).position());
             }
         }
-        Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0;
+        Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();
+        Map<String,RepairBlock> storageClaims=new LinkedHashMap<>();int inspected=0;
         for(BlockPos pos:threatened){
             if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);if(facility==null)continue;
@@ -55,17 +56,29 @@ public final class CityReconstruction {
             if(structural!=null&&!previous.is(structural))continue;
             Position position=new Position(pos.getX(),pos.getY(),pos.getZ());
             if(outstanding.getOrDefault(facility.id(),java.util.Set.of()).contains(position))continue;
+            Map<String,String> properties=new java.util.TreeMap<>();previous.getValues().forEach((key,value)->properties.put(key.getName(),propertyValue(key,value)));
+            var record=new RepairBlock(position,BuiltInRegistries.BLOCK.getKey(previous.getBlock()).toString(),properties);
+            if(facility.municipalWorkshopAssetRepair()&&pos.equals(MunicipalRepairSupply.locker(facility))
+                    &&previous.is(net.minecraft.world.level.block.Blocks.BARREL)){
+                // Independent stock-owner repair must not be behind hardware
+                // that itself requires this destroyed stock.
+                storageClaims.putIfAbsent(facility.id(),record);continue;
+            }
             var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());if(blocks.size()>=128)continue;
             if(blocks.stream().anyMatch(b->b.position().equals(position)))continue;
-            Map<String,String> properties=new java.util.TreeMap<>();previous.getValues().forEach((key,value)->properties.put(key.getName(),propertyValue(key,value)));
-            blocks.add(new RepairBlock(position,BuiltInRegistries.BLOCK.getKey(previous.getBlock()).toString(),properties));
+            blocks.add(record);
         }
         long cycle=CityLifeService.cycle(level.getServer());
+        for(var entry:storageClaims.entrySet()){
+            if(state.repairs.size()>=256)break;
+            var job=new RepairJob(UUID.randomUUID(),entry.getKey(),List.of(entry.getValue()),cycle);
+            state.repairs.put(job.id,job);state.changed();
+        }
         for(var entry:groups.entrySet()){
             if(state.repairs.size()>=256)break;
             var job=new RepairJob(UUID.randomUUID(),entry.getKey(),entry.getValue(),cycle);state.repairs.put(job.id,job);state.changed();
         }
-        if(!groups.isEmpty())SocietyServices.changed(level.getServer());
+        if(!groups.isEmpty()||!storageClaims.isEmpty())SocietyServices.changed(level.getServer());
     }
     @SuppressWarnings({"rawtypes","unchecked"}) private static String propertyValue(Property property,Comparable value){return property.getName(value);}
     public static int advance(ServerLevel level,CityLifeState state,long cycle,int budget){
@@ -153,7 +166,9 @@ public final class CityReconstruction {
                     if(inspected+extra>budget)break;
                     inspected+=extra;
                 }
-                var company=materialBacked?CityRepairCrew.provider(level,state,job,property):state.business(workshop);
+                boolean lockerRecovery=MunicipalStorageRecovery.claim(job)&&facility.municipalWorkshopAssetRepair()
+                        &&pos.equals(MunicipalRepairSupply.locker(facility));
+                var company=lockerRecovery?state.business(facility.id()):materialBacked?CityRepairCrew.provider(level,state,job,property):state.business(workshop);
                 if(company==null||state.publicBalance(property.country)<1||company.cash>=CityLifeState.MAX_MONEY){
                     CityRepairCrew.release(level,state,job);break;
                 }
@@ -162,7 +177,10 @@ public final class CityReconstruction {
                 // same original block and payment until the world actually changes.
                 Civilian worker=null;
                 MunicipalRepairSupply.Input input=null;
-                if(materialBacked){
+                if(lockerRecovery){
+                    worker=MunicipalStorageRecovery.readyWorker(level,state,job);
+                    if(worker==null)break;
+                }else if(materialBacked){
                     input=MunicipalRepairSupply.prepare(level,state,facility,pos,previous);
                     if(input==null){
                         if(!MunicipalRepairProduction.requestWorkshopHardware(level,state,job)
@@ -174,7 +192,9 @@ public final class CityReconstruction {
                 }
                 job.writing=true;
                 try{
-                    if(materialBacked){
+                    if(lockerRecovery){
+                        if(!MunicipalStorageRecovery.write(level,state,job,facility,worker,unit))break;
+                    }else if(materialBacked){
                         var reserved=input;
                         boolean completed=unit==null?MunicipalRepairSupply.consumeForWrite(level,reserved,
                                 ()->writeOriginal(level,pos,reserved.required().replacement())):
@@ -284,7 +304,7 @@ public final class CityReconstruction {
         var rows=new ArrayList<String>();
         if(MunicipalStorageRecovery.missing(level,state,facility)){
             var locker=MunicipalRepairSupply.locker(facility);
-            rows.add("Stock barrel destroyed. Crouch-place one plain barrel with empty offhand at "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". No lost contents or payment restored.");
+            rows.add("Stock barrel destroyed. A recorded loss can use a real spare barrel from the public civic locker. Alternatively crouch-place one plain barrel with empty offhand at "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Lost contents are never restored.");
         }
         for(var job:state.repairs.values()){
             if(!job.facility.equals(facility.id()))continue;
@@ -293,6 +313,11 @@ public final class CityReconstruction {
                 else if(job.repairCargo!=null){rows.add(CityRepairProcurement.status(job));rows.add("Repair complete; unused cargo retained for return.");}
                 if(rows.size()>=8)break;
                 continue;
+            }
+            if(MunicipalStorageRecovery.claim(job)&&facility.municipalWorkshopAssetRepair()){
+                rows.add(MunicipalStorageRecovery.cargo(job)?"One real civic reserve barrel is in original engineer custody; awaiting physical installation or return."
+                        :"Waiting for one real civic reserve barrel and eligible engineer; no stock is generated.");
+                if(rows.size()>=8)break;continue;
             }
             String supportStatus=MunicipalRepairSelection.status(level,facility,job);
             if(supportStatus!=null)rows.add(supportStatus);

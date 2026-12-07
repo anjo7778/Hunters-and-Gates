@@ -329,12 +329,16 @@ public final class CityLifeCodec {
         Set<UUID> materialCarriers=new HashSet<>();
         for(RepairJob job:s.repairs.values())if(job.repairCargo!=null){
             var cargo=job.repairCargo;var source=s.property(cargo.supplier());var destination=s.property(job.facility);
-            if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
+            boolean storage="minecraft:barrel".equals(cargo.item());
+            if(source==null||(storage?!source.kind.equals("GOVERNMENT")||!destination.kind.equals("WORKSHOP")
+                    ||job.work!=RepairWork.RESTORE_BLOCK||job.blocks.size()!=1||cargo.cursor()!=0
+                    ||!job.blocks.getFirst().block().equals("minecraft:barrel")||job.bucketReturn||job.supportState()
+                    :!source.kind.equals("WORKSHOP")||s.business(source.id)==null)
                     ||source.country!=destination.country||source.city!=destination.city
                     ||source.id.equals(destination.id)||!s.civilians.containsKey(cargo.carrier())
                     ||cargo.cursor()>job.cursor&&cargo.cursor()!=job.supportIndex||cargo.cursor()>=job.blocks.size()
                     ||job.paidAhead.contains(cargo.cursor())
-                    ||!cargo.item().equals(job.bucketReturn?"minecraft:bucket":job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(job.blocks.get(cargo.cursor()).block()))
+                    ||!storage&&!cargo.item().equals(job.bucketReturn?"minecraft:bucket":job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(job.blocks.get(cargo.cursor()).block()))
                     ||!materialCarriers.add(cargo.carrier())
                     ||job.repairWorker!=null&&!job.repairWorker.equals(cargo.carrier())
                     ||repairCrew.contains(cargo.carrier())&&!cargo.carrier().equals(job.repairWorker))throw invalid();

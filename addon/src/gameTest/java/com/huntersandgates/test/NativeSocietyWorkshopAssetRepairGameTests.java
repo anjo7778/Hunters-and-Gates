@@ -406,13 +406,15 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                     "The new supplier retains its existing finite production capabilities without becoming a structural or utility repair cohort");
             f.level.setBlock(position,f.level.getBlockState(position).setValue(FurnaceBlock.FACING,Direction.EAST),18);
             f.level.setBlock(other,Blocks.FURNACE.defaultBlockState(),18);f.level.setBlock(bench,Blocks.STONE.defaultBlockState(),18);
-            CityReconstruction.observe(f.level,List.of(position,other,bench,MunicipalRepairSupply.locker(f.source)));
+            var foreignLocker=MunicipalRepairSupply.locker(f.source).east();
+            f.level.setBlock(foreignLocker,Blocks.BARREL.defaultBlockState(),18);
+            CityReconstruction.observe(f.level,List.of(position,other,bench,foreignLocker));
             h.assertTrue(f.state.repairs().isEmpty(),
-                    "Wrong orientation, a noncanonical furnace, a changed bench block and the original source inventory cannot become typed hardware repair records");
+                    "Wrong orientation, a noncanonical furnace, a changed bench block and a foreign storage cell cannot become original repair records");
             author(f,position);author(f,bench);var property=f.state.property(f.source.id());
             field(property,"owner",CityLifeState.Owner.player(player.player.getUUID()));
-            CityReconstruction.observe(f.level,List.of(position,bench));
-            h.assertTrue(f.state.repairs().isEmpty(),"A fresh template policy does not grant repair authority over newly private native assets");
+            CityReconstruction.observe(f.level,List.of(position,bench,MunicipalRepairSupply.locker(f.source)));
+            h.assertTrue(f.state.repairs().isEmpty(),"A fresh template policy does not grant repair authority over newly private native assets or storage");
         }h.succeed();
     }
 
@@ -446,6 +448,85 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                     &&f.level.getBlockState(furnace).isAir()&&f.level.getBlockState(locker).isAir()
                     &&f.level.getBlockEntity(locker)==null&&accounts(f).equals(before),
                     "A lost original stock owner cannot be regenerated or replaced by a snapshot, item drops, treasury or self-delivery; hardware remains visibly pending");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void civicReserveBarrelRestoresOriginalWorkshopStockWithoutReplay(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var locker=MunicipalRepairSupply.locker(f.source);var donor=MunicipalRepairSupply.locker(f.civic);
+            var furnace=MunicipalOreYard.furnace(f.source);var before=accounts(f);var lost=f.origin;
+            lost.setItem(0,new ItemStack(Items.FURNACE));
+            CityReconstruction.observe(f.level,List.of(furnace,locker,locker));
+            var job=pending(f,locker);var hardware=pending(f,furnace);
+            h.assertTrue(!job.id().equals(hardware.id())&&job.blocks().size()==1&&hardware.blocks().size()==1
+                    &&f.state.repairs().size()==2,"The exact stock owner has one independent original claim; earlier hardware cannot deadlock it");
+            f.level.setBlock(locker,Blocks.AIR.defaultBlockState(),18);f.level.setBlock(furnace,Blocks.AIR.defaultBlockState(),18);
+            var modified=new ItemStack(Items.BARREL);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified reserve"));
+            f.destination.setItem(0,modified);f.advance();f.duty();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&ItemStack.matches(f.destination.getItem(0),modified)
+                    &&f.level.getBlockEntity(locker)==null&&accounts(f).equals(before),
+                    "Modified reserve and lost inventory cannot supply the missing original storage");
+            f.destination.setItem(1,new ItemStack(Items.BARREL,2));var property=f.state.property(f.civic.id());
+            field(property,"locked",true);f.advance();
+            h.assertTrue(job.repairWorker()==null&&f.destination.getItem(1).getCount()==2&&accounts(f).equals(before),
+                    "Locked civic native stock cannot admit reserve collection");
+            field(property,"locked",false);f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null&&f.destination.getItem(1).getCount()==2,
+                    "The existing engineer is reserved without extracting remotely");
+            f.at(f.civic,donor);f.body.setPos(Vec3.atBottomCenterOf(f.civic.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(1).getCount()==2&&accounts(f).equals(before),
+                    "Logical arrival cannot replace actual civic locker attendance");
+            f.at(f.civic,donor);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().supplier().equals(f.civic.id())
+                    &&job.repairCargo().carrier().equals(f.worker.id())&&job.repairCargo().item().equals("minecraft:barrel")
+                    &&f.destination.getItem(1).getCount()==1&&ItemStack.matches(f.destination.getItem(0),modified)
+                    &&accounts(f).equals(before),"One genuine plain barrel changes custody; no transfer sale or wage");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            var loaded=decoded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+            h.assertTrue(job.repairCargo().equals(loaded.repairCargo())&&f.worker.id().equals(loaded.repairWorker())
+                    &&loaded.cursor()==0&&decoded.totalGold()==before.total(),"The existing Society codec retains exact donor and carrier without inventing stock");
+            f.advance();
+            h.assertTrue(f.level.getBlockEntity(locker)==null&&job.repairCargo()!=null&&accounts(f).equals(before),
+                    "A real carried barrel cannot install remotely");
+            f.at(f.source,locker);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockEntity(locker) instanceof BarrelBlockEntity replacement&&replacement!=lost&&replacement.isEmpty()
+                    &&f.level.getBlockState(furnace).isAir()&&!hardware.complete()
+                    &&f.destination.getItem(1).getCount()==1&&ItemStack.matches(f.destination.getItem(0),modified),
+                    "Original reconstruction consumes the carried barrel and installs a distinct empty native inventory, without replaying gold or furnace stock");
+            var paid=accounts(f);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.repairCargo()==null&&f.destination.getItem(1).getCount()==1&&accounts(f).equals(paid),
+                    "Completed replacement cannot claim another reserve or replay payment");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void unusedCivicReserveReturnsToOriginalDonorAfterExternalRestoration(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var locker=MunicipalRepairSupply.locker(f.source);var donor=MunicipalRepairSupply.locker(f.civic);
+            var job=damage(f,locker);var before=accounts(f);
+            f.destination.setItem(0,new ItemStack(Items.BARREL));f.advance();
+            f.at(f.civic,donor);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&f.destination.isEmpty()&&accounts(f).equals(before),
+                    "One actual public reserve is retained by the original carrier");
+            // External native restoration is declared; the preceding player
+            // contribution regression independently covers its real placement.
+            author(f,locker);var restored=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            restored.setItem(0,new ItemStack(Items.GOLD_INGOT,2));
+            f.advance();
+            h.assertTrue(job.complete()&&job.restored()==0&&job.repairWorker()==null&&job.repairCargo()!=null
+                    &&count(restored,Items.GOLD_INGOT)==2&&accounts(f).equals(before),
+                    "External storage is not overwritten or paid; unused reserve keeps its return obligation");
+            var property=f.state.property(f.civic.id());field(property,"locked",true);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&f.destination.isEmpty()&&accounts(f).equals(before),
+                    "Locked original donor cannot silently discard or deposit the retained item");
+            field(property,"locked",false);f.at(f.civic,donor);f.duty();
+            h.assertTrue(job.repairCargo()==null&&count(f.destination,Items.BARREL)==1
+                    &&count(restored,Items.GOLD_INGOT)==2&&accounts(f).equals(before),
+                    "The same actual carrier returns exactly one unused reserve to the original public owner without a sale");
+            f.duty();f.advance();
+            h.assertTrue(count(f.destination,Items.BARREL)==1&&count(restored,Items.GOLD_INGOT)==2&&accounts(f).equals(before),
+                    "The original completed receipt prevents repeated return or reconstruction");
         }h.succeed();
     }
 

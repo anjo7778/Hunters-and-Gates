@@ -25,6 +25,12 @@ STAGES = (
 CAPTURES = (MENU,) + tuple("probe_" + source + "_" + phase for source, phase in STAGES)
 PERCENT = {"sans_final_judgment": 30, "sans_absolute_dominion": 30,
            "sans_authority": 18, "sans_infinite_corridor": 10}
+JUDGMENT_CHARGE = 29
+JUDGMENT_DURATION = 7
+RENDERERS = {"sans_absolute_dominion": "sans:absolute_dominion",
+             "sans_authority": "sans:formation_nodes_4",
+             "gaster_blaster": "sans:legacy_construct_2",
+             "sans_infinite_corridor": "sans:bounded_corridor_apertures"}
 
 
 def _fail(message):
@@ -117,7 +123,8 @@ def verify_judgment_authority(result):
         if source in PERCENT and paid != math.ceil(maximum * PERCENT[source] / 100):
             _fail("entry differs from the original native percentage quote.")
         draws = details.get("production_draws")
-        if not isinstance(draws, list) or not 1 <= len(draws) <= 64 or any(not isinstance(v, str) or not v for v in draws):
+        if (not isinstance(draws, list) or not 1 <= len(draws) <= 64
+                or any(not isinstance(v, str) or not v.startswith("sans:") for v in draws)):
             _fail("source lacks bounded production renderer observations.")
         identity = tuple(details[k] for k in ("native_source_uuid", "native_cast_event", "native_entry_paid",
                                              "native_mana_maximum", "native_mana_before", "native_mana_after"))
@@ -138,21 +145,34 @@ def verify_judgment_authority(result):
                     or phase == "bone_charge" and details["bone_charging_nodes"] == 0
                     or phase == "finite_blaster_firing" and details["firing_nodes"] == 0):
                 _fail("Final frames exceed their original reservation or lack their observed phase.")
+            expected_renderer = "sans:paid_gaster_nodes_" + str(count)
         elif source == "sans_absolute_dominion":
             if not _int(details.get("source_age_ticks"), 1 if phase == "charging_boundary" else 20,
                         19 if phase == "charging_boundary" else 219):
                 _fail("Dominion is outside its original charge or active lifetime.")
+            expected_renderer = RENDERERS[source]
         elif source == "sans_authority":
             if (type(details.get("rendered_nodes")) is not int or details["rendered_nodes"] != 4
                     or type(details.get("firing_nodes")) is not int or details["firing_nodes"] != 0):
                 _fail("selected stance is not its four presentation-only nodes.")
+            expected_renderer = RENDERERS[source]
         elif source == "gaster_blaster":
             if (details.get("profile") != "JUDGMENT" or type(details.get("charge_ticks")) is not int
-                    or details["charge_ticks"] != 29 or not _number(details.get("beam_length"), 0, 384)
+                    or details["charge_ticks"] != JUDGMENT_CHARGE
+                    or not _int(details.get("source_age_ticks"),
+                                0 if phase == "complete_judgment_charge" else JUDGMENT_CHARGE,
+                                JUDGMENT_CHARGE - 1 if phase == "complete_judgment_charge"
+                                else JUDGMENT_CHARGE + JUDGMENT_DURATION - 1)
+                    or not _number(details.get("beam_length"), 0, 384)
                     or phase == "complete_judgment_charge" and details["beam_length"] != 0
                     or phase == "complete_judgment_firing" and details["beam_length"] <= 0):
                 _fail("Judgment blaster lacks its actual charge or bounded firing geometry.")
-        elif (type(details.get("physical_endpoints")) is not int or details["physical_endpoints"] != 2
-                or not _int(details.get("remaining_ticks"), 1, 400)):
-            _fail("Corridor exceeds the one earned pair or original finite lifetime.")
+            expected_renderer = RENDERERS[source]
+        else:
+            if (type(details.get("physical_endpoints")) is not int or details["physical_endpoints"] != 2
+                    or not _int(details.get("remaining_ticks"), 1, 400)):
+                _fail("Corridor exceeds the one earned pair or original finite lifetime.")
+            expected_renderer = RENDERERS[source]
+        if expected_renderer not in draws:
+            _fail("source lacks its actual production renderer component: " + expected_renderer)
     return {"captures": len(CAPTURES), "paid_sources": len(sources), "progression_playthrough": False}

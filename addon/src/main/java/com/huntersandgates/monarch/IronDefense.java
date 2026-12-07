@@ -76,13 +76,14 @@ public final class IronDefense {
     }
 
     /** One complete-Authority riposte can break an actual native shield using a previously paid, expiring impact.
+     * This runs only after uncancelled incoming admission and vanilla's original facing/blockability test.
      * The original weapon attack and vanilla shield cooldown remain their respective owners. */
-    public void beforeAttack(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+    public void shieldBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event) {
         if (event == null || event.isCanceled() || countering() || !live() || !completeAuthority || guardBroken
                 || !MonarchAuthorityTrials.completeQualified(actor) || com.huntersandgates.tournament.TournamentSuppression.limited(actor)
-                || event.getAmount() <= 0 || !Float.isFinite(event.getAmount()) || event.getSource().getEntity() != actor
-                || event.getSource().getDirectEntity() != actor
-                || !(event.getSource().is(DamageTypes.PLAYER_ATTACK) || event.getSource().is(DamageTypes.MOB_ATTACK))
+                || !event.getOriginalBlock() || !event.getBlocked() || event.getBlockedDamage() <= 0 || !Float.isFinite(event.getBlockedDamage())
+                || event.getDamageSource().getEntity() != actor || event.getDamageSource().getDirectEntity() != actor
+                || !(event.getDamageSource().is(DamageTypes.PLAYER_ATTACK) || event.getDamageSource().is(DamageTypes.MOB_ATTACK))
                 || !(event.getEntity() instanceof net.minecraft.world.entity.player.Player defender)
                 || !defender.isBlocking() || !hostile(defender, IronDefenseRules.COUNTER_RANGE)
                 || com.huntersandgates.tournament.TournamentSuppression.limited(defender)) return;
@@ -90,6 +91,7 @@ public final class IronDefense {
         if (!live() || impacts.consume(defender.getUUID(), level.getGameTime()) <= 0) return;
         guardBroken = true;
         defender.disableShield();
+        event.setBlocked(false);
         PowerEffectEntity.spawn(actor, lease.abilityId(), PowerEffectEntity.BURST,
                 defender.position().add(0, .7, 0), defender.getEyePosition(), .8f, 12);
     }

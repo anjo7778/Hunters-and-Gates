@@ -36,20 +36,25 @@ def receipt():
             details.update(ability=source, phase=phase, native_source_uuid=uid(sources[source]),
                            native_cast_event=uid(sources[source] + 100), native_entry_paid=paid,
                            native_mana_maximum=1000, native_mana_before=1000, native_mana_after=1000-paid,
-                           native_cooldown_started=True, production_draws=["actual_source_geometry"])
+                           native_cooldown_started=True)
             if source == "sans_final_judgment":
                 details.update(rendered_nodes=12, original_node_reservation=12,
                                firing_nodes=2 if phase == "finite_blaster_firing" else 0,
-                               bone_charging_nodes=3 if phase == "bone_charge" else 0)
+                               bone_charging_nodes=3 if phase == "bone_charge" else 0,
+                               production_draws=["sans:paid_gaster_nodes_12"])
             elif source == "sans_absolute_dominion":
                 details["source_age_ticks"] = 5 if phase == "charging_boundary" else 25
+                details["production_draws"] = ["sans:absolute_dominion"]
             elif source == "sans_authority":
-                details.update(rendered_nodes=4, firing_nodes=0)
+                details.update(rendered_nodes=4, firing_nodes=0, production_draws=["sans:formation_nodes_4"])
             elif source == "gaster_blaster":
                 details.update(profile="JUDGMENT", charge_ticks=29,
-                               beam_length=100 if phase == "complete_judgment_firing" else 0)
+                               beam_length=100 if phase == "complete_judgment_firing" else 0,
+                               source_age_ticks=30 if phase == "complete_judgment_firing" else 5,
+                               production_draws=["sans:legacy_construct_2"])
             else:
-                details.update(physical_endpoints=2, remaining_ticks=380)
+                details.update(physical_endpoints=2, remaining_ticks=380,
+                               production_draws=["sans:bounded_corridor_apertures"])
         result["screenshots"][name] = {"filename": name + ".png", "source_ability": source,
             "sha256": hashlib.sha256(name.encode()).hexdigest(), "world_frame": index + 1, "family_phase": details}
     return result
@@ -72,6 +77,9 @@ class JudgmentAuthorityEvidenceTests(unittest.TestCase):
         self.assertEqual(verify_judgment_authority(self.good),
                          {"captures": 9, "paid_sources": 5, "progression_playthrough": False})
         self.assertTrue(set(CAPTURES).issubset(REQUIRED))
+        self.assertTrue(all(len(frame["family_phase"]) <= 16 for frame in self.good["screenshots"].values()))
+        self.assertEqual(len(self.phase(self.good, 1)), 16)
+        self.assertEqual(len(self.phase(self.good, 6)), 16)
 
     def test_every_frame_and_its_order_are_required(self):
         for name in CAPTURES:
@@ -122,6 +130,27 @@ class JudgmentAuthorityEvidenceTests(unittest.TestCase):
         self.reject(lambda r: self.phase(r).update(production_draws=[]))
         self.reject(lambda r: r["screenshots"][CAPTURES[1]].update(source_ability="gaster_blaster"))
         self.reject(lambda r: r["screenshots"][CAPTURES[1]].update(sha256="placeholder"))
+
+    def test_each_source_requires_its_actual_renderer_component(self):
+        for index in range(1, len(CAPTURES)):
+            for draws in (["unrelated:renderer"], ["sans:unrelated_renderer"], ["sans:formation_nodes_3"]):
+                with self.subTest(index=index, draws=draws):
+                    self.reject(lambda r: self.phase(r, index).update(production_draws=draws))
+        self.reject(lambda r: self.phase(r).update(rendered_nodes=6))
+        self.reject(lambda r: self.phase(r).update(production_draws=["sans:paid_gaster_nodes_12", "unrelated:renderer"]))
+
+    def test_judgment_phase_requires_the_actual_original_source_age(self):
+        for index, invalid in ((6, (-1, 29, 999, True, 5.0)), (7, (0, 28, 36, 999, True, 30.0))):
+            self.reject(lambda r: self.phase(r, index).pop("source_age_ticks"))
+            for age in invalid:
+                with self.subTest(index=index, age=age):
+                    self.reject(lambda r: self.phase(r, index).update(source_age_ticks=age))
+        for index, bounds in ((6, (0, 28)), (7, (29, 35))):
+            for age in bounds:
+                with self.subTest(index=index, age=age):
+                    valid = deepcopy(self.good)
+                    self.phase(valid, index)["source_age_ticks"] = age
+                    self.assertEqual(verify_judgment_authority(valid)["paid_sources"], 5)
 
 
 if __name__ == "__main__":

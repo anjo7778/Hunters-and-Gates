@@ -1,0 +1,14 @@
+{
+  "source_commit": "f7b7e3fa67d1d398c6b00187c55606d8e652f749",
+  "source_tree": "c5d80fd0a413aa0d8dd4013ee6dc1f13485a32b5",
+  "status": "passed",
+  "native_tests": 1,
+  "native_stages": 2,
+  "actual_paid_casts": 8,
+  "actual_native_discoveries": 2,
+  "jvm_tests": 1219,
+  "jvm_failures": 0,
+  "client_test_compilation": "passed",
+  "scope": "One original fragment consumed; actual Partial and Complete in two different native exceptional expeditions. Prior Transcendent/native qualification and one starting fragment supplied explicitly. Discovery probability forced to1,000,000ppm solely to observe the actual hook. No full-server-restart or default-rarity balance claim.",
+  "native_report_sha256": "9f599988ac571f66558e4e088e776104acfe9cd3370d2c430a798b6533429cf1"
+}

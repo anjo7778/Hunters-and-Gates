@@ -30,6 +30,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
  * Historical qualification is explicitly synthetic in every capture. No trial achievement is
  * inferred from these frames; the separate native earning journey must qualify independently. */
 final class JudgmentAuthorityClientProbe {
+    private static final int JUDGMENT_CHARGE = 29, JUDGMENT_DURATION = 7;
     private final Map<String,Source> sources = new ConcurrentHashMap<>();
     private JudgmentAuthorityClientFixture fixture;
     private volatile Map<String,Object> qualification = Map.of();
@@ -184,13 +185,16 @@ final class JudgmentAuthorityClientProbe {
         reset(blasterHost, blaster);
         capture(blasterHost, blaster, "complete_judgment_charge", () -> {
             var source = client(blaster, PowerConstructEntity.class);
-            return source != null && source.blasterProfile() == SansBlasterProfiles.Profile.JUDGMENT
-                    && source.visualAge() < source.visualChargeTicks() && source.visualChargeTicks() == 29 && FamilyRenderAudit.inFrame(blaster);
+            return source != null && source.renderAdmitted() && source.blasterProfile() == SansBlasterProfiles.Profile.JUDGMENT
+                    && source.visualAge() >= 0 && source.visualAge() < source.visualChargeTicks()
+                    && source.visualChargeTicks() == JUDGMENT_CHARGE && FamilyRenderAudit.inFrame(blaster, "sans", "legacy_construct_2");
         });
         capture(blasterHost, blaster, "complete_judgment_firing", () -> {
             var source = client(blaster, PowerConstructEntity.class);
-            return source != null && source.blasterProfile() == SansBlasterProfiles.Profile.JUDGMENT
-                    && source.beamLength() > 0 && FamilyRenderAudit.inFrame(blaster);
+            return source != null && source.renderAdmitted() && source.blasterProfile() == SansBlasterProfiles.Profile.JUDGMENT
+                    && source.visualChargeTicks() == JUDGMENT_CHARGE && source.visualAge() >= JUDGMENT_CHARGE
+                    && source.visualAge() < JUDGMENT_CHARGE + JUDGMENT_DURATION
+                    && source.beamLength() > 0 && FamilyRenderAudit.inFrame(blaster, "sans", "legacy_construct_2");
         });
         blasterHost.serverAction("pay the original native Gaster root with its Judgment quote", p -> {
             aim(p); int quote = SansBlasterProfiles.weightedPrice(HunterMana.cost(p, PowerAbilities.byId(blaster).cost()), 1.60);
@@ -285,7 +289,10 @@ final class JudgmentAuthorityClientProbe {
         result.put("native_mana_maximum", source.maximum); result.put("native_mana_before", source.before);
         result.put("native_mana_after", source.after);
         result.put("native_owner", source.owner.toString());
-        result.put("production_draws", FamilyRenderAudit.snapshot().getOrDefault(id, Set.of()));
+        // Retain only this photographed frame's components, not an earlier phase's cumulative draws.
+        result.put("production_draws", FamilyRenderAudit.snapshot().getOrDefault(id, Set.of()).stream()
+                .filter(component -> component.startsWith("sans:")
+                        && FamilyRenderAudit.inFrame(id, "sans", component.substring("sans:".length()))).toList());
         var entity = Minecraft.getInstance().level.getEntity(source.entityId);
         if (entity instanceof SansGasterController gaster) {
             result.put("rendered_nodes", gaster.visualNodes().size()); result.put("original_node_reservation", 12);
@@ -295,7 +302,10 @@ final class JudgmentAuthorityClientProbe {
         } else if (entity instanceof SansSpatialFieldController field) result.put("source_age_ticks", field.visualAge());
         else if (entity instanceof PowerFormationEntity formation) { result.put("rendered_nodes", formation.nodeCount()); result.put("firing_nodes", formation.firingNodes()); }
         else if (entity instanceof SansCorridorController corridor) { result.put("physical_endpoints", corridor.visualEndpoints().size()); result.put("remaining_ticks", corridor.visualRemaining()); }
-        else if (entity instanceof PowerConstructEntity blaster) { result.put("profile", blaster.blasterProfile().name()); result.put("charge_ticks", blaster.visualChargeTicks()); result.put("beam_length", blaster.beamLength()); }
+        else if (entity instanceof PowerConstructEntity blaster) {
+            result.put("profile", blaster.blasterProfile().name()); result.put("charge_ticks", blaster.visualChargeTicks());
+            result.put("beam_length", blaster.beamLength()); result.put("source_age_ticks", blaster.visualAge());
+        }
         return result;
     }
     private record Source(Entity entity, int entityId, UUID uuid, long started, double paid, UUID event,

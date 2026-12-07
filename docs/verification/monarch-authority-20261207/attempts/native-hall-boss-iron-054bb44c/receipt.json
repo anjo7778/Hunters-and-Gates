@@ -1,0 +1,18 @@
+{
+  "source_commit": "054bb44ca9f8523523588949bf61bb31f54f59b9",
+  "source_tree": "0a3e7ebf9891bc64311ce0d2f28432ad58c0d2b8",
+  "tests": 2,
+  "passed": 0,
+  "failures": [
+    {
+      "name": "originalconsumedfragmentandallcontinuousnativeroomsearncompleteauthority",
+      "message": "(8477929, -60, -2083664) Bounded native Authority journey incomplete: Judgment Colossus: phase 3/3; complete the empowered fixed-direction attacks and all reinforcements in this same continuous attempt.; room ticks=3041; health=14.845434/24.0; action=null; prepared guardians=0; driver pairs=3; aimed guardian=ff519435-9929-437a-8c62-e60d8f6a6c8d; player=(200.5, 80.0, -1.5); phase starts={1=1, 2=715, 3=2940}; boss=694.5/2160.0; attackReady=false; sweep/rings=false/true; addsClear=true; attack/sweep/eruption=-1/-1/-1; native boss melee attempts/hits/damage=72/72/1465.5; native Authority status=Judgment Colossus: phase 3/3; complete the empowered fixed-direction attacks and all reinforcements in this same continuous attempt.; room ticks=3041; health=14.845434/24.0; action=null; prepared guardians=0; driver pairs=3; aimed guardian=ff519435-9929-437a-8c62-e60d8f6a6c8d; player=(200.5, 80.0, -1.5); phase starts={1=1, 2=715, 3=2940}; boss=694.5/2160.0; attackReady=false; sweep/rings=false/true; addsClear=true; attack/sweep/eruption=-1/-1/-1; native boss melee attempts/hits/damage=72/72/1465.5"
+    },
+    {
+      "name": "completeironbreaksoneacceptednativeshieldwithitsownpaidimpact",
+      "message": "(8477966, -60, -2083664) Only original paid interposition banks a genuine native hostile reduction: unpaid source original attack comparison; tick=10067; paid age=-1; mana=11000.0; weapon=1.0; first shield=false"
+    }
+  ],
+  "status": "failed",
+  "scope": "Complete reaches third phase at2940 finale ticks; outer test ends101ticks later with actual native damage1465.5/2160, requiring a justified fixture-duration review. Iron fails its unpaid native attack baseline before paid shield behavior."
+}

@@ -30,6 +30,7 @@ import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.progression.PowerProgression;
+import com.huntersandgates.society.commerce.AuthorityNativeCheckpoint;
 import com.huntersandgates.test.equipment.AuthorityFragmentFixture;
 import com.huntersandgates.test.monarch.MonarchQualificationFixture;
 import com.mojang.logging.LogUtils;
@@ -62,6 +63,8 @@ import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -70,6 +73,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
@@ -151,6 +155,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         final List<ItemEntity> allDrops = new ArrayList<>();
         final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
         final List<Map<String, Object>> casts = new ArrayList<>(), completed = new ArrayList<>(), discoveries = new ArrayList<>();
+        final Map<String, Map<String, Object>> checkpoints = new LinkedHashMap<>();
         MonarchQualificationFixture.Scope qualification;
         Consumer<EntityJoinLevelEvent> originalObserver;
         UUID startingFragment, attunement, consumption, currentAttempt, firstCore;
@@ -208,6 +213,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                             && ledger.transactions().get(consumption).status() == AuthorityLedger.TxStatus.COMMITTED
                             && MonarchAuthorityProof.qualified(ledger, holder(), "void", Stage.ATTUNED),
                     "Production attunement consumes the one original physical prerequisite and saves its native receipt: " + result);
+            checkpointPlayer("attuned-player.dat");
             var settings = ledger.settings();
             updateSettings(new AuthoritySettings(settings.npcFragmentOwnership(), settings.npcTrading(), settings.npcPartial(),
                     settings.npcComplete(), 1_000_000, settings.npcAccess()));
@@ -366,10 +372,13 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             helper.assertTrue(receipt.tick() > trialLocalStarted && receipt.level() == dungeon,
                     "This actual native payment belongs to the admitted current expedition and follows its start");
             if (ability.equals(MonarchTechniques.VOID_DOMAIN)) lastDomainPayment = home.getGameTime();
-            casts.add(Map.of("expedition", expedition, "ability", ability, "native_cast", receipt.eventId().toString(),
-                    "native_tick", receipt.tick(), "world_tick", home.getGameTime(), "mana_before", before,
-                    "mana_after", HunterMana.current(hunter.player), "paid", receipt.paidAmount(),
-                    "actual_movement", position.distanceTo(hunter.player.position())));
+            var row = new LinkedHashMap<String, Object>();
+            row.put("expedition", expedition); row.put("ability", ability); row.put("native_cast", receipt.eventId().toString());
+            row.put("native_tick", receipt.tick()); row.put("world_tick", home.getGameTime()); row.put("mana_before", before);
+            row.put("mana_after", HunterMana.current(hunter.player)); row.put("paid", receipt.paidAmount());
+            row.put("actual_movement", position.distanceTo(hunter.player.position())); row.put("holder", receipt.holder().key());
+            row.put("dimension", receipt.level().dimension().location().toString()); row.put("borrowed", receipt.borrowed());
+            row.put("payment_kind", receipt.paymentKind().name()); casts.add(row);
         }
 
         boolean nativeTarget(LivingEntity target) {
@@ -487,9 +496,13 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             }
             var row = new LinkedHashMap<String, Object>(); row.put("stage", authorityStage.name()); row.put("attempt", currentAttempt.toString());
             row.put("instance", instance.id().toString()); row.put("gate", gate.getStringUUID()); row.put("boss", boss.getStringUUID());
+            row.put("seed", instance.seed()); row.put("dungeon", instance.dungeonId().toString());
+            row.put("dimension", instance.dimension().location().toString()); row.put("encounter", encounter.key()); row.put("marker", marker.id());
             row.put("boss_original_health", initialBossHealth); row.put("boss_original_max_health", initialBossMaxHealth);
             row.put("boss_ai_and_health_unmodified", true); row.put("native_hits", nativeHits); row.put("native_melee_damage", damage);
             row.put("native_deaths", realDeaths); row.put("native_drops", realDrops); row.put("native_ticks", earned.endedAt() - earned.startedAt());
+            row.put("started_at", earned.startedAt()); row.put("ended_at", earned.endedAt()); row.put("native_started_at", trialLocalStarted);
+            row.put("native_player_attacks", attacks); row.put("native_solo_power", soloPower); row.put("native_solo_requirement", soloRequirement);
             row.put("facts", facts); completed.add(row);
             verifyDiscoveredOriginal(); verifiedRound = true;
             LogUtils.getLogger().info("HG_AUTHORITY_NATIVE_EXPEDITION stage={} instance={} attempt={} boss={} payments={} facts={}",
@@ -514,6 +527,38 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             discoveries.add(Map.of("instance", instance.id().toString(), "fragment", fragment.id().toString(), "monarch", fragment.monarch(),
                     "native_transaction", transaction.id().toString(), "native_receipt", transaction.nativeReceipt().toString(),
                     "configured_chance_per_million", 1_000_000, "default_rarity_test", false));
+            checkpointPlayer(authorityStage == Stage.PARTIAL ? "partial-player.dat" : "complete-player.dat");
+        }
+
+        void checkpointPlayer(String name) {
+            helper.assertTrue(AuthorityNativeCheckpoint.player(hunter.player),
+                    "The native player owner saves the actual inventory and custody receipt before the immutable checkpoint");
+            checkpoint(name, server.getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(hunter.player.getStringUUID() + ".dat"));
+        }
+
+        void checkpoint(String name, Path original) {
+            try {
+                var target = Path.of(name); long bytes = Files.size(original);
+                helper.assertTrue(Files.isRegularFile(original) && !Files.isSymbolicLink(original) && !Files.exists(target)
+                                && bytes > 0 && bytes <= 8L * 1024 * 1024,
+                        "Each bounded evidence checkpoint copies an existing native save exactly once");
+                var budget = NbtAccounter.create(64L * 1024 * 1024);
+                var before = NbtIo.readCompressed(original, budget);
+                Files.copy(original, target);
+                helper.assertTrue(Files.mismatch(original, target) == -1
+                                && before.equals(NbtIo.readCompressed(target, NbtAccounter.create(64L * 1024 * 1024))),
+                        "The immutable checkpoint retains the original compressed native bytes and every decoded tag");
+                var digest = java.security.MessageDigest.getInstance("SHA-256");
+                try (var stream = Files.newInputStream(target)) {
+                    byte[] buffer = new byte[65_536]; int count;
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count);
+                }
+                var relative = Path.of("").toAbsolutePath().normalize().relativize(original.toAbsolutePath().normalize()).toString().replace('\\', '/');
+                checkpoints.put(name, Map.of("native_path", relative, "bytes", bytes,
+                        "sha256", java.util.HexFormat.of().formatHex(digest.digest()), "nbt_accounted_bytes", budget.getUsage()));
+            } catch (Exception failure) {
+                throw new IllegalStateException("Actual native checkpoint failed: " + name, failure);
+            }
         }
         @Override boolean afterDrops(long now) throws Exception {
             helper.assertTrue(verifiedRound, "Actual completed Authority was verified before any native return");
@@ -578,7 +623,11 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                                 .filter(r -> r.nativeThreat() == 9 && r.plannedBlocks() == GateDepositPlan.count(9)
                                         && r.dimension().equals(dungeon.dimension().location().toString())).isPresent()),
                     "Readback from the actual compressed native SavedData files retains the completed semantic chain and both original deposit receipts");
+            var nativeData = server.getWorldPath(LevelResource.ROOT).resolve("data");
+            checkpoint("world-policy.dat", nativeData.resolve(PowerPolicySavedData.NAME + ".dat"));
+            checkpoint("gate-deposits.dat", nativeData.resolve(GateDepositLedger.NAME + ".dat"));
             var result = new LinkedHashMap<String, Object>(); result.put("schema", 1); result.put("run", runId.toString());
+            result.put("scope", "native_monarch_authority_expeditions"); result.put("test", TEST); result.put("world_directory", runDirectory());
             result.put("holder", holder().key()); result.put("monarch", "void"); result.put("result", "pass");
             result.put("prerequisites", Map.of("earned_transcendent_system_job_change", "explicit_fixture",
                     "starting_fragment", "explicit_fixture_native_physical_issue", "native_divine_blade", "explicit_fixture",
@@ -591,6 +640,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             result.put("boss_health_ai_protection_unmodified", true); result.put("trial_facts_synthetic", false);
             result.put("world_owner_disk_readback", true); result.put("native_deposit_disk_readback", true);
             result.put("full_server_restart", false); result.put("navigation_moves", navigationMoves); result.put("bounded_pose_searches", poseSearches);
+            result.put("native_checkpoints", checkpoints);
             Files.writeString(EVIDENCE, new GsonBuilder().setPrettyPrinting().create().toJson(result));
         }
         @Override String status() {

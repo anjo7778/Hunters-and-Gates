@@ -670,10 +670,6 @@ public final class PowerRuntime {
     }
     @SubscribeEvent public static void damage(LivingIncomingDamageEvent event){
         if(REFLECTING.get()||event.isCanceled()||!Float.isFinite(event.getAmount())||event.getAmount()<=0)return;
-        if(event.getSource().getEntity() instanceof LivingEntity source)
-            for(var state:List.copyOf(ACTIVE.getOrDefault(source,List.of())))
-                if(state.nativePaid&&state.ironDefense!=null&&valid(source,state,source.level().getGameTime()))
-                    state.ironDefense.beforeAttack(event);
         if(!IronDefense.countering())protectWithMonarchSource(event);
         if(event.getAmount()<=0)return;
         var actor=event.getEntity();var states=ACTIVE.get(actor);if(states==null)return;
@@ -710,6 +706,16 @@ public final class PowerRuntime {
             }
             break;
         }
+    }
+    /** The actual shield decision follows incoming cancellation and vanilla facing/blockability admission. */
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void shieldBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event){
+        if(REFLECTING.get()||event.isCanceled()||!event.getOriginalBlock()||!event.getBlocked()
+                ||!Float.isFinite(event.getBlockedDamage())||event.getBlockedDamage()<=0
+                ||!(event.getDamageSource().getEntity() instanceof LivingEntity source)
+                ||!(source.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        for(var state:List.copyOf(ACTIVE.getOrDefault(source,List.of())))
+            if(state.nativePaid&&state.ironDefense!=null&&valid(source,state,level.getGameTime()))state.ironDefense.shieldBlock(event);
     }
     /** At most eight nearby active owners and one external intercession per incoming hit. */
     private static void protectWithMonarchSource(LivingIncomingDamageEvent event){

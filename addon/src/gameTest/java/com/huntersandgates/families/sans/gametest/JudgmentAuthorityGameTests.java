@@ -67,9 +67,10 @@ public final class JudgmentAuthorityGameTests {
         final GameTestHelper h;final boolean complete;final BiConsumer<ServerPlayer,Runnable> earned;
         final FamilyTestFixture fixture;final ServerPlayer owner;final Set<UUID> paired=new HashSet<>();
         final Set<Integer> bossPhases=new HashSet<>();
+        final Map<Integer,Long> bossPhaseAt=new LinkedHashMap<>();
         boolean closed,handedOff,colossusCommanded,sawSecondBeam,fullEntered,partialIntentVerified;
         net.minecraft.world.entity.monster.Husk partialMarkTarget;long partialMarkAt;
-        int pairs,castCount;long lastCast=-1000,lastAttack=-1000,roomStarted;
+        int pairs,castCount,bossMeleeAttempts,bossDamagingMelee;double bossMeleeDamage;long lastCast=-1000,lastAttack=-1000,roomStarted;
         JudgmentTrialRules.Chamber room;UUID fragment,attunement,partial,fullAttempt,preparationTarget;String lastStatus="before admission",lastCommand="",commandFeedback="";
         Journey(GameTestHelper h,boolean complete,BiConsumer<ServerPlayer,Runnable> earned){
             this.h=h;this.complete=complete;this.earned=earned;fixture=FamilyTestFixture.opposing(h);owner=fixture.player;
@@ -162,7 +163,8 @@ public final class JudgmentAuthorityGameTests {
         void tick(){
             if(session()!=null)lastStatus=JudgmentHallTestAccess.status(owner)+"; room ticks="+(owner.level().getGameTime()-roomStarted)
                     +"; health="+owner.getHealth()+"/"+owner.getMaxHealth()+"; action="+NativeActionCastGate.reason(owner)
-                    +"; prepared guardians="+session().preparations().size()+"; driver pairs="+pairs+"; aimed guardian="+preparationTarget+"; player="+owner.position();
+                    +"; prepared guardians="+session().preparations().size()+"; driver pairs="+pairs+"; aimed guardian="+preparationTarget+"; player="+owner.position()
+                    +(session().chamber()==JudgmentTrialRules.Chamber.COLOSSUS?bossDiagnostic(session()):"");
             var progress=progress();
             if(progress.stage()==AuthorityLedger.Stage.PARTIAL&&!fullEntered){
                 h.assertTrue(progress.partial().equals(partial)&&JudgmentAuthorityProgress.partialQualified(owner)&&!SansQualification.trueAuthority(owner)
@@ -298,13 +300,21 @@ public final class JudgmentAuthorityGameTests {
             }
         }
         void finale(JudgmentSessionTestAccess s,List<Mob> mobs,long now){
-            bossPhases.add(s.phase());if(s.secondBeamAt()>=0)sawSecondBeam=true;
+            bossPhases.add(s.phase());bossPhaseAt.putIfAbsent(s.phase(),now-roomStarted);if(s.secondBeamAt()>=0)sawSecondBeam=true;
             if(s.attackAt()>=now||s.secondBeamAt()>=0||s.sweepStart()>=0||s.eruptionAt()>=0){
                 var safe=new Vec3(JudgmentArenaLayout.center(room.ordinal())+8.5,JudgmentArenaLayout.FEET,-8.5);
                 var delta=safe.subtract(owner.position()).multiply(1,0,1);
                 if(delta.lengthSqr()>.2)owner.move(MoverType.SELF,delta.normalize().scale(.45));return;
             }
             attack(mobs,now);
+        }
+        String bossDiagnostic(JudgmentSessionTestAccess s){
+            var boss=s.enemies().values().stream().filter(JudgmentColossus.class::isInstance).findFirst().orElse(null);
+            boolean addsClear=s.enemies().values().stream().filter(m->m!=boss).allMatch(m->s.killed().contains(m.getUUID()));
+            return "; phase starts="+bossPhaseAt+"; boss="+(boss==null?"missing":boss.getHealth()+"/"+boss.getMaxHealth())
+                    +"; attackReady="+s.bossAttacked()+"; sweep/rings="+s.phaseThreeSweep()+"/"+s.phaseThreeRings()+"; addsClear="+addsClear
+                    +"; attack/sweep/eruption="+s.attackAt()+"/"+s.sweepStart()+"/"+s.eruptionAt()
+                    +"; native boss melee attempts/hits/damage="+bossMeleeAttempts+"/"+bossDamagingMelee+"/"+bossMeleeDamage;
         }
         void nativeGuard(Mob target,long now){
             line(target,1.8);var patch=EpicFightCapabilities.getServerPlayerPatch(owner);
@@ -316,7 +326,8 @@ public final class JudgmentAuthorityGameTests {
         void attack(List<Mob> mobs,long now){
             if(now-lastAttack<12||!ready())return;lastAttack=now;
             var target=mobs.stream().filter(m->!(m instanceof JudgmentColossus)).findFirst().orElse(mobs.getFirst());
-            line(target,target instanceof JudgmentColossus?3.8:1.8);owner.attack(target);
+            line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();owner.attack(target);
+            if(target instanceof JudgmentColossus){bossMeleeAttempts++;if(before>target.getHealth()){bossDamagingMelee++;bossMeleeDamage+=before-target.getHealth();}}
         }
         void retreat(List<Mob> mobs){
             var center=JudgmentArenaLayout.center(room.ordinal());owner.setPos(center+.5,JudgmentArenaLayout.FEET,-8.5);

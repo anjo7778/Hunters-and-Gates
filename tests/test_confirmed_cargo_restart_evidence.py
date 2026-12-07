@@ -11,8 +11,9 @@ import unittest
 import uuid
 import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_confirmed_cargo_restart import (DEATH_TICKS, OBSERVER_PROPERTIES, PHASE_TICKS,
-    Nbt, digest, finance, inflate, native_finances, native_uuid, nbt, proof, region_chunk, verify_native, verify_pair)
+from verify_confirmed_cargo_restart import (DEATH_TICKS, OBSERVER_PROPERTIES, PHASE_TICKS, NATIVE_SCHEMA,
+    Nbt, digest, finance, inflate, native_finances, native_uuid, nbt, proof, region_chunk, verify_native, verify_pair,
+    verify_publication_ownership)
 
 RUN = "11111111-1111-4111-8111-111111111111"
 JOB = "22222222-2222-4222-8222-222222222222"
@@ -65,6 +66,25 @@ def pair():
             "observer_properties": OBSERVER_PROPERTIES, "phase_tick_limit": PHASE_TICKS, "checkpoint_pid": 1001, "resume_pid": 1002,
             "checkpoint_exit": 0, "resume_exit": 0, "checkpoint_timed_out": False, "resume_timed_out": False,
             "before_resume_owner_sha256": copy.deepcopy(owners)}
+    return checkpoint, resume, host
+
+
+def observed_pair(hidden_ticks=0):
+    """Synthetic section observations exercise only the evidence reader."""
+    checkpoint, resume, host = pair()
+    checkpoint["schema"] = resume["schema"] = NATIVE_SCHEMA
+    checkpoint["publication_ownership"] = []
+    rows = []
+    for tick in range(resume["accepted_tick"], resume["saved_time"] + 1):
+        hidden = tick - resume["accepted_tick"] < hidden_ticks
+        rows.append({"tick": tick, "uuid": ITEM, "item": "minecraft:smooth_quartz", "count": 1,
+                     "position": list(resume["stopped_state"]["native_items"][0]["position"]),
+                     "level_matches": True, "alive": True, "removed": False, "added": True, "always_ticking": False,
+                     "known_uuid": True, "section_count": 1, "exact_section_member": True,
+                     "section_status": "HIDDEN" if hidden else "TICKING", "section_accessible": not hidden,
+                     "visible_same": not hidden, "visible_absent": hidden, "entities_loaded": not hidden,
+                     "position_ticking": not hidden, "event_canceled": False})
+    resume["publication_ownership"] = rows
     return checkpoint, resume, host
 
 
@@ -147,6 +167,56 @@ class ConfirmedCargoRestartEvidenceTest(unittest.TestCase):
     def reject(self, mutate):
         a, b, h = pair(); mutate(a, b, h)
         with self.assertRaises(ValueError): verify_pair(a, b, h)
+
+    def test_installed_hidden_item_must_become_visible_before_normal_saved_stop(self):
+        a, b, h = observed_pair(hidden_ticks=3)
+        self.assertTrue(verify_pair(a, b, h)["normal_saved_stop"])
+        self.assertEqual({"observed_ticks": 31, "hidden_ticks": 3},
+                         verify_publication_ownership(b, b["publications"][0]))
+
+    def test_every_actual_native_item_ownership_operand_is_required(self):
+        for key, bad in (("level_matches", False), ("alive", False), ("removed", True), ("added", False),
+                         ("known_uuid", False), ("exact_section_member", False), ("section_count", 0),
+                         ("section_count", 2), ("count", 0), ("count", 2), ("count", True),
+                         ("always_ticking", True), ("event_canceled", True), ("uuid", WORKER)):
+            a, b, h = observed_pair(hidden_ticks=3); b["publication_ownership"][0][key] = bad
+            with self.subTest(key=key, bad=bad), self.assertRaises(ValueError): verify_pair(a, b, h)
+
+    def test_missing_section_or_visibility_disagreement_never_excuses_lost_cargo(self):
+        for key, bad in (("section_status", None), ("section_status", "MISSING"), ("section_accessible", True),
+                         ("visible_same", True), ("visible_absent", False), ("entities_loaded", 1)):
+            a, b, h = observed_pair(hidden_ticks=3); b["publication_ownership"][0][key] = bad
+            with self.subTest(key=key, bad=bad), self.assertRaises(ValueError): verify_pair(a, b, h)
+
+    def test_hidden_ownership_cannot_replace_final_visible_native_item(self):
+        with self.assertRaises(ValueError): verify_pair(*observed_pair(hidden_ticks=PHASE_TICKS))
+
+    def test_section_ownership_cannot_omit_repeat_or_reorder_ordinary_ticks(self):
+        for mutate in (lambda rows: rows.pop(1), lambda rows: rows.insert(1, copy.deepcopy(rows[0])),
+                       lambda rows: rows.reverse(), lambda rows: rows.pop(), lambda rows: rows.__delitem__(slice(0, 2))):
+            a, b, h = observed_pair(); mutate(b["publication_ownership"])
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError): verify_pair(a, b, h)
+
+    def test_subscriber_order_may_first_observe_on_next_tick_without_moving_publication_clock(self):
+        a, b, h = observed_pair(); b["publication_ownership"].pop(0)
+        self.assertTrue(verify_pair(a, b, h)["normal_saved_stop"])
+        self.assertEqual(70, b["accepted_tick"]); self.assertEqual(30, b["no_replay_ticks"])
+
+    def test_current_schema_requires_complete_ownership_evidence_in_both_phases(self):
+        for mutate in (lambda a, b: b.pop("publication_ownership"),
+                       lambda a, b: b["publication_ownership"][0].pop("known_uuid"),
+                       lambda a, b: a.update(publication_ownership=[{}]), lambda a, b: a.update(schema=1)):
+            a, b, h = observed_pair(); mutate(a, b)
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError): verify_pair(a, b, h)
+
+    def test_final_native_ownership_pose_must_equal_the_actual_saved_item(self):
+        a, b, h = observed_pair(); b["publication_ownership"][-1]["position"][0] += 1
+        with self.assertRaises(ValueError): verify_pair(a, b, h)
+
+    def test_final_native_ownership_requires_loaded_ticking_item_section(self):
+        for key, bad in (("section_status", "TRACKED"), ("entities_loaded", False), ("position_ticking", False)):
+            a, b, h = observed_pair(); b["publication_ownership"][-1][key] = bad
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_pair(a, b, h)
 
     def test_requires_two_actual_pids(self): self.reject(lambda a, b, h: (b.update(pid=1001), h.update(resume_pid=1001)))
     def test_requires_a_later_process_start(self): self.reject(lambda a, b, h: b.update(process_started=a["process_started"]))

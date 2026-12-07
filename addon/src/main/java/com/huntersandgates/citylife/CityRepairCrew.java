@@ -106,6 +106,7 @@ final class CityRepairCrew {
     static Civilian readyWorker(ServerLevel level,CityLifeState state,RepairJob job,Property site,Business company){
         if(job.repairCargo!=null)return null;
         var worker=reserveWorker(level,state,job,site,company);
+        if(worker==null)worker=CityDevelopment.yieldForWorkshopAssetRepair(level,state,job,company);
         if(worker==null||worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))return null;
         var body=CityLifeService.transitBody(level,worker.id);
         var facility=InfrastructureServer.facility(level,job.facility).orElse(null);

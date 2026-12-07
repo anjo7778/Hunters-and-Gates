@@ -7,6 +7,7 @@ the unchanged native assertions and separate rendered/restart evidence gates.
 from __future__ import annotations
 
 import argparse
+from collections import Counter, defaultdict
 import hashlib
 import json
 import os
@@ -21,6 +22,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {"full": "gametest-world", "without-society": "gametest-without-society"}
 OUTPUT = Path("addon/build/modern-native-evidence")
 MAX_REPORT_BYTES = 16 * 1024 * 1024
+# Both original modern profiles register these holders; Society absence excludes
+# only NativeSociety holders, not elemental mastery. NeoForge's XML exposes the
+# template and lower-case method name, but omits the distinct Java holder name.
+# Derive their public-name multiplicities from the checked-out sources, never
+# from the report being verified or a hard-coded duplicate count.
+MULTIPLICITY_HOLDERS = tuple(
+    Path("addon/src/gameTest/java/com/huntersandgates/families") / family / "gametest" / (family.title() + "MasteryGameTests.java")
+    for family in ("nature", "water", "weather", "lightning", "plasma", "wind", "light", "darkness", "lava", "fire", "ice")
+)
 
 
 def require(value: bool, message: str) -> None:
@@ -58,7 +68,41 @@ def bounded_bytes(path: Path, limit: int) -> bytes:
     return data
 
 
-def verify_profile(root: Path, profile: str, identity: dict) -> dict:
+def source_case_inventory(root: Path) -> dict:
+    """Resolve explicit native holders whose separate cases share XML identities."""
+    cases = defaultdict(list)
+    holders, authored = set(), set()
+    sources = {}
+    for relative in MULTIPLICITY_HOLDERS:
+        raw = bounded_bytes(root / relative, 256 * 1024)
+        source = raw.decode("utf-8")
+        package = re.search(r"(?m)^package\s+([\w.]+)\s*;", source)
+        holder = re.search(r"\bpublic\s+final\s+class\s+(\w+)\s*\{", source)
+        namespace = re.search(r'@GameTestHolder\s*\(\s*"([a-z0-9_.-]+)"\s*\)', source)
+        require(package is not None and holder is not None and namespace is not None
+                and re.search(r"@PrefixGameTestTemplate\s*\(\s*false\s*\)", source) is not None,
+                "Unsupported native multiplicity holder: " + str(relative))
+        qualified = package.group(1) + "." + holder.group(1)
+        require(qualified not in holders, "Duplicate authored native holder: " + qualified)
+        holders.add(qualified)
+        methods = list(re.finditer(r"@GameTest\s*\(([^)]*)\)\s*public\s+static\s+void\s+(\w+)\s*\(", source))
+        require(bool(methods) and len(methods) == len(re.findall(r"@GameTest\s*\(", source)),
+                "Unresolved native test method in multiplicity holder: " + qualified)
+        for method in methods:
+            template = re.search(r'\btemplate\s*=\s*"([a-z0-9_./:-]+)"', method.group(1))
+            require(template is not None, "Native multiplicity holder needs a literal template")
+            full_name = qualified + "." + method.group(2).lower()
+            require(full_name not in authored, "Duplicate authored native test: " + full_name)
+            authored.add(full_name)
+            public_template = template.group(1)
+            if ":" not in public_template:
+                public_template = namespace.group(1) + ":" + public_template
+            cases[(public_template, method.group(2).lower())].append(full_name)
+        sources[relative.as_posix()] = hashlib.sha256(raw).hexdigest()
+    return {"cases": dict(cases), "sources": sources}
+
+
+def verify_profile(root: Path, profile: str, identity: dict, inventory: dict) -> dict:
     marker = json.loads(bounded_bytes(marker_path(root, profile), 16 * 1024))
     require(isinstance(marker, dict) and type(marker.get("schema")) is int and marker["schema"] == 1
             and marker.get("profile") == profile,
@@ -92,14 +136,21 @@ def verify_profile(root: Path, profile: str, identity: dict) -> dict:
         require(case.get("status", "run") in {"run", "pass", "passed"},
                 "Native test case did not execute")
         identities.append((namespace, name))
-    require(len(set(identities)) == len(identities), "Duplicate native test case identities")
+    for public_identity, count in Counter(identities).items():
+        expected = len(inventory["cases"].get(public_identity, ())) or 1
+        require(count <= expected, "Native case count exceeds its distinct authored holders: " + str(public_identity))
     return {"status": "pass", "tests": len(cases), "failed": 0, "skipped": 0,
             "xml_sha256": hashlib.sha256(raw).hexdigest(), "prepared_at_ns": prepared}
 
 
 def verify_reports(root: Path, identity: dict) -> dict:
+    inventory = source_case_inventory(root)
     return {"schema": 1, "scope": "modern-native-report-completeness", "status": "pass",
-            **identity, "profiles": {profile: verify_profile(root, profile, identity) for profile in PROFILES}}
+            **identity, "multiplicity_source_files": inventory["sources"],
+            "public_case_multiplicities": [
+                {"classname": public[0], "name": public[1], "authored_tests": sorted(authored)}
+                for public, authored in sorted(inventory["cases"].items()) if len(authored) > 1],
+            "profiles": {profile: verify_profile(root, profile, identity, inventory) for profile in PROFILES}}
 
 
 def main() -> int:

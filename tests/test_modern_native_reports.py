@@ -11,13 +11,14 @@ from unittest import mock
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_modern_native import PROFILES, begin_profile, marker_path, report_path, verify_reports
+from verify_modern_native import MULTIPLICITY_HOLDERS, PROFILES, begin_profile, marker_path, report_path, source_case_inventory, verify_reports
 import verify_modern_native
 from integration_acceptance import REQUIRED
 
 
 IDENTITY = {"source_commit": "a" * 40, "run_id": "42", "attempt": "1"}
 CASE = '<testcase classname="huntersgates:formation_arena" name="native_transport"/>'
+REPOSITORY = Path(__file__).resolve().parents[1]
 
 
 def report(case=CASE, attributes='tests="1" errors="0" failures="0" skipped="0"'):
@@ -29,6 +30,10 @@ class ModernNativeReportTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
+        for relative in MULTIPLICITY_HOLDERS:
+            destination = self.root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes((REPOSITORY / relative).read_bytes())
         self.prepare_valid()
 
     def prepare_valid(self):
@@ -49,6 +54,55 @@ class ModernNativeReportTests(unittest.TestCase):
         self.assertEqual([row["tests"] for row in result["profiles"].values()], [1, 1])
         self.assertNotEqual(result["profiles"]["full"]["xml_sha256"],
                             result["profiles"]["without-society"]["xml_sha256"])
+
+    def test_original_full_and_absence_xml_preserve_distinct_authored_holders(self):
+        # These retained reports are format fixtures, not new native execution or
+        # a current-source acceptance receipt. Each has legitimate repeated names.
+        original = REPOSITORY / "docs/verification/monarch-npc-20261206"
+        counts = {}
+        for profile, folder in (("full", "native-core"), ("without-society", "without-society")):
+            raw = (original / folder / "gametest-results.xml").read_bytes()
+            report_path(self.root, profile).write_bytes(raw)
+            counts[profile] = len(list(ET.fromstring(raw).iter("testcase")))
+        result = verify_reports(self.root, IDENTITY)
+        self.assertEqual({key: value["tests"] for key, value in result["profiles"].items()}, counts)
+        self.assertEqual(len(result["multiplicity_source_files"]), len(MULTIPLICITY_HOLDERS))
+        repeated = result["public_case_multiplicities"]
+        self.assertTrue(repeated)
+        for entry in repeated:
+            self.assertGreater(len(entry["authored_tests"]), 1)
+            self.assertEqual(len(entry["authored_tests"]), len(set(entry["authored_tests"])))
+
+    def test_public_case_repetitions_cannot_exceed_source_inventory_in_either_profile(self):
+        inventory = source_case_inventory(self.root)
+        for (namespace, name), authored in inventory["cases"].items():
+            if len(authored) < 2:
+                continue
+            for profile in PROFILES:
+                with self.subTest(identity=(namespace, name), profile=profile):
+                    self.prepare_valid()
+                    count = len(authored) + 1
+                    case = '<testcase classname="' + namespace + '" name="' + name + '"/>'
+                    report_path(self.root, profile).write_text(report(case * count, 'tests="' + str(count) + '"'))
+                    self.assert_rejected()
+
+    def test_inventory_rejects_duplicate_authored_holder_and_method_identities(self):
+        water = self.root / MULTIPLICITY_HOLDERS[1]
+        original = water.read_text()
+        water.write_text(original.replace("families.water.gametest", "families.nature.gametest")
+                        .replace("public final class WaterMasteryGameTests", "public final class NatureMasteryGameTests"))
+        with self.assertRaisesRegex(ValueError, "Duplicate authored native holder"):
+            source_case_inventory(self.root)
+        water.write_text(original)
+        fire = next(self.root / relative for relative in MULTIPLICITY_HOLDERS if relative.name == "FireMasteryGameTests.java")
+        fire.write_text(fire.read_text().replace("nativeCinderHitsEarnControlWhileMissesAndTemporaryVictimsDoNot",
+                                              "allSixStagesAreEarnedByNativeOutcomesAcrossRealEncounterWindows"))
+        with self.assertRaisesRegex(ValueError, "Duplicate authored native test"):
+            source_case_inventory(self.root)
+
+    def test_source_inventory_is_required_and_cannot_be_invented_from_the_xml(self):
+        (self.root / MULTIPLICITY_HOLDERS[0]).unlink()
+        self.assert_rejected()
 
     def test_launch_removes_only_its_old_report_and_never_uses_the_other_profile(self):
         world = report_path(self.root, "full").parent

@@ -67,8 +67,14 @@ Society-absent profiles in addition to the unchanged Gradle commands. Each launc
 removes only its disposable build XML and records its source/run/attempt and
 preparation time. Worlds and other files remain intact. Both reports must be new,
 nonempty native Hunters & Gates inventories without failed, errored, skipped,
-disabled, duplicated or non-running cases. Missing, malformed or stale XML and
+disabled, excess repeated or non-running cases. Missing, malformed or stale XML and
 reports from another mod cannot supply acceptance even when Gradle exits zero.
+NeoForge's XML omits the Java holder identity. Distinct elemental mastery holders
+therefore legitimately share public template/method names. The verifier derives
+their allowed multiplicities from the 11 explicit current source holders used by
+both full and Society-absent profiles, retains their source hashes and full method
+identities, and rejects duplicate authored identities or excess XML occurrences.
+Other repeated public case identities remain rejected.
 
 The independent verification is a required critical step of the original
 modern-native leaf; the inventory remains 33 leaves and 11 groups, now with 131

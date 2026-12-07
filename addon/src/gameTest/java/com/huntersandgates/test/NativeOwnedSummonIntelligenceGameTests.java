@@ -72,6 +72,33 @@ public final class NativeOwnedSummonIntelligenceGameTests {
                         && pet.getDeltaMovement().equals(velocity) && pet.isNoAi() && !pet.isNoGravity() && !pet.onGround(),
                 "Support queries never move the body or change its native AI, gravity, velocity or ground flag");
 
+        BlockPos overlapFloor = new BlockPos(3, 1, 6);
+        helper.setBlock(overlapFloor, Blocks.STONE);
+        helper.setBlock(overlapFloor.east().above(), Blocks.STONE);
+        var hovering = EntityType.SKELETON.create(helper.getLevel());
+        helper.assertTrue(hovering != null, "The wall-overlap control uses the original summon body type");
+        hovering.setPos(Vec3.atBottomCenterOf(helper.absolutePos(overlapFloor.above())).add(.25, .05, 0));
+        hovering.setNoAi(true);
+        cleanup(helper, hovering::discard);
+        helper.assertTrue(helper.getLevel().addFreshEntity(hovering), "The separate wall-overlap body joins normally");
+        Vec3 away = new Vec3(-.18, 0, 0), hoverPosition = hovering.position(), hoverVelocity = hovering.getDeltaMovement();
+        helper.assertTrue(!hovering.onGround() && !hovering.isNoGravity()
+                        && !PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), hovering, hovering.getBoundingBox())
+                        && PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), hovering, hovering.getBoundingBox().move(away)),
+                "A side wall overlaps the current body by .05 while its destination clears that wall above a real floor");
+        helper.assertTrue(!PowerCombat.hasLoadedBlockSupport(helper.getLevel(), hovering)
+                        && !OwnedSummonIntelligence.safeStep(hovering, away)
+                        && hovering.position().equals(hoverPosition) && hovering.getDeltaMovement().equals(hoverVelocity)
+                        && hovering.isNoAi() && !hovering.isNoGravity() && !hovering.onGround(),
+                "A side-wall collision at foot height cannot ground a body hovering .05 above the floor or mutate its native state");
+        hovering.setPos(Vec3.atBottomCenterOf(helper.absolutePos(overlapFloor.above())).add(.07, 0, 0));
+        Vec3 floorPosition = hovering.position();
+        helper.assertTrue(PowerCombat.hasLoadedBlockSupport(helper.getLevel(), hovering)
+                        && OwnedSummonIntelligence.safeStep(hovering, away)
+                        && hovering.position().equals(floorPosition) && hovering.getDeltaMovement().equals(hoverVelocity)
+                        && hovering.isNoAi() && !hovering.isNoGravity() && !hovering.onGround(),
+                "The same native body on the actual floor can take the same clear step without synthesizing a ground flag");
+
         BlockPos ledge = new BlockPos(5, 1, 3);
         helper.setBlock(ledge, Blocks.STONE);
         helper.setBlock(ledge.east(), Blocks.AIR);

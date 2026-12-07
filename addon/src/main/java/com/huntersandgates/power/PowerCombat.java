@@ -410,7 +410,10 @@ public final class PowerCombat {
         AABB feet = new AABB(body.minX + 1.0e-4, body.minY - 1.0e-3, body.minZ + 1.0e-4,
                 body.maxX - 1.0e-4, body.minY + 1.0e-5, body.maxZ - 1.0e-4);
         LoadedTerrain terrain = new LoadedTerrain(level);
-        return terrain.areaAvailable(feet) && terrain.getBlockCollisions(context, feet).iterator().hasNext();
+        // Refuse embedded placement so an intersecting side wall cannot supply apparent foot support.
+        return terrain.areaAvailable(body) && terrain.areaAvailable(feet)
+                && !terrain.getBlockCollisions(context, body).iterator().hasNext()
+                && terrain.getBlockCollisions(context, feet).iterator().hasNext();
     }
 
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */

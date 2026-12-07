@@ -88,7 +88,10 @@ public final class CityLifeEvents {
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void placeBlock(BlockEvent.EntityPlaceEvent event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
-        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())){
+            event.setCanceled(true);return;
+        }
+        if(!CityLifeService.mayUse(player,event.getPos(),true)&&!MunicipalStockRecovery.permits(player,event))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void explosion(ExplosionEvent.Detonate event){
@@ -112,7 +115,14 @@ public final class CityLifeEvents {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var city=CityLifeService.state(level.getServer());
         if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
-            event.setCanceled(true);player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);return;
+            event.setCanceled(true);
+            var supplier=plan.repairSupplier().orElse(null);
+            if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&supplier!=null
+                    &&pos.equals(MunicipalRepairSupply.locker(supplier))
+                    &&com.huntersandgates.city.ui.CityTerminalNetwork.openSupplyRecovery(player,supplier.id())){
+                event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);return;
+            }
+            player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);return;
         }
         if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
                 &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))

@@ -133,6 +133,29 @@ final class MunicipalRawSupply {
                 &&(fuel.isEmpty()||MunicipalRepairSupply.matches(fuel,Items.COAL))
                 &&(output.isEmpty()||(output.is(Items.IRON_INGOT)||output.is(Items.COPPER_INGOT))&&MunicipalRepairSupply.matches(output,output.getItem()));
     }
+    /** Read the original public native furnace without forcing chunks or
+     * mutating its inventory. Finished stock, queued matching raw ore and
+     * loaded fuel reduce the quote; the furnace still owns actual smelting.
+     * Existing direct ingredient offers retain their original batch target. */
+    static int intakeTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                            List<ItemStack> stock,RepairProductionPlan.Recipe spec,String offered){
+        if(spec==null||offered==null)return 0;
+        if(spec.input.equals(offered))return spec.inputCount;
+        if(!level.getServer().isSameThread()||!source.municipalOreSupplier()
+                ||MunicipalRepairSupply.storage(level,state,source)==null)return 0;
+        Item required=BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input));
+        Item raw=required==Items.IRON_INGOT?Items.RAW_IRON:required==Items.COPPER_INGOT?Items.RAW_COPPER:Items.AIR;
+        if(raw==Items.AIR||!recipe(level,raw))return 0;
+        var f=furnace(level,source);
+        if(f==null||!safeMachine(level,f))return 0;
+        var input=f.getItem(0);var fuel=f.getItem(1);var output=f.getItem(2);
+        int missing=Math.max(0,spec.inputCount-count(stock,required));
+        int queued=MunicipalRepairSupply.matches(input,raw)?input.getCount():0;
+        int ready=MunicipalRepairSupply.matches(output,required)?output.getCount():0;
+        // Do not credit fuel already needed by a different input type.
+        int loaded=(input.isEmpty()||queued>0)&&MunicipalRepairSupply.matches(fuel,Items.COAL)?fuel.getCount():0;
+        return RepairMaterialPolicy.upstreamTarget(spec,offered,missing,queued,ready,loaded);
+    }
     /** Read-only priority; actual output collection precedes feeding, and an
      * in-progress native furnace never acquires another item type. */
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){

@@ -182,9 +182,13 @@ final class MunicipalRepairProduction {
             String product=developmentProduct(level,state,project);
             var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
             var stock=MunicipalRepairSupply.storage(level,state,source);
-            if(spec==null||stock==null||!spec.input.equals(offered)
-                    ||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),item(spec.product))>0)continue;
-            demand=Math.max(demand,spec.inputCount);
+            if(spec==null||stock==null)continue;
+            var inventory=MunicipalRawSupply.snapshot(stock);
+            if(MunicipalRawSupply.count(inventory,item(spec.product))>0)continue;
+            // Earlier workshop policies retain their direct input offers.
+            // A valid original native furnace is the owner of queued raw ore,
+            // output and loaded fuel; never count that material twice.
+            demand=Math.max(demand,MunicipalRawSupply.intakeTarget(level,state,source,inventory,spec,offered));
         }
         return demand;
     }

@@ -119,6 +119,7 @@ public final class NativeSocietyMonarchLineageGameTests {
         var scene = new Scene(helper, "adaptation");
         scene.guard(() -> {
             scene.setup();
+            scene.observeEvolutionMelee();
             var form = scene.ability("monarch_evolution_manifestation");
             scene.qualify(form);
             var pack = scene.ability("monarch_evolution_pack");
@@ -132,8 +133,13 @@ public final class NativeSocietyMonarchLineageGameTests {
                             && MonarchLineages.traits(scene.fixture.hunter, form.id()).equals(MonarchLineages.FormTraits.NONE),
                     "The initial paid form has its reviewed base attributes and no unearned specialization");
             scene.fixture.target.teleportTo(scene.fixture.hunter.getX(), scene.fixture.hunter.getY(), scene.fixture.hunter.getZ() + 2);
-            scene.later(12, () -> helper.assertTrue(scene.fixture.hunter.doHurtTarget(scene.fixture.target),
-                    "A genuine native melee hit lands during the paid evolving form"));
+            scene.captureEvolutionMelee("paid_form_initial_geometry", null, null, 0, false);
+            scene.later(12, () -> {
+                scene.captureEvolutionMelee("before_original_native_melee", null, null, 0, false);
+                boolean landed = scene.fixture.hunter.doHurtTarget(scene.fixture.target);
+                scene.captureEvolutionMelee("after_original_native_melee", landed, null, 0, false);
+                helper.assertTrue(landed, "A genuine native melee hit lands during the paid evolving form" + scene.evolutionDiagnostic());
+            });
             scene.later(20, () -> {
                 var evidence = scene.progress().evidence().get(MonarchLineages.PREDATOR);
                 helper.assertTrue(evidence != null && evidence.outcomes() == 1
@@ -239,6 +245,10 @@ public final class NativeSocietyMonarchLineageGameTests {
         double breathGroundY;
         final java.util.ArrayDeque<String> breathTrace = new java.util.ArrayDeque<>();
         int breathObservedAge = -1;
+        final java.util.ArrayList<String> evolutionTrace = new java.util.ArrayList<>();
+        int evolutionTraceErrors;
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> evolutionIncomingHigh, evolutionIncomingLow;
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> evolutionDamagePost;
         boolean closed;
         Scene(GameTestHelper helper, String family) { this.helper = helper; this.family = family; original = PowerPolicyServer.policy(helper.getLevel().getServer()); }
         void setup() {
@@ -275,6 +285,61 @@ public final class NativeSocietyMonarchLineageGameTests {
             int before = fixture.fatigue();
             helper.assertTrue(PowerEngine.castNpc(fixture.hunter, ability) && fixture.fatigue() > before && fixture.cooldown(ability.id()),
                     "The exact sovereign source executes and pays native fatigue/cooldown once: " + ability.id());
+        }
+        void observeEvolutionMelee() {
+            // Observe only the original Hunter's actual damage against its original hostile.
+            // Native AI, damage decisions, hurt windows and the single tick-twelve attack remain unchanged.
+            evolutionIncomingHigh = event -> {
+                if (!closed && event.getEntity() == fixture.target && event.getSource().getEntity() == fixture.hunter)
+                    captureEvolutionMelee("incoming_high", null, event.getSource(), event.getAmount(), event.isCanceled());
+            };
+            evolutionIncomingLow = event -> {
+                if (!closed && event.getEntity() == fixture.target && event.getSource().getEntity() == fixture.hunter)
+                    captureEvolutionMelee("incoming_low", null, event.getSource(), event.getAmount(), event.isCanceled());
+            };
+            evolutionDamagePost = event -> {
+                if (!closed && event.getEntity() == fixture.target && event.getSource().getEntity() == fixture.hunter)
+                    captureEvolutionMelee("damage_post", null, event.getSource(), event.getNewDamage(), false);
+            };
+            var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+            bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, true,
+                    net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, evolutionIncomingHigh);
+            bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                    net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, evolutionIncomingLow);
+            bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, false,
+                    net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class, evolutionDamagePost);
+            captureEvolutionMelee("before_original_qualification", null, null, 0, false);
+        }
+        void captureEvolutionMelee(String phase, Boolean returned, net.minecraft.world.damagesource.DamageSource source, float amount, boolean canceled) {
+            try {
+                var actor = fixture.hunter; var target = fixture.target; var row = new LinkedHashMap<String, Object>();
+                row.put("phase", phase); row.put("game_tick", helper.getLevel().getGameTime()); row.put("actor_tick", actor.tickCount);
+                row.put("actor", actor.getStringUUID()); row.put("target", target.getStringUUID());
+                row.put("actor_position", java.util.List.of(actor.getX(), actor.getY(), actor.getZ()));
+                row.put("target_position", java.util.List.of(target.getX(), target.getY(), target.getZ()));
+                row.put("actor_target_is_original", actor.getTarget() == target); row.put("actor_no_ai", actor.isNoAi());
+                row.put("attack_damage", actor.getAttributeValue(Attributes.ATTACK_DAMAGE)); row.put("native_fatigue", fixture.fatigue());
+                row.put("target_health", target.getHealth()); row.put("target_max_health", target.getMaxHealth());
+                row.put("target_alive", target.isAlive()); row.put("target_removed", target.isRemoved());
+                row.put("target_invulnerable_time", target.invulnerableTime); row.put("target_hurt_time", target.hurtTime);
+                var last = target.getLastDamageSource(); row.put("last_damage_source", last == null ? "none" : last.getMsgId());
+                if (returned != null) row.put("original_melee_return", returned);
+                if (source != null) {
+                    row.put("damage_source", source.getMsgId()); row.put("amount", amount); row.put("canceled", canceled);
+                    var direct = source.getDirectEntity(); row.put("direct_entity", direct == null ? "none" : direct.getStringUUID());
+                }
+                String value = new com.google.gson.Gson().toJson(row);
+                if (value.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 1400) { evolutionTraceErrors++; return; }
+                if (evolutionTrace.size() == 8) evolutionTrace.remove(2); // First two and latest six; no unbounded event history.
+                evolutionTrace.add(value);
+            } catch (RuntimeException failure) { evolutionTraceErrors++; }
+        }
+        String evolutionDiagnostic() { return " evolution_observer_errors=" + evolutionTraceErrors + " native_melee_trace=" + evolutionTrace; }
+        void closeEvolutionObservation() {
+            for (Object observer : new Object[]{evolutionIncomingHigh, evolutionIncomingLow, evolutionDamagePost})
+                if (observer != null) try { net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observer); }
+                catch (RuntimeException failure) { evolutionTraceErrors++; }
+            if (!evolutionTrace.isEmpty()) LOGGER.info("HG_MONARCH_EVOLUTION_NATIVE_MELEE {}", evolutionDiagnostic());
         }
         FamilyProgress progress() { return PowerProgression.get(fixture.hunter).orElseThrow().families().get(family); }
         PowerCatalog.Ability ability(String id) { return PowerCatalog.get().abilities().get(id); }
@@ -509,6 +574,7 @@ public final class NativeSocietyMonarchLineageGameTests {
         @Override public void close() {
             if (closed) return;
             closed = true;
+            closeEvolutionObservation();
             try { if (fixture != null) fixture.close(); extras.forEach(LivingEntity::discard); }
             finally {
                 for (var chunk : forced) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);

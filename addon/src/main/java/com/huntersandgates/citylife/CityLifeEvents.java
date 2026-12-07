@@ -145,7 +145,10 @@ public final class CityLifeEvents {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void beforeEntityTick(EntityTickEvent.Pre event){
-        if(available())CityWorksiteSleep.beforeTick(event.getEntity());
+        if(available()){
+            CityWorksiteSleep.beforeTick(event.getEntity());
+            CityHousingDemand.beforeNativeTick(event.getEntity());
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void entityTick(EntityTickEvent.Post event){

@@ -146,6 +146,11 @@ public final class NativeSocietyCityLifeGameTests {
             BlockPos inside=fixture.home.entrance().relative(Direction.SOUTH,3).atY(fixture.home.privateFloorY());fixture.level.setBlock(inside.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
             fixture.level.setBlock(inside,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(inside.above(),Blocks.AIR.defaultBlockState(),3);
             Vec3 interior=Vec3.atBottomCenterOf(inside),outside=Vec3.atBottomCenterOf(fixture.home.entrance());
+            // The entrance lies on the footprint's chunk edge. Prepare its
+            // actual native collision halo, as in the dedicated exit controls.
+            var entrance=fixture.home.entrance();
+            for(int x=(entrance.getX()-2)>>4;x<=(entrance.getX()+2)>>4;x++)
+                for(int z=(entrance.getZ()-2)>>4;z<=(entrance.getZ()+2)>>4;z++)fixture.level.getChunk(x,z);
             guest.player.setPos(outside);net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(guest.player));
             Vec3 lobby=Vec3.atBottomCenterOf(fixture.home.entrance().relative(Direction.SOUTH,3));guest.player.setPos(lobby);CityPropertyAccess.enforce(guest.player);
             helper.assertTrue(guest.player.position().equals(lobby)&&CityLifeService.mayUse(guest.player,BlockPos.containing(lobby),false)

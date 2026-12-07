@@ -25,6 +25,7 @@ SOCIETY_TESTS = {
     "city_development_journey": "NativeSocietyDevelopmentJourneyGameTests",
     "city_development_entry": "NativeSocietyDevelopmentEntryDelayGameTests",
     "city_development_supplier_return": "NativeSocietyDevelopmentSupplierReturnGameTests",
+    "city_development_raised_origin": "NativeSocietyDevelopmentRaisedOriginGameTests",
     "city_service_discovery": "NativeSocietyCityServiceDiscoveryGameTests",
     "workshop_pickup": "NativeSocietyWorkshopPickupGameTests",
     "city_property_exit": "NativeSocietyPropertyExitGameTests",

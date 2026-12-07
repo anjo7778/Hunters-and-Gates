@@ -162,6 +162,9 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_city_development_supplier_return_requires_actual_native_case(self):
         self.assert_actual_domain_required("city_development_supplier_return", 1)
 
+    def test_city_development_raised_origin_requires_actual_native_case(self):
+        self.assert_actual_domain_required("city_development_raised_origin", 1)
+
     def assert_actual_domain_required(self, domain, count):
         original = Path(__file__).resolve().parents[1] / "addon/src/gameTest/java/com/huntersandgates/test" / (evidence.SOCIETY_TESTS[domain] + ".java")
         shutil.copyfile(original, self.sources / original.name)

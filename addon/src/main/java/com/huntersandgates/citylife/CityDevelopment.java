@@ -433,8 +433,43 @@ public final class CityDevelopment {
         // Keep the current transition's predecessor, but do not let retired
         // nodes behind the body hold a route after later construction there.
         for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++)
-            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body))return false;
+            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)
+                    &&(i!=0||!leavesOccupiedStair(level,body,path)))return false;
         return true;
+    }
+    /** Native physics may already have placed this worker on an original
+     * paid stair whose partial top is not a safe new spawn. Admit only that
+     * occupied first node when the next native step descends onto the full
+     * construction floor. Every future node keeps the ordinary support test. */
+    private static boolean leavesOccupiedStair(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        if(!body.isAlive()||body.isPassenger()||!body.onGround()||level.getEntity(body.getUUID())!=body
+                ||path.getNodeCount()<2||!exactPath(path,path.getTarget()))return false;
+        var origin=path.getNode(0).asBlockPos();var next=path.getNode(1).asBlockPos();
+        int dx=Math.abs(next.getX()-origin.getX()),dz=Math.abs(next.getZ()-origin.getZ());
+        if(!origin.equals(body.blockPosition())||Math.abs(body.getY()-origin.getY())>=.01
+                ||next.getY()!=origin.getY()-1||dx>1||dz>1||dx+dz==0
+                ||!CityLifeService.safeSpawn(level,next,body))return false;
+        var state=CityLifeService.state(level.getServer());var project=state==null?null:state.development;
+        var worker=state==null?null:state.civilian(body.getUUID());
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(project==null||!assigned(state,worker)||!eligible(state,worker,state.business(project.supplier))
+                ||!MunicipalPowerService.bound(state,plan))return false;
+        var target=plan.facility(project.facility).orElse(null);
+        if(target==null||!target.municipalDevelopmentLot()||origin.getY()!=target.groundY()+2
+                ||!target.footprint().contains(origin.getX(),origin.getZ())
+                ||!target.footprint().contains(next.getX(),next.getZ())
+                ||!level.hasChunkAt(origin)||!level.hasChunkAt(origin.above())||!level.hasChunkAt(origin.below()))return false;
+        var support=origin.below();var original=ModernFacilityTemplates.block(target,support.getX(),support.getY(),support.getZ());
+        if(original==null||!original.is(Blocks.SMOOTH_QUARTZ_STAIRS)
+                ||original.getValue(net.minecraft.world.level.block.StairBlock.HALF)!=net.minecraft.world.level.block.state.properties.Half.BOTTOM
+                ||!level.getBlockState(support).equals(original)||level.getBlockEntity(support)!=null
+                ||!level.noCollision(body,body.getBoundingBox())||level.containsAnyLiquid(body.getBoundingBox())
+                ||!level.getEntities(body,body.getBoundingBox(),e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        var steps=DevelopmentBlueprint.steps(target);
+        if(project.steps!=steps.size()||project.cursor<1||project.cursor>steps.size())return false;
+        for(int i=0;i<project.cursor;i++)if(i!=project.repairIndex)
+            for(var cell:steps.get(i).cells())if(cell.position().equals(support)&&cell.state().equals(original))return true;
+        return false;
     }
     static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
         var p=state==null?null:state.development;if(p==null||p.commissioned||!p.supplier.equals(source.id()))return 0;

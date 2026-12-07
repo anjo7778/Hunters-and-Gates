@@ -83,7 +83,7 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
         BlockPos firstEndpoint;
         String originalStance="unqueried";
         Map<String,Object> originObservation=Map.of();
-        int exactCandidates,originOnlyRejections;
+        int exactCandidates,originOnlyRejections,futureSupportRejections;
         long started=-1,money,escrow,supplierValue,workerGold;
         double walked,largestStep;
         boolean roadsInstalled,walking,firstReached,closed,passed;
@@ -276,6 +276,8 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
                 originalStance=String.valueOf(stance.invoke(null,level,body,target,point));
                 helper.assertTrue(exactCandidates>0&&originOnlyRejections>0,
                         "An exact native work route exists whose only nonsturdy node is the already occupied original stair: "+rejectedRoutes);
+                helper.assertTrue(futureSupportRejections>0,
+                        "The same original geometry retains native routes with an unsupported future node that the work owner must still reject");
                 state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
                 physical.invoke(null,level,state,worker,body);
                 var path=body.getNavigation().getPath();firstEndpoint=path==null?null:path.getTarget().immutable();
@@ -313,10 +315,15 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
                 row.put("kind","work_candidate");row.put("candidate",goal.toShortString());row.put("path",pathSummary(path));
                 row.put("native_origin",path==null||path.getNodeCount()==0?"none":path.getNode(0).asBlockPos().toShortString());
                 var unsafe=new ArrayList<String>();
+                boolean unsafeFuture=false;
                 if(path!=null)for(int i=0;i<path.getNodeCount();i++)if(!(Boolean)safe.invoke(null,level,path.getNode(i).asBlockPos(),body))
-                    unsafe.add(i+":"+path.getNode(i).asBlockPos().toShortString());
+                    {unsafe.add(i+":"+path.getNode(i).asBlockPos().toShortString());if(i>0)unsafeFuture=true;}
                 row.put("strict_unsafe_nodes",unsafe);
-                row.put("owner_supported",path!=null&&(Boolean)support.invoke(null,level,body,path));
+                boolean admitted=path!=null&&(Boolean)support.invoke(null,level,body,path);row.put("owner_supported",admitted);
+                if(unsafeFuture){
+                    futureSupportRejections++;
+                    helper.assertTrue(!admitted,"Leaving the actual origin cannot authorize an unsupported future lectern, stair or post node: "+row);
+                }
                 if(exactPath(path,goal)){
                     exactCandidates++;
                     if(path.getNodeCount()>1&&path.getNode(0).asBlockPos().equals(body.blockPosition())&&unsafe.size()==1
@@ -360,6 +367,7 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
                 receipt.put("scope","Declared original paid prefix 376, recorded original occupied stair, two carried lanterns and fifteen source items; native route selection, movement and one original paid placement only.");
                 receipt.put("paid_prefix",PREFIX);receipt.put("declared_remaining_materials",remaining);receipt.put("native_route_queries",rejectedRoutes);
                 receipt.put("exact_candidates",exactCandidates);receipt.put("origin_only_rejections",originOnlyRejections);receipt.put("owner_stance",originalStance);
+                receipt.put("future_support_rejections",futureSupportRejections);
                 receipt.put("observed_origin",originObservation);
                 receipt.put("original_street_distance",roadPath==null?-1:roadPath.distance());receipt.put("diagnostic",diagnostics());receipt.put("trace",trace);
                 var folder=java.nio.file.Path.of("development-journey-evidence");Files.createDirectories(folder);
@@ -382,6 +390,8 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
         if(path==null)return Map.of("present",false);
         var end=path.getEndNode();var result=new LinkedHashMap<String,Object>();result.put("present",true);
         result.put("target",path.getTarget().toShortString());result.put("end",end==null?"none":end.asBlockPos().toShortString());
+        result.put("first",path.getNodeCount()<1?"none":path.getNode(0).asBlockPos().toShortString());
+        result.put("next",path.getNodeCount()<2?"none":path.getNode(1).asBlockPos().toShortString());
         result.put("reachable",path.canReach());result.put("nodes",path.getNodeCount());result.put("done",path.isDone());
         if(end!=null){result.put("end_walked_distance",end.walkedDistance);result.put("end_distance_to_target",end.asBlockPos().distSqr(path.getTarget()));}
         return result;

@@ -85,6 +85,7 @@ final class CityLifeStateTest {
         shop.stock.put(Good.BREAD,1);shop.stock.put(Good.APPLE,1);shop.stock.put(Good.BAKED_POTATO,0);
         var stock=shop.stock();long total=state.totalGold(),wallet=person.gold(),cash=shop.cash(),sales=shop.totalSales();
         String before=CityLifeCodec.encode(state);
+        assertFalse(state.canPurchaseNecessities(person.id(),id,10));
         assertFalse(state.purchaseNecessities(person.id(),id,10));
         assertEquals(before,CityLifeCodec.encode(state));
         assertEquals(stock,shop.stock());assertEquals(wallet,person.gold());assertEquals(cash,shop.cash());assertEquals(sales,shop.totalSales());
@@ -92,6 +93,9 @@ final class CityLifeStateTest {
         assertFalse(restored.purchaseNecessities(person.id(),id,10));
         assertTrue(restored.restock(id,10));assertFalse(restored.restock(id,10));
         var restocked=original.stock();long fundedCash=original.cash();
+        String stocked=CityLifeCodec.encode(restored);
+        assertTrue(restored.canPurchaseNecessities(person.id(),id,10));
+        assertEquals(stocked,CityLifeCodec.encode(restored),"Offer lookup cannot reserve food or settle payment");
         assertTrue(restored.purchaseNecessities(person.id(),id,10));
         assertEquals(restocked.get(Good.BREAD)-2,original.stock().get(Good.BREAD).intValue());
         assertEquals(wallet-8,restored.civilian(person.id()).gold());assertEquals(fundedCash+8,original.cash());

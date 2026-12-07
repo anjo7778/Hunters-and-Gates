@@ -284,31 +284,59 @@ public final class CityLifeService {
             }
         }
         if(settled&&person.routine==Routine.SHOPPING){
-            if(person.lastNeedsCycle<cycle&&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
-                    &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location))
-                state.purchaseNecessities(person.id,person.location,cycle);
+            if(person.lastNeedsCycle<cycle){
+                boolean purchased=InfrastructureServer.isReady(server.overworld(),person.location)
+                        &&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                        &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                        &&state.purchaseNecessities(person.id,person.location,cycle);
+                if(!purchased)tryAlternateNecessities(server,state,person,plan,cycle);
+            }
             if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
         materialize(server, state, person, plan);
     }
 
+    /** One bounded same-site search on the existing travel retry clock.
+     * Unbookable candidates do not leave a fake pending destination behind.
+     * Only the original transport owner can debit a fare and create a ticket. */
+    private static void tryAlternateNecessities(MinecraftServer server,CityLifeState state,Civilian person,InfrastructurePlan plan,long cycle){
+        var level=server.overworld();long now=level.getGameTime();
+        if(person.trip!=null||!person.destination.isEmpty()||person.routine!=Routine.SHOPPING||person.lastNeedsCycle>=cycle
+                ||person.gold<CityLifeState.NECESSITIES_COST||person.recoveryUntil>=0||now<person.nextTravelTick
+                ||!plan.fingerprint().equals(state.infrastructureFingerprint()))return;
+        var origin=plan.facility(person.location).orElse(null);if(origin==null)return;
+        person.nextTravelTick=safeAdd(now,200);state.changed();
+        long fareBudget=Math.min(100,person.gold-CityLifeState.NECESSITIES_COST);
+        var candidates=plan.bySite(origin.site()).stream().filter(f->!f.id().equals(origin.id()))
+                .filter(f->f.kind()==FacilityKind.SHOP||f.kind()==FacilityKind.SUPERMARKET||f.kind()==FacilityKind.RESTAURANT)
+                .filter(f->state.canPurchaseNecessities(person.id,f.id(),cycle)&&InfrastructureServer.isReady(level,f.id()))
+                .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(origin.entrance()))
+                        .thenComparing(InfrastructurePlan.Facility::id)).limit(4).toList();
+        for(var facility:candidates){
+            if(!MunicipalPowerService.allowsOrdinaryRetail(level,state,plan,facility.id())
+                    ||!MunicipalWaterService.allowsOrdinaryRetail(level,state,plan,facility.id()))continue;
+            if(bookTravel(server,state,person,facility.id(),fareBudget))return;
+        }
+    }
+
     static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
         if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
         person.destination = destination;
         long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
+        bookTravel(server,state,person,destination,Math.min(person.gold,100));
+    }
+    private static boolean bookTravel(MinecraftServer server,CityLifeState state,Civilian person,String destination,long budget){
         var result = com.huntersandgates.transport.service.TransportService.requestTrip(server, person.id,
                 com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN, person.location, destination,
                 person.routine == Routine.EVACUATING||person.routine==Routine.RESPONDING ? com.huntersandgates.transport.service.TransportState.Purpose.EMERGENCY
                         : person.routine == Routine.SHOPPING ? com.huntersandgates.transport.service.TransportState.Purpose.SHOP
-                        : com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE,
-                Math.min(person.gold, 100));
-        if (result.ok()) {
-            person.trip=result.tripId();Entity view=server.overworld().getEntity(person.id);
-            if(view!=null&&view.getPersistentData().getBoolean(CIVILIAN_TAG))
-                view.getPersistentData().putUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG,person.trip);
-            state.changed();
-        }
+                        : com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE,budget);
+        if(!result.ok())return false;
+        person.destination=destination;person.trip=result.tripId();Entity view=server.overworld().getEntity(person.id);
+        if(view!=null&&view.getPersistentData().getBoolean(CIVILIAN_TAG))
+            view.getPersistentData().putUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG,person.trip);
+        state.changed();return true;
     }
     static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
         var trip = com.huntersandgates.transport.service.TransportService.trip(server, person.trip);

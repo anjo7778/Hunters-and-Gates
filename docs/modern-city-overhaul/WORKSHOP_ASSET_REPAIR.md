@@ -232,3 +232,35 @@ uses actual new purchased furnace stock for existing engineer repair. It
 includes Society save decoding, not a new native JVM. Authored tests require
 actual compilation and native execution. No claim of natural disaster,
 automated procurement, or current full qualification is made.
+
+
+## Ordered multi-asset intake recovery — stacked review
+
+When one native damage observation records furnace, bench and terminal in
+that order, restricting emergency sales to the lectern deadlocks the
+original job. The terminal is still physically missing and recorded, but
+the ordinary reconstruction owner correctly refuses to skip its earlier
+unpaid records.
+
+The emergency intake now recognizes a retained unpaid canonical terminal
+record anywhere in the original uncompleted suffix, provided the actual
+terminal cell is loaded air and the original public supplier storage is
+usable. The existing actionable-current-record predicate independently
+admits only one plain finished furnace, crafting table or lectern at its
+existing 16/4/12-gold intake price. Future hardware in the same job,
+unrelated raw inputs, unrecorded/foreign terminal cells and speculative
+inventory remain denied. The original native wallet, treasury reserve,
+stock admission, repair job identity, ordered records, worker, payment
+and saved cursor remain unchanged. No new delivery, production, or
+funding owner is introduced. Once the terminal is restored, the emergency
+interaction closes.
+
+The added native component case records all three assets in one original
+job, checks future-material and unrelated-material denials, buys each
+current input, checks replay denial, physically restores each block via
+the existing engineer owner, decodes the intermediate Society state and
+checks complete money conservation. This is a player-assisted recovery,
+not autonomous procurement or a traveled journey. A blocked nonhardware
+record, missing stock, unavailable engineer or unsafe worksite still
+requires its own original recovery condition. Compilation and native
+execution are pending.

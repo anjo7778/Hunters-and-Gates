@@ -101,12 +101,35 @@ final class MunicipalWorkshopAssets {
                 &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
                 ?source:null;
     }
-    /** Only an actually missing, presently actionable original intake
-     * terminal can authorize an emergency sale at the surviving stock owner. */
-    static boolean terminalRecoveryDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+    /** A lost recorded terminal can be behind other original damage in
+     * the same immutable ordered job. Do not reorder records, advance cursors
+     * or create a second repair owner just to bootstrap intake. */
+    static boolean terminalRecoveryPending(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        if(state==null||state.reconstructionCommit||!source.municipalWorkshopAssetRepair()
+                ||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))
+                ||MunicipalRepairSupply.storage(level,state,source)==null)return false;
         var terminal=source.terminal();
-        return level.hasChunkAt(terminal)&&level.getBlockState(terminal).isAir()&&level.getBlockEntity(terminal)==null
-                &&intakeDemand(level,state,source,"minecraft:lectern")==1;
+        if(!level.hasChunkAt(terminal)||!level.getBlockState(terminal).isAir()||level.getBlockEntity(terminal)!=null)return false;
+        var position=new CityLifeState.Position(terminal.getX(),terminal.getY(),terminal.getZ());
+        for(var job:state.repairs.values()){
+            if(job.complete()||job.writing||job.work!=CityLifeState.RepairWork.RESTORE_BLOCK
+                    ||!source.id().equals(job.facility))continue;
+            for(int index=job.cursor;index<job.blocks.size();index++){
+                if(job.paidAhead.contains(index))continue;
+                var record=job.blocks.get(index);
+                if(!record.position().equals(position))continue;
+                var required=required(source,terminal,CityReconstruction.restore(record));
+                if(required!=null&&required.item()==Items.LECTERN)return true;
+            }
+        }
+        return false;
+    }
+    /** Only current finite finished hardware, never general materials or
+     * later records, can use the emergency sale. The original live work
+     * and storage predicates still authorize each individual replacement. */
+    static boolean emergencyIntakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
+        if(!java.util.Set.of("minecraft:crafting_table","minecraft:furnace","minecraft:lectern").contains(item))return false;
+        return terminalRecoveryPending(level,state,source)&&intakeDemand(level,state,source,item)==1;
     }
     /** One current actual missing hardware item may use the existing funded
      * supplier intake. No raw recipe can manufacture its own missing bench,

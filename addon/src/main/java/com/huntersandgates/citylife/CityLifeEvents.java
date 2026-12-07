@@ -119,12 +119,11 @@ public final class CityLifeEvents {
             event.setCanceled(true);
             var source=plan.repairSupplier().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
             if(source!=null&&source.municipalWorkshopAssetRepair()&&city!=null
-                    &&MunicipalWorkshopAssets.terminalRecoveryDemand(level,city,source)){
-                if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()
-                        &&player.getMainHandItem().is(net.minecraft.world.item.Items.LECTERN)){
+                    &&MunicipalWorkshopAssets.terminalRecoveryPending(level,city,source)){
+                if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
                     var result=MunicipalSupplyIntake.recoverTerminalStock(player,source.id());
                     player.displayClientMessage(Component.literal(result.message()),true);
-                }else player.displayClientMessage(Component.literal("Terminal damaged: crouch-use this stock barrel with one plain lectern to sell a needed replacement for 12 gold."),true);
+                }else player.displayClientMessage(Component.literal("Terminal damaged: crouch-use this stock barrel with the current needed plain crafting table, furnace or lectern. Other materials still require the original terminal."),true);
             }else player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);
             return;
         }

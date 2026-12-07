@@ -420,6 +420,72 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                 new net.minecraft.world.item.context.UseOnContext(player,InteractionHand.MAIN_HAND,hit));
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void orderedWorkshopDamageCanRecoverIntakeWithoutSkippingAnyRepair(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var furnace=MunicipalOreYard.furnace(f.source);var bench=bench(f.source);var terminal=f.source.terminal();
+            var locker=MunicipalRepairSupply.locker(f.source);
+            var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));
+            seller.player.setShiftKeyDown(true);
+            CityReconstruction.observe(f.level,List.of(furnace,bench,terminal));
+            var job=pending(f,furnace);var originalId=job.id();var records=List.copyOf(job.blocks());
+            h.assertTrue(f.state.repairs().size()==1&&records.size()==3
+                    &&records.stream().map(CityLifeState.RepairBlock::block).toList().equals(List.of("minecraft:furnace","minecraft:crafting_table","minecraft:lectern")),
+                    "A mixed incident preserves one original ordered record with its intake terminal last");
+            for(var position:List.of(furnace,bench,terminal))f.level.setBlock(position,Blocks.AIR.defaultBlockState(),18);
+            f.advance();
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LECTERN,2));
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==2,
+                    "A future terminal record cannot bypass the current furnace or reserve premature stock");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_INGOT,8));
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet,
+                    "Recorded terminal loss does not create general material intake or payments");
+            var positions=List.of(furnace,bench,terminal);
+            var items=List.of(Items.FURNACE,Items.CRAFTING_TABLE,Items.LECTERN);
+            long[] prices={16,4,12};long purchased=0;
+            for(int i=0;i<positions.size();i++){
+                var item=items.get(i);var point=positions.get(i);
+                seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item,2));
+                purchased+=prices[i];
+                h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                        &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,item)==1
+                        &&f.state.publicBalance(0)==before.treasury()-purchased-i
+                        &&PlayerGuildFunds.balance(seller.player)==wallet+purchased,
+                        "One exact current hardware input enters the surviving stock at its original quote");
+                h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                        &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,item)==1,
+                        "An existing replacement reservation denies replay of the emergency sale");
+                f.at(f.source,point);f.advance();
+                h.assertTrue(job.cursor()==i+1&&job.restored()==i+1&&count(f.origin,item)==0
+                        &&job.blocks().equals(records)&&job.id().equals(originalId),
+                        "The same engineer consumes the actual material and advances exactly one original record");
+                if(i<positions.size()-1){
+                    h.assertTrue(f.level.getBlockState(terminal).isAir()&&!job.complete(),
+                            "Restoring earlier hardware does not pretend the terminal is restored");
+                    job=f.checkpoint(job);
+                    h.assertTrue(job.id().equals(originalId)&&job.blocks().equals(records)&&job.cursor()==i+1,
+                            "Saved decoding retains the original ordered paid prefix and remaining dependency");
+                }
+            }
+            var after=accounts(f);
+            h.assertTrue(job.complete()&&job.repairWorker()==null&&job.repairCargo()==null
+                    &&f.level.getBlockEntity(furnace) instanceof FurnaceBlockEntity restoredFurnace&&restoredFurnace.isEmpty()
+                    &&f.level.getBlockState(bench).is(Blocks.CRAFTING_TABLE)
+                    &&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restoredTerminal&&restoredTerminal.getBook().isEmpty()
+                    &&after.treasury()==before.treasury()-35&&after.cash()+after.wages()==before.cash()+before.wages()+3
+                    &&after.wages()==before.wages()+45&&after.workerGold()==before.workerGold()+45
+                    &&after.sales()==before.sales()&&count(f.origin,Items.GOLD_INGOT)==5
+                    &&after.total()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet,
+                    "Three real replacements restore the complete original order with three fees, one ordinary wage and conserved funds");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LECTERN));
+            f.advance();h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(after),"Restored terminal closes emergency intake without a second payment");
+        }h.succeed();
+    }
+
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}
     private static Accounts accounts(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
         var company=f.company();return new Accounts(f.state.publicBalance(0),f.state.totalGold(),company.cash(),company.totalSales(),company.totalWages(),f.worker.gold());

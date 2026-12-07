@@ -76,6 +76,17 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// These five Citylife holders exercise actual native Automobility vehicle
+// bodies. Their 19 required cases belong to the full Society/transport profile,
+// not the intentional no-transport profile. Keep the explicit list narrow:
+// ordinary Citylife, walking, housing-policy and reconstruction tests remain.
+def citylifeNativeTransportHolders = [
+    'NativeSocietyRoadArrivalGameTests',
+    'NativeSocietyRoadBoardingGameTests',
+    'NativeSocietyRoadFinalApproachGameTests',
+    'NativeSocietyRoadRestoredGenerationGameTests',
+    'NativeSocietyHousingJourneyGameTests'
+] as Set
 // Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
 def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
@@ -267,7 +278,12 @@ sourceSets {
         // sources yet; combined trees must compile and execute the fixture.
         if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
-        if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
+        if (!transportRuntime) {
+            java.exclude '**/NativeTransport*GameTests.java'
+            citylifeNativeTransportHolders.each { holder ->
+                java.exclude "**/${holder}.java"
+            }
+        }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
@@ -1465,6 +1481,14 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
             match.group(1) + '.' + source.name.substring(0, source.name.length() - '.java'.length())
         }.sort()
         if (holders.isEmpty()) throw new GradleException('The selected runtime has no GameTest holders.')
+        // Verify both sides of the optional capability boundary. A full pack
+        // must keep the original physical fixtures; absence cannot discover
+        // their bodies or silently count missing required transport tests.
+        def admittedCitylifeTransport = holders.collect { it.substring(it.lastIndexOf('.') + 1) }
+                .findAll { citylifeNativeTransportHolders.contains(it) } as Set
+        def requiredCitylifeTransport = (transportRuntime && !withoutSociety) ? citylifeNativeTransportHolders : ([] as Set)
+        if (admittedCitylifeTransport != requiredCitylifeTransport)
+            throw new GradleException("Citylife native transport holder mismatch in ${gameTestProfile}: expected=${requiredCitylifeTransport}, actual=${admittedCitylifeTransport}")
         def classes = sourceSets.gameTest.java.destinationDirectory.get().asFile
         def expected = sourceSets.gameTest.java.files.collect { source ->
             def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/

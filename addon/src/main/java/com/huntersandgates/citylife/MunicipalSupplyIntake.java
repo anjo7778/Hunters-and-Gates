@@ -72,7 +72,8 @@ public final class MunicipalSupplyIntake {
     private static Sale prepare(ServerPlayer player,String facility){
         return prepare(player,facility,false);
     }
-    /** Explicit emergency intake for the current original workshop hardware.
+    /** Explicit emergency intake for the current original workshop hardware
+     * or the exact final missing ingredient of a feasible finite recipe.
      * A missing recorded terminal is never a general warehouse-sale permission. */
     private static Sale prepare(ServerPlayer player,String facility,boolean emergency){
         var level=player.serverLevel();
@@ -94,21 +95,36 @@ public final class MunicipalSupplyIntake {
         var held=player.getMainHandItem();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
-        if(emergency&&!MunicipalWorkshopAssets.emergencyIntakeDemand(level,state,source,item))return null;
+        var before=MunicipalRawSupply.snapshot(barrel);
+        boolean emergencyHardware=emergency&&MunicipalWorkshopAssets.emergencyIntakeDemand(level,state,source,item);
+        if(emergency&&!emergencyHardware&&!MunicipalWorkshopAssets.terminalRecoveryPending(level,state,source))return null;
         long unit=RepairMaterialPolicy.intakePrice(item);
         if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
         if(unit<=0&&(CityDevelopment.intakeDemand(level,state,source,item)>0
                 ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
-        if(unit<=0)return null;
-        var before=MunicipalRawSupply.snapshot(barrel);
-        int needed=emergency?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem()))
+        int needed=emergency?emergencyHardware?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem())):0
                 :demand(level,state,source,before,held,item);
+        boolean exactIngredient=false;
+        // Preserve every ordinary and finished-hardware quote. Only when
+        // none exists may the scoped last-input path authorize a purchase.
+        if(!emergencyHardware&&(needed<=0||unit<=0)){
+            unit=MunicipalRepairProduction.workshopInputPrice(item);
+            if(unit>0){
+                needed=MunicipalRepairProduction.workshopInputOffer(level,state,source,before,held);
+                exactIngredient=needed>0;
+            }else needed=0;
+        }
+        if(unit<=0||needed<=0)return null;
         // Preserve a small working treasury reserve and the existing external
         // outflow bound. No second city budget or alternate payment account.
         long budget=Math.max(0,state.publicBalance(source.countryId())-100);
         budget=Math.min(budget,CityLifeState.MAX_MONEY-state.externalOutflow);
         int max=(int)Math.min(Math.min(16,held.getCount()),Math.min(needed,budget/unit));
+        // A partial last-ingredient purchase would not unlock the proven
+        // recipe. Deny it rather than spending funds on a speculative prefix.
+        if(exactIngredient&&max!=needed)return null;
         for(int count=max;count>0;count--){
+            if(exactIngredient&&count!=needed)break;
             var after=new ArrayList<>(before);
             if(MunicipalRawSupply.insert(after,held.copyWithCount(count)))
                 return new Sale(new Quote(true,item,count,count*unit,"Current municipal work: "+count+" × "+item+" for "+(count*unit)+" gold."),
@@ -129,8 +145,9 @@ public final class MunicipalSupplyIntake {
         return settle(player,facility,sale);
     }
     /** Server interaction only: crouch-use the surviving original locker
-     * with the current needed plain hardware while the recorded terminal is
-     * missing. Native wallet, reserve and stock transaction are unchanged. */
+     * with the current needed plain hardware or its final missing ingredient
+     * while the recorded terminal is missing. Native wallet, reserve and
+     * stock transaction are unchanged. */
     public static Outcome recoverTerminalStock(ServerPlayer player,String facility){
         var sale=prepare(player,facility,true);
         return sale==null?CityLifeService.fail("No eligible funded emergency workshop replacement for the current recorded repair."):settle(player,facility,sale);

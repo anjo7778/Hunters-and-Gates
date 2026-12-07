@@ -72,12 +72,16 @@ final class MunicipalRepairProduction {
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null||barrel.getContainerSize()!=27
                 ||mergeIntermediate&&spec!=RepairProductionPlan.Recipe.OAK_PLANKS)return null;
+        var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
+        var after=singleRecipeBatch(level,spec,before,mergeIntermediate);
+        return after==null?null:new Batch(barrel,before,after);
+    }
+    private static List<ItemStack> singleRecipeBatch(ServerLevel level,RepairProductionPlan.Recipe spec,
+                                                      List<ItemStack> before,boolean mergeIntermediate){
         Item input=item(spec.input),output=item(spec.product);
         var result=nativeResult(level,spec);if(result.isEmpty())return null;
-        List<ItemStack> before=new ArrayList<>();List<RepairProductionPlan.Slot> slots=new ArrayList<>();
-        for(int i=0;i<barrel.getContainerSize();i++){
-            var stack=barrel.getItem(i).copy();before.add(stack);slots.add(describe(stack,input,output));
-        }
+        var slots=new ArrayList<RepairProductionPlan.Slot>();
+        for(var stack:before)slots.add(describe(stack,input,output));
         // Finished work material is collected first. Only the bounded current
         // recipe prerequisite may merge another full native plank batch.
         if(!mergeIntermediate&&slots.stream().anyMatch(s->s.kind()==RepairProductionPlan.Kind.PRODUCT))return null;
@@ -93,7 +97,7 @@ final class MunicipalRepairProduction {
                 case PRODUCT->result.copyWithCount(slot.count());
             });
         }
-        return new Batch(barrel,List.copyOf(before),List.copyOf(after));
+        return List.copyOf(after);
     }
     /** At most one native batch for an already selected work product. The
      * only prerequisite edge is final oak recipe -> planks -> actual oak log;
@@ -202,6 +206,10 @@ final class MunicipalRepairProduction {
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null||barrel.getContainerSize()!=27)return null;
         var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
+        var after=terminalFirstBatch(level,before);
+        return after==null?null:new Batch(barrel,before,after);
+    }
+    private static List<ItemStack> terminalFirstBatch(ServerLevel level,List<ItemStack> before){
         if(MunicipalRawSupply.count(before,Items.LECTERN)>0)return null;
         List<ItemStack> current=before,first=null;
         for(int step=0;step<6;step++){
@@ -215,7 +223,7 @@ final class MunicipalRepairProduction {
             var after=terminalBatch(level,current,next);
             if(after==null)return null;
             if(first==null)first=after;
-            if(next==TerminalRecipe.LECTERN)return new Batch(barrel,before,first);
+            if(next==TerminalRecipe.LECTERN)return first;
             current=after;
         }
         return null;
@@ -223,8 +231,8 @@ final class MunicipalRepairProduction {
     /** Only current missing original furnace or intake-terminal hardware
      * may be produced at the surviving original bench. Production is not
      * a courier transaction or a completed repair. */
-    private static Batch workshopHardwareBatch(ServerLevel level,CityLifeState state,RepairJob job,
-                                              InfrastructurePlan.Facility source){
+    private static Item workshopHardwareRequired(ServerLevel level,CityLifeState state,RepairJob job,
+                                                  InfrastructurePlan.Facility source){
         if(source==null||!source.municipalWorkshopAssetRepair()||job==null
                 ||state.repairs.get(job.id)!=job||job.complete()||job.writing||job.repairCargo!=null
                 ||job.work!=RepairWork.RESTORE_BLOCK||job.supportState()||job.paidAhead.contains(job.cursor)
@@ -237,9 +245,56 @@ final class MunicipalRepairProduction {
         if(required==null||(required.item()!=Items.FURNACE&&required.item()!=Items.LECTERN)
                 ||MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))!=null)
             return null;
-        return required.item()==Items.FURNACE
+        return required.item();
+    }
+    private static Batch workshopHardwareBatch(ServerLevel level,CityLifeState state,RepairJob job,
+                                              InfrastructurePlan.Facility source){
+        var required=workshopHardwareRequired(level,state,job,source);
+        if(required==null)return null;
+        return required==Items.FURNACE
                 ?prepare(level,state,source,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,false)
                 :prepareLectern(level,state,source);
+    }
+    private static boolean completeHardwarePath(ServerLevel level,Item required,List<ItemStack> stock){
+        if(required==Items.FURNACE)return singleRecipeBatch(level,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,stock,false)!=null;
+        return required==Items.LECTERN&&terminalFirstBatch(level,stock)!=null;
+    }
+    /** Local provisional recovery-only quotes, not general market prices.
+     * Existing ordinary input prices take precedence; the new three quotes
+     * cost no more than the corresponding finished hardware. */
+    static long workshopInputPrice(String item){
+        return switch(item){
+            case "minecraft:cobblestone","minecraft:oak_slab"->1;
+            case "minecraft:book"->2;
+            case "minecraft:oak_log","minecraft:oak_planks","minecraft:bookshelf"->RepairMaterialPolicy.intakePrice(item);
+            default->0;
+        };
+    }
+    /** Admit only the smallest actual offered quantity which turns a blocked
+     * current hardware demand into a complete finite recipe path. This is a
+     * read-only admission check, never an inventory or labor transaction. */
+    static int workshopInputOffer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                  List<ItemStack> stock,ItemStack held){
+        if(state==null||state.reconstructionCommit||source==null||!source.municipalWorkshopAssetRepair()
+                ||!level.getServer().isSameThread()||!station(level,source)
+                ||MunicipalRepairSupply.storage(level,state,source)==null||stock.size()!=27
+                ||held.isEmpty()||!MunicipalRepairSupply.matches(held,held.getItem())
+                ||held.getCount()>held.getMaxStackSize())return 0;
+        var offered=held.getItem();
+        int limit=offered==Items.COBBLESTONE?8:offered==Items.OAK_PLANKS?9:offered==Items.OAK_SLAB?4:
+                offered==Items.OAK_LOG||offered==Items.BOOK?3:offered==Items.BOOKSHELF?1:0;
+        if(limit==0)return 0;
+        for(var job:state.repairs.values()){
+            var required=workshopHardwareRequired(level,state,job,source);
+            if(required==null||(required==Items.FURNACE)!=(offered==Items.COBBLESTONE)
+                    ||MunicipalRawSupply.count(stock,required)>0||completeHardwarePath(level,required,stock))continue;
+            for(int count=1;count<=Math.min(limit,held.getCount());count++){
+                var after=new ArrayList<>(stock);
+                if(!MunicipalRawSupply.insert(after,held.copyWithCount(count)))continue;
+                if(completeHardwarePath(level,required,after))return count;
+            }
+        }
+        return 0;
     }
     static boolean workshopHardwareAvailable(ServerLevel level,CityLifeState state,RepairJob job,
                                               InfrastructurePlan.Facility source){

@@ -123,7 +123,7 @@ public final class CityLifeEvents {
                 if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
                     var result=MunicipalSupplyIntake.recoverTerminalStock(player,source.id());
                     player.displayClientMessage(Component.literal(result.message()),true);
-                }else player.displayClientMessage(Component.literal("Terminal damaged: crouch-use this stock barrel with the current needed plain crafting table, furnace or lectern. Other materials still require the original terminal."),true);
+                }else player.displayClientMessage(Component.literal("Terminal damaged: crouch-use this stock barrel with the current needed plain hardware or the exact missing ingredient that completes its workshop recipe. Unrelated materials are refused."),true);
             }else player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);
             return;
         }

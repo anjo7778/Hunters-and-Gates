@@ -424,3 +424,41 @@ Declared endpoints do not prove a traveled route or a fresh native restart.
 No local compilation or new native pass is claimed. No raw resource acquisition,
 automatic barrel replacement or combined-city acceptance follows. Parent
 branches, main, installed modpack and existing saves are unchanged.
+
+
+## Recovery-only last-ingredient intake — successor review
+
+Stacked on exact PR #277 head `d148bd3e71b5449cd3c8f947b7091df38a6921b7`.
+The #272 compatibility workflow passed, but all four recent focused native
+workflows remain queued. No new baseline native qualification is claimed.
+
+The existing supplier intake may buy the smallest actual offered quantity of
+one missing ingredient that makes the current canonical furnace or terminal
+repair's complete finite production path feasible. The normal terminal and
+restricted crouch-use emergency stock interaction both reuse their existing
+owner, real player wallet, treasury reserve, capacity, custody and stale
+quote checks. Ordinary and finished-hardware quotes keep priority; this
+fallback does not authorize general material intake. Emergency admission
+still requires a retained unpaid original terminal record and actual missing
+terminal. A ready recipe, finished stock, unrelated ingredient, missing
+other prerequisite, modified item, insufficient offered quantity, unavailable
+bench, unsafe worksite or insufficient funding denies this exact fallback.
+The entire required quantity must fit and be affordable, rather than buying
+a speculative partial prefix. A purchase alone never crafts or restores
+anything. Existing attended production and paid placement own those effects.
+
+The provisional recovery-only cobblestone and oak slab quotes are one gold
+per item, and books two gold. Existing log, plank and bookshelf quotes are
+retained. No global market price, currency, autonomous mine, new stock owner
+or resource generation is introduced. This is player-assisted procurement
+of real missing inputs, not autonomous material acquisition or recovery of a
+lost supplier barrel. No fallback can operate without the actual original
+native storage. Independent storage recovery needs a separately admitted
+real source and preserved custody; the previous contribution path remains.
+
+Two additional focused native components cover denied partial, modified and
+unrelated inputs; exact funded emergency book intake and ordinary furnace
+cobblestone intake; quote replay refusal; actual subsequent engineer recipe
+and pristine restoration; total funds conservation. The eight earlier cases
+remain required. No fresh compilation, native pass, naturally walked route or
+new process restart is claimed. Main, parents, installation and saves untouched.

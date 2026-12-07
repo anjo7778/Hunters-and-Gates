@@ -46,6 +46,9 @@ def hunterLifeDiagnosticRoles = [
         'hunterlife-crime': ['mca-crime', 'playerrevive', 'creativecore', 'minecraft-comes-alive-reborn']
 ]
 def hunterLifeDiagnostic = hunterLifeDiagnosticRoles.containsKey(slrAddonTrial)
+def mcaPopulationTrial = providers.gradleProperty('mcaPopulationTrial').map { it.toBoolean() }.getOrElse(false)
+if (mcaPopulationTrial && slrAddonTrial != 'hunterlife-mca')
+    throw new GradleException('MCA population recovery uses only the exact isolated MCA provider profile.')
 def slrAddonRoles = ['off': [], 'auras': ['Auras'], 'hunterlife': ['HunterLife'], 'both': ['Auras', 'HunterLife']]
 hunterLifeDiagnosticRoles.keySet().each { slrAddonRoles[it] = [] }
 if (!slrAddonRoles.containsKey(slrAddonTrial)) throw new GradleException('Unknown SLR addon trial.')
@@ -282,7 +285,7 @@ if ((slrAddonTrialEnabled || slrSlsPresentationTrial) && (withoutSociety || city
         currencyRuntime || currencyTestsOnly || currencyCandidate || taczCandidate != null ||
         shaderTestRuntime || clientSmokeGallery != null || currencyBackend != 'preserve'))
     throw new GradleException('First qualify SLR addons against the unchanged full pack, separately from other experimental runtimes.')
-def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey + (mcaPopulationTrial ? '-population-recovery' : '') : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
         currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
@@ -800,6 +803,14 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
             }
         }
         prepareCurrencyEnvironment(directory)
+        if (mcaPopulationTrial) {
+            // Explicit, isolated first-login policy; keep ordinary MCA conversion on.
+            // Never overwrite a retained runtime config or a managed override.
+            def mcaConfig = new File(directory, 'config/mca.json')
+            if (mcaConfig.exists()) throw new GradleException('Use a fresh disposable MCA population recovery directory.')
+            mcaConfig.parentFile.mkdirs()
+            mcaConfig.setText('{"version":2,"launchIntoDestiny":false,"overwriteOriginalVillagers":true}\n', 'UTF-8')
+        }
     }
 }
 

@@ -70,6 +70,23 @@ public final class FoodRuntime {
         return ACTIVE.computeIfAbsent(server,key->key.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(FoodSavedData::new,FoodSavedData::load),FoodSavedData.NAME));
     }
+    /**
+     * Read the existing food identity, including a view being added for the
+     * first time. The saved citizen is authoritative; the caller must also
+     * authenticate the vanilla food body marker. Never allocate a new ledger,
+     * change a citizen, or treat a native Hunter/player as a food villager.
+     */
+    public static boolean ownsNativeVillager(ServerLevel level, UUID id){
+        if(level==null||id==null||!level.getServer().isSameThread())return false;
+        var server=level.getServer();
+        var saved=ACTIVE.get(server);
+        if(saved==null) saved=server.overworld().getDataStorage().get(
+                new SavedData.Factory<>(FoodSavedData::new,FoodSavedData::load),FoodSavedData.NAME);
+        if(saved==null||!saved.healthy()||saved.nativeHunters.contains(id))return false;
+        var citizen=saved.economy.citizen(id);
+        return citizen!=null&&citizen.kind()!=FoodEconomy.CitizenKind.PLAYER
+                &&citizen.position().dimension().equals(level.dimension().location().toString());
+    }
     public static boolean enabled(MinecraftServer server){
         if(server==null||!server.isSameThread())return false;
         var saved=ACTIVE.get(server);return saved!=null&&saved.healthy()&&saved.settings.enabled();

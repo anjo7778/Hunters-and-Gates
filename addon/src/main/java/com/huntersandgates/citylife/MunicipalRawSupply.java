@@ -143,6 +143,8 @@ final class MunicipalRawSupply {
         if(spec.input.equals(offered))return spec.inputCount;
         if(!level.getServer().isSameThread()||!source.municipalOreSupplier()
                 ||MunicipalRepairSupply.storage(level,state,source)==null)return 0;
+        if("minecraft:iron_pickaxe".equals(offered))
+            return toolIntakeTarget(level,state,source,stock,spec);
         Item required=BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input));
         Item raw=required==Items.IRON_INGOT?Items.RAW_IRON:required==Items.COPPER_INGOT?Items.RAW_COPPER:Items.AIR;
         if(raw==Items.AIR||!recipe(level,raw))return 0;
@@ -156,6 +158,19 @@ final class MunicipalRawSupply {
         int loaded=(input.isEmpty()||queued>0)&&MunicipalRepairSupply.matches(fuel,Items.COAL)?fuel.getCount():0;
         return RepairMaterialPolicy.upstreamTarget(spec,offered,missing,queued,ready,loaded);
     }
+    /** The lost-tool bootstrap is limited to the admitted workshop-asset
+     * policy. A copied prospective inventory is only a capacity/admission
+     * calculation: it never issues a tool, claims ore or advances work. */
+    private static int toolIntakeTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                        List<ItemStack> stock,RepairProductionPlan.Recipe spec){
+        if(!source.municipalWorkshopAssetRepair()||toolSlot(stock)>=0
+                ||!MunicipalRepairProduction.supportsNativeRecipe(level,source,spec)
+                ||count(stock,BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.product)))>0)return 0;
+        var prospective=new ArrayList<>(stock);
+        if(!insert(prospective,new ItemStack(Items.IRON_PICKAXE)))return 0;
+        var candidate=task(level,state,source,spec,prospective);
+        return candidate!=null&&candidate.kind()==Kind.MINE?1:0;
+    }
     /** Read-only priority; actual output collection precedes feeding, and an
      * in-progress native furnace never acquires another item type. */
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
@@ -167,7 +182,10 @@ final class MunicipalRawSupply {
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null)return null;
-        var stock=snapshot(barrel);
+        return task(level,state,source,spec,snapshot(barrel));
+    }
+    private static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                             RepairProductionPlan.Recipe spec,List<ItemStack> stock){
         Item required=BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input));
         int missing=spec.inputCount-count(stock,required);
         if(missing<=0)return null;

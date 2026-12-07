@@ -57,6 +57,11 @@ final class MunicipalRepairProduction {
                 ||nativeRecipe.getRemainingItems(nativeInput).stream().anyMatch(stack->!stack.isEmpty()))return ItemStack.EMPTY;
         return result;
     }
+    /** Physical original bench and exact registered recipe, independent of
+     * whether its current input inventory can already execute the batch. */
+    static boolean supportsNativeRecipe(ServerLevel level,InfrastructurePlan.Facility source,RepairProductionPlan.Recipe spec){
+        return level.getServer().isSameThread()&&spec!=null&&station(level,source)&&!nativeResult(level,spec).isEmpty();
+    }
     private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         return prepare(level,state,source,product,false);
     }

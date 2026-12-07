@@ -34,6 +34,7 @@ GROUPS = {
         'destroyedSourceLockerHasNoHardwareBootstrapOrInventoryReplay',
         'missingTerminalAllowsOnlyInPersonFundedStockRecovery',
         'donatedStockBarrelUsesNativePlacementWithoutReplayingLostContents',
+        'missingMiningToolRequiresCurrentReachableFiniteOreDemand',
     ),
 }
 MAX_XML = 1_048_576

@@ -415,6 +415,62 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch="huntersgates_workshop_tool_recovery",timeoutTicks=240)
+    public static void missingMiningToolRequiresCurrentReachableFiniteOreDemand(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var player=seller.player;
+            player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_PICKAXE));
+            var ore=MunicipalOreYard.cells(f.source).stream().filter(c->c.resource()==MunicipalOreYard.Resource.IRON).findFirst().orElseThrow();
+            author(f,ore.position());
+            var rules=f.level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
+            boolean originalGrief=rules.get();
+            rules.set(true,f.level.getServer());
+            try{
+                f.origin.setItem(1,new ItemStack(Items.IRON_INGOT,2));
+                f.origin.setItem(2,new ItemStack(Items.COAL));
+                h.assertTrue(!MunicipalSupplyIntake.quote(player,f.source.id()).available(),
+                        "Without current funded work, a remaining ore cell cannot create a tool purchase");
+                var job=f.dry(f.tanks.getFirst());f.advance();
+                var before=accounts(f);long wallet=PlayerGuildFunds.balance(player);
+                var quote=MunicipalSupplyIntake.quote(player,f.source.id());
+                h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==14&&quote.item().equals("minecraft:iron_pickaxe"),
+                        "One current bucket batch missing one ingot can request one actual plain replacement tool");
+                var worn=new ItemStack(Items.IRON_PICKAXE);worn.setDamageValue(1);
+                f.origin.setItem(0,worn);
+                h.assertTrue(!MunicipalSupplyIntake.quote(player,f.source.id()).available(),
+                        "An existing usable worn native tool suppresses duplicate procurement");
+                f.origin.setItem(0,ItemStack.EMPTY);
+                var furnace=(FurnaceBlockEntity)f.level.getBlockEntity(MunicipalOreYard.furnace(f.source));
+                furnace.setItem(0,new ItemStack(Items.RAW_IRON));
+                h.assertTrue(!MunicipalSupplyIntake.quote(player,f.source.id()).available(),
+                        "Actual queued raw input and stored fuel make a new mining tool unnecessary");
+                furnace.setItem(0,ItemStack.EMPTY);
+                rules.set(false,f.level.getServer());
+                h.assertTrue(!MunicipalSupplyIntake.quote(player,f.source.id()).available(),
+                        "Native mob griefing permission is not bypassed by a tool quote");
+                rules.set(true,f.level.getServer());
+                var pos=bench(f.source);
+                f.level.setBlock(pos,Blocks.AIR.defaultBlockState(),18);
+                try{h.assertTrue(!MunicipalSupplyIntake.quote(player,f.source.id()).available(),
+                        "A missing actual original recipe bench cannot authorize a speculative tool");}
+                finally{author(f,pos);}
+                h.assertTrue(accounts(f).equals(before)&&PlayerGuildFunds.balance(player)==wallet
+                        &&player.getMainHandItem().is(Items.IRON_PICKAXE)
+                        &&f.state.municipalOreMask(f.source.id())==0,
+                        "Quote controls do not extract ore, pay wages or consume a tool");
+                h.assertTrue(MunicipalSupplyIntake.sell(player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                        &&player.getMainHandItem().isEmpty()&&count(f.origin,Items.IRON_PICKAXE)==1
+                        &&!job.complete()&&f.state.municipalOreMask(f.source.id())==0,
+                        "The existing sale path transfers exactly one real tool into the original stock without claiming any mining or water work");
+                h.assertTrue(!MunicipalSupplyIntake.sell(player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                        &&PlayerGuildFunds.balance(player)==wallet+14&&f.state.publicBalance(0)==before.treasury()-14
+                        &&f.state.totalGold()+PlayerGuildFunds.balance(player)==before.total()+wallet,
+                        "The original public account pays once and joined money remains conserved");
+            }finally{rules.set(originalGrief,f.level.getServer());}
+        }h.succeed();
+    }
+
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}
     private static Accounts accounts(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
         var company=f.company();return new Accounts(f.state.publicBalance(0),f.state.totalGold(),company.cash(),company.totalSales(),company.totalWages(),f.worker.gold());

@@ -48,6 +48,9 @@ final class RepairMaterialPolicy {
             case "minecraft:copper_ingot"->2;
             case "minecraft:raw_copper","minecraft:redstone"->1;
             case "minecraft:coal"->2;
+            // Provisional finished-tool intake: three ingots plus wood and
+            // labor. Actual demand remains owned by the native ore planner.
+            case "minecraft:iron_pickaxe"->14;
             default->0;
         };
     }

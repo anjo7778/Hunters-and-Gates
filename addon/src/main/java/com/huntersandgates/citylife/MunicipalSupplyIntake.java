@@ -60,7 +60,8 @@ public final class MunicipalSupplyIntake {
             // Preserve earlier template quotes. The native ore-supplier
             // policy can account for its actual in-process iron/copper.
             if(source.municipalOreSupplier()&&spec!=null&&!spec.input.equals(item)
-                    &&(item.equals("minecraft:raw_iron")||item.equals("minecraft:raw_copper")||item.equals("minecraft:coal")))
+                    &&(item.equals("minecraft:raw_iron")||item.equals("minecraft:raw_copper")||item.equals("minecraft:coal")
+                        ||item.equals("minecraft:iron_pickaxe")))
                 desired=MunicipalRawSupply.intakeTarget(level,state,source,stock,spec,item);
             if(d.item().equals("minecraft:water_bucket")&&MunicipalWaterSupply.bucketNeeded(level,state,source)){
                 if(item.equals("minecraft:bucket"))desired=1;

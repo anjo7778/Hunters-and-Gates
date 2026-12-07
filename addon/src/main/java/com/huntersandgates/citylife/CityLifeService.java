@@ -570,6 +570,12 @@ public final class CityLifeService {
             return nativeExit!=null&&!body.isPassenger()&&!vehicle.getPassengers().contains(body)
                     &&body.position().equals(nativeExit)&&level.hasChunkAt(body.blockPosition());
         }
+        private boolean attendedTaxiEntrance(){
+            if(route.mode()!=TransportState.Mode.TAXI)return true;
+            var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
+            return destination!=null&&nativeExit!=null
+                    &&nativeExit.distanceToSqr(Vec3.atBottomCenterOf(destination.entrance()))<=16;
+        }
         /** An actual cancelled EntityMountEvent leaves the original ticket,
          * passenger marker and vehicle available to the existing boarding retry. */
         public boolean dismount(){
@@ -582,7 +588,7 @@ public final class CityLifeService {
         }
         public boolean readyToComplete(){
             CountryServer.requireThread(level.getServer());
-            return pending()&&detached();
+            return pending()&&detached()&&attendedTaxiEntrance();
         }
         /** Called immediately after the original pure complete-all loop, before
          * any other native passenger callback. Only its exact new final receipt
@@ -594,7 +600,7 @@ public final class CityLifeService {
                     route.duration(),ticket.paid(),ticket.refundable()-Math.min(ticket.refundable(),route.fare()),null,
                     ticket.cargo(),false,cycle);
             var currentVehicle=transport.vehicle(registration.id());
-            if(!owners()||!detached()||!expected.equals(transport.trip(ticket.id()))||!route.equals(transport.route(ticket.currentRoute()))
+            if(!owners()||!detached()||!attendedTaxiEntrance()||!expected.equals(transport.trip(ticket.id()))||!route.equals(transport.route(ticket.currentRoute()))
                     ||currentVehicle==null||!registration.entityId().equals(currentVehicle.entityId())
                     ||!registration.model().equals(currentVehicle.model()))return false;
             completed=true;

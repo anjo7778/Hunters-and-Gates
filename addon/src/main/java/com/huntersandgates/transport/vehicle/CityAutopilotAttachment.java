@@ -17,13 +17,20 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     private static final double MAX_TARGET_SPEED = .55;
     private Vec3 target;
     private boolean stop = true;
+    private double commandedTargetSpeed = MAX_TARGET_SPEED;
     private long commandUntil;
     private String stopReason = "no_command";
     private java.util.UUID blockingVehicle;
     public CityAutopilotAttachment(FrontAttachmentType<?> type, AutomobileEntity vehicle) { super(type, vehicle); }
     public void command(Vec3 destination, boolean stop) {
+        command(destination, stop, MAX_TARGET_SPEED);
+    }
+    /** A final approach is another expiring native input command, not a saved
+     * speed or new movement owner. Ordinary commands restore their own speed. */
+    void approachTerminal(Vec3 destination) { command(destination, false, .12); }
+    private void command(Vec3 destination, boolean stop, double targetSpeed) {
         if (!Double.isFinite(destination.x + destination.y + destination.z) || destination.distanceToSqr(automobile().position()) > 256*256) return;
-        target = destination; this.stop = stop; commandUntil = world().getGameTime() + 20;
+        target = destination; this.stop = stop; commandedTargetSpeed = targetSpeed; commandUntil = world().getGameTime() + 20;
     }
     @Override public void provideAlternativeInputs(AutomobileEntity vehicle, AutomobileEntity.Input input, Entity passenger) {
         input.clearInputs();
@@ -69,7 +76,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         float desired = (float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
         float error = Mth.wrapDegrees(desired-vehicle.getYRot());
         input.steering = Mth.clamp(error/38f,-1,1);
-        double targetSpeed = Math.abs(error)>35 ? .20 : Math.abs(error)>15 ? .32 : MAX_TARGET_SPEED;
+        double targetSpeed = Math.min(commandedTargetSpeed, Math.abs(error)>35 ? .20 : Math.abs(error)>15 ? .32 : MAX_TARGET_SPEED);
         input.accelerating = vehicle.getHSpeed() < targetSpeed;
         input.braking = vehicle.getHSpeed() > targetSpeed + .12;
         // Never request acceleration and braking together: native treats that as a stationary burnout.
@@ -85,10 +92,10 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     }
     public String stopReason() { return stopReason; }
     public java.util.UUID blockingVehicle() { return blockingVehicle; }
-    public String commandDescription() { return "target="+target+"/stop="+stop+"/until="+commandUntil; }
+    public String commandDescription() { return "target="+target+"/stop="+stop+"/until="+commandUntil+"/target_speed="+commandedTargetSpeed; }
     @Override public void tick() { super.tick(); updateTrackedAnimation(target == null || stop ? 2 : 1); }
     @Override public void writeNbt(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putInt("city_driver_schema",1); // Do not persist a stale command; saved trips supply their next local heading.
     }
-    @Override public void readNbt(CompoundTag tag, HolderLookup.Provider provider) { target=null;stop=true;commandUntil=0;blockingVehicle=null;stopReason="no_command"; }
+    @Override public void readNbt(CompoundTag tag, HolderLookup.Provider provider) { target=null;stop=true;commandedTargetSpeed=MAX_TARGET_SPEED;commandUntil=0;blockingVehicle=null;stopReason="no_command"; }
 }

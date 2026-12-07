@@ -26,7 +26,12 @@ final class NativeJourneyVillager extends Villager {
     private final ServerLevel serverLevel;
     private final CityLifeState city;
     private final List<Exit> exits=new ArrayList<>();
+    // Only joined successful mounts retain possible first-seat authority.
+    // Native vehicles may repeatedly try to pick up an ineligible nearby mob;
+    // those delegated denials need bounded diagnostics, never a seating slot.
     private final List<Boarding> boardings=new ArrayList<>();
+    private final List<Boarding> recentBoardings=new ArrayList<>();
+    private long boardingCalls,rejectedBoardings,unqualifiedBoardings;
     private sealed interface NativeMove permits Boarding,Exit {}
     private final List<NativeMove> nativeMoves=new ArrayList<>();
     private Boarding pendingBoarding;
@@ -96,8 +101,8 @@ final class NativeJourneyVillager extends Villager {
     @Override public boolean startRiding(Entity vehicle,boolean force){
         if(!observing||serverLevel==null||city==null||boardings==null||vehicle==null||getVehicle()==vehicle)
             return super.startRiding(vehicle,force);
-        if(boardings.size()>=LIMIT){observationError="Native boarding observation exceeds its explicit64-call bound";return super.startRiding(vehicle,force);}
-        Boarding boarding=new Boarding(vehicle);boardings.add(boarding);
+        boardingCalls++;
+        Boarding boarding=new Boarding(vehicle);
         try{boarding.captureBefore();}catch(RuntimeException failure){boarding.error="before: "+failure;}
         Consumer<EntityMountEvent> listener=event->{
             if(event.getLevel()==serverLevel&&event.getEntityMounting()==this&&event.getEntityBeingMounted()==vehicle&&event.isMounting()){
@@ -110,11 +115,19 @@ final class NativeJourneyVillager extends Villager {
         try{NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,EntityMountEvent.class,listener);listening=true;}
         catch(RuntimeException failure){boarding.error+=" event registration: "+failure;}
         try{return boarding.result=super.startRiding(vehicle,force);}finally{
-            try{
-                boarding.captureAfter();
-                if(boarding.mounted)pendingBoarding=boarding;
-            }catch(RuntimeException failure){boarding.error+=" after: "+failure;}
-            finally{if(listening)try{NeoForge.EVENT_BUS.unregister(listener);}catch(RuntimeException failure){boarding.error+=" event cleanup: "+failure;}}
+            try{boarding.captureAfter();}catch(RuntimeException failure){boarding.error+=" after: "+failure;}
+            finally{
+                if(listening)try{NeoForge.EVENT_BUS.unregister(listener);}catch(RuntimeException failure){boarding.error+=" event cleanup: "+failure;}
+                if(!boarding.result)rejectedBoardings++;
+                if(boarding.mounted){
+                    if(boardings.size()>=LIMIT){
+                        observationError="Native boarding observation exceeds its explicit64-joined-mount bound";
+                        pendingBoarding=null;
+                    }else{boardings.add(boarding);pendingBoarding=boarding;}
+                }else unqualifiedBoardings++;
+                if(recentBoardings.size()==4)recentBoardings.removeFirst();
+                recentBoardings.add(boarding);
+            }
         }
     }
 
@@ -214,8 +227,10 @@ final class NativeJourneyVillager extends Villager {
     Map<String,Object> observation(){
         var row=new LinkedHashMap<String,Object>();row.put("limit",LIMIT);row.put("calls",exits.size());row.put("consumed",consumed);
         row.put("error",observationError);row.put("last_frame",lastFrame);
-        row.put("boarding_calls",boardings.size());row.put("boarding_consumed",consumedBoardings);
-        row.put("recent_native_boardings",boardings.subList(Math.max(0,boardings.size()-4),boardings.size()).stream().map(Boarding::observation).toList());
+        row.put("boarding_calls",boardingCalls);row.put("boarding_consumed",consumedBoardings);
+        row.put("boarding_retained",boardings.size());row.put("boarding_rejected",rejectedBoardings);
+        row.put("boarding_unqualified",unqualifiedBoardings);row.put("boarding_diagnostic_limit",4);
+        row.put("recent_native_boardings",recentBoardings.stream().map(Boarding::observation).toList());
         row.put("large_position_writes",positionWrites);row.put("omitted_large_position_writes",omittedPositionWrites);
         row.put("recent_native_calls",exits.subList(Math.max(0,exits.size()-4),exits.size()).stream().map(Exit::observation).toList());return row;
     }

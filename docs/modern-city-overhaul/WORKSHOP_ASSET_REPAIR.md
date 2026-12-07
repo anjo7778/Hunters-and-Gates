@@ -134,8 +134,17 @@ or unrecorded-machine recovery is supplied here.
 
 ## Verification scope
 
-The new source has not yet received its integration compile or native execution
-result. The following controls are written; their existence is not a pass claim.
+The workshop increment at source
+`6a87604c5059f4c1c25f493c2d1f8e290d471c87` compiled with the full pack and
+passed all fourteen dedicated native component cases in a fresh process with
+normal world saving and exit code zero. The retained run is
+`workshop-assets-6a87604-28e83d8c`; its result XML SHA-256 is
+`21dc10da0fb7363eb8bb8e747af79e944e5bae702b64aeae32753c5fcbf3040a`.
+That source also passed 1,064 JVM tests in 253 suites and the native/client
+compilation and runtime-isolation checks. These results qualify that exact
+component source. Later movement, sleep, boarding and road-arrival changes
+require their own source-specific rerun; no whole-city or combined integration
+acceptance follows from the predecessor results.
 
 Nine `NativeSocietyWorkshopAssetRepairGameTests` cases cover finite stock and
 modified-item refusal, missing engineer attendance and funding, original save
@@ -157,7 +166,7 @@ than an artificial plain-JVM substitute.
 Separate `NativeSocietyWorkshopAssetDutyGameTests` controls exercise the original
 reconstruction entry point and development assignment owner for the sole-worker
 handover, retained project/cargo/account boundaries and reacquisition after
-repair. These controls are also pending source-specific execution.
+repair. They are included in the fourteen-case predecessor result above.
 
 These are bounded component fixtures. They explicitly author finite inputs and
 damage, and position an existing native engineer at the tested endpoint. One

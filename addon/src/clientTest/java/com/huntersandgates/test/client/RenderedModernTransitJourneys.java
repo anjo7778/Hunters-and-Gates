@@ -967,7 +967,8 @@ public final class RenderedModernTransitJourneys {
         boolean supported=BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,feet,
                 mc.player.getBbWidth(),mc.player.getBbHeight());
         if(!leg.railReturningToWaitingPad&&supported)return false;
-        if(!leg.railReturningToWaitingPad){
+        boolean recoveryStarted=!leg.railReturningToWaitingPad;
+        if(recoveryStarted){
             leg.railReturningToWaitingPad=true;
             LOG.info("Native rail waiting pad return {} from={} anchor={}",ride.name,feet,anchor);
         }
@@ -983,6 +984,8 @@ public final class RenderedModernTransitJourneys {
         // no stale world target or route across the lower track bed is retained.
         var target=BoardingApproachPath.overlappingSupportCenter(mc.level,mc.level::hasChunkAt,feet,anchor,
                 mc.player.getBbWidth(),mc.player.getBbHeight()).orElse(null);
+        if(recoveryStarted)LOG.info("Native rail waiting recovery target {} from={} height_reference={} actual_support_target={}",
+                ride.name,feet,anchor,target);
         if(!mc.player.onGround()||target==null)return true;
         if(feet.distanceToSqr(target)<=.25*.25&&supported){
             if(mc.player.getDeltaMovement().horizontalDistanceSqr()>.0025)return true;

@@ -1,0 +1,479 @@
+{
+  "label": "compile48",
+  "passed": false,
+  "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828",
+  "execution_commit": "173b067601e747b0ae1bcc8905e1e05c936a1c50",
+  "execution_commit_scope": "Archive invocation identity only; reused XML report origins are recorded separately.",
+  "execution_classification": {
+    "status": "failed_tests",
+    "basis": "Original XML contains recorded failure/error/skipped nodes."
+  },
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "qualification_changed_files": [
+    "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+    "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/IronBodyDevelopmentGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFrostDevelopmentGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyIronDevelopmentGameTests.java",
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+    "addon/src/test/java/com/huntersandgates/monarch/MonarchFrostRulesTest.java",
+    "powers/families/ice/abilities.json",
+    "powers/families/super_strength/abilities.json",
+    "tests/monarch_evidence_fixtures.py",
+    "tests/test_monarch_gallery.py",
+    "tools/monarch_development_evidence.py"
+  ],
+  "source_digest": "ab31efc4f7014aeabf9f3cc3927304f2544866e41455c0413950a6d17b3ec726",
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "xml_cases": 1116,
+  "xml_case_count_scope": "Observed preserved reports, not a fresh-execution count.",
+  "xml_reports_present": true,
+  "xml_report_count": 256,
+  "actually_executed_xml_cases": 1116,
+  "case_execution": {
+    "jvm": {
+      "gradle_task": {
+        "path": ":test",
+        "status": "FAILED",
+        "log_sha256": "ee395fe647ad31a8b3ef2aaf518918e753624d1d72c639afc567a6a15a655924",
+        "log_line": 356,
+        "log_text": "> Task :test FAILED"
+      },
+      "xml_reports": {
+        "file_count": 256,
+        "testcase_nodes": 1116,
+        "failure_nodes": 48,
+        "error_nodes": 0,
+        "skipped_nodes": 0
+      },
+      "fresh_case_execution_confirmed": true,
+      "executed_case_count": 1116,
+      "case_execution_commit": "173b067601e747b0ae1bcc8905e1e05c936a1c50",
+      "report_origin": {
+        "execution_commit": "173b067601e747b0ae1bcc8905e1e05c936a1c50",
+        "relation": "fresh_this_invocation"
+      },
+      "count_scope": "Observed XML cases are not automatically fresh execution; unknown report origins remain null."
+    },
+    "native": {
+      "gradle_task": {
+        "path": ":runGameTestServer",
+        "status": "UNOBSERVED",
+        "log_sha256": "ee395fe647ad31a8b3ef2aaf518918e753624d1d72c639afc567a6a15a655924"
+      },
+      "xml_reports": {
+        "file_count": 0,
+        "testcase_nodes": 0,
+        "failure_nodes": 0,
+        "error_nodes": 0,
+        "skipped_nodes": 0
+      },
+      "fresh_case_execution_confirmed": false,
+      "executed_case_count": 0,
+      "case_execution_commit": null,
+      "report_origin": {
+        "execution_commit": null,
+        "relation": "unresolved"
+      },
+      "count_scope": "Observed XML cases are not automatically fresh execution; unknown report origins remain null."
+    }
+  },
+  "xml_problems": [
+    {
+      "name": "categoryFallbackDoesNotEnableAPlannedPower()",
+      "kind": "failure",
+      "message": "java.lang.ExceptionInInitializerError"
+    },
+    {
+      "name": "sevenContributedSkillsHaveDistinctArtwork()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "eachCurrentFamilyHasDistinctValidArtwork()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "primordialDisciplineRejectsUnqualifiedTemporaryAndRepeatedEncounterOutcomes()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "everyAuthoredTransitionIsReachableWithoutAuthorityOrRankAndRetainsLegacyUnlocks()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.progression.PowerMasteryCatalog"
+    },
+    {
+      "name": "everyCertificateReferencesRegisteredSansAbilitiesAndUniqueIds()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.progression.PowerMasteryCatalog"
+    },
+    {
+      "name": "temporaryAndUnpressuredOutcomesCannotUnlockFrostConstruction()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: expected: <FamilyProgress[earned=MASTER, completed=[], evidence={}, legacyAbilities=[], lastOutcomeTick=-1]> but was: <FamilyProgress[earned=MASTER, completed=[], evidence={monarch_frost_guardians=ChallengeProgress[outcomes=1, lastTick=0, events=[59d65e6e-8475-4070-9012-b416fa2d2066], targets=[f4d8adbb-0bf5-424a-a35c-777077cb788e], encounters=[3750f77e-d16c-4003-a18d-bf9995b3e0f4], pairs=[3750f77e-d16c-4003-a18d-bf9995b3e0f4:f4d8adbb-0bf5-424a-a35c-777077cb788e]]}, legacyAbilities=[], lastOutcomeTick=0]>"
+    },
+    {
+      "name": "explicitAdoptionPreservesCustomizedAcquisitionIncludingZeroOddsAndReservations()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "malformedOrFutureMonarchSettingsFailWithoutWeakeningLegacyLimits()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "retiredAcquisitionCannotBeRestoredByAWeightWhileExistingHoldingsRemain()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "explicitFirstAdoptionMakesTheReducedDefaultRosterReachableWithoutRerollingSettings()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "legacyPoliciesRoundTripUnchangedAndAdoptionRetainsEveryRule()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "rejectsRarityStrengthCeilings()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "immutableDefinitions()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "staggeredSweepRejectsForeignAbilitiesAndNonoverlappingWindows()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "rejectsDuplicatesAndUnsupportedOperators()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "cataclysmRejectsMissingAllocationAndForeignPattern()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: node_count ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "existingNativeLearnedAndEquippedNamesRemainStable()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "requestedFamiliesKeepLegacyIdsWithSelectiveAuthorityWithoutRarityCeilings()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "supportsTwoHundredFamiliesWithoutJavaEnums()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "sansAdditionsKeepTheirExactLevelMasteryAndPlayerScope()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "rejectsExecutableAndOversizedParameters()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: count ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "trueAuthorityRequiresExplicitEligibility()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "familyExtensionSchemaParsesWithoutBootingMinecraftButRejectsForeignAndUnboundedData()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "wrongIdentityOrCancelCannotLeakDraftIntoLaterStartup()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "confirmedCreationDraftIsConsumedOnlyOnceByItsExactOwnerAndWorld()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "corruptNumericBooleanAndFutureSchemaFieldsAreRejected()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "persistenceRoundTripPreservesIndependentSettingsAndRetiredFamilies()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "strictJsonValidationBoundsDepthTokenCountAndNumericLiterals()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "settingsCannotGrantRestrictedTranscendenceOrImpossibleReservations()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "duplicateRootFamilyAndNestedNamesAreRejectedBeforeTreeNormalization()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "catalogGrowthAddsDefaultsWithoutReplacingPriorRules()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "mathematicallyExactIntegerNotationRemainsValid()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "defaultsProtectRestrictedFamiliesAndPreserveTheFourFamilyAcquisitionPool()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "settingsCannotActivateAnUnimplementedCatalogEntry()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "explicitStartsRespectAvailabilityButDoNotDependOnRandomPoolWeights()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "drawsAreStableAcrossCatalogAndSettingsOrder()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "probabilitiesUseTwoStagesAndRenormalizeOnlyEligibleBuckets()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "restrictedNpcOptInRemainsRequiredAfterRarityOrAvailabilityChanges()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "familyIdsRoundTripAndUnknownSavedIdsAreNotRerolled()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "fixedPopulationReflectsRareSansAndTheConfiguredFamilyWeights()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "automaticPoolStaysOriginalWhileEveryKitRemainsAssignable()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "unrelatedAssignmentsDoNotChangeAnExistingIdentity()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "versionOneAssignmentMatchesSavedReferenceVectors()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "bothIdentityHalvesAndTheWorldSeedAffectTheAssignment()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "missingIdentityCannotProduceAProfile()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NullPointerException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "everyFamilyHasAllFiveEarnableTransitionsWithoutAnAuthorityRequirement()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "authoredTacticsRejectUnqualifiedHitsRatherThanJustCountingCasts()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.progression.PowerMasteryCatalog"
+    }
+  ],
+  "files": [
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/command.json",
+      "original_bytes": 245,
+      "original_sha256": "9221d3a5116f0f077c38b7bad414919fa44c47b2aee6cb8feba657117a18941b",
+      "encoding": "original",
+      "path": "command.json",
+      "bytes": 245,
+      "sha256": "9221d3a5116f0f077c38b7bad414919fa44c47b2aee6cb8feba657117a18941b"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/diagnostic-summary.json",
+      "original_bytes": 1263,
+      "original_sha256": "a15ad0d3bf60c8bf3eb0d1efd8fe8f578ea8e1388a247703a948d0307492406c",
+      "encoding": "original",
+      "path": "diagnostic-summary.json",
+      "bytes": 1263,
+      "sha256": "a15ad0d3bf60c8bf3eb0d1efd8fe8f578ea8e1388a247703a948d0307492406c"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/filesystem-space-before.json",
+      "original_bytes": 129,
+      "original_sha256": "1641da86f40b84d412d6f35d77b98e67bc0e564f0711ac96b16557642a52e2e6",
+      "encoding": "original",
+      "path": "filesystem-space-before.json",
+      "bytes": 129,
+      "sha256": "1641da86f40b84d412d6f35d77b98e67bc0e564f0711ac96b16557642a52e2e6"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/gradle.log.compression.json",
+      "original_bytes": 967,
+      "original_sha256": "9195f8aa5fa657331b610ecf538d49d288f614fbf1a805f1ddff56a56b6575b9",
+      "encoding": "original",
+      "path": "gradle.log.compression.json",
+      "bytes": 967,
+      "sha256": "9195f8aa5fa657331b610ecf538d49d288f614fbf1a805f1ddff56a56b6575b9"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/gradle.log.gz",
+      "original_bytes": 4195,
+      "original_sha256": "036a7209929346b5f15968aacfd281231cd4ae179721ad3565d567b542c9ba75",
+      "encoding": "original",
+      "path": "gradle.log.gz",
+      "bytes": 4195,
+      "sha256": "036a7209929346b5f15968aacfd281231cd4ae179721ad3565d567b542c9ba75"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/local-native-runtime.gradle",
+      "original_bytes": 1066,
+      "original_sha256": "53b0d0f96b732fe806525415bdab59685e017d64004f4590c7c03f38a924c66b",
+      "encoding": "original",
+      "path": "local-native-runtime.gradle",
+      "bytes": 1066,
+      "sha256": "53b0d0f96b732fe806525415bdab59685e017d64004f4590c7c03f38a924c66b"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/owned-gradle-process.json",
+      "original_bytes": 57,
+      "original_sha256": "4d34c6db647d3db3add353b802eb7a27e91b1709135ccb8437a3cd2b56246d14",
+      "encoding": "original",
+      "path": "owned-gradle-process.json",
+      "bytes": 57,
+      "sha256": "4d34c6db647d3db3add353b802eb7a27e91b1709135ccb8437a3cd2b56246d14"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/owned-process-memory-summary.json",
+      "original_bytes": 1040,
+      "original_sha256": "b53fcbcf0469f0f8bb4eb5d339c97e6232860f9cfa4be37f4e374477177f6b5c",
+      "encoding": "original",
+      "path": "owned-process-memory-summary.json",
+      "bytes": 1040,
+      "sha256": "b53fcbcf0469f0f8bb4eb5d339c97e6232860f9cfa4be37f4e374477177f6b5c"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/owned-process-memory.jsonl",
+      "original_bytes": 2047,
+      "original_sha256": "b974c0fa6ec956a13af431b2341a0b7dd84f8d127e7a42e97455d4233f9ef19b",
+      "encoding": "lossless-gzip",
+      "path": "owned-process-memory.jsonl.gz",
+      "bytes": 355,
+      "sha256": "6cff256be96ed4e58a5ac61f64c1b614fb4191fba7047c1fb20a5ead5d5c4540"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/runtime-settings.json",
+      "original_bytes": 270,
+      "original_sha256": "4646170f52d380c9f7512cac033bfabd06f20004ff63f86fd7c9dca4e744cab1",
+      "encoding": "original",
+      "path": "runtime-settings.json",
+      "bytes": 270,
+      "sha256": "4646170f52d380c9f7512cac033bfabd06f20004ff63f86fd7c9dca4e744cab1"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/source-after.json.compression.json",
+      "original_bytes": 346,
+      "original_sha256": "3695895a6bd5b8c85279c2dcb17fc8749f819771c294a5f98d3bbed17fa4b5dc",
+      "encoding": "original",
+      "path": "source-after.json.compression.json",
+      "bytes": 346,
+      "sha256": "3695895a6bd5b8c85279c2dcb17fc8749f819771c294a5f98d3bbed17fa4b5dc"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/source-after.json.gz",
+      "original_bytes": 200183,
+      "original_sha256": "a7c41335f3b8250734ea5da4843f421e5efc3dcc02c96d3cbcbb3180fd615914",
+      "encoding": "original",
+      "path": "source-after.json.gz",
+      "bytes": 200183,
+      "sha256": "a7c41335f3b8250734ea5da4843f421e5efc3dcc02c96d3cbcbb3180fd615914"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/source-before.json.compression.json",
+      "original_bytes": 348,
+      "original_sha256": "d471537db603caac8c39388551864e7d85421242c54d750e3d94904a953056ed",
+      "encoding": "original",
+      "path": "source-before.json.compression.json",
+      "bytes": 348,
+      "sha256": "d471537db603caac8c39388551864e7d85421242c54d750e3d94904a953056ed"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/source-before.json.gz",
+      "original_bytes": 200182,
+      "original_sha256": "1464abba9894aab4913be7da151340272b220bfeafb803836b9b9dc6befbc161",
+      "encoding": "original",
+      "path": "source-before.json.gz",
+      "bytes": 200182,
+      "sha256": "1464abba9894aab4913be7da151340272b220bfeafb803836b9b9dc6befbc161"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/summary.json",
+      "original_bytes": 12922,
+      "original_sha256": "dfbe0ce57b32562c436501b7e64ed4ce1984915a0640ae982608b1a786beaa96",
+      "encoding": "original",
+      "path": "summary.json",
+      "bytes": 12922,
+      "sha256": "dfbe0ce57b32562c436501b7e64ed4ce1984915a0640ae982608b1a786beaa96"
+    },
+    {
+      "source_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/working-tree.patch",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "original",
+      "path": "working-tree.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "junit.tar.gz",
+      "bytes": 53333,
+      "sha256": "d58eeea83e2faa26014814d9943473ef9e503f36d52b20f9b31e258545a840ef",
+      "encoding": "lossless-tar-gzip",
+      "original_files": 256,
+      "all_xml_bytes_verified": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "exit": 1,
+  "expected_count": 1,
+  "evidence": "/tmp/hunters-monarchs-verification-20261206/frost-iron-breach-54-20261207T002750",
+  "excluded_stale_files": [],
+  "output_paths": {
+    "routing_enabled": true,
+    "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+    "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+    "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+    "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+    "gradle_build_cache_enabled": false,
+    "source_and_prior_outputs_unchanged": true
+  },
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "2048",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "source_digest": "f264c05e5ef472a559bb5c369ccdc5650c985047d68eb40371279398ab7b324e",
+  "source_files": 4183,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "count": 1,
+  "missing": [],
+  "unexpected": [],
+  "failures": [
+    {
+      "name": "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+      "kind": "failure",
+      "message": "(-11928414, -60, 1555306) A bounded real hostile encounter must supply actual prevented pressure [tick=171, fatigue=30, nativeHits=1, breachHits=0]"
+    }
+  ],
+  "passed": false
+}

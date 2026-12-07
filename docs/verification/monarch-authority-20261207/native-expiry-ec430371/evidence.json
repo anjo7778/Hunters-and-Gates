@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "scope": "native_monarch_authority_player_idle_expiry",
+  "test": "huntersgates:monarch_void_native_authority_idle_expiry",
+  "run": "9d726c5f-47c4-45cf-811a-9e3e508d798c",
+  "result": "pass",
+  "holder": "PLAYER:1aecaa75-999d-43e0-ab1a-66365b2031f1",
+  "instance": "115801f1-2ca4-459d-aa89-2a7e394618d9",
+  "attempt": "8c44c851-93e5-43f5-afb3-b385b4a7aec2",
+  "fragment": "c362ef4b-59a2-42f1-ab50-8e2e6b76b9a8",
+  "trial_started": 73,
+  "idle_started": 75,
+  "authored_deadline": 314,
+  "abandoned_at": 320,
+  "late_paid_cast_at": 320,
+  "native_player_ticks_while_idle": 285,
+  "actual_paid_casts": [
+    {
+      "expedition": 1,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "de05b8fb-c82f-4520-8ae2-2cbd38cce72d",
+      "native_tick": 74,
+      "world_tick": 74,
+      "mana_before": 301000.0,
+      "mana_after": 288960.0,
+      "paid": 12040,
+      "actual_movement": 9.600000000000364,
+      "holder": "PLAYER:1aecaa75-999d-43e0-ab1a-66365b2031f1",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    },
+    {
+      "expedition": 1,
+      "ability": "dimensional_manipulation_2",
+      "native_cast": "b0033584-258b-4d19-be7d-742135447752",
+      "native_tick": 320,
+      "world_tick": 320,
+      "mana_before": 301000.0,
+      "mana_after": 288960.0,
+      "paid": 12040,
+      "actual_movement": 9.600000000000364,
+      "holder": "PLAYER:1aecaa75-999d-43e0-ab1a-66365b2031f1",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "borrowed": false,
+      "payment_kind": "PLAYER_MANA"
+    }
+  ],
+  "facts_retained": 3,
+  "native_time_unmodified": true,
+  "direct_tick_or_outcome_calls": false,
+  "automatic_player_tick_abandonment": true,
+  "later_paid_outcome_cannot_resume": true,
+  "original_fragment_consumed_once": true,
+  "world_owner_disk_readback": true,
+  "partial_or_complete_granted": false,
+  "completed_expedition_acceptance": false,
+  "prerequisites": "explicit earned mastery, System, Job Change, starting physical Fragment and controlled entrant; original native gate and first paid trial outcome are real",
+  "native_checkpoints": {
+    "attuned-player.dat": {
+      "sha256": "9ae21f05c2c1d4090404c8479d7a49724ba92397bd04de4dc2cfb7cf0e003a35",
+      "native_path": "world/playerdata/1aecaa75-999d-43e0-ab1a-66365b2031f1.dat",
+      "bytes": 3750,
+      "nbt_accounted_bytes": 36611
+    },
+    "world-policy.dat": {
+      "sha256": "5cb1fd044c5cc09233f2e9247bd6dd25e88664dbf82fd6c749ea79cab6339644",
+      "native_path": "world/data/huntersgates_world_powers.dat",
+      "bytes": 2255,
+      "nbt_accounted_bytes": 25398
+    }
+  }
+}

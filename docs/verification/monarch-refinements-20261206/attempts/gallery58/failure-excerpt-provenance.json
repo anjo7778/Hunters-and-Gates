@@ -1,0 +1,14 @@
+{
+  "original_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-58-20261207T003829/gradle.log",
+  "original_bytes": 306396,
+  "original_sha256": "049990813790e59f2cf9bd24361dd200fd2c54021d72708b80a2436bf08b403c",
+  "line_numbering": "1-based complete lines",
+  "fragments": [
+    {
+      "first_line": 2293,
+      "last_line": 2300,
+      "text_sha256": "5d40d19220509e3a84445f2461bca5af017c62daf405cc39593509d17b435c0d"
+    }
+  ],
+  "excerpt_sha256": "e71225f7c61d9517f9ec32c056b4990fd2a0c3b3a4a16f91715f71c08f992a37"
+}

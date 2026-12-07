@@ -65,17 +65,23 @@ public final class SansSoulRefinements {
         return nativeResistance*(1-.05*stacks(target));
     }
     public static boolean cleanse(LivingEntity target){LAST_STACK.remove(target);return STACKS.remove(target)!=null;}
+    private static boolean authorityIntent(ServerPlayer owner){
+        return owner!=null&&SansPassiveRules.awakened(owner)&&JudgmentAuthorityProgress.partialQualified(owner);
+    }
+    private static double condemnRange(ServerPlayer owner){
+        return SansQualification.godQualified(owner)?512:SansQualification.trueAuthority(owner)?256:64;
+    }
     public static LivingEntity priority(ServerPlayer owner){
         var mark=MARKS.get(owner);if(mark==null)return null;
-        var entity=owner.serverLevel().getEntity(mark.target());double range=SansQualification.godQualified(owner)?512:256;
-        if(!SansQualification.trueAuthority(owner)||mark.until()<=owner.serverLevel().getGameTime()||!PowerCombat.isCurrentSession(owner,mark.session())
+        var entity=owner.serverLevel().getEntity(mark.target());double range=condemnRange(owner);
+        if(!authorityIntent(owner)||mark.until()<=owner.serverLevel().getGameTime()||!PowerCombat.isCurrentSession(owner,mark.session())
                 ||!(entity instanceof LivingEntity target)||!NativeHunterAccess.isValidTarget(owner,target)||owner.distanceToSqr(target)>range*range
                 ||!SansBlasterProfiles.observed(owner,target,range)){MARKS.remove(owner);return null;}
         return (LivingEntity)entity;
     }
     public static boolean condemn(ServerPlayer owner){
-        if(!SansQualification.trueAuthority(owner)||AbilityCooldowns.isOnCooldown(owner,HuntersGates.ID,"sans_condemn"))return false;
-        var target=SansBlasterProfiles.aimed(owner,SansQualification.godQualified(owner)?512:256);if(target==null)return false;
+        if(!authorityIntent(owner)||AbilityCooldowns.isOnCooldown(owner,HuntersGates.ID,"sans_condemn"))return false;
+        var target=SansBlasterProfiles.aimed(owner,condemnRange(owner));if(target==null)return false;
         MARKS.put(owner,new Mark(target.getUUID(),owner.serverLevel().getGameTime()+300,PowerCombat.castSession(owner)));
         AbilityCooldowns.set(owner,HuntersGates.ID,"sans_condemn",40);return true;
     }
@@ -93,7 +99,7 @@ public final class SansSoulRefinements {
         event.getDispatcher().register(Commands.literal("huntersans").then(Commands.literal("condemn").executes(c->{
             boolean changed=condemn(c.getSource().getPlayerOrException());
             if(changed)c.getSource().sendSuccess(()->Component.literal("Marked one observed hostile as a 15-second priority for your authorized sources."),false);
-            else c.getSource().sendFailure(Component.literal("Condemn requires true native Authority, an observed hostile and its two-second reassignment interval."));return changed?1:0;
+            else c.getSource().sendFailure(Component.literal("Condemn requires earned Partial Judgment Authority, a visible hostile within 64 blocks (256 with Complete Authority), and its two-second reassignment interval."));return changed?1:0;
         })));
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){STACKS.clear();LAST_STACK.clear();MARKS.clear();}

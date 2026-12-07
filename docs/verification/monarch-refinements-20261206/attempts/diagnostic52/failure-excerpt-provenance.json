@@ -1,0 +1,95 @@
+{
+  "original_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-diagnostic-52-20261207T001547/gradle.log",
+  "original_bytes": 142795,
+  "original_sha256": "e22730e6d4dde33928e462e4c36e1b7afb0ee8aea8fbe18341d2dbbfad782cd0",
+  "line_numbering": "1 based, splitlines without terminators; character offsets are Unicode codepoint offsets within the stated original line",
+  "fragments": [
+    {
+      "kind": "complete_lines",
+      "first_line": 445,
+      "last_line": 445,
+      "extracted_text_sha256": "932823e1b35f7e0bc4462e47ec7c585a2f6ebb6278db3bb252d291a091aa0dd5"
+    },
+    {
+      "kind": "complete_lines",
+      "first_line": 449,
+      "last_line": 455,
+      "extracted_text_sha256": "86fd39ac1a3e31eb5ad288b0c04c0c98428e9bc5dbb6373e7604f5c174e0d31e"
+    },
+    {
+      "kind": "complete_lines",
+      "first_line": 477,
+      "last_line": 483,
+      "extracted_text_sha256": "25b47d8a6b4d4c312ae412d46248381ea955f2830c38118d49f969a2e49babe4"
+    },
+    {
+      "kind": "complete_lines",
+      "first_line": 504,
+      "last_line": 512,
+      "extracted_text_sha256": "2560589c245bb5fb2731efd152cea045c6c07d05c61fd01bbcf80a872e7afb0a"
+    },
+    {
+      "kind": "complete_lines",
+      "first_line": 525,
+      "last_line": 530,
+      "extracted_text_sha256": "36ca0079e731c75e3dfa29c44eed51c3c216b5bacd2b43f44037893dcabfa423"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 27435,
+      "end_character_exclusive": 28252,
+      "text_sha256": "81532f6a30699228674e5ccb491cbcfea7ffb5b0eeaff1a288b647a57af03bd1"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 28252,
+      "end_character_exclusive": 28704,
+      "text_sha256": "e3bb8792d8e5bc044e005b8cba0932fadf85c30fbfa6bd27d0f6a114bc43851a"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 34175,
+      "end_character_exclusive": 34629,
+      "text_sha256": "33a7769723b9375f78fd1f2e02656c4d63eefd93bd7c1b4ae1df354490634e53"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 34629,
+      "end_character_exclusive": 35002,
+      "text_sha256": "bbba2978f2c700f7e282683d8862c023c6581cfd8a97e8ba6f97dcaa3aa2aea5"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 37624,
+      "end_character_exclusive": 37999,
+      "text_sha256": "21b1f0a5f5f967483ab77a682c8baa56344e03db18b7d925db90e7acc810c61c"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 37999,
+      "end_character_exclusive": 38384,
+      "text_sha256": "007e33eba2cc5c4e084c9678c7eaa8f2fadf725642c9cd167b1198fd1afd03f0"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 38384,
+      "end_character_exclusive": 38774,
+      "text_sha256": "0e1264e77c3dd2477be115b3311bb8ac0773ef576d370eaf10fa37112ad8b791"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 446,
+      "start_character_zero_based": 38774,
+      "end_character_exclusive": 39159,
+      "text_sha256": "c89c39830a3abc89ef845c71d818ac807da6c290b97cf02bc5fd9c262f58e4ef"
+    }
+  ],
+  "excerpt_sha256": "c807d581694305bb517c783eef8b9c93ac68cb09ea0cf92a3f876c69f5128522"
+}

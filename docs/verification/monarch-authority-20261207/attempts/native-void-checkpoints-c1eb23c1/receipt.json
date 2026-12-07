@@ -1,0 +1,14 @@
+{
+  "source_commit": "c1eb23c189e5280aa5cea40846de818c36ea35a3",
+  "source_tree": "f86182dff141f9dd399708e638af5979bf301675",
+  "status": "failed",
+  "tests": 1,
+  "passed": 0,
+  "failures": [
+    {
+      "name": "huntersgates:monarch_void_native_authority_expeditions",
+      "message": "(3812003, -60, 13120660) Didn't succeed or fail within 24000 ticks"
+    }
+  ],
+  "scope": "Partial checkpoint completed; Complete stalled at its second paid boundary objective until24,000tick harness timeout. No complete checkpoint accepted; subsequent NPC Aegis task did not run."
+}

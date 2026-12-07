@@ -1,0 +1,10 @@
+{
+  "local_execution_commit": "744ebb9",
+  "source_tree": "aa9a3952ab6f77405735284c7bd8649bb70194eb",
+  "publication_commit": "13c219de1511a5c1f8d9e069ba4103d432d3f67d",
+  "actual_monarch_tests": 19,
+  "passed": 15,
+  "failed": 4,
+  "earlier_class_name_filters_invalid": true,
+  "scope": "Focused native qualification; initial class-name selectors did not exercise Monarch tests. Actual method-name selector ran19. Preserve failures; no full-release or natural Authority acquisition claim."
+}

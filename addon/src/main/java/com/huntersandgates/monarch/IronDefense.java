@@ -25,10 +25,14 @@ public final class IronDefense {
     private final ServerLevel level;
     private final PowerEngine.StepLease lease;
     private final IronDefenseRules impacts = new IronDefenseRules();
+    private final boolean partialAuthority, completeAuthority;
+    private boolean guardBroken;
     private boolean closed;
 
     private IronDefense(LivingEntity actor, ServerLevel level, PowerEngine.StepLease lease) {
         this.actor = actor; this.level = level; this.lease = lease;
+        partialAuthority = MonarchAuthorityTrials.partialQualified(actor);
+        completeAuthority = MonarchAuthorityTrials.completeQualified(actor);
     }
     public static IronDefense create(LivingEntity actor, PowerEngine.StepLease lease) {
         if (actor == null || lease == null || !(actor.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
@@ -48,21 +52,48 @@ public final class IronDefense {
 
     /** A quote only: the runtime debits its existing reserve and records the actual prevented outcome. */
     public float protection(LivingEntity patient, DamageSource source, float incoming, double remainingReserve) {
-        // An indirect projectile may arrive from a different direction than its shooter.
-        // Only an actual direct attacker supplies the reviewed interposition geometry.
         if (source == null || source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE)
-                || !(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) return 0;
+                || !(source.getEntity() instanceof LivingEntity attacker)) return 0;
+        var direct = source.getDirectEntity();
+        boolean projectile = direct instanceof net.minecraft.world.entity.projectile.Projectile shot && shot.getOwner() == attacker;
+        if (direct != attacker && (!projectile || !partialAuthority || !MonarchAuthorityTrials.partialQualified(actor)
+                || com.huntersandgates.tournament.TournamentSuppression.limited(actor))) return 0;
         if (countering() || !live() || !MonarchIronDevelopment.has(actor, MonarchIronDevelopment.LIVING_RAMPART)
                 || patient == null || patient == actor || !patient.isAlive() || patient.isRemoved() || patient.level() != level
                 || !PowerTargets.ally(actor, patient) || attacker == null || !attacker.isAlive() || attacker.isRemoved()
                 || attacker.level() != level || !NativeHunterAccess.isValidTarget(actor, attacker)
                 || !PowerCombat.hasLoadedLineOfSight(actor, patient) || !PowerCombat.hasLoadedLineOfSight(actor, attacker)) return 0;
-        var rayStart = attacker.getEyePosition();
+        // Partial Authority may interpose on the real projectile's last physical segment.
+        // Its shooter position cannot stand in for a curved or already-past projectile.
+        var rayStart = projectile ? new net.minecraft.world.phys.Vec3(direct.xo, direct.yo, direct.zo) : attacker.getEyePosition();
         var rayEnd = patient.getEyePosition();
+        if (!Double.isFinite(rayStart.lengthSqr()) || projectile && (rayStart.distanceToSqr(direct.position()) > 64
+                || rayStart.distanceToSqr(rayEnd) > 64)) return 0;
         var body = actor.getBoundingBox().inflate(.7, .4, .7);
         boolean crossed = body.contains(rayStart) || body.clip(rayStart, rayEnd).isPresent();
         return IronDefenseRules.interposed(actor.distanceToSqr(patient), attacker.distanceToSqr(actor),
                 attacker.distanceToSqr(patient), crossed) ? IronDefenseRules.protection(incoming, remainingReserve) : 0;
+    }
+
+    /** One complete-Authority riposte can break an actual native shield using a previously paid, expiring impact.
+     * This runs only after uncancelled incoming admission and vanilla's original facing/blockability test.
+     * The original weapon attack and vanilla shield cooldown remain their respective owners. */
+    public void shieldBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event) {
+        if (event == null || event.isCanceled() || countering() || !live() || !completeAuthority || guardBroken
+                || !MonarchAuthorityTrials.completeQualified(actor) || com.huntersandgates.tournament.TournamentSuppression.limited(actor)
+                || !event.getOriginalBlock() || !event.getBlocked() || event.getBlockedDamage() <= 0 || !Float.isFinite(event.getBlockedDamage())
+                || event.getDamageSource().getEntity() != actor || event.getDamageSource().getDirectEntity() != actor
+                || !(event.getDamageSource().is(DamageTypes.PLAYER_ATTACK) || event.getDamageSource().is(DamageTypes.MOB_ATTACK))
+                || !(event.getEntity() instanceof net.minecraft.world.entity.player.Player defender)
+                || !defender.isBlocking() || !hostile(defender, IronDefenseRules.COUNTER_RANGE)
+                || com.huntersandgates.tournament.TournamentSuppression.limited(defender)) return;
+        tick();
+        if (!live() || impacts.consume(defender.getUUID(), level.getGameTime()) <= 0) return;
+        guardBroken = true;
+        defender.disableShield();
+        event.setBlocked(false);
+        PowerEffectEntity.spawn(actor, lease.abilityId(), PowerEffectEntity.BURST,
+                defender.position().add(0, .7, 0), defender.getEyePosition(), .8f, 12);
     }
 
     /** Called only after the original damage event spent this source's defense reserve. No synthetic cast or reflection can fund it. */

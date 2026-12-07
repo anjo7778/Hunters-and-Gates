@@ -1,0 +1,23 @@
+{
+  "source_commit": "f083519b54ccb0c616aae833895801f1ec4a7da5",
+  "source_tree": "769960d5ccf0779c5d297e8a84f1cbcd80758458",
+  "tests": 3,
+  "passed": 0,
+  "failures": [
+    {
+      "name": "originalconsumedfragmentandallcontinuousnativeroomsearncompleteauthority",
+      "message": "(14271350, -60, 2960302) Bounded native Authority journey incomplete: Concordance: 1/3 paid soul-to-native-melee pairs on different guardians; 1/2 soul roots; 2/2 real guards; 491/30 combat seconds, then clear the guardians.; room ticks=9834; health=24.0/24.0; action=null; prepared guardians=1; player=(523.8865951261805, 80.0, -4.463270735408278); native Authority status=Concordance: 1/3 paid soul-to-native-melee pairs on different guardians; 1/2 soul roots; 2/2 real guards; 491/30 combat seconds, then clear the guardians.; room ticks=9834; health=24.0/24.0; action=null; prepared guardians=1; player=(523.8865951261805, 80.0, -4.463270735408278)"
+    },
+    {
+      "name": "genuinelyearnedauthorityownspaidfinitefieldsroutesfinisherandselectedstance",
+      "message": "(14271387, -60, 2960302) Bounded native Authority journey incomplete: Concordance: 1/3 paid soul-to-native-melee pairs on different guardians; 1/2 soul roots; 2/2 real guards; 491/30 combat seconds, then clear the guardians.; room ticks=9834; health=24.0/24.0; action=null; prepared guardians=1; player=(523.8865951261805, 80.0, -4.463270735408278); native Authority status=Concordance: 1/3 paid soul-to-native-melee pairs on different guardians; 1/2 soul roots; 2/2 real guards; 491/30 combat seconds, then clear the guardians.; room ticks=9834; health=24.0/24.0; action=null; prepared guardians=1; player=(523.8865951261805, 80.0, -4.463270735408278)"
+    },
+    {
+      "name": "exactfragmentattunementandactualconcordanceearnonlypartialauthority",
+      "message": "(14271424, -60, 2960302) Bounded native Authority journey incomplete: Concordance: 1/3 paid soul-to-native-melee pairs on different guardians; 1/2 soul roots; 2/2 real guards; 101/30 combat seconds, then clear the guardians.; room ticks=2034; health=24.0/24.0; action=null; prepared guardians=0; player=(522.1932975630903, 80.0, -2.9816353677041554); native Authority status=Concordance: 1/3 paid soul-to-native-melee pairs on different guardians; 1/2 soul roots; 2/2 real guards; 101/30 combat seconds, then clear the guardians.; room ticks=2034; health=24.0/24.0; action=null; prepared guardians=0; player=(522.1932975630903, 80.0, -2.9816353677041554)"
+    }
+  ],
+  "status": "failed",
+  "scope": "All three journeys survive the warned attack but stall at one paid soul-to-melee pair. This run does not qualify Partial or Complete Authority.",
+  "native_report_sha256": "2c4288b2fe2b28a70b9bc8e1abfe2f594d4ee2ec2673c0b3d751b1c6d10581ad"
+}

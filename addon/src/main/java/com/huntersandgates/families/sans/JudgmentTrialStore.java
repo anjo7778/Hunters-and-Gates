@@ -60,6 +60,17 @@ public final class JudgmentTrialStore {
     static boolean checkpointJob(ServerPlayer player,JudgmentTrialRules.Attempt proof){
         return proof!=null&&proof.trial()==JudgmentTrialProgress.Trial.JOB_CHANGE&&checkpoint(player,proof);
     }
+    /** A recoverable projection of the exact durable full Hall attempt, never a standalone certificate grant. */
+    static boolean projectCompletedAuthority(ServerPlayer player){
+        if(!serverOwner(player)||!JudgmentAuthorityProgress.completeQualified(player))return false;
+        var saved=read(player);if(saved.isEmpty())return false;
+        var state=saved.get();
+        if(state.activeTrial()!=null&&state.activeTrial()!=JudgmentTrialProgress.Trial.AUTHORITY)return false;
+        if(state.certified(JudgmentTrialProgress.Trial.AUTHORITY)&&state.activeTrial()==null)return true;
+        var next=new JudgmentTrialProgress(player.getUUID(),state.certificateMask()|JudgmentTrialProgress.Trial.AUTHORITY.bit(),null,null,0);
+        player.setData(STATE,next.encode());
+        return read(player).filter(next::equals).isPresent();
+    }
     static boolean abandon(ServerPlayer player,UUID attempt){
         var saved=read(player);if(saved.isEmpty())return false;
         var next=saved.get().abandon(attempt);if(next.isEmpty())return false;

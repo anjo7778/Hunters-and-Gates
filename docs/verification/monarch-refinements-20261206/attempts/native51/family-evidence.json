@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+  "catalog_sha256": "372b3741a1c3b4b1846d1ec5ec57f921bd1229326d955456ee547613840d49e5",
+  "players": {
+    "ice": [
+      "ice_1",
+      "ice_2",
+      "ice_authority",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation"
+    ],
+    "super_strength": [
+      "super_strength_1",
+      "super_strength_2",
+      "super_strength_authority",
+      "monarch_iron_manifestation",
+      "monarch_iron_rebuke"
+    ]
+  },
+  "npcs": {
+    "super_strength": [
+      "super_strength_1",
+      "super_strength_2",
+      "super_strength_authority",
+      "monarch_iron_manifestation",
+      "monarch_iron_rebuke"
+    ],
+    "ice": [
+      "ice_1",
+      "ice_2",
+      "ice_authority",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation"
+    ]
+  },
+  "npc_authority_denied": [],
+  "player_native_qualification_denied": {},
+  "player_monarch_qualification_fixtures": {
+    "monarch_frost_domain": {
+      "native_unique_claim": true,
+      "monarch_id": "frost",
+      "native_selection_committed": true,
+      "progression_playthrough": false,
+      "restores_original_native_state": true,
+      "setup": "synthetic_earned_state"
+    },
+    "monarch_frost_manifestation": {
+      "native_unique_claim": true,
+      "monarch_id": "frost",
+      "native_selection_committed": true,
+      "progression_playthrough": false,
+      "restores_original_native_state": true,
+      "setup": "synthetic_earned_state"
+    },
+    "monarch_iron_manifestation": {
+      "native_unique_claim": true,
+      "monarch_id": "iron_body",
+      "native_selection_committed": true,
+      "progression_playthrough": false,
+      "restores_original_native_state": true,
+      "setup": "synthetic_earned_state"
+    },
+    "monarch_iron_rebuke": {
+      "native_unique_claim": true,
+      "monarch_id": "iron_body",
+      "native_selection_committed": true,
+      "progression_playthrough": false,
+      "restores_original_native_state": true,
+      "setup": "synthetic_earned_state"
+    }
+  },
+  "player_lineage_fixtures": {},
+  "npc_lineage_fixtures": {},
+  "player_material_fixtures": {},
+  "npc_material_fixtures": {},
+  "player_route_fixtures": {},
+  "npc_route_fixtures": {},
+  "npc_only_capabilities": {
+    "monarch_shadow_retinue": {
+      "native_player_owner": "sololeveling:ashborn",
+      "actor_scope": "npc_only"
+    },
+    "monarch_shadow_manifestation": {
+      "native_player_owner": "sololeveling:ashborn",
+      "actor_scope": "npc_only"
+    }
+  }
+}

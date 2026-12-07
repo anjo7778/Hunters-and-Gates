@@ -14,6 +14,7 @@ from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_men
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
+from judgment_authority_evidence import CAPTURES as JUDGMENT_AUTHORITY_CAPTURES, verify_judgment_authority
 from family_evidence import (NATIVE_ADMISSION_DENIALS, MONARCH_QUALIFICATION_ROOTS, NPC_ONLY_CAPABILITIES,
                              LINEAGE_CERTIFICATES, verify_monarch_qualification_fixtures,
                              verify_npc_only_capabilities, verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures)
@@ -56,6 +57,7 @@ if "sans_osteoforge" in GALLERY:
     REQUIRED |= set(OSTEOFORGE_CAPTURES)
 if "sans_gaster_constellation" in GALLERY:
     REQUIRED |= set(SANS_REMOTE_CAPTURES)
+    REQUIRED |= set(JUDGMENT_AUTHORITY_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -1000,6 +1002,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         raise ValueError("Rendered client tested different kit definitions.")
     if "sans_gaster_constellation" in GALLERY:
         verify_sans_remote_cues(result)
+        verify_judgment_authority(result)
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)

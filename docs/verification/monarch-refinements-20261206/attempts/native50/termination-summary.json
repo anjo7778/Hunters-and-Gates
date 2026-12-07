@@ -1,0 +1,20 @@
+{
+  "exit": 1,
+  "passed": false,
+  "scope": "Native startup failure before test discovery; wrapper error also prevented its ordinary summary write",
+  "expected_count": 18,
+  "native_tests_executed": 0,
+  "no_fresh_xml": true,
+  "native_failure": "java.lang.module.ResolutionException: Module neoforge.coremods reads more than one module named fml_loader",
+  "wrapper_failure": "TypeError: 'list' object is not callable at output_paths receipt (local variable shadowed imported paths helper)",
+  "source_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+  "source_digest": "4dbfb2320d2514f31a7e348de763ee483253d686d32341c62fb7117d4cc40206",
+  "recovered_source_after": "source-after-recovered.json",
+  "recovered_source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "recovery_scope": "Captured after the stopped process while root confirmed the source remained frozen; it is not the original automatic source-after capture."
+}

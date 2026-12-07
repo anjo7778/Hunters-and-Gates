@@ -1,0 +1,286 @@
+{
+  "label": "absence",
+  "passed": true,
+  "original_archive": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625",
+  "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+  "execution_commit_scope": "Archive invocation identity only; reused XML report origins are recorded separately.",
+  "execution_classification": {
+    "status": "completed",
+    "basis": "Original passing terminal summary and preserved execution inputs."
+  },
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "qualification_changed_files": [
+    "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+    "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java",
+    "tests/monarch_evidence_fixtures.py",
+    "tests/test_monarch_gallery.py",
+    "tools/monarch_development_evidence.py"
+  ],
+  "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "xml_cases": 9,
+  "xml_case_count_scope": "Observed preserved reports, not a fresh-execution count.",
+  "xml_reports_present": true,
+  "xml_report_count": 1,
+  "actually_executed_xml_cases": 9,
+  "case_execution": {
+    "jvm": {
+      "gradle_task": {
+        "path": ":test",
+        "status": "UNOBSERVED",
+        "log_sha256": "3192803624db2d378e02962333cbd32f39e863dcbd17602189459f809548d422"
+      },
+      "xml_reports": {
+        "file_count": 0,
+        "testcase_nodes": 0,
+        "failure_nodes": 0,
+        "error_nodes": 0,
+        "skipped_nodes": 0
+      },
+      "fresh_case_execution_confirmed": false,
+      "executed_case_count": 0,
+      "case_execution_commit": null,
+      "report_origin": {
+        "execution_commit": null,
+        "relation": "unresolved"
+      },
+      "count_scope": "Observed XML cases are not automatically fresh execution; unknown report origins remain null."
+    },
+    "native": {
+      "gradle_task": {
+        "path": ":runGameTestServer",
+        "status": "EXECUTED",
+        "log_sha256": "3192803624db2d378e02962333cbd32f39e863dcbd17602189459f809548d422",
+        "log_line": 62,
+        "log_text": "> Task :runGameTestServer"
+      },
+      "xml_reports": {
+        "file_count": 1,
+        "testcase_nodes": 9,
+        "failure_nodes": 0,
+        "error_nodes": 0,
+        "skipped_nodes": 0
+      },
+      "fresh_case_execution_confirmed": true,
+      "executed_case_count": 9,
+      "case_execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+      "report_origin": {
+        "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+        "relation": "fresh_this_invocation"
+      },
+      "count_scope": "Observed XML cases are not automatically fresh execution; unknown report origins remain null."
+    }
+  },
+  "xml_problems": [],
+  "files": [
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/effective-build-paths.json",
+      "original_bytes": 327,
+      "original_sha256": "eaa8fab244a7d21b2bc129bf6821e69644d94f26577ec3d9f109d726a6ae30ba",
+      "encoding": "original",
+      "path": "effective-build-paths.json",
+      "bytes": 327,
+      "sha256": "eaa8fab244a7d21b2bc129bf6821e69644d94f26577ec3d9f109d726a6ae30ba"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/family-evidence.json",
+      "original_bytes": 2214,
+      "original_sha256": "69797877091d654d0fae0cd702419568cda561abd08f2432b794c2262e34d6f6",
+      "encoding": "original",
+      "path": "family-evidence.json",
+      "bytes": 2214,
+      "sha256": "69797877091d654d0fae0cd702419568cda561abd08f2432b794c2262e34d6f6"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/filesystem-space-before.json",
+      "original_bytes": 799,
+      "original_sha256": "de67a2973dfbb27f4be363e2af220b1a13d619f5ca07b16ad22b471784301d51",
+      "encoding": "original",
+      "path": "filesystem-space-before.json",
+      "bytes": 799,
+      "sha256": "de67a2973dfbb27f4be363e2af220b1a13d619f5ca07b16ad22b471784301d51"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/fresh-world-setup.json",
+      "original_bytes": 439,
+      "original_sha256": "ac0f8987cc43b7d692d8c03d7783c36f79893c1aae1fd6c9812099513a2aab0e",
+      "encoding": "original",
+      "path": "fresh-world-setup.json",
+      "bytes": 439,
+      "sha256": "ac0f8987cc43b7d692d8c03d7783c36f79893c1aae1fd6c9812099513a2aab0e"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/gametest-results.xml",
+      "original_bytes": 1321,
+      "original_sha256": "a7437528faeaa9eae93166fd41c27a94b6efd8a5c92db2409caa78de30fdeeb8",
+      "encoding": "original",
+      "path": "gametest-results.xml",
+      "bytes": 1321,
+      "sha256": "a7437528faeaa9eae93166fd41c27a94b6efd8a5c92db2409caa78de30fdeeb8"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/gc-summary.json",
+      "original_bytes": 433,
+      "original_sha256": "30a9e20c580930ccd700a5161f252e1e7c757a0b9c49f4dd6e20538699051ce2",
+      "encoding": "original",
+      "path": "gc-summary.json",
+      "bytes": 433,
+      "sha256": "30a9e20c580930ccd700a5161f252e1e7c757a0b9c49f4dd6e20538699051ce2"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/gradle.log",
+      "original_bytes": 78300,
+      "original_sha256": "3192803624db2d378e02962333cbd32f39e863dcbd17602189459f809548d422",
+      "encoding": "lossless-gzip",
+      "path": "gradle.log.gz",
+      "bytes": 11029,
+      "sha256": "a479edfe3e1e9daed498b01ef5e421c7a348bc3f6f5e8f59b0a1ed16780dc239"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/latest.log",
+      "original_bytes": 87710,
+      "original_sha256": "f164ad5a10c7ec684c9d437a3c603d1f0e157b381f07606213db748586202306",
+      "encoding": "lossless-gzip",
+      "path": "latest.log.gz",
+      "bytes": 10496,
+      "sha256": "9867e900263d105b961af97f0c3d96cf46d7ec287c8c642a6b6b51bb70b0652f"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/local-native-runtime.gradle",
+      "original_bytes": 6148,
+      "original_sha256": "a3fb758014b46e8887c3f09a3424ef4ef979bea1a9c69b0cad2e4914853da8c2",
+      "encoding": "original",
+      "path": "local-native-runtime.gradle",
+      "bytes": 6148,
+      "sha256": "a3fb758014b46e8887c3f09a3424ef4ef979bea1a9c69b0cad2e4914853da8c2"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/native-gc.log",
+      "original_bytes": 28752,
+      "original_sha256": "792e6945d5a320da23ee24cac87a79bf781ec7df5e7a2997a6f5dcfba67510e5",
+      "encoding": "lossless-gzip",
+      "path": "native-gc.log.gz",
+      "bytes": 3723,
+      "sha256": "b0784312b80d8fca467c9c04ccc18fe364e789f91211d6dc2a0c7e63cdfa1749"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/native-launch-settings.json",
+      "original_bytes": 304,
+      "original_sha256": "fd017f7d4bb3443d6a8a6fd2c6afffe2bdee3ea179ea2815127614badf7eb038",
+      "encoding": "original",
+      "path": "native-launch-settings.json",
+      "bytes": 304,
+      "sha256": "fd017f7d4bb3443d6a8a6fd2c6afffe2bdee3ea179ea2815127614badf7eb038"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/output-paths.json",
+      "original_bytes": 405,
+      "original_sha256": "b1f38ace2c6c67dc0676258f277dbee3f0f899c4067ce1574333388487713a3f",
+      "encoding": "original",
+      "path": "output-paths.json",
+      "bytes": 405,
+      "sha256": "b1f38ace2c6c67dc0676258f277dbee3f0f899c4067ce1574333388487713a3f"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/owned-gradle-process.json",
+      "original_bytes": 57,
+      "original_sha256": "ecd93b9e74e995ce5f23ec49c4b8f5f00476dd1839a0a8c69297a1a25918b1ee",
+      "encoding": "original",
+      "path": "owned-gradle-process.json",
+      "bytes": 57,
+      "sha256": "ecd93b9e74e995ce5f23ec49c4b8f5f00476dd1839a0a8c69297a1a25918b1ee"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/owned-process-memory-summary.json",
+      "original_bytes": 1136,
+      "original_sha256": "dec9f641ab1db2ece785b922b9b358c310951150cd01f5fcddd8dbec2641bf70",
+      "encoding": "original",
+      "path": "owned-process-memory-summary.json",
+      "bytes": 1136,
+      "sha256": "dec9f641ab1db2ece785b922b9b358c310951150cd01f5fcddd8dbec2641bf70"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/owned-process-memory.jsonl",
+      "original_bytes": 2957,
+      "original_sha256": "3697bcdbfaccf306c81f0e0aa49a49e76b14b5d0d4f954ad754a321c17b50483",
+      "encoding": "lossless-gzip",
+      "path": "owned-process-memory.jsonl.gz",
+      "bytes": 441,
+      "sha256": "b00263102fdb950b1a27d17602ff0cec1ae283c3a6c58f02743f836fe3866cf3"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/runtime-path-normalization.json",
+      "original_bytes": 1448,
+      "original_sha256": "90ae5fa4dff51888fd31e264c9e547242856ca3298d17e4600beab820301bb32",
+      "encoding": "original",
+      "path": "runtime-path-normalization.json",
+      "bytes": 1448,
+      "sha256": "90ae5fa4dff51888fd31e264c9e547242856ca3298d17e4600beab820301bb32"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/runtime-settings.json",
+      "original_bytes": 265,
+      "original_sha256": "57a8c76f704c44779d178393091a0d90a1f57c88b5da39ff789646ef974fcb1f",
+      "encoding": "original",
+      "path": "runtime-settings.json",
+      "bytes": 265,
+      "sha256": "57a8c76f704c44779d178393091a0d90a1f57c88b5da39ff789646ef974fcb1f"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/selected-family-validation.json",
+      "original_bytes": 1178,
+      "original_sha256": "c86cbaa2c87dd8d706ee78fbcc4492523f04adadc62d99b014c624657e14b4f1",
+      "encoding": "original",
+      "path": "selected-family-validation.json",
+      "bytes": 1178,
+      "sha256": "c86cbaa2c87dd8d706ee78fbcc4492523f04adadc62d99b014c624657e14b4f1"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/selection.json",
+      "original_bytes": 1969,
+      "original_sha256": "901a70a9d668a2cc7fe3e9945d08cdf28c477f3a30edad7aa78cb97f12fef43c",
+      "encoding": "original",
+      "path": "selection.json",
+      "bytes": 1969,
+      "sha256": "901a70a9d668a2cc7fe3e9945d08cdf28c477f3a30edad7aa78cb97f12fef43c"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-after.json",
+      "original_bytes": 662911,
+      "original_sha256": "4b60e69ff7d618407364477577fc52b5f161d3f5e7602eda52c9a12e6d7cc755",
+      "encoding": "lossless-gzip",
+      "path": "source-after.json.gz",
+      "bytes": 200178,
+      "sha256": "81f069dfaaf3e475732a71c9c49690c91b835fe2f5b4896c3dccc78fafd94f60"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-before.json",
+      "original_bytes": 662911,
+      "original_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce",
+      "encoding": "lossless-gzip",
+      "path": "source-before.json.gz",
+      "bytes": 200178,
+      "sha256": "ceebf066bdc659aa2cfffac62535d3a62ec968447c65169ed0232dd318878bb5"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/summary.json",
+      "original_bytes": 1068,
+      "original_sha256": "1a2b91ae173f86c2de573adf5ccc9735e5813cc4cedf33863559d8db7f48f5b8",
+      "encoding": "original",
+      "path": "summary.json",
+      "bytes": 1068,
+      "sha256": "1a2b91ae173f86c2de573adf5ccc9735e5813cc4cedf33863559d8db7f48f5b8"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/working-tree.patch",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "original",
+      "path": "working-tree.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

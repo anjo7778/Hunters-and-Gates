@@ -1,0 +1,266 @@
+{
+  "created_utc": "2026-12-06T23:57:37.579614+00:00",
+  "source": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/intermediate_results",
+  "target": "/tmp/hunters-monarchs-gradle-inputs-20261206/neoform-intermediate",
+  "scope": "Only this session-owned immutable Gradle content inputs; no evidence, source, worlds, locks or mutable module metadata.",
+  "files": {
+    "applyNeoforgePatches_986196eda1372e7a878ab99434b70bf7c78a341e.txt": {
+      "size": 1082,
+      "sha256": "c0c923d42ece5756cd53185c0b6318d9850dd9b7a837c122effcef7cb432432d",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "applyNeoforgePatches_986196eda1372e7a878ab99434b70bf7c78a341e_output.zip": {
+      "size": 7475801,
+      "sha256": "f004298b32aad509bc4c525ae12d1633ebcdbbd9f642e7d9d65c938e77e7b533",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 7479296
+    },
+    "applyNeoforgePatches_986196eda1372e7a878ab99434b70bf7c78a341e_outputRejects.zip": {
+      "size": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "compiledWithNeoForge_7159b039462cd764716ef014d0f75826de46c1cd.txt": {
+      "size": 1134,
+      "sha256": "41b9dbf5970e8ffa0ee99b6d201400fa4f8b2b7004ee91084d35d726821f309d",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "compiledWithNeoForge_7159b039462cd764716ef014d0f75826de46c1cd_output.jar": {
+      "size": 22926568,
+      "sha256": "ad3d448e42ec9463e48b32ea5ad220872c6e19efa56277bfdf17a4580af8ce94",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 22929408
+    },
+    "decompile_78345ed3e980364fd8122c243dc306dc38a011e2.txt": {
+      "size": 1539,
+      "sha256": "721ccbd26aa4aed75c96ec5895bfb6ac99262d77223cf3c9d02b7717b35b3071",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "decompile_78345ed3e980364fd8122c243dc306dc38a011e2_output.jar": {
+      "size": 9260241,
+      "sha256": "7aea09558430651d0f4de9ee32547362704bd062d2af41a9c69b3d3b812820ec",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 9261056
+    },
+    "extractServer_3708c41639d60b56739a2bf9df29858932d3099a.txt": {
+      "size": 610,
+      "sha256": "a7d6d778271a036400b17fce7558da3f7990a71691a979e7134f62e2e282d7ed",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "extractServer_3708c41639d60b56739a2bf9df29858932d3099a_output.jar": {
+      "size": 17635929,
+      "sha256": "c301de10f575027d13eac18c7f34409d60648cf56a35d566aa1f530ff617840a",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 17637376
+    },
+    "inject_9d51536cddbb07c2064c0cdbf3d1da7db65869a5.txt": {
+      "size": 1150,
+      "sha256": "3e2b6d46ba683cde66bcb20152d264ae1030fa069d93d459abc0a099e205e3b2",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "inject_9d51536cddbb07c2064c0cdbf3d1da7db65869a5_output.jar": {
+      "size": 9261273,
+      "sha256": "3734c6c4cc7624a996dc9783d8ce3cd9deb4566ed1c8283b57afa1b68fb7498a",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 9265152
+    },
+    "mergeMappings_2100ae7c755bb34ac4545c9eeec4a90c42ad48c4.txt": {
+      "size": 1014,
+      "sha256": "045a9c9fe534a553952cb697e831864ba16c4b3a1eaffb94172fd56d16330ab4",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "mergeMappings_2100ae7c755bb34ac4545c9eeec4a90c42ad48c4_output.tsrg": {
+      "size": 5636727,
+      "sha256": "7bd3e2be95fa246778b90b078dbb78b5d1a7a98853baea5e1321a6c3d5383929",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 5640192
+    },
+    "merge_8503fda02cff83cf4896f8b254e4fde2d657ec61.txt": {
+      "size": 914,
+      "sha256": "071048efc1dbe222e0fe760706f199315288c27b1b1b6935118ce934a0e606e3",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "merge_8503fda02cff83cf4896f8b254e4fde2d657ec61_output.jar": {
+      "size": 14636772,
+      "sha256": "6bc6fdca746ed3b48e746e0370b0440edf22ab1a165e779144fb742579207cf1",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 14639104
+    },
+    "patch_10529b078e9589f8734d070ad69e5ef85dff66a3.txt": {
+      "size": 1070,
+      "sha256": "ffb367c094b551a0583c11086f82cad827a7678eb2631cf43da588f73943f5d3",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "patch_10529b078e9589f8734d070ad69e5ef85dff66a3_output.zip": {
+      "size": 7332107,
+      "sha256": "9597b4487f3fee750d080e1595bd3de496a3309825dfb6dede9588406a084946",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 7335936
+    },
+    "patch_10529b078e9589f8734d070ad69e5ef85dff66a3_outputRejects.zip": {
+      "size": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "recompile_3246fed27690a3c090adb76ca914ffa72c353a62.txt": {
+      "size": 7031,
+      "sha256": "bd81abe6a07d30a3b70427ec03c055c393ae8b16c9eec4a1eeabfcc6cb243b13",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 8192
+    },
+    "recompile_3246fed27690a3c090adb76ca914ffa72c353a62_output.jar": {
+      "size": 19333564,
+      "sha256": "4a1a82ac2a1a09ab79fa96a69b6986005322300d1d33cebabc1e05e999f8d5c6",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 19337216
+    },
+    "rename_f3f9b4474d5c0c0805bba1c3f97e0af5e309e8e0.txt": {
+      "size": 1976,
+      "sha256": "3804b2c1a7a1600c5882b59c5d17eca2a2a662f04802aea4fd55242548bb6722",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "rename_f3f9b4474d5c0c0805bba1c3f97e0af5e309e8e0_output.jar": {
+      "size": 18887912,
+      "sha256": "bc811b3368ca4e056672ab7425682247a68ab72210f14b0ba68b91eeae040ce3",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 18890752
+    },
+    "sourcesAndCompiledWithNeoForge_1c04c32699ac935b08a5ac90bb212ce879922824.txt": {
+      "size": 1000,
+      "sha256": "d53ba6d9bb03d5c1fc561989b8f7e350208a12eecd5bc7e53ca77d31f5c98750",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "sourcesAndCompiledWithNeoForge_1c04c32699ac935b08a5ac90bb212ce879922824_output.jar": {
+      "size": 31800201,
+      "sha256": "645c05650bb883c267515ebea165386ca3b708bd8bb0b15cb27c58a1ac4a9aae",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 31801344
+    },
+    "sourcesWithNeoForge_90da2e02e3ba09336b28c84da7c4ce3313753ab5.txt": {
+      "size": 1138,
+      "sha256": "7245fec4a8636c30d63a2c297a0285ce7190cc95624928263a87226089a02c45",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "sourcesWithNeoForge_90da2e02e3ba09336b28c84da7c4ce3313753ab5_output.zip": {
+      "size": 9400903,
+      "sha256": "abc81fa5782878c768b908eb15bdd1a85eedf69bcd41a366d63bb8e95276bb43",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 9404416
+    },
+    "stripClient_2d7e78755d8b28f5d42c07f6d2b44b7f333acb44.txt": {
+      "size": 706,
+      "sha256": "6b50ba68243953ea2461e4369ae7f81fa8ba97b90b70d33846f3dba12c8bf3e3",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "stripClient_2d7e78755d8b28f5d42c07f6d2b44b7f333acb44_output.jar": {
+      "size": 14464643,
+      "sha256": "13e85711464bfe9a5b7dff21d484ccfa817526072356ab8cd2c6c7185d0d7af3",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 14467072
+    },
+    "stripClient_2d7e78755d8b28f5d42c07f6d2b44b7f333acb44_resourcesOutput.jar": {
+      "size": 9361844,
+      "sha256": "8e9cf6f4b6eafb1c6bf745a67a61dd1736f31865cad409e5b2bec918667dab5e",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 9363456
+    },
+    "stripServer_8bb3d3745bd6f4ac9d34d27c8a1809cf14c56fdd.txt": {
+      "size": 755,
+      "sha256": "0a9e17dfbf712c172f2e7ea0cab4544f19d23a6cbda66840a3772620f127fa25",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "stripServer_8bb3d3745bd6f4ac9d34d27c8a1809cf14c56fdd_output.jar": {
+      "size": 11044908,
+      "sha256": "b3077c3f9d67e8ad43b1db34b7b3db0e3668fd896eb43e1d57a8249ab0504307",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 11046912
+    },
+    "stripServer_8bb3d3745bd6f4ac9d34d27c8a1809cf14c56fdd_resourcesOutput.jar": {
+      "size": 4957857,
+      "sha256": "40fd171da75b9e4ab0011c8dacc047ab09704f2d4c5377b69271772bb11ba536",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4960256
+    },
+    "transformSources_1e974ca4a76da5ca04aae7c780862db55aef400c.txt": {
+      "size": 1596,
+      "sha256": "57f1c92fa79a419f7c6cc12ffc63d6678dbf219fdefbb5d14075e27dbaf1fcc9",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    },
+    "transformSources_1e974ca4a76da5ca04aae7c780862db55aef400c_output.zip": {
+      "size": 7572264,
+      "sha256": "55da55dbc9f540a696a8e7ab8accecce670399d98244cd9bf3797ae48f84e611",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 7573504
+    },
+    "transformSources_1e974ca4a76da5ca04aae7c780862db55aef400c_stubs.jar": {
+      "size": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 4096
+    }
+  },
+  "directory_modes": {
+    ".": 493
+  },
+  "total_bytes": 221012295,
+  "files_count": 35,
+  "workspace_free_before": 1198026752,
+  "tmp_free_before": 4370006016,
+  "restore": "Stop this session's Gradle/native processes. Verify relocated bytes/sizes/modes using files. Remove only source symlink, copy target back to source preserving bytes/modes, and verify the same inventory before removing a redundant copy.",
+  "stage": "completed",
+  "verified_all_file_bytes_sizes_modes": true,
+  "original_path_is_symlink": true,
+  "workspace_free_after": 1416232960,
+  "tmp_free_after": 4148895744
+}

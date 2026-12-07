@@ -6,8 +6,10 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -15,6 +17,16 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class MonarchRetainerEvents {
     private MonarchRetainerEvents() {}
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void target(LivingChangeTargetEvent event) {
+        if (MonarchRetainers.protectsOwnedShadow(event.getEntity(), event.getNewAboutToBeSetTarget()))
+            event.setCanceled(true);
+    }
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void ownDamage(LivingIncomingDamageEvent event) {
+        if (MonarchRetainers.protectsOwnedShadow(event.getSource().getEntity(), event.getEntity()))
+            event.setCanceled(true);
+    }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void beforeDamage(LivingDamageEvent.Pre event) {
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyShadowRetainers.beforeDamage(event);

@@ -1,0 +1,18 @@
+{
+  "source_commit": "2be9e2776c86715c28f5bfc2e22a079f20043257",
+  "source_tree": "041b597ca51e7af105a68879b0c4bf68feee4c3a",
+  "status": "failed",
+  "tests": 11,
+  "passed": 9,
+  "failures": [
+    {
+      "name": "completeevolutioninterpositionspendsonlyactualoriginalbearhealth",
+      "message": "(10690534, -60, 11120274) The negative case uses a real hostile native incoming hit"
+    },
+    {
+      "name": "completedragonlanesplitsoneoriginalnativestrike",
+      "message": "(10690645, -60, 11120274) The original native strike damages two actual collinear hostiles by splitting its one finite damage quote; observed losses=0.0,2.5 quote=5.0 pulses=1\u21922"
+    }
+  ],
+  "setup": "Synthetic prior earned Authority history; real original Fragment consumption and native paid effects. No natural progression claim."
+}

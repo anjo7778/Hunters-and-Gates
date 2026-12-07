@@ -1,0 +1,9 @@
+{
+  "local_source": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+  "remote_source": "4ae967c2d72f0db68938d8d6cb4f699caed622e5",
+  "tree": "d56534eb9df7a3cd7cb7d2be5fea40601448b449",
+  "previous_remote": "928a78eb4b53cda1276be7ddc49513866f6a32a5",
+  "pr": 242,
+  "draft": true,
+  "qualification": "1116 JVM and native/client fixture compilation passed; native gameplay/rendering/final build pending"
+}

@@ -246,8 +246,11 @@ public final class NativeSocietyPowerBridge {
         var situation = tacticalSituation(hunter,profile,state,now);
         // Preserve native emergency recovery and confirmed guard priorities, then
         // use bounded tactical utility before the original least-recently-used tie break.
+        var authorityObjective=com.huntersandgates.monarch.MonarchAuthorityTrials.preferredAbility(hunter);
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
-                (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed();
+                (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
+                .thenComparing(Comparator.comparingInt((PowerCatalog.Ability ability)->
+                        authorityObjective.filter(ability.id()::equals).isPresent()?1:0).reversed());
         if(situation!=null)priority=priority.thenComparing(
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())

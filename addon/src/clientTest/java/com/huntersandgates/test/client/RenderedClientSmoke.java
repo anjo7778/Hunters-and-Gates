@@ -180,8 +180,9 @@ public final class RenderedClientSmoke {
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
     private final Map<String,Set<String>> familyProbeChecks=new LinkedHashMap<>();
-    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
-        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false);}
+    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView,float cameraYawOffset){
+        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false,-40.6f);}
+        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){this(source,ready,details,casterView,-40.6f);}
     }
     private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
@@ -2066,10 +2067,20 @@ public final class RenderedClientSmoke {
 
     private com.huntersandgates.test.client.extensions.FamilyClientProbe.Host familyProbeHost(PowerCatalog.Ability skill){
         return new com.huntersandgates.test.client.extensions.FamilyClientProbe.Host(){
+            @Override public com.huntersandgates.test.client.extensions.FamilyClientProbe.Host related(PowerCatalog.Ability related){
+                if(related==null||PowerCatalog.get().abilities().get(related.id())!=related||!related.family().equals(skill.family()))
+                    throw new IllegalArgumentException("Related client scenes require an actual canonical root in the same family");
+                return familyProbeHost(related);
+            }
             @Override public void action(String name,Runnable task){RenderedClientSmoke.this.action(name,task);}
             @Override public void serverAction(String name,Consumer<ServerPlayer> task){RenderedClientSmoke.this.serverAction(name,task);}
             @Override public void serverAwait(String name,java.util.function.Predicate<ServerPlayer> condition){RenderedClientSmoke.this.serverAwait(name,condition::test);}
             @Override public void await(String name,BooleanSupplier condition){waitFor(name,condition);}
+            @Override public void setForwardInput(boolean held){
+                action("family native forward input "+skill.id()+(held?" down":" up"),()->{
+                    holdPhaseForward=held;mc.options.keyUp.setDown(held);
+                });
+            }
             @Override public void capture(String name,String source,int kind,int minimumAge){
                 if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_")||minimumAge<0||minimumAge>1200)
                     throw new IllegalArgumentException("Family probe captures must be scoped to their own ability");
@@ -2100,9 +2111,16 @@ public final class RenderedClientSmoke {
             @Override public void armCasterFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
                 arm(name,source,ready,details,true);
             }
+            @Override public void armCasterFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,float yawOffset){
+                arm(name,source,ready,details,true,yawOffset);
+            }
             private void arm(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
+                arm(name,source,ready,details,casterView,-40.6f);
+            }
+            private void arm(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView,float yawOffset){
                 if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_"))throw new IllegalArgumentException("Short frame capture must belong to its family ability");
-                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView));});
+                if(!Float.isFinite(yawOffset)||Math.abs(yawOffset)>90)throw new IllegalArgumentException("Test camera yaw offset must remain within ninety degrees");
+                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView,yawOffset));});
             }
             @Override public void check(boolean condition,String message){
                 RenderedClientSmoke.this.check(condition,message);
@@ -3818,12 +3836,22 @@ public final class RenderedClientSmoke {
     }
 
     private void prepareFamily(PowerFamily family) {
+        var expectedNativeSkills=new java.util.concurrent.atomic.AtomicReference<java.util.Set<String>>(java.util.Set.of());
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
             clearTargets(p);
             resetPosition(p);
             PowerProfiles.assignForTest(p, family);
             grantFixtureMastery(p,family.id());PowerProfiles.ensureAwakening(p);
+            // The ordinary family fixture has no Monarch claim or Authority trial. Await every
+            // actually eligible native skill, using the same admission that owns learning.
+            // Separately qualified Monarch/Authority scenes retain their own positive and denial checks.
+            var admitted=PowerAbilities.forFamily(family).stream()
+                    .filter(ability->PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id())))
+                    .map(ability->ability.name()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            check(!admitted.isEmpty()&&admitted.stream().allMatch(name->NativeHunterAccess.hasLearned(p,name)),
+                    "The native family owner must learn every actually eligible root before client synchronization");
+            expectedNativeSkills.set(admitted);
             int slot=1;
             for(var ability:PowerAbilities.forFamily(family))if(PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id()))&&slot<=16)
                 check(NativeHunterAccess.equip(p,ability.name(),slot++),"Cannot equip the selected fixture family's native slots");
@@ -3833,9 +3861,8 @@ public final class RenderedClientSmoke {
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
         });
         waitFor(family.id() + " native skills synchronized", () -> clientVars() != null && clientVars().combatmode
-                && clientVars().PskillPage == 1 && PowerAbilities.forFamily(family).stream()
-                        .filter(a->!com.huntersandgates.platform.PowerCatalog.get().abilities().get(a.id()).tier().equals("authority"))
-                        .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
+                && clientVars().PskillPage == 1 && !expectedNativeSkills.get().isEmpty()
+                && expectedNativeSkills.get().stream().allMatch(name -> NativeHunterAccess.hasLearned(mc.player, name)));
     }
 
     private void planSansFacingDirections(){
@@ -4228,8 +4255,11 @@ public final class RenderedClientSmoke {
     }
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
-        if(!finished&&mc.level!=null&&mc.player!=null&&armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
-            event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
+        if(!finished&&mc.level!=null&&mc.player!=null){
+            var casterFrame=armedFamilyFrames.values().stream().filter(ArmedFamilyFrame::casterView).findFirst();
+            if(casterFrame.isPresent()){
+                event.setYaw(mc.player.getYRot()+casterFrame.get().cameraYawOffset());event.setPitch(13);event.setRoll(0);return;
+            }
         }
         if(!finished&&FormationPerformanceProbe.active()&&mc.level!=null&&mc.player!=null){
             event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
@@ -5613,6 +5643,10 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame",worldFrames);capture.put("source_ability",request.source());capture.put("construct_kind",-1);capture.put("construct_age",0);
                 capture.put("viewpoint","test-only "+mc.options.getCameraType().name()+" viewport; actual production world render");
                 capture.put("close_caster_view",request.casterView());
+                if(request.casterView()){
+                    capture.put("camera_yaw_offset_degrees",request.cameraYawOffset());
+                    capture.put("camera_yaw_degrees",mc.gameRenderer.getMainCamera().getYRot());
+                }
                 capture.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name+".png")))));
                 var details=request.details().get();check(details!=null&&details.size()<=16,"Unbounded short-phase metadata");capture.put("family_phase",Map.copyOf(details));
                 screenshots.put(name,Map.copyOf(capture));armedFamilyFrames.remove(name);

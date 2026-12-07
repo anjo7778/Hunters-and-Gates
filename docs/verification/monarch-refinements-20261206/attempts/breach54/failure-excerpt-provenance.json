@@ -1,0 +1,56 @@
+{
+  "original_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-breach-54-20261207T002750/gradle.log",
+  "original_bytes": 111238,
+  "original_sha256": "d6cbebaa826b561a673fc05ecea20bfe25897a8d8072e99b7c22120d5ea5aeb1",
+  "line_numbering": "1 based; slices are zero-based Unicode character offsets, end exclusive, within the original line",
+  "fragments": [
+    {
+      "kind": "complete_lines",
+      "first_line": 542,
+      "last_line": 542,
+      "text_sha256": "ac1f51a29f89601d45c8da0c25b98591bdee3e077b57e24f884f2c91ce9f0939"
+    },
+    {
+      "kind": "complete_lines",
+      "first_line": 546,
+      "last_line": 555,
+      "text_sha256": "55006573007a0e16c039f7f4fea6e78db18a2f6bf95168ce2a3f551ef7b124c2"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 543,
+      "start_character_zero_based": 2718,
+      "end_character_exclusive": 3023,
+      "text_sha256": "77a415c61fabd7ec21dd6d424bcb3280acaa91926e2eaef9cf8479cd8bd6dc61"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 543,
+      "start_character_zero_based": 10304,
+      "end_character_exclusive": 10620,
+      "text_sha256": "f4f0dce394a4298b5f1a327d2e93769ab5bf177939f9f875edda05de0177f2c7"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 543,
+      "start_character_zero_based": 10931,
+      "end_character_exclusive": 11269,
+      "text_sha256": "9911044b7755a3f1cd4411c18786a7702528dc32e0b8ff4c5e3f18569745351d"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 543,
+      "start_character_zero_based": 19504,
+      "end_character_exclusive": 19842,
+      "text_sha256": "59131c9afb2ed06d38ba4c51e58bb8db4380e6b1c0b83dbe34c65e0942929e7e"
+    },
+    {
+      "kind": "line_character_slice",
+      "line": 543,
+      "start_character_zero_based": 28060,
+      "end_character_exclusive": 28400,
+      "text_sha256": "25416b9c9b978d5746b27b12ef6121a86420e61e0870a3d960cde2ca7480980e"
+    }
+  ],
+  "excerpt_sha256": "b14dd54aa35003857273bc86e0e20efcb6fedcca379496fcc6a96b1f0d1e4a40"
+}

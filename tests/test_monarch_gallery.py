@@ -164,3 +164,45 @@ class MonarchDevelopmentGalleryTests(unittest.TestCase):
             with self.subTest(changes=changes),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)
         self.result=deepcopy(good);self.save();(self.root/(name+'.png')).unlink()
         with self.assertRaises(FileNotFoundError):gate.verify(self.root,'test',self.ids)
+
+    def test_iron_follow_up_requires_real_input_release_bounded_motion_and_native_reach(self):
+        good=deepcopy(self.result)
+        name=MONARCH_DEVELOPMENT_FRAMES['monarch_iron_rebuke']
+        mutations=(
+            lambda value:value.pop('mode'),
+            lambda value:value.update(unexpected=True),
+            lambda value:value.update(mode='teleport'),
+            lambda value:value.update(key_down_observed=False),
+            lambda value:value.update(key_down_observed=1),
+            lambda value:value.update(released_before_melee=False),
+            lambda value:value.update(native_reachable=False),
+            lambda value:value.update(forward_travel=0),
+            lambda value:value.update(forward_travel=.01),
+            lambda value:value.update(forward_travel=65),
+            lambda value:value.update(forward_travel=float('nan')),
+            lambda value:value.update(native_interaction_range=0),
+            lambda value:value.update(native_interaction_range=True),
+            lambda value:value.update(native_interaction_range=float('inf')),
+            lambda value:value.update(native_interaction_range=65),
+            lambda value:value.update(guard_actor_position=[0,0]),
+            lambda value:value.update(guard_actor_position=[False,81,.5]),
+            lambda value:value.update(melee_actor_position=[float('nan'),81,2]),
+            lambda value:value.update(melee_actor_position=[30_000_001,81,2]),
+            lambda value:value.update(guard_aggressor_position=[.5,81,6]),
+            lambda value:value.update(melee_aggressor_position=[.5,81,8]),
+        )
+        for mutate in mutations:
+            self.result=deepcopy(good)
+            mutate(self.result['screenshots'][name]['family_phase']['native_follow_up'])
+            self.save()
+            with self.subTest(mutate=mutate),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)
+        self.result=deepcopy(good)
+        self.result['screenshots'][name]['family_phase'].pop('native_follow_up')
+        self.save()
+        with self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)
+        # Native reach uses the target's box, so valid body-origin separation can exceed it.
+        self.result=deepcopy(good)
+        follow=self.result['screenshots'][name]['family_phase']['native_follow_up']
+        follow['melee_aggressor_position']=[.5,81,5.2]
+        self.save()
+        self.assertEqual(gate.verify(self.root,'test',self.ids)['verified_development_frames'],3)

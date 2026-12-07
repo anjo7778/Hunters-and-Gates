@@ -1,0 +1,22 @@
+{
+  "observed_utc": "2026-12-07T01:15:08.092108+00:00",
+  "scope": "Measured after terminal build and artifact/test-execution verification; not a runtime peak.",
+  "filesystems": {
+    "/workspace/scratch/91228df107c9": {
+      "total": 20957446144,
+      "used": 19276152832,
+      "free": 590774272
+    },
+    "/tmp": {
+      "total": 5225701376,
+      "used": 2528563200,
+      "free": 2697138176
+    }
+  },
+  "meminfo": {
+    "MemFree": "4592024 kB",
+    "MemAvailable": "5082712 kB",
+    "Cached": "2974328 kB",
+    "Shmem": "2510380 kB"
+  }
+}

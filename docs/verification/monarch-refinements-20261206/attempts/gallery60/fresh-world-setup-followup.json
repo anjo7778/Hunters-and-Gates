@@ -1,0 +1,8 @@
+{
+  "original_receipt": "fresh-world-setup.json",
+  "preflight_only_attempt": "frost-iron-gallery-59-20261207T004815",
+  "no_Gradle_or_Java_launched_in59": true,
+  "previous58_save_preserved": true,
+  "source_commit_unchanged": "0479184f714d8fb702abb0adeb6772f76a134206",
+  "meaning": "The preserved58 save had already been moved before the preflight-only attempt; the supported current Gradle task still creates its fresh isolated gallery run directory."
+}

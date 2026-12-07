@@ -31,4 +31,10 @@ public interface JudgmentSessionTestAccess {
     @Accessor("attackAt") long attackAt();
     @Accessor("sweepStart") long sweepStart();
     @Accessor("eruptionAt") long eruptionAt();
+    @Accessor("preparations") Map<UUID,?> preparations();
+    @Accessor("sanctuaryActive") boolean sanctuaryActive();
+    @Accessor("sanctuaries") int sanctuaries();
+    @Accessor("secondBeamAt") long secondBeamAt();
+    @Accessor("duelistStrike") long duelistStrike();
+    @Accessor("duelistAim") Vec3 duelistAim();
 }

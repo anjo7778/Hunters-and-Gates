@@ -1,0 +1,18 @@
+{
+  "source_commit": "526b8d9bddf3a3a8b39a46e9fc631c8ab6cc1bc9",
+  "source_tree": "28bef3381480b741faf5289fb866d3dacd15ab88",
+  "tests": 4,
+  "passed": 2,
+  "failures": [
+    {
+      "name": "originalconsumedfragmentandallcontinuousnativeroomsearncompleteauthority",
+      "message": "(11126051, -60, 4790791) Bounded native Authority journey incomplete: Judgment Colossus: phase 3/3; complete the empowered fixed-direction attacks and all reinforcements in this same continuous attempt.; room ticks=3040; health=14.845434/24.0; action=null; prepared guardians=0; driver pairs=3; aimed guardian=04053ac1-ed5f-4db8-97f5-687995050d2a; player=(200.5, 80.0, -1.5); native Authority status=Judgment Colossus: phase 3/3; complete the empowered fixed-direction attacks and all reinforcements in this same continuous attempt.; room ticks=3040; health=14.845434/24.0; action=null; prepared guardians=0; driver pairs=3; aimed guardian=04053ac1-ed5f-4db8-97f5-687995050d2a; player=(200.5, 80.0, -1.5)"
+    },
+    {
+      "name": "genuinelyearnedauthorityownspaidfinitefieldsroutesfinisherandselectedstance",
+      "message": "(11126088, -60, 4790791) Bounded native Authority journey incomplete: Judgment Colossus: phase 3/3; complete the empowered fixed-direction attacks and all reinforcements in this same continuous attempt.; room ticks=3040; health=14.845434/24.0; action=null; prepared guardians=0; driver pairs=3; aimed guardian=d5f307bf-5421-49c5-9eb0-eb4e9b67b116; player=(200.5, 80.0, -1.5); native Authority status=Judgment Colossus: phase 3/3; complete the empowered fixed-direction attacks and all reinforcements in this same continuous attempt.; room ticks=3040; health=14.845434/24.0; action=null; prepared guardians=0; driver pairs=3; aimed guardian=d5f307bf-5421-49c5-9eb0-eb4e9b67b116; player=(200.5, 80.0, -1.5)"
+    }
+  ],
+  "status": "failed",
+  "scope": "Actual Partial Hall earning and autonomous original-fragment guild donation passed. Complete reaches its third finale phase but does not finish within the original test bound."
+}

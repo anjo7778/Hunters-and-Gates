@@ -1,0 +1,14 @@
+{
+  "profile": "core",
+  "implementation_commit": "9f0746b13736f9623b35cf328e0a4d903cb0e999",
+  "fresh_world_path": "/tmp/hunters-monarchs-build-20261206/addon/gametest-world/world",
+  "reason": "Existing unique-artifact test requires a genuinely unissued world; preserve all prior original saved owners unchanged.",
+  "preserved_world_path": "/tmp/hunters-monarchs-verification-20261206/native-core-world-before-fresh-9f0746b1-20261207T001547",
+  "preserved_files": {
+    "level.dat": {
+      "size": 4022,
+      "sha256": "03a6d83e8b6addf5a590f63943ff719394ce3a8c113bc14d26199af982a35c5d"
+    }
+  },
+  "fresh_world_absent_before_native_launch": true
+}

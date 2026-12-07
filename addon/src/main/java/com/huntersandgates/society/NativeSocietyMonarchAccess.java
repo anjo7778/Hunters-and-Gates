@@ -186,7 +186,7 @@ public final class NativeSocietyMonarchAccess {
         var state = carrier(profile).hg$getMonarch();
         var definition = MonarchRoster.byId("shadow").orElseThrow();
         return state != null && state.hunterId().equals(profile.hunterId) && state.monarchId().equals("shadow")
-                && state.revision() < Long.MAX_VALUE && state.retainers().size() < NativeMonarchState.MAX_RETAINERS
+                && state.revision() < Long.MAX_VALUE && state.retainers().size() < state.army().rosterCapacity()
                 && MonarchNativeAccess.npcKitBlocker("shadow").isEmpty()
                 && primaryMasterBlocker(hunter.getServer(), profile, definition).isEmpty();
     }

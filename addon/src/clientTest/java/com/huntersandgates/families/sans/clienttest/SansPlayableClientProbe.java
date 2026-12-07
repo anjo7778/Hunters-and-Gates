@@ -30,6 +30,7 @@ public final class SansPlayableClientProbe implements FamilyClientProbe {
             host.awaitCapture("family_"+ability.id());
             SansRemoteCueClientProbe.plan(host);
             SansMenuClientProbe.plan(host);
+            JudgmentAuthorityClientProbe.plan(host);
         }
     }
 }

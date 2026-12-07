@@ -1,0 +1,10 @@
+{
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "tracked_changed_files": [
+    "docs/MONARCH_NPC_OVERHAUL.md",
+    "docs/ROADMAP.md",
+    "powers/families/ice/status.md",
+    "powers/families/super_strength/status.md"
+  ],
+  "scope": "Only documentation changes follow qualification. New files are evidence under this directory; production, native/client/JVM tests, catalogue data and validators remain byte-identical to qualification."
+}

@@ -1,0 +1,240 @@
+# Earned Monarch Authority
+
+Authority is a later, power-specific extension of the nine-Monarch runtime. It
+uses the existing world power policy, native character identity, progression,
+inventory or Society Commerce custody, paid casts and dungeon admission. It
+does not create another player level, mana account or item inventory.
+
+The implementation distinguishes three retained stages:
+
+| Stage | What earns it | What it means |
+| --- | --- | --- |
+| Attuned | Consume one authentic matching physical fragment through its original custody owner | Permission to attempt Partial; no Partial or Complete combat benefit |
+| Partial | Complete the identity's ordered, continuously observed native trial | Its first qualitative refinement, within the original source's payment and limits |
+| Complete | Complete a separate later trial after Partial | The second refinement; existing resource, targeting, resistance and lifecycle checks still apply |
+
+An old ability label, a copied fragment, an administrator-opened selection or a
+stored mastery value is not an Authority award. The retained proof chain and
+current native qualification are both checked at use time. Native player Shadow
+remains upstream-owned. Its NPC adapter uses the new Authority progression;
+player Judgment uses its own authored Hall route described in
+[Earned Judgment Authority](JUDGMENT_AUTHORITY.md).
+
+## Obtaining and holding a fragment
+
+The discovery hook observes the actual exceptional Absolute Being dungeon
+victory. It makes one durable decision per original native instance. That
+decision includes a no-drop result, so a reload, replacement boss or repeated
+callback does not reroll it. The fragment identity is independently selected;
+defeating the encounter does not guarantee a fragment matching the victor.
+
+The initial discovery setting is **100 per million qualifying victories**
+(0.01%). This is a provisional setting, not a measured recommendation for a
+population or campaign length. It can be changed by the existing world-settings
+owner. Changes affect future undecided discoveries and do not redraw old ones.
+The exceptional dungeon's original core, crystal and other rewards retain their
+existing owners.
+
+Each fragment has an original identity, provenance, custody revision and exact
+physical component. It is nonstackable and has no crafting recipe or creative
+grant path. A physical copy cannot create a second authentic custody record or
+fund a second consumption. Reserved, foreign, already consumed or inconsistent
+items are refused.
+
+The original native inventory and Commerce lots carry the item. Supported
+transfers use actual auction bids, escrow, cancellation, settlement and claims;
+the same exact fragment follows the native transaction. A prospective policy
+change does not erase a previously funded bid's legitimate settlement. Existing
+money, guild accounts and material lots remain authoritative.
+
+Players may donate an eligible original to their actual native guild with
+`/huntermonarch authority donate`. Autonomous Hunters can also donate an unused
+fragment after the existing seven-cycle holding period. That decision requires
+the current guild roster, a healthy same-country guild, loyalty of at least 70,
+greed below 50, and current global and per-Monarch ownership/trading permission.
+A compatible personal Monarch use has priority. At most one original is donated
+per Hunter and native cycle. Donation changes custody of the existing lot; it
+does not pay money, duplicate stock or reset a pending auction. The new guild
+holding period begins at the actual transfer.
+
+## The exceptional expedition route
+
+For supported players and NPCs, the route begins after authentic native Monarch
+admission, the owned primary family, earned and effective Transcendent mastery,
+and the required native career/System qualification. An NPC's availability,
+career, rank, family cap and world policy remain additional requirements.
+
+1. Carry the matching authentic fragment in the original inventory or native
+   Hunter storage. Run `/huntermonarch authority attune`. The completed
+   transaction consumes that original once and retains its native receipt.
+2. Enter an actual exceptional Absolute Being dungeon through its original
+   gate party. Run `/huntermonarch authority begin partial` inside that native
+   instance. Admission records the original body, holder, instance, attempt,
+   native world and retained gate deposit.
+3. Follow `/huntermonarch authority status`. Each identity has ordered useful
+   actions, with receipts for real payments and actual native outcomes. Finish
+   the sequence and defeat the original exceptional boss during that same
+   continuous attempt.
+4. Return and undertake a different exceptional instance. Start
+   `/huntermonarch authority begin complete` there. Partial's encounter cannot
+   also serve as the later Complete trial.
+
+The sequences are authored for the identity rather than inferred from generic
+damage totals:
+
+| Identity | Trial themes |
+| --- | --- |
+| Shadow NPC | Original retained-body service, mantle, then coordinated lead/follow/flank and finishing service |
+| Destruction | Useful Ruin outcomes across distinct hostiles, manifestation and the original dragon legion |
+| Frost | Domain pressure, its actual guardian, genuine pillar interception and a counter from the same domain |
+| Evolution | Useful native adaptation defense, manifested melee and original pack participation |
+| Plague | Actual susceptible carriers, brood service and distinct-target pressure from the original infection |
+| Iron Body | Real paid Rebuke protection, counter displacement, ally interposition and a secondary breach outcome |
+| Creation | Actual construct participation and repairs to genuinely wounded native party members |
+| Void | Paid native spatial evasion and original field pressure; Complete requires further separate payments and distinct hostiles |
+| Judgment NPC | Actual hostile harm, Verdict against that aggressor, native guard and useful aid to real party allies |
+
+The authoritative status message gives the current exact next action. Native
+NPC scheduling prefers that action only after emergency healing and defense;
+it does not grant a ready cast, refill fatigue or produce offscreen trial facts.
+An autonomous NPC makes at most one attempt at a given stage in the same native
+instance. A failed attempt requires a later real raid.
+
+Death, departure, logout, lost native eligibility, idle expiry or a broken
+ordered combination abandons the attempt. A restart cannot resume its missing
+continuous combat session. Completed stages and the original consumed fragment
+remain retained. `/huntermonarch authority abandon` abandons a battlefield
+attempt without refunding or replacing the consumed prerequisite. Pending
+attunement recovery resumes through `attune` and the same custody transaction.
+
+## What the stages change
+
+The refinements attach to an original paid source. They do not renew its
+lifetime, reset a native cooldown, raise an active-body cap or replenish a
+health/material/impact reserve. A source snapshots its admitted stage and also
+rechecks current policy when applying a later benefit.
+
+| Identity | Partial | Complete | Principal boundary or counter |
+| --- | --- | --- | --- |
+| Shadow NPC | One defensive interchange between the original owner and a paid retained body | The original cohort can perform its separate defensive owner rescue | Six-block reach, actual safe loaded destinations and both native teleport vetoes; original bodies only |
+| Destruction | The original dragons use distinct lanes and stagger their paid pulses | One dragon strike can split its existing damage quote across two eligible collinear hostiles | The secondary share is taken from the original strike; no added pulse or extra primary hit |
+| Frost | Order the existing paid Winter Guardian to hold or follow | Reform the existing Cold Bastion once | Existing bodies, collision-safe placement, original health and expiry; no replacement wall or healing |
+| Evolution | The original paid cohort has distinct wolf and bear roles | One real bear can interpose its actual remaining health | At most four damage and half the incoming hit; mitigation cannot exceed health actually lost by the original body |
+| Plague | Redirect the original symbiosis return through a real carrier to one wounded native ally | A live owned carrier can deny a bounded amount of later healing | Twelve total redirected healing; denial at most two per response and twelve per source, with a forty-tick per-target cadence; cleansing, fire and lost ownership break the link |
+| Iron Body | Interpose the existing Rebuke reserve against an actual projectile crossing the protected ally's segment | Use its earned charged counter to break a genuine native shield block once | Original reserve and impact payment; hostility, physical direction, actual shield event and source validity remain required |
+| Creation | Relay an already paid workshop through its original nearby guardian | Order that original guardian to a stationary health-backed protective role | Original paid ingots and repair reserve; shielding at most six and half the incoming hit, bounded by actual guardian health loss |
+| Void | Recall once to the original domain anchor after real recent hostile harm | Interdict hostile ability teleports across the visible original boundary | Safe terrain and native teleport events are rechecked; walking, internal movement, allies and full native resistance retain their counterplay |
+| Judgment NPC | Spend part of the original Verdict return reserve to remove actual poison from a wounded ally | After useful aid, spend a separate part to briefly restrain the actual aggressor | Each benefit consumes two original reserve points once; cleanse vetoes, control immunity, native resistance and source retirement still apply |
+| Judgment player | Earned Condemn marks one observed hostile for existing paid target priority | Earn the supported Dominion, Corridor, Final Judgment, selected Authority stance and Judgment blaster controls | Separate real Hall trials and the retained proof/certificate chain; every controller retains its native payment and finite lifetime |
+
+Useful active orders are:
+
+```text
+/huntermonarch authority action winter_hold
+/huntermonarch authority action winter_follow
+/huntermonarch authority action winter_reform
+/huntermonarch authority action creation_sentinel
+/huntermonarch authority action void_recall
+```
+
+The command refuses an unavailable stage or missing original paid source. It
+does not create a guardian, field or reserve. See
+[army orders](MONARCH_ARMY_ORDERS.md) and
+[Sovereign Resistance](MONARCH_SOVEREIGN_RESISTANCE.md) for the existing finite
+command and resistance owners.
+
+## Independent world settings
+
+Authority settings live in the existing world-power SavedData extension. Only
+the existing world-settings owner can edit them. Reads and refused changes do
+not grant ownership.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `npc_fragments` | `true` | Allow eligible native NPC fragment custody and attunement |
+| `npc_trading` | `true` | Allow prospective eligible native fragment trading |
+| `npc_partial` | `true` | Allow eligible NPCs to earn/use Partial through their actual trial |
+| `npc_complete` | `false` | Complete is separately opt-in for NPCs |
+| `rarity` | `100` per million | One future decision per authentic exceptional instance |
+| Per-Monarch `fragments`, `trading`, `partial`, `complete` | `true` | Further restrict that identity; never override a disabled global switch |
+
+Examples:
+
+```text
+/huntermonarch authority settings
+/huntermonarch authority settings set npc_complete true
+/huntermonarch authority settings family judgment complete false
+/huntermonarch authority settings rarity 100
+```
+
+Identity arguments are `shadow`, `destruction`, `judgment`, `frost`,
+`evolution`, `plague`, `iron_body`, `creation` and `void`. These controls never
+override family availability or earned mastery. Sans remains player-exclusive
+by default; turning on NPC Authority is not permission to give NPCs Sans. The
+NPC family rule must also be deliberately enabled through its original owner.
+
+## Saved ownership and recovery
+
+The optional `authority_v1` extension retains discoveries, exact physical
+custody, typed holders, immutable transaction provenance, attempts and completed
+stages. Old worlds without that extension stay without it until a real
+Authority mutation. Malformed or future extensions are preserved and made
+unavailable; they are not silently overwritten or replaced with free progress.
+
+Transactions durably prepare the world-owned intent, checkpoint the original
+inventory or Commerce mutation and native receipt, then commit the matching
+ledger result. Native save completion and bounded disk readback are required;
+merely marking SavedData dirty is insufficient. An interrupted operation keeps
+its original transaction identity. A failed checkpoint freezes new Authority
+transactions until the retained state can be reconciled.
+
+Completed trials validate the original holder, fragment consumption, distinct
+attempt and instance, actual post-admission payments, ordered native outcomes
+and authentic terminal victory. Authority never accepts a string assertion as
+a substitute for those production witnesses. Live paid fields and armies keep
+their original cleanup semantics across death, source expiry and world changes.
+
+## Qualification and remaining release gates
+
+The implementation and its verification are tracked separately. The
+[Authority evidence index](verification/monarch-authority-20261207/README.md)
+retains failures as well as passes, bound to their actual source commits.
+Earlier core results in the overhaul document do not qualify later Authority
+changes.
+
+The actual consumed-fragment and continuous player Judgment Hall journey passed
+at `51d40669`, as did the unchanged original NPC Aegis acquisition. Earlier native
+runs retain passing fragment/admission, six field, four NPC Judgment, repaired
+army, and autonomous guild-donation cases. At `c1ff90b0`, the separate earned
+Judgment effects scenario and the original paid native Iron shield comparison
+both passed. The former earns its Complete stage through the real Hall journey;
+the latter explicitly supplies earlier Complete history before testing the real
+paid companion protection, impact and native shield event.
+
+The two-expedition Void journey and its strict saved-checkpoint verifier passed
+at `c1ff90b0`: two actual native instances, eight real paid casts, one original
+fragment consumption, two native discovery callbacks, and retained attuned,
+Partial and Complete player checkpoints. The earlier `c1eb23c1` and `61b8d376`
+failures remain preserved. They exposed the test transport's missing ordinary
+client position response after travel; restoring that packet let the original
+native chunk tracking follow the player. No target, native timer, boss health or
+trial objective was changed. Final-source combined native, optional-dependency,
+idle-expiry and rendered Authority receipts remain required.
+
+Component tests explicitly identify supplied historical mastery and Authority
+stages. Those tests establish actual payment, controller ownership, targeting,
+counterplay and lifecycle behavior, not natural earning. The separate expedition
+uses a supplied earlier native qualification and one starting fragment, then
+requires real Partial and Complete outcomes in two native instances. Its forced
+discovery setting of 1,000,000 per million makes the actual drop hook observable;
+it cannot establish the default drop rate's practical balance. The positive
+Judgment client gallery also labels its supplied historical Complete chain and
+cannot substitute for a successful Hall journey.
+
+Finite work and distinct mechanics do not establish measured equal endgame
+power. Equivalent-investment duels, sustained raids, defense, mobility, resource
+recovery and army pressure remain the balance criteria. Large persistent rosters
+do not authorize unbounded active bodies or world scans. God/Ascension and
+unsupported God roots remain unavailable. Final source, saved-world, combined
+native, optional runtime and rendered gates must pass before integration or
+release.

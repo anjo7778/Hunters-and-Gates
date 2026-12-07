@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "qualification_tree": "fe5fb72eea8ecfbeb3b2eac9bb807b0f4b21fddf",
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+  "jvm": {
+    "passed": 1116,
+    "execution_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca"
+  },
+  "native": {
+    "passed": 18,
+    "execution_commit": "3930a211ebf9c0f65e55527bb9be069bbf4e43b1",
+    "scope": "11 refinement cases,4 family matrices,3 existing Monarch cases"
+  },
+  "without_society": {
+    "passed": 9,
+    "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+    "scope": "7 player refinement cases and2 player matrices"
+  },
+  "python": {
+    "passed": 134,
+    "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+    "module_counts": {
+      "test_family_client_probes": 13,
+      "test_client_evidence": 113,
+      "test_monarch_gallery": 8
+    }
+  },
+  "gallery": {
+    "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+    "checks": 172,
+    "screenshots": 14,
+    "rendered_frames": 749,
+    "world_frames": 473,
+    "status": "pass",
+    "scope": "focused_monarch_gallery",
+    "selected_abilities": 4,
+    "player_native_casts": 4,
+    "npc_native_casts": 0,
+    "verified_ability_frames": 4,
+    "verified_development_frames": 3,
+    "complete_client_acceptance": false,
+    "progression_playthrough": false,
+    "human_visual_acceptance": false
+  },
+  "build": {
+    "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+    "fresh_jvm_cases": 0,
+    "jvm_report_origin": {
+      "execution_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+      "receipt_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-compile-49-20261207T000415",
+      "relation": "byte_identical_to_compile49"
+    },
+    "artifact": {
+      "name": "huntersgates-0.6.0-alpha.4.jar",
+      "size": 21342679,
+      "sha256": "056ca6c26dffa53a0c1ec0e6bdd15a181e3ce2f48f3a9d91d8eb629dcefeb292"
+    },
+    "local_artifact": "/tmp/hunters-monarchs-verification-20261206/frost-iron-final-build-64-20261207T011314/artifacts/huntersgates-0.6.0-alpha.4.jar"
+  },
+  "catalogue": {
+    "preserved_families": 74,
+    "abilities": 343,
+    "authored_monarch_techniques": 21,
+    "new_ability_ids_in_refinement": 0
+  },
+  "full_client_acceptance": false,
+  "human_visual_acceptance": false,
+  "complete_progression_playthrough": false,
+  "measured_shadow_parity": false,
+  "release_approved": false,
+  "installed_pack_changed": false
+}

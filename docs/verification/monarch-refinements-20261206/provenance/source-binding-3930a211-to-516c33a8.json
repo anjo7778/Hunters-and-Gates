@@ -1,0 +1,29 @@
+{
+  "base_execution": {
+    "commit": "3930a211ebf9c0f65e55527bb9be069bbf4e43b1",
+    "source_digest": "366ee52c7e78c6d65222b73a7913a2a624e1ed264a58f362fc4a35a5ee2fd362",
+    "receipt": "frost-iron-qualified-native-56-20261207T003336",
+    "actual_native_tests": 18,
+    "native_passed": true
+  },
+  "new_snapshot": {
+    "commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+    "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+    "manifest": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-before.json"
+  },
+  "changed": {
+    "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java": {
+      "before_sha256": "09b840ee83e9887f841d3848204b86945913e4b048978ec0284048ec0d468530",
+      "after_sha256": "0af7ba17accf2767d6815cab1d310d11cccccd8dae169efef38b83b59bb60aea"
+    }
+  },
+  "added": [],
+  "removed": [],
+  "git_diff_matches_manifests": true,
+  "unchanged_source_files": 4182,
+  "unchanged_validation_files": 264,
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "scope": "Only pre-payment client-test aggressor gravity and supported-ground readiness; no main, native GameTest, shared fixture, JVM, catalogue, generated asset or validator changes.",
+  "basis": "Source-confirmed gallery fixture mismatch: the existing target factory creates noGravity=true, so the probe now restores ordinary gravity and waits actual onGround/sturdy support before payment. This was not a failed rendered execution.",
+  "evidence_limits": "The18-case native result remains the actual3930 execution. The current client probe requires its own compilation/rendered execution; it is not covered by that native pass."
+}

@@ -56,7 +56,10 @@ public final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
-        channel = new EmbeddedChannel(connection);
+        // Real PlayerList login writes an inbound protocol configuration task.
+        // Execute it through vanilla's handler so it installs the actual decoder,
+        // rather than leaking that task into the packet-only outbound observer.
+        channel = new EmbeddedChannel(new net.minecraft.network.UnconfiguredPipelineHandler.Inbound(), connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
         NetworkRegistry.configureMockConnection(connection);

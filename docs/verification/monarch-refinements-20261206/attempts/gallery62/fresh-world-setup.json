@@ -1,0 +1,12 @@
+{
+  "commit_for_next_gallery": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "original_saves": "/tmp/hunters-monarchs-build-20261206/addon/client-gallery-test-world/saves",
+  "preserved_saves": "/tmp/hunters-monarchs-verification-20261206/rendered-61-saves-before-fresh-20261207T010536",
+  "level_files": {
+    "hunters-gates-client-smoke/level.dat": {
+      "size": 10494,
+      "sha256": "8f47b7e81c16ba8cf46b21ef90027ffe8ee67c0bc33410cf03191c25eb5f2d63"
+    }
+  },
+  "reason": "Preserve the closed disposable61 save before the supported client task prepares a fresh isolated run directory."
+}

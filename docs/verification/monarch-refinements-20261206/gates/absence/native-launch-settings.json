@@ -1,0 +1,1 @@
+{"task":"runGameTestServer","minHeapSize":"256m","maxHeapSize":"2048m","resourceJvmArgs":["-Xms256m","-Xmx2048m","-XX:ActiveProcessorCount=2","-Xlog:gc=info,gc+heap=info:file=/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/native-gc.log:utctime,uptime,pid,level,tags"]}

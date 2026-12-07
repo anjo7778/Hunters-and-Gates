@@ -1,0 +1,8 @@
+{
+  "source_commit": "fbe3761a53be0879752a5369650ee4f2754022e3",
+  "selected_cases": 19,
+  "passed": 18,
+  "failed": 1,
+  "status": "failed",
+  "remaining": "learnedResistanceUsesOnlyTheExactPaidFormAndCommittedHostileControl cancellation assertion"
+}

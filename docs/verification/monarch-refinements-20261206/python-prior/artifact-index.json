@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "bytes": 809,
+      "path": "command.json",
+      "sha256": "7dbf42cf3b992e8317b0401a797a88ebc5aead6e847c1c726fd5f2dc360ed34a"
+    },
+    {
+      "bytes": 5284,
+      "path": "input-hashes-after.json",
+      "sha256": "e840e570b3e2561323c57a5d8278fa17e0498232f4df3b4b3601fa6bd8a24360"
+    },
+    {
+      "bytes": 5284,
+      "path": "input-hashes-before.json",
+      "sha256": "e840e570b3e2561323c57a5d8278fa17e0498232f4df3b4b3601fa6bd8a24360"
+    },
+    {
+      "bytes": 12055,
+      "path": "reviewed-client-delta.patch",
+      "sha256": "a9de15315629751f2197f65579e30016eaa7c36459fae06f70c9172f41e57d8f"
+    },
+    {
+      "bytes": 143,
+      "path": "source-after.json",
+      "sha256": "3863f5f4ade63b18655df6c16c2e9ec97e79ae9565f9e460ca7238c7ce9517bc"
+    },
+    {
+      "bytes": 143,
+      "path": "source-before.json",
+      "sha256": "3863f5f4ade63b18655df6c16c2e9ec97e79ae9565f9e460ca7238c7ce9517bc"
+    },
+    {
+      "bytes": 1554,
+      "path": "summary.json",
+      "sha256": "f850f41a50f66871db015bb8b8a924621f6fc3c6cf695e041e0438a1341c18a5"
+    },
+    {
+      "bytes": 23824,
+      "path": "unittest.log",
+      "sha256": "3834a60b8260e316d81a0468dd8262d0e4f59d924a8bc8d58ba0976c72c4c5d7"
+    }
+  ],
+  "schema": 1
+}

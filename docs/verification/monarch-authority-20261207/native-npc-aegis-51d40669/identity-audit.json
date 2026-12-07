@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "original_native_bytes_verified",
+  "source_commit": "51d406696f4551b16545c6ce6a037c8324faf0cf",
+  "fresh_world_run": "4ea030d1-1f27-4462-924b-b091291f85fc",
+  "original_observer_source_label": "local",
+  "source_manifest": {
+    "source_manifest_sha256": "8e1c9818b03c5f73c32120fb0f4a532db487906698fca8cc31dbfc5ed8791ccf",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "source_files": 3161,
+    "compiled_files": 3586,
+    "workspace_bytes_verified": false
+  },
+  "immutable_commit_source_hashes_verified": {
+    "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java": "317f63cfb789014442c3789e9ab7f5d85d580d99a0c75d738d32d10a4de3a24e",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java": "04073ce269aad4190302b25f8fea39f0f2451a11da664ea25c005a6f19704a86",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java": "58a4ed9bea9f818f12e6b9a7e3d0dfac5dcfa791b4aa90fef237908ff4cdad0a",
+    "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java": "2c8e35b6334e01bcc0dd493e1d6bacbc206faca0920137e0f8c1cc1942423c9a",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": "db9fbf27ffbe1893135e157b24356e5be7581b2659610f5adca276a258d716ec",
+    "addon/src/main/java/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.java": "9e0dcfb4518de315bbe1a7fc4702ae42f65bdc3911a1d6bb8e39e0ee5ea2baae",
+    "addon/src/main/resources/huntersgates.society.mixins.json": "0cf6cff3944ed699470c1627523547583da9300ad0ba426ba130473766ada1ea",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "e5c37950ea22b52f92af39f902463ba713b5b733edc27ed07411a1f827c55ea5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "12ee2b1afcdbd52ef725dea27c810ca6adc31da2d2a0a53b70a6efbda6bde6fc",
+    "addon/src/gameTest/java/com/huntersandgates/test/NpcCorePickupCheck.java": "da4dca16455d3351e8f9aee6f86e01e7740edfe1fb7eed5e63ff0584ac2954c8",
+    "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java": "a8a16a7b2c6a226a146d6e5c66875e102ab977341864e45355befa847355a015",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreEscrowObservationMixin.java": "608a8c110a870aef44727993d94b13cb3eca625551136cc987509a76c5a1f94e"
+  },
+  "current_compiled_workspace_compared": false,
+  "original_core_pickup_preserved_live_combat": true,
+  "original_boss": "8fb4c4c9-df1b-4db5-a177-27bca555b8fb",
+  "original_core_drop": "756088df-b4da-43dd-b79a-6494f95decb7",
+  "unique_identity": "b58eaaf1-1373-4887-a2aa-55d9682269f1",
+  "original_npc_owner": "f72faf2f-7a3c-444c-b99e-7771bac6d0f1",
+  "first_owner_revision": 0,
+  "final_player_owner": "23e51ff5-f958-42fb-b9ed-8c769179c1d6",
+  "final_revision": 4,
+  "final_ready_at": 7080,
+  "final_inventory_matches_exact_native_claim": true,
+  "original_discovery_unchanged_across_native_ledger_checkpoints": true,
+  "archived_original_bytes": {
+    "native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 317,
+      "sha256": "0b737897f7115544746878821f16556d8a20898e841aa1849ecddcb798f3c72c"
+    },
+    "native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 964630,
+      "sha256": "65daf750323221acc9d58b71c44a67016c6310bf25b99b10b4555a7ed8c8d9eb"
+    },
+    "native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 964923,
+      "sha256": "09def9836b82c243aa3e24e0ca4097c939a612e437af8bddae026012e8f514aa"
+    },
+    "native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 303,
+      "sha256": "8a7ce3c1b6d3a2343d096d025eb0b72d8529dd2c8119b19f3ab34d5b99a540f3"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 322,
+      "sha256": "c5e35ec4ad9b1ff5167a475039554e38b6ec9036369f0dc7100d02e9829b9734"
+    },
+    "npc-core-collection-observation.json": {
+      "bytes": 63317,
+      "sha256": "91d60d17d0a4ce16722d981b74935849ba31e50799b48f02b333eed4bc12655e"
+    }
+  },
+  "verification_limits": {
+    "controlled_helper_survival": true,
+    "helper_survival_interventions": 338,
+    "controlled_navigation": true,
+    "maximum_player_navigation_step": 4.0,
+    "prerequisite_stock_preprovisioned": true,
+    "controlled_native_commerce_cycles": true,
+    "native_cycle_before": 1,
+    "native_cycle_after": 18,
+    "unassisted_combat_qualified": false,
+    "seven_elapsed_gameplay_days": false,
+    "current_source_requalification": false
+  },
+  "full_current_source_verifier": "Not claimed. The original run was renamed for retention and its observer source label remains local; final-source qualification is separate."
+}

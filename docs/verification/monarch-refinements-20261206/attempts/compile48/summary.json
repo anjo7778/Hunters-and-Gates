@@ -1,0 +1,260 @@
+{
+  "profile": "compile",
+  "exit": 1,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828",
+  "source_commit": "173b067601e747b0ae1bcc8905e1e05c936a1c50",
+  "actual_head": "173b067601e747b0ae1bcc8905e1e05c936a1c50",
+  "source_digest": "ab31efc4f7014aeabf9f3cc3927304f2544866e41455c0413950a6d17b3ec726",
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "validation_stable": true,
+  "passed": false,
+  "jvm_tests": 1116,
+  "jvm_failures": [
+    {
+      "name": "categoryFallbackDoesNotEnableAPlannedPower()",
+      "kind": "failure",
+      "message": "java.lang.ExceptionInInitializerError"
+    },
+    {
+      "name": "sevenContributedSkillsHaveDistinctArtwork()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "eachCurrentFamilyHasDistinctValidArtwork()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "primordialDisciplineRejectsUnqualifiedTemporaryAndRepeatedEncounterOutcomes()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "everyAuthoredTransitionIsReachableWithoutAuthorityOrRankAndRetainsLegacyUnlocks()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.progression.PowerMasteryCatalog"
+    },
+    {
+      "name": "everyCertificateReferencesRegisteredSansAbilitiesAndUniqueIds()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.progression.PowerMasteryCatalog"
+    },
+    {
+      "name": "temporaryAndUnpressuredOutcomesCannotUnlockFrostConstruction()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: expected: <FamilyProgress[earned=MASTER, completed=[], evidence={}, legacyAbilities=[], lastOutcomeTick=-1]> but was: <FamilyProgress[earned=MASTER, completed=[], evidence={monarch_frost_guardians=ChallengeProgress[outcomes=1, lastTick=0, events=[59d65e6e-8475-4070-9012-b416fa2d2066], targets=[f4d8adbb-0bf5-424a-a35c-777077cb788e], encounters=[3750f77e-d16c-4003-a18d-bf9995b3e0f4], pairs=[3750f77e-d16c-4003-a18d-bf9995b3e0f4:f4d8adbb-0bf5-424a-a35c-777077cb788e]]}, legacyAbilities=[], lastOutcomeTick=0]>"
+    },
+    {
+      "name": "explicitAdoptionPreservesCustomizedAcquisitionIncludingZeroOddsAndReservations()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "malformedOrFutureMonarchSettingsFailWithoutWeakeningLegacyLimits()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "retiredAcquisitionCannotBeRestoredByAWeightWhileExistingHoldingsRemain()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "explicitFirstAdoptionMakesTheReducedDefaultRosterReachableWithoutRerollingSettings()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "legacyPoliciesRoundTripUnchangedAndAdoptionRetainsEveryRule()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "rejectsRarityStrengthCeilings()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "immutableDefinitions()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "staggeredSweepRejectsForeignAbilitiesAndNonoverlappingWindows()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "rejectsDuplicatesAndUnsupportedOperators()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "cataclysmRejectsMissingAllocationAndForeignPattern()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: node_count ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "existingNativeLearnedAndEquippedNamesRemainStable()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "requestedFamiliesKeepLegacyIdsWithSelectiveAuthorityWithoutRarityCeilings()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "supportsTwoHundredFamiliesWithoutJavaEnums()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "sansAdditionsKeepTheirExactLevelMasteryAndPlayerScope()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "rejectsExecutableAndOversizedParameters()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: count ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "trueAuthorityRequiresExplicitEligibility()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "familyExtensionSchemaParsesWithoutBootingMinecraftButRejectsForeignAndUnboundedData()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "wrongIdentityOrCancelCannotLeakDraftIntoLaterStartup()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "confirmedCreationDraftIsConsumedOnlyOnceByItsExactOwnerAndWorld()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "corruptNumericBooleanAndFutureSchemaFieldsAreRejected()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "persistenceRoundTripPreservesIndependentSettingsAndRetiredFamilies()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "strictJsonValidationBoundsDepthTokenCountAndNumericLiterals()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "settingsCannotGrantRestrictedTranscendenceOrImpossibleReservations()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "duplicateRootFamilyAndNestedNamesAreRejectedBeforeTreeNormalization()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "catalogGrowthAddsDefaultsWithoutReplacingPriorRules()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "mathematicallyExactIntegerNotationRemainsValid()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "defaultsProtectRestrictedFamiliesAndPreserveTheFourFamilyAcquisitionPool()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "settingsCannotActivateAnUnimplementedCatalogEntry()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "explicitStartsRespectAvailabilityButDoNotDependOnRandomPoolWeights()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "drawsAreStableAcrossCatalogAndSettingsOrder()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "probabilitiesUseTwoStagesAndRenormalizeOnlyEligibleBuckets()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "restrictedNpcOptInRemainsRequiredAfterRarityOrAvailabilityChanges()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "familyIdsRoundTripAndUnknownSavedIdsAreNotRerolled()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "fixedPopulationReflectsRareSansAndTheConfiguredFamilyWeights()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "automaticPoolStaysOriginalWhileEveryKitRemainsAssignable()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "unrelatedAssignmentsDoNotChangeAnExistingIdentity()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "versionOneAssignmentMatchesSavedReferenceVectors()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "bothIdentityHalvesAndTheWorldSeedAffectTheAssignment()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "missingIdentityCannotProduceAProfile()",
+      "kind": "failure",
+      "message": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NullPointerException> but was: <java.lang.NoClassDefFoundError>"
+    },
+    {
+      "name": "everyFamilyHasAllFiveEarnableTransitionsWithoutAnAuthorityRequirement()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.platform.PowerCatalog"
+    },
+    {
+      "name": "authoredTacticsRejectUnqualifiedHitsRatherThanJustCountingCasts()",
+      "kind": "failure",
+      "message": "java.lang.NoClassDefFoundError: Could not initialize class com.huntersandgates.progression.PowerMasteryCatalog"
+    }
+  ]
+}

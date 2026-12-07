@@ -93,18 +93,21 @@ public final class SansMenuNetwork {
         int variants=0;for(var variant:SansBlasterProfiles.Profile.values())if(SansBlasterProfiles.available(p,variant))variants|=1<<variant.ordinal();
         String progress=SansQualification.newTranscendent(p)?"New Transcendent qualification earned.":SansQualification.lockReason(p,JudgmentTrialProgress.Trial.TRANSCENDENCE);
         if(progress.isBlank())progress="Ready for the separate Transcendence trial.";
-        progress+=" Authority and God: unavailable native qualification provider.";
+        progress+=" "+JudgmentAuthorityProgress.describe(p)+" God ascension remains unavailable.";
         return new State(open,p.getUUID(),p.level().dimension().location(),p.level().getGameTime(),amount(HunterMana.current(p)),amount(HunterMana.maximum(p)),
                 NativeHunterAccess.level(p),PowerProgression.earned(p,"sans").displayName(),SansAutomaticControls.reserve(p),automation,variants,
                 quote.profile(0).id(),SansBlasterPlacement.snapshot(p).mode().id(),quote.extended(),selected,available,Math.max(0,Math.min(63,SansQualification.branchMask(p))),
                 progress.length()>2048?progress.substring(0,2048):progress,abilities);
     }
     private static String lock(ServerPlayer p,PowerCatalog.Ability a,boolean learned){
-        if(SansRoadmapRules.requiresTrueAuthority(a.id())||SansRoadmapRules.requiresGodQualification(a.id()))return "Unavailable: the pinned native runtime has no verified "+(SansRoadmapRules.requiresGodQualification(a.id())?"God":"Authority")+" qualification provider.";
+        if(SansRoadmapRules.requiresGodQualification(a.id())&&!SansQualification.godQualified(p))
+            return "Unavailable: native God ascension has no earned runtime qualification.";
+        if(SansRoadmapRules.requiresTrueAuthority(a.id())&&!SansQualification.trueAuthority(p))
+            return "Requires Complete Judgment Authority: attune the original fragment, complete Partial Concordance and all four Authority rooms.";
         var refinement=SansSustainedProfiles.snapshot(p,a);
         if(refinement.active()&&!refinement.eligible(p)){
             var mode=refinement.mode();
-            if(mode==SansSustainedProfiles.Mode.AUTHORITY)return "Unavailable: the selected Authority profile needs a verified native qualification provider.";
+            if(mode==SansSustainedProfiles.Mode.AUTHORITY)return "The selected Authority profile requires the complete consumed-fragment and authored trial chain.";
             if(mode==SansSustainedProfiles.Mode.LEGION)return "The selected Legion profile requires the separate new Transcendent qualification.";
             return "Selected "+mode.id()+" profile requires the learned root, "+mode.mastery.displayName()+" mastery and native level "+SansQualification.effectiveLevel(p,mode.level)+".";
         }

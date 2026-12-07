@@ -104,6 +104,8 @@ public final class CommerceService {
             return fail("You already have eight open marketplace listings.");
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty()||OwnedArmor.hasViewToken(held)) return fail("Hold an independently owned item eligible for the Hunter market.");
+        if(held.is(com.huntersandgates.equipment.ArtifactContent.AUTHORITY_FRAGMENT.get()))
+            return AuthorityFragmentCommerce.openPlayerAuction(player,data,state,reserve,days,fixed);
         var printed=PrintedCollectible.read(held);
         boolean duty=DutyArmamentService.accepted(held);
         if(duty&&state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED&&l.dutyArmament).count()>=DutyArmamentPolicy.MAX_LOTS)
@@ -149,6 +151,8 @@ public final class CommerceService {
      * Native Hunter market eligibility remains authoritative for all other items. */
     public static boolean listingEligible(ItemStack stack,boolean fixed){
         if(stack==null||stack.isEmpty()||OwnedArmor.hasViewToken(stack)||stack.getCount()>stack.getMaxStackSize())return false;
+        if(stack.is(com.huntersandgates.equipment.ArtifactContent.AUTHORITY_FRAGMENT.get()))
+            return !fixed&&com.huntersandgates.equipment.AuthorityFragmentItem.read(stack).isPresent();
         if(PrintedCollectible.read(stack)!=null||DutyArmamentService.accepted(stack))return !fixed;
         var reviewed=EquipmentMarketValue.profile(stack).orElse(null);
         if(reviewed!=null)return !reviewed.unique();
@@ -450,6 +454,8 @@ public final class CommerceService {
         if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("Only the seller can cancel this auction.");
         if (lot.status != LotStatus.AUCTION) return fail("This auction is already closed.");
         if (lot.bidder != null) return fail("An auction with a funded bid must finish normally.");
+        if(lot.authorityFragment!=null&&!AuthorityFragmentCommerce.canSettle(player.server,data,state,lot))
+            return fail("The original Fragment's native custody requires recovery.");
         if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(player.server,data,state,lot))return fail("Unique custody requires recovery.");
         lot.status = LotStatus.STORED; lot.endsCycle = data.getSimulationCycle(); state.changed(); data.setDirty();
         return ok("Auction cancelled. Claim your item from the warehouse.", lot.id);
@@ -459,6 +465,7 @@ public final class CommerceService {
         thread(player.server); Lot lot = state.lots.get(id);
         if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("That lot does not belong to you.");
         if (lot.status != LotStatus.STORED) return fail("This lot is still auctioned or has already been claimed.");
+        if(lot.authorityFragment!=null)return AuthorityFragmentCommerce.claimPlayerLot(player,data,state,lot);
         ItemStack stack = decode(lot.stack, player.server);
         if (stack.isEmpty()) return fail("The original item's registry is unavailable. Its saved data has been preserved.");
         int empty = emptySlot(player);
@@ -1003,17 +1010,26 @@ public final class CommerceService {
                 ||lot.stockCountry>=0&&(buyerCountry!=lot.stockCountry||sellerCountry!=lot.stockCountry))
             return fail("A local private purchase requires both Hunters and the actual stock in the same region.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
-        long appraisal=regionalMarketValue(server,data,state,lot.owner,item,data.getSimulationCycle());
+        long appraisal=lot.authorityFragment!=null?AuthorityFragmentCommerce.asking(server,data,lot)
+                :regionalMarketValue(server,data,state,lot.owner,item,data.getSimulationCycle());
         if(appraisal<=0||amount<Math.max(1,appraisal/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
-        if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
+        var fragmentMove=lot.authorityFragment==null?null:AuthorityFragmentCommerce.prepareSettlement(server,data,state,lot,Owner.hunter(buyer));
+        if(lot.authorityFragment!=null&&fragmentMove==null)return fail("The original Fragment's custody cannot be reserved for that buyer.");
+        if(!spend(server,data,Owner.hunter(buyer),amount)){
+            if(fragmentMove!=null)com.huntersandgates.monarch.AuthorityFragmentCustody.cancelUnmovedTransfer(server,fragmentMove.transaction().id());
+            return fail("The buyer cannot fund the private purchase.");
+        }
         payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);
+        if(fragmentMove!=null)AuthorityFragmentCommerce.movedLot(server,lot,fragmentMove);
         lot.stockCountry=buyerCountry;
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,data.getSimulationCycle());lot.lastActionCycle=-1;
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
         state.changed();data.setDirty();
         recordCompletedTrade(server,data,Owner.hunter(seller),Owner.hunter(buyer));
+        if(fragmentMove!=null&&!com.huntersandgates.monarch.AuthorityFragmentCustody.commitObserved(server,fragmentMove.transaction().id()))
+            return fail("The funded Fragment purchase remains reserved until its native custody receipts agree.");
         return ok("The original item and real payment changed owners.",lotId);
     }
 
@@ -1035,7 +1051,8 @@ public final class CommerceService {
             if (!lots.isEmpty()) {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
-                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot, cycle);
+                if(lot.authorityReceipt!=null)AuthorityFragmentCommerce.reconcileLot(server,state,lot,cycle);
+                else if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot, cycle);
                 else if(lot.status==LotStatus.FIXED_PRICE&&cycle>=lot.endsCycle){
                     // Expiry never takes a fee or needs available payment capacity.
                     lot.status=LotStatus.STORED;lot.lastActionCycle=-1;state.changed();
@@ -1287,7 +1304,10 @@ public final class CommerceService {
         if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
         var item=decode(lot.stack,server);
-        if(lot.uniqueAegis){
+        if(item.is(com.huntersandgates.equipment.ArtifactContent.AUTHORITY_FRAGMENT.get())){
+            if(!AuthorityFragmentCommerce.validBid(server,data,state,lot,bidder))
+                return fail("The original Fragment or this recipient's trading policy cannot be authenticated.");
+        }else if(lot.uniqueAegis){
             if(!NpcAegisEscrow.authentic(server,data,state,lot)||!NpcAegisEscrow.identity(server,data,bidder))
                 return fail("Unique lot or recipient identity cannot be authenticated.");
         }else if(item.isEmpty()||EquipmentMarketValue.profile(item).isPresent()&&marketValue(item,data)<=0)
@@ -1321,12 +1341,17 @@ public final class CommerceService {
     private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(server,data,state,lot))return;
+        if(lot.authorityFragment!=null&&!AuthorityFragmentCommerce.canSettle(server,data,state,lot))return;
+        var fragmentMove=lot.authorityFragment==null||lot.bidder==null?null:
+                AuthorityFragmentCommerce.prepareSettlement(server,data,state,lot,lot.bidder);
+        if(lot.authorityFragment!=null&&lot.bidder!=null&&fragmentMove==null)return;
         Owner settledSeller=lot.bidder==null?null:lot.owner;
         Owner settledBuyer=lot.bidder;
         if (lot.bidder != null) {
             Owner sellerOwner=lot.owner;long paid=lot.bid;
             if(lot.uniqueAegis&&!NpcAegisEscrow.rotateLot(server,data,state,lot,lot.bidder))return;
             lot.owner=lot.bidder;
+            if(fragmentMove!=null)AuthorityFragmentCommerce.movedLot(server,lot,fragmentMove);
             if(lot.uniqueAegis)lot.uniqueLastPaid=paid;
             payment(state,sellerOwner,paid,"Auction sale: "+trim(lot.title,72));
             if(sellerOwner.kind()==Kind.HUNTER){var seller=data.getHunterProfile(sellerOwner.id());if(seller!=null)seller.marketSales++;}
@@ -1344,6 +1369,7 @@ public final class CommerceService {
             lot.endsCycle=Math.max(lot.endsCycle,cycle);
         state.changed();data.setDirty();
         if(settledSeller!=null)recordCompletedTrade(server,data,settledSeller,settledBuyer);
+        if(fragmentMove!=null)com.huntersandgates.monarch.AuthorityFragmentCustody.commitObserved(server,fragmentMove.transaction().id());
     }
 
     /** Observe only committed existing settlements; quotation and unpaid offers are never history. */
@@ -1542,6 +1568,13 @@ public final class CommerceService {
             if ((lot.status != LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE) || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if(item.isEmpty())continue;
+            if(lot.authorityFragment!=null){
+                if(lot.status!=LotStatus.AUCTION||!AuthorityFragmentCommerce.wantsPurchase(server,data,state,hunter,lot))continue;
+                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+                if(next>0&&next<=CommerceRules.npcBidLimit(hunter.marketGold,lot.reserve,hunter.greed)
+                        &&placeBid(server,data,state,lot,owner,next,cycle).ok())return;
+                continue;
+            }
             if(lot.status!=LotStatus.AUCTION&&(lot.dungeonMaterialSource!=null||lot.dutyArmament||PrintedCollectible.read(item)!=null))continue;
             if(lot.dungeonMaterialSource!=null){
                 long next=CommerceRules.nextBid(lot.reserve,lot.bid);
@@ -1665,6 +1698,7 @@ public final class CommerceService {
     /** The original recovered material is the sale. No supplier stock or treasury gold is minted.
      * An unsold lot returns to storage with a short cooldown before its next listing. */
     private static void maintainGuildMaterial(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Lot lot,long cycle){
+        if(lot.authorityFragment!=null){AuthorityFragmentCommerce.maintain(server,data,state,lot,cycle);return;}
         if(lot.dungeonMaterialSource==null||cycle!=data.getSimulationCycle()||cycle<0
                 ||cycle>Long.MAX_VALUE-3||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty())return;
         lot.lastActionCycle=cycle;state.changed();
@@ -1697,6 +1731,7 @@ public final class CommerceService {
             return;
         }
         if(hunter.status==HunterLifeStatus.RETIRED){NpcArtifactUse.releaseSelection(lot);return;}
+        if(lot.authorityFragment!=null){AuthorityFragmentCommerce.maintain(server,data,state,lot,cycle);return;}
         if(lot.uniqueAegis){
             if(NpcAegisEscrow.shouldRelist(server,data,state,hunter,lot,cycle)
                     &&NpcAegisEscrow.rotateLot(server,data,state,lot,lot.owner)){

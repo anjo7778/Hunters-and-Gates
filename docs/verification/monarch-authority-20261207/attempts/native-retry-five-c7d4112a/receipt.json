@@ -1,0 +1,23 @@
+{
+  "source_commit": "c7d4112afaa6957416604b8011908a7702384457",
+  "source_tree": "39e9ba09979751a2f81cfe01fe84536609a3382a",
+  "tests": 5,
+  "passed": 2,
+  "failures": [
+    {
+      "name": "originalconsumedfragmentandallcontinuousnativeroomsearncompleteauthority",
+      "message": "(-172882, -60, -2895481) Continuous native attempt stayed alive: No active hall encounter.; native Authority status=No active hall encounter."
+    },
+    {
+      "name": "genuinelyearnedauthorityownspaidfinitefieldsroutesfinisherandselectedstance",
+      "message": "(-172845, -60, -2895481) Continuous native attempt stayed alive: No active hall encounter.; native Authority status=No active hall encounter."
+    },
+    {
+      "name": "exactfragmentattunementandactualconcordanceearnonlypartialauthority",
+      "message": "(-172808, -60, -2895481) Continuous native attempt stayed alive: No active hall encounter.; native Authority status=No active hall encounter."
+    }
+  ],
+  "status": "failed",
+  "scope": "Both previously failing army cases passed. Three player Judgment journeys entered the Hall, then failed after actual guardian combat deaths. Full Authority acceptance remains pending.",
+  "native_report_sha256": "fdda29a03b8382caabe22b37b8fea220d6fe0edfae2b5fae338291c099031ac1"
+}

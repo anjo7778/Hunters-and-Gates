@@ -34,9 +34,13 @@ impact between two other nearby visible hostiles. Source expiry, exhaustion,
 lost eligibility and lifecycle cleanup discard unused impact. The native weapon
 moveset, original resource payment and cooldowns remain authoritative.
 
-Implementation is written; this follow-up's native and rendered acceptance is
-pending. The new earning cases supply only explicit Master/job prerequisites
-and then observe actual paid outcomes. Separate benefit cases explicitly seed
-the three saved certificates and are not progression playthrough evidence. The
-family-wide planned techniques, Transcendence and Authority status above remain
-pending.
+The dedicated refinement gates now pass within their recorded scope. The first
+Tempered Counter is earned through actual paid guards across real encounters;
+native ally protection, bounded Breach and cleanup are covered by separate
+benefit cases. The rendered counter uses normal forward input and actual native
+melee reach after genuine guard/reflection, with original range/lifetime and
+damage checks retained. [The continuation evidence](../../../docs/verification/monarch-refinements-20261206/README.md)
+keeps exact execution identities and explicit Master/job or completed-certificate
+setup distinct. Later benefit cases and rendered scenes are not complete natural
+progression playthroughs. The family-wide planned techniques, Transcendence,
+Authority, full client acceptance and measured endgame balance remain pending.

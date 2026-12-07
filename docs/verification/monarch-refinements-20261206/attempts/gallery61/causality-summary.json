@@ -1,0 +1,73 @@
+{
+  "execution_commit": "a1545a97922443b52cd378aa40540ec6f45a1018",
+  "source_digest": "45d2b22f11c8bfbfdeaea862029717521db979b480a94dd291459e5453c16449",
+  "source_stable": true,
+  "actual_client_status": "failed",
+  "actual_error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native Iron counter geometry was lost while waiting: elapsed=17 distanceSquared=25.74061550662577 visible=true nativeImmunity=3",
+  "actual_step": "wait for genuine same-aggressor native melee readiness",
+  "gradle_exit": 0,
+  "strict_verification_passed": false,
+  "initial_controlled_gap_blocks": 1.5,
+  "frozen_probe_source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+    "sha256": "dcceeaf590c27191ef0638e3d38cbcca591fe0d8f9962c19cce9eae47d3dcda2",
+    "matches": [
+      {
+        "line": 61,
+        "text": "            movement.setBaseValue(0);"
+      },
+      {
+        "line": 62,
+        "text": "            mob.setNoAi(false);"
+      },
+      {
+        "line": 63,
+        "text": "            target.setNoGravity(false);"
+      },
+      {
+        "line": 64,
+        "text": "            target.setPos(actor.position().add(0, 0, 1.5)); target.setDeltaMovement(Vec3.ZERO);"
+      },
+      {
+        "line": 75,
+        "text": "            return target.onGround() && actor.serverLevel().hasChunkAt(support)"
+      },
+      {
+        "line": 109,
+        "text": "            host.check(actor.serverLevel().getGameTime() - guardTick < 60,"
+      },
+      {
+        "line": 112,
+        "text": "            if (actor.distanceToSqr(target) > 25 || !actor.hasLineOfSight(target)) host.check(false,"
+      }
+    ]
+  },
+  "captured_pngs": {
+    "countries_creation.png": "d40896f86178003aceb1fea115d2c871ece70a501b4df2413281a94a67b9b890",
+    "failure-frame.png": "590774dcd22ae25a53464c182cf505c545bff9322440b58f86d3ef921481870d",
+    "family_monarch_frost_domain.png": "2b657f95b73555a3fdc81c12ab7c45c705338f0099b77fcca656c62d012f7686",
+    "family_monarch_frost_manifestation.png": "a51fcb54b0cb36022e166d750aeb27de1f7de0f2378d1875e28d50579e050f8a",
+    "family_monarch_iron_manifestation.png": "965f6d9bcd6c9df575ad38653b0ed678240ec68f0029be6a03951f0f9f4783b1",
+    "probe_monarch_frost_domain_constructs.png": "2b657f95b73555a3fdc81c12ab7c45c705338f0099b77fcca656c62d012f7686",
+    "probe_monarch_frost_manifestation_constructs.png": "a51fcb54b0cb36022e166d750aeb27de1f7de0f2378d1875e28d50579e050f8a",
+    "settings_availability.png": "2796555af6c62e064c03d71f41e3ff20e0e987ae72003e13c4f32e59c31f62b6",
+    "settings_awakening.png": "e2ff3e55b48251f7ef674a3522d28866f1445e93c4501b7f2d151e88c2cb62bd",
+    "settings_conflict.png": "1216c04d7c64b0f4a2f76306c9eb83ad2c0484106f2fb2906c3a1c0f8319e621",
+    "settings_creation.png": "e6f13d204eba0891ac4c7f7395c52fc265531464e35578ce8748c69620145bd6",
+    "settings_mastery.png": "087f966ece9e22d5d4838db180d61a29e87065e802770d203000892ac547c193",
+    "settings_mastery_wide.png": "9080c9ecf8d6479ba05761fa75cd07c56569f3e3aec1a0a5de470a9b44124c51"
+  },
+  "raw_result": "client-evidence/result.json",
+  "raw_result_sha256": "a4e81534c1dcfd432401a1c63639ff39c3ffc681f538b13e8ce3ad60663fa4d6",
+  "client_limits": "client-launch-settings.json",
+  "failure_excerpt_provenance": "failure-excerpt-provenance.json",
+  "observed": {
+    "elapsed_real_ticks_after_guard": 17,
+    "distance_squared": 25.74061550662577,
+    "line_of_sight": true,
+    "original_native_immunity_remaining": 3,
+    "original_counter_radius_squared": 25
+  },
+  "cause_scope": "The actual counter-range check rejected a genuinely escaped aggressor before its original immunity expired. No range, deadline, immunity or post-hit velocity reset was applied.",
+  "limits": "These receipts record separation, not a full per-body trajectory. They do not independently quantify each body's recoil. Controlled pre-payment geometry and ordinary native motion are explicit; no full rendered or natural AI-combat acceptance follows from partial frames."
+}

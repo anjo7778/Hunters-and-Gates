@@ -1,0 +1,9 @@
+{
+  "routing_enabled": true,
+  "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+  "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+  "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+  "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+  "gradle_build_cache_enabled": false,
+  "source_and_prior_outputs_unchanged": true
+}

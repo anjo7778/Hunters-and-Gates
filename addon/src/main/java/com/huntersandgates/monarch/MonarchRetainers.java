@@ -11,6 +11,7 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -19,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.fml.ModList;
 import net.solocraft.entity.HunterEntity;
@@ -30,9 +32,12 @@ import net.solocraft.entity.HunterEntity;
  * This class never creates, admits, ticks, funds or persists a deployment entity.
  */
 public final class MonarchRetainers {
-    public record Deployment(UUID id, String entityType, String name, boolean ranged) {
+    public record Deployment(UUID id, String entityType, String name, boolean ranged, MonarchFormationRules.Role role) {
+        public Deployment(UUID id, String entityType, String name, boolean ranged) {
+            this(id, entityType, name, ranged, MonarchFormationRules.Role.STANDARD);
+        }
         public Deployment {
-            if (id == null || id.equals(new UUID(0, 0)) || !SAFE_TYPES.contains(entityType)
+            if (id == null || role == null || id.equals(new UUID(0, 0)) || !SAFE_TYPES.contains(entityType)
                     || name == null || name.isBlank() || name.length() > 64
                     || name.chars().anyMatch(c -> Character.isISOControl(c) || c == 167))
                 throw new IllegalArgumentException("Invalid reviewed Monarch deployment");
@@ -69,17 +74,44 @@ public final class MonarchRetainers {
 
     public static boolean source(String abilityId) { return SOURCES.containsKey(abilityId); }
 
+    /** Authored work remains finite; earned Shadow tiers affect only their original NPC adapter. */
+    public static int activeLimit(LivingEntity actor) {
+        return actor instanceof HunterEntity && ModList.get().isLoaded("hunter_society")
+                && MonarchNativeAccess.identity(actor).filter("shadow"::equals).isPresent()
+                ? Math.clamp(NativeSocietyShadowRetainers.activeLimit(actor), 3, 6)
+                : MonarchFormationRules.ACTIVE_LIMIT;
+    }
+
+    /** Keep the original three-body tournament admission floor and the existing division ceiling. */
+    public static int admissionCount(LivingEntity actor, PowerCatalog.Step step) {
+        int authored = step.integer("count", 1);
+        var ability = PowerCatalog.get().abilities().get(MonarchTechniques.SHADOW_RETINUE);
+        if (ability == null || ability.steps().size() != 1 || ability.steps().getFirst() != step)
+            return authored;
+        int requested = Math.min(authored, activeLimit(actor));
+        if (com.huntersandgates.tournament.TournamentSuppression.limited(actor))
+            requested = Math.min(requested, Math.max(3,
+                    com.huntersandgates.tournament.TournamentSuppression.summonLimit(actor)));
+        return requested;
+    }
+
     public static List<Deployment> plan(LivingEntity actor, PowerEngine.StepLease lease, int maximum) {
         if (maximum < 1 || !qualified(actor, lease)) return List.of();
         var plans = owned(actor, SOURCES.get(lease.abilityId()));
         var holder = holder(actor); if (holder == null || plans.isEmpty()) return List.of();
+        if (!lease.abilityId().equals(MonarchTechniques.SHADOW_RETINUE)) {
+            var guard = MonarchArmyOrders.defensive(actor);
+            if (guard.isEmpty()) return List.of();
+            plans = MonarchFormationRules.formation(plans, Deployment::role, guard.get());
+        }
         var current = BINDINGS.get(actor.getServer());
         var result = new ArrayList<Deployment>();
-        // The same native invocation sees the same finite formation before and after payment.
-        int offset = lease.abilityId().equals("monarch_shadow_retinue") && lease.nativeCastIdentity() != null
-                ? Math.floorMod(lease.nativeCastIdentity().hashCode(), plans.size()) : 0;
-        for (int i = 0; i < plans.size() && result.size() < Math.min(3, maximum); i++) {
-            var plan = plans.get((i + offset) % plans.size());
+        // Shadow's authoritative roster is already ordered by ready general, service and doctrine.
+        // Do not randomize that command decision using a cast UUID.
+        int live = (int) OWNERS.getOrDefault(actor, List.of()).stream().filter(Binding::live).count();
+        int available = Math.max(0, activeLimit(actor) - live);
+        for (int i = 0; i < plans.size() && result.size() < Math.min(available, maximum); i++) {
+            var plan = plans.get(i);
             var binding = current == null ? null : current.get(new Key(holder, plan.id()));
             if (binding == null || !binding.live()) result.add(plan);
         }
@@ -105,7 +137,7 @@ public final class MonarchRetainers {
         }
         var ownerBindings = OWNERS.computeIfAbsent(actor, ignored -> new ArrayList<>());
         ownerBindings.removeIf(binding -> !binding.live());
-        if (world.size() >= MAX_BINDINGS || ownerBindings.size() >= 3) return false;
+        if (world.size() >= MAX_BINDINGS || ownerBindings.size() >= activeLimit(actor)) return false;
         var binding = new Binding(key, actor, body, lease, deployment);
         world.put(key, binding); BODIES.put(body, binding); ownerBindings.add(binding);
         body.setCustomName(Component.literal(deployment.name())); body.setCustomNameVisible(true);
@@ -115,6 +147,64 @@ public final class MonarchRetainers {
     public static boolean ranged(LivingEntity body) {
         var binding = body == null ? null : BODIES.get(body);
         return binding != null && binding.body.get() == body && binding.live() && binding.deployment.ranged();
+    }
+
+    /** A tactical role can only come from the original live authenticated binding. */
+    public static MonarchFormationRules.Role role(LivingEntity body) {
+        var binding = body == null ? null : BODIES.get(body);
+        return binding != null && binding.body.get() == body && binding.live()
+                ? binding.deployment.role() : MonarchFormationRules.Role.STANDARD;
+    }
+
+    /** Service evidence must name the exact still-live paid body, owner and original summon lease. */
+    public static Optional<UUID> record(LivingEntity actor, LivingEntity body, PowerEngine.StepLease lease) {
+        var binding = authenticated(actor, body, lease);
+        return binding != null && binding.live() ? Optional.of(binding.deployment.id()) : Optional.empty();
+    }
+
+    /** All three cohort tactics require the exact original paid runtime binding, never an entity tag or a copied plan. */
+    public static Optional<Deployment> boundDeployment(LivingEntity actor, LivingEntity body, PowerEngine.StepLease lease) {
+        if (!qualified(actor, lease) || body == null || body.level() != actor.level()
+                || !com.huntersandgates.platform.PowerRuntime.ownsPaidMonarchLease(actor, lease)) return Optional.empty();
+        var binding = BODIES.get(body);
+        return binding != null && binding.actor.get() == actor && binding.body.get() == body && binding.lease == lease && binding.live()
+                ? Optional.of(binding.deployment) : Optional.empty();
+    }
+
+    /** Native target/melee paths do not pass through addon effect targeting.
+     * Only the actual owner's still-live, paid NPC Shadow binding is protected.
+     * Copied tags, other casters and expired sources never gain this permission. */
+    public static boolean protectsOwnedShadow(Entity actor, LivingEntity body) {
+        if (!(actor instanceof HunterEntity hunter) || body == null
+                || !ModList.get().isLoaded("hunter_society")) return false;
+        var binding = BODIES.get(body);
+        return binding != null && record(hunter, body, binding.lease).isPresent();
+    }
+
+    /** Only the runtime's final disposition of its own defeated body may place a record in recovery. */
+    public static Optional<UUID> terminalRecord(LivingEntity actor, LivingEntity body, PowerEngine.StepLease lease) {
+        var binding = authenticated(actor, body, lease);
+        return binding != null && body.getHealth() <= 0 && !body.isRemoved() && body.isAddedToLevel()
+                && actor.level() instanceof ServerLevel level && level.getEntity(body.getUUID()) == body
+                ? Optional.of(binding.deployment.id()) : Optional.empty();
+    }
+
+    private static Binding authenticated(LivingEntity actor, LivingEntity body, PowerEngine.StepLease lease) {
+        if (!qualified(actor, lease) || body == null || body.level() != actor.level()
+                || !MonarchTechniques.SHADOW_RETINUE.equals(lease.abilityId())
+                || !com.huntersandgates.platform.PowerRuntime.ownsPaidMonarchLease(actor, lease)) return null;
+        var binding = BODIES.get(body);
+        return binding != null && binding.actor.get() == actor && binding.body.get() == body && binding.lease == lease
+                ? binding : null;
+    }
+
+    /** Called immediately before the existing temporary-summon death handler discards this exact body. */
+    public static void defeated(LivingEntity body) {
+        var binding = body == null ? null : BODIES.get(body);
+        if (binding == null || !ModList.get().isLoaded("hunter_society")) return;
+        var actor = binding.actor.get();
+        if (terminalRecord(actor, body, binding.lease).isPresent())
+            NativeSocietyShadowRetainers.defeated(actor, body, binding.lease);
     }
 
     /** Failed joins, failed timed admission and ordinary lease cleanup retire only their own bindings. */
@@ -143,8 +233,8 @@ public final class MonarchRetainers {
 
     private static List<Deployment> owned(LivingEntity actor, String identity) {
         if (identity.equals("shadow")) return actor instanceof HunterEntity hunter && ModList.get().isLoaded("hunter_society")
-                ? NativeSocietyShadowRetainers.deployments(hunter, 6) : List.of();
-        return MonarchLineages.deployments(actor, identity, 3);
+                ? NativeSocietyShadowRetainers.deployments(hunter, 128) : List.of();
+        return MonarchLineages.deployments(actor, identity, MonarchFormationRules.ROSTER_LIMIT);
     }
 
     private static PowerHolder holder(LivingEntity actor) {

@@ -75,7 +75,7 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
     private static void denied(Host host,Fixture f,String prefix){
         host.serverAction("verify genuine native Authority denial for the selected profile",p->{
             host.check(!SansQualification.trueAuthority(p)&&!SansSustainedProfiles.select(p,Mode.AUTHORITY,true),
-                    "The pinned native true Authority qualification remains unavailable");
+                    "The fixture has no actual consumed-fragment and later-trial Authority chain");
             // A malicious stored preference must not make the real native cast free or eligible.
             var persisted=p.getPersistentData().getCompound("PlayerPersisted");var choices=persisted.getCompound("huntersgates_sans_refinements_v1");
             choices.putBoolean("authority",true);persisted.put("huntersgates_sans_refinements_v1",choices);p.getPersistentData().put("PlayerPersisted",persisted);
@@ -88,7 +88,7 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
         host.action("show the observed native Authority profile result",()->Minecraft.getInstance().setScreen(new DeniedScreen()));
         host.captureScreen(prefix+"native_gate",f.ability.id(),()->f.gateDenied&&Minecraft.getInstance().screen instanceof DeniedScreen screen&&screen.frames>1,
                 ()->Map.of("profile","authority","native_true_authority_available",false,"committed_casts",0,"mana_spent",0,
-                        "cooldown_started",false,"reason","Pinned native Sans true Authority qualification is unavailable"));
+                        "cooldown_started",false,"reason","Actual consumed-fragment and later-trial Authority chain is missing"));
         host.action("close the Authority qualification observation",()->Minecraft.getInstance().setScreen(null));
         host.serverAction("restore the original finite Authority fixture",p->f.restore(host,p));
     }
@@ -156,7 +156,7 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
             super.render(g,mouseX,mouseY,partial);
             frames++;g.fillGradient(0,0,width,height,0xff071525,0xff163248);int y=height/2-40;
             g.drawCenteredString(font,title,width/2,y,0xffe6f4ff);
-            g.drawCenteredString(font,"Native Sans true Authority qualification is unavailable.",width/2,y+24,0xffffd88a);
+            g.drawCenteredString(font,"Complete fragment and trial proof is required.",width/2,y+24,0xffffd88a);
             g.drawCenteredString(font,"Actual selected cast denied: no mana, cooldown, source, or bonus.",width/2,y+44,0xffb5d2c2);
             g.drawCenteredString(font,"The original learned finite skill remains available.",width/2,y+64,0xffb5d2c2);
         }

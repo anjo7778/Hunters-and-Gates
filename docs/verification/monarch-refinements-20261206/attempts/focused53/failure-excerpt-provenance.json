@@ -1,0 +1,29 @@
+{
+  "original_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-focused-53-20261207T002340/gradle.log",
+  "original_sha256": "4055cfa8ceda8e5b13ad46d3de056af951151cbd66254ca3b8e49cdf5e1f9d4d",
+  "original_bytes": 74255,
+  "line_numbering": "1-based complete splitlines, joined with newline",
+  "fragments": [
+    {
+      "first_line": 442,
+      "last_line": 452,
+      "text_sha256": "57725dd1f8a0c0224a7f86edbcd15e64c1822e87a03bcf566fd75b6a4e3a752e"
+    },
+    {
+      "first_line": 475,
+      "last_line": 475,
+      "text_sha256": "42113586b07e04582638590aad5f8d166d880ff443bf03c592c3373220a1e299"
+    },
+    {
+      "first_line": 479,
+      "last_line": 479,
+      "text_sha256": "e93ad7c6ee72bca5c6627c3bc9bceaae2583aee1b81fe44b36c59b789e64b38f"
+    },
+    {
+      "first_line": 504,
+      "last_line": 510,
+      "text_sha256": "0e50e11723d58d68f3e76e706db5750ef665075994f0beab65cf093a96ef6ee7"
+    }
+  ],
+  "excerpt_sha256": "8d70853d628e04437f73342b9bfc22312daef87fc109b51f00d72ca435044bc2"
+}

@@ -1,0 +1,14 @@
+{
+  "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/gradle.log",
+  "original_size": 28533,
+  "original_sha256": "ee395fe647ad31a8b3ef2aaf518918e753624d1d72c639afc567a6a15a655924",
+  "original_mode": 420,
+  "original_mtime_ns": 1796601544957560873,
+  "compressed_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-compile-48-20261206T235828/gradle.log.gz",
+  "compressed_size": 4195,
+  "compressed_sha256": "036a7209929346b5f15968aacfd281231cd4ae179721ad3565d567b542c9ba75",
+  "verified_decompressed_bytes": true,
+  "expanded_original_removed": true,
+  "restore": "Decompress compressed_path to original_path, verify original_size and original_sha256, and restore original_mode/mtime. The expanded original is no longer present; no receipt claims otherwise.",
+  "scope": "Closed owned scratch verification log only. Original repository receipts, source, screenshots and JAR untouched."
+}

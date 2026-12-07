@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "run": "035b0cd6-3408-4a22-b519-46de5f0cd694",
+  "holder": "PLAYER:5b860241-81a4-4312-a808-8e3fb2cae6db",
+  "monarch": "void",
+  "result": "pass",
+  "prerequisites": {
+    "difficulty_acceptance": false,
+    "entrant_invulnerability": true,
+    "earned_transcendent_system_job_change": "explicit_fixture",
+    "navigation": "explicit_player_only",
+    "entrant_stats": "explicit_fixture_3000",
+    "native_divine_blade": "explicit_fixture",
+    "starting_fragment": "explicit_fixture_native_physical_issue",
+    "default_rarity_acceptance": false
+  },
+  "starting_fragment": "6cc4e375-0a33-44e7-893b-360c7664355e",
+  "original_attunement": "cbfdf71a-02ac-4ba6-8ab2-5b43a55f2c28",
+  "original_consumption": "9c529d55-bbef-4fd7-a821-32f8b723021b",
+  "starting_fragment_consumed_once": true,
+  "stages": [
+    {
+      "stage": "PARTIAL",
+      "attempt": "c69379b3-42f5-412a-8234-465ea4d33331",
+      "instance": "9036b43f-cef0-4634-870f-a99f5661d157",
+      "gate": "b7cf8d71-f049-4339-9f36-2ab01938ddd6",
+      "boss": "d4f09c63-fb54-42e3-b83a-1f2892a1a44e",
+      "boss_original_health": 5683.43994140625,
+      "boss_original_max_health": 5683.43994140625,
+      "boss_ai_and_health_unmodified": true,
+      "native_hits": 36,
+      "native_melee_damage": 5871.336647033691,
+      "native_deaths": 1,
+      "native_drops": 1,
+      "native_ticks": 1083,
+      "facts": [
+        {
+          "event": "c69379b3-42f5-412a-8234-465ea4d33331",
+          "objective": "authority_void_partial/expedition_v1",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "tick": 63
+        },
+        {
+          "event": "2015bd12-2704-4c02-a191-fe339e132120",
+          "objective": "authority_void_partial/spatial_evasion",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "f1529422-acde-4f37-8094-f10cdf32efbc",
+          "native_cast": "f480d906-2b56-4a83-a453-247e5f170373",
+          "tick": 64
+        },
+        {
+          "event": "2166fdae-8ece-4a82-8a45-3fd210a70371",
+          "objective": "authority_void_partial/continuation_1/dimensional_manipulation_2",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "f1529422-acde-4f37-8094-f10cdf32efbc",
+          "native_cast": "703f4031-8a4d-41d9-b1a3-63596caa34d3",
+          "tick": 680
+        },
+        {
+          "event": "b3d563a1-5373-4374-9469-76f98d5b8383",
+          "objective": "authority_void_partial/boundary_contains",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "f1529422-acde-4f37-8094-f10cdf32efbc",
+          "native_cast": "9884e67c-b376-4072-8cd7-366c60ac74d3",
+          "tick": 80
+        },
+        {
+          "event": "82b13199-9da5-33ac-b00e-bc697c5f7393",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "703f4031-8a4d-41d9-b1a3-63596caa34d3",
+          "tick": 680
+        },
+        {
+          "event": "cec94a15-6651-3a76-bdf7-403aa00a4ee4",
+          "objective": "authority_void_partial/exceptional_defeat_v1",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "d4f09c63-fb54-42e3-b83a-1f2892a1a44e",
+          "tick": 1146
+        },
+        {
+          "event": "7db43f2b-8db6-3a8f-8203-a9a2fbce590b",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "f480d906-2b56-4a83-a453-247e5f170373",
+          "tick": 64
+        },
+        {
+          "event": "fcbc4e6a-1cd7-3b78-bf5e-90b4b76c6cca",
+          "objective": "authority_paid_mana/monarch_void_domain",
+          "encounter": "9036b43f-cef0-4634-870f-a99f5661d157",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "9884e67c-b376-4072-8cd7-366c60ac74d3",
+          "tick": 65
+        }
+      ]
+    },
+    {
+      "stage": "COMPLETE",
+      "attempt": "932ecd8b-bbcc-4eae-85ff-60bf5f111921",
+      "instance": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+      "gate": "e8195842-f48a-4a86-9b2a-92bdc368cf23",
+      "boss": "768dcd81-0275-4a81-9f77-bf68077e1400",
+      "boss_original_health": 5683.43994140625,
+      "boss_original_max_health": 5683.43994140625,
+      "boss_ai_and_health_unmodified": true,
+      "native_hits": 36,
+      "native_melee_damage": 5871.336647033691,
+      "native_deaths": 1,
+      "native_drops": 1,
+      "native_ticks": 1443,
+      "facts": [
+        {
+          "event": "c5fd217d-1cbe-46a9-9053-a4d2d63e0c17",
+          "objective": "authority_void_complete/second_spatial_evasion",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "59026e67-dce4-4df2-a59e-efa3913b68c8",
+          "native_cast": "5f1f7849-0271-4def-adbd-5f9ac628252c",
+          "tick": 1303
+        },
+        {
+          "event": "79de288b-a70e-4988-ad03-6ca30f12fdc5",
+          "objective": "authority_void_complete/first_boundary",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "3699f9aa-13f8-4d81-8157-449777f4f844",
+          "native_cast": "3bf63b5a-b84a-464a-8606-8f870cdebc53",
+          "tick": 1220
+        },
+        {
+          "event": "581ab904-5bc0-366d-a6ec-bc1d9ddb4de7",
+          "objective": "authority_paid_mana/monarch_void_domain",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "2e74d5e3-ef2c-4217-800c-1826e4a35bf7",
+          "tick": 1564
+        },
+        {
+          "event": "698f5f1a-7aca-4ec5-94f0-8ef286a328f5",
+          "objective": "authority_void_complete/second_boundary",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "59026e67-dce4-4df2-a59e-efa3913b68c8",
+          "native_cast": "2e74d5e3-ef2c-4217-800c-1826e4a35bf7",
+          "tick": 1580
+        },
+        {
+          "event": "978dba9c-52fd-35b0-b31f-6827999a6c65",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "5f1f7849-0271-4def-adbd-5f9ac628252c",
+          "tick": 1303
+        },
+        {
+          "event": "be2c1ad8-e803-4f4b-a757-44b451f4b519",
+          "objective": "authority_void_complete/first_spatial_evasion",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "3699f9aa-13f8-4d81-8157-449777f4f844",
+          "native_cast": "52c61138-eafd-4264-b7be-6a2144e2a5f2",
+          "tick": 1203
+        },
+        {
+          "event": "a2472cde-09fc-4b32-a1d5-c0750b72ba1d",
+          "objective": "authority_void_complete/continuation_1/dimensional_manipulation_2",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "59026e67-dce4-4df2-a59e-efa3913b68c8",
+          "native_cast": "3d63e459-1c29-49e9-a368-a74970c940f1",
+          "tick": 2180
+        },
+        {
+          "event": "932ecd8b-bbcc-4eae-85ff-60bf5f111921",
+          "objective": "authority_void_complete/expedition_v1",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "tick": 1202
+        },
+        {
+          "event": "4996165f-2af0-333d-95ee-756efce03aa3",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "52c61138-eafd-4264-b7be-6a2144e2a5f2",
+          "tick": 1203
+        },
+        {
+          "event": "67aec7b3-62b9-35d4-af80-ec216a039128",
+          "objective": "authority_paid_mana/dimensional_manipulation_2",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "3d63e459-1c29-49e9-a368-a74970c940f1",
+          "tick": 2180
+        },
+        {
+          "event": "b434bc77-4bb9-34cf-8ce9-40c641197d83",
+          "objective": "authority_void_complete/exceptional_defeat_v1",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "768dcd81-0275-4a81-9f77-bf68077e1400",
+          "tick": 2645
+        },
+        {
+          "event": "078156c8-67b0-3bee-818f-572e8d2b222a",
+          "objective": "authority_paid_mana/monarch_void_domain",
+          "encounter": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+          "target": "5b860241-81a4-4312-a808-8e3fb2cae6db",
+          "native_cast": "3bf63b5a-b84a-464a-8606-8f870cdebc53",
+          "tick": 1204
+        }
+      ]
+    }
+  ],
+  "actual_paid_casts": [
+    {
+      "native_cast": "f480d906-2b56-4a83-a453-247e5f170373",
+      "actual_movement": 9.600000000000364,
+      "expedition": 1,
+      "paid": 12040,
+      "mana_after": 288960.0,
+      "ability": "dimensional_manipulation_2",
+      "world_tick": 64,
+      "mana_before": 301000.0,
+      "native_tick": 64
+    },
+    {
+      "native_cast": "9884e67c-b376-4072-8cd7-366c60ac74d3",
+      "actual_movement": 0.0,
+      "expedition": 1,
+      "paid": 27090,
+      "mana_after": 262170.0,
+      "ability": "monarch_void_domain",
+      "world_tick": 65,
+      "mana_before": 289260.0,
+      "native_tick": 65
+    },
+    {
+      "native_cast": "703f4031-8a4d-41d9-b1a3-63596caa34d3",
+      "actual_movement": 9.600000000000364,
+      "expedition": 1,
+      "paid": 12040,
+      "mana_after": 288960.0,
+      "ability": "dimensional_manipulation_2",
+      "world_tick": 680,
+      "mana_before": 301000.0,
+      "native_tick": 680
+    },
+    {
+      "native_cast": "52c61138-eafd-4264-b7be-6a2144e2a5f2",
+      "actual_movement": 9.599999999999909,
+      "expedition": 2,
+      "paid": 12040,
+      "mana_after": 288960.0,
+      "ability": "dimensional_manipulation_2",
+      "world_tick": 1203,
+      "mana_before": 301000.0,
+      "native_tick": 1203
+    },
+    {
+      "native_cast": "3bf63b5a-b84a-464a-8606-8f870cdebc53",
+      "actual_movement": 0.0,
+      "expedition": 2,
+      "paid": 27090,
+      "mana_after": 262170.0,
+      "ability": "monarch_void_domain",
+      "world_tick": 1204,
+      "mana_before": 289260.0,
+      "native_tick": 1204
+    },
+    {
+      "native_cast": "5f1f7849-0271-4def-adbd-5f9ac628252c",
+      "actual_movement": 9.599999999999909,
+      "expedition": 2,
+      "paid": 12040,
+      "mana_after": 279830.0,
+      "ability": "dimensional_manipulation_2",
+      "world_tick": 1303,
+      "mana_before": 291870.0,
+      "native_tick": 1303
+    },
+    {
+      "native_cast": "2e74d5e3-ef2c-4217-800c-1826e4a35bf7",
+      "actual_movement": 0.0,
+      "expedition": 2,
+      "paid": 27090,
+      "mana_after": 273910.0,
+      "ability": "monarch_void_domain",
+      "world_tick": 1564,
+      "mana_before": 301000.0,
+      "native_tick": 1564
+    },
+    {
+      "native_cast": "3d63e459-1c29-49e9-a368-a74970c940f1",
+      "actual_movement": 9.59999999999982,
+      "expedition": 2,
+      "paid": 12040,
+      "mana_after": 288960.0,
+      "ability": "dimensional_manipulation_2",
+      "world_tick": 2180,
+      "mana_before": 301000.0,
+      "native_tick": 2180
+    }
+  ],
+  "actual_native_discoveries": [
+    {
+      "native_receipt": "d61e0b64-78bf-4c9b-96fd-7abfce4606cb",
+      "native_transaction": "022bddd9-8bda-44ac-b69d-46d17dd6dd4e",
+      "monarch": "destruction",
+      "instance": "9036b43f-cef0-4634-870f-a99f5661d157",
+      "fragment": "75793410-d1fd-4c8e-be44-e39e87e3fb44",
+      "default_rarity_test": false,
+      "configured_chance_per_million": 1000000
+    },
+    {
+      "native_receipt": "2808eac1-1148-4a55-874c-1acdcfec0200",
+      "native_transaction": "116b2d72-d0dd-443e-9c37-daa2ff17faa9",
+      "monarch": "judgment",
+      "instance": "5d378ecb-0e12-478f-8f20-593aa8909bc3",
+      "fragment": "b76e6faf-8b30-4909-bd90-85cfa55a3964",
+      "default_rarity_test": false,
+      "configured_chance_per_million": 1000000
+    }
+  ],
+  "native_instances_distinct": true,
+  "native_time_unmodified": true,
+  "boss_health_ai_protection_unmodified": true,
+  "trial_facts_synthetic": false,
+  "world_owner_disk_readback": true,
+  "native_deposit_disk_readback": true,
+  "full_server_restart": false,
+  "navigation_moves": 6,
+  "bounded_pose_searches": 7
+}

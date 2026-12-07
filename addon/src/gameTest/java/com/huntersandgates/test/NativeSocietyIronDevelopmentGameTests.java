@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.IronDefense;
+import com.huntersandgates.monarch.IronDefenseRules;
 import com.huntersandgates.monarch.MonarchIronDevelopment;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
@@ -132,30 +133,70 @@ public final class NativeSocietyIronDevelopmentGameTests {
             var second = scene.husk(new Vec3(8, 0, 5));
             var third = scene.husk(new Vec3(9, 0, 5));
             var extra = scene.husk(new Vec3(10, 0, 5));
+            // This counter scenario needs ordinary ground friction and gravity.
+            // The baseline hovering fixture otherwise carries a genuine knockback
+            // beyond the reviewed five-block receipt range before native melee.
+            // GameTest helper coordinates start at the structure block, one
+            // below the template. Its y=0 stone layer occupies bounds.minY.
+            double ground = helper.getBounds().minY + 1;
+            for (var body : List.of(scene.fixture.hunter, scene.fixture.target, scene.ally, second, third, extra)) {
+                body.setNoGravity(false);
+                scene.move(body, new Vec3(body.getX(), ground, body.getZ()));
+                var support = body.blockPosition().below();
+                helper.assertTrue(helper.getLevel().hasChunkAt(support)
+                                && helper.getLevel().getBlockState(support).isFaceSturdy(helper.getLevel(), support, net.minecraft.core.Direction.UP),
+                        "The complete grounded counter scene stands above its actual native template support surface");
+            }
+            var profile = (SocietyHunterProfile) scene.fixture.profile;
+            profile.presenceY = scene.fixture.hunter.getY();
             scene.paid(MonarchTechniques.IRON_REBUKE);
             long began = scene.now(); long[] funded = {-1}, discharged = {-1};
-            double[] impact = {0}; int[] attempts = {0}, nativeHitsAfterCounter = {0};
+            double[] impact = {0}; int[] nativeHitsAfterCounter = {0};
+            float[] allyAfterProtection = {-1};
             helper.onEachTick(() -> { if (!scene.closed) scene.guard(() -> {
                 long elapsed = scene.now() - began;
-                if (funded[0] < 0 && elapsed >= 8 + attempts[0] * 25 && attempts[0] < 4) {
-                    attempts[0]++;
-                    scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 3.8));
+                scene.traceCounter("before_tick");
+                if (funded[0] >= 0 && discharged[0] < 0 && scene.breachDamage.isEmpty())
+                    helper.assertTrue(scene.fixture.hunter.distanceToSqr(scene.fixture.target) <= 25
+                                    && PowerCombat.hasLoadedLineOfSight(scene.fixture.hunter, scene.fixture.target),
+                            "The grounded counter opportunity must retain real sight and range until native melee" + scene.brief());
+                if (funded[0] < 0 && elapsed >= 8) {
+                    // Observe the intended ally-protection -> native counter path.
+                    // A Hunter's own native defenses may legitimately prevent an
+                    // incoming self-hit from ever reaching the Rebuke reserve.
+                    scene.line();
+                    var hunter = scene.fixture.hunter; var hostile = scene.fixture.target;
+                    helper.assertTrue(PowerTargets.ally(hunter, scene.ally) && NativeHunterAccess.isValidTarget(hunter, hostile)
+                                    && hunter.distanceToSqr(scene.ally) <= 16 && hostile.distanceToSqr(hunter) < hostile.distanceToSqr(scene.ally)
+                                    && hunter.getBoundingBox().inflate(.7, .4, .7).clip(hostile.getEyePosition(), scene.ally.getEyePosition()).isPresent()
+                                    && PowerCombat.hasLoadedLineOfSight(hunter, scene.ally) && PowerCombat.hasLoadedLineOfSight(hunter, hostile)
+                                    && PowerRuntime.hasPaidMonarchOutcomeSource(hunter, MonarchTechniques.IRON_REBUKE),
+                            "The paid native defender physically interposes on a genuine direct attack against its recognized ally");
                     double reserve = scene.reserve();
-                    scene.fixture.hunter.hurt(scene.fixture.hunter.damageSources().mobAttack(scene.fixture.target), 8);
+                    int incoming = scene.incoming.size(), actual = scene.allyDamage.size();
+                    float health = scene.ally.getHealth();
+                    scene.ally.hurt(scene.ally.damageSources().mobAttack(hostile), 8);
                     double prevented = reserve - scene.reserve();
-                    if (prevented > 0) {
-                        funded[0] = scene.now(); impact[0] = prevented * .25;
-                        scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
-                        scene.move(second, scene.fixture.hunter.position().add(1.7, 0, 2));
-                        scene.move(third, scene.fixture.hunter.position().add(-1.7, 0, 2));
-                        scene.move(extra, scene.fixture.hunter.position().add(0, 0, 4.8));
-                        scene.move(scene.ally, scene.fixture.hunter.position().add(0, 0, 3.2));
-                    }
+                    scene.traceCounter("after_ally_protection_prevented=" + prevented);
+                    helper.assertTrue(prevented > 0 && scene.incoming.size() == incoming + 1 && scene.allyDamage.size() == actual + 1
+                                    && !scene.last().indirect() && scene.last().after() > 0
+                                    && Math.abs(scene.last().before() - scene.last().after() - prevented) < .001
+                                    && scene.allyDamage.getLast() > 0 && scene.ally.getHealth() < health,
+                            "The actual ally Incoming and Post damage receipts prove positive mitigation purchased from this same paid reserve" + scene.brief());
+                    funded[0] = scene.now(); impact[0] = prevented * .25;
+                    allyAfterProtection[0] = scene.ally.getHealth();
+                    scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
+                    scene.move(second, scene.fixture.hunter.position().add(1.7, 0, 2));
+                    scene.move(third, scene.fixture.hunter.position().add(-1.7, 0, 2));
+                    scene.move(extra, scene.fixture.hunter.position().add(0, 0, 4.8));
+                    scene.move(scene.ally, scene.fixture.hunter.position().add(0, 0, 3.2));
+                    scene.traceCounter("after_protection_geometry");
                 }
-                helper.assertTrue(elapsed < 110 || funded[0] >= 0, "A bounded real hostile encounter must supply actual prevented pressure" + scene.brief());
                 if (funded[0] >= 0 && discharged[0] < 0 && scene.now() - funded[0] >= 22 && scene.fixture.target.invulnerableTime <= 0) {
                     scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
+                    scene.traceCounter("before_native_melee");
                     scene.fixture.hunter.doHurtTarget(scene.fixture.target);
+                    scene.traceCounter("after_native_melee");
                 }
                 if (discharged[0] < 0 && !scene.breachDamage.isEmpty()) {
                     discharged[0] = scene.now(); nativeHitsAfterCounter[0] = scene.nativeMelee;
@@ -170,8 +211,8 @@ public final class NativeSocietyIronDevelopmentGameTests {
                     scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
                     scene.fixture.hunter.doHurtTarget(scene.fixture.target);
                     if (scene.nativeMelee > nativeHitsAfterCounter[0]) {
-                        helper.assertTrue(scene.breachEvents == 2 && scene.ally.getHealth() == scene.ally.getMaxHealth(),
-                                "Further real weapon hits cannot replay the spent receipt or damage a native ally");
+                        helper.assertTrue(scene.breachEvents == 2 && scene.ally.getHealth() == allyAfterProtection[0],
+                                "Further real weapon hits cannot replay the spent protection receipt or add harm to the native ally");
                         int paid = scene.fixture.fatigue();
                         PowerCombat.clear(scene.fixture.hunter);
                         helper.assertTrue(PowerRuntime.activeCount(scene.fixture.hunter) == 0 && scene.fixture.fatigue() == paid,
@@ -215,9 +256,11 @@ public final class NativeSocietyIronDevelopmentGameTests {
         final List<Entity> extras = new ArrayList<>();
         final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
         final List<Incoming> incoming = new ArrayList<>();
+        final List<Float> allyDamage = new ArrayList<>();
         final Map<LivingIncomingDamageEvent, Float> before = new IdentityHashMap<>();
         final Map<UUID, Double> breachDamage = new LinkedHashMap<>();
         final List<Double> counterForces = new ArrayList<>();
+        final List<String> counterTrace = new ArrayList<>();
         final Set<ChunkPos> forced = new HashSet<>();
         ManagedFamilyFixture fixture;
         Wolf ally;
@@ -235,8 +278,15 @@ public final class NativeSocietyIronDevelopmentGameTests {
                     event.getSource().getDirectEntity() != event.getSource().getEntity()));
         };
         final Consumer<LivingDamageEvent.Post> damage = event -> {
-            if (closed || fixture == null || event.getNewDamage() <= 0 || event.getSource().getEntity() != fixture.hunter) return;
-            if (event.getSource().getDirectEntity() == fixture.hunter && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK)) nativeMelee++;
+            if (closed || fixture == null || event.getNewDamage() <= 0) return;
+            if (event.getEntity() == ally && event.getSource().getEntity() == fixture.target
+                    && event.getSource().getDirectEntity() == fixture.target && allyDamage.size() < 16)
+                allyDamage.add(event.getNewDamage());
+            if (event.getSource().getEntity() != fixture.hunter) return;
+            if (event.getSource().getDirectEntity() == fixture.hunter && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK)) {
+                nativeMelee++;
+                if (!counterTrace.isEmpty()) traceCounter("native_damage=" + event.getNewDamage());
+            }
             if (IronDefense.countering()) { breachEvents++; breachDamage.merge(event.getEntity().getUUID(), (double) event.getNewDamage(), Double::sum); }
         };
         final Consumer<LivingKnockBackEvent> knocked = event -> {
@@ -327,6 +377,39 @@ public final class NativeSocietyIronDevelopmentGameTests {
                 return 0;
             } catch (ReflectiveOperationException error) { throw new AssertionError("Cannot observe the original paid reserve", error); }
         }
+        /** Read-only causal trace of the actual retained source and its private finite receipt owner. */
+        void traceCounter(String phase) {
+            if (counterTrace.size() >= 256 || fixture == null) return;
+            try {
+                var nativeState = com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
+                String source = "absent";
+                Field active = PowerRuntime.class.getDeclaredField("ACTIVE"); active.setAccessible(true);
+                var states = ((Map<?, ?>) active.get(null)).get(fixture.hunter);
+                if (states instanceof List<?> list) for (var state : list) {
+                    var lease = (PowerEngine.StepLease) read(state, "lease");
+                    if (!MonarchTechniques.IRON_REBUKE.equals(lease.abilityId())) continue;
+                    var defense = (IronDefense) read(state, "ironDefense");
+                    var receipts = defense == null ? null : (IronDefenseRules) read(defense, "impacts");
+                    source = "until=" + read(state, "until") + ",paid=" + read(state, "nativePaid")
+                            + ",reserve=" + read(state, "ironReserve") + ",lease=" + lease.valid(fixture.hunter)
+                            + ",owned=" + PowerRuntime.ownsIronDefense(fixture.hunter, lease, defense)
+                            + ",credited=" + (receipts == null ? "none" : receipts.credited())
+                            + ",bank=" + (receipts == null ? "none" : read(receipts, "impacts"));
+                    break;
+                }
+                counterTrace.add(phase + " tick=" + now() + ",globalReady=" + nativeState.globalReadyAt()
+                        + ",temp=" + MonarchIronDevelopment.has(fixture.hunter, MonarchIronDevelopment.TEMPERED_COUNTER)
+                        + ",breach=" + MonarchIronDevelopment.has(fixture.hunter, MonarchIronDevelopment.BREACH_COUNTER)
+                        + ",distance=" + fixture.hunter.distanceTo(fixture.target)
+                        + ",los=" + PowerCombat.hasLoadedLineOfSight(fixture.hunter, fixture.target)
+                        + ",hostile=" + NativeHunterAccess.isValidTarget(fixture.hunter, fixture.target)
+                        + ",targetIFrames=" + fixture.target.invulnerableTime + ",nativeHits=" + nativeMelee
+                        + ",owner=" + fixture.hunter.position() + ",target=" + fixture.target.position() + ",source={" + source + "}");
+            } catch (ReflectiveOperationException error) { throw new AssertionError("Cannot inspect the original counter source", error); }
+        }
+        private static Object read(Object owner, String name) throws ReflectiveOperationException {
+            Field field = owner.getClass().getDeclaredField(name); field.setAccessible(true); return field.get(owner);
+        }
         Incoming last() { return incoming.getLast(); }
         long now() { return helper.getLevel().getGameTime(); }
         void saved() {
@@ -349,8 +432,9 @@ public final class NativeSocietyIronDevelopmentGameTests {
         String brief() { return " [tick=" + now() + ", fatigue=" + (fixture == null ? -1 : fixture.fatigue()) + ", nativeHits=" + nativeMelee + ", breachHits=" + breachEvents + "]"; }
         void guard(Runnable work) {
             try { work.run(); } catch (RuntimeException | Error failure) {
-                LOGGER.error("HG_NATIVE_IRON_TRACE failure={} incoming={} breach={} forces={} native={}", failure.getMessage(), incoming, breachDamage, counterForces,
+                LOGGER.error("HG_NATIVE_IRON_TRACE failure={} incoming={} allyPost={} breach={} forces={} native={}", failure.getMessage(), incoming, allyDamage, breachDamage, counterForces,
                         fixture == null ? "none" : fixture.diagnostic(MonarchTechniques.IRON_REBUKE));
+                if (!counterTrace.isEmpty()) LOGGER.error("HG_NATIVE_IRON_COUNTER_TIMELINE {}", counterTrace);
                 close(); throw failure;
             }
         }

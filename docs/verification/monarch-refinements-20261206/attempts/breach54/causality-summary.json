@@ -1,0 +1,19 @@
+{
+  "execution_commit": "b3c969a5d6f45ff9b013278f48da246499f23def",
+  "source_digest": "f264c05e5ef472a559bb5c369ccdc5650c985047d68eb40371279398ab7b324e",
+  "source_stable": true,
+  "count": 1,
+  "failure": "A bounded real hostile encounter must supply actual prevented pressure [tick=171, fatigue=30, nativeHits=1, breachHits=0]",
+  "observations": [
+    "Initial grounded setup now passed its whole-body clearance and native sturdy-support checks.",
+    "Native paid defense remained owned, leased and funded with reserve36 throughout all four scripted attempts at world ticks69,94,119,144. Each attempt reported prevented0 at distance3.8 with target hostility and LOS true.",
+    "A genuine native melee11.614274 was observed at94, with an empty bank and no secondary Breach damage."
+  ],
+  "diagnostic_limits": [
+    "The existing incoming list observes only the allied Wolf. Its empty contents cannot determine whether the Hunter damage call was preempted, canceled, invulnerable, dodged, or passed into production mitigation.",
+    "This receipt does not establish a production counter defect. Owner is auditing the actual Hunter damage admission before another correction."
+  ],
+  "provenance": "failure-excerpt-provenance.json",
+  "runtime_limits_receipt": "native-launch-settings.json",
+  "jdk_relocation_receipt": "jdk-tmpfs-relocation.json"
+}

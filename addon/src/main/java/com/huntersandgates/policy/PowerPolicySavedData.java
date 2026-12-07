@@ -20,6 +20,8 @@ public final class PowerPolicySavedData extends SavedData {
     private boolean legacyUniqueBlocked;
     private CompoundTag quarantined;
     private boolean unreadableFile;
+    private AuthorityLedger authority = AuthorityLedger.empty();
+    private boolean authorityPresent;
 
     public PowerPolicySavedData(PowerPolicy policy, boolean legacyUniqueBlocked) {
         this.policy = policy;
@@ -32,6 +34,17 @@ public final class PowerPolicySavedData extends SavedData {
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
     PowerOwnership ownership() { return ownership; }
+    public AuthorityLedger authority() { return authority; }
+
+    /** Trusted world-owner CAS only. The server facade owns native durability and physical transaction recovery. */
+    boolean changeAuthority(long expectedWorldRevision, AuthorityLedger expected, AuthorityLedger next) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority) return false;
+        if (next == expected) return false;
+        if (next == null || expected.revision() == Long.MAX_VALUE || next.revision() != expected.revision() + 1)
+            throw new IllegalArgumentException("Authority mutation must advance its exact current ledger once");
+        authority = next; authorityPresent = true; changed(); return true;
+    }
 
     void changePolicy(PowerPolicy next) {
         writable();
@@ -84,6 +97,12 @@ public final class PowerPolicySavedData extends SavedData {
                     && saved.getByte("legacy_unique_blocked") != 1)) throw new IllegalArgumentException("Invalid policy metadata");
             var result = new PowerPolicySavedData(PowerPolicyCodec.read(saved.getString("policy_json")), saved.getBoolean("legacy_unique_blocked"));
             result.revision = saved.getLong("revision");
+            if (saved.contains(AuthorityLedgerCodec.TAG_KEY)) {
+                require(saved, AuthorityLedgerCodec.TAG_KEY, Tag.TAG_COMPOUND);
+                result.authority = AuthorityLedgerCodec.read(saved.getCompound(AuthorityLedgerCodec.TAG_KEY));
+                if (result.authority.revision() > result.revision) throw new IllegalArgumentException("Authority revision exceeds its world save owner");
+                result.authorityPresent = true;
+            }
             var entries = (ListTag) saved.get("holdings");
             if (entries.size() > PowerOwnership.MAX_HOLDERS || (!entries.isEmpty() && entries.getElementType() != Tag.TAG_COMPOUND)) {
                 throw new IllegalArgumentException("Invalid ownership list");
@@ -137,6 +156,8 @@ public final class PowerPolicySavedData extends SavedData {
             value.put("families", families); holders.add(value);
         });
         saved.put("holdings", holders);
+        // Existing saves without this extension acquire neither a new tag nor an automatic entitlement.
+        if (authorityPresent) saved.put(AuthorityLedgerCodec.TAG_KEY, AuthorityLedgerCodec.write(authority));
         return saved;
     }
 

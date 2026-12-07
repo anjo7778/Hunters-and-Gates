@@ -758,8 +758,11 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(profiled)profiledDefenses.set(readyProfileNode());
         reactions++;lastThreat=attacker.getUUID();defenseAimPoint=intercept;
         if(!isAutonomous()||controls(actor).counters())counterUntil=age+12;
-        com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,sourceAbility(),
-                com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,1);
+        if(com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION.equals(sourceAbility()))
+            com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,lease,
+                    com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,1);
+        else com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,sourceAbility(),
+                    com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,1);
         return true;
     }
     private void interceptProjectiles(ServerLevel level,LivingEntity actor){

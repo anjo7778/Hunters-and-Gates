@@ -1,0 +1,24 @@
+{
+  "source_commit": "ec430371f25ec64da2c2a4df527f110b1302b4d1",
+  "source_tree": "0a3891a6a416b0879a2ca11c32cc09decc82faf3",
+  "status": "incomplete",
+  "registered_native_cases": 1106,
+  "recorded_partial_cases": 139,
+  "recorded_failures": [
+    {
+      "name": "completevoidrecallsonlyafterrealharmandrechecksnativeteleportlisteners",
+      "message": "(-5746485, -60, -287720) Actual uncancelled native hostile damage funds this defensive return"
+    },
+    {
+      "name": "enabledbatchallowsrealpaidopponenttetherafterlogin",
+      "message": "(-5746500, -60, -287644) That family is unavailable, reserved, uniquely held, or blocked by unresolved ownership."
+    },
+    {
+      "name": "learnedresistanceusesonlytheexactpaidformandcommittedhostilecontrol",
+      "message": "(-5746426, -60, -287644) That family is unavailable, reserved, uniquely held, or blocked by unresolved ownership."
+    }
+  ],
+  "process_exit": 137,
+  "final_xml_present": false,
+  "scope": "Core Java process stopped abruptly during defaultBatch:1. The139-case XML is the retained partial failure snapshot, not the number of all executed cases. No complete native acceptance. Three earlier observed failures have narrow native defense-roll and concurrent Living World test-batch corrections; separate processes retain their own outcomes. No specific OS kill cause is proved."
+}

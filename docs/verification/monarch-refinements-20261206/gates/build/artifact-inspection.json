@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+  "artifact": {
+    "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-final-build-64-20261207T011314/artifacts/huntersgates-0.6.0-alpha.4.jar",
+    "name": "huntersgates-0.6.0-alpha.4.jar",
+    "size": 21342679,
+    "sha256": "056ca6c26dffa53a0c1ec0e6bdd15a181e3ce2f48f3a9d91d8eb629dcefeb292"
+  },
+  "jar_task": {
+    "path": ":jar",
+    "status": "EXECUTED",
+    "log_line": 42,
+    "log_text": "> Task :jar",
+    "log_sha256": "326bb0bbb87b9666389a2069c81013a2d90f16fff3b675e28103949122bc7184"
+  },
+  "required_production_classes": {
+    "com/huntersandgates/entity/FrostConstructEntity.class": {
+      "size": 8347,
+      "sha256": "19be1e96a43d7872e5303faeb987587e7c999566a0f2d24ad7f1cd6759785bca"
+    },
+    "com/huntersandgates/client/FrostConstructRenderer.class": {
+      "size": 4633,
+      "sha256": "f8f4ac87d8648f77a2268c38da1cc76028cae1926e1afbf516f38d7946b1b44c"
+    },
+    "com/huntersandgates/monarch/MonarchFrostDevelopment.class": {
+      "size": 7037,
+      "sha256": "32e78b4dc53ed0907892777e660e045e2a390350a1990624f1854c07ed62036d"
+    },
+    "com/huntersandgates/monarch/MonarchIronDevelopment.class": {
+      "size": 10014,
+      "sha256": "bd2c4711bee0027de84520546b00c38667355c944f7e30dd3722f4dcaf737972"
+    }
+  },
+  "catalog": {
+    "path": "data/huntersgates/powers/catalog.json",
+    "sha256": "372b3741a1c3b4b1846d1ec5ec57f921bd1229326d955456ee547613840d49e5",
+    "families": 74,
+    "abilities": 343,
+    "monarch_techniques": 21,
+    "monarch_ability_ids": [
+      "monarch_creation_construct",
+      "monarch_creation_manifestation",
+      "monarch_creation_workshop",
+      "monarch_destruction_breath",
+      "monarch_destruction_manifestation",
+      "monarch_evolution_manifestation",
+      "monarch_evolution_pack",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation",
+      "monarch_iron_manifestation",
+      "monarch_iron_rebuke",
+      "monarch_judgment_domain",
+      "monarch_judgment_manifestation",
+      "monarch_plague_brood",
+      "monarch_plague_domain",
+      "monarch_plague_manifestation",
+      "monarch_shadow_manifestation",
+      "monarch_shadow_retinue",
+      "monarch_void_domain",
+      "monarch_void_manifestation",
+      "monarch_void_route"
+    ],
+    "byte_identical_to_checked_source": true
+  },
+  "test_fixture_paths_present": [],
+  "test_fixture_paths_absent": true,
+  "scope": "ZIP content inspection of the exact emitted development artifact; not installed-pack or release acceptance."
+}

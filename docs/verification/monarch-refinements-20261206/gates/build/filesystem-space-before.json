@@ -1,0 +1,14 @@
+{
+  "routing_enabled": true,
+  "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+  "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+  "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+  "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+  "gradle_build_cache_enabled": false,
+  "source_and_prior_outputs_unchanged": true,
+  "output_free_bytes": 2742276096,
+  "output_minimum_free_bytes": 1610612736,
+  "workspace_free_bytes": 591327232,
+  "workspace_minimum_free_bytes": 536870912,
+  "scope": "The unchanged 1.5 GiB floor applies to actual heavy build/world/evidence outputs. Approved tmpfs routing retains a separate 512 MiB reserve for remaining workspace Gradle metadata; large build-cache writes are disabled."
+}

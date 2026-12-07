@@ -12,7 +12,16 @@ The other power workers and independent city/economy branches remain intact.
 
 The branch implements core techniques and authentic NPC ascension for all nine
 identities. The continuation adds earned Frost guardians/fortifications and Iron
-Body counter/protection refinements through the existing casts. This is a
+Body counter/protection refinements through the existing casts. Later development
+adds earned Shadow command/general/legion service, dragon and beast reserve
+formations, and [finite Sovereign Resistance](MONARCH_SOVEREIGN_RESISTANCE.md).
+The [army controls](MONARCH_ARMY_ORDERS.md) document their exact ownership and
+payment boundaries. [Earned Monarch Authority](MONARCH_AUTHORITY.md) adds original
+physical fragments, native custody/trading, separate attunement and later
+power-specific trials, and Partial/Complete gameplay. Player Judgment retains
+its separate [authored Hall route](JUDGMENT_AUTHORITY.md). These additions require their own current-source validation;
+the historical verification tables below retain their original source commits.
+This is a
 playable implementation, not a measured claim of endgame parity with Shadow or
 a completed release. Source-specific verification, larger army development and
 world integration remain distinguished below.
@@ -205,9 +214,9 @@ never gives an NPC player capabilities, a System, or native player-only skills.
 
 | Monarch | Implemented core mechanics | Persistent earned development |
 | --- | --- | --- |
-| Shadow | Two NPC-only adapters deploy authenticated retained creatures and a finite Shadow mantle. Real hostile defeat provenance is required; allied, farm, temporary and player bodies are rejected. | Up to six distinct defeated-creature records survive the original Society profile save. At most three reviewed bodies deploy at once under existing finite summon work and fatigue. Native player extraction, armies and generals remain unchanged. |
+| Shadow | Two NPC-only adapters deploy authenticated retained creatures and a finite Shadow mantle. Real hostile defeat provenance is required; allied, farm, temporary and player bodies are rejected. | The initial six stored retainers and three active bodies develop into Command (32 stored/four active) and Legion (128 stored/six active) through actual retainer service, an earned general and bounded recovery. The original Society profile and native summon/fatigue owners remain authoritative. Native player extraction, armies and generals remain unchanged. |
 | Destruction | Ruin Breath commits a telegraphed cone before three finite volleys. Turning the caster cannot redirect the paid source. Manifestation preserves native melee and can deploy earned dragons. | Dragon Heart, Vanguard and Legion certificates earn a first, second and third dragon and corresponding form traits. Combat evidence lives in the original family portfolio. |
-| Judgment | A bounded verdict field records actual hostile harm to the owner or native allies, then spends a finite whole-cast retaliation budget. Leaving or losing sight clears that target's debt. Manifestation adds an existing native bone guard. | Verdict, Guard and Discipline certificates improve the finite budget and form traits. The existing six-chamber player trial, Osteoforge, Gaster formations, Colossus and unavailable Authority roots keep their original gates. |
+| Judgment | A bounded verdict field records actual hostile harm to the owner or native allies, then spends a finite whole-cast retaliation budget. Leaving or losing sight clears that target's debt. Manifestation adds an existing native bone guard. | Verdict, Guard and Discipline certificates improve the finite budget and form traits. The existing six-chamber player trial, Osteoforge, Gaster formations and Colossus retain their gates. Supported later Authority controls require the new actual fragment/Partial/Complete Hall chain; God roots remain unavailable. |
 | Evolution | The manifested base body can earn predator and defensive traits. Pack deployment fails without a learned lineage. | Real manifested attacks, useful Adaptive Carapace defense and pack assistance unlock wolves, an armored bear, a third cohort and native form improvements. |
 | Plague | A confirmed susceptible target seeds a bounded infection. Each later pulse admits at most two nearby new carriers, up to eight; there is no same-pulse cascade. Fire, cleansing, brief exit, lost sight and foreign poison break ownership. Two attackable brood organisms and a finite regenerating carapace complete the core kit. | Symbiosis and Organisms certificates enable limited healing from confirmed field or brood damage. Undead-only or otherwise immune target sets cannot charge an empty infection cast. |
 | Creation | A workshop consumes one original iron ingot and repairs a finite 24 durability across real equipped items. A guardian consumes two ingots. Both effects expire without a material refund. A separate articulated form uses native armor and melee. | Workshop Craft raises future repair reserve to 36. Guardian Blueprint raises guardian health from 48 to 64 and base hit damage from 6 to 8. Repairs for recently wounded allies can earn genuine support evidence. |
@@ -263,11 +272,13 @@ Domain, Sovereign Resistance, servant communication where applicable, and
 continued endgame development. Each needs actual power-specific mechanics and
 counters. A list of names or generic damage multipliers is insufficient.
 
-Progression follows awakening, normal power development, a unique job trial,
-Authority development, the full Monarch form and further Transcendence. Native
-Job Change remains the player selection authority. Judgment keeps its actual
-six-chamber trial and stable Sans certificates. Nothing in this overhaul unlocks
-the previously unavailable Authority/God roots without earned runtime support.
+The implemented native route preserves awakening, normal family development,
+the unique job trial, earned forms and existing Transcendence. Later Authority
+admission requires that genuine earned and effective Transcendent qualification,
+then an original fragment and two distinct continuous trials. Native Job Change
+remains the player selection authority. Judgment keeps its actual six-chamber
+trial and stable Sans certificates. Only the supported Authority roots open
+through their completed native proof chain; God and Ascension remain unavailable.
 
 Persistent armies may be large in storage. Active entities, formations,
 projectiles, terrain work and scans remain finite. Uncapped advancement does not
@@ -411,13 +422,12 @@ Before a complete release:
 - Maintain positive native player/NPC evidence for all 21 exact techniques. The two
   NPC-only Shadow adapters require real NPC receipts and rendered NPC bodies;
   they cannot be substituted with player casts or a skipped-case claim.
-- Extend the core kits into the full accepted endgame design: large army
-  development, individual later trials and every proposed Authority. Frost now
-  has a bounded guardian/fortification loop, and Iron has earned counter and ally
-  protection refinements; those do not establish full-scale armies or measured
-  endgame balance. Current cohorts and optional certificates do not claim to
-  complete the later systems. Preserve
-  Judgment's unavailable roots until their real prerequisites exist.
+- Qualify the implemented individual later trials and Partial/Complete
+  Authority refinements through their actual native earning and paid runtime
+  paths. See the current Authority evidence rather than treating historical
+  core passes as qualification of those later changes. The bounded cohorts and
+  stored rosters do not establish full-scale active armies or measured endgame
+  parity. Preserve unsupported God roots until their real prerequisites exist.
 - Verify save/rejoin/death/dismissal, friendly-fire policy, native resources,
   finite active work and actual native Epic Fight/WoM presentation.
 - Run the existing combined native, optional-dependency, rendered, performance
@@ -426,6 +436,38 @@ Before a complete release:
 No release pin, user world, installed pack or independent development branch is
 changed by this candidate. Test receipts below must distinguish baseline,
 working-tree, exact-commit and full-release evidence.
+
+### Verified Frost and Iron Body refinements
+
+The continuation's [verification bundle](verification/monarch-refinements-20261206/README.md)
+and [receipt](verification/monarch-refinements-20261206/receipt.json) record the
+completed scoped gates. Code qualification is `6fede8a7a3b60368d599f739a60d00b248c9e9d6`. Each earlier
+execution retains its actual source; the final documentation/evidence commit
+does not relabel those runs.
+
+| Gate | Result | Actual execution |
+| --- | --- | --- |
+| JVM and native/client compilation | **1,116 JVM cases passed** | `1c26771c` |
+| Focused native gameplay | **18/18 passed** | `3930a211`; 11 refinement cases, four Ice/Strength player/NPC matrices and three existing cases |
+| Society absent | **9/9 passed** | `516c33a8`; player-only refinement cases and two player matrices |
+| Targeted Python contracts | **134/134 passed** | `6fede8a7`; includes strict native follow-up evidence rejection |
+| Focused rendered gallery | **172 checks / 14 PNGs** | `6fede8a7`; four paid player casts, three development frames |
+| Final development build | **Passed** | `6fede8a7`; JVM reports reused unchanged from Compile49, no duplicate test total |
+
+The actual first Guardian and Tempered Counter journeys begin with explicit
+Master/job prerequisites and earn their first certificate through paid outcomes
+and real encounter breaks. Later benefits and gallery scenes explicitly supply
+completed certificates. Iron's captured follow-up uses native forward input and
+actual melee reach; it retains the original counter time/range and damage guards.
+The complete natural later-certificate journeys, full client/reconnect and
+measured Shadow parity remain open. The two-family checks do not constitute a
+fresh full-catalogue regression run.
+
+The addon from this historical checkpoint is `huntersgates-0.6.0-alpha.4.jar`, **21,342,679 bytes**, SHA-256
+`056ca6c26dffa53a0c1ec0e6bdd15a181e3ce2f48f3a9d91d8eb629dcefeb292`. This is a development candidate; release pins and the installed
+pack retain their existing state. Original failed attempts, source transitions,
+screenshots and invocation-only environment adjustments are preserved alongside
+the passing results.
 
 ### Verified nine-Monarch core implementation
 

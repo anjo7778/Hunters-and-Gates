@@ -114,9 +114,9 @@ public final class SansMenuGameTests {
             h.assertTrue(row(snapshot,"sans_bone_armor").mana()==HunterMana.cost(f.player,PowerAbilities.byId("sans_bone_armor").cost()),
                     "Selecting sustained Armor preserves its original native admission quote");
             h.assertTrue(row(snapshot,"sans_absolute_dominion").lock().contains("Authority")
-                    &&row(snapshot,"sans_absolute_dominion").lock().contains("Unavailable")
+                    &&row(snapshot,"sans_absolute_dominion").lock().contains("Requires Complete")
                     &&(snapshot.availableProfiles()&(1<<SansSustainedProfiles.Mode.AUTHORITY.ordinal()))==0
-                    &&!SansQualification.trueAuthority(f.player),"Unavailable genuine native Authority has an explicit reason and no selectable new profile");
+                    &&!SansQualification.trueAuthority(f.player),"Unearned Complete Authority has an explicit fragment/trial reason and no selectable new profile");
 
             AbilityCooldowns.clear(f.player,"huntersgates","gaster_blaster");
             paid(h,f,"gaster_blaster",titan);PowerCombat.clear(f.player);

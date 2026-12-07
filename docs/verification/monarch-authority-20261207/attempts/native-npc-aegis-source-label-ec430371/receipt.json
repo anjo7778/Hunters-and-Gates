@@ -1,0 +1,10 @@
+{
+  "source_commit": "ec430371f25ec64da2c2a4df527f110b1302b4d1",
+  "source_tree": "0a3891a6a416b0879a2ca11c32cc09decc82faf3",
+  "native_cases": 1,
+  "native_passed": 1,
+  "strict_acceptance": false,
+  "status": "native_pass_source_receipt_failed",
+  "reason": "Original native altar-defense observation source_commit is local because the local invocation lacked EXACT_SOURCE/GITHUB_SHA. Strict verifier correctly rejected its equality with actual ec430371. Original evidence is unmodified; later invocation must set actual checkout identity before the process starts.",
+  "scope": "Actual original NPC Aegis behavior passed; this source-label failure prevents a strict current-source acceptance claim."
+}

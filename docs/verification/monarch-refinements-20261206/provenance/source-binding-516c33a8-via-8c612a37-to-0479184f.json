@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-07T00:54:00.803230+00:00",
+  "qualification_commit": "0479184f714d8fb702abb0adeb6772f76a134206",
+  "scope": "Exact source-content binding only. It does not relabel any earlier execution commit or claim new tests.",
+  "snapshots": [
+    {
+      "commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+      "git_tree": "82afb0782731e3dd0efe213866424198ef6e60b8",
+      "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+      "source_files": 4183,
+      "basis": "preserved execution launch manifest"
+    },
+    {
+      "commit": "8c612a375bc2800d26198d60d3a4282e499aa491",
+      "git_tree": "204ddc5e469020c055caf8fafb4d19aca60683b5",
+      "source_digest": "03fe35e24a5c32901fd7fa68fa30fd5ae98621bb8e2b839228502087c355bacc",
+      "source_files": 4183,
+      "basis": "derived from preserved516c manifest and exact committed Git blobs; not an execution manifest"
+    },
+    {
+      "commit": "0479184f714d8fb702abb0adeb6772f76a134206",
+      "git_tree": "5a32bde519a16486d3b20cef909151b75968b85d",
+      "source_digest": "2f352e81d4ace0e7688afba4f76febd776830bef5d2a973584cbce81efa11b3f",
+      "source_files": 4183,
+      "basis": "preserved execution launch manifest"
+    }
+  ],
+  "preserved_endpoint_manifests": {
+    "516c33a8": {
+      "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-before.json",
+      "stored_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce",
+      "uncompressed_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce"
+    },
+    "0479184f": {
+      "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-60-20261207T005119/source-before.json.gz",
+      "stored_sha256": "04fe09c3df7f85740c07dd7ba7838a01b15a16b94bd58585d65068ec3ec02e7c",
+      "uncompressed_sha256": "40c72ac1be40f4efad1c70557004165e10bbf25491afd5a5cbb664ec820ed3bc"
+    }
+  },
+  "transitions": [
+    {
+      "from_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+      "to_commit": "8c612a375bc2800d26198d60d3a4282e499aa491",
+      "git_name_status": [
+        "M\taddon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+        "M\taddon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+        "M\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+        "M\taddon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java"
+      ],
+      "added": [],
+      "removed": [],
+      "changed": {
+        "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java": {
+          "category": "client_test_probe",
+          "before_sha256": "55460a2da6e42a625ee42da3f570ccfa34ea24a2d0db2d4e3b1f244c88063ca2",
+          "after_sha256": "bcd3accc1edfe0a4cb3f567b0c1a3f60a5dc2e2238111095346e1b62c792590a",
+          "before_git_blob": "7cac317722833ed1f8a86cf751d1eec361a93100",
+          "after_git_blob": "bc380ca7d29d25b2ae043e7dc1f88932165c3780"
+        },
+        "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java": {
+          "category": "client_test_probe",
+          "before_sha256": "0af7ba17accf2767d6815cab1d310d11cccccd8dae169efef38b83b59bb60aea",
+          "after_sha256": "91f1f66a9d82032e9600ffd8d3425fbfda8a701a868386d76e54ed48e0169312",
+          "before_git_blob": "c264b70447990825e1f1257f02f834a68fc74356",
+          "after_git_blob": "adde7846cba0959ffbb592349165a856f711f706"
+        },
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": {
+          "category": "client_test_gallery_support",
+          "before_sha256": "273ea9292d0fd3777ba04cce0837258e32eb630a2028f217bf53c2c469738db2",
+          "after_sha256": "90c2889e171f25c264fa27dac779384947cd702de1e02e41ae2dacc8b6fc19a4",
+          "before_git_blob": "40720fea087c6412fe328d10fd53703a293585df",
+          "after_git_blob": "d0e575a99f8665b5cf7272740bda4d25800dc157"
+        },
+        "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java": {
+          "category": "client_test_gallery_support",
+          "before_sha256": "56ab3b6be277658543abaf5acfeab9562fedf3a53277c33d74aba62b7310ad02",
+          "after_sha256": "a525bd6c1214d8913cbbad3233b84cc1bf40e4604619e920f564498c64c3a415",
+          "before_git_blob": "83244ae3afc1a83f05f96c7289b1fda050f795b7",
+          "after_git_blob": "da03b5150bfc54c7f88d22f117069143cea57d26"
+        }
+      },
+      "unchanged_source_files": 4179,
+      "source_digest_before": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+      "source_digest_after": "03fe35e24a5c32901fd7fa68fa30fd5ae98621bb8e2b839228502087c355bacc"
+    },
+    {
+      "from_commit": "8c612a375bc2800d26198d60d3a4282e499aa491",
+      "to_commit": "0479184f714d8fb702abb0adeb6772f76a134206",
+      "git_name_status": [
+        "M\taddon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java"
+      ],
+      "added": [],
+      "removed": [],
+      "changed": {
+        "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java": {
+          "category": "client_test_probe",
+          "before_sha256": "91f1f66a9d82032e9600ffd8d3425fbfda8a701a868386d76e54ed48e0169312",
+          "after_sha256": "939d5a1d81c2255d9179510fafe06f45a4d8b6f4b72827a7da92dfb06ec3929c",
+          "before_git_blob": "adde7846cba0959ffbb592349165a856f711f706",
+          "after_git_blob": "32ce203a28aa85dec2bd4f532ca264a67dd47eb3"
+        }
+      },
+      "unchanged_source_files": 4182,
+      "source_digest_before": "03fe35e24a5c32901fd7fa68fa30fd5ae98621bb8e2b839228502087c355bacc",
+      "source_digest_after": "2f352e81d4ace0e7688afba4f76febd776830bef5d2a973584cbce81efa11b3f"
+    }
+  ],
+  "git_changes_exactly_match_endpoint_manifest_changes": true,
+  "unchanged_categories": {
+    "main_java": {
+      "prefix": "addon/src/main/java/",
+      "file_count": 1212,
+      "identical": true
+    },
+    "main_resources": {
+      "prefix": "addon/src/main/resources/",
+      "file_count": 1578,
+      "identical": true
+    },
+    "client_production": {
+      "prefix": "addon/src/client/",
+      "file_count": 0,
+      "identical": true
+    },
+    "jvm_tests": {
+      "prefix": "addon/src/test/",
+      "file_count": 277,
+      "identical": true
+    },
+    "native_gametests": {
+      "prefix": "addon/src/gameTest/",
+      "file_count": 350,
+      "identical": true
+    },
+    "native_test_support": {
+      "prefix": "addon/src/nativeTestSupport/",
+      "file_count": 10,
+      "identical": true
+    },
+    "power_catalogues_providers_and_assets": {
+      "prefix": "powers/",
+      "file_count": 600,
+      "identical": true
+    },
+    "validators": {
+      "prefixes": [
+        "tools/",
+        "tests/"
+      ],
+      "file_count": 264,
+      "identical": true,
+      "digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b"
+    }
+  },
+  "original_run_identities": [
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-compile-49-20261207T000415",
+      "execution_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+      "source_digest": "4dbfb2320d2514f31a7e348de763ee483253d686d32341c62fb7117d4cc40206",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-compile-49-20261207T000415/source-before.json.gz",
+        "stored_sha256": "8c19377fefcf00c13e449670908d6955fbb24ac8e78c45e3355ba8660568aac8",
+        "uncompressed_sha256": "d5ecdd1f3e88a979b17e8875c2c8f80064ab2a1fcc318ee351e3231d3349118e"
+      },
+      "summary_present_at_binding_capture": true,
+      "summary_passed_at_binding_capture": true,
+      "scope": "Original execution identity is preserved. This binding supplies no new test execution or gallery acceptance."
+    },
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336",
+      "execution_commit": "3930a211ebf9c0f65e55527bb9be069bbf4e43b1",
+      "source_digest": "366ee52c7e78c6d65222b73a7913a2a624e1ed264a58f362fc4a35a5ee2fd362",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/source-before.json",
+        "stored_sha256": "03e2da0e619028b37c747a2226774715c45963d1dd002ad1444b587d6143a572",
+        "uncompressed_sha256": "03e2da0e619028b37c747a2226774715c45963d1dd002ad1444b587d6143a572"
+      },
+      "summary_present_at_binding_capture": true,
+      "summary_passed_at_binding_capture": true,
+      "scope": "Original execution identity is preserved. This binding supplies no new test execution or gallery acceptance."
+    },
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625",
+      "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+      "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-before.json",
+        "stored_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce",
+        "uncompressed_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce"
+      },
+      "summary_present_at_binding_capture": true,
+      "summary_passed_at_binding_capture": true,
+      "scope": "Original execution identity is preserved. This binding supplies no new test execution or gallery acceptance."
+    },
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-58-20261207T003829",
+      "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+      "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-58-20261207T003829/source-before.json.gz",
+        "stored_sha256": "40b6ca6a93c266810e860e59e53ad09b39d5a1eac5f986adb9c4bf8914276424",
+        "uncompressed_sha256": "5fa8c35a412bb19efd84ec549822c55ed5a5b659c375ea9b34c7cc74b2cf5fe0"
+      },
+      "summary_present_at_binding_capture": true,
+      "summary_passed_at_binding_capture": false,
+      "scope": "Original execution identity is preserved. This binding supplies no new test execution or gallery acceptance."
+    },
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-60-20261207T005119",
+      "execution_commit": "0479184f714d8fb702abb0adeb6772f76a134206",
+      "source_digest": "2f352e81d4ace0e7688afba4f76febd776830bef5d2a973584cbce81efa11b3f",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-60-20261207T005119/source-before.json.gz",
+        "stored_sha256": "04fe09c3df7f85740c07dd7ba7838a01b15a16b94bd58585d65068ec3ec02e7c",
+        "uncompressed_sha256": "40c72ac1be40f4efad1c70557004165e10bbf25491afd5a5cbb664ec820ed3bc"
+      },
+      "summary_present_at_binding_capture": true,
+      "summary_passed_at_binding_capture": false,
+      "scope": "Original execution identity is preserved. This binding supplies no new test execution or gallery acceptance."
+    },
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-59-20261207T004815",
+      "execution_commit": null,
+      "execution_status": "not_started",
+      "scope": "Preflight workspace floor failed; no command, source manifest or Gradle log is present. The surrounding Git commit is not substituted for an unrecorded execution identity."
+    }
+  ],
+  "limits": [
+    "The8c612a37 intermediate snapshot is a Git source-content checkpoint; gallery59 never launched and has no execution source identity.",
+    "Compiled/tested run identities remain compile49=1c26771c, native56=3930a211, absence57=516c33a8.",
+    "All later changes in this binding are client-test-only; the changed gallery probes still require their own completed rendered execution.",
+    "Only source-manifest and Git-owned paths are bound; runtime dependencies, environment, output routing and task execution are covered by their separate original receipts."
+  ]
+}

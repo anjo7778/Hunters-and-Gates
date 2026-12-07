@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "status": "passed",
+  "returncode": 0,
+  "passed": true,
+  "tests_run": 134,
+  "passed_by_module": {
+    "test_family_client_probes": 13,
+    "test_client_evidence": 113,
+    "test_monarch_gallery": 8
+  },
+  "source_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "source_tree": "fe5fb72eea8ecfbeb3b2eac9bb807b0f4b21fddf",
+  "source_stable": true,
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+  "unittest_seconds": 28.65,
+  "wall_seconds": 28.953310983000847,
+  "unittest_log_sha256": "b6744dbaa2c529aa542a48226ec9c3ffee4504b5ec4659537259fcc47fe688d0",
+  "test_modules": [
+    "test_family_client_probes",
+    "test_client_evidence",
+    "test_monarch_gallery"
+  ],
+  "scope": "Selected Python catalogue/evidence contracts, including strict native-forward-follow-up rejection cases; not Java gameplay or full-client acceptance."
+}

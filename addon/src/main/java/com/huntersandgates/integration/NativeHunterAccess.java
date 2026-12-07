@@ -192,6 +192,7 @@ public final class NativeHunterAccess {
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */
     public static boolean isValidTarget(Entity caster, Entity target) {
         if(caster==null||target==null)return false;
+        if(com.huntersandgates.families.sans.JudgmentHall.protectedTarget(target))return false;
         if(!com.huntersandgates.citylife.TrainingService.allowedTarget(caster,target))return false;
         String summonedBy=target.getPersistentData().getString("huntersgates_summoner");
         java.util.UUID imageOwner=target instanceof com.huntersandgates.entity.PowerDecoyEntity image?image.ownerId():null;

@@ -65,8 +65,8 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
             this.helper=helper;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;
             try{
                 var state=fixture.state;state.density(0);
-                int x=2_100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1000)*256;
-                int z=2_100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1000)*256;
+                int x=1_350_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1000)*256;
+                int z=1_350_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1000)*256;
                 var facilities=new ArrayList<InfrastructurePlan.Facility>();
                 facilities.add(facility(FacilityKind.GOVERNMENT,x,z,Direction.NORTH,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY));
                 facilities.add(facility(FacilityKind.WORKSHOP,x+48,z,Direction.NORTH,InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY));

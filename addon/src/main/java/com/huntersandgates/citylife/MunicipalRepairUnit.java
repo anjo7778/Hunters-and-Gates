@@ -26,6 +26,8 @@ final class MunicipalRepairUnit {
         Unit{cells=List.copyOf(cells);}
     }
     enum WriteOutcome { COMPLETED, ROLLED_BACK, MATERIAL_RETAINED }
+    enum Hold { NONE, UNSUPPORTED, UNREADY, UNLOADED, UNSAFE, FOREIGN, OCCUPIED, SUPPORT, COMPLETE }
+    record Inspection(Hold hold,String message,BlockPos support){}
     private MunicipalRepairUnit(){}
 
     static Unit resolve(InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
@@ -60,25 +62,48 @@ final class MunicipalRepairUnit {
         return true;
     }
     static String blocked(ServerLevel level,InfrastructurePlan.Facility facility,Unit unit){
-        if(unit==null)return "The retained original state has no supported native repair unit.";
+        return inspect(level,facility,unit).message();
+    }
+    private static Inspection held(Hold hold,String message){return new Inspection(hold,message,null);}
+    /** Inspect every native cell before diagnosing a dependency. In particular,
+     * missing lower-door support must not conceal a foreign/protected upper half. */
+    static Inspection inspect(ServerLevel level,InfrastructurePlan.Facility facility,Unit unit){
+        if(unit==null)return held(Hold.UNSUPPORTED,"The retained original state has no supported native repair unit.");
         if(!level.getServer().isSameThread()||!InfrastructureServer.isReady(level,facility.id())
-                ||InfrastructureServer.facility(level,facility.id()).filter(facility::equals).isEmpty())return "The original worksite is not ready.";
-        if(!level.hasChunkAt(unit.requested()))return "Native repair waits for its original work cell to be loaded.";
+                ||InfrastructureServer.facility(level,facility.id()).filter(facility::equals).isEmpty())return held(Hold.UNREADY,"The original worksite is not ready.");
+        if(!level.hasChunkAt(unit.requested()))return held(Hold.UNLOADED,"Native repair waits for its original work cell to be loaded.");
         for(var cell:unit.cells()){
             var pos=cell.position();
-            if(!inside(facility,pos)||!level.getWorldBorder().isWithinBounds(pos)||level.isOutsideBuildHeight(pos))return "The original repair leaves its reserved site.";
-            if(!loadedNeighbors(level,pos))return "Native repair waits for its actual neighboring terrain to be loaded.";
-            if(TrainingService.blocksAt(level,pos)||TournamentService.protectedBlock(level,pos))return "Native repair is paused by active site protection.";
-            if(level.getBlockEntity(pos)!=null)return "A changed inventory or block entity occupies the original repair.";
+            if(!inside(facility,pos)||!level.getWorldBorder().isWithinBounds(pos)||level.isOutsideBuildHeight(pos))return held(Hold.UNSAFE,"The original repair leaves its reserved site.");
+            if(!loadedNeighbors(level,pos))return held(Hold.UNLOADED,"Native repair waits for its actual neighboring terrain to be loaded.");
+            if(TrainingService.blocksAt(level,pos)||TournamentService.protectedBlock(level,pos))return held(Hold.UNSAFE,"Native repair is paused by active site protection.");
+            if(level.getBlockEntity(pos)!=null)return held(Hold.FOREIGN,"A changed inventory or block entity occupies the original repair.");
             var current=level.getBlockState(pos);
             if(!current.isAir()&&!(unit.cells().size()==2&&matches(current,cell.state())))
-                return "A changed door counterpart must be inspected before repair.";
+                return held(Hold.FOREIGN,unit.cells().size()==2?"A changed door counterpart must be inspected before repair."
+                        :"A changed original work cell must be inspected before repair.");
             if(!level.getEntities((Entity)null,new AABB(pos),e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty())
-                return "Native repair waits for an occupied work cell to clear.";
-            boolean upper=cell.state().getBlock() instanceof DoorBlock&&cell.state().getValue(DoorBlock.HALF)==DoubleBlockHalf.UPPER;
-            if(!upper&&!cell.state().canSurvive(level,pos))return "The original block is missing its native support.";
+                return held(Hold.OCCUPIED,"Native repair waits for an occupied work cell to clear.");
         }
-        return missing(level,unit)==0?"The complete original repair unit already exists.":null;
+        for(var cell:unit.cells()){
+            boolean upper=cell.state().getBlock() instanceof DoorBlock&&cell.state().getValue(DoorBlock.HALF)==DoubleBlockHalf.UPPER;
+            if(!upper&&!cell.state().canSurvive(level,cell.position()))
+                return new Inspection(Hold.SUPPORT,"The original block is missing its native support.",cell.position().below());
+        }
+        return missing(level,unit)==0?held(Hold.COMPLETE,"The complete original repair unit already exists."):held(Hold.NONE,null);
+    }
+    /** Read back an already paid or externally restored unit. This does not
+     * reserve stock or reinterpret an occupied/foreign cell as paid work. */
+    static boolean completed(ServerLevel level,InfrastructurePlan.Facility facility,Unit unit){
+        if(unit==null||!InfrastructureServer.isReady(level,facility.id()))return false;
+        for(var cell:unit.cells()){
+            var pos=cell.position();
+            if(!inside(facility,pos)||!level.getWorldBorder().isWithinBounds(pos)||level.isOutsideBuildHeight(pos)
+                    ||!loadedNeighbors(level,pos)||level.getBlockEntity(pos)!=null)return false;
+            var actual=level.getBlockState(pos);
+            if(!matches(actual,cell.state())||!actual.canSurvive(level,pos))return false;
+        }
+        return true;
     }
     static boolean doorNeedsInspection(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
         // An incompatible surviving half must retain the original cursor too.

@@ -249,6 +249,13 @@ public final class CityLifeState {
         final long observedCycle;
         final RepairWork work;
         int cursor, restored;
+        // The ordered prefix remains authoritative. A missing recorded door
+        // may temporarily select its exact later recorded supporting floor.
+        int supportIndex=-1;
+        final Set<Integer> paidAhead=new java.util.TreeSet<>();
+        // Native neighbor callbacks must not re-enter this job's in-flight
+        // material/world/accounting commit. This is not persisted work state.
+        transient boolean writing;
         UUID repairWorker;
         RepairCargo repairCargo;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
@@ -265,6 +272,40 @@ public final class CityLifeState {
         public UUID repairWorker(){return repairWorker;}
         public RepairCargo repairCargo(){return repairCargo;}
         public RepairWork work(){return work;}
+        public int supportIndex(){return supportIndex;}
+        public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}
+        int workIndex(){return supportIndex>=0?supportIndex:cursor;}
+        boolean supportState(){return supportIndex>=0||!paidAhead.isEmpty();}
+        /** Pure saved-record relation. Native state/material eligibility is
+         * rechecked by the original repair owner before any real work. */
+        boolean supports(int head,int floor){
+            if(work!=RepairWork.RESTORE_BLOCK||head<0||floor<=head||floor>=blocks.size())return false;
+            var door=blocks.get(head);var support=blocks.get(floor);
+            if(!door.block().equals("minecraft:iron_door")||RepairMaterialPolicy.itemFor(support.block())==null
+                    ||support.block().equals("minecraft:iron_door")||support.block().equals("minecraft:water_bucket"))return false;
+            String half=door.properties().getOrDefault("half","lower");
+            if(!half.equals("lower")&&!half.equals("upper"))return false;
+            var p=door.position();var q=support.position();
+            return p.x()==q.x()&&p.z()==q.z()&&q.y()==p.y()-(half.equals("upper")?2:1);
+        }
+        boolean supportReceipt(int index){
+            if(index<cursor||index>=blocks.size())return false;
+            for(int head=0;head<index;head++)if(supports(head,index))return true;
+            return false;
+        }
+        void completedRecord(int index){
+            if(index==cursor&&supportIndex<0&&!paidAhead.contains(index)){cursor++;restored++;return;}
+            if(index!=supportIndex||!supports(cursor,index)||repairCargo!=null||!paidAhead.add(index))
+                throw new IllegalStateException("Original support completion changed during native work");
+            supportIndex=-1;
+        }
+        void acknowledgePaidHead(){
+            if(!paidAhead.remove(cursor))throw new IllegalStateException("Missing paid support receipt");
+            cursor++;restored++;
+        }
+        void abandonRemaining(){
+            restored+=paidAhead.size();paidAhead.clear();supportIndex=-1;cursor=blocks.size();
+        }
     }
     /** One funded building project attached to the frozen infrastructure plan.
      * Materials remain native stock until a real worker collects one stack. */
@@ -369,6 +410,10 @@ public final class CityLifeState {
     String municipalOreSource="";
     long municipalOreMask;
     DevelopmentProject development;
+    // The existing reconstruction entrypoints share treasury/provider ledgers.
+    // Native callbacks cannot start another repair pass or sponsor commit
+    // before the current bounded pass/commit finishes. No saved clock/owner.
+    transient boolean reconstructionCommit;
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();

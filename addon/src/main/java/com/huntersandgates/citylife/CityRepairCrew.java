@@ -25,7 +25,7 @@ final class CityRepairCrew {
         return null;
     }
     private static BlockPos point(RepairJob job){
-        var p=job.blocks.get(job.cursor).position();return new BlockPos(p.x(),p.y(),p.z());
+        var p=job.blocks.get(job.workIndex()).position();return new BlockPos(p.x(),p.y(),p.z());
     }
     static boolean incidentFree(CityLifeState state,Civilian person){
         return state.incidents.values().stream().noneMatch(i->i.status!=IncidentStatus.CLOSED
@@ -55,13 +55,14 @@ final class CityRepairCrew {
         state.changed();SocietyServices.changed(level.getServer());
     }
     private static boolean valid(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Business company){
-        if(job.complete()||worker==null||!worker.id.equals(job.repairWorker)||state.repairs.get(job.id)!=job
+        if(job.writing||job.complete()||worker==null||!worker.id.equals(job.repairWorker)||state.repairs.get(job.id)!=job
                 ||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return false;
         var f=InfrastructureServer.facility(level,job.facility).orElse(null);var p=state.property(job.facility);
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
+                &&(!job.supportState()||f.municipalStructuralRepairPilot())
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))
                 &&(job.work()!=RepairWork.WATER_REFILL||MunicipalWaterMaintenance.required(f,point(job)))
-                &&(job.work()==RepairWork.WATER_REFILL||MunicipalRepairSupply.requiredItem(f,point(job),CityReconstruction.restore(job.blocks.get(job.cursor)))!=null)
+                &&(job.work()==RepairWork.WATER_REFILL||MunicipalRepairSupply.requiredItem(f,point(job),CityReconstruction.restore(job.blocks.get(job.workIndex())))!=null)
                 &&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
                 &&(worker.trip==null||job.facility.equals(worker.destination)
                     ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination));
@@ -110,6 +111,7 @@ final class CityRepairCrew {
     static boolean duty(ServerLevel level,CityLifeState state,Civilian person){
         var job=assigned(state,person);
         if(job==null)return CityRepairProcurement.recoveryDuty(level,state,person);
+        if(job.writing)return true;
         var company=state.business(person.workplace);
         if(!valid(level,state,job,person,company)){release(level,state,job);return CityRepairProcurement.recoveryDuty(level,state,person);}
         if(CityRepairProcurement.duty(level,state,job,person))return true;

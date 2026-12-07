@@ -156,7 +156,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -165,6 +165,15 @@ public final class CityLifeCodec {
             }
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK);
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
+            job.supportIndex=row.has("supportIndex")?integer(row,"supportIndex",-1,blocks.size()-1):-1;
+            if(row.has("paidAhead"))for(var value:array(row,"paidAhead",128)){
+                var index=new JsonObject();index.add("index",value);
+                if(!job.paidAhead.add(integer(index,"index",job.cursor,blocks.size()-1)))throw invalid();
+            }
+            if(job.supportState()&&(job.work!=RepairWork.RESTORE_BLOCK||job.complete())
+                    ||job.supportIndex>=0&&(!job.supports(job.cursor,job.supportIndex)||job.paidAhead.contains(job.supportIndex))
+                    ||job.paidAhead.stream().anyMatch(index->!job.supportReceipt(index))
+                    ||job.restored+job.paidAhead.size()>blocks.size())throw invalid();
             if(row.has("repairCargo")){
                 var cargo=object(row.get("repairCargo"));fields(cargo,"supplier","carrier","item","cursor");
                 job.repairCargo=new RepairCargo(text(cargo,"supplier",128,false),uuid(cargo,"carrier"),
@@ -285,7 +294,8 @@ public final class CityLifeCodec {
             if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
                     ||source.country!=destination.country||source.city!=destination.city
                     ||source.id.equals(destination.id)||!s.civilians.containsKey(cargo.carrier())
-                    ||cargo.cursor()>job.cursor||cargo.cursor()>=job.blocks.size()
+                    ||cargo.cursor()>job.cursor&&cargo.cursor()!=job.supportIndex||cargo.cursor()>=job.blocks.size()
+                    ||job.paidAhead.contains(cargo.cursor())
                     ||!cargo.item().equals(job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(job.blocks.get(cargo.cursor()).block()))
                     ||!materialCarriers.add(cargo.carrier())
                     ||job.repairWorker!=null&&!job.repairWorker.equals(cargo.carrier())

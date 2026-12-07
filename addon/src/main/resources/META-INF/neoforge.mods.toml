@@ -139,3 +139,11 @@ requiredMods=["slrdungeons"]
 [[mixins]]
 config="huntersgates.mca_population.mixins.json"
 requiredMods=["mca"]
+
+[[mixins]]
+config="huntersgates.system_route.mixins.json"
+requiredMods=["sls","slrdungeons"]
+
+[[mixins]]
+config="huntersgates.revive_compat.mixins.json"
+requiredMods=["mcacrime","playerrevive"]

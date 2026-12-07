@@ -47,8 +47,8 @@ def hunterLifeDiagnosticRoles = [
 ]
 def hunterLifeDiagnostic = hunterLifeDiagnosticRoles.containsKey(slrAddonTrial)
 def mcaPopulationTrial = providers.gradleProperty('mcaPopulationTrial').map { it.toBoolean() }.getOrElse(false)
-if (mcaPopulationTrial && slrAddonTrial != 'hunterlife-mca')
-    throw new GradleException('MCA population recovery uses only the exact isolated MCA provider profile.')
+if (mcaPopulationTrial && !(slrAddonTrial in ['hunterlife-mca','hunterlife-crime','hunterlife-providers','hunterlife','both']))
+    throw new GradleException('MCA population recovery requires an exact isolated MCA-containing profile.')
 def slrAddonRoles = ['off': [], 'auras': ['Auras'], 'hunterlife': ['HunterLife'], 'both': ['Auras', 'HunterLife']]
 hunterLifeDiagnosticRoles.keySet().each { slrAddonRoles[it] = [] }
 if (!slrAddonRoles.containsKey(slrAddonTrial)) throw new GradleException('Unknown SLR addon trial.')
@@ -62,11 +62,12 @@ if (slrTrialAudit != null && (slrTrialAudit.schema != 1 ||
         slrTrialAudit.approvedForRuntime != false || slrTrialAudit.managedPackChanged != false ||
         slrTrialAudit.nativeGameplayPassed != false))
     throw new GradleException('Invalid isolated SLR audit receipt.')
-// Do not enable combined trials until the independent profiles qualify.
-if (slrAddonTrial == 'both')
-    throw new GradleException('Combined Auras/HunterLife runtime remains blocked pending independent acceptance.')
+// A combined diagnostic is never a managed dependency or activation.
+def combinedSlrTrial = providers.gradleProperty('slrCombinedTrial').map { it.toBoolean() }.getOrElse(false)
+if (combinedSlrTrial != (slrAddonTrial == 'both') || (combinedSlrTrial && !mcaPopulationTrial))
+    throw new GradleException('Combined SLR qualification requires explicit both and reviewed population trial flags.')
 def hunterLifeTrialDir = providers.gradleProperty('hunterLifeTrialDir').orNull
-if ((hunterLifeTrialDir != null) != (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic))
+if ((hunterLifeTrialDir != null) != (slrAddonTrial in ['hunterlife','both'] || hunterLifeDiagnostic))
     throw new GradleException('HunterLife requires a dedicated verified dependency trial directory.')
 def slrAddonCandidates = []
 slrAddonFiles.each { role, filename ->
@@ -101,7 +102,7 @@ slrAddonFiles.each { role, filename ->
         throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
     }
 }
-if (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic) {
+if (slrAddonTrial in ['hunterlife','both'] || hunterLifeDiagnostic) {
     def dir = file(hunterLifeTrialDir)
     def pin = new JsonSlurper().parse(file('hunterlife-dependency-trial.audit.json'))
     def receipt = new JsonSlurper().parse(new File(dir, 'trial-metadata.json'))
@@ -119,9 +120,14 @@ if (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic) {
         if (!slrAddonCandidates.isEmpty() || allMods.any { it.projectID == pin.hunter.projectID ||
                 it.filename.equalsIgnoreCase(pin.hunter.filename) || it.modId == 'hunterbond' })
             throw new GradleException('Provider diagnostics must exclude HunterLife itself.')
-    } else if (slrAddonCandidates.size() != 1 ||
-            slrAddonCandidates[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile)
-        throw new GradleException('Use the HunterLife JAR from the verified trial directory.')
+    } else {
+        def hunters = slrAddonCandidates.findAll { it.role == 'HunterLife' }
+        if (hunters.size() != 1 || slrAddonCandidates.size() != (combinedSlrTrial ? 2 : 1) ||
+                hunters[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile ||
+                hunters[0].sha256 != pin.hunter.sha256 || hunters[0].size != pin.hunter.size ||
+                hunters[0].modIds.toSet() != pin.hunter.modIds.keySet().toSet())
+            throw new GradleException('Use the exact HunterLife JAR from the verified trial directory.')
+    }
     def selectedProviders = hunterLifeDiagnostic ?
             pin.dependencies.findAll { it.role in hunterLifeDiagnosticRoles[slrAddonTrial] } : pin.dependencies
     if (hunterLifeDiagnostic) {
@@ -214,10 +220,11 @@ def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find 
 if (clientSmokeGallery != null && shaderTestRuntime) {
     throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
 }
-def smokeDirectory = slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
+def smokeDirectory = (slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
         slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
-            "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
+            "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")) +
+        (mcaPopulationTrial ? '-population-recovery' : '')
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
@@ -525,6 +532,7 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
             systemProperty 'huntersgates.slrSystemPresentation', slrSystemPresentation
+            systemProperty 'huntersgates.slrSystemOrderTrial', providers.gradleProperty('slrSystemOrderTrial').getOrElse('false')
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
@@ -1172,6 +1180,14 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes client test directory.')
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
+        }
+        if (mcaPopulationTrial) {
+            // Explicit, isolated first-login policy; keep ordinary MCA conversion on.
+            // Never overwrite a retained runtime config or a managed override.
+            def mcaConfig = new File(directory, 'config/mca.json')
+            if (mcaConfig.exists()) throw new GradleException('Use a fresh disposable MCA population recovery directory.')
+            mcaConfig.parentFile.mkdirs()
+            mcaConfig.setText('{"version":2,"launchIntoDestiny":false,"overwriteOriginalVillagers":true}\n', 'UTF-8')
         }
         if (slrSlsPresentationTrial) {
             // The hash-checked managed override was copied above. Change only

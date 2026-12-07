@@ -171,6 +171,8 @@ public final class RenderedClientSmoke {
     private final SlrAuraClientProbe auraTrial=new SlrAuraClientProbe(mc);
     private Map<String,Map<String,String>> slrAddonCompletion=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
+    private final NativeSystemRouteOrderProbe systemRouteOrder=new NativeSystemRouteOrderProbe(mc);
+    private boolean systemRoutePreviousCombatMode;
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
     private Map<String,Object> operationsClickDiagnostic=Map.of();
@@ -358,6 +360,8 @@ public final class RenderedClientSmoke {
     private void plan() {
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
         action("verify actual renderer environment at title",()->shaderEnvironment.sample("title"));
+        if(NativeSystemRouteOrderProbe.requested())
+            action("verify exact loaded native System subscriber annotations",systemRouteOrder::verifyOrder);
         if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
             action("verify selected SLR trial runtime at title",()->com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-title"));
         action("open native creation screen for isolated flat world", () -> {
@@ -1682,6 +1686,26 @@ public final class RenderedClientSmoke {
         screenshot("native_sls_skills", -1);
         action("close actual native equipped skills window",nativeSlsWindow::close);
         waitFor("native equipped skills window closed",nativeSlsWindow::closed);
+        if(NativeSystemRouteOrderProbe.requested()){
+            // Reuse only the original disposable bearer fixture, not an earned Architect unlock.
+            serverAction("prepare native noncombat status-key context",p->{
+                check(vars(p).Player,"Native System eligibility missing");
+                systemRoutePreviousCombatMode=vars(p).combatmode;vars(p).combatmode=false;vars(p).syncPlayerVariables(p);
+            });
+            waitFor("native noncombat status-key context synchronized",()->clientVars()!=null
+                    &&clientVars().Player&&!clientVars().combatmode&&mc.screen==null);
+            action("observe original status closed before key",systemRouteOrder::verifyClosedBeforeInput);
+            pressMapping("eligible native System panel key",()->SololevelingModKeyMappings.OPEN_PANEL);
+            waitFor("actual native key opens eligible SLS status window",systemRouteOrder::statusOpen);
+            action("record native key and status window",()->systemRouteOrder.recordKeyOutcome(SololevelingModKeyMappings.OPEN_PANEL.getName()));
+            action("close original native System windows",nativeSlsWindow::close);
+            waitFor("native status window closed",()->!systemRouteOrder.statusOpen()&&mc.screen==null);
+            serverAction("restore combat mode after routing probe",p->{
+                check(vars(p).Player,"Routing changed original eligibility");
+                vars(p).combatmode=systemRoutePreviousCombatMode;vars(p).syncPlayerVariables(p);
+            });
+            waitFor("original combat mode restored",()->clientVars()!=null&&clientVars().combatmode==systemRoutePreviousCombatMode);
+        }
         serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
         waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
         action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
@@ -5688,6 +5712,7 @@ public final class RenderedClientSmoke {
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
+            if(NativeSystemRouteOrderProbe.requested())evidence.put("native_system_route_order",systemRouteOrder.evidence());
             if(SlrAuraClientProbe.requested()) evidence.put("slr_aura_key_state", auraTrial.evidence());
             evidence.put("icon_visible_cells",iconCellEvidence);
             evidence.put("society_visible_textures",societyFrameEvidence);

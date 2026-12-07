@@ -8,6 +8,12 @@ import java.util.Set;
 final class RepairMaterialPolicy {
     private static final Map<String,Long> PRICES=Map.ofEntries(
             Map.entry("minecraft:redstone_block",18L),Map.entry("minecraft:copper_block",18L),
+            // Preserve the actual recorded full-block variant and exact item.
+            // Equal provisional quotes do not create an oxidation recipe or stock.
+            Map.entry("minecraft:exposed_copper",18L),Map.entry("minecraft:weathered_copper",18L),
+            Map.entry("minecraft:oxidized_copper",18L),Map.entry("minecraft:waxed_copper_block",18L),
+            Map.entry("minecraft:waxed_exposed_copper",18L),Map.entry("minecraft:waxed_weathered_copper",18L),
+            Map.entry("minecraft:waxed_oxidized_copper",18L),
             Map.entry("minecraft:iron_block",72L),Map.entry("minecraft:iron_bars",8L),Map.entry("minecraft:cauldron",56L),
             Map.entry("minecraft:white_concrete",8L),Map.entry("minecraft:gray_concrete",8L),
             Map.entry("minecraft:smooth_stone",6L),Map.entry("minecraft:smooth_quartz",12L),

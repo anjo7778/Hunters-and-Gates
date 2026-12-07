@@ -96,7 +96,7 @@ public final class InfrastructureGeneration {
             for(int y=facility.minimumY();y<=facility.maximumY();y++){
                 var p=new BlockPos(x,y,z);var original=ModernFacilityTemplates.block(facility,x,y,z);
                 var wanted=DevelopmentBlueprint.initialCell(facility,p)?original:expected.getOrDefault(p,Blocks.AIR.defaultBlockState());
-                if(wanted==null||!DevelopmentBlueprint.matches(level.getBlockState(p),wanted))return false;
+                if(wanted==null||!DevelopmentBlueprint.matchesInstalled(level.getBlockState(p),wanted))return false;
                 if(!wanted.hasBlockEntity()&&level.getBlockEntity(p)!=null||wanted.hasBlockEntity()&&(level.getBlockEntity(p)==null||level.getBlockEntity(p).isRemoved()))return false;
             }
         }

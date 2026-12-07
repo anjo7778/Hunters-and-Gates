@@ -228,7 +228,7 @@ public final class CityDevelopment {
         for(int i=0;i<project.cursor;i++){
             var step=steps.get(i);
             if(step.cells().stream().anyMatch(c->!level.hasChunkAt(c.position())))return;
-            if(step.cells().stream().allMatch(c->DevelopmentBlueprint.matches(level.getBlockState(c.position()),c.state())
+            if(step.cells().stream().allMatch(c->DevelopmentBlueprint.matchesInstalled(level.getBlockState(c.position()),c.state())
                     &&(!c.state().hasBlockEntity()||level.getBlockEntity(c.position())!=null)))continue;
             if(step.cells().stream().allMatch(c->level.getBlockState(c.position()).isAir()&&level.getBlockEntity(c.position())==null)){missing=i;break;}
             return;

@@ -49,7 +49,7 @@ final class MunicipalStorageRecovery {
     }
     static boolean missing(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
         var plan=InfrastructureServer.planFor(level).orElse(null);var pos=MunicipalRepairSupply.locker(source);
-        return !state.reconstructionCommit&&originalOwner(level,state,plan,source)&&originalCell(level,source,pos)
+        return state!=null&&!state.reconstructionCommit&&originalOwner(level,state,plan,source)&&originalCell(level,source,pos)
                 &&level.getBlockState(pos).isAir()&&level.getBlockEntity(pos)==null;
     }
     static boolean permits(ServerPlayer player,BlockEvent.EntityPlaceEvent event){
@@ -172,11 +172,16 @@ final class MunicipalStorageRecovery {
             var held=stock.getItem(slot).copy();
             if(!MunicipalRepairSupply.matches(held,Items.BARREL)||held.getCount()>held.getMaxStackSize())return false;
             var remaining=held.getCount()==1?ItemStack.EMPTY:held.copyWithCount(held.getCount()-1);
-            stock.setItem(slot,remaining);
-            if(!ItemStack.matches(stock.getItem(slot),remaining))
-                throw new IllegalStateException("Public reserve changed during native barrel extraction");
-            job.repairCargo=new RepairCargo(donor.id(),worker.id,"minecraft:barrel",0);
-            changed(level,state);return true;
+            // A native notification may throw after its ordinary slot write.
+            // Retain custody if and only if that exact extraction is visible.
+            try{stock.setItem(slot,remaining);}
+            finally{
+                if(ItemStack.matches(stock.getItem(slot),remaining)){
+                    job.repairCargo=new RepairCargo(donor.id(),worker.id,"minecraft:barrel",0);
+                    changed(level,state);
+                }
+            }
+            return cargo(job);
         }finally{state.reconstructionCommit=false;}
     }
     static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
@@ -184,7 +189,7 @@ final class MunicipalStorageRecovery {
         var source=target(level,state,job);
         if(source==null){CityRepairCrew.release(level,state,job);return returnDuty(level,state,job,worker);}
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
-        if(worker.trip!=null||!worker.destination.isEmpty())return true;
+        if(worker.trip!=null)return true;
         if(cargo(job)){
             if(!job.repairCargo.carrier().equals(worker.id))return true;
             if(settled(worker,source))worker.routine=Routine.WORKING;
@@ -202,14 +207,21 @@ final class MunicipalStorageRecovery {
         var donor=donorIdentity(level,state,job,job.repairCargo.supplier());
         if(donor==null)return true;
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
-        if(worker.trip!=null||!worker.destination.isEmpty())return true;
+        if(worker.trip!=null)return true;
         if(settled(worker,donor)){
             worker.routine=Routine.WORKING;
             if(at(level,worker,donor)&&!state.reconstructionCommit){
                 state.reconstructionCommit=true;
                 try{
-                    if(MunicipalRepairSupply.insert(MunicipalRepairSupply.storage(level,state,donor),new ItemStack(Items.BARREL))){
-                        job.repairCargo=null;worker.lastRoutineSlot=-1;changed(level,state);
+                    var stock=MunicipalRepairSupply.storage(level,state,donor);
+                    if(stock==null)return true;
+                    var before=MunicipalRawSupply.snapshot(stock);var after=new java.util.ArrayList<>(before);
+                    if(!MunicipalRawSupply.insert(after,new ItemStack(Items.BARREL))||!MunicipalRawSupply.unchanged(stock,before))return true;
+                    try{MunicipalRawSupply.commit(stock,before,after);}
+                    finally{
+                        if(MunicipalRawSupply.unchanged(stock,after)){
+                            job.repairCargo=null;worker.lastRoutineSlot=-1;changed(level,state);
+                        }
                     }
                 }finally{state.reconstructionCommit=false;}
             }

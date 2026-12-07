@@ -10,6 +10,30 @@ import static com.huntersandgates.policy.AuthorityLedgerFixtures.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class AuthorityLedgerTest {
+    @Test void privateDiscoveryResearchRequiresCommittedOriginalIssuance() {
+        assertTrue(AuthorityLedger.empty().knownDiscoveries(PLAYER).isEmpty());
+        assertTrue(AuthorityLedger.empty().discoverNone(PROOF).knownDiscoveries(PLAYER).isEmpty());
+        assertTrue(prepared().knownDiscoveries(PLAYER).isEmpty());
+        assertTrue(prepared().cancel(ISSUE, 101).knownDiscoveries(PLAYER).isEmpty());
+
+        var expected = new KnownDiscovery(PROOF.event(), "judgment", PROOF.tick());
+        assertEquals(java.util.List.of(expected), issued().knownDiscoveries(PLAYER));
+        assertEquals(java.util.List.of(expected), attuned().knownDiscoveries(PLAYER));
+        assertEquals(java.util.List.of(expected), complete().knownDiscoveries(PLAYER));
+        assertTrue(issued().knownDiscoveries(null).isEmpty());
+        assertTrue(issued().knownDiscoveries(PowerHolder.nativeHunter(PLAYER.id())).isEmpty());
+        assertTrue(issued().knownDiscoveries(PowerHolder.entityHunter(PLAYER.id())).isEmpty());
+        assertTrue(issued().knownDiscoveries(PowerHolder.player(id(99))).isEmpty());
+        assertThrows(UnsupportedOperationException.class, () -> issued().knownDiscoveries(PLAYER).clear());
+
+        var buyer = PowerHolder.player(id(90));
+        var buyerLot = new Custody(CustodyKind.PLAYER_LOT, buyer.id(), id(91));
+        var moved = issued().prepareTransfer(id(92), FRAGMENT, 1, INVENTORY, buyerLot, 110)
+                .commit(id(92), id(93), 111);
+        assertEquals(java.util.List.of(expected), moved.knownDiscoveries(PLAYER));
+        assertTrue(moved.knownDiscoveries(buyer).isEmpty());
+    }
+
     @Test void durableEmptyDiscoveryCannotBeRerolledByRestartSettingsOrAnotherEventId() {
         var none = AuthorityLedger.empty().discoverNone(PROOF);
         assertSame(none, none.discoverNone(PROOF));

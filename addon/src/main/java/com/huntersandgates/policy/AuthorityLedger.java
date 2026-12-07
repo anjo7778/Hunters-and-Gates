@@ -142,6 +142,27 @@ public final class AuthorityLedger {
     public Map<UUID, Attempt> attempts() { return attempts; }
     public Map<Key, Progress> progress() { return progress; }
     public Optional<Fragment> fragment(UUID id) { return Optional.ofNullable(fragments.get(id)); }
+
+    /** Private historical projection. Committed original issuance, not present ownership,
+     * is the sole discovery witness. No-drop, prepared and cancelled decisions are not knowledge. */
+    public record KnownDiscovery(UUID event, String monarch, long discoveredAt) {}
+
+    public List<KnownDiscovery> knownDiscoveries(PowerHolder finder) {
+        if (finder == null || finder.kind() == PowerHolder.Kind.ENTITY_HUNTER) return List.of();
+        return discoveries.values().stream().filter(Discovery::found).flatMap(discovery -> {
+            var tx = transactions.get(discovery.transaction());
+            var fragment = fragments.get(discovery.fragment());
+            if (tx == null || tx.kind() != TxKind.ISSUE || tx.state() != TxStatus.COMMITTED
+                    || tx.nativeReceipt() == null || !tx.fragment().equals(discovery.fragment())
+                    || tx.destination().holder().filter(finder::equals).isEmpty()
+                    || fragment == null || !fragment.issued()
+                    || !fragment.provenance().equals(discovery.provenance()))
+                return java.util.stream.Stream.<KnownDiscovery>empty();
+            return java.util.stream.Stream.of(new KnownDiscovery(discovery.provenance().event(),
+                    fragment.monarch(), discovery.provenance().tick()));
+        }).sorted(java.util.Comparator.comparingLong(KnownDiscovery::discoveredAt).reversed()
+                .thenComparing(KnownDiscovery::event)).toList();
+    }
     public Optional<Progress> progress(PowerHolder holder, String monarch) { return Optional.ofNullable(progress.get(new Key(holder, monarch))); }
 
     public AuthorityLedger withSettings(AuthoritySettings next) {

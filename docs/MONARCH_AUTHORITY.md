@@ -35,6 +35,19 @@ owner. Changes affect future undecided discoveries and do not redraw old ones.
 The exceptional dungeon's original core, crystal and other rewards retain their
 existing owners.
 
+### Private discovery research
+
+`/huntermonarch authority research` lists the requesting survival player's
+latest 16 verified original fragment discoveries and their total count. It
+reads the existing immutable discovery and committed ISSUE receipts. Failed
+rolls, pending or cancelled issuance, copies and acquired auction items do not
+count as personal discoveries. A later sale or consumption does not erase the
+original finder's history. No family, location, holder or custody information
+from another person's discovery is shown. This is private historical knowledge,
+not an item or progression grant, and is independent of the optional Society
+runtime. Public disclosure, Society research and news remain a separate
+integration gate; this command does not publish a discovery.
+
 Each fragment has an original identity, provenance, custody revision and exact
 physical component. It is nonstackable and has no crafting recipe or creative
 grant path. A physical copy cannot create a second authentic custody record or

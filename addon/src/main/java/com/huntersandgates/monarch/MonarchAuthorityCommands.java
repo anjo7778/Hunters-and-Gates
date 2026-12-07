@@ -36,6 +36,7 @@ public final class MonarchAuthorityCommands {
         event.getDispatcher().register(Commands.literal("huntermonarch").then(Commands.literal("authority")
                 .executes(c -> status(c.getSource()))
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
+                .then(Commands.literal("research").executes(c -> research(c.getSource())))
                 .then(Commands.literal("attune").executes(c -> attune(c.getSource())))
                 .then(Commands.literal("begin").then(Commands.argument("stage", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("partial", "complete"), b))
@@ -73,12 +74,36 @@ public final class MonarchAuthorityCommands {
         return source.getEntity() instanceof ServerPlayer player && PowerPolicyServer.canEdit(player);
     }
 
+    private static int research(CommandSourceStack source) throws CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        var holder = AuthorityFragmentCustody.holder(player);
+        if (holder == null || !PowerPolicyServer.authorityHealthy(source.getServer())) {
+            source.sendFailure(Component.literal("Your original Authority research records are unavailable."));
+            return 0;
+        }
+        var known = PowerPolicyServer.authorityLedger(source.getServer()).knownDiscoveries(holder);
+        tell(source, "Private Authority research: " + known.size() + " verified original fragment discoveries.");
+        if (known.isEmpty()) {
+            tell(source, "A committed discovery in an actual exceptional dungeon is required. Failed rolls and purchased fragments are not personal discoveries.");
+            return 1;
+        }
+        for (var discovery : known.stream().limit(16).toList()) {
+            var name = MonarchRoster.byId(discovery.monarch()).map(MonarchRoster.Definition::name)
+                    .orElse(discovery.monarch());
+            tell(source, name + " fragment — discovered at world tick " + discovery.discoveredAt() + ".");
+        }
+        if (known.size() > 16) tell(source, "Showing the 16 latest original discoveries.");
+        tell(source, "This is historical research only. It grants no item, ownership, mastery or Authority stage.");
+        return 1;
+    }
+
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         var actor = source.getPlayerOrException();
         if (MonarchNativeAccess.identity(actor).filter("judgment"::equals).isPresent())
             tell(source, JudgmentAuthorityProgress.describe(actor));
         else for (String line : MonarchAuthorityTrials.describe(actor)) tell(source, line);
         tell(source, "Use /huntermonarch authority attune with your original compatible fragment; begin partial or complete inside an eligible exceptional dungeon. Judgment uses /hunterjudgment enter partial or authority.");
+        tell(source, "Use /huntermonarch authority research to review your own verified fragment discoveries privately.");
         return 1;
     }
 

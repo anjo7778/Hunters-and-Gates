@@ -272,7 +272,7 @@ public final class CityDevelopment {
         var approach=DevelopmentFloorApproach.current(body,project,target,locker);
         if(approach!=null&&approach.destination()!=null){
             if(!approach.arrived(body)){
-                if(travelToWork(level,body,approach.destination()))return true;
+                if(travelToWork(level,body,approach.destination(),approach))return true;
                 approach.invalidate();
             }
         }
@@ -290,7 +290,7 @@ public final class CityDevelopment {
         if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,locker,WORK_ARRIVAL_RADIUS);
         var best=approach.select(level,body,List.of(target.entrance()),path->supportedPath(level,body,path));
         if(best==null){body.getNavigation().stop();return true;}
-        if(!travelToWork(level,body,best))approach.invalidate();
+        if(!travelToWork(level,body,best,approach))approach.invalidate();
         return true;
     }
     private static int workIndex(DevelopmentProject project){return project.repairIndex>=0?project.repairIndex:project.cursor;}
@@ -342,10 +342,11 @@ public final class CityDevelopment {
         if(!body.onGround())return;
         if(!loaded(level,target)){DevelopmentFloorApproach.clear(body);body.getNavigation().stop();return;}
         var approach=DevelopmentFloorApproach.current(body,project,target,block);
-        boolean reconsider=approach==null||approach.destination()==null;
+        if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
+        boolean reconsider=approach.destination()==null;
         if(approach!=null&&approach.destination()!=null){
             if(approach.arrived(body))reconsider=true;
-            else if(travelToWork(level,body,approach.destination()))return;
+            else if(travelToWork(level,body,approach.destination(),approach))return;
             else{approach.invalidate();reconsider=true;}
         }
         // Keep an admitted intermediate endpoint through ordinary updates.
@@ -355,11 +356,10 @@ public final class CityDevelopment {
             BlockPos best=workStance(level,body,target,block,workCellsClear);
             if(best!=null){
                 if(approach!=null)approach.finishAt(best);
-                if(travelToWork(level,body,best))return;
+                if(travelToWork(level,body,best,approach))return;
                 if(approach!=null)approach.invalidate();
             }
         }
-        if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
         // A supplier can lie outside the bounded worksite floor graph. When
         // no supported final route exists, approach the original entrance
         // first. This is only an endpoint: native navigation still has to
@@ -370,7 +370,7 @@ public final class CityDevelopment {
                 var path=body.getNavigation().createPath(entrance,0);
                 if(path!=null&&exactPath(path,entrance)&&supportedPath(level,body,path)){
                     approach.finishAt(entrance);
-                    if(travelToWork(level,body,entrance))return;
+                    if(travelToWork(level,body,entrance,approach))return;
                     approach.invalidate();
                 }
             }
@@ -378,7 +378,7 @@ public final class CityDevelopment {
         }
         BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false),path->supportedPath(level,body,path));
         if(best==null){body.getNavigation().stop();return;}
-        if(!travelToWork(level,body,best))approach.invalidate();
+        if(!travelToWork(level,body,best,approach))approach.invalidate();
     }
     private static boolean loadedApproach(ServerLevel level,Villager body,BlockPos destination){
         int minX=Math.min(body.getBlockX(),destination.getX())-8,maxX=Math.max(body.getBlockX(),destination.getX())+8;
@@ -388,16 +388,21 @@ public final class CityDevelopment {
             if(!level.hasChunk(x,z))return false;
         return true;
     }
-    private static boolean travelToWork(ServerLevel level,Villager body,BlockPos destination){
+    private static boolean travelToWork(ServerLevel level,Villager body,BlockPos destination,DevelopmentFloorApproach.Intent approach){
         // A reachability query updates native target caching without replacing
         // the active route. Installation still belongs to the travel owner.
         if(!CityLifeService.safeSpawn(level,destination,body)){body.getNavigation().stop();return false;}
         var path=body.getNavigation().getPath();
         if(path!=null&&(!exactPath(path,destination)||!supportedPath(level,body,path)))body.getNavigation().stop();
-        HunterCityTravel.navigateTransit(level,body,destination,WORK_ARRIVAL_RADIUS);
+        var completed=approach.completed(destination);
+        if(completed!=null&&(!exactPath(completed,destination)||!supportedPath(level,body,completed)))completed=null;
+        var newlyInstalled=HunterCityTravel.navigateTransit(level,body,destination,WORK_ARRIVAL_RADIUS,completed);
         var installed=body.getNavigation().getPath();
         if(installed!=null){
-            if(exactPath(installed,destination)&&supportedPath(level,body,installed))return true;
+            if(exactPath(installed,destination)&&supportedPath(level,body,installed)){
+                if(installed==newlyInstalled)approach.installed(installed,destination);
+                return true;
+            }
             body.getNavigation().stop();return false;
         }
         if(body.distanceToSqr(Vec3.atBottomCenterOf(destination))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)return true;

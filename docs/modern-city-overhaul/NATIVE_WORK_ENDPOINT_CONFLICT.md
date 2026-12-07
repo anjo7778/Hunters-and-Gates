@@ -88,8 +88,27 @@ selected-path state observed during the historical stall before ordinary
 native Brain updates resume. It does not manufacture a Path or advance a
 node. Successful completion additionally requires native navigation to have
 retired that original selected Path object. Its separate receipt is
-`prefix-54-selected.json`; its gameplay budget remains 600 ticks. Native
-execution of this separate case is pending.
+`prefix-54-selected.json`; its gameplay budget remains 600 ticks.
+
+On unchanged production at published source
+`d9983d665dfa120d7c192e56436b87c075e51f9e`, tree
+`9d622e3a6f22a62c1ad134f4095fd0807eaf0ff2`, this separate case failed at its
+original 600-tick gameplay bound. The initial original-owner one-node-path
+assertion passed. The paid cursor remained 54, the carried item remained
+present and the body walked only 0.1281 blocks. Terminal navigation again
+contained a reachable, unfinished one-node path to the occupied floor.
+The process reported failure and completed normal save/shutdown. Original
+XML SHA-256:
+`9b17605aa9e52b10d3089bc180e7ee23fa4b4a2001da4ceb3de0a64abfeffa85`.
+The original selected Path did retire natively (one node, final index one,
+done true), while subsequent city paths stayed unfinished. A distinct
+nine-node native Brain path was observed immediately after publication.
+Receipt SHA-256:
+`5745e03af4ee090c3c0450ae6adbf85defc1c76c78d0427d5f960c7f941a55df`;
+failed-world ZIP:
+`6875f1e22b0b820c574c8313bbc8770ad7cdadc4c404bf94f0269dfd7dc22ed8`.
+The failed world and receipt remain preserved; no rerun replaces this
+baseline. This negative is distinct from the first control's positive result.
 
 The evidence-reader inventory now requires all four annotated entry cases.
 The previous hosted compatibility run stopped in its Python inventory check
@@ -105,3 +124,29 @@ installed or completed a route. It must retain the original traffic,
 loaded-area, support, grounded-distance and swept-body checks. No Brain
 memory suppression, synthetic path progress, teleport or new transport
 owner is authorized by this diagnostic.
+
+## Retained-path production candidate
+
+The existing transient `DevelopmentFloorApproach.Intent` now retains the
+actual Path installed for its body, project, work cell and selected endpoint.
+The construction-only travel overload returns a reference only after its
+own call to native `moveTo`; the work owner then verifies current object
+identity, exact destination and support before retaining it. A mere path
+query or existing foreign navigation reference cannot establish that record.
+
+If native navigation has completed that same Path and the Brain subsequently
+replaced it, the work owner can present the original completed object to
+the existing precise finisher. Current endpoint safety, path support,
+traffic, loaded area, actual grounded pose, distance at most one block and
+the original swept-body predicate are all checked before reinstallation.
+No node index is changed. Native `moveTo` installs the completed reference;
+the unchanged MoveControl request and normal collision physics finish the
+last fraction. Arrival, endpoint change, invalidation and the existing
+body/project/work eligibility checks retire this transient record.
+
+The ordinary transit overload passes no retained construction path and
+keeps its original behavior. No Brain memory, profession, native activity,
+clock, work reach, payment or original whole-journey deadline is changed.
+Independent source review found no blocking ownership or stale-endpoint
+issue. Native causal, original movement and full-journey qualification are
+still required; this candidate is not yet a proven fix.

@@ -223,22 +223,42 @@ public final class HunterCityTravel {
     /** Work at the edge of native reach needs a closer final stance than a
      * platform arrival. The ordinary overload keeps its original tolerance. */
     static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding,double arrivalRadius){
+        navigateTransit(level,actor,boarding,arrivalRadius,null);
+    }
+    /** Construction may retain its actually installed native path after the
+     * Brain replaces navigation during the same tick. This does not restore
+     * a query path or advance nodes; the caller revalidates its work intent,
+     * exact endpoint and support before providing the completed object.
+     * The return value identifies only an actual native moveTo installation
+     * by this call; an already active foreign path is never returned as one. */
+    static net.minecraft.world.level.pathfinder.Path navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding,double arrivalRadius,
+                                net.minecraft.world.level.pathfinder.Path completedWorkPath){
         if(!Double.isFinite(arrivalRadius)||arrivalRadius<=0||arrivalRadius>1.5)throw new IllegalArgumentException("Invalid native arrival radius");
-        if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return;
+        if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return null;
         Vec3 destination=Vec3.atBottomCenterOf(boarding);
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),destination)){
-            actor.getNavigation().stop();return;
+            actor.getNavigation().stop();return null;
         }
         actor.setNoAi(false);actor.setTarget(null);
-        if(actor.distanceToSqr(destination)<=arrivalRadius*arrivalRadius){actor.getNavigation().stop();return;}
+        if(actor.distanceToSqr(destination)<=arrivalRadius*arrivalRadius){actor.getNavigation().stop();return null;}
         // A path search may inspect neighbouring chunks, but may never request a missing chunk.
         int minX=Math.min(actor.getBlockX(),boarding.getX())-8,maxX=Math.max(actor.getBlockX(),boarding.getX())+8;
         int minZ=Math.min(actor.getBlockZ(),boarding.getZ())-8,maxZ=Math.max(actor.getBlockZ(),boarding.getZ())+8;
-        if(maxX-minX>256||maxZ-minZ>256)return;
+        if(maxX-minX>256||maxZ-minZ>256)return null;
         for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
-            if(!level.hasChunk(x,z))return;
+            if(!level.hasChunk(x,z))return null;
         var navigation=actor.getNavigation();boolean precise=arrivalRadius<1.5;
         var path=navigation.getPath();
+        net.minecraft.world.level.pathfinder.Path actuallyInstalled=null;
+        if(precise&&completedWorkPath!=null&&completedWorkPath!=path&&completedWorkPath.isDone()
+                &&completedWorkPath.canReach()&&completedWorkPath.getTarget().equals(boarding)
+                &&completedWorkPath.getEndNode()!=null&&completedWorkPath.getEndNode().asBlockPos().equals(boarding)
+                &&actor.onGround()&&actor.distanceToSqr(destination)<=1
+                &&preciseFinishingClear(level,actor,boarding,destination)){
+            // moveTo returns false for a completed path but installs that
+            // original object. The unchanged finisher below owns movement.
+            navigation.stop();navigation.moveTo(completedWorkPath,1.05);path=navigation.getPath();actuallyInstalled=path;
+        }
         // Native path following retires a villager's last node within 0.45
         // on each horizontal axis. Finish only that already-reached exact
         // node through ordinary MoveControl and native collision physics.
@@ -246,12 +266,14 @@ public final class HunterCityTravel {
                 &&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(boarding)
                 &&actor.onGround()&&actor.distanceToSqr(destination)<=1
                 &&preciseFinishingClear(level,actor,boarding,destination)){
-            actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return;
+            actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return actuallyInstalled;
         }
         if(navigation.isDone()||level.getGameTime()%10==0){
             if(precise)navigation.moveTo(destination.x,destination.y,destination.z,0,1.05);
             else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
+            actuallyInstalled=navigation.getPath();
         }
+        return actuallyInstalled;
     }
     /** Preserve the original same-height centering. A construction villager
      * can also finish a retired exact floor node from a shallow (one-eighth

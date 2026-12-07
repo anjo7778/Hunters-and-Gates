@@ -49,16 +49,32 @@ final class DevelopmentFloorApproach {
         List<BlockPos> route=List.of();
         int retired,selected=-1;
         BlockPos finalDestination;
+        Path installedPath;
+        BlockPos installedDestination;
         boolean rebuild=true;
         Intent(Object project,InfrastructurePlan.Facility facility,BlockPos work,double radius){
             this.project=project;this.facility=facility;this.work=work.immutable();arrivalSquared=radius*radius;
         }
         BlockPos destination(){return finalDestination!=null?finalDestination:selected<0?null:route.get(selected);}
-        void finishAt(BlockPos point){finalDestination=point.immutable();}
-        void invalidate(){selected=-1;finalDestination=null;rebuild=true;}
+        void finishAt(BlockPos point){
+            if(!point.equals(destination()))forgetInstalled();
+            finalDestination=point.immutable();
+        }
+        void invalidate(){selected=-1;finalDestination=null;rebuild=true;forgetInstalled();}
+        private void forgetInstalled(){installedPath=null;installedDestination=null;}
+        /** Only the path actually installed and validated by this work owner
+         * is retained. Native navigation alone advances its original nodes. */
+        void installed(Path path,BlockPos point){
+            if(point.equals(destination())){installedPath=path;installedDestination=point.immutable();}
+        }
+        Path completed(BlockPos point){
+            return point.equals(destination())&&point.equals(installedDestination)
+                    &&installedPath!=null&&installedPath.isDone()?installedPath:null;
+        }
         boolean arrived(Villager body){
             var destination=destination();
             if(destination==null||body.distanceToSqr(Vec3.atBottomCenterOf(destination))>arrivalSquared)return false;
+            forgetInstalled();
             if(finalDestination!=null)finalDestination=null;
             else{retiredEndpoints.add(destination);retired=selected;selected=-1;}
             return true;
@@ -95,6 +111,7 @@ final class DevelopmentFloorApproach {
             var point=route.get(index);var path=body.getNavigation().createPath(point,0);
             if(path==null||!path.canReach()||!path.getTarget().equals(point)||path.getEndNode()==null
                     ||!path.getEndNode().asBlockPos().equals(point)||!supported.test(path))return false;
+            if(!point.equals(destination()))forgetInstalled();
             if(index==route.size()-1){finalDestination=point;selected=-1;}
             else selected=index;
             return true;

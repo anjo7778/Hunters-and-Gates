@@ -101,9 +101,9 @@ final class MunicipalTimberSupply {
                     var actual=level.getBlockState(p);
                     if(actual.is(Blocks.OAK_LOG)||actual.is(Blocks.OAK_LEAVES))tree=true;
                     // No aerial movement, ladder shortcut or remote breaking.
-                    if(h>6||!cellSafe(level,donor,p))continue;
-                    if(log==null&&actual.is(Blocks.OAK_LOG))log=new Task(Kind.LOG,p);
-                    if(leaf==null&&actual.is(Blocks.OAK_LEAVES)&&!actual.getValue(LeavesBlock.PERSISTENT))
+                    if(h>6)continue;
+                    if(log==null&&actual.is(Blocks.OAK_LOG)&&cellSafe(level,donor,p))log=new Task(Kind.LOG,p);
+                    if(leaf==null&&actual.is(Blocks.OAK_LEAVES)&&!actual.getValue(LeavesBlock.PERSISTENT)&&cellSafe(level,donor,p))
                         leaf=new Task(Kind.LEAF,p);
                 }
         // A missing seed can be obtained only through real native leaf loot.
@@ -139,7 +139,7 @@ final class MunicipalTimberSupply {
                 var unit=MunicipalRepairUnit.resolve(donor,task.position(),required.replacement());
                 return MunicipalRepairSupply.consumeForWrite(level,new MunicipalRepairSupply.Input(
                         MunicipalRepairSupply.locker(donor),stock,slot,required),MunicipalRepairUnit.attempt(level,donor,unit));
-            }finally{changed(level,state);state.reconstructionCommit=false;}
+            }finally{try{changed(level,state);}finally{state.reconstructionCommit=false;}}
         }
         int slot=axeSlot(before);if(slot<0)return false;
         var axe=before.get(slot);var block=level.getBlockState(task.position());var old=WORK.get(level);long now=level.getGameTime();

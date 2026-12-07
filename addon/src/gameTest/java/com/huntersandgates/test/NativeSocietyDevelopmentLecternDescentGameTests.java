@@ -139,7 +139,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             if(closed)return;
             if(boundaryFailure!=null)throw boundaryFailure;
             if(body==null){
-                body=new EndpointVillager(this);helper.assertTrue(body!=null,"One ordinary native body represents the original worker");
+                body=mode==Mode.AIRBORNE?EntityType.VILLAGER.create(level):new EndpointVillager(this);helper.assertTrue(body!=null,"One ordinary native body represents the original worker");
                 body.setUUID(worker.id());body.setPersistenceRequired();
                 initial=new Vec3(endpoint.getX()+.9275028568,endpoint.getY()+.125,endpoint.getZ()+.121599719);
                 body.setPos(initial);body.setYRot(181.66803F);previous=initial;
@@ -166,10 +166,17 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                         "The original movement owner installs a genuine unfinished exact endpoint path without moving the body synchronously");
                 admittedTick=level.getGameTime();phase=Phase.PATH;return;
             }
-            // The current native path can already belong to Brain here. The
-            // exact completed-path checkpoint is observed inside the original
-            // body's native post-navigation/pre-Brain boundary instead.
-            if(phase==Phase.PATH)return;
+            // WORK and OBSTRUCTED observe their retired route before Brain.
+            // AIRBORNE retains its original late support-removal checkpoint,
+            // so a subsequent native tick must establish the negative input.
+            if(phase==Phase.PATH){
+                if(mode==Mode.AIRBORNE){
+                    var path=body.getNavigation().getPath();
+                    if(path==null||!path.isDone())return;
+                    finishNativeEndpoint();
+                }
+                return;
+            }
             if(phase==Phase.AIRBORNE){
                 if(body.onGround())return;
                 helper.assertTrue(completedNativeEndpoint&&body.blockPosition().equals(endpoint)&&body.getY()>endpoint.getY()
@@ -207,7 +214,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             finish();
         }
         private void afterNativeNavigation(){
-            if(closed||boundaryFailure!=null||boundarySucceeded||phase!=Phase.PATH||admittedNativePath==null
+            if(closed||mode==Mode.AIRBORNE||boundaryFailure!=null||boundarySucceeded||phase!=Phase.PATH||admittedNativePath==null
                     ||body.getNavigation().getPath()!=admittedNativePath||!admittedNativePath.isDone())return;
             observe("native_endpoint_retired_before_brain");
             try{finishNativeEndpoint();}

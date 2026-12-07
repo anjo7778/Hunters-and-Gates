@@ -1772,6 +1772,12 @@ other owners' vehicles.
 
 ## 8. Large-scale simulation, optimization and integration â€” planned
 
+The isolated [Phase 8 baseline](PHASE8_SIMULATION_BASELINE.md) begins with
+regional scheduling measurements, reproducible population evidence and native
+Hunter continuity checks. It preserves the existing simulation owners and
+processing limits. Large-population scaling, integrated Phase 6/7 acceptance,
+long-running world tests and release promotion remain pending.
+
 Performance and lifecycle correctness are cross-cutting acceptance
 requirements from the first implementation, not deferred until Phase 8.
 Use the shared regional scheduler and persistent entity/organization

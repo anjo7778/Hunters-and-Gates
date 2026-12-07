@@ -49,7 +49,7 @@ final class CityRepairCrew {
         var person=state.civilian(job.repairWorker);job.repairWorker=null;
         if(person!=null&&(person.routine==Routine.WORKING||person.routine==Routine.COMMUTING)){
             // Do not cancel, refund, move or erase an active native trip.
-            if(person.trip==null&&person.destination.equals(job.facility))person.destination="";
+            if(person.trip==null&&(person.destination.equals(job.facility)||MunicipalStorageRecovery.donorTrip(level,state,job,person)))person.destination="";
             person.lastRoutineSlot=-1;
         }
         state.changed();SocietyServices.changed(level.getServer());

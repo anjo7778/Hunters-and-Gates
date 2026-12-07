@@ -259,8 +259,9 @@ public final class CityLifeState {
     public record RepairCargo(String supplier,UUID carrier,String item,int cursor){
         public RepairCargo {
             key(supplier);Objects.requireNonNull(carrier);
-            if((RepairMaterialPolicy.price(item)<=0&&!"minecraft:bucket".equals(item))||cursor<0||cursor>=128
-                    ||"minecraft:bucket".equals(item)&&cursor!=0)
+            if((RepairMaterialPolicy.price(item)<=0&&!"minecraft:bucket".equals(item)&&!"minecraft:barrel".equals(item))
+                    ||cursor<0||cursor>=128
+                    ||("minecraft:bucket".equals(item)||"minecraft:barrel".equals(item))&&cursor!=0)
                 throw new IllegalArgumentException("Invalid repair cargo");
         }
     }

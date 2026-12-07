@@ -118,18 +118,27 @@ final class MunicipalRepairProduction {
         return nextBatch(level,state,source,product)!=null;
     }
     private static boolean workerAtBench(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Civilian worker){
+        return workerAtPoint(level,state,source,worker,bench(source));
+    }
+    private static boolean workerAtPoint(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                         Civilian worker,BlockPos point){
         var company=state.business(source.id());
         return source.municipalRepairSupplier()&&state.civilian(worker.id)==worker
                 &&worker.health>=16&&worker.recoveryUntil<0&&worker.job==Job.ENGINEER
                 &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
                 &&source.id().equals(worker.workplace)&&source.id().equals(worker.location)
                 &&company!=null&&company.employees.contains(worker.id)&&CityRepairCrew.incidentFree(state,worker)
-                &&CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,bench(source));
+                &&CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,point);
     }
     /** Commit one fully checked native recipe. The shared reconstruction
      * boundary also excludes synchronous nested repair/development work. */
     private static boolean commit(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Batch batch){
-        if(batch==null||state.reconstructionCommit||!station(level,source)
+        return commit(level,state,source,batch,null);
+    }
+    private static boolean commit(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                  Batch batch,RepairJob benchJob){
+        if(batch==null||state.reconstructionCommit
+                ||(benchJob==null?!station(level,source):workshopHardwareRequired(level,state,benchJob,source)!=Items.CRAFTING_TABLE)
                 ||MunicipalRepairSupply.storage(level,state,source)!=batch.barrel()
                 ||!MunicipalRawSupply.unchanged(batch.barrel(),batch.before()))return false;
         state.reconstructionCommit=true;
@@ -228,8 +237,25 @@ final class MunicipalRepairProduction {
         }
         return null;
     }
-    /** Only current missing original furnace or intake-terminal hardware
-     * may be produced at the surviving original bench. Production is not
+    /** Only the exact current missing bench can use the native 2x2
+     * hand-crafting recipe at the original surviving locker. A detached
+     * two-step simulation proves a complete path before making any planks. */
+    private static Batch prepareMissingBench(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        if(!level.getServer().isSameThread())return null;
+        var barrel=MunicipalRepairSupply.storage(level,state,source);
+        if(barrel==null||barrel.getContainerSize()!=27)return null;
+        var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
+        if(MunicipalRawSupply.count(before,Items.CRAFTING_TABLE)>0)return null;
+        var direct=singleRecipeBatch(level,RepairProductionPlan.Recipe.CRAFTING_TABLE,before,false);
+        if(direct!=null)return new Batch(barrel,before,direct);
+        if(MunicipalRawSupply.count(before,Items.OAK_PLANKS)>=4)return null;
+        var planks=singleRecipeBatch(level,RepairProductionPlan.Recipe.OAK_PLANKS,before,true);
+        return planks!=null&&singleRecipeBatch(level,RepairProductionPlan.Recipe.CRAFTING_TABLE,planks,false)!=null
+                ?new Batch(barrel,before,planks):null;
+    }
+    /** Only current missing original workshop hardware may be produced.
+     * The bench uses its 2x2 hand recipe at the original locker; furnace
+     * and terminal require the surviving original bench. Production is not
      * a courier transaction or a completed repair. */
     private static Item workshopHardwareRequired(ServerLevel level,CityLifeState state,RepairJob job,
                                                   InfrastructurePlan.Facility source){
@@ -242,7 +268,7 @@ final class MunicipalRepairProduction {
         var original=job.blocks.get(job.cursor);var point=original.position();
         var position=new BlockPos(point.x(),point.y(),point.z());
         var required=MunicipalWorkshopAssets.required(source,position,CityReconstruction.restore(original));
-        if(required==null||(required.item()!=Items.FURNACE&&required.item()!=Items.LECTERN)
+        if(required==null||(required.item()!=Items.FURNACE&&required.item()!=Items.LECTERN&&required.item()!=Items.CRAFTING_TABLE)
                 ||MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))!=null)
             return null;
         return required.item();
@@ -251,6 +277,7 @@ final class MunicipalRepairProduction {
                                               InfrastructurePlan.Facility source){
         var required=workshopHardwareRequired(level,state,job,source);
         if(required==null)return null;
+        if(required==Items.CRAFTING_TABLE)return prepareMissingBench(level,state,source);
         return required==Items.FURNACE
                 ?prepare(level,state,source,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,false)
                 :prepareLectern(level,state,source);
@@ -286,7 +313,7 @@ final class MunicipalRepairProduction {
         if(limit==0)return 0;
         for(var job:state.repairs.values()){
             var required=workshopHardwareRequired(level,state,job,source);
-            if(required==null||(required==Items.FURNACE)!=(offered==Items.COBBLESTONE)
+            if(required==null||required==Items.CRAFTING_TABLE||(required==Items.FURNACE)!=(offered==Items.COBBLESTONE)
                     ||MunicipalRawSupply.count(stock,required)>0||completeHardwarePath(level,required,stock))continue;
             for(int count=1;count<=Math.min(limit,held.getCount());count++){
                 var after=new ArrayList<>(stock);
@@ -326,7 +353,8 @@ final class MunicipalRepairProduction {
         if(state.reconstructionCommit)return null;
         var source=CityRepairProcurement.supplier(level,state);
         return localWorkshopEngineer(state,job,source,worker)&&workshopHardwareBatch(level,state,job,source)!=null
-                ?new CityRepairProcurement.Approach(source,bench(source)):null;
+                ?new CityRepairProcurement.Approach(source,workshopHardwareRequired(level,state,job,source)==Items.CRAFTING_TABLE
+                        ?MunicipalRepairSupply.locker(source):bench(source)):null;
     }
     static boolean workshopHardwareDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return false;
@@ -334,7 +362,10 @@ final class MunicipalRepairProduction {
         if(!localWorkshopEngineer(state,job,source,worker))return false;
         var batch=workshopHardwareBatch(level,state,job,source);
         if(batch==null)return false;
-        if(workerAtBench(level,state,source,worker))commit(level,state,source,batch);
+        if(workshopHardwareRequired(level,state,job,source)==Items.CRAFTING_TABLE){
+            if(workerAtPoint(level,state,source,worker,MunicipalRepairSupply.locker(source)))
+                commit(level,state,source,batch,job);
+        }else if(workerAtBench(level,state,source,worker))commit(level,state,source,batch);
         return true;
     }
     /** A water job can make an empty container only from the registered

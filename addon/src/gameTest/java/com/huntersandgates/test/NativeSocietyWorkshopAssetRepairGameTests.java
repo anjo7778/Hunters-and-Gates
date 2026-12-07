@@ -50,13 +50,14 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     public static void benchRepairRequiresExactStockAttendanceAndFundingAcrossOriginalSave(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var bench=bench(f.source);var job=damage(f,bench);var before=accounts(f);
-            f.origin.setItem(1,new ItemStack(Items.OAK_PLANKS,4));
+            f.origin.setItem(1,new ItemStack(Items.OAK_PLANKS,3));
             f.advance();f.duty();
             h.assertTrue(!job.complete()&&job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
                     &&f.level.getBlockState(bench).isAir()&&count(f.origin,Items.CRAFTING_TABLE)==0
-                    &&count(f.origin,Items.OAK_PLANKS)==4&&accounts(f).equals(before)
+                    &&count(f.origin,Items.OAK_PLANKS)==3&&accounts(f).equals(before)
                     &&CityReconstruction.supplyStatus(f.level,f.state,f.source).stream().anyMatch(s->s.contains("minecraft:crafting_table")),
-                    "Missing original bench hardware remains visible; raw planks, treasury and a supplier duty cannot manufacture its own replacement or a self-delivery sale");
+                    "Missing original bench hardware remains visible; insufficient raw planks cannot manufacture a replacement or a self-delivery sale");
+            f.origin.setItem(1,new ItemStack(Items.OAK_PLANKS,4));
             var named=new ItemStack(Items.CRAFTING_TABLE);named.set(DataComponents.CUSTOM_NAME,Component.literal("Declared modified bench"));
             f.origin.setItem(0,named);f.at(f.source,bench);f.advance();
             h.assertTrue(!job.complete()&&f.origin.getItem(0).getCount()==1&&ItemStack.matches(f.origin.getItem(0),named)&&accounts(f).equals(before)
@@ -83,6 +84,51 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             var paid=accounts(f);job=f.checkpoint(job);f.advance();f.duty();
             h.assertTrue(job.complete()&&job.restored()==1&&accounts(f).equals(paid)&&count(f.origin,Items.CRAFTING_TABLE)==0,
                     "Reloading and repeating completed work cannot replay its item, labor payment, sale or wage");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedBenchCanBeHandCraftedAtSurvivingNativeStock(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var bench=bench(f.source);var job=damage(f,bench);var before=accounts(f);
+            var named=new ItemStack(Items.OAK_LOG);named.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified log"));
+            f.origin.setItem(0,new ItemStack(Items.OAK_PLANKS,3));f.origin.setItem(2,named);
+            f.advance();f.duty();
+            h.assertTrue(job.cursor()==0&&job.repairWorker()==null&&job.repairCargo()==null
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&accounts(f).equals(before),
+                    "Incomplete plain inputs and a modified log cannot authorize any intermediate production");
+            f.origin.setItem(1,new ItemStack(Items.OAK_LOG));
+            f.body.setPos(Vec3.atBottomCenterOf(f.source.entrance().offset(100,0,0)));
+            f.advance();f.duty();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.cursor()==0&&job.repairCargo()==null
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&count(f.origin,Items.OAK_LOG)==2&&accounts(f).equals(before),
+                    "A complete recipe path reserves the actual engineer but remote attendance cannot change stock");
+            f.at(f.source,MunicipalRepairSupply.locker(f.source));f.duty();
+            h.assertTrue(job.cursor()==0&&job.restored()==0&&count(f.origin,Items.OAK_PLANKS)==7
+                    &&count(f.origin,Items.OAK_LOG)==1&&ItemStack.matches(f.origin.getItem(2),named)
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&accounts(f).equals(before),
+                    "One native hand-crafting batch consumes only the ordinary log without work credit");
+            job=f.checkpoint(job);
+            f.at(f.source,MunicipalRepairSupply.locker(f.source));f.duty();
+            h.assertTrue(job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                    &&count(f.origin,Items.OAK_PLANKS)==3&&count(f.origin,Items.CRAFTING_TABLE)==1
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&f.level.getBlockState(bench).isAir()
+                    &&accounts(f).equals(before),
+                    "The native 2x2 recipe crafts only one replacement at the original locker, without placement or payment");
+            f.duty();
+            h.assertTrue(count(f.origin,Items.CRAFTING_TABLE)==1&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&accounts(f).equals(before),"Finished hardware prevents duplicate production");
+            f.at(f.source,bench);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(bench).is(Blocks.CRAFTING_TABLE)
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&ItemStack.matches(f.origin.getItem(2),named),
+                    "Only the original paid reconstruction installs the replacement and preserves surplus and modified stock");
+            var paid=accounts(f);job=f.checkpoint(job);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.restored()==1&&accounts(f).equals(paid)
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&count(f.origin,Items.OAK_PLANKS)==3,
+                    "Reopened completed work cannot replay the recipe, item or settlement");
         }h.succeed();
     }
 

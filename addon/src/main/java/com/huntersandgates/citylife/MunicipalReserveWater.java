@@ -23,6 +23,10 @@ final class MunicipalReserveWater {
         if(!level.getServer().isSameThread()||source==null||!source.municipalReserveSupplier())return null;
         var pump=MunicipalReserveIntake.pump(source);var power=MunicipalReserveIntake.power(source);
         if(!unprotected(level,pump)||!unprotected(level,power))return null;
+        // Native signal queries can consult a conductor's adjacent blocks.
+        // Do not let that observation pull an uncommissioned neighbor chunk.
+        for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)
+            if(!loaded(level,pump.offset(dx,0,dz)))return null;
         for(var side:Direction.values())if(!loaded(level,pump.relative(side)))return null;
         if(!level.getBlockState(pump).is(Blocks.REDSTONE_LAMP)||!level.getBlockState(power).is(Blocks.REDSTONE_BLOCK)
                 ||!level.hasNeighborSignal(pump))return null;

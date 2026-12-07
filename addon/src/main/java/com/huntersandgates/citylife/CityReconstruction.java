@@ -1,6 +1,8 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.MunicipalRainCollector;
+import net.minecraft.world.level.block.Blocks;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
@@ -36,6 +38,7 @@ public final class CityReconstruction {
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
             BlockState previous=level.getBlockState(pos);if(previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())continue;
+            previous=emptyCollector(facility,pos,previous);
             var structural=MunicipalRepairSupply.structuralCell(facility,pos);
             // Do not turn an unrelated replacement into a template repair order.
             if(structural!=null&&!previous.is(structural))continue;
@@ -102,7 +105,7 @@ public final class CityReconstruction {
                 if(inspected+inspectionCost>budget)break;
                 inspected+=inspectionCost;
                 if(support&&!MunicipalRepairSelection.ready(level,facility,job))break;
-                BlockState previous=restore(repair);
+                BlockState previous=emptyCollector(facility,pos,restore(repair));
                 boolean inspectDoor=facility.municipalStructuralRepairPilot()&&previous!=null
                         &&MunicipalRepairUnit.doorNeedsInspection(level,facility,pos,previous);
                 if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()
@@ -190,7 +193,7 @@ public final class CityReconstruction {
                 ||!MunicipalRepairSelection.ready(level,facility,job))return null;
         int index=job.workIndex();var repair=job.blocks.get(index);var point=repair.position();
         var pos=new BlockPos(point.x(),point.y(),point.z());
-        var previous=restore(repair);
+        var previous=emptyCollector(facility,pos,restore(repair));
         boolean inspectDoor=facility.municipalStructuralRepairPilot()&&previous!=null&&level.hasChunkAt(pos)
                 &&MunicipalRepairUnit.doorNeedsInspection(level,facility,pos,previous);
         if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()||
@@ -300,6 +303,13 @@ public final class CityReconstruction {
                 level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),entity->
                         entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty()&&
                 level.setBlock(pos,previous,3);
+    }
+
+    /** The vessel is infrastructure; collected water is finite stock. A
+     * legacy saved full-collector record must not restore water for a fee. */
+    private static BlockState emptyCollector(InfrastructurePlan.Facility facility,BlockPos pos,BlockState previous){
+        return previous!=null&&facility.municipalRainSupplier()&&MunicipalRainCollector.position(facility).equals(pos)
+                &&previous.is(Blocks.WATER_CAULDRON)?Blocks.CAULDRON.defaultBlockState():previous;
     }
 
     static BlockState restore(RepairBlock repair){

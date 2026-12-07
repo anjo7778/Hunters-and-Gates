@@ -565,6 +565,7 @@ jobs:
               'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
           }, indent=2) + '\n', encoding='utf-8')
       - name: Verify player powers with optional Hunter Society absent
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Collect scrubbed test evidence

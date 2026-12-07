@@ -153,9 +153,12 @@ public final class NativeBudgetIntelligenceGameTests {
             helper.assertTrue(tickNanos.size()>=SAMPLE_TICKS-2,"Each profile includes native server-tick samples");
             helper.assertTrue(maxDecisions>0&&maxDecisions<=BUDGET,"Actual cognition obeys the configured per-tick ceiling");
             helper.assertTrue(maxDeferred>0&&serviced.size()==ACTIVE,"The finite queue eventually serves every active body");
-            for(var mob:mobs)helper.assertTrue(mob.isAlive()&&!mob.isNoAi()
-                    &&mob.getAttributeValue(Attributes.MOVEMENT_SPEED)==speeds.get(mob.getUUID()),
-                    "Measurement keeps ordinary native AI and native movement statistics");
+            for(var mob:mobs) {
+                boolean unchanged=mob.isAlive()&&!mob.isNoAi()
+                        &&mob.getAttributeValue(Attributes.MOVEMENT_SPEED)==speeds.get(mob.getUUID());
+                String message="Measurement keeps ordinary native AI and native movement statistics";
+                helper.assertTrue(unchanged,unchanged?message:movementFailure(mob,message));
+            }
             long serializationStarted=System.nanoTime();int nbtBytes;
             try(var bytes=new ByteArrayOutputStream();var out=new DataOutputStream(bytes)) {
                 NbtIo.write(stored.save(new CompoundTag(),level.registryAccess()),out);out.flush();nbtBytes=bytes.size();
@@ -172,6 +175,57 @@ public final class NativeBudgetIntelligenceGameTests {
             row.put("serialization_nanos",serializationNanos);
             row.put("process_heap_used_bytes",Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory());
             rows.add(row);
+        }
+        /** Failure-only facts for the existing XML assertion; never changes a body or requests terrain. */
+        String movementFailure(Mob mob,String message) {
+            try {
+                var facts=new LinkedHashMap<String,Object>();
+                facts.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");facts.put("body",mob.getUUID().toString());
+                facts.put("type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+                facts.put("sample_index",rows.size());facts.put("sophistication",current.sophistication().name());
+                facts.put("retention",current.retention().name());facts.put("sample_ticks",tickNanos.size());
+                facts.put("game_tick",level.getGameTime());facts.put("sample_began_tick",beganTick);
+                facts.put("alive",mob.isAlive());facts.put("no_ai",mob.isNoAi());facts.put("removed",mob.isRemoved());
+                facts.put("removal_reason",String.valueOf(mob.getRemovalReason()));
+                facts.put("health",Float.toString(mob.getHealth()));facts.put("max_health",Float.toString(mob.getMaxHealth()));
+                facts.put("expected_speed",String.valueOf(speeds.get(mob.getUUID())));
+                facts.put("current_speed",Double.toString(mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
+                var speed=mob.getAttribute(Attributes.MOVEMENT_SPEED);
+                facts.put("base_speed",speed==null?"missing":Double.toString(speed.getBaseValue()));
+                var modifiers=new ArrayList<String>();int modifierCount=speed==null?0:speed.getModifiers().size();
+                if(speed!=null)for(var modifier:speed.getModifiers()) {
+                    if(modifiers.size()==8)break;
+                    modifiers.add("id="+modifier.id()+",amount="+modifier.amount()+",operation="+modifier.operation());
+                }
+                var effects=new ArrayList<String>();int effectCount=mob.getActiveEffects().size();
+                for(var effect:mob.getActiveEffects()) {
+                    if(effects.size()==8)break;
+                    effects.add("id="+net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value())
+                            +",amplifier="+effect.getAmplifier()+",duration="+effect.getDuration());
+                }
+                facts.put("speed_modifiers",modifiers);facts.put("active_effects",effects);
+                facts.put("position",mob.position().toString());facts.put("velocity",mob.getDeltaMovement().toString());
+                facts.put("on_ground",mob.onGround());facts.put("fall_distance",Float.toString(mob.fallDistance));
+                facts.put("arena_center",center.toShortString());
+                var floor=BlockPos.containing(mob.getX(),mob.getY()-.01,mob.getZ());
+                var chunk=level.getChunkSource().getChunkNow(Math.floorDiv(floor.getX(),16),Math.floorDiv(floor.getZ(),16));
+                facts.put("floor_probe",floor.toShortString());facts.put("floor_chunk_loaded",chunk!=null);
+                facts.put("floor_block",chunk==null?"not_queried_unloaded_chunk":
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(floor).getBlock()).toString());
+                // Only this exported failure detail is trimmed; the original predicate and samples are untouched.
+                var gson=new Gson();
+                while(true) {
+                    facts.put("speed_modifiers_omitted",modifierCount-modifiers.size());
+                    facts.put("active_effects_omitted",effectCount-effects.size());
+                    String detail=message+"; "+gson.toJson(facts);
+                    if(detail.length()<=4000)return detail;
+                    if(!effects.isEmpty())effects.removeLast();
+                    else if(!modifiers.isEmpty())modifiers.removeLast();
+                    else return detail.substring(0,3975)+"...[diagnostic truncated]";
+                }
+            }catch(RuntimeException error) {
+                return message+"; observation_error="+error.getClass().getName();
+            }
         }
         static Map<String,Long> summary(List<Long> samples) {
             var sorted=new ArrayList<>(samples);sorted.sort(Long::compare);

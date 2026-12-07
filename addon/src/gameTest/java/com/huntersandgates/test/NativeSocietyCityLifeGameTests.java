@@ -1966,6 +1966,7 @@ public final class NativeSocietyCityLifeGameTests {
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
         final String municipalUtilityTemplate;
         final boolean municipalOreSupplier;
+        final boolean municipalRainSupplier;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
@@ -1975,8 +1976,12 @@ public final class NativeSocietyCityLifeGameTests {
         Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,false,additional);
         }
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
-            this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalOreSupplier=municipalOreSupplier;
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,municipalOreSupplier,false,additional);
+        }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,boolean municipalRainSupplier,FacilityKind...additional)throws Exception{
+            if(municipalRainSupplier&&!municipalOreSupplier)throw new IllegalArgumentException("Rain supplier retains the original ore supplier");
+            this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalOreSupplier=municipalOreSupplier;this.municipalRainSupplier=municipalRainSupplier;
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -2005,7 +2010,7 @@ public final class NativeSocietyCityLifeGameTests {
         }
         private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
             return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?municipalUtilityTemplate:
-                    kind==FacilityKind.WORKSHOP&&(InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)||InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(municipalUtilityTemplate))?(municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY):InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
+                    kind==FacilityKind.WORKSHOP&&(InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)||InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(municipalUtilityTemplate))?(municipalRainSupplier?InfrastructurePlan.RAIN_SUPPLIER_TEMPLATE_POLICY:municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY):InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

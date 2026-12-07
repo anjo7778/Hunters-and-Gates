@@ -53,6 +53,8 @@ public final class MunicipalSupplyIntake {
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
+            if(MunicipalRainSupply.WATER.equals(d.item())&&MunicipalRainSupply.needsBucket(level,state,source))
+                desired=Math.max(desired,RepairMaterialPolicy.intakeTarget(MunicipalRainSupply.BUCKET,item));
             if(desired<=0)continue;
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0

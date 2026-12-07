@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
  * public ore stockpile has finite authored cells and one actual issued tool.
  * Native loot and native furnace ticking own the outputs, not a supplier timer. */
 final class MunicipalRawSupply {
-    enum Kind { MINE, FURNACE }
+    enum Kind { MINE, FURNACE, WATER }
     record Task(Kind kind,BlockPos position,MunicipalOreYard.Cell cell,Item raw,int need){}
     private record Mining(UUID job,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
     private static final WeakHashMap<ServerLevel,Mining> WORK=new WeakHashMap<>();
@@ -134,6 +134,12 @@ final class MunicipalRawSupply {
      * in-progress native furnace never acquires another item type. */
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         if(!source.municipalOreSupplier()||!level.getServer().isSameThread())return null;
+        if(MunicipalRainSupply.WATER.equals(product)){
+            if(MunicipalRainSupply.available(level,state,source))
+                return new Task(Kind.WATER,com.huntersandgates.city.infrastructure.MunicipalRainCollector.position(source),null,null,0);
+            if(!MunicipalRainSupply.needsBucket(level,state,source))return null;
+            product=MunicipalRainSupply.BUCKET;
+        }
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null)return null;
@@ -167,7 +173,8 @@ final class MunicipalRawSupply {
                 &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
                 &&source.id().equals(worker.location)&&source.id().equals(worker.workplace)
                 &&company!=null&&company.employees.contains(worker.id)&&CityRepairCrew.incidentFree(state,worker)
-                &&level.hasChunkAt(d.position())&&level.getBlockState(d.position()).isAir()&&level.getBlockEntity(d.position())==null;
+                &&(d.job().work==RepairWork.WATER_REFILL?CityRepairProcurement.needsWork(level,d)
+                    :level.hasChunkAt(d.position())&&level.getBlockState(d.position()).isAir()&&level.getBlockEntity(d.position())==null);
     }
     /** Native furnace owns burn time, recipe execution and stored output.
      * Do not set cook progress, spawn an ingot or claim absent output. */
@@ -227,6 +234,7 @@ final class MunicipalRawSupply {
         var task=task(level,state,source,d.item());
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
+        if(task.kind()==Kind.WATER)return MunicipalRainSupply.collect(level,state,source);
         if(task.kind()==Kind.FURNACE)return furnaceWork(level,state,source,task);
         if(body.isOnFire()||body.isInWater()||body.isPassenger())return false;
         var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return false;

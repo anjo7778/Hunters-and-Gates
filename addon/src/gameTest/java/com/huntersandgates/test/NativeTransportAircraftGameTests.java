@@ -341,20 +341,32 @@ public final class NativeTransportAircraftGameTests {
                     InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,box,71));
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
             var plan=(InfrastructurePlan)constructor.newInstance(29L,"a".repeat(64),"b".repeat(64),List.of(facility),List.of(),List.of());var saved=InfrastructureSavedData.create(plan);
-            for(int cx=box.minX()>>4;cx<=box.maxX()>>4;cx++)for(int cz=box.minZ()>>4;cz<=box.maxZ()>>4;cz++){
-                level.setChunkForced(cx,cz,true);chunks.add(ChunkPos.asLong(cx,cz));var proto=RoadFurnitureGameTests.chunk(level,new ChunkPos(cx,cz));
-                for(int xx=cx*16;xx<cx*16+16;xx++)for(int zz=cz*16;zz<cz*16+16;zz++)for(int y=64;y<70;y++)proto.setBlockState(new BlockPos(xx,y,zz),Blocks.STONE.defaultBlockState(),false);
-                InfrastructureGeneration.build(proto,plan);
-                for(int xx=Math.max(cx*16,box.minX());xx<=Math.min(cx*16+15,box.maxX());xx++)for(int zz=Math.max(cz*16,box.minZ());zz<=Math.min(cz*16+15,box.maxZ());zz++)
-                    for(int y=64;y<=facility.maximumY();y++){
-                        var at=new BlockPos(xx,y,zz);level.setBlock(at,proto.getBlockState(at),2);var source=proto.getBlockEntity(at);var live=level.getBlockEntity(at);
-                        if(source!=null&&live!=null)live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()),level.registryAccess());
-                    }
-                saved.markComplete(cx,cz);
+            try{
+                // Submit the original airport footprint before materializing it so
+                // native entity readiness for its last chunks can progress during
+                // the same required construction work, without extending setup.
+                if(kind==FacilityKind.AIRPORT)for(int cx=box.minX()>>4;cx<=box.maxX()>>4;cx++)for(int cz=box.minZ()>>4;cz<=box.maxZ()>>4;cz++){
+                    level.setChunkForced(cx,cz,true);chunks.add(ChunkPos.asLong(cx,cz));
+                }
+                for(int cx=box.minX()>>4;cx<=box.maxX()>>4;cx++)for(int cz=box.minZ()>>4;cz<=box.maxZ()>>4;cz++){
+                    if(kind!=FacilityKind.AIRPORT){level.setChunkForced(cx,cz,true);chunks.add(ChunkPos.asLong(cx,cz));}
+                    var proto=RoadFurnitureGameTests.chunk(level,new ChunkPos(cx,cz));
+                    for(int xx=cx*16;xx<cx*16+16;xx++)for(int zz=cz*16;zz<cz*16+16;zz++)for(int y=64;y<70;y++)proto.setBlockState(new BlockPos(xx,y,zz),Blocks.STONE.defaultBlockState(),false);
+                    InfrastructureGeneration.build(proto,plan);
+                    for(int xx=Math.max(cx*16,box.minX());xx<=Math.min(cx*16+15,box.maxX());xx++)for(int zz=Math.max(cz*16,box.minZ());zz<=Math.min(cz*16+15,box.maxZ());zz++)
+                        for(int y=64;y<=facility.maximumY();y++){
+                            var at=new BlockPos(xx,y,zz);level.setBlock(at,proto.getBlockState(at),2);var source=proto.getBlockEntity(at);var live=level.getBlockEntity(at);
+                            if(source!=null&&live!=null)live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()),level.registryAccess());
+                        }
+                    saved.markComplete(cx,cz);
+                }
+                society.active.put(level,saved);society.state.bind(plan.fingerprint());society.state.registerFacility(facility.id(),kind.name(),0,0,facility.address());
+                owner.player.setPos(Vec3.atBottomCenterOf(facility.entrance()));intruder.player.setPos(owner.player.position().add(0,0,8));
+                if(kind!=FacilityKind.AIRPORT)helper.assertTrue(CityLifeService.purchase(owner.player,facility.id(),society.state.property(facility.id()).version()).ok(),"The real native gold account purchases the completed private air property");
+            }catch(Exception|Error failure){
+                try{close();}catch(Exception|Error cleanupFailure){if(cleanupFailure!=failure)failure.addSuppressed(cleanupFailure);}
+                throw failure;
             }
-            society.active.put(level,saved);society.state.bind(plan.fingerprint());society.state.registerFacility(facility.id(),kind.name(),0,0,facility.address());
-            owner.player.setPos(Vec3.atBottomCenterOf(facility.entrance()));intruder.player.setPos(owner.player.position().add(0,0,8));
-            if(kind!=FacilityKind.AIRPORT)helper.assertTrue(CityLifeService.purchase(owner.player,facility.id(),society.state.property(facility.id()).version()).ok(),"The real native gold account purchases the completed private air property");
         }
         UUID purchase(GameTestHelper helper,String model){
             long fee=PrivateAircraftService.OFFERS.stream().filter(o->o.model().equals(model)).findFirst().orElseThrow().price();long before=PlayerGuildFunds.balance(owner.player);

@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
@@ -54,6 +55,9 @@ public final class CityGenerationCoordinator {
     private static final int DIAGNOSTIC_DOMAINS = 8;
     private static final TicketType<String> TICKET = TicketType.create("huntersgates_city_generation", Comparator.<String>naturalOrder());
     private static final Map<ServerLevel, CityGenerationCoordinator> SESSIONS = new ConcurrentHashMap<>();
+    // Shutdown fairness for a recorded native provider; no city batches or
+    // replacement generation/session owner are created for these levels.
+    private static final Set<ServerLevel> PROVIDER_DRAINING = ConcurrentHashMap.newKeySet();
 
     /** Implemented by the optional, version-gated ServerChunkCache mixin. */
     public interface ChunkSourceAccess {
@@ -133,6 +137,9 @@ public final class CityGenerationCoordinator {
      */
     public static void retainDrainingTickets(ServerLevel level) {
         com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.retainDrainingTickets(level);
+        if(com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(level)
+                .filter(binding->"huntersgates:cityworld".equals(binding.provider())).isPresent())
+            PROVIDER_DRAINING.add(level);
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
         if (coordinator == null || coordinator.stopped) return;
         coordinator.requireMain();
@@ -153,17 +160,10 @@ public final class CityGenerationCoordinator {
         nativeBudget = com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.limitUnloadPass(level,nativeBudget);
         final BooleanSupplier remainingBudget = nativeBudget;
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
-        if (coordinator == null || !coordinator.draining || coordinator.stopped) return nativeBudget;
-        coordinator.requireMain();
-        return new BooleanSupplier() {
-            private int remaining = SHUTDOWN_UNLOAD_PASS_BUDGET;
-
-            @Override public boolean getAsBoolean() {
-                if (remaining == 0) return false;
-                remaining--;
-                return remainingBudget.getAsBoolean();
-            }
-        };
+        boolean managed=coordinator!=null&&coordinator.draining&&!coordinator.stopped;
+        if(!managed&&!PROVIDER_DRAINING.contains(level))return nativeBudget;
+        com.huntersandgates.country.CountryServer.requireThread(level.getServer());
+        return CityGenerationNativeBudget.limit(remainingBudget,SHUTDOWN_UNLOAD_PASS_BUDGET);
     }
 
     /**
@@ -177,7 +177,13 @@ public final class CityGenerationCoordinator {
         com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.pollDrainingTasks(server);
         for (ServerLevel level : server.getAllLevels()) {
             CityGenerationCoordinator coordinator = SESSIONS.get(level);
-            if (coordinator == null || !coordinator.draining || coordinator.stopped) continue;
+            if (coordinator == null || !coordinator.draining || coordinator.stopped) {
+                if(PROVIDER_DRAINING.contains(level)){
+                    com.huntersandgates.country.CountryServer.requireThread(server);
+                    for(int i=0;i<SHUTDOWN_MAIN_TASK_BUDGET&&level.getChunkSource().pollTask();i++){}
+                }
+                continue;
+            }
             coordinator.requireMain();
             for (int i = 0; i < SHUTDOWN_MAIN_TASK_BUDGET; i++) {
                 if (!coordinator.main.pollTask()) break;
@@ -187,6 +193,7 @@ public final class CityGenerationCoordinator {
 
     /** Emergency unload cancellation; ordinary server stop drains batches first. */
     public static void unload(ServerLevel level) {
+        PROVIDER_DRAINING.remove(level);
         // Keep the stopped session until ServerStopped. Concurrent native callbacks
         // must not create a new coordinator between level-unload event subscribers.
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
@@ -201,6 +208,7 @@ public final class CityGenerationCoordinator {
         if (event.getLevel() instanceof ServerLevel level) unload(level);
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+        PROVIDER_DRAINING.removeIf(level->level.getServer()==event.getServer());
         for (ServerLevel level : List.copyOf(SESSIONS.keySet())) {
             if (level.getServer() == event.getServer()) {
                 unload(level);

@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
 from phase8_simulation_evidence import from_files as phase8_baseline
+from retain_native_observations import retain as retain_native_observations
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -121,6 +122,7 @@ def counts(files: list[Path]) -> dict:
 
 
 def collect(root: Path) -> dict:
+    root = root.resolve()
     build = root / "addon" / "build"
     output = root / "test-results" / "powers"
     output.mkdir(parents=True, exist_ok=True)
@@ -160,6 +162,12 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    # Keep compact original failure observations even when the complete native
+    # log exceeds the unchanged whole-log bound. This separate transcript never
+    # supplies or replaces XML, custody receipts, or any acceptance result.
+    for profile, folder in (("full", "gametest-world"), ("without-society", "gametest-without-society"),
+                            ("npc-aegis", "gametest-npc-aegis-acquisition")):
+        retain_native_observations(build / folder / "logs/latest.log", output / "native-observations", profile, root=root)
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"

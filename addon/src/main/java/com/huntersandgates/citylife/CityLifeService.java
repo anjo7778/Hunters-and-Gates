@@ -571,6 +571,7 @@ public final class CityLifeService {
         return alterBuilding ? property.mayManage(player.getUUID()) : property.mayEnter(player.getUUID(),cycle(player.server));
     }
     public static boolean canUseGarage(ServerPlayer player,String id){
+        if(InfrastructureServer.facility(player.server.overworld(),id).map(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::nativeParking).orElse(false))return false;
         CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);
         if(property==null||!Set.of("GARAGE","PARKING","HANGAR","SERVICE_AREA","DEALERSHIP","MANSION","PENTHOUSE").contains(property.kind)
                 ||!InfrastructureServer.isReady(player.server.overworld(),id))return false;

@@ -27,6 +27,9 @@ public final class HuntersGates {
                 com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         com.huntersandgates.monarch.MonarchVessels.register();
+        com.huntersandgates.destruction.DestructionBlocks.BLOCKS.register(modBus);
+        modBus.addListener(com.huntersandgates.destruction.DestructionNetwork::register);
+        modBus.addListener(com.huntersandgates.integration.IntegrationDiagnosticsNetwork::register);
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemVault.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemObjectives.ATTACHMENTS.register(modBus);

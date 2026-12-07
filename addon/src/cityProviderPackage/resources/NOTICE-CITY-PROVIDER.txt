@@ -1,0 +1,19 @@
+Hunters and Gates CityWorld Parking Pilot
+
+The authored interoperability adapter retains its existing All Rights Reserved
+declaration. Its source is maintained in anjo7778/Hunters-and-Gates; the exact
+revision, tree, build inputs and dependency identities accompany this artifact
+in META-INF/huntersgates-city-provider.json.
+
+CityWorld 7.3.1 is an external GPL-3.0-only dependency, pinned to upstream source
+96353dc12247ed15cefcc4385f59e9b03e29149c in CityWorld-ReForged.
+Tellus 0.8.4 retains its external LGPL-3.0-only declaration and pinned source
+c38a4d2f4d732056cdde79578920c8c66e4e189b. Its absence is not qualified by packaging.
+Roads 2.0.0 remains an original external CurseForge dependency under its own
+All Rights Reserved declaration (project 1722866, file 9238373).
+No dependency implementation, binary or artwork is bundled in this artifact.
+
+The explicit parking_pilot preset uses the stock CityWorld codec on vanilla
+terrain. It does not select the geographic terrain patch, migrate existing
+worlds, commission endpoints, grant property, or create tickets or money.
+Package inspection is not native/runtime acceptance or release authorization.

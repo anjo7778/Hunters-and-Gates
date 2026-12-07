@@ -12,10 +12,13 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** Keeps both absent and unreviewed Lost Cities versions outside the adapter. */
 public final class LostCitiesMixinPlugin implements IMixinConfigPlugin {
     private boolean supported;
+    private String providerVersion;
 
     @Override
     public void onLoad(String mixinPackage) {
         LoadingModList mods = FMLLoader.getLoadingModList();
+        providerVersion = mods == null ? null : mods.getMods().stream().filter(mod -> "cityworld".equals(mod.getModId()))
+                .map(mod -> mod.getVersion().toString()).findFirst().orElse(null);
         supported = mods != null && mods.getMods().stream().anyMatch(mod ->
                 LostCitiesCompatibility.MOD_ID.equals(mod.getModId())
                         && LostCitiesCompatibility.supports(mod.getVersion().toString()));
@@ -23,6 +26,7 @@ public final class LostCitiesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (com.huntersandgates.worldgen.CityGenerationHookPolicy.providerLifecycle(providerVersion,targetClassName,mixinClassName))return true;
         if (!supported) return false;
         return switch (targetClassName) {
             case "mcjty.lostcities.worldgen.lost.City" ->

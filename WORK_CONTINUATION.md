@@ -1,67 +1,165 @@
-# Food and Credits integration — alpha.4 candidate
+# Unified gameplay and system integration — December 7, 2026
 
-The active task in this integration branch is to finish the authorized food and
-Credits expansion while preserving existing worlds and the latest accepted source.
-Continue from [the combined integration record](docs/PHASE419_PHASE4_INTEGRATION.md).
-The latest follow-up addresses the observed NPC combat/pickup, rendered trial-site,
-centered route-reader and original boss-encounter reward failures. It also requires
-the installed-pack server check to reopen its actual saved world. See
-[the completion follow-up](docs/PHASE419_COMPLETION_FOLLOWUP.md)
-for the actual failure evidence, narrow behavior changes and unchanged final gates.
-The candidate combines food head `7fd9ed6995c376dcc6cc98d55f9d09ceb6f154c4`,
-Phase 4 `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, isolated food source
-`cd81a5cf1149fa64b028465dae60c226738b3818`, and accepted Phase 6 main
-`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` from merged PR #190.
+The isolated `integration/system-stability-unified-20261207` candidate combines
+unified source `fc4884222b07427c374c5de17b09fc8fa5df14d5` (PR #254) with
+system integration `8e99696b0ba32a3b17a748e523228169df73d97a` (PR #247).
+It preserves the accepted main Food/Credits owners, Monarch/NPC progression,
+Phase 8 telemetry, paid transport and the existing shared system owners.
+Independent feature branches, player worlds and active pack pins are unchanged.
 
-Existing worlds retain their saved monetary authority, fractional Gold and pending
-payments. New worlds offer Credits and Classic Gold. All accepted Phase 6 equipment,
-workshop, phone and native regression gates remain required alongside food and
-Credits. The inactive alpha.4 definition now includes the exact accepted Curios
-pin: thirteen CurseForge archives, twelve external runtimes and one addon.
+The source uses the system lane's already reserved development version
+`0.6.0-alpha.5`; this does not publish or replace any release. The optional native
+parking provider's exact core-version contract stays aligned. All 32 original
+Powers leaves, independent same-source compatibility, packaged qualification,
+Windows delivery and separate activation gates remain required. Earlier-source
+passes and this local merge are not combined gameplay acceptance.
 
-The earlier run on `7fd9ed69`/`841ede9a` has source-specific passing food,
-old-world currency, city and ferry evidence. It predates the new main merge and
-cannot qualify this successor. Require a fresh complete combined run.
-The combined candidate uses `0.6.0-alpha.4` because the independent Phase 4
-draft in PR #52 plans alpha.3. Historical alpha.3 source and diagnostic receipts
-retain their original identities. The new version needs all 28 required source
-checks; a focused diagnostic does not qualify the complete candidate.
+See [the exact acceptance contract](docs/SYSTEM_INTEGRATION_ACCEPTANCE.md) and
+[the unified integration record](docs/UNIFIED_GAMEPLAY_ALPHA4_INTEGRATION.md).
+The following handoffs retain their historical source-specific scope.
 
-The recorded alpha.2 attempts ended failed with their publishers skipped; a
-successful alpha.2 release is not a prerequisite. Re-read main, release refs,
-tags and live publisher state before advancing main or publishing, preserving
-any live publisher's current-main equality guard. The active published pack
-remains Sans alpha.1. The user's PC synchronization state is not observed.
+## Historical PR #247 handoff
 
-At activation, freeze the authenticated public definition, accepted source,
-publication evidence, runtime/tool hashes and actual activation PR/checks links.
-Final deployment and merge facts belong in that PR's factual body and retained
-checks; no extra receipt-only Git merge is required. User-PC synchronization
-remains separate from repository delivery.
+# System integration with current main — December 6, 2026
 
-## Preserved upstream handoffs
+Continue on `integration/system-stability-finish-20261206`. This isolated successor
+combines the frozen integration/airport correction `3338b4772f4919f75bb7d8ab59504d45ce94e1a3`
+with main `83018d47e24310c6add022f7ed8db5d2216584bb` (Food and Credits / PR200).
+The original PR218 branch and its evidence remain intact. This source incorporates
+Food and Credits rather than maintaining the previous candidate's exclusion.
 
-The following Phase 4 and Phase 6 text records their upstream checkpoints.
-Their task and status statements are historical; the active integration task and
-source boundary are specified above. Independent source branches remain intact.
+The combined development version remains `0.6.0-alpha.5`. Its actual source must
+pass all **32** required Powers execution leaves, independent compatibility,
+packaged qualification and the remaining delivery gates. See
+[the current acceptance contract](docs/SYSTEM_INTEGRATION_ACCEPTANCE.md).
+The original `de4a3b1` run ultimately passed travel and 19 of 23 execution leaves;
+its three NPC failures and airport failure remain historical failures. Those
+passes do not qualify this merge or main's additional unpaid-entry checks.
 
-# Phase 4 - combined acceptance and delivery
+The combined source reuses main's original-core combat pickup, native charge and
+supported approach behavior with their matching evidence readers. It preserves
+integration's explicit provider identity, shared native owners, clock domains,
+revision headroom, payment failure semantics, parking pilot and save protections.
+Food/Credits tests and original wallet preservation are mandatory alongside these
+integration checks. No acceptance, release, published bytes or activation is
+claimed by this handoff. Preserve all player worlds and independent feature work.
 
-Current continuation, December 3, 2026: finish Phase 4.1-4.18 through the reviewed
-source merge, immutable publication and separate installed-pack activation.
-The previous Phase 4 source passed all eleven gates, including its complete
-1,376-check/58-capture journey. The first combination with current Sans passed
-ten of twelve jobs; its native return assertion and taxi checkpoint failed.
-The return fixture now remains inside its arena and has an actual obstructed-return
-negative plus fresh safe positive: eight affected native cases pass, with three
-registered affected cases passing without Society. The unchanged-physics focused
-bus/taxi replay passes 363 checks and 21 captures. These are component results;
-the updated combined twelve-job gate and actual new-pack delivery remain required.
-See [the follow-up evidence](docs/PHASE4_A24D_FAILURE_FOLLOWUP.md) and
-[the integration scope](docs/PHASE4_MAIN_AFC_INTEGRATION.md).
-The historical handoffs below describe superseded checkpoints, not the next action.
-Current main's immutable Sans alpha.1, active pack pins and guide are preserved.
-The six paused power workers remain paused.
+The following handoffs describe their own older source snapshots and status.
+
+## Previous frozen integration handoff
+
+# System integration — combined development candidate
+
+The current integration release candidate is **0.6.0-alpha.5**. Phase 7 PR #204
+and Food/Credits PR #200 retain their distinct alpha.3 and alpha.4 source lanes;
+neither full feature lane is included by this version assignment. The optional
+parking provider remains the unpublished `0.1.0-parking-pilot.1` candidate and
+requires this exact core version. Historical candidate and evidence records
+below keep their original identities. Final acceptance, publication and
+managed-pack activation remain required; the active alpha.1 definition is unchanged.
+
+Current work continues on `integration/system-stability-completion-20261204`.
+The shared stability and CityWorld provider sources are reconciled, including
+bounded native street discovery, exact path reconstruction, current physical
+clearance and preservation of pending native vehicle bodies. The receipt-clock
+fix preserves steady rendered eye cues when native world time is corrected.
+The original Living Time owner, destruction journal and regional telemetry
+owners are also integrated. Destruction restrictions release only after the
+original funded repair and physical restoration agree.
+
+The city/transport pilot now includes explicit owner commissioning of actual
+CityWorld `ParkingLot` endpoints. An immutable native variant in the existing
+infrastructure owner records separate pedestrian service points, measured
+connectors and original road berths. It uses the original CityLife public
+property/bootstrap and existing paid taxi, parcel, ticket, escrow and native
+vehicle owners. Native freight cannot arrive through abstract elapsed time.
+This pilot does not create or claim completed buildings, other city facilities,
+NPC services, private storage, rail, air or water endpoint contracts.
+
+`/hgintegration ui` opens the native read-only diagnostic view. It reports
+published owner health, transport counts, checkpoint file observations, clock
+domains, measured performance, provider versions and local binding conflicts.
+Paging, filtering, refresh and the native key editor preserve existing state.
+See `docs/SYSTEM_DIAGNOSTICS_UI.md` for the exact observation boundaries.
+
+Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the current scope and
+`docs/modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` and
+`docs/modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for the dedicated-server
+street and paid endpoint proofs. All required original native, rendered, optional-mod
+absence, Windows and independent compatibility checks remain mandatory on the
+final exact source. A missing or incompatible commissioned native facility plan
+is explicitly blocked. Component passes on earlier source trees and incomplete
+local rendered attempts do not qualify the final candidate. No completion,
+release or activation is asserted by this checkpoint.
+
+## Reconciled source owners
+
+The isolated system candidate now includes the exact destruction source
+`c0f6bb774800a52933dbfd9d45f1d100bf6057ae` and Phase 8 regional telemetry source
+`f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` on the shared stability/provider base
+`3f21dbbada4a03840bbec493eda03eeef606fbb9`. This is the published commit for
+the exact tree originally checked locally as `100bd62f18ad650cd474b25cd9f9e380058ffe05`.
+Their original histories and evidence
+remain source-specific. Existing pack pins and the candidate version remain
+unchanged. This record is not native combined acceptance, release or activation.
+Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the remaining gates.
+
+The following records retain each earlier branch's own scope and results.
+
+# Historical source: Phase 8 simulation baseline
+
+The user authorized starting Phase 8. Work is isolated on
+`feature/phase8-simulation-baseline`, based on released main
+`e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28`.
+Read [`docs/PHASE8_SIMULATION_BASELINE.md`](docs/PHASE8_SIMULATION_BASELINE.md)
+for the scope, measurement boundaries, verification and remaining work.
+The candidate version is `0.5.0-alpha.8-phase8.1`; the managed release pin is
+unchanged. Preserve the ongoing Phase 6/7 and other development branches.
+No Phase 8 final integration or release acceptance is implied by this kickoff.
+
+The first slice is implemented and locally verified. Tested source
+`93a455549c2c7ab4d65bd42c6720aefe61fbfe19` passed the build/compilation,
+433 unit cases, 454 native cases and 291 native cases with optional Society
+absent. The source-bound population report is measured. Use
+`/huntersimulation status` to inspect bounded regional metrics as world owner
+or administrator in the development candidate. See the baseline document for
+the separate Python receipts and measurement limits.
+
+Next: profile larger population tiers and the synchronous native daily pass;
+prove injured-health continuity and real save/reopen; then coordinate the
+shared simulation interfaces with the other development lanes. Final hosted,
+rendered, integration and deployment gates remain separate. Keep the original
+results; do not turn this initial measured cohort into a world-scale claim.
+
+
+# Historical Phase 4 target: 0.6.0-alpha.3
+
+Alpha.2 is already reserved for the independent Phase 6 release qualification at
+6dbf81451f1718f97d61b16cbbeba03a386e5f7d. Preserve that branch/tag and published
+bytes. Phase 4 uses the next unused immutable version, alpha.3. The new inactive
+release draft remains incomplete until actual public addon bytes are verified.
+No current pack definition, user world or installed runtime was changed by this
+version reservation. Final combined-source acceptance remains mandatory.
+
+The earlier candidate records below describe their named sources and versions.
+
+# Phase 4 final integration - candidate, not published
+
+Phase 4 remains the active completion task. PR #52 is not merged or accepted.
+The previous candidate at 0eaeff54 retained the current published Sans alpha.1.
+Its native run failed three asynchronous fixture-readiness cases, and coastal
+endpoint preparation exceeded its unchanged 240-second step. The original
+reports remain preserved; passing components do not override these failures.
+
+Main advanced to 86bfb683 by merging Phase 6 during this acceptance attempt.
+The isolated integration preserves that work, the original native/payment and
+travel safety assertions, and the approved 75/78/90-minute complete journey
+bounds. The two readiness/endpoint component corrections require actual
+combined-source native/rendered acceptance. No alpha.2 publication, pack pin
+replacement or Test Studio activation is authorized by an incomplete test.
+
+The Phase 6 and earlier records below describe their named source checkpoints.
+They remain evidence and are not the acceptance receipt for this integration.
 
 
 # Phase 6 continuation — candidate, not released
@@ -665,3 +763,54 @@ wallet and country 5 remain unchanged through real E-ceiling entry/withdrawal.
 Regeneration was paused for that isolated comparison and restored; later
 reconnect fixture preparation refilled resources after the proof. Physical
 combat results have separate native evidence.
+
+## Incorporated Food and Credits handoff (historical)
+
+# Food and Credits integration — alpha.4 candidate
+
+The active task in this integration branch is to finish the authorized food and
+Credits expansion while preserving existing worlds and the latest accepted source.
+Continue from [the combined integration record](docs/PHASE419_PHASE4_INTEGRATION.md).
+The latest follow-up addresses the observed NPC combat/pickup, rendered trial-site,
+centered route-reader and original boss-encounter reward failures. It also requires
+the installed-pack server check to reopen its actual saved world. See
+[the completion follow-up](docs/PHASE419_COMPLETION_FOLLOWUP.md)
+for the actual failure evidence, narrow behavior changes and unchanged final gates.
+The candidate combines food head `7fd9ed6995c376dcc6cc98d55f9d09ceb6f154c4`,
+Phase 4 `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, isolated food source
+`cd81a5cf1149fa64b028465dae60c226738b3818`, and accepted Phase 6 main
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` from merged PR #190.
+
+Existing worlds retain their saved monetary authority, fractional Gold and pending
+payments. New worlds offer Credits and Classic Gold. All accepted Phase 6 equipment,
+workshop, phone and native regression gates remain required alongside food and
+Credits. The inactive alpha.4 definition now includes the exact accepted Curios
+pin: thirteen CurseForge archives, twelve external runtimes and one addon.
+
+The earlier run on `7fd9ed69`/`841ede9a` has source-specific passing food,
+old-world currency, city and ferry evidence. It predates the new main merge and
+cannot qualify this successor. Require a fresh complete combined run.
+The combined candidate uses `0.6.0-alpha.4` because the independent Phase 4
+draft in PR #52 plans alpha.3. Historical alpha.3 source and diagnostic receipts
+retain their original identities. The new version needs all 28 required source
+checks; a focused diagnostic does not qualify the complete candidate.
+
+The recorded alpha.2 attempts ended failed with their publishers skipped; a
+successful alpha.2 release is not a prerequisite. Re-read main, release refs,
+tags and live publisher state before advancing main or publishing, preserving
+any live publisher's current-main equality guard. The active published pack
+remains Sans alpha.1. The user's PC synchronization state is not observed.
+
+At activation, freeze the authenticated public definition, accepted source,
+publication evidence, runtime/tool hashes and actual activation PR/checks links.
+Final deployment and merge facts belong in that PR's factual body and retained
+checks; no extra receipt-only Git merge is required. User-PC synchronization
+remains separate from repository delivery.
+
+## Preserved upstream handoffs
+
+The following Phase 4 and Phase 6 text records their upstream checkpoints.
+Their task and status statements are historical; the active integration task and
+source boundary are specified above. Independent source branches remain intact.
+
+# Phase 4 - combined acceptance and delivery

@@ -336,6 +336,7 @@ public final class NativeTransportAirDispatchGameTests {
         void assertCleaned(GameTestHelper helper) {
             helper.assertTrue(cleanupComplete,"Original queued native registration and owned cleanup must complete");
             helper.assertTrue(cleanupClockUnchanged,"Exact native cleanup cannot advance the simulator clock");
+            helper.assertTrue(active.get(level)==previous,"Cleanup restores the exact previous managed network owner");
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
             helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute)
                             &&plan.tracks().stream().noneMatch(t->simulator.railIdMap.containsKey(t.rail().getHexId())),

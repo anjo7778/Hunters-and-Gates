@@ -14,14 +14,24 @@ public final class IntegrationHealthReport {
 
     public enum Code {
         COUNTRY_RECORDS, CITY_PROVIDER, MODERN_PROVIDERS, PLAN_IDENTITIES,
-        ROAD_CONSTRUCTION, NATIVE_NETWORK, SAVE_RECOVERY, PERFORMANCE
+        ROAD_CONSTRUCTION, NATIVE_NETWORK, SAVE_RECOVERY, PERFORMANCE, NATIVE_CITY_SERVICES
     }
 
     public record Inputs(boolean countryPublished, boolean cityPublished, boolean cityProvider,
                          boolean modernActive, boolean modernProviders, List<WorldPlanAudit.Issue> planIssues,
                          boolean roadProvider, boolean roadPlan, NativeNetwork network,
                          boolean failureMarker, boolean orphanModernRecords,
-                         int performanceSamples, int performanceOverruns) {
+                         int performanceSamples, int performanceOverruns, boolean nativePlanPublished) {
+        /** Preserve callers that classify only the original legacy owners. */
+        public Inputs(boolean countryPublished, boolean cityPublished, boolean cityProvider,
+                      boolean modernActive, boolean modernProviders, List<WorldPlanAudit.Issue> planIssues,
+                      boolean roadProvider, boolean roadPlan, NativeNetwork network,
+                      boolean failureMarker, boolean orphanModernRecords,
+                      int performanceSamples, int performanceOverruns) {
+            this(countryPublished, cityPublished, cityProvider, modernActive, modernProviders, planIssues,
+                    roadProvider, roadPlan, network, failureMarker, orphanModernRecords,
+                    performanceSamples, performanceOverruns, false);
+        }
         public Inputs {
             planIssues = List.copyOf(planIssues);
             Objects.requireNonNull(network);
@@ -60,7 +70,7 @@ public final class IntegrationHealthReport {
                 in.countryPublished() ? "Country owner published healthy records."
                         : "Country records are not published or are quarantined. Inspect the existing owner and save evidence."));
 
-        boolean needsCity = in.cityPublished() || in.modernActive();
+        boolean needsCity = in.cityPublished() || in.modernActive() || in.nativePlanPublished();
         f.add(new Finding(Code.CITY_PROVIDER, in.cityProvider() ? Level.READY : needsCity ? Level.BLOCKED : Level.INACTIVE,
                 in.cityProvider() ? "Reviewed city street provider available."
                         : needsCity ? "Published physical city policy requires its reviewed provider."
@@ -73,7 +83,7 @@ public final class IntegrationHealthReport {
                         : "Full modern infrastructure is not active."));
 
         Level planLevel = !in.planIssues().isEmpty() ? Level.BLOCKED
-                : in.cityPublished() || in.modernActive() ? Level.READY : Level.INACTIVE;
+                : in.cityPublished() || in.modernActive() || in.nativePlanPublished() ? Level.READY : Level.INACTIVE;
         f.add(new Finding(Code.PLAN_IDENTITIES, planLevel, !in.planIssues().isEmpty()
                 ? "Mismatched or missing published plan components: " + in.planIssues()
                 : planLevel == Level.READY ? "Checked published plan identities agree; not construction or travel proof."
@@ -84,7 +94,7 @@ public final class IntegrationHealthReport {
         f.add(new Finding(Code.ROAD_CONSTRUCTION, roadLevel, roadLevel == Level.READY
                 ? "Road provider and construction plan published; individual paths require proof."
                 : roadLevel == Level.BLOCKED ? "Active modern infrastructure lacks its road provider or construction plan."
-                : "Physical road service is not active."));
+                : "Legacy road construction is not active. Native endpoint access and observed road service are checked separately."));
 
         Level networkLevel = switch (in.network()) {
             case FAILED -> Level.BLOCKED;
@@ -112,5 +122,20 @@ public final class IntegrationHealthReport {
                 : in.performanceOverruns() + "/" + in.performanceSamples()
                 + " observed ticks above the advisory integration-work target; not whole-server TPS."));
         return new Report(f);
+    }
+
+    /** Native generation admission and service commissioning are separate.
+     * A healthy generator must not hide missing transport/facility integration. */
+    public static java.util.Optional<Finding> nativeCityServices(boolean selected, boolean bound,
+                                                                boolean facilitiesPublished) {
+        if (!selected && !bound) return java.util.Optional.empty();
+        if (!selected) return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.BLOCKED,
+                "The saved native city binding has no matching loaded generator."));
+        if (!bound) return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.BLOCKED,
+                "Native generation is present without an admitted saved binding. Transport cannot adopt this world."));
+        if (!facilitiesPublished) return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.BLOCKED,
+                "Native streets can be observed, but no commissioned facility plan is published. Public transport is not activated."));
+        return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.UNOBSERVED,
+                "Native provider and facility owners are published. Exact endpoint access, route commissioning and live travel still require verification."));
     }
 }

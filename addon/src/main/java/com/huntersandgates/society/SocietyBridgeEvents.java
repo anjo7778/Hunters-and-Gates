@@ -32,6 +32,9 @@ public final class SocietyBridgeEvents {
 
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
-        if (ModList.get().isLoaded("hunter_society")) NativeSocietyGrowthBridge.reset();
+        if (ModList.get().isLoaded("hunter_society")) {
+            NativeSocietyGrowthBridge.reset();
+            SocietyServices.stopPublication(event.getServer());
+        }
     }
 }

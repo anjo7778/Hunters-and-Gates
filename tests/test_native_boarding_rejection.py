@@ -27,7 +27,7 @@ def fixture():
         "client_dispatch": {"vehicle": vehicle, "dimension": dimension, "current_connection": True, "client_thread": True},
         "native_stop": {"unmounted_after": True},
         "replay_clear": {"original_argument_null": True, "unmounted": True},
-        "client_leave": {"vehicle": vehicle, "matched_before": True, "unmounted_after": True},
+        "client_leave": {"vehicle": vehicle, "matched_before": True, "unmounted_before": False, "unmounted_after": True},
         "mount_blocked": {"vehicle": vehicle, "original_return": True},
         "can_mount_denied": {"vehicle": vehicle, "original_return": False, "same_call_blocked": True, "unmounted": True},
         "client_position": {"teleport_id": 17, "packet_position": position, "applied_position": position, "absolute": True},
@@ -111,9 +111,116 @@ def mutate_row(result, kind, key, value):
             row[key] = deepcopy(value)
 
 
+def native_clear_fixture():
+    """Synthetic model of the donor's observed clear; never native run evidence."""
+    result = fixture()
+    receipt = result["journeys"]["unpaid_native_reentry"]
+    rows = [row for row in receipt["events"] if row["kind"] != "native_stop"]
+    for sequence, row in enumerate(rows, 1):
+        row["sequence"] = sequence
+    receipt["events"] = rows
+    receipt["events_total"] = len(rows)
+    receipt["counts"]["native_stop"] = 0
+    receipt["first"] = {row["kind"]: deepcopy(row) for row in rows}
+    receipt["last"] = deepcopy(receipt["first"])
+    mutate_row(result, "client_leave", "matched_before", False)
+    mutate_row(result, "client_leave", "unmounted_before", True)
+    mount, update = receipt["first"]["native_mount"], receipt["first"]["native_update"]
+    receipt["native_direct_ride_writes"] = [{
+        "vehicle": receipt["vehicle"], "assigned_vehicle": "0",
+        "original_body_riding_before": True, "original_body_riding_after": False,
+        "unmounted_after": True, "rejection_dispatch": False,
+        "player": receipt["player"], "dimension": receipt["dimension"],
+        "clock_session": receipt["clock_session"], "current_connection": True,
+        "client_thread": True, "thread": "original client thread",
+        "wire_sequence": max(mount["sequence"], update["sequence"]),
+        "elapsed_nanos": max(mount["elapsed_nanos"], update["elapsed_nanos"]) + 100_000,
+        "arrival_elapsed_nanos": max(mount["arrival_elapsed_nanos"], update["arrival_elapsed_nanos"]) + 100_000,
+    }]
+    return result
+
+
 class NativeBoardingRejectionTests(unittest.TestCase):
     def test_complete_synthetic_contract_is_only_validator_input(self):
         self.assertEqual(gate.validate(fixture()), {"unpaid_native_reentry_verified": True})
+
+    def test_observed_native_clear_before_dispatch_keeps_the_complete_denial_contract(self):
+        self.assertEqual(gate.validate(native_clear_fixture()), {"unpaid_native_reentry_verified": True})
+
+    def test_already_unmounted_without_the_original_native_transition_fails(self):
+        for replacement in (None, [], [None], [{"assigned_vehicle": "0"}]):
+            result = native_clear_fixture()
+            receipt = result["journeys"]["unpaid_native_reentry"]
+            if replacement is None:
+                del receipt["native_direct_ride_writes"]
+            else:
+                receipt["native_direct_ride_writes"] = replacement
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                gate.validate(result)
+
+    def test_native_clear_must_belong_to_the_exact_original_body_rider_and_client(self):
+        for key, value in {
+            "vehicle": "999", "assigned_vehicle": "999", "original_body_riding_before": False,
+            "original_body_riding_after": True, "unmounted_after": False, "rejection_dispatch": True,
+            "player": str(UUID(int=9)), "dimension": "minecraft:the_nether",
+            "clock_session": str(UUID(int=99)), "current_connection": False, "client_thread": False,
+        }.items():
+            result = native_clear_fixture()
+            result["journeys"]["unpaid_native_reentry"]["native_direct_ride_writes"][0][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                gate.validate(result)
+
+    def test_unrelated_or_late_native_clear_cannot_replace_this_attempt(self):
+        for key, value in (
+            ("wire_sequence", 1), ("wire_sequence", 9),
+            ("elapsed_nanos", 1_000_000), ("elapsed_nanos", 9_100_000),
+            ("arrival_elapsed_nanos", 7_000_000), ("arrival_elapsed_nanos", 15_100_000),
+        ):
+            result = native_clear_fixture()
+            result["journeys"]["unpaid_native_reentry"]["native_direct_ride_writes"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                gate.validate(result)
+        result = native_clear_fixture()
+        writes = result["journeys"]["unpaid_native_reentry"]["native_direct_ride_writes"]
+        writes.append(deepcopy(writes[0]))
+        with self.assertRaises(ValueError):
+            gate.validate(result)
+
+    def test_native_clear_cannot_invent_a_stop_or_omit_denial_and_authoritative_correction(self):
+        for kind, key, value in (
+            ("client_leave", "matched_before", True), ("client_leave", "unmounted_before", False),
+            ("admission", "allowed", True), ("admission", "registered_after", True),
+            ("server_reject", "registered", True), ("server_reject", "reason", "Accepted paid ticket"),
+            ("replay_clear", "original_argument_null", False), ("can_mount_denied", "same_call_blocked", False),
+            ("position_correction", "original_connection", False), ("server_ack", "teleport_id", 99),
+            ("native_packet", "vehicle", "999"), ("client_dispatch", "vehicle", "999"),
+        ):
+            result = native_clear_fixture(); mutate_row(result, kind, key, value)
+            with self.subTest(kind=kind, key=key), self.assertRaises(ValueError):
+                gate.validate(result)
+        for kind in ("position_correction", "client_position", "server_ack"):
+            result = native_clear_fixture()
+            del result["journeys"]["unpaid_native_reentry"]["first"][kind]
+            with self.subTest(missing=kind), self.assertRaises(ValueError):
+                gate.validate(result)
+        result = fixture()
+        result["journeys"]["unpaid_native_reentry"]["native_direct_ride_writes"] = native_clear_fixture()["journeys"]["unpaid_native_reentry"]["native_direct_ride_writes"]
+        with self.assertRaises(ValueError):
+            gate.validate(result)
+
+    def test_second_authentic_mount_is_rejected_even_when_its_accounting_is_consistent(self):
+        result = native_clear_fixture()
+        receipt = result["journeys"]["unpaid_native_reentry"]
+        mount = deepcopy(receipt["first"]["native_mount"])
+        mount.update(sequence=receipt["events_total"] + 1,
+                     elapsed_nanos=receipt["events"][-1]["elapsed_nanos"] + 1,
+                     arrival_elapsed_nanos=receipt["events"][-1]["arrival_elapsed_nanos"] + 1)
+        receipt["events"].append(mount)
+        receipt["last"]["native_mount"] = deepcopy(mount)
+        receipt["counts"]["native_mount"] += 1
+        receipt["events_total"] += 1
+        with self.assertRaises(ValueError):
+            gate.validate(result)
 
     def test_missing_observer_or_any_original_wire_stage_fails(self):
         result = fixture()

@@ -34,7 +34,18 @@ public final class InfrastructureServer {
     private InfrastructureServer(){}
     public static Optional<InfrastructurePlan> planFor(ServerLevel level){var data=ACTIVE.get(level);return data==null?Optional.empty():Optional.of(data.plan());}
     public static Optional<InfrastructurePlan.Facility> facility(ServerLevel level,String id){return planFor(level).flatMap(p->p.facility(id));}
-    public static boolean isReady(ServerLevel level,String id){var data=ACTIVE.get(level);return data!=null&&data.ready(id);}
+    public static boolean isReady(ServerLevel level,String id){
+        var data=ACTIVE.get(level);if(data==null||!data.ready(id))return false;
+        var facility=data.plan().facility(id).orElse(null);
+        return facility!=null&&(!data.plan().nativePlan()||NativeParkingObservation.matches(level,facility.nativeEndpoint()));
+    }
+    static void publishNative(ServerLevel level,InfrastructureSavedData saved){
+        CountryServer.requireThread(level.getServer());
+        if(!saved.healthy()||!saved.plan().nativePlan()||!saved.nativeCommitted())throw new IllegalArgumentException("Native infrastructure is not committed");
+        var current=ACTIVE.get(level);
+        if(current!=null&&current!=saved&&!current.plan().fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Published infrastructure cannot be replaced");
+        ACTIVE.put(level,saved);
+    }
     public static Optional<InfrastructureSavedData> checkpointFor(ServerLevel level){CountryServer.requireThread(level.getServer());return Optional.ofNullable(ACTIVE.get(level));}
     /** Called exactly once by the full-world activation coordinator, before spawn generation. */
     public static void initialize(ServerLevel level,boolean freshAuthorized){
@@ -74,7 +85,7 @@ public final class InfrastructureServer {
     }
     @SubscribeEvent public static void chunkLoaded(ChunkEvent.Load event){
         if(!(event.getLevel() instanceof ServerLevel level))return;
-        var data=ACTIVE.get(level);if(data==null)return;var chunk=event.getChunk();
+        var data=ACTIVE.get(level);if(data==null||data.plan().nativePlan())return;var chunk=event.getChunk();
         if(chunk.getPersistedStatus().isBefore(net.minecraft.world.level.chunk.status.ChunkStatus.FEATURES)||!data.plan().reservesChunk(chunk.getPos().x,chunk.getPos().z)||!chunk.hasData(CHUNK_PROOF))return;
         if(!data.plan().fingerprint().equals(chunk.getData(CHUNK_PROOF)))return;
         // Chunk-load callbacks may precede FULL. Queue only immutable facts and never request a neighbor.

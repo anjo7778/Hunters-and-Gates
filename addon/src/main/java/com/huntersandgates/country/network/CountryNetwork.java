@@ -158,6 +158,7 @@ public final class CountryNetwork {
         buffer.writeVarLong(state.revision()); buffer.writeBoolean(state.healthy()); buffer.writeBoolean(state.canEdit());
         var config = state.config();
         buffer.writeVarInt(config.countryCount()); buffer.writeVarInt(config.countrySize()); buffer.writeVarInt(config.regionalCities());
+        buffer.writeVarInt(config.originX()); buffer.writeVarInt(config.originZ());
         writeCount(buffer, state.countries().size(), 32);
         for (var country : state.countries()) {
             buffer.writeVarInt(country.id()); buffer.writeUtf(country.name(), 48);
@@ -194,7 +195,7 @@ public final class CountryNetwork {
         long revision = nonnegative(buffer.readVarLong(), "revision");
         boolean healthy = buffer.readBoolean(), editable = buffer.readBoolean();
         CountryConfig config;
-        try { config = new CountryConfig(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt()); }
+        try { config = new CountryConfig(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt()); }
         catch (IllegalArgumentException invalid) { throw new DecoderException("Invalid country configuration", invalid); }
         int count = count(buffer, 32);
         var ids = new HashSet<Integer>();

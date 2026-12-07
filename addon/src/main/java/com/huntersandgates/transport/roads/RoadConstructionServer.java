@@ -111,6 +111,26 @@ public final class RoadConstructionServer {
                 && !active.data.completed(ChunkPos.getX(key), ChunkPos.getZ(key))) return false;
         return true;
     }
+    /** Replacement-provider observations are not legacy construction receipts.
+     * Do not register a route or commission a facility from this result alone. */
+    public static Optional<NativeProviderStreetObservation.Observation> observeNativeStreet(
+            ServerLevel level, Point start, Point end, int halfWidth) {
+        return NativeProviderStreetObservation.observe(level, start, end, halfWidth);
+    }
+
+    /** Current loaded evidence for a connected corridor. Not a construction receipt. */
+    public static Optional<NativeProviderStreetObservation.CorridorObservation> observeNativeCorridor(
+            ServerLevel level, List<Point> corners, int halfWidth) {
+        return NativeProviderStreetObservation.observeCorridor(level, corners, halfWidth);
+    }
+
+    /** Searches only already loaded physical pavement under the admitted provider.
+     * This query cannot commission facilities, register a service or charge a fare. */
+    public static Optional<NativeProviderStreetObservation.DiscoveryObservation> discoverNativeCorridor(
+            ServerLevel level, Point start, Point end, int halfWidth) {
+        return NativeProviderStreetObservation.discoverCorridor(level, start, end, halfWidth);
+    }
+
     public static boolean traversableLoaded(ServerLevel level, int x, int z) {
         CountryServer.requireThread(level.getServer()); var active = ACTIVE.get(level); if (active == null) return false;
         var column = active.plan.surface(x, z); if (column.isEmpty() || column.get().shoulder()) return false;

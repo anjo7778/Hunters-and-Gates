@@ -227,7 +227,7 @@ public final class MonsterGuardRuntime {
                     if (!outside && viewer!=null && viewer.distanceToSqr(guard)<=32*32
                             && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(viewer,guard)) {
                         if (saved.state().observePresence(lease.home(),lease.id(),guard.getBlockX(),guard.getBlockZ())) saved.setDirty();
-                        if (saved.state().disasters().observeTerritory(lease.home(),server.overworld().getGameTime()/24_000L)) saved.setDirty();
+                        if (MonsterSocietyServer.observeTerritory(server,saved,lease.home())) saved.setDirty();
                     }
                 }
                 boolean pendingDeath=guard.isDeadOrDying()&&!guard.confirmedDead();
@@ -251,7 +251,7 @@ public final class MonsterGuardRuntime {
                 var witness=observer(server,core,record.observer(),record.automatic(),32);
                 if (admitted && !core.isRemoved() && !core.confirmedDead() && witness!=null
                         && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(witness,core)
-                        && saved.state().disasters().observeTerritory(core.home(),server.overworld().getGameTime()/24_000L)) saved.setDirty();
+                        && MonsterSocietyServer.observeTerritory(server,saved,core.home())) saved.setDirty();
                 if (!admitted || core.isRemoved() || core.confirmedDead() || server.overworld().getDifficulty()==Difficulty.PEACEFUL
                         || !core.isDeadOrDying()&&observer(server,core,record.observer(),record.automatic(),96)==null&&!locallyEngaged(core)) { core.discard(); it.remove(); }
             }

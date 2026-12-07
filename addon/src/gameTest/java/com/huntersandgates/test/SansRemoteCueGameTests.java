@@ -46,6 +46,8 @@ public final class SansRemoteCueGameTests {
             h.assertTrue(viewer.player.connection.hasChannel(SansRemoteCues.Snapshot.TYPE.id()),"Actual native mock transport negotiated the registered optional cue payload");
             h.assertTrue(SansBlasterProfiles.preferred(f.player,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(f.player,true),"Earned native Titan extended profile is available");
             double before=HunterMana.current(f.player);
+            long castTick=h.getLevel().getGameTime();
+            var firstReceived=new SansRemoteCues.Snapshot[1];
             HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get("gaster_blaster").name());
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
             viewer.player.setPos(source.muzzlePosition().add(0,-1,110));
@@ -57,7 +59,7 @@ public final class SansRemoteCueGameTests {
                 trace.capture("+2 received",packets);
                 h.assertTrue(!packets.isEmpty(),"A remote native listener receives real server-authored warning packets; source="+source.renderAdmitted()+"/"+source.visualAge()
                         +", nativeAudience="+h.getLevel().players().contains(viewer.player)+", clippedPreview="+SansRemoteCues.blaster(source,source.muzzlePosition(),source.visualDirection(),0,256,source.visualAge(),source.chargeTicks(),2,1.5).previewLength());
-                var frame=packets.getLast();var node=frame.nodes().getFirst();
+                var frame=packets.getLast();var node=frame.nodes().getFirst();firstReceived[0]=frame;
                 h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
                         &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
                         &&node.profile()==SansBlasterProfiles.Profile.TITAN.ordinal(),"Registered codec preserves actual source/world/owner, paid profile and clipped charging geometry");
@@ -65,7 +67,12 @@ public final class SansRemoteCueGameTests {
             }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
             h.runAfterDelay(7,()->{try{
                 trace.capture("+7 before admission",receive(h,viewer,source.getUUID()));
-                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks"+trace.brief());
+                boolean admitted=SansRemoteCues.canAffect(source,viewer.player,0);
+                if(!admitted)new NativeFailureObservation("sans_remote_cue",line->
+                        org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line))
+                    .capture(()->NativeRemoteCueObservation.facts(source,viewer.player,castTick,firstReceived[0],
+                            source.renderAdmitted(),source.visualAge(),source.chargeTicks(),source.muzzlePosition(),source.visualDirection()));
+                h.assertTrue(admitted,"The still-live native paid source has a fresh warning older than four ticks"+trace.brief());
                 viewer.player.setPos(f.player.position().add(0,0,-240));
                 trace.capture("+7 after departure",receive(h,viewer,source.getUUID()));
             }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});

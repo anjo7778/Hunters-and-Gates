@@ -54,6 +54,42 @@ class ContractTests(unittest.TestCase):
         self.assertIn("Gradle minecraft_version missing, ambiguous or disagrees with pack", errors)
         self.assertIn("Gradle neo_version missing, ambiguous or disagrees with pack", errors)
 
+    def test_modrinth_dependencies_use_the_actual_namespace_and_exact_version(self):
+        f = fixture()
+        addon = json.loads(f["addon/dependencies.lock.json"])
+        food = {"modrinthProjectID": "1", "modrinthVersionID": "v1", "modId": "food",
+                "modVersion": "1.0", "filename": "food.jar", "url": "https://example.invalid/food.jar",
+                "sha256": "b" * 64, "size": 20, "side": "both"}
+        addon["mods"].append(food)
+        pack = json.loads(f["pack.lock.json"])
+        pack["external_runtime"] = [copy.deepcopy(food)]
+        f["pack.lock.json"] = json.dumps(pack)
+        f["addon/dependencies.lock.json"] = json.dumps(addon)
+        self.assertEqual(source_errors(f.__getitem__), [])
+        for field in ("modrinthVersionID", "modId", "modVersion", "sha256"):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(addon)
+                changed["mods"][-1][field] += "x"
+                f["addon/dependencies.lock.json"] = json.dumps(changed)
+                self.assertIn(f"project modrinth:1: lock disagreement in {field}", source_errors(f.__getitem__))
+        addon["mods"].append(copy.deepcopy(food))
+        f["addon/dependencies.lock.json"] = json.dumps(addon)
+        self.assertIn("addon: duplicate project modrinth:1", source_errors(f.__getitem__))
+
+    def test_cross_namespace_filename_collision_and_missing_identity_are_rejected(self):
+        f = fixture()
+        addon = json.loads(f["addon/dependencies.lock.json"])
+        other = copy.deepcopy(addon["mods"][0])
+        del other["projectID"]
+        other["modrinthProjectID"] = "1"
+        other["filename"] = "MOD.jar"
+        addon["mods"].append(other)
+        f["addon/dependencies.lock.json"] = json.dumps(addon)
+        self.assertIn("filename collision: MOD.jar", source_errors(f.__getitem__))
+        del other["modrinthProjectID"]
+        f["addon/dependencies.lock.json"] = json.dumps(addon)
+        self.assertTrue(any("actual project identity" in error for error in source_errors(f.__getitem__)))
+
     def test_missing_or_duplicate_runtime_property_blocks(self):
         for properties in ("minecraft_version=1.21.1\n",
                            "minecraft_version=1.21.1\nneo_version=21.1.259\nneo_version=21.1.259\n",

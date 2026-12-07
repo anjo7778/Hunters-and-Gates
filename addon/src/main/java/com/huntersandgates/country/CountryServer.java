@@ -7,6 +7,7 @@ import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -64,6 +65,14 @@ public final class CountryServer {
             Collections.synchronizedMap(new WeakHashMap<>());
     private CountryServer() {}
 
+    /** Query only the existing published owner; never load or initialize a save. */
+    public static java.util.Optional<List<Country>> publishedCountries(MinecraftServer server) {
+        requireThread(server);
+        var saved = ACTIVE.get(server);
+        return saved == null || !saved.healthy() ? java.util.Optional.empty()
+                : java.util.Optional.of(saved.state().countries());
+    }
+
     /** Bounded diagnostics only; this does not load SavedData or enumerate any characters. */
     public static RegionalSimulationMetrics.Snapshot regionalMetrics(MinecraftServer server) {
         requireThread(server);
@@ -72,14 +81,6 @@ public final class CountryServer {
     public static void recordRegionalTick(MinecraftServer server, RegionalSimulationMetrics.TickSample sample) {
         requireThread(server);
         REGIONAL_METRICS.computeIfAbsent(server, ignored -> new RegionalSimulationMetrics()).record(sample);
-    }
-
-    /** Query only the existing published owner; never load or initialize a save. */
-    public static java.util.Optional<List<Country>> publishedCountries(MinecraftServer server) {
-        requireThread(server);
-        var saved = ACTIVE.get(server);
-        return saved == null || !saved.healthy() ? java.util.Optional.empty()
-                : java.util.Optional.of(saved.state().countries());
     }
 
     public static CountrySavedData data(MinecraftServer server) {
@@ -91,6 +92,8 @@ public final class CountryServer {
     private static CountrySavedData load(MinecraftServer server, boolean fresh) {
         CountrySavedData existing = ACTIVE.get(server);
         if (existing != null) return existing;
+        // Resolve the single native generation owner before any geography write or origin query.
+        var provider=CityProviderServer.admittedProvider(server.overworld());
         var root = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         CountryConfig initial = CountryConfig.defaults();
         var owner = server.getSingleplayerProfile();
@@ -98,12 +101,16 @@ public final class CountryServer {
             var draft = NewWorldCountryHandoff.consume(root, owner.getId());
             if (fresh && draft.isPresent()) initial = draft.get();
         }
+        if(fresh){
+            var origin=provider.flatMap(selected->selected.countryOrigin(server.overworld()));
+            if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());
+        }
         var storage = server.overworld().getDataStorage();
         var factory = new SavedData.Factory<CountrySavedData>(
                 () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);
         CountrySavedData data = storage.get(factory, CountrySavedData.NAME);
         if (data == null) {
-            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"), CountrySavedData.NAME)) {
+            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),CountrySavedData.NAME)) {
                 data = CountrySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
             } else {

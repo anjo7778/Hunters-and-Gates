@@ -16,7 +16,8 @@ import sys
 from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
-REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke"}
+REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke",
+                   "native-city-smoke", "workshop-preflight", "workshop-restart", "food-economy", "currency-economy"}
 REQUIRED = {
     "build-and-test": (
         "Require deterministic family source and generated catalogues",
@@ -81,13 +82,106 @@ REQUIRED = {
             "Compare all actual block IDs and independent physical plan identities",
         ) for seed in (24, 29)
     },
+    **{
+        f"native-city-smoke / native-regressions ({society})": (
+            "Verify original generator and pack bytes",
+            "Run JVM and real native regressions with replacement generators loaded",
+            "Independently verify the native physical provider component",
+            "Independently require real native Roads movement and obstruction proof",
+        ) for society in ("present", "absent")
+    },
+    **{
+        f"native-city-smoke / rendered-preview ({seed})": (
+            "Fetch verified experimental generator dependencies",
+            "Generate actual finite cities and capture native interiors",
+            "Independently reject missing, failed or stale preview evidence",
+        ) for seed in (9, 24)
+    },
+    "native-city-smoke / combined-terrain-native": (
+        "Verify original runtime dependencies",
+        "Rebuild the exact isolated terrain source",
+        "Generate actual combined geographic terrain and city blocks",
+        "Independently verify native geographic spawn, physical roads and rural terrain",
+    ),
+    "native-city-smoke / combined-terrain-rendered": (
+        "Rebuild the exact isolated terrain source",
+        "Capture actual combined cities, geographic terrain and native rejoin",
+        "Verify all four actual frames and saved-world geography",
+    ),
+    "native-city-smoke / native-street-navigation": (
+        "Fetch exact native city and transport runtime",
+        "Exercise discovered streets, original vehicle motion and live obstruction",
+        "Reopen the same stopped native world and restore exact route references",
+        "Independently verify exact-source native street navigation and restart",
+        "Exercise native parking interruption recovery, paid travel and original parcel custody",
+        "Independently verify native commissioning, paid custody and time continuity",
+    ),
+    "workshop-preflight / exact-workshop-preflight": (
+        "Verify exact checkout and diagnostic test gate",
+        "Prepare verified native dependencies",
+        "Compile exact combined source, unit and native fixture classes",
+        "Execute ordinary unit tests",
+        "Acquire the original God boss discovery through its actual fresh native instance",
+        "Independently require the single authentic acquisition and disk receipts",
+        "Acquire the NPC-first Aegis in its own fresh native world",
+        "Independently require the single NPC acquisition and original custody receipts",
+        "Run required workshop and known failing native regressions in a disposable world",
+        "Independently require every diagnostic test exactly once",
+        "Audit pinned callback and machine control flow",
+    ),
+    "workshop-preflight / windows-workshop-qualification": (
+        "Require Windows and the exact candidate source",
+        "Prepare hash-verified pinned native dependencies",
+        "Compile exact combined production and fixture classes",
+        "Exercise real Windows file locks, failed saves and separate-JVM restart",
+        "Acquire the NPC-first Aegis in its own fresh Windows native world",
+        "Independently require the single Windows NPC acquisition and original custody receipts",
+        "Execute every required native workshop case including ordinary scheduler ticks",
+        "Require complete exact-source Windows and native evidence without skips",
+    ),
+    **{
+        f"workshop-restart / native-process-restart ({runner}, {provider})": (
+            "Verify exact source and negative evidence controls",
+            "Fetch hash-verified original native runtime",
+            "Compile and prepare the normal dedicated native launcher",
+            "Interrupt and reopen all six actual native custody boundaries",
+            "Independently require every original process and provider receipt",
+        ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
+    },
+    **{
+        f"food-economy / native-food ({profile})": (
+            "Build and test the isolated source",
+            "Exercise native crops, machines, deliveries, commerce and persistence",
+            "Require every current food GameTest",
+        ) for profile in ("all-food-mods", "food-without-society", "no-food-mods")
+    },
+    "food-economy / rendered-food": (
+        "Create, visit, buy, save and rejoin a real food district",
+        "Require current paid purchase and rendered save/rejoin evidence",
+    ),
+    **{
+        f"currency-economy / native-credits ({profile})": (
+            "Compile and test Credits accounting",
+            "Exercise the real bank, public commerce and private Gold separation",
+            "Require every Credits test and exact native bank evidence",
+            "Require food transactions with the currency profile",
+        ) for profile in ("lightman-with-society", "lightman-without-society", "lightman-phase4-services")
+    },
+    "currency-economy / rendered-credits": (
+        "Select Credits in the new-world screen, buy food, save, and rejoin",
+        "Require bank debit, unchanged System Gold and rendered persistence",
+    ),
+    "currency-economy / legacy-wallet-with-bank": (
+        "Run unchanged Phase 4 native payments with the bank and all nine food mods installed",
+        "Require the original wallet, fractions and independent bank with the exact food stack",
+    ),
 }
 NON_TEST_JOBS = {"integration-acceptance", "publish-prerelease"}
 COMPATIBILITY_REQUIRED = {
     "compatibility": (
         "Require current family sources",
         "Validate definition and transaction regression tests",
-        "Boot, tick, save and stop a disposable NeoForge server",
+        "Boot, tick, save, stop and reopen the same disposable NeoForge world",
     ),
 }
 SCOPES = {

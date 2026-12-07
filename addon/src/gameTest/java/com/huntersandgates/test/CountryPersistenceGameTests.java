@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CountryPersistenceGameTests {
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void compressedNativeSaveRestoresLargePopulationAndUnfinishedDay(GameTestHelper helper) throws Exception {
-        CountryState state = new CountryState(875, new CountryConfig(4, 1024, 2));
+        CountryState state = new CountryState(875, new CountryConfig(4, 1024, 2, 468000, -148000));
         for (int i = 0; i < 320; i++) state.enroll(new UUID(75, i + 1), false, "Native identity remains unchanged",
                 0, 0, false, null, 0);
         state.advance(0, 16, Long.MAX_VALUE); state.advance(1, 16, Long.MAX_VALUE);
@@ -37,7 +37,7 @@ public final class CountryPersistenceGameTests {
         var decoded = NbtIo.readCompressed(new ByteArrayInputStream(bytes.toByteArray()), NbtAccounter.unlimitedHeap());
         var restored = CountrySavedData.load(decoded, helper.getLevel().registryAccess());
         helper.assertTrue(restored.healthy() && restored.state().save().equals(state.save()) && !restored.isDirty(),
-                "Real compressed NBT preserves all national records, processed work cursor and observed native response IDs");
+                "Real compressed NBT preserves translated country geometry, all national records, processed work cursor and observed native response IDs");
         helper.assertTrue(!restored.state().recordResponse(new UUID(75, 9999), 0, 1, 1, true),
                 "A replayed native operation cannot count international assistance twice");
         while (restored.state().completedCycle() < 1) restored.state().advance(1, 16, Long.MAX_VALUE);

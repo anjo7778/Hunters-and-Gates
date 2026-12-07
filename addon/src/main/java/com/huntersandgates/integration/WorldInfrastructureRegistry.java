@@ -19,7 +19,8 @@ import net.minecraft.world.level.Level;
 /**
  * Server-thread query facade over the existing authoritative world owners.
  * No second saved registry, global caches, chunk requests, owner mutations,
- * or implied access rights. Readiness is historical construction proof only.
+ * or implied access rights. Legacy readiness is historical construction proof;
+ * native parking requires its typed commissioning receipt and loaded observations.
  */
 public final class WorldInfrastructureRegistry {
     public static final int CONTRACT_VERSION = 1;
@@ -86,6 +87,17 @@ public final class WorldInfrastructureRegistry {
         var roads = RoadNetworkServer.planFor(level);
         var facilities = InfrastructureServer.planFor(level);
         var construction = RoadConstructionServer.planFor(level);
+        if(facilities.filter(InfrastructurePlan::nativePlan).isPresent()){
+            var nativePlan=facilities.orElseThrow();var issues=new java.util.ArrayList<WorldPlanAudit.Issue>();
+            if(nativePlan.nativeBinding().filter(binding->com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(level).filter(binding::equals).isPresent()).isEmpty())
+                issues.add(WorldPlanAudit.Issue.NATIVE_FACILITY_PROVIDER);
+            if(countries.isEmpty()||!nativePlan.geometryFingerprint().equals(CitySitePlan.of(level.getSeed(),countries.orElseThrow()).fingerprint()))
+                issues.add(WorldPlanAudit.Issue.NATIVE_FACILITY_COUNTRY_GEOMETRY);
+            if(ModernWorldServer.enabled(level)||cities.isPresent()||terrain.isPresent()||roads.isPresent()||construction.isPresent())
+                issues.add(WorldPlanAudit.Issue.NATIVE_FACILITY_LEGACY_CONFLICT);
+            return new Audit(false,countries.map(List::size).orElse(0),countries.map(list->list.stream().mapToInt(c->c.cities().size()).sum()).orElse(0),
+                    0,nativePlan.facilities().size(),0,List.copyOf(issues));
+        }
         String countryGeometry = null;
         if (cities.isPresent() && countries.isPresent()) {
             try { countryGeometry = CitySitePlan.of(level.getSeed(), countries.get()).fingerprint(); }

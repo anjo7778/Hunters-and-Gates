@@ -2238,8 +2238,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     var nativeTarget=raidBody.getTarget();
                     boolean nativeCombatActive=nativeTarget!=null&&nativeTarget.isAlive();
                     if(nativeCombatActive)assistOriginalNonbossCombat(nativeTarget,drop,now);
-                    // The original collector refuses live combat. Let its unchanged native AI
-                    // finish that combat instead of clearing the target and undoing its chase.
+                    // Nearby pickup may occur during combat; preserve the native target and chase.
+                    // Only an idle body can be positioned at the original drop by this fixture.
                     if(!nativeCombatActive&&!drop.isRemoved()&&drop.isAlive()){
                         raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                     }

@@ -162,6 +162,94 @@ def _text_band(frame, name, left, top, right, color, *, minimum=3, anchored=Fals
     return {"sharp_glyphs": len(glyphs), "sharp_foreground_pixels": sum(g[2] for g in glyphs)}
 
 
+def _civic_text_band(frame, name, left, top, right, color, *, minimum=3, anchored=False):
+    """Measure Inter's antialiased strokes at the original framebuffer resolution.
+
+    CivicTypography uses a TrueType font. Averaging a scale-2 framebuffer down
+    to bitmap-font pixels removes its thin strokes. Keep the original pixels,
+    scale the glyph bounds, and retain the same color and edge requirements.
+    At scale 1 a leading curved glyph can have several disconnected opaque
+    fragments, so anchor its actual sharp strokes separately from the complete
+    glyph components. A distant label, opaque rectangle or bright noise alone
+    cannot satisfy both checks. The bitmap-screen verifier is unchanged.
+    """
+    _require(1 <= left < right < frame.gui_width and 1 <= top and top + 9 < frame.gui_height,
+             "Native civic text band is outside the framebuffer: " + name)
+    scale = frame.scale
+    x0, y0, width, height = left * scale, top * scale, (right - left) * scale, 9 * scale
+
+    def pixel(x, y):
+        row = frame.rows[y0 + y]
+        index = (x0 + x) * frame.channels
+        rgb = tuple(row[index:index + 3])
+        return (*rgb, row[index + 3] if frame.channels == 4 else 255)
+
+    pixels = [[pixel(x, y) for x in range(-1, width + 1)] for y in range(-1, height + 1)]
+    luma = [[(299 * p[0] + 587 * p[1] + 114 * p[2]) // 1000 for p in row] for row in pixels]
+    foreground = {(x, y) for y in range(1, height + 1) for x in range(1, width + 1)
+                  if pixels[y][x][3] >= 250
+                  and max(abs(pixels[y][x][i] - color[i]) for i in range(3)) <= 16}
+    sharp = {(x, y) for x, y in foreground
+             if any(luma[y][x] - luma[y + dy][x + dx] >= 64
+                    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)))}
+    anchor = {(x, y) for x, y in sharp if x <= 9 * scale}
+    glyphs = []
+    while foreground:
+        seed = foreground.pop()
+        pending, component = deque([seed]), {seed}
+        while pending:
+            x, y = pending.popleft()
+            for dx, dy in ((-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)):
+                neighbor = x + dx, y + dy
+                if neighbor in foreground:
+                    foreground.remove(neighbor)
+                    pending.append(neighbor)
+                    component.add(neighbor)
+        xs, ys = [p[0] for p in component], [p[1] for p in component]
+        glyph_width, glyph_height = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+        edges = len(component & sharp)
+        if (1 <= glyph_width <= 12 * scale and 3 * scale <= glyph_height <= 9 * scale
+                and len(component) >= 4 * scale and edges >= max(2 * scale, len(component) // 4)):
+            glyphs.append(edges)
+    _require(len(glyphs) >= minimum,
+             f"{name} text is blurred or lacks readable foreground glyphs ({len(glyphs)} sharp glyphs; need {minimum})")
+    if anchored:
+        _require(len(anchor) >= 3 * scale and len({y for _, y in anchor}) >= 2 * scale,
+                 name + " lacks sharp foreground strokes at its original line origin")
+    return {"sharp_glyphs": len(glyphs), "sharp_foreground_pixels": sum(glyphs),
+            "anchor_stroke_pixels": len(anchor), "measurement_scale": scale}
+
+
+def verify_diagnostic_pixels(data, row):
+    """Require title, status and every observed nonblank line in the original GUI PNG."""
+    frame = _Frame(data, row)
+    width = min(860, max(0, frame.gui_width - 16))
+    height = frame.gui_height - 16
+    left, top = (frame.gui_width - width) // 2, 8
+    body = [left + 10, top + 100, width - 20, height - 132]
+    _require(row.get("body_bounds") == body and width >= 220 and height >= 184,
+             "Native diagnostic body geometry differs from the production reader")
+    count, pitch, colors = row.get("visible_text_lines"), row.get("text_pitch"), row.get("line_colors")
+    _require(type(pitch) is int and 11 <= pitch <= 24 and type(count) is int
+             and 2 <= count <= body[3] // pitch and type(colors) is list and len(colors) == count,
+             "Missing bounded native diagnostic text lines")
+    palette = {0xB0C0D0, 0xED9C9C, 0xE8C780, 0xA9C6DE, 0xA7ACB4, 0xA8D9B2}
+    _require(all(type(color) is int and (color == 0 or color & 0xFFFFFF in palette) for color in colors)
+             and sum(color != 0 for color in colors) >= max(2, count // 3),
+             "Diagnostic text must retain its production foreground palette and nonblank body")
+    metrics = {
+        "title": _civic_text_band(frame, "Native diagnostics title", left + 8, top + 20, left + width - 8, (231, 241, 250), minimum=3),
+        "status": _civic_text_band(frame, "Native diagnostics status", left + 8, top + 82, left + width - 8, (176, 192, 208), minimum=3),
+    }
+    for index, color in enumerate(colors):
+        if color == 0:
+            continue
+        rgb = tuple((color >> shift) & 255 for shift in (16, 8, 0))
+        metrics[f"body_{index}"] = _civic_text_band(frame, f"Native diagnostics body line {index + 1}",
+                body[0], body[1] + index * pitch, body[0] + body[2], rgb, minimum=1, anchored=True)
+    return metrics
+
+
 def verify_control_pixels(data, row):
     """Verify controls title, every visible label/key line, and custom status text.
 

@@ -1,5 +1,9 @@
 package com.huntersandgates.integration;
 
+import com.huntersandgates.evolution.time.CalendarPosition;
+import com.huntersandgates.evolution.time.LivingTimeState;
+import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -56,5 +60,89 @@ final class WorldClockDomainsTest {
         var clocks = WorldClockDomains.routines(126_000, 24_000);
         assertNotEquals(73, clocks.elapsed().legacyCountryCycle());
         assertNotEquals(73, clocks.elapsed().transportSeconds());
+    }
+
+    @Test void confirmedAbsentCalendarPreservesTheExactLegacyEcologyDay() {
+        for (long ticks : new long[]{0, 23_999, 24_000, 59_000, Long.MAX_VALUE}) {
+            var sample = WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(ticks),
+                    new WorldClockDomains.Solar(18_000), Optional.empty());
+            assertTrue(sample.calendar().isEmpty());
+            assertEquals(ticks / 24_000, sample.ecology().orElseThrow().day());
+            assertEquals(Math.max(0, ticks / 20), sample.routines().elapsed().transportSeconds());
+        }
+    }
+
+    @Test void originalCalendarOwnerIsProjectedWithoutRescalingAnyElapsedConsumer() {
+        var initial = LivingTimeState.create(42, 59_000, 17_999, UUID.randomUUID());
+        var active = initial.configure(0, initial.settings().withEnabled(true), 59_000, 17_999, UUID.randomUUID());
+        var elapsed = new WorldClockDomains.Elapsed(59_000);
+        var sample = WorldClockDomains.livingTime(elapsed, new WorldClockDomains.Solar(17_999), Optional.of(active));
+        assertEquals(active.epoch(), sample.calendar().orElseThrow().epoch());
+        assertEquals(active.settingsRevision(), sample.calendar().orElseThrow().settingsRevision());
+        assertSame(active.position(), sample.calendar().orElseThrow().position());
+        assertEquals(2, sample.ecology().orElseThrow().day());
+        assertEquals(2_950, sample.routines().elapsed().transportSeconds());
+        assertEquals(9, sample.routines().pollSlot());
+        assertEquals(2, sample.routines().elapsed().legacyCountryCycle());
+        assertEquals(81, WorldClockDomains.serviceCycle(81));
+
+        var settings = new com.huntersandgates.evolution.time.LivingTimeSettings(true, 1, 1, 1, 1);
+        var edited = active.configure(1, settings, 59_000, 17_999, UUID.randomUUID());
+        var after = WorldClockDomains.livingTime(elapsed, sample.routines().solar(), Optional.of(edited));
+        assertEquals(sample.routines(), after.routines());
+        assertEquals(sample.ecology(), after.ecology());
+        assertEquals(sample.calendar().orElseThrow().position(), after.calendar().orElseThrow().position());
+        assertEquals(2, after.calendar().orElseThrow().settingsRevision());
+    }
+
+    @Test void migratedEcologyKeepsItsNumericHistoryAcrossMidnightAndAnExternalSolarReanchor() {
+        var initial = LivingTimeState.create(42, 59_000, 17_999, UUID.randomUUID());
+        var state = initial.configure(0, initial.settings().withEnabled(true), 59_000, 17_999, UUID.randomUUID());
+        for (int i = 0; i < 5; i++) {
+            long increment = (long) (state.position().nativeFraction() + state.position().nativeRate(state.settings()));
+            state = state.tick(state.lastGameTime(), state.lastDayTime(), true,
+                    state.lastGameTime() + 1, state.lastDayTime() + increment, true, increment).state();
+        }
+        var midnight = WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(state.lastGameTime()),
+                new WorldClockDomains.Solar(state.lastDayTime()), Optional.of(state));
+        assertEquals(1, midnight.calendar().orElseThrow().position().civilDay());
+        assertEquals(3, midnight.ecology().orElseThrow().day());
+        assertEquals(2_950, midnight.routines().elapsed().transportSeconds());
+
+        var off = state.configure(1, state.settings().withEnabled(false), 59_005, 18_000, UUID.randomUUID());
+        var on = off.configure(2, off.settings().withEnabled(true), 59_005, 700_000, UUID.randomUUID());
+        var reanchored = WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(59_005),
+                new WorldClockDomains.Solar(700_000), Optional.of(on));
+        assertEquals(3, reanchored.ecology().orElseThrow().day());
+        assertNotEquals(state.epoch(), on.epoch());
+        assertEquals(CalendarPosition.fromNativeDayTime(700_000), on.position());
+        assertEquals(midnight.routines().elapsed(), reanchored.routines().elapsed());
+    }
+
+    @Test void pausedOrDiscontinuousCalendarCannotSupplyScheduleProgress() {
+        var initial = LivingTimeState.create(42, 59_000, 17_999, UUID.randomUUID());
+        var active = initial.configure(0, initial.settings().withEnabled(true), 59_000, 17_999, UUID.randomUUID());
+        var paused = active.pause(LivingTimeState.PauseReason.EXTERNAL_TIME_CHANGE);
+        var sample = WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(1_000_000),
+                new WorldClockDomains.Solar(700_000), Optional.of(paused));
+        assertTrue(sample.calendar().isEmpty());
+        assertEquals(2, sample.ecology().orElseThrow().day());
+        assertEquals(50_000, sample.routines().elapsed().transportSeconds());
+        assertTrue(WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(59_001),
+                new WorldClockDomains.Solar(17_999), Optional.of(active)).calendar().isEmpty());
+        assertTrue(WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(59_000),
+                new WorldClockDomains.Solar(18_000), Optional.of(active)).calendar().isEmpty());
+    }
+
+    @Test void unreadableClockDoesNotFallBackToLegacyGrowthButElapsedTimeRemainsReadable() {
+        var sample = WorldClockDomains.unavailableLivingTime(new WorldClockDomains.Elapsed(1_000_000),
+                new WorldClockDomains.Solar(700_000));
+        assertTrue(sample.calendar().isEmpty());
+        assertTrue(sample.ecology().isEmpty());
+        assertEquals(50_000, sample.routines().elapsed().transportSeconds());
+        assertEquals(166, sample.routines().pollSlot());
+        var legacy = LivingTimeState.create(42, 59_000, 17_999, UUID.randomUUID());
+        assertTrue(WorldClockDomains.livingTime(new WorldClockDomains.Elapsed(47_999),
+                new WorldClockDomains.Solar(17_999), Optional.of(legacy)).ecology().isEmpty());
     }
 }

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.city.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "IsolatedPreviewMouseMixin",
+    "ChunkMapShutdownTraceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -174,10 +174,16 @@ public final class VehicleOwnershipService {
         if((payee.kind()==ActorKind.PUBLIC||payee.kind()==ActorKind.CIVILIAN)&&(city==null||city.externalInflow()>CityLifeState.MAX_MONEY-amount))return false;
         var state=TransportService.state(server);
         if(state==null||WorldCredits.usesCredits(server)&&state.refund(payer)>0)return false;
-        return TransportPaymentSettlement.settle(state,payer,amount,
+        boolean paid=TransportPaymentSettlement.settle(state,payer,amount,
                 ()->TransportService.spend(server,payer,amount),
                 ()->TransportService.credit(server,payee,amount),
-                ()->{SocietyServices.changed(server);TransportService.claimRefund(server,payer);});
+                ()->SocietyServices.changed(server));
+        // A false result is a known refusal. The funded claim is already in
+        // the original save owner before this ordinary refund attempt. A
+        // rejecting/offline payer leaves it claimable; an indeterminate
+        // provider exception propagates and must never enter this path.
+        if(!paid&&state!=null&&state.refund(payer)>0)TransportService.claimRefund(server,payer);
+        return paid;
     }
     public static TransportService.TripResult rent(ServerPlayer player,String facility,String model,int days){
         var state=TransportService.state(player.server);var site=InfrastructureServer.facility(player.serverLevel(),facility).orElse(null);

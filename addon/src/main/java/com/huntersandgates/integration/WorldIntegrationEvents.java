@@ -23,6 +23,8 @@ public final class WorldIntegrationEvents {
         switch (event) {
             case WorldIntegrationEvent.RoadEvent road -> TransportService.applyIncidentRoadEvent(server, road);
             case WorldIntegrationEvent.HistoryEvent history -> CityHistoryEvents.consume(server, history);
+            case WorldIntegrationEvent.DestructionObserved destruction ->
+                    com.huntersandgates.destruction.DestructionIntegrationEvents.consume(server, destruction);
         }
     }
 }

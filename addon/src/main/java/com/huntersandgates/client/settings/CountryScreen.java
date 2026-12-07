@@ -629,7 +629,7 @@ public final class CountryScreen extends Screen {
         creationInputs.put(key, value);
         try {
             draftConfig = new CountryConfig(Integer.parseInt(creationInputs.get("count")),
-                    Integer.parseInt(creationInputs.get("size")), Integer.parseInt(creationInputs.get("cities")));
+                    Integer.parseInt(creationInputs.get("size")), Integer.parseInt(creationInputs.get("cities")), draftConfig.originX(), draftConfig.originZ());
             creationValid = true;
         } catch (IllegalArgumentException invalid) { creationValid = false; }
         updateButtons();

@@ -16,12 +16,41 @@ import net.minecraft.server.MinecraftServer;
 /** Server-thread service coordination; the native world cycle remains the clock. */
 public final class SocietyServices {
     public static final int DOMAIN_BUDGET = SimulationWorkBudget.SOCIETY_DOMAIN_WORK;
+    private static final java.util.Map<MinecraftServer, HunterSocietySavedData> PUBLISHED = new java.util.WeakHashMap<>();
     private SocietyServices() {}
 
     public static HunterSocietySavedData nativeData(MinecraftServer server) {
         CountryServer.requireThread(server);
-        return HunterSocietySavedData.get(server.overworld());
+        var data = HunterSocietySavedData.get(server.overworld());
+        PUBLISHED.put(server, data);
+        return data;
     }
+
+    /** Only observes records already obtained by their normal owner. Never calls a SavedData getter. */
+    public static java.util.Optional<com.huntersandgates.transport.service.TransportDiagnostics.Summary>
+    publishedTransportDiagnostics(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        var services = publishedServices(server);
+        return services == null ? java.util.Optional.empty() : java.util.Optional.of(
+                com.huntersandgates.transport.service.TransportDiagnostics.summarize(services.transport()));
+    }
+
+    public static java.util.Optional<com.huntersandgates.transport.service.TransportDiagnostics.TripView>
+    publishedTripDiagnostics(MinecraftServer server, java.util.UUID id) {
+        CountryServer.requireThread(server);
+        var services = publishedServices(server);
+        return services == null ? java.util.Optional.empty()
+                : com.huntersandgates.transport.service.TransportDiagnostics.trip(services.transport(), id);
+    }
+
+    private static SocietyServicesState publishedServices(MinecraftServer server) {
+        var data = PUBLISHED.get(server);
+        if (data == null) return null;
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        return carrier.hg$getQuarantinedServices() == null ? carrier.hg$getServices() : null;
+    }
+
+    public static void stopPublication(MinecraftServer server) { PUBLISHED.remove(server); }
 
     /** Null means preserved, unreadable data; callers must not synthesize defaults. */
     public static SocietyServicesState state(MinecraftServer server) {
@@ -33,6 +62,7 @@ public final class SocietyServices {
             data.setDirty();
         }
         NativeChronicleRuntime.bind(server, data, carrier.hg$getServices().civic());
+        com.huntersandgates.destruction.DestructionService.prepareTransport(server, carrier.hg$getServices().transport());
         return carrier.hg$getServices();
     }
 

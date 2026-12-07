@@ -19,3 +19,39 @@ Frozen #252 `cb5633c47326082c1e471f8582c0f24ad5d00762` plus #216 `1d7f261c6824a8
 ## Bounded native-road and MTR geometry continuation
 
 Frozen #253 `25a0cea1e634a7a9ce62aad0bb33bc5e2a986d06` remains unchanged. A full #218 merge is not safe at this checkpoint: the earlier comparison against Phase 6's ancestor found 576 incoming paths and 106 overlapping nonidentical paths, including unrelated economy, provider, power, release and verification changes. Instead selectively import 16 exact source/test blobs from #218 `de4a3b1b229c634f7bc6f52787d097b79c18d2a8` (including the hardened successor of #217's geometry extraction). No #217/#218 full ancestry is claimed. Each selected path was absent or identical to its original Phase 6 base in #253; RoadConstructionPlan, RoadNetworkPlan, MtrNativeAdapter and MtrMixinPlugin are byte-identical across source and current trees. Reconcile one registration file by adding only the two pinned-MTR fallback mixins, preserving the original plugin and existing registrations. Existing native road owner now delegates finite lane steering to RoadLaneGeometry; pure bounded corridor/route finder and exact observed-route reference validation are available for later provider wiring. No CityWorld registration, native parking, provider activation, new tickets/commissioning, provider save migration or city-overhaul acceptance is implied. MTR fallback caches only identical immutable RailMath during the exact ClientData fallback scope; mutable Rail construction and authoritative lookup remain native. Original unit, golden geometry and four native MTR regression cases are included; historical source tests are not combined execution evidence. CI/build/physical traffic validation remain mandatory. No local clone (GitHub DNS unavailable in container), Gradle or Minecraft execution. Keep original alpha.4 versions, pack pins, all original workflows, main, other branches and saves unchanged. Remaining #218 provider/platform wiring, full acceptance and monster intelligence still need reconciliation.
+
+
+## December 7: full system source reconciliation
+
+The next isolated candidate starts at PR #254
+`fc4884222b07427c374c5de17b09fc8fa5df14d5` and merges PR #247
+`8e99696b0ba32a3b17a748e523228169df73d97a`. The accepted main Food/Credits
+owners, Monarch/NPC source, Phase 8 metrics and previous bounded road/rail
+corrections remain included. The full system stack adds native city provider
+integration, destruction recovery, diagnostics, checkpoint protection and the
+original Windows/restart acceptance wiring. This is a source merge; it does
+not promote either donor's historical test evidence into combined acceptance.
+
+Eight overlapping paths required reconciliation. Registration preserves both
+Monarch vessels and destruction/diagnostic listeners. The country owner retains
+one published-state accessor and the existing regional telemetry. Transport's
+refund conflict is whitespace-only; its revision and escrow rules are unchanged.
+Native departure predicates and limits stay identical, with stable observed
+values in failure messages. The remote cue fixture retains the existing trace
+and the system lane's failure-only native snapshot, without changing its three
+native tick boundaries or any eligibility assertion. The roadmap retains the
+implemented initial Phase 8 baseline and all future scope exclusions.
+
+The candidate adopts the system lane's reserved `0.6.0-alpha.5` development
+version so the optional native provider's exact core contract remains coherent.
+The active manifest/pack pins and published release objects remain unchanged.
+This supersedes the earlier development-only instructions to keep alpha.4 for
+this combined source; the historical source records above retain their own
+original identities.
+
+The root branch name `integration/system-stability-unified-20261207` preserves
+the full system acceptance trigger. Every original 32-leaf Powers execution,
+all ten dependency groups, exact-source receipt matching, independent
+compatibility, packaged native qualification and delivery/activation gates are
+still required. No native game, rendered journey, Windows acquisition or
+save/reopen success is claimed by conflict resolution or Python source checks.

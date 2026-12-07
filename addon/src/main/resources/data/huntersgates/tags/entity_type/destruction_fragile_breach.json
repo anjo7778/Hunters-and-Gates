@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "sololeveling:goblin_club",
+      "required": false
+    },
+    {
+      "id": "sololeveling:red_ants",
+      "required": false
+    }
+  ]
+}

@@ -796,3 +796,46 @@ finite iron transfer is local, not regional freight, independent iron
 production, continuous stock replenishment or full autonomous
 reconstruction. Main, predecessor branches, Test Studio and existing
 player saves remain untouched.
+
+## Reserve cargo settlement under native inventory callbacks — diagnostic successor
+
+Stacked on exact PR #291 head `bbfa78bb44085e115f2fe9ef39d49d5fcf20c469`.
+Its 28 focused native jobs were queued at the start of this review.
+Earlier exact-source runs show all eight #277 focused cases passing,
+nine of ten #278 cases passing (one running), five of fourteen #280
+cases passing (one running), and one of sixteen #282 cases passing.
+These receipts are evidence for their own source revisions, not
+qualification of the latest combined recovery candidate.
+
+Source review found an exact custody defect: the original one-item
+reserve deposit writes its receiving slot, but previously required
+the entire inventory to equal its planned post-deposit snapshot to
+release cargo. A synchronous inventory notification changing an
+unrelated slot can make that comparison false after a real accepted
+deposit, leaving the same original ingot or barrel available for a
+second delivery.
+
+The original guarded native deposit now identifies the single exact
+receiving slot before writing and settles the original cargo if that
+slot has the planned item and quantity after the native setter,
+including after a throwing notification. Unrelated inventory changes
+cannot invalidate that accepted receipt. All pre-write snapshot,
+destination, actual attendance, capacity and original cargo checks
+remain. No new material, fee, saved field, worker, route or timer.
+Arbitrary callbacks that replace the receiving slot itself, cross-file
+crash atomicity and unrelated multi-slot crafting transaction behavior
+are outside this correction's proven scope.
+
+One additive fault-injection case declares a native barrel callback
+which changes unrelated gold stock and throws after accepting a real
+ingot. It asserts actual accepted custody, no replay, no payment, the
+released shared guard, and original Society codec behavior. A separate
+branch-only diagnostic workflow runs that case and the three existing
+iron-transfer/return and civic-return controls with the same pinned
+native runtime and exact passing XML assertions. The original 28-case
+workflow and its in-flight evidence are preserved unchanged; this
+limited diagnostic is not a substitute for all original mandatory
+tests on the final combined source. No further gameplay expansion
+during this review. Local native execution is unavailable and new
+results remain pending. Main, prior branches, active Test Studio and
+existing player saves remain untouched.

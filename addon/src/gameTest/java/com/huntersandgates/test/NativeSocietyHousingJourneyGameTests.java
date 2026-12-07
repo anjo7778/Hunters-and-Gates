@@ -65,6 +65,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         final CityLifeState state;
         final Set<Long> chunks = new TreeSet<>(), forced = new TreeSet<>();
         final List<TestHunters> viewers = new ArrayList<>();
+        Map<String, Object> apartmentObserverAdmission = Map.of();
         final List<Map<String, Object>> trace = new ArrayList<>();
         final ArrayDeque<Map<String, Object>> movementTail = new ArrayDeque<>();
         final Map<String, Integer> initialMaterials = new TreeMap<>();
@@ -159,7 +160,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 supermarketCustomer = addViewer(supermarket.entrance().offset(-3, 0, 0));
                 restaurantCustomer = addViewer(restaurant.entrance().offset(-3, 0, 0));
                 customer = addViewer(target.entrance().offset(0, 0, -4));
-                addViewer(apartment.entrance().offset(-3, 0, 0));
+                addViewer(apartment.entrance().relative(apartment.facing().getOpposite(), 3), true);
                 for (var viewer : viewers) viewer.state().golds = 100;
                 capture("prepared_original_geometry");
             } catch (Exception | Error failure) { close(); throw failure; }
@@ -268,8 +269,39 @@ public final class NativeSocietyHousingJourneyGameTests {
         }
 
         private TestHunters addViewer(BlockPos position) throws Exception {
+            return addViewer(position, false);
+        }
+
+        private TestHunters addViewer(BlockPos position, boolean apartmentLobby) throws Exception {
             var viewer = TestHunters.unawakened(helper); viewers.add(viewer);
-            viewer.player.setPos(Vec3.atBottomCenterOf(position));
+            var feet = Vec3.atBottomCenterOf(position);
+            if (apartmentLobby) {
+                // The original westbound departure sweep must not contain its
+                // stationary observer. Admit only this initial lobby stance.
+                var bodyBox = viewer.player.getBoundingBox().move(feet.subtract(viewer.player.position()));
+                var lobby = apartment.usableBounds();
+                boolean insideLobby = position.equals(apartment.entrance().relative(apartment.facing().getOpposite(), 3))
+                        && lobby.contains(bodyBox.minX, bodyBox.minY, bodyBox.minZ)
+                        && lobby.contains(bodyBox.maxX, bodyBox.maxY, bodyBox.maxZ);
+                boolean loaded = true, supported = true, outsideRoad = true;
+                for (int x = Math.floorDiv((int)Math.floor(bodyBox.minX - 1), 16); x <= Math.floorDiv((int)Math.floor(bodyBox.maxX + 1), 16); x++)
+                    for (int z = Math.floorDiv((int)Math.floor(bodyBox.minZ - 1), 16); z <= Math.floorDiv((int)Math.floor(bodyBox.maxZ + 1), 16); z++)
+                        loaded &= level.hasChunk(x, z);
+                for (int x = (int)Math.floor(bodyBox.minX); x < Math.ceil(bodyBox.maxX); x++)
+                    for (int z = (int)Math.floor(bodyBox.minZ); z < Math.ceil(bodyBox.maxZ); z++) {
+                        outsideRoad &= road.surface(x, z).isEmpty();
+                        var support = new BlockPos(x, position.getY() - 1, z);
+                        supported &= loaded && level.getBlockState(support).isFaceSturdy(level, support, Direction.UP)
+                                && level.getFluidState(support).isEmpty();
+                    }
+                boolean clear = loaded && level.noCollision(viewer.player, bodyBox) && !level.containsAnyLiquid(bodyBox);
+                helper.assertTrue(insideLobby && outsideRoad && loaded && supported && clear,
+                        "The apartment observer begins inside its original supported clear lobby, outside the native departure road");
+                apartmentObserverAdmission = Map.of("viewer", viewer.player.getUUID(), "feet", position(position), "body", box(bodyBox),
+                        "entrance", position(apartment.entrance()), "inside_lobby", insideLobby, "outside_road_surface", outsideRoad,
+                        "loaded", loaded, "full_support", supported, "no_collision", clear);
+            }
+            viewer.player.setPos(feet);
             level.addNewPlayer(viewer.player); society.registerPlayer(viewer.player);
             return viewer;
         }
@@ -1173,6 +1205,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());
                 evidence.put("facility_entrances", plan == null ? List.of() : plan.facilities().stream().map(f -> Map.of("id", f.id(),
                         "position", List.of(f.entrance().getX(), f.entrance().getY(), f.entrance().getZ()), "template", f.templateId())).toList());
+                evidence.put("apartment_observer_initial_admission", apartmentObserverAdmission);
                 evidence.put("declared_native_materials", initialMaterials); evidence.put("expected_steps", EXPECTED_STEPS);
                 evidence.put("expected_cells", EXPECTED_CELLS); evidence.put("expected_pickups", EXPECTED_PICKUPS);
                 evidence.put("expected_commitment", EXPECTED_COMMITMENT); evidence.put("native_cycle_wait_limit", NATIVE_CYCLE_TICKS);

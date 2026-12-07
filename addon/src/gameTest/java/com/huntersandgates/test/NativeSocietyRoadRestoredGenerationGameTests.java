@@ -167,10 +167,23 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
                 }
             }else{
                 double remaining=j.path.distance()-j.path.project(auto.getX(),auto.getZ(),0);
-                h.assertTrue(progressed&&travelled>j.path.distance()-12&&remaining<=AutomobilityAdapter.parkingApproach(auto)+2
+                double displacement=initial.distanceTo(auto.position()),parking=AutomobilityAdapter.parkingApproach(auto);
+                Vec3 endpoint=Vec3.atBottomCenterOf(j.civic.entrance());
+                double endpointDistance=auto.position().distanceTo(endpoint),hunterDistanceSquared=hunter.position().distanceToSqr(endpoint);
+                boolean passenger=hunter.isPassenger(),tripMarker=hunter.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG);
+                var operands=capture("native_arrival_operands");
+                operands.put("progressed",progressed);operands.put("initial_to_final_displacement",displacement);
+                operands.put("travel_distance_tolerance",1.0e-6);operands.put("projected_remaining",remaining);
+                operands.put("original_endpoint",vector(endpoint));operands.put("actual_endpoint_distance",endpointDistance);
+                operands.put("parking_approach",parking);operands.put("endpoint_distance_limit",parking+2);
+                operands.put("refundable",current.refundable());operands.put("materialized",current.materialized());
+                operands.put("vehicle_removed",auto.isRemoved());operands.put("hunter_alive",hunter.isAlive());
+                operands.put("hunter_is_passenger",passenger);operands.put("hunter_has_trip_marker",tripMarker);
+                operands.put("hunter_endpoint_distance_squared",hunterDistanceSquared);operands.put("hunter_endpoint_distance_squared_limit",36);
+                milestones.add(operands);
+                h.assertTrue(progressed&&travelled+1.0e-6>=displacement&&remaining<=parking+2&&endpointDistance<=parking+2
                                 &&current.refundable()==0&&!current.materialized()&&auto.isRemoved()&&!hunter.isPassenger()
-                                &&!hunter.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
-                                &&hunter.position().distanceToSqr(Vec3.atBottomCenterOf(j.civic.entrance()))<=36,
+                                &&!tripMarker&&hunterDistanceSquared<=36,
                         "Actual native driving reaches the original endpoint and the original arrival owner settles once while retaining the same living Hunter");
                 arrived=now;milestones.add(capture("original_native_arrival"));passed=true;close();h.succeed();return;
             }

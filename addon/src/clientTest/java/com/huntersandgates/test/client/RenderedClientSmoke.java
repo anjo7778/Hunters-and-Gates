@@ -168,7 +168,11 @@ public final class RenderedClientSmoke {
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
+    private final SlrAuraClientProbe auraTrial=new SlrAuraClientProbe(mc);
+    private Map<String,Map<String,String>> slrAddonCompletion=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
+    private final SlrSystemRoutingProbe systemRouting=new SlrSystemRoutingProbe(mc);
+    private final HunterLifeContactsClientProbe hunterLifeContacts=new HunterLifeContactsClientProbe(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
     private Map<String,Object> operationsClickDiagnostic=Map.of();
@@ -324,6 +328,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
+            SlrSystemRoutingProbe.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
@@ -386,6 +391,7 @@ public final class RenderedClientSmoke {
             state.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             configureNativeEmergencyQuestFixture(state.getGameRules());
         });
+        if (!SlrSystemRoutingProbe.requested()) {
         action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
         action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
         waitFor("new world settings use a local draft", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
@@ -454,6 +460,7 @@ public final class RenderedClientSmoke {
         screenCapture("countries_creation");
         action("return from countries to creation power settings", () -> clickWidget("Done"));
         action("return to native world creation", () -> clickWidget("Done"));
+        }
         action("create configured disposable world", () -> {
             creating = true;
             clickWidget(Component.translatable("selectWorld.create").getString());
@@ -463,6 +470,10 @@ public final class RenderedClientSmoke {
         action("retain client identity", () -> {playerId = mc.player.getUUID();creating=false;mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
         serverAction("native emergency quest rule is isolated before gameplay", p -> observeNativeEmergencyQuestFixture(p,"joined"));
         waitTicks("settle native startup and tutorial before short-lived casts",160);
+        if (SlrSystemRoutingProbe.requested()) {
+            systemRoutingPlan();
+            return;
+        }
         settingsPlan();
         if(!focusedGallery.isEmpty()){
             planNativeAwakening();
@@ -615,6 +626,20 @@ public final class RenderedClientSmoke {
         pressMapping("native combat toggle input", () -> SololevelingModKeyMappings.SKILL_CYCLE_BUTTON);
         waitFor("native combat mode synchronizes", () -> clientVars() != null && clientVars().combatmode);
         serverAwait("server sees native combat mode", p -> vars(p).combatmode);
+        if (SlrAuraClientProbe.requested()) {
+            serverAction("record original native progression before aura input", auraTrial::snapshot);
+            action("prepare third-person native aura control", auraTrial::prepare);
+            pressMapping("activate aura through native SLR key", auraTrial::mapping);
+            waitFor("actual Auras client recognizes active aura", auraTrial::visible);
+            action("record active native aura palette", auraTrial::observeOn);
+            screenshot("slr_auras_on", -1);
+            pressMapping("deactivate aura through native SLR key", auraTrial::mapping);
+            waitFor("actual Auras client recognizes inactive aura", () -> !auraTrial.visible());
+            action("record inactive native aura", auraTrial::observeOff);
+            screenshot("slr_auras_off", -1);
+            action("restore original camera after comparable aura captures", auraTrial::restoreCamera);
+            serverAction("aura input preserves native vessel and progression", auraTrial::verifyUnchanged);
+        }
         serverAction("enable real modern HUD in disposable native fixture",p->{
             originalNativeCustomHud=vars(p).CustomHUD;vars(p).CustomHUD=true;vars(p).syncPlayerVariables(p);
         });
@@ -1675,7 +1700,53 @@ public final class RenderedClientSmoke {
                     "Missing a synchronized construct renderer in actual world frames");
             check(screenshots.size() >= 8, "Missing client frame evidence");
         });
+        if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
+            action("verify exact SLR trial runtime at completion", () ->
+                    slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
         action("clean singleplayer shutdown", this::disconnectTestWorld);
+    }
+
+    private void systemRoutingPlan() {
+        serverAction("snapshot original native System routing state", systemRouting::snapshot);
+        action("prepare exact native System key and windows", systemRouting::prepareClient);
+        action("ordinary hunter screen event retains its native owner", systemRouting::ordinaryEvent);
+        pressMapping("ordinary hunter opens native panel", systemRouting::key);
+        waitFor("ordinary hunter native panel arrives", () -> mc.screen != null);
+        action("ordinary native key retains SLR abilities and System denial", systemRouting::ordinaryKeyObserved);
+        waitFor("ordinary native panel closes", () -> mc.screen == null);
+        serverAction("prepare test-only native System eligibility", systemRouting::grantSystemFixture);
+        waitFor("native System fixture synchronizes", () -> systemRouting.access(true));
+        systemStatusKeyPlan("before_architect");
+        serverAction("native status input preserves unrelated progression", systemRouting::unchanged);
+        serverAction("grant test-only Architect authority through native owner", systemRouting::grantAuthorityFixture);
+        waitFor("actual Dungeon authority payload synchronizes", systemRouting::clientAuthority);
+        waitFor("native awakening cinematic completes without skipping", systemRouting::cinematicFinished);
+        systemStatusKeyPlan("after_architect");
+        action("explicit Dungeon Expansion screen keeps its own route", systemRouting::unrelatedScreen);
+        systemStatusKeyPlan("reopened");
+        serverAction("retain native saved System fixture and identity", systemRouting::beforeSave);
+        action("save and disconnect actual System routing world", () -> { reloading=true; disconnectTestWorld(); });
+        waitFor("System routing world fully disconnects", () -> mc.player==null && mc.level==null && mc.getSingleplayerServer()==null);
+        action("reopen saved System routing world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder,
+                () -> fail(new IllegalStateException("Saved System routing world did not reopen"))));
+        waitFor("saved System routing world rejoins", () -> mc.player!=null && mc.level!=null && mc.getSingleplayerServer()!=null && mc.screen==null);
+        serverAction("actual reload preserves native System authority and identity", systemRouting::afterRejoin);
+        waitFor("saved native System state resynchronizes", () -> systemRouting.access(true) && systemRouting.clientAuthority());
+        systemStatusKeyPlan("after_rejoin");
+        serverAction("restore original native System and authority fixture state", systemRouting::restore);
+        waitFor("original native access and authority denial synchronize", () -> systemRouting.access(false) && !systemRouting.clientAuthority());
+        action("restored ordinary hunter event remains native", systemRouting::ordinaryEvent);
+        action("clean native System routing shutdown", this::disconnectTestWorld);
+    }
+
+    private void systemStatusKeyPlan(String stage) {
+        action("prepare actual status key " + stage, systemRouting::beginKey);
+        pressMapping("native status key " + stage, systemRouting::key);
+        waitFor("native status window renders exactly once " + stage, systemRouting::ready);
+        action("retain actual native System route " + stage, () -> systemRouting.observe(stage));
+        screenshot("slr_system_" + stage, -1);
+        action("close native System window " + stage, systemRouting::close);
+        waitFor("native System closes with gameplay focus " + stage, () -> systemRouting.closed() && mc.screen==null);
     }
 
     private static Set<String> focusedGallerySelection(){
@@ -3451,6 +3522,7 @@ public final class RenderedClientSmoke {
                 "Phone did not load its scoped civic typography or selected tab"));
         action("open actual phone Inbox tab",()->clickWidget("Inbox"));screenCapture("phone_inbox");
         action("open actual phone People tab",()->clickWidget("People"));screenCapture("phone_contacts");
+        if(HunterLifeContactsClientProbe.requested()) hunterLifeContactsPlan("first",InteractionHand.MAIN_HAND);
         action("open actual phone Ranks tab",()->clickWidget("Ranks"));screenCapture("phone_rankings");
         action("open actual phone Alerts tab",()->clickWidget("Alerts"));screenCapture("phone_alerts");
         action("open actual phone Homes tab",()->clickWidget("Homes"));screenCapture("phone_estate");
@@ -3524,11 +3596,38 @@ public final class RenderedClientSmoke {
         serverAction("registered smartphone off-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.OFF_HAND));
         waitFor("rejoined phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
         action("rejoined phone reads the authoritative records",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        if(HunterLifeContactsClientProbe.requested()) {
+            action("open rejoined phone People tab",()->clickWidget("People"));
+            hunterLifeContactsPlan("rejoined",InteractionHand.OFF_HAND);
+        }
         action("open rejoined phone News tab",()->clickWidget("News"));
         screenCapture("phone_rejoined");
         if (ModList.get().isLoaded("hunter_society")) phoneHistoryPlan("rejoined");
         action("close rejoined phone",()->clickWidget("Close"));
         serverAction("restore original hand items after phone proof",PhoneClientProbe::cleanup);
+    }
+
+    private void hunterLifeContactsPlan(String stage,InteractionHand hand) {
+        serverAction("snapshot real HunterLife phone owner "+stage,p->hunterLifeContacts.snapshot(stage,hand,p));
+        action("open native HunterLife contacts from actual HG action "+stage,()->{
+            hunterLifeContacts.beforeClick();clickWidget("Hunter contacts");hunterLifeContacts.clicked();
+        });
+        waitFor("actual HunterLife response reaches native lock "+stage,hunterLifeContacts::lockReady);
+        action("observe original native HunterLife response and lock "+stage,hunterLifeContacts::observeLock);
+        screenCapture("hunterlife_phone_lock_"+stage);
+        action("unlock actual HunterLife phone through its native widget "+stage,()->{
+            clickWidget(hunterLifeContacts.unlockLabel());hunterLifeContacts.unlocked();
+        });
+        waitFor("native HunterLife home permits contacts input "+stage,hunterLifeContacts::homeInputReady);
+        action("select actual HunterLife contacts navigation "+stage,hunterLifeContacts::clickContacts);
+        screenCapture("hunterlife_phone_contacts_"+stage);
+        serverAction("native contacts leave owner book hands and progression unchanged "+stage,hunterLifeContacts::verifyServer);
+        action("close actual native HunterLife contacts "+stage,hunterLifeContacts::closeNative);
+        serverAwait("original HG handset cooldown permits return "+stage,PhoneClientProbe::ready);
+        serverAction("normal registered handset use returns from HunterLife "+stage,p->PhoneClientProbe.use(p,hand));
+        waitFor("HG handset reopens through its real native payload "+stage,()->mc.screen instanceof PhoneScreen);
+        action("verify native contacts round trip "+stage,hunterLifeContacts::reopened);
+        action("returned HG handset reads original native records "+stage,()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
     }
 
     private void operationsClick(String name,String message,
@@ -4348,8 +4447,9 @@ public final class RenderedClientSmoke {
                 current = steps.poll();
                 if (current == null) {
                     finished = true;
-                    report(focusedGallery.isEmpty()?"passed":"focused_passed", null);
-                    if(focusedGallery.isEmpty())LOG.info("HUNTERS_GATES_CLIENT_SMOKE_PASSED: {} checks, {} screenshots", passed.size(), screenshots.size());
+                    report(focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()?"passed":"focused_passed", null);
+                    if(SlrSystemRoutingProbe.requested())LOG.info("HUNTERS_GATES_SYSTEM_ROUTING_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
+                    else if(focusedGallery.isEmpty())LOG.info("HUNTERS_GATES_CLIENT_SMOKE_PASSED: {} checks, {} screenshots", passed.size(), screenshots.size());
                     else LOG.info("HUNTERS_GATES_CLIENT_GALLERY_PASSED: selected={}, {} checks, {} screenshots; complete client acceptance not run", focusedGallery, passed.size(), screenshots.size());
                     mc.stop();
                     return;
@@ -4697,6 +4797,7 @@ public final class RenderedClientSmoke {
         boolean guiCapture=captureKind==-2;
         if(finished||captureName==null)return;
         boolean nativeVaultCapture=guiCapture&&SanctuaryClientProbe.vaultCaptureReady(captureName);
+        boolean hunterLifePhoneCapture=guiCapture&&hunterLifeContacts.captureReady(captureName);
         var diagnostic=captureDiagnostics.get(captureName);
         if(diagnostic!=null)diagnostic.observe(captureSource,captureMinimumAge,frameConstructAge,
                 frameSourceConstructAge,frameSourceVisualAge,frameVisibleSourceConstructAge,
@@ -4721,7 +4822,7 @@ public final class RenderedClientSmoke {
             return;
         }
         if (guiCapture) {
-            if (!(familyScreenDetails!=null&&mc.screen==familyCaptureScreen
+            if (!(familyScreenDetails!=null&&mc.screen==familyCaptureScreen || hunterLifePhoneCapture
                     || mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || mc.screen instanceof PhoneScreen
                     || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || nativeVaultCapture
@@ -4750,6 +4851,7 @@ public final class RenderedClientSmoke {
                     equipmentCapture ? mc.screen instanceof EquipmentPreviewScreen :
                     (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? mc.screen instanceof SystemIconSmokeScreen :
                     captureName.equals("native_sls_skills") ? nativeSlsWindow.ready() :
+                    captureName.startsWith("slr_system_") ? systemRouting.captureReady() :
                     (captureName.startsWith("slr_art_")||captureName.startsWith("forgeworks_art_")||captureName.startsWith("epicfight_art_")
                             ||captureName.startsWith("wom_art_")||captureName.startsWith("society_art_")) ? mc.screen instanceof SlrArtSmokeScreen : mc.screen==null;
             if(!correctScreen){captureRejected(CaptureBlocker.SCREEN_OPEN);return;}
@@ -4831,7 +4933,7 @@ public final class RenderedClientSmoke {
                 // A deliberately limited dashboard palette is not a blank frame.
                 // Use spatial contrast for our opaque, flat screens; preserve
                 // the existing >32-color guard for every world and donor capture.
-                boolean flatDashboard=guiCapture&&!isNativeHubScreen()&&!nativeVaultCapture;
+                boolean flatDashboard=guiCapture&&!isNativeHubScreen()&&!nativeVaultCapture&&!hunterLifePhoneCapture;
                 Set<Integer> colors = new HashSet<>();
                 int stride=flatDashboard?2:11;
                 int[] minimum=new int[48],maximum=new int[48];
@@ -5093,6 +5195,8 @@ public final class RenderedClientSmoke {
                                 +" rows="+activeRows+" columns="+activeColumns);
                 Map<String, Object> capture = new LinkedHashMap<>();
                 capture.put("filename", name + ".png");
+                if(name.startsWith("slr_system_"))capture.put("native_system_routing",
+                        systemRouting.captureEvidence(name.substring("slr_system_".length())));
                 capture.put("soul_state_marker",captureSource!=null&&FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"));
                 if(captureSource!=null)capture.put("licensed_creatures",PowerCatalog.get().abilities().get(captureSource).steps().stream()
                         .filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank()&&FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model","")))
@@ -5217,6 +5321,8 @@ public final class RenderedClientSmoke {
                         capture.put("source_ability",familyCaptureAbility);
                         capture.put("family_screen",Map.copyOf(details));
                         capture.put("viewpoint","actual production family management screen");
+                    } else if (hunterLifePhoneCapture) {
+                        capture.putAll(hunterLifeContacts.frame(name,renderedFrames,worldFrames));
                     } else if (mc.screen instanceof PowerSettingsScreen screen) {
                         capture.put("screen", "huntersgates_settings");
                         capture.put("page", screen.page().name());
@@ -5550,6 +5656,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
+        auraTrial.restoreCamera();
         NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
@@ -5563,13 +5670,16 @@ public final class RenderedClientSmoke {
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
             evidence.put("status", status);
-            evidence.put("verification_scope",focusedGallery.isEmpty()?"full":"focused_gallery");
+            evidence.put("verification_scope",SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
+            if(SlrSystemRoutingProbe.requested())evidence.put("native_system_routing",systemRouting.evidence());
             evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", focusedGallery.isEmpty()
+            evidence.put("fixture", SlrSystemRoutingProbe.requested()
+                    ? "isolated native System key/event/render/save-rejoin routing; test-only System eligibility and native Architect authority grant restored afterward; not an earned-unlock playthrough or full client acceptance"
+                    : focusedGallery.isEmpty()
                     ? "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect; the final native window fixture also restores its test-only System flag"
                     : "isolated flat survival world; exact selected gallery only, with the ordinary test-only native class and earned-state qualification fixtures; no complete client, reconnect or progression-playthrough acceptance claimed");
             evidence.put("human_visual_acceptance", "not_claimed");
@@ -5583,8 +5693,10 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
+            // Running/failure receipts must not manufacture a completion
+            // witness or repeatedly hash the archive at every client step.
             if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
-                evidence.put("slr_addon_runtime",com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
+                evidence.put("slr_addon_runtime",slrAddonCompletion);
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_gallery_color_evidence",galleryColorEvidence);
@@ -5645,6 +5757,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_sanctuary",SanctuaryClientProbe.evidence());
             evidence.put("monster_society",MonsterClientProbe.evidence());
             evidence.put("phone",PhoneClientProbe.evidence());
+            if(HunterLifeContactsClientProbe.requested()) evidence.put("hunterlife_contacts_ui",hunterLifeContacts.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             evidence.put("incident_operations_click_diagnostic",operationsClickDiagnostic);
             if (ModList.get().isLoaded("hunter_society")) {
@@ -5666,6 +5779,7 @@ public final class RenderedClientSmoke {
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
+            if(SlrAuraClientProbe.requested()) evidence.put("slr_aura_key_state", auraTrial.evidence());
             evidence.put("icon_visible_cells",iconCellEvidence);
             evidence.put("society_visible_textures",societyFrameEvidence);
             if (current != null) evidence.put("current_step", current.name());

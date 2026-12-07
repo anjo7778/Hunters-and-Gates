@@ -66,6 +66,17 @@ jobs:
           python tools/verify_slr_addon_trial.py --audit addon/slr-addon-trial.audit.json \
             --profile auras --source "$GITHUB_SHA" --native-only > "$RUNNER_TEMP/slr-auras-native.json"
           cat "$RUNNER_TEMP/slr-auras-native.json"
+      - name: Retain native XML and exact family evidence even if strict verification fails
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-auras-native-evidence-${{ github.sha }}
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/family-evidence.json
+            addon/build/slr-addon-gametest-*/gametest-results.xml
+            addon/build/slr-addon-gametest-*/family-evidence.json
+          if-no-files-found: warn
       - name: Retain verified regression receipt only
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:

@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.integration.revive.mixin",
+  "plugin": "com.huntersandgates.integration.revive.mixin.McaCrimeReviveMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["McaCrimePlayerReviveMixin"],
+  "injectors": {"defaultRequire": 1}
+}

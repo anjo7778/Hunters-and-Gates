@@ -26,6 +26,18 @@ config="huntersgates.food.mixins.json"
 config="huntersgates.korean_presser.mixins.json"
 requiredMods=["korean_food"]
 
+[[mixins]]
+config="huntersgates.mca_revive.mixins.json"
+requiredMods=["mcacrime", "playerrevive"]
+
+[[mixins]]
+config="huntersgates.mca_population.mixins.json"
+requiredMods=["mca", "hunter_society"]
+
+[[mixins]]
+config="huntersgates.hunterlife.mixins.json"
+requiredMods=["hunterbond", "hunter_society"]
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"

@@ -15,7 +15,10 @@ public final class SlrAddonRuntimeProof {
 
     public static Map<String, Map<String, String>> verify(String stage) {
         String expected = System.getProperty("huntersgates.slrAddonRuntimeProof", "");
-        if (expected.isEmpty()) return Map.of();
+        if (expected.isEmpty()) {
+            HunterLifeMcaPolicyProof.verify(stage, Map.of());
+            return Map.of();
+        }
         var result = new LinkedHashMap<String, Map<String, String>>();
         try {
             for (String entry : expected.split(";", -1)) {
@@ -51,6 +54,7 @@ public final class SlrAddonRuntimeProof {
                 com.mojang.logging.LogUtils.getLogger().info(
                         "HG_SLR_ADDON_RUNTIME stage={} id={} version={} sha256={}", stage, id, version, actual);
             }
+            HunterLifeMcaPolicyProof.verify(stage, result);
             return Map.copyOf(result);
         } catch (Exception error) {
             throw new IllegalStateException("SLR addon runtime proof failed at " + stage, error);

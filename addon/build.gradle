@@ -39,6 +39,13 @@ def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoo
 // Local, independently reviewed SHA-256 values are required; never infer a hash
 // from a listing or add a trial binary to managed delivery.
 def slrAddonTrial = providers.gradleProperty('slrAddonTrial').getOrElse('off')
+def hunterLifeMcaPolicy = providers.gradleProperty('hunterLifeMcaPolicy').getOrElse('off')
+if (!(hunterLifeMcaPolicy in ['off', 'preserve-hg-owners', 'preserve-owned-population']))
+    throw new GradleException('Unknown isolated HunterLife MCA policy.')
+if (hunterLifeMcaPolicy != 'off' && !(slrAddonTrial in ['hunterlife', 'both', 'hunterlife-providers', 'hunterlife-mca', 'hunterlife-crime']))
+    throw new GradleException('The MCA policy requires an explicit trial containing its exact reviewed provider.')
+def hunterLifePolicySuffix = hunterLifeMcaPolicy == 'off' ? '' :
+        hunterLifeMcaPolicy == 'preserve-hg-owners' ? '-mca-policy' : '-mca-owned-population'
 def hunterLifeDiagnosticRoles = [
         'hunterlife-providers': ['mca-crime', 'restaurants-and-taverns', 'playerrevive', 'creativecore', 'minecraft-comes-alive-reborn', 'brewin-and-chewin', 'refurbished-furniture', 'framework', 'staged-food'],
         'hunterlife-revive': ['playerrevive', 'creativecore'],
@@ -59,11 +66,11 @@ if (slrTrialAudit != null && (slrTrialAudit.schema != 1 ||
         slrTrialAudit.approvedForRuntime != false || slrTrialAudit.managedPackChanged != false ||
         slrTrialAudit.nativeGameplayPassed != false))
     throw new GradleException('Invalid isolated SLR audit receipt.')
-// Do not enable combined trials until the independent profiles qualify.
-if (slrAddonTrial == 'both')
-    throw new GradleException('Combined Auras/HunterLife runtime remains blocked pending independent acceptance.')
+// A combined qualification loads both exact candidates plus the same recursively
+// audited HunterLife graph. It remains confined to disposable test launchers.
+def includesHunterLife = slrAddonTrial in ['hunterlife', 'both']
 def hunterLifeTrialDir = providers.gradleProperty('hunterLifeTrialDir').orNull
-if ((hunterLifeTrialDir != null) != (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic))
+if ((hunterLifeTrialDir != null) != (includesHunterLife || hunterLifeDiagnostic))
     throw new GradleException('HunterLife requires a dedicated verified dependency trial directory.')
 def slrAddonCandidates = []
 slrAddonFiles.each { role, filename ->
@@ -98,7 +105,7 @@ slrAddonFiles.each { role, filename ->
         throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
     }
 }
-if (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic) {
+if (includesHunterLife || hunterLifeDiagnostic) {
     def dir = file(hunterLifeTrialDir)
     def pin = new JsonSlurper().parse(file('hunterlife-dependency-trial.audit.json'))
     def receipt = new JsonSlurper().parse(new File(dir, 'trial-metadata.json'))
@@ -116,9 +123,14 @@ if (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic) {
         if (!slrAddonCandidates.isEmpty() || allMods.any { it.projectID == pin.hunter.projectID ||
                 it.filename.equalsIgnoreCase(pin.hunter.filename) || it.modId == 'hunterbond' })
             throw new GradleException('Provider diagnostics must exclude HunterLife itself.')
-    } else if (slrAddonCandidates.size() != 1 ||
-            slrAddonCandidates[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile)
-        throw new GradleException('Use the HunterLife JAR from the verified trial directory.')
+    } else {
+        def hunterCandidates = slrAddonCandidates.findAll { it.role == 'HunterLife' }
+        if (hunterCandidates.size() != 1 ||
+                hunterCandidates[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile ||
+                hunterCandidates[0].sha256 != pin.hunter.sha256 || hunterCandidates[0].size != pin.hunter.size ||
+                hunterCandidates[0].modIds.toSet() != pin.hunter.modIds.keySet().toSet())
+            throw new GradleException('Use the exact HunterLife JAR from the verified trial directory.')
+    }
     def selectedProviders = hunterLifeDiagnostic ?
             pin.dependencies.findAll { it.role in hunterLifeDiagnosticRoles[slrAddonTrial] } : pin.dependencies
     if (hunterLifeDiagnostic) {
@@ -178,6 +190,9 @@ def slrAddonTrialKey = slrAddonTrialEnabled ? slrAddonTrial + '-' + MessageDiges
 // Optional local diagnosis reuses selected real gallery scenarios. Its receipt
 // is deliberately not a complete client acceptance result.
 def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
+def slrSystemRoutingOnly = providers.gradleProperty('slrSystemRoutingOnly').map { it.toBoolean() }.getOrElse(false)
+if (slrSystemRoutingOnly && (!fullPackRuntime || clientSmokeGallery != null || slrAddonTrialEnabled))
+    throw new GradleException('Focused native System routing requires the original full pack without other candidate trials.')
 if (clientSmokeGallery != null && clientSmokeGallery.trim().isEmpty()) {
     throw new GradleException('clientSmokeGallery requires one or more exact gallery ability IDs.')
 }
@@ -211,10 +226,11 @@ def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find 
 if (clientSmokeGallery != null && shaderTestRuntime) {
     throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
 }
-def smokeDirectory = slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
+def smokeDirectory = slrSystemRoutingOnly ? 'slr-routing-client-' + slrSystemPresentation : slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
         slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
+smokeDirectory += hunterLifePolicySuffix
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
@@ -278,11 +294,11 @@ def phase4CurrencyTests = currencyTestsOnly && fullPackRuntime && cityRuntime &&
 if ((currencyCandidate || taczCandidate != null) &&
         (foodRuntime || foodTestsOnly || currencyRuntime || currencyTestsOnly))
     throw new GradleException('Keep optional candidate trials separate from food and currency runtime fixtures.')
-if ((slrAddonTrialEnabled || slrSlsPresentationTrial) && (withoutSociety || cityRuntime || transportRuntime || foodRuntime || foodTestsOnly ||
+if ((slrAddonTrialEnabled || slrSlsPresentationTrial || slrSystemRoutingOnly) && (withoutSociety || cityRuntime || transportRuntime || foodRuntime || foodTestsOnly ||
         currencyRuntime || currencyTestsOnly || currencyCandidate || taczCandidate != null ||
         shaderTestRuntime || clientSmokeGallery != null || currencyBackend != 'preserve'))
     throw new GradleException('First qualify SLR addons against the unchanged full pack, separately from other experimental runtimes.')
-def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey + hunterLifePolicySuffix : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
         currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
@@ -482,6 +498,7 @@ neoForge {
             systemProperty 'huntersgates.phase4CurrencyTests', phase4CurrencyTests.toString()
             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
             systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
+            systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
             gameDirectory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         }
         godAcquisitionGameTest {
@@ -522,6 +539,8 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
             systemProperty 'huntersgates.slrSystemPresentation', slrSystemPresentation
+            systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
+            systemProperty 'huntersgates.slrSystemRoutingOnly', slrSystemRoutingOnly.toString()
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
@@ -771,13 +790,31 @@ def prepareCurrencyEnvironment = { File directory, String selectedBackend = curr
     selection.text = '# Explicit disposable test selection; production preserves saved world authority.\n[worldCurrency]\nbackend = "' + selectedBackend + '"\n'
 }
 
+def prepareMcaTrialPolicy = { File directory ->
+    def source = System.getenv('GITHUB_SHA') ?: ''
+    if (!(source ==~ /[a-f0-9]{40}/)) throw new GradleException('MCA policy evidence requires the exact source commit in GITHUB_SHA.')
+    def mca = slrAddonCandidates.findAll { it.modIds == ['mca'] }
+    if (mca.size() != 1) throw new GradleException('MCA policy requires its one reviewed loaded archive.')
+    directory.parentFile.mkdirs()
+    // Refuse existing directories: retain original failed worlds and evidence.
+    providers.exec {
+        workingDir rootProject.projectDir.parentFile
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                'tools/prepare_hunterlife_mca_policy.py', '--policy', hunterLifeMcaPolicy,
+                '--directory', directory.absolutePath, '--source-commit', source,
+                '--mca-jar', mca[0].artifact.absolutePath
+    }.result.get().assertNormalExitValue()
+}
+
 def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     dependsOn verifyTaczCandidate
     doLast {
         def directory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
-        directory.mkdirs()
+        if (hunterLifeMcaPolicy != 'off') {
+            prepareMcaTrialPolicy(directory)
+        } else directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
         new File(directory, 'food-runtime.json').delete()
@@ -809,11 +846,12 @@ tasks.named('runGameTestServer').configure {
 }
 // Only these two existing disposable runners are authorized to load trial
 // dependencies; no normal client, server, specialized world or release run.
-if (slrAddonTrialEnabled || slrSlsPresentationTrial) {
+if (slrAddonTrialEnabled || slrSlsPresentationTrial || slrSystemRoutingOnly) {
     // Reject unauthorized run tasks before their preparation tasks can touch
     // any unrelated test directory.
     gradle.taskGraph.whenReady { graph ->
-        def allowed = hunterLifeDiagnostic ? ['runGameTestServer'] : slrSlsPresentationTrial && !slrAddonTrialEnabled ? ['runClientSmoke'] : ['runGameTestServer', 'runClientSmoke']
+        def allowed = hunterLifeDiagnostic || hunterLifeMcaPolicy == 'preserve-hg-owners' ? ['runGameTestServer'] :
+                (slrSystemRoutingOnly || slrSlsPresentationTrial && !slrAddonTrialEnabled) ? ['runClientSmoke'] : ['runGameTestServer', 'runClientSmoke']
         if (graph.allTasks.any { it.project == project && it.name.startsWith('run') && !(it.name in allowed) })
             throw new GradleException('SLR addon/presentation trial supports only its disposable test launchers.')
     }
@@ -1115,8 +1153,12 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
         def directory = layout.buildDirectory.dir(smokeDirectory).get().asFile
-        delete directory
-        directory.mkdirs()
+        if (hunterLifeMcaPolicy != 'off') {
+            prepareMcaTrialPolicy(directory)
+        } else {
+            delete directory
+            directory.mkdirs()
+        }
         prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         copy {
             from layout.buildDirectory.dir('city-pack-fixture')

@@ -1,0 +1,124 @@
+package com.huntersandgates.command;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.WorldClockDomains;
+import com.huntersandgates.integration.IntegrationPerformance;
+import com.huntersandgates.integration.IntegrationTickMetrics;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.huntersandgates.transport.service.TransportReadiness;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+/** Operator-only, non-mutating integration diagnostics. Never attempts repair. */
+@EventBusSubscriber(modid = HuntersGates.ID)
+public final class IntegrationCommands {
+    private IntegrationCommands() {}
+
+    @SubscribeEvent public static void register(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("hgintegration")
+                .requires(source -> source.hasPermission(2))
+                .executes(ctx -> status(ctx.getSource()))
+                .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
+                .then(Commands.literal("clock").executes(ctx -> clock(ctx.getSource())))
+                .then(Commands.literal("performance").executes(ctx -> performance(ctx.getSource())))
+                .then(Commands.literal("city")
+                        .then(Commands.argument("country", IntegerArgumentType.integer(0, 31))
+                                .then(Commands.argument("city", IntegerArgumentType.integer(0, 8))
+                                        .executes(ctx -> city(ctx.getSource(), new SiteKey(
+                                                IntegerArgumentType.getInteger(ctx, "country"),
+                                                IntegerArgumentType.getInteger(ctx, "city")))))))
+                .then(Commands.literal("facility")
+                        .then(Commands.argument("id", StringArgumentType.greedyString())
+                                .executes(ctx -> facility(ctx.getSource(), StringArgumentType.getString(ctx, "id"))))));
+    }
+
+    private static int status(CommandSourceStack source) {
+        var audit = WorldInfrastructureRegistry.audit(source.getServer().overworld());
+        info(source, "Infrastructure identity audit (not gameplay acceptance): modern=" + audit.modernActive()
+                + ", countries=" + audit.countries() + ", logical cities=" + audit.logicalCities()
+                + ", published city sites=" + audit.physicalSites() + ", reserved facilities=" + audit.facilities()
+                + ", planned road edges=" + audit.roadEdges());
+        if (!audit.issues().isEmpty()) {
+            audit.issues().forEach(issue -> source.sendFailure(Component.literal(issue.name())));
+            return 0;
+        }
+        info(source, audit.modernActive() ? "Published plan identities agree; native service checks are separate."
+                : "No inconsistent published links detected. Full modern infrastructure is not active.");
+        return 1;
+    }
+
+    private static int performance(CommandSourceStack source) {
+        var observed = IntegrationPerformance.snapshot(source.getServer());
+        if (observed.isEmpty() || observed.get().sampledTicks() == 0)
+            return fail(source, "No completed integration work samples in the current window.");
+        var metrics = observed.get();
+        info(source, "Integration work only (not whole-server MSPT/TPS): " + metrics.sampledTicks()
+                + "/" + IntegrationTickMetrics.WINDOW_TICKS + " observed ticks; latest=" + metrics.latestTick()
+                + "; mean=" + millis(metrics.meanNanos()) + " ms; max=" + millis(metrics.maxNanos()) + " ms");
+        info(source, "Ticks above advisory 10 ms observation target: " + metrics.aboveSoftTarget()
+                + ". No automatic throttling.");
+        for (var domain : metrics.domains())
+            info(source, domain.domain() + ": " + domain.sampledTicks() + " ticks, " + domain.calls()
+                    + " calls, mean=" + millis(domain.meanNanos()) + " ms, max=" + millis(domain.maxNanos()) + " ms");
+        return 1;
+    }
+    private static String millis(long nanos) {
+        return String.format(java.util.Locale.ROOT, "%.3f", nanos / 1_000_000.0);
+    }
+
+    private static int clock(CommandSourceStack source) {
+        var level = source.getServer().overworld();
+        var time = WorldClockDomains.routines(level.getGameTime(), level.getDayTime());
+        int minute = time.solar().civilMinute();
+        info(source, "Elapsed native ticks=" + time.elapsed().ticks() + ", transport seconds="
+                + time.elapsed().transportSeconds() + ", routine poll slot=" + time.pollSlot());
+        info(source, "Native solar time=" + time.solar().dayTime() + ", solar routine part=" + time.dayPart()
+                + ", dial minute of day=" + minute);
+        info(source, "Society chronology, calendar dates and historical receipts retain their own source units.");
+        return 1;
+    }
+
+    private static int transport(CommandSourceStack source) {
+        var status = TransportReadiness.providers(source.getServer().overworld());
+        info(source, "Road provider=" + status.roadProvider() + ", construction plan=" + status.roadPlan());
+        info(source, "Native rail/ferry/air provider=" + status.nativeProvider() + ", network ready=" + status.nativeReady());
+        info(source, status.nativeStatus());
+        info(source, "Provider status is not a route, seat, boarding or arrival guarantee.");
+        return 1;
+    }
+
+    private static int city(CommandSourceStack source, SiteKey id) {
+        var city = WorldInfrastructureRegistry.city(source.getServer().overworld(), id);
+        if (city.isEmpty()) return fail(source, "No published country record for this city ID.");
+        var c = city.get();
+        info(source, c.id().countryId() + ":" + c.id().cityId() + " " + c.name() + " "
+                + c.x() + "," + c.z() + " radius=" + c.radius() + " " + c.admission());
+        return 1;
+    }
+
+    private static int facility(CommandSourceStack source, String id) {
+        var view = WorldInfrastructureRegistry.facility(source.getServer().overworld(), id);
+        if (view.isEmpty()) return fail(source, "No facility with that saved ID.");
+        var f = view.get().facility();
+        info(source, f.id() + " " + f.kind().label() + " " + f.identity()
+                + " entrance=" + f.entrance().toShortString() + " " + view.get().readiness());
+        info(source, "Commissioned means historical construction proof, not live safety or entry permission.");
+        return 1;
+    }
+
+    private static void info(CommandSourceStack source, String message) {
+        source.sendSuccess(() -> Component.literal(message), false);
+    }
+    private static int fail(CommandSourceStack source, String message) {
+        source.sendFailure(Component.literal(message));
+        return 0;
+    }
+}

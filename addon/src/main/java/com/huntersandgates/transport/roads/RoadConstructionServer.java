@@ -1,14 +1,14 @@
 package com.huntersandgates.transport.roads;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.worldgen.WorldCityServer;
-import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
+import com.huntersandgates.worldgen.CityStreetProviders;
 import com.mojang.serialization.Codec;
-import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -50,18 +50,17 @@ public final class RoadConstructionServer {
     /** Only the full-world coordinator may authorize a missing checkpoint before spawn. */
     public static void initialize(ServerLevel level, boolean freshAuthorized) {
         CountryServer.requireThread(level.getServer()); ACTIVE.remove(level); RoadFurnitureServer.clear(level);
-        if (!Level.OVERWORLD.equals(level.dimension()) || !LostCitiesIntegration.available())
+        if (!Level.OVERWORLD.equals(level.dimension()) || !CityStreetProviders.available())
             throw new IllegalStateException("Road construction requires the reviewed city runtime in the Overworld");
         var graph = RoadNetworkServer.planFor(level).orElseThrow(); var geometry = WorldCityServer.planFor(level).orElseThrow();
         var terrain = WorldCityServer.terrainFor(level).orElseThrow(); var infrastructure = InfrastructureServer.planFor(level).orElseThrow();
         var factory = new SavedData.Factory<RoadConstructionSavedData>(RoadConstructionSavedData::unreadableFile, RoadConstructionSavedData::load, null);
         var saved = level.getDataStorage().get(factory, RoadConstructionSavedData.NAME);
-        boolean fileExists = Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(RoadConstructionSavedData.NAME + ".dat"));
+        boolean fileExists = SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"), RoadConstructionSavedData.NAME);
         if (saved == null && fileExists) saved = RoadConstructionSavedData.unreadableFile();
         if (saved == null && !freshAuthorized) throw new IllegalStateException("Existing worlds cannot acquire physical roads by loading a missing file");
         if (saved != null && !saved.healthy()) throw new IllegalStateException("Physical-road checkpoint is unreadable and preserved");
-        var streets = LostCitiesStreetReservations.create(level.getSeed(), level.dimension().location().toString(),
-                LostCitiesIntegration.selectedProfile(level), geometry, terrain, graph);
+        var streets = CityStreetProviders.selected(level).localStreets(level.getSeed(), geometry, terrain, graph);
         var access = RoadAccessPlanner.create(graph, streets, infrastructure, terrain.countries(), terrain);
         RoadConstructionPlan plan; RoadFurniturePlan furniture; Diagnostics diagnostics;
         if (saved == null) {

@@ -7,6 +7,8 @@ import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.currency.WorldCredits;
+import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -75,19 +77,19 @@ public final class TransportService {
     /** Read-only verified public endpoint and route policy for exact phone
      * reservations. No remote chunk loads or route construction. */
     public static boolean publicPassengerStop(ServerPlayer player,InfrastructurePlan.Facility facility){
-        if(facility==null||!InfrastructureServer.isReady(player.server.overworld(),facility.id()))return false;
+        if(facility==null||!WorldInfrastructureRegistry.facility(player.server.overworld(),facility.id())
+                .map(view->view.matchesCommissioned(facility)).orElse(false))return false;
+        return publicPassengerAccess(player,facility);
+    }
+    private static boolean publicPassengerAccess(ServerPlayer player,InfrastructurePlan.Facility facility){
         var city=CityLifeService.state(player.server);var p=city==null?null:city.property(facility.id());
         return p!=null&&p.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
                 &&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));
     }
     public static boolean publicPassengerRoute(ServerPlayer player,TransportState state,InfrastructurePlan plan,Route r){
-        if(!TransportState.publicPassengerRoute(r)||!r.equals(state.route(r.id()))||!state.available(r))return false;
-        if(nativeMode(r.mode())){
-            if(!ModList.get().isLoaded("mtr")||!RailInfrastructureServer.nativeReady(player.server.overworld()))return false;
-        }else if(!ModList.get().isLoaded("automobility"))return false;
-        var from=plan.facility(r.origin()).orElse(null);var to=plan.facility(r.destination()).orElse(null);
-        return publicPassengerStop(player,from)&&publicPassengerStop(player,to)
-                &&(state.options().internationalTravel()||from.countryId()==to.countryId());
+        if(TransportReadiness.publicRoute(player.server.overworld(),state,plan,r)!=TransportReadiness.Reason.ELIGIBLE)return false;
+        var from=plan.facility(r.origin()).orElseThrow();var to=plan.facility(r.destination()).orElseThrow();
+        return publicPassengerAccess(player,from)&&publicPassengerAccess(player,to);
     }
     /** Validate the exact displayed legs rather than searching a new path
      * after consent. A public booking never consumes a charter or rescue route. */
@@ -117,11 +119,8 @@ public final class TransportService {
                 return unavailable("A route, transfer or access permission changed.");
             // Historical construction proof is checked without generating
             // or forcing chunks. Actual road movement still owns live safety.
-            if(!nativeMode(r.mode())){
-                var path=roadPath(player.serverLevel(),r);
-                if(path==null||!RoadConstructionServer.isReady(player.serverLevel(),path.points()))
-                    return unavailable("The exact road is not commissioned.");
-            }
+            if(!nativeMode(r.mode())&&!TransportReadiness.roadCommissioned(player.serverLevel(),r))
+                return unavailable("The exact road is not commissioned or its saved identity changed.");
             long next=TransportState.departure(arrival,r.interval());if(depart<0)depart=next;
             arrival=next+r.duration();fare+=r.fare();previous=r.destination();
         }
@@ -391,7 +390,7 @@ public final class TransportService {
 
     /** Called by a native walking owner only after the exact actor reaches the real destination. */
     /** Pauses with the saved Minecraft clock; rentals and daily salaries retain their Society-day clock. */
-    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return Math.max(0,server.overworld().getGameTime()/20);}
+    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return new WorldClockDomains.Elapsed(server.overworld().getGameTime()).transportSeconds();}
 
     public static boolean completeWalk(MinecraftServer server,Actor actor,UUID tripId){
         CountryServer.requireThread(server);var state=state(server);Trip trip=state==null?null:state.trip(tripId);
@@ -445,13 +444,17 @@ public final class TransportService {
         return new TripResult(true, "Vehicle purchased and registered. Collect it at the selected garage.", id);
     }
 
+    /** Retained entry point for existing consumers; the event projection owns the same saved ledger. */
     public static void setIncidentRoadClosure(MinecraftServer server,UUID source,net.minecraft.core.BlockPos center,int radius,boolean closed) {
+        applyIncidentRoadEvent(server, closed
+                ? new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadClosure(source,center.getX(),center.getZ(),Math.clamp(radius,0,256))
+                : new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadRelease(source));
+    }
+    public static void applyIncidentRoadEvent(MinecraftServer server,com.huntersandgates.integration.WorldIntegrationEvent.RoadEvent event) {
         var state=state(server);if(state==null)return;
-        if(!closed){state.clearIncidentClosures(source);SocietyServices.changed(server);return;}
-        int bounded=Math.clamp(radius,0,256);
-        for(int z=Math.floorDiv(center.getZ()-bounded,256);z<=Math.floorDiv(center.getZ()+bounded,256);z++)
-            for(int x=Math.floorDiv(center.getX()-bounded,256);x<=Math.floorDiv(center.getX()+bounded,256);x++)state.closeRoad("incident/"+source+"/cell/"+x+"/"+z,true);
-        SocietyServices.changed(server);
+        long before=state.changes();
+        IncidentRoadProjection.apply(state,event);
+        if(state.changes()!=before)SocietyServices.changed(server);
     }
     public static TripResult configure(ServerPlayer player,int trafficDensity,boolean internationalTravel) {
         if(!player.hasPermissions(2)&&!player.server.isSingleplayerOwner(player.getGameProfile()))return fail("Only the world owner or an operator may change transport policy.");

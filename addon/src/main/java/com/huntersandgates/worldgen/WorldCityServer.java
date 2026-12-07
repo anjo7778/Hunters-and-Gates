@@ -1,10 +1,10 @@
 package com.huntersandgates.worldgen;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -88,7 +88,7 @@ public final class WorldCityServer {
         var factory = new SavedData.Factory<WorldCitySavedData>(
                 WorldCitySavedData::unreadableFile, WorldCitySavedData::load, null);
         WorldCitySavedData saved = storage.get(factory, WorldCitySavedData.NAME);
-        boolean checkpointFileExists = Files.exists(root.resolve("data").resolve(WorldCitySavedData.NAME + ".dat"));
+        boolean checkpointFileExists = SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"), WorldCitySavedData.NAME);
         if (saved == null && checkpointFileExists) saved = WorldCitySavedData.unreadableFile();
         // A failed writer may have changed CARVERS blocks. Refuse this schema-3
         // world before any fallback, including a missing optional native runtime.

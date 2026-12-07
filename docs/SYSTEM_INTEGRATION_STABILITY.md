@@ -1,0 +1,297 @@
+# System integration and stability — INT-01 foundation
+
+This is an additive source candidate, not a runtime release. Start from the reviewed
+main snapshot `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`. Do not replace active pack pins, publish, activate,
+rewrite existing saves, force-push, or merge feature candidates merely because a
+rehearsal is clean.
+
+## Existing foundations to retain
+
+- `CountryState` / `CountryServer` own country identities and approved footprints.
+  The current Lost Cities integration already supplies physical generation behind
+  a narrow, opt-in adapter; see LOST_CITIES_ADAPTER.md and CITY_GENERATION_POLICY.md.
+- `RoadNetworkPlan`, `RoadNetworkSavedData`, `RoadNetworkServer` and the existing
+  transport services are the road/transport boundary to inventory, not replace.
+- `CityLifeState`, `CityLifeService`, `CityFreightService`, `TransportHunterBridge`,
+  `SocietyServices` and native Society bridges already represent shared state and
+  service connections. Establish exact write ownership before changing them.
+- SLR retains native player progression and skills; Epic Fight/WoM retain native
+  combat behavior. Existing native transactions, saved identity, optional-mod
+  absence tests, exact dependency locks and RELEASING.md remain authoritative.
+
+## Candidate source lanes observed December 4, 2026
+
+These are investigation pointers, not approved merges or an exhaustive queue.
+Re-fetch each head and its ancestry before a rehearsal; choose consolidated
+successors, not every historical diagnostic PR.
+
+| Lane | PR | Observed head | Admission notes |
+| --- | --- | --- | --- |
+| Phase 6 | #206 | 60b78010071ae6f75c6512a1f1bd585a65ec01c9 | Report says 19/21 passed; two failures |
+| Phase 7 | #204 | 84af7c384c2b57bcd900e2de42418f002b2f9e2b | Draft; reconcile against accepted Phase 6 |
+| Food/Credits | #200 | 2abcac58c6f1dd71192695641b52b9aff8454bac | Draft; report says 22/28 passed; preserve funded payments |
+| Phase 8 | #195 | f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d | Draft telemetry baseline |
+| Monster intelligence | #191 | 83562e17fb9e3d9db0e40a70f3bdaa21220bad2d | Draft; #194 is stacked on this |
+| NPC locomotion | #194 | b3dcdaf111b0031fc2b457a9f3165af9f42c7974 | Draft; preserve native movement |
+| Story/voice | #203 | b3a1fdeac34661d946db7d116f7c6df9c21b4f05 | Draft |
+| Destruction | #202 | c0f6bb774800a52933dbfd9d45f1d100bf6057ae | Draft; opt-in, funded restoration |
+| Sans V2 | #205 | 74dc3791872db3564f1394d2f32d61771326c15b | Draft; stacked on #196 |
+
+## Fast preflight
+
+Run from a full local checkout using Python 3.11+ and Git with merge-tree
+--write-tree support:
+
+```sh
+python tools/integration_preflight.py
+python -m unittest discover -s tests -p test_integration_preflight.py -v
+python tools/integration_preflight.py --base BASE_SHA --source FIRST_SHA --source SECOND_SHA
+```
+
+Replace the uppercase placeholders with reviewed, fetched, full 40-character
+commit SHAs. The order is explicit; no moving branch names, network fetches,
+pushes, index writes or checkout changes. Git writes unreferenced trees and
+synthetic commits locally, so this is not read-only at the object database
+level. A conflict or dependency/mixin contract error stops the queue. A clean
+report binds the exact candidate tree, but does not authorize a merge.
+Existing compatibility CI discovers the new Python tests automatically; existing
+native, optional-mod absence, rendered, packaging, release and activation gates
+remain mandatory and unchanged. This tool does not configure GitHub rulesets,
+merge queues, or run Minecraft.
+
+## Integration development sequence and completion criteria
+
+| ID | Work | Status at introduction |
+| --- | --- | --- |
+| INT-01 | Map owners, live candidates, conflicts; rehearse exact merges | Initial source inventory + preflight |
+| INT-02 | Specify stable domain interfaces and prohibit duplicate writers; inventory call sites | Open |
+| INT-03 | Reuse persisted identities through a query facade, no second ledger | Open |
+| INT-04 | City provider/transport contract: stable sites, roads, ports, airports, rail, elevation, connectivity | Open |
+| INT-05 | Typed owner-thread events; bounded delivery, idempotency, no reentrant mutation | Open |
+| INT-06 | Exact dependency adapters and present/absent/version gates | Open |
+| INT-07 | Shared time/schedule contracts; preserve native timetable semantics and pause | Open |
+| INT-08 | Versioned migration, save/reopen and safe failure with backups | Open |
+| INT-09 | Measure shared tick budgets; bounded chunk loads and scheduler fairness | Open |
+| INT-10 | Read-only diagnostics with reason codes, owner and affected identities | Open |
+| INT-11 | Layered regression matrix and exact candidate tree CI receipts | Initial static gate only |
+| INT-12 | Combined native/rendered/Windows verification, review, release then separate activation | Open |
+
+## Coordinator rules
+
+Freeze the main SHA and selected source heads; rehearse before building. Reuse
+already accepted code and avoid duplicated mixin entries, registrations,
+transaction owners and saved stores. Review semantic overlap even after a clean
+Git merge. A change to any source or the candidate tree invalidates its earlier
+acceptance; never aggregate successes from different trees. Track baseline
+failures as failures, not waived checks. Run affected fast tests, complete
+source tests, native GameTests with optional providers present and absent,
+rendered journeys, save/reopen and existing release gates on the exact tree.
+Stop on failure; keep evidence and add a regression reproducer. Never reduce
+assertions or timeout bounds to obtain a green result.
+
+Priority pilot: city and transport. Inventory current provider assumptions and
+publish a versioned city-site/infrastructure query contract over the actual
+existing owners. Test current provider, replacement provider and absent
+provider on deterministic new-world fixtures; check endpoint readiness and
+connected paths before scheduling paid vehicle/freight travel, preserve
+existing saves, and then run original full physical journeys. Never create
+synthetic success tickets, teleport passengers, or claim an abstract route is
+a traversable native route.
+
+## INT-02 / INT-04 — city street provider seam
+
+The initial implementation routes `RoadNetworkServer`, `InfrastructureServer`
+and `RoadConstructionServer` through the provider-neutral `CityStreetProvider`
+contract. `CityStreetProviders` selects the reviewed Lost Cities adapter only
+when its original exact-version readiness gate succeeds. The owned vs selected
+profile distinction, native policy digest, original sampling, country IDs,
+road/facility save formats, and construction completion checks are retained.
+No new runtime or fallback is activated; no physical route is inferred from
+planning hints. Unit fixtures exercise immutable bounded hints, exact-policy
+rejection, and an alternate pure provider feeding the existing road planner.
+Native present/absent, generated terrain, road/facility save-reopen and complete
+rendered travel acceptance remain required on the combined source.
+
+Remaining provider coupling includes WorldCityServer's actual generation and
+profile binding, ModernWorldServer activation, feature protection, native street
+materialization and the creation UI. A second production generator needs its
+own reviewed adapter, frozen saved policy and physical-generation verification;
+this seam alone does not make existing worlds portable. Do not alter the saved
+fingerprint to admit an incompatible generator. INT-02 and INT-04 are partial.
+
+## INT-03 / INT-10 — initial registry and read-only diagnostics
+
+`WorldInfrastructureRegistry` exposes current country/city IDs and admission,
+original facility IDs/UUIDs and exact entrance geometry, and reserved versus
+historically commissioned facilities. It reads only already published owners;
+no second SavedData, chunk requests, caches, or repair side effects. The native
+public passenger stop authorization now verifies the current commissioned
+facility against the expected geometry before its unchanged property and access
+checks. `WorldPlanAudit` reports missing modern components and mismatched country,
+city, terrain, road, facility and construction fingerprints; a disabled or legacy
+world is not misreported as a completed modern world.
+
+Operator commands in a candidate build: `/hgintegration status`,
+`/hgintegration city <country> <city>`, `/hgintegration facility <id>`.
+These are on-demand observations, not live route or safety certification. Native
+rail, air/ferry runtime readiness, other registry domains, diagnostics UI,
+performance telemetry and present/absent native proof remain open. Do not
+publish a new runtime until original acceptance and exact-tree verification pass.
+
+## INT-04 / INT-06 / INT-10 — registered public transport readiness
+
+`TransportReadiness` centralizes the public registered passenger admission
+checks: route ownership and availability, current infrastructure fingerprint,
+commissioned endpoints, international policy and optional native engine.
+`NativePassengerLink` binds the exact MTR link and direction to its current
+network digest, endpoints, country, distance and mode. The existing rail owner
+indexes this immutable projection during initialization, shares the same mode
+selection with registration, and does not invent a second ledger. Existing
+public property permission checks, native network readiness, tickets, prices,
+payments and boarding remain in their original owners. At exact road booking,
+check the path's fingerprint, endpoints and distance even when the geometry
+cache already has a path, then require the original historical construction
+proof. General provisioned journeys, medical, freight and private vehicles
+retain their previous admission contracts; these changes do not claim to
+complete their integration. `/hgintegration transport` reports provider and
+network readiness without creating Society data or generating chunks. Unit
+fixtures cover all native public modes and stale route identity. Native
+present/absent, actual public journey and save/reopen acceptance remain open.
+
+## INT-05 — first typed cross-system events
+
+An initial synchronous, server-thread-only event route connects the existing
+city incident owner to the existing transport closure owner. Immutable closure
+and release messages carry the saved incident UUID; closure coordinates and
+radius are bounded. The existing budgeted incident reconciliation and immediate
+native resolution paths publish current policy. There is no separate durable
+queue or event ledger, no new scheduler, no payment or rescue mutation, and no
+asynchronous replay. The transport owner atomically reconciles its own existing
+source-scoped closure keys; repeated identical policy changes no revision,
+capacity failure cannot leave partial closures, and release cannot erase another
+incident or manual closure. Preserve the compatibility entry point for other
+branches. Tests cover all existing incident types, current-status projection,
+overlapping owners, duplicate reconciliation, negative/extreme coordinates and
+capacity failure. Other event consumers (news, destruction, guilds, economy,
+future producers) remain to be integrated with their own idempotent owner
+contracts. No native acceptance or combined feature qualification is implied.
+
+This increment is stacked on the frozen PR #207 head to avoid invalidating its
+queued CI. Do not merge this stack to main before the combined tree qualifies.
+
+## INT-05 — history subscriber and exact current-source observations
+
+The same typed event boundary now carries current incident-stage observations
+and cumulative paid repair observations to the existing city chronicle owner.
+The consumer resolves the saved incident or repair UUID again, requires the
+current infrastructure binding and exact current society cycle, and compares
+all observed facts with that source. Existing chronicle IDs, deduplication,
+public visibility, physical memorial checks, failure isolation and paid repair
+logic remain authoritative. The owner still observes the same stages before
+and after its bounded incident pass and the same reconstruction observations;
+no new historical events are manufactured or intermediate stages backfilled.
+No new subscriber dispatches hunters, charges funds, creates damage, or changes
+story timing. Unit fixtures exercise stale stage, resolution, identity, clock,
+skipped repair and exact cumulative progress. Native verification remains open;
+standalone news, guild, economy and destruction candidates are not yet merged.
+
+## INT-07 — shared existing time-domain conversions
+
+The existing Living Time expansion branch was inspected at
+`fba9dd3096e442c272e2e8c451460bbcbe536a8b`; its `LivingTimeServer`, saved calendar,
+exact fractional phase position and `EcologyDayAnchor` remain the future
+calendar authorities. Do not create a competing calendar or import that
+branch's other progression features as part of this increment.
+
+`WorldClockDomains` labels existing elapsed ticks, native solar dial and
+legacy Society service-cycle conversions. Transport seconds, civilian routine
+poll slots, solar routine choices, service-cycle clamping and no-Society
+country fallback now delegate to the shared contract. All existing units and
+persisted fields retain their meaning. Native MTR simulation/render clock,
+active cooldowns, native Society chronology, historical event source cycles,
+ecology anchors and personal story conditions are not rewritten. Solar zero
+still means 06:00; midnight is 18,000 solar units. `/hgintegration clock`
+observes elapsed and solar values without reading/initializing Society saves.
+Tests cover original boundaries, extreme inputs, slow/frozen sun, time-of-day
+edits and separation of source domains.
+
+The chosen 60/35/5/5-minute calendar (126,000 completed ticks at nominal
+20 TPS) is implemented separately in Living Time, not activated here. The
+combined tree still needs the Living Time adapter, exact save migration,
+monotonic calendar schedule watermark policy, native day/rate tests, and
+full transport and story regression evidence. The original elapsed poll slot
+is deliberately preserved, including its response cadence on a slow sun;
+future calendar settlement is not a reinterpretation of that saved value.
+This isolated follow-up branch is based on the exact event candidate and is
+not a release or a new active pack. Keep existing acceptance runs undisturbed.
+
+## INT-08 — preserve recovery evidence before fresh initialization
+
+The existing domain-specific codecs and SavedData owners remain authoritative.
+The first recovery increment introduces `SaveCheckpointGuard` for country,
+physical city, road graph, facilities, physical road, rail, water survey,
+monster society, modern activation and both generation quarantine/oracle
+boundaries. If the owner cannot decode its checkpoint, a primary `.dat`,
+recovery `.dat_old` or indeterminate filesystem result cannot authorize fresh
+initialization. A missing modern activation with surviving full-modern dependent
+checkpoints now stops instead of falling back to city-only generation. Failure
+markers also remain authoritative. No original checkpoint is restored, deleted,
+rewritten or given a new schema by this guard; legitimate absent data retains
+existing owner policy. Tests cover absent/primary/recovery and orphan dependent
+paths. Actual native load/save and crash-recovery verification remain required.
+This is not a blanket schema migration or support for downgrading worlds.
+
+### Offline backup before migration
+
+From the reviewed source checkout, with Minecraft and any external world editor
+closed, run:
+
+```sh
+python tools/world_backup.py create PATH_TO_WORLD NEW_BACKUP_DIRECTORY
+python tools/world_backup.py verify NEW_BACKUP_DIRECTORY
+```
+
+The destination must not exist and must be outside the source world. The tool
+requires the existing Minecraft session lock, uses a nonblocking native file
+lock, excludes only the root transient session.lock, refuses symbolic links
+and reparse points, copies primary and recovery records with all other world
+files, and checks source and destination SHA-256 inventories. A failed copy
+has no valid success manifest. It never updates pack pins or restores a save.
+The manifest is a file-integrity receipt, not proof that all schemas are
+compatible or that an interrupted migration can be resumed. Local filesystems
+and a stopped world are required; external writers that ignore the session lock
+are not supported. The copy is not a crash-atomic filesystem snapshot.
+Windows lock compatibility with the actual Minecraft process, native legacy
+save migration and the eventual Test Studio backup integration require their
+own acceptance. Verify the copy and test the candidate on a disposable copy
+of the world before any production adoption.
+
+## INT-09 / INT-10 — cross-domain performance baseline and budget contract
+
+Phase 8 PR #195 at `f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` already owns
+regional sweep/reconciliation/lag telemetry. Retain its original measurements,
+`/huntersimulation status`, continuity tests, and source-specific acceptance;
+that older tested tree is not proof for this combined branch. This increment
+intentionally does not alter its regional collector or regional scheduler.
+
+`IntegrationPerformance` measures the existing disjoint Society growth, life,
+civic, commerce, city, transport ledger, workshop, history, monster ecology,
+road furniture, road traffic, recovery, native network and native journey work.
+The fixed 120-server-tick ring is per running server, excludes the current
+partial tick, expires old samples, drops the prior epoch on tick wrap/reset,
+and avoids counting nested callbacks twice. Absent optional providers produce
+no observations for their missing work. `/hgintegration performance` reports
+covered sample counts, mean/max measured domain and combined work, and counts
+above a provisional 10 ms observation target. That is an advisory diagnostic,
+not a tuned capacity limit, not whole-server MSPT/TPS, and not a reason to skip
+native tasks. No metrics are saved and server shutdown clears the session.
+
+`SimulationWorkBudget` centralizes the existing Society eight-item work limit
+and the city 1–16 item, 1 ms shared soft slice. Facility, civilian and business
+queues keep their existing order and at least one visit each when nonempty.
+Incidents, reconstruction, freight, training and native motion retain their
+original execution and caps. Tests cover window expiry, wrap/reset, missing
+domains, duplicate samples, independent sessions, overflow and minimum queue
+progress. Actual workload measurements, cross-domain budget admission,
+loaded/offscreen transition verification, larger population testing and native
+performance regressions remain mandatory before introducing adaptive limits.

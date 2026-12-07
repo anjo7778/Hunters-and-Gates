@@ -1,11 +1,12 @@
 package com.huntersandgates.country;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -73,6 +74,14 @@ public final class CountryServer {
         REGIONAL_METRICS.computeIfAbsent(server, ignored -> new RegionalSimulationMetrics()).record(sample);
     }
 
+    /** Query only the existing published owner; never load or initialize a save. */
+    public static java.util.Optional<List<Country>> publishedCountries(MinecraftServer server) {
+        requireThread(server);
+        var saved = ACTIVE.get(server);
+        return saved == null || !saved.healthy() ? java.util.Optional.empty()
+                : java.util.Optional.of(saved.state().countries());
+    }
+
     public static CountrySavedData data(MinecraftServer server) {
         requireThread(server);
         CountrySavedData existing = ACTIVE.get(server);
@@ -94,7 +103,7 @@ public final class CountryServer {
                 () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);
         CountrySavedData data = storage.get(factory, CountrySavedData.NAME);
         if (data == null) {
-            if (Files.exists(root.resolve("data").resolve(CountrySavedData.NAME + ".dat"))) {
+            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"), CountrySavedData.NAME)) {
                 data = CountrySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
             } else {
@@ -234,7 +243,7 @@ public final class CountryServer {
         else {
             long started = System.nanoTime();
             long before = saved.state().changes();
-            long observedCycle = server.overworld().getGameTime() / 24000;
+            long observedCycle = new WorldClockDomains.Elapsed(server.overworld().getGameTime()).legacyCountryCycle();
             long advanceStarted = System.nanoTime();
             int processed = saved.state().advance(observedCycle, 16,
                     System.nanoTime() + RegionalSimulationMetrics.SOFT_BUDGET_NANOS);

@@ -55,8 +55,15 @@ def receipt():
             else:
                 details.update(physical_endpoints=2, remaining_ticks=380,
                                production_draws=["sans:bounded_corridor_apertures"])
-        result["screenshots"][name] = {"filename": name + ".png", "source_ability": source,
-            "sha256": hashlib.sha256(name.encode()).hexdigest(), "world_frame": index + 1, "family_phase": details}
+        frame = {"filename": name + ".png", "source_ability": source,
+                 "sha256": hashlib.sha256(name.encode()).hexdigest(), "world_frame": index + 1}
+        if index == 0:
+            frame.update(family_screen=details,
+                         screen_class="com.huntersandgates.families.sans.client.SansControlScreen",
+                         viewpoint="actual production family management screen")
+        else:
+            frame["family_phase"] = details
+        result["screenshots"][name] = frame
     return result
 
 
@@ -71,15 +78,30 @@ class JudgmentAuthorityEvidenceTests(unittest.TestCase):
             verify_judgment_authority(bad)
 
     def phase(self, result, index=1):
-        return result["screenshots"][CAPTURES[index]]["family_phase"]
+        return result["screenshots"][CAPTURES[index]]["family_screen" if index == 0 else "family_phase"]
 
     def test_explicit_synthetic_history_with_five_actual_payments_is_accepted_as_presentation_only(self):
         self.assertEqual(verify_judgment_authority(self.good),
                          {"captures": 9, "paid_sources": 5, "progression_playthrough": False})
         self.assertTrue(set(CAPTURES).issubset(REQUIRED))
-        self.assertTrue(all(len(frame["family_phase"]) <= 16 for frame in self.good["screenshots"].values()))
+        self.assertTrue(all(len(self.phase(self.good, index)) <= 16 for index in range(len(CAPTURES))))
         self.assertEqual(len(self.phase(self.good, 1)), 16)
         self.assertEqual(len(self.phase(self.good, 6)), 16)
+
+    def test_original_capture_kinds_cannot_be_missing_swapped_or_ambiguous(self):
+        menu = CAPTURES[0]
+        world = CAPTURES[1]
+        self.reject(lambda r: r["screenshots"][menu].pop("family_screen"))
+        self.reject(lambda r: r["screenshots"][world].pop("family_phase"))
+        self.reject(lambda r: r["screenshots"][menu].update(family_phase=self.phase(r, 0)))
+        self.reject(lambda r: r["screenshots"][world].update(family_screen=self.phase(r, 1)))
+        self.reject(lambda r: r["screenshots"][menu].update(screen_class="unrelated.Screen"))
+        self.reject(lambda r: r["screenshots"][menu].update(viewpoint="normal third-person"))
+        def swap(r, name, old, new):
+            frame = r["screenshots"][name]
+            frame[new] = frame.pop(old)
+        self.reject(lambda r: swap(r, menu, "family_screen", "family_phase"))
+        self.reject(lambda r: swap(r, world, "family_phase", "family_screen"))
 
     def test_every_frame_and_its_order_are_required(self):
         for name in CAPTURES:

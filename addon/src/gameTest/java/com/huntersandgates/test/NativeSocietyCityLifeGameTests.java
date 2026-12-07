@@ -2030,7 +2030,11 @@ public final class NativeSocietyCityLifeGameTests {
         }
         /** Explicit test-only reservation for fixtures which must not reuse a
          * remote native inventory when the GameTest grid origin is recycled. */
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,BlockPos fixtureOrigin,FacilityKind...additional)throws Exception{
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,BlockPos fixtureOrigin,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,false,additional);
+        }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
+                                                BlockPos fixtureOrigin,boolean timber,FacilityKind...additional)throws Exception{
             this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
             this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -2048,6 +2052,7 @@ public final class NativeSocietyCityLifeGameTests {
             for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
             var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
+            if(timber)plan=plan.withEmergencyTimber();
             var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());
             for(var facility:plan.facilities()){
                 for(int cx=Math.floorDiv(facility.footprint().minX(),16);cx<=Math.floorDiv(facility.footprint().maxX(),16);cx++)

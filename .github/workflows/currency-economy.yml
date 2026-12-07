@@ -15,6 +15,7 @@ concurrency:
 # This job cannot publish, activate a pack, update its delivery pins, or merge.
 jobs:
   native-credits:
+    name: native-credits (${{ matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:

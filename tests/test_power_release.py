@@ -275,6 +275,31 @@ class ReleaseTests(unittest.TestCase):
             files[name.replace(".", "/") + ".class"] = CLASS
         release.inspect_jar(make_jar(files, metadata), VERSION)
 
+    def test_every_bundled_native_mixin_rejects_duplicate_keys_and_class_entries(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        metadata = (resources / "META-INF/neoforge.mods.toml").read_text(encoding="utf-8").replace("${version}", VERSION)
+        files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
+        files[release.SLS_MIXIN_CLASS] = CLASS
+        files["com/huntersandgates/food/mixin/FoodExhaustionMixin.class"] = CLASS
+        for name in (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE):
+            files[name] = CLASS
+        lost = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
+        for name in [lost["plugin"]] + [lost["package"] + "." + item for item in lost["mixins"]]:
+            files[name.replace(".", "/") + ".class"] = CLASS
+        release.inspect_jar(make_jar(files, metadata), VERSION)
+        for name in sorted(release.REVIEWED_MIXIN_DECLARATIONS):
+            config = json.loads(files[name])
+            self.assertIn("required", config)
+            duplicate = '{"required": false,' + json.dumps(config)[1:]
+            with self.subTest(config=name, kind="duplicate JSON key"), self.assertRaisesRegex(
+                    release.ReleaseError, "Duplicate addon mixin configuration key"):
+                release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata), VERSION)
+            side = next(key for key in ("mixins", "client", "server") if config.get(key))
+            config[side].append(config[side][0])
+            with self.subTest(config=name, kind="duplicate native class"), self.assertRaisesRegex(
+                    release.ReleaseError, "Duplicate addon mixin class declaration"):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(config)}), metadata), VERSION)
+
     def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
         declarations = (
             'config="unexpected.mixins.json"',

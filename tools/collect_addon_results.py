@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
+from phase8_simulation_evidence import from_files as phase8_baseline
+from retain_native_observations import retain as retain_native_observations
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -120,6 +122,7 @@ def counts(files: list[Path]) -> dict:
 
 
 def collect(root: Path) -> dict:
+    root = root.resolve()
     build = root / "addon" / "build"
     output = root / "test-results" / "powers"
     output.mkdir(parents=True, exist_ok=True)
@@ -159,6 +162,12 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    # Keep compact original failure observations even when the complete native
+    # log exceeds the unchanged whole-log bound. This separate transcript never
+    # supplies or replaces XML, custody receipts, or any acceptance result.
+    for profile, folder in (("full", "gametest-world"), ("without-society", "gametest-without-society"),
+                            ("npc-aegis", "gametest-npc-aegis-acquisition")):
+        retain_native_observations(build / folder / "logs/latest.log", output / "native-observations", profile, root=root)
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"
@@ -170,10 +179,23 @@ def collect(root: Path) -> dict:
                 benchmark = json.loads(line.split("HG_POPULATION_BENCH ", 1)[1])
             except (ValueError, IndexError):
                 continue
+            if not isinstance(benchmark, dict):
+                continue
             if benchmark.get("schema") == 1 and benchmark.get("fixture") == "native_phase3_population":
                 result["population_benchmark"] = benchmark
                 (output / "population-benchmark.json").write_text(
                     json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
+    # This development-only baseline requires the exact population XML pass,
+    # matching source/run markers, current raw XML and bounded valid observations.
+    # An unverified report replaces any old summary; it grants no release gate.
+    try:
+        result["phase8_simulation"] = phase8_baseline(
+            native_log, build / "gametest-world" / "gametest-results.xml", result["commit"])
+    except (OSError, ValueError, TypeError, ET.ParseError) as error:
+        result["phase8_simulation"] = {"schema": 1, "status": "unverified", "error": str(error),
+                                       "whole_world_acceptance": False}
+    (output / "phase8-simulation-baseline.json").write_text(
+        json.dumps(result["phase8_simulation"], indent=2, allow_nan=False) + "\n", encoding="utf-8")
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

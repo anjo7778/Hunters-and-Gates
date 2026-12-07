@@ -1,0 +1,21 @@
+name: Diagnostic system integration journeys
+
+on:
+  push:
+    branches: ['diagnostic/system-integration-journey-20261207']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: system-integration-journey-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-rendered-journeys:
+    # Reuse the entire original preparation, native fixture, deadlines and
+    # independent reader. This isolated execution cannot certify the full
+    # 32-leaf Powers inventory or replace its compatibility receipt.
+    uses: ./.github/workflows/modern-world.yml
+    with:
+      journeys_only: true

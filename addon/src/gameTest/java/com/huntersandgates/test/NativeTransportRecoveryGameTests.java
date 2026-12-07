@@ -41,10 +41,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportRecoveryGameTests {
-    @GameTest(template = "empty", timeoutTicks = 2200, batch = "huntersgates_native_transport_recovery")
+    @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 2200, batch = "huntersgates_native_transport_recovery")
     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
         var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
-        helper.onEachTick(() -> {
+        Object[] suspendedRoad = {null}; long[] pausedClock = {-1};
+        long readinessStarted = System.nanoTime();
+        NativeFixtureReadiness.run(helper, "native_roadside_recovery", fixture::entityChunksReady, 2200, () -> {
             if (finished[0]) return;
             try {
                 if (!published[0]) {
@@ -53,7 +55,7 @@ public final class NativeTransportRecoveryGameTests {
                         if (wait == 1 || wait == 60 || wait == 120 || wait == 180) {
                             com.mojang.logging.LogUtils.getLogger().info("HG_ROADSIDE_RECOVERY_READINESS wait={} {}", wait, fixture.chunkReadinessObservation());
                         }
-                        if (wait >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
+                        if (wait >= 180) helper.fail("Native recovery fixture entity chunks did not become ready: " + NativeFixtureReadiness.describe(fixture.level, fixture.chunks, fixture.garage.groundY() + 1, readinessStarted));
                         return;
                     }
                     fixture.publish(helper); published[0] = true;
@@ -111,6 +113,19 @@ public final class NativeTransportRecoveryGameTests {
                     fixture.society.carrier.hg$setServices(replay.hg$getServices());
                     state = TransportService.state(fixture.level.getServer()); state.closeRoad(fixture.closedCell, true);
                     acceptedAt[0] = ticks[0];
+                    pausedClock[0] = TagParser.parseTag(state.vehicle(fixture.vehicle).nativeData()).getCompound("HuntersGatesRecovery").getLong("last");
+                    // Temporarily withhold the plan from the real readiness owner,
+                    // inside the original closure wait. Do not change game time,
+                    // physical blocks, the saved plan or the paid recovery duration.
+                    suspendedRoad[0] = fixture.roads.remove(fixture.level);
+                    helper.assertTrue(suspendedRoad[0] != null, "The native road plan was present at pickup");
+                }
+                if (acceptedAt[0] >= 0 && ticks[0] == acceptedAt[0] + 40) {
+                    var job = TagParser.parseTag(state.vehicle(fixture.vehicle).nativeData()).getCompound("HuntersGatesRecovery");
+                    helper.assertTrue(state.vehicle(fixture.vehicle).status() == VehicleStatus.RECOVERING
+                                    && job.getLong("elapsed") == 0 && job.getLong("last") > pausedClock[0],
+                            "Withheld road readiness advances only the saved observation clock, not tow progress");
+                    fixture.roads.put(fixture.level, suspendedRoad[0]); suspendedRoad[0] = null;
                 }
                 if (acceptedAt[0] >= 0 && ticks[0] == acceptedAt[0] + 80) {
                     helper.assertTrue(VehicleRecoveryService.status(fixture.owner.player, fixture.vehicle).elapsed() == 0
@@ -144,7 +159,7 @@ public final class NativeTransportRecoveryGameTests {
                 if (failure instanceof Error error) throw error;
                 throw new AssertionError(failure);
             }
-        });
+        }, () -> { finished[0] = true; fixture.close(); }, () -> NativeFixtureReadiness.describe(fixture.level, fixture.chunks, fixture.garage.groundY() + 1, readinessStarted));
     }
 
     static final class Fixture implements AutoCloseable {

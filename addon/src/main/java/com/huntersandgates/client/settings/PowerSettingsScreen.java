@@ -122,6 +122,10 @@ public final class PowerSettingsScreen extends Screen {
             if (isCreationDraft() && parent instanceof CreateWorldScreen world) CountryClient.openCreation(this, world);
             else CountryClient.openWorld(this);
         });
+        navigation(DestructionClient.ENTRY_LABEL, isCreationDraft() ? 4 : 6, () -> {
+            if (isCreationDraft() && parent instanceof CreateWorldScreen world) DestructionClient.openCreation(this, world);
+            else DestructionClient.openWorld(this);
+        });
         if (!isCreationDraft()) {
             navigation("Hunter society", 4, () -> SocietyClient.open(this));
             navigation("Controls", 5, () -> minecraft.setScreen(new com.huntersandgates.client.controls.ControlReviewScreen(this)));

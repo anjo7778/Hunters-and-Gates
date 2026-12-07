@@ -1,5 +1,7 @@
 # Phase 4 and completed Sans integration
 
+## Historical reconciliation through d720e76
+
 The Phase 4 PR52 head `27b62e85003325dd93fbe78502a89af59e8426e7`
 passed all eleven required powers jobs in run
 [47195332734](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47195332734),
@@ -46,3 +48,18 @@ only documentation, original release screenshots and root pack pins. The
 combined candidate preserves the now-active alpha.1 pin. No gameplay/build
 input changed from the locally tested `096b183d` runtime when incorporating
 that update; full combined CI and alpha.2 installed delivery remain required.
+
+## Current reconciliation with main 86bfb683
+
+The accepted main source is now
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15`. The independent Phase 6 release
+branch owns alpha.2, so Phase 4 targets **0.6.0-alpha.3**. The alpha.2 wording
+above records the earlier integration checkpoint, not the current release target.
+Its branch, source, tags and assets must not be overwritten.
+
+The combined candidate retains current main's implementation and the active
+alpha.1 pack pins. All twelve current powers leaves, workshop preflight/restart,
+public-byte verification, the new installed-pack server and Windows delivery
+checks remain required before activation. Focused fixture corrections and
+historical passes do not certify the complete current source. Features marked
+for later roadmap phases remain outside this work.

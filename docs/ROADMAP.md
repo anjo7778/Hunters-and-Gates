@@ -1541,6 +1541,20 @@ protected player property or silently erase possessions. Emergency response
 and recovery need to work without player intervention. Avoid puzzle-dependent
 dungeons and arbitrary unavoidable disasters in the player's property.
 
+**Phase 4.17 development update — dynamic destruction core.** The development
+branch adds opt-in supported attack damage, saved per-block ownership and edit
+conflicts, bounded registered-section collapse, actual gate-clearance checks
+and native-wallet repair sponsorship. The bridge uses existing city public
+funds and workshops when the world's city services are enabled and eligible.
+The feature branch integrates the accepted Phase 6 main source.
+See [the destruction guide](DYNAMIC_DESTRUCTION.md).
+Infrastructure downtime, civilian evacuation, physical rebuilding workers,
+property insurance/liability and distant city recovery remain follow-on
+integration; this does not mark Phase 4.17 complete. The initial core passed
+native tests with and without Hunter Society and independent rendered gameplay.
+Current source-specific integration results are tracked in
+[PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202).
+
 Add functional traffic lights/signals, road signs, street names and addresses,
 destination navigation, delivery services, freight trucks/trains/ships/air
 cargo where supported, towing, road closures and detours. Optional passports
@@ -1755,7 +1769,13 @@ not hidden potential or omniscient private data. Vehicle location or recall
 is limited to supported safe behavior, never arbitrary teleportation of
 other owners' vehicles.
 
-## 8. Large-scale simulation, optimization and integration â€” planned
+## 8. Large-scale simulation, optimization and integration — initial baseline in development
+
+The isolated [Phase 8 baseline](PHASE8_SIMULATION_BASELINE.md) begins with
+regional scheduling measurements, reproducible population evidence and native
+Hunter continuity checks. It preserves the existing simulation owners and
+processing limits. Large-population scaling, integrated Phase 6/7 acceptance,
+long-running world tests and release promotion remain pending.
 
 Performance and lifecycle correctness are cross-cutting acceptance
 requirements from the first implementation, not deferred until Phase 8.

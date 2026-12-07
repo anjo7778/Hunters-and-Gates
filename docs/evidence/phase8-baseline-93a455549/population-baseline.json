@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "status": "measured",
+  "source_commit": "93a455549c2c7ab4d65bd42c6720aefe61fbfe19",
+  "run_id": "3f7c9d9d-cacc-4e88-9b9d-ec300ac61833",
+  "native_case": "sustainednativecohortkeepsidentityresourcesworkandcleanupbounded",
+  "whole_world_acceptance": false,
+  "full_native_suite_acceptance": false,
+  "rendered_client_measured": false,
+  "scope": "Fixed 48 loaded Hunters, at most 24 hostiles, and 1,024 offscreen profiles",
+  "regional_window_scope": "Recent server-process phase executions; rare sweeps can precede this fixture",
+  "source_binding": "Fixture-declared commit matched to expected source; independent checkout receipt still required",
+  "benchmark": {
+    "schema": 1,
+    "fixture": "native_phase3_population",
+    "loaded_hunters": 48,
+    "hostile_limit": 24,
+    "offscreen_profiles": 1024,
+    "native_registered_rank": "B",
+    "native_mastery_level": 61,
+    "warmup_ticks": 120,
+    "active_ticks": 1200,
+    "sampled_active_ticks": 1200,
+    "warmup_ms": {
+      "max": 55.80697,
+      "p50": 3.682797,
+      "p95": 10.368701
+    },
+    "active_ms": {
+      "max": 367.485502,
+      "p50": 8.924282,
+      "p95": 25.351131
+    },
+    "native_daily_cycle_ms": 171.13046,
+    "native_daily_cycle_budgeted": false,
+    "max_offscreen_enrollments_per_tick": 32,
+    "country_profile_budget_per_tick": 16,
+    "max_country_registrations_per_tick": 16,
+    "offscreen_country_citizens": 1024,
+    "loaded_country_citizens": 48,
+    "loaded_uuid_and_country_location_proofs": 48,
+    "loaded_fixture_country": 15,
+    "duplicate_country_identities": 0,
+    "loaded_min": 48,
+    "loaded_max": 48,
+    "hostile_replacements": 36,
+    "native_guard_credits": 69,
+    "observed_custom_cooldown_advances": {
+      "sans": 58,
+      "lightning": 37,
+      "spirit_arsenal": 34,
+      "kinetic": 31
+    },
+    "peak_constructs": 44,
+    "peak_effects": 32,
+    "peak_runtime": 25,
+    "arena_preloaded_chunks": 25,
+    "additional_forced_chunks": 0,
+    "duplicate_presence_identities": 0,
+    "unearned_offscreen_outcomes": 0,
+    "npc_resource_refills": 0,
+    "fabricated_guard_charge": false,
+    "phase8": {
+      "schema": 1,
+      "source_commit": "93a455549c2c7ab4d65bd42c6720aefe61fbfe19",
+      "run_id": "3f7c9d9d-cacc-4e88-9b9d-ec300ac61833",
+      "started_epoch_ms": 1796321992183,
+      "measured_epoch_ms": 1796322008931,
+      "measured_game_time": 2476,
+      "window_capacity": 256,
+      "phase_soft_budget_nanos": 1000000,
+      "regional": {
+        "latest": {
+          "gameTime": 2475,
+          "mode": "NATIVE_SOCIETY",
+          "status": "RUNNING",
+          "sweepStarted": false,
+          "profilesProcessed": 16,
+          "profilesRemaining": 3875,
+          "citizensProcessed": 0,
+          "citizensRemaining": 0,
+          "citizenCount": 3920,
+          "observedCycle": 2,
+          "completedCycle": 2,
+          "workCycle": -1,
+          "sweepSetupNanos": 0,
+          "reconciliationNanos": 17456,
+          "countryAdvanceNanos": 1082,
+          "totalNanos": 21232
+        },
+        "totalSamples": 2475,
+        "reconciliationWorkSamples": 2288,
+        "countryAdvanceWorkSamples": 178,
+        "reconciliationSoftOverruns": 1,
+        "countryAdvanceSoftOverruns": 0,
+        "sweepSetup": {
+          "samples": 12,
+          "p50Nanos": 1236335,
+          "p95Nanos": 3973464,
+          "maxNanos": 3973464,
+          "meanNanos": 1492180.1666666667
+        },
+        "reconciliation": {
+          "samples": 256,
+          "p50Nanos": 17616,
+          "p95Nanos": 89705,
+          "maxNanos": 539029,
+          "meanNanos": 29101.15625
+        },
+        "countryAdvance": {
+          "samples": 256,
+          "p50Nanos": 511,
+          "p95Nanos": 1122,
+          "maxNanos": 60931,
+          "meanNanos": 1030.640625
+        },
+        "total": {
+          "samples": 256,
+          "p50Nanos": 20330,
+          "p95Nanos": 119319,
+          "maxNanos": 1963215,
+          "meanNanos": 50430.19140625
+        }
+      },
+      "latest_cycle_lag": 0,
+      "regional_window_scope": "server_process_recent_executions",
+      "independent_phase_windows": true,
+      "regional_total_includes_native_daily_cycle": false,
+      "regional_total_includes_player_registration": false,
+      "country_advance_includes_opening_day_sort": true,
+      "runtime": {
+        "vm_name": "OpenJDK 64-Bit Server VM",
+        "os_name": "Linux",
+        "java_version": "21.0.13.1",
+        "logical_processors": 2,
+        "os_arch": "amd64",
+        "max_heap_bytes": 2147483648
+      }
+    }
+  },
+  "original_log_sha256": "1082fa88977cdcb6c81c71e96dfbf07d5abebbdffd45a56394b0f84950d53624",
+  "original_xml_sha256": "728bc51ee5b60c4485385d30fae9fe1c2d0817986a768e1e28fc286fbfa21174"
+}

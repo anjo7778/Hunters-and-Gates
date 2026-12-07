@@ -1,8 +1,11 @@
 package com.huntersandgates.currency;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.mojang.logging.LogUtils;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
@@ -10,6 +13,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.DimensionDataStorage;
 
 /** Typed, bounded NBT; corrupt/future records remain preserved and cannot create replacement money. */
 public final class WorldCreditsSavedData extends SavedData {
@@ -28,6 +32,17 @@ public final class WorldCreditsSavedData extends SavedData {
         return ledger;
     }
     public boolean usable(CreditsLedger.Backend configured) { return healthy() && ledger.matches(configured); }
+    /** Existing or indeterminate checkpoints retain their owner; only established absence permits currency selection. */
+    public static WorldCreditsSavedData readExisting(DimensionDataStorage storage, Path dataDirectory) {
+        Objects.requireNonNull(storage); Objects.requireNonNull(dataDirectory);
+        var factory = new SavedData.Factory<WorldCreditsSavedData>(WorldCreditsSavedData::unreadableFile, WorldCreditsSavedData::load, null);
+        var saved = storage.get(factory, NAME);
+        if (saved == null && SaveCheckpointGuard.mayHaveCheckpoint(dataDirectory, NAME)) {
+            saved = unreadableFile();
+            storage.set(NAME, saved);
+        }
+        return saved;
+    }
     public static WorldCreditsSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         try {
             if (!tag.getAllKeys().equals(Set.of("schema", "unit", "legacy_policy", "backend", "revision", "accounts", "receipts"))

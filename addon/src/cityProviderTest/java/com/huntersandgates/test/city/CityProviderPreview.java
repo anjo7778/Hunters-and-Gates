@@ -1,0 +1,458 @@
+package com.huntersandgates.test.city;
+
+import com.google.gson.GsonBuilder;
+import com.mojang.serialization.JsonOps;
+import com.huntersandgates.country.CountryServer;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import com.huntersandgates.worldgen.provider.CityGenerationProviders;
+import com.huntersandgates.worldgen.provider.CityProviderBinding;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.logging.LogUtils;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BooleanSupplier;
+import me.daddychurchill.CityWorld.api.CityWorldAPI;
+import me.daddychurchill.CityWorld.api.LotInfo;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+/** Visible native generator audition. Never shipped; deliberately not full city acceptance. */
+@Mod(value="huntersgates_city_preview", dist=Dist.CLIENT)
+public final class CityProviderPreview {
+    private final Minecraft mc=Minecraft.getInstance();
+    private final Path output=mc.gameDirectory.toPath().resolve("provider-evidence");
+    private final List<Map<String,Object>> checks=new java.util.concurrent.CopyOnWriteArrayList<>(), frames=new java.util.concurrent.CopyOnWriteArrayList<>();
+    private final long started=System.nanoTime();
+    private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
+    private int ruralStage;
+    private boolean ruralCaptured;
+    private final long seed=Long.getLong("huntersgates.cityPreviewSeed",9L);
+    private int stage, worldFrames, captureAfter;
+    private long stepStart=started;
+    private long betaWarningSeen,lastCaptureReport;
+    private String phase="native title screen", capture;
+    private String lastScreen="";
+    private boolean finished,inputGuardChecked;
+    private CompletableFuture<?> operation;
+    private BlockPos city;
+    private record CityView(BlockPos center,LotInfo road){}
+    private record ResidenceView(LotInfo house,List<LotInfo> roads){}
+    private List<LotInfo> residentialRoads=List.of();
+    private volatile Vec3 viewTarget,viewLookTarget;
+    private volatile float viewYaw,viewPitch;
+    private volatile int viewVersion;
+    private int flightAcknowledgedVersion;
+    private List<LotInfo> lots=List.of();
+    private String folder;
+    private CityProviderBinding initialBinding;
+    private Object firstServer;
+    private String initialLotId;
+    private Map<String,Integer> furniture=Map.of();
+    private volatile Throwable asynchronousFailure;
+
+    public CityProviderPreview() {
+        if(!Boolean.getBoolean("huntersgates.cityProviderPreview"))
+            throw new IllegalStateException("The generator audition requires its isolated launch profile");
+        NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(this::render);
+        report("RUNNING",null);
+    }
+    private boolean joined(){return mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null;}
+    private void phase(String name){
+        checks.add(Map.of("step",phase,"elapsed_ms",(System.nanoTime()-stepStart)/1_000_000));
+        phase=name;stepStart=System.nanoTime();report("RUNNING",null);
+        LogUtils.getLogger().info("HG CITY PREVIEW [{}] {}",stage,name);
+    }
+    private void next(String name){stage++;phase(name);}
+    private void tick(ClientTickEvent.Post event){
+        if(finished)return;
+        try {
+            if(Boolean.getBoolean("huntersgates.cityPreviewOffscreen")&&!inputGuardChecked){
+                if(!((Object)mc.mouseHandler instanceof OffscreenInputGuard))throw new IllegalStateException("Required isolated pointer guard is absent");
+                inputGuardChecked=true;checks.add(Map.of("step","verified isolated local pointer guard"));
+            }
+            String screenClass=mc.screen==null?"none":mc.screen.getClass().getName();
+            if(!lastScreen.equals(screenClass)){lastScreen=screenClass;LogUtils.getLogger().info("HG CITY PREVIEW screen {}",screenClass);}
+            if(viewTarget!=null&&mc.player!=null&&flightAcknowledgedVersion!=viewVersion
+                    &&mc.player.position().distanceToSqr(viewTarget)<.25&&!mc.player.onGround()){
+                // A grounded LocalPlayer cancels Creative flight in its normal
+                // aiStep. Acknowledge once only AFTER its native aerial teleport
+                // has arrived and native collision reports it off the ground.
+                prepareClientFlight();flightAcknowledgedVersion=viewVersion;
+                checks.add(Map.of("step","acknowledged native airborne Creative view","view",viewVersion));
+            }
+            if(asynchronousFailure!=null)throw new IllegalStateException("Native server observation failed",asynchronousFailure);
+            if(System.nanoTime()-started>900_000_000_000L||System.nanoTime()-stepStart>240_000_000_000L)
+                throw new IllegalStateException("Preview deadline: "+phase);
+            if(screenClass.equals("org.mtr.screen.BetaWarningScreen")){
+                // Same pinned MTR acknowledgement as the existing full modern client fixture.
+                // Its ordinary Escape handler only permits closing after the displayed 20 seconds.
+                if(betaWarningSeen==0)betaWarningSeen=System.nanoTime();
+                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){
+                    var warning=mc.screen;warning.keyPressed(256,0,0);
+                    if(mc.screen!=warning)checks.add(Map.of("step","acknowledged native MTR beta warning after its required display"));
+                }
+                return;
+            }
+            if(capture!=null&&System.nanoTime()-lastCaptureReport>2_000_000_000L){
+                lastCaptureReport=System.nanoTime();report("RUNNING",null);
+            }
+            if(dismissKnownTutorial())return;
+            if(mc.screen instanceof ConfirmScreen screen &&
+                    (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||
+                     screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
+                click(Component.translatable("gui.yes").getString());return;
+            }
+            if(stage>=12&&mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen){
+                click(Component.translatable("selectWorld.backupJoinSkipButton").getString());return;
+            }
+            if(stage==0&&mc.screen instanceof TitleScreen&&mc.getOverlay()==null){
+                mc.getWindow().setTitle("HG CityWorld furnished-city TEST - separate disposable world");
+                CreateWorldScreen.openFresh(mc,new TitleScreen());next("select native finite-city preset");
+            }else if(stage==1&&mc.screen instanceof CreateWorldScreen screen){
+                var state=screen.getUiState();
+                state.setName((tellus?"HG-Tellus-CityWorld-Preview-":"HG-CityWorld-Preview-")+seed);folder=state.getTargetFolder();
+                state.setSeed(Long.toString(seed));state.setAllowCommands(true);
+                state.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
+                var key=ResourceKey.create(net.minecraft.core.registries.Registries.WORLD_PRESET,
+                        tellus?ResourceLocation.fromNamespaceAndPath("huntersgates","modern_city_terrain_trial"):
+                                ResourceLocation.fromNamespaceAndPath("huntersgates_city_preview","furnished"));
+                state.setWorldType(state.getNormalPresetList().stream().filter(t->t.preset()!=null&&t.preset().is(key)).findFirst().orElseThrow());
+                click(Component.translatable("selectWorld.create").getString());next("native city world generation");
+            }else if(stage==2&&joined()){
+                var level=mc.getSingleplayerServer().overworld();
+                if(!CityWorldAPI.isCityWorld(level))throw new IllegalStateException("Wrong actual chunk generator");
+                initialBinding=CityProviderServer.bindingFor(level).orElseThrow(()->new IllegalStateException("Native generator has no saved provider binding"));
+                if(!initialBinding.provider().equals("huntersgates:cityworld"))throw new IllegalStateException("Wrong selected provider");
+                operation=onServer(()->{if(tellus)validateGeographicOrigin(level,true);}).thenApplyAsync(ignored->{
+                    var center=CityWorldAPI.nearestCity(level,tellus?level.getSharedSpawnPos():BlockPos.ZERO,4096,120_000L).orElseThrow();
+                    var roads=CityWorldAPI.findLots(level,center,lot->lot.isRoad()&&lot.naturePercent()<.6,256,1,30_000L);
+                    if(roads.isEmpty())throw new IllegalStateException("No native downtown road for a clear camera");
+                    return new CityView(center,roads.getFirst());
+                });
+                next("bounded off-thread native city search");
+            }else if(stage==3&&operation.isDone()){
+                prepareClientFlight();
+                var view=(CityView)operation.join();city=view.center();
+                operation=onServer(()->positionDowntown(view.road()));next("native downtown chunks and framebuffer");
+            }else if(stage==4&&operation.isDone()&&joined()&&worldFrames>100){
+                operation.join();arm("downtown");next("capture downtown");
+            }else if(stage==5&&capture==null){
+                var level=mc.getSingleplayerServer().overworld();
+                operation=CompletableFuture.supplyAsync(()->{
+                    var homes=CityWorldAPI.findLots(level,city,lot->lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
+                    if(homes.isEmpty())throw new IllegalStateException("No actual residence within the bounded preview area");
+                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),lot->lot.isRoad()&&lot.naturePercent()<.6,128,8,30_000L);
+                    if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
+                    return new ResidenceView(house,List.copyOf(roads));
+                });
+                next("find actual residential interior plan");
+            }else if(stage==6&&operation.isDone()){
+                prepareClientFlight();
+                var residence=(ResidenceView)operation.join();lots=List.of(residence.house());residentialRoads=residence.roads();
+                operation=onServer(()->positionAtResidence(lots.getFirst()));
+                next("native residence and furniture blocks");
+            }else if(stage==7&&operation.isDone()&&joined()){
+                operation.join();arm("residential-interior");next("capture actual furnished residence");
+            }else if(stage==8&&capture==null){
+                prepareClientFlight();
+                operation=onServer(this::positionResidentialStreet);next("residential street view");
+            }else if(stage==9&&operation.isDone()&&joined()){
+                operation.join();arm("residential-street");next("capture street");
+            }else if(stage==10&&capture==null){
+                if(tellus&&!ruralCaptured){advanceRuralPreview();return;}
+                operation=onServer(()->{
+                    var lot=lots.getFirst();var level=player().serverLevel();
+                    if(CityWorldAPI.lotAtIfPlanned(level,lot.chunk().getMiddleBlockPosition(lot.streetLevel())).isEmpty())
+                        throw new IllegalStateException("Generated lot lost its native plan");
+                    initialLotId=CityGenerationProviders.forWorld(level).orElseThrow().peekLot(level,lot.chunk()).orElseThrow().id();
+                });next("final native metadata consistency");
+            }else if(stage==11&&operation.isDone()){
+                operation.join();firstServer=mc.getSingleplayerServer();
+                mc.level.disconnect();mc.disconnect(new TitleScreen());next("save and stop actual native server");
+            }else if(stage==12&&mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null){
+                mc.createWorldOpenFlows().openWorld(folder,()->{asynchronousFailure=new IllegalStateException("Actual saved preview could not reopen");});
+                next("rejoin exact saved city world");
+            }else if(stage==13&&joined()){
+                if(firstServer==mc.getSingleplayerServer())throw new IllegalStateException("Rejoin did not create a fresh native server");
+                var level=mc.getSingleplayerServer().overworld();
+                operation=CityGenerationProviders.forWorld(level).orElseThrow().planLot(level,lots.getFirst().chunk());
+                next("rebuild exact native lot metadata off thread after reopen");
+            }else if(stage==14&&operation.isDone()){
+                @SuppressWarnings("unchecked") var restored=(java.util.Optional<com.huntersandgates.worldgen.provider.CityGenerationProvider.Lot>)operation.join();
+                if(restored.isEmpty()||!restored.orElseThrow().id().equals(initialLotId))throw new IllegalStateException("Saved native lot identity changed after reopen");
+                prepareClientFlight();
+                operation=onServer(()->{
+                    var level=player().serverLevel();
+                    initialBinding.requireSame(CityProviderServer.bindingFor(level).orElseThrow());
+                    if(tellus)validateGeographicOrigin(level,false);
+                    var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve(CityProviderServer.CHECKPOINT+".dat");
+                    if(!Files.isRegularFile(file))throw new IllegalStateException("Provider checkpoint was not saved on disk");
+                    var nativeLot=CityGenerationProviders.forWorld(level).orElseThrow().peekLot(level,lots.getFirst().chunk());
+                    if(nativeLot.isEmpty())throw new IllegalStateException("Rejoined generated lot lost planned metadata");
+                    positionAtResidence(lots.getFirst());
+                    checks.add(Map.of("step","same-provider real disk-save and fresh native server rejoin","binding",initialBinding.toString(),"lot",nativeLot.orElseThrow().id(),"checkpoint",file.getFileName().toString()));
+                });next("verify actual reopened provider and furniture");
+            }else if(stage==15&&operation.isDone()){
+                operation.join();operation=onServer(this::positionResidentialStreet);next("park saved development preview on an actual clear street");
+            }else if(stage==16&&operation.isDone()&&atViewTarget()){
+                operation.join();finished=true;report("PREVIEW_COMPLETE",null);
+                mc.getWindow().setTitle("HG furnished-city PREVIEW complete - visual review, not full acceptance");
+                if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
+            }
+        }catch(Throwable error){
+            finished=true;
+            try(NativeImage failure=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+                Files.createDirectories(output);failure.writeToFile(output.resolve("failure.png"));
+            }catch(Exception captureFailure){error.addSuppressed(captureFailure);}
+            report("FAILED",error);LogUtils.getLogger().error("HG city preview failed",error);
+            if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
+        }
+    }
+    private void validateGeographicOrigin(ServerLevel level,boolean record){
+        var encoded=ChunkGenerator.CODEC.encodeStart(level.registryAccess().createSerializationContext(JsonOps.INSTANCE),
+                level.getChunkSource().getGenerator()).getOrThrow().getAsJsonObject();
+        if(!encoded.get("type").getAsString().equals("cityworld:hg_terrain")
+                ||!encoded.getAsJsonObject("terrain_delegate").get("type").getAsString().equals("tellus:earth"))
+            throw new IllegalStateException("The combined preview must retain its actual native Tellus terrain codec");
+        var provider=CityGenerationProviders.forWorld(level).orElseThrow();
+        var origin=provider.countryOrigin(level).orElseThrow();var spawn=level.getSharedSpawnPos();
+        var config=CountryServer.data(level.getServer()).state().config();
+        if(spawn.getX()!=origin.x()||spawn.getZ()!=origin.z()||config.originX()!=origin.x()||config.originZ()!=origin.z()
+                ||!provider.version().contains("hg.terrain.1"))
+            throw new IllegalStateException("Geographic spawn, saved country origin and terrain provider must agree");
+        if(record)checks.add(Map.of("step","validated native geographic city origin","codec","cityworld:hg_terrain","terrain_delegate","tellus:earth",
+                "origin",List.of(origin.x(),origin.z()),"spawn",List.of(spawn.getX(),spawn.getY(),spawn.getZ()),"provider_version",provider.version()));
+    }
+    private void advanceRuralPreview(){
+        if(ruralStage==0){
+            var level=player().serverLevel();
+            operation=CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(level,level.getSharedSpawnPos(),
+                    lot->!lot.isRoad()&&lot.naturePercent()>.95,1536,6,60_000L));
+            ruralStage=1;phase("find actual native rural terrain");return;
+        }
+        if(!operation.isDone())return;
+        if(ruralStage==1){
+            @SuppressWarnings("unchecked") var candidates=(List<LotInfo>)operation.join();
+            if(candidates.isEmpty())throw new IllegalStateException("No real rural terrain near the native geographic spawn");
+            prepareClientFlight();operation=onServer(()->positionAtRural(candidates));
+            ruralStage=2;phase("native geographic rural chunks");return;
+        }
+        operation.join();arm("rural-terrain");ruralCaptured=true;phase("capture native geographic landscape");
+    }
+    private void positionAtRural(List<LotInfo> candidates){
+        var level=player().serverLevel();
+        for(var lot:candidates){
+            var chunk=lot.chunk();level.getChunk(chunk.x,chunk.z);
+            int supported=0;var samples=new ArrayList<Map<String,Object>>();
+            for(int dz:new int[]{2,6,10,14})for(int dx:new int[]{2,6,10,14}){
+                int x=chunk.getMinBlockX()+dx,z=chunk.getMinBlockZ()+dz;
+                int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+                var at=new BlockPos(x,y-1,z);var block=level.getBlockState(at);
+                boolean dry=!block.isAir()&&block.getFluidState().isEmpty()&&level.getFluidState(at.above()).isEmpty();
+                if(dry)supported++;
+                samples.add(Map.of("x",x,"y",y,"z",z,"block",BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString(),"dry_support",dry));
+            }
+            if(supported<8)continue;
+            int x=chunk.getMinBlockX()+8,z=chunk.getMinBlockZ()+8;
+            int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+            checks.add(Map.of("step","observed native geographic ground","chunk",List.of(chunk.x,chunk.z),"supported_columns",supported,"samples",samples));
+            setView(new Vec3(x+.5,Math.min(y+35,level.getMaxBuildHeight()-8),z+.5),new Vec3(x+48.5,y+8,z+48.5));
+            return;
+        }
+        throw new IllegalStateException("Native rural candidates have no observed dry geographic support");
+    }
+    private boolean dismissKnownTutorial(){
+        String name=mc.screen==null?"":mc.screen.getClass().getName();
+        boolean society=name.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen");
+        boolean system=name.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
+        if(!society&&!system)return false;
+        // Existing pinned full-client fixture: session-only native LATER, never disable prompts.
+        var screen=mc.screen;int width=Math.min(society?560:590,screen.width-36),height=Math.min(society?300:318,screen.height-36);
+        int left=(screen.width-width)/2,top=(screen.height-height)/2,bw=(width-44-16)/3;
+        if(!screen.mouseClicked(left+14+bw+8+bw/2.0,top+height-29,0)||mc.screen==screen)
+            throw new IllegalStateException("Pinned tutorial Later handler failed: "+name);
+        checks.add(Map.of("step","postponed known native tutorial in disposable session","screen",name));
+        return true;
+    }
+    private ServerPlayer player(){
+        return mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
+    }
+    private CompletableFuture<Void> onServer(Runnable task){
+        return CompletableFuture.runAsync(task,mc.getSingleplayerServer());
+    }
+    private void positionAtResidence(LotInfo lot){
+        var level=player().serverLevel();int x=lot.chunk().getMinBlockX(),z=lot.chunk().getMinBlockZ(),y=lot.streetLevel();
+        var counts=new LinkedHashMap<String,Integer>();var furnishings=new ArrayList<BlockPos>();var eyes=new ArrayList<BlockPos>();BlockPos eye=null;
+        // Read the original generated room. No furnishing, carving, or block injection by this fixture.
+        for(int yy=y+1;yy<=Math.min(y+14,level.getMaxBuildHeight()-3);yy++)for(int zz=z;zz<z+16;zz++)for(int xx=x;xx<x+16;xx++){
+            var pos=new BlockPos(xx,yy,zz);var state=level.getBlockState(pos);
+            String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            if(id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
+                {counts.merge(id,1,Integer::sum);furnishings.add(pos.immutable());}
+            if(yy<=y+14&&xx>=x+3&&xx<=x+12&&zz>=z+3&&zz<=z+12&&state.isAir()&&level.getBlockState(pos.above()).isAir()
+                    &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eyes.add(pos.immutable());
+        }
+        eyes.sort(java.util.Comparator.<BlockPos>comparingInt(at->roomClearance(level,at)).reversed());
+        if(!eyes.isEmpty())eye=eyes.getFirst();
+        if(counts.isEmpty()||eye==null)throw new IllegalStateException("Residence has no observed furniture/safe room: "+lot+" "+counts);
+        boolean firstObservation=furniture.isEmpty();
+        if(firstObservation)furniture=Map.copyOf(counts);
+        else if(!furniture.equals(counts))throw new IllegalStateException("Actual residence furniture changed across save/rejoin");
+        Vec3 chosen=Vec3.atBottomCenterOf(eye),look=null;double best=-1;
+        var choices=new ArrayList<BlockPos>();
+        for(int floor=y+1;floor<=y+14;floor++){
+            final int floorY=floor;
+            choices.addAll(eyes.stream().filter(at->at.getY()==floorY).limit(4).toList());
+        }
+        for(var at:choices)for(var furnitureAt:furnishings){
+            var foot=Vec3.atBottomCenterOf(at);var from=foot.add(0,player().getEyeHeight(),0);var target=Vec3.atCenterOf(furnitureAt);double distance=from.distanceTo(target);
+            if(distance<2||distance>7||target.subtract(from).horizontalDistance()<2)continue;
+            var hit=level.clip(new ClipContext(from,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
+            if(hit.getType()!=HitResult.Type.BLOCK||!hit.getBlockPos().equals(furnitureAt))continue;
+            String furnishing=BuiltInRegistries.BLOCK.getKey(level.getBlockState(furnitureAt).getBlock()).toString();
+            double score=roomClearance(level,at)+Math.min(distance,4)*2+(furnishing.endsWith("_bed")?24:furnishing.contains("bookshelf")?8:0);
+            if(score>best){best=score;chosen=foot;look=target;}
+        }
+        if(look==null)look=chosen.add(3,player().getEyeHeight(),3);
+        if(firstObservation)checks.add(Map.of("step","observed original residence furniture","blocks",furniture,"lot",lot.toString(),"eye",BlockPos.containing(chosen).toShortString()));
+        setView(chosen,look);
+    }
+    private int roomClearance(ServerLevel level,BlockPos at){
+        int score=0;
+        for(int[] d:new int[][]{{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}})
+            for(int n=1;n<=4;n++){var next=at.offset(d[0]*n,0,d[1]*n);if(!level.getBlockState(next).isAir()||!level.getBlockState(next.above()).isAir())break;score++;}
+        return score;
+    }
+    private List<Vec3> clearRoadPositions(LotInfo road){
+        var level=player().serverLevel();var chunk=road.chunk();level.getChunk(chunk.x,chunk.z);
+        var result=new ArrayList<Vec3>();
+        for(int z=chunk.getMinBlockZ()+1;z<chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX()+1;x<chunk.getMaxBlockX();x++){
+            int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);var foot=new BlockPos(x,y,z);
+            if(BuiltInRegistries.BLOCK.getKey(level.getBlockState(foot.below()).getBlock()).toString().equals("roads:asphalt")
+                    &&level.getBlockState(foot).isAir()&&level.getBlockState(foot.above()).isAir())result.add(new Vec3(x+.5,y,z+.5));
+        }
+        return result;
+    }
+    private void positionDowntown(LotInfo road){
+        var ground=clearRoadPositions(road).stream().min(java.util.Comparator.comparingDouble(at->at.distanceToSqr(Vec3.atCenterOf(road.chunk().getMiddleBlockPosition(road.streetLevel()))))).orElseThrow(()->new IllegalStateException("No real clear Roads column for downtown"));
+        double y=Math.min(player().serverLevel().getMaxBuildHeight()-8,ground.y+60);
+        var target=new Vec3(city.getX()+.5,ground.y+18,city.getZ()+.5);
+        if(Math.abs(target.x-ground.x)+Math.abs(target.z-ground.z)<64)target=ground.add(64,18,64);
+        setView(new Vec3(ground.x,y,ground.z),target);
+    }
+    private void positionResidentialStreet(){
+        var house=lots.getFirst();var level=player().serverLevel();
+        Vec3 chosen=null,look=null;double best=Double.MAX_VALUE;int candidates=0;
+        for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
+            double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
+            double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<8||distance>60)continue;
+            candidates++;
+            // Native vanilla terrain can put the real road above lot.streetLevel.
+            // Read the actual pavement height and aim at the original facade above
+            // it, rather than tracing into the road or a foreground lamp.
+            for(int rise:new int[]{3,6,10}){
+                var target=new Vec3(centerX,Math.max(house.streetLevel()+4,foot.y+rise),centerZ);
+                var hit=level.clip(new ClipContext(foot.add(0,player().getEyeHeight(),0),target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
+                if(hit.getType()!=HitResult.Type.BLOCK||hit.getBlockPos().getX()<house.chunk().getMinBlockX()-2
+                        ||hit.getBlockPos().getX()>house.chunk().getMaxBlockX()+2||hit.getBlockPos().getZ()<house.chunk().getMinBlockZ()-2
+                        ||hit.getBlockPos().getZ()>house.chunk().getMaxBlockZ()+2)continue;
+                double score=distance+rise*.15;
+                if(score<best){best=score;chosen=foot;look=target;}
+            }
+        }
+        if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", lot="+house);
+        setView(chosen,look);
+    }
+    private void prepareClientFlight(){
+        if(mc.player==null||!mc.player.isCreative()||!mc.player.getAbilities().mayfly)
+            throw new IllegalStateException("The native camera must retain its ordinary Creative flight permission");
+        // Set the same local ability and send the same packet as ordinary
+        // Creative flight before requesting the server-side camera pose.
+        mc.player.getAbilities().flying=true;mc.player.onUpdateAbilities();
+    }
+    private void setView(Vec3 foot,Vec3 look){
+        var p=player();if(!p.gameMode.isCreative())throw new IllegalStateException("The native preview must retain its selected Creative mode");
+        var delta=look.subtract(foot.add(0,p.getEyeHeight(),0));float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
+        p.getAbilities().flying=true;p.onUpdateAbilities();p.connection.teleport(foot.x,foot.y,foot.z,yaw,pitch);
+        viewTarget=foot;viewLookTarget=look;viewYaw=yaw;viewPitch=pitch;viewVersion++;
+    }
+    private boolean atViewTarget(){return !(mc.player==null||viewTarget==null||mc.player.position().distanceToSqr(viewTarget)>.25||Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-viewYaw))>2||Math.abs(mc.player.getXRot()-viewPitch)>2);}
+    private boolean viewChunksReady(){
+        if(mc.level==null||viewTarget==null||viewLookTarget==null)return false;
+        int x=net.minecraft.util.Mth.floor(viewTarget.x)>>4,z=net.minecraft.util.Mth.floor(viewTarget.z)>>4;
+        for(int dz=-3;dz<=3;dz++)for(int dx=-3;dx<=3;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
+        x=net.minecraft.util.Mth.floor(viewLookTarget.x)>>4;z=net.minecraft.util.Mth.floor(viewLookTarget.z)>>4;
+        for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
+        return true;
+    }
+    private void arm(String name){capture=name;captureAfter=worldFrames+60;}
+    private void render(RenderLevelStageEvent event){
+        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL)return;
+        worldFrames++;
+        if(finished||capture==null||mc.screen!=null||mc.level==null)return;
+        if(!atViewTarget()||!viewChunksReady()){captureAfter=worldFrames+60;return;}
+        if(worldFrames<captureAfter)return;
+        try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+            Files.createDirectories(output);var name=capture;var path=output.resolve(name+".png");image.writeToFile(path);
+            var colors=new java.util.HashSet<Integer>();for(int y=0;y<image.getHeight();y+=13)for(int x=0;x<image.getWidth();x+=13)colors.add(image.getPixelRGBA(x,y));
+            if(colors.size()<40)throw new IllegalStateException("Framebuffer lacks scene detail: "+name);
+            frames.add(Map.of("name",name,"file",path.getFileName().toString(),"sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))),"colors",colors.size(),"frame",worldFrames,"player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()),"camera_position",List.of(mc.gameRenderer.getMainCamera().getPosition().x,mc.gameRenderer.getMainCamera().getPosition().y,mc.gameRenderer.getMainCamera().getPosition().z),"yaw",mc.player.getYRot(),"pitch",mc.player.getXRot()));
+            capture=null;report("RUNNING",null);
+        }catch(Throwable error){asynchronousFailure=error;}
+    }
+    private List<AbstractWidget> widgets(List<? extends GuiEventListener> roots){
+        var result=new ArrayList<AbstractWidget>();for(var root:roots){if(root instanceof AbstractWidget widget)result.add(widget);if(root instanceof ContainerEventHandler container)result.addAll(widgets(container.children()));}return result;
+    }
+    private void click(String label){
+        var widget=widgets(mc.screen.children()).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow(()->new IllegalStateException("Missing native widget: "+label));
+        double x=widget.getX()+widget.getWidth()/2.0,y=widget.getY()+widget.getHeight()/2.0;
+        if(!mc.screen.mouseClicked(x,y,0))throw new IllegalStateException("Rejected native widget: "+label);mc.screen.mouseReleased(x,y,0);
+    }
+    private synchronized void report(String status,Throwable error){
+        try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
+            data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
+            data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
+            data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
+            if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
+            if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}
+            data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
+            Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
+        }catch(Exception failed){LogUtils.getLogger().error("Cannot record city preview evidence",failed);}
+    }
+}

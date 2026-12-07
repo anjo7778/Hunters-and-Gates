@@ -23,7 +23,7 @@ public abstract class SansEyeWireObservationMixin {
 
     // current() first reads sources, then settings. Observe the actual second Map.get,
     // invoke it exactly once, and retain its unmodified immutable snapshot or null.
-    @WrapOperation(method="current",at=@At(value="INVOKE",target="Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=1))
+    @WrapOperation(method="current(Lnet/minecraft/client/player/AbstractClientPlayer;)Lcom/huntersandgates/appearance/SansEyePulse$Cue;",at=@At(value="INVOKE",target="Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=1))
     private static Object huntersgates$observeOriginalSettingsLookup(Map<?,?> map,Object key,Operation<Object> original){
         Object snapshot=original.call(map,key);
         SansEyeClientProbe.actualSettingsLookup(key,snapshot);
@@ -33,8 +33,9 @@ public abstract class SansEyeWireObservationMixin {
     private static void huntersgates$observeEyeState(SansEyeStateNetwork.State state,CallbackInfo ci){
         SansEyeClientProbe.received(state);
     }
-    @Inject(method="current",at=@At("RETURN"))
+    @Inject(method="current(Lnet/minecraft/client/player/AbstractClientPlayer;)Lcom/huntersandgates/appearance/SansEyePulse$Cue;",at=@At("RETURN"))
     private static void huntersgates$observeActualCue(AbstractClientPlayer player,CallbackInfoReturnable<SansEyePulse.Cue> ci){
+        SansEyeClientProbe.returnedCue(player,ci.getReturnValue());
         SansEyeClientProbe.actualCueReturn(player,ci.getReturnValue(),level);
     }
 }

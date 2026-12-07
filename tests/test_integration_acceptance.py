@@ -1,0 +1,268 @@
+import copy
+import re
+import sys
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from integration_acceptance import COMPATIBILITY_REQUIRED, REQUIRED, REQUIRED_GROUPS, validate_jobs, checkout_identity
+
+HEAD = "a" * 40
+WORKSHOP_LEAVES = {
+    "workshop-preflight / exact-workshop-preflight",
+    "workshop-preflight / windows-workshop-qualification",
+    "workshop-restart / native-process-restart (ubuntu-latest, Linux)",
+    "workshop-restart / native-process-restart (windows-latest, Windows)",
+}
+
+
+def fixture():
+    jobs = []
+    for index, (name, required) in enumerate(REQUIRED.items(), 1):
+        jobs.append({"id": index, "name": name, "run_id": 42, "run_attempt": 1,
+                     "head_sha": HEAD, "status": "completed", "conclusion": "success",
+                     "steps": [{"name": step, "status": "completed", "conclusion": "success"}
+                               for step in required]})
+    return [{"total_count": len(jobs), "jobs": jobs}], {
+        group: {"result": "success"} for group in REQUIRED_GROUPS}
+
+
+class AcceptanceTests(unittest.TestCase):
+    def check(self, pages, needs):
+        return validate_jobs(pages, needs, HEAD, 42, 1)
+
+    def test_complete_and_paginated_inventory(self):
+        pages, needs = fixture()
+        self.assertEqual(self.check(pages, needs), [])
+        jobs = pages[0]["jobs"]
+        split = [{"total_count": len(jobs), "jobs": jobs[:5]},
+                 {"total_count": len(jobs), "jobs": jobs[5:]}]
+        self.assertEqual(self.check(split, needs), [])
+
+    def test_failed_skipped_cancelled_or_unfinished_leaf(self):
+        for status, conclusion in (("completed", "failure"), ("completed", "skipped"),
+                                   ("completed", "cancelled"), ("in_progress", None)):
+            pages, needs = fixture()
+            pages[0]["jobs"][0].update(status=status, conclusion=conclusion)
+            self.assertTrue(self.check(pages, needs))
+
+    def test_successful_parent_cannot_hide_skipped_critical_step(self):
+        pages, needs = fixture()
+        pages[0]["jobs"][0]["steps"][-1]["conclusion"] = "skipped"
+        self.assertTrue(self.check(pages, needs))
+
+    def test_green_street_only_leaf_cannot_omit_paid_parking_or_independent_receipts(self):
+        name = "native-city-smoke / native-street-navigation"
+        paid = ("Exercise native parking interruption recovery, paid travel and original parcel custody",
+                "Independently verify native commissioning, paid custody and time continuity")
+        self.assertEqual(len(REQUIRED), 32)
+        self.assertTrue(all(step in REQUIRED[name] for step in paid))
+        for omitted in paid:
+            for defect in ("missing", "skipped", "failure", "pending"):
+                with self.subTest(step=omitted, defect=defect):
+                    pages, needs = fixture()
+                    job = next(row for row in pages[0]["jobs"] if row["name"] == name)
+                    step = next(row for row in job["steps"] if row["name"] == omitted)
+                    if defect == "missing": job["steps"].remove(step)
+                    elif defect == "pending": step.update(status="in_progress", conclusion=None)
+                    else: step["conclusion"] = defect
+                    self.assertTrue(self.check(pages, needs))
+
+    def test_wrong_source_attempt_or_run_cannot_pass(self):
+        for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99)):
+            pages, needs = fixture()
+            pages[0]["jobs"][0][field] = value
+            self.assertTrue(self.check(pages, needs))
+
+    def test_missing_duplicate_or_new_matrix_leaf_blocks(self):
+        pages, needs = fixture()
+        pages[0]["jobs"].pop()
+        self.assertTrue(self.check(pages, needs))
+        pages, needs = fixture()
+        pages[0]["jobs"].append(copy.deepcopy(pages[0]["jobs"][0]))
+        pages[0]["total_count"] += 1
+        self.assertTrue(self.check(pages, needs))
+        pages, needs = fixture()
+        pages[0]["jobs"][0]["name"] = "unreviewed"
+        self.assertTrue(self.check(pages, needs))
+
+    def test_failed_skipped_or_cancelled_dependency_group_blocks(self):
+        for result in ("failure", "skipped", "cancelled"):
+            for group in REQUIRED_GROUPS:
+                with self.subTest(group=group, result=result):
+                    pages, needs = fixture()
+                    needs[group]["result"] = result
+                    self.assertTrue(self.check(pages, needs))
+
+    def test_original_green_matrix_cannot_omit_native_city_integration(self):
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"]
+                            if not job["name"].startswith("native-city-smoke / ")]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        needs.pop("native-city-smoke")
+        self.assertTrue(self.check(pages, needs))
+        pages, needs = fixture()
+        native = next(job for job in pages[0]["jobs"]
+                      if job["name"] == "native-city-smoke / native-regressions (absent)")
+        native["steps"][-1]["conclusion"] = "skipped"
+        self.assertTrue(self.check(pages, needs))
+
+    def test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart(self):
+        self.assertEqual(len(REQUIRED), 32)
+        self.assertEqual(len(REQUIRED_GROUPS), 10)
+        self.assertTrue(WORKSHOP_LEAVES.issubset(REQUIRED))
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in WORKSHOP_LEAVES
+                            and not job["name"].startswith(("food-economy / ", "currency-economy / "))]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        self.assertEqual(pages[0]["total_count"], 19)
+        needs.pop("workshop-preflight")
+        needs.pop("workshop-restart")
+        needs.pop("food-economy")
+        needs.pop("currency-economy")
+        self.assertTrue(self.check(pages, needs))
+
+    def test_each_original_windows_and_restart_step_must_execute_on_the_same_attempt(self):
+        for name in WORKSHOP_LEAVES:
+            for omitted in REQUIRED[name]:
+                with self.subTest(leaf=name, step=omitted):
+                    pages, needs = fixture()
+                    job = next(job for job in pages[0]["jobs"] if job["name"] == name)
+                    next(step for step in job["steps"] if step["name"] == omitted)["conclusion"] = "skipped"
+                    self.assertTrue(self.check(pages, needs))
+            for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
+                                 ("conclusion", "cancelled")):
+                with self.subTest(leaf=name, field=field):
+                    pages, needs = fixture()
+                    next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
+                    self.assertTrue(self.check(pages, needs))
+
+    def test_previous_twenty_three_leaf_run_cannot_omit_food_and_currency(self):
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"]
+                            if not job["name"].startswith(("food-economy / ", "currency-economy / "))]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        self.assertEqual(pages[0]["total_count"], 23)
+        needs.pop("food-economy")
+        needs.pop("currency-economy")
+        self.assertTrue(self.check(pages, needs))
+
+    def test_each_economy_profile_and_critical_step_is_required_on_current_attempt(self):
+        economy = [name for name in REQUIRED if name.startswith(("food-economy / ", "currency-economy / "))]
+        self.assertEqual(len(economy), 9)
+        for name in economy:
+            for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
+                                 ("conclusion", "failure"), ("conclusion", "skipped")):
+                with self.subTest(leaf=name, field=field, value=value):
+                    pages, needs = fixture()
+                    next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
+                    self.assertTrue(self.check(pages, needs))
+            for omitted in REQUIRED[name]:
+                with self.subTest(leaf=name, step=omitted):
+                    pages, needs = fixture()
+                    job = next(job for job in pages[0]["jobs"] if job["name"] == name)
+                    next(step for step in job["steps"] if step["name"] == omitted)["conclusion"] = "skipped"
+                    self.assertTrue(self.check(pages, needs))
+            pages, needs = fixture()
+            pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] != name]
+            pages[0]["total_count"] = len(pages[0]["jobs"])
+            self.assertTrue(self.check(pages, needs))
+
+    def test_compatibility_requires_its_own_successful_native_server_evidence(self):
+        def check(pages, needs):
+            return validate_jobs(pages, needs, HEAD, 42, 1, scope="compatibility")
+        steps = [{"name": step, "status": "completed", "conclusion": "success"}
+                 for step in COMPATIBILITY_REQUIRED["compatibility"]]
+        job = {"id": 1, "name": "compatibility", "run_id": 42, "run_attempt": 1,
+               "head_sha": HEAD, "status": "completed", "conclusion": "success",
+               "steps": steps}
+        pages = [{"total_count": 1, "jobs": [job]}]
+        needs = {"compatibility": {"result": "success"}}
+        self.assertEqual(check(pages, needs), [])
+        for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99),
+                             ("conclusion", "failure")):
+            bad = copy.deepcopy(pages)
+            bad[0]["jobs"][0][field] = value
+            self.assertTrue(check(bad, needs))
+        for step in steps:
+            bad = copy.deepcopy(pages)
+            for entry in bad[0]["jobs"][0]["steps"]:
+                if entry["name"] == step["name"]:
+                    entry["conclusion"] = "skipped"
+            self.assertTrue(check(bad, needs))
+        for result in ("failure", "skipped", "cancelled"):
+            with self.subTest(group="compatibility", result=result):
+                self.assertTrue(check(pages, {"compatibility": {"result": result}}))
+        self.assertTrue(self.check(pages, needs))
+        powers_pages, powers_needs = fixture()
+        self.assertTrue(check(powers_pages, powers_needs))
+
+    def test_current_compatibility_workflow_matches_the_critical_step_contract(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/compatibility.yml").read_text(encoding="utf-8")
+        job = re.search(r"(?ms)^  compatibility:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", workflow)
+        self.assertIsNotNone(job, "The independent compatibility execution job must exist")
+        names = re.findall(r"(?m)^      - name: (.+)$", job.group(1))
+        self.assertTrue(names, "The compatibility execution must declare its original critical steps")
+        row = {"id": 1, "name": "compatibility", "run_id": 42, "run_attempt": 1,
+               "head_sha": HEAD, "status": "completed", "conclusion": "success",
+               "steps": [{"name": name, "status": "completed", "conclusion": "success"}
+                         for name in names]}
+        self.assertEqual(validate_jobs([{"total_count": 1, "jobs": [row]}],
+                                       {"compatibility": {"result": "success"}},
+                                       HEAD, 42, 1, scope="compatibility"), [])
+
+    def test_collectors_remain_cancellable_and_require_every_dependency_group(self):
+        workflows = Path(__file__).resolve().parents[1] / ".github/workflows"
+        expected_condition = ("${{ !cancelled() && github.event_name == 'pull_request' "
+                              "&& startsWith(github.head_ref, 'integration/system-stability-') }}")
+        for filename, name, groups in (
+                ("powers.yml", "integration-acceptance", REQUIRED_GROUPS),
+                ("compatibility.yml", "integration-compatibility-acceptance", {"compatibility"})):
+            with self.subTest(collector=name):
+                workflow = (workflows / filename).read_text(encoding="utf-8")
+                job = re.search(rf"(?ms)^  {re.escape(name)}:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", workflow)
+                self.assertIsNotNone(job, "Both independent acceptance collectors must exist")
+                # A status function retains failure/skip diagnostics; cancellation must release the job.
+                self.assertEqual(re.findall(r"(?m)^    if: (.+)$", job.group(1)), [expected_condition])
+                needs = re.findall(r"(?m)^    needs: \[([^\n]+)\]$", job.group(1))
+                self.assertEqual(len(needs), 1)
+                actual = [group.strip() for group in needs[0].split(",")]
+                self.assertEqual(len(actual), len(set(actual)), "Dependency groups must not be duplicated")
+                self.assertEqual(set(actual), groups)
+
+    def test_checkout_requires_exact_ordered_event_parents_and_clean_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", tmp, *args], text=True).strip()
+            git("init", "-q")
+            git("config", "user.name", "fixture")
+            git("config", "user.email", "fixture@example.invalid")
+            git("config", "commit.gpgsign", "false")
+            (repo / "file").write_text("base", encoding="utf-8")
+            git("add", "file")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            git("checkout", "-qb", "feature")
+            (repo / "file").write_text("feature", encoding="utf-8")
+            git("commit", "-qam", "head")
+            head = git("rev-parse", "HEAD")
+            git("checkout", "--detach", base)
+            git("merge", "--no-ff", "-m", "fixture", head)
+            merge = git("rev-parse", "HEAD")
+            event = {"pull_request": {"number": 7, "base": {"sha": base}, "head": {"sha": head}}}
+            receipt = checkout_identity(repo, event, merge)
+            self.assertEqual(receipt["tree"], git("rev-parse", "HEAD^{tree}"))
+            event["pull_request"]["base"]["sha"] = head
+            with self.assertRaises(ValueError):
+                checkout_identity(repo, event, merge)
+            event["pull_request"]["base"]["sha"] = base
+            (repo / "file").write_text("dirty", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                checkout_identity(repo, event, merge)
+
+
+if __name__ == "__main__":
+    unittest.main()

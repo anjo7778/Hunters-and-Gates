@@ -52,7 +52,7 @@ public final class CityReconstruction {
             int restoredBefore=job.restored;
             if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){
                 job.cursor=job.blocks.size();state.changed();
-                CityHistoryRuntime.repair(level,property,job,cycle);
+                CityHistoryEvents.repair(level.getServer(),property,job,cycle);
                 continue;
             }
             while(job.cursor<job.blocks.size()&&inspected<budget){
@@ -79,7 +79,7 @@ public final class CityReconstruction {
                 job.cursor++;state.changed();
             }
             if(job.restored>restoredBefore||job.complete())
-                CityHistoryRuntime.repair(level,property,job,cycle);
+                CityHistoryEvents.repair(level.getServer(),property,job,cycle);
         }
         state.repairs.entrySet().removeIf(e->e.getValue().complete()&&cycle-e.getValue().observedCycle>30);
         return written;

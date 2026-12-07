@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "huntersgates_city_preview:furnished",
+    {
+      "id": "huntersgates:modern_city_terrain_trial",
+      "required": false
+    }
+  ]
+}

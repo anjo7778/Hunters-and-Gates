@@ -138,6 +138,30 @@ public final class InfrastructureConstructionGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",timeoutTicks=100)
+    public static void explicitDisabledGenerationPolicySurvivesNativeCodecWithoutAuthorizingConstruction(GameTestHelper helper){
+        var registries=helper.getLevel().registryAccess();
+        var original=ModernWorldSavedData.disabled().save(new CompoundTag(),registries);
+        var loaded=ModernWorldSavedData.load(original,registries);
+        helper.assertTrue(loaded.healthy()&&!loaded.enabled()&&!loaded.usesCanonicalFeatures()&&!loaded.usesCanonicalFeatureLight()
+                        &&original.equals(loaded.save(new CompoundTag(),registries)),
+                "The existing explicit disabled policy survives native save/load without authorizing modern construction");
+        for(String key:List.of("schema","policy","rail","enabled","future")){
+            var bad=original.copy();
+            if(key.equals("schema"))bad.putInt(key,99);
+            else if(key.equals("policy"))bad.putString(key,"unreviewed");
+            else if(key.equals("rail"))bad.remove(key);
+            else if(key.equals("enabled"))bad.putBoolean(key,true);
+            else bad.putString(key,"unreviewed");
+            var preserved=ModernWorldSavedData.load(bad,registries);
+            helper.assertTrue(!preserved.healthy()&&!preserved.enabled()&&bad.equals(preserved.save(new CompoundTag(),registries)),
+                    "Missing, corrupt or unbound enabled policy remains preserved and unavailable: "+key);
+        }
+        var absent=ModernWorldSavedData.load(new CompoundTag(),registries);
+        helper.assertTrue(!absent.healthy()&&!absent.enabled(),"An absent policy cannot decode as an explicit disabled owner");
+        refuse(helper,()->ModernWorldSavedData.unreadableFile().save(new CompoundTag(),registries));
+        helper.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=100)
     public static void constructionFailureKeepsItsFirstReceiptAndRejectsReloadedOrUnknownQuarantine(GameTestHelper helper)throws Exception{
         var registries=helper.getLevel().registryAccess();var clean=new CompoundTag();clean.putInt("schema",1);clean.putBoolean("failed",false);clean.putInt("x",0);clean.putInt("z",0);clean.putString("reason","");
         var quarantine=ModernGenerationQuarantine.load(clean,registries);

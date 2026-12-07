@@ -157,7 +157,19 @@ public final class NativeSocietyIronDevelopmentGameTests {
                     attempts[0]++;
                     scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 3.8));
                     double reserve = scene.reserve();
-                    scene.fixture.hunter.hurt(scene.fixture.hunter.damageSources().mobAttack(scene.fixture.target), 8);
+                    // Use the existing Kinetic fixture's native nonreaction input at the same event boundary.
+                    // SLR's normal-priority handler still runs; this grants no reserve, receipt or outcome.
+                    boolean[] nativeRollSeeded = {false};
+                    Consumer<LivingIncomingDamageEvent> seedNativeReaction = event -> {
+                        if (nativeRollSeeded[0] || event.getEntity() != scene.fixture.hunter
+                                || event.getSource().getEntity() != scene.fixture.target) return;
+                        nativeRollSeeded[0] = true;
+                        scene.fixture.hunter.level().random.setSeed(2048L);
+                    };
+                    NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, LivingIncomingDamageEvent.class, seedNativeReaction);
+                    try {
+                        scene.fixture.hunter.hurt(scene.fixture.hunter.damageSources().mobAttack(scene.fixture.target), 8);
+                    } finally { NeoForge.EVENT_BUS.unregister(seedNativeReaction); }
                     double prevented = reserve - scene.reserve();
                     scene.traceCounter("after_original_self_hit prevented=" + prevented);
                     if (prevented > 0) {

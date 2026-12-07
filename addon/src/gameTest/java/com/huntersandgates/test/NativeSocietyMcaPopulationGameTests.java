@@ -8,6 +8,7 @@ import com.huntersandgates.food.FoodRuntime;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodWorldActors;
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.integration.mca.McaPopulationBridge;
 import com.huntersandgates.integration.mca.McaPopulationPins;
 import com.huntersandgates.society.SocietyServicesCarrier;
@@ -39,6 +40,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.DimensionDataStorage;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -379,12 +383,24 @@ public final class NativeSocietyMcaPopulationGameTests {
             var factory = new SavedData.Factory<>(FoodSavedData::new, FoodSavedData::load);
             FoodSavedData cached = storage.get(factory, FoodSavedData.NAME);
             foodActive.remove(server);
-            storage.set(FoodSavedData.NAME, null);
             try {
-                for (int repeat = 0; repeat < 4; repeat++) helper.assertTrue(FoodRuntime.existingData(server) == null,
-                        "A genuinely missing native food ledger remains absent after the read-only lookup");
-                helper.assertTrue(!foodActive.containsKey(server) && storage.get(factory, FoodSavedData.NAME) == null,
-                        "The lookup creates neither a food controller nor a native saved-data object");
+                // A shared native GameTest world may already have saved its ordinary
+                // food ledger. Removing the cache cannot prove that disk is empty.
+                // Exercise the genuine absence and recovery-only cases in independent
+                // native storage, never by moving/deleting this world's checkpoints.
+                verifyIndependentFoodCheckpoints(server, factory);
+                var directory = server.getWorldPath(LevelResource.ROOT).resolve("data");
+                var existing = FoodRuntime.existingData(server);
+                if (cached != null) {
+                    helper.assertTrue(existing == cached, "Pre-controller lookup reads the original native cached ledger");
+                } else if (SaveCheckpointGuard.mayHaveCheckpoint(directory, FoodSavedData.NAME)) {
+                    helper.assertTrue(existing != null && !existing.healthy(),
+                            "A missing decoded world ledger with an existing checkpoint must be quarantined");
+                } else {
+                    helper.assertTrue(existing == null, "A genuinely absent world ledger stays absent");
+                }
+                helper.assertTrue(!foodActive.containsKey(server),
+                        "Pre-controller native ownership lookup never registers a food controller");
             } finally {
                 storage.set(FoodSavedData.NAME, cached);
                 if (hadPreviousFood) foodActive.put(server, previousFood);
@@ -407,6 +423,43 @@ public final class NativeSocietyMcaPopulationGameTests {
             foodForgeries.add(forgedFoodBody(foodEmployee, FOOD, "DRIVER"));
             foodForgeries.add(forgedFoodBody(foodEmployee, "mca_population_food:missing", "CLERK"));
             foodActive.put(server, food);
+        }
+
+
+        private void verifyIndependentFoodCheckpoints(MinecraftServer server, SavedData.Factory<FoodSavedData> factory) throws Exception {
+            var directory = Files.createTempDirectory("hg-mca-food-checkpoints-");
+            var primary = directory.resolve(FoodSavedData.NAME + ".dat");
+            var recovery = directory.resolve(FoodSavedData.NAME + ".dat_old");
+            try {
+                var missing = new DimensionDataStorage(directory.toFile(), DataFixers.getDataFixer(), city.level.registryAccess());
+                for (int repeat = 0; repeat < 4; repeat++)
+                    helper.assertTrue(FoodSavedData.readExisting(missing, directory) == null,
+                            "A genuinely missing native food ledger remains absent after the read-only lookup");
+                helper.assertTrue(!foodActive.containsKey(server) && missing.get(factory, FoodSavedData.NAME) == null
+                                && !SaveCheckpointGuard.mayHaveCheckpoint(directory, FoodSavedData.NAME),
+                        "The lookup creates neither a food controller nor a native saved-data object");
+                missing.save();
+                helper.assertTrue(!Files.exists(primary) && !Files.exists(recovery),
+                        "An absent independent native ledger creates no checkpoint on save");
+
+                // An explicit disposable recovery-only control, not a modified user
+                // or shared GameTest checkpoint. The guard must preserve these bytes.
+                byte[] original = "retained-recovery-only-food-checkpoint".getBytes(StandardCharsets.UTF_8);
+                Files.write(recovery, original, StandardOpenOption.CREATE_NEW);
+                var guarded = new DimensionDataStorage(directory.toFile(), DataFixers.getDataFixer(), city.level.registryAccess());
+                var quarantine = FoodSavedData.readExisting(guarded, directory);
+                helper.assertTrue(quarantine != null && !quarantine.healthy() && !quarantine.isDirty()
+                                && FoodSavedData.readExisting(guarded, directory) == quarantine
+                                && !foodActive.containsKey(server),
+                        "Recovery-only native data is quarantined without seeding a new healthy controller");
+                guarded.save();
+                helper.assertTrue(!Files.exists(primary) && java.util.Arrays.equals(original, Files.readAllBytes(recovery)),
+                        "Native saving preserves the exact recovery-only bytes without manufacturing a primary ledger");
+            } finally {
+                Files.deleteIfExists(primary);
+                Files.deleteIfExists(recovery);
+                Files.deleteIfExists(directory);
+            }
         }
 
         private Villager forgedFoodBody(UUID id, String business, String role) {

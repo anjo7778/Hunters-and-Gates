@@ -4038,6 +4038,11 @@ public final class RenderedClientSmoke {
     }
 
     private void prepareFamily(PowerFamily family) {
+        // Server publishes only observed native learned state, never a skill grant
+        // or a client-side guess. The ordinary family coverage remains mandatory.
+        var expectedNativeSkills = new java.util.concurrent.atomic.AtomicReference<Map<String,Boolean>>(Map.of());
+        var lastDifference = new java.util.concurrent.atomic.AtomicReference<List<String>>();
+        int[] diagnosticChanges = {0};
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
             clearTargets(p);
@@ -4051,11 +4056,48 @@ public final class RenderedClientSmoke {
             vars(p).combatmode = true;
             refill(p);
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
+            var learned = new LinkedHashMap<String,Boolean>();
+            var protectedMissing = new ArrayList<String>();
+            var requiredMissing = new ArrayList<String>();
+            for (var definition : PowerAbilities.forFamily(family)) {
+                var ability = PowerCatalog.get().abilities().get(definition.id());
+                if (ability.tier().equals("authority")) continue; // original Authority fixtures remain separate
+                boolean present = NativeHunterAccess.hasLearned(p, definition.name());
+                if (!present) {
+                    // Only exact contributed Monarch identity-gated signatures can
+                    // be absent here when their original admission is denied. All
+                    // ordinary non-Authority requirements remain unchanged.
+                    boolean protectedMonarch = com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(definition.id()).isPresent()
+                            && !PowerEvolution.canUse(p, ability);
+                    if (protectedMonarch) protectedMissing.add(definition.id());
+                    else requiredMissing.add(definition.id());
+                }
+                learned.put(definition.name(), present);
+            }
+            LOG.info("HG_FAMILY_SKILL_SYNC_SERVER family={} observed={} denied_monarch_unlearned={} required_unlearned={}",
+                    family.id(), learned.size(), protectedMissing, requiredMissing);
+            check(!learned.isEmpty() && requiredMissing.isEmpty(),
+                    "Required ordinary or eligible Monarch native skills are not learned on the actual server: " + requiredMissing);
+            expectedNativeSkills.set(Map.copyOf(learned));
         });
-        waitFor(family.id() + " native skills synchronized", () -> clientVars() != null && clientVars().combatmode
-                && clientVars().PskillPage == 1 && PowerAbilities.forFamily(family).stream()
-                        .filter(a->!com.huntersandgates.platform.PowerCatalog.get().abilities().get(a.id()).tier().equals("authority"))
-                        .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
+        waitFor(family.id() + " native skills synchronized", () -> {
+            var expected = expectedNativeSkills.get();
+            if (mc.player == null || clientVars() == null || expected.isEmpty()) return false;
+            var differences = new ArrayList<String>();
+            if (!clientVars().combatmode) differences.add("combatmode");
+            if (clientVars().PskillPage != 1) differences.add("PskillPage=" + clientVars().PskillPage);
+            for (var entry : expected.entrySet()) {
+                if (NativeHunterAccess.hasLearned(mc.player, entry.getKey()) != entry.getValue())
+                    differences.add(entry.getKey() + " expected_learned=" + entry.getValue());
+            }
+            differences.sort(String::compareTo);
+            if (diagnosticChanges[0] < 8 && !differences.equals(lastDifference.get())) {
+                diagnosticChanges[0]++;
+                lastDifference.set(List.copyOf(differences));
+                LOG.info("HG_FAMILY_SKILL_SYNC_CLIENT family={} remaining={}", family.id(), differences);
+            }
+            return differences.isEmpty();
+        });
     }
 
     private void planSansFacingDirections(){

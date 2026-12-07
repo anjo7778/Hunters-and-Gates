@@ -144,6 +144,8 @@ public final class RenderedModernTransitJourneys {
         final Map<String,Map<String,Object>> railWaitingEvidence=new LinkedHashMap<>();
         boolean railWaitPostureRecorded,railWaitDriftRecorded,railWaitHeightLost;
         boolean railReturningToWaitingPad;
+        net.minecraft.client.multiplayer.ClientLevel railRecoveryLevel;
+        UUID railRecoveryPlayer;
         CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
         NativeAirArrivalPreview.Reading approachReading;
         long approachRequestedAt, approachPlannedAt;
@@ -949,13 +951,16 @@ public final class RenderedModernTransitJourneys {
             return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);
         });
     }
-    /** A crouched waiting passenger can have its centre beyond the supporting
-     * block while its body still overlaps that block. Releasing crouch there
-     * can drop the observer before ordinary door entry. Return to the original
-     * pad by ordinary crouched input, not by repositioning or changing physics.
+    /** A crouched waiting passenger can overhang either real platform. Walk
+     * back onto the same collision top by ordinary crouched input; the original
+     * pad remains the height reference and a physically validated fallback.
      * The original height-loss diagnostic and every boarding deadline remain.
      */
     private boolean returnToRailWaitingPad(Ride ride,Leg leg){
+        if(leg.railRecoveryLevel!=mc.level||!mc.player.getUUID().equals(leg.railRecoveryPlayer)){
+            leg.railRecoveryLevel=mc.level;leg.railRecoveryPlayer=mc.player.getUUID();
+            leg.railReturningToWaitingPad=false;
+        }
         if(!railWaitingCrouch&&!leg.railReturningToWaitingPad)return false;
         Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
         Vec3 feet=mc.player.position();
@@ -974,16 +979,18 @@ public final class RenderedModernTransitJourneys {
             leg.railForcedClient=Map.copyOf(trigger);
             return true;
         }
-        // Do not guide towards an unloaded, obstructed or unsupported pad.
-        if(!mc.player.onGround()||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,anchor,
-                mc.player.getBbWidth(),mc.player.getBbHeight()))return true;
-        if(feet.distanceToSqr(anchor)<=.25*.25&&supported){
+        // Recompute from this leg's actual loaded foot contact every frame;
+        // no stale world target or route across the lower track bed is retained.
+        var target=BoardingApproachPath.overlappingSupportCenter(mc.level,mc.level::hasChunkAt,feet,anchor,
+                mc.player.getBbWidth(),mc.player.getBbHeight()).orElse(null);
+        if(!mc.player.onGround()||target==null)return true;
+        if(feet.distanceToSqr(target)<=.25*.25&&supported){
             if(mc.player.getDeltaMovement().horizontalDistanceSqr()>.0025)return true;
             leg.railReturningToWaitingPad=false;
             LOG.info("Native rail waiting pad return settled {} at={}",ride.name,feet);
             return false;
         }
-        Vec3 delta=anchor.subtract(feet);
+        Vec3 delta=target.subtract(feet);
         if(delta.horizontalDistanceSqr()<=64*64&&Math.abs(delta.y)<.65){
             mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
             mc.options.keyUp.setDown(true);

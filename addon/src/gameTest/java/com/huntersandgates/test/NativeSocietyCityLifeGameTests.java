@@ -1356,15 +1356,24 @@ public final class NativeSocietyCityLifeGameTests {
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void soldOutCivilianBooksAffordableAlternateAndPreservesFoodBudget(GameTestHelper helper)throws Exception{
-        alternateShopping(helper,true);
+        alternateShopping(helper,true,false);
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void soldOutCivilianWithoutAffordableAlternateRetainsWalletAndLocation(GameTestHelper helper)throws Exception{
-        alternateShopping(helper,false);
+        alternateShopping(helper,false,false);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void scheduledShoppingSkipsSoldOutStoreAndPreservesFoodBudget(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,true,true);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void scheduledShoppingWithoutAffordableStockDoesNotBookBlindTrip(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,false,true);
     }
     /** Declared finite stores and registered service routes exercise the real
-     * scheduler and booking owner, not a physical passenger arrival. */
-    private static void alternateShopping(GameTestHelper helper,boolean affordable)throws Exception{
+     * scheduler and booking owner, not a physical passenger arrival. The
+     * initial-appointment cases declare dayPart=2 without writing the clock. */
+    private static void alternateShopping(GameTestHelper helper,boolean affordable,boolean scheduled)throws Exception{
         try(var fixture=new Fixture(helper,true,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT)){
             var level=fixture.level;var server=level.getServer();var state=fixture.state;
             var plan=InfrastructureServer.planFor(level).orElseThrow();
@@ -1379,16 +1388,28 @@ public final class NativeSocietyCityLifeGameTests {
             @SuppressWarnings("unchecked") var stock=(Map<CityLifeState.Good,Integer>)stockField.get(current);
             stock.put(CityLifeState.Good.BREAD,1);stock.put(CityLifeState.Good.APPLE,1);stock.put(CityLifeState.Good.BAKED_POTATO,0);
             long now=level.getGameTime(),cycle=CityLifeService.cycle(server);
-            setCityField(worker,"location",fixture.shop.id());setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            String origin=scheduled?fixture.hotel.id():fixture.shop.id();
+            setCityField(worker,"location",origin);setCityField(worker,"routine",scheduled?CityLifeState.Routine.HOME:CityLifeState.Routine.SHOPPING);
             setCityField(worker,"destination","");setCityField(worker,"lastRoutineSlot",now/6_000);
             var transport=SocietyServices.state(server).transport();
-            transport.register(new TransportState.Route("shopping/too_expensive",fixture.shop.id(),supermarket,TransportState.Mode.BUS,0,300,6,30,1,
+            if(scheduled)transport.register(new TransportState.Route("shopping/sold_out",origin,fixture.shop.id(),TransportState.Mode.BUS,0,50,1,5,1,
+                    TransportState.ServiceStatus.READY,"Declared cheap service to a sold-out shop",List.of()));
+            transport.register(new TransportState.Route("shopping/too_expensive",origin,supermarket,TransportState.Mode.BUS,0,300,6,30,1,
                     TransportState.ServiceStatus.READY,"Declared shopping service fixture",List.of()));
-            if(affordable)transport.register(new TransportState.Route("shopping/affordable",fixture.shop.id(),restaurant,TransportState.Mode.BUS,0,450,5,45,1,
+            if(affordable)transport.register(new TransportState.Route("shopping/affordable",origin,restaurant,TransportState.Mode.BUS,0,450,5,45,1,
                     TransportState.ServiceStatus.READY,"Declared shopping service fixture",List.of()));
             long total=state.totalGold(),outflow=state.externalOutflow();
             var currentStock=current.stock();var firstStock=first.stock();var secondStock=second.stock();
             long currentSales=current.totalSales(),firstSales=first.totalSales(),secondSales=second.totalSales();
+            if(scheduled){
+                var schedule=CityLifeService.class.getDeclaredMethod("scheduleRoutine",net.minecraft.server.MinecraftServer.class,
+                        CityLifeState.class,CityLifeState.Civilian.class,long.class,int.class);
+                schedule.setAccessible(true);schedule.invoke(null,server,state,worker,cycle,2);
+                helper.assertTrue(worker.routine()==CityLifeState.Routine.SHOPPING&&worker.location().equals(origin)
+                        &&worker.trip()==null&&worker.destination().isEmpty()&&worker.gold()==13&&transport.trips().isEmpty()
+                        &&state.totalGold()==total&&state.externalOutflow()==outflow,
+                        "The actual appointment decision declares shopping at the current stop without booking the cheap sold-out destination");
+            }
             var process=CityLifeService.class.getDeclaredMethod("processPerson",net.minecraft.server.MinecraftServer.class,
                     CityLifeState.class,CityLifeState.Civilian.class,long.class,long.class,InfrastructurePlan.class);
             process.setAccessible(true);process.invoke(null,server,state,worker,cycle,now,plan);
@@ -1396,7 +1417,7 @@ public final class NativeSocietyCityLifeGameTests {
                 var trip=worker.trip()==null?null:transport.trip(worker.trip());
                 helper.assertTrue(trip!=null&&trip.purpose()==TransportState.Purpose.SHOP
                         &&trip.actor().equals(new TransportState.Actor(TransportState.ActorKind.CIVILIAN,worker.id()))
-                        &&trip.origin().equals(fixture.shop.id())&&trip.destination().equals(restaurant)&&trip.paid()==5
+                        &&trip.origin().equals(origin)&&trip.destination().equals(restaurant)&&trip.paid()==5
                         &&worker.destination().equals(restaurant)&&worker.gold()==8&&transport.trips().size()==1
                         &&state.totalGold()==total-5&&state.externalOutflow()==outflow+5,
                         "The original ticket owner rejects the six-gold route, books only the five-gold alternate and retains the food budget");
@@ -1406,7 +1427,7 @@ public final class NativeSocietyCityLifeGameTests {
             var tripId=worker.trip();long wallet=worker.gold(),money=state.totalGold();
             process.invoke(null,server,state,worker,cycle,now,plan);
             helper.assertTrue(java.util.Objects.equals(tripId,worker.trip())&&wallet==worker.gold()&&money==state.totalGold()
-                    &&worker.location().equals(fixture.shop.id())&&worker.routine()==CityLifeState.Routine.SHOPPING
+                    &&worker.location().equals(origin)&&worker.routine()==CityLifeState.Routine.SHOPPING
                     &&current.stock().equals(currentStock)&&first.stock().equals(firstStock)&&second.stock().equals(secondStock)
                     &&current.totalSales()==currentSales&&first.totalSales()==firstSales&&second.totalSales()==secondSales,
                     "Repeated same-tick scheduling cannot book twice, fabricate arrival, or consume stock before arrival");

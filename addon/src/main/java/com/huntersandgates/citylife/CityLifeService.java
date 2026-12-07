@@ -248,20 +248,7 @@ public final class CityLifeService {
         if (person.trip == null && person.lastRoutineSlot != slot && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING) {
             person.lastRoutineSlot = slot;
             int dayPart = (int)Math.floorMod(server.overworld().getDayTime(), 24_000) / 6_000;
-            String destination;
-            if (person.recoveryUntil >= 0) {
-                destination = nearest(state, person.country, person.city, Set.of("HOSPITAL", "CLINIC"), person.home);
-                person.routine = Routine.RECOVERING;
-            } else if ((dayPart==0||dayPart==1)&&person.job==Job.STUDENT){
-                destination=nearest(state,person.country,person.city,Set.of("SCHOOL","UNIVERSITY"),person.home);person.routine=Routine.STUDYING;
-            } else if ((dayPart == 0 || dayPart == 1) && !person.workplace.isEmpty()) {
-                destination = person.workplace; person.routine = Routine.COMMUTING;
-            } else if (dayPart == 2) {
-                destination = nearest(state, person.country, person.city,
-                        person.lastNeedsCycle < cycle ? Set.of("SHOP", "SUPERMARKET", "RESTAURANT") : Set.of("PARK", "CINEMA"), person.home);
-                person.routine = Routine.SHOPPING;
-            } else { destination = person.home; person.routine = Routine.HOME; }
-            travel(server, state, person, destination);
+            scheduleRoutine(server,state,person,cycle,dayPart);
         }
         if(person.trip==null&&!person.destination.isEmpty())travel(server,state,person,person.destination);
         if (person.trip != null) updateTrip(server, state, person);
@@ -295,6 +282,30 @@ public final class CityLifeService {
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
         materialize(server, state, person, plan);
+    }
+
+    /** Called at the original slot boundary with the native day part. A
+     * new necessities outing starts from the current settled stop, so its
+     * first booking uses the same admission and protected budget as a retry.
+     * Existing active tickets and other routine decisions are unchanged. */
+    private static void scheduleRoutine(MinecraftServer server,CityLifeState state,Civilian person,long cycle,int dayPart){
+        String destination;
+        if(person.recoveryUntil>=0){
+            destination=nearest(state,person.country,person.city,Set.of("HOSPITAL","CLINIC"),person.home);
+            person.routine=Routine.RECOVERING;
+        }else if((dayPart==0||dayPart==1)&&person.job==Job.STUDENT){
+            destination=nearest(state,person.country,person.city,Set.of("SCHOOL","UNIVERSITY"),person.home);person.routine=Routine.STUDYING;
+        }else if((dayPart==0||dayPart==1)&&!person.workplace.isEmpty()){
+            destination=person.workplace;person.routine=Routine.COMMUTING;
+        }else if(dayPart==2){
+            // No blind paid trip to a lexically selected empty shop.
+            // The settled shopping branch may buy locally or book an
+            // admitted alternative without charging away the food budget.
+            destination=person.lastNeedsCycle<cycle?person.location:
+                    nearest(state,person.country,person.city,Set.of("PARK","CINEMA"),person.home);
+            person.routine=Routine.SHOPPING;
+        }else{destination=person.home;person.routine=Routine.HOME;}
+        travel(server,state,person,destination);
     }
 
     /** One bounded same-site search on the existing travel retry clock.

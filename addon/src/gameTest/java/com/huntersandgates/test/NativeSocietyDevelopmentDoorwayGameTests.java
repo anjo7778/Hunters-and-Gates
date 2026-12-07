@@ -70,7 +70,8 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
                 helper.assertTrue(door.is(Blocks.IRON_DOOR)&&door.getValue(DoorBlock.OPEN)&&door.getValue(DoorBlock.FACING)==Direction.NORTH
                         &&door.getValue(DoorBlock.HINGE)==DoorHingeSide.LEFT,"The original three native open door panels are unchanged");
             }
-            money=work.fixture.state.totalGold();escrow=work.project.escrow();supplierValue=company.cash()+company.totalWages();sales=company.totalSales();initialStockValue=stockValue();
+            initialStockValue=stockValue();money=work.fixture.state.totalGold();escrow=work.project.escrow();
+            supplierValue=company.cash()+company.totalWages()+initialStockValue;sales=company.totalSales();
             work.movementReceipt=new NativeSocietyDevelopmentWalkingGameTests.MovementReceipt(work,"upper-trim-doorway-prefix178.json",
                     "400-tick native doorway component; original paid prefix 178 and finite carried cargo 19; no preceding journey or full-build claim");
             work.movementReceipt.report.addProperty("initial_cargo",CARGO);work.movementReceipt.report.addProperty("original_endpoint",originalEndpoint.toString());
@@ -104,7 +105,7 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
             work.movementReceipt.capture();int completed=work.project.cursor()-PREFIX;
             work.movementReceipt.report.add("finance_latest_assertion",finance("before_original_combined_assertion"));
             helper.assertTrue(completed>=0&&completed<=1&&cargo()==CARGO-completed&&work.project.escrow()==escrow-completed
-                    &&work.fixture.state.totalGold()==money&&company.cash()+company.totalWages()==supplierValue+completed
+                    &&work.fixture.state.totalGold()==money&&company.cash()+company.totalWages()+stockValue()==supplierValue+completed
                     &&company.totalSales()==sales&&stock.isEmpty(),"Native walking preserves sole cargo custody and original money; only one actual attended placement may settle one slab and one funded labor unit");
             helper.assertTrue(work.movementReceipt.largestStep<=1.5,"Every observed ordinary native doorway movement retains the original 1.5-block bound");
             if(completed==0)return;
@@ -140,21 +141,21 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
             helper.assertTrue(body.position().equals(actual)&&clearNodes&&blockedDoorEdges>0,
                     "A genuine native route must expose individually clear supported nodes separated by an actual cardinal open-door collision; no path or movement is fabricated");
         }
-        /** Exact operands only; retain the original assertion until its actual
-         * failed conjunct is established by a native run. */
+        /** Ordinary funded restocking exchanges cash for saved retail stock;
+         * the original supplier-price valuation preserves that exact boundary. */
         JsonObject finance(String phase)throws ReflectiveOperationException{
             int completed=work.project.cursor()-PREFIX,carried=cargo();long cash=company.cash(),wages=company.totalWages(),retailValue=stockValue();
             var row=new JsonObject();row.addProperty("phase",phase);row.addProperty("tick",level.getGameTime());row.addProperty("completed",completed);
             row.addProperty("cargo",carried);row.addProperty("cargo_expected",CARGO-completed);row.addProperty("escrow",work.project.escrow());row.addProperty("escrow_expected",escrow-completed);
             row.addProperty("total_gold",work.fixture.state.totalGold());row.addProperty("total_gold_expected",money);
             row.addProperty("supplier_cash",cash);row.addProperty("supplier_wages",wages);row.addProperty("supplier_value_without_stock",cash+wages);
-            row.addProperty("supplier_value_without_stock_expected",supplierValue+completed);row.addProperty("supplier_stock_value",retailValue);
+            row.addProperty("supplier_value_without_stock_expected",supplierValue+completed-retailValue);row.addProperty("supplier_stock_value",retailValue);
             row.addProperty("initial_supplier_stock_value",initialStockValue);row.addProperty("supplier_value_with_stock",cash+wages+retailValue);
-            row.addProperty("supplier_value_with_stock_expected",supplierValue+initialStockValue+completed);
+            row.addProperty("supplier_value_with_stock_expected",supplierValue+completed);
             row.addProperty("supplier_sales",company.totalSales());row.addProperty("supplier_sales_expected",sales);row.addProperty("native_barrel_empty",stock.isEmpty());
             var originalChecks=new JsonObject();originalChecks.addProperty("one_or_zero_completed",completed>=0&&completed<=1);
             originalChecks.addProperty("sole_cargo",carried==CARGO-completed);originalChecks.addProperty("exact_escrow",work.project.escrow()==escrow-completed);
-            originalChecks.addProperty("total_gold",work.fixture.state.totalGold()==money);originalChecks.addProperty("supplier_without_stock",cash+wages==supplierValue+completed);
+            originalChecks.addProperty("total_gold",work.fixture.state.totalGold()==money);originalChecks.addProperty("supplier_with_stock",cash+wages+retailValue==supplierValue+completed);
             originalChecks.addProperty("no_sale",company.totalSales()==sales);originalChecks.addProperty("empty_native_source",stock.isEmpty());row.add("original_assertion_operands",originalChecks);
             var retail=new JsonObject();company.stock().forEach((good,count)->retail.addProperty(good.item()+"/supplier_price="+good.supplierPrice(),count));row.add("saved_supplier_retail_stock",retail);
             var nativeItems=new JsonArray();for(int slot=0;slot<stock.getContainerSize();slot++)if(!stock.getItem(slot).isEmpty()){

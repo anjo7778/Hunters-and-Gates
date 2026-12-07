@@ -165,7 +165,7 @@ public final class CityReconstruction {
                 if(materialBacked){
                     input=MunicipalRepairSupply.prepare(level,state,facility,pos,previous);
                     if(input==null){
-                        if(!MunicipalRepairProduction.requestWorkshopFurnace(level,state,job)
+                        if(!MunicipalRepairProduction.requestWorkshopHardware(level,state,job)
                                 &&!CityRepairProcurement.request(level,state,job))CityRepairCrew.release(level,state,job);
                         break;
                     }
@@ -320,7 +320,10 @@ public final class CityReconstruction {
                 String reason=MunicipalRepairUnit.blocked(level,facility,required==null?null:MunicipalRepairUnit.resolve(facility,pos,required.replacement()));
                 if(reason!=null)rows.add("Repair held: "+reason);
             }
-            rows.add(facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
+            if(MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,facility))
+                rows.add(job.repairWorker==null?"Replacement hardware recipe ready; waiting for an eligible local engineer."
+                        :"Replacement hardware recipe ready; assigned engineer must attend the original crafting bench.");
+            else rows.add(facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
                     job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
             if(rows.size()>=8)break;
         }

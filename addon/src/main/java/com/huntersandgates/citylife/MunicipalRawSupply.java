@@ -49,7 +49,9 @@ final class MunicipalRawSupply {
     static int count(List<ItemStack> stock,Item item){
         return stock.stream().filter(s->MunicipalRepairSupply.matches(s,item)).mapToInt(ItemStack::getCount).sum();
     }
-    private static boolean remove(List<ItemStack> stock,Item item,int amount){
+    /** Remove exact ordinary items from a private inventory snapshot only.
+     * The caller owns any subsequent live inventory transaction. */
+    static boolean remove(List<ItemStack> stock,Item item,int amount){
         if(amount<0||count(stock,item)<amount)return false;
         for(int i=0;i<stock.size()&&amount>0;i++){
             var s=stock.get(i);if(!MunicipalRepairSupply.matches(s,item))continue;

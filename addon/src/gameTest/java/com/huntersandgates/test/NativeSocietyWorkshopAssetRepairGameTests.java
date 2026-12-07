@@ -398,6 +398,59 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedTerminalIsCraftedFromFiniteMixedNativeStock(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var terminal=f.source.terminal();prepareTerminalBoundary(h,f);var expected=f.level.getBlockState(terminal);
+            var original=(LecternBlockEntity)f.level.getBlockEntity(terminal);
+            original.setBook(new ItemStack(Items.WRITABLE_BOOK));
+            f.level.setBlock(terminal,expected.setValue(LecternBlock.HAS_BOOK,true),18);
+            h.assertTrue(!original.getBook().isEmpty(),"The destroyed original owns a real book before damage");
+            var job=damage(f,terminal);var before=accounts(f);
+            var namedSlabs=new ItemStack(Items.OAK_SLAB,4);namedSlabs.set(DataComponents.CUSTOM_NAME,Component.literal("Modified slabs"));
+            var namedShelf=new ItemStack(Items.BOOKSHELF);namedShelf.set(DataComponents.CUSTOM_NAME,Component.literal("Modified bookshelf"));
+            f.origin.setItem(0,new ItemStack(Items.OAK_SLAB,3));f.origin.setItem(1,new ItemStack(Items.BOOKSHELF,2));f.origin.setItem(2,namedSlabs);
+            f.advance();f.duty();
+            h.assertTrue(job.cursor()==0&&job.repairWorker()==null&&job.repairCargo()==null
+                    &&f.origin.getItem(0).getCount()==3&&f.origin.getItem(1).getCount()==2
+                    &&ItemStack.matches(f.origin.getItem(2),namedSlabs)&&count(f.origin,Items.LECTERN)==0&&accounts(f).equals(before),
+                    "Insufficient plain slabs cannot authorize a partial mixed recipe or consume the other ingredient");
+            f.origin.setItem(0,new ItemStack(Items.OAK_SLAB,8));f.origin.setItem(1,namedShelf);
+            f.advance();f.duty();
+            h.assertTrue(job.repairWorker()==null&&f.origin.getItem(0).getCount()==8
+                    &&ItemStack.matches(f.origin.getItem(1),namedShelf)&&count(f.origin,Items.LECTERN)==0&&accounts(f).equals(before),
+                    "A modified bookshelf cannot substitute for the exact ordinary recipe ingredient");
+            f.origin.setItem(1,new ItemStack(Items.BOOKSHELF,2));
+            f.body.setPos(Vec3.atBottomCenterOf(f.source.entrance().offset(100,0,0)));
+            f.advance();f.duty();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.cursor()==0&&job.repairCargo()==null
+                    &&count(f.origin,Items.LECTERN)==0&&f.origin.getItem(0).getCount()==8
+                    &&f.origin.getItem(1).getCount()==2&&accounts(f).equals(before),
+                    "Ready ingredients reserve the original engineer but do not substitute for actual bench attendance");
+            f.at(f.source,bench(f.source));f.duty();
+            h.assertTrue(job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                    &&f.origin.getItem(0).getCount()==4&&f.origin.getItem(1).getCount()==1
+                    &&ItemStack.matches(f.origin.getItem(2),namedSlabs)&&count(f.origin,Items.LECTERN)==1
+                    &&f.level.getBlockState(terminal).isAir()&&accounts(f).equals(before),
+                    "Exactly four plain slabs and one plain bookshelf become one registered native lectern without payment or placement");
+            job=f.checkpoint(job);f.duty();
+            h.assertTrue(job.cursor()==0&&count(f.origin,Items.LECTERN)==1&&f.origin.getItem(0).getCount()==4
+                    &&f.origin.getItem(1).getCount()==1&&accounts(f).equals(before),
+                    "Intermediate save decoding and repeated duty cannot craft another replacement despite surplus ingredients");
+            attendTerminal(h,f);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(terminal).equals(expected)
+                    &&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restored&&restored!=original&&restored.getBook().isEmpty()
+                    &&count(f.origin,Items.LECTERN)==0&&f.origin.getItem(0).getCount()==4
+                    &&f.origin.getItem(1).getCount()==1&&ItemStack.matches(f.origin.getItem(2),namedSlabs)
+                    &&count(f.origin,Items.WRITABLE_BOOK)==0&&count(f.origin,Items.GOLD_INGOT)==5,
+                    "The original attended repair installs one empty terminal without recovering destroyed contents or consuming surplus ingredients");
+            var paid=accounts(f);job=f.checkpoint(job);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.restored()==1&&count(f.origin,Items.LECTERN)==0
+                    &&f.origin.getItem(0).getCount()==4&&f.origin.getItem(1).getCount()==1&&accounts(f).equals(paid),
+                    "Completed recovery cannot replay either recipe or settlement");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void donatedNativeBarrelRestartsIntakeWithoutReplayingDestroyedStock(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
             var locker=MunicipalRepairSupply.locker(f.source);var floor=locker.below();

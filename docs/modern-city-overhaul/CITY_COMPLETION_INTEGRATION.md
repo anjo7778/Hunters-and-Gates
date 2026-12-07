@@ -8,7 +8,47 @@ PR241's finite water supply and PR259's rain, reserve and bucket return addition
 
 This candidate preserves all three source histories: PR241 `896e2be60e2652314876a20ac25b20aaf6f97203`, PR259 `5581423c03882badf08ffd4b37b12eee29f0728c`, and PR251 `5733a07e1305e103f749c6fccaa48850b81603f5`. It retains their original acceptance cases and the union of their build and evidence gates. No dependency version, native clock, movement bound, payment owner, player save, or existing-world template is migrated.
 
-## Actual full-shop checkpoint
+## Current qualification: two native failures remain
+
+The material-production candidate `b12d525138d3f264750bd834475087f44ae31a66`
+(tree `605df0c138d4361b082f310aabd29c56d3e4ad5a`) is **not qualified**. Its
+actual full build passed 1,049 JVM cases in 251 suites with no failures,
+errors or skips, native/client compilation and 275-holder isolation. All 28
+evidence-reader controls passed. The complete agreed native inventory then
+executed all 50 exact cases: **48 passed and two failed**. The inventory is
+bound by SHA-256 `13e057b93e4cd5f7f4feff05b50fc3fa0405d6e578689d365625116ecad1bdb9`.
+
+The ten new furnace-custody and exact building-recipe cases passed, as did the
+original production/raw cases, all 17 water cases, six development-custody
+cases, six service/pickup cases, four original movement cases and three of the
+four newer movement cases. The original full-shop case and raised-origin
+movement case failed with final XML and normal save/shutdown; no result was
+substituted or deadline extended.
+
+The full shop stopped at **104/393 placements and 35/82 pickups** at its original
+23,999-tick deadline. It retained one matching glass block. Every one of the
+256 preserved native tail observations records the worker's body intersecting
+that next cell, while 255 record no navigation path. The native writer's
+all-entity collision guard refuses this occupied cell, but the work controller
+can stop navigation on range and visibility alone. This is an
+evidence-supported attendance/navigation mismatch; the receipt does not
+record each individual rejected writer call. The original receipt SHA-256 is
+`010922530cf81e95be5946ff38021b44ec92ad84c19ac99726067ce9945c200b` and final XML
+SHA-256 is `8975d094f1af998c97cccce59284c31ea91379272defb5f0738c5b099c478cf3`.
+
+The raised-origin failure observes a correctly accounted single placement,
+then a descending body. Its sparse trace does not establish the exact body
+phase at the write. Diagnostic source
+`05b377bc3892ed109a0d125493deeb4672af0408` changes only read-only observation,
+retaining all 32 original assertions and the 600-tick limit. Its one native
+run passed and captured the write on fully supported ground at tick 122,
+through `SocietyBridgeEvents.tick`, followed by observation at tick 123. That
+proves this run's ordering; it does not reconstruct or erase the b12 failure.
+Diagnostic receipt SHA-256 is
+`f66a9148560a39bd757d922db0d14a9172a0daecbb8654d36ec319155e793cff`, and XML
+SHA-256 is `feb871aa68b68b155777cbedf67524200b6fc3cdc79f436d8a2d44e7142e14bd`.
+
+## Earlier full-shop checkpoint: source 090
 
 Published source `090fbc0813ffb1791ebacd7dce3d6643854a44f3`, tree
 `98cd3d94e5b3666097cdf44ec81f0be2cd1c4f8e`, passes the original complete shop
@@ -42,13 +82,15 @@ Its initial finite finished materials are declared fixture inputs. This
 proves complete construction, opening and use under that contract, not
 upstream manufacture, natural generation or process restart.
 
-The original two-process development restart is running separately on 090
-under normal 20 TPS and its original deadlines. It has no completed receipt at
-this documentation checkpoint. The three-process repair restart and modern
-provider/optional-absence/transport/visual/performance gates remain required.
-The subsequent finite building-recipe and furnace-custody increments are
-source-reviewed but uncompiled/unexecuted here; the 090 results are not
-relabeled as results for those changes.
+The original two-process development restart on 090 was terminated by signal
+9 after 980.578 seconds before its first checkpoint. The host records
+`timed_out=false`; the cause remains unestablished. Its 145 original run files,
+actual 1,280 MiB / four-CPU launch and resource observations are preserved. No
+completed checkpoint/resume or normal-stop receipt exists. Both original
+development and repair restarts remain required under normal 20 TPS and their
+original deadlines. Modern provider/optional-absence/transport/visual/performance
+gates remain required. The subsequent material-production results are recorded
+above on their actual source; the 090 pass is not relabeled as their result.
 
 ## One municipal water collection owner
 

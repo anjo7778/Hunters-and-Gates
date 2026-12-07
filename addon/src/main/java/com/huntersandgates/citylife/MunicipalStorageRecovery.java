@@ -21,9 +21,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
-/** Narrow public-supplier bootstrap. Admission only: the original native
- * block-item placement transaction owns the real item, rollback, notifications
- * and fresh empty inventory. Never create a container or award work credit here. */
+/** Original public supplier bootstrap. Native player contributions retain
+ * their original block-item admission. A recorded loss can also use one real
+ * civic reserve barrel via the original repair cargo, crew and native writer. */
 final class MunicipalStorageRecovery {
     private MunicipalStorageRecovery(){}
 
@@ -187,7 +187,7 @@ final class MunicipalStorageRecovery {
     static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(!claim(job))return false;
         var source=target(level,state,job);
-        if(source==null){CityRepairCrew.release(level,state,job);return returnDuty(level,state,job,worker);}
+        if(source==null){CityRepairCrew.release(level,state,job);returnDuty(level,state,job,worker);return true;}
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
         if(worker.trip!=null)return true;
         if(cargo(job)){
@@ -197,7 +197,7 @@ final class MunicipalStorageRecovery {
             return true;
         }
         var donor=donor(level,state,job);
-        if(donor==null){CityRepairCrew.release(level,state,job);return false;}
+        if(donor==null){CityRepairCrew.release(level,state,job);return true;}
         if(settled(worker,donor)){worker.routine=Routine.WORKING;pickup(level,state,job,worker,donor);}
         else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,donor.id());}
         return true;

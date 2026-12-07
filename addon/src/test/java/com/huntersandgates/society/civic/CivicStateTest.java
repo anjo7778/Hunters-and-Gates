@@ -18,6 +18,52 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class CivicStateTest {
     private static final UUID HUNTER = new UUID(30,1), WITNESS = new UUID(30,2), OFFICER = new UUID(30,3), SECOND = new UUID(30,4);
+    @Test void authorityDisclosureIsOptInBoundedPrivateAndPermanentlyReplaySafe() {
+        var state = new CivicState();
+        UUID discovery = new UUID(31, 901);
+        state.observe(WITNESS,true,"Player",0,"S",LicenseStatus.ACTIVE,0);
+        state.observe(HUNTER,false,"NPC",0,"A",LicenseStatus.ACTIVE,0);
+        assertEquals(3, JsonParser.parseString(state.toJson()).getAsJsonObject().get("schema").getAsInt());
+        assertFalse(state.discloseAuthorityDiscovery(discovery,HUNTER,0,1));
+        assertFalse(state.discloseAuthorityDiscovery(discovery,WITNESS,1,1));
+        state.conceal(WITNESS,true);
+        assertFalse(state.discloseAuthorityDiscovery(discovery,WITNESS,0,1));
+        state.conceal(WITNESS,false);
+        assertTrue(state.discloseAuthorityDiscovery(discovery,WITNESS,0,1));
+        assertEquals(1,state.registration(WITNESS).discoveries());
+        assertEquals(1,state.news().size());
+        var headline = state.news().getFirst();
+        assertEquals(Topic.DISCOVERY, headline.topic());
+        assertEquals("Disclosed a verified Authority Fragment discovery.",headline.detail());
+        assertTrue(headline.verified()); assertFalse(headline.anonymous());
+        assertFalse(state.toJson().contains(discovery.toString()),"Private discovery ID is not published or stored by civic");
+        assertFalse(state.discloseAuthorityDiscovery(discovery,WITNESS,0,2));
+
+        var saved = JsonParser.parseString(state.toJson()).getAsJsonObject();
+        assertEquals(4,saved.get("schema").getAsInt());
+        assertEquals(state.toJson(),CivicState.fromJson(state.toJson()).toJson());
+        // Model ordinary expiration of the bounded civic receipt and headline queues.
+        saved.addProperty("eventFloor",1);
+        saved.add("events",new com.google.gson.JsonArray());
+        saved.add("news",new com.google.gson.JsonArray());
+        var restored = CivicState.fromJson(saved.toString());
+        assertTrue(restored.authorityDisclosed(discovery));
+        assertFalse(restored.discloseAuthorityDiscovery(discovery,WITNESS,0,200));
+        assertEquals(1,restored.registration(WITNESS).discoveries());
+        assertTrue(restored.news().isEmpty());
+
+        var duplicate = saved.deepCopy();
+        var disclosures = duplicate.getAsJsonArray("authorityDisclosures");
+        disclosures.add(disclosures.get(0).deepCopy());
+        assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(duplicate.toString()));
+        var unknown = saved.deepCopy();
+        unknown.getAsJsonArray("authorityDisclosures").get(0).getAsJsonObject()
+                .addProperty("subject",new UUID(31,902).toString());
+        assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(unknown.toString()));
+        var missing = saved.deepCopy(); missing.remove("authorityDisclosures");
+        assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));
+    }
+
     @Test void onlyUnambiguousActualPublicStaffReceiveDepartmentNameplates() {
         var state = new CivicState();
         state.observe(OFFICER,false,"Officer",0,"B",LicenseStatus.ACTIVE,0);
@@ -158,7 +204,7 @@ final class CivicStateTest {
         assertEquals(retained,state.nextPending());assertNotNull(state.registration(player));
     }
     @Test void allLogicalRecordCapsFitTheCodecIncludingWorstCaseJsonEscaping() {
-        assertEquals(50_510_528L,maximumValidJsonBytes());
+        assertEquals(51_100_352L,maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes()<MAX_BYTES,"All full records and retained tombstones fit together without a huge-world allocation");
         String name="\u2028".repeat(79)+"漢",detail="\u2029".repeat(159)+"漢";long max=Long.MAX_VALUE;
         List<UUID> ids=java.util.stream.IntStream.range(0,16).mapToObj(i->new UUID(82,i)).toList();
@@ -172,6 +218,7 @@ final class CivicStateTest {
         recordFits(new Memorial(HUNTER,name,31,max,max,max),640);
         recordFits(new Council(31,ids.subList(0,5),max),257);
         recordFits(new EventReceipt(HUNTER,max),74);recordFits(HUNTER,39);
+        recordFits(new AuthorityDisclosure(HUNTER,WITNESS,max),144);
         recordFits(new CivicCrimeState.Cell(HUNTER,31,Integer.MAX_VALUE,CivicCrimeState.Purpose.SECRET_RESEARCH,ids.subList(0,4),max,max,max,max,max),434);
         recordFits(new CivicCrimeState.Transfer(HUNTER,SECOND,CivicCrimeState.Trade.PRIVATE_ITEM,OFFICER,WITNESS,ids.get(0),ids.get(1),1_000_000_000_000L,max),350);
         recordFits(new CivicCrimeState.Dossier(HUNTER,SECOND,OFFICER,WITNESS,max,1000,detail),1202);
@@ -195,7 +242,7 @@ final class CivicStateTest {
             var raw = JsonParser.parseString(json).getAsJsonObject(); raw.add("revision",JsonParser.parseString(number));
             assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(raw.toString()));
         }
-        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",4);
+        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",5);
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(future.toString()));
         var missing = JsonParser.parseString(json).getAsJsonObject(); missing.remove("underground");
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));

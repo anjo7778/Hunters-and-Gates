@@ -48,6 +48,7 @@ public final class CivicState {
         }
     }
     public static final int MAX_PEOPLE = 16_384, MAX_EVENTS = 8192, MAX_CASES = 2048, MAX_NEWS = 512;
+    public static final int MAX_AUTHORITY_DISCLOSURES = com.huntersandgates.policy.AuthorityLedger.MAX_FRAGMENTS;
     public static final int MAX_BYTES = 64 * 1024 * 1024;
     private static final List<String> RANKS = List.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
     static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
@@ -137,6 +138,13 @@ public final class CivicState {
     public record EventReceipt(UUID id, long cycle) {
         public EventReceipt { Objects.requireNonNull(id); if (cycle < 0) invalid("Invalid receipt"); }
     }
+    /** Permanent civic receipt; never stores the private fragment, family, location or custody. */
+    record AuthorityDisclosure(UUID event, UUID subject, long cycle) {
+        AuthorityDisclosure {
+            Objects.requireNonNull(event); Objects.requireNonNull(subject);
+            if (event.equals(new UUID(0, 0)) || cycle < 0) invalid("Invalid Authority disclosure");
+        }
+    }
     public record Council(int country, List<UUID> members, long electedCycle) {
         public Council { validCountry(country); members = List.copyOf(members);
             if (members.size() > 5 || new LinkedHashSet<>(members).size() != members.size()
@@ -159,7 +167,8 @@ public final class CivicState {
                  List<Memorial> memorials, List<Council> councils, List<EventReceipt> events, long eventFloor,
                  long completedCycle, long workCycle, List<UUID> pending, int cursor, int untrackedPopulation, CivicCrimeState.Saved underground,
                  CivicContractsState.Saved contracts, List<CouncilDirective> directives, CivicCompetitionState.Saved competitions,
-                 GateRightsState.Saved gateRights, List<NationalRecognitionRules.Award> nationalAwards) {}
+                 GateRightsState.Saved gateRights, List<NationalRecognitionRules.Award> nationalAwards,
+                 List<AuthorityDisclosure> authorityDisclosures) {}
 
     private final Map<Integer, Law> laws = new LinkedHashMap<>();
     private final Map<UUID, Registration> people = new LinkedHashMap<>();
@@ -171,6 +180,7 @@ public final class CivicState {
     private final Map<Integer, CouncilDirective> directives = new LinkedHashMap<>();
     private final Map<UUID, NationalRecognitionRules.Award> nationalAwards = new LinkedHashMap<>();
     private final Map<UUID, EventReceipt> events = new LinkedHashMap<>();
+    private final Map<UUID, AuthorityDisclosure> authorityDisclosures = new LinkedHashMap<>();
     private final List<News> news = new ArrayList<>();
     private long revision, changes, eventFloor = -1, completedCycle = -1, workCycle = -1;
     private int crimeIntensity, cursor, untrackedPopulation;
@@ -186,7 +196,7 @@ public final class CivicState {
         // Each ceiling includes the exact field names, maximum scalar widths, nested records and one separating comma.
         // Full names, histories and tombstones may coexist; none of these collections is assumed sparse.
         long civil=32L*140+MAX_PEOPLE*826L+992L*50+MAX_CASES*1918L+MAX_NEWS*1660L
-                +32L*Department.values().length*290+MAX_PEOPLE*640L+32L*257+MAX_EVENTS*74L+MAX_PEOPLE*39L;
+                +32L*Department.values().length*290+MAX_PEOPLE*640L+32L*257+MAX_EVENTS*74L+MAX_PEOPLE*39L+MAX_AUTHORITY_DISCLOSURES*144L;
         long privateRecords=CivicCrimeState.MAX_CELLS*434L+CivicCrimeState.MAX_TRANSFERS*350L+CivicCrimeState.MAX_DOSSIERS*1202L;
         long contracts=CivicContractsState.MAX_BOUNTIES*303L+CivicContractsState.MAX_BRIBES*574L+32L*297;
         long competitions=CivicCompetitionState.MAX_CHALLENGES*524L+MAX_PEOPLE*73L;
@@ -467,6 +477,37 @@ public final class CivicState {
         }
         changes++; return true;
     }
+    static UUID authorityDisclosureEvent(UUID discovery) {
+        return derived(Objects.requireNonNull(discovery), "authority_disclosure_v1", 0);
+    }
+
+    boolean authorityDisclosed(UUID discovery) {
+        return authorityDisclosures.containsKey(authorityDisclosureEvent(discovery));
+    }
+
+    /** Only the native service may supply an authenticated, voluntarily disclosed original discovery.
+     * The permanent receipt and public counter belong to this same civic transaction. */
+    boolean discloseAuthorityDiscovery(UUID discovery, UUID subject, int country, long cycle) {
+        Registration current = people.get(subject);
+        if (discovery == null || discovery.equals(new UUID(0, 0)) || current == null
+                || !current.player() || current.concealed() || current.status() != LicenseStatus.ACTIVE
+                || current.country() != country || cycle < current.registeredCycle()
+                || authorityDisclosures.size() >= MAX_AUTHORITY_DISCLOSURES) return false;
+        UUID event = authorityDisclosureEvent(discovery);
+        if (authorityDisclosures.containsKey(event) || news.stream().anyMatch(n -> n.id().equals(event))) return false;
+        Registration next = current.achievement(Topic.DISCOVERY);
+        var permanent = new AuthorityDisclosure(event, subject, cycle);
+        var headline = new News(event, Topic.DISCOVERY, subject, country, cycle, current.name(),
+                "Disclosed a verified Authority Fragment discovery.", false, true);
+        if (!receipt(event, cycle)) return false;
+        authorityDisclosures.put(event, permanent);
+        people.put(subject, next);
+        changes++;
+        appendNews(headline);
+        historyFact(event, next, country, cycle, HistoryFactKind.DISCOVERY, next.discoveries());
+        return true;
+    }
+
     public boolean publish(UUID event, Topic topic, UUID subject, int country, long cycle, String publicDetail, boolean verified) {
         Registration person = people.get(subject); if (person == null) return false;
         String name = person.concealed() ? "Anonymous Hunter" : person.name();
@@ -669,16 +710,22 @@ public final class CivicState {
         events.put(id, new EventReceipt(id, cycle)); changes++; return true;
     }
     public String toJson() {
-        String json = JSON.toJson(new Saved(3, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
+        var saved = JSON.toJsonTree(new Saved(4, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
                 List.copyOf(recognition.values()), List.copyOf(cases.values()), List.copyOf(news), List.copyOf(offices.values()),
                 List.copyOf(memorials.values()), List.copyOf(councils.values()), List.copyOf(events.values()), eventFloor,
-                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values())));
+                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values()),List.copyOf(authorityDisclosures.values()))).getAsJsonObject();
+        // Keep the exact old writer shape for worlds that have never disclosed a fragment.
+        if (authorityDisclosures.isEmpty()) {
+            saved.remove("authorityDisclosures");
+            saved.addProperty("schema", 3);
+        }
+        String json = JSON.toJson(saved);
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Society civil checkpoint too large");
         return json;
     }
     public static CivicState fromJson(String json) { return CivicCodec.read(json); }
     static CivicState restore(Saved saved) {
-        if (saved.schema() != 3 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
+        if (saved.schema() != 4 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
                 || saved.eventFloor() < -1 || saved.completedCycle() < -1 || saved.workCycle() < -1
                 || saved.cursor() < 0 || saved.cursor() > saved.pending().size() || saved.untrackedPopulation() < 0
                 || saved.workCycle() < 0 && (!saved.pending().isEmpty() || saved.cursor() != 0)
@@ -700,6 +747,25 @@ public final class CivicState {
         for (EventReceipt value : saved.events()) { if (value.cycle() <= result.eventFloor) invalid("Receipt predates replay floor"); unique(result.events, value.id(), value); }
         Set<UUID> headlines = new LinkedHashSet<>();
         for (News value : saved.news()) { if (!headlines.add(value.id())) invalid("Duplicate headline"); result.news.add(value); }
+        var disclosureCounts = new LinkedHashMap<UUID, Long>();
+        for (var disclosure : saved.authorityDisclosures()) {
+            var person = result.people.get(disclosure.subject());
+            if (person == null || !person.player() || disclosure.cycle() < person.registeredCycle()
+                    || disclosureCounts.merge(person.id(), 1L, Long::sum) > person.discoveries())
+                invalid("Unsupported Authority disclosure history");
+            var recent = result.events.get(disclosure.event());
+            if (disclosure.cycle() > result.eventFloor
+                    && (recent == null || recent.cycle() != disclosure.cycle()))
+                invalid("Missing original civic disclosure receipt");
+            for (var headline : result.news) {
+                if (headline.id().equals(disclosure.event()) && (headline.topic() != Topic.DISCOVERY
+                        || !headline.subject().equals(disclosure.subject()) || headline.cycle() != disclosure.cycle()
+                        || !headline.verified() || headline.anonymous()
+                        || !headline.detail().equals("Disclosed a verified Authority Fragment discovery.")))
+                    invalid("Changed Authority disclosure headline");
+            }
+            unique(result.authorityDisclosures, disclosure.event(), disclosure);
+        }
         result.underground = CivicCrimeState.restore(saved.underground(), result.people.keySet());
         result.contracts = CivicContractsState.restore(saved.contracts(),result.people.keySet(),result.cases);
         result.competitions=CivicCompetitionState.restore(saved.competitions(),result.people.keySet());

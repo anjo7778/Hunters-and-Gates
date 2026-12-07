@@ -45,8 +45,26 @@ count as personal discoveries. A later sale or consumption does not erase the
 original finder's history. No family, location, holder or custody information
 from another person's discovery is shown. This is private historical knowledge,
 not an item or progression grant, and is independent of the optional Society
-runtime. Public disclosure, Society research and news remain a separate
-integration gate; this command does not publish a discovery.
+runtime. Merely viewing this command does not publish a discovery.
+
+### Voluntary public research and news
+
+With native Hunter Society installed, a player with an active, non-concealed
+Association license can use
+`/huntermonarch authority research disclose <discovery UUID>` to publish a
+generic verified discovery report. The journal supplies the caller's original
+discovery UUID; another player's UUID, failed rolls and transferred-in items
+cannot authorize a disclosure. The report intentionally shows the public
+Hunter identity and general discovery fact, not fragment type, private
+Monarch ownership, current custody, encounter coordinates or power progression.
+
+The existing civic news, discovery count, public research dossiers and history
+observers receive the same committed civic event. A bounded permanent civic
+receipt (one per original discovery) prevents repeat awards after the ordinary
+news and event windows expire. Worlds without disclosures retain the previous
+civic save shape; a first actual disclosure writes schema 4, with strict
+migration from schemas 1–3. This is a player opt-in path, not autonomous NPC
+publication. Native gameplay and combined-save qualification are still required.
 
 Each fragment has an original identity, provenance, custody revision and exact
 physical component. It is nonstackable and has no crafting recipe or creative

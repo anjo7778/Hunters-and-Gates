@@ -17,6 +17,7 @@ import java.util.function.UnaryOperator;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.UuidArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -36,7 +37,9 @@ public final class MonarchAuthorityCommands {
         event.getDispatcher().register(Commands.literal("huntermonarch").then(Commands.literal("authority")
                 .executes(c -> status(c.getSource()))
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
-                .then(Commands.literal("research").executes(c -> research(c.getSource())))
+                .then(Commands.literal("research").executes(c -> research(c.getSource()))
+                        .then(Commands.literal("disclose").then(Commands.argument("discovery", UuidArgument.uuid())
+                                .executes(c -> disclose(c.getSource(), UuidArgument.getUuid(c, "discovery"))))))
                 .then(Commands.literal("attune").executes(c -> attune(c.getSource())))
                 .then(Commands.literal("begin").then(Commands.argument("stage", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("partial", "complete"), b))
@@ -90,11 +93,23 @@ public final class MonarchAuthorityCommands {
         for (var discovery : known.stream().limit(16).toList()) {
             var name = MonarchRoster.byId(discovery.monarch()).map(MonarchRoster.Definition::name)
                     .orElse(discovery.monarch());
-            tell(source, name + " fragment — discovered at world tick " + discovery.discoveredAt() + ".");
+            tell(source, name + " fragment — discovered at world tick " + discovery.discoveredAt() + " | Discovery " + discovery.event() + ".");
         }
         if (known.size() > 16) tell(source, "Showing the 16 latest original discoveries.");
         tell(source, "This is historical research only. It grants no item, ownership, mastery or Authority stage.");
+        tell(source, "To voluntarily publish a generic discovery report: /huntermonarch authority research disclose <discovery UUID>. Your public Hunter name will appear in the report.");
         return 1;
+    }
+
+    private static int disclose(CommandSourceStack source, java.util.UUID discovery) throws CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        if (!ModList.get().isLoaded("hunter_society")) {
+            source.sendFailure(Component.literal("Native Hunter Society public research is unavailable."));
+            return 0;
+        }
+        var result = com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player, discovery);
+        if (result.ok()) tell(source, result.message()); else source.sendFailure(Component.literal(result.message()));
+        return result.ok() ? 1 : 0;
     }
 
     private static int status(CommandSourceStack source) throws CommandSyntaxException {

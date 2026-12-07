@@ -39,6 +39,7 @@ public final class CivicService {
     public record CouncilView(int country, List<String> members, long electedCycle) {}
     public record BrokerView(UUID id, String name, int country, long fee) {}
     public record IntelligenceResult(boolean ok, String message) {}
+    public record DiscoveryDisclosureResult(boolean ok, String message) {}
     public record ContractResult(boolean ok, String message, UUID id) {}
     public record CaseView(UUID id,String subject,int country,Offense offense,CaseStatus status,boolean canFund,boolean canBribe) {}
     public record BountyView(UUID id,UUID caseId,long amount,String status,boolean canRefund,String recipient) {}
@@ -304,6 +305,31 @@ public final class CivicService {
         boolean changed = services.civic().achievement(event, hunter, country, topic, cycle, disclosed);
         if (services.civic().changes() != before) SocietyServices.changed(server); return changed;
     }
+    /** Opt-in report from the original finder, never the buyer, a private Monarch claim or a client-supplied proof. */
+    public static DiscoveryDisclosureResult discloseAuthorityDiscovery(ServerPlayer player, UUID discovery) {
+        MinecraftServer server = player.getServer(); requireThread(server);
+        var holder = com.huntersandgates.monarch.AuthorityFragmentCustody.holder(player);
+        if (holder == null || discovery == null || !com.huntersandgates.policy.PowerPolicyServer.authorityHealthy(server)
+                || com.huntersandgates.policy.PowerPolicyServer.authorityLedger(server).knownDiscoveries(holder).stream()
+                    .noneMatch(known -> known.event().equals(discovery)))
+            return new DiscoveryDisclosureResult(false, "Only your own verified original discovery may be disclosed.");
+        var services = SocietyServices.state(server); var countries = countries(server);
+        if (services == null || countries == null)
+            return new DiscoveryDisclosureResult(false, "Association records are unavailable.");
+        var state = services.civic(); var person = state.registration(player.getUUID());
+        var citizen = countries.citizen(player.getUUID());
+        if (person == null || !person.player() || person.status() != LicenseStatus.ACTIVE || person.concealed()
+                || citizen == null || !citizen.active() || citizen.residence() != person.country())
+            return new DiscoveryDisclosureResult(false, "An active, publicly disclosed Association license in your registered country is required.");
+        if (state.authorityDisclosed(discovery))
+            return new DiscoveryDisclosureResult(false, "This original discovery was already disclosed.");
+        var data = SocietyServices.nativeData(server); long cycle = data.getSimulationCycle();
+        if (cycle < 0 || !state.discloseAuthorityDiscovery(discovery, player.getUUID(), person.country(), cycle))
+            return new DiscoveryDisclosureResult(false, "The civic report cannot be accepted at the current cycle or capacity.");
+        SocietyServices.changed(server);
+        return new DiscoveryDisclosureResult(true, "Your verified discovery was recorded in public Association news and research. Fragment type, current owner and private powers remain undisclosed.");
+    }
+
     /** Available brokers offer organization of public knowledge. Paying never reveals concealed or System data. */
     public static List<BrokerView> brokers(MinecraftServer server, CivicState state) {
         requireThread(server); var services = SocietyServices.state(server); var data = SocietyServices.nativeData(server);

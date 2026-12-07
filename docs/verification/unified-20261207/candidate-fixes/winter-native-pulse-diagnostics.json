@@ -1,0 +1,442 @@
+{
+  "case": "NativeSocietyMonarchCombatGameTests.briefHeatAndExitBetweenWinterPulsesResetShatterBuildup",
+  "diagnostic_changes": [
+    {
+      "commit": "259d1252c00eb7f917b8788b4fade74129c923c5",
+      "scope": "Add an inner passive observer with at most ten actual pulse opportunities, exact-target damage observations and cached cleanup emission. Preserve every original action/assertion and 200/180 tick bounds. Skip potentially mutating native detection query for concealed targets."
+    },
+    {
+      "commit": "b8356ad3b517850a3643004f34e346be336dc2fa",
+      "scope": "Replace only the three new console sinks with the established native SLF4J INFO logger after measured zero native-log delivery."
+    },
+    {
+      "commit": "ff8f8f98401390dd26e82e11637e790c04d88d21",
+      "kind": "Winter-only physical fixture setup and restoration",
+      "scope": "At the existing caster position, place eight full-solid lower perimeter blocks and a 3x3 roof at feet+2, preserving or repairing one full-solid floor. Preflight reserved bounds, loaded native chunks and empty block-entity positions. Verify existing body fit, loaded body clearance, support, real Fighter role, six-block target beyond actual melee reach and loaded eye LoS. Restore owned original states even when original listener/fixture cleanup fails. Preserve native AI/NoGravity/role/velocity, original target actions, payment, all damage/reset/cadence assertions and 200/180 bounds."
+    }
+  ],
+  "first_focused_run": {
+    "audit_sha256": "8fc5fbb71ff316c65a2bcdb44fe5989a3183fa97804167766dde10e723db5e12",
+    "confirmed_gaps": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "confirmed_winter_ticks": [
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "console_rows": 136,
+    "execution": {
+      "actual": [
+        "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      ],
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx384m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-selected-memory-bounded-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PgameTestFilter=(?:^|[.:])(?:briefheatandexitbetweenwinterpulsesresetshatterbuildup)$",
+        ":runGameTestServer"
+      ],
+      "exit_code": 0,
+      "expected_tests": [
+        "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      ],
+      "failures": [],
+      "finished_at": "2026-12-07T20:27:21.066846+00:00",
+      "gradle_heap_mib": 384,
+      "init_script_sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+      "log_sha256": "d7a7d0263691eb85bb31be1bdf3832f93dbb4d02f2384077a1cbcf2d6ea87e48",
+      "native_heap_mib": 1024,
+      "native_tests": 1,
+      "native_xml_sha256": "c1eda2c8c9bb9dc594c2d1977f191027e53116f8fc1343cde4aa79fcb3fd8dda",
+      "process_timeout_seconds": 600,
+      "profile": "modern",
+      "scope": "Selected exact native cases; not complete hosted acceptance",
+      "source": "0f879200866c4f7223b6efc03f06abf397aa67c5",
+      "source_after": "0f879200866c4f7223b6efc03f06abf397aa67c5",
+      "source_dirty": false,
+      "started_at": "2026-12-07T20:25:56.299160+00:00",
+      "status": "pass",
+      "tree": "ddead3584b1bbd95f3183792ed414166cfc6f746"
+    },
+    "execution_sha256": "94d1336544f9e21378f42542182dd4bf3c5d75ce3a0116cb499e4c6e3cf94b72",
+    "first_opportunity": {
+      "after": {
+        "caster": "id=c6f2db1a-3e83-4a18-a109-f8e64d84c98f pos=(1529260.8451326184, -58.0, -7075750.33662823) motion=(0.14963577688237223, 0.0, 0.0) speed=0.0 loaded=true ticking=true noAi=false aggressive=false swing=0.0 using=false target=456147e7-0ff2-4b66-be19-0aa853d69563",
+        "confirmed_winter_hits": 0,
+        "contact": "distance2=3.4923197806071653 loaded_los=true concealed=false native_valid_target=true",
+        "latest_damage": "phase=damage_post_lowest order=2 tick=79 kind=mob amount=12.984657 canceled=false native_magic=false bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=20 lastHurt=12.984657 health=1011.0153",
+        "latest_incoming": "phase=incoming_lowest order=4 tick=80 kind=mage amount=1.5 canceled=false native_magic=true bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=18 lastHurt=12.984657 health=1011.0153",
+        "native_tick": 80,
+        "order": 5,
+        "phase": "post_lowest_after_normal_owner",
+        "target": "id=456147e7-0ff2-4b66-be19-0aa853d69563 pos=(1529260.5, -58.0, -7075748.5) motion=(0.0, 0.0, 0.0) health=1011.0153 absorption=0.0 iFrames=18 lastHurt=12.984657 fire=-1 burning=false alive=true removed=false loaded=true ticking=true"
+      },
+      "before": {
+        "caster": "id=c6f2db1a-3e83-4a18-a109-f8e64d84c98f pos=(1529260.8451326184, -58.0, -7075750.33662823) motion=(0.14963577688237223, 0.0, 0.0) speed=0.0 loaded=true ticking=true noAi=false aggressive=false swing=0.0 using=false target=456147e7-0ff2-4b66-be19-0aa853d69563",
+        "confirmed_winter_hits": 0,
+        "contact": "distance2=3.4923197806071653 loaded_los=true concealed=false native_valid_target=true",
+        "latest_damage": "phase=damage_post_lowest order=2 tick=79 kind=mob amount=12.984657 canceled=false native_magic=false bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=20 lastHurt=12.984657 health=1011.0153",
+        "latest_incoming": "phase=incoming_lowest order=1 tick=79 kind=mob amount=12.984657 canceled=false native_magic=false bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=0 lastHurt=0.0 health=1024.0",
+        "native_tick": 80,
+        "order": 3,
+        "phase": "post_highest_before_normal_owner",
+        "target": "id=456147e7-0ff2-4b66-be19-0aa853d69563 pos=(1529260.5, -58.0, -7075748.5) motion=(0.0, 0.0, 0.0) health=1011.0153 absorption=0.0 iFrames=18 lastHurt=12.984657 fire=-1 burning=false alive=true removed=false loaded=true ticking=true"
+      }
+    },
+    "interpretation": "The first local opportunity at native tick 80 received uncanceled mage damage 1.5 while iFrames=18 and lastHurt=12.984657 from the same caster ordinary mob hit at 79. No health loss/post-damage receipt occurred, despite loaded/ticking actors, valid target and clear loaded LoS. This demonstrates a pre-first-hit suppression compatible with ordinary native cooldown rules. The original within-sequence hosted miss at 88720 did not reproduce; no production cause is assigned to that older run.",
+    "maximum_payload_bytes": 464,
+    "native_log": {
+      "bytes": 75574,
+      "observation_rows": 0,
+      "path": "native-world-before-winter-retained-observation/logs/latest.log",
+      "sha256": "0d626366ee7f6919b39b142a7c6aa4b2ca854fcdcb0726eca205cb1517de0efc"
+    },
+    "summary": {
+      "all_damage_count": 8,
+      "first_damage": "phase=damage_post_lowest order=2 tick=79 kind=mob amount=12.984657 canceled=false native_magic=false bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=20 lastHurt=12.984657 health=1011.0153",
+      "first_incoming": "phase=incoming_lowest order=1 tick=79 kind=mob amount=12.984657 canceled=false native_magic=false bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=0 lastHurt=0.0 health=1024.0",
+      "incoming_count": 9,
+      "latest_damage": "phase=damage_post_lowest order=30 tick=200 kind=mage amount=9.5 canceled=false native_magic=true bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=20 lastHurt=9.5 health=983.7122",
+      "latest_incoming": "phase=incoming_lowest order=29 tick=200 kind=mage amount=9.5 canceled=false native_magic=true bypasses_cooldown=false actor=c6f2db1a-3e83-4a18-a109-f8e64d84c98f direct=c6f2db1a-3e83-4a18-a109-f8e64d84c98f iFrames=0 lastHurt=1.5 health=993.2122",
+      "pulse_limit": 10,
+      "pulse_overflow": 0,
+      "pulse_rows": 7,
+      "read_error": ""
+    }
+  },
+  "hosted_failure": {
+    "artifact": 16099133940,
+    "attempt": 1,
+    "case": {
+      "classname": "huntersgates:formation_arena",
+      "name": "briefheatandexitbetweenwinterpulsesresetshatterbuildup",
+      "time": "0.397"
+    },
+    "head": "e9c0964878d72c8fad230b2065c1ad5cb33cdf19",
+    "job": 146906124651,
+    "native_case_count": 1279,
+    "native_failures": 1,
+    "native_skips": 0,
+    "observed_damage": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      9.5
+    ],
+    "observed_ticks": [
+      88680,
+      88700,
+      88740,
+      88760,
+      88780,
+      88800
+    ],
+    "run": 47898123935,
+    "source": "2875f70b81a2755bb80ac08e8d612023bd66555d",
+    "tick_gaps": [
+      20,
+      40,
+      20,
+      20,
+      20
+    ],
+    "tree": "4fe37160f6bd2250f19917ee2787481deffd4369",
+    "xml_sha256": "ff719bc769309c4a46f9a68767669a35e56ffda44a76ce973674183032354e18",
+    "zip_bytes": 61363,
+    "zip_sha256": "a8a6c0f0ccfff5a322ec8316988b038c3c1a57a888b33e71114cb4b1269df9bf"
+  },
+  "hosted_failure_interpretation": "Six confirmed magic damage receipts include one 40-tick gap. The preceding five-ordinary/one-shatter reset assertion passed. No retained observation establishes the missing opportunity range, loaded LoS, hurt cooldown, native melee or cancellation state. A reset or production-timing defect is not proven.",
+  "hosted_job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47898123935/job/146906124651",
+  "remaining_requirement": "The physical fixture setup addresses an empirically observed independent melee/damage-immunity confound while preserving native behavior and all original Winter outcomes. The archived missed middle opportunity has no retained admission state, so its exact cause is not assigned. Full fresh source qualification remains required; local one-case passes do not replace the failed hosted leaf.",
+  "same_source_other_profiles": {
+    "audit_path": "qualification-e9c096/winter-interruption-cross-profile-audit.json",
+    "audit_sha256": "6986ed3739cd2641bf0e2cd6985bbd020ad51eeedac12e2f2bd65c09db421c4f",
+    "passes": [
+      "core 1161/1161",
+      "provider-present 1245/1245",
+      "legacy-wallet 1281/1281",
+      "rendered-cities native 1202/1202"
+    ],
+    "society_absent": "The 744-case optional-mod absence profile excludes this Society-native case."
+  },
+  "schema": 1,
+  "scope": "One original modern-profile case qualifies the narrow physical fixture isolation, with original actions/assertions and timing intact. Native diagnostic delivery is verified. The archived hosted middle-gap cause remains unproven; no full hosted acceptance, production change, release or activation is claimed.",
+  "second_focused_run": {
+    "audit_sha256": "f38931e9e0328e8c0d1e5f7d7077a77ec6f6c2682897f8dd36c950817d629930",
+    "confirmed_gaps": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "confirmed_winter_ticks": [
+      80,
+      100,
+      120,
+      140,
+      160,
+      180
+    ],
+    "distance_squared_at_every_pulse": 36.0,
+    "execution": {
+      "actual": [
+        "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      ],
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx384m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-selected-memory-bounded-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PgameTestFilter=(?:^|[.:])(?:briefheatandexitbetweenwinterpulsesresetshatterbuildup)$",
+        ":runGameTestServer"
+      ],
+      "exit_code": 0,
+      "expected_tests": [
+        "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      ],
+      "failures": [],
+      "finished_at": "2026-12-07T20:32:48.866519+00:00",
+      "gradle_heap_mib": 384,
+      "init_script_sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+      "log_sha256": "5206e554260d38c136f2b5f14ed2225705aabe2ce41c50570ac3e4af919ac23d",
+      "native_heap_mib": 1024,
+      "native_tests": 1,
+      "native_xml_sha256": "0bc90ee340f76a41e41307e902da011e59a01e63f180110ccc013c3d6a331c9d",
+      "process_timeout_seconds": 600,
+      "profile": "modern",
+      "scope": "Selected exact native cases; not complete hosted acceptance",
+      "source": "52ded8825577875c7731b7ec9cb87d227f8db5b0",
+      "source_after": "52ded8825577875c7731b7ec9cb87d227f8db5b0",
+      "source_dirty": false,
+      "started_at": "2026-12-07T20:31:42.314537+00:00",
+      "status": "pass",
+      "tree": "fb169ce98550e373e1af116be22f9fc208353ad4"
+    },
+    "execution_sha256": "106afcc444d758fa684643baa0c38a3c5b74e0746dd9069af3b22cac8beea616",
+    "hosted_middle_gap_reproduced": false,
+    "longest_retained_full_line_bytes": 564,
+    "purpose": "Verify actual delivery after the sink-only logger correction. The first focused native case had already passed.",
+    "raw_native_matching_lines_equal_retained": true,
+    "retention": {
+      "capacity_matches_dropped": 0,
+      "incomplete_matches_dropped": 0,
+      "kind": "bounded_original_native_observations_v1",
+      "limits": {
+        "line_bytes": 1024,
+        "retained_bytes": 2097152,
+        "retained_lines": 2048,
+        "scan_bytes": 134217728
+      },
+      "matched_lines": 118,
+      "oversized_matches_dropped": 0,
+      "partial_line_dropped": false,
+      "prefixes": [
+        "HG_NATIVE_FAILURE_OBSERVATION ",
+        "HG_RAIL_OBSERVER_OBSERVATION ",
+        "HG_NPC_CORE_OBSERVATION ",
+        "HG_NATIVE_WEAPON_FUNDS_FAILURE "
+      ],
+      "profile": "winter-native-diagnostic",
+      "record_window_complete": true,
+      "retained_bytes": 46106,
+      "retained_lines": 118,
+      "retained_sha256": "a02c643cbf6ffb048e9530937d78685b69ef03589a78761f55307e095c219184",
+      "scan_limit_reached": false,
+      "scanned_bytes": 121298,
+      "scanned_bytes_sha256": "0400d2ae14f986433fe6c090d29a50515ab99bab1f1a0e3d9b3c76a05a41aa21",
+      "schema": 1,
+      "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+      "source": "addon/build/gametest-world/logs/latest.log",
+      "source_bytes": 121298,
+      "source_changed_during_scan": false,
+      "source_sha256": "0400d2ae14f986433fe6c090d29a50515ab99bab1f1a0e3d9b3c76a05a41aa21",
+      "source_state": "regular_file"
+    },
+    "retention_sha256": "00b1b6385743213588af47db3fe0e4c0ff618caf1e740c67dca68077bf50aa59",
+    "summary": {
+      "all_damage_count": 6,
+      "first_damage": "phase=damage_post_lowest order=3 tick=80 kind=mage amount=1.5 canceled=false native_magic=true bypasses_cooldown=false actor=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 direct=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 iFrames=20 lastHurt=1.5 health=1022.5",
+      "first_incoming": "phase=incoming_lowest order=2 tick=80 kind=mage amount=1.5 canceled=false native_magic=true bypasses_cooldown=false actor=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 direct=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 iFrames=0 lastHurt=0.0 health=1024.0",
+      "incoming_count": 6,
+      "latest_damage": "phase=damage_post_lowest order=23 tick=180 kind=mage amount=9.5 canceled=false native_magic=true bypasses_cooldown=false actor=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 direct=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 iFrames=20 lastHurt=9.5 health=1007.0",
+      "latest_incoming": "phase=incoming_lowest order=22 tick=180 kind=mage amount=9.5 canceled=false native_magic=true bypasses_cooldown=false actor=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 direct=40b00066-2b90-4f40-a2dc-ebf587c5c0d4 iFrames=0 lastHurt=1.5 health=1016.5",
+      "pulse_limit": 10,
+      "pulse_overflow": 0,
+      "pulse_rows": 6,
+      "read_error": ""
+    }
+  },
+  "status": "physical_fixture_isolation_focused_pass_and_diagnostic_delivery_verified",
+  "third_focused_run": {
+    "audit_sha256": "73fbe4ee1a197bd2b803e4da68de573ebd384c191e3b9c93a19857f1162dafe4",
+    "caster_position_axis_max": [
+      -14106396.5,
+      -58.0,
+      -6909468.5
+    ],
+    "caster_position_axis_min": [
+      -14106396.5,
+      -58.0,
+      -6909468.5
+    ],
+    "confirmed_damage": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      9.5
+    ],
+    "confirmed_gaps": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "confirmed_winter_ticks": [
+      80,
+      100,
+      120,
+      140,
+      160,
+      180
+    ],
+    "distance_squared_range": [
+      36.0,
+      36.0
+    ],
+    "execution": {
+      "actual": [
+        "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      ],
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx384m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-selected-memory-bounded-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PgameTestFilter=(?:^|[.:])(?:briefheatandexitbetweenwinterpulsesresetshatterbuildup)$",
+        ":runGameTestServer"
+      ],
+      "exit_code": 0,
+      "expected_tests": [
+        "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      ],
+      "failures": [],
+      "finished_at": "2026-12-07T20:52:29.690437+00:00",
+      "gradle_heap_mib": 384,
+      "init_script_sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+      "log_sha256": "5e43ed5a09f56b1b82a1b053cb70deec8b77c9633fa9c6dd734b3c8d6dff7b30",
+      "native_heap_mib": 1024,
+      "native_tests": 1,
+      "native_xml_sha256": "22f233cddd11ff3d87f54939dc22d5f5e53dfc3c3bf34ec76432b3a26bfc4f87",
+      "process_id_in_execution_namespace": 22,
+      "process_timeout_seconds": 600,
+      "profile": "modern",
+      "scope": "Selected exact native cases; not complete hosted acceptance",
+      "source": "0e458f89bb781139551c7a01fe2cafd49a770ae9",
+      "source_after": "0e458f89bb781139551c7a01fe2cafd49a770ae9",
+      "source_dirty": false,
+      "started_at": "2026-12-07T20:51:18.356325+00:00",
+      "status": "pass",
+      "tree": "0ecb1c213eb7abd6182c1dffca57276121cd9344"
+    },
+    "execution_sha256": "8a5d76990afc75a88460079c82e2d0f8d05ac584c9a5ff7c9eb94f6efbea18ce",
+    "hosted_middle_gap_reproduced": false,
+    "longest_retained_full_line_bytes": 564,
+    "purpose": "Qualify the reviewed physical fixture isolation in the original modern-profile Winter case.",
+    "raw_native_matching_lines_equal_retained": true,
+    "retention": {
+      "capacity_matches_dropped": 0,
+      "incomplete_matches_dropped": 0,
+      "kind": "bounded_original_native_observations_v1",
+      "limits": {
+        "line_bytes": 1024,
+        "retained_bytes": 2097152,
+        "retained_lines": 2048,
+        "scan_bytes": 134217728
+      },
+      "matched_lines": 118,
+      "oversized_matches_dropped": 0,
+      "partial_line_dropped": false,
+      "prefixes": [
+        "HG_NATIVE_FAILURE_OBSERVATION ",
+        "HG_RAIL_OBSERVER_OBSERVATION ",
+        "HG_NPC_CORE_OBSERVATION ",
+        "HG_NATIVE_WEAPON_FUNDS_FAILURE "
+      ],
+      "profile": "winter-physical-isolation-diagnostic",
+      "record_window_complete": true,
+      "retained_bytes": 46130,
+      "retained_lines": 118,
+      "retained_sha256": "dc4557db9f1905a088ff7dfb8a442b48887b840d7c9987ba1c06fe6b9f0d4bdd",
+      "scan_limit_reached": false,
+      "scanned_bytes": 121325,
+      "scanned_bytes_sha256": "e0baeb5d75b9e63762a6fa0b5a38d4eed75de7aa4012213ad0cba0f6f16d8906",
+      "schema": 1,
+      "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+      "source": "addon/build/gametest-world/logs/latest.log",
+      "source_bytes": 121325,
+      "source_changed_during_scan": false,
+      "source_sha256": "e0baeb5d75b9e63762a6fa0b5a38d4eed75de7aa4012213ad0cba0f6f16d8906",
+      "source_state": "regular_file"
+    },
+    "retention_sha256": "64bd62348735cdb268ef1ea065c9eb58ac14b62b45d4f314d264eb522249f4dd",
+    "source_holder": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchCombatGameTests.java",
+    "source_holder_sha256": "f01a6ec136bcf7cda76c028d2ea862ca9527fb21698512d4ab03e8a42f3e9e88",
+    "summary": {
+      "all_damage_count": 6,
+      "first_damage": "phase=damage_post_lowest order=3 tick=80 kind=mage amount=1.5 canceled=false native_magic=true bypasses_cooldown=false actor=1459f4f6-1348-4afa-a48c-6739965d20e2 direct=1459f4f6-1348-4afa-a48c-6739965d20e2 iFrames=20 lastHurt=1.5 health=1022.5",
+      "first_incoming": "phase=incoming_lowest order=2 tick=80 kind=mage amount=1.5 canceled=false native_magic=true bypasses_cooldown=false actor=1459f4f6-1348-4afa-a48c-6739965d20e2 direct=1459f4f6-1348-4afa-a48c-6739965d20e2 iFrames=0 lastHurt=0.0 health=1024.0",
+      "incoming_count": 6,
+      "latest_damage": "phase=damage_post_lowest order=23 tick=180 kind=mage amount=9.5 canceled=false native_magic=true bypasses_cooldown=false actor=1459f4f6-1348-4afa-a48c-6739965d20e2 direct=1459f4f6-1348-4afa-a48c-6739965d20e2 iFrames=20 lastHurt=9.5 health=1007.0",
+      "latest_incoming": "phase=incoming_lowest order=22 tick=180 kind=mage amount=9.5 canceled=false native_magic=true bypasses_cooldown=false actor=1459f4f6-1348-4afa-a48c-6739965d20e2 direct=1459f4f6-1348-4afa-a48c-6739965d20e2 iFrames=0 lastHurt=1.5 health=1016.5",
+      "pulse_limit": 10,
+      "pulse_overflow": 0,
+      "pulse_rows": 6,
+      "read_error": ""
+    }
+  }
+}

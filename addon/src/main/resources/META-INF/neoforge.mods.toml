@@ -135,3 +135,7 @@ requiredMods=["hunter_society","slrforge"]
 [[mixins]]
 config="huntersgates.dungeons.mixins.json"
 requiredMods=["slrdungeons"]
+
+[[mixins]]
+config="huntersgates.mca_population.mixins.json"
+requiredMods=["mca"]

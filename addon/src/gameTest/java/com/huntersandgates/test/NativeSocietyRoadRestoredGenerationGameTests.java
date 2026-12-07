@@ -59,7 +59,7 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
         double travelled,largestStep;int movingTicks,restoredStuck=-1;boolean progressed,passed,closed;
 
         Restored(GameTestHelper h)throws Exception{
-            this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
+            this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-restored-generation-fixture.json");
             cleanup.add(j::close);transport=TransportService.state(j.level.getServer());
         }
 

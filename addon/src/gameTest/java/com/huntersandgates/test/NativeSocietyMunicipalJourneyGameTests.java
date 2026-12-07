@@ -53,6 +53,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
     static final class Journey implements AutoCloseable {
         final boolean repairRestart;
         final boolean bucketReturnJourney;
+        final String receiptFilename;
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
@@ -97,9 +98,16 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         /** The return observer keeps this exact native fixture alive only
          * after every original outbound/retail assertion has passed. */
         Journey(GameTestHelper helper, boolean repairRestart, boolean bucketReturnJourney) throws Exception {
+            this(helper,repairRestart,bucketReturnJourney,bucketReturnJourney?"water-return-journey.json":"water-refill-journey.json");
+        }
+
+        /** Each component owns its diagnostics; native setup and cleanup remain shared. */
+        Journey(GameTestHelper helper, boolean repairRestart, boolean bucketReturnJourney, String receiptFilename) throws Exception {
             if(repairRestart&&bucketReturnJourney)throw new IllegalArgumentException("Separate native observers cannot share one fixture run");
+            if(receiptFilename==null||!receiptFilename.matches("[a-z0-9][a-z0-9_-]*\\.json"))throw new IllegalArgumentException("A simple diagnostic receipt filename is required");
             this.repairRestart = repairRestart;
             this.bucketReturnJourney = bucketReturnJourney;
+            this.receiptFilename = receiptFilename;
             this.helper = helper;
             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false);
             level = society.level; state = society.state;
@@ -584,7 +592,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 evidence.put("accounting_observation_scope", "Actual owner counters and accounts at each existing trace tick; native wallet changes are observations, not attributed transfers; transport revenue is unsettled balance");
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);
                 var folder = Path.of("municipal-journey-evidence"); Files.createDirectories(folder);
-                Files.writeString(folder.resolve(bucketReturnJourney?"water-return-journey.json":"water-refill-journey.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
+                Files.writeString(folder.resolve(receiptFilename), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
             } catch (Exception failure) {
                 com.mojang.logging.LogUtils.getLogger().error("Could not preserve municipal journey evidence", failure);
                 if (passed) receiptFailure = new IllegalStateException("Successful municipal journey requires its promised native receipt", failure);

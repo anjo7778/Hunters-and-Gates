@@ -96,7 +96,7 @@ public final class NativeSocietyRoadArrivalGameTests {
         Vec3 previous;double walked,largestOrdinaryStep;
 
         Arrival(GameTestHelper helper,Case scenario)throws Exception{
-            h=helper;kind=scenario;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
+            h=helper;kind=scenario;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-arrival-fixture-"+kind.name().toLowerCase(Locale.ROOT)+".json");
             try{
                 transport=TransportService.state(j.level.getServer());
                 reverse=new RoadVehicleRoute(j.road).route(new Point(j.civic.entrance().getX(),j.civic.entrance().getZ()),

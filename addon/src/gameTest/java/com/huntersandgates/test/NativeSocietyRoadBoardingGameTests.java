@@ -76,7 +76,7 @@ public final class NativeSocietyRoadBoardingGameTests {
         boolean listening,markerListening,markerTickSeen,passed,closed;
 
         Boarding(GameTestHelper h,Case kind)throws Exception{
-            this.h=h;this.kind=kind;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
+            this.h=h;this.kind=kind;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-boarding-fixture-"+kind.name().toLowerCase(Locale.ROOT)+".json");
             transport=TransportService.state(j.level.getServer());
         }
 

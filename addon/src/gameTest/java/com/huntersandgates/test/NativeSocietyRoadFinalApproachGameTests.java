@@ -76,7 +76,7 @@ public final class NativeSocietyRoadFinalApproachGameTests {
 
         Approach(GameTestHelper h,boolean blocked,int stepTicks,int blockedTicks,boolean stalled)throws Exception{
             this.h=h;this.blocked=blocked;this.stepTicks=stepTicks;this.blockedTicks=blockedTicks;this.stalled=stalled;
-            j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
+            j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-final-approach-fixture-"+(stalled?"stalled":blocked?"blocked":"open")+".json");
             try{
                 transport=TransportService.state(j.level.getServer());
                 reverse=new RoadVehicleRoute(j.road).route(new Point(j.civic.entrance().getX(),j.civic.entrance().getZ()),

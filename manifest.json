@@ -2,7 +2,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Hunters & Gates",
-  "version": "0.6.0-alpha.1",
+  "version": "0.6.0-alpha.4",
   "author": "Hunters and Gates",
   "overrides": "overrides",
   "minecraft": {
@@ -63,6 +63,21 @@
     {
       "projectID": 1259252,
       "fileID": 7490217,
+      "required": true
+    },
+    {
+      "projectID": 269024,
+      "fileID": 9730707,
+      "required": true
+    },
+    {
+      "projectID": 266707,
+      "fileID": 8371973,
+      "required": true
+    },
+    {
+      "projectID": 309927,
+      "fileID": 6529130,
       "required": true
     }
   ]

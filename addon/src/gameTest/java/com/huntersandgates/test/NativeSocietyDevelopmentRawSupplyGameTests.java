@@ -133,8 +133,8 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
             try{
                 state.density(0);
                 var make=NativeSocietyCityDevelopmentGameTests.class.getDeclaredMethod("plan",int.class,int.class,String.class);make.setAccessible(true);
-                int x=2_300_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getX(),128)*256;
-                int z=2_300_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getZ(),128)*256;
+                int x=1_400_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getX(),128)*256;
+                int z=1_400_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getZ(),128)*256;
                 plan=(InfrastructurePlan)make.invoke(null,x,z,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY);
                 source=plan.repairSupplier().orElseThrow();target=plan.facility("f/0/0/shop/0").orElseThrow();
                 buildOriginalGeometry();state.bind(plan.fingerprint());

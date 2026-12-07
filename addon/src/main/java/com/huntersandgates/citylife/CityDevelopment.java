@@ -208,7 +208,11 @@ public final class CityDevelopment {
         var step=steps.get(workIndex(p));
         if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString())){DevelopmentFloorApproach.clear(body);return true;}
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
-        if(present(level,body,step.position())){
+        // The infrastructure writer must refuse every occupied native cell.
+        // A worker standing in its own next cell needs an actual clear work
+        // stance before stopping navigation or reserving construction cargo.
+        boolean workCellsClear=step.cells().stream().noneMatch(cell->body.getBoundingBox().intersects(new AABB(cell.position())));
+        if(workCellsClear&&present(level,body,step.position())){
             // Keep an actual jump under native movement ownership. A body
             // already stationary on supported ground also admits the
             // existing positioned component before its first physics tick.
@@ -244,7 +248,7 @@ public final class CityDevelopment {
             }
             return true;
         }
-        navigate(level,body,target,step.position(),p);return true;
+        navigate(level,body,target,step.position(),p,workCellsClear);return true;
     }
     private static boolean navigateToSupply(ServerLevel level,Civilian worker,Villager body,
                                            InfrastructurePlan.Facility target,InfrastructurePlan.Facility source,
@@ -322,6 +326,9 @@ public final class CityDevelopment {
         navigate(level,body,target,block,null);
     }
     private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project){
+        navigate(level,body,target,block,project,true);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project,boolean workCellsClear){
         // Native ground navigation cannot update a path during a jump. A
         // temporary null query must not retire an already committed route.
         if(!body.onGround())return;
@@ -337,7 +344,7 @@ public final class CityDevelopment {
         // Final-stance searches resume at actual intermediate arrival, while
         // an invalid native route causes only a bounded floor-route replan.
         if(reconsider){
-            BlockPos best=workStance(level,body,target,block);
+            BlockPos best=workStance(level,body,target,block,workCellsClear);
             if(best!=null){
                 if(approach!=null)approach.finishAt(best);
                 if(travelToWork(level,body,best))return;
@@ -401,9 +408,12 @@ public final class CityDevelopment {
                 &&path.getEndNode().asBlockPos().equals(destination);
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        return workStance(level,body,target,block,true);
+    }
+    private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,boolean workCellsClear){
         if(!loaded(level,target))return null;
         var feet=body.blockPosition();
-        boolean attended=present(level,body,block);
+        boolean attended=workCellsClear&&present(level,body,block);
         // Already attended work needs no travel, including a native body
         // positioned on supported ground before its first physics tick.
         if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)

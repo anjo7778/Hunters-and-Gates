@@ -4,6 +4,9 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.tournament.TournamentService;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.citylife.CityLifeState.*;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,7 +30,7 @@ final class MunicipalStorageRecovery {
     private static boolean originalOwner(ServerLevel level,CityLifeState state,
                                          InfrastructurePlan plan,InfrastructurePlan.Facility source){
         if(!level.getServer().isSameThread()||level!=level.getServer().overworld()
-                ||!MunicipalPowerService.bound(state,plan)||state.reconstructionCommit
+                ||!MunicipalPowerService.bound(state,plan)
                 ||!source.municipalWorkshopAssetRepair()||!MunicipalSupplyIntake.enabled(plan)
                 ||plan.repairSupplier().filter(source::equals).isEmpty()
                 ||!InfrastructureServer.isReady(level,source.id()))return false;
@@ -46,7 +49,7 @@ final class MunicipalStorageRecovery {
     }
     static boolean missing(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
         var plan=InfrastructureServer.planFor(level).orElse(null);var pos=MunicipalRepairSupply.locker(source);
-        return originalOwner(level,state,plan,source)&&originalCell(level,source,pos)
+        return !state.reconstructionCommit&&originalOwner(level,state,plan,source)&&originalCell(level,source,pos)
                 &&level.getBlockState(pos).isAir()&&level.getBlockEntity(pos)==null;
     }
     static boolean permits(ServerPlayer player,BlockEvent.EntityPlaceEvent event){
@@ -62,7 +65,7 @@ final class MunicipalStorageRecovery {
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return false;
         var source=plan.repairSupplier().orElse(null);
-        if(source==null||!originalOwner(level,state,plan,source)||!originalCell(level,source,pos)
+        if(state.reconstructionCommit||source==null||!originalOwner(level,state,plan,source)||!originalCell(level,source,pos)
                 ||!CityLifeService.mayUse(player,pos,false))return false;
         var snapshot=event.getBlockSnapshot();
         if(!snapshot.getPos().equals(pos)||!snapshot.getDimension().equals(level.dimension())
@@ -73,9 +76,162 @@ final class MunicipalStorageRecovery {
         if(!placed.is(Blocks.BARREL)||placed.getValue(BarrelBlock.OPEN)||!level.getBlockState(pos).equals(placed)
                 ||!(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel)
                 ||barrel.isRemoved()||barrel.getType()!=BlockEntityType.BARREL)return false;
-        var tag=barrel.saveWithoutMetadata(level.registryAccess());
-        if(tag.contains("LootTable")||tag.contains("LootTableSeed")||tag.contains("CustomName")
-                ||!tag.getString("Lock").isEmpty()||!barrel.isEmpty())return false;
+        if(!pristine(level,barrel))return false;
         return level.getEntities((Entity)null,new AABB(pos),e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty();
+    }
+    static boolean pristine(ServerLevel level,BarrelBlockEntity barrel){
+        if(barrel.isRemoved()||barrel.getType()!=BlockEntityType.BARREL)return false;
+        var tag=barrel.saveWithoutMetadata(level.registryAccess());
+        return !tag.contains("LootTable")&&!tag.contains("LootTableSeed")&&!tag.contains("CustomName")
+                &&tag.getString("Lock").isEmpty()&&barrel.isEmpty();
+    }
+
+    /** One independent original locker record, never a generic material order. */
+    static boolean claim(RepairJob job){
+        return job!=null&&job.work==RepairWork.RESTORE_BLOCK&&job.blocks.size()==1
+                &&job.blocks.getFirst().block().equals("minecraft:barrel")&&!job.bucketReturn&&!job.supportState();
+    }
+    static boolean cargo(RepairJob job){
+        return claim(job)&&job.repairCargo!=null&&job.repairCargo.item().equals("minecraft:barrel");
+    }
+    private static InfrastructurePlan.Facility workshop(ServerLevel level,CityLifeState state,RepairJob job){
+        if(!claim(job)||state.repairs.get(job.id)!=job)return null;
+        var source=CityRepairProcurement.supplier(level,state);
+        if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(job.facility))return null;
+        var p=job.blocks.getFirst().position();
+        return MunicipalRepairSupply.locker(source).equals(new BlockPos(p.x(),p.y(),p.z()))?source:null;
+    }
+    private static InfrastructurePlan.Facility target(ServerLevel level,CityLifeState state,RepairJob job){
+        var source=workshop(level,state,job);
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(source==null||job.complete()||job.writing||!originalOwner(level,state,plan,source)
+                ||!originalCell(level,source,MunicipalRepairSupply.locker(source)))return null;
+        var pos=MunicipalRepairSupply.locker(source);
+        var required=MunicipalWorkshopAssets.required(source,pos,CityReconstruction.restore(job.blocks.getFirst()));
+        return required!=null&&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,pos,required.replacement()))==null
+                ?source:null;
+    }
+    private static InfrastructurePlan.Facility donorIdentity(ServerLevel level,CityLifeState state,RepairJob job,String id){
+        var source=workshop(level,state,job);var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(source==null||plan==null)return null;
+        var donor=plan.facility(id).orElse(null);
+        return donor!=null&&donor.kind().name().equals("GOVERNMENT")&&donor.municipalMaterialRepairPilot()
+                &&donor.site().equals(source.site())&&!donor.id().equals(source.id())?donor:null;
+    }
+    private static int spare(BarrelBlockEntity barrel){
+        if(barrel==null)return -1;
+        for(int i=0;i<barrel.getContainerSize();i++){
+            var item=barrel.getItem(i);
+            if(MunicipalRepairSupply.matches(item,Items.BARREL)&&item.getCount()<=item.getMaxStackSize())return i;
+        }
+        return -1;
+    }
+    private static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,RepairJob job){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||workshop(level,state,job)==null)return null;
+        return plan.facilities().stream().filter(f->donorIdentity(level,state,job,f.id())!=null
+                    &&spare(MunicipalRepairSupply.storage(level,state,f))>=0)
+                .sorted(java.util.Comparator.comparing(InfrastructurePlan.Facility::id)).findFirst().orElse(null);
+    }
+    static boolean donorTrip(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        return claim(job)&&job.repairCargo==null&&!worker.destination.isEmpty()
+                &&donorIdentity(level,state,job,worker.destination)!=null;
+    }
+    private static boolean settled(Civilian worker,InfrastructurePlan.Facility f){
+        return worker.trip==null&&worker.destination.isEmpty()&&f.id().equals(worker.location);
+    }
+    private static boolean at(ServerLevel level,Civilian worker,InfrastructurePlan.Facility f){
+        return settled(worker,f)&&CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),f,MunicipalRepairSupply.locker(f));
+    }
+    private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
+
+    /** The original repair pass reserves only its ordinary eligible engineer.
+     * A real public reserve or already retained cargo is mandatory. */
+    static Civilian readyWorker(ServerLevel level,CityLifeState state,RepairJob job){
+        var source=target(level,state,job);
+        if(!state.reconstructionCommit||source==null)return null;
+        if(!cargo(job)&&donor(level,state,job)==null){
+            // An already admitted trip/visit can finish without synthesizing stock.
+            if(job.repairWorker==null)return null;
+            var previous=state.civilian(job.repairWorker);
+            if(previous==null||previous.trip==null){CityRepairCrew.release(level,state,job);return null;}
+        }
+        var worker=CityRepairCrew.reserveWorker(level,state,job,state.property(source.id()),state.business(source.id()));
+        return worker!=null&&cargo(job)&&job.repairCargo.carrier().equals(worker.id)&&at(level,worker,source)?worker:null;
+    }
+    /** The existing repair job holds one actual ordinary barrel in transit.
+     * A public-to-public reserve transfer does not create a sale or debit. */
+    private static boolean pickup(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,InfrastructurePlan.Facility donor){
+        if(state.reconstructionCommit||target(level,state,job)==null||job.repairCargo!=null
+                ||!worker.id.equals(job.repairWorker)||CityRepairProcurement.carriedJob(state,worker)!=null
+                ||!at(level,worker,donor)||donorIdentity(level,state,job,donor.id())==null)return false;
+        var stock=MunicipalRepairSupply.storage(level,state,donor);int slot=spare(stock);
+        if(slot<0)return false;
+        state.reconstructionCommit=true;
+        try{
+            var held=stock.getItem(slot).copy();
+            if(!MunicipalRepairSupply.matches(held,Items.BARREL)||held.getCount()>held.getMaxStackSize())return false;
+            var remaining=held.getCount()==1?ItemStack.EMPTY:held.copyWithCount(held.getCount()-1);
+            stock.setItem(slot,remaining);
+            if(!ItemStack.matches(stock.getItem(slot),remaining))
+                throw new IllegalStateException("Public reserve changed during native barrel extraction");
+            job.repairCargo=new RepairCargo(donor.id(),worker.id,"minecraft:barrel",0);
+            changed(level,state);return true;
+        }finally{state.reconstructionCommit=false;}
+    }
+    static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        if(!claim(job))return false;
+        var source=target(level,state,job);
+        if(source==null){CityRepairCrew.release(level,state,job);return returnDuty(level,state,job,worker);}
+        if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
+        if(worker.trip!=null||!worker.destination.isEmpty())return true;
+        if(cargo(job)){
+            if(!job.repairCargo.carrier().equals(worker.id))return true;
+            if(settled(worker,source))worker.routine=Routine.WORKING;
+            else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,source.id());}
+            return true;
+        }
+        var donor=donor(level,state,job);
+        if(donor==null){CityRepairCrew.release(level,state,job);return false;}
+        if(settled(worker,donor)){worker.routine=Routine.WORKING;pickup(level,state,job,worker,donor);}
+        else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,donor.id());}
+        return true;
+    }
+    static boolean returnDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        if(!cargo(job)||!job.repairCargo.carrier().equals(worker.id))return false;
+        var donor=donorIdentity(level,state,job,job.repairCargo.supplier());
+        if(donor==null)return true;
+        if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
+        if(worker.trip!=null||!worker.destination.isEmpty())return true;
+        if(settled(worker,donor)){
+            worker.routine=Routine.WORKING;
+            if(at(level,worker,donor)&&!state.reconstructionCommit){
+                state.reconstructionCommit=true;
+                try{
+                    if(MunicipalRepairSupply.insert(MunicipalRepairSupply.storage(level,state,donor),new ItemStack(Items.BARREL))){
+                        job.repairCargo=null;worker.lastRoutineSlot=-1;changed(level,state);
+                    }
+                }finally{state.reconstructionCommit=false;}
+            }
+        }else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,donor.id());}
+        return true;
+    }
+    static CityRepairProcurement.Approach approach(ServerLevel level,CityLifeState state,Civilian worker,RepairJob job,boolean assigned){
+        if(!claim(job))return null;
+        var f=cargo(job)?assigned&&target(level,state,job)!=null?workshop(level,state,job)
+                :donorIdentity(level,state,job,job.repairCargo.supplier()):assigned?donor(level,state,job):null;
+        return f!=null&&settled(worker,f)?new CityRepairProcurement.Approach(f,MunicipalRepairSupply.locker(f)):null;
+    }
+    /** The native unit owns the write outcome, including failed callbacks.
+     * Keep cargo only when the native unit proves its attempted write rolled back. */
+    static boolean write(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,
+                         Civilian worker,MunicipalRepairUnit.Unit unit){
+        if(!state.reconstructionCommit||!job.writing||!cargo(job)||!job.repairCargo.carrier().equals(worker.id)
+                ||!worker.id.equals(job.repairWorker)||!at(level,worker,source))return false;
+        var attempt=MunicipalRepairUnit.attempt(level,source,unit);
+        try{return attempt.write()==MunicipalRepairUnit.WriteOutcome.COMPLETED;}
+        finally{
+            if(attempt.outcome()!=MunicipalRepairUnit.WriteOutcome.ROLLED_BACK){job.repairCargo=null;changed(level,state);}
+        }
     }
 }

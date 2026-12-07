@@ -362,11 +362,22 @@ final class MunicipalStorageRecovery {
         if(stock==null)return false;
         var before=MunicipalRawSupply.snapshot(stock);var after=new java.util.ArrayList<>(before);
         if(!MunicipalRawSupply.insert(after,new ItemStack(type))||!MunicipalRawSupply.unchanged(stock,before))return false;
+        // A one-item deposit changes precisely one slot. The actual receipt
+        // must not depend on unrelated slots remaining unchanged after a
+        // synchronous native notification. Otherwise an accepted item can
+        // remain in cargo and be delivered again on the next ordinary duty.
+        int destinationSlot=-1;
+        for(int i=0;i<before.size();i++)if(!ItemStack.matches(before.get(i),after.get(i))){
+            if(destinationSlot>=0)return false;
+            destinationSlot=i;
+        }
+        if(destinationSlot<0)return false;
+        var expected=after.get(destinationSlot);
         state.reconstructionCommit=true;
         try{
-            try{MunicipalRawSupply.commit(stock,before,after);}
+            try{stock.setItem(destinationSlot,expected.copy());}
             finally{
-                if(job.repairCargo==original&&MunicipalRawSupply.unchanged(stock,after)){
+                if(job.repairCargo==original&&ItemStack.matches(stock.getItem(destinationSlot),expected)){
                     job.repairCargo=null;worker.lastRoutineSlot=-1;changed(level,state);
                 }
             }

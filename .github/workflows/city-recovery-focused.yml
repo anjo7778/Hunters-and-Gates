@@ -2,7 +2,7 @@ name: City recovery focused native diagnostics
 
 on:
   push:
-    branches: [review/city-recovery-reservoir-production-20261207]
+    branches: [review/city-recovery-public-storage-transfer-20261207]
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,10 @@ jobs:
           - destroyedbenchcanbehandcraftedatsurvivingnativestock
           - destroyedworkshopreservoircraftsitsowndryreplacement
           - destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron
+          - civicreservebarrelrestoresoriginalworkshopstockwithoutreplay
+          - unusedcivicreservereturnstooriginaldonorafterexternalrestoration
+          - destroyedsourcelockerhasnohardwarebootstraporinventoryreplay
+          - onlyoriginalpublichardwarecanberecordedbythefreshpolicy
           - destroyedterminaliscraftedfromfinitemixednativestock
           - destroyedterminalcanprocessfiniteupstreamingredients
           - soleengineeryieldsonlyforcompletefinitefurnaceproduction
@@ -51,7 +55,7 @@ jobs:
       - name: Require exact isolated source and pinned dependencies
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/review/city-recovery-reservoir-production-20261207
+          test "$GITHUB_REF" = refs/heads/review/city-recovery-public-storage-transfer-20261207
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python tools/fetch_addon_dependencies.py --full-pack
       - name: Execute one required case in its pinned native runtime profile

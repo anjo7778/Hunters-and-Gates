@@ -60,7 +60,7 @@ jobs:
 
   integration-compatibility-acceptance:
     needs: [compatibility]
-    if: ${{ always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

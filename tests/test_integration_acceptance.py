@@ -88,10 +88,13 @@ class AcceptanceTests(unittest.TestCase):
         pages[0]["jobs"][0]["name"] = "unreviewed"
         self.assertTrue(self.check(pages, needs))
 
-    def test_dependency_group_failure_blocks(self):
-        pages, needs = fixture()
-        needs["modern-smoke"]["result"] = "failure"
-        self.assertTrue(self.check(pages, needs))
+    def test_failed_skipped_or_cancelled_dependency_group_blocks(self):
+        for result in ("failure", "skipped", "cancelled"):
+            for group in REQUIRED_GROUPS:
+                with self.subTest(group=group, result=result):
+                    pages, needs = fixture()
+                    needs[group]["result"] = result
+                    self.assertTrue(self.check(pages, needs))
 
     def test_original_green_matrix_cannot_omit_native_city_integration(self):
         pages, needs = fixture()
@@ -189,7 +192,9 @@ class AcceptanceTests(unittest.TestCase):
                 if entry["name"] == step["name"]:
                     entry["conclusion"] = "skipped"
             self.assertTrue(check(bad, needs))
-        self.assertTrue(check(pages, {"compatibility": {"result": "failure"}}))
+        for result in ("failure", "skipped", "cancelled"):
+            with self.subTest(group="compatibility", result=result):
+                self.assertTrue(check(pages, {"compatibility": {"result": result}}))
         self.assertTrue(self.check(pages, needs))
         powers_pages, powers_needs = fixture()
         self.assertTrue(check(powers_pages, powers_needs))
@@ -207,6 +212,25 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(validate_jobs([{"total_count": 1, "jobs": [row]}],
                                        {"compatibility": {"result": "success"}},
                                        HEAD, 42, 1, scope="compatibility"), [])
+
+    def test_collectors_remain_cancellable_and_require_every_dependency_group(self):
+        workflows = Path(__file__).resolve().parents[1] / ".github/workflows"
+        expected_condition = ("${{ !cancelled() && github.event_name == 'pull_request' "
+                              "&& startsWith(github.head_ref, 'integration/system-stability-') }}")
+        for filename, name, groups in (
+                ("powers.yml", "integration-acceptance", REQUIRED_GROUPS),
+                ("compatibility.yml", "integration-compatibility-acceptance", {"compatibility"})):
+            with self.subTest(collector=name):
+                workflow = (workflows / filename).read_text(encoding="utf-8")
+                job = re.search(rf"(?ms)^  {re.escape(name)}:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", workflow)
+                self.assertIsNotNone(job, "Both independent acceptance collectors must exist")
+                # A status function retains failure/skip diagnostics; cancellation must release the job.
+                self.assertEqual(re.findall(r"(?m)^    if: (.+)$", job.group(1)), [expected_condition])
+                needs = re.findall(r"(?m)^    needs: \[([^\n]+)\]$", job.group(1))
+                self.assertEqual(len(needs), 1)
+                actual = [group.strip() for group in needs[0].split(",")]
+                self.assertEqual(len(actual), len(set(actual)), "Dependency groups must not be duplicated")
+                self.assertEqual(set(actual), groups)
 
     def test_checkout_requires_exact_ordered_event_parents_and_clean_tree(self):
         with tempfile.TemporaryDirectory() as tmp:

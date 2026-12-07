@@ -454,7 +454,7 @@ jobs:
 
   integration-acceptance:
     needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart, food-economy, currency-economy]
-    if: ${{ always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

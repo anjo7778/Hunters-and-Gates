@@ -25,6 +25,13 @@ leaves, a different head/run/attempt, duplicate jobs and unknown execution leave
 block the receipt. Partial reruns cannot borrow successful leaves from an older
 attempt. Existing original evidence verifiers remain mandatory.
 
+The two acceptance collectors use `!cancelled()` at job level. They still
+collect failed or skipped dependencies in a workflow that has not been cancelled,
+but cancellation releases a superseded workflow instead of retaining an
+`always()` collector in its concurrency slot. Step-level diagnostic uploads
+retain `always()`. A cancelled or skipped collector supplies no passing receipt;
+its check status cannot replace the two authenticated successful artifacts.
+
 | Powers dependency group | Required execution leaves | Scope |
 | --- | ---: | --- |
 | `build-and-test` | 1 | Build, complete ordinary native tests, authentic God and NPC Aegis acquisitions, optional Society absence, packaging |

@@ -134,6 +134,10 @@ final class MunicipalRawSupply {
      * in-progress native furnace never acquires another item type. */
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         if(!source.municipalOreSupplier()||!level.getServer().isSameThread())return null;
+        if("minecraft:water_bucket".equals(product)){
+            if(!MunicipalWaterSupply.bucketNeeded(level,state,source))return null;
+            product="minecraft:bucket";
+        }
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null)return null;
@@ -159,6 +163,7 @@ final class MunicipalRawSupply {
     }
     private static boolean assigned(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination d,
                                     InfrastructurePlan.Facility source,Civilian worker){
+        if(state.reconstructionCommit||d==null||source==null||worker==null)return false;
         var job=d.job();var company=state.business(source.id());
         var plan=InfrastructureServer.planFor(level).orElse(null);
         return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier().filter(source::equals).isPresent()
@@ -167,7 +172,16 @@ final class MunicipalRawSupply {
                 &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
                 &&source.id().equals(worker.location)&&source.id().equals(worker.workplace)
                 &&company!=null&&company.employees.contains(worker.id)&&CityRepairCrew.incidentFree(state,worker)
-                &&level.hasChunkAt(d.position())&&level.getBlockState(d.position()).isAir()&&level.getBlockEntity(d.position())==null;
+                &&level.hasChunkAt(d.position())&&level.getBlockEntity(d.position())==null
+                &&(job.work==RepairWork.WATER_REFILL
+                    ?d.equals(CityRepairProcurement.destination(level,state,job))
+                        &&CityRepairProcurement.needsWork(level,d)&&!CityRepairProcurement.alreadySupplied(level,state,d)
+                        &&MunicipalRepairSelection.ready(level,d.facility(),job)
+                        &&MunicipalRepairSupply.storage(level,state,d.facility())!=null
+                        &&CityRepairProcurement.payable(state,d.facility(),company,d.item())
+                        &&CityRepairProcurement.carriedJob(state,worker)==null
+                        &&MunicipalWaterSupply.bucketNeeded(level,state,source)
+                    :level.getBlockState(d.position()).isAir());
     }
     /** Native furnace owns burn time, recipe execution and stored output.
      * Do not set cook progress, spawn an ingot or claim absent output. */
@@ -227,7 +241,11 @@ final class MunicipalRawSupply {
         var task=task(level,state,source,d.item());
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
-        if(task.kind()==Kind.FURNACE)return furnaceWork(level,state,source,task);
+        if(task.kind()==Kind.FURNACE){
+            state.reconstructionCommit=true;
+            try{return furnaceWork(level,state,source,task);}
+            finally{state.reconstructionCommit=false;}
+        }
         if(body.isOnFire()||body.isInWater()||body.isPassenger())return false;
         var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return false;
         var snapshot=snapshot(stock);int slot=toolSlot(snapshot);if(slot<0)return false;
@@ -237,7 +255,9 @@ final class MunicipalRawSupply {
                 &&old.cell()==task.cell().index()&&ItemStack.matches(old.tool(),tool)?old.progress():null,now);
         if(old==null||old.progress().last()!=now)body.swing(InteractionHand.MAIN_HAND);
         if(!progress.complete()){WORK.put(level,new Mining(d.job().id,worker.id,task.cell().index(),tool.copy(),progress));return false;}
-        WORK.remove(level);return extract(level,state,source,task,body);
+        WORK.remove(level);state.reconstructionCommit=true;
+        try{return extract(level,state,source,task,body);}
+        finally{state.reconstructionCommit=false;}
     }
     static void stopped(ServerLevel level){WORK.remove(level);}
 }

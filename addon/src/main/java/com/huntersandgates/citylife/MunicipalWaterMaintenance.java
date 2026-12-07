@@ -71,7 +71,7 @@ public final class MunicipalWaterMaintenance {
                         || !needsWater(level.getBlockState(pos)) || level.getBlockEntity(pos) != null) continue;
                 var point = new Position(pos.getX(), pos.getY(), pos.getZ());
                 boolean pending = state.repairs.values().stream().anyMatch(j -> j.facility.equals(facility.id())
-                        && (!j.complete() || j.repairCargo != null)
+                        && (!j.complete() || j.repairCargo != null || j.bucketReturn)
                         && j.blocks.subList(Math.min(j.cursor, j.blocks.size() - 1), j.blocks.size()).stream()
                             .anyMatch(b -> b.position().equals(point)));
                 if (pending) continue;
@@ -105,6 +105,11 @@ public final class MunicipalWaterMaintenance {
      * unchanged water bucket, and no economic work is credited. */
     static boolean refill(ServerLevel level, CityLifeState state,
                           InfrastructurePlan.Facility facility, BlockPos pos) {
+        return refill(level,state,facility,pos,()->{});
+    }
+
+    private static boolean refill(ServerLevel level, CityLifeState state,
+                          InfrastructurePlan.Facility facility, BlockPos pos,Runnable remainderSettled) {
         var input = prepare(level, state, facility, pos);
         if (input == null) return false;
         var original = level.getBlockState(pos);
@@ -113,7 +118,7 @@ public final class MunicipalWaterMaintenance {
                 if(!admitted(level,state,facility)||!writable(level,pos)||!needsWater(original)||!observed(level,pos,original))return false;
                 attempted[0]=true;
                 return level.setBlock(pos,filled(),3)&&observed(level,pos,filled());
-            },()->!attempted[0]||observed(level,pos,original),()->attempted[0]&&observed(level,pos,filled()));
+            },()->!attempted[0]||observed(level,pos,original),()->attempted[0]&&observed(level,pos,filled()),remainderSettled);
     }
 
     private static boolean observed(ServerLevel level,BlockPos pos,BlockState state){
@@ -150,7 +155,13 @@ public final class MunicipalWaterMaintenance {
             return 0;
         }
         var worker = CityRepairCrew.readyWorker(level, state, job, property, company);
-        if (worker == null || !refill(level, state, facility, pos)) return 0;
+        if (worker == null || !refill(level, state, facility, pos,()->{
+            // A verified full native cistern can survive an exceptional
+            // neighbor callback. The actual empty container is still owned
+            // by this same job, but that failed write receives no work credit.
+            job.bucketReturn=true;
+            finish(level,state,job);
+        })) return 0;
         state.publicFunds.put(property.country, state.publicBalance(property.country) - 1);
         company.cash++;
         job.restored++;
@@ -174,7 +185,7 @@ public final class MunicipalWaterMaintenance {
             return "Cistern refill paused while its position is protected.";
         var locker = MunicipalRepairSupply.locker(facility);
         return (prepare(level, state, facility, pos) == null ? "Awaiting " : "Available: ")
-                + "one actual water bucket for cistern refill; empty bucket retained at "
-                + locker.getX() + ", " + locker.getY() + ", " + locker.getZ() + ".";
+                + "one actual water bucket for cistern refill; the engineer must then collect its empty bucket from "
+                + locker.getX() + ", " + locker.getY() + ", " + locker.getZ() + " and return it to the original workshop.";
     }
 }

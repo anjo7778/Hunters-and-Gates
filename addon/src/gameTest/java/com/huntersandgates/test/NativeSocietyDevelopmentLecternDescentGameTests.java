@@ -6,6 +6,10 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import com.google.gson.Gson;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -75,6 +79,8 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
         BlockPos temporaryPosition;
         BlockState temporaryBefore,temporaryAfter;
         String admittedPath="none";
+        Path admittedNativePath;
+        int observedTicks;
 
         @SuppressWarnings("unchecked")
         Work(GameTestHelper helper,Mode mode)throws Exception{
@@ -127,6 +133,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                 helper.assertTrue(level.addFreshEntity(body),"Only initial setup places the worker at the preserved lectern-base edge pose");
                 return;
             }
+            if(observedTicks++<64)observe("before_step");
             helper.assertTrue(body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&level.getEntity(worker.id())==body,
                     "The original engineer keeps the same actual native body throughout this component");
             double delta=body.position().distanceTo(previous);walked+=delta;largestStep=Math.max(largestStep,delta);previous=body.position();
@@ -139,6 +146,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                         "Native gravity establishes the captured low lectern-base support without a ground-state override");
                 Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
                 var path=body.getNavigation().getPath();admittedPath=pathSummary(path);
+                admittedNativePath=path;observe("native_admission");
                 helper.assertTrue(exact(path,endpoint)&&!path.isDone()&&body.position().equals(before),
                         "The original movement owner installs a genuine unfinished exact endpoint path without moving the body synchronously");
                 admittedTick=level.getGameTime();phase=Phase.PATH;return;
@@ -211,6 +219,51 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                     "One successful local descent and work step do not commission the incomplete shop");
             finish();
         }
+        /** Observe the retained original Path even if native Brain replaces
+         * the active path between navigation.tick and the GameTest callback.
+         * These reads neither install nor query a path or alter Brain memory. */
+        private void observe(String stage){
+            try{observeNow(stage);}
+            catch(RuntimeException failure){com.mojang.logging.LogUtils.getLogger().error("Could not record native lectern observation {}",stage,failure);}
+        }
+        private void observeNow(String stage){
+            if(body==null)return;
+            var row=new LinkedHashMap<String,Object>();
+            row.put("stage",stage);row.put("tick",level.getGameTime());row.put("entity_tick",body.tickCount);
+            row.put("mode",mode.name());row.put("phase",phase.name());
+            row.put("position",List.of(body.getX(),body.getY(),body.getZ()));row.put("on_ground",body.onGround());
+            row.put("delta",List.of(body.getDeltaMovement().x,body.getDeltaMovement().y,body.getDeltaMovement().z));
+            var active=body.getNavigation().getPath();
+            row.put("admitted_path",pathObservation(admittedNativePath));row.put("active_path",pathObservation(active));
+            row.put("active_is_admitted",active!=null&&active==admittedNativePath);
+            row.put("native_cache_target",String.valueOf(body.getNavigation().getTargetPos()));
+            var brain=body.getBrain();var walk=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+            row.put("brain_walk",walk==null?Map.of("present",false):Map.of("present",true,
+                    "position",List.of(walk.getTarget().currentPosition().x,walk.getTarget().currentPosition().y,walk.getTarget().currentPosition().z),
+                    "close_enough",walk.getCloseEnoughDist(),"speed",walk.getSpeedModifier()));
+            var brainPath=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+            row.put("brain_path",pathObservation(brainPath));row.put("brain_is_admitted",brainPath!=null&&brainPath==admittedNativePath);
+            row.put("brain_is_active",brainPath!=null&&brainPath==active);
+            row.put("brain_cannot_reach_since",brain.getMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE).orElse(-1L));
+            var move=body.getMoveControl();
+            row.put("move_control",Map.of("has_wanted",move.hasWanted(),"operation",diagnosticField(move,"operation"),
+                    "wanted",List.of(move.getWantedX(),move.getWantedY(),move.getWantedZ()),"speed",move.getSpeedModifier()));
+            com.mojang.logging.LogUtils.getLogger().info("HG_DEVELOPMENT_LECTERN_PATH_OBSERVATION {}",new Gson().toJson(row));
+        }
+        private static Map<String,Object> pathObservation(Path path){
+            if(path==null)return Map.of("present",false);
+            var row=new LinkedHashMap<String,Object>();row.put("present",true);row.put("identity",System.identityHashCode(path));
+            row.put("target",path.getTarget().toShortString());row.put("end",path.getEndNode()==null?"none":path.getEndNode().asBlockPos().toShortString());
+            row.put("can_reach",path.canReach());row.put("done",path.isDone());row.put("index",path.getNextNodeIndex());row.put("count",path.getNodeCount());
+            return row;
+        }
+        private static Object diagnosticField(Object owner,String name){
+            for(Class<?> type=owner.getClass();type!=null;type=type.getSuperclass())try{
+                var field=type.getDeclaredField(name);field.setAccessible(true);return String.valueOf(field.get(owner));
+            }catch(NoSuchFieldException next){/* Read only the declaring native superclass. */}
+            catch(ReflectiveOperationException|RuntimeException unreadable){return "unreadable: "+unreadable;}
+            return "unavailable: "+name;
+        }
         private void unchanged()throws ReflectiveOperationException{
             helper.assertTrue(project.cursor()==PREFIX&&project.escrow()==escrow&&cargoCount()==19&&stock.isEmpty()
                     &&fixture.state.totalGold()==money&&company.cash()+company.totalWages()+stockValue()==supplierValue,
@@ -237,6 +290,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
         }
         @Override public void close(){
             if(closed)return;closed=true;
+            observe("before_cleanup");
             if(body!=null)body.discard();
             try{
                 if(temporaryPosition!=null&&level.hasChunkAt(temporaryPosition)&&level.getBlockState(temporaryPosition).equals(temporaryAfter))

@@ -49,10 +49,21 @@ final class MunicipalWaterSupply {
         }
         return -1;
     }
+    /** One original water demand can obtain its first container from the
+     * existing native recipe/raw-stock owners. A returned or carried bucket
+     * takes priority; no new container is made merely because time passed. */
+    static boolean bucketNeeded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        var barrel=storage(level,state,source);
+        if(barrel==null||!hasWater(level,state,source)||MunicipalBucketReturn.returning(level,state,source))return false;
+        var stock=MunicipalRawSupply.snapshot(barrel);
+        return MunicipalRawSupply.count(stock,Items.BUCKET)==0&&MunicipalRawSupply.count(stock,Items.WATER_BUCKET)==0;
+    }
     static BlockPos task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
         if(!"minecraft:water_bucket".equals(item))return null;
         var barrel=storage(level,state,source);
-        if(barrel==null||bucketSlot(barrel)<0)return null;
+        if(barrel==null)return null;
+        if(bucketSlot(barrel)<0)return bucketNeeded(level,state,source)
+                &&MunicipalRepairProduction.available(level,state,source,"minecraft:bucket")?MunicipalRepairProduction.bench(source):null;
         return MunicipalWaterReservoir.cells(source).stream().filter(p->full(level,p)).findFirst().orElse(null);
     }
     static boolean collect(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
@@ -72,6 +83,8 @@ final class MunicipalWaterSupply {
                 ||!source.id().equals(worker.location)||!source.id().equals(worker.workplace)
                 ||company==null||!company.employees.contains(worker.id)||!CityRepairCrew.incidentFree(state,worker)
                 ||CityRepairProcurement.carriedJob(state,worker)!=null)return false;
+        if(bucketNeeded(level,state,source))
+            return MunicipalRepairProduction.produceWaterContainer(level,state,demand,source,worker);
         var pos=task(level,state,source,demand.item());var barrel=storage(level,state,source);
         if(pos==null||barrel==null||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,pos))return false;
         int slot=bucketSlot(barrel);if(slot<0)return false;

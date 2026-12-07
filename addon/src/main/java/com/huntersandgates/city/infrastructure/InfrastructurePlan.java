@@ -23,10 +23,12 @@ public final class InfrastructurePlan {
     public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
     public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
     public static final String DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v4_development";
+    public static final String HOUSING_TEMPLATE_POLICY="modern_furnished_v5_housing_infill";
     public static final String STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_structural_repair";
     public static final String REPAIR_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_repair_supplier";
     public static final String ORE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_ore_supplier";
     public static final String WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_water_supplier";
+    public static final String RAIN_WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_water_supplier";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -59,8 +61,10 @@ public final class InfrastructurePlan {
                         ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
                         ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||HOUSING_TEMPLATE_POLICY.equals(templateId)&&(MunicipalPowerFixtures.supported(kind)||kind==FacilityKind.HOUSE&&id.endsWith("/0"))
+                        &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
-                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
                     ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -72,11 +76,14 @@ public final class InfrastructurePlan {
         public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
         public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
         public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId)||municipalStructuralRepairPilot();}
-        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId);}
-        public boolean municipalDevelopmentLot(){return DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
+        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)||municipalHousingPilot();}
+        public boolean municipalHousingPilot(){return HOUSING_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalHousingLot(){return municipalHousingPilot()&&kind==FacilityKind.HOUSE;}
+        public boolean municipalDevelopmentLot(){return (DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)||municipalHousingPilot())&&kind==FacilityKind.SHOP||municipalHousingLot();}
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
-        public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalRainWaterSupplier();}
+        public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -146,7 +153,10 @@ public final class InfrastructurePlan {
         }
         powerFacilities=this.facilities.stream().filter(Facility::municipalPowerPilot).toList();
         if(!powerFacilities.isEmpty()){
-            if(powerFacilities.size()<2||powerFacilities.size()>4
+            boolean housing=powerFacilities.stream().anyMatch(Facility::municipalHousingPilot);
+            if(powerFacilities.size()<2||powerFacilities.size()>(housing?5:4)
+                    ||housing&&(powerFacilities.size()!=5||!powerFacilities.stream().map(Facility::kind).collect(java.util.stream.Collectors.toSet())
+                    .equals(Set.of(FacilityKind.GOVERNMENT,FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT,FacilityKind.HOUSE)))
                     ||powerFacilities.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).count()!=1
                     ||powerFacilities.stream().map(Facility::kind).distinct().count()!=powerFacilities.size()
                     ||powerFacilities.stream().map(Facility::site).distinct().count()!=1
@@ -220,6 +230,21 @@ public final class InfrastructurePlan {
     public boolean reservesChunk(int x,int z){return !atChunk(x,z).isEmpty();}
     public static long chunkKey(int x,int z){return ((long)z<<32)|(x&0xffffffffL);}
 
+    /** Explicit fresh-only capability selection. Legacy planner overloads
+     * retain their finite WATER supplier; reopening still restores the saved
+     * policy verbatim. This never changes a reservation or an existing plan. */
+    public static InfrastructurePlan createFresh(long seed,List<Country> countries,CitySitePlan cities,
+                                                  CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                                  boolean developmentAvailable,boolean rainAvailable){
+        var plan=create(seed,countries,cities,terrain,roads,coasts,developmentAvailable);
+        if(!developmentAvailable||!rainAvailable)return plan;
+        var supplier=plan.repairSupplier().filter(f->WATER_SUPPLIER_TEMPLATE_POLICY.equals(f.templateId())).orElse(null);
+        if(supplier==null)return plan;
+        var facilities=plan.facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,f.rooms())).toList();
+        return new InfrastructurePlan(plan.seed,plan.geometryFingerprint,plan.roadFingerprint,facilities,plan.omissions,plan.coasts,plan.islands);
+    }
+
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads) {
         return create(seed,countries,cities,terrain,roads,List.of());
@@ -233,6 +258,19 @@ public final class InfrastructurePlan {
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
                                              boolean developmentAvailable) {
+        return create(seed,countries,cities,terrain,roads,coasts,developmentAvailable,false);
+    }
+    /** Housing infill is a fresh-only capability with its own complete cohort.
+     * Existing overloads and restored policies retain their original geometry and admission. */
+    public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                             boolean developmentAvailable,boolean housingAvailable) {
+        return create(seed,countries,cities,terrain,roads,coasts,developmentAvailable,housingAvailable,false);
+    }
+    public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                             boolean developmentAvailable,boolean housingAvailable,boolean rainAvailable) {
+        if(housingAvailable&&!developmentAvailable)throw new IllegalArgumentException("Housing requires the original development owner");
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
         List<Facility> placed=new ArrayList<>();List<Omission> omitted=new ArrayList<>();
@@ -286,11 +324,14 @@ public final class InfrastructurePlan {
             }
         }
         placed.sort(Comparator.comparing(Facility::id));
-        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed,developmentAvailable),omitted,coasts);
+        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed,developmentAvailable,housingAvailable,rainAvailable),omitted,coasts);
     }
     /** Enroll only an existing, completely reserved civic/retail group. No
      * additional footprints, road claims or retrofit of restored plans. */
     static List<Facility> enrollPowerPilot(List<Facility> placed,boolean developmentAvailable){
+        return enrollPowerPilot(placed,developmentAvailable,false,false);
+    }
+    static List<Facility> enrollPowerPilot(List<Facility> placed,boolean developmentAvailable,boolean housingAvailable,boolean rainAvailable){
         Set<SiteKey> retailSites=new HashSet<>();
         for(var f:placed)if(MunicipalPowerFixtures.consumer(f.kind()))retailSites.add(f.site());
         var source=placed.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&retailSites.contains(f.site()))
@@ -300,10 +341,13 @@ public final class InfrastructurePlan {
                 .min(Comparator.comparing(Facility::id)).orElse(null);
         boolean development=developmentAvailable&&supplier!=null&&placed.stream().filter(f->f.site().equals(source.site()))
                 .map(Facility::kind).collect(java.util.stream.Collectors.toSet()).containsAll(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT));
-        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
+        var house=development&&housingAvailable&&placed.stream().anyMatch(f->f.site().equals(source.site())&&f.kind()==FacilityKind.APARTMENT)
+                ?placed.stream().filter(f->f.site().equals(source.site())&&f.kind()==FacilityKind.HOUSE&&f.id().endsWith("/0"))
+                .min(Comparator.comparing(Facility::id)).orElse(null):null;
+        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:house!=null?HOUSING_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
         return placed.stream().map(f->{
-            String policy=f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())?utilityPolicy
-                    :f.equals(supplier)?WATER_SUPPLIER_TEMPLATE_POLICY:null;
+            String policy=f.site().equals(source.site())&&(MunicipalPowerFixtures.supported(f.kind())||f.equals(house))?utilityPolicy
+                    :f.equals(supplier)?(developmentAvailable&&rainAvailable?RAIN_WATER_SUPPLIER_TEMPLATE_POLICY:WATER_SUPPLIER_TEMPLATE_POLICY):null;
             return policy==null?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),policy,f.rooms());
         }).toList();
     }

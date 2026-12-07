@@ -55,8 +55,11 @@ final class CityRepairCrew {
         state.changed();SocietyServices.changed(level.getServer());
     }
     private static boolean valid(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Business company){
-        if(job.writing||job.complete()||worker==null||!worker.id.equals(job.repairWorker)||state.repairs.get(job.id)!=job
+        if(job.writing||worker==null||!worker.id.equals(job.repairWorker)||state.repairs.get(job.id)!=job
                 ||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return false;
+        if(MunicipalBucketReturn.pending(job))return MunicipalBucketReturn.valid(level,state,job,worker,company)
+                &&employer(level,state,state.property(job.facility),company)&&eligible(state,worker,company);
+        if(job.complete())return false;
         var f=InfrastructureServer.facility(level,job.facility).orElse(null);var p=state.property(job.facility);
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&(!job.supportState()||f.municipalStructuralRepairPilot())
@@ -90,9 +93,11 @@ final class CityRepairCrew {
             if(job.repairCargo!=null)return null;
             worker=company.employees.stream().map(state::civilian)
                     .filter(c->eligible(state,c,company)&&c.trip==null&&c.destination.isEmpty()
-                            &&c.routine==Routine.WORKING&&company.facility.equals(c.location)&&assigned(state,c)==null
+                            &&c.routine==Routine.WORKING&&(company.facility.equals(c.location)
+                                ||MunicipalBucketReturn.pending(job)&&job.facility.equals(c.location))&&assigned(state,c)==null
                             &&CityRepairProcurement.carriedJob(state,c)==null)
-                    .min(Comparator.comparing(Civilian::id)).orElse(null);
+                    .min(Comparator.comparing((Civilian c)->MunicipalBucketReturn.pending(job)&&!job.facility.equals(c.location))
+                            .thenComparing(Civilian::id)).orElse(null);
             if(worker==null)return null;
             job.repairWorker=worker.id;state.changed();SocietyServices.changed(level.getServer());
         }
@@ -113,6 +118,7 @@ final class CityRepairCrew {
         // Native callbacks cannot release or advance another repair assignment
         // while its owner is settling a material exchange or construction write.
         if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,person)!=null;
+        if(job==null)job=MunicipalBucketReturn.reserveAtWorksite(level,state,person);
         if(job==null)return CityRepairProcurement.recoveryDuty(level,state,person);
         if(job.writing)return true;
         var company=state.business(person.workplace);
@@ -148,13 +154,14 @@ final class CityRepairCrew {
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
         if(body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body)return false;
         var job=assigned(state,worker);
+        if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,worker)!=null;
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){
             if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);
             return navigate(level,worker,body,supply.facility(),supply.position());
         }
-        if(!validJob||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
+        if(!validJob||MunicipalBucketReturn.pending(job)||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
         return navigate(level,worker,body,facility,point(job));
     }

@@ -52,6 +52,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
 
     static final class Journey implements AutoCloseable {
         final boolean repairRestart;
+        final boolean bucketReturnJourney;
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
@@ -82,7 +83,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         MoneyBoundary observedMoney;
         double walked, largestStep;
         int roadSamples;
-        boolean closed, passed, roadsInstalled;
+        boolean closed, passed, roadsInstalled, outboundPassed;
         String lastStage = "preparation";
 
         Journey(GameTestHelper helper) throws Exception { this(helper, false); }
@@ -90,7 +91,15 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         /** Fresh-only finite repair inputs; the original water scenario keeps its unchanged constructor.
          * A restart never calls either constructor or rebuilds these native owners. */
         Journey(GameTestHelper helper, boolean repairRestart) throws Exception {
+            this(helper,repairRestart,false);
+        }
+
+        /** The return observer keeps this exact native fixture alive only
+         * after every original outbound/retail assertion has passed. */
+        Journey(GameTestHelper helper, boolean repairRestart, boolean bucketReturnJourney) throws Exception {
+            if(repairRestart&&bucketReturnJourney)throw new IllegalArgumentException("Separate native observers cannot share one fixture run");
             this.repairRestart = repairRestart;
+            this.bucketReturnJourney = bucketReturnJourney;
             this.helper = helper;
             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false);
             level = society.level; state = society.state;
@@ -233,6 +242,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
 
         void start() {
             if (repairRestart) throw new IllegalStateException("Repair restart owns its separate checkpoint observer");
+            if (bucketReturnJourney) throw new IllegalStateException("Bucket return owns its separate continuation observer");
             NativeFixtureReadiness.run(helper, "municipal_water_walking_journey",
                     () -> NativeFixtureReadiness.ready(level, chunks, source.groundY() + 1)
                             && com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())
@@ -273,6 +283,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
 
         private void step() throws ReflectiveOperationException {
             if (closed) return;
+            if (outboundPassed) return;
             long now = level.getGameTime();
             if (job == null) {
                 helper.assertTrue(MunicipalWaterFixtures.cells(civic).stream().filter(c -> c.block() == Blocks.WATER_CAULDRON)
@@ -390,6 +401,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                     && state.externalOutflow() == originalExternalOutflow && moneyBoundary().total() == originalAccountGold,
                     "Original retail reopening transfers four native customer gold into existing city accounts");
             observedMoney = moneyBoundary();
+            if(bucketReturnJourney){outboundPassed=true;capture("retail_reopened");return;}
             passed = true; capture("retail_reopened"); close(); helper.succeed();
         }
 
@@ -550,6 +562,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
                 evidence.put("passed", passed); evidence.put("scope", repairRestart ? "Fresh-only original-template repair street; a failed constructor is not restart evidence" : "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
+                if(bucketReturnJourney){evidence.put("bucket_return_journey",true);evidence.put("original_outbound_assertions_passed",outboundPassed);}
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());
                 evidence.put("route", path == null ? "" : path.fingerprint()); evidence.put("route_distance", path == null ? 0 : path.distance());
                 evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());
@@ -567,7 +580,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 evidence.put("accounting_observation_scope", "Actual owner counters and accounts at each existing trace tick; native wallet changes are observations, not attributed transfers; transport revenue is unsettled balance");
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);
                 var folder = Path.of("municipal-journey-evidence"); Files.createDirectories(folder);
-                Files.writeString(folder.resolve("water-refill-journey.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
+                Files.writeString(folder.resolve(bucketReturnJourney?"water-return-journey.json":"water-refill-journey.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
             } catch (Exception failure) {
                 com.mojang.logging.LogUtils.getLogger().error("Could not preserve municipal journey evidence", failure);
                 if (passed) receiptFailure = new IllegalStateException("Successful municipal journey requires its promised native receipt", failure);

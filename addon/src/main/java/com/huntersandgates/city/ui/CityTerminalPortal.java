@@ -325,7 +325,7 @@ public final class CityTerminalPortal {
                     water.capacity()<0?"Capacity not yet observed":water.allocated()+" / "+water.capacity()+" observed water units allocated",
                     water.demand()>0?"Ordinary retail connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
         }
-        if(f.municipalMaterialRepairPilot()){
+        if(f.municipalMaterialRepairPilot()||f.municipalWaterSupplier()){
             var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
             for(int i=0;i<supply.size();i+=2)rows.add(row("Municipal reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
         }

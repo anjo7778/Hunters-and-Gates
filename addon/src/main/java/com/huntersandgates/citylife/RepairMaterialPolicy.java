@@ -42,6 +42,7 @@ final class RepairMaterialPolicy {
         if(item==null)return 0;
         if(price(item)>0)return Math.max(1,price(item)/2);
         return switch(item){
+            case "minecraft:oak_planks"->1;
             case "minecraft:iron_ingot"->4;
             case "minecraft:raw_iron"->3;
             case "minecraft:copper_ingot"->2;

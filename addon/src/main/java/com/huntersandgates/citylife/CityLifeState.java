@@ -114,7 +114,8 @@ public final class CityLifeState {
 
     public static final class Civilian {
         final UUID id, household;
-        final String name, home;
+        final String name;
+        String home;
         final int country, city, adultAge;
         Job job;
         String workplace = "", location, destination = "";
@@ -233,12 +234,14 @@ public final class CityLifeState {
             properties.forEach((key,value)->{text(key,48);text(value,48);});
         }
     }
-    /** One ordinary replacement item reserved from the exact public supplier.
-     * No generalized cargo, extra inventory or second transport actor. */
+    /** One ordinary replacement item or the exact empty refill container.
+     * The codec admits a bucket only on its completed refill's return receipt;
+     * it has no material quote or delivery payment. No second transport actor. */
     public record RepairCargo(String supplier,UUID carrier,String item,int cursor){
         public RepairCargo {
             key(supplier);Objects.requireNonNull(carrier);
-            if(RepairMaterialPolicy.price(item)<=0||cursor<0||cursor>=128)
+            if((RepairMaterialPolicy.price(item)<=0&&!"minecraft:bucket".equals(item))||cursor<0||cursor>=128
+                    ||"minecraft:bucket".equals(item)&&cursor!=0)
                 throw new IllegalArgumentException("Invalid repair cargo");
         }
     }
@@ -258,6 +261,10 @@ public final class CityLifeState {
         transient boolean writing;
         UUID repairWorker;
         RepairCargo repairCargo;
+        // One empty container physically produced by this completed refill.
+        // Before pickup it remains in the original native worksite locker;
+        // afterward the existing repairCargo holds it until actual return.
+        boolean bucketReturn;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
@@ -271,6 +278,7 @@ public final class CityLifeState {
         public boolean complete(){return cursor==blocks.size();}
         public UUID repairWorker(){return repairWorker;}
         public RepairCargo repairCargo(){return repairCargo;}
+        public boolean bucketReturn(){return bucketReturn;}
         public RepairWork work(){return work;}
         public int supportIndex(){return supportIndex;}
         public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}
@@ -312,6 +320,7 @@ public final class CityLifeState {
     public static final class DevelopmentProject {
         final String facility,supplier,anchor;
         final long observedSales,openedCycle;
+        final UUID demandHousehold;
         final int steps;
         int cursor,cargoCount,repairIndex=-1;
         long escrow,lastBuildTick=-1;
@@ -319,15 +328,48 @@ public final class CityLifeState {
         String cargoItem="";
         boolean commissioned,cargoReturn;
         DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps){
-            this.facility=key(facility);this.supplier=key(supplier);this.anchor=key(anchor);
-            if(facility.equals(supplier)||facility.equals(anchor)||sales<DevelopmentPolicy.SALES_THRESHOLD||sales>MAX_MONEY)
+            this(facility,supplier,anchor,sales,cycle,steps,null);
+        }
+        DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps,UUID household){
+            this.facility=key(facility);this.supplier=key(supplier);this.anchor=key(anchor);this.demandHousehold=household;
+            if(facility.equals(supplier)||facility.equals(anchor)||sales>MAX_MONEY
+                    ||(household==null?sales<DevelopmentPolicy.SALES_THRESHOLD:sales!=0))
                 throw new IllegalArgumentException("Invalid development demand or endpoints");
             nonnegative(cycle);this.observedSales=sales;this.openedCycle=cycle;this.steps=steps;
-            escrow=DevelopmentPolicy.commitment(steps);
+            escrow=DevelopmentPolicy.commitment(steps,housing());
         }
+        public boolean housing(){return demandHousehold!=null;}
+        public UUID demandHousehold(){return demandHousehold;}
         public String facility(){return facility;}public String supplier(){return supplier;}public String anchor(){return anchor;}
         public int cursor(){return cursor;}public int steps(){return steps;}public int repairIndex(){return repairIndex;}public long escrow(){return escrow;}
         public long observedSales(){return observedSales;}public UUID worker(){return worker;}public boolean commissioned(){return commissioned;}
+    }
+    /** One funded household request on the fresh reserved house. Held deed
+     * money belongs to the original household until actual commissioning.
+     * The same identities migrate only after the native arrival witness. */
+    public static final class HousingReservation {
+        final UUID household;
+        final String origin,facility;
+        final long originVersion,openedCycle,price;
+        final List<UUID> members;
+        final Map<UUID,Long> contributions;
+        boolean purchased,occupied;
+        long deedVersion=-1,occupancyCycle=-1;
+        HousingReservation(UUID household,String origin,String facility,long originVersion,long cycle,List<UUID> members,Map<UUID,Long> contributions){
+            this.household=Objects.requireNonNull(household);this.origin=key(origin);this.facility=key(facility);
+            nonnegative(originVersion);nonnegative(cycle);this.originVersion=originVersion;this.openedCycle=cycle;this.price=CityLifeState.price("HOUSE");
+            this.members=List.copyOf(members);this.contributions=new LinkedHashMap<>(contributions);
+            if(origin.equals(facility)||!facility.matches("f/[0-9]{1,2}/[0-9]/house/0")
+                    ||members.isEmpty()||members.size()>4||Set.copyOf(members).size()!=members.size()
+                    ||contributions.isEmpty()||contributions.size()>4||!members.containsAll(contributions.keySet()))throw new IllegalArgumentException("Invalid housing demand");
+            long total=0;for(var entry:contributions.entrySet()){
+                Objects.requireNonNull(entry.getKey());long value=Objects.requireNonNull(entry.getValue());
+                if(value<1||value>price)throw new IllegalArgumentException("Invalid housing contribution");total=Math.addExact(total,value);
+            }
+            if(total!=price)throw new IllegalArgumentException("Housing demand must hold its complete existing deed price");
+        }
+        public UUID household(){return household;}public String origin(){return origin;}public String facility(){return facility;}public List<UUID> members(){return members;}
+        public long heldGold(){return purchased?0:price;}public boolean purchased(){return purchased;}public boolean occupied(){return occupied;}
     }
     public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {
         public ParcelRecovery {
@@ -410,6 +452,8 @@ public final class CityLifeState {
     String municipalOreSource="";
     long municipalOreMask;
     DevelopmentProject development;
+    DevelopmentProject housingDevelopment;
+    HousingReservation housing;
     // The existing reconstruction entrypoints share treasury/provider ledgers.
     // Native callbacks cannot start another repair pass or sponsor commit
     // before the current bounded pass/commit finishes. No saved clock/owner.
@@ -439,15 +483,25 @@ public final class CityLifeState {
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
     public DevelopmentProject development(){return development;}
+    /** Original shop access is stable; every project receipt remains visible
+     * to custody, death recovery and strict persistence validation. */
+    public Collection<DevelopmentProject> developments(){
+        var result=new ArrayList<DevelopmentProject>(2);if(development!=null)result.add(development);if(housingDevelopment!=null)result.add(housingDevelopment);return List.copyOf(result);
+    }
+    public DevelopmentProject development(String facility){return developments().stream().filter(p->p.facility.equals(facility)).findFirst().orElse(null);}
+    public HousingReservation housing(){return housing;}
+    int utilityObservationLimit(){return housingDevelopment!=null&&housingDevelopment.commissioned?5:4;}
+    boolean housingObservation(String id){return housingDevelopment!=null&&housingDevelopment.commissioned&&housingDevelopment.facility.equals(id);}
+
     /** -1 means no retained physical observation, not an intact connection. */
     public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
     static boolean validPowerObservation(Property p,int mask){
         return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&mask<=1);
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOUSE").contains(p.kind)&&mask<=1);
     }
     boolean recordPowerObservation(String facility,int mask){
-        if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");
-        if(!powerObservations.containsKey(facility)&&powerObservations.size()>=4)throw new IllegalStateException("Municipal pilot observation bound exceeded");
+        if(!validPowerObservation(properties.get(facility),mask)||properties.get(facility).kind.equals("HOUSE")&&!housingObservation(facility))throw new IllegalArgumentException("Invalid municipal power observation");
+        if(!powerObservations.containsKey(facility)&&powerObservations.size()>=utilityObservationLimit())throw new IllegalStateException("Municipal pilot observation bound exceeded");
         Integer old=powerObservations.put(facility,mask);
         if(old!=null&&old==mask)return false;
         changed();return true;
@@ -460,11 +514,11 @@ public final class CityLifeState {
     public int municipalWaterObservation(String facility){return waterObservations.getOrDefault(facility,-1);}
     static boolean validWaterObservation(Property p,int value){
         return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=6:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&value<=1);
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOUSE").contains(p.kind)&&value<=1);
     }
     boolean recordWaterObservation(String facility,int value){
-        if(!validWaterObservation(properties.get(facility),value))throw new IllegalArgumentException("Invalid municipal water observation");
-        if(!waterObservations.containsKey(facility)&&waterObservations.size()>=4)throw new IllegalStateException("Municipal water observation bound exceeded");
+        if(!validWaterObservation(properties.get(facility),value)||properties.get(facility).kind.equals("HOUSE")&&!housingObservation(facility))throw new IllegalArgumentException("Invalid municipal water observation");
+        if(!waterObservations.containsKey(facility)&&waterObservations.size()>=utilityObservationLimit())throw new IllegalStateException("Municipal water observation bound exceeded");
         Integer old=waterObservations.put(facility,value);
         if(old!=null&&old==value)return false;
         changed();return true;
@@ -554,6 +608,64 @@ public final class CityLifeState {
         changed(); return true;
     }
 
+    /** Reserve existing household savings, without changing its current home,
+     * members, location, deed or the public construction budget. */
+    boolean reserveHousing(Household household,String facility,int country,int city,long cycle){
+        if(reconstructionCommit||housing!=null||housingDevelopment!=null||development==null||!development.commissioned
+                ||household==null||properties.containsKey(facility)||!facility.equals("f/"+country+"/"+city+"/house/0")
+                ||!publicFunds.containsKey(country)||cycle<0||!household.equals(households.get(household.id())))return false;
+        var origin=properties.get(household.home());
+        if(origin==null||!origin.kind.equals("APARTMENT")||origin.country!=country||origin.city!=city
+                ||origin.owner.kind()!=OwnerKind.CIVILIAN||household.members().contains(origin.owner.id())
+                ||origin.renter!=null||origin.version==Long.MAX_VALUE||!origin.guests.containsAll(household.members())
+                ||households.values().stream().filter(h->h.home().equals(origin.id)).count()<2
+                ||properties.values().stream().anyMatch(p->RESIDENTIAL.contains(p.kind)&&p.owner.kind()==OwnerKind.CIVILIAN&&household.members().contains(p.owner.id())))return false;
+        var contributions=new LinkedHashMap<UUID,Long>();long remaining=price("HOUSE");
+        for(UUID id:household.members().stream().sorted().toList()){
+            var member=civilians.get(id);if(member==null||member.health<=0||!member.household.equals(household.id())
+                    ||!member.home.equals(origin.id)||member.country!=country||member.city!=city)return false;
+            long value=Math.min(remaining,Math.max(0,member.gold-100));if(value>0){contributions.put(id,value);remaining-=value;}
+        }
+        if(remaining!=0)return false;
+        var demand=new HousingReservation(household.id(),origin.id,facility,origin.version,cycle,household.members(),contributions);
+        for(var contribution:contributions.entrySet())civilians.get(contribution.getKey()).gold-=contribution.getValue();
+        housing=demand;changed();return true;
+    }
+    boolean housingApplicantIntact(){
+        if(housing==null)return false;var family=households.get(housing.household);var origin=properties.get(housing.origin);
+        return family!=null&&origin!=null&&family.members().equals(housing.members)&&family.home().equals(housing.origin)&&origin.version==housing.originVersion
+                &&origin.owner.kind()==OwnerKind.CIVILIAN&&!family.members().contains(origin.owner.id())
+                &&origin.renter==null&&origin.guests.containsAll(family.members())
+                &&family.members().stream().map(civilians::get).allMatch(c->c!=null&&c.health>0&&c.home.equals(housing.origin));
+    }
+    boolean canCommissionHousing(String facility,int country,int city){
+        return !reconstructionCommit&&housing!=null&&!housing.purchased&&housing.facility.equals(facility)&&housingApplicantIntact()
+                &&properties.get(housing.origin).country==country&&properties.get(housing.origin).city==city
+                &&publicBalance(country)<=MAX_MONEY-housing.price;
+    }
+    boolean settleHousingDeed(){
+        if(housing==null||housing.purchased)return false;var property=properties.get(housing.facility);var family=households.get(housing.household);
+        if(property==null||!property.kind.equals("HOUSE")||!canCommissionHousing(property.id,property.country,property.city)
+                ||!property.owner.equals(Owner.publicOwner(property.country))||!property.listed||property.renter!=null
+                ||property.version!=0||!property.guests.isEmpty())return false;
+        publicFunds.put(property.country,publicBalance(property.country)+housing.price);housing.purchased=true;
+        property.owner=new Owner(OwnerKind.CIVILIAN,family.members().getFirst());property.listed=false;property.locked=true;
+        property.guests.addAll(family.members());property.version++;housing.deedVersion=property.version;changed();return true;
+    }
+    boolean completeHousingOccupancy(long cycle,Set<UUID> witnessed){
+        if(reconstructionCommit||housing==null||!housing.purchased||housing.occupied||!housingApplicantIntact()||cycle<housing.openedCycle)return false;
+        var family=households.get(housing.household);var property=properties.get(housing.facility);var origin=properties.get(housing.origin);
+        if(!Set.copyOf(family.members()).equals(witnessed)||property==null||property.version!=housing.deedVersion
+                ||!property.owner.equals(new Owner(OwnerKind.CIVILIAN,family.members().getFirst()))||property.renter!=null
+                ||!property.guests.containsAll(family.members())||origin.version==Long.MAX_VALUE)return false;
+        for(UUID id:family.members()){
+            var member=civilians.get(id);if(member.trip!=null||!member.destination.isEmpty()||!member.location.equals(property.id))return false;
+        }
+        for(UUID id:family.members())civilians.get(id).home=property.id;
+        households.put(family.id(),new Household(family.id(),property.id,family.members()));
+        origin.guests.removeAll(family.members());origin.version++;housing.occupied=true;housing.occupancyCycle=cycle;changed();return true;
+    }
+
     public boolean spendCivilian(UUID id, long amount) {
         Civilian c = civilians.get(id); if (c == null || amount < 0 || amount > c.gold || externalOutflow > MAX_MONEY-amount) return false;
         c.gold -= amount; externalOutflow = Math.addExact(externalOutflow, amount); changed(); return true;
@@ -575,7 +687,8 @@ public final class CityLifeState {
         for (long balance : publicFunds.values()) total = Math.addExact(total, balance);
         for (Civilian c : civilians.values()) total = Math.addExact(total, c.gold);
         for (Business b : businesses.values()) total = Math.addExact(total, b.cash);
-        if(development!=null)total=Math.addExact(total,development.escrow);
+        for(var project:developments())total=Math.addExact(total,project.escrow);
+        if(housing!=null)total=Math.addExact(total,housing.heldGold());
         return total;
     }
     /** Each actual completed work day pays once, from an existing funded employer. */

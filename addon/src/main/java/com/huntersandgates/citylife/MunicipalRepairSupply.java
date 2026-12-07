@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.city.infrastructure.MunicipalPowerFixtures;
 import com.huntersandgates.city.infrastructure.MunicipalWaterFixtures;
+import com.huntersandgates.city.infrastructure.MunicipalWaterReservoir;
 import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
@@ -34,10 +35,17 @@ public final class MunicipalRepairSupply {
     private MunicipalRepairSupply(){}
 
     private static Block expected(InfrastructurePlan.Facility f,BlockPos pos){
+        if(waterReservoir(f,pos))return Blocks.WATER_CAULDRON;
         if(!f.municipalMaterialRepairPilot())return null;
         for(var cell:MunicipalPowerFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
         for(var cell:MunicipalWaterFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
         return structuralCell(f,pos);
+    }
+    /** Finite source contents are never a treasury-backed replacement item.
+     * Only these frozen original supplier cells gain the dry-container repair
+     * contract; no other workshop material or legacy geometry is broadened. */
+    static boolean waterReservoir(InfrastructurePlan.Facility f,BlockPos pos){
+        return f!=null&&f.municipalWaterSupplier()&&MunicipalWaterReservoir.cells(f).contains(pos);
     }
     /** Only the saved new template's simple full-block structural cells.
      * No door half, waterlogged block, storage, furnishings or arbitrary player block. */
@@ -127,6 +135,13 @@ public final class MunicipalRepairSupply {
      * original material; unknown/conflicting states retain the reservation. */
     static boolean exchangeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write,
                                     BooleanSupplier refundFailure,BooleanSupplier remainderOnFailure){
+        return exchangeForWrite(level,input,remainder,write,refundFailure,remainderOnFailure,()->{});
+    }
+    /** The original work owner may retain a container-return receipt only
+     * after that actual remainder reached native inventory or a native drop.
+     * This also runs for a verified completed world write whose callback threw. */
+    static boolean exchangeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write,
+                                    BooleanSupplier refundFailure,BooleanSupplier remainderOnFailure,Runnable remainderSettled){
         if(input==null||!level.getServer().isSameThread()||!level.hasChunkAt(input.locker())
                 ||level.getBlockEntity(input.locker())!=input.barrel()
                 ||!matches(input.barrel().getItem(input.slot()),input.required().item()))return false;
@@ -141,29 +156,46 @@ public final class MunicipalRepairSupply {
         if(left!=0)return false;
         if(!remainder.isEmpty()&&!MunicipalRawSupply.insert(new ArrayList<>(after),remainder))return false;
         if(!MunicipalRawSupply.unchanged(input.barrel(),before))return false;
-        // These exact plain items leave the real inventory before native work.
-        // The saved courier remains one item; a double slab can take two trips.
-        MunicipalRawSupply.commit(input.barrel(),before,after);
+        // Reserve the actual plain stacks without notifying a comparator in
+        // the middle of a multi-slot removal. The native notification belongs
+        // inside the same refund boundary as the world write. The saved
+        // courier remains one item; a double slab can still take two trips.
+        for(int slot=0;slot<before.size();slot++){
+            int removed=before.get(slot).getCount()-after.get(slot).getCount();
+            if(removed>0)input.barrel().getItem(slot).shrink(removed);
+        }
         ItemStack reserved=new ItemStack(input.required().item(),input.required().count());
-        boolean completed=false;
+        boolean notified=false,completed=false;
         try{
+            input.barrel().setChanged();notified=true;
             completed=write.getAsBoolean();return completed;
         }finally{
-            if(completed||!remainder.isEmpty()&&remainderOnFailure.getAsBoolean()){
-                if(!remainder.isEmpty())refund(level,input,remainder.copy());
-            }else if(refundFailure.getAsBoolean())refund(level,input,reserved);
+            if(notified&&(completed||!remainder.isEmpty()&&remainderOnFailure.getAsBoolean())){
+                if(!remainder.isEmpty()){
+                    refund(level,input,remainder.copy(),remainderSettled);
+                }
+            }else if(!notified||refundFailure.getAsBoolean())refund(level,input,reserved);
             if(!input.barrel().isRemoved())input.barrel().setChanged();
         }
     }
     private static void refund(ServerLevel level,Input input,ItemStack item){
+        refund(level,input,item,()->{});
+    }
+    private static void refund(ServerLevel level,Input input,ItemStack item,Runnable settled){
         var barrel=input.barrel();
         if(!barrel.isRemoved()&&level.hasChunkAt(input.locker())&&level.getBlockEntity(input.locker())==barrel){
             for(int offset=0;offset<barrel.getContainerSize();offset++){
                 int slot=(input.slot()+offset)%barrel.getContainerSize();
                 var existing=barrel.getItem(slot);
-                if(existing.isEmpty()){barrel.setItem(slot,item);return;}
+                if(existing.isEmpty()){
+                    // The original native slot setter installs before its
+                    // comparator callback. Its actual container receipt must
+                    // survive a callback exception after that installation.
+                    try{barrel.setItem(slot,item);}finally{settled.run();}
+                    return;
+                }
                 if(ItemStack.isSameItemSameComponents(existing,item)&&existing.getCount()+item.getCount()<=existing.getMaxStackSize()){
-                    existing.grow(item.getCount());barrel.setChanged();return;
+                    existing.grow(item.getCount());try{barrel.setChanged();}finally{settled.run();}return;
                 }
             }
         }
@@ -171,7 +203,11 @@ public final class MunicipalRepairSupply {
         // the exact returned item in the already loaded worksite, not a new stock count.
         var p=input.locker();
         var dropped=new ItemEntity(level,p.getX()+.5,p.getY()+1,p.getZ()+.5,item);
-        if(!level.addFreshEntity(dropped))throw new IllegalStateException("Could not return reserved repair material");
+        boolean added=false;
+        try{
+            added=level.addFreshEntity(dropped);
+            if(!added)throw new IllegalStateException("Could not return reserved repair material");
+        }finally{if(added||level.getEntity(dropped.getUUID())==dropped)settled.run();}
     }
     /** Insert exactly one ordinary item, preserving every unrelated slot. */
     static boolean insert(BarrelBlockEntity barrel,ItemStack item){

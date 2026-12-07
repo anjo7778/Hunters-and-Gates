@@ -16,8 +16,9 @@ final class MunicipalUtilityAllocation {
     }
     record Result(int allocated,Set<String> served){}
     private MunicipalUtilityAllocation(){}
-    static Result allocate(int capacity,List<Request> requests){
-        if(capacity<0||capacity>6||requests.size()>3)throw new IllegalArgumentException("Invalid utility allocation bound");
+    static Result allocate(int capacity,List<Request> requests){return allocate(capacity,requests,false);}
+    static Result allocate(int capacity,List<Request> requests,boolean housingCohort){
+        if(capacity<0||capacity>6||requests.size()>(housingCohort?4:3))throw new IllegalArgumentException("Invalid utility allocation bound");
         int remaining=capacity;Set<String> seen=new HashSet<>(),served=new HashSet<>();
         for(var request:requests){
             if(!seen.add(request.facility()))throw new IllegalArgumentException("Duplicate utility connection");

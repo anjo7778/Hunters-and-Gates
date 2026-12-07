@@ -7,6 +7,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
@@ -45,6 +47,14 @@ public final class DevelopmentBlueprint {
                 var upper=ModernFacilityTemplates.block(f,x,y+1,z);
                 if(upper==null||!upper.is(expected.getBlock())||upper.getValue(DoorBlock.HALF)!=DoubleBlockHalf.UPPER)throw new IllegalArgumentException("Incomplete original door");
                 result.add(new Step(List.of(new Cell(p,expected),new Cell(p.above(),upper)),expected.getBlock().asItem()));
+            }else if(expected.getBlock() instanceof BedBlock){
+                if(expected.getValue(BedBlock.PART)==BedPart.HEAD)continue;
+                var headPos=p.relative(expected.getValue(BedBlock.FACING));
+                var head=ModernFacilityTemplates.block(f,headPos.getX(),headPos.getY(),headPos.getZ());
+                if(head==null||!head.is(expected.getBlock())||head.getValue(BedBlock.PART)!=BedPart.HEAD
+                        ||head.getValue(BedBlock.FACING)!=expected.getValue(BedBlock.FACING)||initialCell(f,headPos))
+                    throw new IllegalArgumentException("Incomplete original bed");
+                result.add(new Step(List.of(new Cell(p,expected),new Cell(headPos,head)),expected.getBlock().asItem()));
             }else result.add(new Step(List.of(new Cell(p,expected)),expected.getBlock().asItem()));
         }
         if(result.isEmpty()||result.size()>MAX_STEPS)throw new IllegalArgumentException("Unbounded development blueprint");
@@ -62,7 +72,7 @@ public final class DevelopmentBlueprint {
     public static boolean matches(BlockState actual,BlockState original){
         if(!actual.is(original.getBlock()))return false;
         for(var property:original.getProperties()){
-            if(java.util.Set.of("north","south","east","west","shape","open","powered","lit").contains(property.getName()))continue;
+            if(java.util.Set.of("north","south","east","west","shape","open","powered","lit","occupied").contains(property.getName()))continue;
             if(!actual.getValue(property).equals(original.getValue(property)))return false;
         }
         return true;

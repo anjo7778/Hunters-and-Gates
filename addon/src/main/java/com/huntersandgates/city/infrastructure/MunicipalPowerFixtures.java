@@ -15,10 +15,11 @@ public final class MunicipalPowerFixtures {
     public static boolean consumer(FacilityKind kind){
         return kind==FacilityKind.SUPERMARKET||kind==FacilityKind.RESTAURANT||kind==FacilityKind.SHOP;
     }
+    public static boolean consumer(InfrastructurePlan.Facility facility){return consumer(facility.kind())||facility.municipalHousingLot();}
     public static boolean supported(FacilityKind kind){return kind==FacilityKind.GOVERNMENT||consumer(kind);}
     public static int demand(FacilityKind kind){return switch(kind){
         case SUPERMARKET,RESTAURANT->2;
-        case SHOP->1;
+        case SHOP,HOUSE->1;
         default->0;
     };}
     public static int priority(FacilityKind kind){return switch(kind){
@@ -44,7 +45,7 @@ public final class MunicipalPowerFixtures {
                 if(z==12)return Blocks.REDSTONE_BLOCK.defaultBlockState();
                 if(z==13)return Blocks.COPPER_BLOCK.defaultBlockState();
             }
-        }else if(consumer(f.kind())&&x==f.footprint().width()-5){
+        }else if(consumer(f)&&x==f.footprint().width()-5){
             if(z==f.footprint().depth()-5)return Blocks.COPPER_BLOCK.defaultBlockState();
             if(z==f.footprint().depth()-4)return Blocks.IRON_BLOCK.defaultBlockState();
         }
@@ -58,7 +59,7 @@ public final class MunicipalPowerFixtures {
                 result.add(new Cell(new BlockPos(box.minX()+8+2*i,f.groundY()+1,box.minZ()+12),Blocks.REDSTONE_BLOCK,i));
                 result.add(new Cell(new BlockPos(box.minX()+8+2*i,f.groundY()+1,box.minZ()+13),Blocks.COPPER_BLOCK,i));
             }
-        }else if(consumer(f.kind())){
+        }else if(consumer(f)){
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-4),Blocks.COPPER_BLOCK,0));
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-3),Blocks.IRON_BLOCK,0));
         }

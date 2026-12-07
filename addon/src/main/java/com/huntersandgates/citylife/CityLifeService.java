@@ -162,6 +162,7 @@ public final class CityLifeService {
         ServerLevel level = server.overworld(); long now = level.getGameTime();
         if (LAST_TICK.getOrDefault(server, -1L) == now) return;
         LAST_TICK.put(server, now);
+        CityWorkCargoRecovery.flush(level,state);
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())) return;
         if(now%20==0){
@@ -217,6 +218,7 @@ public final class CityLifeService {
         if(CityMedicalResponse.reserved(server,state,person))return;
         if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if(CityDevelopment.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
+        if(CityHousingDemand.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -501,7 +503,9 @@ public final class CityLifeService {
         if(!(entity instanceof Villager civilian)||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null){person.position=new Position(entity.getBlockX(),entity.getBlockY(),entity.getBlockZ());
-            person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);state.changed();SocietyServices.changed(level.getServer());}
+            person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);
+            CityWorkCargoRecovery.confirmedDeath(level,state,person,civilian);
+            state.changed();SocietyServices.changed(level.getServer());}
         // NeoForge also fires this event on visibility loss, before native section retirement.
         // Retain that ownership in the density cap until the native UUID is actually released.
         var active=MATERIALIZED.get(level.getServer());if(active!=null&&!knownView(level,entity.getUUID()))active.remove(entity.getUUID());

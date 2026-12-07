@@ -46,7 +46,7 @@ public final class CityLifeEvents {
     public static void damage(LivingDamageEvent.Post event){
         if(!available()||!(event.getEntity().level() instanceof ServerLevel level))return;
         TrainingService.observedHit(event.getEntity(),event.getSource().getEntity(),event.getNewDamage());
-        CityLifeService.injured(level,event.getEntity());
+        if(!CityWorkCargoRecovery.deferLethalDamage(event.getEntity()))CityLifeService.injured(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void died(LivingDeathEvent event){
@@ -54,7 +54,9 @@ public final class CityLifeEvents {
         if(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)){
             event.setCanceled(true);TrainingService.defeated(event.getEntity());return;
         }
-        CityLifeService.injured(level,event.getEntity());
+        // Carried municipal material waits for the final cancellation state.
+        // Ordinary damage still updates health in LivingDamageEvent.Post.
+        if(!CityWorkCargoRecovery.observeDeath(event))CityLifeService.injured(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void drops(LivingDropsEvent event){
@@ -137,6 +139,8 @@ public final class CityLifeEvents {
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void entityTick(EntityTickEvent.Post event){
         if(available()&&!event.getEntity().level().isClientSide){
+            if(event.getEntity().level() instanceof ServerLevel level)
+                CityWorkCargoRecovery.flush(level,CityLifeService.state(level.getServer()));
             TrainingService.contain(event.getEntity());CityLifeService.tickPhysical(event.getEntity());
             if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter){
                 HunterCityTravel.tickPhysical(hunter);ForgePresentation.tick(hunter);
@@ -149,5 +153,5 @@ public final class CityLifeEvents {
     @SubscribeEvent public static void playerTick(PlayerTickEvent.Post event){
         if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.enforce(player);CityMedicalResponse.tick(player);}
     }
-    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available()){CityLifeService.stopped(event.getServer());ForgePresentation.stopped(event.getServer());}}
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available()){CityWorkCargoRecovery.stopped(event.getServer());CityLifeService.stopped(event.getServer());ForgePresentation.stopped(event.getServer());}}
 }

@@ -88,7 +88,7 @@ public final class InfrastructureSavedData extends SavedData {
             Set<Long> completed=new HashSet<>();for(long key:receipts)if(!plan.reservesChunk((int)key,(int)(key>>32))||!completed.add(key))throw new IllegalArgumentException("Invalid completion receipt");
             var saved=new InfrastructureSavedData(plan,completed,null,false);
             if(tag.contains("developments")){
-                for(Tag value:list(tag,"developments",1)){
+                for(Tag value:list(tag,"developments",plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot)?2:1)){
                     var row=(CompoundTag)value;exact(row,"facility");String id=string(row,"facility",96);
                     if(!saved.landReady(id)||!plan.facility(id).orElseThrow().municipalDevelopmentLot()||!saved.developments.add(id))
                         throw new IllegalArgumentException("Invalid development completion");

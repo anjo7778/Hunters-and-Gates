@@ -102,6 +102,15 @@ jobs:
             addon/build/gametest-world/*results*.xml
             addon/build/gametest-world/road-evidence/
             addon/build/gametest-world/municipal-journey-evidence/
+            addon/build/gametest-world/development-journey-evidence/
+            addon/build/gametest-world/world/development-journey-evidence/
+            addon/build/gametest-world/work-cargo-recovery-evidence/
+            addon/build/gametest-world/housing-journey-evidence/
+            addon/build/gametest-world/world/development-write-evidence/
+            addon/build/gametest-world/world/development-custody-evidence/
+            addon/build/gametest-world/world/development-inventory-evidence/
+            addon/build/gametest-world/world/development-entry-delay-evidence/
+            addon/build/gametest-world/world/copper-development-evidence/
             addon/build/gametest-without-society/logs/
             addon/build/gametest-without-society/*results*.xml
             addon/build/gametest-without-society/road-evidence/

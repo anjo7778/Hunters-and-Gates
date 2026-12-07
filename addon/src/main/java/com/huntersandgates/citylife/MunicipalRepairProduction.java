@@ -82,27 +82,93 @@ final class MunicipalRepairProduction {
     static boolean available(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         return prepare(level,state,source,product)!=null;
     }
-    /** Server-owned demand, ordinary assigned engineer and actual native bench
-     * attendance are all required. No client can select an output or input. */
+    private static boolean workerAtBench(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Civilian worker){
+        var company=state.business(source.id());
+        return source.municipalRepairSupplier()&&state.civilian(worker.id)==worker
+                &&worker.health>=16&&worker.recoveryUntil<0&&worker.job==Job.ENGINEER
+                &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
+                &&source.id().equals(worker.workplace)&&source.id().equals(worker.location)
+                &&company!=null&&company.employees.contains(worker.id)&&CityRepairCrew.incidentFree(state,worker)
+                &&CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,bench(source));
+    }
+    /** Commit one fully checked native recipe. The shared reconstruction
+     * boundary also excludes synchronous nested repair/development work. */
+    private static boolean commit(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Batch batch){
+        if(batch==null||state.reconstructionCommit||!station(level,source)
+                ||MunicipalRepairSupply.storage(level,state,source)!=batch.barrel()
+                ||!MunicipalRawSupply.unchanged(batch.barrel(),batch.before()))return false;
+        state.reconstructionCommit=true;
+        try{
+            MunicipalRawSupply.commit(batch.barrel(),batch.before(),batch.after());
+            return true;
+        }finally{
+            try{state.changed();SocietyServices.changed(level.getServer());}
+            finally{state.reconstructionCommit=false;}
+        }
+    }
+    private static boolean repairDemand(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
+                                        InfrastructurePlan.Facility source,Civilian worker){
+        if(state.reconstructionCommit||demand==null||source==null||worker==null||!workerAtBench(level,state,source,worker))return false;
+        var job=demand.job();
+        return job.repairCargo==null&&worker.id.equals(job.repairWorker)
+                &&source.equals(CityRepairProcurement.supplier(level,state))
+                &&demand.equals(CityRepairProcurement.destination(level,state,job))
+                &&CityRepairProcurement.needsWork(level,demand)&&!CityRepairProcurement.alreadySupplied(level,state,demand)
+                &&MunicipalRepairSelection.ready(level,demand.facility(),job)
+                &&CityRepairProcurement.payable(state,demand.facility(),state.business(source.id()),demand.item());
+    }
+    /** Server-owned demand, original engineer and actual bench attendance.
+     * Paired repairs use their existing native work predicate too. */
     static boolean produce(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
                            InfrastructurePlan.Facility source,Civilian worker){
-        var job=demand.job();var company=state.business(source.id());
-        if(!source.municipalRepairSupplier()||job.complete()||state.repairs.get(job.id)!=job||job.repairCargo!=null
-                ||!worker.id.equals(job.repairWorker)||worker.health<16||worker.recoveryUntil>=0||worker.job!=Job.ENGINEER
-                ||worker.trip!=null||!worker.destination.isEmpty()||worker.routine!=Routine.WORKING
-                ||!source.id().equals(worker.workplace)||!source.id().equals(worker.location)
-                ||company==null||!company.employees.contains(worker.id)||!CityRepairCrew.incidentFree(state,worker)
-                ||!level.hasChunkAt(demand.position())||!level.getBlockState(demand.position()).isAir()
-                ||level.getBlockEntity(demand.position())!=null
-                ||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,bench(source)))return false;
-        var batch=prepare(level,state,source,demand.item());
-        if(batch==null||MunicipalRepairSupply.storage(level,state,source)!=batch.barrel())return false;
-        for(int i=0;i<batch.before().size();i++)
-            if(!ItemStack.matches(batch.barrel().getItem(i),batch.before().get(i)))return false;
-        // Native barrel slots are all preflighted together on the server thread.
-        // Unrelated and custom-component items are never overwritten.
-        for(int i=0;i<batch.before().size();i++)
-            if(!ItemStack.matches(batch.before().get(i),batch.after().get(i)))batch.barrel().setItem(i,batch.after().get(i).copy());
-        batch.barrel().setChanged();state.changed();SocietyServices.changed(level.getServer());return true;
+        return repairDemand(level,state,demand,source,worker)
+                &&commit(level,state,source,prepare(level,state,source,demand.item()));
+    }
+    /** A water job can make an empty container only from the registered
+     * native iron recipe and while an actual full reservoir exists. */
+    static boolean produceWaterContainer(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
+                                         InfrastructurePlan.Facility source,Civilian worker){
+        if(!repairDemand(level,state,demand,source,worker)||!demand.item().equals("minecraft:water_bucket")
+                ||!MunicipalWaterSupply.bucketNeeded(level,state,source))return false;
+        var stock=MunicipalRepairSupply.storage(level,state,source);
+        if(stock==null)return false;
+        var held=MunicipalRawSupply.snapshot(stock);
+        if(MunicipalRawSupply.count(held,Items.BUCKET)>0||MunicipalRawSupply.count(held,Items.WATER_BUCKET)>0)return false;
+        return commit(level,state,source,prepare(level,state,source,"minecraft:bucket"));
+    }
+    private static String developmentProduct(ServerLevel level,CityLifeState state,DevelopmentProject project){
+        if(state.reconstructionCommit||project==null||!state.developments().contains(project)||project.commissioned||project.cargoReturn
+                ||project.cargoCount!=0)return null;
+        var target=com.huntersandgates.city.infrastructure.InfrastructureServer.facility(level,project.facility).orElse(null);
+        if(target==null||!target.municipalDevelopmentLot())return null;
+        var steps=com.huntersandgates.city.infrastructure.DevelopmentBlueprint.steps(target);
+        int index=project.repairIndex>=0?project.repairIndex:project.cursor;
+        if(project.steps!=steps.size()||index<0||index>=steps.size()
+                ||!com.huntersandgates.city.infrastructure.InfrastructureGeneration.developmentClear(level,target,steps,project.cursor,project.repairIndex))return null;
+        return BuiltInRegistries.ITEM.getKey(steps.get(index).item()).toString();
+    }
+    /** One exact standing raw-input demand for the original next work item.
+     * Existing finished material wins; future unavailable recipes grant none. */
+    static int developmentInputDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String offered){
+        int demand=0;
+        for(var project:state.developments()){
+            if(!project.supplier.equals(source.id()))continue;
+            String product=developmentProduct(level,state,project);
+            var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+            var stock=MunicipalRepairSupply.storage(level,state,source);
+            if(spec==null||stock==null||!spec.input.equals(offered)
+                    ||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),item(spec.product))>0)continue;
+            demand=Math.max(demand,spec.inputCount);
+        }
+        return demand;
+    }
+    /** Construction uses the same native bench and real inventory operation.
+     * Processing grants no placement, wage, sale or reduction of labor escrow. */
+    static boolean produceDevelopment(ServerLevel level,CityLifeState state,DevelopmentProject project,
+                                      InfrastructurePlan.Facility source,Civilian worker,String product){
+        if(source==null||worker==null||project==null||!source.id().equals(project.supplier)
+                ||!worker.id.equals(project.worker)||!workerAtBench(level,state,source,worker)
+                ||!java.util.Objects.equals(product,developmentProduct(level,state,project)))return false;
+        return commit(level,state,source,prepare(level,state,source,product));
     }
 }

@@ -29,6 +29,7 @@ import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -51,6 +52,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.util.VesselClaimSavedData;
@@ -89,6 +91,17 @@ public final class NativeSocietyMonarchCombatGameTests {
         final List<String> transitions = new ArrayList<>();
         final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
         final Consumer<LivingDamageEvent.Post> observe = this::hit;
+        private record PulseObservation(long tick, Map<String, Object> before, Map<String, Object> after) {}
+        private static final java.lang.reflect.Field LAST_HURT = lastHurtField();
+        final List<PulseObservation> pulseObservations = new ArrayList<>();
+        final Consumer<ServerTickEvent.Post> beforePulse = event -> observePulse(event, true);
+        final Consumer<ServerTickEvent.Post> afterPulse = event -> observePulse(event, false);
+        final Consumer<LivingIncomingDamageEvent> incomingObservation = this::observeIncoming;
+        final Consumer<LivingDamageEvent.Post> damageObservation = this::observeDamage;
+        String firstIncoming = "", latestIncoming = "", firstDamage = "", latestDamage = "", observationError = "";
+        long observationOrder;
+        int incomingCount, allDamageCount, pulseOverflow;
+        boolean observationListening;
         ManagedFamilyFixture fixture;
         long nativeSkillsBefore;
         boolean listening;
@@ -121,6 +134,11 @@ public final class NativeSocietyMonarchCombatGameTests {
                 moveTarget(fixture.hunter.position().add(0, 0, 6), "initial inside");
                 NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, observe);
                 listening = true;
+                observationListening = true;
+                NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, ServerTickEvent.Post.class, beforePulse);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ServerTickEvent.Post.class, afterPulse);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, incomingObservation);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.Post.class, damageObservation);
                 int before = fixture.fatigue();
                 nativeSkillsBefore = ((SocietyHunterProfile) fixture.profile).combatSkillsUsed;
                 helper.assertTrue(PowerEngine.castNpc(fixture.hunter, ability) && fixture.fatigue() > before
@@ -207,11 +225,123 @@ public final class NativeSocietyMonarchCombatGameTests {
                     + " caster_motion=" + fixture.hunter.getDeltaMovement() + " transitions=" + transitions;
         }
 
+        /** At most ten actual pulse opportunities, bracketing PowerRuntime's normal-priority Post owner. */
+        void observePulse(ServerTickEvent.Post event, boolean before) {
+            if (closed || fixture == null || event.getServer() != helper.getLevel().getServer()) return;
+            try {
+                long now = helper.getLevel().getGameTime();
+                if (now % 20 != 0) return;
+                if (before) {
+                    if (!pulseObservations.isEmpty() && pulseObservations.getLast().tick() == now) return;
+                    if (pulseObservations.size() >= 10) { pulseOverflow++; return; }
+                    pulseObservations.add(new PulseObservation(now, pulseFacts("post_highest_before_normal_owner"), Map.of()));
+                } else if (!pulseObservations.isEmpty() && pulseObservations.getLast().tick() == now) {
+                    var row = pulseObservations.getLast();
+                    pulseObservations.set(pulseObservations.size() - 1,
+                            new PulseObservation(now, row.before(), pulseFacts("post_lowest_after_normal_owner")));
+                }
+            } catch (RuntimeException failure) { observationError = "pulse:" + failure.getClass().getSimpleName(); }
+        }
+
+        Map<String, Object> pulseFacts(String phase) {
+            var caster = fixture.hunter;
+            var target = fixture.target;
+            var level = helper.getLevel();
+            var facts = new LinkedHashMap<String, Object>();
+            facts.put("phase", phase); facts.put("order", ++observationOrder);
+            facts.put("native_tick", level.getGameTime()); facts.put("confirmed_winter_hits", damage.size());
+            facts.put("caster", bounded("id=" + caster.getUUID() + " pos=" + caster.position()
+                    + " motion=" + caster.getDeltaMovement() + " speed=" + caster.getAttributeValue(Attributes.MOVEMENT_SPEED)
+                    + " loaded=" + level.areEntitiesLoaded(new ChunkPos(caster.blockPosition()).toLong())
+                    + " ticking=" + level.isPositionEntityTicking(caster.blockPosition())
+                    + " noAi=" + caster.isNoAi() + " aggressive=" + caster.isAggressive()
+                    + " swing=" + caster.getAttackAnim(.5f) + " using=" + caster.isUsingItem()
+                    + " target=" + (caster.getTarget() == null ? "none" : caster.getTarget().getUUID())));
+            facts.put("target", bounded("id=" + target.getUUID() + " pos=" + target.position()
+                    + " motion=" + target.getDeltaMovement() + " health=" + target.getHealth() + " absorption=" + target.getAbsorptionAmount()
+                    + " iFrames=" + target.invulnerableTime + " lastHurt=" + lastHurt(target)
+                    + " fire=" + target.getRemainingFireTicks() + " burning=" + target.isOnFire()
+                    + " alive=" + target.isAlive() + " removed=" + target.isRemoved()
+                    + " loaded=" + level.areEntitiesLoaded(new ChunkPos(target.blockPosition()).toLong())
+                    + " ticking=" + level.isPositionEntityTicking(target.blockPosition())));
+            boolean concealed = target.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY);
+            facts.put("contact", "distance2=" + caster.distanceToSqr(target)
+                    + " loaded_los=" + PowerCombat.hasLoadedLineOfSight(caster, target)
+                    + " concealed=" + concealed
+                    + " native_valid_target=" + (concealed ? "not_queried_concealed_target"
+                            : String.valueOf(NativeHunterAccess.isValidTarget(caster, target))));
+            facts.put("latest_incoming", latestIncoming); facts.put("latest_damage", latestDamage);
+            return Map.copyOf(facts);
+        }
+
+        void observeIncoming(LivingIncomingDamageEvent event) {
+            if (closed || fixture == null || event.getEntity() != fixture.target) return;
+            try {
+                String value = damageFacts("incoming_lowest", event.getSource(), event.getAmount(), event.isCanceled());
+                if (incomingCount++ == 0) firstIncoming = value;
+                latestIncoming = value;
+            } catch (RuntimeException failure) { observationError = "incoming:" + failure.getClass().getSimpleName(); }
+        }
+
+        void observeDamage(LivingDamageEvent.Post event) {
+            if (closed || fixture == null || event.getEntity() != fixture.target) return;
+            try {
+                String value = damageFacts("damage_post_lowest", event.getSource(), event.getNewDamage(), false);
+                if (allDamageCount++ == 0) firstDamage = value;
+                latestDamage = value;
+            } catch (RuntimeException failure) { observationError = "damage:" + failure.getClass().getSimpleName(); }
+        }
+
+        String damageFacts(String phase, net.minecraft.world.damagesource.DamageSource source, float amount, boolean canceled) {
+            return bounded("phase=" + phase + " order=" + (++observationOrder) + " tick=" + helper.getLevel().getGameTime()
+                    + " kind=" + source.getMsgId() + " amount=" + amount + " canceled=" + canceled
+                    + " native_magic=" + source.is(NATIVE_MAGIC)
+                    + " bypasses_cooldown=" + source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_COOLDOWN)
+                    + " actor=" + (source.getEntity() == null ? "none" : source.getEntity().getUUID())
+                    + " direct=" + (source.getDirectEntity() == null ? "none" : source.getDirectEntity().getUUID())
+                    + " iFrames=" + fixture.target.invulnerableTime + " lastHurt=" + lastHurt(fixture.target)
+                    + " health=" + fixture.target.getHealth());
+        }
+
+        static java.lang.reflect.Field lastHurtField() {
+            try { var field = net.minecraft.world.entity.LivingEntity.class.getDeclaredField("lastHurt"); field.setAccessible(true); return field; }
+            catch (ReflectiveOperationException | RuntimeException unavailable) { return null; }
+        }
+        static Object lastHurt(net.minecraft.world.entity.LivingEntity target) {
+            if (LAST_HURT == null) return "unavailable";
+            try { return LAST_HURT.getFloat(target); }
+            catch (IllegalAccessException | RuntimeException unavailable) { return "unavailable:" + unavailable.getClass().getSimpleName(); }
+        }
+        static String bounded(String value) { return value.substring(0, Math.min(432, value.length())); }
+        void removeObservation(Object listener) {
+            try { NeoForge.EVENT_BUS.unregister(listener); }
+            catch (RuntimeException failure) { observationError = "unregister:" + failure.getClass().getSimpleName(); }
+        }
+        void emitPulseObservations() {
+            new NativeFailureObservation("winter_interruption/summary", System.out::println).capture(() -> Map.of(
+                    "pulse_rows", pulseObservations.size(), "pulse_limit", 10, "pulse_overflow", pulseOverflow,
+                    "incoming_count", incomingCount, "all_damage_count", allDamageCount,
+                    "first_incoming", firstIncoming, "latest_incoming", latestIncoming,
+                    "first_damage", firstDamage, "latest_damage", latestDamage, "read_error", observationError));
+            for (int i = 0; i < pulseObservations.size(); i++) {
+                var row = pulseObservations.get(i);
+                new NativeFailureObservation("winter_interruption/pulse/" + i + "/before", System.out::println).capture(row::before);
+                new NativeFailureObservation("winter_interruption/pulse/" + i + "/after", System.out::println).capture(row::after);
+            }
+        }
+
         void later(int delay, Runnable action) { helper.runAfterDelay(delay, () -> { if (!closed) guard(action); }); }
         void guard(Runnable action) { try { action.run(); } catch (RuntimeException | Error failure) { close(); throw failure; } }
         @Override public void close() {
             if (closed) return;
             closed = true;
+            if (observationListening) {
+                removeObservation(beforePulse); removeObservation(afterPulse);
+                removeObservation(incomingObservation); removeObservation(damageObservation);
+                observationListening = false;
+            }
+            try { emitPulseObservations(); }
+            catch (RuntimeException failure) { observationError = "emit:" + failure.getClass().getSimpleName(); }
             if (listening) NeoForge.EVENT_BUS.unregister(observe);
             try { if (fixture != null) fixture.close(); }
             finally { for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false); }

@@ -17,13 +17,17 @@ import java.nio.file.Files;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,7 +45,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Original six-template/road geometry, paid prefix and one initial body pose
  * are declared inputs. All later motion, pickup, attendance and one paid
  * placement use original owners. No completed shop, natural prefix, native
- * profession/schedule reproduction or full-world generation is claimed. */
+ * profession/schedule reproduction or full-world generation is claimed for
+ * the original45/105 controls. The separate54 control explicitly supplies
+ * the observed librarian job memory once during the actual native WORK
+ * window; it does not claim to replay the historical Brain instance. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyDevelopmentEntryDelayGameTests {
@@ -55,6 +62,13 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
     public static void supplierPickupMustReachOriginalEntranceAndOnePaidCell(GameTestHelper helper)throws Exception{
         new Work(helper,105).start();
+    }
+    /** Declared native Brain inputs reproduce the observed work-path conflict;
+     * its schedule and every subsequent movement remain ordinary native ticks. */
+    @GameTest(template="empty",batch="huntersgates_development_brain_arrival",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void retiredWorkEndpointMustFinishWhileNativeVillagerWorkBrainRemainsActive(GameTestHelper helper)throws Exception{
+        new Work(helper,54).start();
     }
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
@@ -87,9 +101,10 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         long money,escrow,supplierValue,inflow,outflow,started=-1;
         double walked,largestStep;
         int observations;
+        boolean competingBrainObserved;
 
         Work(GameTestHelper helper,int prefix)throws Exception{
-            this.helper=helper;this.prefix=prefix;inputs=prefix==45?1:4;
+            this.helper=helper;this.prefix=prefix;inputs=prefix==105?4:1;
             fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;state=fixture.state;
             try{
                 state.density(0);createPlans();buildOriginalGeometry();state.bind(plan.fingerprint());
@@ -137,11 +152,12 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 }
                 field(project,"cursor",prefix);field(project,"escrow",project.escrow()-prefix);field(company,"cash",company.cash()+prefix);
                 helper.assertTrue(state.totalGold()==before,"Declared prefix labor transfers actual escrow into the original supplier account");
-                if(prefix==45){
+                if(prefix==45||prefix==54){
                     var held=removeOne(Items.WHITE_CONCRETE);helper.assertTrue(held.getCount()==1,"One actual remaining source item becomes the declared carried component input");
                     field(project,"cargoItem",key(held.getItem()));field(project,"cargoCount",1);pickedUp=true;
                 }
                 helper.assertTrue((prefix==45&&steps.get(prefix).position().equals(new BlockPos(target.footprint().minX()+2,target.groundY()+1,target.footprint().minZ()+12)))
+                        ||(prefix==54&&steps.get(prefix).position().equals(new BlockPos(target.footprint().minX()+8,target.groundY()+1,target.footprint().minZ()+13)))
                         ||(prefix==105&&steps.get(prefix).position().equals(new BlockPos(target.footprint().minX()+1,target.groundY()+2,target.footprint().minZ()+14))),
                         "The diagnostic retains the exact original wall or iron-bar step from the archived failed journey");
                 present=CityDevelopment.class.getDeclaredMethod("present",ServerLevel.class,Villager.class,BlockPos.class);present.setAccessible(true);
@@ -239,7 +255,8 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         }
         void start(){
             NativeFixtureReadiness.run(helper,"development_entry_delay_"+prefix,
-                    ()->NativeFixtureReadiness.ready(level,chunks,target.groundY()+1),600,
+                    ()->NativeFixtureReadiness.ready(level,chunks,target.groundY()+1)
+                            &&(prefix!=54||Math.floorMod(level.getDayTime(),24_000)>=2_000&&Math.floorMod(level.getDayTime(),24_000)<=8_000),600,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
         }
         private void step()throws ReflectiveOperationException{
@@ -248,6 +265,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"One ordinary native body represents the original engineer");
                 body.setUUID(worker.id());body.setPersistenceRequired();
                 initial=prefix==45?new Vec3(target.footprint().minX()+6.1104766182,target.groundY()+1,target.footprint().minZ()+8.371740481)
+                        :prefix==54?new Vec3(target.footprint().minX()+7.0531960828,target.groundY()+1,target.footprint().minZ()+12.3287666843)
                         :new Vec3(source.footprint().minX()+2.0663698986,source.groundY()+1,source.footprint().minZ()+14.512499988);
                 body.setPos(initial);previous=initial;
                 helper.assertTrue(level.addFreshEntity(body),"Only initial fixture publication places the original worker at the captured pose");
@@ -264,8 +282,9 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             if(!published){
                 if(!body.onGround())return;
                 helper.assertTrue(body.position().distanceToSqr(initial)<1e-8,"Ordinary native gravity establishes the captured supported initial pose");
-                if(prefix==45){
-                    var at=new BlockPos(target.footprint().minX()+6,target.groundY()+1,target.footprint().minZ()+8);
+                if(prefix==45||prefix==54){
+                    var at=prefix==45?new BlockPos(target.footprint().minX()+6,target.groundY()+1,target.footprint().minZ()+8)
+                            :new BlockPos(target.footprint().minX()+7,target.groundY()+1,target.footprint().minZ()+12);
                     var center=Vec3.atBottomCenterOf(at);var goal=steps.get(prefix).position();
                     var hit=level.clip(new ClipContext(center.add(0,body.getEyeHeight(),0),Vec3.atCenterOf(goal),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
                     helper.assertTrue(!(Boolean)present.invoke(null,level,body,goal)&&center.distanceToSqr(Vec3.atCenterOf(goal))<=36
@@ -274,10 +293,29 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 }else helper.assertTrue(!target.footprint().contains(body.getBlockX(),body.getBlockZ())&&cargo()==0&&remaining()==inputs,
                         "The original supplier pose starts outside the worksite with its four real items still in native storage");
                 state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
+                if(prefix==54){
+                    var jobSite=target.terminal();
+                    helper.assertTrue(level.getBlockState(jobSite).is(Blocks.LECTERN)
+                                    &&level.getPoiManager().exists(jobSite,poi->poi.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.LIBRARIAN)),
+                            "The declared competing native job memory points at the actual original paid lectern and its real POI");
+                    body.setVillagerData(body.getVillagerData().setProfession(VillagerProfession.LIBRARIAN));
+                    body.getBrain().setMemory(MemoryModuleType.JOB_SITE,GlobalPos.of(level.dimension(),jobSite));
+                    body.refreshBrain(level);
+                    body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(jobSite,.5F,9));
+                    helper.assertTrue(body.getBrain().isActive(Activity.WORK),
+                            "The current unmodified native day schedule admits the declared librarian WORK Brain");
+                }
                 published=true;started=level.getGameTime();
                 observe("after_publication");return;
             }
             if(prefix==105&&cargo()>0)pickedUp=true;
+            if(prefix==54){
+                var brain=body.getBrain();var nativePath=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+                if(nativePath!=null&&nativePath.getTarget().equals(target.terminal().above()))competingBrainObserved=true;
+                helper.assertTrue(brain.isActive(Activity.WORK)&&body.getVillagerData().getProfession()==VillagerProfession.LIBRARIAN
+                                &&brain.getMemory(MemoryModuleType.JOB_SITE).map(p->p.pos().equals(target.terminal())).orElse(false),
+                        "Native WORK activity, profession and original job-site memory remain active throughout local construction travel");
+            }
             var active=body.getNavigation().getPath();
             if(active!=null&&active.getTarget().equals(target.entrance())&&active.canReach()&&active.getEndNode()!=null
                     &&active.getEndNode().asBlockPos().equals(target.entrance()))sawEntrancePath=true;
@@ -297,6 +335,8 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                     "Actual native movement reaches stable attendance before exactly one original item and one labor gold are consumed");
             if(prefix==105)helper.assertTrue(sawEntrancePath&&entranceArrived&&entered,
                     "An admitted exact original entrance path and actual arrival precede the native floor approach and paid work");
+            if(prefix==54)helper.assertTrue(competingBrainObserved,
+                    "The native Brain actually selected its competing lectern route before the construction endpoint finished");
             for(var cell:steps.get(prefix).cells())helper.assertTrue(DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state()),
                     "The one paid original block survives native placement and neighbor updates");
             helper.assertTrue(!InfrastructureServer.isReady(level,target.id())&&state.property(target.id())==null&&state.business(target.id())==null,
@@ -338,6 +378,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             try{
                 observe("before_cleanup");var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("scope","Finite original paid prefix and initial pose; actual native movement, stock custody and one paid cell only");
                 report.put("prefix",prefix);report.put("budget",600);report.put("original_road_distance",path==null?-1:path.distance());
+                if(prefix==54){report.put("declared_brain_input","Actual original lectern JOB_SITE, librarian profession, WALK_TARGET speed0.5/close9, current native WORK schedule; installed once at initial publication only.");report.put("competing_brain_path_observed",competingBrainObserved);}
                 report.put("diagnostic",target==null?"setup_not_complete":diagnostics());report.put("total_observations",observations);
                 report.put("commissioned_tool_transfer",commissioningCustody==null?Map.of():Map.of(
                         "source",position(stock.getBlockPos()),"retained_barrel",position(commissioningCustody.getBlockPos()),

@@ -226,7 +226,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
                 @Override public boolean matches(SingleRecipeInput input,Level queried){callback();return nativeRecipe.matches(input,queried);}
                 @Override public NonNullList<ItemStack> getRemainingItems(SingleRecipeInput input){return nativeRecipe.getRemainingItems(input);}
             };
-            manager.replaceRecipes(originalRecipes.stream().map(r->r.id().equals(id)?new RecipeHolder<>(id,replacement):r).toList());
+            manager.replaceRecipes(originalRecipes.stream().<RecipeHolder<?>>map(r->r.id().equals(id)?new RecipeHolder<>(id,replacement):r).toList());
         }
         private void callback(){
             if(callbackFired)return;
@@ -266,7 +266,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
                     new SmeltingRecipe("",nativeRecipe.category(),Ingredient.of(spec.raw()),new ItemStack(spec.intermediate()),0,200){@Override public NonNullList<ItemStack> getRemainingItems(SingleRecipeInput input){return NonNullList.of(ItemStack.EMPTY,new ItemStack(Items.BUCKET));}});
             try{
                 for(int n=-1;n<replacements.size();n++){
-                    var selected=n<0?null:replacements.get(n);manager.replaceRecipes(recipes.stream().filter(r->selected!=null||!r.id().equals(id)).map(r->r.id().equals(id)?new RecipeHolder<>(id,selected):r).toList());
+                    var selected=n<0?null:replacements.get(n);manager.replaceRecipes(recipes.stream().filter(r->selected!=null||!r.id().equals(id)).<RecipeHolder<?>>map(r->r.id().equals(id)?new RecipeHolder<>(id,selected):r).toList());
                     seller.player.getInventory().selected=0;h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,source.id()).available()&&task()==null&&!work(),"Absent, incompatible, shortened or remainder-bearing native smelting recipes authorize no input purchase or work");
                 }
                 manager.replaceRecipes(recipes.stream().filter(r->!r.id().equals(ResourceLocation.parse(spec.id()))).toList());h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,source.id()).available()&&task()==null,"An absent final bench recipe cannot authorize upstream sand purchases");

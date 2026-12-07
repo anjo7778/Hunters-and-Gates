@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "source-correction-reviewed-runtime-pending",
+  "scope": "Rail fixture ordinary-input recovery only; no production gameplay change or runtime acceptance claim",
+  "old_failure": {
+    "pull_request": 263,
+    "run": 47898123935,
+    "attempt": 1,
+    "job": 146906125181,
+    "head": "e9c0964878d72c8fad230b2065c1ad5cb33cdf19",
+    "checkout": "2875f70b81a2755bb80ac08e8d612023bd66555d",
+    "tree": "4fe37160f6bd2250f19917ee2787481deffd4369",
+    "artifact": {
+      "id": 16104935340,
+      "size": 10431931,
+      "sha256": "36c417aa1890850e88745ac5a1aef55384cb3f0b061b01eef4bc9a81d616db19"
+    },
+    "complete_job_log": {
+      "method": "GitHub connected fetch_workflow_job_logs; decoded UTF-8 content",
+      "decoded_bytes": 4049040,
+      "decoded_sha256": "6b12e314393ffd1d640134cc9a202b20fd8c9aa1e2e1ae7e5906ebdf8e400bb4",
+      "gzip_file": "completed-job-146906125181.log.gz",
+      "gzip_bytes": 212656,
+      "gzip_sha256": "6c2b687483e997d4636c3f9e962d7d9e8852dfc4b0ef61a535c29547eeb6e7b8",
+      "decompression_verified": true
+    },
+    "failure": "Original finite native-schedule deadline expired during international_train leg1 open-door walking; no actual native boarding observed.",
+    "budget_native_ms": 2207100,
+    "progress_samples": 1080,
+    "all_native_clock_residuals_ms": 0,
+    "total_wall_ms": 3259480,
+    "unchanged_total_limit_ms": 4500000,
+    "return_start": [
+      -776.9567742953391,
+      85.0,
+      -433.0325569383822
+    ],
+    "original_anchor": [
+      -772.5,
+      85.0,
+      -430.5
+    ],
+    "later_stationary_feet": [
+      -776.7014152796187,
+      85.0,
+      -430.45449978574015
+    ],
+    "later_selected_open_door_samples_preempted": 5,
+    "settled_log_count": 0
+  },
+  "causal_audits": [
+    {
+      "path": "qualification-e9c096/journey-review/native-rail-source/doorway-and-pad-return-audit.json",
+      "sha256": "307284ede0502b846229308144136e73af44c1c1123ed7a4d63d9d789cf66805"
+    },
+    {
+      "path": "qualification-e9c096/journey-review/native-rail-source/pad-support-geometry-audit.json",
+      "sha256": "585fc9fa752cf527d1ff42106c3e41beaad294344d051b78640481d06a39f056"
+    }
+  ],
+  "diagnosis": {
+    "demonstrated": "Return flag was set once and never cleared, preempting five later real open-door approaches while the target remained the original opposite platform.",
+    "source_inference": "Generator geometry and native0.6-wide body imply~0.001415 block of west-platform overlap. Native crouch edge protection stops the requested direct crossing of the lower track bed before horizontalCollision is computed. Failed-world collision blocks were not retained.",
+    "introduction": "The return method and rail generator/plan/path helper were already identical on accepted main; no combined-branch regression is asserted.",
+    "not_established": "The first missed mount has a separate render/admission investigation; this recovery change does not claim to identify it."
+  },
+  "correction": {
+    "commit": "2f995ea0e48dc0e8805d24cb3825c25f5b1f6376",
+    "parent": "00342b3961a9e4dac2102d46e93c9218d6f0da3c",
+    "tree": "d7477cec552a60cb6705108b52c958a3749c7cf0",
+    "proposal_base": "488d199745f93c7dbcc3a9b9fff7cfc026b8374f",
+    "proposal_source_bytes_equal_actual_parent": true,
+    "source_files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "sha256": {
+          "00342b3961a9e4dac2102d46e93c9218d6f0da3c": "0fc75e7ab69395c60135cd61b939d172e3331688aeec62045b3db4679adba305",
+          "2f995ea0e48dc0e8805d24cb3825c25f5b1f6376": "ec093fa914fee625dfb1e75d25f358f8b36ed9804d08a94cd3f62a6ecb09b86a"
+        }
+      },
+      {
+        "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+        "sha256": {
+          "00342b3961a9e4dac2102d46e93c9218d6f0da3c": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+          "2f995ea0e48dc0e8805d24cb3825c25f5b1f6376": "7cd8ace0334728cd26ec71515b0df6c484bdeac16a90049f1013b98bcbb0a72c"
+        }
+      }
+    ],
+    "mechanism": "Every frame finds an actual loaded collision top already touching the feet, selects a fully supported same-height centre within1.25 blocks, and validates the complete swept body. The original pad is a fallback only when the same top supports it. Existing crouched yaw/forward input performs the recovery.",
+    "lifecycle": "Existing Leg owns recovery; client level/player identity change resets it. No target survives between frames.",
+    "settling": "Original0.25-block radius, actual centre support, onGround and horizontal-speed-square<=0.0025 remain.",
+    "preserved": [
+      "Original anchor height-loss guard",
+      "Every literal require(...) assertion in the client holder",
+      "Native paid ticket, route, doorway and server mounting predicates",
+      "Original finite timetable, stall and75-minute total bounds",
+      "Native gravity, position, velocity, collision and crouch edge protection",
+      "No new chunk request, jump, teleport or cross-gap route"
+    ],
+    "production_files_changed": 0
+  },
+  "validation": {
+    "independent_source_reviews": [
+      "root",
+      "city_release_readiness"
+    ],
+    "compiled": false,
+    "native_run": false,
+    "hosted_pass": false,
+    "note": "Root committed the reviewed source correction. Runtime remains pending. A separate start-target observation patch was sent afterward."
+  }
+}

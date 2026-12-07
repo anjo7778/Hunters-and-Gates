@@ -260,6 +260,8 @@ sourceSets {
         if (intelligenceOnly) java.exclude { details ->
             details.name.endsWith('GameTests.java') && !details.name.endsWith('IntelligenceGameTests.java')
         }
+        // The passive NPC trace references its original fixture, which these profiles omit.
+        if (withoutSociety || intelligenceOnly) java.exclude '**/NpcNativeMotionObservation.java'
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'

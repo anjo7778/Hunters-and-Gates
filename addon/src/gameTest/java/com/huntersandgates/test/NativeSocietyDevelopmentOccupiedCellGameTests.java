@@ -161,8 +161,8 @@ public final class NativeSocietyDevelopmentOccupiedCellGameTests {
         }
 
         private void createPlans()throws ReflectiveOperationException{
-            int x=2_500_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),128)*1_024;
-            int z=2_500_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),128)*1_024;
+            int x=1_600_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),128)*1_024;
+            int z=1_600_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),128)*1_024;
             var countries=List.of(new Country(0,"Full shop fixture","Council","Association",
                     new Bounds(x-1_024,z-1_024,x+1_024,z+1_024),
                     List.of(new City(0,"Declared component street",x+8,z+8,64,true)),Policy.defaults()));

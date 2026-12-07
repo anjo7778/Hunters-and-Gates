@@ -45,6 +45,10 @@ public final class MunicipalSupplyIntake {
     }
     private static int demand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
                               List<ItemStack> stock,ItemStack held,String item){
+        // Tool admission must be the last callback-capable decision. Later
+        // recipe probes for unrelated work could otherwise invalidate the
+        // exact finite source that authorized the replacement.
+        if("minecraft:iron_pickaxe".equals(item))return replacementToolDemand(level,state,source,item);
         int finished=0,inputTarget=0,inspected=0;
         for(var job:state.repairs.values()){
             if(++inspected>256)break;
@@ -55,7 +59,6 @@ public final class MunicipalSupplyIntake {
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
             desired=Math.max(desired,MunicipalRawSupply.smeltingInputDemand(level,state,source,d.item(),item));
-            desired=Math.max(desired,MunicipalRawSupply.replacementToolDemand(level,state,source,d.item(),item));
             if(MunicipalWaterSupply.WATER.equals(d.item())&&MunicipalWaterSupply.needsBucket(level,state,source))
                 desired=Math.max(desired,MunicipalWaterSupply.BUCKET.equals(item)?1
                         :RepairMaterialPolicy.intakeTarget(MunicipalWaterSupply.BUCKET,item));
@@ -75,6 +78,30 @@ public final class MunicipalSupplyIntake {
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),development);
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
+    private static boolean repairNeedsIntake(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                             CityRepairProcurement.Destination d){
+        return d!=null&&d.job().repairCargo==null&&d.facility().municipalStructuralRepairPilot()
+                &&source.site().equals(d.facility().site())&&d.equals(CityRepairProcurement.destination(level,state,d.job()))
+                &&CityRepairProcurement.needsWork(level,d)&&MunicipalRepairSupply.storage(level,state,d.facility())!=null
+                &&!CityRepairProcurement.alreadySupplied(level,state,d);
+    }
+    private static int replacementToolDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
+        int inspected=0;
+        for(var job:List.copyOf(state.repairs.values())){
+            if(++inspected>256)break;
+            var d=CityRepairProcurement.destination(level,state,job);
+            if(repairNeedsIntake(level,state,source,d)
+                    &&MunicipalRawSupply.replacementToolDemand(level,state,source,d.item(),item)>0
+                    &&repairNeedsIntake(level,state,source,d))return 1;
+        }
+        return MunicipalRawSupply.developmentInputDemand(level,state,source,item);
+    }
+    private static boolean sellerPresent(ServerPlayer player,ServerLevel level,InfrastructurePlan.Facility source){
+        var terminal=source.terminal();
+        return player.serverLevel()==level&&player.isAlive()&&!player.isRemoved()&&!player.isCreative()
+                &&!player.isSpectator()&&!TrainingService.active(player)&&level.hasChunkAt(terminal)
+                &&level.getBlockState(terminal).is(Blocks.LECTERN)&&player.distanceToSqr(Vec3.atCenterOf(terminal))<=8*8;
+    }
     private static Sale prepare(ServerPlayer player,String facility){
         var level=player.serverLevel();
         if(!player.server.isSameThread()||level!=player.server.overworld()||!player.isAlive()||player.isRemoved()
@@ -83,12 +110,12 @@ public final class MunicipalSupplyIntake {
         if(!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit)return null;
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.id().equals(facility))return null;
-        var terminal=source.terminal();
-        if(!level.hasChunkAt(terminal)||!level.getBlockState(terminal).is(Blocks.LECTERN)
-                ||player.distanceToSqr(Vec3.atCenterOf(terminal))>8*8)return null;
+        if(!sellerPresent(player,level,source))return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null)return null;
-        var held=player.getMainHandItem();
+        // Capture the actual offered components before any native recipe
+        // callback. A later copy would bless an in-place mutation as an offer.
+        var held=player.getMainHandItem().copy();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
         if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
@@ -96,6 +123,10 @@ public final class MunicipalSupplyIntake {
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
         int needed=demand(level,state,source,before,held,item);
+        if(!sellerPresent(player,level,source)||CityLifeService.state(player.server)!=state
+                ||InfrastructureServer.planFor(level).orElse(null)!=plan
+                ||MunicipalRepairSupply.storage(level,state,source)!=barrel
+                ||!MunicipalRawSupply.unchanged(barrel,before)||!ItemStack.matches(player.getMainHandItem(),held))return null;
         // Preserve a small working treasury reserve and the existing external
         // outflow bound. No second city budget or alternate payment account.
         long budget=Math.max(0,state.publicBalance(source.countryId())-100);

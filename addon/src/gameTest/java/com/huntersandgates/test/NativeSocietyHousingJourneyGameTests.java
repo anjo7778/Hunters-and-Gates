@@ -792,6 +792,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("observed_tick_displacement", previousPosition == null ? 0 : body.position().distanceTo(previousPosition));
             row.put("delta_movement", vector(body.getDeltaMovement())); row.put("on_ground", body.onGround());
             row.put("alive", body.isAlive()); row.put("removed", body.isRemoved()); row.put("passenger", body.isPassenger());
+            row.put("native_activity", activityObservation());
             row.put("yaw", body.getYRot()); row.put("pitch", body.getXRot()); row.put("head_yaw", body.getYHeadRot());
             row.put("body_box", box(body.getBoundingBox())); row.put("native_speed", body.getSpeed());
             row.put("jumping", diagnosticField(body, "jumping")); row.put("jump_control_requested", diagnosticField(body.getJumpControl(), "jump"));
@@ -863,6 +864,17 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("block_entity", chunk.getBlockEntities().containsKey(at));
             return row;
         }
+        private Map<String, Object> activityObservation() {
+            if (body == null) return Map.of();
+            var row = new LinkedHashMap<String, Object>();
+            row.put("sleeping", body.isSleeping()); row.put("pose", body.getPose().name());
+            row.put("sleeping_position", body.getSleepingPos().map(NativeSocietyHousingJourneyGameTests.Journey::position).orElse(List.of()));
+            var brain = body.getBrain(); var home = brain.getMemory(MemoryModuleType.HOME).orElse(null);
+            row.put("brain_home", home == null ? Map.of("present", false) : Map.of("present", true,
+                    "dimension", home.dimension().location().toString(), "block", position(home.pos())));
+            row.put("brain_activities", brain.getActiveActivities().stream().map(Object::toString).sorted().toList());
+            return row;
+        }
         private static Map<String, Object> pathObservation(net.minecraft.world.level.pathfinder.Path path) {
             var row = new LinkedHashMap<String, Object>(); row.put("present", path != null); if (path == null) return row;
             row.put("identity", System.identityHashCode(path)); row.put("target", position(path.getTarget()));
@@ -922,6 +934,14 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("path_target", path == null ? "" : path.getTarget().toShortString());
             row.put("path_end", path == null || path.getEndNode() == null ? "" : path.getEndNode().asBlockPos().toShortString());
             row.put("path_can_reach", path != null && path.canReach()); row.put("path_done", body == null || body.getNavigation().isDone());
+            row.put("native_activity", activityObservation());
+            if (body != null && lastPlacement >= 0 && level.getGameTime() - lastPlacement >= 100) {
+                row.put("held_navigation_path", pathObservation(path));
+                row.put("held_on_ground", body.onGround()); row.put("held_body_box", box(body.getBoundingBox()));
+                row.put("held_brain_walk_target", body.getBrain().getMemory(MemoryModuleType.WALK_TARGET)
+                        .map(walk -> vector(walk.getTarget().currentPosition())).orElse(List.of()));
+                row.put("held_brain_path", pathObservation(body.getBrain().getMemory(MemoryModuleType.PATH).orElse(null)));
+            }
             trace.add(row);
         }
 

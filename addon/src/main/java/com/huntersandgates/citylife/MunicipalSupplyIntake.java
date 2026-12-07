@@ -65,6 +65,7 @@ public final class MunicipalSupplyIntake {
                 inputTarget=Math.max(inputTarget,desired);
         }
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
+        target=Math.max(target,MunicipalWorkshopAssets.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
@@ -85,7 +86,8 @@ public final class MunicipalSupplyIntake {
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
         if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
-        if(unit<=0&&CityDevelopment.intakeDemand(level,state,source,item)>0)unit=CityDevelopment.intakePrice(item);
+        if(unit<=0&&(CityDevelopment.intakeDemand(level,state,source,item)>0
+                ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
         int needed=demand(level,state,source,before,held,item);

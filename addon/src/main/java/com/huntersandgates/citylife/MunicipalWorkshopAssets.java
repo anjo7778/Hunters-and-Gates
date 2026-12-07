@@ -1,0 +1,104 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
+import com.huntersandgates.city.infrastructure.MunicipalOreYard;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FurnaceBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** Two original public production assets, not an inventory recovery owner.
+ * The existing repair record, native supplier barrel, crew and payment own
+ * replacement. A destroyed source locker has no bootstrap path here. */
+final class MunicipalWorkshopAssets {
+    private MunicipalWorkshopAssets(){}
+    static boolean cell(InfrastructurePlan.Facility facility,BlockPos position){
+        return facility!=null&&facility.municipalWorkshopAssetRepair()
+                &&(position.equals(MunicipalRepairProduction.bench(facility))||position.equals(MunicipalOreYard.furnace(facility)));
+    }
+    static MunicipalRepairSupply.Required required(InfrastructurePlan.Facility facility,BlockPos position,BlockState original){
+        if(!cell(facility,position)||original==null||!original.getFluidState().isEmpty())return null;
+        var expected=ModernFacilityTemplates.block(facility,position.getX(),position.getY(),position.getZ());
+        if(expected==null)return null;
+        if(position.equals(MunicipalRepairProduction.bench(facility)))
+            return expected.is(Blocks.CRAFTING_TABLE)&&original.equals(expected)
+                    ?new MunicipalRepairSupply.Required(Items.CRAFTING_TABLE,expected):null;
+        // LIT is native process state, never replacement fuel or work. Fixed
+        // orientation must still be the recorded original template asset.
+        return expected.is(Blocks.FURNACE)&&original.is(Blocks.FURNACE)
+                &&original.setValue(FurnaceBlock.LIT,false).equals(expected)
+                ?new MunicipalRepairSupply.Required(Items.FURNACE,expected):null;
+    }
+    static boolean machine(InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
+        var required=required(facility,position,state);
+        return required!=null&&required.item()==Items.FURNACE;
+    }
+    static boolean recordable(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,BlockPos position,BlockState previous){
+        if(required(facility,position,previous)==null||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return false;
+        var property=state.property(facility.id());
+        if(property==null||!property.owner().equals(CityLifeState.Owner.publicOwner(facility.countryId()))
+                ||property.country()!=facility.countryId()||property.city()!=facility.cityId()
+                ||!property.kind().equals(facility.kind().name())||property.locked()||property.renter()!=null)return false;
+        if(!previous.hasBlockEntity())return true;
+        return level.getBlockEntity(position) instanceof FurnaceBlockEntity furnace&&!furnace.isRemoved()
+                &&furnace.getType()==BlockEntityType.FURNACE;
+    }
+    /** Inspect the native object created by this missing-cell write. Never
+     * empty, load NBT into, reset or replace a surviving inventory/process. */
+    static boolean pristine(ServerLevel level,BlockPos position,BlockState expected){
+        if(!level.hasChunkAt(position)||!level.getBlockState(position).equals(expected)||!expected.is(Blocks.FURNACE)
+                ||expected.getValue(FurnaceBlock.LIT)
+                ||!(level.getBlockEntity(position) instanceof FurnaceBlockEntity furnace)
+                ||furnace.isRemoved()||furnace.getType()!=BlockEntityType.FURNACE||!furnace.isEmpty())return false;
+        var tag=furnace.saveWithoutMetadata(level.registryAccess());
+        return tag.contains("BurnTime",Tag.TAG_ANY_NUMERIC)&&tag.getInt("BurnTime")==0
+                &&tag.contains("CookTime",Tag.TAG_ANY_NUMERIC)&&tag.getInt("CookTime")==0
+                &&tag.getCompound("RecipesUsed").isEmpty()&&!tag.contains("CustomName")
+                &&tag.getString("Lock").isEmpty();
+    }
+    /** The ordinary reconstruction pass may ask the development owner for a
+     * settled idle-handed engineer only after this exact work is actionable. */
+    static InfrastructurePlan.Facility readyWork(ServerLevel level,CityLifeState state,CityLifeState.RepairJob job,
+                                                 CityLifeState.Business company){
+        if(!level.getServer().isSameThread()||!state.reconstructionCommit||job==null||state.repairs.get(job.id)!=job
+                ||job.complete()||job.writing||job.repairWorker!=null||job.repairCargo!=null||job.supportState()
+                ||job.work!=CityLifeState.RepairWork.RESTORE_BLOCK)return null;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan))return null;
+        var source=plan.repairSupplier().orElse(null);
+        if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(job.facility)
+                ||company==null||company!=state.business(source.id())||company.cash>=CityLifeState.MAX_MONEY
+                ||state.publicBalance(source.countryId())<1)return null;
+        var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
+        var original=CityReconstruction.restore(record);var required=required(source,position,original);
+        return required!=null&&MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
+                &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
+                ?source:null;
+    }
+    /** One current actual missing hardware item may use the existing funded
+     * supplier intake. No raw recipe can manufacture its own missing bench,
+     * and no courier sale from this supplier to itself is created. */
+    static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
+        if(state==null||state.reconstructionCommit||!source.municipalWorkshopAssetRepair()
+                ||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))
+                ||MunicipalRepairSupply.storage(level,state,source)==null)return 0;
+        for(var job:state.repairs.values()){
+            if(job.complete()||job.writing||job.repairCargo!=null||job.work!=CityLifeState.RepairWork.RESTORE_BLOCK
+                    ||!source.id().equals(job.facility)||job.supportState())continue;
+            var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
+            var required=required(source,position,CityReconstruction.restore(record));
+            if(required==null||!BuiltInRegistries.ITEM.getKey(required.item()).toString().equals(item))continue;
+            var unit=MunicipalRepairUnit.resolve(source,position,required.replacement());
+            if(MunicipalRepairUnit.blocked(level,source,unit)==null)return 1;
+        }
+        return 0;
+    }
+}

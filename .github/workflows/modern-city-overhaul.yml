@@ -3,7 +3,7 @@ name: Modern city overhaul (development only)
 on:
   workflow_dispatch:
   push:
-    branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206]
+    branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206, checkpoint/citylife-direct-work-intent-20261207]
 
 permissions:
   contents: read

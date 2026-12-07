@@ -146,6 +146,10 @@ public final class MunicipalSupplyIntake {
     }
     public static Quote quote(ServerPlayer player,String facility){
         var sale=prepare(player,facility);
+        if(sale==null){
+            String recovery=MunicipalStockRecovery.instruction(player,facility);
+            if(!recovery.isEmpty())return unavailable(recovery);
+        }
         return sale==null?unavailable(recoveryCounter(player,facility)
                 ?"Hold a needed ordinary material at the original stock barrel. No eligible funded intake quote."
                 :"Stand at the public supplier's original terminal holding a needed ordinary material. No eligible funded intake quote."):sale.quote();

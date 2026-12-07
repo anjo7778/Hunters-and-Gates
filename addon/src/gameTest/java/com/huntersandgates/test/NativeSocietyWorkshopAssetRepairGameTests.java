@@ -353,6 +353,68 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch="huntersgates_workshop_stock_recovery",timeoutTicks=240)
+    public static void donatedStockBarrelUsesNativePlacementWithoutReplayingLostContents(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var player=seller.player;var locker=MunicipalRepairSupply.locker(f.source);
+            var bench=bench(f.source);var job=damage(f,bench);
+            f.origin.setItem(0,new ItemStack(Items.CRAFTING_TABLE));
+            f.level.setBlock(locker,Blocks.AIR.defaultBlockState(),18);
+            f.at(f.source,locker);
+            f.level.setBlock(locker.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
+            var standing=Vec3.atBottomCenterOf(locker.north(2));
+            player.setPos(standing);
+            player.setShiftKeyDown(true);
+            player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BARREL,2));
+            var before=accounts(f);long wallet=PlayerGuildFunds.balance(player);
+            // Use the original native item placement hook, not setBlock for
+            // the replacement. Its actual event owns cancellation and rollback.
+            var hit=new net.minecraft.world.phys.BlockHitResult(
+                    Vec3.atCenterOf(locker.below()).add(0,.5,0),Direction.UP,locker.below(),false);
+            var context=new net.minecraft.world.item.context.UseOnContext(player,InteractionHand.MAIN_HAND,hit);
+            var property=f.state.property(f.source.id());
+            field(property,"locked",true);
+            try{
+                net.neoforged.neoforge.common.CommonHooks.onPlaceItemIntoWorld(context);
+                h.assertTrue(f.level.getBlockState(locker).isAir()&&f.level.getBlockEntity(locker)==null
+                        &&player.getMainHandItem().getCount()==2,"A locked supplier rejects native placement without consuming the donation");
+            }finally{field(property,"locked",false);}
+            var named=new ItemStack(Items.BARREL,2);
+            named.set(DataComponents.CUSTOM_NAME,Component.literal("Not ordinary public stock"));
+            player.setItemInHand(InteractionHand.MAIN_HAND,named);
+            net.neoforged.neoforge.common.CommonHooks.onPlaceItemIntoWorld(
+                    new net.minecraft.world.item.context.UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+            h.assertTrue(f.level.getBlockState(locker).isAir()&&ItemStack.matches(player.getMainHandItem(),named),
+                    "A component-bearing barrel is not eligible for the placement exception");
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BARREL,2));
+            net.neoforged.neoforge.common.CommonHooks.onPlaceItemIntoWorld(
+                    new net.minecraft.world.item.context.UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+            h.assertTrue(f.level.getBlockEntity(locker) instanceof BarrelBlockEntity
+                    &&player.getMainHandItem().getCount()==1,
+                    "One actual ordinary donated barrel is consumed by native placement at the original cell");
+            var replacement=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            h.assertTrue(replacement!=f.origin&&replacement.isEmpty()&&accounts(f).equals(before)
+                    &&PlayerGuildFunds.balance(player)==wallet&&!job.complete()&&job.restored()==0,
+                    "The replacement is a fresh empty native inventory with no replay of lost items, money or repair progress");
+            // Move to the intact original terminal. Existing funded intake,
+            // not the recovery placement, supplies the next actual item.
+            player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.CRAFTING_TABLE));
+            var quote=MunicipalSupplyIntake.quote(player,f.source.id());
+            h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==4,
+                    "The original funded material quote resumes against the replacement stock owner");
+            h.assertTrue(MunicipalSupplyIntake.sell(player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&count(replacement,Items.CRAFTING_TABLE)==1&&player.getMainHandItem().isEmpty(),
+                    "A fresh purchase supplies exactly the material actually delivered to the replacement inventory");
+            f.at(f.source,bench);f.advance();
+            h.assertTrue(job.complete()&&job.restored()==1&&replacement.isEmpty()
+                    &&f.level.getBlockState(bench).is(Blocks.CRAFTING_TABLE)
+                    &&f.state.totalGold()+PlayerGuildFunds.balance(player)==before.total()+wallet,
+                    "The existing crew resumes the original repair with conserved payment and finite new stock");
+        }h.succeed();
+    }
+
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}
     private static Accounts accounts(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
         var company=f.company();return new Accounts(f.state.publicBalance(0),f.state.totalGold(),company.cash(),company.totalSales(),company.totalWages(),f.worker.gold());

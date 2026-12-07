@@ -17,11 +17,15 @@ import com.huntersandgates.society.NativeSocietyShadowRetainers;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.List;
 import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -32,6 +36,44 @@ import net.solocraft.util.VesselClaimSavedData;
 /** Actual optional-native ownership, finalized deaths and paid deployment; supplied Master/career history is explicit fixture setup. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyShadowRetinueGameTests {
+    @GameTest(template = "empty", batch = "monarch_shadow_retinue_movement_native", timeoutTicks = 80)
+    public static void paidShadowGuardWalksFromOrdinaryNoAiSpawnAndDamagesItsHostile(GameTestHelper helper) {
+        var fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("necromancy").orElseThrow());
+        PvpBatchFixture.observe(helper, false, fixture::close);
+        for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++)
+            helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        fixture.hunter.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        fixture.hunter.setYRot(0); fixture.hunter.setYHeadRot(0); fixture.hunter.setXRot(0);
+        fixture.target.setPos(fixture.hunter.getX(), fixture.hunter.getY(), fixture.hunter.getZ() + 5);
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);
+        fixture.target.setHealth(500);
+        var ability = PowerCatalog.get().abilities().get(MonarchTechniques.SHADOW_RETINUE);
+        helper.assertTrue(fixture.prepareForAbility(ability), "The real native Shadow earns its hostile retainer and unique claim");
+        int fatigue = fixture.fatigue();
+        var profile = (SocietyHunterProfile) fixture.profile;
+        long skills = profile.combatSkillsUsed;
+        float health = fixture.target.getHealth();
+        helper.assertTrue(PowerEngine.castNpc(fixture.hunter, ability) && fixture.fatigue() > fatigue
+                        && profile.combatSkillsUsed == skills + 1 && fixture.cooldown(ability.id()),
+                "One original NPC cast pays native fatigue and cooldown before the movement observation");
+        var bodies = PowerRuntime.liveOwnedSummons(fixture.hunter);
+        helper.assertTrue(bodies.size() == 1, "The one confirmed Husk defeat deploys exactly one earned guard");
+        var guard = bodies.getFirst();
+        var start = guard.position();
+        helper.assertTrue(guard instanceof Mob mob && mob.isNoAi() && !guard.isNoGravity() && !guard.onGround()
+                        && guard.distanceToSqr(fixture.target) > 6 && PowerCombat.hasLoadedBlockSupport(helper.getLevel(), guard),
+                "The ordinary paid NoAI body starts on its real floor, without a manufactured ground flag or melee reach");
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(PowerRuntime.liveOwnedSummons(fixture.hunter).contains(guard)
+                            && guard.position().distanceToSqr(start) > .25 && fixture.target.getHealth() < health,
+                    "The same finite paid retainer must actually walk into range and damage its native-valid hostile");
+            helper.assertTrue(((Mob) guard).isNoAi() && !guard.isNoGravity()
+                            && profile.combatSkillsUsed == skills + 1 && fixture.cooldown(ability.id()),
+                    "Scripted movement preserves the original AI, gravity, paid cast count and cooldown owners");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", batch = "monarch_shadow_retinue_native", timeoutTicks = 100)
     public static void shadowRetainersRequireConfirmedHostileDefeatsAndPaidOwnedDeployment(GameTestHelper helper) {
         new ShadowTrial(helper).start();

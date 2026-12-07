@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
+import com.huntersandgates.monster.intelligence.OwnedSummonIntelligence;
 import com.huntersandgates.platform.PowerRuntime;
 import com.huntersandgates.power.PowerAbilities;
 import com.huntersandgates.power.PowerCombat;
@@ -36,6 +37,58 @@ public final class NativeOwnedSummonIntelligenceGameTests {
     private static final String ABILITY = "beast_summoning_1";
 
     private NativeOwnedSummonIntelligenceGameTests() {}
+
+    @GameTest(template = "empty", timeoutTicks = 40, batch = BATCH)
+    public static void scriptedSummonGroundSupportRefusesAirCeilingsWallsAndLedges(GameTestHelper helper) {
+        BlockPos floor = new BlockPos(3, 1, 3);
+        helper.setBlock(floor, Blocks.STONE);
+        var pet = EntityType.SKELETON.create(helper.getLevel());
+        helper.assertTrue(pet != null, "The original summon body type exists");
+        pet.setPos(Vec3.atBottomCenterOf(helper.absolutePos(floor.above())).add(.1, 0, 0));
+        pet.setNoAi(true);
+        cleanup(helper, pet::discard);
+        helper.assertTrue(helper.getLevel().addFreshEntity(pet), "The ordinary NoAI body joins its actual floor");
+        Vec3 position = pet.position(), velocity = pet.getDeltaMovement(), step = new Vec3(.18, 0, 0);
+        helper.assertTrue(!pet.onGround() && !pet.isNoGravity() && OwnedSummonIntelligence.safeStep(pet, step),
+                "Immediate real foot contact admits a supported scripted step without requiring a fabricated ground flag");
+
+        helper.setBlock(floor, Blocks.AIR);
+        helper.setBlock(floor.below(), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 2, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(4, 2, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(3, 4, 3), Blocks.STONE);
+        helper.assertTrue(!PowerCombat.hasLoadedBlockSupport(helper.getLevel(), pet)
+                        && !OwnedSummonIntelligence.safeStep(pet, step),
+                "Side walls, a ceiling and ground a full block below cannot stand in for contact at the feet");
+        helper.setBlock(floor, Blocks.STONE);
+        helper.assertTrue(PowerCombat.hasLoadedBlockSupport(helper.getLevel(), pet)
+                        && !OwnedSummonIntelligence.safeStep(pet, step),
+                "Restoring real support does not permit a step into the adjacent wall");
+        helper.setBlock(new BlockPos(4, 2, 3), Blocks.AIR);
+        helper.setBlock(floor.above(), Blocks.WATER);
+        helper.assertTrue(!OwnedSummonIntelligence.safeStep(pet, step), "A liquid destination remains forbidden");
+        helper.setBlock(floor.above(), Blocks.AIR);
+        helper.assertTrue(OwnedSummonIntelligence.safeStep(pet, step) && pet.position().equals(position)
+                        && pet.getDeltaMovement().equals(velocity) && pet.isNoAi() && !pet.isNoGravity() && !pet.onGround(),
+                "Support queries never move the body or change its native AI, gravity, velocity or ground flag");
+
+        BlockPos ledge = new BlockPos(5, 1, 3);
+        helper.setBlock(ledge, Blocks.STONE);
+        helper.setBlock(ledge.east(), Blocks.AIR);
+        var edge = EntityType.SKELETON.create(helper.getLevel());
+        helper.assertTrue(edge != null, "A second original body can stand at the real ledge");
+        edge.setPos(Vec3.atBottomCenterOf(helper.absolutePos(ledge.above())).add(.4, 0, 0));
+        edge.setNoAi(true);
+        cleanup(helper, edge::discard);
+        helper.assertTrue(helper.getLevel().addFreshEntity(edge), "The ledge body joins the level normally");
+        helper.assertTrue(PowerCombat.hasLoadedBlockSupport(helper.getLevel(), edge)
+                        && !OwnedSummonIntelligence.safeStep(edge, step),
+                "Existing foot support cannot authorize the next step beyond a ledge");
+        helper.setBlock(ledge.east(), Blocks.STONE);
+        helper.assertTrue(OwnedSummonIntelligence.safeStep(edge, step),
+                "A real adjoining floor supplies the missing destination support");
+        helper.succeed();
+    }
 
     @GameTest(template = "empty", timeoutTicks = 270, batch = BATCH)
     public static void ownedSummonIntelligenceDiesWithPaidLeaseAndNeverClonesLearning(GameTestHelper helper) {

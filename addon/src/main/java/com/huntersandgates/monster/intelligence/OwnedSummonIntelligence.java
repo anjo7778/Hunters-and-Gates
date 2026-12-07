@@ -227,7 +227,13 @@ public final class OwnedSummonIntelligence {
         if (!PowerCombat.isLoadedAndUnobstructed(level, pet, body) || level.containsAnyLiquid(body)) return false;
         if (pet.isNoGravity()) return true;
         BlockPos support = BlockPos.containing(pet.position().add(move).add(0, -.1, 0));
-        return pet.onGround() && level.hasChunkAt(support)
+        // The paid owner creates NoAI bodies on their floor. Native travel does
+        // not run for them, so onGround can remain false even on solid support.
+        // Read only immediate foot contact for a stationary scripted body; do
+        // not enable AI, synthesize a ground flag or move an airborne creature.
+        boolean grounded = pet.onGround() || pet instanceof Mob mob && mob.isNoAi()
+                && pet.getDeltaMovement().lengthSqr() < 1.0e-8 && PowerCombat.hasLoadedBlockSupport(level, pet);
+        return grounded && level.hasChunkAt(support)
                 && level.getBlockState(support).isFaceSturdy(level, support, Direction.UP);
     }
 

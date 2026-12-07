@@ -404,6 +404,15 @@ public final class PowerCombat {
         return terrain.areaAvailable(box) && terrain.noCollision(context, box);
     }
 
+    /** Actual block contact immediately below the feet, without changing native ground or movement state. */
+    public static boolean hasLoadedBlockSupport(ServerLevel level, Entity context) {
+        AABB body = context.getBoundingBox();
+        AABB feet = new AABB(body.minX + 1.0e-4, body.minY - 1.0e-3, body.minZ + 1.0e-4,
+                body.maxX - 1.0e-4, body.minY + 1.0e-5, body.maxZ - 1.0e-4);
+        LoadedTerrain terrain = new LoadedTerrain(level);
+        return terrain.areaAvailable(feet) && terrain.getBlockCollisions(context, feet).iterator().hasNext();
+    }
+
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */
     public static Vec3 shortcutDestination(ServerPlayer player) {
         Vec3 forward = player.getLookAngle().multiply(1, 0, 1);

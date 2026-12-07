@@ -192,6 +192,67 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "another fresh"):
             verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
+    def test_legacy_runtime_profiles_keep_exact_source_and_class_hashes(self):
+        original_profile = self.manifest["runtime_profile"]
+        for cities in ("cities", "no-cities"):
+            for transport in ("transport", "no-transport"):
+                for provider in ("", "-legacy-city-provider"):
+                    profile = f"pack-{cities}-{transport}-society{provider}-no-tacz"
+                    with self.subTest(profile=profile):
+                        manifest = copy.deepcopy(self.manifest)
+                        manifest["runtime_profile"] = profile
+                        manifest["compiled_files"] = {}
+                        for relative, digest in self.manifest["compiled_files"].items():
+                            selected = relative.replace(original_profile, profile)
+                            path = self.source_root / selected
+                            path.parent.mkdir(parents=True, exist_ok=True)
+                            path.write_bytes((self.source_root / relative).read_bytes())
+                            manifest["compiled_files"][selected] = digest
+                        self.manifest_path.write_text(json.dumps(manifest))
+                        result, _ = verify_run(self.directory, self.source_root)
+                        self.assertEqual(result["runtime_profile"], profile)
+                        self.assertTrue(result["workspace_bytes_verified"])
+                        for relative in (*MANIFEST_SOURCES[:3],
+                                         next(path for path in manifest["compiled_files"] if "/gameTest-" in path)):
+                            path = self.source_root / relative
+                            original = path.read_bytes()
+                            path.write_bytes(original + b"changed after compile")
+                            with self.subTest(changed=relative), self.assertRaisesRegex(ValueError, "bytes changed after compilation"):
+                                verify_run(self.directory, self.source_root)
+                            path.write_bytes(original)
+
+    def test_unpinned_profiles_remain_rejected_with_matching_class_paths(self):
+        profile = "pack-cities-transport-society-legacy-city-provider-no-tacz"
+        rejected = (
+            profile.replace("pack-", "minimal-", 1),
+            profile.replace("-society-", "-no-society-"),
+            profile.replace("legacy-city-provider", "city-provider-preview"),
+            profile.replace("legacy-city-provider", "other-city-provider"),
+            profile.replace("-no-tacz", "-tacz"),
+            *(profile.replace("-no-tacz", f"-{option}-no-tacz") for option in (
+                "tellus-terrain", "native-civilization", "native-construction", "original-architecture",
+                "native-furnishings-original", "facility-proof", "currency-candidate")),
+            profile + "-development-compatibility", profile + "-unexpected", profile + "\n",
+        )
+        for selected in rejected:
+            with self.subTest(profile=selected):
+                manifest = copy.deepcopy(self.manifest)
+                manifest["runtime_profile"] = selected
+                manifest["compiled_files"] = {
+                    path.replace(self.manifest["runtime_profile"], selected): digest
+                    for path, digest in self.manifest["compiled_files"].items()
+                }
+                self.manifest_path.write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(ValueError, "wrong pinned runtime profile"):
+                    verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+
+    def test_legacy_profile_cannot_reuse_unsuffixed_compiled_classes(self):
+        manifest = copy.deepcopy(self.manifest)
+        manifest["runtime_profile"] = manifest["runtime_profile"].replace("-no-tacz", "-legacy-city-provider-no-tacz")
+        self.manifest_path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "mixes native runtime profiles"):
+            verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+
     def test_missing_test_source_or_wrong_compiled_profile_cannot_pass(self):
         for mutation in (
             lambda value: value["source_files"].pop(MANIFEST_SOURCES[-2]),

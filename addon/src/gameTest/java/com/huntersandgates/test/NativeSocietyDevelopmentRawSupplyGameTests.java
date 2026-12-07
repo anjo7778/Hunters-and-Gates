@@ -24,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +33,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The original generated finite yard and issued tool are the only raw inputs.
+/** The original generated finite yard supplies the raw inputs. Tool recovery
+ * uses a separately declared real seller offer and the ordinary paid intake.
  * A declared paid shop prefix supplies current demand. After one initial body
  * spawn, only the ordinary joined worker drives mining, native furnace work,
  * bench production and pickup. No full manufactured shop or restart is claimed.
@@ -42,7 +44,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyDevelopmentRawSupplyGameTests {
     private static final String BATCH="huntersgates_development_raw_supply";
     private static final String RAW="com.huntersandgates.citylife.MunicipalRawSupply",DOOR="minecraft:iron_door";
-    private enum Mode { JOURNEY, OUTPUT_CALLBACK, DESTINATION_CALLBACK, DEMAND_CALLBACK, TOOL_CALLBACK, WORLD_CALLBACK, GATES }
+    private enum Mode { JOURNEY, OUTPUT_CALLBACK, DESTINATION_CALLBACK, DEMAND_CALLBACK, TOOL_CALLBACK, WORLD_CALLBACK, GATES,
+        TOOL_REPLACEMENT_GATES, TOOL_INTAKE_CALLBACKS, TOOL_RECOVERY_JOURNEY }
 
     @GameTest(template="empty",batch=BATCH+"_journey",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+4_801)
     public static void developmentEngineerMinesNativeOreSmeltsAndCollectsOriginalDoorBatch(GameTestHelper h)throws Exception{
@@ -110,12 +113,167 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
         h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH+"_tool_replacement",timeoutTicks=300)
+    public static void missingMunicipalMiningToolRequiresCurrentFiniteDemandAndPaidNativeIntake(GameTestHelper h)throws Exception{
+        try(var f=new Work(h,Mode.TOOL_REPLACEMENT_GATES,Items.IRON_DOOR);var seller=TestHunters.unawakened(h)){
+            var terminal=f.source.terminal();
+            seller.player.setPos(Vec3.atBottomCenterOf(terminal.offset(0,0,-2)));
+            seller.state().golds=100;
+            var offered=new ItemStack(Items.IRON_PICKAXE);
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered.copy());
+            long wallet=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player);
+            long treasury=f.state.publicBalance(f.source.countryId()),money=f.state.totalGold(),escrow=f.project.escrow();
+            h.assertTrue(f.task(DOOR)!=null&&!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A usable issued tool already satisfies the original finite demand");
+            var worn=offered.copy();worn.setDamageValue(worn.getMaxDamage()-1);f.stock.setItem(0,worn);
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A remaining usable durability point is not authorization to buy another tool");
+            f.stock.setItem(0,ItemStack.EMPTY);
+            h.assertTrue(f.task(DOOR)==null,"A missing physical tool actually blocks mining");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,worn.copy());
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A damaged offer cannot be silently normalized to a new tool");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered.copy());
+            Object originalSource=read(f.state,"municipalOreSource");long originalMask=(long)read(f.state,"municipalOreMask");
+            field(f.state,"municipalOreSource",f.source.id());field(f.state,"municipalOreMask",mask(MunicipalOreYard.Resource.IRON));
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "An exhausted finite iron receipt does not authorize another tool");
+            field(f.state,"municipalOreSource",originalSource);field(f.state,"municipalOreMask",originalMask);
+            field(f.project,"escrow",escrow-1);
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "Broken original funding cannot authorize a replacement tool");
+            field(f.project,"escrow",escrow);
+            var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+            h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==16&&quote.item().equals("minecraft:iron_pickaxe"),
+                    "Only the live missing tool that unlocks the exact finite task receives a bounded quote");
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()+1).ok()
+                    &&seller.player.getMainHandItem().is(Items.IRON_PICKAXE)&&f.stock.isEmpty(),
+                    "An altered quote must not move the item");
+            h.assertTrue(MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().isEmpty()&&count(f.stock,Items.IRON_PICKAXE)==1
+                    &&ItemStack.matches(f.stock.getItem(0),offered)&&f.task(DOOR)!=null,
+                    "The original intake pays for exactly one real plain tool and restores mining eligibility");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered.copy());
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().is(Items.IRON_PICKAXE)&&count(f.stock,Items.IRON_PICKAXE)==1
+                    &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player)==wallet+16
+                    &&f.state.publicBalance(f.source.countryId())==treasury-16&&f.state.totalGold()==money-16
+                    &&f.project.escrow()==escrow&&f.state.municipalOreMask(f.source.id())==originalMask&&f.furnace.isEmpty(),
+                    "A replay cannot buy excess tools, spend twice, alter construction escrow or regenerate ore");
+            repairOnlyToolIntake(h,f,seller);
+            f.passed=true;
+        }
+        h.succeed();
+    }
+
+    private static void repairOnlyToolIntake(GameTestHelper h,Work f,TestHunters seller)throws Exception{
+        field(f.project,"cargoReturn",true);f.stock.setItem(0,ItemStack.EMPTY);
+        try{
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "Without eligible development or a repair, another missing tool has no purchase authority");
+            var worksite=f.plan.facility("f/0/0/government/0").orElseThrow();
+            var cell=MunicipalPowerFixtures.cells(worksite).stream().filter(c->c.block()==Blocks.REDSTONE_BLOCK).findFirst().orElseThrow();
+            h.assertTrue(f.level.getBlockState(cell.position()).is(Blocks.REDSTONE_BLOCK),"The repair starts from the actual original public feeder");
+            CityReconstruction.observe(f.level,List.of(cell.position()));f.level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            var repair=f.state.repairs().stream().filter(j->j.facility().equals(worksite.id())&&!j.complete()).findFirst().orElseThrow();
+            var originalSource=read(f.state,"municipalOreSource");long originalMask=(long)read(f.state,"municipalOreMask");
+            field(f.state,"municipalOreSource",f.source.id());field(f.state,"municipalOreMask",mask(MunicipalOreYard.Resource.REDSTONE));
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A real outstanding repair still cannot buy a tool for exhausted original redstone cells");
+            field(f.state,"municipalOreSource",originalSource);field(f.state,"municipalOreMask",originalMask);
+            long wallet=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player);
+            long treasury=f.state.publicBalance(f.source.countryId()),money=f.state.totalGold(),escrow=f.project.escrow();
+            var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+            h.assertTrue(quote.available()&&quote.item().equals("minecraft:iron_pickaxe")&&quote.count()==1&&quote.total()==16
+                    &&MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().isEmpty()&&count(f.stock,Items.IRON_PICKAXE)==1
+                    &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player)==wallet+16
+                    &&f.state.publicBalance(f.source.countryId())==treasury-16&&f.state.totalGold()==money-16
+                    &&f.project.escrow()==escrow&&repair.cursor()==0&&repair.repairCargo()==null&&repair.repairWorker()==null
+                    &&f.level.getBlockState(cell.position()).isAir()&&f.state.municipalOreMask(f.source.id())==originalMask,
+                    "The original repair independently authorizes one paid tool; intake grants no repair, mining, labor or construction progress");
+            f.toolPurchase=Map.of("repair_only",true,"item",quote.item(),"count",quote.count(),"payment",quote.total(),
+                    "wallet_before",wallet,"wallet_after",com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player),
+                    "treasury_before",treasury,"treasury_after",f.state.publicBalance(f.source.countryId()));
+        }finally{field(f.project,"cargoReturn",false);}
+    }
+
+    @GameTest(template="empty",batch=BATCH+"_tool_intake_callbacks",timeoutTicks=300)
+    public static void nativeRecipeCallbacksCannotPurchaseAChangedOfferedMiningTool(GameTestHelper h)throws Exception{
+        try(var f=new Work(h,Mode.TOOL_INTAKE_CALLBACKS,Items.IRON_DOOR);var seller=TestHunters.unawakened(h)){
+            seller.player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));seller.state().golds=100;
+            f.stock.setItem(0,ItemStack.EMPTY);
+            long wallet=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player);
+            long treasury=f.state.publicBalance(f.source.countryId()),money=f.state.totalGold(),escrow=f.project.escrow();
+            var manager=f.level.getServer().getRecipeManager();var original=List.copyOf(manager.getRecipes());
+            var key=ResourceLocation.parse(DOOR);var recipe=(CraftingRecipe)manager.byKey(key).orElseThrow().value();
+            try{
+                for(int stage=0;stage<3;stage++){
+                    seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_PICKAXE));
+                    boolean[] fired={false};int selected=stage;
+                    var intercepted=new IntakeRecipe(recipe,selected,()->{
+                        if(fired[0])return;fired[0]=true;
+                        try{h.assertTrue((boolean)read(f.state,"reconstructionCommit"),"Native quote callbacks retain the reconstruction guard");}
+                        catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+                        h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                                "A native recipe callback cannot recursively acquire an intake quote");
+                        var held=seller.player.getMainHandItem();held.setDamageValue(held.getMaxDamage());
+                    });
+                    var changed=new ArrayList<>(original);changed.removeIf(r->r.id().equals(key));changed.add(new RecipeHolder<>(key,intercepted));
+                    manager.replaceRecipes(changed);
+                    h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),"minecraft:iron_pickaxe",1,16).ok()&&fired[0]
+                            &&seller.player.getMainHandItem().is(Items.IRON_PICKAXE)
+                            &&seller.player.getMainHandItem().getDamageValue()==seller.player.getMainHandItem().getMaxDamage()
+                            &&f.stock.isEmpty()&&f.furnace.isEmpty()
+                            &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player)==wallet
+                            &&f.state.publicBalance(f.source.countryId())==treasury&&f.state.totalGold()==money
+                            &&f.project.escrow()==escrow&&f.state.municipalOreMask(f.source.id())==0
+                            &&!(boolean)read(f.state,"reconstructionCommit"),
+                            "A callback during matches, assembly or remainder lookup cannot replace the original offered components or spend funds");
+                    f.intakeCallbackChecks++;
+                }
+            }finally{manager.replaceRecipes(original);}
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "After restoring the native recipe and a genuine new offer, the original finite demand remains available");
+            f.passed=true;
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH+"_tool_recovery_journey",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+4_801)
+    public static void paidReplacementToolResumesOrdinaryMiningSmeltingAndDoorPickup(GameTestHelper h)throws Exception{
+        var f=new Work(h,Mode.TOOL_RECOVERY_JOURNEY,Items.IRON_DOOR);
+        try{
+            try(var seller=TestHunters.unawakened(h)){
+                seller.player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));seller.state().golds=100;
+                f.movedTool=f.stock.removeItem(0,1);f.stock.setChanged();
+                h.assertTrue(f.movedTool.is(Items.IRON_PICKAXE)&&f.task(DOOR)==null,
+                        "Declared loss removes the actual issued tool from workshop custody and blocks mining");
+                var offered=new ItemStack(Items.IRON_PICKAXE);seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered);
+                long wallet=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player),treasury=f.state.publicBalance(f.source.countryId());
+                var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+                h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==16
+                        &&MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                        &&seller.player.getMainHandItem().isEmpty()&&ItemStack.matches(f.stock.getItem(0),new ItemStack(Items.IRON_PICKAXE))
+                        &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player)==wallet+16
+                        &&f.state.publicBalance(f.source.countryId())==treasury-16,
+                        "The new physical offer enters workshop custody through one real treasury payment before ordinary work starts");
+                f.toolPurchase=Map.of("item",quote.item(),"count",quote.count(),"payment",quote.total(),
+                        "wallet_before",wallet,"wallet_after",com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player),
+                        "treasury_before",treasury,"treasury_after",f.state.publicBalance(f.source.countryId()));
+            }
+            f.start(4_800);
+        }catch(Exception|Error failure){f.close();throw failure;}
+    }
+
     private static final class Work implements AutoCloseable {
         final GameTestHelper h;final Mode mode;final NativeSocietyCityLifeGameTests.Fixture original;
         final ServerLevel level;final CityLifeState state;
         final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final Map<Integer,Long> miningStarted=new TreeMap<>();
         final List<Map<String,Object>> trace=new ArrayList<>();
+        Map<String,Object> toolPurchase=Map.of();
         final long setupStarted=System.nanoTime();
         InfrastructurePlan plan;InfrastructurePlan.Facility source,target;
         CityLifeState.Civilian worker;CityLifeState.DevelopmentProject project;CityLifeState.Business company;
@@ -123,7 +281,7 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
         Method select,operate,present;Villager body;TestHunters observer;ItemEntity foreign;
         List<RecipeHolder<?>> originalRecipes;Vec3 initial,previous;
         Consumer<BlockEvent.NeighborNotifyEvent> worldCallback;
-        int prefix,oldCook,oldFinished,completedSmelts,authorizationCalls,unavailableReservedIron,unavailableExtractedIron,changedDestination=-1;
+        int prefix,oldCook,oldFinished,completedSmelts,authorizationCalls,intakeCallbackChecks,unavailableReservedIron,unavailableExtractedIron,changedDestination=-1;
         long started=-1,previousMask,money,escrow,workerGold,wages,supplierValue,cookingTicks,callbackTick=-1;
         double walked,largestStep;boolean joined,litObserved,callbackFired,nestedDenied,passed,closed;
         ItemStack movedTool=ItemStack.EMPTY;
@@ -163,7 +321,7 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
                 var raw=Class.forName(RAW);select=raw.getDeclaredMethod("developmentTask",ServerLevel.class,CityLifeState.class,CityLifeState.DevelopmentProject.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,String.class);select.setAccessible(true);
                 operate=raw.getDeclaredMethod("developmentWork",ServerLevel.class,CityLifeState.class,CityLifeState.DevelopmentProject.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,String.class);operate.setAccessible(true);
                 present=Class.forName("com.huntersandgates.citylife.CityRepairCrew").getDeclaredMethod("present",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);present.setAccessible(true);
-                if(mode!=Mode.GATES){
+                if(mode!=Mode.GATES&&mode!=Mode.TOOL_REPLACEMENT_GATES&&mode!=Mode.TOOL_INTAKE_CALLBACKS){
                     observer=TestHunters.unawakened(h);observer.player.setPos(Vec3.atBottomCenterOf(source.entrance().north(3)));level.addNewPlayer(observer.player);original.registerPlayer(observer.player);
                 }
             }catch(Exception|Error failure){close();throw failure;}
@@ -202,6 +360,7 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
         boolean work()throws ReflectiveOperationException{return work(DOOR);}
         boolean work(String product)throws ReflectiveOperationException{return (boolean)operate.invoke(null,level,state,project,source,worker,product);}
         int cargo()throws ReflectiveOperationException{return (int)read(project,"cargoCount");}
+        private boolean journey(){return mode==Mode.JOURNEY||mode==Mode.TOOL_RECOVERY_JOURNEY;}
         private void step()throws ReflectiveOperationException{
             if(closed)return;
             if(body==null){
@@ -217,7 +376,7 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
                 if(!body.onGround())return;
                 money=state.totalGold();escrow=project.escrow();workerGold=worker.gold();wages=company.totalWages();supplierValue=providerValue();
                 started=level.getGameTime();joined=true;
-                if(mode!=Mode.JOURNEY)installCallback();
+                if(!journey())installCallback();
                 state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
                 capture("joined");return;
             }
@@ -230,7 +389,7 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
             verifyFiniteCustody();
             if((level.getGameTime()-started)%20==0)capture("ordinary");
             if(cargo()==0)return;
-            h.assertTrue(mode==Mode.JOURNEY&&read(project,"cargoItem").equals(DOOR)&&cargo()+count(stock,Items.IRON_DOOR)==3
+            h.assertTrue(journey()&&read(project,"cargoItem").equals(DOOR)&&cargo()+count(stock,Items.IRON_DOOR)==3
                     &&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.RAW_IRON)==0&&furnace.getItem(0).isEmpty()&&furnace.getItem(2).isEmpty()
                     &&Long.bitCount(state.municipalOreMask(source.id())&mask(MunicipalOreYard.Resource.IRON))==6&&completedSmelts==6&&cookingTicks>=1_200
                     &&Long.bitCount(state.municipalOreMask(source.id())&mask(MunicipalOreYard.Resource.COAL))>0&&litObserved
@@ -283,7 +442,7 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
                             ?level.getBlockState(cell.position()).is(cell.resource().block):level.getBlockState(cell.position()).isAir(),
                     "Native source geometry exactly matches the original finite extraction receipt");
             h.assertTrue(count(stock,Items.IRON_PICKAXE)==1&&stock.getItem(0).is(Items.IRON_PICKAXE)&&stock.getItem(0).getDamageValue()==iron+coal,
-                    "The one original borrowed tool loses exactly one native durability per extracted cell");
+                    "The one workshop tool loses exactly one native durability per extracted cell");
             h.assertTrue(count(stock,Items.RAW_IRON)+count(furnace,Items.RAW_IRON)+oldFinished==iron,
                     "Every mined iron remains exactly once as actual raw stock, a native ingot or material in an actual crafted door");
             h.assertTrue(count(stock,Items.COAL)+count(furnace,Items.COAL)<=coal,"Only actually extracted coal can remain as original furnace fuel or supplier stock");
@@ -389,7 +548,12 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
             if(closed)return;closed=true;RuntimeException receiptFailure=null;
             try{
                 var receipt=new LinkedHashMap<String,Object>();receipt.put("passed",passed);receipt.put("mode",mode.name());receipt.put("paid_prefix",prefix);
-                receipt.put("scope","Original generated finite ore yard and issued tool; declared paid shop prefix; real native ticks, ordinary worker and first pickup or bounded callback interruption only.");
+                receipt.put("scope",mode==Mode.TOOL_RECOVERY_JOURNEY
+                        ?"Original finite yard and paid shop prefix; declared missing issued tool, one paid external replacement, ordinary native mining/smelting/crafting and first pickup."
+                        :mode==Mode.TOOL_REPLACEMENT_GATES||mode==Mode.TOOL_INTAKE_CALLBACKS
+                            ?"Original finite yard and paid shop prefix; synchronous paid tool intake admission or native recipe callback denials only."
+                            :"Original generated finite ore yard and issued tool; declared paid shop prefix; real native ticks, ordinary worker and first pickup or bounded callback interruption only.");
+                receipt.put("tool_purchase",toolPurchase);receipt.put("intake_callback_checks",intakeCallbackChecks);
                 receipt.put("diagnostic",diagnostics());receipt.put("started",started);receipt.put("callback_tick",callbackTick);receipt.put("authorization_calls",authorizationCalls);
                 receipt.put("nested_denied",nestedDenied);receipt.put("native_fuel_observed",litObserved);
                 receipt.put("foreign_item",foreign==null?Map.of("present",false):Map.of("present",level.getEntity(foreign.getUUID())==foreign,
@@ -409,6 +573,17 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
             }
             if(receiptFailure!=null)throw receiptFailure;
         }
+    }
+    private static final class IntakeRecipe implements CraftingRecipe {
+        final CraftingRecipe nativeRecipe;final int stage;final Runnable callback;
+        IntakeRecipe(CraftingRecipe nativeRecipe,int stage,Runnable callback){this.nativeRecipe=nativeRecipe;this.stage=stage;this.callback=callback;}
+        @Override public boolean matches(CraftingInput input,Level level){if(stage==0)callback.run();return nativeRecipe.matches(input,level);}
+        @Override public ItemStack assemble(CraftingInput input,HolderLookup.Provider registry){if(stage==1)callback.run();return nativeRecipe.assemble(input,registry);}
+        @Override public boolean canCraftInDimensions(int width,int height){return nativeRecipe.canCraftInDimensions(width,height);}
+        @Override public ItemStack getResultItem(HolderLookup.Provider registry){return nativeRecipe.getResultItem(registry);}
+        @Override public NonNullList<ItemStack> getRemainingItems(CraftingInput input){if(stage==2)callback.run();return nativeRecipe.getRemainingItems(input);}
+        @Override public RecipeSerializer<?> getSerializer(){return nativeRecipe.getSerializer();}
+        @Override public CraftingBookCategory category(){return nativeRecipe.category();}
     }
     private static final class InterceptedRecipe implements CraftingRecipe {
         final CraftingRecipe nativeRecipe;final Runnable callback;

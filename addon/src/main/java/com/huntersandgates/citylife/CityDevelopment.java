@@ -221,6 +221,15 @@ public final class CityDevelopment {
         // stance before stopping navigation or reserving construction cargo.
         boolean workCellsClear=step.cells().stream().noneMatch(cell->body.getBoundingBox().intersects(new AABB(cell.position())));
         if(workCellsClear&&present(level,body,step.position())){
+            // Native onGround can retain the previous contact while horizontal
+            // motion leaves a stair. Require contact under the current feet,
+            // using the native support probe without its prior-pose fallback.
+            // An unsupported descent keeps its existing path and physics.
+            if(body.onGround()){
+                var box=body.getBoundingBox();
+                var feet=new AABB(box.minX,box.minY-1.0E-6,box.minZ,box.maxX,box.minY,box.maxZ);
+                if(level.findSupportingBlock(body,feet).isEmpty())return true;
+            }
             // Keep an actual jump under native movement ownership. A body
             // already stationary on supported ground also admits the
             // existing positioned component before its first physics tick.
@@ -469,14 +478,22 @@ public final class CityDevelopment {
         // nodes behind the body hold a route after later construction there.
         for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++)
             if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)
-                    &&(i!=0||!leavesOccupiedStair(level,body,path)))return false;
+                    &&(i!=0||!leavesOccupiedOriginalSupport(level,body,path)))return false;
+        // Open door panels can separate two individually clear node centers.
+        // Reuse the floor graph's exact cardinal sweep for remaining flat
+        // edges; a rectangular union would overstate diagonal/vertical travel.
+        for(int i=Math.max(0,path.getNextNodeIndex()-1);i+1<path.getNodeCount();i++){
+            var point=path.getNode(i).asBlockPos();var next=path.getNode(i+1).asBlockPos();
+            if(point.getY()==next.getY()&&Math.abs(next.getX()-point.getX())+Math.abs(next.getZ()-point.getZ())==1
+                    &&!DevelopmentFloorApproach.clearCardinalStep(level,body,point,next))return false;
+        }
         return true;
     }
     /** Native physics may already have placed this worker on an original
-     * paid stair whose partial top is not a safe new spawn. Admit only that
-     * occupied first node when the next native step descends onto the full
-     * construction floor. Every future node keeps the ordinary support test. */
-    private static boolean leavesOccupiedStair(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+     * paid bottom stair or iron bar whose top is not a safe new spawn. Admit
+     * only that occupied first node when the next native step descends onto
+     * the full floor. Every future node keeps the ordinary support test. */
+    private static boolean leavesOccupiedOriginalSupport(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
         if(!body.isAlive()||body.isPassenger()||!body.onGround()||level.getEntity(body.getUUID())!=body
                 ||path.getNodeCount()<2||!exactPath(path,path.getTarget()))return false;
         var origin=path.getNode(0).asBlockPos();var next=path.getNode(1).asBlockPos();
@@ -495,11 +512,22 @@ public final class CityDevelopment {
                 ||!target.footprint().contains(next.getX(),next.getZ())
                 ||!level.hasChunkAt(origin)||!level.hasChunkAt(origin.above())||!level.hasChunkAt(origin.below()))return false;
         var support=origin.below();var original=ModernFacilityTemplates.block(target,support.getX(),support.getY(),support.getZ());
-        if(original==null||!original.is(Blocks.SMOOTH_QUARTZ_STAIRS)
-                ||original.getValue(net.minecraft.world.level.block.StairBlock.HALF)!=net.minecraft.world.level.block.state.properties.Half.BOTTOM
-                ||!level.getBlockState(support).equals(original)||level.getBlockEntity(support)!=null
+        if(original==null)return false;
+        boolean stair=original.is(Blocks.SMOOTH_QUARTZ_STAIRS)
+                &&original.getValue(net.minecraft.world.level.block.StairBlock.HALF)==net.minecraft.world.level.block.state.properties.Half.BOTTOM;
+        boolean bar=original.is(Blocks.IRON_BARS);
+        if(!stair&&!bar
+                ||(bar?!DevelopmentBlueprint.matchesInstalled(level.getBlockState(support),original):!level.getBlockState(support).equals(original))
+                ||level.getBlockEntity(support)!=null
                 ||!level.noCollision(body,body.getBoundingBox())||level.containsAnyLiquid(body.getBoundingBox())
                 ||!level.getEntities(body,body.getBoundingBox(),e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        if(bar){
+            // The same native connection contract permits intact bar arms,
+            // while current contact excludes the prior-pose onGround fallback.
+            var box=body.getBoundingBox();
+            var feet=new AABB(box.minX,box.minY-1.0E-6,box.minZ,box.maxX,box.minY,box.maxZ);
+            if(level.findSupportingBlock(body,feet).filter(support::equals).isEmpty())return false;
+        }
         var steps=DevelopmentBlueprint.steps(target);
         if(project.steps!=steps.size()||project.cursor<1||project.cursor>steps.size())return false;
         for(int i=0;i<project.cursor;i++)if(i!=project.repairIndex)

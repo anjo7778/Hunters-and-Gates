@@ -21,7 +21,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -47,6 +50,14 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
     public static void constructionStanceRejectsPartialWallTopPathAndKeepsReachableFloor(GameTestHelper helper)throws Exception{
         new Work(helper).startStanceRegression();
     }
+    /** The paid original prefix and remaining carried slabs are declared component
+     * inputs. Only the initial spawn selects a pose inside the original north
+     * doorway; all later travel and work use the existing native owners. */
+    @GameTest(template="empty",batch="huntersgates_development_north_doorway",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void existingEngineerLeavesOriginalNorthDoorwayAndPerformsOnePaidUpperTrimPlacement(GameTestHelper helper)throws Exception{
+        new Work(helper,true).startDoorway();
+    }
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture fixture;
@@ -54,20 +65,28 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
         final InfrastructurePlan.Facility target,source;
         final CityLifeState.Civilian worker;
         final CityLifeState.DevelopmentProject project;
+        final CityLifeState.Business company;
+        final BarrelBlockEntity stock;
         final List<DevelopmentBlueprint.Step> steps;
-        final int first,last;
-        final long money,escrow;
+        final int first,last,initialCargo;
+        final long money,escrow,supplierValue;
+        final boolean doorway;
         final Method physical,duty,stance;
         final List<ChunkPos> forced=new ArrayList<>();
         final List<Long> readiness=new ArrayList<>();
         final long setupStarted=System.nanoTime();
         TestHunters observer;
         Villager body;
-        Vec3 initial;
+        Vec3 initial,previous;
         long started=-1,lastPlacement=-1;
+        double walked,largestStep;
         int observedCursor;
-        boolean closed;
+        boolean closed,walkingFailureSnapshotWritten,sawNativePath;
         Work(GameTestHelper helper)throws Exception{
+            this(helper,false);
+        }
+        Work(GameTestHelper helper,boolean doorway)throws Exception{
+            this.doorway=doorway;
             this.helper=helper;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;
             try{
                 var state=fixture.state;state.density(0);
@@ -110,22 +129,31 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                 steps=DevelopmentBlueprint.steps(target);
                 int begin=0;while(begin<steps.size()&&steps.get(begin).position().getY()!=target.groundY()+6)begin++;
                 int end=begin;while(end<steps.size()&&steps.get(end).position().getY()==target.groundY()+6)end++;
-                first=begin;last=end;observedCursor=first;
-                helper.assertTrue(last-first==44&&steps.subList(first,last).stream().allMatch(s->s.item()==Items.SMOOTH_QUARTZ_SLAB),"Exactly the original forty-four upper trim cells are exercised");
+                if(doorway){
+                    first=178;last=first+1;
+                    helper.assertTrue(first>=begin&&last<=end&&steps.get(first).item()==Items.SMOOTH_QUARTZ_SLAB
+                            &&steps.get(first).position().equals(new BlockPos(box.minX()+13,target.groundY()+6,box.minZ()+9)),
+                            "The doorway component retains original paid prefix 178 and its exact next upper-trim slab");
+                }else{
+                    first=begin;last=end;
+                    helper.assertTrue(last-first==44&&steps.subList(first,last).stream().allMatch(s->s.item()==Items.SMOOTH_QUARTZ_SLAB),"Exactly the original forty-four upper trim cells are exercised");
+                }
+                observedCursor=first;initialCargo=doorway?end-first:last-first;
                 for(int i=0;i<first;i++)helper.assertTrue(InfrastructureGeneration.placeDevelopmentStep(level,target,steps.get(i)),"Declared initial lower-layer fixture obeys the original native writer");
                 // Explicit already-funded prefix, with its existing escrow
                 // transferred to the original company rather than minted.
-                field(project,"cursor",first);field(project,"escrow",project.escrow()-first);var company=state.business(source.id());field(company,"cash",company.cash()+first);
-                var stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
-                stock.setItem(0,new ItemStack(Items.SMOOTH_QUARTZ_SLAB,last-first));var carried=stock.removeItem(0,last-first);stock.setChanged();
-                helper.assertTrue(carried.getCount()==last-first&&stock.getItem(0).isEmpty(),"Declared initial cargo is removed once from actual native source stock");
+                field(project,"cursor",first);field(project,"escrow",project.escrow()-first);company=state.business(source.id());field(company,"cash",company.cash()+first);
+                stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
+                if(doorway)helper.assertTrue(initialCargo==19&&stock!=null&&stock.isEmpty(),"The original prefix-178 remainder has nineteen declared slabs and no hidden source stock");
+                stock.setItem(0,new ItemStack(Items.SMOOTH_QUARTZ_SLAB,initialCargo));var carried=stock.removeItem(0,initialCargo);stock.setChanged();
+                helper.assertTrue(carried.getCount()==initialCargo&&stock.getItem(0).isEmpty(),"Declared initial cargo is removed once from actual native source stock");
                 field(project,"cargoItem",BuiltInRegistries.ITEM.getKey(carried.getItem()).toString());field(project,"cargoCount",carried.getCount());
                 field(worker,"location",project.anchor());field(worker,"destination","");
                 physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);physical.setAccessible(true);
                 duty=CityDevelopment.class.getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);duty.setAccessible(true);
                 stance=CityDevelopment.class.getDeclaredMethod("workStance",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);stance.setAccessible(true);
                 observer=TestHunters.unawakened(helper);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance().offset(3,0,0)));level.addNewPlayer(observer.player);
-                money=state.totalGold();escrow=project.escrow();
+                money=state.totalGold();escrow=project.escrow();supplierValue=companyValue();
             }catch(Exception|Error failure){close();throw failure;}
         }
         private void retain(ChunkPos chunk){
@@ -141,6 +169,68 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             NativeFixtureReadiness.run(helper,"development_reachable_stance",()->NativeFixtureReadiness.ready(level,readiness,target.groundY()+1),200,
                     ()->{try{stanceRegression();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,
                     this::diagnostics);
+        }
+        void startDoorway(){
+            // Retain the existing single-placement component's 600 native
+            // ticks, with the same readiness fence and work cadence.
+            NativeFixtureReadiness.run(helper,"development_north_doorway",()->NativeFixtureReadiness.ready(level,readiness,target.groundY()+1),600,
+                    ()->{
+                        try{stepDoorway();}
+                        catch(ReflectiveOperationException failure){walkingFailureSnapshot();throw new IllegalStateException(failure);}
+                        catch(RuntimeException|Error failure){walkingFailureSnapshot();throw failure;}
+                    },this::close,this::diagnostics);
+        }
+        private void stepDoorway()throws ReflectiveOperationException{
+            if(closed)return;long tick=level.getGameTime();
+            if(body==null){
+                fixture.state.density(24);body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"The original engineer has one actual native body");
+                body.setUUID(worker.id());body.setPersistenceRequired();body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+                var box=target.footprint();initial=new Vec3(box.minX()+6.5,target.groundY()+1,box.minZ()+2.5);
+                body.setPos(initial);previous=initial;
+                for(int x=6;x<=7;x++)for(int y=1;y<=2;y++){
+                    var door=level.getBlockState(new BlockPos(box.minX()+x,target.groundY()+y,box.minZ()+2));
+                    helper.assertTrue(target.facing()==Direction.NORTH&&door.is(Blocks.IRON_DOOR)&&door.getValue(DoorBlock.OPEN)
+                            &&door.getValue(DoorBlock.FACING)==Direction.NORTH&&door.getValue(DoorBlock.HINGE)==DoorHingeSide.LEFT
+                            &&door.getValue(DoorBlock.HALF)==(y==1?DoubleBlockHalf.LOWER:DoubleBlockHalf.UPPER),
+                            "Initial stance retains the original adjacent open north-door panels and both native halves");
+                }
+                helper.assertTrue(level.noCollision(body,body.getBoundingBox())
+                        &&level.getBlockState(body.blockPosition().below()).is(Blocks.SMOOTH_QUARTZ)
+                        &&body.distanceToSqr(Vec3.atCenterOf(steps.get(first).position()))>36,
+                        "The declared north-door stance fits the original supported floor and is outside original work reach");
+                helper.assertTrue(level.addFreshEntity(body),"Only initial setup places the existing engineer at local (6.5, 1, 2.5)");started=tick;
+            }
+            helper.assertTrue(body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&level.getEntity(worker.id())==body,
+                    "The same original engineer remains independently mobile throughout the doorway approach");
+            double delta=body.position().distanceTo(previous);walked+=delta;largestStep=Math.max(largestStep,delta);previous=body.position();
+            helper.assertTrue(delta<=1.5&&body.getY()>=target.groundY()+1-.001,
+                    "Every later position comes from bounded ordinary native movement above the original foundation");
+            var before=body.getNavigation().getPath();
+            sawNativePath|=before!=null&&!before.isDone()&&before.getNodeCount()>1;
+            if((tick-started)%10==0){physical.invoke(null,level,fixture.state,worker,body);duty.invoke(null,level,fixture.state,worker);}
+            var after=body.getNavigation().getPath();
+            sawNativePath|=after!=null&&!after.isDone()&&after.getNodeCount()>1;
+            int placed=project.cursor()-first;
+            helper.assertTrue(placed>=0&&placed<=1&&((Number)observedField(project,"cargoCount")).intValue()==initialCargo-placed
+                    &&fixture.state.totalGold()==money&&project.escrow()==escrow-placed&&companyValue()==supplierValue+placed,
+                    "Actual doorway travel conserves all funds and charges exactly one carried slab and one escrow gold per attended placement");
+            if(placed==0)return;
+            lastPlacement=tick;observedCursor=project.cursor();
+            var point=steps.get(first).position();
+            var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(point),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+            helper.assertTrue(sawNativePath&&walked>3&&body.position().distanceToSqr(initial)>9&&body.onGround()
+                    &&body.distanceToSqr(Vec3.atCenterOf(point))<=36
+                    &&(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(point))&&stock.isEmpty(),
+                    "Actual native navigation leaves the original doorway and reaches supported original attendance before exactly one paid upper-trim placement");
+            for(var cell:steps.get(first).cells())helper.assertTrue(DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state()),
+                    "The single paid original upper-trim cell survives the native writer and neighbor updates");
+            helper.assertTrue(!InfrastructureServer.isReady(level,target.id())&&fixture.state.business(target.id())==null,
+                    "One doorway approach and paid placement cannot commission the incomplete original shop");
+            close();helper.succeed();
+        }
+        private long companyValue(){
+            return company.cash()+company.totalWages()+company.stock().entrySet().stream()
+                    .mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();
         }
         private void stanceRegression()throws ReflectiveOperationException{
             if(closed)return;
@@ -270,6 +360,9 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                     &&path.getEndNode().asBlockPos().equals(destination);
         }
         private String diagnostics(){
+            // Readiness is logged before step() creates the walking body.
+            // Its later diagnostic call precedes the unchanged timeout failure.
+            if(started>=0&&!closed)walkingFailureSnapshot();
             var point=project.cursor()<steps.size()?steps.get(project.cursor()).position():null;
             var path=body==null?null:body.getNavigation().getPath();
             return NativeFixtureReadiness.describe(level,readiness,target.groundY()+1,setupStarted)+"/cursor="+project.cursor()+"/target="+point
@@ -277,6 +370,153 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                     +"/onGround="+(body==null?"unknown":body.onGround())+"/pathDone="+(body==null?"unknown":body.getNavigation().isDone())
                     +"/pathCanReach="+(path==null?"none":path.canReach())
                     +"/pathTarget="+(path==null?"none":path.getTarget())+"/pathEnd="+(path==null?"none":path.getEndNode())+"/lastPlacement="+lastPlacement;
+        }
+        /** One failure-only observation of existing native state. No route
+         * query, stance selection, AI update, world write or clock advance. */
+        private void walkingFailureSnapshot(){
+            if(walkingFailureSnapshotWritten||body==null)return;
+            walkingFailureSnapshotWritten=true;
+            try{
+                var row=new JsonObject();row.addProperty("schema",1);
+                row.addProperty("scope",doorway?"Original north-doorway single-placement component failure; read-only current native state"
+                        :"Original upper-trim gameplay-budget failure; read-only current native state, not a route or movement intervention");
+                row.addProperty("tick",level.getGameTime());row.addProperty("started",started);row.addProperty("last_placement",lastPlacement);
+                row.addProperty("paid_prefix",first);row.addProperty("end_cursor",last);row.addProperty("initial_cargo",initialCargo);
+                if(doorway){row.addProperty("walked",walked);row.addProperty("largest_native_step",largestStep);row.addProperty("saw_native_path",sawNativePath);}
+                row.addProperty("supplier_value",companyValue());row.addProperty("initial_supplier_value",supplierValue);
+                row.addProperty("world_seed",level.getSeed());row.addProperty("test_structure_origin",helper.absolutePos(BlockPos.ZERO).toString());
+                row.addProperty("cursor",project.cursor());row.addProperty("escrow",project.escrow());row.addProperty("total_gold",fixture.state.totalGold());
+                try{row.addProperty("cargo_count",((Number)observedField(project,"cargoCount")).intValue());}
+                catch(ReflectiveOperationException|RuntimeException unavailable){row.addProperty("cargo_read_error",unavailable.toString());}
+                row.addProperty("worker",worker.id().toString());row.addProperty("facility",target.id());row.addProperty("facing",target.facing().name());
+                row.addProperty("footprint",target.footprint().toString());row.addProperty("ground_y",target.groundY());
+                row.addProperty("work_target",project.cursor()<steps.size()?steps.get(project.cursor()).position().toString():"none");
+                if(initial!=null)row.add("initial_body",vectorSnapshot(initial));
+                row.add("position",vectorSnapshot(body.position()));row.add("velocity",vectorSnapshot(body.getDeltaMovement()));
+                row.addProperty("yaw",body.getYRot());row.addProperty("pitch",body.getXRot());
+                row.add("body_box",boxSnapshot(body.getBoundingBox()));row.addProperty("on_ground",body.onGround());
+                row.addProperty("horizontal_collision",body.horizontalCollision);row.addProperty("vertical_collision",body.verticalCollision);
+                row.addProperty("alive",body.isAlive());row.addProperty("removed",body.isRemoved());row.addProperty("native_speed",body.getSpeed());
+                var navigation=body.getNavigation();var active=navigation.getPath();var movement=body.getMoveControl();
+                row.addProperty("navigation_done",navigation.isDone());row.addProperty("native_cache_target",String.valueOf(navigation.getTargetPos()));
+                row.add("active_path",pathSnapshot(active));
+                var control=new JsonObject();control.addProperty("has_wanted",movement.hasWanted());
+                control.add("wanted",vectorSnapshot(new Vec3(movement.getWantedX(),movement.getWantedY(),movement.getWantedZ())));
+                control.addProperty("speed_modifier",movement.getSpeedModifier());
+                try{control.addProperty("operation",String.valueOf(observedField(movement,"operation")));}
+                catch(ReflectiveOperationException|RuntimeException unavailable){control.addProperty("operation_read_error",unavailable.toString());}
+                row.add("move_control",control);
+                net.minecraft.world.phys.AABB nextSweep=null;
+                if(active!=null){
+                    int next=active.getNextNodeIndex(),count=active.getNodeCount();var nodes=new JsonArray();
+                    int from=Math.max(0,next-4),through=Math.min(count,from+64);
+                    for(int i=from;i<through;i++){
+                        var node=active.getNode(i);var detail=new JsonObject();detail.addProperty("index",i);
+                        detail.addProperty("position",node.asBlockPos().toString());detail.addProperty("type",node.type.toString());
+                        detail.addProperty("cost_malus",node.costMalus);nodes.add(detail);
+                    }
+                    row.add("active_node_window",nodes);row.addProperty("active_node_window_from",from);row.addProperty("active_node_window_through",through);
+                    if(next>=0&&next<count){
+                        // These getters only read the existing path and native
+                        // body width; they do not ask the navigator for a path.
+                        var endpoint=active.getNextEntityPos(body);
+                        row.add("body_to_next_node",sweepSnapshot(body.position(),endpoint));
+                        row.add("previous_to_next_node",sweepSnapshot(active.getEntityPosAtNode(body,Math.max(0,next-1)),endpoint));
+                        if(body.position().distanceToSqr(endpoint)<=16)nextSweep=body.getBoundingBox().expandTowards(endpoint.subtract(body.position()));
+                    }
+                }
+                var nearby=new JsonArray();var feet=body.blockPosition();
+                for(int dy=-1;dy<=2;dy++)for(int dz=-2;dz<=2;dz++)for(int dx=-2;dx<=2;dx++)
+                    nearby.add(blockSnapshot(feet.offset(dx,dy,dz),nextSweep));
+                row.add("nearby_loaded_blocks",nearby);row.addProperty("nearby_block_limit",100);
+                row.add("construction_intent",intentSnapshot());
+                var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                        .resolve("development-journey-evidence/"+(doorway?"upper-trim-north-doorway-failure.json":"upper-trim-walk-failure.json"));
+                var encoded=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n";
+                var bytes=encoded.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(bytes.length>256*1024)throw new java.io.IOException("Bounded upper-trim observation exceeded 256 KiB");
+                java.nio.file.Files.createDirectories(file.getParent());
+                java.nio.file.Files.write(file,bytes,java.nio.file.StandardOpenOption.CREATE_NEW);
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_UPPER_TRIM_FAILURE_SNAPSHOT {}",file);
+            }catch(java.io.IOException|RuntimeException|LinkageError observationFailure){
+                // An unavailable observation must not replace, soften or
+                // extend the original gameplay-budget failure.
+                com.mojang.logging.LogUtils.getLogger().warn("HG_NATIVE_UPPER_TRIM_FAILURE_SNAPSHOT_UNAVAILABLE {}",observationFailure.toString());
+            }
+        }
+        private JsonObject sweepSnapshot(Vec3 from,Vec3 to){
+            var row=new JsonObject();row.add("from",vectorSnapshot(from));row.add("to",vectorSnapshot(to));
+            boolean bounded=from.distanceToSqr(to)<=16&&body.position().distanceToSqr(from)<=16;
+            row.addProperty("within_four_block_bounds",bounded);if(!bounded)return row;
+            var origin=body.getBoundingBox().move(from.subtract(body.position()));var destination=origin.move(to.subtract(from));
+            var swept=origin.expandTowards(to.subtract(from));row.add("origin_box",boxSnapshot(origin));row.add("destination_box",boxSnapshot(destination));
+            row.add("swept_box",boxSnapshot(swept));row.addProperty("sweep_is_axis_aligned_union",true);
+            boolean loaded=loadedSnapshotBounds(swept);row.addProperty("full_chunks_loaded",loaded);
+            if(loaded){
+                row.addProperty("origin_no_collision",level.noCollision(body,origin));row.addProperty("destination_no_collision",level.noCollision(body,destination));
+                row.addProperty("swept_no_collision",level.noCollision(body,swept));row.addProperty("swept_contains_liquid",level.containsAnyLiquid(swept));
+            }
+            return row;
+        }
+        private JsonObject blockSnapshot(BlockPos position,net.minecraft.world.phys.AABB nextSweep){
+            var row=new JsonObject();row.addProperty("position",position.toString());
+            var chunk=level.getChunkSource().getChunkNow(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+            row.addProperty("loaded",chunk!=null);if(chunk==null)return row;
+            var block=chunk.getBlockState(position);row.addProperty("state",block.toString());
+            boolean shapeLoaded=loadedSnapshotBounds(new net.minecraft.world.phys.AABB(position));
+            row.addProperty("shape_neighbour_chunks_loaded",shapeLoaded);if(!shapeLoaded)return row;
+            var parts=block.getCollisionShape(level,position,net.minecraft.world.phys.shapes.CollisionContext.of(body)).toAabbs();
+            var shapes=new JsonArray();boolean touchesBody=false,touchesSweep=false;
+            for(int i=0;i<Math.min(16,parts.size());i++){
+                var shape=parts.get(i).move(position);shapes.add(boxSnapshot(shape));
+                touchesBody|=shape.intersects(body.getBoundingBox());touchesSweep|=nextSweep!=null&&shape.intersects(nextSweep);
+            }
+            row.add("world_collision_boxes",shapes);row.addProperty("all_shape_boxes_recorded",parts.size()<=16);
+            row.addProperty("recorded_shape_intersects_body",touchesBody);row.addProperty("recorded_shape_intersects_next_sweep",touchesSweep);
+            return row;
+        }
+        private boolean loadedSnapshotBounds(net.minecraft.world.phys.AABB box){
+            if(!Double.isFinite(box.minX)||!Double.isFinite(box.maxX)||!Double.isFinite(box.minZ)||!Double.isFinite(box.maxZ)
+                    ||box.maxX-box.minX>10||box.maxZ-box.minZ>10)return false;
+            int minX=Math.floorDiv((int)Math.floor(box.minX)-1,16),maxX=Math.floorDiv((int)Math.floor(box.maxX)+1,16);
+            int minZ=Math.floorDiv((int)Math.floor(box.minZ)-1,16),maxZ=Math.floorDiv((int)Math.floor(box.maxZ)+1,16);
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(level.getChunkSource().getChunkNow(x,z)==null)return false;
+            return true;
+        }
+        private JsonObject intentSnapshot(){
+            var row=new JsonObject();
+            try{
+                // current() can discard a mismatched intent. Inspect the
+                // already existing map directly to avoid that mutation.
+                var owner=Class.forName("com.huntersandgates.citylife.DevelopmentFloorApproach",false,CityDevelopment.class.getClassLoader());
+                var field=owner.getDeclaredField("INTENTS");field.setAccessible(true);
+                var intent=((java.util.Map<?,?>)field.get(null)).get(body);row.addProperty("present",intent!=null);if(intent==null)return row;
+                row.addProperty("identity",System.identityHashCode(intent));row.addProperty("same_project",observedField(intent,"project")==project);
+                row.addProperty("same_facility",target.equals(observedField(intent,"facility")));row.addProperty("work",String.valueOf(observedField(intent,"work")));
+                row.addProperty("final_destination",String.valueOf(observedField(intent,"finalDestination")));
+                row.addProperty("selected",((Number)observedField(intent,"selected")).intValue());row.addProperty("retired",((Number)observedField(intent,"retired")).intValue());
+                row.addProperty("rebuild",(Boolean)observedField(intent,"rebuild"));
+                var route=(List<?>)observedField(intent,"route");var points=new JsonArray();
+                for(int i=0;i<Math.min(64,route.size());i++)points.add(String.valueOf(route.get(i)));
+                row.add("route",points);row.addProperty("route_size",route.size());row.addProperty("all_route_points_recorded",route.size()<=64);
+                row.addProperty("installed_destination",String.valueOf(observedField(intent,"installedDestination")));
+                var installed=(net.minecraft.world.level.pathfinder.Path)observedField(intent,"installedPath");
+                row.add("installed_path",pathSnapshot(installed));row.addProperty("installed_is_active",installed!=null&&installed==body.getNavigation().getPath());
+            }catch(ReflectiveOperationException|RuntimeException unavailable){row.addProperty("read_error",unavailable.toString());}
+            return row;
+        }
+        private static Object observedField(Object owner,String name)throws ReflectiveOperationException{
+            for(Class<?> type=owner.getClass();type!=null;type=type.getSuperclass())try{
+                var field=type.getDeclaredField(name);field.setAccessible(true);return field.get(owner);
+            }catch(NoSuchFieldException next){/* Inspect only the original declaring superclass. */}
+            throw new NoSuchFieldException(name);
+        }
+        private static JsonArray vectorSnapshot(Vec3 vector){
+            var values=new JsonArray();values.add(vector.x);values.add(vector.y);values.add(vector.z);return values;
+        }
+        private static JsonArray boxSnapshot(net.minecraft.world.phys.AABB box){
+            var values=new JsonArray();values.add(box.minX);values.add(box.minY);values.add(box.minZ);
+            values.add(box.maxX);values.add(box.maxY);values.add(box.maxZ);return values;
         }
         void step()throws ReflectiveOperationException{
             if(closed)return;long tick=level.getGameTime();

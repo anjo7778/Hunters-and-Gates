@@ -79,6 +79,14 @@ public final class NativeSocietyBuildingSmeltingGameTests {
         final ServerLevel level;final CityLifeState state;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final List<Map<String,Object>> trace=new ArrayList<>();final long setupStarted=System.nanoTime();
         final List<Map<String,Object>> economyTrace=new ArrayList<>();Map<String,Object> previousEconomy;
+        private record BusinessAccount(CityLifeState.Business business,CityLifeState.Property property,CityLifeState.Owner owner,
+                                       long cycle,long cash,long wages,long sales,Map<CityLifeState.Good,Integer> stock){
+            BusinessAccount{stock=Map.copyOf(stock);}
+            BusinessAccount observation(long observedCycle,long observedCash,Map<CityLifeState.Good,Integer> observedStock){
+                return new BusinessAccount(business,property,owner,observedCycle,observedCash,wages,sales,observedStock);
+            }
+        }
+        Map<String,BusinessAccount> accountedBusinesses=Map.of();long restockTransfers;int restockControlChecks;
         InfrastructurePlan plan;InfrastructurePlan.Facility source,target;List<DevelopmentBlueprint.Step> steps=List.of();
         CityLifeState.DevelopmentProject project;CityLifeState.Civilian worker;CityLifeState.Business company;CityLifeState.RepairJob repair;
         BarrelBlockEntity stock;ObservedFurnace furnace;TestHunters seller;Villager body;ItemEntity foreign;
@@ -171,6 +179,9 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             observeEconomy("before_financial_baseline",true);
             money=state.totalGold();treasury=state.publicBalance(source.countryId());outflow=state.externalOutflow();wallet=PlayerGuildFunds.balance(seller.player);
             escrow=project==null?0:project.escrow();gold=worker.gold();wages=company.totalWages();companyValue=providerValue();
+            accountedBusinesses=businessAccounts();
+            h.assertTrue(restockTransfer(accountedBusinesses,accountedBusinesses,CityLifeService.cycle(level.getServer()),treasury,0)==0,
+                    "The account baseline retains the original public businesses and their bounded native stock");
             var inventory=seller.player.getInventory();for(int i=0;i<3;i++)h.assertTrue(inventory.getItem(i).isEmpty(),"Declared finite player input slots begin empty");
             inventory.setItem(0,new ItemStack(spec.raw(),spec.inputs()+2));inventory.setItem(1,new ItemStack(Items.COAL,2));if(spec.extra()!=Items.AIR)inventory.setItem(2,new ItemStack(spec.extra()));
             if(mode==Mode.GATES){gates();return;}
@@ -222,11 +233,86 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,source.id(),quote.item(),quote.count(),quote.total()+1).ok()&&held.getCount()==before,"A changed quote cannot settle different consideration");
             h.assertTrue(MunicipalSupplyIntake.sell(seller.player,source.id(),quote.item(),quote.count(),quote.total()).ok()&&held.getCount()==before-amount,"Original intake moves actual paid player inputs into the existing source inventory");paid+=quote.total();assertAccounts();capture("paid_"+quote.item());
         }
-        private void assertAccounts(){
-            h.assertTrue(state.totalGold()==money-paid&&state.publicBalance(source.countryId())==treasury-paid&&state.externalOutflow()==outflow+paid&&PlayerGuildFunds.balance(seller.player)==wallet+paid
-                    &&worker.gold()==gold&&company.totalWages()==wages&&providerValue()==companyValue,"Only the original actual intake payment changes accounts; processing grants no wages, supplier value or currency: "+accounts());
+        private void assertAccounts()throws ReflectiveOperationException{
+            var observed=businessAccounts();
+            long expectedTreasury=treasury-paid+restockTransfers;
+            long transferred=restockTransfer(accountedBusinesses,observed,CityLifeService.cycle(level.getServer()),
+                    expectedTreasury,state.publicBalance(source.countryId())-expectedTreasury);
+            h.assertTrue(transferred>=0,"A treasury increase requires the original public business's advanced native restock checkpoint, exact ordered stock batch and cash debit: "+accounts());
+            restockTransfers=Math.addExact(restockTransfers,transferred);accountedBusinesses=observed;
+            h.assertTrue(state.totalGold()==money-paid&&state.publicBalance(source.countryId())==treasury-paid+restockTransfers&&state.externalOutflow()==outflow+paid&&PlayerGuildFunds.balance(seller.player)==wallet+paid
+                    &&worker.gold()==gold&&company.totalWages()==wages&&providerValue()==companyValue,"Only original intake and independently witnessed native restock transfer accounts; processing grants no wages, supplier value or currency: "+accounts());
             if(project!=null)h.assertTrue(state.development()==project&&project.cursor()==prefix&&project.escrow()==escrow&&project.repairIndex()==-1,"Processing and pickup earn no original construction step or escrow payment");
             if(repair!=null)h.assertTrue(!repair.complete()&&repair.cursor()==0&&repair.repairCargo()==null,"The interrupted repair has no fabricated collection, paid progress or completion");
+        }
+        private Map<String,BusinessAccount> businessAccounts()throws ReflectiveOperationException{
+            var accounts=new LinkedHashMap<String,BusinessAccount>();
+            for(var business:state.businesses().stream().sorted(Comparator.comparing(CityLifeState.Business::facility)).toList()){
+                var property=state.property(business.facility());
+                accounts.put(business.facility(),new BusinessAccount(business,property,property==null?null:property.owner(),
+                        (long)read(business,"lastRestockCycle"),business.cash(),business.totalWages(),business.totalSales(),business.stock()));
+            }
+            return Collections.unmodifiableMap(accounts);
+        }
+        /** Read-only accounting across native day boundaries. Reconstruct the
+         * complete native batch in enum order against each original cash budget. */
+        private static long restockTransfer(Map<String,BusinessAccount> before,Map<String,BusinessAccount> after,
+                                             long cycle,long treasuryBefore,long treasuryGain){
+            if(before.isEmpty()||!before.keySet().equals(after.keySet())||cycle<0||treasuryGain<0
+                    ||treasuryBefore<0||treasuryBefore>CityLifeState.MAX_MONEY)return -1;
+            long total=0;
+            for(var entry:before.entrySet()){
+                var old=entry.getValue();var now=after.get(entry.getKey());var property=old.property();
+                if(property==null||old.business()!=now.business()||property!=now.property()
+                        ||property.country()!=old.business().country()||!entry.getKey().equals(old.business().facility())
+                        ||!CityLifeState.Owner.publicOwner(property.country()).equals(old.owner())||!old.owner().equals(now.owner())
+                        ||old.wages()!=now.wages()||old.sales()!=now.sales()||old.cycle()<-1
+                        ||now.cycle()<old.cycle()||now.cycle()>cycle||old.cash()<0||old.cash()>CityLifeState.MAX_MONEY)return -1;
+                boolean advanced=now.cycle()>old.cycle();
+                if(advanced&&!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(property.kind()))return -1;
+                long remaining=old.cash();var expectedStock=new EnumMap<CityLifeState.Good,Integer>(CityLifeState.Good.class);
+                expectedStock.putAll(old.stock());
+                for(var good:CityLifeState.Good.values()){
+                    int previous=old.stock().getOrDefault(good,0),current=now.stock().getOrDefault(good,0);
+                    if(!good.admitted(property.kind())&&(old.stock().containsKey(good)||now.stock().containsKey(good))
+                            ||previous<0||previous>32||current<0||current>32)return -1;
+                    if(advanced&&good.admitted(property.kind())){
+                        int units=(int)Math.min(8,Math.min(32-previous,remaining/good.supplierPrice()));
+                        if(units>0){remaining-=units*good.supplierPrice();expectedStock.put(good,previous+units);}
+                    }
+                }
+                if(!expectedStock.equals(now.stock())||now.cash()!=remaining)return -1;
+                total=Math.addExact(total,old.cash()-remaining);
+            }
+            // The fixture's complete batches must fit the public account. This
+            // also makes treasury admission independent of business-cursor order.
+            return total<=CityLifeState.MAX_MONEY-treasuryBefore&&total==treasuryGain?total:-1;
+        }
+        private void restockAccountingControls(){
+            // Declared observation records exercise the accounting guard only;
+            // no native clock, business, treasury or stock is changed.
+            var original=accountedBusinesses.get(source.id());var beforeStock=new EnumMap<CityLifeState.Good,Integer>(CityLifeState.Good.class);
+            beforeStock.put(CityLifeState.Good.IRON_INGOT,0);beforeStock.put(CityLifeState.Good.STICK,0);
+            var before=original.observation(1,1_000,beforeStock);var afterStock=new EnumMap<>(beforeStock);
+            afterStock.put(CityLifeState.Good.IRON_INGOT,8);afterStock.put(CityLifeState.Good.STICK,8);
+            long cost=8*(CityLifeState.Good.IRON_INGOT.supplierPrice()+CityLifeState.Good.STICK.supplierPrice());
+            var start=Map.of(source.id(),before);var paid=before.observation(2,1_000-cost,afterStock);
+            h.assertTrue(restockTransfer(start,Map.of(source.id(),paid),2,1_000,cost)==cost,"A funded native workshop restocks both eight iron and eight sticks at their exact total price");
+            h.assertTrue(restockTransfer(start,start,1,1_000,1)<0,"An unexplained treasury gain cannot be classified as restock");
+            h.assertTrue(restockTransfer(start,Map.of(source.id(),before.observation(2,1_000,afterStock)),2,1_000,cost)<0,"Free stock cannot authorize a treasury transfer");
+            h.assertTrue(restockTransfer(start,Map.of(source.id(),before.observation(1,1_000-cost,afterStock)),2,1_000,cost)<0,"A stale native checkpoint cannot authorize another stock transfer");
+            var partial=new EnumMap<>(afterStock);partial.put(CityLifeState.Good.STICK,0);long partialCost=8*CityLifeState.Good.IRON_INGOT.supplierPrice();
+            h.assertTrue(restockTransfer(start,Map.of(source.id(),before.observation(2,1_000-partialCost,partial)),2,1_000,partialCost)<0,"Balanced iron-only stock cannot omit the sticks the same native cash budget must buy");
+            var unsupported=new EnumMap<>(afterStock);unsupported.put(CityLifeState.Good.BREAD,1);long unsupportedCost=cost+CityLifeState.Good.BREAD.supplierPrice();
+            h.assertTrue(restockTransfer(start,Map.of(source.id(),before.observation(2,1_000-unsupportedCost,unsupported)),2,1_000,unsupportedCost)<0,"Balanced cash and treasury cannot authorize a good outside this native business kind");
+            long limitedCash=2*CityLifeState.Good.IRON_INGOT.supplierPrice()+CityLifeState.Good.STICK.supplierPrice();
+            var limited=before.observation(1,limitedCash,beforeStock);var limitedStart=Map.of(source.id(),limited);var ordered=new EnumMap<>(beforeStock);
+            ordered.put(CityLifeState.Good.IRON_INGOT,2);ordered.put(CityLifeState.Good.STICK,1);
+            h.assertTrue(restockTransfer(limitedStart,Map.of(source.id(),limited.observation(2,0,ordered)),2,1_000,limitedCash)==limitedCash,"The native enum order spends the limited budget on iron before sticks");
+            var reversed=new EnumMap<>(beforeStock);reversed.put(CityLifeState.Good.STICK,8);long reversedCost=8*CityLifeState.Good.STICK.supplierPrice();
+            h.assertTrue(restockTransfer(limitedStart,Map.of(source.id(),limited.observation(2,limitedCash-reversedCost,reversed)),2,1_000,reversedCost)<0,"A balanced alternative purchase order is not the native restock transition");
+            h.assertTrue(restockTransfer(start,Map.of(source.id(),paid),2,CityLifeState.MAX_MONEY,cost)<0,"A full public account cannot receive a claimed restock batch");
+            restockControlChecks=7;
         }
         private void observeCooking()throws ReflectiveOperationException{
             var tag=furnace.saveWithFullMetadata(level.registryAccess());int cook=tag.getInt("CookTime"),total=tag.getInt("CookTimeTotal");if(tag.getInt("BurnTime")>0)lit=true;
@@ -274,6 +360,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             capture("callback_retained");passed=true;close();h.succeed();
         }
         private void gates()throws ReflectiveOperationException{
+            restockAccountingControls();
             var manager=level.getServer().getRecipeManager();var recipes=List.copyOf(manager.getRecipes());var id=ResourceLocation.parse(key(spec.intermediate()));var nativeRecipe=(SmeltingRecipe)manager.byKey(id).orElseThrow().value();
             var named=new ItemStack(spec.intermediate());named.set(DataComponents.CUSTOM_NAME,Component.literal("Declared incompatible cooked output"));
             var replacements=List.of(new SmeltingRecipe("",nativeRecipe.category(),Ingredient.of(spec.raw()),new ItemStack(spec.intermediate(),2),0,200),
@@ -310,7 +397,8 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             if(company==null||seller==null||worker==null||source==null)return Map.of();
             var values=new LinkedHashMap<String,Object>();
             values.put("expected_then_actual_total_gold",List.of(money-paid,state.totalGold()));
-            values.put("expected_then_actual_treasury",List.of(treasury-paid,state.publicBalance(source.countryId())));
+            values.put("expected_then_actual_treasury",List.of(treasury-paid+restockTransfers,state.publicBalance(source.countryId())));
+            values.put("witnessed_native_restock_transfers",restockTransfers);
             values.put("expected_then_actual_external_outflow",List.of(outflow+paid,state.externalOutflow()));
             values.put("expected_then_actual_player_wallet",List.of(wallet+paid,PlayerGuildFunds.balance(seller.player)));
             values.put("expected_then_actual_worker_gold",List.of(gold,worker.gold()));
@@ -321,10 +409,10 @@ public final class NativeSocietyBuildingSmeltingGameTests {
         private void observeEconomy(String event,boolean force)throws ReflectiveOperationException{
             var values=new LinkedHashMap<String,Object>();values.put("cycle",CityLifeService.cycle(level.getServer()));values.put("total_gold",state.totalGold());values.put("treasury",state.publicBalance(source.countryId()));values.put("external_outflow",state.externalOutflow());
             var businesses=new ArrayList<Map<String,Object>>();
-            for(var business:state.businesses().stream().sorted(Comparator.comparing(CityLifeState.Business::facility)).toList()){
-                var row=new LinkedHashMap<String,Object>();row.put("facility",business.facility());var property=state.property(business.facility());row.put("kind",property==null?"absent":property.kind());
-                row.put("last_restock_cycle",read(business,"lastRestockCycle"));row.put("cash",business.cash());row.put("wages",business.totalWages());
-                var stock=new TreeMap<String,Object>();business.stock().forEach((good,count)->stock.put(good.name(),Map.of("count",count,"supplier_price",good.supplierPrice())));row.put("stock",stock);businesses.add(row);
+            for(var observed:businessAccounts().values()){
+                var row=new LinkedHashMap<String,Object>();row.put("facility",observed.business().facility());var property=observed.property();row.put("kind",property==null?"absent":property.kind());
+                row.put("last_restock_cycle",observed.cycle());row.put("cash",observed.cash());row.put("wages",observed.wages());row.put("sales",observed.sales());
+                var stock=new TreeMap<String,Object>();observed.stock().forEach((good,count)->stock.put(good.name(),Map.of("count",count,"supplier_price",good.supplierPrice())));row.put("stock",stock);businesses.add(row);
             }
             values.put("businesses",businesses);
             if(force||!values.equals(previousEconomy)){var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("observed",values);if(economyTrace.size()==256)economyTrace.removeFirst();economyTrace.add(row);previousEconomy=values;}
@@ -337,7 +425,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             if(closed)return;closed=true;RuntimeException receiptFailure=null;
             try{var receipt=new LinkedHashMap<String,Object>();receipt.put("passed",passed);receipt.put("mode",mode.name());receipt.put("material",spec.id());receipt.put("paid_prefix",prefix);receipt.put("diagnostic",diagnostics());
                 receipt.put("scope","Explicit finite paid player inputs; original furnace native elapsed cooking and joined worker; declared current prefix or initial repair procurement component admission only. No natural source or full manufactured shop claim.");
-                receipt.put("paid",paid);receipt.put("started",started);receipt.put("native_cooking_ticks",cookTicks);receipt.put("native_smelts",smelts);receipt.put("native_fuel_observed",lit);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("callback_tick",callbackTick);receipt.put("nested_denied",nestedDenied);receipt.put("unavailable_reserved_output",unavailableReserved);receipt.put("foreign_item",foreign==null?Map.of():Map.of("uuid",foreign.getUUID().toString(),"present",level.getEntity(foreign.getUUID())==foreign,"stack",foreign.getItem().toString()));receipt.put("accounts",accounts());receipt.put("trace",trace);receipt.put("economy_trace",economyTrace);
+                receipt.put("paid",paid);receipt.put("started",started);receipt.put("native_cooking_ticks",cookTicks);receipt.put("native_smelts",smelts);receipt.put("native_fuel_observed",lit);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("callback_tick",callbackTick);receipt.put("nested_denied",nestedDenied);receipt.put("unavailable_reserved_output",unavailableReserved);receipt.put("foreign_item",foreign==null?Map.of():Map.of("uuid",foreign.getUUID().toString(),"present",level.getEntity(foreign.getUUID())==foreign,"stack",foreign.getItem().toString()));receipt.put("accounts",accounts());receipt.put("trace",trace);receipt.put("economy_trace",economyTrace);receipt.put("restock_accounting_negative_controls",restockControlChecks);
                 var folder=java.nio.file.Path.of("development-journey-evidence");Files.createDirectories(folder);Files.writeString(folder.resolve("building-smelting-"+BuiltInRegistries.ITEM.getKey(spec.intermediate()).getPath()+"-"+mode.name().toLowerCase(Locale.ROOT)+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(receipt));
             }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve native building-smelting receipt",failure);if(passed)receiptFailure=new IllegalStateException("A completed native component requires its original receipt",failure);}
             finally{if(originalRecipes!=null)level.getServer().getRecipeManager().replaceRecipes(originalRecipes);if(body!=null)body.discard();if(foreign!=null)foreign.discard();if(seller!=null)seller.close();for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);original.close();}

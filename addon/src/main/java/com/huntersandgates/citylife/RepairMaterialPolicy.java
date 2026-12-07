@@ -43,6 +43,9 @@ final class RepairMaterialPolicy {
         if(price(item)>0)return Math.max(1,price(item)/2);
         return switch(item){
             case "minecraft:iron_ingot"->4;
+            // Provisional tool purchase price; live finite mining demand,
+            // not a generic material recipe, authorizes at most one tool.
+            case "minecraft:iron_pickaxe"->16;
             case "minecraft:raw_iron"->3;
             case "minecraft:copper_ingot"->2;
             case "minecraft:raw_copper","minecraft:redstone"->1;

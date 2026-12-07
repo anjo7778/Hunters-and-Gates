@@ -23,7 +23,9 @@ jobs:
   native-modern:
     if: ${{ !inputs.journeys_only }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # Both original native suites and both profile-isolation checks run in
+    # sequence. Leave host time for restoration; native test budgets stay fixed.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -64,6 +66,7 @@ jobs:
           from pathlib import Path
           import shutil
           import json
+          import hashlib
           def retain_weapon_funds(source, destination):
               limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
                         "retained_bytes": 256 * 1024, "retained_lines": 64}
@@ -116,6 +119,29 @@ jobs:
               return report
 
           destination = Path('addon/build/modern-native-evidence')
+          # The fixture already writes the original trace and movement tail on
+          # success or failure. Retain its exact bytes alongside the native XML.
+          full_shop = Path('addon/build/gametest-world/development-journey-evidence/full-shop-development.json')
+          full_shop_limit = 64 * 1024 * 1024
+          full_shop_retention = {
+              'kind': 'original_full_shop_receipt_retention_v1',
+              'scope': 'Diagnostic preservation; native assertions and XML determine acceptance',
+              'source': str(full_shop), 'limit_bytes': full_shop_limit,
+              'status': 'missing_or_linked',
+          }
+          if full_shop.is_file() and not full_shop.is_symlink():
+              full_shop_retention['original_bytes'] = full_shop.stat().st_size
+              with full_shop.open('rb') as stream:
+                  data = stream.read(full_shop_limit + 1)
+              if 0 < len(data) <= full_shop_limit:
+                  name = 'full-shop-development.json'
+                  (destination / name).write_bytes(data)
+                  full_shop_retention.update(status='retained_original', file=name,
+                                             bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+              else:
+                  full_shop_retention['status'] = 'empty_or_exceeds_64_MiB_diagnostic_bound'
+          (destination / 'full-shop-retention.json').write_text(
+              json.dumps(full_shop_retention, indent=2) + '\n', encoding='utf-8')
           funds_retention = {}
           for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
               for name in ('terrain-cost.json', 'coarse-survey-cost.json'):

@@ -64,7 +64,9 @@ REVIEWED_MIXIN_DECLARATIONS.update({
     "huntersgates.dungeons.mixins.json": {"config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
 })
 RECEIPT = "release.json"
-MAX_JAR = 20 * 1024 * 1024
+# Includes the audited addon, required native provider and complete source companion.
+# Expanded-size, entry-count and provider/content limits remain independent.
+MAX_JAR = 24 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")

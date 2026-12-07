@@ -1,6 +1,7 @@
 """Collect bounded, scrubbed addon test evidence without worlds or dependency JARs."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,7 @@ SOCIETY_TESTS = {
     "city_development_supplier_return": "NativeSocietyDevelopmentSupplierReturnGameTests",
     "city_development_raised_origin": "NativeSocietyDevelopmentRaisedOriginGameTests",
     "city_development_occupied_cell": "NativeSocietyDevelopmentOccupiedCellGameTests",
+    "city_development_occupied_bar": "NativeSocietyDevelopmentOccupiedBarGameTests",
     "city_service_discovery": "NativeSocietyCityServiceDiscoveryGameTests",
     "workshop_pickup": "NativeSocietyWorkshopPickupGameTests",
     "city_property_exit": "NativeSocietyPropertyExitGameTests",
@@ -137,6 +139,47 @@ def counts(files: list[Path]) -> dict:
     return result
 
 
+def retain_full_shop_diagnostic(build: Path, output: Path, source_commit: str | None) -> dict:
+    """Preserve opaque original diagnostics without granting native acceptance."""
+    relative = Path("gametest-world/development-journey-evidence/full-shop-development.json")
+    source = build / relative
+    target = output / "full-shop-development.json"
+    output.mkdir(parents=True, exist_ok=True)
+    # An unavailable current source must not leave an older receipt at this name.
+    if target.is_symlink() or target.is_file():
+        target.unlink()
+    limit = 64 * 1024 * 1024
+    report = {
+        "kind": "original_full_shop_receipt_retention_v1",
+        "scope": "Diagnostic preservation; native assertions and XML determine acceptance",
+        "source": (Path("addon/build") / relative).as_posix(),
+        "source_commit": source_commit,
+        "limit_bytes": limit,
+        "status": "missing",
+    }
+    if source.is_symlink():
+        report["status"] = "linked"
+    elif source.is_file():
+        report["original_bytes"] = source.stat().st_size
+        if report["original_bytes"] == 0:
+            report["status"] = "empty"
+        elif report["original_bytes"] > limit:
+            report["status"] = "oversized"
+        else:
+            with source.open("rb") as stream:
+                data = stream.read(limit + 1)
+            if not data:
+                report["status"] = "empty"
+            elif len(data) > limit:
+                report["status"] = "oversized"
+            else:
+                target.write_bytes(data)
+                report.update(status="retained_original", file=target.name,
+                              bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+    (output / "full-shop-retention.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def collect(root: Path) -> dict:
     build = root / "addon" / "build"
     output = root / "test-results" / "powers"
@@ -192,6 +235,7 @@ def collect(root: Path) -> dict:
                 result["population_benchmark"] = benchmark
                 (output / "population-benchmark.json").write_text(
                     json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
+    retain_full_shop_diagnostic(build, output, result["commit"])
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

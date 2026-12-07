@@ -171,6 +171,11 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
                 fixture.state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
                 physical.invoke(null,level,fixture.state,worker,body);
                 var path=body.getNavigation().getPath();var actualTarget=path==null?null:path.getTarget();admittedRoute=pathSummary(path);
+                com.mojang.logging.LogUtils.getLogger().info("HG_DEVELOPMENT_SUPPORTED_ROUTE_SELECTION {}",
+                        diagnostics()+"/queryPosition="+queryPosition+"/poseUnchanged="+body.position().equals(queryPosition)
+                                +"/nodesSupported="+(path!=null&&supported(path))+"/floorY="+(target.groundY()+1)
+                                +"/targetInFootprint="+(actualTarget!=null&&target.footprint().contains(actualTarget.getX(),actualTarget.getZ()))
+                                +"/escrow="+project.escrow()+"/expectedEscrow="+escrow+"/cargo="+cargoCount());
                 helper.assertTrue(actualTarget!=null&&exactPath(path,actualTarget)&&supported(path)
                         &&actualTarget.getY()==target.groundY()+1&&target.footprint().contains(actualTarget.getX(),actualTarget.getZ())
                         &&body.position().equals(queryPosition)&&project.cursor()==PREFIX&&project.escrow()==escrow&&cargoCount()==4,

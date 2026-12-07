@@ -151,14 +151,15 @@ public final class CityDevelopment {
         state.changed();return true;
     }
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
-        if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body)return false;
+        if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body){DevelopmentFloorApproach.clear(body);return false;}
         var p=state.development;var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(plan==null||!eligible(state,worker,state.business(p.supplier)))return false;
-        if(!worker.destination.isEmpty()){body.getNavigation().stop();return true;}
+        if(plan==null||!eligible(state,worker,state.business(p.supplier))){DevelopmentFloorApproach.clear(body);return false;}
+        if(!worker.destination.isEmpty()){DevelopmentFloorApproach.clear(body);body.getNavigation().stop();return true;}
         var target=plan.facility(p.facility).orElse(null);var source=plan.facility(p.supplier).orElse(null);
-        if(target==null||!sourceReady(level,state,source))return true;
+        if(target==null||!sourceReady(level,state,source)){DevelopmentFloorApproach.clear(body);return true;}
         var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
         if(returnCargo(p,steps)){
+            DevelopmentFloorApproach.clear(body);
             if(!worker.location.equals(source.id()))return true;
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
@@ -173,6 +174,7 @@ public final class CityDevelopment {
             return CityRepairCrew.navigate(level,worker,body,source,pos);
         }
         if(p.cargoCount==0){
+            DevelopmentFloorApproach.clear(body);
             if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0)return true;
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
@@ -185,9 +187,9 @@ public final class CityDevelopment {
             }
             return CityRepairCrew.navigate(level,worker,body,source,pos);
         }
-        if(!worker.location.equals(p.anchor)||p.cursor>=steps.size()&&p.repairIndex<0)return true;
+        if(!worker.location.equals(p.anchor)||p.cursor>=steps.size()&&p.repairIndex<0){DevelopmentFloorApproach.clear(body);return true;}
         var step=steps.get(workIndex(p));
-        if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString()))return true;
+        if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString())){DevelopmentFloorApproach.clear(body);return true;}
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,step.position())){
             // Keep an actual jump under native movement ownership. A body
@@ -195,6 +197,7 @@ public final class CityDevelopment {
             // existing positioned component before its first physics tick.
             if(!body.onGround()&&(Math.abs(body.getY()-body.getBlockY())>=.01||body.getDeltaMovement().lengthSqr()!=0
                     ||!CityLifeService.safeSpawn(level,body.blockPosition(),body)))return true;
+            DevelopmentFloorApproach.clear(body);
             body.getNavigation().stop();body.getLookControl().setLookAt(step.position().getX()+.5,step.position().getY()+.5,step.position().getZ()+.5);
             long tick=level.getGameTime();var company=state.business(source.id());
             if(tick<=p.lastBuildTick||p.lastBuildTick>=0&&tick-p.lastBuildTick<20||company.cash>=CityLifeState.MAX_MONEY
@@ -209,7 +212,7 @@ public final class CityDevelopment {
             }
             return true;
         }
-        navigate(level,body,target,step.position());return true;
+        navigate(level,body,target,step.position(),p);return true;
     }
     private static int workIndex(DevelopmentProject project){return project.repairIndex>=0?project.repairIndex:project.cursor;}
     private static boolean returnCargo(DevelopmentProject project,List<DevelopmentBlueprint.Step> steps){
@@ -249,23 +252,62 @@ public final class CityDevelopment {
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
     }
     private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        navigate(level,body,target,block,null);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project){
         // Native ground navigation cannot update a path during a jump. A
         // temporary null query must not retire an already committed route.
         if(!body.onGround())return;
-        BlockPos best=workStance(level,body,target,block);
-        if(best!=null){
-            // A native reachability query updates its cached target, but does
-            // not replace the path already being followed. Retire that old
-            // route before the existing movement owner requests this stance.
-            var path=body.getNavigation().getPath();
-            if(path!=null&&!path.getTarget().equals(best))body.getNavigation().stop();
-            HunterCityTravel.navigateTransit(level,body,best,WORK_ARRIVAL_RADIUS);
-            // The travel owner may perform another native query. Admit only
-            // its actual installed path, after its original traffic and
-            // loaded-terrain guards have run on this same server thread.
-            var installed=body.getNavigation().getPath();
-            if(installed!=null&&!supportedPath(level,body,installed))body.getNavigation().stop();
-        }else body.getNavigation().stop();
+        if(!loaded(level,target)){DevelopmentFloorApproach.clear(body);body.getNavigation().stop();return;}
+        var approach=DevelopmentFloorApproach.current(body,project,target,block);
+        boolean reconsider=approach==null||approach.destination()==null;
+        if(approach!=null&&approach.destination()!=null){
+            if(approach.arrived(body))reconsider=true;
+            else if(travelToWork(level,body,approach.destination()))return;
+            else{approach.invalidate();reconsider=true;}
+        }
+        // Keep an admitted intermediate endpoint through ordinary updates.
+        // Final-stance searches resume at actual intermediate arrival, while
+        // an invalid native route causes only a bounded floor-route replan.
+        if(reconsider){
+            BlockPos best=workStance(level,body,target,block);
+            if(best!=null){
+                if(approach!=null)approach.finishAt(best);
+                if(travelToWork(level,body,best))return;
+                if(approach!=null)approach.invalidate();
+            }
+        }
+        if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
+        BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false),path->supportedPath(level,body,path));
+        if(best==null){body.getNavigation().stop();return;}
+        if(!travelToWork(level,body,best))approach.invalidate();
+    }
+    private static boolean travelToWork(ServerLevel level,Villager body,BlockPos destination){
+        // A reachability query updates native target caching without replacing
+        // the active route. Installation still belongs to the travel owner.
+        if(!CityLifeService.safeSpawn(level,destination,body)){body.getNavigation().stop();return false;}
+        var path=body.getNavigation().getPath();
+        if(path!=null&&(!exactPath(path,destination)||!supportedPath(level,body,path)))body.getNavigation().stop();
+        HunterCityTravel.navigateTransit(level,body,destination,WORK_ARRIVAL_RADIUS);
+        var installed=body.getNavigation().getPath();
+        if(installed!=null){
+            if(exactPath(installed,destination)&&supportedPath(level,body,installed))return true;
+            body.getNavigation().stop();return false;
+        }
+        if(body.distanceToSqr(Vec3.atBottomCenterOf(destination))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)return true;
+        // Classify the existing travel owner's traffic/chunk holds without
+        // selecting another path or retiring a still legitimate endpoint.
+        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),Vec3.atBottomCenterOf(destination)))return true;
+        int minX=Math.min(body.getBlockX(),destination.getX())-8,maxX=Math.max(body.getBlockX(),destination.getX())+8;
+        int minZ=Math.min(body.getBlockZ(),destination.getZ())-8,maxZ=Math.max(body.getBlockZ(),destination.getZ())+8;
+        if(maxX-minX>256||maxZ-minZ>256)return true;
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
+            if(!level.hasChunk(x,z))return true;
+        return false;
+    }
+    private static boolean exactPath(net.minecraft.world.level.pathfinder.Path path,BlockPos destination){
+        return path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null
+                &&path.getEndNode().asBlockPos().equals(destination);
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
         if(!loaded(level,target))return null;
@@ -276,6 +318,15 @@ public final class CityDevelopment {
         if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
                 &&attended)return feet;
         if(!body.onGround())return null;
+        for(var pos:workCandidates(level,body,target,block,attended)){
+            // A wall top can support a body and see the work yet have no
+            // stairs. Partial native paths cannot authorize that work stance.
+            var path=body.getNavigation().createPath(pos,0);
+            if(path!=null&&exactPath(path,pos)&&supportedPath(level,body,path))return pos;
+        }
+        return null;
+    }
+    private static List<BlockPos> workCandidates(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,boolean attended){
         var candidates=new ArrayList<BlockPos>();
         // Corner work can be attended from an interior diagonal floor even
         // when the cardinal lines contain walls or exterior forecourts.
@@ -294,14 +345,7 @@ public final class CityDevelopment {
             candidates.add(pos);
         }
         candidates.sort(Comparator.comparingDouble(pos->body.distanceToSqr(Vec3.atBottomCenterOf(pos))));
-        for(var pos:candidates){
-            // A wall top can support a body and see the work yet have no
-            // stairs. Partial native paths cannot authorize that work stance.
-            var path=body.getNavigation().createPath(pos,0);
-            if(path!=null&&path.canReach()&&path.getTarget().equals(pos)&&path.getEndNode()!=null
-                    &&path.getEndNode().asBlockPos().equals(pos)&&supportedPath(level,body,path))return pos;
-        }
-        return null;
+        return candidates;
     }
     private static boolean supportedPath(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
         // Native pathfinding permits a jump onto a narrow iron-bar post.

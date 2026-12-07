@@ -96,6 +96,8 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         int priorCursor,priorCargo;
         double walked,largestStep;
         boolean armed,stopping,finished;
+        long lastProgressTick=-1;
+        int progressRecords;
 
         Scenario(MinecraftServer server) throws Exception {
             this.server=server;level=server.overworld();bootTime=level.getGameTime();
@@ -115,6 +117,8 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             report.put("scope","Authored finite full-shop input; normal stop/reopen of partial project and unpaid cargo; exact loaded infrastructure view reattachment only");
             report.put("placements",placements);
             check(!Files.exists(directory.resolve(stage+"-result.json")),"A process may not overwrite a prior result");
+            if(stage.equals("checkpoint"))for(String name:List.of("checkpoint-progress.jsonl","checkpoint-movement-latest.json","checkpoint-movement-latest.tmp"))
+                check(!Files.exists(directory.resolve(name)),"Fresh progress evidence refuses an earlier run's file: "+name);
         }
 
         @SuppressWarnings("unchecked") void prepare(GameTestHelper helper) {
@@ -145,6 +149,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             try {
                 check(server.tickRateManager().tickrate()==20F,"Native clock rate remains 20 TPS");
                 if(stage.equals("checkpoint")) {
+                    checkpointProgress(false,null);
                     check(!(boolean)value(journey,"closed"),"Original journey cleanup did not replace active owners");
                     project=state.development();
                     if(project==null||project.cursor()!=2||cargo()!=17||number(journey,"pickups")!=2)return;
@@ -344,8 +349,88 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             for(var payment:commerce.payments())total=Math.addExact(total,payment.amount);for(var order:commerce.orders())if(order.status==CommerceState.OrderStatus.WORKING)total=Math.addExact(total,order.fee);
             for(var contract:commerce.contracts())total=Math.addExact(total,contract.escrow);return Math.addExact(total,commerce.insuranceReserve());
         }
+        /** Persist observations during the original ordinary run, because a
+         * host timeout cannot execute fixture cleanup or normal-stop receipts.
+         * Reuse the existing 256-row movement ring; never call its observer,
+         * request a path, move a body, or change a gameplay owner. */
+        @SuppressWarnings("unchecked") void checkpointProgress(boolean forceCapture,Throwable failure)throws Exception{
+            if(!stage.equals("checkpoint")||journey==null)return;
+            var actual=(Villager)value(journey,"body");long now=level.getGameTime();
+            if(!forceCapture&&(actual==null||now%100!=0||now==lastProgressTick))return;
+            if(progressRecords>=512)throw new java.io.IOException("Fresh restart progress exceeded its bounded record count");
+            var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("run",run);row.put("stage",stage);
+            row.put("tick",now);row.put("event",forceCapture?"existing_failure":"ordinary_progress");
+            if(failure!=null)row.put("failure",failure.toString());
+            try{row.put("journey_diagnostics",call(journey,"diagnostics"));}
+            catch(Exception|Error diagnosticFailure){row.put("journey_diagnostic_error",diagnosticFailure.toString());}
+            var current=state==null?null:state.development();
+            row.put("project",current==null?Map.of("present",false):Map.of("present",true,"cursor",current.cursor(),
+                    "cargo",number(current,"cargoCount"),"cargo_item",value(current,"cargoItem"),"escrow",current.escrow(),
+                    "worker",String.valueOf(current.worker()),"last_build_tick",number(current,"lastBuildTick")));
+            row.put("body",actual==null?Map.of("present",false):Map.of("present",true,"id",actual.getUUID().toString(),
+                    "position",List.of(actual.getX(),actual.getY(),actual.getZ()),"on_ground",actual.onGround(),
+                    "alive",actual.isAlive(),"removed",actual.isRemoved(),"passenger",actual.isPassenger(),
+                    "no_ai",actual.isNoAi(),"no_gravity",actual.isNoGravity(),"published_lookup",level.getEntity(actual.getUUID())==actual));
+            row.put("players",players.stream().map(player->Map.of("id",player.getUUID().toString(),
+                    "position",List.of(player.getX(),player.getY(),player.getZ()),"alive",player.isAlive(),
+                    "removed",player.isRemoved(),"spectator",player.isSpectator())).toList());
+            var fixturePlan=(InfrastructurePlan)value(journey,"plan");
+            row.put("saved_utility_observations",fixturePlan.powerFacilities().stream().map(facility->Map.of(
+                    "facility",facility.id(),"power_mask",state.municipalPowerObservation(facility.id()),
+                    "water",state.municipalWaterObservation(facility.id()))).toList());
+            var civic=(InfrastructurePlan.Facility)value(journey,"civic");var feeds=new ArrayList<Map<String,Object>>();
+            for(var cell:MunicipalPowerFixtures.cells(civic)){
+                var position=cell.position();var saved=new LinkedHashMap<String,Object>();
+                saved.put("position",List.of(position.getX(),position.getY(),position.getZ()));saved.put("bit",cell.bit());
+                saved.put("expected",BuiltInRegistries.BLOCK.getKey(cell.block()).toString());
+                var chunk=level.getChunkSource().getChunkNow(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+                saved.put("loaded",chunk!=null);
+                if(chunk!=null){var block=chunk.getBlockState(position);saved.put("actual",block.toString());saved.put("exact_fixture_block",block.is(cell.block()));}
+                feeds.add(saved);
+            }
+            row.put("government_feed_cells",feeds);
+            var tail=(Collection<Map<String,Object>>)value(journey,"movementTail");
+            if(tail.size()>256)throw new java.io.IOException("Original movement-ring bound changed");
+            var observations=List.copyOf(tail);
+            row.put("movement_rows",observations.size());
+            if(!observations.isEmpty()){
+                var latest=observations.getLast();var compact=new LinkedHashMap<String,Object>();
+                for(String key:List.of("tick","entity_tick","position","preceding_observed_position","observed_tick_displacement", "delta_movement",
+                        "on_ground","yaw","jumping","forward_input","strafe_input","fall_distance","native_profession","job","routine",
+                        "work_target","navigation_done","native_cache_target","move_control","brain_walk_target","brain_look_target",
+                        "brain_cannot_reach_since","brain_job_site","underfoot","feet_cell","nearby_collision_entity_count"))
+                    if(latest.containsKey(key))compact.put(key,latest.get(key));
+                for(String key:List.of("navigation_path","brain_path"))if(latest.get(key) instanceof Map<?,?> path){
+                    var summary=new LinkedHashMap<Object,Object>(path);summary.remove("nodes");compact.put(key,summary);
+                }
+                row.put("latest_original_movement",compact);
+            }
+            var gson=new GsonBuilder().create();String line=gson.toJson(row)+"\n";
+            if(line.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>16*1024)
+                throw new java.io.IOException("Fresh restart progress row exceeded 16KiB");
+            var snapshot=new LinkedHashMap<String,Object>(row);snapshot.put("last_native_movement_ticks",observations);
+            snapshot.put("observation_scope","Existing Journey ring plus read-only body/player and already-loaded feed state; no path search or observation refresh");
+            String full=gson.toJson(snapshot)+"\n";
+            if(full.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>32*1024*1024)
+                throw new java.io.IOException("Fresh restart movement receipt exceeded 32MiB");
+            var temporary=directory.resolve("checkpoint-movement-latest.tmp");
+            Files.writeString(temporary,full,StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING,StandardOpenOption.WRITE);force(temporary);
+            Files.move(temporary,directory.resolve("checkpoint-movement-latest.json"),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            var journal=directory.resolve("checkpoint-progress.jsonl");
+            if(progressRecords==0)Files.writeString(journal,line,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+            else Files.writeString(journal,line,StandardOpenOption.APPEND,StandardOpenOption.WRITE);
+            force(journal);lastProgressTick=now;progressRecords++;
+            com.mojang.logging.LogUtils.getLogger().info("HG_DEVELOPMENT_RESTART_PROGRESS {}",line.strip());
+        }
+
         void writeReport()throws Exception{var path=directory.resolve(stage+"-result.json");Files.writeString(path,new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");force(path);}
-        void fail(Throwable failure){if(finished)return;stopping=true;failure.printStackTrace();try{report.put("status","failed");report.put("failure",failure.toString());report.put("failed_time",level.getGameTime());writeReport();}catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);}Runtime.getRuntime().halt(74);}
+        void fail(Throwable failure){
+            if(finished)return;stopping=true;failure.printStackTrace();
+            try{checkpointProgress(true,failure);}catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);evidenceFailure.printStackTrace();}
+            try{report.put("status","failed");report.put("failure",failure.toString());report.put("failed_time",level.getGameTime());writeReport();}
+            catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);}
+            Runtime.getRuntime().halt(74);
+        }
     }
 
     private static Object value(Object target,String name)throws Exception{var field=target.getClass().getDeclaredField(name);field.setAccessible(true);return field.get(target);}

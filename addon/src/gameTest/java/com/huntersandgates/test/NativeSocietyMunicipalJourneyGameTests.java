@@ -41,7 +41,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalJourneyGameTests {
-    private static final int NATIVE_CYCLE_TICKS = 24_000, JOURNEY_TICKS = 2_400;
+    static final int NATIVE_CYCLE_TICKS = 24_000, JOURNEY_TICKS = 2_400;
     private NativeSocietyMunicipalJourneyGameTests() {}
 
     @GameTest(template = "empty", batch = "huntersgates_municipal_water_journey",
@@ -50,7 +50,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         new Journey(helper).start();
     }
 
-    private static final class Journey implements AutoCloseable {
+    static final class Journey implements AutoCloseable {
+        final boolean repairRestart;
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
@@ -84,7 +85,12 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         boolean closed, passed, roadsInstalled;
         String lastStage = "preparation";
 
-        Journey(GameTestHelper helper) throws Exception {
+        Journey(GameTestHelper helper) throws Exception { this(helper, false); }
+
+        /** Fresh-only finite repair inputs; the original water scenario keeps its unchanged constructor.
+         * A restart never calls either constructor or rebuilds these native owners. */
+        Journey(GameTestHelper helper, boolean repairRestart) throws Exception {
+            this.repairRestart = repairRestart;
             this.helper = helper;
             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false);
             level = society.level; state = society.state;
@@ -116,7 +122,10 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 destinationStock = (BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(civic));
                 helper.assertTrue(sourceStock != null && destinationStock != null, "Both original native barrels exist");
                 sourceStock.clearContent(); destinationStock.clearContent();
-                sourceStock.setItem(0, new ItemStack(Items.WATER_BUCKET));
+                if (repairRestart) {
+                    sourceStock.setItem(0, new ItemStack(Items.SMOOTH_QUARTZ));
+                    destinationStock.setItem(0, new ItemStack(Items.IRON_DOOR));
+                } else sourceStock.setItem(0, new ItemStack(Items.WATER_BUCKET));
                 sourceStock.setItem(4, new ItemStack(Items.GOLD_INGOT, 5));
                 tank = MunicipalWaterFixtures.cells(civic).stream().filter(c -> c.block() == Blocks.WATER_CAULDRON).findFirst().orElseThrow().position();
                 helper.assertTrue(MunicipalRepairSupply.locker(civic).distSqr(tank) > 144,
@@ -223,6 +232,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         }
 
         void start() {
+            if (repairRestart) throw new IllegalStateException("Repair restart owns its separate checkpoint observer");
             NativeFixtureReadiness.run(helper, "municipal_water_walking_journey",
                     () -> NativeFixtureReadiness.ready(level, chunks, source.groundY() + 1)
                             && com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())
@@ -231,7 +241,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                     this::close, this::diagnostics);
         }
 
-        private void publish() throws ReflectiveOperationException {
+        void publish() throws ReflectiveOperationException {
             helper.assertTrue(worker.gold() == 0 && worker.trip() == null && worker.destination().isEmpty()
                     && worker.location().equals(source.id()), "Initial engineer and conserved zero-fare budget survive real native preparation");
             var quote = TransportService.quote(level.getServer(), source.id(), civic.id(), worker.gold(), Set.of(Mode.WALK));
@@ -539,7 +549,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
-                evidence.put("passed", passed); evidence.put("scope", "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
+                evidence.put("passed", passed); evidence.put("scope", repairRestart ? "Fresh-only original-template repair street; a failed constructor is not restart evidence" : "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());
                 evidence.put("route", path == null ? "" : path.fingerprint()); evidence.put("route_distance", path == null ? 0 : path.distance());
                 evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());

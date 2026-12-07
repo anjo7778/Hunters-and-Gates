@@ -56,6 +56,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -902,6 +903,78 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         void invalidateAltarGroundTransition(String reason,long now){
             groundInvalidations++;altarGroundTransition=null;altarGroundPath.clear();groundRecoveryRequired=true;altarGroundWait(reason,now);
         }
+        boolean continueNativeRecoveryInput(long now){
+            if(nativeMotionObservation==null)return true;
+            // Consume once even on refusal. Never accumulate displacement or replay an older native tick.
+            var motion=nativeMotionObservation.consumeNativeMotion();if(motion==null)return true;
+            var before=motion.before();var after=motion.after();
+            // Only the observed supported horizontal push needs a client input. Noncandidate
+            // frames retain the original downward projection/fall path, including its guards.
+            if(before.position().equals(after.position())||!before.onGround()||!after.onGround()
+                    ||before.position().y!=after.position().y)return true;
+            var current=nativeMotionObservation.currentNativeState();
+            var player=hunter.player;String refusal="";
+            if(current==null||!before.finite()||!after.finite()||!current.finite())refusal="unavailable_or_nonfinite_native_state";
+            else if(!before.player().equals(player.getUUID())||!after.player().equals(before.player())||!current.player().equals(before.player())
+                    ||!before.dimension().equals(dungeon.dimension())||!after.dimension().equals(before.dimension())
+                    ||!current.dimension().equals(before.dimension())||player.serverLevel()!=dungeon
+                    ||dungeon.getEntity(player.getUUID())!=player)refusal="different_native_identity_or_dimension";
+            else if(before.gameTime()!=now||after.gameTime()!=now||current.gameTime()!=now
+                    ||before.playerTick()!=after.playerTick()||current.playerTick()!=after.playerTick()
+                    ||before.connectionTick()!=after.connectionTick()||current.connectionTick()!=after.connectionTick()+1)
+                refusal="stale_native_tick";
+            else if(before.awaitingTeleport()||after.awaitingTeleport()||current.awaitingTeleport()
+                    ||before.teleportId()!=after.teleportId()||current.teleportId()!=after.teleportId()
+                    ||player.isChangingDimension())refusal="pending_or_intervening_native_teleport";
+            else if(before.receivedMoves()!=after.receivedMoves()||current.receivedMoves()!=after.receivedMoves()
+                    ||before.knownMoves()!=after.knownMoves()||current.knownMoves()!=current.receivedMoves())
+                refusal="intervening_native_movement_packet";
+            else if(!current.position().equals(before.position())||!current.delta().equals(after.delta())
+                    ||!before.firstGood().equals(before.position())||!before.lastGood().equals(before.position())
+                    ||!after.firstGood().equals(before.position())||!after.lastGood().equals(before.position())
+                    ||!current.firstGood().equals(before.position())||!current.lastGood().equals(before.position())
+                    ||current.onGround()!=after.onGround())
+                refusal="native_rewind_no_longer_matches";
+            else if(!groundRecoveryRequired||altarGroundTransition!=null||altarFallRecovery!=null
+                    ||!player.isAlive()||player.isRemoved()||player.isPassenger()||player.isSleeping()
+                    ||player.noPhysics||player.isNoGravity())refusal="original_recovery_or_native_body_unavailable";
+            if(!refusal.isEmpty()){
+                nativeMotionObservation.input(now,motion,current,null,false,false,refusal);return false;
+            }
+            // Ordinary defense may aim without selecting an attack. Do not submit that
+            // sample or reset its aim; its otherwise fresh body retains original recovery.
+            if(before.yaw()!=after.yaw()||current.yaw()!=after.yaw()
+                    ||before.pitch()!=after.pitch()||current.pitch()!=after.pitch()){
+                nativeMotionObservation.input(now,motion,current,null,false,false,"native_or_fixture_aim_changed");return true;
+            }
+            var displacement=after.position().subtract(before.position());
+            if(displacement.length()>4+ALTAR_SUPPORT_EPS||altarGroundSupport(before.position())==null
+                    ||altarGroundSupport(after.position())==null
+                    ||!clearAltarVolume(player,altarGroundBox(before.position()).expandTowards(displacement))){
+                nativeMotionObservation.input(now,motion,current,null,false,false,"original_room_support_or_block_volume_refused");return false;
+            }
+            // The connection's tick reset the player to Pre after native PlayerTick.Post.
+            // Forward that literal Post position through normal movement admission; never
+            // teleport, clear a pending acknowledgement, change velocity or force acceptance.
+            // The unchanged recovery below still requires the original pickable-body clearance.
+            try{
+                player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(
+                    after.position().x,after.position().y,after.position().z,after.onGround()));
+            }catch(RuntimeException failure){
+                nativeMotionObservation.input(now,motion,current,nativeMotionObservation.currentNativeState(),true,false,"native_handler_exception");
+                throw failure;
+            }
+            var admitted=nativeMotionObservation.currentNativeState();
+            boolean accepted=admitted!=null&&admitted.finite()&&admitted.player().equals(current.player())
+                &&admitted.dimension().equals(current.dimension())&&admitted.gameTime()==now
+                &&admitted.playerTick()==current.playerTick()&&admitted.connectionTick()==current.connectionTick()
+                &&!admitted.awaitingTeleport()&&admitted.teleportId()==current.teleportId()
+                &&admitted.receivedMoves()==current.receivedMoves()+1&&admitted.knownMoves()==current.knownMoves()
+                &&admitted.position().equals(after.position())&&admitted.lastGood().equals(after.position())
+                &&admitted.onGround()==after.onGround();
+            nativeMotionObservation.input(now,motion,current,admitted,true,accepted,accepted?"native_packet_admitted":"native_packet_refused");
+            return accepted;
+        }
         boolean recoverAltarGroundStart(long now,String kind)throws Exception{
             beginGroundRecoveryObservation(now,altarFallRecovery==null?kind:"pending_supported_fall");
             try{
@@ -1403,7 +1476,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             if(defendOriginalAltarOverlap(now))return;
             if(altarGroundTransition!=null){advanceAltarGroundTransition(now);return;}
-            if(altarFallRecovery!=null||groundRecoveryRequired){recoverAltarGroundStart(now,"recovery_projection");return;}
+            if(altarFallRecovery!=null||groundRecoveryRequired){
+                if(altarFallRecovery==null&&!continueNativeRecoveryInput(now))return;
+                recoverAltarGroundStart(now,"recovery_projection");return;
+            }
             if(!DivineAltars.isOpen(god)){
                 if(now%2!=0)return;
                 var altars=originalLiveAltars(god);var choice=altarApproach(god,altars);

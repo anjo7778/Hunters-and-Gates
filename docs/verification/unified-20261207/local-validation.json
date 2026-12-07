@@ -134,5 +134,8 @@
   },
   "main_promotion": false,
   "published_release": false,
-  "managed_pack_activation": false
+  "managed_pack_activation": false,
+  "uploaded_equivalent_source_commit": "225d04a8b25f188b439fe94267090ef26cb7b46a",
+  "source_equivalence_record": "uploaded-source-map.json",
+  "identity_note": "Tests ran at the original local source_commit. The uploaded equivalent has the identical complete content tree; hosted checks must still use their actual GitHub candidate identity."
 }

@@ -9,13 +9,18 @@ accepted main Food/Credits, the existing Monarch/NPC progression, Phase 8,
 paid transport and shared system owners. Independent feature branches, player
 worlds and active pack pins are unchanged.
 
-Executable source `109bdeb025964a9bf7576a75f5e8412eb7157218` passed a clean local
+Local executable checkpoint `109bdeb025964a9bf7576a75f5e8412eb7157218` passed a clean local
 build, all 1,469 Java tests, all 1,359 Python checks and 53 selected native
 regressions (42 intelligence plus 11 Iron/Frost/transport cases). Production,
 native-test and client-test sources compile; the actual JAR passed strict
 archive/provider inspection. The native run is filtered diagnosis, not full
 acceptance. See the committed [local validation record](docs/verification/unified-20261207/local-validation.json)
 and [original native XML](docs/verification/unified-20261207/native-focused.xml).
+The authenticated GitHub upload reissued commit metadata. Uploaded executable
+source `225d04a8b25f188b439fe94267090ef26cb7b46a` has the identical content tree;
+[the source map](docs/verification/unified-20261207/uploaded-source-map.json) retains
+every local/uploaded identity and verified ordered parent. Local test evidence
+keeps its original identity; hosted acceptance must qualify the actual PR merge.
 
 Schema 12 preserves both historical schema-10 layouts and schema 11 while
 separating native observation/delivery/departure ticks from ecology dates. The

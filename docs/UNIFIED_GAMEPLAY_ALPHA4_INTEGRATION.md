@@ -7,7 +7,12 @@ source, monster intelligence and native NPC locomotion alongside accepted main
 Food/Credits, the existing Monarch/NPC progression and Phase 8 baseline. Frozen
 executable source **`109bdeb025964a9bf7576a75f5e8412eb7157218`**, tree
 `9dc890704d8a627457513d047f00f657280038d2`, was clean throughout local validation.
-The following documentation/evidence commit does not alter executable source.
+The following documentation/evidence commits do not alter executable source.
+The authenticated upload reissued Git commit metadata: uploaded executable
+commit `225d04a8b25f188b439fe94267090ef26cb7b46a` has the identical complete
+content tree. The [source map](verification/unified-20261207/uploaded-source-map.json)
+records every verified file-tree and ordered-parent mapping. Local results keep
+their original source identity; they do not become hosted acceptance receipts.
 
 | Local check | Result on that source |
 | --- | --- |

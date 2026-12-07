@@ -282,6 +282,88 @@ public final class NativeSocietyMonarchLineageGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = "huntersgates_monarch_judgment_aid_research", timeoutTicks = 240)
+    public static void paidJudgmentEarnsAidResearchButCannotAidWithoutCertificate(GameTestHelper helper) {
+        judgmentAidScene(helper, false);
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_monarch_judgment_aid_learned", timeoutTicks = 240)
+    public static void learnedJudgmentAidsActualWoundedAllyFromSharedVerdictReserve(GameTestHelper helper) {
+        judgmentAidScene(helper, true);
+    }
+
+    private static void judgmentAidScene(GameTestHelper helper, boolean learned) {
+        var scene = new Scene(helper, "sans");
+        scene.guard(() -> {
+            scene.setup();
+            var ability = scene.ability("monarch_judgment_domain");
+            scene.qualify(ability);
+            var portfolio = PowerProgression.get(scene.fixture.hunter).orElseThrow();
+            var progress = portfolio.families().get(scene.family);
+            var completed = new HashSet<>(progress.completed());
+            completed.add(MonarchLineages.VERDICT);
+            completed.add(MonarchLineages.GUARD);
+            completed.add(MonarchLineages.DISCIPLINE);
+            if (learned) completed.add(MonarchResearch.JUDGMENT_AID);
+            helper.assertTrue(SocietyPowerAccess.updatePortfolio(scene.fixture.hunter, portfolio.revision(),
+                    portfolio.progress(scene.family, new FamilyProgress(progress.earned(), completed, progress.evidence(),
+                            progress.legacyAbilities(), progress.lastOutcomeTick()))),
+                    "Explicit synthetic prerequisites isolate native research or benefit; this is not a natural earning journey");
+            helper.assertTrue(MonarchResearch.has(scene.fixture.hunter, MonarchResearch.JUDGMENT_AID) == learned,
+                    "The actual saved sovereign has exactly the expected learned privilege");
+            var ally = EntityType.WOLF.create(helper.getLevel());
+            helper.assertTrue(ally != null, "Create a real disposable native companion");
+            ally.setOwnerUUID(scene.fixture.hunter.getUUID());
+            ally.setTame(true, false);
+            ally.setNoAi(true);
+            ally.setNoGravity(true);
+            ally.setPos(scene.fixture.hunter.position().add(.8, 0, 2));
+            ally.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
+            ally.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+            ally.setHealth(1024);
+            scene.extras.add(ally);
+            helper.assertTrue(helper.getLevel().addFreshEntity(ally), "The native companion enters the actual field");
+            scene.cast(ability);
+            var source = scene.domain();
+            scene.observeJudgment(source, ally);
+            helper.assertTrue(MonarchJudgmentDomain.ownsPaidSource(scene.fixture.hunter, null),
+                    "The original native receipt authenticates the actual Judgment controller");
+            float[] wounded = {0};
+            var timeline = new java.util.TreeMap<Integer, Runnable>();
+            timeline.put(21, () -> {
+                scene.judgmentHarm(12, true, "An actual hostile damages the allied companion");
+                wounded[0] = ally.getHealth();
+            });
+            timeline.put(41, () -> {
+                helper.assertTrue(source.discharges() == 1 && source.returned() > 0,
+                        "The original field discharges one actual verdict");
+                double healing = ally.getHealth() - wounded[0];
+                helper.assertTrue(learned ? healing > 0 && healing <= 2.001 : Math.abs(healing) < .001,
+                        "Only learned paid Judgment may aid the exact wounded companion");
+                helper.assertTrue(Math.abs(scene.judgmentReceipts.remainingReturn() + source.returned()
+                                + (learned ? Math.min(2, scene.lastJudgmentHarm) : 0) - 32) < .001,
+                        "Aid spends the same finite return reserve");
+                if (!learned) {
+                    var evidence = scene.progress().evidence().get(MonarchResearch.JUDGMENT_AID);
+                    helper.assertTrue(evidence != null && evidence.outcomes() == 1
+                                    && !scene.progress().completed().contains(MonarchResearch.JUDGMENT_AID),
+                            "A real paid verdict earns evidence, not a free certificate");
+                }
+                scene.assertSavedEvidence();
+            });
+            timeline.put(61, () -> {
+                scene.judgmentHarm(12, true, "The same responsible attacker harms the companion again");
+                wounded[0] = ally.getHealth();
+            });
+            timeline.put(81, () -> {
+                helper.assertTrue(source.discharges() >= 2 && Math.abs(ally.getHealth() - wounded[0]) < .001,
+                        "A repeated attacker cannot spend another aid allowance in the same field");
+                scene.finish();
+            });
+            scene.judgmentTimeline(source, timeline, scene::finish);
+        });
+    }
+
     @GameTest(template = "empty", batch = "huntersgates_monarch_judgment_native", timeoutTicks = 240)
     public static void judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn(GameTestHelper helper) {
         var scene = new Scene(helper, "sans");

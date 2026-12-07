@@ -51,16 +51,22 @@ public final class PowerMasteryEvents {
     public static void damage(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,PowerEngine.StepLease lease,double actual,boolean wasHostile){
         if(lease==null)return;
         com.huntersandgates.families.sans.JudgmentTrialEvidence.damage(actor,target,lease,actual,wasHostile);
-        damage(actor,target,spec,lease.abilityId(),actual,wasHostile);
+        var tactics=com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_DOMAIN.equals(lease.abilityId())
+                &&com.huntersandgates.families.sans.MonarchJudgmentDomain.ownsPaidSource(actor,lease)
+                ?Set.of(Tactic.PAID_JUDGMENT_VERDICT):Set.<Tactic>of();
+        damage(actor,target,spec,lease.abilityId(),actual,wasHostile,tactics);
     }
     public static void damage(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,String source,double actual,boolean wasHostile){
-        if(actual<=0||!wasHostile||temporary(target))return;
+        damage(actor,target,spec,source,actual,wasHostile,Set.of());
+    }
+    private static void damage(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,String source,double actual,boolean wasHostile,Set<Tactic> validatedTactics){
+        if(!Double.isFinite(actual)||actual<=0||!wasHostile||temporary(target))return;
         Kind kind=switch(spec.type()){
             case EXTENSION->com.huntersandgates.platform.extensions.FamilyModules.damageKind(source,spec);
             case BEAM->Kind.BEAM;case CHAIN->Kind.CHAIN;case DOMAIN->Kind.DOMAIN;case SUMMON->Kind.SUMMON_ASSIST;
             case CONTROL,DEBUFF->Kind.CONTROL;default->Kind.HIT;
         };
-        outcome(actor,target,source,kind,actual,true);
+        outcome(actor,target,source,kind,actual,true,validatedTactics);
     }
     /** Only a live paid Frost guardian can witness its own real summon damage. */
     public static void frostGuardianDamage(LivingEntity actor,LivingEntity body,LivingEntity target,

@@ -29,7 +29,14 @@ public final class MonarchJudgmentRegistration {
                     || step.integer("pulse_ticks", 0) != 20 || step.integer("target_limit", 0) != 8)
                 throw new IllegalArgumentException("Judgment admits only its reviewed finite sovereign field");
         }
-        public boolean execute(FamilyExecution execution) { return execution.spawn(new MonarchJudgmentDomain(DOMAIN.get(), execution.level())); }
+        public boolean execute(FamilyExecution execution) {
+            var domain = new MonarchJudgmentDomain(DOMAIN.get(), execution.level());
+            if (!execution.spawn(domain)) return false;
+            // Preserve the existing core path; only the new specialization requires a positive native receipt.
+            com.huntersandgates.power.NativeCastCommits.afterCommit(execution.actor(), execution.lease(),
+                    receipt -> domain.admitPayment(execution, receipt));
+            return true;
+        }
         public boolean npcUseful(HunterEntity hunter, PowerCatalog.Step step) {
             var target = hunter.getTarget();
             return target != null && target.isAlive() && hunter.distanceToSqr(target) <= 49

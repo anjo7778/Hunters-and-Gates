@@ -29,6 +29,12 @@ public final class MonarchJudgmentRules {
     }
     public List<UUID> targets() { return List.copyOf(debts.keySet()); }
     public void retain(Set<UUID> visibleHostiles) { debts.keySet().retainAll(visibleHostiles); }
+    /** Aid consumes the very same source reserve; it cannot generate or refill retaliation. */
+    public boolean spendAid(double amount) {
+        if (!Double.isFinite(amount) || amount <= 0 || amount > 2 || amount > remainingReturn) return false;
+        remainingReturn = Math.max(0, remainingReturn - amount);
+        return true;
+    }
     public double remainingReturn() { return remainingReturn; }
     public void clear() { debts.clear(); }
 }

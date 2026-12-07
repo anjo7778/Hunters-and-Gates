@@ -27,6 +27,8 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
     private static final Map<LivingEntity, MonarchJudgmentDomain> ACTIVE = new WeakHashMap<>();
     private FamilyExecution source;
     private MonarchJudgmentRules receipts;
+    private final MonarchJudgmentAid aid = new MonarchJudgmentAid();
+    private boolean nativePaid, aidLearned;
     private PowerEffectEntity field;
     private int discharges;
     private double returned;
@@ -38,9 +40,47 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
         if (execution.hostiles(7, 1).isEmpty() || ACTIVE.size() >= 64 || ACTIVE.containsKey(execution.actor())) return false;
         source = execution;
         receipts = new MonarchJudgmentRules(MonarchLineages.has(execution.actor(), MonarchLineages.VERDICT));
+        aidLearned = com.huntersandgates.monarch.MonarchResearch.has(execution.actor(),
+                com.huntersandgates.monarch.MonarchResearch.JUDGMENT_AID);
         ACTIVE.put(execution.actor(), this);
         return true;
     }
+    /** Called only by the canonical native afterCommit callback installed by the handler. */
+    void admitPayment(FamilyExecution original, com.huntersandgates.power.NativeCastCommits.Receipt receipt) {
+        if (nativePaid || source == null || original == null || receipt == null || !isAddedToLevel() || !leaseValid()
+                || original.actor() != source.actor() || original.step() != source.step()
+                || ACTIVE.get(source.actor()) != this || !receipt.actorId().equals(source.actor().getUUID())
+                || receipt.level() != level() || !receipt.abilityId().equals(source.abilityId())
+                || !receipt.eventId().equals(source.lease().nativeCastIdentity()) || receipt.paidAmount() <= 0
+                || receipt.borrowed() || receipt.tick() != level().getGameTime()) return;
+        nativePaid = true;
+    }
+
+    public static boolean ownsPaidSource(LivingEntity actor, com.huntersandgates.platform.PowerEngine.StepLease lease) {
+        if (actor == null || actor.getServer() == null || !actor.getServer().isSameThread()) return false;
+        var field = ACTIVE.get(actor);
+        return field != null && field.nativePaid && field.isAddedToLevel() && field.leaseValid()
+                && (lease == null || field.source.lease() == lease);
+    }
+
+    private boolean aidAllowed() {
+        return nativePaid && aidLearned && source != null && ownsPaidSource(source.actor(), source.lease())
+                && com.huntersandgates.monarch.MonarchResearch.has(source.actor(),
+                    com.huntersandgates.monarch.MonarchResearch.JUDGMENT_AID);
+    }
+
+    private boolean eligiblePatient(LivingEntity patient) {
+        return source != null && patient != null && patient != source.actor() && patient.isAlive() && !patient.isRemoved()
+                && patient.level() == level() && patient.distanceToSqr(source.actor()) <= 49
+                && !(patient instanceof com.huntersandgates.entity.PowerDecoyEntity)
+                && !patient.getPersistentData().contains("huntersgates_summoner")
+                && !patient.getPersistentData().getBoolean("huntersgates_mastery_farm")
+                && PowerTargets.ally(source.actor(), patient)
+                && PowerCombat.hasLoadedLineOfSight(source.actor(), patient)
+                && !com.huntersandgates.tournament.TournamentSuppression.limited(source.actor())
+                && !com.huntersandgates.tournament.TournamentSuppression.limited(patient);
+    }
+
     private boolean visibleHostile(LivingEntity target) {
         return source != null && source.valid() && target != null && target.isAlive() && !target.isRemoved()
                 && target.level() == level() && target.distanceToSqr(source.actor()) <= 49
@@ -55,8 +95,11 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
             var actor = domain.source.actor();
             var victim = event.getEntity();
             if (victim.level() == actor.level() && victim.distanceToSqr(actor) <= 49
-                    && PowerTargets.ally(actor, victim) && PowerCombat.hasLoadedLineOfSight(actor, victim))
+                    && PowerTargets.ally(actor, victim) && PowerCombat.hasLoadedLineOfSight(actor, victim)) {
                 domain.receipts.observe(attacker.getUUID(), event.getNewDamage());
+                if (domain.aidAllowed() && domain.eligiblePatient(victim))
+                    domain.aid.observe(attacker.getUUID(), victim.getUUID(), event.getNewDamage(), domain.level().getGameTime());
+            }
         }
     }
     @Override protected void serverTick(FamilyExecution execution, int age) {
@@ -72,6 +115,13 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
             else if (entity instanceof LivingEntity target) PowerOperations.releaseControl(execution.actor(), target, execution.lease());
         }
         receipts.retain(visible);
+        for (var id : aid.attackers()) {
+            var wound = aid.wound(id);
+            var patient = execution.level().getEntity(wound.patient());
+            if (!visible.contains(id) || !(patient instanceof LivingEntity living) || !eligiblePatient(living)
+                    || execution.level().getGameTime() < wound.tick()
+                    || execution.level().getGameTime() - wound.tick() > MonarchJudgmentAid.WOUND_TICKS) aid.forget(id);
+        }
         if (age % 20 != 0) return;
         for (var id : receipts.targets()) {
             if (!execution.valid()) break;
@@ -83,11 +133,28 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
             if (execution.hit(target, quote) && target.getHealth() + target.getAbsorptionAmount() < before && receipts.commit(id, quote)) {
                 discharges++;
                 returned += quote;
+                aidAfterVerdict(execution, id);
                 execution.effect(PowerEffectEntity.TETHER, execution.actor().getEyePosition(), target.getEyePosition(), .16f, 12);
                 if (quote >= 2) execution.controlNew(target, "blue_soul", MonarchLineages.has(execution.actor(), MonarchLineages.DISCIPLINE) ? 30 : 20);
             }
         }
     }
+    private void aidAfterVerdict(FamilyExecution execution, UUID attacker) {
+        if (!aidAllowed()) return;
+        var wound = aid.wound(attacker);
+        if (wound == null) return;
+        var body = execution.level().getEntity(wound.patient());
+        if (!(body instanceof LivingEntity patient) || !eligiblePatient(patient)) { aid.forget(attacker); return; }
+        long now = execution.level().getGameTime();
+        double missing = patient.getMaxHealth() - patient.getHealth(), reserve = receipts.remainingReturn();
+        double amount = aid.quote(attacker, patient.getUUID(), now, missing, reserve);
+        // Both receipts are consumed before a native healing callback can reenter the domain.
+        if (amount <= 0 || !aid.commit(attacker, patient.getUUID(), now, missing, reserve, amount)
+                || !receipts.spendAid(amount)) return;
+        patient.heal((float) amount);
+        execution.effect(PowerEffectEntity.TETHER, execution.actor().getEyePosition(), patient.getEyePosition(), .1f, 12);
+    }
+
     public int discharges() { return discharges; }
     public double returned() { return returned; }
     @Override protected void cleanup(FamilyExecution execution) {
@@ -95,6 +162,8 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
         PowerOperations.releaseControls(execution.actor(), execution.lease());
         if (field != null) field.discard();
         if (receipts != null) receipts.clear();
+        aid.clear();
+        nativePaid = false;
         source = null;
     }
 }

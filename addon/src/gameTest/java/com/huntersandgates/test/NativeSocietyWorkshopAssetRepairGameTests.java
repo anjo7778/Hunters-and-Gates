@@ -736,6 +736,57 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void reserveIronReceiptSurvivesUnrelatedNativeNotification(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var locker=MunicipalRepairSupply.locker(f.source);
+            var destination=MunicipalRepairSupply.locker(retail);var source=MunicipalRepairSupply.locker(f.civic);
+            var job=damage(f,locker);var before=accounts(f);
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            // Native barrel setters remain authoritative. Inject one
+            // synchronous unrelated mutation after actual insertion.
+            class ChangingNotificationBarrel extends BarrelBlockEntity{
+                boolean armed;
+                ChangingNotificationBarrel(){super(destination,f.level.getBlockState(destination));}
+                @Override public void setChanged(){
+                    super.setChanged();
+                    if(armed&&count(this,Items.IRON_INGOT)==1){
+                        armed=false;
+                        getItem(8).shrink(1);
+                        throw new IllegalStateException("Declared notification after reserve deposit");
+                    }
+                }
+            }
+            var stock=new ChangingNotificationBarrel();f.level.setBlockEntity(stock);
+            stock.setItem(0,new ItemStack(Items.STICK,2));stock.setItem(1,new ItemStack(Items.OAK_SAPLING));
+            stock.setItem(8,new ItemStack(Items.GOLD_INGOT,2));
+            f.destination.setItem(0,new ItemStack(Items.IRON_INGOT,4));f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker()),"Actual complete shortfall reserves the original worker");
+            f.at(f.civic,source);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:iron_ingot")
+                    &&f.destination.getItem(0).getCount()==3&&count(stock,Items.IRON_INGOT)==0,
+                    "One actual source ingot is in existing saved cargo");
+            f.at(retail,destination);stock.armed=true;Throwable caught=null;
+            try{f.duty();}catch(java.lang.reflect.InvocationTargetException failure){caught=failure.getCause();}
+            h.assertTrue(caught instanceof IllegalStateException&&!stock.armed
+                    &&count(stock,Items.IRON_INGOT)==1&&count(stock,Items.GOLD_INGOT)==1
+                    &&job.repairCargo()==null&&job.cursor()==0&&job.restored()==0
+                    &&!(boolean)read(f.state,"reconstructionCommit")&&accounts(f).equals(before),
+                    "The actual changed receiving slot settles custody even when another slot changes and native notification throws");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            var loaded=decoded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+            h.assertTrue(loaded.repairCargo()==null&&loaded.cursor()==0&&decoded.totalGold()==before.total(),
+                    "Saved original repair cannot replay the accepted ingot");
+            // The next ordinary extraction still requires a real new
+            // source visit. It cannot duplicate the delivered item in situ.
+            f.duty();
+            h.assertTrue(count(stock,Items.IRON_INGOT)==1&&count(stock,Items.GOLD_INGOT)==1
+                    &&f.destination.getItem(0).getCount()==3&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "Repeated duty cannot deposit an ingot whose actual custody has ended");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void supersededTimberIronReturnsToOriginalPublicStock(GameTestHelper h)throws Exception{
         try(var f=timberFixture(h)){
             var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);

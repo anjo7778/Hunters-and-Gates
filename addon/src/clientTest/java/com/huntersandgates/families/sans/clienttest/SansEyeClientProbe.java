@@ -93,9 +93,24 @@ public final class SansEyeClientProbe {
         int playerRendererResult=-1;
         float layerPartial;
         SansEyePulse.Cue returnedCue;
+        // Capture the original lookup return, not a second map query. The snapshot is immutable.
+        boolean settingsRead,queryPlayerLevelMatches,queryClientLevelMatches,queryAlive,queryRemoved;
+        Object settingsSnapshot;
+        Wire queryWire;
+        long queryTick=-1;
         Map<String,Object> gapPredicates(){
             var out=new LinkedHashMap<String,Object>();
             out.put("actual_cue_query_returned",cueQueried);
+            if(cueQueried){
+                out.put("actual_settings_lookup_executed",settingsRead);
+                out.put("actual_settings_lookup_snapshot",settingsSnapshot==null?"absent":settingsSnapshot.toString());
+                out.put("wire_at_cue_return",wireData(queryWire));
+                out.put("client_world_tick_at_cue_return",queryTick);
+                out.put("cached_level_matches_player",queryPlayerLevelMatches);
+                out.put("cached_level_matches_client",queryClientLevelMatches);
+                out.put("player_alive_at_cue_return",queryAlive);
+                out.put("player_removed_at_cue_return",queryRemoved);
+            }
             if(returnedCue!=null){
                 out.put("returned_cue",Map.of("kind",returnedCue.kind().name(),"age",returnedCue.age(),
                         "lifetime",returnedCue.lifetime(),"source_id",returnedCue.sourceId(),
@@ -210,9 +225,19 @@ public final class SansEyeClientProbe {
                 ||self.building.frame!=self.pass.frame())return null;
         return self.building;
     }
-    public static void actualCueReturn(AbstractClientPlayer player,SansEyePulse.Cue cue){
+    public static void actualSettingsLookup(Object key,Object snapshot){
+        if(!(key instanceof AbstractClientPlayer player))return;
+        var draw=activeLayer(player);if(draw==null)return;
+        draw.settingsRead=true;draw.settingsSnapshot=snapshot;
+    }
+    public static void actualCueReturn(AbstractClientPlayer player,SansEyePulse.Cue cue,ClientLevel cachedLevel){
         var draw=activeLayer(player);if(draw==null)return;
         draw.cueQueried=true;draw.returnedCue=cue;
+        draw.queryWire=instance.wire;
+        draw.queryTick=cachedLevel==null?-1:cachedLevel.getGameTime();
+        draw.queryPlayerLevelMatches=player.level()==cachedLevel;
+        draw.queryClientLevelMatches=instance.mc.level==cachedLevel;
+        draw.queryAlive=player.isAlive();draw.queryRemoved=player.isRemoved();
     }
     public static void actualPlayerRendererReturn(AbstractClientPlayer player,int quads){
         var draw=activeLayer(player);if(draw!=null)draw.playerRendererResult=quads;

@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.integration.hunterlife.mixin",
+  "plugin": "com.huntersandgates.integration.hunterlife.mixin.HunterLifeMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HunterLifePresenceMixin", "HunterLifeMemoryMixin", "HunterLifePhoneMixin", "HunterLifeActionMixin", "HunterLifeOrderGoalMixin", "HunterLifeTeleportMixin", "HunterLifeSquadMixin"],
+  "injectors": {"defaultRequire": 1}
+}

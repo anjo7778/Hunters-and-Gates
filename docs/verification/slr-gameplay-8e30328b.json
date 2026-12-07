@@ -1,0 +1,385 @@
+{
+  "acceptance_limits": {
+    "approved_for_activation": false,
+    "current_contacts_rendered_gate_passed": false,
+    "custom_monarch_palette_supported": false,
+    "earned_relationship_unlock_playthrough": false,
+    "fixtures": "Prepared native Architect/relationship, explicit single-player revive and restraint configuration fixtures; shipped defaults separately checked and restored.",
+    "github_publication_performed": false,
+    "main_branch_changed": false,
+    "managed_pack_changed": false,
+    "nonempty_contacts_book_restart_verified": false,
+    "pull_request_created": false,
+    "saved_server_process_restart_verified": false,
+    "user_saves_changed": false
+  },
+  "current_focused_system": {
+    "pinned": "not-run",
+    "prefer-sls": "not-run"
+  },
+  "evidence_bundle": {
+    "bytes": 151403132,
+    "complete_manifest_verified": true,
+    "filename": "mod-compatibility-evidence-8e30328b.zip",
+    "original_files": 1696,
+    "original_jvm_xml_files": 245,
+    "original_png_files": 897,
+    "scope": "Passed, failed and incomplete original evidence, not full compatibility acceptance.",
+    "sha256": "079b282d36e3aec0691f8372d548ca68bfcc584a3fc39a168459b67bb1e20930",
+    "verified_zip_members": 1700
+  },
+  "followup_scope": "Documentation and workflow only; original runtime results retain exact8e source identity.",
+  "fully_done": false,
+  "historical_evidence": {
+    "51e4300d": "Separate retained failed full root beam capture at1616checks/150captures; Wukong216checks/29captures passed, no root acceptance.",
+    "c6c7fab8": "Historical focused System76checks/4captures per route, not relabeled as8e.",
+    "d3dd1c79": "Earlier compilation retained locally; no original timestamped-before receipt for automatic packaging source/time binding.",
+    "db79c563": "Separate previously delivered evidence archive; results remain on their original source."
+  },
+  "jvm": {
+    "errors": 0,
+    "every_original_xml_written_during_observed_invocation": true,
+    "failures": 0,
+    "original_build_log": {
+      "bytes": 88547,
+      "path": "diagnostic-native-hunterlife-8e30328b/command.stdout.log",
+      "sha256": "2eda0280d16f5afc288b7846babca69ad0eab43ad6757c5795148a83da6aa84a"
+    },
+    "original_report_inventory_sha256": "d754b909fe41c8558011230b4342a4cc13d9ba36faf45d1e0893deb7f18e886a",
+    "original_reports_retained_in_evidence_bundle": true,
+    "original_test_task_actually_executed": true,
+    "passed": 1055,
+    "skipped": 0,
+    "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+    "tests": 1055
+  },
+  "late_gc_findings": {
+    "1024_mib_retry_supported": false,
+    "actual_lwjgl_allocator_selection_observed": false,
+    "evacuation_failure_count": 88,
+    "full_gc_survivors_mib": [
+      761,
+      1131,
+      1004
+    ],
+    "heap_max_mib": 1536,
+    "last_logged_after_cleanup_used_mib": 1390,
+    "scope": "Retained original G1 log and bounded source review; no heap dump, live attach, or kernel victim attribution.",
+    "specific_native_memory_leak_identified": false
+  },
+  "native_profiles": {
+    "auras": {
+      "execution": {
+        "command_returncode": 1,
+        "elapsed_seconds": 83.136,
+        "global_oom_kill_delta": 1,
+        "minimum_host_visible_available_kib": 1023552,
+        "observer_exit_code": 1,
+        "original_observer": {
+          "bytes": 7150,
+          "path": "qualification-native-auras-8e30328b/resource-summary.json",
+          "sha256": "3a59c5d7498b4a30b513e1338d45ffd557c914dc425b726b00177970c81fa1aa"
+        },
+        "peak_tree_rss_kib": 1936800,
+        "timed_out": false
+      },
+      "game_exit": 137,
+      "original_preservation_and_verifiers": {
+        "bytes": 4922,
+        "path": "qualification-native-auras-8e30328b/preservation-outcome.json",
+        "sha256": "f4eaff9c3c136901a796b0f887e49c1e42b311e905a3df2d054412a8837ee8d9"
+      },
+      "original_progress_markers_only": {
+        "active_markers": 1,
+        "line_sha256": "05b369c9ca6d3183280d7e52b0d3b20ba9ae87d04a354142ec19cb62e0098355",
+        "log_line": 1046,
+        "other_markers": {},
+        "passed_markers": 1,
+        "pending_markers": 1027,
+        "total_positions": 1029
+      },
+      "qualified_completed_case_count": null,
+      "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+      "status": "failed-incomplete",
+      "wukong_status": "not-run"
+    },
+    "baseline": {
+      "execution": {
+        "command_returncode": 0,
+        "elapsed_seconds": 343.472,
+        "global_oom_kill_delta": 0,
+        "minimum_host_visible_available_kib": 5194932,
+        "observer_exit_code": 0,
+        "original_observer": {
+          "bytes": 10278,
+          "path": "qualification-native-baseline-8e30328b/resource-summary.json",
+          "sha256": "8a359ff759443cf65b36fa266c33f1081f29b4d4ae0dc87806f434be6609381c"
+        },
+        "peak_tree_rss_kib": 4205556,
+        "timed_out": false
+      },
+      "family": {
+        "families": 74,
+        "npc_abilities": 273,
+        "npc_authority_denied": 16,
+        "player_abilities": 317,
+        "player_native_qualification_denied": 5,
+        "status": "pass"
+      },
+      "native_case_instances": 1029,
+      "native_skipped_instances": 0,
+      "native_unique_cases": 1020,
+      "original_gates": {
+        "bytes": 5066,
+        "path": "qualification-native-baseline-8e30328b/original-native-gates.json",
+        "sha256": "3f36f51746a9013577f977f3ee8adf5b89ab05d8e381dac8bbd6466255f494b1"
+      },
+      "rendered_acceptance": false,
+      "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+      "status": "passed-native-only",
+      "wukong_passed": 5
+    },
+    "both": {
+      "status": "not-run-on-current-source"
+    },
+    "hunterlife": {
+      "execution": {
+        "command_returncode": 0,
+        "elapsed_seconds": 382.34,
+        "global_oom_kill_delta": 0,
+        "minimum_host_visible_available_kib": 3500064,
+        "observer_exit_code": 0,
+        "original_observer": {
+          "bytes": 8875,
+          "path": "qualification-native-hunterlife-8e30328b/resource-summary.json",
+          "sha256": "2443e5ec3f0b79e723bee4d24d63c362819d909d81666b9b66fe3b1d032ff6a4"
+        },
+        "peak_tree_rss_kib": 4398708,
+        "timed_out": false
+      },
+      "family": {
+        "families": 74,
+        "npc_abilities": 273,
+        "npc_authority_denied": 16,
+        "player_abilities": 317,
+        "player_native_qualification_denied": 5,
+        "status": "pass"
+      },
+      "native_case_instances": 1029,
+      "native_skipped_instances": 0,
+      "native_unique_cases": 1020,
+      "original_gates": {
+        "bytes": 7645,
+        "path": "qualification-native-hunterlife-8e30328b/original-native-gates.json",
+        "sha256": "8a8d4fe9860f83d418835583bf89ea630633bc22d6267482a28fe72b404c1a29"
+      },
+      "rendered_acceptance": false,
+      "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+      "status": "passed-native-only",
+      "wukong_passed": 5
+    }
+  },
+  "oom_attribution_limit": "Host counter correlation and owned game exit137 support a memory-pressure inference; no per-process kernel/cgroup victim record was available.",
+  "other_current_rendered_profiles": {
+    "auras": "not-run",
+    "both": "not-run",
+    "hunterlife": "not-run"
+  },
+  "packaging_scope": "Original reports, configurations, PNGs, logs, source/preparation and preservation receipts. No donor JARs, repository source, worlds, or NBT payloads.",
+  "prepared_ci": {
+    "branch_only": true,
+    "each_native_job_runs_its_own_same_source_baseline": true,
+    "hosted_execution_performed": false,
+    "native_candidate_profiles": [
+      "auras",
+      "hunterlife",
+      "both"
+    ],
+    "rendered_profiles": [
+      "baseline",
+      "auras",
+      "hunterlife",
+      "both"
+    ],
+    "repository_patch_now_applied": true,
+    "routing_profiles": [
+      "pinned",
+      "prefer-sls"
+    ],
+    "static_validation": {
+      "bash_syntax_blocks": 20,
+      "duplicate_key_yaml_parse": "passed",
+      "git_apply_check": "passed",
+      "original_receipt": "native-auras-ci-8e30328b-validation.json",
+      "original_receipt_sha256": "b42706d18f8c5d14b2a362e360af69b1ff061e838e66ba8574e76db0c2d27a45",
+      "profile_argument_and_verifier_probes": [
+        {
+          "auras_arguments": true,
+          "hunterlife_arguments": false,
+          "native_only": true,
+          "profile": "auras",
+          "selected_original_verifier": "tools/verify_slr_addon_trial.py",
+          "targeted_policy_arguments": false
+        },
+        {
+          "auras_arguments": false,
+          "hunterlife_arguments": true,
+          "native_only": false,
+          "profile": "hunterlife",
+          "selected_original_verifier": "tools/verify_hunterlife_native.py",
+          "targeted_policy_arguments": true
+        },
+        {
+          "auras_arguments": true,
+          "hunterlife_arguments": true,
+          "native_only": false,
+          "profile": "both",
+          "selected_original_verifier": "tools/verify_hunterlife_native.py",
+          "targeted_policy_arguments": true
+        }
+      ],
+      "record_preceded_repository_application": true,
+      "scope": "syntax-and-profile-argument-selection-only"
+    },
+    "workflow": ".github/workflows/slr-gameplay-compatibility.yml",
+    "workflow_followup_is_not_runtime_source_relabeling": true,
+    "workflow_sha256": "232a3d5a1c8c159e9c6d873f261349ec44d108bacca2b08e1fb32e38082687e1"
+  },
+  "production_boundaries": [
+    "exact reviewed archive/version gates",
+    "native System routing preserves eligibility",
+    "ordinary MCA conversion retained while existing city/food owners keep their bodies",
+    "bound HG handset delegates to native HunterLife contacts",
+    "native duties and companion actions retain authoritative owners",
+    "canonical companion/rescue handoff retains native identity, admission, clocks and death veto"
+  ],
+  "publication": {
+    "branch": "checkpoint/slr-gameplay-compatibility-20261206",
+    "proposed_action": "Push this isolated branch, open a draft pull request, and run/observe its complete prepared workflow.",
+    "reason": "Earlier automatic approval review rejected the GitHub push because explicit repository-publication authorization had not been established.",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "status": "explicit-authorization-required"
+  },
+  "python_controls": [
+    {
+      "original_log": {
+        "bytes": 4397,
+        "path": "slr-controls-8e30328b.log",
+        "sha256": "efca3288afa0935e21653b769ea73aa327fab5627a2d2aff01aad396a57399bf"
+      },
+      "status": "passed",
+      "tests": 31
+    },
+    {
+      "original_log": {
+        "bytes": 11635,
+        "path": "hunterlife-controls-8e30328b.log",
+        "sha256": "c0b1c70a8faee6a99ef35c4f51043f93847c1ebfa7bc38a22501d7ae30e1fb4e"
+      },
+      "status": "passed",
+      "tests": 67
+    }
+  ],
+  "reason_remaining_runtime_work_stopped": "Three current-source process exits137 with contemporaneous host OOM-counter increases; further heavy shared-host retries stopped after reviewing actual late GC evidence.",
+  "recorded_at": "2026-12-07T00:39:33.874293+00:00",
+  "remaining_required_gates": [
+    "full native Auras against its same-source baseline and Wukong",
+    "full native combined profile against its same-source baseline and Wukong",
+    "full rendered baseline, Auras, HunterLife and combined profiles, each with Wukong",
+    "focused native System routing: pinned and prefer-sls on the tested source"
+  ],
+  "rendered_attempts": [
+    {
+      "completed_checks": 1683,
+      "current_step": "gallery setup devil_2",
+      "current_step_is_completed": false,
+      "execution": {
+        "command_returncode": 1,
+        "elapsed_seconds": 319.866,
+        "global_oom_kill_delta": 1,
+        "minimum_host_visible_available_kib": 1088252,
+        "observer_exit_code": 1,
+        "original_observer": {
+          "bytes": 14203,
+          "path": "qualification-rendered-baseline-8e30328b/resource-summary.json",
+          "sha256": "430a7d66182d8c8a6bf0970ca4b37ac3a239eb748c097e5567d554a61e17e8ed"
+        },
+        "peak_tree_rss_kib": 4139212,
+        "timed_out": false
+      },
+      "full_rendered_acceptance": false,
+      "game_exit": 137,
+      "heap_mib": 2048,
+      "last_completed_check": "gallery clear family frame observers devil_2",
+      "original_preservation_and_verifiers": {
+        "bytes": 5980,
+        "path": "qualification-rendered-baseline-8e30328b/rendered-preservation-outcome.json",
+        "sha256": "ae90a5ec73c9e844b4b4b95c610b27868a482c9e51f789fbfa75e6a3abff4ec6"
+      },
+      "original_receipt_status": "running",
+      "original_result": {
+        "bytes": 663929,
+        "path": "qualification-rendered-baseline-8e30328b/root-runtime/client-evidence/result.json",
+        "sha256": "5378b08ef01ca5f732ca898229c1b8b812e4e3d9d0074bb371ab31a2b055acbf"
+      },
+      "recorded_captures": 159,
+      "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+      "status": "failed-incomplete",
+      "wukong_status": "not-run"
+    },
+    {
+      "completed_checks": 5655,
+      "current_step": "original resource reload completed",
+      "current_step_is_completed": false,
+      "execution": {
+        "command_returncode": 1,
+        "elapsed_seconds": 1020.891,
+        "global_oom_kill_delta": 1,
+        "minimum_host_visible_available_kib": 1145200,
+        "observer_exit_code": 1,
+        "original_observer": {
+          "bytes": 11207,
+          "path": "qualification-rendered-baseline-8e30328b-heap1536-gc/resource-summary.json",
+          "sha256": "ebf474bd601bc48ffbda992fa82d1b95d1bb9b2e2e44323f95b00441ccfd31b2"
+        },
+        "peak_tree_rss_kib": 4214356,
+        "timed_out": false
+      },
+      "full_rendered_acceptance": false,
+      "game_exit": 137,
+      "heap_mib": 1536,
+      "last_completed_check": "disable city packs and restore original selection",
+      "original_preservation_and_verifiers": {
+        "bytes": 6102,
+        "path": "qualification-rendered-baseline-8e30328b-heap1536-gc/rendered-preservation-outcome.json",
+        "sha256": "f05592aa286d2dda741cf086fefa553ee85472ab3fd9afdd5105adc4b395c565"
+      },
+      "original_receipt_status": "running",
+      "original_result": {
+        "bytes": 1947786,
+        "path": "qualification-rendered-baseline-8e30328b-heap1536-gc/root-runtime/client-evidence/result.json",
+        "sha256": "6a5909fa74f7c950544404fa217b2ffaec02c042f0909a3efa5335cd7424b06e"
+      },
+      "recorded_captures": 649,
+      "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+      "status": "failed-incomplete",
+      "wukong_status": "not-run"
+    }
+  ],
+  "runtime_sources_unchanged_by_documentation_workflow_followup": true,
+  "same_source_full_matrix_passed": false,
+  "schema": "slr-gameplay-compatibility-checkpoint-v2",
+  "source_commit": "8e30328b2ccbe29530409148aaac80bf4f4e8ab0",
+  "status": "implementation-complete-required-qualification-incomplete",
+  "targeted_native": {
+    "full_native_acceptance_asserted": false,
+    "original_observation": {
+      "bytes": 11575,
+      "path": "diagnostic-native-hunterlife-8e30328b/targeted-native-observation.json",
+      "sha256": "09c24efeb4700974ab225b79153ab5a90196e0c2371bf9db59560366520b5aea"
+    },
+    "passed": 10,
+    "registered": 1029,
+    "status": "passed-targeted-only"
+  }
+}

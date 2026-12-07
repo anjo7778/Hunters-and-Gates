@@ -1,17 +1,29 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.monarch.*;
+import com.huntersandgates.integration.NativeContributedVesselClaims;
+import com.huntersandgates.integration.auras.MonarchAuraBridge;
+import com.huntersandgates.integration.auras.SlrAuraPins;
+import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.progression.*;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.api.vessel.Vessel;
 import net.solocraft.api.vessel.VesselRegistry;
+import net.solocraft.network.SololevelingModVariables;
 import net.solocraft.util.JobChangeQuestManager;
 import net.solocraft.util.VesselClaimSavedData;
+import net.solocraft.util.VesselManager;
 
 /** Native selection/claim fixture; supplied quest/mastery history is not a complete trial playthrough. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
@@ -93,25 +105,25 @@ public final class MonarchVesselSelectionGameTests {
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
     public static void ironBodySelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "iron_body", "super_strength");
+        selectionRequiresEarnedMasteryAndNativeClaim(helper, "iron_body", "super_strength", "WHITE");
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
     public static void plagueSelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "plague", "poison");
+        selectionRequiresEarnedMasteryAndNativeClaim(helper, "plague", "poison", "BLOOD");
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
     public static void creationSelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "creation", "creation");
+        selectionRequiresEarnedMasteryAndNativeClaim(helper, "creation", "creation", "YELLOW");
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
     public static void voidSelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "void", "dimensional_manipulation");
+        selectionRequiresEarnedMasteryAndNativeClaim(helper, "void", "dimensional_manipulation", "PURPLE");
     }
 
-    private static void selectionRequiresEarnedMasteryAndNativeClaim(GameTestHelper helper, String monarch, String family) {
+    private static void selectionRequiresEarnedMasteryAndNativeClaim(GameTestHelper helper, String monarch, String family, String expectedPalette) {
         var server = helper.getLevel().getServer();
         var old = PowerPolicyServer.policy(server);
         var reservedBy = UUID.randomUUID();
@@ -130,6 +142,11 @@ public final class MonarchVesselSelectionGameTests {
                 fixture.state().jobadvpoint = JobChangeQuestManager.requiredPoints(player);
                 PowerProgression.acquireAndSelect(player, family);
                 int originalClaims = claims.count(key);
+                var originalLedger = claims.save(new CompoundTag(), player.registryAccess()).copy();
+                helper.assertTrue(MonarchAuraBridge.mappedIdentity(player).isEmpty()
+                                && MonarchAuraBridge.paletteName(player).isEmpty()
+                                && !NativeContributedVesselClaims.ownsCanonicalClaim(player),
+                        "Family-only progression cannot supply an aura identity or preserve a nonexistent claim");
                 helper.assertTrue(!VesselRegistry.assign(player, vessel), "Direct native assignment cannot mint a protected Monarch");
                 JobChangeQuestManager.selectVessel(player, "monarch", identity);
                 helper.assertTrue(fixture.state().JOB == 0 && claims.count(key) == originalClaims,
@@ -176,12 +193,80 @@ public final class MonarchVesselSelectionGameTests {
                 helper.assertTrue(claims.count(key) == originalClaims + 1
                                 && MonarchNativeAccess.identity(player).orElseThrow().equals(monarch),
                         "Duplicate selection leaves the same single authentic native holder");
+                verifyRoutingLifecycle(helper, player, vessel, expectedPalette, originalLedger);
             } finally { claims.release(player.getUUID()); }
         } finally {
             claims.release(reservedBy);
             PowerPolicyServer.update(server, PowerPolicyServer.revision(server), old);
         }
         helper.succeed();
+    }
+
+
+    /**
+     * Component regression of the real login/respawn and release handlers for each
+     * newly registered contributed Vessel. The fixture above supplies quest and
+     * mastery history; this is not an autonomous earning or rendered rejoin proof.
+     */
+    private static void verifyRoutingLifecycle(GameTestHelper helper, ServerPlayer player,
+            Vessel vessel, String expectedPalette, CompoundTag originalLedger) {
+        var state = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
+        var ledger = VesselClaimSavedData.get(player.serverLevel());
+        var claimedLedger = ledger.save(new CompoundTag(), player.registryAccess()).copy();
+        var variables = state.serializeNBT(player.registryAccess()).copy();
+        var persistent = player.getPersistentData().copy();
+        var family = player.getData(PowerProfiles.FAMILY);
+        var progression = player.getData(PowerProfiles.PROGRESSION).copy();
+        String identity = vessel.id().toString();
+        String key = "vessel:" + identity;
+
+        for (int stage = 0; stage < 3; stage++) {
+            if (stage == 1) VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
+            if (stage == 2) VesselManager.onPlayerRespawn(new PlayerEvent.PlayerRespawnEvent(player, false));
+            helper.assertTrue(VesselRegistry.of(player).orElse(null) == vessel
+                            && NativeContributedVesselClaims.ownsCanonicalClaim(player)
+                            && MonarchNativeAccess.holdsClaim(player.server, player.getUUID(), key)
+                            && JobChangeQuestManager.isFinished(player),
+                    "Original claim remains canonical after native lifecycle stage " + stage + ": " + identity);
+            helper.assertTrue(MonarchAuraBridge.mappedIdentity(player).orElse("").equals(identity)
+                            && MonarchAuraBridge.paletteName(player).orElse("").equals(expectedPalette),
+                    "Only the actual registered contributed identity selects its reviewed palette: " + identity);
+            if (ModList.get().isLoaded("slr_aura")) {
+                try {
+                    var lookup = Class.forName(SlrAuraPins.TARGET).getMethod("palette", Entity.class);
+                    Object actual = lookup.invoke(null, player);
+                    Object control = java.util.Arrays.stream(Class.forName(MonarchAuraBridge.PALETTE_CLASS).getEnumConstants())
+                            .filter(value -> value instanceof Enum<?> e && e.name().equals("RED")).findFirst().orElseThrow();
+                    helper.assertTrue(SlrAuraPins.supported() && actual instanceof Enum<?> e
+                                    && e.name().equals(expectedPalette)
+                                    && MonarchAuraBridge.overridePalette(player, control) == actual,
+                            "Actual optional native lookup applies the exact reviewed palette: " + identity);
+                } catch (ReflectiveOperationException error) {
+                    throw new AssertionError("Exact optional native Aura lookup unavailable", error);
+                }
+            } else {
+                helper.assertTrue(!SlrAuraPins.supported(), "Absent Aura provider keeps the injection disabled");
+            }
+            helper.assertTrue(variables.equals(state.serializeNBT(player.registryAccess()))
+                            && persistent.equals(player.getPersistentData())
+                            && claimedLedger.equals(ledger.save(new CompoundTag(), player.registryAccess()))
+                            && family.equals(player.getData(PowerProfiles.FAMILY))
+                            && progression.equals(player.getData(PowerProfiles.PROGRESSION)),
+                    "Native reconciliation and presentation preserve complete claim, capability and progression state: " + identity);
+        }
+
+        // Explicit release is still owned by SLR, not the reconciliation bridge.
+        VesselManager.releaseClaim(player);
+        helper.assertTrue(!NativeContributedVesselClaims.ownsCanonicalClaim(player)
+                        && originalLedger.equals(ledger.save(new CompoundTag(), player.registryAccess())),
+                "Explicit native release removes only the fixture claim: " + identity);
+        var releasedVariables = state.serializeNBT(player.registryAccess()).copy();
+        VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
+        helper.assertTrue(!MonarchNativeAccess.holdsClaim(player.server, player.getUUID(), key)
+                        && !NativeContributedVesselClaims.ownsCanonicalClaim(player)
+                        && originalLedger.equals(ledger.save(new CompoundTag(), player.registryAccess()))
+                        && releasedVariables.equals(state.serializeNBT(player.registryAccess())),
+                "Native reconciliation cannot recreate an explicitly released claim: " + identity);
     }
 
     private static void earnMaster(GameTestHelper helper, net.minecraft.server.level.ServerPlayer player, String family) {

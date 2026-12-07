@@ -49,7 +49,7 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen;
+    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen, hunterContacts;
     private int left, top, frameWidth, frameHeight;
     private PhoneCivicLayout layout;
     private final Button[] navigation=new Button[PhoneCivicLayout.TABS];
@@ -93,6 +93,9 @@ public final class PhoneScreen extends Screen {
         messages=control("Messages",ignored->{
             if(!busy())minecraft.setScreen(new PhoneChatScreen(this,chat));
         },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        hunterContacts=control("Hunter contacts",ignored->{
+            if(!busy()&&tab==Tab.CONTACTS)com.huntersandgates.client.integration.HunterLifePhoneLink.open();
+        },layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
         settings=control("Preferences",ignored->{
             if(!busy())minecraft.setScreen(new PhonePreferencesScreen(this,preferences));
         },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
@@ -293,6 +296,10 @@ public final class PhoneScreen extends Screen {
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
         payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
         messages.visible=tab==Tab.CONTACTS||tab==Tab.INBOX;messages.active=messages.visible&&!busy();
+        hunterContacts.visible=tab==Tab.CONTACTS&&com.huntersandgates.client.integration.HunterLifePhoneLink.available();
+        hunterContacts.active=hunterContacts.visible&&!busy();
+        messages.setX(left+(hunterContacts.visible?layout.pairedActionX(0):layout.actionX()));
+        messages.setWidth(hunterContacts.visible?layout.pairedActionWidth():layout.actionWidth());
         settings.visible=tab==Tab.ALERTS&&preferences.available();settings.active=settings.visible&&!busy();
         historyOpen.visible = tab == Tab.NEWS;
         historyOpen.active = historyOpen.visible && !busy();

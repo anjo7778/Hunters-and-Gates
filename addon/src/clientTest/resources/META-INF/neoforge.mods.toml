@@ -35,3 +35,7 @@ config="huntersgates.client_test.sans.mixins.json"
 
 [[mixins]]
 config="huntersgates.client_test.rail_observation.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.auras.mixins.json"
+requiredMods=["slr_aura"]

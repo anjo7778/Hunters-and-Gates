@@ -1,0 +1,685 @@
+{
+  "schema": 1,
+  "scope": "hunterlife-first-dependency-metadata-observations",
+  "sourceCommit": "84e91e2152a9beda9ee2bd15ed1c8f0fd3c84167",
+  "runId": 47694380432,
+  "jobId": 146223897674,
+  "artifactId": 16005484818,
+  "approvedForActivation": false,
+  "artifacts": [
+    {
+      "dependencies": {
+        "mcacrime": [
+          {
+            "modId": "neoforge",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[21.1.248,21.2)"
+          },
+          {
+            "modId": "minecraft",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.21.1,1.21.2)"
+          },
+          {
+            "modId": "mca",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[7.7,8)"
+          },
+          {
+            "modId": "geckolib",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[4.8.3,5)"
+          },
+          {
+            "modId": "mcareputation",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[0.2,)"
+          },
+          {
+            "modId": "mcaquests",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[0,)"
+          },
+          {
+            "modId": "townstead",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[0,)"
+          },
+          {
+            "modId": "mcacapitals",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[0,)"
+          },
+          {
+            "modId": "mcakingdoms",
+            "ordering": "BEFORE",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[0,)"
+          },
+          {
+            "modId": "ultima_kingdoms",
+            "ordering": "BEFORE",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[0,)"
+          }
+        ]
+      },
+      "fileID": 9131751,
+      "filename": "mcacrime-0.7.9.jar",
+      "license": "GPL-3.0-only",
+      "loaderVersion": "[4,)",
+      "mixins": [
+        {
+          "client": [
+            "client.RestraintPoseMixin"
+          ],
+          "config": "mcacrime.mixins.json",
+          "mixins": [
+            "GameRuleTypeAccessor",
+            "HopperLockMixin",
+            "MaskStationAcquisitionMixin",
+            "MerchantOffersAccessor",
+            "MobDeathEquipmentMixin",
+            "NativeJobAssignmentMixin",
+            "RestraintContainerClickMixin",
+            "RestraintJumpMixin",
+            "RestraintPlayerActionMixin",
+            "SandSensingMixin",
+            "ThiefBrainMixin",
+            "ThiefGossipMixin",
+            "ThiefPoiValidationMixin"
+          ],
+          "package": "dev.otectus.mcacrime.mixin",
+          "plugin": null,
+          "required": true,
+          "server": []
+        },
+        {
+          "client": [
+            "client.RpgDialogueEntryMixin"
+          ],
+          "config": "mcacrime.townstead.mixins.json",
+          "mixins": [
+            "GuardRestYieldMixin",
+            "ReactionLockGateMixin",
+            "StoragePolicyMixin",
+            "WorkToolProvenanceMixin"
+          ],
+          "package": "dev.otectus.mcacrime.mixin.townstead",
+          "plugin": "dev.otectus.mcacrime.mixin.townstead.TownsteadMixinPlugin",
+          "required": false,
+          "server": []
+        },
+        {
+          "client": [],
+          "config": "mcacrime.mca.mixins.json",
+          "mixins": [
+            "MailboxMarker",
+            "TragedyPenaltyMarker",
+            "VillagerPenaltyMarker"
+          ],
+          "package": "dev.otectus.mcacrime.mixin.mca",
+          "plugin": "dev.otectus.mcacrime.mixin.mca.McaJusticeMixinPlugin",
+          "required": false,
+          "server": []
+        }
+      ],
+      "modIds": {
+        "mcacrime": "0.7.9"
+      },
+      "nestedJarDeclarations": [],
+      "projectID": 1673888,
+      "role": "mca-crime",
+      "sha256": "a6f39f95c9c937ee880dbab47bf3553509872f2c57d1e5844f5fba63b47bc8f3",
+      "sha512": "36ec0f5f048707b189f08e218f19c91aefa827ae28b856257b6cde68695d473b61559e3954c6e64e7871f8f804cf502f09bf935170014529a86a424056d38c0d",
+      "size": 3455953,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/mca-crime/files/9131751"
+    },
+    {
+      "dependencies": {
+        "restaurantsandtaverns": [
+          {
+            "modId": "minecraft",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.21.1,1.21.2)"
+          },
+          {
+            "modId": "neoforge",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[21.1.251,21.2)"
+          },
+          {
+            "modId": "refurbished_furniture",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.0.22,1.1)"
+          },
+          {
+            "modId": "farmersdelight",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.3.2,)"
+          },
+          {
+            "modId": "mca",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[7.7,8)"
+          },
+          {
+            "modId": "brewinandchewin",
+            "ordering": "AFTER",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[4.5.0,)"
+          },
+          {
+            "modId": "hunterbond",
+            "ordering": "BEFORE",
+            "side": "BOTH",
+            "type": "optional",
+            "versionRange": "[4.12.1-beta1,)"
+          }
+        ]
+      },
+      "fileID": 9735598,
+      "filename": "RestaurantsAndTaverns-1.1.0.jar",
+      "license": "All Rights Reserved",
+      "loaderVersion": "[4,)",
+      "mixins": [],
+      "modIds": {
+        "restaurantsandtaverns": "1.5.0-beta1"
+      },
+      "nestedJarDeclarations": [],
+      "projectID": 1817824,
+      "role": "restaurants-and-taverns",
+      "sha256": "341f7acd5f73a0cce1d164c5a803d03714f78abc6eaf1478503a760ea986977b",
+      "sha512": "26e1a890e1ba08b4fb02cab25a3601c7f85c03fff7d980be05c12d85febbfdd832495b1cef6020a9d15ee7d080d1aef9dbd1609924961f5eb77199bbdb44e9ff",
+      "size": 93440,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/restaurants-and-taverns/files/9735598"
+    },
+    {
+      "dependencies": {
+        "playerrevive": [
+          {
+            "modId": "neoforge",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[21.1,)"
+          },
+          {
+            "modId": "minecraft",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.21.1,1.22)"
+          },
+          {
+            "modId": "creativecore",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[2.13.25,)"
+          }
+        ]
+      },
+      "fileID": 9790494,
+      "filename": "PlayerRevive_NEOFORGE_v2.1.3_mc1.21.1.jar",
+      "license": "LGPL-3.0-only",
+      "loaderVersion": "[1,)",
+      "mixins": [
+        {
+          "client": [
+            "GameRendererAccessor",
+            "LocalPlayerAccessor",
+            "MinecraftAccessor"
+          ],
+          "config": "playerrevive.mixins.json",
+          "mixins": [
+            "CombatTrackerAccessor",
+            "PlayerMixin",
+            "ServerPlayerMixin"
+          ],
+          "package": "team.creative.playerrevive.mixin",
+          "plugin": null,
+          "required": true,
+          "server": []
+        }
+      ],
+      "modIds": {
+        "playerrevive": "2.1.3"
+      },
+      "nestedJarDeclarations": [],
+      "projectID": 266890,
+      "role": "playerrevive",
+      "sha256": "1699b7e1767b6b41a1e7a40241c67de0d82432d3052a70e8d8f3ee3d3f9568fa",
+      "sha512": "ef3e117f1c1cddb4d42d506d1d58dca6e058aecad77f53e5626019691abfb224858aa2fe668af5cc0f9f879d311162517c10883379e5fcc7d4578dde0a9e4d97",
+      "size": 5307904,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/playerrevive/files/9790494"
+    },
+    {
+      "dependencies": {
+        "creativecore": [
+          {
+            "modId": "neoforge",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[21.1,)"
+          },
+          {
+            "modId": "minecraft",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.21.1,1.22)"
+          }
+        ]
+      },
+      "fileID": 9542277,
+      "filename": "CreativeCore_NEOFORGE_v2.13.54_mc1.21.1.jar",
+      "license": "LGPL-3.0-only",
+      "loaderVersion": "[1,)",
+      "mixins": [
+        {
+          "client": [
+            "MouseHandlerAccessor",
+            "StringSplitterAccessor"
+          ],
+          "config": "creativecore.mixins.json",
+          "mixins": [
+            "ComponentSerializationMixin",
+            "FilePackResourcesAccessor",
+            "PathPackResourcesAccessor",
+            "ShapesMixin",
+            "VanillaPackResourcesAccessor",
+            "VoxelShapeAccessor"
+          ],
+          "package": "team.creative.creativecore.mixin",
+          "plugin": null,
+          "required": true,
+          "server": []
+        },
+        {
+          "client": [
+            "ForgeModelBlockRendererAccessor",
+            "ItemRendererMixin",
+            "QuadLighterMixin"
+          ],
+          "config": "creativecore.forge.mixins.json",
+          "mixins": [],
+          "package": "team.creative.creativecore.mixin",
+          "plugin": null,
+          "required": true,
+          "server": []
+        }
+      ],
+      "modIds": {
+        "creativecore": "2.13.54"
+      },
+      "nestedJarDeclarations": [],
+      "projectID": 257814,
+      "role": "creativecore",
+      "sha256": "fcfe3efb65f98d6ff5c9bbc3b4db69ef7971797d2c656d5e607238d48ba07239",
+      "sha512": "ad96d5e95278f30d4077fc79ce1ebf48b8ae5fcf204a2f79729cc04e0e22d47ee0c4950d514751d7360e6d04d540c60ea41b142ba4a9e2ee1cfd3f7e41e1af70",
+      "size": 1237192,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/creativecore/files/9542277"
+    },
+    {
+      "dependencies": {
+        "mca": [
+          {
+            "modId": "neoforge",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1,)"
+          },
+          {
+            "modId": "minecraft",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.21, 1.22)"
+          }
+        ]
+      },
+      "fileID": 8658484,
+      "filename": "mca-neoforge-7.7.36-beta.3+1.21.1.jar",
+      "license": "GPL-3.0",
+      "loaderVersion": "[1,)",
+      "mixins": [
+        {
+          "client": [
+            "client.MixinClientLanguage",
+            "client.MixinDeltaTrackerTimer",
+            "client.MixinEntity",
+            "client.MixinGameRenderer",
+            "client.MixinHumanoidArmorLayer",
+            "client.MixinItemInHandLayer",
+            "client.MixinLivingEntityRenderer",
+            "client.MixinPlayerRenderer",
+            "client.MixinSoundBufferLibrary"
+          ],
+          "config": "mca.mixins.json",
+          "mixins": [
+            "MixinAbstractArrow",
+            "MixinAbstractFurnaceBlockEntity",
+            "MixinAdvancementRewards",
+            "MixinCrossbowAttack",
+            "MixinEntityType",
+            "MixinGoat",
+            "MixinInventory",
+            "MixinIronGolem",
+            "MixinItemStack",
+            "MixinLivingEntity",
+            "MixinMilkBucketItem",
+            "MixinMoveToTargetSink",
+            "MixinPlayer",
+            "MixinProtoChunk",
+            "MixinScreenHandler",
+            "MixinServerGamePacketListenerImpl",
+            "MixinSleepInBed",
+            "MixinServerWorld",
+            "MixinSynchedEntityData",
+            "MixinTranslatableContents",
+            "MixinVillager",
+            "MixinZombie",
+            "MixinZombieVillager"
+          ],
+          "package": "net.conczin.mca.mixin",
+          "plugin": null,
+          "required": true,
+          "server": []
+        },
+        {
+          "client": [
+            "client.journeymap.MixinDrawEntityStep",
+            "client.journeymap.MixinEntityDTO"
+          ],
+          "config": "mca.journeymap.mixins.json",
+          "mixins": [],
+          "package": "net.conczin.mca.mixin",
+          "plugin": null,
+          "required": false,
+          "server": []
+        }
+      ],
+      "modIds": {
+        "mca": "7.7.36-beta.3+1.21.1"
+      },
+      "nestedJarDeclarations": [
+        {
+          "identifier": {
+            "artifact": "mixinextras-neoforge",
+            "group": "io.github.llamalad7"
+          },
+          "isObfuscated": false,
+          "path": "META-INF/jarjar/mixinextras-neoforge-0.5.4.jar",
+          "version": {
+            "artifactVersion": "0.5.4",
+            "range": "[0.5.3,0.6)"
+          }
+        }
+      ],
+      "projectID": 535291,
+      "role": "minecraft-comes-alive-reborn",
+      "sha256": "de4763d34a41cb84ffa392b87cdb23191beddda2323b56552a1a2fcd7c436fc3",
+      "sha512": "d001d10a3c0481cfe25fb22b89b11608bf3cf1290139edd119f3f9bf8d544c369a5a0ea57293eeac3e1390b97f8ece6d2c85f84b753f54db33c4218545356a01",
+      "size": 12141510,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn/files/8658484"
+    },
+    {
+      "dependencies": {
+        "brewinandchewin": [
+          {
+            "mandatory": true,
+            "modId": "neoforge",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "versionRange": "[4,)"
+          },
+          {
+            "mandatory": true,
+            "modId": "minecraft",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "versionRange": "[1.21,1.21.2)"
+          },
+          {
+            "mandatory": true,
+            "modId": "farmersdelight",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "versionRange": "[1.3.2,)"
+          },
+          {
+            "mandatory": true,
+            "modId": "greenhouseconfig",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "versionRange": "[2.2.3,)"
+          }
+        ]
+      },
+      "fileID": 8309583,
+      "filename": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
+      "license": "MIT",
+      "loaderVersion": "[4,)",
+      "mixins": [
+        {
+          "client": [
+            "client.ChatListenerMixin",
+            "client.GhostRecipeAccessor",
+            "client.GuiMixin",
+            "client.LevelRendererAccessor",
+            "client.ModelBakeryAccessor",
+            "client.RecipeBookComponentAccessor",
+            "client.TipsyDrunkRendererMixin",
+            "client.TipsySignRendererMixin$TipsyCanvasSignRenderMixin",
+            "client.TipsySignRendererMixin$TipsySignRenderMixin",
+            "client.integration.appleskin.HUDOverlayHandlerMixin"
+          ],
+          "config": "brewinandchewin.mixins.json",
+          "mixins": [
+            "DataFixTypesAccessor",
+            "DataFixTypesMixin",
+            "IntoxicationCancelSaturationMixin",
+            "KegStackedContentsRecipePickerMixin",
+            "LivingEntityAccessor",
+            "LivingEntityMixin",
+            "LootContextAccessor",
+            "LootParamsAccessor",
+            "MsgCommandMixin",
+            "NbtUtilsMixin",
+            "PlayerListMixin",
+            "PlayerMixin",
+            "ServerGamePacketListenerImplMixin",
+            "ServerPlaceRecipeAccessor",
+            "ServerRecipeBookMixin",
+            "StackedContentsRecipePickerAccessor",
+            "StoreLootParamsMixin$LootParamsBuilderMixin",
+            "StoreLootParamsMixin$LootParamsMixin"
+          ],
+          "package": "umpaz.brewinandchewin.common.mixin",
+          "plugin": "umpaz.brewinandchewin.BnCMixinConfigPlugin",
+          "required": true,
+          "server": []
+        },
+        {
+          "client": [
+            "client.ChatListenerMixin",
+            "client.TipsyMouseHandlerMixin"
+          ],
+          "config": "brewinandchewin.neoforge.mixins.json",
+          "mixins": [
+            "PreventTaggedEffectRemovalMixin$HotCocoa",
+            "PreventTaggedEffectRemovalMixin$MilkBottle"
+          ],
+          "package": "umpaz.brewinandchewin.neoforge.mixin",
+          "plugin": null,
+          "required": true,
+          "server": []
+        }
+      ],
+      "modIds": {
+        "brewinandchewin": "4.5.0"
+      },
+      "nestedJarDeclarations": [
+        {
+          "identifier": {
+            "artifact": "greenhouseconfig",
+            "group": "house.greenhouse"
+          },
+          "isObfuscated": false,
+          "path": "META-INF/jarjar/greenhouseconfig-2.2.3+1.21.1-neoforge.jar",
+          "version": {
+            "artifactVersion": "2.2.3+1.21.1-neoforge",
+            "range": "[2.2.3+1.21.1-neoforge,)"
+          }
+        },
+        {
+          "identifier": {
+            "artifact": "greenhouseconfig_toml",
+            "group": "house.greenhouse"
+          },
+          "isObfuscated": false,
+          "path": "META-INF/jarjar/greenhouseconfig_toml-1.1.0.jar",
+          "version": {
+            "artifactVersion": "1.1.0",
+            "range": "[1.1.0,)"
+          }
+        }
+      ],
+      "projectID": 637808,
+      "role": "brewin-and-chewin",
+      "sha256": "9f6581823c2449dde4ac1e9b4f5a7cc226c42e058e656741ab392f714f443971",
+      "sha512": "2d4d264564d12784f5425177fb1b88b5ec0d1672c0957d6a78eb1e12ffa5e0e31a7f85f8beb9c02df0489043f5d2ae5889fc3f589e8e5f8ee7971a458ba0f34d",
+      "size": 1575450,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin/files/8309583"
+    },
+    {
+      "dependencies": {
+        "pfm": [
+          {
+            "modId": "neoforge",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[21,)"
+          },
+          {
+            "modId": "minecraft",
+            "ordering": "NONE",
+            "side": "BOTH",
+            "type": "required",
+            "versionRange": "[1.21,1.21.2)"
+          }
+        ]
+      },
+      "fileID": 6422552,
+      "filename": "paladin-furniture-mod-1.4.3-neoforge-mc1.21.1.jar",
+      "license": "LGPL-3.0-only",
+      "loaderVersion": "[1,)",
+      "mixins": [
+        {
+          "client": [
+            "BlockColorsAccessor",
+            "HandledScreensAccessor",
+            "ItemColorsAccessor",
+            "PFMModelLoaderMixin",
+            "PFMRenderLayersNeoForgeMixin"
+          ],
+          "config": "pfm.mixins.json",
+          "mixins": [
+            "PFMCFBModBlockEntitiesMixin",
+            "PFMCookingPotBlockEntityMixin",
+            "PFMItemEntryAccessor",
+            "PFMLootPool$BuilderMixin",
+            "PFMMinecraftServerMixin",
+            "PFMReloadableResourceManagerImplMixin",
+            "PFMSaveLoaderMixin",
+            "SimpleRegistryAccessor"
+          ],
+          "package": "com.unlikepaladin.pfm.mixin.neoforge",
+          "plugin": null,
+          "required": true,
+          "server": []
+        },
+        {
+          "client": [
+            "PFMBakedModelManagerMixin",
+            "PFMItemRendererMixin",
+            "PFMLanguageManagerAccessor",
+            "PFMMixinClientPacketListener",
+            "PFMReloadableResourceManagerImplMixin",
+            "PFMSplashOverlayMixin"
+          ],
+          "config": "pfm-common.mixins.json",
+          "mixins": [
+            "PFMDataCache$CachedDataMixin",
+            "PFMFeatureFlagFactory",
+            "PFMPlayerInventoryMixin",
+            "PFMPointOfInterestTypeAccessor",
+            "PFMPointOfInterestTypesAccessor",
+            "PFMTextureKeyFactory"
+          ],
+          "package": "com.unlikepaladin.pfm.mixin",
+          "plugin": null,
+          "required": true,
+          "server": [
+            "PFMMixinDedicatedServer"
+          ]
+        }
+      ],
+      "modIds": {
+        "pfm": "1.4.3"
+      },
+      "nestedJarDeclarations": [
+        {
+          "identifier": {
+            "artifact": "mixinextras-neoforge",
+            "group": "io.github.llamalad7"
+          },
+          "path": "META-INF/jars/mixinextras-neoforge-0.4.1.jar",
+          "version": {
+            "artifactVersion": "0.4.1",
+            "range": "[0.4.1,)"
+          }
+        }
+      ],
+      "projectID": 663141,
+      "role": "paladins-furniture",
+      "sha256": "76059700c456c748888d6d0f593ad07d7e55cd9e8ffa8bdcbac3684057a8593b",
+      "sha512": "3c39967d71a57d459a708ea2d1935156fa3a731778e77b25f15b0d3a133382abf81e15c851ef21ed26c6017286172a0a7c2c28eec1f177dee33f42d4428fa97a",
+      "size": 6087908,
+      "sourcePage": "https://www.curseforge.com/minecraft/mc-mods/paladins-furniture/files/6422552"
+    }
+  ]
+}

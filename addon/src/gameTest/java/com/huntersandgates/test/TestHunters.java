@@ -9,6 +9,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.UnconfiguredPipelineHandler;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
@@ -56,7 +57,10 @@ public final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
-        channel = new EmbeddedChannel(connection);
+        // A real PlayerList login installs the inbound game protocol through
+        // this native handler. Execute that transition while keeping outbound
+        // packets unencoded for the fixture's strict packet observations.
+        channel = new EmbeddedChannel(new UnconfiguredPipelineHandler.Inbound(), connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
         NetworkRegistry.configureMockConnection(connection);

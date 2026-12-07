@@ -73,6 +73,18 @@ public final class FoodRuntime {
             return saved;
         });
     }
+    /** Existing ownership only, including disabled ledgers and admission before ServerStarted. */
+    public static FoodSavedData existingData(MinecraftServer server){
+        requireThread(server);
+        var active=ACTIVE.get(server);
+        if(active!=null)return active;
+        var level=server.overworld();
+        // Reuse the authoritative checkpoint-aware read: a genuinely absent
+        // ledger stays absent; an unreadable/recovery-only checkpoint quarantines.
+        // Neither path starts the controller or seeds a new healthy food ledger.
+        return level==null?null:FoodSavedData.readExisting(level.getDataStorage(),
+                server.getWorldPath(LevelResource.ROOT).resolve("data"));
+    }
     public static boolean enabled(MinecraftServer server){
         if(server==null||!server.isSameThread())return false;
         var saved=ACTIVE.get(server);return saved!=null&&saved.healthy()&&saved.settings.enabled();

@@ -63,6 +63,8 @@ public final class FoodSavedData extends SavedData {
     public FoodSavedData(){}
     public FoodSettings settings(){return settings;}
     public FoodEconomy economy(){return economy;}
+    /** These food identities retain native Hunter bodies and must not acquire villagers. */
+    public boolean hasNativeHunter(UUID id){return nativeHunters.contains(id);}
     public List<District> districts(){return List.copyOf(districts);}
     public boolean healthy(){return quarantine==null&&!unreadableFile;}
     /** Failed native reads and recovery-only saves cannot authorize a fresh stock or payment ledger. */

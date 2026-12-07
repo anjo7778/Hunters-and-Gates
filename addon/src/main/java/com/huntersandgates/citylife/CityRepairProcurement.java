@@ -259,10 +259,10 @@ final class CityRepairProcurement {
         if(raw!=null)return switch(raw.kind()){
             case MINE->"Finite public ore stock available; assigned engineer must extract it with the actual stock tool.";
             case FURNACE->"Native furnace material processing or collection pending; ordinary burn and cooking time required.";
-            case WATER->"Full workshop collection tank and actual empty bucket ready; assigned engineer must attend the tank.";
+            case WATER->"Actual full rain collector or powered finite reserve and empty bucket ready; assigned engineer must attend the selected intake.";
         };
         if(MunicipalRainSupply.WATER.equals(d.item())&&source.municipalRainSupplier())
-            return "Awaiting finished water stock or a full collection tank, real bucket materials and output space. Native precipitation supplies the tank.";
+            return "Awaiting finished water stock or a full rain collector/powered reserve, real bucket materials and output space. No water is granted by waiting.";
         var recipe=RepairProductionPlan.Recipe.find(d.item()).orElse(null);
         return recipe==null?status(job):"Awaiting finished stock or "+recipe.inputCount+" "+recipe.input+" at the commissioned supplier; intact bench and output space required.";
     }

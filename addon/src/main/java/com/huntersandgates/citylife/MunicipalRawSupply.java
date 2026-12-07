@@ -135,8 +135,8 @@ final class MunicipalRawSupply {
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         if(!source.municipalOreSupplier()||!level.getServer().isSameThread())return null;
         if(MunicipalRainSupply.WATER.equals(product)){
-            if(MunicipalRainSupply.available(level,state,source))
-                return new Task(Kind.WATER,com.huntersandgates.city.infrastructure.MunicipalRainCollector.position(source),null,null,0);
+            var intake=MunicipalRainSupply.collectionPosition(level,state,source);
+            if(intake!=null)return new Task(Kind.WATER,intake,null,null,0);
             if(!MunicipalRainSupply.needsBucket(level,state,source))return null;
             product=MunicipalRainSupply.BUCKET;
         }
@@ -234,7 +234,7 @@ final class MunicipalRawSupply {
         var task=task(level,state,source,d.item());
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
-        if(task.kind()==Kind.WATER)return MunicipalRainSupply.collect(level,state,source);
+        if(task.kind()==Kind.WATER)return MunicipalRainSupply.collect(level,state,source,task.position());
         if(task.kind()==Kind.FURNACE)return furnaceWork(level,state,source,task);
         if(body.isOnFire()||body.isInWater()||body.isPassenger())return false;
         var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return false;

@@ -55,7 +55,7 @@ public final class MunicipalWaterService {
                     else connected[cell.module()]=actual.is(cell.block());
                 }
                 value=0;for(int i=0;i<contents.length;i++)if(connected[i])value+=contents[i];
-            }else value=cells.stream().allMatch(c->level.getBlockState(c.position()).is(c.block()))?1:0;
+            }else value=cells.stream().allMatch(c->MunicipalPowerFixtures.intact(level.getBlockState(c.position()),c.block()))?1:0;
             changed|=state.recordWaterObservation(f.id(),value);
         }
         if(changed)SocietyServices.changed(level.getServer());

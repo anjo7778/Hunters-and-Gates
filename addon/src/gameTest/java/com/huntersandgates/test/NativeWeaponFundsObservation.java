@@ -27,6 +27,9 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
     private final AutoCloseable marketListener;
     private final NativeWeaponSalaryAudit salaryAudit = new NativeWeaponSalaryAudit();
     private Map<String, Object> originalSalePayments;
+    private TestHunters tradeSupplier;
+    private SocietyHunterProfile tradeCounterparty;
+    private CommerceState.Lot tradeStock;
     private HunterEntity body;
     private UUID lot;
     private CommerceState selected;
@@ -64,14 +67,86 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
 
     void beginNativeTicks(long started) {
         nativeStarted = started;
-        originalSalePayments = payments(fixture.state);
-        if (!Boolean.TRUE.equals(originalSalePayments.get("state_present"))
-                || !Integer.valueOf(1).equals(originalSalePayments.get("matching_count"))
-                || !"20".equals(originalSalePayments.get("total_amount"))
-                || !Boolean.FALSE.equals(originalSalePayments.get("truncated"))
-                || !salaryAudit.readyForClaim(seller.state().golds, profile.marketGold)) salaryAudit.invalidate();
+        var currentPayments = payments(fixture.state);
+        if (originalSalePayments == null) originalSalePayments = currentPayments;
+        boolean sealed = salaryAudit.seal(seller.state().golds, profile.marketGold);
+        if (!originalSalePayments.equals(currentPayments) || !originalSaleFunded(currentPayments) || !sealed)
+            salaryAudit.invalidate();
         previousMoney = null;
         observe("native_ticks_begin", fixture.state);
+    }
+
+    /** Observe the existing Tanker spear's one finite trade; never change any native funds. */
+    void beginIndependentResale(TestHunters supplier) {
+        if (nativeStarted >= 0 || tradeSupplier != null || supplier == null || supplier.player == seller.player
+                || !item.equals("argentite_spear") || !role.equals("Tanker")) { salaryAudit.invalidate(); return; }
+        tradeSupplier = supplier;
+        originalSalePayments = payments(fixture.state);
+        if (!originalSaleFunded(originalSalePayments)) { salaryAudit.invalidate(); return; }
+        salaryAudit.beginTrade(tradeSnapshot());
+        compact("funded_setup_trade_begin", Map.of("supplier_native_gold", supplier.state().golds));
+    }
+
+    /** Called before the actual counterparty purchase, after the original one-Gold stock purchase. */
+    void quoteIndependentResale(SocietyHunterProfile counterparty, CommerceState.Lot stock) {
+        if (nativeStarted >= 0 || tradeSupplier == null || tradeCounterparty != null || counterparty == null
+                || stock == null || fixture.state.lot(stock.id) != stock
+                || !stock.owner.equals(CommerceState.Owner.hunter(profile.hunterId))
+                || stock.status != CommerceState.LotStatus.FIXED_PRICE
+                || !java.util.Objects.equals(originalSalePayments, payments(fixture.state))) {
+            salaryAudit.invalidate(); return;
+        }
+        tradeCounterparty = counterparty;
+        tradeStock = stock;
+        // This is the original fixture's literal purchase input, paired with
+        // the native listing's actual reserve before any counterparty debit.
+        salaryAudit.fundTrade(tradeSnapshot(), 1, stock.reserve);
+        compact("funded_setup_trade_quote", Map.of("stock_purchase_cost", 1L, "native_resale_quote", stock.reserve,
+                "counterparty_before_gold", counterparty.marketGold, "supplier_native_gold", tradeSupplier.state().golds,
+                "resale_lot", stock.id.toString()));
+    }
+
+    void finishIndependentResale() {
+        if (nativeStarted >= 0 || tradeCounterparty == null || tradeStock == null
+                || !java.util.Objects.equals(originalSalePayments, payments(fixture.state))) {
+            salaryAudit.invalidate(); return;
+        }
+        salaryAudit.finishTrade(tradeSnapshot());
+        compact("funded_setup_trade_finished", Map.of("stock_purchase_cost", salaryAudit.stockCost(),
+                "native_resale_proceeds", salaryAudit.resaleProceeds(), "counterparty_after_gold", tradeCounterparty.marketGold,
+                "supplier_native_gold", tradeSupplier.state().golds, "resale_lot", tradeStock.id.toString()));
+    }
+
+    private NativeWeaponSalaryAudit.TradeSnapshot tradeSnapshot() {
+        var services = fixture.carrier.hg$getServices();
+        var live = services == null ? null : services.commerce();
+        long cycle = fixture.data.getSimulationCycle();
+        boolean canonical = live == fixture.state && fixture.data.getHunterProfile(profile.hunterId) == profile
+                && (tradeCounterparty == null || fixture.data.getHunterProfile(tradeCounterparty.hunterId) == tradeCounterparty)
+                && (tradeStock == null || fixture.state.lot(tradeStock.id) == tradeStock);
+        var sale = new NativeWeaponSalaryAudit.Snapshot(fixture.helper.getLevel().getGameTime(), cycle, cycle,
+                canonical, profile.marketGold, profile.dailySalary, seller.state().golds, live, economics(), payments(live));
+        return new NativeWeaponSalaryAudit.TradeSnapshot(sale, fixture.server.overworld().getGameTime(), profile,
+                tradeSupplier.player, tradeSupplier.state().golds, tradeCounterparty,
+                tradeCounterparty == null ? 0 : tradeCounterparty.marketGold, tradeStock,
+                payable(live, CommerceState.Owner.player(tradeSupplier.player.getUUID())),
+                payable(live, CommerceState.Owner.hunter(profile.hunterId)));
+    }
+
+    private static NativeWeaponSalaryAudit.Payable payable(CommerceState state, CommerceState.Owner owner) {
+        if (state == null) return new NativeWeaponSalaryAudit.Payable(-1, -1);
+        long count = 0, amount = 0;
+        for (var payment : state.payments()) if (payment.owner.equals(owner)) {
+            count++;
+            amount = Math.addExact(amount, payment.amount);
+        }
+        return new NativeWeaponSalaryAudit.Payable(count, amount);
+    }
+
+    private static boolean originalSaleFunded(Map<String, Object> payments) {
+        return Boolean.TRUE.equals(payments.get("state_present"))
+                && Integer.valueOf(1).equals(payments.get("matching_count")) && "20".equals(payments.get("total_amount"))
+                && Boolean.FALSE.equals(payments.get("truncated"));
     }
 
     void tick() {
@@ -293,6 +368,8 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
     }
 
     long observedSalaryCredits() { return salaryAudit.credits(); }
+    long observedStockCost() { return salaryAudit.stockCost(); }
+    long observedResaleProceeds() { return salaryAudit.resaleProceeds(); }
 
     private void compact(String stage, Map<String, Object> detail) {
         if (closed) return;

@@ -47,6 +47,23 @@ denial, replay clearing, remount denial, vanilla correction and matching ACK.
 It does not change transport behavior, inputs, deadlines or the one-mount bound.
 The ordinary rejection-triggered native stop remains a separate valid path.
 
+The first combined PR247 head `3ed2a882c2b9eaa16655d52446abd65162ec60af`
+ran as merge `1c56e0087ad2463c850e7226897ddb004688be78`, tree
+`76b65bf24d8499e4a56b3f23b31daff7eed3866a`. Its original Windows workshop
+qualification passed the nine file-provider/atomic-save controls and genuine
+NPC acquisition with all five original readers, then failed one of 55 workshop
+native cases. The paid spear case had a real finite setup resale: the original
+buyer principal of 980 paid 1 for stock and received the independently funded
+native quote of 1,400. The salary-only audit rejected the legitimate resulting
+2,379 before combat began. This is an accounting integration defect, not evidence
+of a native combat or acquisition failure. The correction retains 980 as the
+original principal, accounts for the verified trade debit and proceeds separately
+from salary, and preserves all original party, escrow, stock, clock and replay
+controls. The trade proof is sealed before native ticks; incomplete, repeated or
+late trade observations invalidate the audit. A new complete source-bound run is required; the failed original
+[Powers attempt](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47722472583)
+cannot be completed by borrowing successful leaves from its successor.
+
 The current source still requires its own complete native/rendered/Windows
 qualification, independent compatibility, paired packaging, review and delivery.
 No previous source's pass authorizes this candidate's release or activation.

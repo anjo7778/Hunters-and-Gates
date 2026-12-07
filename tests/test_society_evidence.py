@@ -91,6 +91,36 @@ class SocietyEvidenceTests(unittest.TestCase):
                 with self.assertRaises(release.ReleaseError):
                     release.verified_society_results(self.root)
 
+    def test_city_service_discovery_requires_each_actual_annotated_native_case(self):
+        self.assert_actual_suite_required("city_service_discovery")
+
+    def test_workshop_pickup_requires_each_actual_annotated_native_case(self):
+        self.assert_actual_suite_required("workshop_pickup")
+
+    def test_city_property_exit_requires_each_actual_annotated_native_case(self):
+        self.assert_actual_suite_required("city_property_exit")
+
+    def assert_actual_suite_required(self, domain):
+        name = evidence.SOCIETY_TESTS[domain] + ".java"
+        original = Path(__file__).resolve().parents[1] / "addon/src/gameTest/java/com/huntersandgates/test" / name
+        shutil.copyfile(original, self.sources / name)
+        required = evidence.society_methods(self.root)[domain]
+        other = [name for name in self.native_names if name not in self.methods[domain]]
+        unrelated = ["unrelated_native_case_" + str(i) for i in range(100)]
+        for missing in required:
+            with self.subTest(missing=missing):
+                self.report(self.native, other + [name for name in required if name != missing] + unrelated)
+                result = self.coverage()
+                self.assertEqual(result["status"], "fail")
+                self.assertEqual(result["domains"][domain]["missing"], [missing])
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+        self.report(self.native, other + required)
+        result = self.coverage()
+        self.assertEqual(result["status"], "pass")
+        self.result.write_text(json.dumps({"society_coverage": result}), encoding="utf-8")
+        self.assertEqual(release.verified_society_results(self.root)[domain], len(required))
+
     def test_duplicate_passing_case_cannot_substitute_for_exact_coverage(self):
         name = self.methods["commerce"][0]
         self.report(self.native, self.native_names + [name])

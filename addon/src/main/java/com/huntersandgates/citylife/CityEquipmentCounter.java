@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,8 +28,8 @@ public final class CityEquipmentCounter {
     public static final int MAX_ROWS=16;
     private static final long LEASE_TICKS=1200;
     public record Row(String title,String item,int quantity,int damage,int maxDamage,long totalPrice){}
-    public record View(boolean open,List<Row> rows,UUID token,String message){
-        public View{rows=List.copyOf(rows);}
+    public record View(boolean open,List<Row> rows,List<CommerceService.LotView> pickups,UUID token,String message){
+        public View{rows=List.copyOf(rows);pickups=List.copyOf(pickups);}
     }
     private record Counter(SocietyServicesState services,InfrastructurePlan.Facility facility,long version,UUID worker){}
     private record Offer(UUID id,CommerceState.Owner seller,long opened,long ends,CompoundTag exact,Row row){}
@@ -83,8 +84,11 @@ public final class CityEquipmentCounter {
     public static View open(ServerPlayer player,String id){
         CountryServer.requireThread(player.server);LEASES.remove(player);
         var counter=counter(player,id);
-        if(counter==null)return new View(false,List.of(),null,"Visit a ready workshop with a physically present on-duty employee.");
+        if(counter==null)return new View(false,List.of(),List.of(),null,"Visit a ready workshop with a physically present on-duty employee.");
         var data=SocietyServices.nativeData(player.server);
+        var pickups=CommerceService.snapshot(player,data,counter.services().commerce()).lots().stream()
+                .filter(CommerceService.LotView::mayClaim).sorted(Comparator.comparing(CommerceService.LotView::id))
+                .limit(MAX_ROWS).toList();
         var offers=new ArrayList<Offer>();
         for(var lot:counter.services().commerce().lots().stream()
                 .filter(l->l.owner.kind()==CommerceState.Kind.HUNTER&&l.status==CommerceState.LotStatus.FIXED_PRICE)
@@ -93,10 +97,24 @@ public final class CityEquipmentCounter {
             if(current!=null)offers.add(current);
             if(offers.size()>=MAX_ROWS)break;
         }
-        if(offers.isEmpty())return new View(true,List.of(),null,"The staffed counter has no eligible local Hunter consignments. No stock is generated.");
+        if(offers.isEmpty())return new View(true,List.of(),pickups,null,"No local Hunter consignments are currently for sale.");
         UUID token=UUID.randomUUID();
         LEASES.put(player,new Lease(token,player.getUUID(),id,counter.version(),counter.worker(),player.server.overworld().getGameTime(),List.copyOf(offers)));
-        return new View(true,offers.stream().map(Offer::row).toList(),token,"Local Hunter consignments · up to 16 real lots. Claim purchases through the native Market warehouse.");
+        return new View(true,offers.stream().map(Offer::row).toList(),pickups,token,"Local Hunter consignments · up to 16 real lots.");
+    }
+
+    /** Presentation-only quote identity; purchase retains every live access and one-use check. */
+    public static Optional<String> quotedFacility(ServerPlayer player,UUID token){
+        CountryServer.requireThread(player.server);var lease=LEASES.get(player);
+        return lease!=null&&lease.token().equals(token)&&lease.actor().equals(player.getUUID())
+                ?Optional.of(lease.facility()):Optional.empty();
+    }
+
+    /** The original personal warehouse is shared across counters; no facility provenance is invented. */
+    public static CommerceService.Result collect(ServerPlayer player,String facility,UUID lot){
+        CountryServer.requireThread(player.server);var current=counter(player,facility);
+        if(current==null)return denied("Visit a ready workshop with a physically present on-duty employee to collect your warehouse items.");
+        return CommerceService.claimLot(player,SocietyServices.nativeData(player.server),current.services().commerce(),lot);
     }
 
     public static CommerceService.Result purchase(ServerPlayer player,UUID token,int index){

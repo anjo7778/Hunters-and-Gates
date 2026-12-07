@@ -684,6 +684,86 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void publicIronTransfersUnlockOneFiniteTimberTool(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var source=MunicipalRepairSupply.locker(f.civic);var destination=MunicipalRepairSupply.locker(retail);
+            var table=new BlockPos(retail.footprint().minX()+8,retail.groundY()+1,retail.footprint().maxZ()-4);
+            var before=accounts(f);
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.STICK,2));stock.setItem(1,new ItemStack(Items.OAK_SAPLING));
+            var named=new ItemStack(Items.IRON_INGOT);named.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified iron"));
+            f.destination.setItem(0,new ItemStack(Items.IRON_INGOT,2));f.destination.setItem(2,named);f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&count(stock,Items.IRON_INGOT)==0
+                    &&f.destination.getItem(0).getCount()==2&&ItemStack.matches(f.destination.getItem(2),named)
+                    &&accounts(f).equals(before),"An insufficient plain reserve cannot initiate a partial speculative delivery");
+            f.destination.setItem(0,new ItemStack(Items.IRON_INGOT,4));
+            var property=f.state.property(f.civic.id());field(property,"locked",true);f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&f.destination.getItem(0).getCount()==4,
+                    "Locked public reserve is not an eligible iron source");
+            field(property,"locked",false);f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "The complete actual shortfall admits the original engineer");
+            f.at(f.civic,source);f.body.setPos(Vec3.atBottomCenterOf(f.civic.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==4,
+                    "Logical source location cannot replace actual native pickup");
+            for(int n=0;n<3;n++){
+                f.at(f.civic,source);f.duty();
+                h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:iron_ingot")
+                        &&job.repairCargo().supplier().equals(f.civic.id())&&job.repairCargo().carrier().equals(f.worker.id())
+                        &&f.destination.getItem(0).getCount()==3-n&&count(stock,Items.IRON_INGOT)==n
+                        &&accounts(f).equals(before),"One real ordinary ingot is held by the existing cargo owner at pickup "+n);
+                var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+                var loaded=decoded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+                h.assertTrue(job.repairCargo().equals(loaded.repairCargo())&&decoded.totalGold()==before.total(),
+                        "The original Society codec retains the exact reserve ingredient and carrier");
+                f.at(retail,destination);f.body.setPos(Vec3.atBottomCenterOf(retail.entrance().offset(100,0,0)));f.duty();
+                h.assertTrue(job.repairCargo()!=null&&count(stock,Items.IRON_INGOT)==n,
+                        "No remote deposit at a logical timber destination");
+                f.at(retail,destination);f.duty();
+                h.assertTrue(job.repairCargo()==null&&count(stock,Items.IRON_INGOT)==n+1
+                        &&job.cursor()==0&&job.restored()==0&&accounts(f).equals(before),
+                        "Actual physical deposit transfers one finite ingot without paying work");
+                f.advance();
+            }
+            f.at(retail,table);f.duty();
+            h.assertTrue(count(stock,Items.IRON_AXE)==1&&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==0
+                    &&f.destination.getItem(0).getCount()==1&&ItemStack.matches(f.destination.getItem(2),named)
+                    &&f.level.getBlockState(root).is(Blocks.OAK_LOG)&&job.repairCargo()==null&&job.cursor()==0
+                    &&accounts(f).equals(before),"Three delivered ingots and two real sticks become one axe; source surplus, modified stock and original job are preserved");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void supersededTimberIronReturnsToOriginalPublicStock(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var locker=MunicipalRepairSupply.locker(f.source);
+            var job=damage(f,locker);var before=accounts(f);var source=MunicipalRepairSupply.locker(f.civic);
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.STICK,2));stock.setItem(1,new ItemStack(Items.OAK_SAPLING));
+            stock.setItem(2,new ItemStack(Items.IRON_INGOT,2));
+            f.destination.setItem(0,new ItemStack(Items.IRON_INGOT,2));f.advance();
+            f.at(f.civic,source);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:iron_ingot")
+                    &&f.destination.getItem(0).getCount()==1&&count(stock,Items.IRON_INGOT)==2,
+                    "One genuine shortfall ingot changes custody");
+            // External native restoration is a declared component input.
+            author(f,locker);f.advance();
+            h.assertTrue(job.complete()&&job.restored()==0&&job.repairWorker()==null&&job.repairCargo()!=null
+                    &&accounts(f).equals(before),"An externally restored workshop earns no paid work or duplicate stock");
+            var property=f.state.property(f.civic.id());field(property,"locked",true);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&f.destination.getItem(0).getCount()==1&&accounts(f).equals(before),
+                    "A locked return owner holds exact cargo instead of deleting or duplicating it");
+            field(property,"locked",false);f.at(f.civic,source);f.duty();f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==2
+                    &&count(stock,Items.IRON_INGOT)==2&&count(stock,Items.IRON_AXE)==0&&accounts(f).equals(before),
+                    "Unused reserve iron returns once to its actual original owner, not to timber or a new ledger");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void finishedGovernmentReserveWinsOverRetailRecipe(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var locker=MunicipalRepairSupply.locker(f.source);var job=damage(f,locker);var before=accounts(f);

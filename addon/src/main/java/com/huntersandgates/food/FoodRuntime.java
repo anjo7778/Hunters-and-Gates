@@ -79,10 +79,11 @@ public final class FoodRuntime {
         var active=ACTIVE.get(server);
         if(active!=null)return active;
         var level=server.overworld();
-        // get loads an existing native save but never invokes the missing-data
-        // constructor used by computeIfAbsent, and never enables the controller.
-        return level==null?null:level.getDataStorage().get(
-                new SavedData.Factory<>(FoodSavedData::new,FoodSavedData::load),FoodSavedData.NAME);
+        // Reuse the authoritative checkpoint-aware read: a genuinely absent
+        // ledger stays absent; an unreadable/recovery-only checkpoint quarantines.
+        // Neither path starts the controller or seeds a new healthy food ledger.
+        return level==null?null:FoodSavedData.readExisting(level.getDataStorage(),
+                server.getWorldPath(LevelResource.ROOT).resolve("data"));
     }
     public static boolean enabled(MinecraftServer server){
         if(server==null||!server.isSameThread())return false;

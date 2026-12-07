@@ -182,9 +182,14 @@ final class MunicipalRepairProduction {
             String product=developmentProduct(level,state,project);
             var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
             var stock=MunicipalRepairSupply.storage(level,state,source);
-            if(spec==null||stock==null||!spec.input.equals(offered)
-                    ||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),item(spec.product))>0)continue;
-            demand=Math.max(demand,spec.inputCount);
+            if(spec==null||stock==null)continue;
+            var inventory=MunicipalRawSupply.snapshot(stock);
+            if(MunicipalRawSupply.count(inventory,item(spec.product))>0)continue;
+            // Earlier workshop policies may still buy their original direct
+            // recipe inputs, but only the ore supplier owns native smelting.
+            if(!spec.input.equals(offered)&&!source.municipalOreSupplier())continue;
+            int missing=Math.max(0,spec.inputCount-MunicipalRawSupply.count(inventory,item(spec.input)));
+            demand=Math.max(demand,RepairMaterialPolicy.recipeInputTarget(spec,offered,missing));
         }
         return demand;
     }

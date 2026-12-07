@@ -12,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -55,7 +56,13 @@ public final class MunicipalSupplyIntake {
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
             if(d.item().equals("minecraft:water_bucket")&&MunicipalWaterSupply.bucketNeeded(level,state,source)){
                 if(item.equals("minecraft:bucket"))desired=1;
-                else if(item.equals("minecraft:iron_ingot"))desired=3;
+                else {
+                    var recipe=RepairProductionPlan.Recipe.BUCKET;
+                    if(recipe.input.equals(item)||source.municipalOreSupplier()){
+                        int missing=Math.max(0,recipe.inputCount-MunicipalRawSupply.count(stock,Items.IRON_INGOT));
+                        desired=Math.max(desired,RepairMaterialPolicy.recipeInputTarget(recipe,item,missing));
+                    }
+                }
             }
             if(desired<=0)continue;
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);

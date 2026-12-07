@@ -58,9 +58,28 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
             var property=f.state.property(f.source.id());field(property,"locked",true);
             try{helper.assertTrue(f.task()==null,"A locked original supplier never grants access through the new development adapter");}
             finally{field(property,"locked",false);}
+            // Observe the actual existing intake path without purchasing or
+            // changing the declared five ingots and one coal.
+            var intake=MunicipalSupplyIntake.class.getDeclaredMethod("demand",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,List.class,ItemStack.class,String.class);
+            intake.setAccessible(true);
+            var stockBefore=java.util.stream.IntStream.range(0,f.stock.getContainerSize())
+                    .mapToObj(i->f.stock.getItem(i).copy()).toList();
+            helper.assertTrue((Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
+                            new ItemStack(Items.RAW_IRON),"minecraft:raw_iron")==1
+                            &&(Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
+                            new ItemStack(Items.COAL),"minecraft:coal")==0
+                            &&(Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
+                            new ItemStack(Items.RAW_COPPER),"minecraft:raw_copper")==0,
+                    "The existing funded intake sees exactly one missing raw iron, no duplicate stored fuel and no unrelated ore");
             // One additional finite finished input is declared for this
             // synchronous priority control and stays in the actual barrel.
             f.stock.setItem(4,new ItemStack(Items.IRON_BARS));
+            var stockWithProduct=java.util.stream.IntStream.range(0,f.stock.getContainerSize())
+                    .mapToObj(i->f.stock.getItem(i).copy()).toList();
+            helper.assertTrue((Integer)intake.invoke(null,f.level,f.state,f.source,stockWithProduct,
+                            new ItemStack(Items.RAW_IRON),"minecraft:raw_iron")==0,
+                    "Existing actual finished stock also suppresses upstream purchase demand");
             helper.assertTrue(f.task()==null&&!f.work()&&f.stock.getItem(4).is(Items.IRON_BARS)
                             &&f.stock.getItem(4).getCount()==1&&f.state.municipalOreMask(f.source.id())==0,
                     "Existing actual finished stock wins before any finite ore is extracted or a furnace is fed");

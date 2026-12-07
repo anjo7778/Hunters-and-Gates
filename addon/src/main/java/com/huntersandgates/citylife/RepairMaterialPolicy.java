@@ -57,13 +57,20 @@ final class RepairMaterialPolicy {
         if(product==null||offered==null||intakePrice(offered)<=0)return 0;
         if(product.equals(offered)&&price(product)>0)return 1;
         var recipe=RepairProductionPlan.Recipe.find(product).orElse(null);
-        if(recipe==null)return 0;
+        return recipe==null?0:recipeInputTarget(recipe,offered,recipe.inputCount);
+    }
+    /** Standing direct-input stock remains the original batch size. Raw ore
+     * and coal are bounded by the actual missing ingots, not the full batch.
+     * The caller must establish the current demand and an admitted ore supplier. */
+    static int recipeInputTarget(RepairProductionPlan.Recipe recipe,String offered,int missing){
+        if(recipe==null||offered==null||missing<0||missing>recipe.inputCount)return 0;
         if(recipe.input.equals(offered))return recipe.inputCount;
+        if(missing==0)return 0;
         if(recipe.input.equals("minecraft:iron_ingot")||recipe.input.equals("minecraft:copper_ingot")){
             if(recipe.input.equals("minecraft:iron_ingot")&&offered.equals("minecraft:raw_iron")
                     ||recipe.input.equals("minecraft:copper_ingot")&&offered.equals("minecraft:raw_copper"))
-                return recipe.inputCount;
-            if(offered.equals("minecraft:coal"))return (recipe.inputCount+7)/8;
+                return missing;
+            if(offered.equals("minecraft:coal"))return (missing+7)/8;
         }
         return 0;
     }

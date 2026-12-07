@@ -65,6 +65,19 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                 f.level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(true,f.level.getServer());
                 f.advance();h.assertTrue(f.worker.id().equals(job.repairWorker()),"A real water demand reaches the existing finite iron owner for its missing native bucket input");
                 f.at(f.source,ore.position());
+                var intake=MunicipalSupplyIntake.class.getDeclaredMethod("demand",
+                        net.minecraft.server.level.ServerLevel.class,CityLifeState.class,
+                        InfrastructurePlan.Facility.class,List.class,ItemStack.class,String.class);
+                intake.setAccessible(true);
+                var stockBefore=java.util.stream.IntStream.range(0,f.origin.getContainerSize())
+                        .mapToObj(i->f.origin.getItem(i).copy()).toList();
+                h.assertTrue((Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
+                                new ItemStack(Items.RAW_IRON),"minecraft:raw_iron")==1
+                                &&(Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
+                                new ItemStack(Items.COAL),"minecraft:coal")==0
+                                &&(Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
+                                new ItemStack(Items.RAW_COPPER),"minecraft:raw_copper")==0,
+                        "The missing native water-container input is eligible for exactly one raw iron; stored coal and unrelated ore grant no new purchase");
                 for(var facility:List.of(f.source,f.civic)){
                     var viewer=TestHunters.unawakened(h);observers.add(viewer);
                     viewer.player.setPos(Vec3.atBottomCenterOf(facility.entrance()));f.level.addNewPlayer(viewer.player);

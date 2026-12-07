@@ -24,6 +24,31 @@ final class RepairMaterialPolicyTest {
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:bucket"));
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:iron_ingot"));
     }
+    @Test void upstreamRecipeQuotesRespectActualMissingIngotsAndOriginalDirectStock(){
+        var bars=RepairProductionPlan.Recipe.BARS;
+        var copper=RepairProductionPlan.Recipe.COPPER;
+        var bucket=RepairProductionPlan.Recipe.BUCKET;
+        assertEquals(6,RepairMaterialPolicy.recipeInputTarget(bars,"minecraft:iron_ingot",1));
+        assertEquals(1,RepairMaterialPolicy.recipeInputTarget(bars,"minecraft:raw_iron",1));
+        assertEquals(1,RepairMaterialPolicy.recipeInputTarget(bars,"minecraft:coal",1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bars,"minecraft:raw_copper",1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bars,"minecraft:raw_iron",0));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bars,"minecraft:coal",0));
+        assertEquals(9,RepairMaterialPolicy.recipeInputTarget(copper,"minecraft:raw_copper",9));
+        assertEquals(2,RepairMaterialPolicy.recipeInputTarget(copper,"minecraft:coal",9));
+        assertEquals(1,RepairMaterialPolicy.recipeInputTarget(copper,"minecraft:coal",8));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(copper,"minecraft:raw_iron",9));
+        assertEquals(3,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:iron_ingot",1));
+        assertEquals(1,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:raw_iron",1));
+        assertEquals(1,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:coal",1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:coal",0));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:raw_iron",4));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:raw_iron",-1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(null,"minecraft:raw_iron",1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bucket,null,1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(bucket,"minecraft:diamond",1));
+        assertEquals(0,RepairMaterialPolicy.recipeInputTarget(RepairProductionPlan.Recipe.REDSTONE,"minecraft:coal",1));
+    }
     @Test void fullCopperSurfaceRepairsRequireTheRecordedExactVariant(){
         for(String id:java.util.List.of("copper_block","exposed_copper","weathered_copper","oxidized_copper",
                 "waxed_copper_block","waxed_exposed_copper","waxed_weathered_copper","waxed_oxidized_copper")){

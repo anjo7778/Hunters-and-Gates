@@ -52,6 +52,15 @@ public final class CivicState {
     public static final int MAX_BYTES = 64 * 1024 * 1024;
     private static final List<String> RANKS = List.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
     static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
+    // Preserve streaming serialization of the large existing civic domain instead of
+    // building an entire second JSON tree merely to omit an empty extension.
+    private static final Gson LEGACY_JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls()
+            .addSerializationExclusionStrategy(new com.google.gson.ExclusionStrategy() {
+                public boolean shouldSkipField(com.google.gson.FieldAttributes field) {
+                    return field.getDeclaringClass() == Saved.class && field.getName().equals("authorityDisclosures");
+                }
+                public boolean shouldSkipClass(Class<?> type) { return false; }
+            }).create();
     public enum LicenseStatus { UNREGISTERED, ACTIVE, SUSPENDED, RETIRED, DECEASED }
     public enum PublicUse { ALLOWED, LICENSED, EMERGENCY_ONLY }
     public enum Offense { ASSAULT, KILLING, PROPERTY_DAMAGE, UNLICENSED_POWER, THEFT, BRIBERY }
@@ -710,16 +719,13 @@ public final class CivicState {
         events.put(id, new EventReceipt(id, cycle)); changes++; return true;
     }
     public String toJson() {
-        var saved = JSON.toJsonTree(new Saved(4, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
+        boolean legacy = authorityDisclosures.isEmpty();
+        var saved = new Saved(legacy ? 3 : 4, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
                 List.copyOf(recognition.values()), List.copyOf(cases.values()), List.copyOf(news), List.copyOf(offices.values()),
                 List.copyOf(memorials.values()), List.copyOf(councils.values()), List.copyOf(events.values()), eventFloor,
-                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values()),List.copyOf(authorityDisclosures.values()))).getAsJsonObject();
+                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values()),List.copyOf(authorityDisclosures.values()));
         // Keep the exact old writer shape for worlds that have never disclosed a fragment.
-        if (authorityDisclosures.isEmpty()) {
-            saved.remove("authorityDisclosures");
-            saved.addProperty("schema", 3);
-        }
-        String json = JSON.toJson(saved);
+        String json = (legacy ? LEGACY_JSON : JSON).toJson(saved);
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Society civil checkpoint too large");
         return json;
     }

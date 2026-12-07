@@ -501,6 +501,93 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void finitePublicRetailWoodProducesOneEmergencyReserveBarrel(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var locker=MunicipalRepairSupply.locker(f.source);var job=damage(f,locker);var before=accounts(f);
+            var retail=f.plan.powerFacilities().stream().filter(v->v.kind().name().equals("SUPERMARKET")).findFirst().orElseThrow();
+            var donor=MunicipalRepairSupply.locker(retail);
+            var table=new BlockPos(retail.footprint().minX()+8,retail.groundY()+1,retail.footprint().maxZ()-4);
+            f.level.setBlock(donor,ModernFacilityTemplates.block(retail,donor.getX(),donor.getY(),donor.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(donor);
+            h.assertTrue(stock!=null&&stock.isEmpty()&&f.destination.isEmpty(),"Original public repair lockers start independently empty");
+            f.level.setBlock(table,ModernFacilityTemplates.block(retail,table.getX(),table.getY(),table.getZ()),18);
+            var modified=new ItemStack(Items.OAK_LOG);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified log"));
+            stock.setItem(0,new ItemStack(Items.OAK_LOG,2));stock.setItem(2,modified);
+            f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&stock.getItem(0).getCount()==2
+                    &&ItemStack.matches(stock.getItem(2),modified)&&count(stock,Items.BARREL)==0&&accounts(f).equals(before),
+                    "An incomplete finite recipe cannot initiate speculative reserve production");
+            stock.setItem(0,new ItemStack(Items.OAK_LOG,3));
+            f.level.setBlock(table,Blocks.AIR.defaultBlockState(),18);f.advance();
+            h.assertTrue(job.repairWorker()==null&&stock.getItem(0).getCount()==3&&accounts(f).equals(before),
+                    "No missing or imaginary station can authorize the native barrel recipe");
+            f.level.setBlock(table,ModernFacilityTemplates.block(retail,table.getX(),table.getY(),table.getZ()),18);
+            var property=f.state.property(retail.id());field(property,"locked",true);f.advance();
+            h.assertTrue(job.repairWorker()==null&&stock.getItem(0).getCount()==3&&accounts(f).equals(before),
+                    "A locked public donor cannot admit an engineer or change stock");
+            field(property,"locked",false);f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null&&stock.getItem(0).getCount()==3,
+                    "The exact complete recipe reserves the original engineer");
+            f.at(retail,table);f.body.setPos(Vec3.atBottomCenterOf(retail.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(stock.getItem(0).getCount()==3&&count(stock,Items.OAK_PLANKS)==0
+                    &&count(stock,Items.BARREL)==0&&accounts(f).equals(before),
+                    "Logical arrival without native attendance cannot process materials");
+            f.at(retail,table);
+            int[] logs={2,2,1,0,0},planks={4,1,5,9,3},slabs={0,6,6,6,4},barrels={0,0,0,0,1};
+            for(int i=0;i<logs.length;i++){
+                f.duty();
+                h.assertTrue(count(stock,Items.OAK_LOG)==logs[i]+1&&count(stock,Items.OAK_PLANKS)==planks[i]
+                        &&count(stock,Items.OAK_SLAB)==slabs[i]&&count(stock,Items.BARREL)==barrels[i]
+                        &&ItemStack.matches(stock.getItem(2),modified)&&job.cursor()==0&&job.restored()==0
+                        &&job.repairCargo()==null&&accounts(f).equals(before),
+                        "Exact native reserve recipe batch "+i+" preserves surplus, modified stock, original job and money");
+            }
+            f.at(retail,donor);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().supplier().equals(retail.id())
+                    &&job.repairCargo().item().equals("minecraft:barrel")&&count(stock,Items.BARREL)==0
+                    &&f.destination.isEmpty()&&accounts(f).equals(before),
+                    "Only physical pickup transfers the finished real reserve to original cargo");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            var loaded=decoded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+            h.assertTrue(job.repairCargo().equals(loaded.repairCargo())&&decoded.totalGold()==before.total(),
+                    "Existing Society codec preserves the newly permitted exact public donor and carrier");
+            f.at(f.source,locker);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockEntity(locker) instanceof BarrelBlockEntity restored&&restored.isEmpty()
+                    &&count(stock,Items.OAK_PLANKS)==3&&count(stock,Items.OAK_SLAB)==4
+                    &&ItemStack.matches(stock.getItem(2),modified)&&count(stock,Items.BARREL)==0,
+                    "Original paid reconstruction consumes one finite reserve without replaying destroyed contents");
+            var paid=accounts(f);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.repairCargo()==null&&accounts(f).equals(paid)
+                    &&count(stock,Items.BARREL)==0&&count(stock,Items.OAK_PLANKS)==3,
+                    "Completed work cannot manufacture or collect another emergency reserve");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void finishedGovernmentReserveWinsOverRetailRecipe(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var locker=MunicipalRepairSupply.locker(f.source);var job=damage(f,locker);var before=accounts(f);
+            var retail=f.plan.powerFacilities().stream().filter(v->v.kind().name().equals("SUPERMARKET")).findFirst().orElseThrow();
+            var donor=MunicipalRepairSupply.locker(retail);
+            var table=new BlockPos(retail.footprint().minX()+8,retail.groundY()+1,retail.footprint().maxZ()-4);
+            f.level.setBlock(donor,ModernFacilityTemplates.block(retail,donor.getX(),donor.getY(),donor.getZ()),18);
+            f.level.setBlock(table,ModernFacilityTemplates.block(retail,table.getX(),table.getY(),table.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(donor);
+            stock.setItem(0,new ItemStack(Items.OAK_PLANKS,6));stock.setItem(1,new ItemStack(Items.OAK_SLAB,2));
+            f.destination.setItem(0,new ItemStack(Items.BARREL));f.advance();
+            f.at(f.civic,MunicipalRepairSupply.locker(f.civic));f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().supplier().equals(f.civic.id())
+                    &&f.destination.isEmpty()&&count(stock,Items.OAK_PLANKS)==6&&count(stock,Items.OAK_SLAB)==2
+                    &&count(stock,Items.BARREL)==0&&accounts(f).equals(before),
+                    "A real finished government spare keeps priority over speculative retail production");
+            f.at(f.source,locker);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockEntity(locker) instanceof BarrelBlockEntity restored&&restored.isEmpty()
+                    &&count(stock,Items.OAK_PLANKS)==6&&count(stock,Items.OAK_SLAB)==2,
+                    "Installing the original reserve leaves alternative materials untouched");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void unusedCivicReserveReturnsToOriginalDonorAfterExternalRestoration(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var locker=MunicipalRepairSupply.locker(f.source);var donor=MunicipalRepairSupply.locker(f.civic);

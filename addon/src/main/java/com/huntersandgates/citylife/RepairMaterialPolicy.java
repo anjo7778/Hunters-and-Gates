@@ -67,6 +67,8 @@ final class RepairMaterialPolicy {
         }
         return 0;
     }
+    /** Restricted public reserve origin kinds; live policy and native stock checks remain separate. */
+    static boolean reserveDonorKind(String kind){return kind!=null&&Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
     private RepairMaterialPolicy(){}
     static long price(String item){return item==null?0:PRICES.getOrDefault(item,0L);}
     static String itemFor(String block){

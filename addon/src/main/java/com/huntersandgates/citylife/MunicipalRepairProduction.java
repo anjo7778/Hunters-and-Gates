@@ -168,16 +168,17 @@ final class MunicipalRepairProduction {
         return repairDemand(level,state,demand,source,worker)
                 &&commit(level,state,source,nextBatch(level,state,source,demand.item()));
     }
-    /** Closed, terminal-only prerequisite graph. Every grid is a registered
-     * native recipe and the exact plain inputs are derived from that same grid.
-     * No arbitrary recipe discovery or general development admission. */
-    private enum TerminalRecipe {
+    /** Closed native hardware recipes, used by the separate bounded
+     * lectern and emergency reserve planners. Every grid is registered
+     * and exact; no arbitrary recipe discovery or general admission. */
+    private enum HardwareRecipe {
         PLANKS("oak_planks",Items.OAK_PLANKS,4,1,1,Items.OAK_LOG,null,"#"),
         SLABS("oak_slab",Items.OAK_SLAB,6,3,1,Items.OAK_PLANKS,null,"###"),
         SHELF("bookshelf",Items.BOOKSHELF,1,3,3,Items.OAK_PLANKS,Items.BOOK,"###+++###"),
-        LECTERN("lectern",Items.LECTERN,1,3,3,Items.OAK_SLAB,Items.BOOKSHELF,"###.+..#.");
+        LECTERN("lectern",Items.LECTERN,1,3,3,Items.OAK_SLAB,Items.BOOKSHELF,"###.+..#."),
+        BARREL("barrel",Items.BARREL,1,3,3,Items.OAK_PLANKS,Items.OAK_SLAB,"#+##.##+#");
         final String id,pattern;final Item output,primary,secondary;final int count,width,height;
-        TerminalRecipe(String id,Item output,int count,int width,int height,Item primary,Item secondary,String pattern){
+        HardwareRecipe(String id,Item output,int count,int width,int height,Item primary,Item secondary,String pattern){
             this.id="minecraft:"+id;this.output=output;this.count=count;this.width=width;this.height=height;
             this.primary=primary;this.secondary=secondary;this.pattern=pattern;
         }
@@ -185,7 +186,7 @@ final class MunicipalRepairProduction {
     /** Plan a single exact batch on a detached snapshot. Failure, including a
      * missing second input or full output inventory, never changes live stock
      * or the caller's snapshot. Modified and unrelated items remain intact. */
-    private static List<ItemStack> terminalBatch(ServerLevel level,List<ItemStack> before,TerminalRecipe spec){
+    private static List<ItemStack> mixedBatch(ServerLevel level,List<ItemStack> before,HardwareRecipe spec){
         var grid=new ArrayList<ItemStack>();
         var inputs=new java.util.LinkedHashMap<Item,Integer>();
         for(int i=0;i<spec.pattern.length();i++){
@@ -222,17 +223,39 @@ final class MunicipalRepairProduction {
         if(MunicipalRawSupply.count(before,Items.LECTERN)>0)return null;
         List<ItemStack> current=before,first=null;
         for(int step=0;step<6;step++){
-            TerminalRecipe next;
+            HardwareRecipe next;
             if(MunicipalRawSupply.count(current,Items.OAK_SLAB)<4)
-                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=3?TerminalRecipe.SLABS:TerminalRecipe.PLANKS;
+                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=3?HardwareRecipe.SLABS:HardwareRecipe.PLANKS;
             else if(MunicipalRawSupply.count(current,Items.BOOKSHELF)<1){
                 if(MunicipalRawSupply.count(current,Items.BOOK)<3)return null;
-                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=6?TerminalRecipe.SHELF:TerminalRecipe.PLANKS;
-            }else next=TerminalRecipe.LECTERN;
-            var after=terminalBatch(level,current,next);
+                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=6?HardwareRecipe.SHELF:HardwareRecipe.PLANKS;
+            }else next=HardwareRecipe.LECTERN;
+            var after=mixedBatch(level,current,next);
             if(after==null)return null;
             if(first==null)first=after;
-            if(next==TerminalRecipe.LECTERN)return first;
+            if(next==HardwareRecipe.LECTERN)return first;
+            current=after;
+        }
+        return null;
+    }
+    /** The first batch of a complete finite spare-barrel path. Only the
+     * existing reserve recovery owner may use it with actual native station,
+     * attendance, current demand and inventory authority. Finished stock wins.
+     * A maximum of three logs, one slab batch and one barrel can be needed. */
+    static List<ItemStack> reserveBarrelFirstBatch(ServerLevel level,List<ItemStack> before){
+        if(!level.getServer().isSameThread()||before.size()!=27
+                ||MunicipalRawSupply.count(before,Items.BARREL)>0)return null;
+        List<ItemStack> current=before,first=null;
+        for(int step=0;step<5;step++){
+            int slabs=MunicipalRawSupply.count(current,Items.OAK_SLAB);
+            int planks=MunicipalRawSupply.count(current,Items.OAK_PLANKS);
+            HardwareRecipe next;
+            if(slabs<2)next=planks>=3?HardwareRecipe.SLABS:HardwareRecipe.PLANKS;
+            else next=planks>=6?HardwareRecipe.BARREL:HardwareRecipe.PLANKS;
+            var after=mixedBatch(level,current,next);
+            if(after==null)return null;
+            if(first==null)first=after;
+            if(next==HardwareRecipe.BARREL)return first;
             current=after;
         }
         return null;

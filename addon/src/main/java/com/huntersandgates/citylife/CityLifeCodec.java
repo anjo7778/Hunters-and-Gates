@@ -330,7 +330,7 @@ public final class CityLifeCodec {
         for(RepairJob job:s.repairs.values())if(job.repairCargo!=null){
             var cargo=job.repairCargo;var source=s.property(cargo.supplier());var destination=s.property(job.facility);
             boolean storage="minecraft:barrel".equals(cargo.item());
-            if(source==null||(storage?!source.kind.equals("GOVERNMENT")||!destination.kind.equals("WORKSHOP")
+            if(source==null||(storage?!RepairMaterialPolicy.reserveDonorKind(source.kind)||!destination.kind.equals("WORKSHOP")
                     ||job.work!=RepairWork.RESTORE_BLOCK||job.blocks.size()!=1||cargo.cursor()!=0
                     ||!job.blocks.getFirst().block().equals("minecraft:barrel")||job.bucketReturn||job.supportState()
                     :!source.kind.equals("WORKSHOP")||s.business(source.id)==null)

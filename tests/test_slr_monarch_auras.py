@@ -141,6 +141,42 @@ class MonarchAuraEvidenceTests(unittest.TestCase):
     def verify_runtime(self, profile="auras"):
         return monarch.verify(SOURCE, profile, self.evidence, self.root)
 
+    def test_supplemental_targets_retain_exact_original_gates(self):
+        for target in ("iron_body", "plague", "creation", "void"):
+            with self.subTest(target=target):
+                identity, _, family, palette, fixture, refresh = monarch.target_contract(target)
+                receipt = copy.deepcopy(self.receipt)
+                proof = receipt["native_monarch_aura"]
+                proof.update(target_native_vessels=[identity], fixture_scope=fixture,
+                             automatic_refresh_scope=refresh, prepared_level=100,
+                             supplemental_family=family, disposable_monarch_policy="UNIQUE")
+                proof.pop("synthetic_certificate_setup")
+                proof.update({key: True for key in monarch.SUPPLEMENTAL_FIELDS})
+                receipt["checks"] = list(monarch.execution_order(target))
+                for stage in monarch.STAGES:
+                    for value in (proof[stage], receipt["screenshots"]["slr_monarch_" + stage]["native_monarch_aura"]):
+                        value["native_vessel_id"] = identity
+                        if stage != "manual_red":
+                            value.update(palette=palette, smoke_palette=palette, server_palette=palette)
+                result = monarch.verify_result(receipt, self.evidence, SOURCE, target)
+                self.assertEqual(result["qualified_native_vessels"], [identity])
+                self.assertFalse(result["all_five_monarchs_runtime_qualified"])
+                with self.assertRaises(ValueError):
+                    self.verify(receipt)  # Original default must never accept a supplemental receipt.
+                for field in monarch.SUPPLEMENTAL_FIELDS:
+                    invalid = copy.deepcopy(receipt)
+                    invalid["native_monarch_aura"][field] = False
+                    with self.assertRaises(ValueError):
+                        monarch.verify_result(invalid, self.evidence, SOURCE, target)
+                wrong = copy.deepcopy(receipt)
+                wrong["screenshots"]["slr_monarch_auto_rejoined"]["native_monarch_aura"]["palette"] = "BLUE"
+                with self.assertRaises(ValueError):
+                    monarch.verify_result(wrong, self.evidence, SOURCE, target)
+                wrong = copy.deepcopy(receipt)
+                wrong["native_monarch_aura"]["prepared_level"] = 99
+                with self.assertRaises(ValueError):
+                    monarch.verify_result(wrong, self.evidence, SOURCE, target)
+
     def test_complete_focused_receipt_does_not_promote_other_qualifications(self):
         result = self.verify()
         self.assertEqual(result["qualified_native_vessels"], [monarch.NATIVE_ID])

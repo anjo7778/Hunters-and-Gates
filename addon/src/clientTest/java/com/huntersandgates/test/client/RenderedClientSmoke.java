@@ -1817,9 +1817,9 @@ public final class RenderedClientSmoke {
         waitTicks("ordinary native Monarch aura fixture settles", 25);
         serverAction("snapshot original native Monarch aura state", monarchAura::snapshot);
         action("prepare exact native Monarch aura controls", monarchAura::prepareClient);
-        serverAction("prepare disclosed native Soul Warden eligibility", monarchAura::prepareEligibility);
-        serverAction("claim Soul Warden through native Job Change owner", monarchAura::claimNative);
-        waitFor("actual Soul Warden identity synchronizes", monarchAura::clientClaimReady);
+        serverAction("prepare disclosed native " + monarchAura.targetLabel() + " eligibility", monarchAura::prepareEligibility);
+        serverAction("claim " + monarchAura.targetLabel() + " through native Job Change owner", monarchAura::claimNative);
+        waitFor("actual " + monarchAura.targetLabel() + " identity synchronizes", monarchAura::clientClaimReady);
         waitTicks("native Monarch claim settles before aura input", 25);
         serverAction("retain settled native Monarch claim before aura input", monarchAura::settleClaimed);
         pressMapping("activate native Monarch aura", monarchAura::mapping);
@@ -1854,6 +1854,7 @@ public final class RenderedClientSmoke {
         serverAction("restore original native Monarch eligibility and claim state", monarchAura::restore);
         waitFor("ordinary native Monarch fallback resynchronizes", monarchAura::clientRestored);
         action("restore original native Aura configuration and camera", monarchAura::restoreClient);
+        if (monarchAura.supplemental()) serverAction("restore original disposable Monarch policy value", monarchAura::restorePolicy);
         action("verify exact Monarch aura runtime at completion", () -> {
             slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed");
             shaderEnvironment.sample("completed");
@@ -6354,7 +6355,7 @@ public final class RenderedClientSmoke {
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
             evidence.put("fixture", MonarchAuraClientProbe.requested()
-                    ? "isolated native Soul Warden claim and Aura render/save-rejoin; synthetic native eligibility and trial certificate, actual guarded Job Change selection, restored afterward; not an earned-unlock playthrough or full client acceptance"
+                    ? monarchAura.fixtureDescription()
                     : SlrSystemRoutingProbe.requested()
                     ? "isolated native System key/event/render/save-rejoin routing; test-only System eligibility and native Architect authority grant restored afterward; not an earned-unlock playthrough or full client acceptance"
                     : focusedGallery.isEmpty()

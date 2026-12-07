@@ -194,6 +194,10 @@ def slrSystemRoutingOnly = providers.gradleProperty('slrSystemRoutingOnly').map 
 if (slrSystemRoutingOnly && (!fullPackRuntime || clientSmokeGallery != null || slrAddonTrialEnabled))
     throw new GradleException('Focused native System routing requires the original full pack without other candidate trials.')
 def slrMonarchAuraOnly = providers.gradleProperty('slrMonarchAuraOnly').map { it.toBoolean() }.getOrElse(false)
+def slrMonarchAuraTarget = providers.gradleProperty('slrMonarchAuraTarget').getOrElse('soul_warden')
+if (!(slrMonarchAuraTarget in ['soul_warden','iron_body','plague','creation','void']) ||
+        providers.gradleProperty('slrMonarchAuraTarget').isPresent() && !slrMonarchAuraOnly)
+    throw new GradleException('A reviewed Monarch target requires the focused disposable Aura client.')
 if (slrMonarchAuraOnly && (!fullPackRuntime || !(slrAddonTrial in ['auras', 'both']) ||
         clientSmokeGallery != null || slrSystemRoutingOnly || slrSlsPresentationTrial || hunterLifeDiagnostic ||
         slrAddonTrial == 'both' && hunterLifeMcaPolicy != 'preserve-owned-population'))
@@ -238,6 +242,7 @@ def smokeDirectory = slrMonarchAuraOnly ? 'slr-monarch-client-' + slrAddonTrialK
         slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
+if (slrMonarchAuraOnly && slrMonarchAuraTarget != 'soul_warden') smokeDirectory += '-' + slrMonarchAuraTarget
 smokeDirectory += hunterLifePolicySuffix
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
@@ -765,6 +770,7 @@ neoForge {
             systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
             systemProperty 'huntersgates.slrSystemRoutingOnly', slrSystemRoutingOnly.toString()
             systemProperty 'huntersgates.slrMonarchAuraOnly', slrMonarchAuraOnly.toString()
+            systemProperty 'huntersgates.slrMonarchAuraTarget', slrMonarchAuraTarget
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()

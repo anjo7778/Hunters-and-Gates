@@ -8,6 +8,16 @@ import com.huntersandgates.families.sans.clienttest.mixin.JudgmentStoreClientTes
 import com.huntersandgates.integration.auras.MonarchAuraBridge;
 import com.huntersandgates.integration.auras.SlrAuraPins;
 import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.integration.NativeContributedVesselClaims;
+import com.huntersandgates.monarch.MonarchRules;
+import com.huntersandgates.monarch.MonarchVessels;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.progression.MasteryEvidence;
+import com.huntersandgates.progression.PowerMasteryCatalog;
+import com.huntersandgates.progression.PowerProgression;
+import net.minecraft.resources.ResourceLocation;
 import com.huntersandgates.power.PowerProfiles;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -51,7 +61,48 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 public final class MonarchAuraClientProbe {
     public static final String FIXTURE_SCOPE = "prepared native Fighter, level and Sans ownership; synthetic Job Change certificate; actual guarded native Soul Warden selection; not earned progression";
     public static final String AUTOMATIC_REFRESH_SCOPE = "active registered Soul Warden: native RED to AUTO config change without explicit resync, reload event or new key input";
-    private static final String ID = "huntersgates:soul_warden";
+    private record Target(String id, String label, String family, String palette) {
+        boolean original() { return id.equals("huntersgates:soul_warden"); }
+        static Target select(String key) {
+            return switch (key) {
+                case "soul_warden" -> new Target("huntersgates:soul_warden", "Soul Warden", "sans", "BLUE");
+                case "iron_body" -> new Target("huntersgates:iron_body", "Iron Body", "super_strength", "WHITE");
+                case "plague" -> new Target("huntersgates:plague", "Plague", "poison", "BLOOD");
+                case "creation" -> new Target("huntersgates:creation", "Creation", "creation", "YELLOW");
+                case "void" -> new Target("huntersgates:void", "Void", "dimensional_manipulation", "PURPLE");
+                default -> throw new IllegalArgumentException("Unknown disposable Monarch Aura target: " + key);
+            };
+        }
+    }
+    private final Target target = Target.select(System.getProperty("huntersgates.slrMonarchAuraTarget", "soul_warden"));
+    private PowerPolicy originalPolicy, preparedPolicy;
+    private boolean policyRestored;
+    String targetLabel() { return target.label(); }
+    boolean supplemental() { return !target.original(); }
+    private String fixtureScope() {
+        return target.original() ? FIXTURE_SCOPE : "prepared native Fighter, level 100+, " + target.family()
+                + " ownership and supplied mastery history; synthetic native Job Change eligibility; actual guarded native "
+                + target.label() + " selection; not earned progression";
+    }
+    private String refreshScope() {
+        return target.original() ? AUTOMATIC_REFRESH_SCOPE : "active registered " + target.label()
+                + ": native RED to AUTO config change without explicit resync, reload event or new key input";
+    }
+    String fixtureDescription() {
+        return target.original()
+                ? "isolated native Soul Warden claim and Aura render/save-rejoin; synthetic native eligibility and trial certificate, actual guarded Job Change selection, restored afterward; not an earned-unlock playthrough or full client acceptance"
+                : "isolated native " + target.label() + " claim and Aura render/save-rejoin; supplied mastery history and synthetic native eligibility, actual guarded Job Change selection; disposable policy restored; not an earned-unlock playthrough or full client acceptance";
+    }
+    private Vessel registered() {
+        var result = VesselRegistry.byId(ResourceLocation.parse(target.id())).orElseThrow();
+        require(!result.hasLegacyJobId() && result.kind() == Vessel.Kind.MONARCH
+                        && (target.original() ? result == JudgmentNativeAccess.definition() : MonarchVessels.contributed(target.id())),
+                "Expected exact registered contributed Monarch definition: " + target.id());
+        return result;
+    }
+    private boolean readyToClaim(ServerPlayer player) {
+        return target.original() ? JudgmentVesselClaim.ready(player) : MonarchVessels.ready(player, target.id());
+    }
     private static final String HUNTER_AURA = "net.slraura.client.aura.HunterAuraClient";
     private static final String TRACKER = "net.slraura.server.AuraTracker";
     private static final String CONFIG = "net.slraura.config.AuraConfig";
@@ -141,20 +192,50 @@ public final class MonarchAuraClientProbe {
                 && JobChangeQuestManager.activeAttemptId(player) == null, "Focused Aura fixture requires no native job or active attempt");
         require(HunterClassRegistry.assign(player, HunterClassRegistry.FIGHTER), "Native Fighter fixture setup failed");
         var state = vars(player);
-        state.Level = Math.max(40, player.level().getGameRules().getInt(SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL));
+        state.Level = Math.max(target.original() ? 40 : 100, player.level().getGameRules().getInt(SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL));
         state.prevLevel = state.Level;
         state.Player = false;
         state.combatmode = false;
-        PowerProfiles.assignForTest(player, PowerFamily.SANS);
+        if (supplemental()) {
+            originalPolicy = PowerPolicyServer.policy(player.server);
+            preparedPolicy = originalPolicy.withMonarchs(new MonarchRules(MonarchRules.Mode.UNIQUE, false, 0));
+            var applied = PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), preparedPolicy);
+            require(applied.status().equals("applied") && PowerPolicyServer.policy(player.server).equals(preparedPolicy),
+                    "Disposable active Monarch policy must be applied by its original owner");
+        }
+        PowerProfiles.assignForTest(player, PowerFamily.fromId(target.family()).orElseThrow());
+        if (supplemental()) prepareMasteryHistory(player);
         PowerProfiles.ensureAwakening(player);
         var combat = EpicFightCapabilities.getServerPlayerPatch(player);
         require(combat != null, "Actual Epic Fight player owner is required");
         combat.toEpicFightMode(true);
         state.syncPlayerVariables(player);
-        observations.put("fixture_scope", FIXTURE_SCOPE);
+        observations.put("fixture_scope", fixtureScope());
         observations.put("earned_progression_playthrough", false);
         observations.put("unregistered_monarchs_qualified", false);
         observations.put("automatic_identity_death_or_respawn_refresh_qualified", false);
+    }
+
+    /** Supply authored milestone observations using the same bounded production
+     * progression route as the native selection fixture, not an earned playthrough. */
+    private void prepareMasteryHistory(ServerPlayer player) {
+        var challenges = PowerMasteryCatalog.challenges(target.family());
+        long tick = 100;
+        for (var challenge : challenges) {
+            if (challenge.unlocks().ordinal() > PowerMastery.MASTER.ordinal()) continue;
+            for (int outcome = 0; outcome < challenge.outcomes(); outcome++) {
+                tick += Math.max(1, challenge.minimumInterval());
+                require(PowerProgression.observe(player, target.family(), challenges, new MasteryEvidence(
+                        UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(), challenge.abilities().iterator().next(),
+                        challenge.kinds().iterator().next(), tick, 10, true, false, false, challenge.tactics())),
+                        "Supplied fixture history must satisfy each authored mastery challenge: " + target.family());
+            }
+        }
+        require(PowerProgression.earned(player, target.family()) == PowerMastery.MASTER,
+                "Supplemental fixture requires the actual Master certificate");
+        observations.put("synthetic_mastery_history_setup", true);
+        observations.put("supplemental_family", target.family());
+        observations.put("disposable_monarch_policy", "UNIQUE");
     }
 
     void snapshot(ServerPlayer player) {
@@ -181,7 +262,7 @@ public final class MonarchAuraClientProbe {
         var combat = EpicFightCapabilities.getServerPlayerPatch(player);
         originalMaxStamina = combat.getMaxStamina();
         originalStamina = combat.getStamina();
-        require(!MonarchAuraBridge.mappedIdentity(player).isPresent(), "A Sans family alone must not claim a native Monarch palette");
+        require(!MonarchAuraBridge.mappedIdentity(player).isPresent(), "An ordinary family alone must not claim a native Monarch palette");
         observations.put("prepared_level", state.Level);
         observations.put("ordinary_family_does_not_supply_vessel", true);
     }
@@ -240,27 +321,36 @@ public final class MonarchAuraClientProbe {
         state.Player = true;
         state.jobtimer = JobChangeQuestManager.STATE_SELECTION;
         state.jobadvpoint = JobChangeQuestManager.requiredPoints(player);
-        player.setData(JudgmentStoreClientTestAccess.state().get(), new JudgmentTrialProgress(player.getUUID(),
-                JudgmentTrialProgress.Trial.JOB_CHANGE.bit(), null, null, 0).encode());
+        if (target.original()) {
+            player.setData(JudgmentStoreClientTestAccess.state().get(), new JudgmentTrialProgress(player.getUUID(),
+                    JudgmentTrialProgress.Trial.JOB_CHANGE.bit(), null, null, 0).encode());
+        }
         state.syncPlayerVariables(player);
-        require(JudgmentTrialStore.canRequestNativeJob(player) && JudgmentVesselClaim.ready(player),
+        require((!target.original() || JudgmentTrialStore.canRequestNativeJob(player)) && readyToClaim(player),
                 "Disclosed synthetic eligibility does not satisfy the original native selection guard");
-        observations.put("synthetic_certificate_setup", true);
+        if (target.original()) observations.put("synthetic_certificate_setup", true);
+        else {
+            require(!VesselRegistry.assign(player, registered()) && VesselRegistry.of(player).isEmpty()
+                            && !NativeContributedVesselClaims.ownsCanonicalClaim(player),
+                    "Direct native assignment must not bypass guarded selection");
+            observations.put("synthetic_native_job_selection_setup", true);
+            observations.put("direct_assignment_rejected", true);
+        }
     }
 
     void claimNative(ServerPlayer player) {
-        require(JudgmentVesselClaim.ready(player), "Actual native Soul Warden guard is not ready");
-        var registered = VesselRegistry.byId(JudgmentNativeAccess.SOUL_WARDEN).orElseThrow();
-        require(registered == JudgmentNativeAccess.definition() && registered.kind() == Vessel.Kind.MONARCH,
-                "The actual registered native Soul Warden definition is required");
-        JobChangeQuestManager.selectVessel(player, Vessel.Kind.MONARCH.legacyType(), ID);
+        require(readyToClaim(player), "Actual native Monarch guard is not ready: " + target.id());
+        var registered = registered();
+        JobChangeQuestManager.selectVessel(player, Vessel.Kind.MONARCH.legacyType(), target.id());
         require(VesselRegistry.of(player).orElse(null) == registered && JobChangeQuestManager.isFinished(player)
                 && !JobChangeQuestManager.isSelectionPending(player), "Original native Job Change owner did not perform and finish the guarded claim");
-        require(MonarchAuraBridge.mappedIdentity(player).orElse("").equals(ID)
-                && MonarchAuraBridge.paletteName(player).orElse("").equals("BLUE"), "Canonical native Monarch mapping is absent");
-        require(name(lookup(player)).equals("BLUE") && SlrAuraPins.supported(), "Actual transformed native lookup rejected the registered claim");
-        require(MonarchAuraBridge.overridePalette(player, nativePalette("RED")) == nativePalette("BLUE"),
-                "Canonical override branch must not be confused with upstream's ordinary BLUE fallback");
+        require(MonarchAuraBridge.mappedIdentity(player).orElse("").equals(target.id())
+                && MonarchAuraBridge.paletteName(player).orElse("").equals(target.palette()), "Canonical native Monarch mapping is absent");
+        require(name(lookup(player)).equals(target.palette()) && SlrAuraPins.supported(), "Actual transformed native lookup rejected the registered claim");
+        require(MonarchAuraBridge.overridePalette(player, nativePalette("RED")) == nativePalette(target.palette()),
+                "Canonical override branch must not be confused with upstream's ordinary fallback");
+        if (supplemental()) require(NativeContributedVesselClaims.ownsCanonicalClaim(player),
+                "The original native selection must own its exact registered claim");
         claimedProgression = progression(player);
         claimedClaims = claims(player);
         observations.put("native_claim_owner", "net.solocraft.util.JobChangeQuestManager.selectVessel");
@@ -271,13 +361,13 @@ public final class MonarchAuraClientProbe {
     boolean clientClaimReady() {
         if (mc.player == null || !owner.equals(mc.player.getUUID())) return false;
         var vessel = VesselRegistry.of(mc.player);
-        return vessel.isPresent() && vessel.get() == VesselRegistry.byId(JudgmentNativeAccess.SOUL_WARDEN).orElse(null)
-                && vessel.get().kind() == Vessel.Kind.MONARCH && ID.equals(MonarchAuraBridge.mappedIdentity(mc.player).orElse(""))
-                && name(lookup(mc.player)).equals("BLUE") && SlrAuraPins.supported();
+        return vessel.isPresent() && vessel.get() == registered()
+                && vessel.get().kind() == Vessel.Kind.MONARCH && target.id().equals(MonarchAuraBridge.mappedIdentity(mc.player).orElse(""))
+                && name(lookup(mc.player)).equals(target.palette()) && SlrAuraPins.supported();
     }
 
     void settleClaimed(ServerPlayer player) {
-        require(owner.equals(player.getUUID()) && VesselRegistry.of(player).orElse(null) == JudgmentNativeAccess.definition()
+        require(owner.equals(player.getUUID()) && VesselRegistry.of(player).orElse(null) == registered()
                 && claimedClaims.equals(claims(player)) && JobChangeQuestManager.isFinished(player),
                 "Actual native claim changed while its ordinary owner ticks settled");
         claimedProgression = progression(player);
@@ -305,7 +395,7 @@ public final class MonarchAuraClientProbe {
                 && "RED".equals(serverPalettes.get("manual_red")) && "RED".equals(activeServerPalette(owner))
                 && name(config("FORCE_COLOR").get()).equals("RED") && name(config("SMOKE_COLOR").get()).equals("WHITE"),
                 "Automatic refresh requires a released native key and an actual active RED server owner");
-        observations.put("automatic_refresh_scope", AUTOMATIC_REFRESH_SCOPE);
+        observations.put("automatic_refresh_scope", refreshScope());
         observations.put("automatic_config_prior_server_palette", "RED");
         setConfig("FORCE_COLOR", "AUTO");
         setConfig("SMOKE_COLOR", "MATCH_AURA");
@@ -320,8 +410,8 @@ public final class MonarchAuraClientProbe {
         serverPalettes.remove(stage);
     }
 
-    private static String expectedPalette(String stage) { return stage.equals("manual_red") ? "RED" : "BLUE"; }
-    private static String expectedSmoke(String stage) { return stage.equals("manual_red") ? "WHITE" : "BLUE"; }
+    private String expectedPalette(String stage) { return stage.equals("manual_red") ? "RED" : target.palette(); }
+    private String expectedSmoke(String stage) { return stage.equals("manual_red") ? "WHITE" : target.palette(); }
 
     boolean serverPalette(ServerPlayer player, String stage) {
         require(stage.equals(currentStage) && owner.equals(player.getUUID()), "Wrong native Aura observation owner/stage");
@@ -376,7 +466,7 @@ public final class MonarchAuraClientProbe {
         var result = new LinkedHashMap<String,Object>();
         result.put("stage", stage);
         result.put("player_uuid", owner.toString());
-        result.put("native_vessel_id", ID);
+        result.put("native_vessel_id", target.id());
         result.put("native_vessel_kind", "MONARCH");
         result.put("registered_object", true);
         result.put("palette", expectedPalette(stage));
@@ -444,7 +534,7 @@ public final class MonarchAuraClientProbe {
         var actualProgression = progression(player);
         var actualClaims = claims(player);
         var actualVessel = VesselRegistry.of(player).orElse(null);
-        var expectedVessel = JudgmentNativeAccess.definition();
+        var expectedVessel = registered();
         boolean unchanged = claimedProgression != null && claimedProgression.equals(actualProgression) && claimedClaims.equals(actualClaims)
                 && actualVessel == expectedVessel;
         Map<String,Object> failure = new LinkedHashMap<>();
@@ -484,6 +574,12 @@ public final class MonarchAuraClientProbe {
         require(owner.equals(player.getUUID()) && owner.toString().equals(observations.get("saved_player_uuid")), "Saved native owner UUID changed");
         verifyAuraUnchanged(player);
         require(serverInactive(player), "Native logout/rejoin must not fabricate a new active Aura");
+        if (supplemental()) {
+            require(preparedPolicy.equals(PowerPolicyServer.policy(player.server))
+                            && NativeContributedVesselClaims.ownsCanonicalClaim(player),
+                    "Actual saved-world reload must preserve the prepared policy and canonical claim");
+            observations.put("supplemental_policy_and_claim_survived_rejoin", true);
+        }
         observations.put("actual_saved_world_reopened", true);
         observations.put("native_claim_survived_rejoin", true);
     }
@@ -537,6 +633,20 @@ public final class MonarchAuraClientProbe {
         return restored;
     }
 
+    void restorePolicy(ServerPlayer player) {
+        restorePolicy(player.server);
+    }
+
+    private void restorePolicy(net.minecraft.server.MinecraftServer server) {
+        if (!supplemental() || originalPolicy == null || policyRestored) return;
+        require(preparedPolicy.equals(PowerPolicyServer.policy(server)), "Unexpected change to disposable Monarch policy");
+        var applied = PowerPolicyServer.update(server, PowerPolicyServer.revision(server), originalPolicy);
+        require(applied.status().equals("applied") && originalPolicy.equals(PowerPolicyServer.policy(server)),
+                "Original disposable world policy value was not restored");
+        policyRestored = true;
+        observations.put("supplemental_policy_value_restored", true);
+    }
+
     void restoreClient() {
         if (key != null) key.setDown(false);
         if (originalColor != null) config("FORCE_COLOR").set(originalColor);
@@ -555,13 +665,16 @@ public final class MonarchAuraClientProbe {
         if (!requested()) return;
         try { restoreClient(); } catch (Throwable error) { primary.addSuppressed(error); }
         var server = mc.getSingleplayerServer();
-        if (server == null || originalVariables == null || serverRestored) return;
+        if (server == null || (originalVariables == null || serverRestored) && (!supplemental() || originalPolicy == null || policyRestored)) return;
         try {
             server.submit(() -> {
-                var player = server.getPlayerList().getPlayer(owner);
-                require(player != null, "Failed fixture's original native owner is unavailable for cleanup");
-                if (!serverInactive(player)) invoke(TRACKER, "toggleFromClient", new Class<?>[]{Player.class, boolean.class, byte.class}, player, false, (byte)-1);
-                restore(player);
+                if (originalVariables != null && !serverRestored) {
+                    var player = server.getPlayerList().getPlayer(owner);
+                    require(player != null, "Failed fixture's original native owner is unavailable for cleanup");
+                    if (!serverInactive(player)) invoke(TRACKER, "toggleFromClient", new Class<?>[]{Player.class, boolean.class, byte.class}, player, false, (byte)-1);
+                    restore(player);
+                }
+                restorePolicy(server);
             }).get(5, TimeUnit.SECONDS);
         } catch (Throwable error) { primary.addSuppressed(error); }
     }
@@ -569,7 +682,7 @@ public final class MonarchAuraClientProbe {
     Map<String,Object> evidence() {
         var result = new LinkedHashMap<>(observations);
         result.put("schema", 1);
-        result.put("target_native_vessels", List.of(ID));
+        result.put("target_native_vessels", List.of(target.id()));
         result.put("original_client_state_restored", clientRestored);
         return result;
     }

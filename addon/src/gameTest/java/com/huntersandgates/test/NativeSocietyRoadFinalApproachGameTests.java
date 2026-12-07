@@ -70,7 +70,7 @@ public final class NativeSocietyRoadFinalApproachGameTests {
         Vec3 initialVehicle,previousVehicle,previousBody,target,entrance;
         BlockPos obstruction;BlockState originalBlock;
         long started=-1,opened=-1,arrived=-1,deposited=-1,previousTick,pool,settledBaseline,cityGold,inflow,outflow,workerGold,wages,sales,companyValue;
-        int heldTicks,nativeSeats,nativeExits,maximumNativeStuck,stuckAtRelease=-1;double vehicleTravel,footTravel,largestOrdinaryStep,targetWidth=3,targetHeight=3;
+        int heldTicks,nativeSeats,nativeExits,maximumNativeStuck,stuckAtRelease=-1;double vehicleTravel,footTravel,largestOrdinaryStep,targetWidth=3,targetHeight=3,initialProjectedRemaining;
         boolean passed,closed,obstructionPresent;NativeJourneyVillager.Frame lastFrame;
         List<Map<String,Object>> originalTargetColumns=List.of();
 
@@ -117,17 +117,20 @@ public final class NativeSocietyRoadFinalApproachGameTests {
             h.assertTrue(ticket!=null&&ticket.purpose()==Purpose.COMMUTE&&ticket.routes().size()==1&&ticket.paid()>0
                             &&transport.route(ticket.currentRoute()).mode()==Mode.TAXI&&TransportService.roadPath(j.level,transport.route(ticket.currentRoute()))!=null,
                     "Original itinerary and wallet owners book one genuine funded native taxi return");
-            double along=reverse.distance()-6;
+            double along=reverse.distance()-(stalled?5.5:6);
             var at=reverse.sample(along,2);var ahead=reverse.sample(along+2,2);var stop=reverse.sample(reverse.distance()-2,2);
             initialVehicle=new Vec3(at.x(),at.y(),at.z());target=new Vec3(stop.x(),stop.y(),stop.z());entrance=Vec3.atBottomCenterOf(j.source.entrance());
             float yaw=(float)Math.toDegrees(Math.atan2(-(ahead.x()-at.x()),ahead.z()-at.z()));
             h.assertTrue(initialVehicle.distanceToSqr(entrance)>16&&AutomobilityAdapter.clearRoad(j.level,j.road,initialVehicle,3,3),
-                    "The declared stopped six-metre checkpoint has real pavement and starts outside genuine four-metre arrival attendance");
+                    stalled?"The declared stopped5.5-metre checkpoint has real pavement and starts outside genuine four-metre arrival attendance":"The declared stopped six-metre checkpoint has real pavement and starts outside genuine four-metre arrival attendance");
             UUID id=UUID.randomUUID(),entity=UUID.randomUUID();
             registration=new Vehicle(id,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:city_taxi",j.civic.id(),
                     VehicleStatus.STORED,entity,null,null,-1,0,true,Set.of(),0,100,"");transport.registerVehicle(registration);
             auto=AutomobilityAdapter.create(j.level,entity,registration.model(),initialVehicle,yaw,true);
             if(stalled)h.assertTrue(nativeStuck()==0,"The long blocked component begins with no synthetic native stall credit");
+            initialProjectedRemaining=reverse.distance()-reverse.project(initialVehicle.x,initialVehicle.z,along);
+            if(stalled)h.assertTrue(initialProjectedRemaining<=AutomobilityAdapter.parkingApproach(auto),
+                    "The declared5.5-metre lane sample actually projects inside the unchanged native braking margin: "+initialProjectedRemaining);
             targetWidth=Math.max(2.5,auto.getBbWidth());targetHeight=Math.max(3.0,auto.getBbHeight());originalTargetColumns=targetColumns();
             h.assertTrue(AutomobilityAdapter.clearRoad(j.level,j.road,target,targetWidth,targetHeight),
                     "The exact native two-metre terminal footprint must have genuine loaded pavement and headroom; no fixture extends the road through the building: "+originalTargetColumns);
@@ -257,6 +260,7 @@ public final class NativeSocietyRoadFinalApproachGameTests {
             var row=new LinkedHashMap<String,Object>();row.put("stage",stage);row.put("tick",j.level.getGameTime());row.put("body",body==null?List.of():vector(body.position()));
             row.put("vehicle",auto==null?List.of():vector(auto.position()));row.put("vehicle_speed",auto==null?0:auto.getHSpeed());
             row.put("native_stuck",nativeStuck());row.put("maximum_native_stuck",maximumNativeStuck);
+            row.put("projected_remaining",auto==null?null:reverse.distance()-reverse.project(auto.getX(),auto.getZ(),Math.max(0,auto.getPersistentData().getDouble("huntersgates_progress"))));
             row.put("body_alive",body!=null&&body.isAlive());row.put("body_removed",body!=null&&body.isRemoved());
             row.put("body_removal_reason",body==null||body.getRemovalReason()==null?"":body.getRemovalReason().name());
             row.put("original_body_lookup",body!=null&&j.level.getEntity(j.worker.id())==body);
@@ -275,12 +279,13 @@ public final class NativeSocietyRoadFinalApproachGameTests {
             if(closed)return;closed=true;RuntimeException failure=null;
             try{
                 capture(passed?"passed_before_cleanup":"failed_before_cleanup");var report=new LinkedHashMap<String,Object>();
-                report.put("passed",passed);report.put("scope","Declared paid six-metre approach checkpoint and one finite carried bucket; real original native motion, arrival and deposit only. No preceding journey or restart claim.");
+                report.put("passed",passed);report.put("scope",stalled?"Declared paid5.5-metre lane sample verified by actual road projection inside the original braking margin, with one finite carried bucket; real original native motion, arrival and deposit only. No preceding journey or restart claim.":"Declared paid six-metre approach checkpoint and one finite carried bucket; real original native motion, arrival and deposit only. No preceding journey or restart claim.");
                 report.put("blocked_control",blocked);report.put("step_tick_limit",stepTicks);report.put("blocked_tick_limit",blockedTicks);
                 report.put("long_stall_control",stalled);report.put("native_stuck_at_release",stuckAtRelease);report.put("maximum_native_stuck",maximumNativeStuck);
                 report.put("retirement_branch",stalled?"blocked_road_clearance":"not_a_stall_retirement_control");
                 report.put("stall_scope",stalled?"The actual blocked-road branch remains pending beyond its200-tick retirement threshold and accumulates more than1000 native stall ticks before the declared obstruction is restored. This does not independently exercise the clear-road1000-tick steering-stall branch.":"Original30-tick obstruction or unobstructed final approach; no elapsed stall-retirement claim.");
                 report.put("initial_vehicle",initialVehicle==null?List.of():vector(initialVehicle));report.put("target",target==null?List.of():vector(target));report.put("entrance",entrance==null?List.of():vector(entrance));
+                report.put("declared_remaining",stalled?5.5:6);report.put("initial_projected_remaining",initialProjectedRemaining);
                 report.put("original_target_columns",originalTargetColumns);report.put("current_target_columns",target==null?List.of():targetColumns());
                 report.put("target_width",targetWidth);report.put("target_height",targetHeight);
                 report.put("arrival_tick",arrived);report.put("deposit_tick",deposited);report.put("vehicle_travel",vehicleTravel);report.put("foot_travel",footTravel);

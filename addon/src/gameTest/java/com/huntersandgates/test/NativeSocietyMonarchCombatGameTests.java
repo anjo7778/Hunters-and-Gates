@@ -318,15 +318,18 @@ public final class NativeSocietyMonarchCombatGameTests {
             catch (RuntimeException failure) { observationError = "unregister:" + failure.getClass().getSimpleName(); }
         }
         void emitPulseObservations() {
-            new NativeFailureObservation("winter_interruption/summary", System.out::println).capture(() -> Map.of(
+            new NativeFailureObservation("winter_interruption/summary",
+                    line -> org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(() -> Map.of(
                     "pulse_rows", pulseObservations.size(), "pulse_limit", 10, "pulse_overflow", pulseOverflow,
                     "incoming_count", incomingCount, "all_damage_count", allDamageCount,
                     "first_incoming", firstIncoming, "latest_incoming", latestIncoming,
                     "first_damage", firstDamage, "latest_damage", latestDamage, "read_error", observationError));
             for (int i = 0; i < pulseObservations.size(); i++) {
                 var row = pulseObservations.get(i);
-                new NativeFailureObservation("winter_interruption/pulse/" + i + "/before", System.out::println).capture(row::before);
-                new NativeFailureObservation("winter_interruption/pulse/" + i + "/after", System.out::println).capture(row::after);
+                new NativeFailureObservation("winter_interruption/pulse/" + i + "/before",
+                        line -> org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(row::before);
+                new NativeFailureObservation("winter_interruption/pulse/" + i + "/after",
+                        line -> org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(row::after);
             }
         }
 

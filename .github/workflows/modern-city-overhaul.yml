@@ -500,6 +500,7 @@ jobs:
             docs/modern-city-overhaul/vendor/cityworld-construction/
             work/vendor-build/native-construction/hg-terrain-build.json
             work/vendor-build/native-construction/hg-terrain-build*.log
+            work/vendor-build/native-construction/build/libs/*.jar
             work/evidence/native-construction-fresh/
             work/evidence/native-traffic-fresh/
             work/evidence/native-traffic-reopen-runtime-inputs/

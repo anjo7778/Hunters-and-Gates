@@ -156,6 +156,9 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_municipal_building_production_requires_each_actual_annotated_case(self):
         self.assert_actual_domain_required("municipal_building_production", 5)
 
+    def test_municipal_development_raw_requires_each_actual_annotated_case(self):
+        self.assert_actual_domain_required("municipal_development_raw", 7)
+
     def test_municipal_water_requires_each_actual_annotated_case(self):
         self.assert_actual_domain_required("municipal_water", 4)
 
@@ -170,6 +173,9 @@ class SocietyEvidenceTests(unittest.TestCase):
 
     def test_city_development_raised_origin_requires_actual_native_case(self):
         self.assert_actual_domain_required("city_development_raised_origin", 1)
+
+    def test_city_development_occupied_cell_requires_actual_native_case(self):
+        self.assert_actual_domain_required("city_development_occupied_cell", 1)
 
     def assert_actual_domain_required(self, domain, count):
         original = Path(__file__).resolve().parents[1] / "addon/src/gameTest/java/com/huntersandgates/test" / (evidence.SOCIETY_TESTS[domain] + ".java")

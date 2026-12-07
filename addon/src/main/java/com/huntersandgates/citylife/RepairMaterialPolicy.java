@@ -3,15 +3,36 @@ package com.huntersandgates.citylife;
 import java.util.Map;
 import java.util.Set;
 
-/** Bounded quotes for exactly one plain native utility replacement item.
+/** Bounded quotes for plain native original construction materials.
  * Prices are provisional game balance, not resource generation. */
 final class RepairMaterialPolicy {
-    private static final Map<String,Long> PRICES=Map.of(
-            "minecraft:redstone_block",18L,"minecraft:copper_block",18L,
-            "minecraft:iron_block",72L,"minecraft:iron_bars",8L,"minecraft:cauldron",56L,
-            "minecraft:white_concrete",8L,"minecraft:gray_concrete",8L,
-            "minecraft:smooth_stone",6L,"minecraft:smooth_quartz",12L,
-            "minecraft:light_blue_stained_glass",8L);
+    private static final Map<String,Long> PRICES=Map.ofEntries(
+            Map.entry("minecraft:redstone_block",18L),Map.entry("minecraft:copper_block",18L),
+            // Preserve the actual recorded full-block variant and exact item.
+            // Equal provisional quotes do not create an oxidation recipe or stock.
+            Map.entry("minecraft:exposed_copper",18L),Map.entry("minecraft:weathered_copper",18L),
+            Map.entry("minecraft:oxidized_copper",18L),Map.entry("minecraft:waxed_copper_block",18L),
+            Map.entry("minecraft:waxed_exposed_copper",18L),Map.entry("minecraft:waxed_weathered_copper",18L),
+            Map.entry("minecraft:waxed_oxidized_copper",18L),
+            Map.entry("minecraft:iron_block",72L),Map.entry("minecraft:iron_bars",8L),Map.entry("minecraft:cauldron",56L),
+            Map.entry("minecraft:white_concrete",8L),Map.entry("minecraft:gray_concrete",8L),
+            Map.entry("minecraft:smooth_stone",6L),Map.entry("minecraft:smooth_quartz",12L),
+            Map.entry("minecraft:light_blue_stained_glass",8L),Map.entry("minecraft:water_bucket",26L),
+            // Original authored non-container materials. There is no default
+            // quote for an arbitrary registry item or a replacement container.
+            Map.entry("minecraft:smooth_quartz_slab",4L),Map.entry("minecraft:smooth_stone_slab",4L),
+            Map.entry("minecraft:smooth_quartz_stairs",10L),Map.entry("minecraft:iron_door",64L),
+            Map.entry("minecraft:sea_lantern",24L),Map.entry("minecraft:crafting_table",8L),
+            Map.entry("minecraft:oak_fence",4L),Map.entry("minecraft:oak_stairs",4L),
+            Map.entry("minecraft:oak_log",4L),Map.entry("minecraft:oak_pressure_plate",4L),
+            Map.entry("minecraft:bookshelf",12L),Map.entry("minecraft:smithing_table",16L),
+            Map.entry("minecraft:anvil",72L),Map.entry("minecraft:flower_pot",6L),
+            Map.entry("minecraft:azalea_leaves",2L),Map.entry("minecraft:dandelion",2L),
+            Map.entry("minecraft:dirt",2L),Map.entry("minecraft:grass_block",4L),
+            Map.entry("minecraft:stone",4L),Map.entry("minecraft:polished_andesite",4L),
+            Map.entry("minecraft:yellow_concrete",8L),Map.entry("minecraft:lodestone",32L),
+            Map.entry("minecraft:target",8L),Map.entry("minecraft:redstone_lamp",16L),
+            Map.entry("minecraft:reinforced_deepslate",32L));
     private static final Set<String> STRUCTURE=Set.of("minecraft:white_concrete","minecraft:gray_concrete",
             "minecraft:smooth_stone","minecraft:smooth_quartz","minecraft:light_blue_stained_glass");
     static boolean structural(String item){return item!=null&&STRUCTURE.contains(item);}
@@ -21,6 +42,7 @@ final class RepairMaterialPolicy {
         if(item==null)return 0;
         if(price(item)>0)return Math.max(1,price(item)/2);
         return switch(item){
+            case "minecraft:oak_planks"->1;
             case "minecraft:iron_ingot"->4;
             case "minecraft:raw_iron"->3;
             case "minecraft:copper_ingot"->2;

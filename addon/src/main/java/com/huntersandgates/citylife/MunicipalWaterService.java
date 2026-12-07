@@ -55,7 +55,7 @@ public final class MunicipalWaterService {
                     else connected[cell.module()]=actual.is(cell.block());
                 }
                 value=0;for(int i=0;i<contents.length;i++)if(connected[i])value+=contents[i];
-            }else value=cells.stream().allMatch(c->level.getBlockState(c.position()).is(c.block()))?1:0;
+            }else value=cells.stream().allMatch(c->MunicipalPowerFixtures.intact(level.getBlockState(c.position()),c.block()))?1:0;
             changed|=state.recordWaterObservation(f.id(),value);
         }
         if(changed)SocietyServices.changed(level.getServer());
@@ -86,11 +86,11 @@ public final class MunicipalWaterService {
         if(source==null||!MunicipalPowerService.commissioned(level,state,source))return new Reading(Status.SOURCE_PENDING,-1,0,demand);
         int capacity=state.municipalWaterObservation(source.id());
         if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
-        var requests=plan.waterFacilities().stream().filter(f->MunicipalPowerFixtures.consumer(f.kind())
+        var requests=plan.waterFacilities().stream().filter(f->MunicipalPowerFixtures.consumer(f)
                 &&MunicipalPowerService.commissioned(level,state,f)&&state.municipalWaterObservation(f.id())==1)
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id))
                 .map(f->new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind()))).toList();
-        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests);
+        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!MunicipalPowerService.commissioned(level,state,facility)||state.municipalWaterObservation(id)<0)status=Status.CONNECTION_PENDING;

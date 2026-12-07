@@ -19,6 +19,28 @@ final class RepairMaterialPolicyTest {
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:redstone_block","minecraft:coal"));
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:diamond_block","minecraft:diamond_block"));
         assertEquals(0,RepairMaterialPolicy.intakePrice("minecraft:diamond"));
+        assertEquals(1,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:water_bucket"));
+        assertEquals(13,RepairMaterialPolicy.intakePrice("minecraft:water_bucket"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:bucket"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:iron_ingot"));
+    }
+    @Test void fullCopperSurfaceRepairsRequireTheRecordedExactVariant(){
+        for(String id:java.util.List.of("copper_block","exposed_copper","weathered_copper","oxidized_copper",
+                "waxed_copper_block","waxed_exposed_copper","waxed_weathered_copper","waxed_oxidized_copper")){
+            String item="minecraft:"+id;
+            assertEquals(item,RepairMaterialPolicy.itemFor(item));
+            assertEquals(18L,RepairMaterialPolicy.price(item));
+            assertEquals(9L,RepairMaterialPolicy.intakePrice(item));
+            assertEquals(1,RepairMaterialPolicy.intakeTarget(item,item));
+            if(!id.equals("copper_block")){
+                assertEquals(0,RepairMaterialPolicy.intakeTarget(item,"minecraft:copper_block"));
+                assertEquals(0,RepairMaterialPolicy.intakeTarget(item,"minecraft:copper_ingot"));
+            }
+            assertFalse(RepairMaterialPolicy.canPay(18,0,0,item));
+            assertTrue(RepairMaterialPolicy.canPay(19,0,0,item));
+        }
+        assertNull(RepairMaterialPolicy.itemFor("minecraft:cut_copper"));
+        assertNull(RepairMaterialPolicy.itemFor("minecraft:copper_grate"));
     }
     @Test void knownExactMaterialsRequireRealFundsAndLeaveSeparateRepairFee(){
         assertEquals("minecraft:cauldron",RepairMaterialPolicy.itemFor("minecraft:water_cauldron"));

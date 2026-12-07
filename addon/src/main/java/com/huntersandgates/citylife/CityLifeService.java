@@ -6,6 +6,9 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.TransportState;
+import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.ArrayList;
@@ -18,8 +21,10 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -162,8 +167,15 @@ public final class CityLifeService {
         ServerLevel level = server.overworld(); long now = level.getGameTime();
         if (LAST_TICK.getOrDefault(server, -1L) == now) return;
         LAST_TICK.put(server, now);
+        CityWorkCargoRecovery.flush(level,state);
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())) return;
+        if(now%20==0){
+            MunicipalPowerService.refresh(level,state,plan);
+            MunicipalWaterService.refresh(level,state,plan);
+            MunicipalWaterMaintenance.observe(level,state,plan,cycle);
+            CityDevelopment.advance(level,state,cycle);
+        }
         int work = Math.clamp(budget, 1, 16);
         long deadline=System.nanoTime()+1_000_000;
         List<InfrastructurePlan.Facility> facilities = plan.facilities();
@@ -176,7 +188,6 @@ public final class CityLifeService {
                 if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
-        if(now%20==0){MunicipalPowerService.refresh(level,state,plan);MunicipalWaterService.refresh(level,state,plan);}
         List<Civilian> people = new ArrayList<>(state.civilians.values());
         for (int i = 0; i < Math.min(work, people.size())&&(i==0||System.nanoTime()<deadline); i++) {
             if (state.personCursor >= people.size()) state.personCursor = 0;
@@ -211,6 +222,8 @@ public final class CityLifeService {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
         if(CityMedicalResponse.reserved(server,state,person))return;
         if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
+        if(CityDevelopment.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
+        if(CityHousingDemand.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -365,7 +378,9 @@ public final class CityLifeService {
         // may unload after the worker leaves; it does not own the scene's view.
         if(person.trip==null&&state.density>0&&existing instanceof Villager responder&&responder.isAlive()
                 &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
-                &&(CityDisasterService.physicalResponse(level,state,person,responder)||CityRepairCrew.physicalResponse(level,state,person,responder))){
+                &&(CityDisasterService.physicalResponse(level,state,person,responder)
+                    ||CityRepairCrew.physicalResponse(level,state,person,responder)
+                    ||CityDevelopment.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -412,7 +427,9 @@ public final class CityLifeService {
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
-        if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)||CityRepairCrew.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
+        if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
+                ||CityRepairCrew.physicalResponse(level,state,person,villager)
+                ||CityDevelopment.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }
@@ -491,10 +508,159 @@ public final class CityLifeService {
         if(!(entity instanceof Villager civilian)||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null){person.position=new Position(entity.getBlockX(),entity.getBlockY(),entity.getBlockZ());
-            person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);state.changed();SocietyServices.changed(level.getServer());}
+            person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);
+            CityWorkCargoRecovery.confirmedDeath(level,state,person,civilian);
+            state.changed();SocietyServices.changed(level.getServer());}
         // NeoForge also fires this event on visibility loss, before native section retirement.
         // Retain that ownership in the density cap until the native UUID is actually released.
         var active=MATERIALIZED.get(level.getServer());if(active!=null&&!knownView(level,entity.getUUID()))active.remove(entity.getUUID());
+    }
+    /** Same-call proof handed to the original native road owner at its actual
+     * destination. It is neither a saved arrival nor a replacement body. Native
+     * dismount must finish before any passenger fare can be settled. */
+    public static final class NativeRoadArrival {
+        private final ServerLevel level;
+        private final CityLifeState city;
+        private final Civilian person;
+        private final TransportState transport;
+        private final TransportState.Trip ticket;
+        private final TransportState.Route route;
+        private final TransportState.Vehicle registration;
+        private final Entity vehicle;
+        private final Villager body;
+        private final UUID primary;
+        private final String location;
+        private Vec3 nativeExit;
+        private boolean completed;
+
+        private NativeRoadArrival(ServerLevel level,CityLifeState city,Civilian person,TransportState transport,
+                                  TransportState.Trip ticket,TransportState.Route route,TransportState.Vehicle registration,
+                                  Entity vehicle,Villager body,UUID primary){
+            this.level=level;this.city=city;this.person=person;this.transport=transport;this.ticket=ticket;
+            this.route=route;this.registration=registration;this.vehicle=vehicle;this.body=body;
+            this.primary=primary;this.location=person.location;
+        }
+        private boolean owners(){
+            return !completed&&state(level.getServer())==city&&TransportService.state(level.getServer())==transport
+                    &&city.civilian(person.id)==person&&person.health>0&&ticket.id().equals(person.trip)
+                    &&route.destination().equals(person.destination)&&location.equals(person.location)
+                    &&body.level()==level&&vehicle.level()==level&&body.isAlive()&&!body.isRemoved()&&!vehicle.isRemoved()
+                    &&level.getEntity(person.id)==body&&level.getEntity(registration.entityId())==vehicle
+                    &&body.getPersistentData().getBoolean(CIVILIAN_TAG)
+                    &&body.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    &&ticket.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
+                    &&vehicle.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                    &&registration.id().equals(vehicle.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                    &&vehicle.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    &&primary.equals(vehicle.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG));
+        }
+        private boolean pending(){
+            return owners()&&ticket.equals(transport.trip(ticket.id()))&&route.equals(transport.route(ticket.currentRoute()))
+                    &&registration.equals(transport.vehicle(registration.id()));
+        }
+        private boolean detached(){
+            return nativeExit!=null&&!body.isPassenger()&&!vehicle.getPassengers().contains(body)
+                    &&body.position().equals(nativeExit)&&level.hasChunkAt(body.blockPosition());
+        }
+        /** An actual cancelled EntityMountEvent leaves the original ticket,
+         * passenger marker and vehicle available to the existing boarding retry. */
+        public boolean dismount(){
+            CountryServer.requireThread(level.getServer());
+            if(nativeExit!=null||!pending()||body.getVehicle()!=vehicle||!vehicle.getPassengers().contains(body))return false;
+            body.stopRiding(); // Original LivingEntity/vehicle collision-aware dismount; no position write here.
+            if(body.isPassenger()||vehicle.getPassengers().contains(body))return false;
+            nativeExit=body.position();
+            return readyToComplete();
+        }
+        public boolean readyToComplete(){
+            CountryServer.requireThread(level.getServer());
+            return pending()&&detached();
+        }
+        /** Called immediately after the original pure complete-all loop, before
+         * any other native passenger callback. Only its exact new final receipt
+         * can release this same body back to the existing civilian owner. */
+        public boolean complete(long cycle){
+            CountryServer.requireThread(level.getServer());
+            var expected=new TransportState.Trip(ticket.id(),ticket.actor(),ticket.purpose(),ticket.origin(),ticket.destination(),
+                    ticket.routes(),ticket.leg(),TransportState.Status.ARRIVED,ticket.createdCycle(),ticket.departureCycle(),cycle,
+                    route.duration(),ticket.paid(),ticket.refundable()-Math.min(ticket.refundable(),route.fare()),null,
+                    ticket.cargo(),false,cycle);
+            var currentVehicle=transport.vehicle(registration.id());
+            if(!owners()||!detached()||!expected.equals(transport.trip(ticket.id()))||!route.equals(transport.route(ticket.currentRoute()))
+                    ||currentVehicle==null||!registration.entityId().equals(currentVehicle.entityId())
+                    ||!registration.model().equals(currentVehicle.model()))return false;
+            completed=true;
+            body.setNoAi(false);
+            body.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
+            person.location=route.destination();person.destination="";person.trip=null;
+            person.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+            person.health=Math.clamp((int)Math.ceil(body.getHealth()),1,20);
+            if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED;
+            MATERIALIZED.computeIfAbsent(level.getServer(),ignored->new java.util.LinkedHashSet<>()).add(person.id);
+            city.changed();SocietyServices.changed(level.getServer());return true;
+        }
+    }
+
+    /** Only an existing final, materialized road seat with the actual native
+     * passenger edge can prepare a handoff. Offscreen terminal receipts, crew
+     * assignments and transfer legs cannot manufacture one. */
+    public static NativeRoadArrival prepareRoadArrival(ServerLevel level,TransportState transport,TransportState.Trip ticket,
+                                                       Entity vehicle,Entity passenger){
+        CountryServer.requireThread(level.getServer());
+        if(!level.dimension().equals(Level.OVERWORLD)||transport==null||TransportService.state(level.getServer())!=transport
+                ||ticket==null||!ticket.equals(transport.trip(ticket.id()))||ticket.actor().kind()!=TransportState.ActorKind.CIVILIAN
+                ||ticket.terminal()||!ticket.materialized()||ticket.leg()+1!=ticket.routes().size()
+                ||!(passenger instanceof Villager body)||vehicle==null
+                ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return null;
+        var city=state(level.getServer());var person=city==null?null:city.civilian(ticket.actor().id());
+        var route=transport.route(ticket.currentRoute());var registration=transport.vehicle(ticket.vehicle());
+        if(person==null||route==null||registration==null||!route.destination().equals(ticket.destination())
+                ||!ticket.actor().id().equals(body.getUUID())||!registration.entityId().equals(vehicle.getUUID())
+                ||!roadSeat(transport,ticket,registration)||body.getVehicle()!=vehicle||!vehicle.getPassengers().contains(body)
+                ||!vehicle.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG))return null;
+        UUID primary=vehicle.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG);
+        var first=transport.trip(primary);
+        if(TransportState.sharedRoad(registration)){
+            if(first==null||!roadSeat(transport,first,registration)||!first.currentRoute().equals(ticket.currentRoute())
+                    ||first.departureCycle()!=ticket.departureCycle())return null;
+        }else if(!primary.equals(ticket.id()))return null;
+        var handoff=new NativeRoadArrival(level,city,person,transport,ticket,route,registration,vehicle,body,primary);
+        return handoff.pending()?handoff:null;
+    }
+
+    /** Native automobiles may collect nearby mobs themselves. A registered city vehicle
+     * may collect this original civilian only for its current authoritative seat or crew duty. */
+    static boolean mayBoardRoadVehicle(ServerLevel level,Entity rider,Entity vehicle){
+        if(!(rider instanceof Villager body)||!body.getPersistentData().getBoolean(CIVILIAN_TAG)||vehicle==null
+                ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return true;
+        var transport=TransportService.state(level.getServer());
+        var tag=vehicle.getPersistentData();
+        TransportState.Vehicle registration;
+        if(tag.hasUUID(AutomobilityAdapter.VEHICLE_TAG)){
+            registration=transport==null?null:transport.vehicle(tag.getUUID(AutomobilityAdapter.VEHICLE_TAG));
+            if(registration==null)return false;
+        }else{
+            // Original registered native views can predate the optional vehicle marker.
+            registration=transport==null?null:transport.vehicles().stream()
+                    .filter(v->v.entityId().equals(vehicle.getUUID())).findFirst().orElse(null);
+            if(registration==null)return true; // Unmanaged native vehicles retain their own rules.
+        }
+        var city=state(level.getServer());var person=city==null?null:city.civilian(body.getUUID());
+        if(person==null||person.health()<=0||!body.isAlive()||body.isRemoved()||vehicle.isRemoved()
+                ||body.level()!=level||vehicle.level()!=level||level.getEntity(body.getUUID())!=body
+                ||!registration.entityId().equals(vehicle.getUUID())||level.getEntity(registration.entityId())!=vehicle)return false;
+        var ticket=person.trip()==null?null:transport.trip(person.trip());
+        if(validPassenger(level,body,person)&&roadSeat(transport,ticket,registration))return true;
+        var crew=transport.activeMedicalCrew(person.id());
+        return person.trip()==null&&registration.model().equals("huntersgates:ambulance")
+                &&roadSeat(transport,crew,registration)&&CityMedicalResponse.assignedCrew(crew,body);
+    }
+    private static boolean roadSeat(TransportState transport,TransportState.Trip ticket,TransportState.Vehicle vehicle){
+        if(ticket==null||ticket.terminal()||!ticket.materialized()||!vehicle.id().equals(ticket.vehicle())
+                ||vehicle.status()!=TransportState.VehicleStatus.TRAVELLING)return false;
+        var route=transport.route(ticket.currentRoute());
+        return route!=null&&(route.mode()==TransportState.Mode.TAXI||route.mode()==TransportState.Mode.BUS||route.mode()==TransportState.Mode.CAR)
+                &&(TransportState.sharedRoad(vehicle)||ticket.id().equals(vehicle.trip()));
     }
     private static boolean validPassenger(ServerLevel level,Entity entity,Civilian person){
         String marker=com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG;

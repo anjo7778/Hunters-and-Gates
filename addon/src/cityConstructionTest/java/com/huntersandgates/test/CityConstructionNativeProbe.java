@@ -36,6 +36,7 @@ public final class CityConstructionNativeProbe {
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
     private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
+    private static NativeDevelopmentReservationTrial developmentTrial;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
@@ -94,6 +95,9 @@ public final class CityConstructionNativeProbe {
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
+            if(REOPEN)require(previous.has("development_reservation")&&previous.get("development_reservation").isJsonObject(),
+                    "Native shop reopen requires its original physical observation");
+            developmentTrial=new NativeDevelopmentReservationTrial(level,REOPEN?previous.getAsJsonObject("development_reservation"):null);
             if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
             started=true;
             var progress=new LinkedHashMap<String,Object>();progress.put("schema",NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
@@ -130,6 +134,7 @@ public final class CityConstructionNativeProbe {
             if(firstHospitalHash==null){firstHospitalHash=physical;
             CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",physical));}
             require(firstHospitalHash.equals(physical),"A late native callback changed the original hospital blocks");
+            if(!developmentTrial.tick())return;
             if(terrainPair!=null){
                 if(!terrainPair.ready())return;
                 // Re-observe the original actual asphalt and hospital after the native deferred jobs.
@@ -184,6 +189,7 @@ public final class CityConstructionNativeProbe {
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
         var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
+        data.put("development_reservation",developmentTrial==null?Map.of():developmentTrial.record());
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));

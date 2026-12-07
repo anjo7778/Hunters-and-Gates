@@ -544,6 +544,52 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void intactCopperAgingAndWaxingPreserveRealPowerButNotDamagedConnections(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var shop=fixture.shop.id();
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f))
+                level.setBlock(cell.position(),cell.block().defaultBlockState(),3);
+            var feeds=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source).stream()
+                    .filter(c->c.block()==Blocks.COPPER_BLOCK).toList();
+            var meters=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(fixture.shop).stream()
+                    .filter(c->c.block()==Blocks.COPPER_BLOCK).toList();
+            for(var copper:List.of(Blocks.COPPER_BLOCK,Blocks.EXPOSED_COPPER,Blocks.WEATHERED_COPPER,Blocks.OXIDIZED_COPPER,
+                    Blocks.WAXED_COPPER_BLOCK,Blocks.WAXED_EXPOSED_COPPER,Blocks.WAXED_WEATHERED_COPPER,Blocks.WAXED_OXIDIZED_COPPER)){
+                feeds.forEach(c->level.setBlock(c.position(),copper.defaultBlockState(),3));
+                meters.forEach(c->level.setBlock(c.position(),copper.defaultBlockState(),3));
+                var reading=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+                helper.assertTrue(reading.available()&&reading.capacity()==6&&reading.allocated()==5,
+                        "Intact native full copper, regardless of surface, keeps its original finite power allocation");
+                helper.assertTrue(com.huntersandgates.city.infrastructure.DevelopmentBlueprint.matchesInstalled(copper.defaultBlockState(),Blocks.COPPER_BLOCK.defaultBlockState())
+                        &&com.huntersandgates.city.infrastructure.DevelopmentBlueprint.matches(copper.defaultBlockState(),Blocks.COPPER_BLOCK.defaultBlockState())==(copper==Blocks.COPPER_BLOCK),
+                        "Installed inspection recognizes copper aging without widening immediate write identity");
+            }
+            customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long wallet=PlayerGuildFunds.balance(customer.player);
+            for(var foreign:List.of(Blocks.CUT_COPPER,Blocks.COPPER_GRATE,Blocks.AIR)){
+                level.setBlock(meters.getFirst().position(),foreign.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                        &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==wallet,
+                        "Non-full or missing copper cannot supply the original meter or settle a sale");
+            }
+            level.setBlock(meters.getFirst().position(),Blocks.WAXED_OXIDIZED_COPPER.defaultBlockState(),3);
+            level.setBlock(feeds.getFirst().position(),Blocks.AIR.defaultBlockState(),3);
+            var shortage=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(!shortage.available()&&shortage.capacity()==4,
+                    "A genuinely removed full copper feed loses its original two units");
+            level.setBlock(feeds.getFirst().position(),Blocks.WEATHERED_COPPER.defaultBlockState(),3);
+            helper.assertTrue(com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                    &&CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4,
+                    "A real restored full copper feed resumes the original paid retail operation");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void municipalWaterCisternContentsAndValveRepairControlRealRetail(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.UTILITY_TEMPLATE_POLICY,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -1966,6 +2012,7 @@ public final class NativeSocietyCityLifeGameTests {
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
         final String municipalUtilityTemplate;
         final boolean municipalOreSupplier;
+        final String municipalSupplierTemplate;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
@@ -1975,8 +2022,12 @@ public final class NativeSocietyCityLifeGameTests {
         Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,false,additional);
         }
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
-            this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalOreSupplier=municipalOreSupplier;
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY,additional);
+        }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,FacilityKind...additional)throws Exception{
+            this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
+            this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -2005,7 +2056,7 @@ public final class NativeSocietyCityLifeGameTests {
         }
         private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
             return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?municipalUtilityTemplate:
-                    kind==FacilityKind.WORKSHOP&&(InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)||InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(municipalUtilityTemplate))?(municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY):InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
+                    kind==FacilityKind.WORKSHOP&&(InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)||InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(municipalUtilityTemplate))?municipalSupplierTemplate:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

@@ -14,7 +14,7 @@ public final class MunicipalWaterFixtures {
     public static final int CISTERNS=2,MAX_CAPACITY=6;
     private MunicipalWaterFixtures(){}
     public static int demand(FacilityKind kind){return switch(kind){
-        case RESTAURANT->2;case SUPERMARKET,SHOP->1;default->0;
+        case RESTAURANT->2;case SUPERMARKET,SHOP,HOUSE->1;default->0;
     };}
     public record Cell(BlockPos position,Block block,int module){}
     private static BlockState cistern(){return Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3);}
@@ -25,7 +25,7 @@ public final class MunicipalWaterFixtures {
                 if(z==16)return cistern();
                 if(z==17)return Blocks.IRON_BLOCK.defaultBlockState();
             }
-        }else if(MunicipalPowerFixtures.consumer(f.kind())&&x==f.footprint().width()-5){
+        }else if(MunicipalPowerFixtures.consumer(f)&&x==f.footprint().width()-5){
             if(z==f.footprint().depth()-7)return Blocks.COPPER_BLOCK.defaultBlockState();
             if(z==f.footprint().depth()-6)return Blocks.IRON_BARS.defaultBlockState();
         }
@@ -39,7 +39,7 @@ public final class MunicipalWaterFixtures {
                 result.add(new Cell(new BlockPos(box.minX()+8+2*i,f.groundY()+1,box.minZ()+16),Blocks.WATER_CAULDRON,i));
                 result.add(new Cell(new BlockPos(box.minX()+8+2*i,f.groundY()+1,box.minZ()+17),Blocks.IRON_BLOCK,i));
             }
-        }else if(MunicipalPowerFixtures.consumer(f.kind())){
+        }else if(MunicipalPowerFixtures.consumer(f)){
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-6),Blocks.COPPER_BLOCK,0));
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-5),Blocks.IRON_BARS,0));
         }

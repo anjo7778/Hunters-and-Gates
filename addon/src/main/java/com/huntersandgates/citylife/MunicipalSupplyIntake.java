@@ -50,17 +50,22 @@ public final class MunicipalSupplyIntake {
             if(job.complete()||job.repairCargo!=null)continue;
             var d=CityRepairProcurement.destination(level,state,job);
             if(d==null||!d.facility().municipalStructuralRepairPilot()||!source.site().equals(d.facility().site())
-                    ||!level.hasChunkAt(d.position())||!level.getBlockState(d.position()).isAir()
-                    ||level.getBlockEntity(d.position())!=null||MunicipalRepairSupply.storage(level,state,d.facility())==null
+                    ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
+            if(d.item().equals("minecraft:water_bucket")&&MunicipalWaterSupply.bucketNeeded(level,state,source)){
+                if(item.equals("minecraft:bucket"))desired=1;
+                else if(item.equals("minecraft:iron_ingot"))desired=3;
+            }
             if(desired<=0)continue;
-            if(item.equals(d.item()))finished++;
+            if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0
-                    &&!MunicipalRepairProduction.available(level,state,source,d.item()))
+                    &&!MunicipalRepairProduction.available(level,state,source,d.item())
+                    &&MunicipalWaterSupply.task(level,state,source,d.item())==null)
                 inputTarget=Math.max(inputTarget,desired);
         }
-        int target=Math.max(Math.min(16,finished),inputTarget);
+        int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
+        target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
     private static Sale prepare(ServerPlayer player,String facility){
@@ -68,7 +73,7 @@ public final class MunicipalSupplyIntake {
         if(!player.server.isSameThread()||level!=player.server.overworld()||!player.isAlive()||player.isRemoved()
                 ||player.isCreative()||player.isSpectator()||TrainingService.active(player))return null;
         var state=CityLifeService.state(player.server);var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(!MunicipalPowerService.bound(state,plan)||!enabled(plan))return null;
+        if(!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit)return null;
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.id().equals(facility))return null;
         var terminal=source.terminal();
@@ -79,6 +84,8 @@ public final class MunicipalSupplyIntake {
         var held=player.getMainHandItem();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
+        if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
+        if(unit<=0&&CityDevelopment.intakeDemand(level,state,source,item)>0)unit=CityDevelopment.intakePrice(item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
         int needed=demand(level,state,source,before,held,item);
@@ -90,7 +97,7 @@ public final class MunicipalSupplyIntake {
         for(int count=max;count>0;count--){
             var after=new ArrayList<>(before);
             if(MunicipalRawSupply.insert(after,held.copyWithCount(count)))
-                return new Sale(new Quote(true,item,count,count*unit,"Current repair demand: "+count+" × "+item+" for "+(count*unit)+" gold."),
+                return new Sale(new Quote(true,item,count,count*unit,"Current municipal work: "+count+" × "+item+" for "+(count*unit)+" gold."),
                         state,source,barrel,held.copy(),List.copyOf(before),List.copyOf(after));
         }
         return null;

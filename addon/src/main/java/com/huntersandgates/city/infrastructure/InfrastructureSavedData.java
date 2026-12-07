@@ -14,6 +14,7 @@ public final class InfrastructureSavedData extends SavedData {
     public static final String NAME="huntersgates_infrastructure";
     private final InfrastructurePlan plan;
     private final Set<Long> completed;
+    private final Set<String> developments=new HashSet<>();
     private final CompoundTag preserved;
     private final boolean unreadable;
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;}
@@ -25,14 +26,28 @@ public final class InfrastructureSavedData extends SavedData {
     public int completedChunks(){return completed.size();}
     public void markComplete(int x,int z){if(!healthy()||!plan.reservesChunk(x,z))throw new IllegalArgumentException("Completion outside saved reservations");if(completed.add(InfrastructurePlan.chunkKey(x,z)))setDirty();}
     public boolean ready(String id){
+        if(!landReady(id))return false;
+        var facility=plan.facility(id).orElseThrow();
+        return !facility.municipalDevelopmentLot()||developments.contains(id);
+    }
+    /** Ground/forecourt completion is construction access, never retail readiness. */
+    public boolean landReady(String id){
         if(!healthy())return false;var f=plan.facility(id).orElse(null);if(f==null)return false;var b=f.footprint();
         for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)if(!complete(x,z))return false;return true;
+    }
+    public void markDevelopmentComplete(String id){
+        if(!landReady(id)||!plan.facility(id).orElseThrow().municipalDevelopmentLot())
+            throw new IllegalArgumentException("Development is outside its completed reservation");
+        if(developments.add(id))setDirty();
     }
     public static InfrastructureSavedData load(CompoundTag tag,HolderLookup.Provider provider){
         try{
             int schema=integer(tag,"schema");
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
-            else if(schema==2)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed");
+            else if(schema==2){
+                var keys=new HashSet<>(tag.getAllKeys());keys.remove("developments");
+                if(!keys.equals(Set.of("schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed")))throw new IllegalArgumentException("Unknown infrastructure fields");
+            }
             else throw new IllegalArgumentException("Unknown infrastructure schema");
             long seed=longValue(tag,"seed");String geometry=string(tag,"geometry",64),road=string(tag,"roads",64),hash=string(tag,"fingerprint",64);
             List<InfrastructurePlan.Facility> facilities=new ArrayList<>();
@@ -71,7 +86,15 @@ public final class InfrastructureSavedData extends SavedData {
             long[] receipts=tag.getLongArray("completed");long maximum=facilities.stream().mapToLong(f->f.footprint().chunks()).sum();
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
             Set<Long> completed=new HashSet<>();for(long key:receipts)if(!plan.reservesChunk((int)key,(int)(key>>32))||!completed.add(key))throw new IllegalArgumentException("Invalid completion receipt");
-            return new InfrastructureSavedData(plan,completed,null,false);
+            var saved=new InfrastructureSavedData(plan,completed,null,false);
+            if(tag.contains("developments")){
+                for(Tag value:list(tag,"developments",plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot)?2:1)){
+                    var row=(CompoundTag)value;exact(row,"facility");String id=string(row,"facility",96);
+                    if(!saved.landReady(id)||!plan.facility(id).orElseThrow().municipalDevelopmentLot()||!saved.developments.add(id))
+                        throw new IllegalArgumentException("Invalid development completion");
+                }
+            }
+            return saved;
         }catch(IllegalArgumentException|IllegalStateException malformed){return new InfrastructureSavedData(null,Set.of(),tag.copy(),false);}
     }
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){
@@ -94,7 +117,9 @@ public final class InfrastructureSavedData extends SavedData {
             CompoundTag c=new CompoundTag();c.putInt("country",island.city().countryId());c.putInt("city",island.city().cityId());c.putInt("min_x",island.footprint().minX());c.putInt("min_z",island.footprint().minZ());c.putInt("max_x",island.footprint().maxX());c.putInt("max_z",island.footprint().maxZ());c.putInt("water_y",island.waterY());
             ListTag samples=new ListTag();for(var sample:island.samples()){CompoundTag s=new CompoundTag();s.putInt("x",sample.x());s.putInt("z",sample.z());s.putInt("floor",sample.oceanFloorHeight());s.putInt("surface",sample.surfaceHeight());samples.add(s);}c.put("samples",samples);islands.add(c);
         }tag.put("islands",islands);
-        tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());return tag;
+        tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());
+        if(!developments.isEmpty()){ListTag rows=new ListTag();for(String id:developments){var row=new CompoundTag();row.putString("facility",id);rows.add(row);}tag.put("developments",rows);}
+        return tag;
     }
     static void exact(CompoundTag tag,String...keys){if(!tag.getAllKeys().equals(Set.of(keys)))throw new IllegalArgumentException("Unknown infrastructure fields");}
     static int integer(CompoundTag t,String k){if(!t.contains(k,Tag.TAG_INT))throw new IllegalArgumentException("Invalid "+k);return t.getInt(k);}

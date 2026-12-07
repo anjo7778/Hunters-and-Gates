@@ -194,6 +194,14 @@ public final class CityDevelopment {
                     MunicipalRepairProduction.produceDevelopment(level,state,p,source,worker,product);
                 return navigateToSupply(level,worker,body,target,source,bench,p);
             }
+            if(stock!=null&&CityRepairProcurement.slot(stock,wanted)<0){
+                var raw=MunicipalRawSupply.developmentTask(level,state,p,source,worker,product);
+                if(raw!=null){
+                    if(CityRepairCrew.present(level,body,source,raw.position()))
+                        MunicipalRawSupply.developmentWork(level,state,p,source,worker,product);
+                    return navigateToSupply(level,worker,body,target,source,raw.position(),p);
+                }
+            }
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
                 int desired=p.repairIndex>=0?1:0;
                 if(p.repairIndex<0)for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;

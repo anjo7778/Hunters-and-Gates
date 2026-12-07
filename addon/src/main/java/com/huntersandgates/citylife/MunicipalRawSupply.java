@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -29,13 +30,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 
-/** One bounded upstream stage for the existing repair demand. The fresh
+/** One bounded upstream stage for existing repair or development demand. The fresh
  * public ore stockpile has finite authored cells and one actual issued tool.
  * Native loot and native furnace ticking own the outputs, not a supplier timer. */
 final class MunicipalRawSupply {
     enum Kind { MINE, FURNACE, WATER }
     record Task(Kind kind,BlockPos position,MunicipalOreYard.Cell cell,Item raw,int need){}
-    private record Mining(UUID job,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
+    // The original live demand is only an ephemeral progress key. Loading a
+    // saved repair/project restarts observation; no mining clock is persisted.
+    private record Mining(Object demand,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
     private static final WeakHashMap<ServerLevel,Mining> WORK=new WeakHashMap<>();
     private MunicipalRawSupply(){}
 
@@ -196,8 +199,8 @@ final class MunicipalRawSupply {
      * here; the ordinary furnace remains the sole smelting owner. */
     private static boolean machineTransfer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
                                             BarrelBlockEntity barrel,FurnaceBlockEntity machine,
-                                            boolean intoMachine,int fromSlot,int toSlot,int maximum){
-        if(!state.reconstructionCommit||!ownsMachine(level,state,source,barrel,machine))return false;
+                                            boolean intoMachine,int fromSlot,int toSlot,int maximum,BooleanSupplier authorized){
+        if(!state.reconstructionCommit||!authorized.getAsBoolean()||!ownsMachine(level,state,source,barrel,machine))return false;
         var stockBefore=snapshot(barrel);var machineBefore=inventory(machine);
         Container from=intoMachine?barrel:machine,to=intoMachine?machine:barrel;
         var fromBefore=(intoMachine?stockBefore:machineBefore).get(fromSlot);
@@ -215,10 +218,16 @@ final class MunicipalRawSupply {
         (intoMachine?machineAfter:stockAfter).set(toSlot,received);
         Throwable pending=null;boolean reservationAttempted=false;
         try{
-            if(!ownsMachine(level,state,source,barrel,machine)||!unchanged(barrel,stockBefore)
-                    ||!sameInventory(machine,machineBefore))return false;
+            // Native recipe authorization may call external code. Check its
+            // answer before the complete custody snapshot, never after it.
+            if(!authorized.getAsBoolean()||!ownsMachine(level,state,source,barrel,machine)
+                    ||!unchanged(barrel,stockBefore)||!sameInventory(machine,machineBefore))return false;
             reservationAttempted=true;
             from.setItem(fromSlot,remaining.copy());
+            if(!authorized.getAsBoolean()){
+                refundMachineTransfer(level,state,source,barrel,machine,from,fromSlot,fromBefore,stockReserved,machineReserved);
+                return false;
+            }
             if(!ownsMachine(level,state,source,barrel,machine)||!unchanged(barrel,stockReserved)
                     ||!sameInventory(machine,machineReserved))return false;
             to.setItem(toSlot,received.copy());
@@ -261,15 +270,16 @@ final class MunicipalRawSupply {
     private static boolean furnaceWork(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task){
         if(state.reconstructionCommit||!level.getServer().isSameThread())return false;
         state.reconstructionCommit=true;
-        try{return furnaceWorkGuarded(level,state,source,task);}
+        try{return furnaceWorkGuarded(level,state,source,task,()->true);}
         finally{
             try{state.changed();SocietyServices.changed(level.getServer());}
             finally{state.reconstructionCommit=false;}
         }
     }
-    private static boolean furnaceWorkGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task){
+    private static boolean furnaceWorkGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task,
+                                               BooleanSupplier authorized){
         var barrel=MunicipalRepairSupply.storage(level,state,source);var f=furnace(level,source);
-        if(barrel==null||f==null||!safeMachine(level,f))return false;
+        if(barrel==null||f==null||!safeMachine(level,f)||!authorized.getAsBoolean())return false;
         var before=snapshot(barrel);
         var input=f.getItem(0).copy();var fuel=f.getItem(1).copy();var output=f.getItem(2).copy();
         if(!output.isEmpty()){
@@ -281,7 +291,7 @@ final class MunicipalRawSupply {
                 var remaining=f.getItem(2).copy();
                 if(!ItemStack.isSameItemSameComponents(remaining,output))return false;
                 int slot=receiveSlot(snapshot(barrel),remaining);
-                if(slot<0||!machineTransfer(level,state,source,barrel,f,false,2,slot,remaining.getCount()))return false;
+                if(slot<0||!machineTransfer(level,state,source,barrel,f,false,2,slot,remaining.getCount(),authorized))return false;
             }
             if(!f.getItem(2).isEmpty())return false;
         }else{
@@ -295,17 +305,21 @@ final class MunicipalRawSupply {
             int remaining=load;
             for(int slot=0;slot<before.size()&&remaining>0;slot++)if(MunicipalRepairSupply.matches(before.get(slot),task.raw())){
                 int amount=Math.min(remaining,before.get(slot).getCount());
-                if(!machineTransfer(level,state,source,barrel,f,true,slot,0,amount))return false;
+                if(!machineTransfer(level,state,source,barrel,f,true,slot,0,amount,authorized))return false;
                 remaining-=amount;
             }
             if(remaining>0)return false;
-            if(addFuel&&!machineTransfer(level,state,source,barrel,f,true,fuelSlot,1,1))return false;
+            if(addFuel&&!machineTransfer(level,state,source,barrel,f,true,fuelSlot,1,1,authorized))return false;
         }
         barrel.setChanged();f.setChanged();return true;
     }
     /** Actual native loot, exact tool wear, bounded original cell receipt. A
      * plain borrowed stock tool loses one durability; no artificial item grant. */
     private static boolean extract(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task,Villager body){
+        return extract(level,state,source,task,body,()->true);
+    }
+    private static boolean extract(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task,Villager body,
+                                    BooleanSupplier authorized){
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null||task.kind()!=Kind.MINE||task.cell()==null)return false;
         var cell=task.cell();var resource=cell.resource();var pos=cell.position();var original=MunicipalOreYard.cell(source,pos);
@@ -324,10 +338,19 @@ final class MunicipalRawSupply {
         int wear=tool.getDamageValue()+1;
         if(wear>=tool.getMaxDamage())after.set(index,ItemStack.EMPTY);
         else{tool.setDamageValue(wear);after.set(index,tool);}
-        if(!insert(after,drops.getFirst())||!unchanged(barrel,before)||!block.equals(level.getBlockState(pos)))return false;
+        if(!insert(after,drops.getFirst())||!authorized.getAsBoolean()
+                ||MunicipalRepairSupply.storage(level,state,source)!=barrel||!unchanged(barrel,before)
+                ||!block.equals(level.getBlockState(pos))||level.getBlockEntity(pos)!=null
+                ||!MunicipalOrePolicy.canExtract(state.municipalOreMask(source.id()),cell.index()))return false;
         if(!level.setBlock(pos,Blocks.AIR.defaultBlockState(),3))return false;
         if(!state.recordMunicipalOre(source.id(),cell.index()))throw new IllegalStateException("Municipal ore receipt changed on server thread");
-        commit(barrel,before,after);SocietyServices.changed(level.getServer());return true;
+        SocietyServices.changed(level.getServer());
+        // A normal native neighbor callback may have moved the borrowed tool
+        // or replaced either owner. The consumed original cell stays spent;
+        // changed custody cannot authorize publication from a stale snapshot.
+        if(!authorized.getAsBoolean()||!level.getBlockState(pos).isAir()||level.getBlockEntity(pos)!=null
+                ||MunicipalRepairSupply.storage(level,state,source)!=barrel||!unchanged(barrel,before))return false;
+        commit(barrel,before,after);return true;
     }
     static boolean work(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination d,
                         InfrastructurePlan.Facility source,Civilian worker){
@@ -338,16 +361,70 @@ final class MunicipalRawSupply {
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
         if(task.kind()==Kind.WATER)return MunicipalWaterSupply.collect(level,state,d,source,worker);
         if(task.kind()==Kind.FURNACE)return furnaceWork(level,state,source,task);
+        return mineWork(level,state,d.job(),source,worker,task,body,()->true);
+    }
+    private static boolean mineWork(ServerLevel level,CityLifeState state,Object demand,InfrastructurePlan.Facility source,
+                                    Civilian worker,Task task,Villager body,BooleanSupplier authorized){
         if(body.isOnFire()||body.isInWater()||body.isPassenger())return false;
         var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return false;
         var snapshot=snapshot(stock);int slot=toolSlot(snapshot);if(slot<0)return false;
         var tool=snapshot.get(slot);long now=level.getGameTime();var old=WORK.get(level);
         if(old!=null&&!old.worker().equals(worker.id)&&now>=old.progress().last()&&now-old.progress().last()<=MunicipalOrePolicy.MAX_GAP)return false;
-        var progress=MunicipalOrePolicy.observe(old!=null&&old.job().equals(d.job().id)&&old.worker().equals(worker.id)
+        var progress=MunicipalOrePolicy.observe(old!=null&&old.demand()==demand&&old.worker().equals(worker.id)
                 &&old.cell()==task.cell().index()&&ItemStack.matches(old.tool(),tool)?old.progress():null,now);
         if(old==null||old.progress().last()!=now)body.swing(InteractionHand.MAIN_HAND);
-        if(!progress.complete()){WORK.put(level,new Mining(d.job().id,worker.id,task.cell().index(),tool.copy(),progress));return false;}
-        WORK.remove(level);return extract(level,state,source,task,body);
+        if(!progress.complete()){WORK.put(level,new Mining(demand,worker.id,task.cell().index(),tool.copy(),progress));return false;}
+        WORK.remove(level);return extract(level,state,source,task,body,authorized);
+    }
+    private static boolean developmentAssigned(ServerLevel level,CityLifeState state,DevelopmentProject project,
+                                                InfrastructurePlan.Facility source,Civilian worker,String product){
+        return project!=null&&source!=null&&worker!=null&&product!=null&&state.civilian(worker.id)==worker
+                &&source.municipalOreSupplier()&&worker.id.equals(project.worker)
+                &&CityDevelopment.eligible(state,worker,state.business(source.id()))
+                &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
+                &&worker.location.equals(source.id())&&worker.workplace.equals(source.id())
+                &&product.equals(MunicipalRepairProduction.developmentProduct(level,state,project,source));
+    }
+    /** Select from original finite sources only after finished stock and a
+     * ready native bench batch have had their normal priority. No ingredient
+     * chain, ore placement or unavailable material is inferred from demand. */
+    static Task developmentTask(ServerLevel level,CityLifeState state,DevelopmentProject project,
+                                 InfrastructurePlan.Facility source,Civilian worker,String product){
+        if(state==null||!level.getServer().isSameThread())return null;
+        boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
+        try{
+            if(!developmentAssigned(level,state,project,source,worker,product)
+                    ||!MunicipalRepairProduction.recipeAvailable(level,state,source,product))return null;
+            var barrel=MunicipalRepairSupply.storage(level,state,source);
+            var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(product));
+            if(barrel==null||CityRepairProcurement.slot(barrel,item)>=0
+                    ||MunicipalRepairProduction.available(level,state,source,product))return null;
+            var selected=task(level,state,source,product);
+            return selected!=null&&selected.kind()!=Kind.WATER&&developmentAssigned(level,state,project,source,worker,product)?selected:null;
+        }finally{state.reconstructionCommit=previous;}
+    }
+    /** The existing project and engineer authorize the same physical ore and
+     * furnace operations used by repairs. Processing grants no construction,
+     * cargo, fee or wage; ordinary bench work and pickup follow later. */
+    static boolean developmentWork(ServerLevel level,CityLifeState state,DevelopmentProject project,
+                                    InfrastructurePlan.Facility source,Civilian worker,String product){
+        if(state==null||state.reconstructionCommit||!level.getServer().isSameThread())return false;
+        state.reconstructionCommit=true;
+        try{
+            var selected=developmentTask(level,state,project,source,worker,product);
+            var body=worker==null?null:CityLifeService.transitBody(level,worker.id);
+            if(selected==null||!CityRepairCrew.present(level,body,source,selected.position())
+                    ||body.isOnFire()||body.isInWater()||body.isPassenger())return false;
+            BooleanSupplier authorized=()->MunicipalRepairProduction.recipeAvailable(level,state,source,product)
+                    &&developmentAssigned(level,state,project,source,worker,product)
+                    &&CityRepairCrew.present(level,body,source,selected.position());
+            if(!authorized.getAsBoolean())return false;
+            return selected.kind()==Kind.FURNACE?furnaceWorkGuarded(level,state,source,selected,authorized)
+                    :mineWork(level,state,project,source,worker,selected,body,authorized);
+        }finally{
+            try{state.changed();SocietyServices.changed(level.getServer());}
+            finally{state.reconstructionCommit=false;}
+        }
     }
     static void stopped(ServerLevel level){WORK.remove(level);}
 }

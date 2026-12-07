@@ -206,7 +206,7 @@ final class MunicipalRepairProduction {
                     ()->repairDemand(level,state,demand,source,worker));
         }finally{state.reconstructionCommit=false;}
     }
-    private static String developmentProduct(ServerLevel level,CityLifeState state,DevelopmentProject project,
+    static String developmentProduct(ServerLevel level,CityLifeState state,DevelopmentProject project,
                                              InfrastructurePlan.Facility source){
         if(project==null||source==null||state.development()!=project||project.commissioned||project.cargoReturn
                 ||project.cargoCount!=0||!project.cargoItem.isEmpty()||!project.supplier.equals(source.id()))return null;

@@ -108,37 +108,133 @@ final class MunicipalRawSupply {
         if(!source.municipalOreSupplier()||!level.hasChunkAt(pos)||!level.getBlockState(pos).is(Blocks.FURNACE))return null;
         return level.getBlockEntity(pos) instanceof FurnaceBlockEntity f&&!f.isRemoved()?f:null;
     }
-    private static Item ingot(Item raw){return raw==Items.RAW_IRON?Items.IRON_INGOT:raw==Items.RAW_COPPER?Items.COPPER_INGOT:Items.AIR;}
+    private record BuildingSmelt(Item raw,Item result){}
+    private static final List<BuildingSmelt> BUILDING_SMELTS=List.of(
+            new BuildingSmelt(Items.QUARTZ_BLOCK,Items.SMOOTH_QUARTZ),
+            new BuildingSmelt(Items.STONE,Items.SMOOTH_STONE),
+            new BuildingSmelt(Items.SAND,Items.GLASS));
+    private record SmeltingDemand(BuildingSmelt recipe,int count){}
+    private static BuildingSmelt buildingSmelt(Item result){
+        for(var recipe:BUILDING_SMELTS)if(recipe.result()==result)return recipe;
+        return null;
+    }
+    private static Item smelted(Item raw){
+        if(raw==Items.RAW_IRON)return Items.IRON_INGOT;
+        if(raw==Items.RAW_COPPER)return Items.COPPER_INGOT;
+        for(var recipe:BUILDING_SMELTS)if(recipe.raw()==raw)return recipe.result();
+        return Items.AIR;
+    }
     private static boolean recipe(ServerLevel level,Item raw){
-        Item result=ingot(raw);
+        Item result=smelted(raw);
         if(result==Items.AIR)return false;
         var input=new SingleRecipeInput(new ItemStack(raw));
         var holder=level.getServer().getRecipeManager().getRecipeFor(RecipeType.SMELTING,input,level).orElse(null);
         if(holder==null)return false;
         var r=holder.value();var output=r.assemble(input,level.registryAccess());
         return r.matches(input,level)&&ItemStack.matches(output,new ItemStack(result))
-                &&r.getCookingTime()>0&&r.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty);
+                &&r.getCookingTime()>0&&(buildingSmelt(result)==null||r.getCookingTime()==200)
+                &&r.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty);
     }
     private static boolean safeMachine(ServerLevel level,FurnaceBlockEntity f){
         var input=f.getItem(0);var fuel=f.getItem(1);var output=f.getItem(2);
-        return (input.isEmpty()||ingot(input.getItem())!=Items.AIR&&MunicipalRepairSupply.matches(input,input.getItem())&&recipe(level,input.getItem()))
+        return (input.isEmpty()||smelted(input.getItem())!=Items.AIR&&MunicipalRepairSupply.matches(input,input.getItem())&&recipe(level,input.getItem()))
                 &&(fuel.isEmpty()||MunicipalRepairSupply.matches(fuel,Items.COAL))
-                &&(output.isEmpty()||(output.is(Items.IRON_INGOT)||output.is(Items.COPPER_INGOT))&&MunicipalRepairSupply.matches(output,output.getItem()));
+                &&(output.isEmpty()||(output.is(Items.IRON_INGOT)||output.is(Items.COPPER_INGOT)||buildingSmelt(output.getItem())!=null)
+                    &&MunicipalRepairSupply.matches(output,output.getItem()));
+    }
+    /** Only the demanded material itself or one declared ingredient of its
+     * exact current bench recipe. This is a fixed furnace whitelist, not a
+     * recursive recipe search or a claim that these raw materials exist. */
+    private static SmeltingDemand buildingDemand(ServerLevel level,CityLifeState state,
+                                                  InfrastructurePlan.Facility source,String product){
+        if(product==null)return null;
+        var direct=buildingSmelt(BuiltInRegistries.ITEM.get(ResourceLocation.parse(product)));
+        if(direct!=null)return recipe(level,direct.raw())?new SmeltingDemand(direct,1):null;
+        var bench=RepairProductionPlan.specification(product).orElse(null);
+        if(bench==null||!MunicipalRepairProduction.recipeAvailable(level,state,source,product))return null;
+        for(var ingredient:bench.ingredients()){
+            var smelt=buildingSmelt(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ingredient.item())));
+            if(smelt!=null)return recipe(level,smelt.raw())?new SmeltingDemand(smelt,ingredient.count()):null;
+        }
+        return null;
+    }
+    static boolean processingRecipeAvailable(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
+        if(state==null||source==null||!level.getServer().isSameThread())return false;
+        boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
+        try{return MunicipalRepairProduction.recipeAvailable(level,state,source,product)
+                ||source.municipalOreSupplier()&&buildingDemand(level,state,source,product)!=null;}
+        finally{state.reconstructionCommit=previous;}
+    }
+    private static boolean sameBuildingWork(List<ItemStack> machine,BuildingSmelt recipe){
+        return (machine.get(0).isEmpty()||MunicipalRepairSupply.matches(machine.get(0),recipe.raw()))
+                &&(machine.get(2).isEmpty()||MunicipalRepairSupply.matches(machine.get(2),recipe.result()));
+    }
+    private static Task buildingTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                     List<ItemStack> stock,SmeltingDemand demand){
+        var smelt=demand.recipe();int missing=demand.count()-count(stock,smelt.result());
+        var f=furnace(level,source);var pos=MunicipalOreYard.furnace(source);
+        if(missing<=0||f==null||!safeMachine(level,f)||!sameBuildingWork(inventory(f),smelt))return null;
+        var output=f.getItem(2);var input=f.getItem(0);var fuel=f.getItem(1);
+        if(!output.isEmpty())return insert(new ArrayList<>(stock),output)?new Task(Kind.FURNACE,pos,null,smelt.raw(),missing):null;
+        boolean lit=level.getBlockState(pos).getValue(AbstractFurnaceBlock.LIT);
+        if(input.isEmpty()&&count(stock,smelt.raw())==0
+                ||!lit&&fuel.isEmpty()&&count(stock,Items.COAL)==0
+                ||new ItemStack(Items.COAL).getBurnTime(RecipeType.SMELTING)<=0)return null;
+        return new Task(Kind.FURNACE,pos,null,smelt.raw(),missing);
+    }
+    /** A standing barrel target for one current batch. Already cooked output
+     * and native machine input reduce raw purchases. Actual stored fuel or a
+     * burning furnace postpones another one-coal purchase until it is needed. */
+    static int smeltingInputDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product,String offered){
+        if(state==null||source==null||!source.municipalOreSupplier()||!level.getServer().isSameThread())return 0;
+        boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
+        try{
+            var demand=buildingDemand(level,state,source,product);
+            var barrel=MunicipalRepairSupply.storage(level,state,source);var f=furnace(level,source);
+            if(demand==null||barrel==null||f==null||!safeMachine(level,f))return 0;
+            var stock=snapshot(barrel);var machine=inventory(f);var smelt=demand.recipe();
+            if(!sameBuildingWork(machine,smelt)||count(stock,BuiltInRegistries.ITEM.get(ResourceLocation.parse(product)))>0)return 0;
+            int remaining=Math.max(0,demand.count()-count(stock,smelt.result())-count(machine,smelt.result()));
+            int target=0;
+            if(BuiltInRegistries.ITEM.getKey(smelt.raw()).toString().equals(offered))
+                target=Math.max(0,remaining-count(machine,smelt.raw()));
+            else if("minecraft:coal".equals(offered)&&remaining>0&&machine.get(1).isEmpty()
+                    &&!level.getBlockState(MunicipalOreYard.furnace(source)).getValue(AbstractFurnaceBlock.LIT)
+                    &&new ItemStack(Items.COAL).getBurnTime(RecipeType.SMELTING)>0)target=1;
+            return ownsMachine(level,state,source,barrel,f)&&unchanged(barrel,stock)&&sameInventory(f,machine)?target:0;
+        }finally{state.reconstructionCommit=previous;}
+    }
+    static int developmentInputDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String offered){
+        if(state==null||!level.getServer().isSameThread())return 0;
+        boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
+        try{
+            var project=state.development();String product=MunicipalRepairProduction.developmentProduct(level,state,project,source);
+            int target=smeltingInputDemand(level,state,source,product,offered);
+            return product!=null&&product.equals(MunicipalRepairProduction.developmentProduct(level,state,project,source))?target:0;
+        }finally{state.reconstructionCommit=previous;}
     }
     /** Read-only priority; actual output collection precedes feeding, and an
      * in-progress native furnace never acquires another item type. */
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
-        if(!source.municipalOreSupplier()||!level.getServer().isSameThread())return null;
+        if(state==null||source==null||!source.municipalOreSupplier()||!level.getServer().isSameThread())return null;
+        boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
+        try{return taskGuarded(level,state,source,product);}
+        finally{state.reconstructionCommit=previous;}
+    }
+    private static Task taskGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         if(MunicipalWaterSupply.WATER.equals(product)){
             var intake=MunicipalWaterSupply.task(level,state,source,product);
             if(intake!=null)return new Task(Kind.WATER,intake,null,null,0);
             if(!MunicipalWaterSupply.needsBucket(level,state,source))return null;
             product=MunicipalWaterSupply.BUCKET;
         }
-        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
-        if(spec==null||barrel==null)return null;
+        if(barrel==null)return null;
         var stock=snapshot(barrel);
+        var building=buildingDemand(level,state,source,product);
+        if(building!=null)return buildingTask(level,state,source,stock,building);
+        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+        if(spec==null)return null;
         Item required=BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input));
         int missing=spec.inputCount-count(stock,required);
         if(missing<=0)return null;
@@ -185,6 +281,19 @@ final class MunicipalRawSupply {
                                        BarrelBlockEntity barrel,FurnaceBlockEntity machine){
         return MunicipalRepairSupply.storage(level,state,source)==barrel&&furnace(level,source)==machine;
     }
+    /** Pure checks on the post-authorization snapshot. Native recipe callbacks
+     * may have replaced a machine stack after its earlier safeMachine read.
+     * The original metal path keeps its two supported metals; building work
+     * may touch only its exact selected input and plain cooked output. */
+    private static boolean machineContents(Task task,List<ItemStack> contents){
+        if(contents.size()!=3||task.raw()==null)return false;
+        var input=contents.get(0);var fuel=contents.get(1);var output=contents.get(2);
+        if(!fuel.isEmpty()&&!MunicipalRepairSupply.matches(fuel,Items.COAL))return false;
+        var building=buildingSmelt(smelted(task.raw()));
+        if(building!=null)return sameBuildingWork(contents,building);
+        return (input.isEmpty()||(input.is(Items.RAW_IRON)||input.is(Items.RAW_COPPER))&&MunicipalRepairSupply.matches(input,input.getItem()))
+                &&(output.isEmpty()||(output.is(Items.IRON_INGOT)||output.is(Items.COPPER_INGOT))&&MunicipalRepairSupply.matches(output,output.getItem()));
+    }
     /** Only an exact reserved source plus an entirely unchanged destination
      * can be refunded. A completed or foreign write never recreates its input. */
     private static void refundMachineTransfer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
@@ -198,14 +307,16 @@ final class MunicipalRawSupply {
      * recipe lookup and container notifications. No timer or recipe executes
      * here; the ordinary furnace remains the sole smelting owner. */
     private static boolean machineTransfer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
-                                            BarrelBlockEntity barrel,FurnaceBlockEntity machine,
+                                            BarrelBlockEntity barrel,FurnaceBlockEntity machine,Task task,
                                             boolean intoMachine,int fromSlot,int toSlot,int maximum,BooleanSupplier authorized){
         if(!state.reconstructionCommit||!authorized.getAsBoolean()||!ownsMachine(level,state,source,barrel,machine))return false;
         var stockBefore=snapshot(barrel);var machineBefore=inventory(machine);
+        if(!machineContents(task,machineBefore))return false;
         Container from=intoMachine?barrel:machine,to=intoMachine?machine:barrel;
         var fromBefore=(intoMachine?stockBefore:machineBefore).get(fromSlot);
         var toBefore=(intoMachine?machineBefore:stockBefore).get(toSlot);
         if(fromBefore.isEmpty()||fromBefore.getCount()>fromBefore.getMaxStackSize()
+                ||intoMachine&&!MunicipalRepairSupply.matches(fromBefore,toSlot==1?Items.COAL:task.raw())
                 ||!toBefore.isEmpty()&&!ItemStack.isSameItemSameComponents(fromBefore,toBefore))return false;
         int amount=Math.min(Math.min(maximum,fromBefore.getCount()),
                 Math.min(to.getMaxStackSize(fromBefore),fromBefore.getMaxStackSize())-toBefore.getCount());
@@ -220,7 +331,7 @@ final class MunicipalRawSupply {
         try{
             // Native recipe authorization may call external code. Check its
             // answer before the complete custody snapshot, never after it.
-            if(!authorized.getAsBoolean()||!ownsMachine(level,state,source,barrel,machine)
+            if(!authorized.getAsBoolean()||!machineContents(task,machineBefore)||!ownsMachine(level,state,source,barrel,machine)
                     ||!unchanged(barrel,stockBefore)||!sameInventory(machine,machineBefore))return false;
             reservationAttempted=true;
             from.setItem(fromSlot,remaining.copy());
@@ -228,7 +339,7 @@ final class MunicipalRawSupply {
                 refundMachineTransfer(level,state,source,barrel,machine,from,fromSlot,fromBefore,stockReserved,machineReserved);
                 return false;
             }
-            if(!ownsMachine(level,state,source,barrel,machine)||!unchanged(barrel,stockReserved)
+            if(!machineContents(task,machineReserved)||!ownsMachine(level,state,source,barrel,machine)||!unchanged(barrel,stockReserved)
                     ||!sameInventory(machine,machineReserved))return false;
             to.setItem(toSlot,received.copy());
             if(ownsMachine(level,state,source,barrel,machine)&&unchanged(barrel,stockAfter)
@@ -268,9 +379,13 @@ final class MunicipalRawSupply {
      * The same reconstruction guard covers all callback-capable reads and
      * both directions of the existing native inventory transfer. */
     private static boolean furnaceWork(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task){
+        return furnaceWork(level,state,source,task,()->true);
+    }
+    private static boolean furnaceWork(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task,
+                                        BooleanSupplier authorized){
         if(state.reconstructionCommit||!level.getServer().isSameThread())return false;
         state.reconstructionCommit=true;
-        try{return furnaceWorkGuarded(level,state,source,task,()->true);}
+        try{return furnaceWorkGuarded(level,state,source,task,authorized);}
         finally{
             try{state.changed();SocietyServices.changed(level.getServer());}
             finally{state.reconstructionCommit=false;}
@@ -280,8 +395,9 @@ final class MunicipalRawSupply {
                                                BooleanSupplier authorized){
         var barrel=MunicipalRepairSupply.storage(level,state,source);var f=furnace(level,source);
         if(barrel==null||f==null||!safeMachine(level,f)||!authorized.getAsBoolean())return false;
-        var before=snapshot(barrel);
-        var input=f.getItem(0).copy();var fuel=f.getItem(1).copy();var output=f.getItem(2).copy();
+        var before=snapshot(barrel);var machine=inventory(f);
+        if(!machineContents(task,machine))return false;
+        var input=machine.get(0);var fuel=machine.get(1);var output=machine.get(2);
         if(!output.isEmpty()){
             // Keep the original full-output capacity admission. Each partial
             // stack takes custody separately, leaving any uncollected result
@@ -291,7 +407,7 @@ final class MunicipalRawSupply {
                 var remaining=f.getItem(2).copy();
                 if(!ItemStack.isSameItemSameComponents(remaining,output))return false;
                 int slot=receiveSlot(snapshot(barrel),remaining);
-                if(slot<0||!machineTransfer(level,state,source,barrel,f,false,2,slot,remaining.getCount(),authorized))return false;
+                if(slot<0||!machineTransfer(level,state,source,barrel,f,task,false,2,slot,remaining.getCount(),authorized))return false;
             }
             if(!f.getItem(2).isEmpty())return false;
         }else{
@@ -305,11 +421,11 @@ final class MunicipalRawSupply {
             int remaining=load;
             for(int slot=0;slot<before.size()&&remaining>0;slot++)if(MunicipalRepairSupply.matches(before.get(slot),task.raw())){
                 int amount=Math.min(remaining,before.get(slot).getCount());
-                if(!machineTransfer(level,state,source,barrel,f,true,slot,0,amount,authorized))return false;
+                if(!machineTransfer(level,state,source,barrel,f,task,true,slot,0,amount,authorized))return false;
                 remaining-=amount;
             }
             if(remaining>0)return false;
-            if(addFuel&&!machineTransfer(level,state,source,barrel,f,true,fuelSlot,1,1,authorized))return false;
+            if(addFuel&&!machineTransfer(level,state,source,barrel,f,task,true,fuelSlot,1,1,authorized))return false;
         }
         barrel.setChanged();f.setChanged();return true;
     }
@@ -360,7 +476,21 @@ final class MunicipalRawSupply {
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
         if(task.kind()==Kind.WATER)return MunicipalWaterSupply.collect(level,state,d,source,worker);
-        if(task.kind()==Kind.FURNACE)return furnaceWork(level,state,source,task);
+        if(task.kind()==Kind.FURNACE){
+            // Canonical water retains its original request/collection owner.
+            if(d.job().work==RepairWork.WATER_REFILL)return furnaceWork(level,state,source,task);
+            return furnaceWork(level,state,source,task,()->recipe(level,task.raw())
+                    &&processingRecipeAvailable(level,state,source,d.item())
+                    &&assigned(level,state,d,source,worker)&&state.civilian(worker.id)==worker
+                    &&d.equals(CityRepairProcurement.destination(level,state,d.job()))
+                    &&source.site().equals(d.facility().site())&&CityRepairProcurement.needsWork(level,d)
+                    &&!CityRepairProcurement.alreadySupplied(level,state,d)
+                    &&MunicipalRepairSupply.storage(level,state,d.facility())!=null
+                    &&MunicipalRepairSelection.ready(level,d.facility(),d.job())
+                    &&CityRepairProcurement.payable(state,d.facility(),state.business(source.id()),d.item())
+                    &&CityRepairProcurement.carriedJob(state,worker)==null
+                    &&CityRepairCrew.present(level,body,source,task.position()));
+        }
         return mineWork(level,state,d.job(),source,worker,task,body,()->true);
     }
     private static boolean mineWork(ServerLevel level,CityLifeState state,Object demand,InfrastructurePlan.Facility source,
@@ -385,16 +515,16 @@ final class MunicipalRawSupply {
                 &&worker.location.equals(source.id())&&worker.workplace.equals(source.id())
                 &&product.equals(MunicipalRepairProduction.developmentProduct(level,state,project,source));
     }
-    /** Select from original finite sources only after finished stock and a
-     * ready native bench batch have had their normal priority. No ingredient
-     * chain, ore placement or unavailable material is inferred from demand. */
+    /** Select from original finite sources or actual supplied smelting inputs
+     * only after finished stock and a ready native bench batch have priority.
+     * No ore placement or unavailable material is inferred from demand. */
     static Task developmentTask(ServerLevel level,CityLifeState state,DevelopmentProject project,
                                  InfrastructurePlan.Facility source,Civilian worker,String product){
         if(state==null||!level.getServer().isSameThread())return null;
         boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
         try{
             if(!developmentAssigned(level,state,project,source,worker,product)
-                    ||!MunicipalRepairProduction.recipeAvailable(level,state,source,product))return null;
+                    ||!processingRecipeAvailable(level,state,source,product))return null;
             var barrel=MunicipalRepairSupply.storage(level,state,source);
             var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(product));
             if(barrel==null||CityRepairProcurement.slot(barrel,item)>=0
@@ -415,7 +545,8 @@ final class MunicipalRawSupply {
             var body=worker==null?null:CityLifeService.transitBody(level,worker.id);
             if(selected==null||!CityRepairCrew.present(level,body,source,selected.position())
                     ||body.isOnFire()||body.isInWater()||body.isPassenger())return false;
-            BooleanSupplier authorized=()->MunicipalRepairProduction.recipeAvailable(level,state,source,product)
+            BooleanSupplier authorized=()->(selected.kind()!=Kind.FURNACE||recipe(level,selected.raw()))
+                    &&processingRecipeAvailable(level,state,source,product)
                     &&developmentAssigned(level,state,project,source,worker,product)
                     &&CityRepairCrew.present(level,body,source,selected.position());
             if(!authorized.getAsBoolean())return false;

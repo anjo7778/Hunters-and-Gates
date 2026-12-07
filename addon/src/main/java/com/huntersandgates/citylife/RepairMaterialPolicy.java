@@ -50,6 +50,8 @@ final class RepairMaterialPolicy {
             case "minecraft:oak_planks","minecraft:oak_slab","minecraft:prismarine_shard","minecraft:prismarine_crystals"->1;
             case "minecraft:glass","minecraft:light_blue_dye"->2;
             case "minecraft:furnace"->4;
+            case "minecraft:quartz_block"->4;
+            case "minecraft:sand"->1;
             default->0;
         };
     }

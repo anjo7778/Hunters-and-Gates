@@ -54,6 +54,7 @@ public final class MunicipalSupplyIntake {
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
+            desired=Math.max(desired,MunicipalRawSupply.smeltingInputDemand(level,state,source,d.item(),item));
             if(MunicipalWaterSupply.WATER.equals(d.item())&&MunicipalWaterSupply.needsBucket(level,state,source))
                 desired=Math.max(desired,MunicipalWaterSupply.BUCKET.equals(item)?1
                         :RepairMaterialPolicy.intakeTarget(MunicipalWaterSupply.BUCKET,item));
@@ -61,13 +62,15 @@ public final class MunicipalSupplyIntake {
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0
                     &&(MunicipalWaterSupply.WATER.equals(d.item())&&MunicipalWaterSupply.BUCKET.equals(item)
-                        ||MunicipalRepairProduction.recipeAvailable(level,state,source,d.item()))
+                        ||MunicipalRawSupply.processingRecipeAvailable(level,state,source,d.item()))
                     &&!MunicipalRepairProduction.available(level,state,source,d.item())
-                    &&MunicipalWaterSupply.task(level,state,source,d.item())==null)
+                    &&MunicipalWaterSupply.task(level,state,source,d.item())==null
+                    &&d.equals(CityRepairProcurement.destination(level,state,job))&&CityRepairProcurement.needsWork(level,d))
                 inputTarget=Math.max(inputTarget,desired);
         }
         int development=Math.max(CityDevelopment.intakeDemand(level,state,source,item),
-                MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
+                Math.max(MunicipalRepairProduction.developmentInputDemand(level,state,source,item),
+                    MunicipalRawSupply.developmentInputDemand(level,state,source,item)));
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),development);
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }

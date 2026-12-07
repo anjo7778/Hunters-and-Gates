@@ -1338,13 +1338,19 @@ public final class NativeSocietyCityLifeGameTests {
                     "The same work cycle cannot pay twice");
 
             setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            var foodBefore=shop.stock();
+            helper.assertTrue(foodBefore.getOrDefault(CityLifeState.Good.BREAD,0)>=2,"The commissioned shop offers the original finite bread basket");
             process.invoke(null,server,state,worker,cycle,now,plan);
             helper.assertTrue(worker.routine()==CityLifeState.Routine.SHOPPING&&worker.gold()==paidGold-8
                     &&shop.totalSales()==sales+8&&shop.totalWages()==paidWages,
                     "A settled shopping routine at its own workplace uses the existing purchase rather than becoming work again");
+            helper.assertTrue(shop.stock().get(CityLifeState.Good.BREAD)==foodBefore.get(CityLifeState.Good.BREAD)-2,
+                    "The same settled civilian purchase consumes exactly two advertised bread from the shared shop ledger");
+            var foodAfter=shop.stock();
             process.invoke(null,server,state,worker,cycle,now,plan);
             helper.assertTrue(worker.gold()==paidGold-8&&shop.totalSales()==sales+8,
                     "Repeated processing in one cycle cannot charge twice");
+            helper.assertTrue(shop.stock().equals(foodAfter),"The original daily receipt also prevents stock replay");
         }helper.succeed();
     }
 

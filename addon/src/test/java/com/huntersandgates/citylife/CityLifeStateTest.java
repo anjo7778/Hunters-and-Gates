@@ -66,11 +66,50 @@ final class CityLifeStateTest {
     }
     @Test void realConsumerPurchasePaysBusinessOncePerDay(){
         var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
-        long business=state.business("f/0/0/shop/0").cash();
+        var shop=state.business("f/0/0/shop/0");long business=shop.cash();
+        var stock=shop.stock();
         assertTrue(state.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/hospital/0",11));
         assertEquals(buyer-8,person.gold());assertEquals(business+8,state.business("f/0/0/shop/0").cash());assertEquals(total,state.totalGold());
+        assertEquals(stock.get(Good.BREAD)-2,shop.stock().get(Good.BREAD).intValue());
+        for(var entry:stock.entrySet())if(entry.getKey()!=Good.BREAD)assertEquals(entry.getValue(),shop.stock().get(entry.getKey()));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(shop.stock(),restored.business("f/0/0/shop/0").stock());
+        assertFalse(restored.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
+    }
+    @Test void civilianBasketShortageDoesNotConsumePartialStockOrDailyReceipt(){
+        var state=populated();String id="f/0/0/shop/0";
+        var person=state.civilians().iterator().next();var shop=state.business(id);
+        // Declared depleted food inventory: a single bread, one apple and no potato.
+        shop.stock.put(Good.BREAD,1);shop.stock.put(Good.APPLE,1);shop.stock.put(Good.BAKED_POTATO,0);
+        var stock=shop.stock();long total=state.totalGold(),wallet=person.gold(),cash=shop.cash(),sales=shop.totalSales();
+        String before=CityLifeCodec.encode(state);
+        assertFalse(state.purchaseNecessities(person.id(),id,10));
+        assertEquals(before,CityLifeCodec.encode(state));
+        assertEquals(stock,shop.stock());assertEquals(wallet,person.gold());assertEquals(cash,shop.cash());assertEquals(sales,shop.totalSales());
+        var restored=CityLifeCodec.decode(before);var original=restored.business(id);
+        assertFalse(restored.purchaseNecessities(person.id(),id,10));
+        assertTrue(restored.restock(id,10));assertFalse(restored.restock(id,10));
+        var restocked=original.stock();long fundedCash=original.cash();
+        assertTrue(restored.purchaseNecessities(person.id(),id,10));
+        assertEquals(restocked.get(Good.BREAD)-2,original.stock().get(Good.BREAD).intValue());
+        assertEquals(wallet-8,restored.civilian(person.id()).gold());assertEquals(fundedCash+8,original.cash());
+        assertEquals(sales+8,original.totalSales());assertEquals(total,restored.totalGold());
+        assertFalse(restored.purchaseNecessities(person.id(),id,10));
+    }
+    @Test void civilianBasketUsesExactAlternativeAndPreservesOtherGoods(){
+        var state=populated();String id="f/0/0/shop/0";var shop=state.business(id);
+        var person=state.civilians().iterator().next();
+        shop.stock.put(Good.BREAD,1);shop.stock.put(Good.APPLE,1);shop.stock.put(Good.BAKED_POTATO,1);
+        var stock=shop.stock();long money=state.totalGold(),wallet=person.gold(),cash=shop.cash();
+        assertTrue(state.purchaseNecessities(person.id(),id,10));
+        assertEquals(0,shop.stock().get(Good.APPLE).intValue());assertEquals(0,shop.stock().get(Good.BAKED_POTATO).intValue());
+        for(var entry:stock.entrySet())if(entry.getKey()!=Good.APPLE&&entry.getKey()!=Good.BAKED_POTATO)
+            assertEquals(entry.getValue(),shop.stock().get(entry.getKey()));
+        assertEquals(wallet-8,person.gold());assertEquals(cash+8,shop.cash());assertEquals(money,state.totalGold());
+        String after=CityLifeCodec.encode(state);
+        assertFalse(state.purchaseNecessities(person.id(),id,11));assertEquals(after,CityLifeCodec.encode(state));
     }
     @Test void pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected(){
         var state=populated();String shop="f/0/0/shop/0";

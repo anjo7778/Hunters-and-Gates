@@ -736,12 +736,26 @@ public final class CityLifeState {
         if (wage > 0) { b.cash -= wage; c.gold += wage; b.totalWages = Math.addExact(b.totalWages, wage); }
         changed(); return wage > 0;
     }
+    /** Daily necessities consume the same finite food stock offered to players.
+     * The existing eight-gold budget buys a complete two-item basket at the
+     * advertised prices. No sale, partial basket or daily receipt on shortage. */
     public boolean purchaseNecessities(UUID id, String facility, long cycle) {
         Civilian c = civilians.get(id); Business b = businesses.get(facility); Property p = properties.get(facility);
-        if (c == null || b == null || p == null || c.lastNeedsCycle >= cycle || c.gold < 8
-                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)
-                || ordinaryRetailRepairPending(facility)) return false;
-        c.gold -= 8; b.cash += 8; b.totalSales += 8; c.lastNeedsCycle = cycle; changed(); return true;
+        long cost=8;
+        if (c == null || b == null || p == null || c.health<=0 || cycle<0 || c.lastNeedsCycle >= cycle || c.gold < cost
+                || b.cash > MAX_MONEY - cost || b.totalSales>Long.MAX_VALUE-cost
+                || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)
+                || !p.mayEnter(id,cycle) || ordinaryRetailRepairPending(facility)) return false;
+        boolean bread=2*Good.BREAD.price()==cost&&b.stock.getOrDefault(Good.BREAD,0)>=2;
+        boolean mixed=Good.APPLE.price()+Good.BAKED_POTATO.price()==cost
+                &&b.stock.getOrDefault(Good.APPLE,0)>=1&&b.stock.getOrDefault(Good.BAKED_POTATO,0)>=1;
+        if(!bread&&!mixed)return false;
+        if(bread)b.stock.put(Good.BREAD,b.stock.get(Good.BREAD)-2);
+        else{
+            b.stock.put(Good.APPLE,b.stock.get(Good.APPLE)-1);
+            b.stock.put(Good.BAKED_POTATO,b.stock.get(Good.BAKED_POTATO)-1);
+        }
+        c.gold -= cost; b.cash += cost; b.totalSales += cost; c.lastNeedsCycle = cycle; changed(); return true;
     }
     public boolean employ(UUID id, String business) {
         Civilian c = civilians.get(id); Business b = businesses.get(business);

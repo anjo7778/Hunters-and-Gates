@@ -10,6 +10,7 @@ import com.huntersandgates.integration.WorldIntegrationEvents;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadSurfacePalette;
 import com.huntersandgates.transport.service.DestructionRoadProjection;
@@ -26,7 +27,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -90,7 +96,7 @@ public final class NativeSocietyDestructionRoadGameTests {
         var plan=RoadConstructionServer.planFor(level).orElseThrow();
         var path=new RoadVehicleRoute(plan).route(new Point((int)Math.floor(f.pickup.x),(int)Math.floor(f.pickup.z)),
                 new Point(f.garage.entrance().getX(),f.garage.entrance().getZ())).orElseThrow();
-        var sample=path.sample(Math.min(24,path.distance()/2.0),2);
+        var sample=originalRepairSample(h,f,plan,path);
         var point=new Vec3(sample.x(),sample.y(),sample.z());
         var pavement=BlockPos.containing(sample.x(),sample.y()-1e-7,sample.z());
         var column=plan.surface(pavement.getX(),pavement.getZ()).orElseThrow();
@@ -184,6 +190,41 @@ public final class NativeSocietyDestructionRoadGameTests {
         state.advanceOffscreen(trip.id(),cycle+1002);
         h.assertTrue(state.trip(trip.id()).elapsed()==1&&state.trip(trip.id()).refundable()==4,
                 "Reopening does not credit the time the actual damaged road was unavailable");
+    }
+
+    /** Prefer the original sample, then inspect only its already constructed route
+     * prefix. Nearby native actors remain untouched and retain their repair veto. */
+    private static RoadVehicleRoute.Sample originalRepairSample(GameTestHelper h,NativeTransportRecoveryGameTests.Fixture f,
+            RoadConstructionPlan plan,RoadVehicleRoute.Path path) {
+        double preferred=Math.min(24,path.distance()/2.0);
+        int inspected=0,roadRejected=0,dangerRejected=0,occupiedRejected=0;
+        RoadVehicleRoute.Sample selected=null;
+        for(int step=0;step<=Math.ceil(preferred);step++) {
+            var sample=path.sample(Math.max(0,preferred-step),2);inspected++;
+            var pavement=BlockPos.containing(sample.x(),sample.y()-1e-7,sample.z());
+            var column=plan.surface(pavement.getX(),pavement.getZ()).orElse(null);
+            var chunk=f.level.getChunkSource().getChunkNow(pavement.getX()>>4,pavement.getZ()>>4);
+            if(column==null||chunk==null
+                    ||!chunk.getBlockState(pavement).equals(RoadSurfacePalette.legacy().surface(column,pavement.getX(),pavement.getZ()))
+                    ||!RoadConstructionServer.traversableLoaded(f.level,pavement.getX(),pavement.getZ())
+                    ||!AutomobilityAdapter.clearRoad(f.level,plan,new Vec3(sample.x(),sample.y(),sample.z()),2.5,3)) {
+                roadRejected++;continue;
+            }
+            // Observe the same native danger and occupancy prerequisites as repairWork before causing damage.
+            if(!f.level.getEntitiesOfClass(Mob.class,new AABB(pavement).inflate(16),mob->mob.isAlive()
+                    &&(mob.getTarget()!=null||mob.getType().getCategory()==MobCategory.MONSTER
+                    ||mob.getPersistentData().hasUUID("hs_gate_break_id"))).isEmpty()) {dangerRejected++;continue;}
+            if(!f.level.getEntities((Entity)null,new AABB(pavement),entity->entity instanceof LivingEntity
+                    ||entity.canBeCollidedWith()).isEmpty()) {occupiedRejected++;continue;}
+            selected=sample;break;
+        }
+        var evidence=Map.<String,Object>of("trigger","original_repair_column_selection","preferred_distance",preferred,
+                "selected_distance",selected==null?-1:selected.distance(),"candidates_inspected",inspected,
+                "road_rejected",roadRejected,"danger_rejected",dangerRejected,"occupied_rejected",occupiedRejected);
+        new NativeFailureObservation(h.testInfo.getTestName(),line->
+                org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->evidence);
+        h.assertTrue(selected!=null,"The existing route prefix through the original sample must contain an original completed road column safe for funded repair: "+evidence);
+        return selected;
     }
 
     /** Failure-only existing-owner and loaded-body facts at the original repair assertion. */

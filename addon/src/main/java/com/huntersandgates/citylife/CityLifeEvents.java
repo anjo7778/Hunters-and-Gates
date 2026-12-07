@@ -88,7 +88,11 @@ public final class CityLifeEvents {
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void placeBlock(BlockEvent.EntityPlaceEvent event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
-        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())){
+            event.setCanceled(true);return;
+        }
+        if(!CityLifeService.mayUse(player,event.getPos(),true)&&!MunicipalStorageRecovery.permits(player,event))
+            event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void explosion(ExplosionEvent.Detonate event){

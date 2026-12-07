@@ -304,7 +304,7 @@ public final class CityReconstruction {
         var rows=new ArrayList<String>();
         if(MunicipalStorageRecovery.missing(level,state,facility)){
             var locker=MunicipalRepairSupply.locker(facility);
-            rows.add("Stock barrel destroyed. A recorded loss can use a real spare barrel from the public civic locker. Alternatively crouch-place one plain barrel with empty offhand at "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Lost contents are never restored.");
+            rows.add("Stock barrel destroyed. A recorded loss can use a real public reserve barrel or one crafted from finite municipal stock at an intact original retail bench. Alternatively crouch-place one plain barrel with empty offhand at "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Lost contents are never restored.");
         }
         for(var job:state.repairs.values()){
             if(!job.facility.equals(facility.id()))continue;

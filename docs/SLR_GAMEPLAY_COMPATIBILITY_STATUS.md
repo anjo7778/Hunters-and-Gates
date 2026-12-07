@@ -1,13 +1,87 @@
-# Mod compatibility continuation — new-source acceptance pending
+# Mod compatibility implementation and qualification
 
-## Current completion checkpoint
+## Source-bound qualification checkpoints
+
+The current review and complete-matrix result are tracked on
+[PR 260](https://github.com/anjo7778/Hunters-and-Gates/pull/260). Every runtime
+receipt retains the actual commit that ran it; a later packaging, documentation
+or fixture change does not rewrite that source identity.
+
+The native contributed-claim correction is now runtime verified. At
+`8fa2ba28965050e853576e16cc58cff5cb3f5394` (tree
+`717711b13c831ea4a1b5a03a249f699af8892fb0`), all three complete native
+baseline/candidate comparisons passed their original gates. Each of the six
+addon invocations contains **1,031 passing records / 1,022 distinct identities**,
+and each of the six original Wukong invocations passed **5/5**. The complete JVM
+suite passed **1,063 tests**, with no failures, errors or skips. The
+[native source receipt](verification/slr-native-8fa2ba28.json) identifies the
+original artifacts and exact evidence. Endurance completed its original ninety
+combat seconds and three real waves after actual chunk readiness preparation;
+Earth passed its unchanged target-hit assertions with diagnostics only.
+
+Both original focused Monarch profiles and both System routes passed at
+`8fa2ba28`. They also passed again at packaging source
+`fc9333a8560594d2522bcd8008a7941ce0ef2992` (tree
+`73e8d764ac80d39ac1bf42aa09058bc1f41eb991`) in
+[run 47848579939](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47848579939).
+Each Monarch profile completed **78 checks / four captures**, including actual
+saved-world reopening, preserved native claim and UUID, silent AUTO configuration
+refresh and complete fixture restoration. Each System profile completed
+**76 checks / four captures**, including actual save/rejoin. The unchanged
+strict verifiers passed in CI and independently against the original artifacts.
+These are focused scopes, not complete rendered acceptance or earned progression.
+
+The packaging follow-up changes only the archive validator, its controls and
+CI. Production and runtime-test files are byte-identical between `8fa2ba28` and
+`fc9333a8`. The build exposed four optional mixin configurations absent from the
+release validator's closed inventory. The correction admits only those exact
+reviewed definitions, native-provider conditions and owned classes. **38 archive
+controls** cover valid content and rejection of missing classes, altered hooks,
+wrong conditions, duplicate JSON keys and unknown paths. The workflow now runs
+**156 Python controls** and retains the inspected production JAR, bundled Wukong
+runtime/source companion, exact source and SHA-256 receipt. This does not publish
+a release or activate a pack.
+
+Full rendered qualification exposed two additional test-fixture problems at
+`8fa2ba28`: an equipment cleanup reused the cosmetic fixture's already-cleared
+saved camera, and the sole real Soul Levitation draw could occur during the
+capture's original three-frame camera-settling period. The corrected fixture uses
+independent equipment state and waits for the original camera readiness before
+sending native input. It retains the original pixel thresholds, native action,
+effect lifetime, source-draw requirements and full verifiers. Those corrections
+require their own complete-matrix result, linked from PR 260; the earlier focused
+and native passes do not stand in for it.
+
+### Additional observations at fc9333a8
+
+The later packaging-source run kept the successful focused gates and complete
+HunterLife/combined native comparisons, but the Auras native candidate exposed
+one buried-annex fixture stall among 1,031 records. Five original tickets were
+entity-ready while only four became entity-ticking, so the unchanged fixture
+never admitted its real boss-death sequence. The follow-up prepares the existing
+ticket footprint's FULL prerequisites and records per-chunk readiness; it does
+not replace the boss fights, extend the original 30,000-tick deadline or weaken
+the entity-ticking gate.
+
+The combined full rendered profile separately failed the original Eye
+`combat_only_on` cumulative-opacity window. Its first sample had an actual native
+layer call but no cue, despite an observed steady-enabled wire; 27 of 3,594
+sampled frames had no submitted eye geometry. The receipt does not establish
+whether the corresponding native cache entry was accepted, invalidated or stale.
+The follow-up adds bounded passive cache/clock/owner observations. It preserves
+the complete continuous window and opacity threshold; a correct-frame wait is
+not substituted for diagnosing an observed native-state loss. The other three
+full rendered profiles encountered the same equipment camera cleanup exception
+addressed above. These failed outcomes remain attached to `fc9333a8`.
+
+## Original hosted compatibility run — dda87f8b
 
 The original hosted compatibility run has completed at
 `dda87f8b52c15f5410ed842a95d3b958f1af840d` on
 [PR 260](https://github.com/anjo7778/Hunters-and-Gates/pull/260).
 [Run 47743921875](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875)
-finished with **five successful jobs and six failed jobs**. Compatibility is
-**not fully accepted**: the completed passes below belong to this exact source,
+finished with **five successful jobs and six failed jobs**. Compatibility was
+**not fully accepted at this source**: the completed passes below belong to this exact source,
 and the remaining failures require new qualification. The
 [exact workflow](https://github.com/anjo7778/Hunters-and-Gates/blob/dda87f8b52c15f5410ed842a95d3b958f1af840d/.github/workflows/slr-gameplay-compatibility.yml)
 and [machine-readable original-run receipt](verification/slr-gameplay-dda87f8b.json)
@@ -81,10 +155,10 @@ of the exact native SLR bytecode identified a possible contributed-claim loss
 in legacy-only login reconciliation; confirmation from a later diagnostic
 source must remain attributed to that separate source.
 
-### Follow-up source remains unqualified
+### Initial follow-up diagnosis and qualification boundary
 
-Prepared local test-fixture and diagnostic changes are **not qualified by this
-run**. They include exact-restoration camera and physical-shelter isolation for
+The subsequent test-fixture and diagnostic changes were **not qualified by
+this original run**. They include exact-restoration camera and physical-shelter isolation for
 the cosmetic FX fixture, bounded server/client/render phase observations for
 short beam captures, an **experimental** temporary 60 FPS cap with original-cap
 restoration, native Endurance readiness preparation, Earth diagnostics and
@@ -103,8 +177,9 @@ failed the original strict assertion; this is a cause diagnosis, not acceptance.
 That confirmation belongs to `07f5b02b`, not the original `dda87f8b` receipt.
 
 The reviewed production guard for an already owned canonical contributed
-Vessel claim is now **implemented with runtime qualification pending**, with
-two native regression cases. It preserves an existing canonical native claim
+Vessel claim was implemented after this original run, with two additional
+native regression cases. Its later native and focused qualification is recorded
+in the source-bound checkpoints above. It preserves an existing canonical native claim
 at the legacy reconciliation boundary; it does not grant or recreate one.
 The guard and other follow-up source need their own exact-source runtime
 receipts; no pass from `dda87f8b` transfers to them. Completion still requires
@@ -356,12 +431,11 @@ selections were checked. The original native, complete rendered and focused
 System gates remain required. These local checks do not relabel runtime
 receipts from `8e30328b` or qualify the continued source at runtime.
 
-Complete the native and rendered gates against the final continued source,
-retain every original gate and failure, and then add the source-bound evidence
-index. There is no current combined acceptance receipt. Historical component
-results and incomplete renderer receipts cannot fill pending rows. Publication
-of the intact original source on PR 260 is complete; new-source native and
-rendered acceptance is still pending.
+Acceptance requires the native and rendered gates against the final continued
+source, every original gate and failure retained, and a source-bound evidence
+index. PR 260 links the current complete-matrix run and its exact results.
+Historical component results and incomplete renderer receipts cannot fill
+pending rows or be relabelled as a later source.
 
 The positive relationship and Architect cases use disclosed prepared fixtures.
 The player rescue fixture temporarily enables native single-player bleeding;

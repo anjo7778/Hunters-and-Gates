@@ -8,8 +8,13 @@ particles, flame geometry, eyes and glow. No donor archive is changed.
 
 The adapter, focused harness and native claim reconciliation correction are
 present in the continuation source. Original focused runs exposed a real claim
-loss after save/rejoin; the exact diagnosis is recorded below. Runtime acceptance
-of the corrected source is pending. Older pre-bridge receipts do not qualify it.
+loss after save/rejoin; the exact diagnosis is recorded below. The correction
+subsequently passed all three complete native profiles at `8fa2ba28`, and both
+focused Auras/combined saved-world rejoin gates at `8fa2ba28` and `fc9333a8`.
+The [source-bound status](SLR_GAMEPLAY_COMPATIBILITY_STATUS.md) and
+[PR 260](https://github.com/anjo7778/Hunters-and-Gates/pull/260) distinguish those
+verified scopes from complete rendered qualification and later fixture changes.
+Older pre-bridge receipts do not qualify the correction.
 
 ## Identity and style contract
 
@@ -124,9 +129,11 @@ minimum. Original native palettes, geometry and framebuffer capture remain in
 use. These observation hooks exist only in the disposable focused test mod.
 
 Original focused execution reached the native claim and three pre-save captures,
-then failed the reload invariant in both profiles. The original complete native
+then failed the reload invariant in both profiles. Corrected runs at `8fa2ba28`
+and `fc9333a8` subsequently completed all four real captures and the unchanged
+strict verifiers, with 78 checks in each profile. The original complete native
 and rendered profiles still apply. Historical Auras receipts and the failed
-diagnostic runs do not qualify the corrected source.
+diagnostic runs retain their original outcomes.
 
 ## Original save/rejoin diagnosis and correction boundary
 
@@ -197,14 +204,16 @@ exact pack-lock archive and a single required injection
 progression equality, complete-ledger equality and registered-object identity
 invariants remain unchanged.
 
-Runtime qualification of this correction is pending. The component regressions
-exercise the original native login/respawn handlers, malformed and other-owner
-state, and explicit release/reset without regranting. They do not replace actual
-saved-world rejoin. The corrected source still needs both original focused
-verifiers, the fourth native capture and normal restoration/fallback checks, and
-the original full native/rendered gates. No fixed-source pass, earned unlock,
-other Monarch qualification or actual death/respawn Aura-refresh result is
-claimed by this diagnostic record.
+The component regressions exercise the original native login/respawn handlers,
+malformed and other-owner state, and explicit release/reset without regranting.
+All three complete native baseline/candidate profiles passed at `8fa2ba28`.
+Actual saved-world rejoin also passed both original focused verifiers at
+`8fa2ba28` and `fc9333a8`, including the fourth native capture and complete
+restoration/fallback checks. These later receipts are distinct from the failed
+`07f5b02b` diagnostic record. The original complete rendered gates remain required
+for overall compatibility acceptance; the current exact-source result is linked
+from PR 260. No earned unlock, other Monarch qualification or actual
+death/respawn Aura-refresh result is claimed by these focused receipts.
 
 ## Original multiplayer outline limitation
 

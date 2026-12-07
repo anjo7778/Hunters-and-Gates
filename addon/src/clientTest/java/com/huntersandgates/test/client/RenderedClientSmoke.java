@@ -232,6 +232,10 @@ public final class RenderedClientSmoke {
     private net.minecraft.world.entity.Entity cameraEntityBeforeEffectGallery;
     private net.minecraft.world.entity.Entity effectGalleryObserver;
     private VisualQuality qualityBeforeEffectGallery;
+    private CameraType cameraBeforeEquipmentGallery;
+    private boolean hudBeforeEquipmentGallery;
+    private VisualQuality qualityBeforeEquipmentGallery;
+    private Map<String,Object> equipmentGalleryEvidence=Map.of();
     private volatile net.minecraft.server.level.ServerLevel effectGalleryLevel;
     private volatile Map<BlockPos,net.minecraft.world.level.block.state.BlockState> effectGalleryOriginalBlocks=Map.of();
     private volatile Map<BlockPos,net.minecraft.world.level.block.state.BlockState> effectGalleryPlacedBlocks=Map.of();
@@ -1436,16 +1440,13 @@ public final class RenderedClientSmoke {
         screenshot("gate_inspection_break", -1);
         action("close read-only inspector", () -> mc.screen.onClose());
         waitFor("gate inspector returns to gameplay", () -> mc.screen==null);
-        action("start Low equipment effect gallery", () -> equipmentGallery=0);
+        action("start Low equipment effect gallery", this::prepareEquipmentGallery);
         screenshot("equipment_gallery_low", -1);
         action("switch equipment effect gallery to Cinematic", () -> equipmentGallery=1);
         screenshot("equipment_gallery_cinematic", -1);
         action("sample model UV layers and weapon sweep", () -> equipmentGallery=2);
         screenshot("equipment_uv_sweep", -1);
-        action("clear equipment effect gallery", () -> {
-            equipmentGallery=-1;mc.options.hideGui=hudBeforeEffectGallery;
-            mc.options.setCameraType(cameraBeforeEffectGallery);
-        });
+        action("clear equipment effect gallery", this::restoreEquipmentGallery);
         action("open native equipment preview", () -> mc.setScreen(new EquipmentPreviewScreen()));
         waitFor("equipment gallery displays fire sample", () -> mc.screen instanceof EquipmentPreviewScreen s
                 &&s.sample().appearance().element()==EquipmentAppearance.Element.FIRE);
@@ -1960,16 +1961,22 @@ public final class RenderedClientSmoke {
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall")))
                 serverAwait("gallery actual owned blades ready for recall "+id,p->p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)).stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
             familyProbe.ifPresent(probe->probe.beforeCast(familyProbeHost(skill),skill));
+            int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
+                    :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
+                    :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&!Set.of("armament","arsenal_recall").contains(s.text("behavior","")))?PowerConstructEntity.SWORD
+                    :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)?(skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM):-1;
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
                 beginShortBeamObservation(skill);
-                int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
-                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
-                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&!Set.of("armament","arsenal_recall").contains(s.text("behavior","")))?PowerConstructEntity.SWORD
-                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)?(skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM):-1;
                 beginCapture("family_"+id,kind);captureSource=id;captureAfterFrames=worldFrames+(kind<0?3:0);
                 if(kind==PowerConstructEntity.SPELL||kind==PowerConstructEntity.BONE)captureMinimumAge=2;
             });
+            // Keep the original three actual world frames of viewport settling,
+            // but finish them before input so a genuine short cue is not discarded.
+            if(kind<0)waitFor("gallery viewport settled before native input "+id,()->
+                    ("family_"+id).equals(captureName)&&id.equals(captureSource)
+                            &&mc.screen==null&&mc.getOverlay()==null
+                            &&worldFrames>=captureAfterFrames);
             action("gallery native input "+id,()->{galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);});
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;
@@ -4531,6 +4538,7 @@ public final class RenderedClientSmoke {
                 if (current == null) {
                     restoreShortBeamObservation("suite_complete");
                     check(effectGalleryLevel==null&&effectGalleryObserver==null,"Cosmetic observer fixture was not restored");
+                    check(cameraBeforeEquipmentGallery==null&&equipmentGallery<0,"Equipment gallery fixture was not restored");
                     finished = true;
                     report(focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()?"passed":"focused_passed", null);
                     if(MonarchAuraClientProbe.requested())LOG.info("HUNTERS_GATES_MONARCH_AURA_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
@@ -5656,6 +5664,33 @@ public final class RenderedClientSmoke {
         var copy=new LinkedHashMap<>(effectGalleryEvidence);copy.put(key,value);effectGalleryEvidence=Map.copyOf(copy);
     }
 
+    private void prepareEquipmentGallery(){
+        check(cameraBeforeEquipmentGallery==null&&equipmentGallery<0&&mc.options.getCameraType()!=null,
+                "Equipment gallery must retain its own live camera snapshot");
+        // The earlier cosmetic observer has already restored and released its
+        // snapshot. Equipment owns a separate snapshot for its later captures.
+        cameraBeforeEquipmentGallery=mc.options.getCameraType();hudBeforeEquipmentGallery=mc.options.hideGui;
+        qualityBeforeEquipmentGallery=ClientVisualSettings.quality();
+        equipmentGalleryEvidence=Map.of("original_camera_type",cameraBeforeEquipmentGallery.name(),
+                "original_hide_gui",hudBeforeEquipmentGallery,"original_quality",qualityBeforeEquipmentGallery.name(),
+                "scope","independent equipment gallery camera, HUD and visual-quality restoration");
+        equipmentGallery=0;
+    }
+
+    private void restoreEquipmentGallery(){
+        equipmentGallery=-1;
+        if(cameraBeforeEquipmentGallery==null)return;
+        mc.options.setCameraType(cameraBeforeEquipmentGallery);mc.options.hideGui=hudBeforeEquipmentGallery;
+        check(ClientVisualSettings.set(qualityBeforeEquipmentGallery),"Could not restore original equipment gallery quality");
+        check(mc.options.getCameraType()==cameraBeforeEquipmentGallery&&mc.options.hideGui==hudBeforeEquipmentGallery
+                &&ClientVisualSettings.quality()==qualityBeforeEquipmentGallery,"Equipment gallery state did not restore exactly");
+        var restored=new LinkedHashMap<>(equipmentGalleryEvidence);
+        restored.put("client_state_restored",true);restored.put("restored_camera_type",mc.options.getCameraType().name());
+        restored.put("restored_hide_gui",mc.options.hideGui);restored.put("restored_quality",ClientVisualSettings.quality().name());
+        equipmentGalleryEvidence=Map.copyOf(restored);
+        cameraBeforeEquipmentGallery=null;qualityBeforeEquipmentGallery=null;
+    }
+
     /** A physical, reversible shelter for cosmetic samples, not a weather/effect override. */
     private void prepareEffectGalleryBackdrop(ServerPlayer player){
         check(player.server.isSameThread()&&WORLD.equals(player.server.getWorldData().getLevelName())
@@ -6002,6 +6037,7 @@ public final class RenderedClientSmoke {
             }
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         try{restoreShortBeamObservation("failure");}catch(Throwable cleanupError){error.addSuppressed(cleanupError);}
+        try{restoreEquipmentGallery();}catch(Throwable cleanupError){error.addSuppressed(cleanupError);}
         cleanupEffectGalleryAfterFailure(error);
         restoreLootCamera();
         restoreArenaCamera();
@@ -6050,6 +6086,7 @@ public final class RenderedClientSmoke {
             shortBeamObservations.forEach((source,observation)->shortBeamReport.put(source,observation.snapshot()));
             evidence.put("short_beam_observation_experiments",shortBeamReport);
             evidence.put("cosmetic_gallery_fixture",effectGalleryEvidence);
+            evidence.put("equipment_gallery_fixture",equipmentGalleryEvidence);
             // Running/failure receipts must not manufacture a completion
             // witness or repeatedly hash the archive at every client step.
             if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())

@@ -44,6 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DerivedLevelData;
@@ -222,6 +223,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         double lifetime;
         long tickStarted;
         int stage;
+        int hiddenFullDependencies;
         boolean closed;
 
         Fixture(GameTestHelper helper) throws Exception {
@@ -528,9 +530,22 @@ public final class NativeSocietyGateLifecycleGameTests {
                 long entityReady = dungeonTickets.keySet().stream().filter(dungeon::areEntitiesLoaded).count();
                 long ticking = dungeonTickets.keySet().stream()
                         .filter(key -> dungeon.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(80))).count();
-                log.info("HG_HIDDEN_STALL_STATE reason={} stage={} newInstancesSample={} tickets={} entityReady={} ticking={} killed={} objectiveAccepted={}",
+                log.info("HG_HIDDEN_STALL_STATE reason={} stage={} newInstancesSample={} tickets={} entityReady={} ticking={} fullDependencies={} killed={} objectiveAccepted={}",
                         reason, stage, newInstances.stream().map(value -> value.id() + ":" + value.dungeonId()).toList(),
-                        dungeonTickets.size(), entityReady, ticking, killed.size(), objectiveAccepted);
+                        dungeonTickets.size(), entityReady, ticking, hiddenFullDependencies, killed.size(), objectiveAccepted);
+                // Observe only the existing bounded ticket footprint. getChunkNow
+                // neither loads a missing dependency nor makes an entity tick.
+                for (long key : dungeonTickets.keySet().stream().limit(64).toList()) {
+                    ChunkPos chunk = new ChunkPos(key);
+                    int nearbyFull = 0;
+                    for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                        if (dungeon.getChunkSource().getChunkNow(chunk.x + dx, chunk.z + dz) != null) nearbyFull++;
+                    log.info("HG_HIDDEN_STALL_CHUNK reason={} stage={} key={} x={} z={} forcedBefore={} forcedNow={} full={} radiusTwoFull={}/25 entityReady={} entityTicking={}",
+                            reason, stage, key, chunk.x, chunk.z, dungeonTickets.get(key),
+                            dungeon.getForcedChunks().contains(key),
+                            dungeon.getChunkSource().getChunkNow(chunk.x, chunk.z) != null, nearbyFull,
+                            dungeon.areEntitiesLoaded(key), dungeon.isPositionEntityTicking(chunk.getMiddleBlockPosition(80)));
+                }
                 var instance = observedInstance;
                 if (instance == null && newInstances.size() == 1) instance = newInstances.getFirst();
                 if (instance != null) {
@@ -588,6 +603,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                         "Actual native arrival cannot accept the secret before the first boss falls");
                 }
                 helper.assertTrue(dungeonTickets.size() <= 64, "The native dungeon fixture has a finite, bounded chunk footprint");
+                if (hidden) completeHiddenChunkDependencies();
                 stage = 1;
             }
             var instance = observedInstance;
@@ -873,6 +889,26 @@ public final class NativeSocietyGateLifecycleGameTests {
                 dungeonTickets.put(chunk.toLong(), dungeon.getForcedChunks().contains(chunk.toLong()));
                 dungeon.setChunkForced(chunk.x, chunk.z, true); dungeon.getChunk(chunk.x, chunk.z);
             }
+        }
+
+        void completeHiddenChunkDependencies() {
+            // Prepare once, after all authored annex markers/start/exit/seal
+            // tickets are collected in stage zero. A forced central FULL chunk
+            // alone can still wait on its native radius-two FULL prerequisites.
+            // Keep the original ticket set and entity-ticking readiness guard;
+            // this adds no forced ticket, entity tick, death or completion.
+            Set<Long> required = new TreeSet<>();
+            for (long key : dungeonTickets.keySet()) {
+                ChunkPos chunk = new ChunkPos(key);
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                    required.add(ChunkPos.asLong(chunk.x + dx, chunk.z + dz));
+            }
+            for (long key : required)
+                dungeon.getChunk(ChunkPos.getX(key), ChunkPos.getZ(key), ChunkStatus.FULL, true);
+            hiddenFullDependencies = required.size();
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_HIDDEN_CHUNK_PREPARATION stage={} tickets={} nativeFullDependencies={} elapsed={}",
+                    stage, dungeonTickets.size(), hiddenFullDependencies, overworld.getGameTime() - tickStarted);
         }
 
         void booleanRule(ServerLevel level, GameRules.Key<GameRules.BooleanValue> key, boolean value) {

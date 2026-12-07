@@ -223,6 +223,7 @@ public final class RenderedClientSmoke {
     private CameraType cameraBeforeArenaCapture;
     private CameraType cameraBeforeEffectGallery;
     private boolean hudBeforeEffectGallery;
+    private net.minecraft.client.ParticleStatus particlesBeforeEffectGallery;
     private boolean hudBeforeArenaCapture;
     private int arenaClearTick=-1,arenaClearWorldFrame=-1;
     private java.lang.reflect.Field nativeCinematicCurrent;
@@ -1373,6 +1374,27 @@ public final class RenderedClientSmoke {
                 &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
                 &&mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.options.hideGui
                 &&galleryBasis().forward().z>.99);
+        // The geometric gallery submits its own beam/billboard/trail buffers.
+        // Ambient particles from prior live gameplay can cover the near camera
+        // plane, including the neutral reference. Use a temporary native client
+        // preference, without modifying the player or any active status effect.
+        action("isolate effect gallery from ambient particles", () -> {
+            check(particlesBeforeEffectGallery==null,"Effect gallery particle preference already captured");
+            particlesBeforeEffectGallery=mc.options.particles().get();
+            mc.options.particles().set(net.minecraft.client.ParticleStatus.MINIMAL);
+            check(mc.options.particles().get()==net.minecraft.client.ParticleStatus.MINIMAL,
+                    "Could not select temporary ambient particle preference");
+            LOG.info("Effect gallery ambient particles before settle: {}, original preference {}",
+                    mc.particleEngine.countParticles(),particlesBeforeEffectGallery);
+        });
+        // Let already-spawned particles age normally on client ticks. Keep the
+        // original rendering deadlines and do not retry a failed screenshot.
+        waitTicks("settle pre-existing ambient gallery particles",100);
+        action("observe effect gallery particle isolation", () -> {
+            check(mc.options.particles().get()==net.minecraft.client.ParticleStatus.MINIMAL,
+                    "Temporary gallery particle preference changed before capture");
+            LOG.info("Effect gallery ambient particles after settle: {}",mc.particleEngine.countParticles());
+        });
         screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
@@ -1399,6 +1421,7 @@ public final class RenderedClientSmoke {
         action("restore local visual quality and clear gallery", () -> {
             galleryQuality = null;
             animationGalleryProgress=-1;
+            restoreEffectGalleryParticles();
             check(ClientVisualSettings.set(VisualQuality.BALANCED), "Could not restore Balanced quality");
         });
         action("start stable gate gallery", () -> gateGallery=0);
@@ -4787,6 +4810,14 @@ public final class RenderedClientSmoke {
         return new GalleryBasis(forward,right,up);
     }
 
+    private void restoreEffectGalleryParticles(){
+        if(particlesBeforeEffectGallery==null)return;
+        var original=particlesBeforeEffectGallery;
+        mc.options.particles().set(original);
+        particlesBeforeEffectGallery=null;
+        LOG.info("Restored original ambient particle preference: {}",original);
+    }
+
     /** Test-only fixture: exercises production geometry in a real 3D framebuffer, never a cast. */
     private void renderEffectGallery(RenderLevelStageEvent event) {
         var basis=galleryBasis();
@@ -5836,6 +5867,7 @@ public final class RenderedClientSmoke {
         restoreLootCamera();
         restoreArenaCamera();
         restoreFocusedGalleryPresentation();
+        restoreEffectGalleryParticles();
         NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         IntegrationDiagnosticClientProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);

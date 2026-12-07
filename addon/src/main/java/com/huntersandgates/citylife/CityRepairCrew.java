@@ -167,7 +167,10 @@ final class CityRepairCrew {
         }
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){
-            if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);
+            if(validJob){
+                CityRepairProcurement.rawAttendance(level,state,worker,job);
+                MunicipalStorageRecovery.timberAttendance(level,state,job,worker);
+            }
             return navigate(level,worker,body,supply.facility(),supply.position());
         }
         if(!validJob||MunicipalBucketReturn.pending(job)||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;

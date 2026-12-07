@@ -105,6 +105,23 @@ public final class CityLifeEvents {
     public static void interact(PlayerInteractEvent.RightClickBlock event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
         if(!CityLifeService.mayUse(player,event.getPos(),false)){event.setCanceled(true);player.displayClientMessage(Component.literal("This property requires its owner's keycard or permission."),true);return;}
+        var level=player.serverLevel();var pos=event.getPos();
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var city=CityLifeService.state(level.getServer());
+        if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
+            event.setCanceled(true);player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);return;
+        }
+        if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
+                &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))
+                &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))).isPresent()){
+            event.setCanceled(true);player.displayClientMessage(Component.literal(MunicipalSupplyIntake.enabled(plan)
+                    ?"Municipal furnace: use the public supplier terminal.":"Municipal furnace: use its public supplier barrel for material deliveries."),true);return;
+        }
+        if(level.hasChunkAt(pos)){
+            var block=level.getBlockState(pos);
+            if(block.is(net.minecraft.world.level.block.Blocks.CAULDRON)||block.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON))
+                MunicipalWaterService.invalidateThreatened(level,CityLifeService.state(level.getServer()),InfrastructureServer.planFor(level).orElse(null),java.util.List.of(pos));
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){

@@ -19,6 +19,16 @@ public final class InfrastructurePlan {
     public static final int POLICY=1, MAX_FACILITIES=288*48, MAX_CANDIDATES=2048;
     public static final String TEMPLATE_POLICY="modern_furnished_v4";
     public static final String POWER_TEMPLATE_POLICY="modern_furnished_v4_power_pilot";
+    public static final String UTILITY_TEMPLATE_POLICY="modern_furnished_v4_utility_pilot";
+    public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
+    public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
+    public static final String DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v4_development";
+    public static final String STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_structural_repair";
+    public static final String REPAIR_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_repair_supplier";
+    public static final String ORE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_ore_supplier";
+    public static final String WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_water_supplier";
+    public static final String RAIN_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_supplier";
+    public static final String RESERVE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_reserve_supplier";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -46,15 +56,34 @@ public final class InfrastructurePlan {
             Objects.requireNonNull(site);Objects.requireNonNull(kind);Objects.requireNonNull(footprint);Objects.requireNonNull(facing);
             if(id==null||!id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
                     ||groundY<0||groundY>255||!facing.getAxis().isHorizontal()
-                    ||!(TEMPLATE_POLICY.equals(templateId)||POWER_TEMPLATE_POLICY.equals(templateId)
-                        &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
+                    ||!(TEMPLATE_POLICY.equals(templateId)
+                        ||(POWER_TEMPLATE_POLICY.equals(templateId)||UTILITY_TEMPLATE_POLICY.equals(templateId)
+                        ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
+                        ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
+                        &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
+                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
+                            ||RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                        &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
                     ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
             rooms=List.copyOf(rooms);
             for(Room room:rooms)if(!footprint.contains(room.minX,room.minZ)||!footprint.contains(room.maxX,room.maxZ)
                     ||room.minY<groundY-16||room.maxY>groundY+64)throw new IllegalArgumentException("Room escapes facility reservation");
         }
-        public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId)||municipalWaterPilot();}
+        public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
+        public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
+        public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId)||municipalStructuralRepairPilot();}
+        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalDevelopmentLot(){return DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
+        public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
+        public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
+        /** Shared collection capability does not change any frozen layout. */
+        public boolean municipalWaterSupplier(){return municipalReservoirSupplier()||municipalRainSupplier();}
+        public boolean municipalReservoirSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalRainSupplier(){return RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalReserveSupplier();}
+        public boolean municipalReserveSupplier(){return RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -96,6 +125,7 @@ public final class InfrastructurePlan {
     private final String geometryFingerprint,roadFingerprint,fingerprint;
     private final List<Facility> facilities;
     private final List<Facility> powerFacilities;
+    private final Facility repairSupplier;
     private final List<Omission> omissions;
     private final List<CoastalSurvey.Site> coasts;
     private final List<IslandSurvey.Site> islands;
@@ -126,9 +156,15 @@ public final class InfrastructurePlan {
             if(powerFacilities.size()<2||powerFacilities.size()>4
                     ||powerFacilities.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).count()!=1
                     ||powerFacilities.stream().map(Facility::kind).distinct().count()!=powerFacilities.size()
-                    ||powerFacilities.stream().map(Facility::site).distinct().count()!=1)
+                    ||powerFacilities.stream().map(Facility::site).distinct().count()!=1
+                    ||powerFacilities.stream().map(Facility::templateId).distinct().count()!=1)
                 throw new IllegalArgumentException("Invalid municipal power pilot group");
         }
+        var suppliers=this.facilities.stream().filter(Facility::municipalRepairSupplier).toList();
+        boolean procurement=powerFacilities.stream().anyMatch(Facility::municipalProcurementPilot);
+        if(suppliers.size()!=(procurement?1:0)||procurement&&!suppliers.getFirst().site().equals(powerFacilities.getFirst().site()))
+            throw new IllegalArgumentException("Invalid municipal repair supplier reservation");
+        repairSupplier=procurement?suppliers.getFirst():null;
         byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
         fingerprint=hash(canonical());
     }
@@ -139,6 +175,8 @@ public final class InfrastructurePlan {
     public List<Facility> facilities(){return facilities;}
     /** At most one explicitly versioned group in a new saved plan. */
     public List<Facility> powerFacilities(){return powerFacilities;}
+    public List<Facility> waterFacilities(){return powerFacilities.stream().filter(Facility::municipalWaterPilot).toList();}
+    public Optional<Facility> repairSupplier(){return Optional.ofNullable(repairSupplier);}
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
     public List<IslandSurvey.Site> islands(){return islands;}
@@ -195,6 +233,13 @@ public final class InfrastructurePlan {
     }
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts) {
+        return create(seed,countries,cities,terrain,roads,coasts,true);
+    }
+    /** Fresh admission supplies the actual development-owner capability. The
+     * pure layout stays deterministic; saved plans retain their own policy. */
+    public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                             boolean developmentAvailable) {
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
         List<Facility> placed=new ArrayList<>();List<Omission> omitted=new ArrayList<>();
@@ -248,18 +293,43 @@ public final class InfrastructurePlan {
             }
         }
         placed.sort(Comparator.comparing(Facility::id));
-        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed),omitted,coasts);
+        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed,developmentAvailable),omitted,coasts);
     }
     /** Enroll only an existing, completely reserved civic/retail group. No
      * additional footprints, road claims or retrofit of restored plans. */
-    static List<Facility> enrollPowerPilot(List<Facility> placed){
+    static List<Facility> enrollPowerPilot(List<Facility> placed,boolean developmentAvailable){
         Set<SiteKey> retailSites=new HashSet<>();
         for(var f:placed)if(MunicipalPowerFixtures.consumer(f.kind()))retailSites.add(f.site());
         var source=placed.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&retailSites.contains(f.site()))
                 .min(Comparator.comparingInt(Facility::countryId).thenComparingInt(Facility::cityId).thenComparing(Facility::id)).orElse(null);
         if(source==null)return List.copyOf(placed);
-        return placed.stream().map(f->f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())
-                ?new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),POWER_TEMPLATE_POLICY,f.rooms()):f).toList();
+        var supplier=placed.stream().filter(f->f.site().equals(source.site())&&f.kind()==FacilityKind.WORKSHOP)
+                .min(Comparator.comparing(Facility::id)).orElse(null);
+        boolean development=developmentAvailable&&supplier!=null&&placed.stream().filter(f->f.site().equals(source.site()))
+                .map(Facility::kind).collect(java.util.stream.Collectors.toSet()).containsAll(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT));
+        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
+        return placed.stream().map(f->{
+            String policy=f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())?utilityPolicy
+                    :f.equals(supplier)?RESERVE_SUPPLIER_TEMPLATE_POLICY:null;
+            return policy==null?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),policy,f.rooms());
+        }).toList();
+    }
+    /** Reopening a frozen world retains its admitted template lineage. Every
+     * identity, kind, footprint, height, orientation and room must still agree;
+     * this never authorizes new land or silently migrates existing chunks. */
+    public InfrastructurePlan withSavedTemplatePolicies(InfrastructurePlan saved){
+        if(saved==null||seed!=saved.seed||!geometryFingerprint.equals(saved.geometryFingerprint)
+                ||!roadFingerprint.equals(saved.roadFingerprint)||!omissions.equals(saved.omissions)
+                ||!coasts.equals(saved.coasts)||!islands.equals(saved.islands)||facilities.size()!=saved.facilities.size())
+            throw new IllegalArgumentException("Saved infrastructure geometry changed");
+        var frozen=new ArrayList<Facility>();
+        for(var f:facilities){
+            var old=saved.facility(f.id()).orElseThrow(()->new IllegalArgumentException("Saved facility was lost"));
+            var copied=new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),old.templateId(),f.rooms());
+            if(!copied.equals(old))throw new IllegalArgumentException("Saved facility geometry changed");
+            frozen.add(copied);
+        }
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,frozen,omissions,coasts,islands);
     }
     public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,String expectedFingerprint) {
         return restore(seed,geometry,road,facilities,omissions,List.of(),expectedFingerprint);

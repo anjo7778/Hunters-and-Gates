@@ -14,6 +14,7 @@ import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class CityProviderNativeProbe {
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
+    private static final List<Map<String,Object>> MARKET_FRONTAGE_CHECKS=new ArrayList<>();
     private static MinecraftServer server;
     private static ServerLevel city;
     private static CityGenerationProvider provider;
@@ -46,6 +48,10 @@ public final class CityProviderNativeProbe {
     private static final List<ChunkPos> observedAccessChunks=new ArrayList<>();
     private static net.minecraft.world.entity.npc.Villager walker;
     private static TestHunters architectureObserver;
+    private static BlockPos preparedWalkStart;
+    private static List<Long> architectureReadinessChunks=List.of();
+    private static Map<String,Object> architectureReadiness;
+    private static int architectureReadinessObservations;
     private static net.minecraft.world.phys.Vec3 walkStart;
     private static BlockPos walkGoal,landingGoal,lastIssuedWalkTarget;
     private static final boolean STREET_ACCESS=Boolean.getBoolean("huntersgates.cityArchitectureStreetProof");
@@ -58,6 +64,7 @@ public final class CityProviderNativeProbe {
     private static List<BlockPos> walkCandidates;
     private static final List<BlockPos> observedSteps=new ArrayList<>();
     private static Map<String,Object> architectureObservation;
+    private static Map<String,Object> roadObservation;
     private static int walkTicks,architectureVariant;
     private static List<BlockPos> marketBedFeet=List.of();
     private static final List<Map<String,Object>> walkTrace=new ArrayList<>();
@@ -98,18 +105,30 @@ public final class CityProviderNativeProbe {
                 pending=CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->entry.isRoad()&&entry.naturePercent()<.6,512,1,30_000L));phase=2;report("running",null);
             }else if(phase==2){
                 @SuppressWarnings("unchecked") var found=(List<LotInfo>)pending.join();require(!found.isEmpty(),"The bounded native plan must contain an urban road");
-                var lot=found.getFirst();var chunk=lot.chunk();long before=System.nanoTime();city.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);
+                var lot=found.getFirst();var chunk=lot.chunk();
+                roadObservation=observeSelectedRoad(lot);report("running",null);
+                long before=System.nanoTime();var full=city.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);
+                roadObservation.put("full_chunk_wait_wall_ms",(System.nanoTime()-before)/1_000_000);
+                roadObservation.put("returned_chunk",List.of(full.getPos().x,full.getPos().z));
+                roadObservation.put("returned_chunk_class",full.getClass().getName());
+                roadObservation.put("returned_chunk_status",full.getPersistedStatus().toString());
+                roadObservation.put("stage","full_chunk_returned");
                 int paved=0,clear=0;Map<String,Integer> materials=new TreeMap<>();
+                Map<Integer,Map<String,Integer>> scannedLayers=new TreeMap<>();
+                roadObservation.put("scanned_blocks_by_y",scannedLayers);
                 for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
                     boolean pavement=false,walkable=false;
                     for(int y=lot.streetLevel()-3;y<=lot.streetLevel()+4;y++){
                         var pos=new BlockPos(x,y,z);var state=city.getBlockState(pos);var id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                        scannedLayers.computeIfAbsent(y,ignored->new TreeMap<>()).merge(id,1,Integer::sum);
                         boolean made=id.equals("roads:asphalt")||id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool");
                         if(made){materials.merge(id,1,Integer::sum);pavement=true;}
                         if(made&&city.getBlockState(pos.above()).isAir()&&city.getBlockState(pos.above(2)).isAir())walkable=true;
                     }
                     if(pavement)paved++;if(walkable)clear++;
                 }
+                roadObservation.put("paved_columns",paved);roadObservation.put("clear_columns",clear);
+                roadObservation.put("accepted_materials",Map.copyOf(materials));roadObservation.put("stage","scan_complete");
                 require(paved>=32&&clear>=32,"Native FULL road lacks physical paving/clearance: paved="+paved+", clear="+clear+", materials="+materials);
                 require(materials.getOrDefault("roads:asphalt",0)>=32,"The selected city palette must physically generate native Roads asphalt");
                 var snapshot=provider.peekLot(city,chunk).orElseThrow();require(snapshot.road()&&snapshot.nativeType().equals(lot.lotClass()),"Provider snapshot must describe the actual native road");
@@ -117,15 +136,23 @@ public final class CityProviderNativeProbe {
                 if(Boolean.getBoolean("huntersgates.cityArchitectureProof")){
                     require(net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture"),"Original native architecture module is required");
                     var fingerprint=provider.configurationHash(city);
-                    require(provider.version().contains("adapter-5-architecture-3")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
-                    CHECKS.add(Map.of("name","native_architecture_material_library_identity","provider",provider.version(),"configuration",fingerprint));
+                    require(provider.version().contains("adapter-6-architecture-3")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
+                    var frontagePolicy=Class.forName("com.huntersandgates.cityprovider.CityMarketFrontagePolicy").getField("POLICY").get(null);
+                    require(CityMarketFrontageNativeChecks.POLICY.equals(frontagePolicy),"Selected native runtime has a different market frontage policy");
+                    CHECKS.add(Map.of("name","native_architecture_material_library_identity","provider",provider.version(),"configuration",fingerprint,"frontage_policy",frontagePolicy));
+                    CityMarketFrontageNativeChecks.run(MARKET_FRONTAGE_CHECKS);
                     pending=findOriginalArchitecture();
                     phase=3;report("running",null);
                 }else finish(null);
             }else if(phase==3){
                 @SuppressWarnings("unchecked") var found=(List<LotInfo>)pending.join();
                 require(!found.isEmpty(),"The native generator did not plan an original HG building within its bound");
-                prepareArchitectureWalk(found.getFirst());phase=4;report("running",null);
+                prepareArchitectureWalk(found.getFirst());phase=6;report("running",null);
+            }else if(phase==6){
+                // FULL terrain and an observer do not certify completed native entity loading.
+                // The original whole-probe deadline also covers this nonblocking preparation.
+                if(!observeArchitectureReadiness())return;
+                admitArchitectureWalker();phase=4;report("running",null);
             }else if(phase==4){
                 walkTicks++;
                 require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native walker must retain ordinary AI during real physics settlement");
@@ -188,12 +215,34 @@ public final class CityProviderNativeProbe {
             }
         }catch(Throwable failure){finish(failure);}
     }
+    /** Observe the original selection before generation; diagnostics never admit a different lot. */
+    private static Map<String,Object> observeSelectedRoad(LotInfo lot){
+        var observed=new java.util.LinkedHashMap<String,Object>();
+        observed.put("schema",1);observed.put("stage","selected_before_full_chunk");
+        observed.put("seed",city.getSeed());observed.put("dimension",city.dimension().location().toString());
+        var generator=city.getChunkSource().getGenerator();
+        observed.put("generator_class",generator.getClass().getName());
+        if(generator instanceof CityWorldChunkGenerator nativeGenerator)observed.put("native_vanilla_terrain",nativeGenerator.vanillaTerrain());
+        CityProviderServer.bindingFor(city).ifPresent(binding->observed.put("provider_binding",Map.of(
+                "provider",binding.provider(),"version",binding.version(),"seed",binding.seed(),
+                "dimension",binding.dimension(),"configuration",binding.configurationHash())));
+        observed.put("selection",Map.of("predicate","isRoad && naturePercent < 0.6","radius_blocks",512,"limit",1,"budget_ms",30_000));
+        observed.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
+        observed.put("lot_class",lot.lotClass());observed.put("lot_style",lot.lotStyle().toString());
+        observed.put("context_class",lot.contextClass());observed.put("context_family",String.valueOf(lot.contextFamily()));
+        observed.put("nature_percent",lot.naturePercent());observed.put("road_count",lot.roadCount());
+        observed.put("street_level",lot.streetLevel());observed.put("requested_chunk_status","FULL");
+        observed.put("scan_min_y",lot.streetLevel()-3);observed.put("scan_max_y",lot.streetLevel()+4);
+        observed.put("scope","Selected lot and the original eight-layer scan only; not a search for paving outside that window.");
+        return observed;
+    }
     private static CompletableFuture<List<LotInfo>> findOriginalArchitecture(){
         String name=ARCHITECTURE.get(architectureVariant);
         return CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->name.equals(entry.schematicName()),1024,1,30_000L));
     }
     private static void prepareArchitectureWalk(LotInfo lot){
         walkTicks=0;observedSteps.clear();walkTrace.clear();nativePathDenials.clear();observedAccessChunks.clear();
+        architectureReadinessObservations=0;
         var chunk=lot.chunk();
         for(int z=chunk.z-1;z<=chunk.z+1;z++)for(int x=chunk.x-1;x<=chunk.x+1;x++){
             if(!city.getForcedChunks().contains(ChunkPos.asLong(x,z))){city.setChunkForced(x,z,true);architectureTickets.add(new ChunkPos(x,z));}
@@ -254,22 +303,42 @@ public final class CityProviderNativeProbe {
                 streetDoor=door;
             }
             architectureObserver=TestHunters.observerInLevel(city,start);
-            walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
-            walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
-            // A directed visitor has no job assignment. Use vanilla's nonworking
-            // adult profession so job-site acquisition cannot replace its visit.
-            // Ordinary brain, body, gravity, door handling and tick budgets remain.
-            walker.setVillagerData(walker.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
-            walker.refreshBrain(city); // Vanilla reinitialization for the selected initial profession, before admission.
-            require(city.addFreshEntity(walker),"Actual native walker world admission failed");
-            walkStart=walker.position();walkCandidates=List.copyOf(beds);
+            preparedWalkStart=start.immutable();walkCandidates=List.copyOf(beds);
+            architectureReadinessChunks=observedAccessChunks.stream().map(ChunkPos::toLong).toList();
+            architectureReadiness=new java.util.LinkedHashMap<>(Map.of("schema",1,"start",List.of(start.getX(),start.getY(),start.getZ()),
+                    "prepared_chunks",observedAccessChunks.stream().map(at->List.of(at.x,at.z)).toList(),
+                    "history","first_and_latest","clock_scope","original_whole_probe","actor_admitted",false));
             architectureObservation.put("entrance",List.of(door.getX(),door.getY(),door.getZ()));
             var exterior=door.relative(facing,3).above();
             architectureObservation.put("entrance_facing",facing.toString());architectureObservation.put("entrance_exterior_sample",List.of(exterior.getX(),exterior.getY(),exterior.getZ()));
             architectureObservation.put("entrance_sky_visible",city.canSeeSky(exterior));architectureObservation.put("entrance_native_block",BuiltInRegistries.BLOCK.getKey(city.getBlockState(door).getBlock()).toString());
+            observeArchitectureReadiness();
             return;
         }
         throw new IllegalStateException("No actual supported native sidewalk beside original entrance: "+lot.schematicName());
+    }
+    /** Observe only the already-prepared chunks; never requests chunks or changes native visibility. */
+    private static boolean observeArchitectureReadiness(){
+        boolean ready=NativeFixtureReadiness.ready(city,architectureReadinessChunks,preparedWalkStart.getY());
+        var observation=Map.<String,Object>of("observation",++architectureReadinessObservations,"ready",ready,
+                "native_state",NativeFixtureReadiness.describe(city,architectureReadinessChunks,preparedWalkStart.getY(),started));
+        architectureReadiness.putIfAbsent("first",observation);architectureReadiness.put("latest",observation);
+        architectureReadiness.put("observations",architectureReadinessObservations);
+        architectureReadiness.put("intermediate_observations_omitted",Math.max(0,architectureReadinessObservations-2));
+        architectureObservation.put("native_readiness",Map.copyOf(architectureReadiness));
+        return ready;
+    }
+    private static void admitArchitectureWalker(){
+        walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(preparedWalkStart));
+        walker.finalizeSpawn(city,city.getCurrentDifficultyAt(preparedWalkStart),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
+        // A directed visitor has no job assignment. Use vanilla's nonworking
+        // adult profession so job-site acquisition cannot replace its visit.
+        // Ordinary brain, body, gravity, door handling and tick budgets remain.
+        walker.setVillagerData(walker.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
+        walker.refreshBrain(city); // Vanilla reinitialization for the selected initial profession, before admission.
+        require(city.addFreshEntity(walker),"Actual native walker world admission failed");
+        walkStart=walker.position();architectureReadiness.put("actor_admitted",true);
+        architectureObservation.put("native_readiness",Map.copyOf(architectureReadiness));
     }
     private static net.minecraft.world.level.pathfinder.Path exactNativePath(BlockPos goal){
         // A directed task retires its previous navigation before planning; createPath
@@ -406,6 +475,7 @@ public final class CityProviderNativeProbe {
         if(architectureObserver!=null){architectureObserver.close();architectureObserver=null;}
         if(city!=null)for(var chunk:architectureTickets)city.setChunkForced(chunk.x,chunk.z,false);
         architectureTickets.clear();observedAccessChunks.clear();marketBedFeet=List.of();streetDoor=null;streetPath=List.of();
+        preparedWalkStart=null;architectureReadinessChunks=List.of();architectureReadiness=null;
     }
     private static void finish(Throwable failure){
         finished=true;clearArchitectureWalk();
@@ -419,7 +489,9 @@ public final class CityProviderNativeProbe {
         try{
             var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",status);data.put("street_access_mode",STREET_ACCESS);data.put("scope","native provider component only; not whole-city/NPC/transport/performance acceptance");
             data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("updated_utc",Instant.now().toString());data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);data.put("checks",List.copyOf(CHECKS));
+            if(Boolean.getBoolean("huntersgates.cityArchitectureProof"))data.put("market_frontage",Map.of("schema",1,"policy",CityMarketFrontageNativeChecks.POLICY,"checks",List.copyOf(MARKET_FRONTAGE_CHECKS)));
             if(architectureObservation!=null)data.put("architecture_observation",architectureObservation);
+            if(roadObservation!=null)data.put("road_observation",roadObservation);
             if(failure!=null)data.put("error",failure.toString());
             Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-provider-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception writeFailure){throw new IllegalStateException("Cannot preserve native provider proof",writeFailure);}

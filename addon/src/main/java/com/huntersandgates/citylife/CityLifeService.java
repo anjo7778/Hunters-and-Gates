@@ -164,6 +164,12 @@ public final class CityLifeService {
         LAST_TICK.put(server, now);
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())) return;
+        if(now%20==0){
+            MunicipalPowerService.refresh(level,state,plan);
+            MunicipalWaterService.refresh(level,state,plan);
+            MunicipalWaterMaintenance.observe(level,state,plan,cycle);
+            CityDevelopment.advance(level,state,cycle);
+        }
         int work = Math.clamp(budget, 1, 16);
         long deadline=System.nanoTime()+1_000_000;
         List<InfrastructurePlan.Facility> facilities = plan.facilities();
@@ -176,7 +182,6 @@ public final class CityLifeService {
                 if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
-        if(now%20==0)MunicipalPowerService.refresh(level,state,plan);
         List<Civilian> people = new ArrayList<>(state.civilians.values());
         for (int i = 0; i < Math.min(work, people.size())&&(i==0||System.nanoTime()<deadline); i++) {
             if (state.personCursor >= people.size()) state.personCursor = 0;
@@ -210,6 +215,8 @@ public final class CityLifeService {
                                       long now, InfrastructurePlan plan) {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
         if(CityMedicalResponse.reserved(server,state,person))return;
+        if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
+        if(CityDevelopment.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -262,14 +269,16 @@ public final class CityLifeService {
                 com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id,cycle);
                 if(InfrastructureServer.isReady(server.overworld(),person.workplace)){
                     var property=state.property(person.workplace);
-                    if(property!=null&&(!"WORKSHOP".equals(property.kind())
+                    if(property!=null&&!plan.facility(person.workplace).map(InfrastructurePlan.Facility::municipalRepairSupplier).orElse(false)
+                            &&(!"WORKSHOP".equals(property.kind())
                             ||com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,person.workplace)))
                         state.tryAcquireBusiness(person.id,person.workplace);
                 }
             }
         }
         if(settled&&person.routine==Routine.SHOPPING){
-            if(person.lastNeedsCycle<cycle&&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location))
+            if(person.lastNeedsCycle<cycle&&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                    &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location))
                 state.purchaseNecessities(person.id,person.location,cycle);
             if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
@@ -277,7 +286,7 @@ public final class CityLifeService {
         materialize(server, state, person, plan);
     }
 
-    private static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
+    static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
         if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
         person.destination = destination;
         long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
@@ -294,7 +303,7 @@ public final class CityLifeService {
             state.changed();
         }
     }
-    private static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
+    static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
         var trip = com.huntersandgates.transport.service.TransportService.trip(server, person.trip);
         if (trip == null) { person.trip = null; person.destination = ""; person.lastRoutineSlot = -1; state.changed(); return; }
         String status = trip.status().name();
@@ -362,7 +371,9 @@ public final class CityLifeService {
         // may unload after the worker leaves; it does not own the scene's view.
         if(person.trip==null&&state.density>0&&existing instanceof Villager responder&&responder.isAlive()
                 &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
-                &&CityDisasterService.physicalResponse(level,state,person,responder)){
+                &&(CityDisasterService.physicalResponse(level,state,person,responder)
+                    ||CityRepairCrew.physicalResponse(level,state,person,responder)
+                    ||CityDevelopment.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -409,7 +420,9 @@ public final class CityLifeService {
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
-        if(person!=null&&CityDisasterService.physicalResponse(level,state,person,villager)){state.changed();SocietyServices.changed(level.getServer());return;}
+        if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
+                ||CityRepairCrew.physicalResponse(level,state,person,villager)
+                ||CityDevelopment.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }
@@ -626,7 +639,7 @@ public final class CityLifeService {
     }
     public static List<ShopOffer> shopOffers(MinecraftServer server,String id){
         CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null||state.ordinaryRetailRepairPending(id))return List.of();
-        if(!MunicipalPowerService.reading(server,id).available())return List.of();
+        if(!MunicipalPowerService.reading(server,id).available()||!MunicipalWaterService.reading(server,id).available())return List.of();
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
     }
     public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
@@ -641,6 +654,8 @@ public final class CityLifeService {
         if(state.ordinaryRetailRepairPending(id))return fail("Ordinary retail is paused while public repairs await inspection or restoration.");
         var power=MunicipalPowerService.reading(player.server,id);
         if(!power.available())return fail("Ordinary retail temporarily unavailable: "+power.status().message());
+        var water=MunicipalWaterService.reading(player.server,id);
+        if(!water.available())return fail("Ordinary retail temporarily unavailable: "+water.status().message());
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
         if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
         int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
@@ -985,7 +1000,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld()); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

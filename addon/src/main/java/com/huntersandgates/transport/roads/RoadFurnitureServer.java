@@ -57,7 +57,7 @@ public final class RoadFurnitureServer {
             // FULL generation/read access does not activate physical traffic.
             // Keep its constructed red/black heads untouched until the same
             // native entity-ticking eligibility as actual road users is ready.
-            if (!level.areEntitiesLoaded(chunk.getPos().toLong()) || !level.isPositionEntityTicking(vehicle)) continue;
+            if (!headReady(level, chunk.getPos().toLong(), vehicle)) continue;
             var current = chunk.getBlockState(vehicle);
             if (current.is(Blocks.RED_STAINED_GLASS) || current.is(Blocks.LIME_STAINED_GLASS)) {
                 var expected = (signalAllows(level.getGameTime(), head.eastWest()) ? Blocks.LIME_STAINED_GLASS : Blocks.RED_STAINED_GLASS).defaultBlockState();
@@ -69,6 +69,11 @@ public final class RoadFurnitureServer {
                 if (!current.equals(expected)) level.setBlock(pedestrian, expected, 2);
             }
         }
+    }
+    /** The same native readiness contract governs lamp updates and authorization.
+     * A persisted green/WALK lamp in a FULL-only chunk is not a live signal. */
+    private static boolean headReady(ServerLevel level, long chunkKey, BlockPos vehicleHead) {
+        return level.areEntitiesLoaded(chunkKey) && level.isPositionEntityTicking(vehicleHead);
     }
     public static boolean signalAllows(long tick, boolean eastWest) {
         long phase = Math.floorMod(tick, CYCLE_TICKS);
@@ -138,6 +143,7 @@ public final class RoadFurnitureServer {
                 details.put("signalHeadEntitiesLoaded", Boolean.toString(level.areEntitiesLoaded(chunk.getPos().toLong())));
                 details.put("signalHeadEntityTicking", Boolean.toString(level.isPositionEntityTicking(headPosition)));
             }
+            if (!headReady(level, chunk.getPos().toLong(), headPosition)) return decided(details, "head_chunk_not_entity_ready", true);
             if (!physicalHead.is(Blocks.LIME_STAINED_GLASS)) return decided(details, "physical_head_not_green", true);
             var crossing = new AABB(signal.junction().x() - 12, signal.groundY() + .5, signal.junction().z() - 12,
                     signal.junction().x() + 13, signal.groundY() + 5, signal.junction().z() + 13);
@@ -207,7 +213,9 @@ public final class RoadFurnitureServer {
             if (along < 8 || along > 13 || Math.abs(across) < 5 || Math.abs(across) > 11 || across * movement >= 0) continue;
             if (!walkAllows(level.getGameTime())) return false;
             var chunk = level.getChunkSource().getChunkNow(head.point().x() >> 4, head.point().z() >> 4);
-            if (chunk == null || !chunk.getBlockState(new BlockPos(head.point().x(), head.groundY() + 3, head.point().z())).is(Blocks.WHITE_STAINED_GLASS)) return false;
+            var vehicleHead = new BlockPos(head.point().x(), head.groundY() + 4, head.point().z());
+            if (chunk == null || !headReady(level, chunk.getPos().toLong(), vehicleHead)
+                    || !chunk.getBlockState(vehicleHead.below()).is(Blocks.WHITE_STAINED_GLASS)) return false;
         }
         return true;
     }

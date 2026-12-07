@@ -29,6 +29,7 @@ public final class CityLifeState {
     public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED, SOLDIER, RESOURCE_CLERK }
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
+    public enum RepairWork { RESTORE_BLOCK, WATER_REFILL }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
     public enum JourneyKind { GUILD_GATE, INDEPENDENT_GATE, EMERGENCY }
     public enum JourneyStage { FIRST_MILE, WAITING, TRAVELLING, LAST_MILE, ARRIVED, CANCELLED }
@@ -232,19 +233,107 @@ public final class CityLifeState {
             properties.forEach((key,value)->{text(key,48);text(value,48);});
         }
     }
+    /** One ordinary replacement item or a completed refill's empty bucket,
+     * using the same exact supplier and original worker custody. No extra inventory. */
+    public record RepairCargo(String supplier,UUID carrier,String item,int cursor){
+        public RepairCargo {
+            key(supplier);Objects.requireNonNull(carrier);
+            if((RepairMaterialPolicy.price(item)<=0&&!"minecraft:bucket".equals(item))||cursor<0||cursor>=128)
+                throw new IllegalArgumentException("Invalid repair cargo");
+        }
+    }
     public static final class RepairJob {
         final UUID id;
         final String facility;
         final List<RepairBlock> blocks;
         final long observedCycle;
+        final RepairWork work;
         int cursor, restored;
-        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){
+        // The ordered prefix remains authoritative. A missing recorded door
+        // may temporarily select its exact later recorded supporting floor.
+        int supportIndex=-1;
+        final Set<Integer> paidAhead=new java.util.TreeSet<>();
+        // Native neighbor callbacks must not re-enter this job's in-flight
+        // material/world/accounting commit. This is not persisted work state.
+        transient boolean writing;
+        UUID repairWorker;
+        RepairCargo repairCargo;
+        // Optional true-only marker; older saved jobs omit it. The completed
+        // refill retains its worker until one physical empty bucket is collected.
+        Boolean bucketReturn;
+        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
+        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
+            this.work=Objects.requireNonNull(work);
             if(blocks.isEmpty()||blocks.size()>128||blocks.stream().map(RepairBlock::position).distinct().count()!=blocks.size())throw new IllegalArgumentException("Invalid reconstruction job");
+            if(work==RepairWork.WATER_REFILL&&(blocks.size()!=1||!blocks.getFirst().block().equals("minecraft:water_cauldron")
+                    ||!blocks.getFirst().properties().equals(Map.of("level","3"))))throw new IllegalArgumentException("Invalid cistern refill job");
         }
         public UUID id(){return id;}public String facility(){return facility;}public List<RepairBlock> blocks(){return blocks;}
         public long observedCycle(){return observedCycle;}public int cursor(){return cursor;}public int restored(){return restored;}
         public boolean complete(){return cursor==blocks.size();}
+        public UUID repairWorker(){return repairWorker;}
+        public RepairCargo repairCargo(){return repairCargo;}
+        public boolean bucketReturnPending(){return Boolean.TRUE.equals(bucketReturn);}
+        boolean completedWaterRefill(){return work==RepairWork.WATER_REFILL&&complete()&&restored==1;}
+        boolean emptyBucketCargo(){return repairCargo!=null&&"minecraft:bucket".equals(repairCargo.item());}
+        public RepairWork work(){return work;}
+        public int supportIndex(){return supportIndex;}
+        public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}
+        int workIndex(){return supportIndex>=0?supportIndex:cursor;}
+        boolean supportState(){return supportIndex>=0||!paidAhead.isEmpty();}
+        /** Pure saved-record relation. Native state/material eligibility is
+         * rechecked by the original repair owner before any real work. */
+        boolean supports(int head,int floor){
+            if(work!=RepairWork.RESTORE_BLOCK||head<0||floor<=head||floor>=blocks.size())return false;
+            var door=blocks.get(head);var support=blocks.get(floor);
+            if(!door.block().equals("minecraft:iron_door")||RepairMaterialPolicy.itemFor(support.block())==null
+                    ||support.block().equals("minecraft:iron_door")||support.block().equals("minecraft:water_bucket"))return false;
+            String half=door.properties().getOrDefault("half","lower");
+            if(!half.equals("lower")&&!half.equals("upper"))return false;
+            var p=door.position();var q=support.position();
+            return p.x()==q.x()&&p.z()==q.z()&&q.y()==p.y()-(half.equals("upper")?2:1);
+        }
+        boolean supportReceipt(int index){
+            if(index<cursor||index>=blocks.size())return false;
+            for(int head=0;head<index;head++)if(supports(head,index))return true;
+            return false;
+        }
+        void completedRecord(int index){
+            if(index==cursor&&supportIndex<0&&!paidAhead.contains(index)){cursor++;restored++;return;}
+            if(index!=supportIndex||!supports(cursor,index)||repairCargo!=null||!paidAhead.add(index))
+                throw new IllegalStateException("Original support completion changed during native work");
+            supportIndex=-1;
+        }
+        void acknowledgePaidHead(){
+            if(!paidAhead.remove(cursor))throw new IllegalStateException("Missing paid support receipt");
+            cursor++;restored++;
+        }
+        void abandonRemaining(){
+            restored+=paidAhead.size();paidAhead.clear();supportIndex=-1;cursor=blocks.size();
+        }
+    }
+    /** One funded building project attached to the frozen infrastructure plan.
+     * Materials remain native stock until a real worker collects one stack. */
+    public static final class DevelopmentProject {
+        final String facility,supplier,anchor;
+        final long observedSales,openedCycle;
+        final int steps;
+        int cursor,cargoCount,repairIndex=-1;
+        long escrow,lastBuildTick=-1;
+        UUID worker;
+        String cargoItem="";
+        boolean commissioned,cargoReturn;
+        DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps){
+            this.facility=key(facility);this.supplier=key(supplier);this.anchor=key(anchor);
+            if(facility.equals(supplier)||facility.equals(anchor)||sales<DevelopmentPolicy.SALES_THRESHOLD||sales>MAX_MONEY)
+                throw new IllegalArgumentException("Invalid development demand or endpoints");
+            nonnegative(cycle);this.observedSales=sales;this.openedCycle=cycle;this.steps=steps;
+            escrow=DevelopmentPolicy.commitment(steps);
+        }
+        public String facility(){return facility;}public String supplier(){return supplier;}public String anchor(){return anchor;}
+        public int cursor(){return cursor;}public int steps(){return steps;}public int repairIndex(){return repairIndex;}public long escrow(){return escrow;}
+        public long observedSales(){return observedSales;}public UUID worker(){return worker;}public boolean commissioned(){return commissioned;}
     }
     public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {
         public ParcelRecovery {
@@ -323,6 +412,14 @@ public final class CityLifeState {
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
+    final Map<String,Integer> waterObservations=new LinkedHashMap<>();
+    String municipalOreSource="";
+    long municipalOreMask;
+    DevelopmentProject development;
+    // The existing reconstruction entrypoints share treasury/provider ledgers.
+    // Native callbacks cannot start another repair pass or sponsor commit
+    // before the current bounded pass/commit finishes. No saved clock/owner.
+    transient boolean reconstructionCommit;
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -347,6 +444,7 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    public DevelopmentProject development(){return development;}
     /** -1 means no retained physical observation, not an intact connection. */
     public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
     static boolean validPowerObservation(Property p,int mask){
@@ -363,6 +461,32 @@ public final class CityLifeState {
     boolean forgetPowerObservation(String facility){
         if(powerObservations.remove(facility)==null)return false;
         changed();return true;
+    }
+    /** -1 is unknown; a source retains observed cistern capacity, a consumer its valve integrity. */
+    public int municipalWaterObservation(String facility){return waterObservations.getOrDefault(facility,-1);}
+    static boolean validWaterObservation(Property p,int value){
+        return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=6:
+                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&value<=1);
+    }
+    boolean recordWaterObservation(String facility,int value){
+        if(!validWaterObservation(properties.get(facility),value))throw new IllegalArgumentException("Invalid municipal water observation");
+        if(!waterObservations.containsKey(facility)&&waterObservations.size()>=4)throw new IllegalStateException("Municipal water observation bound exceeded");
+        Integer old=waterObservations.put(facility,value);
+        if(old!=null&&old==value)return false;
+        changed();return true;
+    }
+    boolean forgetWaterObservation(String facility){
+        if(waterObservations.remove(facility)==null)return false;
+        changed();return true;
+    }
+    /** The source and mask are retained once, never reset on depletion. */
+    public long municipalOreMask(String facility){
+        return municipalOreSource.isEmpty()||municipalOreSource.equals(facility)?municipalOreMask:-1;
+    }
+    boolean recordMunicipalOre(String facility,int index){
+        var p=properties.get(facility);long mask=municipalOreMask(facility);
+        if(p==null||!p.kind.equals("WORKSHOP")||!MunicipalOrePolicy.canExtract(mask,index))return false;
+        municipalOreSource=facility;municipalOreMask=MunicipalOrePolicy.extract(mask,index);changed();return true;
     }
     /** Ordinary public retail is held while its existing original-block repair
      * records await inspection or restoration. A threatened block is not proof
@@ -457,6 +581,7 @@ public final class CityLifeState {
         for (long balance : publicFunds.values()) total = Math.addExact(total, balance);
         for (Civilian c : civilians.values()) total = Math.addExact(total, c.gold);
         for (Business b : businesses.values()) total = Math.addExact(total, b.cash);
+        if(development!=null)total=Math.addExact(total,development.escrow);
         return total;
     }
     /** Each actual completed work day pays once, from an existing funded employer. */
@@ -526,6 +651,7 @@ public final class CityLifeState {
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
+                ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility))
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

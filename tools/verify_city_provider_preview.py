@@ -3,9 +3,30 @@ import argparse
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 from verify_city_smoke import png_measurements
+from verify_city_market_frontage_walk import DIRECT_ROUTE,OPENING_ROUTE,VERSIONS as MARKET_FRONTAGE_VERSIONS,verify_market_frontage_walk
+
+MARKET_FRONTAGE_POLICY="hg_market_native_road_frontage_v1"
+
+
+def verify_market_frontage_identity(result):
+    binding=result.get("provider_binding",{})
+    if (not isinstance(binding,dict) or result.get("architecture_mode") not in ("original_3","native_furnishings_1")
+            or result.get("market_frontage_policy")!=MARKET_FRONTAGE_POLICY
+            or binding.get("provider")!="huntersgates:cityworld"
+            or binding.get("version") not in MARKET_FRONTAGE_VERSIONS
+            or not isinstance(binding.get("configuration"),str)
+            or not re.fullmatch(r"[0-9a-f]{64}",binding["configuration"])):
+        raise ValueError("Missing exact market frontage generation identity")
+    if result["architecture_mode"]=="original_3":
+        observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
+        if len(observations)!=1 or any(observations[0].get(key)!=value for key,value in (
+                ("provider",binding["version"]),("configuration",binding["configuration"]),("frontage_policy",MARKET_FRONTAGE_POLICY))):
+            raise ValueError("Actual architecture observation and saved frontage identity disagree")
+    return binding
 
 def required_frame_names(result):
     mode = result.get("terrain_mode", "vanilla")
@@ -126,7 +147,9 @@ def verify_native_city_frame(frame):
         raise ValueError("Native city frame lacks its completed full visible chunk view")
 
 
-def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False, furnishings=False):
+def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False, furnishings=False, market_frontage=False, market_walk=False,market_walk_route=None):
+    if market_walk_route is not None and not market_walk:
+        raise ValueError("An expected market route requires the explicit three-shop walking contract")
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
     if result.get("diagnostic_reopen") is True:
@@ -178,6 +201,10 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         verify_native_furnishings(result)
     if architecture and mode not in ("original_3","native_furnishings_1"):
         raise ValueError("Original architecture was not loaded")
+    if market_frontage:verify_market_frontage_identity(result)
+    if market_walk:
+        if not market_frontage:raise ValueError("Three-shop walking requires the explicit new frontage identity")
+        verify_market_frontage_walk(result,expected_route=market_walk_route)
     if mode=="original_3":
         observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
         if len(observations)!=1:
@@ -197,7 +224,7 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
             if any(abs(origins[0]["center"][axis]-origins[0]["search_origin"][axis])>4112 for axis in (0,2)):
                 raise ValueError("Named native architecture exceeds the original discovery envelope")
         if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01")
-                or "adapter-5-architecture-3" not in observed.get("provider","")
+                or ("adapter-6-architecture-3" if market_frontage else "adapter-5-architecture-3") not in observed.get("provider","")
                 or result.get("requested_architecture_building","") not in ("",observed.get("schematic"))
                 or type(observed.get("blocks",{}).get("minecraft:light_blue_bed")) is not int
                 or observed["blocks"]["minecraft:light_blue_bed"]<12):
@@ -396,7 +423,7 @@ def verify_market_shop_views(result,bounds):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");p.add_argument("--furnishings",action="store_true");a=p.parse_args()
-    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization,a.furnishings)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");p.add_argument("--furnishings",action="store_true");p.add_argument("--market-frontage",action="store_true");p.add_argument("--market-walk",action="store_true");p.add_argument("--market-walk-route",choices=[DIRECT_ROUTE,OPENING_ROUTE]);a=p.parse_args()
+    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization,a.furnishings,a.market_frontage,a.market_walk,a.market_walk_route)
     print("Verified generator PREVIEW ONLY:",len(result["frames"]),"native frames; final integration/visual acceptance still separate")
 if __name__=="__main__":main()

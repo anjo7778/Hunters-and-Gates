@@ -27,22 +27,22 @@ public final class CityPropertyAccess {
         CityLifeState state=CityLifeService.state(player.server);if(state==null||!state.bind(plan.fingerprint()))return;
         var remembered=OUTSIDE.computeIfAbsent(player.server,s->new HashMap<>());
         if(!restricted(state,facility,player)){
-            if(safe(player,player.position()))remembered.put(player.getUUID(),new Outside(level,player.position()));
+            // An authorized visit or lease may later be revoked. Keep the
+            // last actual public exit instead of replacing it with an interior.
+            if((facility==null||!interior(facility,player.position()))&&safe(player,player.position()))
+                remembered.put(player.getUUID(),new Outside(level,player.position()));
             return;
         }
         Vec3 exit=null;Outside previous=remembered.get(player.getUUID());
         if(previous!=null&&previous.level==level&&previous.position.distanceToSqr(player.position())<=128*128
-                &&safe(player,previous.position())){
-            BlockPos pos=BlockPos.containing(previous.position);
-            if(!restricted(state,plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null),player,previous.position))exit=previous.position;
-        }
+                &&publicExit(plan,player,previous.position))exit=previous.position;
         // A ready building always has its generated entrance. Search only already loaded exterior cells.
         if(exit==null){
             BlockPos entrance=facility.entrance();
             for(int outward=0;outward<=4&&exit==null;outward++)for(int lateral=-3;lateral<=3&&exit==null;lateral++){
                 BlockPos candidate=entrance.relative(facility.facing(),outward).relative(facility.facing().getClockWise(),lateral);
                 Vec3 point=Vec3.atBottomCenterOf(candidate);
-                if(!interior(facility,point)&&safe(player,point))exit=point;
+                if(publicExit(plan,player,point))exit=point;
             }
         }
         // Never create a teleport into unloaded terrain or replace a block to make an exit.
@@ -68,10 +68,29 @@ public final class CityPropertyAccess {
                 &&position.z>footprint.minZ()+1&&position.z<footprint.maxZ()
                 &&position.y>=facility.minimumY()&&position.y<=facility.maximumY();
     }
+    /** Recheck the current plan without registering any property at a proposed exit.
+     * A public passage is allowed, but another facility's private geometry
+     * must not become the fallback destination. */
+    private static boolean publicExit(InfrastructurePlan plan,ServerPlayer player,Vec3 position){
+        BlockPos pos=BlockPos.containing(position);
+        var at=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);
+        return (at==null||!interior(at,position))&&safe(player,position);
+    }
     private static boolean safe(ServerPlayer player,Vec3 position){
         ServerLevel level=player.serverLevel();BlockPos pos=BlockPos.containing(position);
-        if(!level.hasChunkAt(pos)||!level.hasChunkAt(pos.above())||!level.hasChunkAt(pos.below()))return false;
         var shifted=player.getBoundingBox().move(position.subtract(player.position()));
+        var border=level.getWorldBorder();
+        if(pos.getY()<=level.getMinBuildHeight()||shifted.minY<level.getMinBuildHeight()
+                ||shifted.maxY>level.getMaxBuildHeight()
+                ||shifted.minX<border.getMinX()||shifted.maxX>border.getMaxX()
+                ||shifted.minZ<border.getMinZ()||shifted.maxZ>border.getMaxZ())return false;
+        // Match native BlockCollisions, including its epsilon at exact integer
+        // edges. A ticketed holder alone does not establish completed FULL
+        // terrain; do not let support or collision reads wait for generation.
+        int minX=(((int)Math.floor(shifted.minX-1.0E-7))-1)>>4,maxX=(((int)Math.floor(shifted.maxX+1.0E-7))+1)>>4;
+        int minZ=(((int)Math.floor(shifted.minZ-1.0E-7))-1)>>4,maxZ=(((int)Math.floor(shifted.maxZ+1.0E-7))+1)>>4;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)
+            if(level.getChunkSource().getChunkNow(x,z)==null)return false;
         return level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
                 &&level.noCollision(player,shifted)&&!level.containsAnyLiquid(shifted);
     }

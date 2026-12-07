@@ -130,6 +130,17 @@ if ((cityTerrainPath == null) != (cityTerrainHash == null))
 def cityConstructionEnabled = providers.gradleProperty('cityConstruction').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionProof = providers.gradleProperty('cityConstructionProof').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionReopen = providers.gradleProperty('cityConstructionReopen').map { it.toBoolean() }.getOrElse(false)
+// The exact construction binary also supports its original cities-only codec.
+// This isolated absence proof exercises that mode, not full physical services.
+def cityDevelopmentCompatibilityProof = providers.gradleProperty('cityDevelopmentCompatibilityProof').map { it.toBoolean() }.getOrElse(false)
+def cityDevelopmentCompatibilityReopen = providers.gradleProperty('cityDevelopmentCompatibilityReopen').map { it.toBoolean() }.getOrElse(false)
+if (cityDevelopmentCompatibilityReopen && !cityDevelopmentCompatibilityProof)
+    throw new GradleException('Development compatibility reopen requires its original explicit proof profile.')
+if (cityDevelopmentCompatibilityProof && (!withoutSociety || !cityConstructionEnabled || !cityProviderPreviewEnabled ||
+        cityConstructionProof || cityConstructionReopen || cityCivilizationReopen || cityArchitectureEnabled ||
+        cityFurnishingsProof || cityFacilityProof || currencyCandidate || taczCandidate != null))
+    throw new GradleException('Development compatibility requires the isolated Society-absent construction binary with the nonphysical city observer only.')
+if (cityDevelopmentCompatibilityProof) gameTestDirectoryName = 'gametest-development-compatibility'
 def cityCivilizationEnabled = cityConstructionEnabled || providers.gradleProperty('cityCivilization').map { it.toBoolean() }.getOrElse(false)
 if (cityConstructionEnabled && (!fullPackRuntime || !transportRuntime)) throw new GradleException('Native construction requires its full reviewed physical runtime profile.')
 if (cityConstructionProof && !cityConstructionEnabled) throw new GradleException('Construction proof requires the explicit construction source profile.')
@@ -158,7 +169,7 @@ if (cityTerrainCandidate != null) {
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings-' + cityFurnishingsPalette : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings-' + cityFurnishingsPalette : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz') + (cityDevelopmentCompatibilityProof ? '-development-compatibility' : '')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -216,6 +227,12 @@ sourceSets {
             java.srcDir 'src/cityConstructionTest/java'
             resources.srcDir 'src/cityConstructionTest/resources'
         }
+        if (cityDevelopmentCompatibilityProof) {
+            java.srcDir 'src/cityDevelopmentCompatibilityTest/java'
+            // Reuse the unchanged external_cities=true, external_construction=false preset.
+            // The original civilization observer stays in its own source profile.
+            resources.srcDir 'src/cityCivilizationTest/resources'
+        }
         if (cityTerrainCandidate != null) {
             java.srcDir 'src/cityTerrainTest/java'
             resources.srcDir 'src/cityTerrainTest/resources'
@@ -253,6 +270,7 @@ sourceSets {
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
+            java.exclude '**/CityMarketFrontageNativeChecks.java'
             java.exclude '**/CityFurnitureNativeProbe.java'
             resources.exclude 'data/huntersgates/dimension/city_provider_native_test.json'
         }
@@ -300,6 +318,11 @@ sourceSets {
 if (cityConstructionEnabled) {
     sourceSets.gameTest.compileClasspath += sourceSets.cityProvider.output
     sourceSets.gameTest.runtimeClasspath += sourceSets.cityProvider.output
+}
+// The isolated market walk observes the actual selected admission policy and native lots.
+if (cityProviderPreviewEnabled) {
+    sourceSets.cityProviderTest.compileClasspath += sourceSets.cityProvider.output
+    sourceSets.cityProviderTest.runtimeClasspath += sourceSets.cityProvider.output
 }
 
 configurations {
@@ -405,6 +428,10 @@ neoForge {
             systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewCivilization', cityConstructionEnabled.toString()
             systemProperty 'huntersgates.cityPreviewFurnishings', cityFurnishingsEnabled.toString()
+            def marketFrontageWalk = providers.gradleProperty('cityPreviewMarketFrontage').getOrElse('false').toBoolean()
+            if (marketFrontageWalk && (!cityArchitectureEnabled || cityFurnishingsEnabled || cityConstructionEnabled || providers.gradleProperty('cityPreviewTerrain').getOrElse('false').toBoolean()))
+                throw new GradleException('Three-shop frontage walking requires the original architecture vanilla preview.')
+            systemProperty 'huntersgates.cityPreviewMarketFrontage', marketFrontageWalk.toString()
             systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
@@ -439,7 +466,12 @@ neoForge {
             systemProperty 'huntersgates.cityArchitectureStreetProof', streetProof.toString()
             systemProperty 'huntersgates.cityFacilityNative', cityFacilityProof.toString()
             systemProperty 'huntersgates.cityFacilityReopen', cityFacilityReopen.toString()
-            systemProperty 'huntersgates.cityCivilizationNative', (cityCivilizationEnabled && !cityConstructionEnabled).toString()
+            // This existing dispatch flag suppresses the generic metadata observer.
+            systemProperty 'huntersgates.cityCivilizationNative', ((cityCivilizationEnabled && !cityConstructionEnabled) || cityDevelopmentCompatibilityProof).toString()
+            systemProperty 'huntersgates.cityDevelopmentCompatibilityNative', cityDevelopmentCompatibilityProof.toString()
+            systemProperty 'huntersgates.cityDevelopmentCompatibilityReopen', cityDevelopmentCompatibilityReopen.toString()
+            if (cityDevelopmentCompatibilityProof) systemProperty 'huntersgates.cityDevelopmentCompatibilityJarSha256', cityTerrainHash
+            if (cityDevelopmentCompatibilityProof) systemProperty 'huntersgates.cityDevelopmentCompatibilityComponents', layout.buildDirectory.file(gameTestDirectoryName + '/gametest-results.xml').get().asFile.absolutePath
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
@@ -508,6 +540,18 @@ neoForge {
             systemProperty 'neoforge.enableGameTest', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.workshopRestart', 'true'
+        }
+        developmentRestart {
+            // Normal dedicated Main reopens saved level.dat. GameTestServer
+            // creates new PrimaryLevelData and cannot prove process recovery.
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('development-restart/unused-direct-launch').get().asFile
+            systemProperty 'neoforge.enableGameTest', 'true'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.developmentRestart', 'true'
         }
         clientSmoke {
             client()
@@ -942,6 +986,95 @@ tasks.register('prepareWorkshopRestartEnvironment') {
             throw new GradleException('ModDev did not expose one exact native run classpath and mod-folder authority.')
         def nativeVm = layout.buildDirectory.file('moddev/workshopRestartRunVmArgs.txt').get().asFile
         def nativeProgram = layout.buildDirectory.file('moddev/workshopRestartRunProgramArgs.txt').get().asFile
+        def launch = [main_class: nativeRun.mainClass.get(),
+                      classpath: runClasspath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                      jvm_provider_arguments: providerArguments,
+                      mod_classes: modFolders.first().substring('-Dfml.modFolders='.length()),
+                      vm_file: nativeVm.toPath().toAbsolutePath().normalize().toString(),
+                      program_file: nativeProgram.toPath().toAbsolutePath().normalize().toString(),
+                      argument_files_sha256: hashes([nativeVm, nativeProgram])]
+        def manifest = [schema: 1, runtime_profile: gameTestProfile, runtime_mods: natives,
+                        source_files: hashes(sources), compiled_files: hashes(compiled), launch: launch]
+        new File(directory, 'prepared-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
+tasks.register('prepareDevelopmentRestartEnvironment') {
+    group = 'verification'
+    description = 'Prepares exact-source inputs for the unfinished-project dedicated native restart host; never removes a retained world.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes'),
+              tasks.named('prepareDevelopmentRestartRun')
+    doLast {
+        if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null
+                || cityProviderPreviewEnabled || cityTerrainCandidate != null || cityCivilizationEnabled || cityConstructionEnabled
+                || gameTestProfile != 'pack-cities-transport-society-legacy-city-provider-no-tacz')
+            throw new GradleException('Development restart requires the pinned legacy-provider Society, city and transport profile without preview, terrain or construction overrides.')
+        def directory = layout.buildDirectory.dir('development-restart').get().asFile
+        def template = new File(directory, 'template')
+        // Only the reproducible launch template is refreshed. Case directories
+        // are created by the host with new UUIDs and reused unchanged for resume.
+        delete template
+        template.mkdirs()
+        new File(template, 'eula.txt').text = 'eula=true\n'
+        new File(template, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=native-world\nlevel-seed=606\nlevel-type=minecraft:flat\n' +
+                'generate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n' +
+                // Native SLR HunterEntity is a TamableAnimal. Disabling
+                // animals makes vanilla discard the original worker on tick.
+                // doMobSpawning=false in the fixture limits natural spawns.
+                'spawn-monsters=false\nspawn-animals=true\nspawn-npcs=true\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = template.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(template.toPath())) throw new GradleException('Pack override escapes restart template.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Restart manifest input escaped repository.')
+                result[root.relativize(path).toString().replace('\\', '/')] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                       file('../tools/run_development_restart.py'), file('../tools/verify_development_restart.py'),
+                       file('../tools/run_repair_restart.py'), file('../tools/verify_repair_restart.py'),
+                       file('../tests/test_repair_restart_evidence.py')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def natives = runtimeMods.collect { mod ->
+            def path = file(".runtime-libs/${mod.filename}")
+            if (!path.isFile()) throw new GradleException("Missing pinned restart dependency: ${mod.filename}")
+            def digest = MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()
+            if (digest != mod.sha256) throw new GradleException("Changed pinned restart dependency: ${mod.filename}")
+            [name: mod.filename, sha256: digest]
+        }
+        // ModDev adds these at JavaExec execution time; the generated VM and
+        // program argument files alone omit the run-owned classpath/mod roots.
+        def nativeRun = tasks.named('runDevelopmentRestart').get()
+        def runClasspath = new LinkedHashSet<File>(nativeRun.classpath.files)
+        runClasspath.addAll(nativeRun.classpathProvider.files)
+        def providerArguments = nativeRun.jvmArgumentProviders.collectMany { provider -> provider.asArguments().toList() }
+        def modFolders = providerArguments.findAll { it.startsWith('-Dfml.modFolders=') }
+        if (modFolders.size() != 1 || runClasspath.isEmpty())
+            throw new GradleException('ModDev did not expose one exact native run classpath and mod-folder authority.')
+        def nativeVm = layout.buildDirectory.file('moddev/developmentRestartRunVmArgs.txt').get().asFile
+        def nativeProgram = layout.buildDirectory.file('moddev/developmentRestartRunProgramArgs.txt').get().asFile
         def launch = [main_class: nativeRun.mainClass.get(),
                       classpath: runClasspath.collect { it.toPath().toAbsolutePath().normalize().toString() },
                       jvm_provider_arguments: providerArguments,
@@ -1424,7 +1557,20 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
     doLast {
         if (!cityProviderPreviewEnabled) throw new GradleException('Native provider proof requires the isolated city provider runtime.')
         def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
-        if (cityConstructionEnabled && (!cityConstructionProof || !file('src/cityConstructionTest/java/com/huntersandgates/test/CityConstructionNativeProbe.java').isFile())) throw new GradleException('Full construction native proof requires its implemented dedicated fixture; no unbounded ordinary server is launched.')
+        if (cityDevelopmentCompatibilityProof) {
+            if (!file('src/cityDevelopmentCompatibilityTest/java/com/huntersandgates/test/CityDevelopmentCompatibilityNativeProbe.java').isFile())
+                throw new GradleException('Nonphysical development compatibility requires its dedicated bounded native observer.')
+        } else if (cityConstructionEnabled && (!cityConstructionProof || !file('src/cityConstructionTest/java/com/huntersandgates/test/CityConstructionNativeProbe.java').isFile())) throw new GradleException('Full construction native proof requires its implemented dedicated fixture; no unbounded ordinary server is launched.')
+        if (cityDevelopmentCompatibilityReopen) {
+            def original = new File(directory,'city-development-compatibility-native-result.json')
+            if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile() || !original.isFile())
+                throw new GradleException('Compatibility reopen requires the same original marked nonphysical world; no replacement world is created.')
+            def earlier = new JsonSlurper().parse(original)
+            if (earlier.status != 'passed' || earlier.native_stop_completed != true || earlier.mode != 'fresh' ||
+                    earlier.scope != 'native_nonphysical_city_compatibility')
+                throw new GradleException('Compatibility reopen requires successful original nonphysical native completion.')
+            return
+        }
         if (cityFurnishingsReopen) {
             def original = new File(directory,'city-furniture-native-result.json')
             if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile() || !original.isFile())
@@ -1463,7 +1609,8 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         new File(directory,'eula.txt').text = 'eula=true\n'
         new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
         if (cityArchitectureEnabled || cityCivilizationEnabled) new File(directory,'server.properties').append('level-seed=9\n')
-        if (cityConstructionEnabled) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_full_native_trial')
+        if (cityDevelopmentCompatibilityProof) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_civilization_native_trial')
+        else if (cityConstructionEnabled) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_full_native_trial')
         else if (cityCivilizationEnabled) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_civilization_native_trial')
         if (cityFacilityProof) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_facility_native_trial')
     }

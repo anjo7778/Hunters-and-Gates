@@ -21,6 +21,18 @@ public final class ModernFacilityTemplates {
         var box=f.footprint();int x=worldX-box.minX(),z=worldZ-box.minZ(),w=box.width(),d=box.depth(),h=y-f.groundY();
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
         var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
+        var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
+        var reservoir=MunicipalWaterReservoir.block(f,x,h,z);if(reservoir!=null)return reservoir;
+        var reserve=MunicipalReserveIntake.block(f,x,h,z);if(reserve!=null)return reserve;
+        if(f.municipalRainSupplier()&&h==1&&MunicipalRainCollector.position(f).equals(new BlockPos(worldX,y,worldZ)))
+            return Blocks.CAULDRON.defaultBlockState();
+        // A separate, explicitly authored and initially empty construction stock locker.
+        if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
+        if(f.municipalOreSupplier()&&h==1){
+            if(x==10&&z==12)return Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.NORTH);
+            var ore=MunicipalOreYard.cell(f,new BlockPos(worldX,y,worldZ));
+            if(ore!=null)return ore.resource().block.defaultBlockState();
+        }
         if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);
         if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14){
             int stairH=4-z;

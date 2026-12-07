@@ -84,6 +84,11 @@ public final class CityTerminalPortal {
             case "vehicle_guest" -> vehicleGuest(player,r);
             case "vehicle_repair" -> TransportService.repairVehicle(player,UUID.fromString(r.target())).message();
             case "shop_buy" -> CityLifeService.buyGoods(player,f.id(),r.target(),Integer.parseInt(r.value())).message();
+            case "supply_sell" -> {
+                String[] quote=r.value().split(":",-1);
+                if(quote.length!=2)yield "Refresh the original municipal intake quote.";
+                yield com.huntersandgates.citylife.MunicipalSupplyIntake.sell(player,f.id(),r.target(),Integer.parseInt(quote[0]),Long.parseLong(quote[1])).message();
+            }
             case "press_buy" -> com.huntersandgates.society.commerce.CityPressService.buy(player,f.id(),UUID.fromString(r.target())).message();
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
             case "directory_filter" -> {
@@ -305,12 +310,32 @@ public final class CityTerminalPortal {
     }
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
+        var development=com.huntersandgates.citylife.CityDevelopment.status(player.serverLevel(),state,f);
+        if(!development.isEmpty())rows.add(row("Local development",development));
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         if(f.municipalPowerPilot()){
             var power=com.huntersandgates.citylife.MunicipalPowerService.reading(player.server,f.id());
             rows.add(row("Municipal electricity · grid-feed pilot",List.of(power.status().message(),
                     power.capacity()<0?"Capacity not yet observed":power.allocated()+" / "+power.capacity()+" observed grid units allocated",
                     power.demand()>0?"Ordinary retail connection demand: "+power.demand()+" units":"Civic feed; physical cells and logical local connections")));
+        }
+        if(f.municipalWaterPilot()){
+            var water=com.huntersandgates.citylife.MunicipalWaterService.reading(player.server,f.id());
+            rows.add(row("Municipal water · cistern pilot",List.of(water.status().message(),
+                    water.capacity()<0?"Capacity not yet observed":water.allocated()+" / "+water.capacity()+" observed water units allocated",
+                    water.demand()>0?"Ordinary retail connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
+        }
+        if(f.municipalMaterialRepairPilot()){
+            var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
+            for(int i=0;i<supply.size();i+=2)rows.add(row("Municipal reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
+        }
+        if(f.municipalRepairSupplier()){
+            var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
+            if(plan!=null&&plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)){
+                var quote=com.huntersandgates.citylife.MunicipalSupplyIntake.quote(player,f.id());
+                rows.add(new Row("Municipal material intake",List.of(quote.message(),"Only real materials for outstanding repair demand; finite treasury."),
+                        quote.available()?List.of(new Action("Sell "+quote.count()+" · "+quote.total()+" gold","supply_sell",quote.item(),quote.count()+":"+quote.total())):List.of()));
+            }
         }
         if(state.ordinaryRetailRepairPending(f.id()))rows.add(row("Ordinary retail temporarily paused",List.of("Public repair records await inspection or restoration.","Ordinary purchases resume when the existing reconstruction queue clears this facility.")));
         for(var offer:CityLifeService.shopOffers(player.server,f.id())){

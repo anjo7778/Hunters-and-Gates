@@ -172,6 +172,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         long lastDomainPayment = Long.MIN_VALUE, trialStarted = -1, trialLocalStarted = -1, lastPoseSearch = Long.MIN_VALUE;
         boolean returned, requestedReturn, verifiedRound, finalEvidence, subclassClosed;
         String waiting = "native admission";
+        Vec3 groundedAttackPosition;
         record Evasion(Vec3 start, Vec3 end, float yaw, LivingEntity threat) {}
         Fixture(GameTestHelper helper) {
             super(helper); originalPolicy = PowerPolicyServer.policy(server);
@@ -319,7 +320,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         }
 
         @Override void fight(long now) throws Exception {
-            if (!ordinaryMeleeRefused) { super.fight(now); return; }
+            if (!ordinaryMeleeRefused) { fightFromGround(now); return; }
             if (currentAttempt == null) {
                 waiting = "safe native evasion geometry before admission";
                 if (now == lastPoseSearch) return;
@@ -392,7 +393,54 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                     paid(MonarchAuthorityProof.VOID_EVASION); hunter.acknowledgeNativeTeleports(); return;
                 }
             }
-            waiting = "original native boss melee"; super.fight(now);
+            waiting = "original native boss melee"; fightFromGround(now);
+        }
+
+        /** The base fixture approaches at the boss's exact Y, which can be airborne.
+         * An ordinary registered survival client must stand on a real floor instead.
+         * Wait for a reachable grounded attack window; never disable floating checks,
+         * modify a mob, supply a hit, or extend the original combat bound. */
+        void fightFromGround(long now) throws Exception {
+            helper.assertTrue(now - stageTick < 8000 && attacks < 400,
+                    "Real native attacks must defeat the untouched finite boss: " + status());
+            helper.assertTrue(lair.bounds().contains(boss.blockPosition()) && encounter.trackedMobs().contains(boss.getUUID()),
+                    "The original boss remains inside its generated lair and native encounter");
+            if (lastAttack != Long.MIN_VALUE && now - lastAttack < 20) return;
+            groundedAttackPosition = groundedApproach();
+            if (groundedAttackPosition == null) {
+                waiting = "native boss reachable grounded melee window";
+                return;
+            }
+            try { super.fight(now); }
+            finally { groundedAttackPosition = null; }
+        }
+
+        Vec3 groundedApproach() {
+            var box = boss.getBoundingBox();
+            double reach = hunter.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE);
+            // Native block-level footing, not the possibly fractional airborne boss Y.
+            for (int dy : new int[]{0, -1, 1, -2, 2, -3, 3}) {
+                for (int i = 0; i < 8; i++) {
+                    double angle = i * Math.PI / 4;
+                    Vec3 point = new Vec3(boss.getX() + Math.cos(angle) * 2.2,
+                            boss.blockPosition().getY() + dy, boss.getZ() + Math.sin(angle) * 2.2);
+                    if (!lair.bounds().contains(BlockPos.containing(point))
+                            || !PowerTargets.standable(hunter.player, point) || !sight(point, boss)) continue;
+                    Vec3 eye = point.add(0, hunter.player.getEyeHeight(), 0);
+                    Vec3 nearest = new Vec3(Math.max(box.minX, Math.min(box.maxX, eye.x)),
+                            Math.max(box.minY, Math.min(box.maxY, eye.y)),
+                            Math.max(box.minZ, Math.min(box.maxZ, eye.z)));
+                    if (eye.distanceToSqr(nearest) < reach * reach) return point;
+                }
+            }
+            return null;
+        }
+
+        @Override Vec3 attackPosition() {
+            helper.assertTrue(groundedAttackPosition != null
+                            && PowerTargets.standable(hunter.player, groundedAttackPosition),
+                    "The original native melee entrant has real loaded solid footing before each attack");
+            return groundedAttackPosition;
         }
         AuthorityLedger.Fact goalFact(int index) { return goalFact(MonarchAuthorityProof.goals("void", authorityStage).get(index).name()); }
         AuthorityLedger.Fact goalFact(String name) {

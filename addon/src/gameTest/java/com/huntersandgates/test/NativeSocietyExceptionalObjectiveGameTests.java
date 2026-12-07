@@ -57,6 +57,8 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 "The original elite must approach and land a native lethal attack; "+f.diagnostic()))
             .thenExecute(()->{
                 var plan=f.plan();
+                String cancelledDeath=f.cancelledDeathDiagnostic(plan);
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_OBJECTIVE_CANCELLED_DEATH {}",cancelledDeath);
                 h.assertTrue(f.guard.position().distanceToSqr(f.start)>4&&plan.closestDistanceSquared()<plan.initialDistanceSquared()-4,
                         "The actual native navigation moved the conserved individual toward its personally selected target: "
                                 +"start="+f.start+" displacementSquared="+f.guard.position().distanceToSqr(f.start)
@@ -64,7 +66,7 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                                 +" closestDistanceSquared="+plan.closestDistanceSquared()+" "+f.diagnostic());
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
-                        "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion");
+                        "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion; "+cancelledDeath);
                 h.assertTrue(f.state.disasters().incident(f.incident).orElseThrow().confirmedLosses()==0,
                         "The existing disaster owner also rejects the cancelled death");
                 h.assertTrue(f.campaign.equals(f.state.campaign(f.home).orElseThrow()),
@@ -134,8 +136,16 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         final List<Runnable> restores=new ArrayList<>();final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
         TestHunters observer;MonsterGuardEntity guard;Mob target;Vec3 start;EliteObjectives.Plan completed;
         int cancelledDeaths;boolean listening,closed;
+        LivingDeathEvent firstDeathEvent;
+        String firstDeathSnapshot="unobserved";
         final Consumer<LivingDeathEvent> cancel=event->{
-            if(event.getEntity()==target&&cancelledDeaths==0){cancelledDeaths++;event.setCanceled(true);target.setHealth(6);}
+            if(event.getEntity()==target&&cancelledDeaths==0){
+                firstDeathEvent=event;
+                firstDeathSnapshot="beforeFixture={"+deathSnapshot(event)+"}";
+                cancelledDeaths++;event.setCanceled(true);target.setHealth(6);
+                firstDeathSnapshot+=" afterFixture={cancelled="+event.isCanceled()+" health="+target.getHealth()
+                        +" maxHealth="+target.getMaxHealth()+" absorption="+target.getAbsorptionAmount()+" alive="+target.isAlive()+"}";
+            }
         };
         Fixture(GameTestHelper h,BlockPos center){
             this.h=h;this.center=center;level=h.getLevel();server=level.getServer();
@@ -198,6 +208,34 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDeathEvent.class,cancel);listening=true;
         }
         EliteObjectives.Plan plan(){return state.objectives().current(individual).orElseThrow();}
+        String cancelledDeathDiagnostic(EliteObjectives.Plan plan){
+            return "conjuncts={targetAlive="+target.isAlive()+" lastHurtByGuard="+(target.getLastHurtByMob()==guard)
+                    +" acceptedHitsPositive="+(plan.acceptedHits()>0)+" objectiveActive="+(plan.status()==EliteObjectives.Status.ACTIVE)
+                    +"} acceptedHits="+plan.acceptedHits()+" objectiveStatus="+plan.status()+" cancelledDeaths="+cancelledDeaths
+                    +" firstDeathFinalCancelled="+(firstDeathEvent==null?"unobserved":firstDeathEvent.isCanceled())
+                    +" firstDeath="+firstDeathSnapshot+" current={worldTick="+level.getGameTime()+" "+guardObservation()
+                    +" targetTicks="+target.tickCount+" targetHealth="+target.getHealth()+" targetMaxHealth="+target.getMaxHealth()
+                    +" targetAbsorption="+target.getAbsorptionAmount()
+                    +" "+diagnostic()+"}";
+        }
+        String deathSnapshot(LivingDeathEvent event){
+            var source=event.getSource();
+            return "worldTick="+level.getGameTime()+" sourceType="+source.typeHolder().unwrapKey()
+                    .map(key->key.location().toString()).orElse("unregistered")
+                    +" causingEntity="+entityIdentity(source.getEntity())+" causingEntityIsGuard="+(source.getEntity()==guard)
+                    +" directEntity="+entityIdentity(source.getDirectEntity())+" directEntityIsGuard="+(source.getDirectEntity()==guard)
+                    +" cancelled="+event.isCanceled()+" targetTicks="+target.tickCount+" targetHealth="+target.getHealth()
+                    +" targetMaxHealth="+target.getMaxHealth()+" targetAbsorption="+target.getAbsorptionAmount()+" targetAlive="+target.isAlive()
+                    +" targetRemoved="+target.isRemoved()+" lastAttacker="+entityIdentity(target.getLastHurtByMob())
+                    +" "+guardObservation()+" plan="+state.objectives().current(individual);
+        }
+        String guardObservation(){
+            return guard==null?"guard=missing":"guard={identity="+entityIdentity(guard)+" species="+guard.species()
+                    +" leaseSpecies="+(guard.lease()==null?"missing":guard.lease().species())+" role="+guard.role()
+                    +" individual="+guard.individualId()+" trait="+state.elite(home).map(elite->elite.trait().name()).orElse("missing")
+                    +" ticks="+guard.tickCount+" health="+guard.getHealth()+" absorption="+guard.getAbsorptionAmount()+"}";
+        }
+        static String entityIdentity(Entity entity){return entity==null?"none":entity.getType()+"/"+entity.getUUID();}
         String diagnostic(){
             return "plan="+state.objectives().current(individual)+" guard="+(guard==null?"missing":guard.position()+" target="+guard.getTarget()
                     +" ai="+!guard.isNoAi()+" path="+guard.getNavigation().getPath()+" ticks="+guard.tickCount)

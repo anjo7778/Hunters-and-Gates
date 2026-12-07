@@ -41,6 +41,114 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportWorldEventGameTests {
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "huntersgates_native_incident_clearance")
+    public static void storedOriginalIncidentReleasesOnlyItsClosureWithoutCivicFacilities(GameTestHelper helper) throws Exception {
+        var f = new NativeTransportRecoveryGameTests.Fixture(helper); var level = f.level; var life = f.society.state;
+        try {
+            var plan = InfrastructureServer.planFor(level).orElseThrow();
+            var process = CityLifeService.class.getDeclaredMethod("processIncidents", net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class, long.class, InfrastructurePlan.class, int.class);
+            process.setAccessible(true);
+            int[] ticks = {0}, published = {-1}; boolean[] done = {false};
+            helper.onEachTick(() -> {
+                if (done[0]) return;
+                try {
+                    if (++ticks[0] > 2300) helper.fail("Stored-original clearance fixture did not finish: " + f.chunkReadinessObservation());
+                    var state = TransportService.state(level.getServer());
+                    if (published[0] < 0) {
+                        if (!f.entityChunksReady()) return;
+                        // Supply one explicit initial registration; the decisive post-incident storage below uses the real owner API.
+                        state.registerVehicle(new Vehicle(f.vehicle, new Actor(ActorKind.PLAYER, f.owner.player.getUUID()),
+                                "huntersgates:delivery_van", f.garage.id(), VehicleStatus.STORED, f.entity,
+                                null, null, -1, 2400, true, Set.of(), 1234, 47, ""));
+                        f.owner.player.setPos(Vec3.atBottomCenterOf(f.garage.entrance()));
+                        f.intruder.player.setPos(f.owner.player.position().add(1, 0, 0));
+                        helper.assertTrue(RoadTrafficServer.collect(f.owner.player, f.vehicle).ok(),
+                                "The authorized owner collects the one registered native vehicle at its real completed garage");
+                        f.original = (AutomobileEntity) level.getEntity(f.entity);
+                        helper.assertTrue(f.original != null && !f.original.isRemoved(), "The production collector published the original native UUID");
+                        f.original.setRearAttachment(io.github.foundationgames.automobility.automobile.attachment.RearAttachmentType.CHEST);
+                        ((Container) f.original.getRearAttachment()).setItem(0, f.cargo.copy());
+                        f.assertCargo(helper, f.original); published[0] = ticks[0]; return;
+                    }
+                    if (ticks[0] < published[0] + 12) return;
+                    helper.assertTrue(life.properties().stream().noneMatch(p -> Set.of("SCHOOL", "GOVERNMENT", "HOTEL",
+                                    "HOSPITAL", "CLINIC", "POLICE").contains(p.kind())),
+                            "The valid parking-only city has no published shelter, medical or police facility");
+                    // This is a supplied native component event, not a claim about the earlier rendered journey's cause.
+                    actualCollision(helper, f);
+                    UUID incidentId = f.original.getPersistentData().getUUID(CityDisasterService.ACCIDENT);
+                    var incident = life.incident(incidentId);
+                    helper.assertTrue(incident != null && incident.source().equals("native-vehicle:" + f.vehicle)
+                                    && incident.status() == IncidentStatus.REPORTED && !incident.nativeResolved(),
+                            "The actual native collision belongs to the same original registration and remains unresolved");
+                    long cycle = CityLifeService.cycle(level.getServer());
+                    long ownerFunds = PlayerGuildFunds.balance(f.owner.player), intruderFunds = PlayerGuildFunds.balance(f.intruder.player);
+                    long cityFunds = life.totalGold(), transportFunds = state.revenue(f.garage.countryId());
+                    process.invoke(null, level.getServer(), life, cycle, plan, 2);
+                    Set<String> own = rawIncidentClosures(state);
+                    String ownPrefix = "incident/" + incidentId + "/";
+                    helper.assertTrue(!own.isEmpty() && own.stream().allMatch(s -> s.startsWith(ownPrefix))
+                                    && !incident.nativeResolved() && level.getEntity(f.entity) == f.original
+                                    && state.vehicle(f.vehicle).status() == VehicleStatus.PARKED,
+                            "Missing civic facilities cannot resolve or remove the still-loaded original vehicle");
+                    String cell = RoadVehicleRoute.cell(f.original.getBlockX(), f.original.getBlockZ());
+                    Set<String> independent = Set.of("manual/" + cell, "incident/" + UUID.randomUUID() + "/" + cell);
+                    independent.forEach(s -> state.closeRoad(s, true));
+                    Set<String> all = new HashSet<>(own); all.addAll(independent);
+                    helper.assertTrue(rawIncidentClosures(state).equals(all), "The exact independent raw closure owners coexist with this incident");
+                    helper.assertTrue(!RoadTrafficServer.store(f.intruder.player, f.vehicle).ok()
+                                    && level.getEntity(f.entity) == f.original && !incident.nativeResolved(),
+                            "An unauthorized person cannot manufacture the native clearance predicate");
+                    f.assertCargo(helper, f.original);
+                    long generation = f.original.getPersistentData().getLong("huntersgates_generation");
+                    CompoundTag originalContents = AutomobilityAdapter.capture(f.original);
+                    helper.assertTrue(RoadTrafficServer.store(f.owner.player, f.vehicle).ok(),
+                            "The real authorized storage path captures and removes the post-incident original without a position reset");
+                    var stored = state.vehicle(f.vehicle); var savedBody = TagParser.parseTag(stored.nativeData());
+                    helper.assertTrue(stored.status() == VehicleStatus.STORED && stored.entityId().equals(f.entity)
+                                    && savedBody.equals(originalContents) && savedBody.hasUUID("UUID") && savedBody.getUUID("UUID").equals(f.entity)
+                                    && savedBody.getCompound("NeoForgeData").getUUID(AutomobilityAdapter.VEHICLE_TAG).equals(f.vehicle)
+                                    && generation >= 1 && savedBody.getCompound("NeoForgeData").getLong("huntersgates_generation") == generation
+                                    && level.getEntity(f.entity) == null && f.original.isRemoved() && !savedBody.contains("HuntersGatesRecovery"),
+                            "Actual garage storage retains the exact UUID, registration, native generation, complete cargo and components, with no paid-tow substitute");
+                    f.assertNoDrops(helper);
+                    process.invoke(null, level.getServer(), life, cycle, plan, 2);
+                    helper.assertTrue(incident.status() == IncidentStatus.REPORTED && incident.shelter().isEmpty()
+                                    && incident.hospital().isEmpty() && incident.responder().isEmpty()
+                                    && incident.workers().isEmpty() && incident.affected().isEmpty()
+                                    && rawIncidentClosures(state).containsAll(independent)
+                                    && PlayerGuildFunds.balance(f.owner.player) == ownerFunds && PlayerGuildFunds.balance(f.intruder.player) == intruderFunds
+                                    && life.totalGold() == cityFunds && state.revenue(f.garage.countryId()) == transportFunds,
+                            "The stored-original resolution check neither invents civic care nor changes funds or independent closure owners");
+                    System.out.println("HG_NATIVE_INCIDENT_CLEARANCE stored_original=true body_absent=true generation=" + generation
+                            + " native_resolved=" + incident.nativeResolved() + " civic_status=" + incident.status()
+                            + " shelter_empty=" + incident.shelter().isEmpty() + " hospital_empty=" + incident.hospital().isEmpty()
+                            + " responder_empty=" + incident.responder().isEmpty() + " raw_own_before=" + own.size()
+                            + " raw_after=" + rawIncidentClosures(state).size() + " funds_unchanged=true independent_owners_preserved=true");
+                    helper.assertTrue(incident.nativeResolved(),
+                            "The existing native-clearance predicate must resolve the genuinely stored original despite missing civic facilities");
+                    helper.assertTrue(rawIncidentClosures(state).equals(independent),
+                            "Native resolution releases only its exact raw closure prefix while civic care remains pending and every independent owner remains");
+                    long revision = state.changes();
+                    process.invoke(null, level.getServer(), life, cycle, plan, 2);
+                    helper.assertTrue(state.changes() == revision && state.vehicle(f.vehicle) == stored
+                                    && rawIncidentClosures(state).equals(independent) && level.getEntity(f.entity) == null
+                                    && PlayerGuildFunds.balance(f.owner.player) == ownerFunds && PlayerGuildFunds.balance(f.intruder.player) == intruderFunds
+                                    && life.totalGold() == cityFunds && state.revenue(f.garage.countryId()) == transportFunds,
+                            "Repeated ordinary incident processing cannot recreate the car, change stored cargo, spend funds or release another owner's closure");
+                    done[0] = true; f.close(); helper.succeed();
+                } catch (Exception | Error failure) { done[0] = true; f.close(); rethrow(failure); }
+            });
+        } catch (Exception | Error failure) { f.close(); rethrow(failure); }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Set<String> rawIncidentClosures(TransportState state) throws ReflectiveOperationException {
+        var field = TransportState.class.getDeclaredField("closedRoadEdges"); field.setAccessible(true);
+        return Set.copyOf((Set<String>) field.get(state));
+    }
+
     @GameTest(template = "empty", timeoutTicks = 2400, batch = "huntersgates_native_incident_private")
     public static void nativeCollisionCreatesOneIncidentAndAuthorizedNpcRecoveryPreservesCargoAndOtherClosures(GameTestHelper helper) throws Exception {
         var f = new NativeTransportRecoveryGameTests.Fixture(helper); prepareCollisionScene(f); var life = f.society.state; var level = f.level;

@@ -69,6 +69,52 @@ qualification, independent compatibility, paired packaging, review and delivery.
 No previous source's pass authorizes this candidate's release or activation.
 The older release/status sections below preserve their original scope.
 
+### Native incident clearance with missing civic facilities
+
+A separate source review found that a reported road accident skipped its native
+clearance observer whenever its shelter, hospital or responder facility was
+missing. The original observer already accepts an actually stored original
+vehicle, with no loaded body, matching saved UUID and registration, and a
+positive saved native generation. The civic early return prevented that existing predicate from
+running and left the incident's road closures in place after legitimate storage.
+This counterexample does not explain the original `8e99696b` taxi failure,
+whose blocking body remained present and whose closure owner was not retained.
+
+One regression-only commit, `72f283077f821c95edf7bffab845464418ce4745`, tree
+`7e71260c053e871ea79f6195347fa8aa5a9ac8cb`, preserved all production code from
+`52636dc260d5e41f67833593a0536d1211fa3d97`. Its single fresh native case used
+the original provider-present full-pack transport runtime and real incident
+processing. Actual garage collection, native collision and owner-authorized
+storage preserved the same vehicle UUID, registration, generation, complete
+cargo and components. The original body was absent, with no cargo drops;
+foreign-owner storage was refused, funds were unchanged and independent manual
+and incident closure owners remained. The case then failed precisely because
+`nativeResolved` was still false. Both of the incident's own raw closures
+remained alongside the two independent closures. The original native XML has
+SHA-256 `497691e847b139ba1aab61e30dac64cbece66767f9b432bf7b05f707dd99b824`.
+This is an observed clearance defect, not a readiness or test-setup failure.
+
+The narrow repair observes only the two pre-existing clearance predicates in
+that previously skipped branch. It shares their implementation with normal
+native incident advancement; the normal halt, response, funding and tow path
+keeps its existing order. Each selected incident reaches at most one native
+entry within the original work budget. Missing civic facilities still leave
+the civic record reported and care pending. Clearance uses the existing
+incident-owned release; it cannot release another incident or manual closure,
+dispatch recovery earlier, invent a responder, or spend recovery funds.
+One fresh native invocation on repaired commit
+`539f49426532c1dde232afe45a48636a6602a24b`, tree
+`8c7468e923821de042189a967ed604079df09e4f`, passed the frozen regression and
+all three existing NPC, public-bus and freight recovery cases. All four cases
+passed with no errors or skips; the original XML has SHA-256
+`350ec32605ef24f4e43841b627d22ebf489a5c1adfd877455f618e25bf8d23be`.
+The regression now observes native resolution, exactly two independent raw
+closure entries remaining, unchanged funds and pending reported civic care.
+Its subsequent repeated-processing check preserves the stored vehicle and
+remaining closure owners without another transport revision. This is a focused
+four-case result from the 1,148-case provider-present suite, not the complete
+hosted city leaf or full source-bound integration qualification.
+
 ## Release identity — December 5, 2026
 
 The current system-integration candidate uses **0.6.0-alpha.5**. Phase 7 PR #204

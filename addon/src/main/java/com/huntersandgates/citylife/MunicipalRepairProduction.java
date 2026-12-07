@@ -43,28 +43,39 @@ final class MunicipalRepairProduction {
         }
         return new RepairProductionPlan.Slot(kind,kind==RepairProductionPlan.Kind.RAW||kind==RepairProductionPlan.Kind.PRODUCT?stack.getCount():0);
     }
-    private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
-        if(!level.getServer().isSameThread()||!station(level,source))return null;
-        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
-        var barrel=MunicipalRepairSupply.storage(level,state,source);
-        if(spec==null||barrel==null||barrel.getContainerSize()!=27)return null;
+    private static ItemStack nativeResult(ServerLevel level,RepairProductionPlan.Recipe spec){
         Item input=item(spec.input),output=item(spec.product);
-        if(input==Items.AIR||output==Items.AIR||input==output)return null;
+        if(input==Items.AIR||output==Items.AIR||input==output)return ItemStack.EMPTY;
         var recipe=level.getServer().getRecipeManager().byKey(ResourceLocation.parse(spec.product)).orElse(null);
-        if(recipe==null||!(recipe.value() instanceof CraftingRecipe nativeRecipe)||nativeRecipe.isSpecial())return null;
+        if(recipe==null||!(recipe.value() instanceof CraftingRecipe nativeRecipe)||nativeRecipe.isSpecial())return ItemStack.EMPTY;
         var grid=new ArrayList<ItemStack>();
         for(int i=0;i<spec.pattern.length();i++)grid.add(spec.pattern.charAt(i)=='#'?new ItemStack(input):ItemStack.EMPTY);
         var nativeInput=CraftingInput.of(spec.width,spec.height,grid);
-        if(!nativeRecipe.matches(nativeInput,level))return null;
+        if(!nativeRecipe.matches(nativeInput,level))return ItemStack.EMPTY;
         var result=nativeRecipe.assemble(nativeInput,level.registryAccess());
         if(result.isEmpty()||!ItemStack.matches(result,new ItemStack(output,spec.outputCount))
-                ||nativeRecipe.getRemainingItems(nativeInput).stream().anyMatch(stack->!stack.isEmpty()))return null;
+                ||nativeRecipe.getRemainingItems(nativeInput).stream().anyMatch(stack->!stack.isEmpty()))return ItemStack.EMPTY;
+        return result;
+    }
+    private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
+        return prepare(level,state,source,product,false);
+    }
+    private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product,
+                                 boolean mergeIntermediate){
+        if(!level.getServer().isSameThread()||!station(level,source))return null;
+        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+        var barrel=MunicipalRepairSupply.storage(level,state,source);
+        if(spec==null||barrel==null||barrel.getContainerSize()!=27
+                ||mergeIntermediate&&spec!=RepairProductionPlan.Recipe.OAK_PLANKS)return null;
+        Item input=item(spec.input),output=item(spec.product);
+        var result=nativeResult(level,spec);if(result.isEmpty())return null;
         List<ItemStack> before=new ArrayList<>();List<RepairProductionPlan.Slot> slots=new ArrayList<>();
         for(int i=0;i<barrel.getContainerSize();i++){
             var stack=barrel.getItem(i).copy();before.add(stack);slots.add(describe(stack,input,output));
         }
-        // The procurement owner should collect finished stock first.
-        if(slots.stream().anyMatch(s->s.kind()==RepairProductionPlan.Kind.PRODUCT))return null;
+        // Finished work material is collected first. Only the bounded current
+        // recipe prerequisite may merge another full native plank batch.
+        if(!mergeIntermediate&&slots.stream().anyMatch(s->s.kind()==RepairProductionPlan.Kind.PRODUCT))return null;
         var planned=RepairProductionPlan.plan(spec,slots,Math.min(64,result.getMaxStackSize())).orElse(null);
         if(planned==null)return null;
         var after=new ArrayList<ItemStack>();
@@ -79,8 +90,23 @@ final class MunicipalRepairProduction {
         }
         return new Batch(barrel,List.copyOf(before),List.copyOf(after));
     }
+    /** At most one native batch for an already selected work product. The
+     * only prerequisite edge is final oak recipe -> planks -> actual oak log;
+     * it cannot inspect later work, recurse, or invent missing raw stock. */
+    private static Batch nextBatch(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
+        var direct=prepare(level,state,source,product);if(direct!=null)return direct;
+        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+        if(spec!=RepairProductionPlan.Recipe.OAK_STAIRS&&spec!=RepairProductionPlan.Recipe.OAK_PLATE
+                &&spec!=RepairProductionPlan.Recipe.CRAFTING_TABLE)return null;
+        if(nativeResult(level,spec).isEmpty())return null;
+        var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return null;
+        var held=MunicipalRawSupply.snapshot(stock);
+        if(MunicipalRawSupply.count(held,item(spec.product))>0
+                ||MunicipalRawSupply.count(held,Items.OAK_PLANKS)>=spec.inputCount)return null;
+        return prepare(level,state,source,RepairProductionPlan.Recipe.OAK_PLANKS.product,true);
+    }
     static boolean available(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
-        return prepare(level,state,source,product)!=null;
+        return nextBatch(level,state,source,product)!=null;
     }
     private static boolean workerAtBench(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Civilian worker){
         var company=state.business(source.id());
@@ -122,7 +148,7 @@ final class MunicipalRepairProduction {
     static boolean produce(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
                            InfrastructurePlan.Facility source,Civilian worker){
         return repairDemand(level,state,demand,source,worker)
-                &&commit(level,state,source,prepare(level,state,source,demand.item()));
+                &&commit(level,state,source,nextBatch(level,state,source,demand.item()));
     }
     /** A water job can make an empty container only from the registered
      * native iron recipe and while an actual full reservoir exists. */
@@ -136,7 +162,7 @@ final class MunicipalRepairProduction {
         if(MunicipalRawSupply.count(held,Items.BUCKET)>0||MunicipalRawSupply.count(held,Items.WATER_BUCKET)>0)return false;
         return commit(level,state,source,prepare(level,state,source,"minecraft:bucket"));
     }
-    private static String developmentProduct(ServerLevel level,CityLifeState state,DevelopmentProject project){
+    static String developmentProduct(ServerLevel level,CityLifeState state,DevelopmentProject project){
         if(state.reconstructionCommit||project==null||!state.developments().contains(project)||project.commissioned||project.cargoReturn
                 ||project.cargoCount!=0)return null;
         var target=com.huntersandgates.city.infrastructure.InfrastructureServer.facility(level,project.facility).orElse(null);
@@ -169,6 +195,6 @@ final class MunicipalRepairProduction {
         if(source==null||worker==null||project==null||!source.id().equals(project.supplier)
                 ||!worker.id.equals(project.worker)||!workerAtBench(level,state,source,worker)
                 ||!java.util.Objects.equals(product,developmentProduct(level,state,project)))return false;
-        return commit(level,state,source,prepare(level,state,source,product));
+        return commit(level,state,source,nextBatch(level,state,source,product));
     }
 }

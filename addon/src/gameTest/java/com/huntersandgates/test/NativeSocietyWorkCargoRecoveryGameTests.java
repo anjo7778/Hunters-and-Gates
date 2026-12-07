@@ -27,7 +27,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
     private static final String BATCH="huntersgates_city_work_cargo_recovery";
     @GameTest(template="empty",batch=BATCH+"_repair",timeoutTicks=160)
     public static void deceasedRepairEngineerDropsOnlyTheOriginalUnpaidItem(GameTestHelper h)throws Exception{
-        var f=new RepairFixture(h);observe("repair","before_readiness",f.level,f.state,f.body,f.origin,f.area,f.material,-1);
+        var f=new RepairFixture(h);f.authorOriginalDropFloor();observe("repair","before_readiness",f.level,f.state,f.body,f.origin,f.area,f.material,-1);
         var retained=RetainedDeathArea.retain("repair",f.level,f.state,f.body,f.area,f.material,f::close);
         retained.whenReady(h,()->{
         f.captureMoney();
@@ -377,6 +377,8 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
     private static final class RepairFixture implements AutoCloseable{
         final AutoCloseable original;final ServerLevel level;final CityLifeState state;final CityLifeState.RepairJob job;
         final Villager body;final BarrelBlockEntity origin;final Item material;final AABB area;long money,treasury;
+        private record FloorCell(net.minecraft.world.level.block.state.BlockState original,net.minecraft.world.level.block.state.BlockState authored){}
+        final java.util.Map<net.minecraft.core.BlockPos,FloorCell> dropFloor=new java.util.LinkedHashMap<>();
         RepairFixture(GameTestHelper h)throws Exception{
             original=create("NativeSocietyRepairSupportGameTests",h);level=(ServerLevel)read(original,"level");state=(CityLifeState)read(original,"state");
             body=(Villager)read(original,"body");origin=(BarrelBlockEntity)read(original,"origin");material=(Item)read(original,"floorItem");
@@ -384,9 +386,41 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
             h.assertTrue(job.repairCargo()!=null&&origin.isEmpty(),"Existing repair owner removes one declared real floor item into its actual engineer cargo");
             money=state.totalGold();treasury=state.publicBalance(0);area=body.getBoundingBox().inflate(4);
         }
+        /** Complete only omitted original workshop floor under the unchanged
+         * observation area. The endpoint fixture had authored one stance cell;
+         * a normally moving native item can leave that cell and fall. */
+        void authorOriginalDropFloor()throws Exception{
+            try{
+                var source=(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility)read(original,"source");
+                var center=body.blockPosition().below();
+                if(center.getY()!=source.groundY())throw new IllegalStateException("Original death endpoint is not on its saved workshop floor");
+                // Preflight the complete bounded original floor before writing.
+                for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++){
+                    var pos=center.offset(dx,0,dz);var actual=level.getBlockState(pos);
+                    var authored=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(source,pos.getX(),pos.getY(),pos.getZ());
+                    if(authored==null||!authored.is(net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ)
+                            ||(!actual.isAir()&&!actual.equals(authored)&&!(pos.equals(center)&&actual.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE))))
+                        throw new IllegalStateException("Unexpected original workshop floor at "+pos+": "+actual+" / "+authored);
+                    if(actual.isAir())dropFloor.put(pos,new FloorCell(actual,authored));
+                }
+                for(var entry:dropFloor.entrySet()){
+                    level.setBlock(entry.getKey(),entry.getValue().authored(),18);
+                    if(!level.getBlockState(entry.getKey()).equals(entry.getValue().authored()))throw new IllegalStateException("Original workshop floor was not installed at "+entry.getKey());
+                }
+            }catch(Exception|Error failure){try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}throw failure;}
+        }
+        private void restoreDropFloor(){
+            for(var entry:dropFloor.entrySet())if(level.getBlockState(entry.getKey()).equals(entry.getValue().authored()))
+                level.setBlock(entry.getKey(),entry.getValue().original(),18);
+            dropFloor.clear();
+        }
         void captureMoney(){money=state.totalGold();treasury=state.publicBalance(0);}
         int dropped(){return drops(level,area,material);}
-        @Override public void close(){level.getEntitiesOfClass(ItemEntity.class,area).forEach(ItemEntity::discard);try{original.close();}catch(Exception failure){throw new RuntimeException(failure);}}
+        @Override public void close(){
+            try{level.getEntitiesOfClass(ItemEntity.class,area).forEach(ItemEntity::discard);original.close();}
+            catch(Exception failure){throw new RuntimeException(failure);}
+            finally{restoreDropFloor();}
+        }
     }
     private static int drops(ServerLevel level,AABB area,Item item){return level.getEntitiesOfClass(ItemEntity.class,area,e->e.getItem().is(item)).stream().mapToInt(e->e.getItem().getCount()).sum();}
     private static AutoCloseable create(String owner,GameTestHelper h)throws Exception{var c=Class.forName("com.huntersandgates.test."+owner+"$Fixture").getDeclaredConstructor(GameTestHelper.class);c.setAccessible(true);return (AutoCloseable)c.newInstance(h);}

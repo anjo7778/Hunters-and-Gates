@@ -30,6 +30,7 @@ public final class CityLifeState {
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
     public enum RepairWork { RESTORE_BLOCK, WATER_REFILL }
+    public enum WorkCargoKind { REPAIR, DEVELOPMENT }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
     public enum JourneyKind { GUILD_GATE, INDEPENDENT_GATE, EMERGENCY }
     public enum JourneyStage { FIRST_MILE, WAITING, TRAVELLING, LAST_MILE, ARRIVED, CANCELLED }
@@ -62,6 +63,22 @@ public final class CityLifeState {
             // limit; their actual saved position must remain representable.
             if (Math.abs((long)x) > 2_000_000 || Math.abs((long)z) > 2_000_000 || y < -64 || y > 4095)
                 throw new IllegalArgumentException("Invalid civilian position");
+        }
+    }
+    /** Confirmed native death metadata only. The referenced original repair
+     * or development cargo remains the sole owner of every actual item. */
+    public record ConfirmedWorkCargoDeath(WorkCargoKind kind,String owner,String supplier,String item,int count,int cursor,
+                                           String dimension,double x,double y,double z){
+        public ConfirmedWorkCargoDeath {
+            Objects.requireNonNull(kind);owner=key(owner);supplier=key(supplier);
+            if(kind==WorkCargoKind.REPAIR&&!UUID.fromString(owner).toString().equals(owner))throw new IllegalArgumentException("Invalid repair death owner");
+            if(item==null||item.length()>128||!item.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                    ||dimension==null||dimension.length()>128||!dimension.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                    ||count<1||count>DevelopmentPolicy.MAX_CARGO||cursor<0||cursor>DevelopmentPolicy.MAX_STEPS
+                    ||kind==WorkCargoKind.REPAIR&&(count!=1||cursor>=128)
+                    ||!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)
+                    ||x < -2_000_000||x >= 2_000_001||z < -2_000_000||z >= 2_000_001||y < -64||y >= 4096)
+                throw new IllegalArgumentException("Invalid confirmed work cargo death");
         }
     }
 
@@ -125,6 +142,7 @@ public final class CityLifeState {
         Routine routine = Routine.HOME;
         UUID trip;
         Position position;
+        ConfirmedWorkCargoDeath workCargoDeath;
         int health = 20;
         long recoveryUntil = -1;
         Civilian(UUID id, UUID household, String name, String home, int country, int city, int age, Job job, long gold) {
@@ -149,6 +167,7 @@ public final class CityLifeState {
         public Routine routine() { return routine; }
         public UUID trip() { return trip; }
         public Position position() { return position; }
+        public ConfirmedWorkCargoDeath workCargoDeath() { return workCargoDeath; }
         public int health() { return health; }
     }
     public record Household(UUID id, String home, List<UUID> members) {
@@ -487,6 +506,23 @@ public final class CityLifeState {
      * to custody, death recovery and strict persistence validation. */
     public Collection<DevelopmentProject> developments(){
         var result=new ArrayList<DevelopmentProject>(2);if(development!=null)result.add(development);if(housingDevelopment!=null)result.add(housingDevelopment);return List.copyOf(result);
+    }
+    /** Exact proof binding, also used before an observed death is confirmed.
+     * A second competing original cargo must never be hidden by selection. */
+    boolean matchesWorkCargo(Civilian person,ConfirmedWorkCargoDeath proof){
+        if(person==null||proof==null||civilians.get(person.id)!=person)return false;
+        int owners=0;boolean matches=false;
+        for(var job:repairs.values()){
+            var cargo=job.repairCargo;if(cargo==null||!cargo.carrier().equals(person.id))continue;
+            owners++;matches|=proof.kind()==WorkCargoKind.REPAIR&&proof.owner().equals(job.id.toString())
+                    &&proof.supplier().equals(cargo.supplier())&&proof.item().equals(cargo.item())&&proof.count()==1&&proof.cursor()==cargo.cursor();
+        }
+        for(var project:developments())if(person.id.equals(project.worker)&&project.cargoCount>0){
+            owners++;matches|=proof.kind()==WorkCargoKind.DEVELOPMENT&&proof.owner().equals(project.facility)
+                    &&proof.supplier().equals(project.supplier)&&proof.item().equals(project.cargoItem)&&proof.count()==project.cargoCount
+                    &&proof.cursor()==project.cursor;
+        }
+        return owners==1&&matches;
     }
     public DevelopmentProject development(String facility){return developments().stream().filter(p->p.facility.equals(facility)).findFirst().orElse(null);}
     public HousingReservation housing(){return housing;}

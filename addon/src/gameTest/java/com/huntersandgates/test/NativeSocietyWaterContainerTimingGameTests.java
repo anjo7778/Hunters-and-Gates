@@ -37,6 +37,8 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         final List<TestHunters> observers=new ArrayList<>();final LinkedHashSet<Long> chunks=new LinkedHashSet<>();
         final boolean originalGriefing;final long money,treasury,wages,sales,setup=System.nanoTime();
         long start=-1,mined=-1,loaded=-1,output=-1;boolean closed;
+        final List<java.util.Map<String,Object>> readiness=new ArrayList<>();
+        int readinessPolls;long nextReadinessSample;
         Run(GameTestHelper helper)throws Exception{
             h=helper;f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,false);
             originalGriefing=f.level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
@@ -66,8 +68,57 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         }
         void start(){
             NativeFixtureReadiness.run(h,"native_water_container_inputs",
-                    ()->NativeFixtureReadiness.ready(f.level,chunks,f.source.groundY()+1),1_200,
+                    this::ready,1_200,
                     ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
+        }
+        /** Observe the original two viewers and loaded chunk state only. No
+         * login, tickets, floor, body, clock or readiness predicate is changed. */
+        private boolean ready(){
+            boolean result=NativeFixtureReadiness.ready(f.level,chunks,f.source.groundY()+1);
+            long now=System.nanoTime();readinessPolls++;
+            if(readinessPolls<=3||now>=nextReadinessSample||result){
+                observeReadiness(result?"ready":"poll");nextReadinessSample=now+2_500_000_000L;
+            }
+            return result;
+        }
+        private void observeReadiness(String phase){
+            try{
+                var row=new java.util.LinkedHashMap<String,Object>();row.put("phase",phase);
+                row.put("game_tick",f.level.getGameTime());row.put("test_tick",h.getTick());
+                row.put("wall_ms",(System.nanoTime()-setup)/1_000_000);row.put("poll_count",readinessPolls);
+                row.put("native_ready",NativeFixtureReadiness.ready(f.level,chunks,f.source.groundY()+1));
+                row.put("native_level",f.level.dimension().location().toString());
+                row.put("density",f.state.density());row.put("start",start);row.put("mined",mined);row.put("loaded",loaded);row.put("output",output);
+                row.put("ore_mask",f.state.municipalOreMask(f.source.id()));
+                row.put("body",java.util.Map.of("uuid",f.body.getUUID().toString(),"position",List.of(f.body.getX(),f.body.getY(),f.body.getZ()),
+                        "same_registered",f.level.getEntity(f.body.getUUID())==f.body,"alive",f.body.isAlive(),"removed",f.body.isRemoved(),"tick_count",f.body.tickCount));
+                var viewers=new ArrayList<Object>();
+                for(var observer:observers){
+                    var player=observer.player;var v=new java.util.LinkedHashMap<String,Object>();
+                    v.put("uuid",player.getUUID().toString());v.put("position",List.of(player.getX(),player.getY(),player.getZ()));
+                    v.put("level",player.level().dimension().location().toString());v.put("same_level",player.level()==f.level);
+                    v.put("same_registered_entity",f.level.getEntity(player.getUUID())==player);v.put("level_players_contains",f.level.players().contains(player));
+                    v.put("player_list_contains",f.level.getServer().getPlayerList().getPlayer(player.getUUID())==player);
+                    v.put("health",player.getHealth());v.put("alive",player.isAlive());v.put("removed",player.isRemoved());v.put("removal_reason",String.valueOf(player.getRemovalReason()));
+                    v.put("tick_count",player.tickCount);v.put("spectator",player.isSpectator());v.put("creative",player.isCreative());v.put("on_ground",player.onGround());
+                    var pos=player.blockPosition();var chunk=f.level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+                    v.put("native_chunk_present",chunk!=null);v.put("feet",chunk==null?"unloaded":chunk.getBlockState(pos).toString());
+                    v.put("below",chunk==null?"unloaded":chunk.getBlockState(pos.below()).toString());viewers.add(v);
+                }
+                row.put("viewers",viewers);var states=new ArrayList<Object>();
+                for(long key:chunks){
+                    int x=ChunkPos.getX(key),z=ChunkPos.getZ(key);var pos=new BlockPos(x*16+8,f.source.groundY()+1,z*16+8);
+                    states.add(java.util.Map.of("x",x,"z",z,"loaded",f.level.getChunkSource().getChunkNow(x,z)!=null,
+                            "entity_io",f.level.areEntitiesLoaded(key),"entity_ticking",f.level.isPositionEntityTicking(pos),
+                            "distance_ticking",f.level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(key),
+                            "forced",f.level.getForcedChunks().contains(key)));
+                }
+                row.put("chunks",states);if(readiness.size()==16)readiness.remove(readiness.size()-1);readiness.add(row);
+                var json=new com.google.gson.GsonBuilder().serializeNulls().disableHtmlEscaping().create();
+                com.mojang.logging.LogUtils.getLogger().info("HG_WATER_CONTAINER_READINESS {}",json.toJson(row));
+                var folder=java.nio.file.Path.of("water-container-readiness-evidence");java.nio.file.Files.createDirectories(folder);
+                java.nio.file.Files.writeString(folder.resolve("readiness.json"),json.toJson(readiness)+"\n");
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Water-container readiness observation failed {}",phase,failure);}
         }
         void step()throws Exception{
             if(closed)return;long now=f.level.getGameTime();
@@ -122,7 +173,7 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                 +"/start="+start+"/mined="+mined+"/loaded="+loaded+"/output="+output+"/cargo="+job.repairCargo()
                 +"/oreMask="+f.state.municipalOreMask(f.source.id())+"/body="+f.body.position()+"/assigned="+job.repairWorker();}
         @Override public void close(){
-            if(closed)return;closed=true;
+            if(closed)return;observeReadiness("before_cleanup");closed=true;
             f.level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(originalGriefing,f.level.getServer());
             for(var observer:observers)observer.close();f.close();
         }

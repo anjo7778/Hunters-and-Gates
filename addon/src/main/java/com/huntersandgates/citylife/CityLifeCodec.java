@@ -121,7 +121,7 @@ public final class CityLifeCodec {
         }
         for (JsonElement raw : array(root,"civilians",CityLifeState.MAX_CIVILIANS)) {
             JsonObject row = object(raw);
-            optionalFields(row,Set.of("trip","position"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
+            optionalFields(row,Set.of("trip","position","workCargoDeath"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
             Civilian c = new Civilian(uuid(row,"id"),uuid(row,"household"),text(row,"name",80,false),text(row,"home",128,false),
                     integer(row,"country",0,31),integer(row,"city",0,8),integer(row,"adultAge",18,100),enumeration(row,"job",Job.class),number(row,"gold",0,CityLifeState.MAX_MONEY));
             c.workplace = text(row,"workplace",128,true); c.location = text(row,"location",128,false); c.destination = text(row,"destination",128,true);
@@ -130,6 +130,7 @@ public final class CityLifeCodec {
             c.nextTravelTick=number(row,"nextTravelTick",0,Long.MAX_VALUE);
             c.health = integer(row,"health",0,20); c.recoveryUntil = number(row,"recoveryUntil",-1,Long.MAX_VALUE);
             c.trip = optionalUuid(row,"trip"); c.position = row.has("position") ? position(object(row.get("position"))) : null;
+            c.workCargoDeath=row.has("workCargoDeath")?workCargoDeath(object(row.get("workCargoDeath"))):null;
             put(s.civilians,c.id,c);
         }
         for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
@@ -279,7 +280,8 @@ public final class CityLifeCodec {
             if (h == null || home == null || !h.home().equals(c.home) || !h.members().contains(c.id) || home.country != c.country || home.city != c.city
                     || !s.properties.containsKey(c.location) || !c.destination.isEmpty() && !s.properties.containsKey(c.destination)
                     || !c.workplace.isEmpty() && (!s.businesses.containsKey(c.workplace) || !s.businesses.get(c.workplace).employees.contains(c.id))
-                    || c.routine == Routine.DECEASED != (c.health == 0)) throw invalid();
+                    || c.routine == Routine.DECEASED != (c.health == 0)
+                    || c.workCargoDeath!=null&&(c.health!=0||c.trip!=null||!s.matchesWorkCargo(c,c.workCargoDeath))) throw invalid();
         }
         for (Household h : s.households.values()) for (UUID id : h.members()) {
             Civilian c = s.civilians.get(id); if (c == null || !c.household.equals(h.id()) || !c.home.equals(h.home())) throw invalid();
@@ -372,6 +374,12 @@ public final class CityLifeCodec {
         for(HunterJourney journey:s.hunterJourneys.values()){
             if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();
         }
+    }
+    private static ConfirmedWorkCargoDeath workCargoDeath(JsonObject row){
+        fields(row,"kind","owner","supplier","item","count","cursor","dimension","x","y","z");
+        return new ConfirmedWorkCargoDeath(enumeration(row,"kind",WorkCargoKind.class),text(row,"owner",128,false),text(row,"supplier",128,false),
+                text(row,"item",128,false),integer(row,"count",1,DevelopmentPolicy.MAX_CARGO),integer(row,"cursor",0,DevelopmentPolicy.MAX_STEPS),
+                text(row,"dimension",128,false),decimal(row,"x"),decimal(row,"y"),decimal(row,"z"));
     }
     private static Position position(JsonObject row) { fields(row,"x","y","z"); return new Position(integer(row,"x",-2_000_000,2_000_000),integer(row,"y",-64,4095),integer(row,"z",-2_000_000,2_000_000)); }
     private static void fields(JsonObject row,String... names) { if (!row.keySet().equals(Set.of(names))) throw invalid(); }

@@ -155,6 +155,8 @@ def collect(root: Path) -> dict:
         ("development-journey-evidence", "*.json"),
         ("world/development-journey-evidence", "*.json"),
         ("work-cargo-recovery-evidence", "*/*.json"),
+        ("work-cargo-retry-evidence", "*/*.json"),
+        ("water-container-readiness-evidence", "*.json"),
         ("municipal-journey-evidence", "*.json"),
         ("housing-journey-evidence", "*.json"),
         ("world/development-write-evidence", "*.json"),

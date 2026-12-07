@@ -194,10 +194,16 @@ public final class CityDevelopment {
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             var wanted=steps.get(workIndex(p)).item();
             String product=BuiltInRegistries.ITEM.getKey(wanted).toString();
-            if(stock!=null&&MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),wanted)==0
-                    &&MunicipalRepairProduction.available(level,state,source,product)){
-                MunicipalRepairProduction.produceDevelopment(level,state,p,source,worker,product);
-                return navigateSupply(level,worker,body,p,target,source,MunicipalRepairProduction.bench(source));
+            if(stock!=null&&MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),wanted)==0){
+                if(MunicipalRepairProduction.available(level,state,source,product)){
+                    MunicipalRepairProduction.produceDevelopment(level,state,p,source,worker,product);
+                    return navigateSupply(level,worker,body,p,target,source,MunicipalRepairProduction.bench(source));
+                }
+                var raw=MunicipalRawSupply.developmentTask(level,state,p,source,worker);
+                if(raw!=null){
+                    MunicipalRawSupply.workDevelopment(level,state,p,source,worker);
+                    return navigateSupply(level,worker,body,p,target,source,raw.position());
+                }
             }
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
                 int desired=p.repairIndex>=0?1:0;

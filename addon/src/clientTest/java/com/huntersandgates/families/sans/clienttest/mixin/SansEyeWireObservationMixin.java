@@ -21,5 +21,6 @@ public abstract class SansEyeWireObservationMixin {
     @Inject(method="current(Lnet/minecraft/client/player/AbstractClientPlayer;)Lcom/huntersandgates/appearance/SansEyePulse$Cue;",at=@At("RETURN"))
     private static void huntersgates$observeActualEyeCue(AbstractClientPlayer player,CallbackInfoReturnable<SansEyePulse.Cue> ci){
         SansEyeClientProbe.returnedCue(player,ci.getReturnValue());
+        SansEyeClientProbe.actualCueReturn(player,ci.getReturnValue());
     }
 }

@@ -3,8 +3,9 @@
 The managed pack currently selects **0.6.0-alpha.1**. The system-integration
 continuation targets the unreleased **0.6.0-alpha.5** candidate. Its
 [scope and acceptance record](docs/SYSTEM_INTEGRATION_STABILITY.md) covers the
-shared system owners and optional native parking pilot while preserving the
-separate Phase 7 and Food/Credits feature lanes. Final source qualification,
+shared system owners and optional native parking pilot, now reconciled with
+the Food/Credits source merged on main. Independent Phase 7 work retains its
+separate branch. Final source qualification,
 immutable publication and pack activation remain separate gates. The
 [Phase 6 completion history](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) retains its
 original source and release-candidate identities.

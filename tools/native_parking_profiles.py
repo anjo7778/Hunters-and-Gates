@@ -1,6 +1,6 @@
 """Closed identities for two distinct native parking proofs; no normalization."""
-LOOSE = "pack-cities-transport-society-city-provider-preview-no-tacz"
-PACKAGED = "pack-cities-transport-society-city-provider-packaged-no-tacz"
+LOOSE = "pack-cities-transport-society-city-provider-preview-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
+PACKAGED = "pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
 PHASES = ("prepared", "economics", "fresh", "reopen")
 TASKS = {
     LOOSE: (":runCityParkingPreparedCut", ":runCityParkingEconomicsCut",

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "scope": "Current review-only normal NPC route wiring and truthful source labels after support-boundary correction",
+  "root_draft_component_confirmed": "a1fa75d8c986990faa0d9419e6c60c52867cfe8f",
+  "authoritative_workflow_operations_blob": "a8bb32d7dcaccfb38847c785bb77c4ef5d040c02",
+  "authoritative_source_label_operations_blob": "9aefe3433b8f72602112775cf25438b57e06cdd0",
+  "patch_blob": "97d1b5c3179af5718810ed2f7e0f0e33031a1ed8",
+  "composition": {
+    "base_tree": "e68feb3d23a84e783235afe5330127ef37be8a9d",
+    "review_tree": "45e28f4fd6b66d81730eb71eef3995ad6af771df",
+    "base_non_tree_entries": 5848,
+    "review_non_tree_entries": 5850,
+    "exact_changed_paths": [
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "sha": "8f861b272743902c28c31ee1b4267fdb1aaaa282",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "sha": "139e4914d6e74a5585ee7b1f09d3a0efe5301afb",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "sha": "a1fa75d8c986990faa0d9419e6c60c52867cfe8f",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java",
+        "sha": "2863c34c4f1ff0f830c0cbf2d804d3f5bfd01c05",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+        "sha": "da1dbbe93534e6087a9128a9e5895d5c40825d25",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcNativeSpawnProvenanceObservation.java",
+        "sha": "951717665b6dcbc5a65171c0556eb795ec766497",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_npc_altar_ground_route.py",
+        "sha": "8bfe2fa1e79ef2bf025c5d0f8a6c8f0da3afd845",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/verify_npc_altar_ground_route.py",
+        "sha": "a870394459da9b3c8c49ddec4e5a726d8645207b",
+        "mode": "100644"
+      }
+    ],
+    "removed_paths": [],
+    "all_other_entries_unchanged": true
+  },
+  "composition_warning": "This is a component review tree on e68feb3d. Apply the semantic deltas/imports to root's latest draft; do not overwrite Pack's concurrent Powers collector, native transport control or other retained updates with this component tree.",
+  "approved_probe_and_parser": {
+    "java": "71fe59bfb9be1f3a1fa9f6d3925c3f84b6a763df",
+    "validator": "a870394459da9b3c8c49ddec4e5a726d8645207b",
+    "tests": "8bfe2fa1e79ef2bf025c5d0f8a6c8f0da3afd845",
+    "review_blob": "0d0e48697923fb02f91af0e308094e92aed97e3c"
+  },
+  "normal_workflow_scope": {
+    "jobs": [
+      "Powers/build-and-test",
+      "workshop/exact-workshop-preflight",
+      "workshop/windows-workshop-qualification"
+    ],
+    "separate_route_unit_steps": 3,
+    "route_unit_methods": 12,
+    "original_npc_regression_methods": 20,
+    "original_regression_source_and_commands_unchanged": true,
+    "always_require_complete_steps": 3,
+    "raw_receipt": "addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json",
+    "same_run_binding": "The standalone verifier reads the bounded original sibling fresh-world.marker.",
+    "retention_bytes": 32768,
+    "existing_upload_paths_and_days_unchanged": true,
+    "existing_native_commands_profiles_flags_conditions_permissions_and_budgets_unchanged": true,
+    "required_job_inventory_unchanged": true,
+    "pack_late_powers_collector_untouched": true
+  },
+  "metadata_fix": {
+    "fields": 6,
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "base": "71fe59bfb9be1f3a1fa9f6d3925c3f84b6a763df",
+        "proposed": "a1fa75d8c986990faa0d9419e6c60c52867cfe8f",
+        "bytes": 157049,
+        "sha256": "fb338c581b11660d57ed10a7c6b1aa91b7c1e4bf8fe57e08435554379d80a765",
+        "changed_lines": [
+          881,
+          913,
+          1335
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java",
+        "base": "d5811a93b375918a08d62f41d4cc5eee1e984fcd",
+        "proposed": "2863c34c4f1ff0f830c0cbf2d804d3f5bfd01c05",
+        "bytes": 15767,
+        "sha256": "05aeb66d4e501fabbe52455de5baf1c98fca954cd32093d5bcb1dc73706cce90",
+        "changed_lines": [
+          203
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+        "base": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+        "proposed": "da1dbbe93534e6087a9128a9e5895d5c40825d25",
+        "bytes": 9627,
+        "sha256": "9bc3d5ff98eea289bbb67d877bdd9f62558c4b76e0e25e42cef4c06e00dcd91b",
+        "changed_lines": [
+          118
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcNativeSpawnProvenanceObservation.java",
+        "base": "5d975027cf9dc83bb16e678b0020fdd1cdecca75",
+        "proposed": "951717665b6dcbc5a65171c0556eb795ec766497",
+        "bytes": 22018,
+        "sha256": "e2d23b4ce75a20d11198960e5caa273050d09e2e13047de4d1e0ad5d7ae680db",
+        "changed_lines": [
+          278
+        ]
+      }
+    ],
+    "precedence": "verified EXACT_SOURCE, otherwise GITHUB_SHA, otherwise local",
+    "reason": "Workshop checks out exact PR HEAD but the GitHub event SHA names the merge; auxiliary receipts must label the actual verified checkout.",
+    "no_global_environment_override": true,
+    "root_approved": true,
+    "strict_original_custody_cli_source_authentication_unchanged": true
+  },
+  "root_component_hash_confirmation": {
+    "blob": "a1fa75d8c986990faa0d9419e6c60c52867cfe8f",
+    "bytes": 157049,
+    "sha256": "fb338c581b11660d57ed10a7c6b1aa91b7c1e4bf8fe57e08435554379d80a765",
+    "git_blob": "a1fa75d8c986990faa0d9419e6c60c52867cfe8f",
+    "sha1": "6edd0f0e3bf67a1ea160a056833c697c758e70f2",
+    "base": "71fe59bfb9be1f3a1fa9f6d3925c3f84b6a763df",
+    "metadata_lines": 3,
+    "all_other_bytes_unchanged": true,
+    "root_draft_not_published": true
+  },
+  "current_records": [
+    {
+      "path": "docs/verification/normal-npc-ground-route/semantic-workflow-delta.json",
+      "blob": "a8bb32d7dcaccfb38847c785bb77c4ef5d040c02",
+      "bytes": 11322,
+      "sha256": "f4badfd1ba88cd6ec7706134ef0e8f2a6fbe947536dbed998f9346d62cf5c76a",
+      "git_blob": "a8bb32d7dcaccfb38847c785bb77c4ef5d040c02",
+      "sha1": "005290363af51717697150533f1f30d76d56d860"
+    },
+    {
+      "path": "docs/verification/normal-npc-ground-route/source-label-delta.json",
+      "blob": "9aefe3433b8f72602112775cf25438b57e06cdd0",
+      "bytes": 7415,
+      "sha256": "7b67d046cf9d0a14780b196de4352b7f398e1f938d70b21d95ee7813372ebb1a",
+      "git_blob": "9aefe3433b8f72602112775cf25438b57e06cdd0",
+      "sha1": "a3032e770ac3ff0315a7bcac05030709a95b93bc"
+    },
+    {
+      "path": "docs/verification/normal-npc-ground-route/normal-workflow-and-source-label.patch",
+      "blob": "97d1b5c3179af5718810ed2f7e0f0e33031a1ed8",
+      "bytes": 15620,
+      "sha256": "1ff66c72adb718ba7331109d94a62e9ae8e333078bd103d8139103ed11df4f9d",
+      "git_blob": "97d1b5c3179af5718810ed2f7e0f0e33031a1ed8",
+      "sha1": "0fbaa22dfa8af5238e6a41ce9b32eeb21d819031"
+    }
+  ],
+  "superseded_historical_records": {
+    "workflow_semantics": "71b605690daf456230e70cbab549c8a0c5f7ecc6",
+    "metadata_semantics": "c8726639474ad541f924cd59510d95a4b0ab3689",
+    "old_component_tree": "a9b34876da3c5981825a10d3ac174852700d1ec0",
+    "reason": "Those dependencies predate the observed support-probe boundary correction; workflow operations themselves are unchanged."
+  },
+  "validation": {
+    "source_hashes": true,
+    "whole_component_tree_compared": true,
+    "exact_count_semantic_operations": true,
+    "inverse_restores_base": true,
+    "all_three_current_doc_blobs_read_back": true,
+    "java_compile": false,
+    "python_tests_run": false,
+    "native_execution": false,
+    "workflow_dispatch": false,
+    "commit_created": false,
+    "ref_changed": false
+  },
+  "acceptance": "The failed a929 source remains historical; corrected route runtime and subsequent full28-source acceptance are still required. No earlier passing gate is carried forward."
+}

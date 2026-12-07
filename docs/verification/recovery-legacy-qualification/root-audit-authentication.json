@@ -1,0 +1,44 @@
+{
+  "source": {
+    "commit": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+    "tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+    "run": 47331275426,
+    "job": 145035231102,
+    "attempt": 1,
+    "branch": "diagnostic/food-credits-legacy-qualification-20261204"
+  },
+  "artifact": {
+    "id": 15841600805,
+    "name": "food-credits-native-legacy-qualification-3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+    "bytes": 406438,
+    "official_digest": "sha256:d80ce9381ed679840c456635f0a3f865fe5b920114a3d281c5e4571da54d7df5",
+    "actual_sha256": "d80ce9381ed679840c456635f0a3f865fe5b920114a3d281c5e4571da54d7df5"
+  },
+  "summary_matches_original_job_log": true,
+  "original_log_sha256": "411d107ce67d62500832ff1f579854b9e01f9e5d438e1fcdf5d30dd8f8420f30",
+  "original_log_bytes": 78499,
+  "original_gate_replays": [
+    {
+      "name": "Require all original 1122 native cases and exact Arsenal, Treasury and FirstTrial cases",
+      "exit_code": 1
+    },
+    {
+      "name": "Require the actual bounded cast-admission observation",
+      "exit_code": 0
+    },
+    {
+      "name": "Require bounded actual Rain damage and controller-call observation",
+      "exit_code": 0
+    },
+    {
+      "name": "Require the bounded original FirstTrial readiness and native-action observation",
+      "exit_code": 0
+    },
+    {
+      "name": "Original strict legacy currency verifier",
+      "exit_code": 1
+    }
+  ],
+  "full_source_acceptance": false,
+  "native_execution_performed": false
+}

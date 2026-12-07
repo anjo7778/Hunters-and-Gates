@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "kind": "independent_original_entrant_supported_detour_review",
+  "reviewed_at": "2026-12-04 16:03:33 UTC",
+  "disposition": "approved_static_only",
+  "base_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "base_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "base_fixture": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+  "review_tree": "0a5f2b89b0f06d68553cca825cea90431b42dea5",
+  "owner_manifest_blob": "6d73411210bdccee9a5eae800620fac9df2f2db0",
+  "owner_tree_proof_blob": "545d6226de747c2a5af35f4e0e5b055a759d9053",
+  "owner_patch_blob": "58ebd8d66ce6538fa15611fbddc65eb60e444e61",
+  "files": {
+    "java": {
+      "bytes": 215309,
+      "sha256": "1400e3c4b36cbe066e551e3804dab6f4ad100b580e7147e136b98e5d7404b98a",
+      "git_blob": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+      "sha1": "0174d9a04c22bededb7100a487ffb76ab45fbfe5"
+    },
+    "validator": {
+      "bytes": 19318,
+      "sha256": "504bc68caf28808587bc45a1aafa03f2ec288e5f9998381d52faa55413afe889",
+      "git_blob": "d1478d3ec695fc31e88e198464722f66a19ea8e1",
+      "sha1": "9d0fd7718798b16fd73a4c07a1564211d546a095"
+    },
+    "tests": {
+      "bytes": 11103,
+      "sha256": "cd6442e5281aaf5423cdd463b8b2b0a207fc40feafd658f7181e953d9319dbda",
+      "git_blob": "56e6cb0c045b7500c559f540989ba0ad69977e62",
+      "sha1": "a9fd69be75e4aec379cc20152d56272d4f359e44"
+    },
+    "workflow": {
+      "bytes": 35300,
+      "sha256": "1b19e6eda82e31f27142cabef35a14aa1702ef8d4a73dde5606ad787c64dd3f7",
+      "git_blob": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+      "sha1": "34acde76cbfa906fa025d9b00ae24dd3eb0fefe5"
+    }
+  },
+  "full_tree_authentication": {
+    "base": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "proposal": "0a5f2b89b0f06d68553cca825cea90431b42dea5",
+    "before_entries": 5776,
+    "after_entries": 5778,
+    "changes": [
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "before": "ef288560314d9847db9c0deee4c36704088e7bf5",
+        "after": "46501b2dc067d3c82a77a2d23e6249e11edaaceb"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "before": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+        "after": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff"
+      },
+      {
+        "path": "tests/test_npc_entrant_detour.py",
+        "before": null,
+        "after": "56e6cb0c045b7500c559f540989ba0ad69977e62"
+      },
+      {
+        "path": "tools/verify_npc_entrant_detour.py",
+        "before": null,
+        "after": "d1478d3ec695fc31e88e198464722f66a19ea8e1"
+      }
+    ],
+    "removed": []
+  },
+  "original_methods": [
+    {
+      "start": "Vec3 entrantApproach(",
+      "exact": true
+    },
+    {
+      "start": "boolean clearEntrantVolume(",
+      "exact": true
+    },
+    {
+      "start": "boolean horizontallyClearOfOriginalCore(",
+      "exact": true
+    },
+    {
+      "start": "boolean clearAltarGroundSegment(",
+      "exact": true
+    },
+    {
+      "start": "List<GroundSupport> altarGroundSupports(",
+      "exact": true
+    },
+    {
+      "start": "GroundSupport altarGroundSupport(",
+      "exact": true
+    },
+    {
+      "start": "boolean moveWithinOriginalParty(",
+      "exact": true
+    },
+    {
+      "start": "EntrantTargetCheck entrantTarget(",
+      "exact": true
+    },
+    {
+      "start": "boolean moveWithinOriginalParty(Vec3 position,boolean",
+      "exact": true
+    },
+    {
+      "start": "boolean clearAltarPlayerPoint(",
+      "exact": true
+    }
+  ],
+  "assist_body_normalization": true,
+  "new_field_declaration_review": {
+    "new_field_count": 37,
+    "new_names": [
+      "entrantDetourPath",
+      "entrantDetourTriedGoals",
+      "entrantDetourTarget",
+      "entrantDetourFall",
+      "lastEntrantDetourPlan",
+      "lastEntrantDetourFallSearch",
+      "lastEntrantDetourMove",
+      "entrantDetourMinPlan",
+      "entrantDetourMinFallSearch",
+      "entrantDetourMinMove",
+      "entrantDetourPlans",
+      "entrantDetourMoves",
+      "entrantDetourWaits",
+      "entrantDetourInvalidations",
+      "entrantDetourMaxNodes",
+      "entrantDetourMaxEdges",
+      "entrantDetourMaxProbes",
+      "entrantDetourMaxWaypoints",
+      "entrantDetourFallSearches",
+      "entrantDetourFallWindows",
+      "entrantDetourFallMaxWindows",
+      "entrantDetourFalls",
+      "entrantDetourFallsCompleted",
+      "entrantDetourFallsInvalidated",
+      "entrantDetourFallMoves",
+      "entrantDetourLevelMoves",
+      "entrantDetourMaxSegment",
+      "entrantDetourMaxFall",
+      "entrantDetourMaxFinderDisplacement",
+      "entrantDetourLogged",
+      "firstEntrantDetourPlan",
+      "lastEntrantDetourPlanFacts",
+      "firstEntrantDetourMove",
+      "lastEntrantDetourMoveFacts",
+      "firstEntrantDetourFallSearch",
+      "lastEntrantDetourFallSearchFacts",
+      "lastEntrantDetourWait"
+    ],
+    "duplicate_new_names": [],
+    "any_new_name_present_in_base": [],
+    "scope": "Explicit field declarations added by this exact patch; lexical review, not Java compilation."
+  },
+  "protected_workflow_step_blocks": [
+    {
+      "key": "uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "exact": true
+    },
+    {
+      "key": "uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "exact": true
+    },
+    {
+      "key": "uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "exact": true
+    },
+    {
+      "key": "name: Require the exact pushed source",
+      "exact": true
+    },
+    {
+      "key": "name: Verify strict NPC evidence schema regressions",
+      "exact": true
+    },
+    {
+      "key": "name: Verify bounded supported ground-route evidence regressions",
+      "exact": true
+    },
+    {
+      "key": "name: Verify bounded original entrant-approach evidence regressions",
+      "exact": true
+    },
+    {
+      "key": "name: Prepare verified native dependencies",
+      "exact": true
+    },
+    {
+      "key": "name: Run only the original fresh-world NPC acquisition",
+      "exact": true
+    },
+    {
+      "key": "name: Require the original single NPC acquisition and custody receipts",
+      "exact": true
+    },
+    {
+      "key": "name: Require original-world supported ground-route evidence",
+      "exact": true
+    },
+    {
+      "key": "name: Require original-world entrant approach diagnostics",
+      "exact": true
+    },
+    {
+      "key": "name: Require bounded original target health and native damage observations",
+      "exact": true
+    },
+    {
+      "key": "name: Require and retain exact original companion restoration observations",
+      "exact": true
+    },
+    {
+      "key": "name: Require and retain original native spawn provenance",
+      "exact": true
+    },
+    {
+      "key": "name: Require and retain bounded original entrant combat observations",
+      "exact": true
+    },
+    {
+      "key": "name: Upload bounded NPC diagnostic evidence",
+      "exact": true
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Concrete scope",
+      "finding": "The fallback runs only when the unchanged original24-position approach has actually returned null. Existing eligible targets with successful direct approaches keep their original path. This addresses the observed Ubuntu core-prism whole-sweep obstruction and makes no claim to cure the distinct Windows continuing native combat/spawn behavior."
+    },
+    {
+      "topic": "Original attack authority",
+      "finding": "entrantTarget, original current-target/native-origin checks, direct range/LOS/volume, native attack cooldown, held existing equipment and actual player.attack call remain unchanged. The full assist method normalizes byte-for-byte after removing only fallback on null and planned-path clearing on a successful direct candidate. No route endpoint authorizes an attack."
+    },
+    {
+      "topic": "Actual support and core geometry",
+      "finding": "New clearEntrantDetourSegment combines the unchanged original collision/room/readiness/pickable sweep with the unchanged clearEntrantVolume checks for actual destination and full swept box. The horizontal core exclusion matches exactly: player pickup inflation plus one additional horizontal block; height alone cannot bypass it."
+    },
+    {
+      "topic": "Bounded supported routing",
+      "finding": "Existing GroundSupport/GroundNode/GroundSearch data and actual block-collision support enumeration are reused unchanged. Plans are bounded1024nodes/8192edge candidates or probes/128waypoints and at least20ticks apart. Only same-height supported cardinal/diagonal edges are added; goals require the actual current target AABB/native interaction range but cannot authorize attacks."
+    },
+    {
+      "topic": "Current identity and revalidation",
+      "finding": "A changed target object clears cached path/tried goals. Current target geometry is rechecked at the route goal and the next actual support/step/sweep is revalidated before each move. The final horizontal mover additionally requires raidBody.getTarget()==entrantDetourTarget. The unchanged original admitted-party mover still requires the exact live loaded original NPC and party UUID."
+    },
+    {
+      "topic": "Unsupported starts",
+      "finding": "A separate core-qualified GroundFallRecovery requires a real nearest supported landing from at most16 successive one-metre windows before any movement. Its immutable finite segment plan has at most16 downward steps, each<=1m. On every turn expected actual position, actual landing support and all remaining original core-qualified sweeps are rechecked; unexpected position/support invalidates rather than silently resetting the plan."
+    },
+    {
+      "topic": "Player-only movement",
+      "finding": "All new moves call the existing moveWithinOriginalParty(...,false), preserve the original one-move-per-tick/native readiness/ticket budget, and impose tighter<=sqrt(2)m supported horizontal or<=1m vertical steps. Exact NPC position/motion/current target/AI are asserted unchanged. Pending fall completes before later custody phase0 navigation/combat; it never authorizes attacks."
+    },
+    {
+      "topic": "State/lifecycle/caps",
+      "finding": "New state is separate from original stage4 ground navigation. Goals, nodes, edges, waypoints, falls and first/last diagnostic records have fixed caps.37 new field identifiers are unique and absent from201125; new method identifiers are distinct. This lexical check is not a Java compilation claim."
+    },
+    {
+      "topic": "Receipt validation",
+      "finding": "The new16KiB newline-inclusive receipt binds exact source and regular sibling fresh-world.marker. verify_file also binds original source/marker/instance/player/finder and no-candidate count to the original entrant-approach receipt. It validates finite target/native-range goals, first/last count accounting, room/core-clear actual movement, actual support overlap/top, unchanged NPC, current target on horizontal movement, finite column/segment fall sequence and cadence."
+    },
+    {
+      "topic": "Truthful completion",
+      "finding": "The optional require-complete gate demands custody stage5 and no pending downward recovery but explicitly reports native acceptance as a separate original gate. An unused detour is allowed. Neither parsed diagnostics nor a valid movement receipt can substitute for the original failed or successful NPC custody result."
+    },
+    {
+      "topic": "Meaningful controls",
+      "finding": "The eight proposed unexecuted controls cover unused/valid supported horizontal and falling examples, safe endpoints whose diagonal sweep crosses original core exclusion, forged attack/NPC/current target, missing support/changed landing/skipped or upward fall segment, search/ray/cadence/null-return caps, pending completion, original source/marker/null count, and regular-file/byte bounds."
+    },
+    {
+      "topic": "Workflow preservation",
+      "finding": "The focused workflow adds a separate8-control module and always-run marker/source/detour gate,16KiB retention and2manifest paths. All17 protected existing blocks—including original20/17/6 modules, native command, exact custody CLI, prior observers and upload—remain byte-identical. The original30-minute two-provider job/matrix/provider source/deadlines remain unchanged."
+    }
+  ],
+  "remaining": [
+    "No Java compilation, Python execution or native run was performed in this review. Hosted compilation and real original-runtime qualification remain necessary.",
+    "The prior7c0 static review missed a timer/map field collision; that historical failure record remains intact. This new identifier check does not replace compilation.",
+    "Root owns final combination with existing three auxiliary fixture source-label corrections; this focused proposal is intentionally based on exactaa2 and does not import normal workflow changes.",
+    "No assumption is made about unretained historical target provenance or Windows spawn replenishment. That investigation is separate."
+  ],
+  "refs_changed": false,
+  "native_execution": false,
+  "full_source_acceptance": false
+}

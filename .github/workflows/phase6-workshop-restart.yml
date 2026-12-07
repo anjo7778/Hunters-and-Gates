@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   native-process-restart:
-    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance')
+    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')
     strategy:
       fail-fast: false
       matrix:

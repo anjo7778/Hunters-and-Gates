@@ -17,7 +17,7 @@ from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
 REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke",
-                   "native-city-smoke", "workshop-preflight", "workshop-restart"}
+                   "native-city-smoke", "workshop-preflight", "workshop-restart", "food-economy", "currency-economy"}
 REQUIRED = {
     "build-and-test": (
         "Require deterministic family source and generated catalogues",
@@ -148,13 +148,40 @@ REQUIRED = {
             "Independently require every original process and provider receipt",
         ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
     },
+    **{
+        f"food-economy / native-food ({profile})": (
+            "Build and test the isolated source",
+            "Exercise native crops, machines, deliveries, commerce and persistence",
+            "Require every current food GameTest",
+        ) for profile in ("all-food-mods", "food-without-society", "no-food-mods")
+    },
+    "food-economy / rendered-food": (
+        "Create, visit, buy, save and rejoin a real food district",
+        "Require current paid purchase and rendered save/rejoin evidence",
+    ),
+    **{
+        f"currency-economy / native-credits ({profile})": (
+            "Compile and test Credits accounting",
+            "Exercise the real bank, public commerce and private Gold separation",
+            "Require every Credits test and exact native bank evidence",
+            "Require food transactions with the currency profile",
+        ) for profile in ("lightman-with-society", "lightman-without-society", "lightman-phase4-services")
+    },
+    "currency-economy / rendered-credits": (
+        "Select Credits in the new-world screen, buy food, save, and rejoin",
+        "Require bank debit, unchanged System Gold and rendered persistence",
+    ),
+    "currency-economy / legacy-wallet-with-bank": (
+        "Run unchanged Phase 4 native payments with the bank and all nine food mods installed",
+        "Require the original wallet, fractions and independent bank with the exact food stack",
+    ),
 }
 NON_TEST_JOBS = {"integration-acceptance", "publish-prerelease"}
 COMPATIBILITY_REQUIRED = {
     "compatibility": (
         "Require current family sources",
         "Validate definition and transaction regression tests",
-        "Boot, tick, save and stop a disposable NeoForge server",
+        "Boot, tick, save, stop and reopen the same disposable NeoForge world",
     ),
 }
 SCOPES = {

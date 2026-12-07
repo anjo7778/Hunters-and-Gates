@@ -298,7 +298,7 @@ public final class RoadTrafficServer {
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
-            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level, auto.position(), new Vec3(target.x(),target.y(),target.z()), auto.getLookAngle(), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
+            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStopActiveVehicle(level, auto, new Vec3(target.x(),target.y(),target.z()), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
             AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
             if (stuck >= 1000 && !player&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
         }

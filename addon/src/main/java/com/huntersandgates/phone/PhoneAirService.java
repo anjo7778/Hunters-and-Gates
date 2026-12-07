@@ -5,6 +5,8 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
+import com.huntersandgates.society.WorldCurrencyLabels;
 import com.huntersandgates.transport.service.PrivateAircraftService;
 import com.huntersandgates.transport.service.PrivateAirService;
 import com.huntersandgates.transport.service.TransportService;
@@ -73,7 +75,7 @@ public final class PhoneAirService {
             case BUY_AIRCRAFT -> {
                 if(q.registration()!=null||c.state().vehicles().size()>=TransportState.MAX_VEHICLES)return null;
                 price=model.price();title="Buy · "+model.label();
-                detail=price+" gold · "+model.seats()+" seats. Native engine, initial fuel and storage. Collect here; fly with native controls.";
+                detail=price+WorldCurrencyLabels.forCurrency(" Credits · ",WorldCredits.displaysCredits(p))+model.seats()+" seats. Native engine, initial fuel and storage. Collect here; fly with native controls.";
             }
             case COLLECT_AIRCRAFT -> {
                 if(vehicle==null||vehicle.status()!=VehicleStatus.STORED||!vehicle.garage().equals(facility.id()))return null;
@@ -87,7 +89,7 @@ public final class PhoneAirService {
                 if(vehicle==null||!vehicle.garage().equals(facility.id()))return null;
                 price=PrivateAircraftService.repairQuote(p,vehicle.id());
                 if(price<1)return null;
-                title="Repair · "+model.label();detail=price+" gold · restore actual native health. Does not recreate lost components or cargo.";
+                title="Repair · "+model.label();detail=price+WorldCurrencyLabels.forCurrency(" Credits · restore actual native health. Does not recreate lost components or cargo.",WorldCredits.displaysCredits(p));
             }
             default -> {return null;}
         }

@@ -33,7 +33,7 @@ jobs:
         run: python tools/family_content.py generate --check
       - name: Validate definition and transaction regression tests
         run: python -m unittest discover -s tests -v
-      - name: Boot, tick, save and stop a disposable NeoForge server
+      - name: Boot, tick, save, stop and reopen the same disposable NeoForge world
         run: python tools/compatibility.py --output test-results --accept-eula
       - name: Publish test summary
         if: always()

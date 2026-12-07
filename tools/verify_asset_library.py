@@ -47,6 +47,8 @@ OSTEOFORGE_KEYS = {
 
 PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
 PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
+FOOD_LANGUAGE_KEYS = "asset-library/food-localization-keys.json"
+FOOD_LANGUAGE_KEYS_SHA256 = "b9db9f97f0ab36639b4934e0f7a56172e306530b3826860855cb2f6c4bb3ec14"
 
 
 def verify_osteoforge_language(root):
@@ -59,7 +61,20 @@ def verify_osteoforge_language(root):
         checked_hash(declared, PHASE6_LANGUAGE_KEYS_SHA256,
                      "Phase 6 localization key catalog integrity mismatch")
         expected.update(json.loads(declared)["keys"])
-    if len(data) > (65536 if has_phase6 else 2048):
+    food_path = root / FOOD_LANGUAGE_KEYS
+    food_model = root / PREFIX / "assets/huntersgates/models/item/hunter_breakfast.json"
+    # Bundled first-party food requires its independent catalog; deleting the
+    # catalog cannot silently downgrade the combined resource to native-only.
+    has_food = (food_path.exists() or food_path.is_symlink()
+                or food_model.exists() or food_model.is_symlink())
+    food_keys = set()
+    if has_food:
+        declared = art_bytes(root, FOOD_LANGUAGE_KEYS)
+        checked_hash(declared, FOOD_LANGUAGE_KEYS_SHA256,
+                     "Food localization key catalog integrity mismatch")
+        food_keys.update(json.loads(declared)["keys"])
+        expected.update(food_keys)
+    if len(data) > (65536 if has_phase6 else 4096 if has_food else 2048):
         raise ValueError("Oversized Osteoforge localization")
 
     def unique_keys(pairs):
@@ -76,7 +91,7 @@ def verify_osteoforge_language(root):
         raise ValueError("Invalid Osteoforge localization") from error
     if (not isinstance(values, dict) or set(values) != expected
             or any(not isinstance(value, str) or not value.strip()
-                   or len(value) > (128 if key in OSTEOFORGE_KEYS else 256) or not value.isprintable()
+                   or len(value) > (128 if key in OSTEOFORGE_KEYS or key in food_keys else 256) or not value.isprintable()
                    for key, value in values.items())):
         raise ValueError("Invalid Osteoforge localization keys or values")
     return data
@@ -179,6 +194,14 @@ PROJECT_ORIGINALS[ORIGINAL_TEXT_SOURCE] = {ORIGINAL_TEXT_PATH}
 NOTICES.update({IMMERSION_SOURCE: "Immersion-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt",
            "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
 NOTICES[ORIGINAL_TEXT_SOURCE] = "Appearance-Original.txt"
+FOOD_SOURCE = "Hunters & Gates original food resources"
+FOOD_PATHS = {PREFIX + "assets/huntersgates/models/item/" + name + ".json" for name in
+              ("edible_monster_cut", "hunter_breakfast", "high_protein_meal", "mana_infused_meal",
+               "dungeon_ration", "monster_steak", "pre_raid_feast", "coffee_beans", "coffee", "fries")}
+FOOD_PATHS.add(PREFIX + "assets/huntersgates/blockstates/coffee_crop.json")
+FOOD_PATHS.update(PREFIX + "assets/huntersgates/models/block/coffee_crop_age" + str(age) + ".json" for age in range(8))
+PROJECT_ORIGINALS[FOOD_SOURCE] = FOOD_PATHS
+NOTICES[FOOD_SOURCE] = "Food-Original.txt"
 
 
 def original_asset_allowed(record, path):

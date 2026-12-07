@@ -34,8 +34,8 @@ import net.neoforged.neoforgespi.locating.IModFile;
 /** Test-only observation of the actual packaged runtime. Never installs a mod,
  * changes a world/owner, loads a chunk or substitutes a loose proof receipt. */
 public final class NativeParkingPackagedRuntime {
-    public static final String LOOSE="pack-cities-transport-society-city-provider-preview-no-tacz";
-    public static final String PACKAGED="pack-cities-transport-society-city-provider-packaged-no-tacz";
+    public static final String LOOSE="pack-cities-transport-society-city-provider-preview-no-food-mods-no-currency-mod-preserve-baseline-no-tacz";
+    public static final String PACKAGED="pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz";
     private static final String PROPERTY="huntersgates.cityParkingRuntimeProfile";
     private static final String PRESET="huntersgates_city_provider:parking_pilot";
     private static final String PROVIDER="huntersgates_city_provider";

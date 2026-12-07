@@ -25,9 +25,10 @@ if (addonDependencies.schema != 1 || addonDependencies.minecraft != minecraft_ve
 }
 def allMods = new ArrayList(lockedPack.mods)
 allMods.addAll(lockedPack.external_runtime ?: [])
+def dependencyIdentity = { mod -> mod.projectID != null ? 'curseforge:' + mod.projectID : 'modrinth:' + mod.modrinthProjectID }
 addonDependencies.mods.each { mod ->
-    def existing = allMods.find { it.projectID == mod.projectID }
-    if (existing != null && ['filename', 'url', 'sha256', 'size', 'side', 'fileID', 'runtimeGroup', 'sourceArtifact', 'compatibilityPatch']
+    def existing = allMods.find { dependencyIdentity(it) == dependencyIdentity(mod) }
+    if (existing != null && ['filename', 'url', 'sha256', 'size', 'side', 'fileID', 'runtimeGroup', 'sourceArtifact', 'compatibilityPatch', 'modId', 'modVersion', 'modrinthProjectID', 'modrinthVersionID']
             .any { field -> existing[field] != mod[field] }) {
         throw new GradleException("Pack and addon dependency locks disagree: ${mod.name}")
     }
@@ -76,7 +77,28 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
-// Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
+// Separate opt-in fixture. Never modifies the managed pack or its delivery pins.
+def foodRuntime = providers.gradleProperty('foodRuntime').map { it.toBoolean() }.getOrElse(false)
+// Dedicated food CI can exercise every food regression without loading the
+// unrelated native suites. This is independent of optional food-mod presence.
+def foodTestsOnly = providers.gradleProperty('foodTestsOnly').map { it.toBoolean() }.getOrElse(false)
+def currencyRuntime = providers.gradleProperty('currencyRuntime').map { it.toBoolean() }.getOrElse(false)
+def currencyTestsOnly = providers.gradleProperty('currencyTestsOnly').map { it.toBoolean() }.getOrElse(false)
+def focusedEconomyTests = foodTestsOnly || currencyTestsOnly
+def foodHeap = providers.gradleProperty('foodHeap').getOrElse('2G')
+if (!(foodHeap ==~ /[1-9][0-9]*[mMgG]/)) throw new GradleException('Invalid food fixture heap size.')
+def foodLock = new JsonSlurper().parse(file('food-test.lock.json'))
+if (foodLock.schema != 1 || foodLock.integrationAllowed != false ||
+        foodLock.purpose != 'isolated-food-development-only' || foodLock.minecraft != minecraft_version ||
+        foodLock.neoforge != neo_version) throw new GradleException('Invalid isolated food fixture lock.')
+def foodMods = foodRuntime ? foodLock.mods : []
+// The exact currency test pin must match the reviewed runtime dependency.
+def currencyLock = new JsonSlurper().parse(file('currency-test.lock.json'))
+if (currencyLock.schema != 1 || currencyLock.integrationAllowed != false ||
+        currencyLock.purpose != 'isolated-currency-development-only' || currencyLock.minecraft != minecraft_version ||
+        currencyLock.neoforge != neo_version) throw new GradleException('Invalid isolated currency fixture lock.')
+// Retain the independently checked read-only currency trial. Loading the
+// reviewed production pin is controlled separately by currencyRuntime.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
 def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
 def currencyHash = providers.gradleProperty('currencyCandidateSha256').getOrElse('')
@@ -96,9 +118,6 @@ if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-
     throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')
 }
 if (currencyCandidate && taczCandidate != null) throw new GradleException('Keep the two optional runtime trials isolated.')
-def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
-        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
-        (withoutSociety ? 'gametest-without-society' : 'gametest-world')
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -130,20 +149,56 @@ if (cityTerrainCandidate != null) {
             throw new GradleException('City terrain candidate lacks the exact original/modified source identity.')
     }
 }
-def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
-        (cityRuntime ? '-cities' : '-no-cities') +
-        (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
 }
+// Loading Lightman is independent of choosing a world's monetary authority.
+// Baseline Phase 4 tests retain their original native wallet. Focused tests
+// explicitly create disposable Credits worlds; no existing world is migrated.
+def currencyBackend = providers.gradleProperty('currencyBackend').getOrElse(
+        currencyTestsOnly ? 'lightmanscurrency' : foodTestsOnly ? 'builtin' : 'preserve')
+if (!(currencyBackend in ['preserve', 'legacy', 'builtin', 'lightmanscurrency']))
+    throw new GradleException('Unknown currencyBackend test selection.')
+if (currencyBackend == 'lightmanscurrency' && !currencyRuntime)
+    throw new GradleException('The explicit bank backend requires -PcurrencyRuntime=true.')
+def phase4CurrencyTests = currencyTestsOnly && fullPackRuntime && cityRuntime && transportRuntime && !withoutSociety
+// Explicit candidate trials keep their established disposable worlds separate
+// from the focused food/Credits fixtures and the unchanged baseline worlds.
+if ((currencyCandidate || taczCandidate != null) &&
+        (foodRuntime || foodTestsOnly || currencyRuntime || currencyTestsOnly))
+    throw new GradleException('Keep optional candidate trials separate from food and currency runtime fixtures.')
+def gameTestDirectory = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
+        currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
+        currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
+// NeoForge discovers compiled holders, so every selected runtime must retain
+// its own output directory, including absent mods and focused economy tests.
+def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
+        (cityRuntime ? '-cities' : '-no-cities') +
+        (transportRuntime ? '-transport' : '-no-transport') +
+        (withoutSociety ? '-no-society' : '-society') +
+        (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') +
+        (cityTerrainCandidate != null ? '-tellus-terrain' : '') +
+        (foodRuntime ? '-food-mods' : '-no-food-mods') +
+        (currencyRuntime ? '-currency-mod' : '-no-currency-mod') + '-' + currencyBackend +
+        (currencyTestsOnly ? '-currency-tests' : foodTestsOnly ? '-food-tests' : '-baseline') +
+        (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+def focusedClasses = 'gameTest-' + gameTestProfile
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
-    (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport') &&
+    (fullPackRuntime || it.projectID != null && requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport' || currencyRuntime && it.runtimeGroup == 'currency' || foodRuntime && it.runtimeGroup == 'food') &&
             (it.runtimeGroup != 'cities' || cityRuntime) &&
             (it.runtimeGroup != 'transport' || transportRuntime) &&
+            (it.runtimeGroup != 'currency' || currencyRuntime) &&
+            (it.runtimeGroup != 'food' || foodRuntime) &&
             !(withoutSociety && it.projectID == 1686831)
+}
+def fixtureFoodMods = foodMods.findAll { food -> !runtimeMods.any { it.filename == food.filename } }
+foodMods.each { food ->
+    def reviewed = allMods.find { it.runtimeGroup == 'food' && it.modId == food.modId }
+    if (reviewed == null || ['filename', 'url', 'sha256', 'size', 'side', 'modId', 'modVersion'].any { reviewed[it] != food[it] })
+        throw new GradleException('The food fixture and reviewed runtime artifact must match exactly: ' + food.modId)
 }
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
 def epicFight = allMods.find { it.projectID == 405076 }
@@ -160,13 +215,16 @@ if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
 def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
                            recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
-def cityParkingPackagedProfile = 'pack-cities-transport-society-city-provider-packaged-no-tacz'
+def cityParkingPackagedProfile = 'pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz'
 def cityParkingPackagedProfiles = [prepared: 'CityParkingPackagedPreparedCut', economics: 'CityParkingPackagedEconomicsCut',
                                   recovered: 'CityParkingPackagedNative', reopen: 'CityParkingPackagedNativeReopen']
 
 if (cityProviderPreviewEnabled) runtimeMods = runtimeMods.findAll { it.projectID != 269024 }
 
 def parCool = allMods.find { it.projectID == 482378 }
+def lightmanCurrency = allMods.find { it.projectID == 472521 }
+if (lightmanCurrency == null || ['filename', 'url', 'sha256', 'size', 'side'].any { lightmanCurrency[it] != currencyLock.mods[0][it] })
+    throw new GradleException('The currency fixture and reviewed runtime artifact must match exactly.')
 if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == null || lostCities == null || parCool == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
     throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
 }
@@ -182,6 +240,18 @@ sourceSets {
         java.srcDir 'src/nativeTestSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
+        if (focusedEconomyTests) {
+            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java'
+            if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
+            // A separate output prevents a prior full-suite compile from
+            // leaving discoverable non-food test classes on this runtime path.
+            output.resourcesDir = layout.buildDirectory.dir('resources/' + focusedClasses).get().asFile
+        } else {
+            java.exclude '**/Food*GameTests.java', '**/Credits*GameTests.java'
+        }
+        if (!phase4CurrencyTests) java.exclude '**/CreditsPhase4GameTests.java'
+        if (!currencyRuntime || focusedEconomyTests || withoutSociety || !(currencyBackend in ['preserve', 'legacy']))
+            java.exclude '**/LegacyCurrency*GameTests.java'
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
@@ -249,6 +319,30 @@ sourceSets {
         java.srcDir 'src/nativeTestSupport/java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
+    }
+}
+
+if (focusedEconomyTests) {
+    tasks.named('compileGameTestJava', JavaCompile).configure {
+        destinationDirectory.set(layout.buildDirectory.dir('classes/java/' + focusedClasses))
+    }
+    sourceSets.gameTest.output.classesDirs.setFrom(layout.buildDirectory.dir('classes/java/' + focusedClasses))
+    sourceSets.gameTest.output.classesDirs.builtBy(tasks.named('compileGameTestJava'))
+}
+tasks.named('processGameTestResources', ProcessResources).configure {
+    inputs.property 'foodTestsOnly', foodTestsOnly
+    inputs.property 'currencyTestsOnly', currencyTestsOnly
+    if (focusedEconomyTests) {
+        // The focused source set intentionally omits unrelated test-only
+        // instrumentation. Keep every declared test mixin config valid and empty;
+        // production mod mixins are untouched.
+        doLast {
+            fileTree(sourceSets.gameTest.output.resourcesDir).matching { include '*.mixins.json' }.files.each { config ->
+                def document = new JsonSlurper().parse(config)
+                ['mixins', 'client', 'server'].each { side -> if (document.containsKey(side)) document[side] = [] }
+                config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(document)) + '\n'
+            }
+        }
     }
 }
 
@@ -438,9 +532,15 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.roadHandlingSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            systemProperty 'huntersgates.foodTestsOnly', foodTestsOnly.toString()
+            systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
+            systemProperty 'huntersgates.currencyTestsOnly', currencyTestsOnly.toString()
+            systemProperty 'huntersgates.phase4CurrencyTests', phase4CurrencyTests.toString()
             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
-            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         }
         godAcquisitionGameTest {
             type = 'gameTestServer'
@@ -487,6 +587,16 @@ neoForge {
                 systemProperty 'huntersgates.shaderSmokeSize', selectedShader.size.toString()
             }
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
+        }
+        foodClientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('food-client-test-world').get().asFile
+            systemProperty 'huntersgates.foodSmoke', 'true'
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
+            programArguments.addAll('--username', 'HG_Food_Test', '--width', '960', '--height', '540')
         }
         cityClientSmoke {
             client()
@@ -569,6 +679,7 @@ neoForge {
         configureEach {
             if (cityProviderPreviewEnabled && !name.startsWith('cityParkingPackaged')) loadedMods.add(mods.huntersgates_city_provider)
             logLevel = org.slf4j.event.Level.INFO
+            if ((foodRuntime || currencyTestsOnly) && !(cityRuntime && transportRuntime)) jvmArguments.addAll('-Xmx' + foodHeap, '-XX:ActiveProcessorCount=2')
         }
     }
 }
@@ -597,6 +708,8 @@ dependencies {
     cityParkingPackagedRuntimeRuntimeOnly files(runtimeMods.findAll { it.projectID != 269024 }.collect { file(".runtime-libs/${it.filename}") })
     cityParkingPackagedRuntimeRuntimeOnly files(providerPins.collect { file(".runtime-libs/${it.filename}") })
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
+    fixtureFoodMods.each { mod -> localRuntime files(".food-test-libs/${mod.filename}") }
+    compileOnly files(".runtime-libs/${lightmanCurrency.filename}")
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -612,7 +725,13 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
                     ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
                 throw new GradleException('Isolated LC candidate integrity mismatch.')
         }
-        (runtimeMods + [hunterSociety, slrDungeons, lostCities, parCool] + transportMods).unique { it.projectID }.each { mod ->
+        fixtureFoodMods.each { mod ->
+            def artifact = file(".food-test-libs/${mod.filename}")
+            if (!artifact.isFile() || artifact.length() != mod.size ||
+                    MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != mod.sha256)
+                throw new GradleException("Isolated food artifact missing or changed: ${mod.filename}. Run tools/prepare_food_test.py.")
+        }
+        (runtimeMods + [hunterSociety, slrDungeons, lostCities, parCool, lightmanCurrency] + transportMods).unique { dependencyIdentity(it) }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
                 throw new GradleException("Missing ${mod.filename}. Run python tools/fetch_addon_dependencies.py" +
@@ -672,15 +791,41 @@ def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
     }
 }
 
+def prepareCurrencyEnvironment = { File directory, String selectedBackend = currencyBackend ->
+    if (currencyRuntime) {
+        def manifest = new JsonSlurper().parse(file('currency-config/manifest.json'))
+        if (manifest.schema != 1 || manifest.modId != 'lightmanscurrency' || manifest.modVersion != '1.21-2.3.0.6'
+                || manifest.backendSelection != 'preserve-saved-world-authority'
+                || (manifest.files.keySet() as Set) != (['config/lightmanscurrency-common.txt',
+                    'config/lightmanscurrency-server.txt', 'config/lightmanscurrency/MasterCoinList.json'] as Set))
+            throw new GradleException('Invalid production currency configuration manifest.')
+        manifest.files.each { name, hash ->
+            def source = file('currency-config/' + name)
+            if (!source.isFile() || MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() != hash)
+                throw new GradleException('Currency configuration hash mismatch: ' + name)
+            def target = directory.toPath().resolve(name).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Currency configuration escaped test directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+    def selection = new File(directory, 'defaultconfigs/huntersgates-currency-server.toml')
+    selection.parentFile.mkdirs()
+    selection.text = '# Explicit disposable test selection; production preserves saved world authority.\n[worldCurrency]\nbackend = "' + selectedBackend + '"\n'
+}
+
 def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     dependsOn verifyTaczCandidate
     doLast {
-        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
+        def directory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'food-runtime.json').delete()
+        new File(directory, 'currency-runtime.json').delete()
+        new File(directory, 'legacy-currency-runtime.json').delete()
         new File(directory, 'family-evidence.json').delete()
         delete new File(directory, 'terrain-evidence')
         new File(directory, 'server.properties').text =
@@ -697,6 +842,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
                 target.toFile().bytes = source.bytes
             }
         }
+        prepareCurrencyEnvironment(directory)
     }
 }
 
@@ -946,7 +1092,7 @@ def generateClientSlrArtPack = tasks.register('generateClientSlrArtPack', Exec) 
     dependsOn verifyPinnedDependencies
     workingDir rootProject.projectDir.parentFile
     inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
-            file('../pack.lock.json'), file('dependencies.lock.json')
+            file('../tools/packlib.py'), file('../pack.lock.json'), file('dependencies.lock.json')
     inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
     outputs.dir layout.buildDirectory.dir('slr-art-fixture')
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
@@ -972,7 +1118,8 @@ def generateClientCombatArtPacks = tasks.register('generateClientCombatArtPacks'
     dependsOn verifyPinnedDependencies
     workingDir rootProject.projectDir.parentFile
     inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
-            file('../visuals/generate_combat_compat_packs.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+            file('../visuals/generate_combat_compat_packs.py'), file('../tools/packlib.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
     inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
     outputs.dir layout.buildDirectory.dir('combat-art-fixture')
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
@@ -1001,6 +1148,7 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         def directory = layout.buildDirectory.dir(smokeDirectory).get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         copy {
             from layout.buildDirectory.dir('city-pack-fixture')
             include 'HG-City-Architecture.zip', 'HG-City-Roads.zip'
@@ -1094,6 +1242,18 @@ def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
             'tools/family_content.py', 'generate', '--check'
 }
 
+def prepareFoodClientEnvironment = tasks.register('prepareFoodClientEnvironment') {
+    doLast {
+        if (!foodRuntime) throw new GradleException('Food client fixture requires -PfoodRuntime=true.')
+        def directory = layout.buildDirectory.dir('food-client-test-world').get().asFile
+        directory.mkdirs()
+        delete new File(directory, 'food-evidence')
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        prepareCurrencyEnvironment(directory)
+    }
+}
+tasks.named('runFoodClientSmoke').configure { dependsOn prepareFoodClientEnvironment }
+
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
     group = 'verification'
     description = 'Prepares only the isolated optional city-generation client fixture.'
@@ -1102,6 +1262,7 @@ def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') 
         def directory = layout.buildDirectory.dir('city-test-world').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1127,6 +1288,7 @@ def prepareModernSmokeEnvironment = tasks.register('prepareModernSmokeEnvironmen
         def directory = layout.buildDirectory.dir('modern-test-world').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:5\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1152,6 +1314,7 @@ tasks.named('runModernClientSmoke').configure { dependsOn prepareModernSmokeEnvi
             def directory = layout.buildDirectory.dir('modern-order-' + providers.gradleProperty('modernSeed').getOrElse('24') + '-' + direction).get().asFile
             delete directory
             directory.mkdirs()
+            prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
             new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:5\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
             lockedPack.overrides.each { name, expectedHash ->
                 if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1177,6 +1340,7 @@ def prepareModernTerrainCalibration = tasks.register('prepareModernTerrainCalibr
         def directory = layout.buildDirectory.dir('modern-terrain-calibration').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory)
         new File(directory, 'eula.txt').text = 'eula=true\n'
         new File(directory, 'server.properties').text =
                 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
@@ -1204,6 +1368,7 @@ def prepareCityTerrainAuditEnvironment = tasks.register('prepareCityTerrainAudit
         def directory = layout.buildDirectory.dir('city-audit-world').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1229,6 +1394,7 @@ tasks.named('runCityTerrainAudit').configure { dependsOn prepareCityTerrainAudit
             def directory = layout.buildDirectory.dir('city-order-control-' + direction).get().asFile
             delete directory
             directory.mkdirs()
+            prepareCurrencyEnvironment(directory)
             new File(directory, 'eula.txt').text = 'eula=true\n'
             new File(directory, 'server.properties').text =
                     'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
@@ -1438,7 +1604,8 @@ def prepareCityParkingPackagedEnvironment = tasks.register('prepareCityParkingPa
     outputs.upToDateWhen { false }
     doLast {
         if (!cityProviderPackaged || cityProviderPreviewEnabled || !fullPackRuntime || !cityRuntime || !transportRuntime
-                || withoutSociety || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null || !cityPreviewRun)
+                || withoutSociety || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null
+                || foodRuntime || focusedEconomyTests || currencyRuntime || currencyBackend != 'preserve' || !cityPreviewRun)
             throw new GradleException('Packaged parking requires its explicit original full runtime, source-bound artifacts and fresh run label.')
         def launches = new LinkedHashMap<String, Object>()
         cityParkingPackagedProfiles.each { phase, suffix ->

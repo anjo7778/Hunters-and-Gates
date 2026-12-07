@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "kind": "review_only_normal_npc_entrant_observation_workflow_wiring",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_tree": "3eee4afc8a466dde086120988c4cd6fafd7f9949",
+  "proposal_tree": "edd99fee3e5064535629b59be2a652ae2c893a5d",
+  "base_entries": 5862,
+  "entries": 5862,
+  "changed": [
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "prior": "8f861b272743902c28c31ee1b4267fdb1aaaa282",
+      "sha": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "prior": "092345d0bd62e9da0dd01081e2628e6c0fe77bac",
+      "sha": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "removed": [],
+  "required_source": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "481976c1435743c23d60664b4ca18d132f205415",
+    "tools/verify_npc_entrant_approach.py": "43fbf7e365fc15675bbbbe8735e10bc743a0f852",
+    "tests/test_npc_entrant_approach.py": "aa7276126cceeafd2015269342c10c44e08024f9"
+  },
+  "tree_elements": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15922419bb060d6b3be534fc341ea484b3cce1ad"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "base": {
+        "bytes": 19181,
+        "sha256": "8ae28f944cb5794903522a0ba0c7c33cc43e4fbc3bb3d04baf271f644f4dfae9",
+        "git_blob": "092345d0bd62e9da0dd01081e2628e6c0fe77bac",
+        "sha1": "ac226f9f38df5fcab953efc06175c7f25089e1ac"
+      },
+      "candidate": {
+        "bytes": 19854,
+        "sha256": "78a7ad020e254b5e0b3c3cd5db8cee2f6636dd630bad94cfc59fd263ff2f9a7d",
+        "git_blob": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+        "sha1": "61d43eb33dfeec8fcef4b22de4dca595021fb583"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "base": {
+        "bytes": 20421,
+        "sha256": "2181d0b20c15575b410c5bbdc2c203206c32b65fa4e42d5b09d1b9736b24384c",
+        "git_blob": "8f861b272743902c28c31ee1b4267fdb1aaaa282",
+        "sha1": "37272e5d6ecdec7796e8f86f8656b137b0be7bff"
+      },
+      "candidate": {
+        "bytes": 21831,
+        "sha256": "45dbf1c2253a127f632469140df02378c68b7c10644f4d12a56aeafd8bb6e5b3",
+        "git_blob": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+        "sha1": "583c638150397003b4bfc9339786b2b0ad685688"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 9006,
+    "sha256": "325b58f31692b66846ebc800cde0b2b99f86e859043184eef8d728817d8026d3",
+    "git_blob": "583f9eabd22ff12f3841996e5199c2a2fa40287f",
+    "sha1": "9c697b92a3b9106206dd03407fdce8884aeb46dd"
+  },
+  "semantic_operations": [
+    {
+      "file": "powers",
+      "label": "Include standalone entrant reader in PR path filter",
+      "old": "      - 'tools/verify_npc_altar_ground_route.py'\n",
+      "new": "      - 'tools/verify_npc_altar_ground_route.py'\n      - 'tools/verify_npc_entrant_approach.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Include standalone entrant reader in PR path filter",
+      "old": "      - 'tools/verify_npc_altar_ground_route.py'\n",
+      "new": "      - 'tools/verify_npc_altar_ground_route.py'\n      - 'tools/verify_npc_entrant_approach.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Include standalone entrant control module in PR path filter",
+      "old": "      - 'tests/test_npc_altar_ground_route.py'\n",
+      "new": "      - 'tests/test_npc_altar_ground_route.py'\n      - 'tests/test_npc_entrant_approach.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Add separate six-control entrant module after unchanged route controls",
+      "old": "      - name: Verify supported NPC ground-route evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v\n",
+      "new": "      - name: Verify supported NPC ground-route evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v\n      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add separate Linux entrant control module",
+      "old": "      - name: Verify supported NPC ground-route evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v\n",
+      "new": "      - name: Verify supported NPC ground-route evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v\n      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add separate Windows entrant control module",
+      "old": "      - name: Verify supported NPC ground-route evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "new": "      - name: Verify supported NPC ground-route evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Verify original NPC entrant-approach evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Add always-run entrant diagnostic CLI bound to Powers actual merge/source",
+      "old": "      - name: Require complete original-world NPC ground-route evidence\n        if: always()\n        run: >-\n          python -B tools/verify_npc_altar_ground_route.py\n          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json\n          --source-sha \"${{ github.sha }}\" --require-complete\n",
+      "new": "      - name: Require complete original-world NPC ground-route evidence\n        if: always()\n        run: >-\n          python -B tools/verify_npc_altar_ground_route.py\n          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json\n          --source-sha \"${{ github.sha }}\" --require-complete\n      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"${{ github.sha }}\"\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add always-run entrant diagnostic CLI bound to Linux exact head",
+      "old": "      - name: Require complete original-world NPC ground-route evidence\n        if: always()\n        run: >-\n          python -B tools/verify_npc_altar_ground_route.py\n          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json\n          --source-sha \"$EXACT_SOURCE\" --require-complete\n",
+      "new": "      - name: Require complete original-world NPC ground-route evidence\n        if: always()\n        run: >-\n          python -B tools/verify_npc_altar_ground_route.py\n          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json\n          --source-sha \"$EXACT_SOURCE\" --require-complete\n      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$EXACT_SOURCE\"\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add always-run entrant diagnostic CLI bound to Windows exact head",
+      "old": "      - name: Require complete original-world NPC ground-route evidence\n        if: always()\n        run: >-\n          python -B tools/verify_npc_altar_ground_route.py\n          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json\n          --source-sha \"$env:EXACT_SOURCE\" --require-complete\n",
+      "new": "      - name: Require complete original-world NPC ground-route evidence\n        if: always()\n        run: >-\n          python -B tools/verify_npc_altar_ground_route.py\n          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json\n          --source-sha \"$env:EXACT_SOURCE\" --require-complete\n      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$env:EXACT_SOURCE\"\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Retain one fixed original entrant receipt per acquisition job",
+      "old": "              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',\n",
+      "new": "              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',\n              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Apply existing bounded copier with16KiB entrant limit",
+      "old": "                       'npc-altar-ground-route-observation.json': 32 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "new": "                       'npc-altar-ground-route-observation.json': 32 * 1024,\n                       'npc-entrant-approach-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Retain one fixed original entrant receipt per acquisition job",
+      "old": "              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',\n",
+      "new": "              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',\n              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',\n",
+      "expected_count": 2
+    },
+    {
+      "file": "workshop",
+      "label": "Apply existing bounded copier with16KiB entrant limit",
+      "old": "                       'npc-altar-ground-route-observation.json': 32 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "new": "                       'npc-altar-ground-route-observation.json': 32 * 1024,\n                       'npc-entrant-approach-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "expected_count": 2
+    }
+  ],
+  "proof": {
+    "exact_reversal_to_both_bases": true,
+    "unchanged_old_step_blocks": 58,
+    "changed_old_steps": "Only the three existing bounded NPC receipt collectors; one fixed filename and16KiB cap each.",
+    "new_steps": "Separate six-control unit module and always-run diagnostic CLI in each of the existing three NPC jobs.",
+    "jobs_and_budgets_unchanged": true,
+    "original_custody_cli_and_route_require_complete_unchanged": true,
+    "original_twenty_and_twelve_control_commands_unchanged": true,
+    "protected_workflows": [
+      {
+        "file": "powers",
+        "job": "native-staff",
+        "byte_identical": true
+      },
+      {
+        "file": "powers",
+        "job": "client-smoke",
+        "byte_identical": true
+      },
+      {
+        "file": "powers",
+        "job": "city-smoke",
+        "byte_identical": true
+      },
+      {
+        "file": "powers",
+        "job": "modern-smoke",
+        "byte_identical": true
+      },
+      {
+        "file": "powers",
+        "job": "food-economy",
+        "byte_identical": true
+      },
+      {
+        "file": "powers",
+        "job": "currency-economy",
+        "byte_identical": true
+      },
+      {
+        "file": "powers",
+        "job": "build-and-test",
+        "original_step_count": 28,
+        "unchanged_steps": [
+          {
+            "name": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6",
+            "bytes": 153,
+            "sha256": "28e050d31af7515094e6d5161939ddd5992340f0ec7e74b60d0303b7ce27ba3e"
+          },
+          {
+            "name": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+            "bytes": 128,
+            "sha256": "386be9743c064e683a5c46f8c94c9f3362e1512ae1144e2033a97780b8e59384"
+          },
+          {
+            "name": "Validate exact release branch and addon version",
+            "bytes": 184,
+            "sha256": "3867bc2893c88cb36713bccc6fc3db65dd65a160e051cc7054bd3d8c226b4e86"
+          },
+          {
+            "name": "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+            "bytes": 154,
+            "sha256": "f08059aacb05f5fbfd308876e53a7311f6a23a89aae75a43ea6cc6928b173304"
+          },
+          {
+            "name": "Enforce family contribution ownership",
+            "bytes": 846,
+            "sha256": "9595e94b8a9f3f9ddb4c47867001fa6d47647803d1502e9285f499fdfbe660b0"
+          },
+          {
+            "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+            "bytes": 238,
+            "sha256": "4bc7c48195fec7fef7ec2db5a82abc1c5082413c0cbaad90d68bf69bd9ed479a"
+          },
+          {
+            "name": "Require deterministic family source and generated catalogues",
+            "bytes": 136,
+            "sha256": "4a9afd4599bd9ee8fa178d67d480b87537fdca56352b85a8a26a84c5f1c69e37"
+          },
+          {
+            "name": "Validate pack definition",
+            "bytes": 92,
+            "sha256": "54e5fa82eb453e21157998fc86a76789cf6a13bc3b7f77013f3abc2a96193304"
+          },
+          {
+            "name": "Verify NPC acquisition evidence negative controls",
+            "bytes": 147,
+            "sha256": "c912179365766ee24c9e86df6091b5a81f7ee452c0b2178e9341964d79ea079a"
+          },
+          {
+            "name": "Verify supported NPC ground-route evidence controls",
+            "bytes": 156,
+            "sha256": "1cc1888bc4f66f8224a1518eaaa66994fe6daead81e72c01c08ac998da48648a"
+          },
+          {
+            "name": "Prepare verified native dependencies",
+            "bytes": 117,
+            "sha256": "198824dc61116a783596fbfb164f73e16083d2df02f4f304d2744dbb32a60459"
+          },
+          {
+            "name": "Audit exact native gate and Forgeworks resource contracts",
+            "bytes": 131,
+            "sha256": "8c5e275d01edd93e509612fd15369617e9c065bc45b115b160df90c273865388"
+          },
+          {
+            "name": "Verify asset permissions, source hashes and required notices",
+            "bytes": 125,
+            "sha256": "db964e84fa9103edb0e25711525bb241eefc055feb43fcafd62679cc2d0a0884"
+          },
+          {
+            "name": "Build addon and run unit tests",
+            "bytes": 161,
+            "sha256": "0530a2865687b7700984dcd010443d777bcb0a6588f84e3c68823163b30b7c44"
+          },
+          {
+            "name": "Test native System integration in a disposable game world",
+            "bytes": 182,
+            "sha256": "77c7799d4952cbd479bfe2e2e8f19443af319da9d6dd7ea263df10db7d95b7e3"
+          },
+          {
+            "name": "Earn the authentic God discovery in a separate always-fresh native world",
+            "bytes": 205,
+            "sha256": "6274c70b76652aae54d857e7b184565ab82ff9a5d1f3a21b852bd65fbaa344f9"
+          },
+          {
+            "name": "Require exactly one genuine God acquisition and original saved receipts",
+            "bytes": 233,
+            "sha256": "3897f2638cbc54b775d28f850cfccc7628d2e93955c2c66274cc37aec9f568f8"
+          },
+          {
+            "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+            "bytes": 269,
+            "sha256": "1fe13c55e005e485d66f3488bf5420b199d457f7aebef77d7f18cf5e40e29ff1"
+          },
+          {
+            "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+            "bytes": 247,
+            "sha256": "40372b0a47283c55372fd5cffab8d8f869ede9133d82534c147cf62b01dc168f"
+          },
+          {
+            "name": "Require complete original-world NPC ground-route evidence",
+            "bytes": 323,
+            "sha256": "bf0f32897f80d09d21cde8e04d481b67e0addb648e96aaf85f5cc8f8923add17"
+          },
+          {
+            "name": "Verify player powers with optional Hunter Society absent",
+            "bytes": 203,
+            "sha256": "1d695d86b61d61e4a01d2f89c832631e1d438db5259e006447a7503f7006afff"
+          },
+          {
+            "name": "Collect scrubbed test evidence",
+            "bytes": 117,
+            "sha256": "094d8feb2f61a83cd01d1d17403ee70689baa237bdba7664a88ace5044efe871"
+          },
+          {
+            "name": "Retain bounded native observations from completed profiles",
+            "bytes": 1784,
+            "sha256": "df67c42a7bd05306630efefecff2dc4c4e1510eba75fb8ea9a353f1d78b210a9"
+          },
+          {
+            "name": "Package verified first-party addon and checksums",
+            "bytes": 149,
+            "sha256": "8955a5b8bbbd5d202039c10f665f62c9e790dbae952deaf81e7557623021f3bc"
+          },
+          {
+            "name": "Retain bounded native Treasury receipts",
+            "bytes": 2776,
+            "sha256": "48b1c0347a65639f0e073c970825621ed4376733a7f1ab0210b67e92fd0b62c5"
+          },
+          {
+            "name": "Upload addon",
+            "bytes": 299,
+            "sha256": "6290cd1153830964db4adaa66f83759dd2fc6160f6162d2ca1fea15a9def36e7"
+          },
+          {
+            "name": "Upload test results",
+            "bytes": 313,
+            "sha256": "274ee7188671ceddced87f4b5db1a1bbc0a5e7cd9cf7ffe9b6c572462852cb28"
+          }
+        ],
+        "changed_steps": [
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "bytes": 4640,
+            "sha256": "4f305da336593f431a8f484bd5db24f3ff786d5cbfe6b75ddba744ec2b69e9d3"
+          }
+        ],
+        "new_steps": [
+          {
+            "name": "Verify original NPC entrant-approach evidence controls",
+            "bytes": 157,
+            "sha256": "b1287445410328e1263ddbfb4559f04abdf219dbde053b1ef6065edc99daea6e",
+            "git_blob": "3dc7840914f6770b6f03595962e930e61c986d1e",
+            "sha1": "235b7ff79efea2e2247358ba79f3f43bc51f686f"
+          },
+          {
+            "name": "Require original-world NPC entrant approach diagnostics",
+            "bytes": 298,
+            "sha256": "d58fedcbdc2b40b57888ffd505d0f31d545ef2f002d95b14e48a7d3be6aea9e7",
+            "git_blob": "b05239dcada030a3ad0b676bda0881036dfe3bbb",
+            "sha1": "1e453bb6fa57e1df14c1bd89a0e9351867994f89"
+          }
+        ]
+      },
+      {
+        "file": "powers",
+        "job": "publish-prerelease",
+        "byte_identical": true
+      },
+      {
+        "file": "workshop",
+        "job": "exact-workshop-preflight",
+        "original_step_count": 18,
+        "unchanged_steps": [
+          {
+            "name": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "bytes": 180,
+            "sha256": "1a8218a06249c09729cc2d933e32539114a9d0d1de459f9e0f0a99be224b3aac"
+          },
+          {
+            "name": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "bytes": 123,
+            "sha256": "ff9cc0500b32980d204a5f44a3447b552ee27513c4738272911baf98947234a5"
+          },
+          {
+            "name": "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "bytes": 149,
+            "sha256": "22377c5c5ac722261de0e4d0952b64174c098178cb253d2cdc16c6b3b99780f6"
+          },
+          {
+            "name": "Verify exact checkout and diagnostic test gate",
+            "bytes": 377,
+            "sha256": "c5140feb16ee9210026679a7b1bb59da65dd2f9015b8ede5781e0a4b9435e5e2"
+          },
+          {
+            "name": "Verify supported NPC ground-route evidence controls",
+            "bytes": 156,
+            "sha256": "1cc1888bc4f66f8224a1518eaaa66994fe6daead81e72c01c08ac998da48648a"
+          },
+          {
+            "name": "Prepare verified native dependencies",
+            "bytes": 134,
+            "sha256": "53cebd9654efd86ecaa168d729fb6751eb4e1ce280674e03300349bfa68fb4ae"
+          },
+          {
+            "name": "Compile exact combined source, unit and native fixture classes",
+            "bytes": 302,
+            "sha256": "9b84c3a7e0603c8fc95799fc11a5d0956fd7352ee5964149087a9d4472e8ea25"
+          },
+          {
+            "name": "Execute ordinary unit tests",
+            "bytes": 229,
+            "sha256": "0bf5f2fe32f9e7ce2dc44d7f3678ec89fbc03039918a57c13eaf6ff8f895bcef"
+          },
+          {
+            "name": "Acquire the original God boss discovery through its actual fresh native instance",
+            "bytes": 315,
+            "sha256": "8b56c157e25f373bfd6ae93b7b61efe8a60450cc5e387e16455fb40c961e64e7"
+          },
+          {
+            "name": "Independently require the single authentic acquisition and disk receipts",
+            "bytes": 240,
+            "sha256": "3074b664816b4bbc830487371b8b4733560f8803b9aa8d581bfba49ca4f29392"
+          },
+          {
+            "name": "Acquire the NPC-first Aegis in its own fresh native world",
+            "bytes": 297,
+            "sha256": "3a438c83892c5392fec43ce9c0f68b7782cd794636d7093ccace771764248221"
+          },
+          {
+            "name": "Independently require the single NPC acquisition and original custody receipts",
+            "bytes": 258,
+            "sha256": "86e8996d28d3ea6eba0bc7d0fc5a84ca19a090aa1248533f09648a0e34bc50ff"
+          },
+          {
+            "name": "Require complete original-world NPC ground-route evidence",
+            "bytes": 319,
+            "sha256": "e81acb767638e5dad7cadad5b1466fb30cad2324e17cca28fecd46ab5bef0f12"
+          },
+          {
+            "name": "Run required workshop and known failing native regressions in a disposable world",
+            "bytes": 412,
+            "sha256": "4729345ccd0d03959d7546a0e832df45c56058b8915449ea8c94a1b48873515d"
+          },
+          {
+            "name": "Independently require every diagnostic test exactly once",
+            "bytes": 533,
+            "sha256": "f4715a5e7908ed550afef804d8c206d2df19428f2dab7ecc56b819220f2e2442"
+          },
+          {
+            "name": "Audit pinned callback and machine control flow",
+            "bytes": 168,
+            "sha256": "b027c5c729274fe94f87a3ae6fd244576d53f6e3fd4f8978d3e1e5312b069c8a"
+          },
+          {
+            "name": "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "bytes": 291,
+            "sha256": "f769b5aabc2ab043691a3ea743dfd88b21414ec9d2f18dd2b0b146630c09f97e"
+          }
+        ],
+        "changed_steps": [
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "bytes": 4650,
+            "sha256": "cfb901d491f99bda27ee6eb14bf257a54bc09c0ec0a7e538261125f79c4542ae"
+          }
+        ],
+        "new_steps": [
+          {
+            "name": "Verify original NPC entrant-approach evidence controls",
+            "bytes": 157,
+            "sha256": "b1287445410328e1263ddbfb4559f04abdf219dbde053b1ef6065edc99daea6e",
+            "git_blob": "3dc7840914f6770b6f03595962e930e61c986d1e",
+            "sha1": "235b7ff79efea2e2247358ba79f3f43bc51f686f"
+          },
+          {
+            "name": "Require original-world NPC entrant approach diagnostics",
+            "bytes": 294,
+            "sha256": "842e4666624180c2f4057b716d3b836f4162786608fec678d7729bf611c47f63",
+            "git_blob": "388c6ad5df5e0d7d780fd3c08af63ca1e87ef570",
+            "sha1": "2c3e788b3813a56e91cc71a1d0e830aff738d22f"
+          }
+        ]
+      },
+      {
+        "file": "workshop",
+        "job": "windows-workshop-qualification",
+        "original_step_count": 15,
+        "unchanged_steps": [
+          {
+            "name": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "bytes": 180,
+            "sha256": "1a8218a06249c09729cc2d933e32539114a9d0d1de459f9e0f0a99be224b3aac"
+          },
+          {
+            "name": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "bytes": 123,
+            "sha256": "ff9cc0500b32980d204a5f44a3447b552ee27513c4738272911baf98947234a5"
+          },
+          {
+            "name": "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "bytes": 149,
+            "sha256": "22377c5c5ac722261de0e4d0952b64174c098178cb253d2cdc16c6b3b99780f6"
+          },
+          {
+            "name": "Require Windows and the exact candidate source",
+            "bytes": 580,
+            "sha256": "54377786ae05b9900e42ec1b8796c8739ba329faa2f11afea36e8620720bf4ca"
+          },
+          {
+            "name": "Verify supported NPC ground-route evidence controls",
+            "bytes": 226,
+            "sha256": "a860c0a7fb5d08821ea835f200947ff8d8d54158bcec9f1f694258fdac0681c6"
+          },
+          {
+            "name": "Prepare hash-verified pinned native dependencies",
+            "bytes": 129,
+            "sha256": "faf4a9dc47f8c91e8a87935e4d41da694c5a9ee06304cc7ce18b1b19cbbb2f4d"
+          },
+          {
+            "name": "Compile exact combined production and fixture classes",
+            "bytes": 379,
+            "sha256": "669738936d9d4b0667a53bdf13969424a55c794bd3eded91fe702bb833940425"
+          },
+          {
+            "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+            "bytes": 581,
+            "sha256": "4f9f7082e69404262765c48fc55865a278ae327f64095bd3bced8ed21dcf9126"
+          },
+          {
+            "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+            "bytes": 391,
+            "sha256": "f713255a77cb35b8c559d565051eafd2345b7ece3dd8098ee98f9b839982ee2f"
+          },
+          {
+            "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+            "bytes": 291,
+            "sha256": "7c2611923b55b1abe6ea7013d9623c0e300323a917bc2afa3a3411e7fcf2011d"
+          },
+          {
+            "name": "Require complete original-world NPC ground-route evidence",
+            "bytes": 323,
+            "sha256": "4a7f946046dd975de5d2627801b9040bd5915219a0129cab707be1b7046c9669"
+          },
+          {
+            "name": "Execute every required native workshop case including ordinary scheduler ticks",
+            "bytes": 925,
+            "sha256": "57b5fbf7794f086e78f38827a4934e96e37c3dfa716a5b437f2948069e4ce90b"
+          },
+          {
+            "name": "Require complete exact-source Windows and native evidence without skips",
+            "bytes": 404,
+            "sha256": "5968be01ae53ff9e2c10bfc27635aaec2c8446da4385858bb7610d26fdce3874"
+          },
+          {
+            "name": "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "bytes": 286,
+            "sha256": "21c2b7217516451c343de0d0f2d78944aeecc85c4bdd6cb776729f04364e9d00"
+          }
+        ],
+        "changed_steps": [
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "bytes": 4648,
+            "sha256": "4fc5aaa97928bdfdd6bce043e849dcf5895865687a68622003afe9a634fe0212"
+          }
+        ],
+        "new_steps": [
+          {
+            "name": "Verify original NPC entrant-approach evidence controls",
+            "bytes": 227,
+            "sha256": "6e015055c35946d5dd824db98c6cf73e4ef481f6d097b10751281f702249eda0",
+            "git_blob": "95a9b459dc6879e1b3c8c00a54c6a7c312dbf50d",
+            "sha1": "f03cc6c7d8c00a99fc7398ad24075eddccb6a5fd"
+          },
+          {
+            "name": "Require original-world NPC entrant approach diagnostics",
+            "bytes": 298,
+            "sha256": "a4f6e6c63b1d1e4eefe6eadc9d132a30b8a87f64a3aacea097ebdec3be076cbf",
+            "git_blob": "2a9542f96137491d240236bce9c0280da2d23e65",
+            "sha1": "a0c537a415659f0d72ffba9b24d0295f6b286e80"
+          }
+        ]
+      }
+    ]
+  },
+  "scope": [
+    "Keep all28 required leaf identities, original native/provider/dependency selection, actual gameplay bounds, timers and job budgets.",
+    "Use the existing actual-source expression in each job: github.sha for Powers, already-verified EXACT_SOURCE for both workshop providers.",
+    "The new standalone reader validates its actual regular sibling fresh-world.marker; diagnostic success does not substitute for native acquisition, custody or completed route success.",
+    "Preserve the current Powers Treasury and other completed-profile collectors byte-for-byte.",
+    "The root-composed fixture481976c and its existing source-label fixes remain unchanged; no focused workflow is imported."
+  ],
+  "limits": [
+    "Review-only unreferenced tree; no branch/commit/PR/ref/workflow execution changed.",
+    "Static semantic/text/whole-tree checks only; no Python, Java or native execution by this preparation.",
+    "The focused73601b source currently executing is unchanged; its owner retains run/result diagnosis.",
+    "All fresh original28 combined-source gates remain required."
+  ]
+}

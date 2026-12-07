@@ -1,3 +1,31 @@
+# System integration with current main — December 6, 2026
+
+Continue on `integration/system-stability-finish-20261206`. This isolated successor
+combines the frozen integration/airport correction `3338b4772f4919f75bb7d8ab59504d45ce94e1a3`
+with main `83018d47e24310c6add022f7ed8db5d2216584bb` (Food and Credits / PR200).
+The original PR218 branch and its evidence remain intact. This source incorporates
+Food and Credits rather than maintaining the previous candidate's exclusion.
+
+The combined development version remains `0.6.0-alpha.5`. Its actual source must
+pass all **32** required Powers execution leaves, independent compatibility,
+packaged qualification and the remaining delivery gates. See
+[the current acceptance contract](docs/SYSTEM_INTEGRATION_ACCEPTANCE.md).
+The original `de4a3b1` run ultimately passed travel and 19 of 23 execution leaves;
+its three NPC failures and airport failure remain historical failures. Those
+passes do not qualify this merge or main's additional unpaid-entry checks.
+
+The combined source reuses main's original-core combat pickup, native charge and
+supported approach behavior with their matching evidence readers. It preserves
+integration's explicit provider identity, shared native owners, clock domains,
+revision headroom, payment failure semantics, parking pilot and save protections.
+Food/Credits tests and original wallet preservation are mandatory alongside these
+integration checks. No acceptance, release, published bytes or activation is
+claimed by this handoff. Preserve all player worlds and independent feature work.
+
+The following handoffs describe their own older source snapshots and status.
+
+## Previous frozen integration handoff
+
 # System integration — combined development candidate
 
 The current integration release candidate is **0.6.0-alpha.5**. Phase 7 PR #204
@@ -111,6 +139,7 @@ replacement or Test Studio activation is authorized by an incomplete test.
 The Phase 6 and earlier records below describe their named source checkpoints.
 They remain evidence and are not the acceptance receipt for this integration.
 
+
 # Phase 6 continuation — candidate, not released
 
 ## Current Phase 6 acceptance checkpoint
@@ -185,6 +214,7 @@ work in the [roadmap](docs/ROADMAP.md).
 The previous Phase 5 delivery record below is retained as historical release
 evidence. It is not the acceptance record for the current Sans release.
 
+## Preserved recovery and Phase 4 records
 
 ## Earlier recovery checkpoint reconstructed on 2026-12-03
 
@@ -389,6 +419,21 @@ not a claim of acceptance or the latest repository/pack state.
 ---
 
 ### Phase 4 — finish acceptance, publication and activation
+
+## Current handoff to Codex — December 2, 2026
+
+The user asked Codex to handle the remaining work. Start with
+[PHASE4_CODEX_HANDOFF.md](docs/PHASE4_CODEX_HANDOFF.md) on
+`checkpoint/phase4-codex-handoff-20261202`; it supersedes the historical pending
+state below. Canonical candidate `e5c9575` passed nine of eleven source jobs.
+The full normal journey reached metro boarding and failed the unchanged
+45-minute whole-fixture limit. The optional-Society test-fixture failure has a
+locally validated correction included here, together with read-only rolling
+boarding diagnostics and original failed-run evidence. No production metro fix
+has been demonstrated. The focused local replay was stopped during client
+loading for the user's handoff; it is interrupted, neither passed nor failed.
+Main and the active alpha.5 pack remain unchanged. Complete actual acceptance,
+publication and separate activation before calling Phase 4 finished.
 
 The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
@@ -610,6 +655,21 @@ to the actual final results, including cold-generation latency, single-track
 capacity and benchmark limits. A published active pin does not establish that
 the user has synchronized a local installation.
 
+## Accepted main integration and current full-travel budget
+
+This candidate preserves main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5,
+including the accepted Phase 2 combat, traversal, controls and appearance work.
+Its original [Phase 2 handoff](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and
+[verification record](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md) remain intact.
+The combined source keeps the intended Phase 4 version 0.6.0-alpha.1.
+
+The user explicitly approved the [complete-travel test budget](docs/PHASE4_COMPLETE_TRAVEL_BUDGET.md):
+75 minutes for the full fixture, 78 for its process and 90 for that CI job.
+This supersedes older full-run limits in this historical handoff only.
+Other fixture budgets, native per-wait bounds and 240-second step/stall guards
+remain unchanged. Actual final combined acceptance, publication and activation
+are still pending; component proofs do not grant completion.
+
 #### Prior Phase 5 — release handoff and delivery guide
 
 #### Completed implementation and publication
@@ -681,3 +741,54 @@ wallet and country 5 remain unchanged through real E-ceiling entry/withdrawal.
 Regeneration was paused for that isolated comparison and restored; later
 reconnect fixture preparation refilled resources after the proof. Physical
 combat results have separate native evidence.
+
+## Incorporated Food and Credits handoff (historical)
+
+# Food and Credits integration — alpha.4 candidate
+
+The active task in this integration branch is to finish the authorized food and
+Credits expansion while preserving existing worlds and the latest accepted source.
+Continue from [the combined integration record](docs/PHASE419_PHASE4_INTEGRATION.md).
+The latest follow-up addresses the observed NPC combat/pickup, rendered trial-site,
+centered route-reader and original boss-encounter reward failures. It also requires
+the installed-pack server check to reopen its actual saved world. See
+[the completion follow-up](docs/PHASE419_COMPLETION_FOLLOWUP.md)
+for the actual failure evidence, narrow behavior changes and unchanged final gates.
+The candidate combines food head `7fd9ed6995c376dcc6cc98d55f9d09ceb6f154c4`,
+Phase 4 `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, isolated food source
+`cd81a5cf1149fa64b028465dae60c226738b3818`, and accepted Phase 6 main
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` from merged PR #190.
+
+Existing worlds retain their saved monetary authority, fractional Gold and pending
+payments. New worlds offer Credits and Classic Gold. All accepted Phase 6 equipment,
+workshop, phone and native regression gates remain required alongside food and
+Credits. The inactive alpha.4 definition now includes the exact accepted Curios
+pin: thirteen CurseForge archives, twelve external runtimes and one addon.
+
+The earlier run on `7fd9ed69`/`841ede9a` has source-specific passing food,
+old-world currency, city and ferry evidence. It predates the new main merge and
+cannot qualify this successor. Require a fresh complete combined run.
+The combined candidate uses `0.6.0-alpha.4` because the independent Phase 4
+draft in PR #52 plans alpha.3. Historical alpha.3 source and diagnostic receipts
+retain their original identities. The new version needs all 28 required source
+checks; a focused diagnostic does not qualify the complete candidate.
+
+The recorded alpha.2 attempts ended failed with their publishers skipped; a
+successful alpha.2 release is not a prerequisite. Re-read main, release refs,
+tags and live publisher state before advancing main or publishing, preserving
+any live publisher's current-main equality guard. The active published pack
+remains Sans alpha.1. The user's PC synchronization state is not observed.
+
+At activation, freeze the authenticated public definition, accepted source,
+publication evidence, runtime/tool hashes and actual activation PR/checks links.
+Final deployment and merge facts belong in that PR's factual body and retained
+checks; no extra receipt-only Git merge is required. User-PC synchronization
+remains separate from repository delivery.
+
+## Preserved upstream handoffs
+
+The following Phase 4 and Phase 6 text records their upstream checkpoints.
+Their task and status statements are historical; the active integration task and
+source boundary are specified above. Independent source branches remain intact.
+
+# Phase 4 - combined acceptance and delivery

@@ -1,5 +1,57 @@
 # System integration and stability
 
+## Current main reconciliation — December 6, 2026
+
+The isolated `integration/system-stability-finish-20261206` successor combines
+integration/airport head `3338b4772f4919f75bb7d8ab59504d45ce94e1a3` with main
+`83018d47e24310c6add022f7ed8db5d2216584bb`. The original PR218 qualification
+head `de4a3b1b229c634f7bc6f52787d097b79c18d2a8` is preserved. Its original
+Powers run 47588166528 ultimately passed the full journey: independent replay
+retains 1,378 checks, 58 original frames and same-world continuity. Its final
+execution result is 19/23; the three original NPC acquisitions and airport
+preparation remain failed. Original artifact 15963938147 has SHA-256
+`9040d45ce52a220967c854c1708d15b561b7f67af3a130f569923050074fa440`.
+
+The current source incorporates main's Food/Credits owners and nine mandatory
+native/rendered economy leaves. The complete Powers inventory is now 32 leaves
+in ten groups. A former 23-leaf receipt cannot certify it. Named food/currency
+matrix profiles avoid truncated argument-based job names; the original commands,
+physical checks, assertions and time bounds remain required.
+
+Main's NPC collector permits only the visible, nearby, already-earned original
+core to transfer during combat while leaving the combat target/path intact.
+Its matching native-charge controller, grounded approach, pickup observations
+and strict readers replace the older failed capped-assistance fixture; the old
+combat/wait results are not relabeled as successes. Both provider and economy
+profile dimensions must match the actual build. Main's unpaid re-entry case
+also remains mandatory and is not covered by the older integration travel pass.
+
+The source preflight now uses the existing dependency identity function for
+CurseForge and Modrinth, retains version/hash collision checks, and the parking
+runtime verifier selects the explicit no-food/no-currency baseline. Transport
+reconciliation retains both Credits authority/capacity and integration's revision
+headroom, pending refunds and indeterminate-payment behavior.
+
+The currency and food saved owners now use the shared checkpoint guard before
+creating fresh state. An unreadable primary, recovery-only checkpoint or
+indeterminate path retains a clean unavailable owner; even a forced dirty save
+refuses to serialize it. The fixed checkpoint diagnostic inventory includes
+both owners. Dedicated native controls exercise real storage reloads, finite
+balances and stock, recovery-only/corrupt files and unchanged original bytes.
+
+The unpaid re-entry observer also retains the donor's actual body-specific
+`movePlayer` clear when it occurs after the sole native mount and before the
+first rejection dispatch. This path requires its original rider, connection,
+dimension and clock, records zero native stop calls, and still requires server
+denial, replay clearing, remount denial, vanilla correction and matching ACK.
+It does not change transport behavior, inputs, deadlines or the one-mount bound.
+The ordinary rejection-triggered native stop remains a separate valid path.
+
+The current source still requires its own complete native/rendered/Windows
+qualification, independent compatibility, paired packaging, review and delivery.
+No previous source's pass authorizes this candidate's release or activation.
+The older release/status sections below preserve their original scope.
+
 ## Release identity — December 5, 2026
 
 The current system-integration candidate uses **0.6.0-alpha.5**. Phase 7 PR #204

@@ -1,44 +1,91 @@
 {
   "schema": 1,
-  "status": "INACTIVE; exact public addon size and SHA-256 intentionally pending",
+  "status": "INACTIVE; exact public alpha.3 addon size and SHA-256 intentionally pending",
   "version": "0.6.0-alpha.3",
-  "definition_base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "definition_base_commit": "a24d3c655d9e85413fde96da434e3113888b6bec",
+  "template_base": "docs/release-candidates/0.6.0-alpha.2",
   "live_definition_unchanged": true,
+  "activation_performed": false,
   "template_first_party_pending_fields": [
     "size",
     "sha256"
   ],
   "planned_artifacts": {
     "curseforge": 13,
-    "external_runtime": 2,
+    "external_runtime": 12,
     "first_party": 1,
-    "total": 16
+    "total": 26
+  },
+  "runtime_groups": {
+    "cities": 1,
+    "transport": 3,
+    "currency": 1,
+    "food": 9
   },
   "provenance": {
-    "manifest_source": "Preserved active Sans alpha1, pinned Phase4 Lost Cities/MTR and current main reviewed Curios development dependency",
-    "native_staff": "Reviewed native provider remains bundled with its source companion, license and exact loader identity",
-    "immutable_prior_release": "huntersgates-v0.6.0-alpha.1 is the separate Sans release and must never be replaced",
-    "accepted_sans_implementation": "afc794a1a461afb365ed6c3cde3124da83328d0f"
+    "manifest_source": "Latest Phase 4 alpha.2 template with its twelve unchanged CurseForge pairs and two reviewed transport artifacts, plus the exact Curios API pin from accepted Phase 6 main",
+    "phase4_source_commit": "0eaeff5456563bf853feda9d4f492ae1a74ffce8",
+    "accepted_sans_implementation": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "immutable_prior_release": "huntersgates-v0.6.0-alpha.1 is the separately published Sans release and must never be replaced",
+    "reserved_phase4_release": "huntersgates-v0.6.0-alpha.2 remains reserved for the separately accepted Phase 6/Phase 4 source; its in-progress publication must complete before main advances for alpha.3",
+    "native_staff": "The reviewed native staff provider, source companion, license and loader identity remain bundled inside the addon; no duplicate runtime artifact",
+    "food_artifacts": "Nine original external Modrinth artifacts and required dependencies copied exactly from the inspected food fixture; no invented CurseForge project or file IDs",
+    "currency_artifact": "Exact reviewed original Lightman 1.21-2.3.0.6 artifact with the existing inspected Modrinth source and project identity",
+    "source_lock_sha256": {
+      "addon/food-test.lock.json": "c15f4f62d659d22a061e7ddb4fdc8a8fc3ec4a5b043bd4bcd4a9e1b830a3c8c7",
+      "addon/currency-test.lock.json": "946969a5695f00844110509957a16835f23cdd85204c2eefb48e72e6f1e33101",
+      "addon/currency-config/manifest.json": "b8463762c822c74b08a5b4590fd31bcf7699f20655c8280fa6522861eb7a2cac"
+    },
+    "accepted_main_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "accepted_phase6_curios": {
+      "name": "Curios API",
+      "projectID": 309927,
+      "fileID": 6529130,
+      "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar",
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+      "size": 410690,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130"
+    }
+  },
+  "currency_policy": {
+    "default_configuration": "preserve",
+    "existing_unmarked_world": "LEGACY native public Gold wallet; no automatic balance or pending-payment conversion",
+    "existing_marked_world": "Retain its persisted authority; conflicting configuration fails closed",
+    "new_world_selection": "Native Money control explicitly selects Classic Gold or Credits; with this candidate Lightman provides the Credits personal bank",
+    "config_templates_select_backend": false,
+    "lightman_automatic_issuance_disabled": true
+  },
+  "candidate_override_templates": {
+    "overrides/config/lightmanscurrency-common.txt": {
+      "source": "addon/currency-config/config/lightmanscurrency-common.txt",
+      "sha256": "6a5b41487631370c63f9d85da705f8187d14511380ae90510c173760714aa38e"
+    },
+    "overrides/config/lightmanscurrency-server.txt": {
+      "source": "addon/currency-config/config/lightmanscurrency-server.txt",
+      "sha256": "1952abb38fc4c0f4244e17bd2807cb74b567b5fc644250d3c89307a9849740de"
+    },
+    "overrides/config/lightmanscurrency/MasterCoinList.json": {
+      "source": "addon/currency-config/config/lightmanscurrency/MasterCoinList.json",
+      "sha256": "dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598"
+    }
   },
   "remaining_gates": [
-    "Final combined Phase4/current-main repository, JVM, full/absence native, rendered journey, native staff and relevant inherited Phase6 regression gates",
-    "Reviewed PR52 merge preserving current main",
-    "Publish alpha.3 from accepted merged main; authenticate actual public bytes/tag/source/checksum",
-    "Installed-pack dedicated-server and Windows install/update/rollback/resync/repair",
-    "Fresh preservation snapshot, activation in Test Studio and all 18 acceptance rows"
+    "Source-attributed combined repository, JVM, native full/absence and rendered acceptance, retaining all accepted Phase 6 workshop/provider gates plus Phase 4 LEGACY with Lightman installed and actual new-world Credits selection under preserve",
+    "Review and merge the accepted current-main, Phase 4, food and Credits source after the separate alpha.2 publisher completes, without changing prior immutable releases",
+    "Publish alpha.3 from accepted main; independently authenticate actual public bytes, tag, source and checksum before filling addon size and SHA-256",
+    "Installed-pack dedicated-server and Windows install, update, rollback, resync and repair with all food, transport and currency runtimes",
+    "Fresh preservation snapshot, final Test Studio synchronization and the existing Phase 4 acceptance rows plus combined food/Credits acceptance"
   ],
   "integration_baseline": {
     "active_version": "0.6.0-alpha.1",
-    "source_addon_version": "0.6.0-alpha.2",
+    "source_addon_version": "0.6.0-alpha.3",
+    "reserved_phase4_candidate_version": "0.6.0-alpha.2",
     "combined_candidate_version": "0.6.0-alpha.3"
   },
   "live_definition_sha256": {
     "manifest.json": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
     "pack.lock.json": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
-  },
-  "reserved_prior_release": {
-    "version": "0.6.0-alpha.2",
-    "source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
-    "scope": "Independent Phase6 immutable release qualification; never replace or retarget its branch/tag/assets"
   }
 }

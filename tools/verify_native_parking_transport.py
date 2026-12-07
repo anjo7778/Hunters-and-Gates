@@ -20,6 +20,7 @@ import uuid
 import verify_native_parking_commission as commissioning
 import native_parking_profiles as profiles
 import packaged_parking_runtime as packaged
+from packlib import dependency_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = profiles.LOOSE
@@ -92,16 +93,19 @@ def exact_source(source: str) -> str:
 
 def runtime_pins() -> tuple[dict, dict]:
     pack = read(ROOT / "pack.lock.json")
-    mods = {m["projectID"]: m for m in pack["mods"] + pack.get("external_runtime", [])}
+    mods = {dependency_identity(m): m for m in pack["mods"] + pack.get("external_runtime", [])}
     for pin in read(ROOT / "addon/dependencies.lock.json")["mods"]:
-        prior = mods.get(pin["projectID"])
+        identity = dependency_identity(pin)
+        prior = mods.get(identity)
         require(prior is None or all(prior.get(k) == pin.get(k) for k in
-                ("filename", "url", "sha256", "size", "side", "fileID", "runtimeGroup", "sourceArtifact", "compatibilityPatch")),
+                ("filename", "url", "sha256", "size", "side", "fileID", "runtimeGroup", "sourceArtifact",
+                 "compatibilityPatch", "modId", "modVersion", "modrinthProjectID", "modrinthVersionID")),
                 "Pack and addon runtime identities disagree")
-        mods[pin["projectID"]] = pin
-    # This exact full-pack profile uses all ordinary groups, Society present,
-    # and the admitted replacement provider instead of legacy Lost Cities.
-    ordinary = {p["filename"]: p for key, p in mods.items() if key != 269024}
+        mods[identity] = pin
+    # Match the explicit baseline selected by Gradle: Society and transport,
+    # replacement cities, no opt-in food or currency runtime.
+    ordinary = {p["filename"]: p for key, p in mods.items()
+                if key != ("curseforge", 269024) and p.get("runtimeGroup") not in {"food", "currency"}}
     provider = {p["filename"]: p for p in read(ROOT / "addon/modern-city-dependencies.lock.json")["mods"]}
     return ordinary, provider
 

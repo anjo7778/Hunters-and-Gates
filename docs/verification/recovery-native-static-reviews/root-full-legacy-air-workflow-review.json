@@ -1,0 +1,47 @@
+{
+  "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+  "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+  "full_entries": 5902,
+  "changes": [
+    {
+      "path": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+      "sha": "9f28aa2ff361366dfbddb48180d326089b389445"
+    }
+  ],
+  "original_workflow": "bf26d2b92e72a74190862f1549ca7d95d5fe2daf",
+  "unchanged_steps": [
+    "- uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    "- uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+    "- uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+    "- name: Require the exact pushed source",
+    "- name: Prepare the actual bank, all nine food mods and original Phase 4 dependencies",
+    "- name: Observe the complete original legacy profile and concurrent original cases",
+    "- name: Require all original 1122 native cases and exact Arsenal, Treasury and FirstTrial cases",
+    "- name: Require the original wallet, fractions and independent bank with the exact food stack",
+    "- name: Retain bounded original weapon-funds observations",
+    "- name: Require the actual bounded cast-admission observation",
+    "- name: Require bounded actual Rain damage and controller-call observation",
+    "- name: Require the bounded original FirstTrial readiness and native-action observation"
+  ],
+  "changed_steps": [
+    "- name: Record a fresh disposable profile before native launch",
+    "- name: Retain bounded original Rain, Arsenal cast and FirstTrial observations",
+    "- name: Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+    "- name: Upload exact-source full legacy qualification evidence"
+  ],
+  "added_steps": [
+    "- name: Retain actual AIR preparation clocks and original native result"
+  ],
+  "decision": "approved_for_one_original_complete_legacy_native_diagnostic",
+  "bounds": {
+    "job_minutes": 35,
+    "native_minutes": 20,
+    "kill_after_seconds": 30,
+    "air_receipt_bytes": 65536,
+    "summary_bytes": 16384,
+    "required_native_cases": 1122
+  },
+  "new_summary_program": "d032286f8645b3914b7156185ad3d8998b9cd32c",
+  "observation_only": "Summary accepts and preserves either original outcome; original native process, full XML and strict preserved-legacy verifier remain authoritative.",
+  "local_execution_performed": false
+}

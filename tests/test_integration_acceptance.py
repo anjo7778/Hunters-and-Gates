@@ -1,4 +1,5 @@
 import copy
+import re
 import sys
 from pathlib import Path
 import subprocess
@@ -56,7 +57,7 @@ class AcceptanceTests(unittest.TestCase):
         name = "native-city-smoke / native-street-navigation"
         paid = ("Exercise native parking interruption recovery, paid travel and original parcel custody",
                 "Independently verify native commissioning, paid custody and time continuity")
-        self.assertEqual(len(REQUIRED), 23)
+        self.assertEqual(len(REQUIRED), 32)
         self.assertTrue(all(step in REQUIRED[name] for step in paid))
         for omitted in paid:
             for defect in ("missing", "skipped", "failure", "pending"):
@@ -106,15 +107,18 @@ class AcceptanceTests(unittest.TestCase):
         self.assertTrue(self.check(pages, needs))
 
     def test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart(self):
-        self.assertEqual(len(REQUIRED), 23)
-        self.assertEqual(len(REQUIRED_GROUPS), 8)
+        self.assertEqual(len(REQUIRED), 32)
+        self.assertEqual(len(REQUIRED_GROUPS), 10)
         self.assertTrue(WORKSHOP_LEAVES.issubset(REQUIRED))
         pages, needs = fixture()
-        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in WORKSHOP_LEAVES]
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in WORKSHOP_LEAVES
+                            and not job["name"].startswith(("food-economy / ", "currency-economy / "))]
         pages[0]["total_count"] = len(pages[0]["jobs"])
         self.assertEqual(pages[0]["total_count"], 19)
         needs.pop("workshop-preflight")
         needs.pop("workshop-restart")
+        needs.pop("food-economy")
+        needs.pop("currency-economy")
         self.assertTrue(self.check(pages, needs))
 
     def test_each_original_windows_and_restart_step_must_execute_on_the_same_attempt(self):
@@ -131,6 +135,37 @@ class AcceptanceTests(unittest.TestCase):
                     pages, needs = fixture()
                     next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
                     self.assertTrue(self.check(pages, needs))
+
+    def test_previous_twenty_three_leaf_run_cannot_omit_food_and_currency(self):
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"]
+                            if not job["name"].startswith(("food-economy / ", "currency-economy / "))]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        self.assertEqual(pages[0]["total_count"], 23)
+        needs.pop("food-economy")
+        needs.pop("currency-economy")
+        self.assertTrue(self.check(pages, needs))
+
+    def test_each_economy_profile_and_critical_step_is_required_on_current_attempt(self):
+        economy = [name for name in REQUIRED if name.startswith(("food-economy / ", "currency-economy / "))]
+        self.assertEqual(len(economy), 9)
+        for name in economy:
+            for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
+                                 ("conclusion", "failure"), ("conclusion", "skipped")):
+                with self.subTest(leaf=name, field=field, value=value):
+                    pages, needs = fixture()
+                    next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
+                    self.assertTrue(self.check(pages, needs))
+            for omitted in REQUIRED[name]:
+                with self.subTest(leaf=name, step=omitted):
+                    pages, needs = fixture()
+                    job = next(job for job in pages[0]["jobs"] if job["name"] == name)
+                    next(step for step in job["steps"] if step["name"] == omitted)["conclusion"] = "skipped"
+                    self.assertTrue(self.check(pages, needs))
+            pages, needs = fixture()
+            pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] != name]
+            pages[0]["total_count"] = len(pages[0]["jobs"])
+            self.assertTrue(self.check(pages, needs))
 
     def test_compatibility_requires_its_own_successful_native_server_evidence(self):
         def check(pages, needs):
@@ -158,6 +193,20 @@ class AcceptanceTests(unittest.TestCase):
         self.assertTrue(self.check(pages, needs))
         powers_pages, powers_needs = fixture()
         self.assertTrue(check(powers_pages, powers_needs))
+
+    def test_current_compatibility_workflow_matches_the_critical_step_contract(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/compatibility.yml").read_text(encoding="utf-8")
+        job = re.search(r"(?ms)^  compatibility:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", workflow)
+        self.assertIsNotNone(job, "The independent compatibility execution job must exist")
+        names = re.findall(r"(?m)^      - name: (.+)$", job.group(1))
+        self.assertTrue(names, "The compatibility execution must declare its original critical steps")
+        row = {"id": 1, "name": "compatibility", "run_id": 42, "run_attempt": 1,
+               "head_sha": HEAD, "status": "completed", "conclusion": "success",
+               "steps": [{"name": name, "status": "completed", "conclusion": "success"}
+                         for name in names]}
+        self.assertEqual(validate_jobs([{"total_count": 1, "jobs": [row]}],
+                                       {"compatibility": {"result": "success"}},
+                                       HEAD, 42, 1, scope="compatibility"), [])
 
     def test_checkout_requires_exact_ordered_event_parents_and_clean_tree(self):
         with tempfile.TemporaryDirectory() as tmp:

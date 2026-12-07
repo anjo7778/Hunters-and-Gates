@@ -554,6 +554,7 @@ public final class RenderedModernWorldSmoke {
             if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||s.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))){click(Component.translatable("gui.yes").getString());return;}
             if(dismissTutorial())return;
             if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable("selectWorld.backupJoinSkipButton"))).findFirst().orElseThrow().onPress();return;}
+            if(transitJourneys!=null)transitJourneys.tickUnpaidReentry();
             if(step==null&&!armNextStep())return;
             if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}
             if(step.done.getAsBoolean()){

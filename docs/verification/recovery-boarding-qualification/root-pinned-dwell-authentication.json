@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "failed": {
+    "workflow": "d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b",
+    "run": 47362090837,
+    "job": 145142044658,
+    "log": {
+      "sha256": "fb57e33c5223faa96feb179f0fb797c50f16f3371ecdbfb544302517c1ad60ee",
+      "bytes": 56487
+    },
+    "exact_actual_summary_matched": true
+  },
+  "success": {
+    "workflow": "d74fa55d95c17bdd8236702d267ce19bfaf0345d",
+    "run": 47365414911,
+    "job": 145153778578,
+    "log": {
+      "sha256": "d78caccc510ce20b8fe15c1d3975cd33a04769a24187dd9940021781b3a25c67",
+      "bytes": 119675
+    },
+    "exact_actual_summary_matched": true
+  },
+  "native_execution_performed": false,
+  "zip_independently_replayed": false
+}

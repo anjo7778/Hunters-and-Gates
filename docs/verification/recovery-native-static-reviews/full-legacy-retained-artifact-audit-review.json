@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "approved_for_read_only_hosted_artifact_audit",
+  "reviewer": "currency_pack_wiring",
+  "proposal": {
+    "tree": "6f3a54f0c856bebb8277f11893d25af482e2ea50",
+    "workflow_blob": "67144a4eedd678b8f5453e43d46879f44cfdb7dd",
+    "python_blob": "feee06d4e98ec2b49b44b061d15e9df314167488",
+    "manifest_blob": "351162702f00095c26cbcf47519d456821302000"
+  },
+  "original": {
+    "source": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+    "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+    "workflow_blob": "9f28aa2ff361366dfbddb48180d326089b389445",
+    "run": 47369031619,
+    "job": 145166609257,
+    "artifact": 15857869678
+  },
+  "exact_original_reader": {
+    "sha": "e5816bffd4719220b40db8a711fb6949e1781c80a2579aab6e162ff134162904",
+    "blob": "f4b02a24bc6ea1e1486073d47fb4c5eed9621e0b",
+    "bytes": 1132
+  },
+  "independently_checked": [
+    "Full29606-byte program and JSON workflow embedded program are identical.",
+    "Read-only contents/actions permissions; one8-minute branch-limited job; no native/Gradle launch.",
+    "Exact source/tree/run/job/attempt/branch and original success/failure step outcomes are checked.",
+    "Exact432081-byte original ZIP and official SHA256 are checked before bounded safe extraction.",
+    "Credential-free allowlisted signed redirects and nine common helper bodies match the earlier reviewed implementation.",
+    "Source inventory/pin records/provider identity are rehashed or compared with explicit class-record-only limits.",
+    "Actual1122-case XML and original successful wallet/AIR outputs are authenticated without regenerating those verdicts.",
+    "The original failed1132-byte Arsenal reader is independently re-extracted from source and hashes toe5816bff; its copied source program is executed unchanged.",
+    "Missing/zero/malformed/wrong-source Arsenal receipts reach that original failed reader before guard diagnostics; the audit requires reproduction of its failure.",
+    "Raw retained JSON and the final binding have explicit64KiB bounds; raw native job logs are not emitted.",
+    "The original failed diagnostic remains failed; successful artifact authentication does not imply complete gameplay acceptance."
+  ],
+  "limits": [
+    "No local Python parse/test or ZIP replay was performed; executor unavailable.",
+    "Review is static and source-bound. The hosted audit still must execute.",
+    "The candidate's full-tree proof is supplied in35116270 and independently reviewed by root; this review directly rehashed/read the workflow, decoded program and frozen source reader."
+  ],
+  "native_execution": false,
+  "reference_mutation": false,
+  "concrete_blockers": []
+}

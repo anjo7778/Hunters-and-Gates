@@ -1,6 +1,6 @@
 # Exact-source system integration acceptance
 
-The current system integration PR requires twenty-three execution leaves in the
+The current system integration PR requires thirty-two execution leaves in the
 powers workflow and an independent compatibility receipt. This is the current
 gate inventory; the twelve-leaf descriptions in the historical sections of
 `SYSTEM_INTEGRATION_STABILITY.md` describe earlier development stages.
@@ -35,9 +35,11 @@ attempt. Existing original evidence verifiers remain mandatory.
 | `native-city-smoke` | 7 | Provider present/absent, two rendered seeds, geographic native/rendered proofs, native street navigation and paid parking owner/custody recovery |
 | `workshop-preflight` | 2 | Original Linux workshop diagnostic plus actual Windows native/save qualification |
 | `workshop-restart` | 2 | All six original custody boundaries across separate native JVMs on Linux and Windows |
+| `food-economy` | 4 | Food mods present/absent, Society absent, and original rendered purchase/save/rejoin |
+| `currency-economy` | 5 | Three native bank profiles, rendered Credits, and original wallet preservation with all food mods installed |
 
 The strict inventory is defined by `tools/integration_acceptance.py`; the powers
-workflow's acceptance job waits for all eight groups.
+workflow's acceptance job waits for all ten groups.
 
 The native-street leaf retains its original road execution and verification
 steps, then requires the separate paid parking proof and independent verifier.
@@ -64,7 +66,7 @@ The original 30-minute Linux preflight, 40-minute Windows qualification and
 45-minute restart job bounds are unchanged.
 
 The restart producer and verifier require the current explicit
-`pack-cities-transport-society-legacy-city-provider-no-tacz` compilation profile.
+`pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz` compilation profile.
 God acquisition and its delegated NPC source checks likewise require the explicit
 legacy provider token in their original city/transport combinations. The older
 profile without a provider token, native provider preview, terrain, currency,
@@ -76,8 +78,7 @@ acceptance.
 
 `tools/integration_receipts.py` requires successful powers and compatibility
 receipts for the same PR number, base, head, checkout and tree. The two receipts
-must come from distinct original workflow runs. It rejects a previous
-nineteen-leaf powers inventory or a head-only checkout offered for the required
+must come from distinct original workflow runs. It rejects previous nineteen- or twenty-three-leaf powers inventories or a head-only checkout offered for the required
 merge. Download the artifacts from their original Actions runs and independently
 verify those runs and the current PR identity; the local receipt matcher checks
 contents, not artifact provenance.

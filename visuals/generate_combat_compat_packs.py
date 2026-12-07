@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 from generate_city_packs import json_bytes, metadata, preview, write_zip
-from generate_slr_compat_pack import dimensions, digest, file_hash, render, verify_pin
+from generate_slr_compat_pack import dimensions, digest, file_hash, locked_mods, render, verify_pin
 
 ROOT=Path(__file__).resolve().parents[1]
 PINS={"epicfight":{"project_id":405076,"filename":"epic-fight-21.17.3.1-mc1.21.1-neoforge.jar","size":8578288,"sha256":"8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526","pack":"HG-EpicFight-Skill-Art.zip","title":"Epic Fight"},"wom":{"project_id":918614,"filename":"WeaponsOfMiracles-2.0.178.jar","size":20941584,"sha256":"0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc","pack":"HG-WoM-Skill-Art.zip","title":"Weapons of Miracles"}}
@@ -67,19 +67,12 @@ def catalog(namespace,specs):
 
 
 def verified_mods(root):
-    mods={}
-    for lock in ("pack.lock.json","addon/dependencies.lock.json"):
-        for mod in json.loads((root/lock).read_text(encoding="utf-8"))["mods"]:
-            previous=mods.get(mod["projectID"])
-            if previous and any(previous[k]!=mod[k] for k in ("filename","size","sha256")):
-                raise ValueError("Conflicting donor lock identity")
-            mods[mod["projectID"]]=mod
-    return mods
+    return locked_mods(root)
 
 
 def load_pinned(root,namespace):
     pin=PINS[namespace]
-    mod=verified_mods(root)[pin["project_id"]]
+    mod=verified_mods(root)[("curseforge",pin["project_id"])]
     if any(mod[k]!=pin[k] for k in ("filename","size","sha256")):
         raise ValueError("Combat mod pin changed; review artwork mapping")
     jar=root/"addon/.runtime-libs"/pin["filename"]

@@ -1,12 +1,54 @@
 # Phase 6: NPC first discovery of the Eternal Aegis
 
+## Reconciled integration candidate — December 6, 2026
+
+The integration successor incorporates the NPC acquisition implementation already
+merged in main at `83018d47e24310c6add022f7ed8db5d2216584bb` through PR #200.
+The frozen PR #218 failures below used an older collection rule and a different
+assistance fixture. They remain failed results for their original source and do
+not describe the current production pickup rule.
+
+The current collector may transfer the exact already-earned original core during
+live combat when it is within the existing two-block radius, visible and past its
+native pickup delay. A distant core still cannot redirect combat navigation.
+Original body, party, discovery and stack authority remain mandatory. Actual
+before/after collection snapshots require the combat target, AI, position, motion
+and path to remain unchanged, and the removed original must refuse replay.
+`NativeAegisDiscovery` also requires a genuine boss encounter; ordinary waves in
+the authored boss room cannot reserve exceptional rewards.
+
+The successor uses main's matching NPC fixture and strict receipt readers,
+including centered supported ground columns, bounded detours, ordinary native
+attack charge and the original companion-restoration checks. Main removed the
+extra fixture-only twenty-tick/200-input assistance throttle; this candidate does
+not claim that the superseded capped-assistance contract passed. The unchanged
+4,000-tick post-discovery bound still covers combat, collection, return, funded
+restoration, ward expiry and resale. The 10,000-tick boss-combat, 400 NPC-attack,
+sixteen-ticket and 240-second wall limits remain.
+
+Both God and NPC source receipts require the combined explicit runtime identity:
+`pack-{cities|no-cities}-{transport|no-transport}-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz`.
+Neither predecessor profile, optional city provider, Tellus, currency candidate,
+food/currency test profile nor missing Society may substitute. The inherited God
+fixture retains its exact original native-factory/disk-reload witness and bounded
+responses to real keepalive challenges.
+
+This reconciliation requires fresh combined-source native execution on all
+required platforms. Earlier main or PR #218 results cannot qualify its new tree.
+
+## Historical qualification and diagnostics
+
 **Historical acceptance:** the dedicated full city-and-transport native diagnostic at `ec6a15077bdd284a2c29f5bb24274874411cbaaf` passes its normal build, separate genuine player case, ordinary refusal case and full NPC acquisition/use/resale/reload route under that source's disclosed controls. [Run 47167507695](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47167507695) completes 95 native NPC melee hits and 120 actual player altar strikes in 3,032 game ticks, with original core collection while the gate remains unloaded, funded original frame, both full Society disk reloads, NPC-first ledger reload, actual ward use, native seven-cycle resale, funded player claim and final cooldown/token/replay checks. Its actual native return was injured for three days; exactly three controlled `IndependentHunterPopulation.advanceDay` calls recovered that same profile, and the original held frame was listed only afterward at simulation cycle four. Both native checkpoints retain all 2,819 profiles and the complete services state. The nine original NPC inputs independently pass that source's exact strict verifier and match the hosted hashes. That historical fixture cleared the finder's target and teleported it onto the core during collection; its passing receipt does not establish autonomous postboss combat clearance or acceptance of the current candidate.
 
 This historical full-profile replay observed zero unavailable melee searches and zero search recoveries. It qualifies its own route with the bounded-wait correction present, without claiming a native wait-recovery demonstration. The unchanged candidate predicates and combat bounds were independently reviewed, and 22 God/NPC evidence tests include fail-closed wait-accounting controls. The earlier [run 47159501919](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47159501919), at `4719a744b66afc3e6dc47ad70250dc8eb86ab0a5`, remains separate core-profile proof of a healthy return with zero injury-recovery cycles. The combined candidate's earlier Linux empty-search failure remains a failed result.
 
 The original Aegis lineage can first belong to an NPC who earns its core in a real native God raid party. The existing player discovery, restoration and transfer route remains available when the player is the first genuine discoverer.
 
-## Current integration correction — 2026-12-05
+### Frozen integration correction — 2026-12-05
+
+The following diagnostic subsections describe the older PR #218 candidate. Their
+statements about a "current" fixture, capped assistance or combat-blocked custody
+apply to that historical source, before the merged main behavior described above.
 
 The combined source at `ceff197a1fe9f0af2ba6cd878d2dcc41fd5a5792` reached the original NPC-attributed boss death, but its local native process ended with exit 137 before producing a test report. That result remains incomplete and does not qualify this source. The retained original-core trace separately shows an ordinary player pickup at item age ten: the falling core entered the observer's normal pickup envelope before the original paired NPC/observer search could find a supported collection position. The trace identifies the original item and the actual `ItemEntity.playerTouch` call; it does not establish why the process exited.
 
@@ -107,6 +149,8 @@ The original gate may unload normally while that live raid continues. At the nat
 The same original boss room, active encounter, tracked mob, marker and automatic God ore-allocation receipt used by player discovery are required. An actual NPC-attributed death and drops event produces the one original core through the existing world-unique discovery ledger. Native God protection remains authoritative. In the pinned native runtime, NPC melee can exploit the genuine Divine Altar vulnerability window; it receives no player-only Divine Blade exception.
 
 The original core's physical ItemEntity records its own identity and the witnessed helper party. Only that helper can collect it locally after the normal pickup delay while the same native party proof is still valid. Collection removes that physical original and moves its exact stack into the existing native Society escrow. A copied item entity or missing original helper record fails closed.
+
+An already-earned original core may be collected during combat when it is visible and already within the unchanged two-block pickup radius. A living target still prevents the collector from issuing a navigation command toward a more distant core; the native combat target, AI, movement and path stay in control. This avoids waiting for every summoned hostile to disappear after the authenticated boss death. The native acceptance retains read-only snapshots around the actual production pickup and one refusal check on the removed empty original, alongside the existing copy, party-membership and original-stack checks. Its normal reader accepts both idle and combat collection; `--require-combat` additionally requires an observed pickup with the same living target before and after the transfer.
 
 ## Restoration, use and resale
 

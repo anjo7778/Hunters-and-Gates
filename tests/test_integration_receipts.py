@@ -41,7 +41,8 @@ class ReceiptPairTests(unittest.TestCase):
     def test_old_powers_inventory_and_head_only_windows_cannot_certify_the_merge(self):
         powers, compatibility, identity = fixture()
         powers["required_jobs"] = [job for job in powers["required_jobs"]
-                                  if not job.startswith(("workshop-preflight / ", "workshop-restart / "))]
+                                  if not job.startswith(("workshop-preflight / ", "workshop-restart / ",
+                                                         "food-economy / ", "currency-economy / "))]
         self.assertEqual(len(powers["required_jobs"]), 19)
         self.assertTrue(validate_pair(powers, compatibility, identity))
         powers, compatibility, identity = fixture()
@@ -58,6 +59,13 @@ class ReceiptPairTests(unittest.TestCase):
                 bad = copy.deepcopy(compatibility)
                 bad[field] = value
                 self.assertTrue(validate_pair(powers, bad, identity))
+
+    def test_pre_food_inventory_cannot_certify_current_main_integration(self):
+        powers, compatibility, identity = fixture()
+        powers["required_jobs"] = [job for job in powers["required_jobs"]
+                                  if not job.startswith(("food-economy / ", "currency-economy / "))]
+        self.assertEqual(len(powers["required_jobs"]), 23)
+        self.assertTrue(validate_pair(powers, compatibility, identity))
 
     def test_invalid_expected_identity_or_non_object(self):
         powers, compatibility, identity = fixture()

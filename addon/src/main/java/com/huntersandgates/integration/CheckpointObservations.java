@@ -36,7 +36,9 @@ public final class CheckpointObservations {
             List.of("Destruction", "huntersgates_destruction"),
             List.of("World powers", "huntersgates_world_powers"),
             List.of("Tournaments", "huntersgates_tournaments"),
-            List.of("Living Time", "huntersgates_living_time"));
+            List.of("Living Time", "huntersgates_living_time"),
+            List.of("Public currency", "huntersgates_world_credits"),
+            List.of("Food economy", "huntersgates_food_economy"));
 
     public static List<Checkpoint> inspect(Path dataDirectory) {
         return OWNERS.stream().map(owner -> new Checkpoint(owner.get(0), owner.get(1),

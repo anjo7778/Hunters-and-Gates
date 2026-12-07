@@ -227,7 +227,12 @@ def assemble(pair, source):
         require(key not in ordinary or ordinary[key] == pin, "Root/addon dependencies conflict for an original project.")
         ordinary[key] = deepcopy(pin)
     require(("curseforge", 269024) in ordinary, "Expected original Lost Cities dependency is absent; source composition needs review.")
-    del ordinary[("curseforge", 269024)]  # The single exclusion in the packaged qualification.
+    # Match the runtime exercised by the packaged parking qualification. Its
+    # replacement generator and baseline economy exclude Lost Cities and the
+    # opt-in food/Credits stack. Validate every source pin and disagreement
+    # above before selecting this closed runtime.
+    ordinary = {key: pin for key, pin in ordinary.items()
+                if key != ("curseforge", 269024) and pin.get("runtimeGroup") not in {"food", "currency"}}
     require(not set(ordinary).intersection(pack.dependency_identity(pin) for pin in native.REVIEWED_NATIVE_RUNTIME),
             "A native dependency was duplicated in the ordinary runtime.")
     mods = sorted((pin for pin in ordinary.values() if "fileID" in pin), key=lambda pin:pin["projectID"])

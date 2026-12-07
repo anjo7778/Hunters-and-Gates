@@ -7,6 +7,8 @@ import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
+import com.huntersandgates.society.WorldCurrencyLabels;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.TransportState.*;
@@ -92,27 +94,27 @@ public final class PhoneVehicleService {
                 if(v!=null||choice.registration()!=null||choice.days()!=0||!atDealer||!d.site().equals(f.site())
                         ||c.transit().vehicles().size()>=TransportState.MAX_VEHICLES)return null;
                 price=car.price();title="Buy new · "+car.name();
-                detail=price+" gold · "+car.seats()+" seats · personal ownership. Collect at "+f.address()+".";
+                detail=price+WorldCurrencyLabels.forCurrency(" Credits · ",WorldCredits.displaysCredits(p))+car.seats()+" seats · personal ownership. Collect at "+f.address()+".";
             }
             case BUY_USED_VEHICLE -> {
                 if(v==null||choice.days()!=0||!atDealer||!d.site().equals(f.site()))return null;
                 var used=VehicleOwnershipService.used(p,d.id()).stream().filter(o->o.registration().equals(v.id())).findFirst().orElse(null);
                 if(used==null)return null;
                 price=used.price();title="Buy used · "+car.name();
-                detail=price+" gold · condition "+v.condition()+"% · "+v.odometer()+" blocks. Original vehicle and parts; collect at "+f.address()+".";
+                detail=price+WorldCurrencyLabels.forCurrency(" Credits · condition ",WorldCredits.displaysCredits(p))+v.condition()+"% · "+v.odometer()+" blocks. Original vehicle and parts; collect at "+f.address()+".";
             }
             case SELL_VEHICLE -> {
                 if(!personal(p,v)||choice.days()!=0||!atDealer||!d.site().equals(f.site()))return null;
                 price=VehicleOwnershipService.buybackQuote(p,d.id(),v.id());
                 if(price<1||c.city().publicBalance(d.countryId())<price)return null;
-                title="Sell used · "+car.name();detail="Receive "+price+" gold · condition "+v.condition()+"%. Transfer this stored empty vehicle and revoke its old keys.";
+                title="Sell used · "+car.name();detail="Receive "+price+WorldCurrencyLabels.forCurrency(" Credits · condition ",WorldCredits.displaysCredits(p))+v.condition()+"%. Transfer this stored empty vehicle and revoke its old keys.";
             }
             case RENT_VEHICLE -> {
                 if(v!=null||choice.registration()!=null||!choice.dealer().isEmpty()||!atGarage||choice.days()<1||choice.days()>7
                         ||day>Long.MAX_VALUE-choice.days()||c.transit().vehicles().size()>=TransportState.MAX_VEHICLES
                         ||c.transit().vehicles().stream().anyMatch(x->p.getUUID().equals(x.renter())))return null;
                 price=Math.max(20,car.price()/20)*choice.days();title="Rent · "+car.name()+" · "+choice.days()+" day(s)";
-                detail=price+" gold · through society day "+(day+choice.days())+". Collect and return at "+f.address()+".";
+                detail=price+WorldCurrencyLabels.forCurrency(" Credits · through society day ",WorldCredits.displaysCredits(p))+(day+choice.days())+". Collect and return at "+f.address()+".";
             }
             case COLLECT_VEHICLE -> {
                 if(v==null||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null||v.status()!=VehicleStatus.STORED
@@ -134,7 +136,7 @@ public final class PhoneVehicleService {
                 if(!personal(p,v)||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null
                         ||v.status()!=VehicleStatus.STORED&&v.status()!=VehicleStatus.WRECKED||v.condition()>=100)return null;
                 price=Math.max(1,v.purchasePrice()*(100-v.condition())/500);
-                title="Repair · "+car.name();detail=price+" gold · condition "+v.condition()+"% to 100%. Does not recreate lost cargo or destroyed components.";
+                title="Repair · "+car.name();detail=price+WorldCurrencyLabels.forCurrency(" Credits · condition ",WorldCredits.displaysCredits(p))+v.condition()+"% to 100%. Does not recreate lost cargo or destroyed components.";
             }
             default -> {return null;}
         }

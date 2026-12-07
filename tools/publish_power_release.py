@@ -42,7 +42,18 @@ LOST_CITIES_MIXIN_DEFINITION = {
                "LostCitiesServerStoppingMixin", "MinecraftServerCityCleanupMixin"],
     "injectors": {"defaultRequire": 1},
 }
+KOREAN_PRESSER_CONFIG = "huntersgates.korean_presser.mixins.json"
+KOREAN_PRESSER_MIXIN = "com/huntersandgates/food/presser/mixin/KoreanPresserRecipeMixin.class"
+KOREAN_PRESSER_TABLE = "com/huntersandgates/food/compat/PresserRecipeTable.class"
+KOREAN_PRESSER_BRIDGE = "com/huntersandgates/food/compat/NativeKoreanPresser.class"
+KOREAN_PRESSER_DEFINITION = {
+    "required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.presser.mixin",
+    "compatibilityLevel": "JAVA_21", "mixins": ["KoreanPresserRecipeMixin"],
+    "injectors": {"defaultRequire": 1},
+}
 REVIEWED_MIXIN_DECLARATIONS = {
+    KOREAN_PRESSER_CONFIG: {"config": KOREAN_PRESSER_CONFIG, "requiredMods": ["korean_food"]},
+    "huntersgates.food.mixins.json": {"config": "huntersgates.food.mixins.json"},
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
     "huntersgates.society.mixins.json": {
         "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
@@ -57,14 +68,10 @@ REVIEWED_MIXIN_DECLARATIONS = {
     LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
-REVIEWED_MIXIN_DECLARATIONS.update({
-    "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
-    "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
-    "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
-    "huntersgates.dungeons.mixins.json": {"config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
-})
 RECEIPT = "release.json"
-MAX_JAR = 20 * 1024 * 1024
+# The Phase 6 + food production archive exceeds 20 MiB; retain a bounded 21 MiB
+# limit and the independent expanded-size/content checks below.
+MAX_JAR = 21 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -173,6 +180,8 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                         raise ReleaseError("Expected Java 21 addon bytecode.")
                 elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json",
+                                 "huntersgates.food.mixins.json", KOREAN_PRESSER_CONFIG,
+                                 "META-INF/licenses/Food-Original.txt",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
                                  "huntersgates.lostcities.mixins.json",
@@ -298,6 +307,26 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 if (config != LOST_CITIES_MIXIN_DEFINITION or config.get("required") is not True
                         or type(config["injectors"]["defaultRequire"]) is not int):
                     raise ReleaseError("Unexpected Lost Cities mixin configuration.")
+            presser_paths = (KOREAN_PRESSER_CONFIG, KOREAN_PRESSER_MIXIN, KOREAN_PRESSER_TABLE, KOREAN_PRESSER_BRIDGE)
+            presser_mixins = [entry for entry in mixins if entry["config"] == KOREAN_PRESSER_CONFIG]
+            if presser_mixins or any(name.lower() in seen for name in presser_paths):
+                if (presser_mixins != [REVIEWED_MIXIN_DECLARATIONS[KOREAN_PRESSER_CONFIG]]
+                        or any(name not in archive_paths for name in presser_paths)):
+                    raise ReleaseError("Korean presser mixin, snapshot table, bridge and exact optional metadata must agree.")
+                config = mixin_configuration(jar, KOREAN_PRESSER_CONFIG)
+                if (config != KOREAN_PRESSER_DEFINITION or config.get("required") is not True
+                        or type(config["injectors"]["defaultRequire"]) is not int):
+                    raise ReleaseError("Unexpected Korean presser mixin configuration.")
+            if "huntersgates.food.mixins.json" in seen:
+                config = json.loads(jar.read("huntersgates.food.mixins.json"))
+                if config != {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",
+                              "compatibilityLevel": "JAVA_21", "mixins": ["FoodExhaustionMixin"],
+                              "injectors": {"defaultRequire": 1}}:
+                    raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+                if ("com/huntersandgates/food/mixin/foodexhaustionmixin.class" not in seen
+                        or sum(item.get("config") == "huntersgates.food.mixins.json"
+                               for item in metadata.get("mixins", [])) != 1):
+                    raise ReleaseError("Food mixin class and sole metadata declaration must accompany its configuration.")
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])

@@ -234,7 +234,7 @@ class NativeCityDefinitionTests(DefinitionFixture):
             with self.subTest(defect=defect), self.assertRaises((pack.PackError, ValueError)):
                 definition.acquire_published_pair(network, network.fetch)
 
-    def test_source_complete_runtime_union_excludes_only_lost_cities(self):
+    def test_source_complete_runtime_union_matches_qualified_baseline(self):
         files = definition.assemble(self.published.pins, self.source.source())
         lock, manifest = json.loads(files["pack.lock.json"]), json.loads(files["manifest.json"])
         self.assertEqual(lock["schema"], 4)
@@ -247,10 +247,32 @@ class NativeCityDefinitionTests(DefinitionFixture):
         self.assertNotIn("projectID", tellus)
         self.assertEqual({pin["projectID"] for pin in manifest["files"]}, {pin["projectID"] for pin in lock["mods"]})
         original = json.loads((self.source.root/"pack.lock.json").read_bytes())
+        addon = json.loads((self.source.root/"addon/dependencies.lock.json").read_bytes())
+        source_pins = [*original["mods"], *original.get("external_runtime", []), *addon["mods"]]
+        optional = {pack.dependency_identity(pin): pin for pin in source_pins
+                    if pin.get("runtimeGroup") in {"food", "currency"}}
+        self.assertEqual(sum(pin["runtimeGroup"] == "food" for pin in optional.values()), 9)
+        self.assertEqual(sum(pin["runtimeGroup"] == "currency" for pin in optional.values()), 1)
+        expected = {pack.dependency_identity(pin): pin for pin in source_pins
+                    if pack.dependency_identity(pin) != ("curseforge", 269024)
+                    and pin.get("runtimeGroup") not in {"food", "currency"}}
+        self.assertEqual({pack.dependency_identity(pin): pin for pin in lock["mods"] + lock["external_runtime"]}, expected)
+        install_paths = {"mods/" + pin["filename"] for pin in pack.all_mods(lock)}
+        self.assertTrue(install_paths.isdisjoint("mods/" + pin["filename"] for pin in optional.values()))
         self.assertEqual(lock["overrides"], original["overrides"])
         for name in original["overrides"]:
             self.assertEqual(files[name], (self.source.root/name).read_bytes())
         self.assertFalse(any(pin.get("runtimeGroup") in {"food", "currency"} for pin in pack.all_mods(lock)))
+
+    def test_excluded_optional_source_pins_still_require_the_reviewed_identity(self):
+        addon = self.source.root/"addon/dependencies.lock.json"
+        original = json.loads(addon.read_bytes())
+        for group in ("food", "currency"):
+            value = deepcopy(original)
+            next(pin for pin in value["mods"] if pin.get("runtimeGroup") == group)["sha256"] = "f" * 64
+            pack.write_json(addon, value); self.source.commit(); self.reset_pair()
+            with self.subTest(group=group), self.assertRaisesRegex(pack.PackError, "Unreviewed external runtime"):
+                definition.assemble(self.published.pins, self.source.source())
 
     def test_source_tree_and_provider_source_inputs_cannot_be_self_replaced(self):
         with self.assertRaisesRegex(pack.PackError, "source tree"):

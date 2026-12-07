@@ -24,7 +24,7 @@ final class SocietyDirectoryTest {
     @Test void onlyAnActualOfferBypassesSectionAndTextSearch(){
         var directory=new Projection(Page.SERVICES);
         directory.section(Section.ORDERS).add(row("order","Work order"));
-        var quote=new Row("quote","Actual offer",List.of("350 gold"),List.of(new Action("accept_offer","Accept service","Confirm")));
+        var quote=new Row("quote","Actual offer",List.of("350 Credits"),List.of(new Action("accept_offer","Accept service","Confirm")));
         directory.pinQuote(quote);
         assertEquals(List.of(quote),directory.matching(new Selection(Section.CONTRACTS,"nothing matches")));
         assertEquals(quote,directory.rows().getFirst());

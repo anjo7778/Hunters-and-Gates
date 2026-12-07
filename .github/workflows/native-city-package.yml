@@ -79,13 +79,13 @@ jobs:
         run: >-
           python tools/run_native_parking_transport.py --source "$GITHUB_SHA"
           --run-label qualification
-          --runtime-profile pack-cities-transport-society-city-provider-packaged-no-tacz
+          --runtime-profile pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz
       - name: Independently verify original custody, clocks and actual packaged JVM identities
         run: >-
           python tools/verify_native_parking_transport.py
           --directory addon/build/city-parking-packaged-native-qualification
           --expected-source "$GITHUB_SHA"
-          --runtime-profile pack-cities-transport-society-city-provider-packaged-no-tacz
+          --runtime-profile pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz
           > addon/build/city-parking-packaged-native-qualification/city-parking-independent-verification.json
       - name: Package the independently qualified provider and paired-source receipt
         id: package

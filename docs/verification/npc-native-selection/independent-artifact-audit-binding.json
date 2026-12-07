@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "kind": "authenticated_failed_npc_artifact_recovery",
+  "observed_at": "2026-12-04T13:13:00.504Z",
+  "scope": "Read-only authentication and supported retained-receipt replay of two failed original NPC diagnostics; no full-source acceptance.",
+  "original": {
+    "head": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+    "tree": "1947a876895d4555cd89f3130e8e175533cd9a1f",
+    "parent": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+    "workflow": ".github/workflows/food-credits-native-diagnostic.yml",
+    "workflow_blob": "62419e02a316fd550bc45e60739531ab732e244f",
+    "workflow_sha256": "8cb9661265212d7c80fcd0e0dd121f6e7a859334b2cc76d6a0c8cdf2607e739f",
+    "run_id": 47339196601,
+    "attempt": 1,
+    "conclusion": "failure",
+    "full_source_acceptance": false
+  },
+  "audit": {
+    "head": "8e4f2b0eea607adbbf2909fa839a9f5e9b5ec4f3",
+    "tree": "ed84c0655557743a1863743704028f03c72468f0",
+    "parent": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+    "run_id": 47341477822,
+    "attempt": 1,
+    "conclusion": "success",
+    "workflow": ".github/workflows/food-credits-npc-retained-artifact-audit.yml",
+    "workflow_blob": "fb563d0bca4deab53a63fb450d585e9e3db30c46",
+    "workflow_sha256": "e7000ae150c5a88cf04ed586d820c1be05d83a2e8fc571458a2bf538018cb708",
+    "program_blob": "147201b8ae0a54851b92febc9959800be56453d5",
+    "program_sha256": "7464c0160123e396c763336df4c344cbd2d80f7a49737659745fdd2aef5b5d5a",
+    "native_execution_performed": false
+  },
+  "evidence": [
+    {
+      "target_os": "windows",
+      "original_job_id": 145062339695,
+      "original_job": {
+        "conclusion": "failure",
+        "started_at": "2026-12-04T12:58:18Z",
+        "completed_at": "2026-12-04T13:04:27Z",
+        "native_step": "failure",
+        "strict_cli_step": "failure",
+        "schema_step": "success",
+        "steps": {
+          "Verify strict NPC evidence schema regressions": "success",
+          "Run only the original fresh-world NPC acquisition": "failure",
+          "Require the original single NPC acquisition and custody receipts": "failure",
+          "Require bounded original target health and native damage observations": "failure",
+          "Require and retain exact original companion restoration observations": "failure",
+          "Require and retain original native spawn provenance": "success",
+          "Require and retain bounded original entrant combat observations": "failure"
+        },
+        "scope": "Actual original hosted outcomes, independent of this read-only audit result."
+      },
+      "original_artifact": {
+        "id": 15844291982,
+        "name": "food-credits-native-npc-windows-latest-ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+        "bytes": 632081,
+        "official_digest": "sha256:b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff",
+        "actual_sha256": "b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff"
+      },
+      "audit_job_id": 145070163314,
+      "audit_job_conclusion": "success",
+      "audit_artifact_metadata": {
+        "id": 15846070119,
+        "name": "retained-npc-audit-ea8f65-windows-latest-47341477822",
+        "bytes": 639874,
+        "official_digest": "sha256:13a217774337ba004d99194ed900da9db0cb27d81455b14f1abc4bdeab4a0c22",
+        "original_zip_reauthenticated_in_hosted_audit": true,
+        "audit_zip_downloaded_by_assistant": false
+      },
+      "summary": {
+        "path": "docs/verification/recovery-ea8f65-npc-audit/windows-original-artifact-audit-summary.json",
+        "bytes": 18391,
+        "sha256": "76a07643571d35dc46aa7b98bd3e7fdddfc84c9cd22fdcd9ae19aa36b6911941",
+        "git_blob": "ee86421e0387467416e39b0e025a931925d6dcdd",
+        "sha1": "8cb86be0b4d55ac3ec7f6f5ac1c3349146109c4f",
+        "blob": "ee86421e0387467416e39b0e025a931925d6dcdd"
+      },
+      "audit_job_decoded_log": {
+        "bytes": 93742,
+        "sha256": "550e99d5ad4bc65da0b62dff5aeb9f91943ec0ba010850f455e5fc3d2c76d65a",
+        "git_blob": "ce2557fa98feb1ae200f2478f239d71e7737f8a1",
+        "sha1": "a9b549bd71c099d21726024e46fd46e1acea6a9f",
+        "encoding": "UTF-8 encoding of connector decoded text, including initial BOM; not independently retrieved raw HTTP log bytes."
+      },
+      "provenance": {
+        "diagnostic_source_files_rehashed": 3666,
+        "native_selected_source_files_rehashed": 3054,
+        "diagnostic_manifest_sha256": "88de77233263c24051ff46a0ed04143d9aa9dafb8a10cc14d1c99bb02a966bfc",
+        "native_manifest_sha256": "cc101dc439cf88020e5af60d7e6ecb4f52356737468978190f8fc8033cc4c9d8",
+        "native_fresh_world_run": "65f3edc9-ffac-412a-a624-7c8a30583c57",
+        "native_fresh_marker_sha256": "c04f2dba5b551e1d439b4fd865c73c3538bc6d1e9b29da7a0a7a257e94c781f9",
+        "cached_artifact_pin_records_verified": 25,
+        "loaded_runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "cached_artifact_scope": "Available fetched files, not a claim that all25 mods were loaded.",
+        "native_class_hash_records": 3390,
+        "diagnostic_class_hash_records": 3390,
+        "compiled_class_bytes_rehashed": false,
+        "class_scope": "Original hosted hash records agree; class bytes are absent from retained artifacts.",
+        "upstream": {
+          "present": true,
+          "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+          "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+          "clean": true
+        }
+      },
+      "native": {
+        "cases": 1,
+        "case_names": [
+          {
+            "classname": "huntersgates:empty",
+            "name": "huntersgates:npc_aegis_native_acquisition",
+            "time": "41.594"
+          }
+        ],
+        "issue_cases": 1,
+        "issues": [
+          {
+            "case": {
+              "classname": "huntersgates:empty",
+              "name": "huntersgates:npc_aegis_native_acquisition",
+              "time": "41.594"
+            },
+            "details": [
+              {
+                "tag": "failure",
+                "message": "(-10198724, -60, 5481775) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=67212330-8f0d-43e5-bfaa-4477b1ea3a49 boss=5672.8/5672.8 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=10 helpers=8 altarGeometryUnavailable=4986 altarGeometryRecoveries=0 raidBody=b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe health=616.41394 removed=null nativeBodyLoaded=true",
+                "text": ""
+              }
+            ]
+          }
+        ],
+        "issues_omitted": 0,
+        "sha256": "054c32dadcc9efdd0fde1992f29a70ee5fed031f3b8849d3b2614923094a0bf6",
+        "scope": "Raw original XML summary; unchanged receipt verifier remains authoritative."
+      },
+      "receipt_replay": {
+        "status": "rejected",
+        "type": "ValueError",
+        "message": "Native NPC acquisition did not pass",
+        "api": "unchanged verify_run(run_dir, None)",
+        "full_strict_cli_replayed": false
+      },
+      "hosted_strict_result": {
+        "present": false
+      },
+      "observer_replays": [
+        {
+          "name": "Require bounded original target health and native damage observations",
+          "source_code_sha256": "502c93eea286617855e769d7333f2f9334c0644eb571a4b382446dc1b90ee434",
+          "exit_code": 1
+        },
+        {
+          "name": "Require and retain exact original companion restoration observations",
+          "source_code_sha256": "ff362fd26c14166726d169670a190c50dd35b4ff60cba9a460ac833cf120406a",
+          "exit_code": 1
+        },
+        {
+          "name": "Require and retain original native spawn provenance",
+          "source_code_sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+          "exit_code": 0
+        },
+        {
+          "name": "Require and retain bounded original entrant combat observations",
+          "source_code_sha256": "e398563db599e92d15efad7cae911baf09589e002734e3683f3a6ec135331c9d",
+          "exit_code": 1
+        }
+      ],
+      "spawn_receipt": {
+        "bytes": 4610,
+        "sha256": "8785149e2595ab2a53b7e6edfc9619758f26838a81c4a9470d2eb07c5506d076",
+        "scope_healthy": true,
+        "original_true_returns": 3,
+        "original_false_returns": 0,
+        "original_throws": 0,
+        "observer_errors": 0,
+        "maximum_chain_depth": 1,
+        "lookups": 0
+      },
+      "original_retained_log": {
+        "bytes": 199248,
+        "sha256": "ae4a0b02fcd2fd087c034dc819f535673f56a0ef60c16a61fdc41eb1927bf406",
+        "first_unavailable": {
+          "bytes": 3088,
+          "sha256": "ba0259b011a96477c13c20d6b80c5a5ec34ae1307b732832bae146fcbc753a9e",
+          "candidates": {
+            "ray_pairs_max": 392,
+            "unready_altars": 0,
+            "outside_native_reach": 18,
+            "native_pick_blocked": 0,
+            "unclear_swept_path": 32,
+            "ray_pairs": 0,
+            "positions_per_altar_max": 49,
+            "unclear_candidate": 48,
+            "selectable": 0,
+            "positions": 98
+          },
+          "boss_no_ai": true
+        },
+        "final_navigation": {
+          "bytes": 5859,
+          "sha256": "e334c7fcb6855ae8682640ad91964edf65dfd8547a88aff71615317c871455c5",
+          "unavailable_observations": 4986,
+          "recoveries": 0,
+          "stand_off_moves": 3,
+          "maximum_player_stand_off_step": 4,
+          "maximum_finder_stand_off_step": 5.606179701607743
+        }
+      }
+    },
+    {
+      "target_os": "ubuntu",
+      "original_job_id": 145062340123,
+      "original_job": {
+        "conclusion": "failure",
+        "started_at": "2026-12-04T12:58:19Z",
+        "completed_at": "2026-12-04T13:02:35Z",
+        "native_step": "failure",
+        "strict_cli_step": "failure",
+        "schema_step": "success",
+        "steps": {
+          "Verify strict NPC evidence schema regressions": "success",
+          "Run only the original fresh-world NPC acquisition": "failure",
+          "Require the original single NPC acquisition and custody receipts": "failure",
+          "Require bounded original target health and native damage observations": "failure",
+          "Require and retain exact original companion restoration observations": "failure",
+          "Require and retain original native spawn provenance": "success",
+          "Require and retain bounded original entrant combat observations": "failure"
+        },
+        "scope": "Actual original hosted outcomes, independent of this read-only audit result."
+      },
+      "original_artifact": {
+        "id": 15844065869,
+        "name": "food-credits-native-npc-ubuntu-latest-ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+        "bytes": 632082,
+        "official_digest": "sha256:47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021",
+        "actual_sha256": "47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021"
+      },
+      "audit_job_id": 145070163912,
+      "audit_job_conclusion": "success",
+      "audit_artifact_metadata": {
+        "id": 15842669115,
+        "name": "retained-npc-audit-ea8f65-ubuntu-latest-47341477822",
+        "bytes": 639919,
+        "official_digest": "sha256:41b20be9b4f040d98cd0b0a2b11f74a50dfb13f4594d32155a2c6394d5a6fd2e",
+        "original_zip_reauthenticated_in_hosted_audit": true,
+        "audit_zip_downloaded_by_assistant": false
+      },
+      "summary": {
+        "path": "docs/verification/recovery-ea8f65-npc-audit/ubuntu-original-artifact-audit-summary.json",
+        "bytes": 19432,
+        "sha256": "689b983b7f9a11ad5bf4655ae7047f0c7859d023003cef0d745140ef6c9513c5",
+        "git_blob": "9cbb890d6b66822c615e20d46c22879b1be21253",
+        "sha1": "18d9dcc70c11bacc264f20627f558ad8c94ea556",
+        "blob": "9cbb890d6b66822c615e20d46c22879b1be21253"
+      },
+      "audit_job_decoded_log": {
+        "bytes": 94778,
+        "sha256": "631800f007340498e5138a30e84358f1e4798dfd584fb96f82b21364149744b7",
+        "git_blob": "03a8d112446f13dd1fcd97c7868565da2569f3ed",
+        "sha1": "ccdcd7f41cfca50f36cc0a369b3f614139c8fb62",
+        "encoding": "UTF-8 encoding of connector decoded text, including initial BOM; not independently retrieved raw HTTP log bytes."
+      },
+      "provenance": {
+        "diagnostic_source_files_rehashed": 3666,
+        "native_selected_source_files_rehashed": 3054,
+        "diagnostic_manifest_sha256": "8867cb5138872e5e40b4d2634eed28333e66e88ec1fc8405b5db3a782b35330a",
+        "native_manifest_sha256": "232bde8938406a4d2122c1e7630332f4375ca10f6073697c98dbc72a3d985753",
+        "native_fresh_world_run": "1c95d859-c191-4084-b9f0-2b6b5e0d3b07",
+        "native_fresh_marker_sha256": "5c529d0b535450670fb763cddd6f5818af88d085027c9061b8ae2a6164a9e495",
+        "cached_artifact_pin_records_verified": 25,
+        "loaded_runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "cached_artifact_scope": "Available fetched files, not a claim that all25 mods were loaded.",
+        "native_class_hash_records": 3390,
+        "diagnostic_class_hash_records": 3390,
+        "compiled_class_bytes_rehashed": false,
+        "class_scope": "Original hosted hash records agree; class bytes are absent from retained artifacts.",
+        "upstream": {
+          "present": true,
+          "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+          "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+          "clean": true
+        }
+      },
+      "native": {
+        "cases": 1,
+        "case_names": [
+          {
+            "classname": "huntersgates:empty",
+            "name": "huntersgates:npc_aegis_native_acquisition",
+            "time": "37.424"
+          }
+        ],
+        "issue_cases": 1,
+        "issues": [
+          {
+            "case": {
+              "classname": "huntersgates:empty",
+              "name": "huntersgates:npc_aegis_native_acquisition",
+              "time": "37.424"
+            },
+            "details": [
+              {
+                "tag": "failure",
+                "message": "(-9763581, -60, 3352992) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=14a9feed-04e9-40ab-bb65-dcf4d66f850a boss=5672.8/5672.8 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=10 helpers=8 altarGeometryUnavailable=4986 altarGeometryRecoveries=0 raidBody=c30d41cd-29b7-489b-a97f-a5662d249518 health=616.1176 removed=null nativeBodyLoaded=true",
+                "text": ""
+              }
+            ]
+          }
+        ],
+        "issues_omitted": 0,
+        "sha256": "163115eea34975959d4a7a54ee0509a5669e584c09655f7223e99e7457781e93",
+        "scope": "Raw original XML summary; unchanged receipt verifier remains authoritative."
+      },
+      "receipt_replay": {
+        "status": "rejected",
+        "type": "ValueError",
+        "message": "Native NPC acquisition did not pass",
+        "api": "unchanged verify_run(run_dir, None)",
+        "full_strict_cli_replayed": false
+      },
+      "hosted_strict_result": {
+        "present": false
+      },
+      "observer_replays": [
+        {
+          "name": "Require bounded original target health and native damage observations",
+          "source_code_sha256": "502c93eea286617855e769d7333f2f9334c0644eb571a4b382446dc1b90ee434",
+          "exit_code": 1
+        },
+        {
+          "name": "Require and retain exact original companion restoration observations",
+          "source_code_sha256": "ff362fd26c14166726d169670a190c50dd35b4ff60cba9a460ac833cf120406a",
+          "exit_code": 1
+        },
+        {
+          "name": "Require and retain original native spawn provenance",
+          "source_code_sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+          "exit_code": 0
+        },
+        {
+          "name": "Require and retain bounded original entrant combat observations",
+          "source_code_sha256": "e398563db599e92d15efad7cae911baf09589e002734e3683f3a6ec135331c9d",
+          "exit_code": 1
+        }
+      ],
+      "spawn_receipt": {
+        "bytes": 13888,
+        "sha256": "d48564fffe1de9441da4e0d58ed6fb543daec00794dd6685dcb2e845950cc8d6",
+        "scope_healthy": true,
+        "original_true_returns": 11,
+        "original_false_returns": 0,
+        "original_throws": 0,
+        "observer_errors": 0,
+        "maximum_chain_depth": 3,
+        "lookups": 0
+      },
+      "original_retained_log": {
+        "bytes": 197262,
+        "sha256": "c4c063b1f5dd157d29c87ef42fa8f5864566c850bc2ed7cd35d14738ee146a91",
+        "first_unavailable": {
+          "bytes": 2942,
+          "sha256": "0b2ed442f8661e59630419e464e3c1777da04a10a5f056cdb7f2a2301a26b5df",
+          "candidates": {
+            "unclear_candidate": 48,
+            "selectable": 0,
+            "positions": 98,
+            "ray_pairs_max": 392,
+            "unready_altars": 0,
+            "outside_native_reach": 18,
+            "native_pick_blocked": 0,
+            "unclear_swept_path": 32,
+            "ray_pairs": 0,
+            "positions_per_altar_max": 49
+          },
+          "boss_no_ai": true
+        },
+        "final_navigation": {
+          "bytes": 5549,
+          "sha256": "743365cda801670353a4a36e0860fbba275a501e2f034991c20d03db723d8ea1",
+          "unavailable_observations": 4986,
+          "recoveries": 0,
+          "stand_off_moves": 3,
+          "maximum_player_stand_off_step": 4,
+          "maximum_finder_stand_off_step": 7.07068186622203
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Original native and original strict CLI outcomes remain failure on both operating systems.",
+    "Unchanged verify_run(run_dir,None) rejected both original XML failures; full strict CLI was not replayed.",
+    "Compiled class bytes are absent. Only independently matched retained class-hash records are claimed.",
+    "Twenty-five pin records describe available cached JARs, not twenty-five loaded runtime mods.",
+    "Original first-unavailable and final-navigation values are copied from original retained scrubbed logs, including original UUID placeholders; this recovery does not reconstruct raw JSON substring bytes.",
+    "Original raw archive bytes were authenticated by the completed hosted auditor. No local archive replay was possible while the executor was unavailable.",
+    "Audit output artifact values are official metadata only; those ZIPs were not downloaded again.",
+    "No Minecraft, Gradle, JVM, native execution, source changes, refs, commits, or retries were performed by this recovery."
+  ],
+  "combined_source_boundary": {
+    "head": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+    "required_gates": 28,
+    "success": 22,
+    "failure": 6,
+    "focused_diagnostic_or_audit_acceptance_carry": false
+  }
+}

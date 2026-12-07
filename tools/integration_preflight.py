@@ -13,8 +13,11 @@ import subprocess
 import sys
 import tomllib
 
+from packlib import PackError, dependency_identity
+
 PIN_FIELDS = ("filename", "url", "sha256", "size", "side", "fileID",
-              "runtimeGroup", "sourceArtifact", "compatibilityPatch")
+              "runtimeGroup", "sourceArtifact", "compatibilityPatch", "modId",
+              "modVersion", "modrinthProjectID", "modrinthVersionID")
 RES = "addon/src/main/resources/"
 SHA = re.compile(r"[0-9a-f]{40}")
 
@@ -53,21 +56,22 @@ def source_errors(read):
         ):
             projects = set()
             for pin in entries:
-                project = pin["projectID"]
+                identity = dependency_identity(pin)
+                project = str(identity[1]) if identity[0] == "curseforge" else "modrinth:" + identity[1]
                 filename = pin["filename"]
-                if project in projects:
+                if identity in projects:
                     errors.append(f"{label}: duplicate project {project}")
-                projects.add(project)
-                if project in installed:
+                projects.add(identity)
+                if identity in installed:
                     for field in PIN_FIELDS:
-                        if installed[project].get(field) != pin.get(field):
+                        if installed[identity].get(field) != pin.get(field):
                             errors.append(f"project {project}: lock disagreement in {field}")
                 else:
-                    installed[project] = pin
+                    installed[identity] = pin
                 key = filename.casefold()
-                if key in filenames and filenames[key] != project:
+                if key in filenames and filenames[key] != identity:
                     errors.append(f"filename collision: {filename}")
-                filenames[key] = project
+                filenames[key] = identity
                 if not re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]) or type(pin["size"]) is not int or pin["size"] <= 0:
                     errors.append(f"project {project}: invalid artifact identity")
         metadata = tomllib.loads(read(RES + "META-INF/neoforge.mods.toml"))
@@ -98,7 +102,7 @@ def source_errors(read):
                 if key in deps:
                     errors.append(f"duplicate NeoForge dependency: {owner}/{key[1]}")
                 deps.add(key)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, PackError) as exc:
         errors.append(f"invalid or missing integration input: {exc}")
     return sorted(set(errors))
 

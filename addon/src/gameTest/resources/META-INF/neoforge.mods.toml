@@ -26,12 +26,12 @@ config="huntersgates.game_test.landmark.mixins.json"
 requiredMods=["slrdungeons"]
 
 [[mixins]]
-config="huntersgates.game_test.npc_spawn.mixins.json"
-requiredMods=["slrdungeons", "hunter_society"]
-
-[[mixins]]
 config="huntersgates.game_test.workshop_restart.mixins.json"
 requiredMods=["hunter_society", "slrforge"]
 
 [[mixins]]
 config="huntersgates.judgment-tests.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.npc_collection.mixins.json"
+requiredMods=["hunter_society"]

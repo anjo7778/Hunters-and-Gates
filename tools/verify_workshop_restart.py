@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 CUTS = ("furnishing_intent", "fuel_witness", "staged_witness", "collecting_intent", "capture_witness", "released_markers")
 SHA = re.compile(r"[0-9a-f]{64}")
-PROFILE = "pack-cities-transport-society-legacy-city-provider-no-tacz"
+PROFILE = "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
 MODERN_POLICY_OWNER = "data/huntersgates_modern_world.dat"
 DISABLED_MODERN_POLICY = {"schema": 3, "policy": "modern_world_v3_ordered_feature_inputs", "enabled": False,
                           "healthy": True, "cities": "", "roads": "", "facilities": "", "construction": "", "rail": ""}

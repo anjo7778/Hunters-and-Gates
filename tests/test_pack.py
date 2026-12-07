@@ -52,8 +52,9 @@ class PackTests(unittest.TestCase):
             for project in (918614,482378,1259252):
                 with self.subTest(project=project):
                     self.assertEqual([mod for mod in lock['mods'] if mod['projectID']==project],
-                                     [mod for mod in runtime['mods'] if mod['projectID']==project])
-        self.assertEqual(len([mod for mod in runtime['mods'] if mod['projectID']==309927]),1)
+                                     [mod for mod in runtime['mods'] if mod.get('projectID')==project])
+            # Curios is qualified with Phase 6 and activated only with a published addon.
+            self.assertEqual(len([mod for mod in runtime['mods'] if mod.get('projectID')==309927]),1)
         if lock['schema']>=2:
             self.assertEqual(len(lock['first_party']),1)
             self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')

@@ -132,6 +132,12 @@ jobs:
           PY
           python tools/retain_native_observations.py --source addon/build/gametest-world/logs/latest.log --output addon/build/modern-native-evidence --profile full
           python tools/retain_native_observations.py --source addon/build/gametest-without-society/logs/latest.log --output addon/build/modern-native-evidence --profile without-society
+      - name: Inventory pinned native wallet writers and rail movement symbols
+        # Diagnostic only; no native test result, assertion or deadline is replaced.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python tools/audit_phase419_native_symbols.py --source "$GITHUB_SHA" --output addon/build/modern-native-evidence/native-blocker-symbols.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
@@ -166,6 +172,11 @@ jobs:
         timeout-minutes: 8
         run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
+        # The four-vCPU hosted runner shares CPU with the integrated server.
+        # Bound llvmpipe raster workers; keep actual rendering, resolution, FPS,
+        # view/simulation distances, native clock and every deadline unchanged.
+        env:
+          LP_NUM_THREADS: '2'
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
       - name: Independently verify original frames, every paid leg and native reload evidence

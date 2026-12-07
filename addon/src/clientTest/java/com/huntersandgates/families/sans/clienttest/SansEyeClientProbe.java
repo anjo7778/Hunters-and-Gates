@@ -88,12 +88,37 @@ public final class SansEyeClientProbe {
     private boolean pulseDiagnosticSealed,pulseDiagnosticOverflow;
     private long pulseCapturedFrame=-1;
     private String pulseDiagnosticFailure="none";
+    private final Map<String,Map<String,Object>> capturedWindowGaps=new LinkedHashMap<>();
 
     private record Wire(SansEyeStateNetwork.State state,long sequence,int epoch,long tick){}
     private record Layer(long frame,String renderer,AbstractClientPlayer player){}
     private static final class Draw {
         long frame,tick;String renderer="",player="",side="none",kind="NONE";
         int layerCalls,quads,sourceId,coreArgb;boolean steady;double opacity;
+        // Passive native return observations, serialized only for the first gap.
+        boolean cueQueried,ordinaryLayerReturned,canRenderAfter,headVisibleAfter;
+        int playerRendererResult=-1;
+        float layerPartial;
+        SansEyePulse.Cue returnedCue;
+        Map<String,Object> gapPredicates(){
+            var out=new LinkedHashMap<String,Object>();
+            out.put("actual_cue_query_returned",cueQueried);
+            if(returnedCue!=null){
+                out.put("returned_cue",Map.of("kind",returnedCue.kind().name(),"age",returnedCue.age(),
+                        "lifetime",returnedCue.lifetime(),"source_id",returnedCue.sourceId(),
+                        "side",returnedCue.side().name(),"steady",returnedCue.steady(),
+                        "argb",returnedCue.argb(),"valid",returnedCue.valid()));
+            }
+            out.put("ordinary_layer_returned",ordinaryLayerReturned);
+            if(ordinaryLayerReturned){
+                out.put("can_render_after",canRenderAfter);out.put("head_visible_after",headVisibleAfter);
+                out.put("native_partial_tick",Float.toString(layerPartial));
+                out.put("computed_cue_opacity",SansEyePulse.opacity(returnedCue,layerPartial));
+            }
+            out.put("player_renderer_returned",playerRendererResult>=0);
+            if(playerRendererResult>=0)out.put("player_renderer_quads",playerRendererResult);
+            return Map.copyOf(out);
+        }
         List<Double> center=List.of();float[] head=new float[0];Map<String,Object> cast=Map.of();
         // These passive inputs never enter the accepted draw/window schemas.
         int pulsePartials,pulseCueReturns,pulseRenderCalls,pulsePartialLayer,pulseCueLayer,pulseRenderLayer;
@@ -128,9 +153,13 @@ public final class SansEyeClientProbe {
             if((!current||draw.quads==0)&&firstGeometryGap.isEmpty())firstGeometryGap=gap(frame,draw,wire);
             if((!current||draw.opacity<.749999)&&firstOpacityGap.isEmpty())firstOpacityGap=gap(frame,draw,wire);
         }
+        Map<String,Object> gaps(){
+            return Map.of("layer",firstLayerGap,"geometry",firstGeometryGap,"steady_opacity",firstOpacityGap);
+        }
         private static Map<String,Object> gap(long frame,Draw draw,Wire wire){
             return Map.of("frame",frame,"matching_draw",draw!=null&&draw.frame==frame,
-                    "draw",draw==null?Map.of():draw.data(),"wire",wireData(wire));
+                    "draw",draw==null?Map.of():draw.data(),"wire",wireData(wire),
+                    "native_predicates",draw!=null&&draw.frame==frame?draw.gapPredicates():Map.of());
         }
     }
 
@@ -186,6 +215,24 @@ public final class SansEyeClientProbe {
     }
     public static void endLayer(AbstractClientPlayer player){
         if(instance!=null&&instance.pass!=null&&instance.pass.player()==player)instance.pass=null;
+    }
+    private static Draw activeLayer(AbstractClientPlayer player){
+        var self=instance;
+        if(self==null||self.pass==null||self.pass.player()!=player||self.building==null
+                ||self.building.frame!=self.pass.frame())return null;
+        return self.building;
+    }
+    public static void actualCueReturn(AbstractClientPlayer player,SansEyePulse.Cue cue){
+        var draw=activeLayer(player);if(draw==null)return;
+        draw.cueQueried=true;draw.returnedCue=cue;
+    }
+    public static void actualPlayerRendererReturn(AbstractClientPlayer player,int quads){
+        var draw=activeLayer(player);if(draw!=null)draw.playerRendererResult=quads;
+    }
+    public static void ordinaryLayerReturn(AbstractClientPlayer player,boolean canRender,boolean headVisible,float partial){
+        var draw=activeLayer(player);if(draw==null)return;
+        draw.ordinaryLayerReturned=true;draw.canRenderAfter=canRender;draw.headVisibleAfter=headVisible;
+        draw.layerPartial=partial;
     }
     public static void eye(PoseStack pose,SansEyePulse.Cue cue,double partialTick){
         if(instance==null||instance.pass==null||instance.building==null||cue==null)return;
@@ -505,8 +552,8 @@ public final class SansEyeClientProbe {
         out.put("wire",wireData(self.wire));out.put("last_draw",self.lastDraw==null?Map.of():self.lastDraw.data());
         out.put("readiness",Map.copyOf(self.readiness));out.put("window_reason",self.window==null?"none":self.window.reason);
         out.put("window",self.window==null?Map.of():self.window.data());
-        out.put("first_window_gaps",self.window==null?Map.of():Map.of("layer",self.window.firstLayerGap,
-                "geometry",self.window.firstGeometryGap,"steady_opacity",self.window.firstOpacityGap));
+        out.put("first_window_gaps",self.window==null?Map.of():self.window.gaps());
+        out.put("captured_window_gaps",Map.copyOf(self.capturedWindowGaps));
         out.put("pulse_capture_window",self.pulseDiagnostic());
         var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);
         out.put("live_cue",cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
@@ -516,6 +563,9 @@ public final class SansEyeClientProbe {
     private int age(){return lastDraw==null||lastDraw.cast.isEmpty()?-1:(Integer)lastDraw.cast.get("age");}
     private Map<String,Object> details(String name){
         sealPulseDiagnostic(name);
+        // Preserve the passive observations even after the next scenario resets its window.
+        if(capturedWindowGaps.size()<32||capturedWindowGaps.containsKey(name))
+            capturedWindowGaps.put(name,window.gaps());
         var received=wire;var state=received.state();var wireData=new LinkedHashMap<String,Object>();
         wireData.put("sequence",received.sequence());wireData.put("world_epoch",received.epoch());wireData.put("entity_id",state.entityId());wireData.put("owner",state.owner().toString());
         wireData.put("pulses",state.pulses());wireData.put("steady",state.steady());wireData.put("argb",state.argb());wireData.put("side",state.side().name().toLowerCase(Locale.ROOT));wireData.put("received_tick",received.tick());

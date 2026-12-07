@@ -108,6 +108,15 @@ class NativeParkingVerifierTest(unittest.TestCase):
     def test_complete_checker_shape_is_internally_consistent(self):
         self.assertEqual([], self.check(*fixture()))
 
+    def test_parking_baseline_excludes_optional_economy_runtimes_by_actual_identity(self):
+        ordinary, provider = proof.runtime_pins()
+        self.assertTrue(ordinary)
+        self.assertTrue(provider)
+        self.assertTrue(all(pin.get("runtimeGroup") not in {"food", "currency"} for pin in ordinary.values()))
+        self.assertFalse(any(pin.get("projectID") == 269024 for pin in ordinary.values()))
+        self.assertTrue(any(pin.get("projectID") == 1686831 for pin in ordinary.values()))
+        self.assertTrue(any(pin.get("projectID") == 658286 for pin in ordinary.values()))
+
     def test_each_original_physical_check_is_mandatory(self):
         for index, phase in ((0, "fresh"), (2, "reopen")):
             for missing in proof.REQUIRED[phase]:
@@ -117,6 +126,11 @@ class NativeParkingVerifierTest(unittest.TestCase):
 
     def test_wrong_profiles_are_rejected_before_build_or_world_preparation(self):
         for wrong in ("pack-cities-transport-society-legacy-city-provider-no-tacz", "full-pack-cityworld-roads-automobility",
+                      "pack-cities-transport-society-city-provider-preview-no-tacz",
+                      proof.PROFILE.replace("-no-food-mods", "-food-mods"),
+                      proof.PROFILE.replace("-no-currency-mod", "-currency-mod"),
+                      proof.PROFILE.replace("-preserve-", "-lightmanscurrency-"),
+                      proof.PROFILE.replace("-baseline-", "-food-tests-"),
                       proof.PROFILE.replace("-society-", "-no-society-"), proof.PROFILE.replace("-cities-", "-no-cities-"),
                       proof.PROFILE.replace("-transport-", "-no-transport-"), proof.PROFILE.replace("pack-", "minimal-"),
                       proof.PROFILE.replace("-no-tacz", "-tellus-terrain-no-tacz"),

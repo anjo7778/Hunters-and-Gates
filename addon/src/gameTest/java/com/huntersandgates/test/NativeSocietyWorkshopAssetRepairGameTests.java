@@ -294,6 +294,65 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch="huntersgates_workshop_intake_recovery",timeoutTicks=240)
+    public static void missingTerminalAllowsOnlyInPersonFundedStockRecovery(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var terminal=f.source.terminal();var locker=MunicipalRepairSupply.locker(f.source);
+            var bench=bench(f.source);var job=damage(f,bench);
+            // Declare a supported, unobstructed standing point at the actual
+            // original barrel. No movement, stock or payment is fabricated.
+            f.at(f.source,locker);
+            var standing=Vec3.atBottomCenterOf(locker.north(2));
+            seller.player.setPos(standing);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.CRAFTING_TABLE,2));
+            h.assertTrue(!MunicipalSupplyIntake.recoveryCounter(seller.player,f.source.id()),
+                    "The intact original terminal grants no stock recovery counter");
+            f.level.setBlock(terminal,Blocks.STONE.defaultBlockState(),18);
+            h.assertTrue(!MunicipalSupplyIntake.recoveryCounter(seller.player,f.source.id())
+                    &&!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A foreign occupied terminal cell cannot grant a replacement access point");
+            f.level.setBlock(terminal,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(MunicipalSupplyIntake.recoveryCounter(seller.player,f.source.id()),
+                    "The actual missing original terminal and surviving stock admit in-person recovery");
+            var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
+            var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+            h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==4
+                    &&quote.item().equals("minecraft:crafting_table"),
+                    "Recovery uses the original finite live demand and price, not an alternate sale");
+            seller.player.setPos(standing.add(12,0,0));
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok(),
+                    "A stale quote cannot settle away from the original stock counter");
+            seller.player.setPos(standing);
+            var property=f.state.property(f.source.id());field(property,"locked",true);
+            try{h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok(),
+                    "A locked source cannot use the recovery quote");}
+            finally{field(property,"locked",false);}
+            var obstruction=locker.north();var previous=f.level.getBlockState(obstruction);
+            f.level.setBlock(obstruction,Blocks.STONE.defaultBlockState(),18);
+            try{h.assertTrue(!MunicipalSupplyIntake.recoveryCounter(seller.player,f.source.id()),
+                    "A solid obstruction between the seller and original stock denies recovery");}
+            finally{f.level.setBlock(obstruction,previous,18);}
+            h.assertTrue(accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet
+                    &&seller.player.getMainHandItem().getCount()==2&&count(f.origin,Items.CRAFTING_TABLE)==0,
+                    "Denied attempts preserve the original wallets, stock, and held item");
+            h.assertTrue(MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,Items.CRAFTING_TABLE)==1,
+                    "The recovery counter transfers one real held item into the original native barrel");
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&f.state.publicBalance(0)==before.treasury()-4
+                    &&PlayerGuildFunds.balance(seller.player)==wallet+4
+                    &&f.state.totalGold()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet,
+                    "The original quote settles once with exact joined money conservation");
+            f.at(f.source,bench);f.advance();
+            h.assertTrue(job.complete()&&job.restored()==1&&f.level.getBlockState(bench).is(Blocks.CRAFTING_TABLE)
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&f.level.getBlockState(terminal).isAir(),
+                    "The existing material-backed repair can resume; the fallback does not pretend to rebuild the lost terminal");
+            author(f,terminal);
+            h.assertTrue(!MunicipalSupplyIntake.recoveryCounter(seller.player,f.source.id()),
+                    "Restoring the original terminal removes the exceptional access point");
+        }h.succeed();
+    }
+
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}
     private static Accounts accounts(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
         var company=f.company();return new Accounts(f.state.publicBalance(0),f.state.totalGold(),company.cash(),company.totalSales(),company.totalWages(),f.worker.gold());

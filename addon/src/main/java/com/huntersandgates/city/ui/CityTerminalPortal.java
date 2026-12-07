@@ -53,6 +53,32 @@ public final class CityTerminalPortal {
         return new Snapshot(facility.id(),facility.kind().label(),facility.address(),request.section(),message,
                 Math.max(0,PlayerGuildFunds.balance(player)),property==null?0:property.version(),offset,rows.size(),rows.subList(offset,Math.min(rows.size(),offset+CityTerminalNetwork.PAGE_SIZE)));
     }
+    /** The recovery counter exposes only the original quote and exact
+     * supply-sale action. It never registers a facility or runs the normal
+     * service dispatcher, even if a client sends another verb or section. */
+    static Snapshot supplyRecovery(ServerPlayer player,Request r){
+        var f=InfrastructureServer.facility(player.serverLevel(),r.facility()).orElseThrow();
+        String message="";
+        if(!MunicipalSupplyIntake.recoveryCounter(player,f.id()))
+            return new Snapshot(f.id(),"Municipal recovery counter",f.address(),Section.SERVICES,
+                    "The original stock counter is no longer available.",0,0,0,0,List.of());
+        if(r.section()!=Section.SERVICES||!Set.of("read","supply_sell").contains(r.verb()))
+            message="Only material intake is available at this recovery counter.";
+        else if(r.verb().equals("supply_sell")){
+            try{message=supplySell(player,f,r);}
+            catch(IllegalArgumentException invalid){message="That quote is no longer valid. Refresh the stock counter.";}
+        }
+        var quote=MunicipalSupplyIntake.quote(player,f.id());
+        var row=new Row("Emergency material intake",List.of("Original terminal is missing. Deliver needed items at this stock barrel.",quote.message()),
+                quote.available()?List.of(new Action("Sell "+quote.count()+" · "+quote.total()+" gold","supply_sell",quote.item(),quote.count()+":"+quote.total())):List.of());
+        return new Snapshot(f.id(),"Municipal recovery counter",f.address(),Section.SERVICES,message,
+                Math.max(0,PlayerGuildFunds.balance(player)),0,0,1,List.of(row));
+    }
+    private static String supplySell(ServerPlayer player,InfrastructurePlan.Facility f,Request r){
+        String[] quote=r.value().split(":",-1);
+        if(quote.length!=2)return "Refresh the original municipal intake quote.";
+        return MunicipalSupplyIntake.sell(player,f.id(),r.target(),Integer.parseInt(quote[0]),Long.parseLong(quote[1])).message();
+    }
     private static String action(ServerPlayer player,Request r,InfrastructurePlan.Facility f,CityLifeState state){
         return switch(r.verb()){
             case "buy_property" -> CityLifeService.purchase(player,f.id(),r.revision()).message();
@@ -84,11 +110,7 @@ public final class CityTerminalPortal {
             case "vehicle_guest" -> vehicleGuest(player,r);
             case "vehicle_repair" -> TransportService.repairVehicle(player,UUID.fromString(r.target())).message();
             case "shop_buy" -> CityLifeService.buyGoods(player,f.id(),r.target(),Integer.parseInt(r.value())).message();
-            case "supply_sell" -> {
-                String[] quote=r.value().split(":",-1);
-                if(quote.length!=2)yield "Refresh the original municipal intake quote.";
-                yield com.huntersandgates.citylife.MunicipalSupplyIntake.sell(player,f.id(),r.target(),Integer.parseInt(quote[0]),Long.parseLong(quote[1])).message();
-            }
+            case "supply_sell" -> supplySell(player,f,r);
             case "press_buy" -> com.huntersandgates.society.commerce.CityPressService.buy(player,f.id(),UUID.fromString(r.target())).message();
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
             case "directory_filter" -> {

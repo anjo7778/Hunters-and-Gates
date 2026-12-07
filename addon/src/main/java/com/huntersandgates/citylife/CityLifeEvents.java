@@ -112,7 +112,14 @@ public final class CityLifeEvents {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var city=CityLifeService.state(level.getServer());
         if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
-            event.setCanceled(true);player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);return;
+            event.setCanceled(true);
+            var supplier=plan.repairSupplier().orElse(null);
+            if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&supplier!=null
+                    &&pos.equals(MunicipalRepairSupply.locker(supplier))
+                    &&com.huntersandgates.city.ui.CityTerminalNetwork.openSupplyRecovery(player,supplier.id())){
+                event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);return;
+            }
+            player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);return;
         }
         if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
                 &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))

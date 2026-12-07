@@ -32,10 +32,28 @@ public final class CityTerminalNetwork {
         if(!CityTerminalAccess.permitted(player,facility))return;
         PacketDistributor.sendToPlayer(player,new Reply(0,CityTerminalPortal.handle(player,new Request(0,facility,section,0,"read","","",0))));
     }
+    /** The original stock barrel is a limited intake counter only while
+     * the original workshop terminal is physically absent. No other terminal
+     * section, registration or institution permission follows from this. */
+    private static boolean supplyRecovery(ServerPlayer player,String facility){
+        return net.neoforged.fml.ModList.get().isLoaded("hunter_society")
+                &&com.huntersandgates.city.infrastructure.ModernWorldServer.enabled(player.serverLevel())
+                &&com.huntersandgates.citylife.MunicipalSupplyIntake.recoveryCounter(player,facility);
+    }
+    public static boolean openSupplyRecovery(ServerPlayer player,String facility){
+        if(!supplyRecovery(player,facility))return false;
+        PacketDistributor.sendToPlayer(player,new Reply(0,CityTerminalPortal.supplyRecovery(player,
+                new Request(0,facility,Section.SERVICES,0,"read","","",0))));
+        return true;
+    }
     public static void register(RegisterPayloadHandlersEvent event){
         var registrar=event.registrar("1");
         registrar.playToServer(Request.TYPE,Request.CODEC,(request,context)->{
             if(!(context.player() instanceof ServerPlayer player)||!BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.request()))return;
+            if(supplyRecovery(player,request.facility())){
+                context.reply(new Reply(request.request(),CityTerminalPortal.supplyRecovery(player,request)));
+                return;
+            }
             if(!CityTerminalAccess.permitted(player,request.facility()))return;
             context.reply(new Reply(request.request(),CityTerminalPortal.handle(player,request)));
         });

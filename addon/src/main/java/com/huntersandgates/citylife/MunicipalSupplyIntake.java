@@ -2,6 +2,7 @@ package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -12,7 +13,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -76,6 +79,35 @@ public final class MunicipalSupplyIntake {
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
+    /** A physically missing original lectern may not strand an otherwise
+     * intact workshop. Admit only the new asset policy, the actual public
+     * stock barrel, a nearby in-person seller and an unobstructed native ray.
+     * A foreign replacement or unknown/unloaded terminal is not a loss. */
+    private static boolean recoveryCounter(ServerPlayer player,InfrastructurePlan.Facility source,
+                                           BarrelBlockEntity barrel){
+        var level=player.serverLevel();var terminal=source.terminal();
+        var locker=MunicipalRepairSupply.locker(source);
+        if(!source.municipalWorkshopAssetRepair()||barrel==null||barrel.isRemoved()
+                ||!source.usableBounds().contains(player.position())
+                ||!level.hasChunkAt(terminal)||!level.getBlockState(terminal).isAir()
+                ||level.getBlockEntity(terminal)!=null
+                ||player.distanceToSqr(Vec3.atCenterOf(locker))>5*5)return false;
+        var original=ModernFacilityTemplates.block(source,terminal.getX(),terminal.getY(),terminal.getZ());
+        if(original==null||!original.is(Blocks.LECTERN))return false;
+        var hit=level.clip(new ClipContext(player.getEyePosition(),Vec3.atCenterOf(locker),
+                ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,player));
+        return hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(locker);
+    }
+    public static boolean recoveryCounter(ServerPlayer player,String facility){
+        var level=player.serverLevel();
+        if(!player.server.isSameThread()||level!=player.server.overworld()||!player.isAlive()||player.isRemoved()
+                ||player.isCreative()||player.isSpectator()||TrainingService.active(player))return false;
+        var state=CityLifeService.state(player.server);var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit)return false;
+        var source=plan.repairSupplier().orElse(null);
+        return source!=null&&source.id().equals(facility)
+                &&recoveryCounter(player,source,MunicipalRepairSupply.storage(level,state,source));
+    }
     private static Sale prepare(ServerPlayer player,String facility){
         var level=player.serverLevel();
         if(!player.server.isSameThread()||level!=player.server.overworld()||!player.isAlive()||player.isRemoved()
@@ -85,10 +117,11 @@ public final class MunicipalSupplyIntake {
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.id().equals(facility))return null;
         var terminal=source.terminal();
-        if(!level.hasChunkAt(terminal)||!level.getBlockState(terminal).is(Blocks.LECTERN)
-                ||player.distanceToSqr(Vec3.atCenterOf(terminal))>8*8)return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null)return null;
+        boolean ordinary=level.hasChunkAt(terminal)&&level.getBlockState(terminal).is(Blocks.LECTERN)
+                &&player.distanceToSqr(Vec3.atCenterOf(terminal))<=8*8;
+        if(!ordinary&&!recoveryCounter(player,source,barrel))return null;
         var held=player.getMainHandItem();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
@@ -113,7 +146,9 @@ public final class MunicipalSupplyIntake {
     }
     public static Quote quote(ServerPlayer player,String facility){
         var sale=prepare(player,facility);
-        return sale==null?unavailable("Stand at the public supplier's original terminal holding a needed ordinary material. No eligible funded intake quote."):sale.quote();
+        return sale==null?unavailable(recoveryCounter(player,facility)
+                ?"Hold a needed ordinary material at the original stock barrel. No eligible funded intake quote."
+                :"Stand at the public supplier's original terminal holding a needed ordinary material. No eligible funded intake quote."):sale.quote();
     }
     /** Rebuild the offer from live server state. The client cannot choose
      * material, demand, price, payment source or inventory location. */

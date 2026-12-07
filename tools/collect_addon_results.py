@@ -19,6 +19,7 @@ SOCIETY_TESTS = {
     "guild": "NativeSocietyGuildGameTests", "wire": "SocietyWireGameTests",
     "city_service_discovery": "NativeSocietyCityServiceDiscoveryGameTests",
     "workshop_pickup": "NativeSocietyWorkshopPickupGameTests",
+    "city_property_exit": "NativeSocietyPropertyExitGameTests",
     "tournament": "NativeSocietyTournamentGameTests",
     "tournament_sponsorship": "NativeSocietyTournamentSponsorshipGameTests",
     "tournament_suppression": "TournamentSuppressionGameTests",

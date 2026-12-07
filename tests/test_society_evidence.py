@@ -97,6 +97,9 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_workshop_pickup_requires_each_actual_annotated_native_case(self):
         self.assert_actual_suite_required("workshop_pickup")
 
+    def test_city_property_exit_requires_each_actual_annotated_native_case(self):
+        self.assert_actual_suite_required("city_property_exit")
+
     def assert_actual_suite_required(self, domain):
         name = evidence.SOCIETY_TESTS[domain] + ".java"
         original = Path(__file__).resolve().parents[1] / "addon/src/gameTest/java/com/huntersandgates/test" / name

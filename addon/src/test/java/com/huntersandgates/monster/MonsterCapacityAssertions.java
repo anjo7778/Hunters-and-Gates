@@ -55,6 +55,7 @@ public final class MonsterCapacityAssertions {
                         UUID witness=state.presenceVitals(home).orElseThrow().individualId();
                         for (int fact=0;fact<32;fact++) {
                             long tick=201*24_000L+fact;
+                            state.configureIntelligenceClock(Optional.of(new ColonyIntelligence.Clock(tick,201)));
                             var report=new ColonyIntelligence.Report(uuid("capacity-intelligence:"+c.id()+":"+fact),
                                     witness,uuid("capacity-opponent:"+fact%10),"a".repeat(127)+(fact%10),tick,95,true);
                             check(state.reportPresenceKnowledge(home,lease.id(),witness,report,tick),"Actual representative supplies saturated bounded group knowledge");

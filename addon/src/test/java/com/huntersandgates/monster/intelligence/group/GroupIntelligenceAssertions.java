@@ -58,33 +58,33 @@ public final class GroupIntelligenceAssertions {
         var settings=SETTINGS.withRetention(IntelligenceSettings.Retention.LIFETIME);
         UUID group=new UUID(2,1),source=new UUID(3,1);var ledger=new ColonyIntelligence();
         var original=new ColonyIntelligence.Report(new UUID(7,0),source,ENEMY,"attack:0",240_000,90,true);
-        check(ledger.record(group,original,source,ColonyIntelligence.Origin.LIVE_WITNESS,10,settings),"First group observation");
+        check(ledger.record(group,original,source,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(240_100,10),settings),"First group observation");
         for(int i=1;i<80;i++)check(ledger.record(group,new ColonyIntelligence.Report(new UUID(7,i),source,ENEMY,
-                "attack:"+(i%10),240_000+i,90,i%2==0),source,ColonyIntelligence.Origin.LIVE_WITNESS,10,settings),"Bounded distinct observations continue");
+                "attack:"+(i%10),240_000+i,90,i%2==0),source,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(240_100,10),settings),"Bounded distinct observations continue");
         check(ledger.knowledge(group,240_100,settings).size()==ColonyIntelligence.MAX_FACTS,"Lifetime knowledge is bounded");
-        check(!ledger.record(group,original,source,ColonyIntelligence.Origin.LIVE_WITNESS,10,settings),"Evicted observation cannot be replayed as new learning");
+        check(!ledger.record(group,original,source,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(240_100,10),settings),"Evicted observation cannot be replayed as new learning");
         var bytes=new ByteArrayOutputStream();ledger.write(new DataOutputStream(bytes));var restored=new ColonyIntelligence();
         restored.read(new DataInputStream(new ByteArrayInputStream(bytes.toByteArray())),Map.of(group,10L));
         var copy=new ByteArrayOutputStream();restored.write(new DataOutputStream(copy));
         check(Arrays.equals(bytes.toByteArray(),copy.toByteArray()),"Knowledge and replay receipts round-trip exactly");
-        check(!restored.record(group,original,source,ColonyIntelligence.Origin.LIVE_WITNESS,10,settings),"Reload preserves replay floor");
+        check(!restored.record(group,original,source,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(240_100,10),settings),"Reload preserves replay floor");
         check(restored.knowledge(group,300_000,SETTINGS.withRetention(IntelligenceSettings.Retention.SHORT_TERM)).isEmpty(),"Short retention stops old knowledge influencing current decisions");
         var receiver=new UUID(2,2);check(restored.knowledge(receiver,240_100,settings).isEmpty(),"Uncontacted group receives no faction-wide telepathy");
-        check(restored.share(group,receiver,11,settings)>0,"An authenticated meeting can deliver bounded known facts");
+        check(restored.share(group,receiver,new ColonyIntelligence.Clock(264_000,11),settings)>0,"An authenticated meeting can deliver bounded known facts");
         var received=restored.knowledge(receiver,264_000,settings).getFirst();
         check(received.sourceId().equals(source)&&received.messengerId().equals(group)&&received.origin()==ColonyIntelligence.Origin.SHARED_CONTACT
                 &&received.confidence()<90,"Teaching retains original witness and identifies messenger");
-        check(restored.share(group,receiver,11,settings)==0,"The same meeting cannot duplicate its learning");
+        check(restored.share(group,receiver,new ColonyIntelligence.Clock(264_000,11),settings)==0,"The same meeting cannot duplicate its learning");
     }
     public static void messengerCannotKnowFutureHomeReports(){
         var ledger=new ColonyIntelligence();UUID home=new UUID(5,1),destination=new UUID(5,2),source=new UUID(6,1);
         check(ledger.record(home,new ColonyIntelligence.Report(new UUID(7,1),source,ENEMY,"known:before",24_000,90,true),
-                source,ColonyIntelligence.Origin.LIVE_WITNESS,1,SETTINGS),"Origin knows a genuine predeparture fact");
+                source,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(24_000,1),SETTINGS),"Origin knows a genuine predeparture fact");
         check(ledger.record(home,new ColonyIntelligence.Report(new UUID(7,2),source,ENEMY,"known:after",72_000,90,true),
-                source,ColonyIntelligence.Origin.LIVE_WITNESS,3,SETTINGS),"Origin learns something while messenger is away");
+                source,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(72_000,3),SETTINGS),"Origin learns something while messenger is away");
         check(ledger.record(home,new ColonyIntelligence.Report(new UUID(7,3),source,ENEMY,"delivered:after",24_010,90,true),
-                source,ColonyIntelligence.Origin.SHARED_CONTACT,3,SETTINGS),"A delayed report preserves its older observation time");
-        check(ledger.share(home,destination,4,2,SETTINGS)==1,"Actual traveling unit carries only predeparture knowledge");
+                source,ColonyIntelligence.Origin.SHARED_CONTACT,new ColonyIntelligence.Clock(72_000,3),SETTINGS),"A delayed report preserves its older observation time");
+        check(ledger.share(home,destination,new ColonyIntelligence.Clock(96_000,4),2,48_000,SETTINGS)==1,"Actual traveling unit carries only predeparture knowledge");
         var learned=ledger.knowledge(destination,96_000,SETTINGS);
         check(learned.size()==1&&learned.getFirst().cue().equals("known:before"),"Neither future observation nor late delivery reaches the absent messenger");
     }
@@ -94,11 +94,11 @@ public final class GroupIntelligenceAssertions {
         for(int group=0;group<ColonyIntelligence.MAX_GROUPS;group++){
             UUID id=new UUID(99,group);days.put(id,1L);
             for(int i=0;i<32;i++)check(ledger.record(id,new ColonyIntelligence.Report(new UUID(group,i),id,ENEMY,
-                    "a".repeat(125)+(i%10),24_000+i,95,true),id,ColonyIntelligence.Origin.LIVE_WITNESS,1,settings),"Each valid bounded group observation");
+                    "a".repeat(125)+(i%10),24_000+i,95,true),id,ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(24_100,1),settings),"Each valid bounded group observation");
         }
         var extra=new UUID(99,ColonyIntelligence.MAX_GROUPS);
         check(!ledger.record(extra,new ColonyIntelligence.Report(extra,extra,ENEMY,"attack",24_100,90,true),extra,
-                ColonyIntelligence.Origin.LIVE_WITNESS,1,settings),"Full ledger refuses a new group without overwriting history");
+                ColonyIntelligence.Origin.LIVE_WITNESS,new ColonyIntelligence.Clock(24_100,1),settings),"Full ledger refuses a new group without overwriting history");
         var bytes=new ByteArrayOutputStream();ledger.write(new DataOutputStream(bytes));
         check(bytes.size()<1_900_000,"Saturated group memory remains inside its bounded portion of the combined ecology checkpoint");
         var restored=new ColonyIntelligence();restored.read(new DataInputStream(new ByteArrayInputStream(bytes.toByteArray())),days);

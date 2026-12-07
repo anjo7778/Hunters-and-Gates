@@ -404,7 +404,9 @@ public final class MonsterIntelligenceRuntime {
             var society=MonsterSocietyServer.existingData(level.getServer());
             if(society!=null&&society.healthy(level.getServer().overworld().getSeed())) {
                 society.state().configureIntelligence(config);
-                defend=society.state().preparingDefense(guard.lease().home(),tick/24_000L)&&visible;
+                MonsterSocietyServer.configureIntelligenceClock(level.getServer(),society.state());
+                defend=society.state().colony(guard.lease().home())
+                        .filter(colony->society.state().preparingDefense(guard.lease().home(),colony.lastDay())).isPresent()&&visible;
                 if(defend&&!locked)addDestination(mob,destinations,actions,Action.REPOSITION,
                         withinStep(mob.position(),Vec3.atBottomCenterOf(mob.getRestrictCenter()),5));
             }
@@ -484,6 +486,7 @@ public final class MonsterIntelligenceRuntime {
             var society=MonsterSocietyServer.existingData(level.getServer());
             if(society!=null&&society.healthy(level.getServer().overworld().getSeed())) {
                 society.state().configureIntelligence(saved.settings());
+                MonsterSocietyServer.configureIntelligenceClock(level.getServer(),society.state());
                 ColonyIntelligence.Report.direct(observation).ifPresent(report->{
                     if(society.state().reportPresenceKnowledge(guard.lease().home(),guard.lease().id(),identity(guard),report,tick))society.setDirty();
                 });
@@ -503,6 +506,7 @@ public final class MonsterIntelligenceRuntime {
         var saved=data(level);if(!saved.healthy(level.getServer().overworld().getSeed())||!saved.enabled())return;
         var mind=saved.find(identity(guard)).orElse(null);if(mind==null)return;long tick=now(level);
         state.configureIntelligence(saved.settings());
+        MonsterSocietyServer.configureIntelligenceClock(level.getServer(),state);
         for(var fact:mind.observationsForSharing(tick,saved.settings()))ColonyIntelligence.Report.direct(fact).ifPresent(report->
                 state.reportPresenceKnowledge(guard.lease().home(),guard.lease().id(),identity(guard),report,tick));
     }

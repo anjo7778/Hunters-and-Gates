@@ -292,6 +292,7 @@ public final class NativeMonsterIntelligenceGameTests {
         UUID witness = state.presenceVitals(home).orElseThrow().individualId();
         var report = new ColonyIntelligence.Report(UUID.randomUUID(), witness, UUID.randomUUID(),
                 "observed:beam", now, 80, true);
+        state.configureIntelligenceClock(java.util.Optional.of(new ColonyIntelligence.Clock(now, state.completedDay())));
         helper.assertTrue(!state.reportPresenceKnowledge(home, UUID.randomUUID(), witness, report, now),
                 "A stale or foreign physical lease cannot inject colony knowledge");
         helper.assertTrue(state.groupKnowledge(home, now).isEmpty(),
@@ -304,6 +305,7 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.assertTrue(reopened.healthy(level.getSeed())
                         && reopened.state().groupKnowledge(home, now).equals(state.groupKnowledge(home, now)),
                 "The existing society NBT record preserves the actual authenticated group knowledge");
+        reopened.state().configureIntelligenceClock(java.util.Optional.of(new ColonyIntelligence.Clock(now, state.completedDay())));
         helper.assertTrue(!reopened.state().reportPresenceKnowledge(home, lease.id(), witness, report, now)
                         && reopened.state().groupKnowledge(home, now).getFirst().exposures() == 1,
                 "A repeated physical report after reload cannot teach the colony a second time");

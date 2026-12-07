@@ -9,16 +9,17 @@ import static com.huntersandgates.monster.MonsterSocietyState.*;
 public final class MonsterIntelligenceSocietyAssertions {
     private static final Region HOME=new Region(0,0);
     private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
-    private static void advance(MonsterSocietyState state,long day){while(state.completedDay()<day)check(state.advance(day,MAX_VISITS)>0,"Bounded ecology must progress");}
+    private static void clock(MonsterSocietyState state,long tick,long day){state.configureIntelligenceClock(Optional.of(new ColonyIntelligence.Clock(tick,day)));}
+    private static void advance(MonsterSocietyState state,long day){while(state.completedDay()<day){long next=state.completedDay()+1;clock(state,next*24_000L,next);check(state.advance(next,MAX_VISITS)>0,"Bounded ecology must progress");}}
     public static void authenticatedWitnessAndPreparedDefense(){
         var state=new MonsterSocietyState(31,0);state.found(HOME,Species.GOBLIN,0);advance(state,30);
         var lease=state.reservePresence(HOME).orElseThrow();UUID individual=state.presenceVitals(HOME).orElseThrow().individualId();
-        var control=MonsterSocietyState.decode(state.encode());UUID opponent=new UUID(1,8);long tick=30*24_000L+30;
+        var control=MonsterSocietyState.decode(state.encode());UUID opponent=new UUID(1,8);long tick=30*24_000L+30;clock(state,tick,30);
         var first=new ColonyIntelligence.Report(new UUID(4,1),individual,opponent,"attack:beam",tick-2,90,true);
         check(!state.reportPresenceKnowledge(HOME,new UUID(4,99),individual,first,tick),"Stale or invented lease cannot report knowledge");
         check(!state.reportPresenceKnowledge(HOME,lease.id(),new UUID(5,99),first,tick),"Foreign individual cannot impersonate existing representative");
-        check(!state.reportPresenceKnowledge(HOME,lease.id(),individual,first,tick-3),"Future perception cannot be reported");
-        check(state.reportPresenceKnowledge(HOME,lease.id(),individual,first,tick),"Actual conserved witness may report");
+        clock(state,tick-3,30);check(!state.reportPresenceKnowledge(HOME,lease.id(),individual,first,tick-3),"Future perception cannot be reported");
+        clock(state,tick,30);check(state.reportPresenceKnowledge(HOME,lease.id(),individual,first,tick),"Actual conserved witness may report");
         check(!state.reportPresenceKnowledge(HOME,lease.id(),individual,first,tick),"Replay cannot double exposure");
         var second=new ColonyIntelligence.Report(new UUID(4,2),individual,opponent,"attack:beam",tick-1,90,true);
         check(state.reportPresenceKnowledge(HOME,lease.id(),individual,second,tick),"Independent repeated harm is learned");
@@ -40,7 +41,7 @@ public final class MonsterIntelligenceSocietyAssertions {
         byte[] schema9=Arrays.copyOf(current,current.length-8);schema9[3]=9;
         var migrated=MonsterSocietyState.decode(schema9);
         check(migrated.colony(HOME).equals(original.colony(HOME))&&migrated.intelligence().groups()==0,"Schema9 migrates real colony with no fabricated memories");
-        var lease=migrated.reservePresence(HOME).orElseThrow();var id=migrated.presenceVitals(HOME).orElseThrow().individualId();
+        clock(migrated,0,0);var lease=migrated.reservePresence(HOME).orElseThrow();var id=migrated.presenceVitals(HOME).orElseThrow().individualId();
         check(migrated.reportPresenceKnowledge(HOME,lease.id(),id,new ColonyIntelligence.Report(new UUID(2,3),id,new UUID(1,1),"melee",0,80,true),0),"Migrated real creature can acquire new experience");
         byte[] invalid=migrated.encode();invalid[invalid.length-5]=127;
         boolean rejected=false;try{MonsterSocietyState.decode(invalid);}catch(IllegalArgumentException expected){rejected=true;}
@@ -49,11 +50,11 @@ public final class MonsterIntelligenceSocietyAssertions {
     public static void disabledIntelligencePreservesNativeOwner(){
         var state=new MonsterSocietyState(31,0);state.found(HOME,Species.GOBLIN,0);advance(state,30);
         var lease=state.reservePresence(HOME).orElseThrow();UUID individual=state.presenceVitals(HOME).orElseThrow().individualId();
-        var control=MonsterSocietyState.decode(state.encode());UUID opponent=new UUID(1,8);long tick=30*24_000L+30;
+        var control=MonsterSocietyState.decode(state.encode());UUID opponent=new UUID(1,8);long tick=30*24_000L+30;clock(state,tick,30);
         for(int n=0;n<2;n++)check(state.reportPresenceKnowledge(HOME,lease.id(),individual,
                 new ColonyIntelligence.Report(new UUID(7,n),individual,opponent,"attack:beam",tick-2+n,90,true),tick),
                 "An enabled representative learns actual repeated danger");
-        check(state.preparingDefense(HOME,31),"Learned strategy is available before disabling");
+        clock(state,31*24_000L,31);check(state.preparingDefense(HOME,31),"Learned strategy is available before disabling");
         byte[] retained=knowledgeBytes(state);
         state.configureIntelligence(IntelligenceSettings.defaults(),false);
         control.configureIntelligence(IntelligenceSettings.defaults(),false);
@@ -83,7 +84,7 @@ public final class MonsterIntelligenceSocietyAssertions {
         var report=new ColonyIntelligence.Report(new UUID(80,4),source,opponent,"attack:beam",10,90,true);
         check(!state.reportEscapeKnowledge(incident,source,HOME,report,20),"A still-physical tracked source cannot remotely seed an unowned colony");
         check(state.disasters().transfer(state,incident,source,HOME,2),"Existing transfer admits exactly one native survivor");
-        check(state.reportEscapeKnowledge(incident,source,HOME,report,48_000),"The exact surviving founder debriefs its own actual pre-founding experience");
+        clock(state,48_000,2);check(state.reportEscapeKnowledge(incident,source,HOME,report,48_000),"The exact surviving founder debriefs its own actual pre-founding experience");
         check(state.groupKnowledge(HOME,20).isEmpty(),"A report is unavailable before its genuine delivery day");
         check(!state.reportEscapeKnowledge(incident,source,HOME,report,48_000),"Handoff replay cannot duplicate learning");
         check(!state.reportEscapeKnowledge(new UUID(90,1),source,HOME,

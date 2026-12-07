@@ -26,7 +26,7 @@ final class EliteObjectivesTest {
         assertEquals(state.settlement(HOME),migrated.settlement(HOME));
         assertEquals(state.campaign(HOME),migrated.campaign(HOME));
         assertArrayEquals(before,migrated.encode());
-        byte[] future=nine.clone();ByteBuffer.wrap(future).putInt(12);
+        byte[] future=nine.clone();ByteBuffer.wrap(future).putInt(13);
         assertThrows(IllegalArgumentException.class,()->MonsterSocietyState.decode(future));
     }
 

@@ -12,7 +12,7 @@ public final class MonsterSocietyState {
     // The jointly saturated knowledge and objective ledgers exceed the former 4 MB envelope.
     // Retain every bounded record while keeping a finite decoder and checkpoint ceiling.
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 8_000_000;
-    private static final int SCHEMA = 11, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 12, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -118,6 +118,7 @@ public final class MonsterSocietyState {
     private final ColonyIntelligence intelligence = new ColonyIntelligence();
     private IntelligenceSettings intelligenceSettings = IntelligenceSettings.defaults();
     private boolean intelligenceEnabled = true;
+    private Optional<ColonyIntelligence.Clock> intelligenceClock = Optional.empty();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
@@ -131,18 +132,27 @@ public final class MonsterSocietyState {
     public void configureIntelligence(IntelligenceSettings settings,boolean enabled) {
         intelligenceSettings=Objects.requireNonNull(settings);intelligenceEnabled=enabled;
     }
+    /** Supplied by the existing clock owner; absence must never synthesize an ecology day. */
+    public void configureIntelligenceClock(Optional<ColonyIntelligence.Clock> sample) {
+        intelligenceClock=Objects.requireNonNull(sample);
+    }
+    private Optional<ColonyIntelligence.Clock> intelligenceClock(long day) {
+        return intelligenceClock.filter(c->day>=0&&day<=c.ecologyDay())
+                .map(c->new ColonyIntelligence.Clock(c.elapsedTick(),day));
+    }
+    long intelligenceElapsedTick(long day) { return intelligenceClock(day).map(ColonyIntelligence.Clock::elapsedTick).orElse(-1L); }
     public List<ColonyIntelligence.Knowledge> groupKnowledge(Region home,long currentTick) {
         Colony c=colonies.get(home); return c==null?List.of():intelligence.knowledge(c.id,currentTick,intelligenceSettings);
     }
     public boolean preparingDefense(Region home,long day) {
         Colony c=colonies.get(home);
         return intelligenceEnabled&&c!=null&&!c.extinct()&&canLearnStrategy(c)
-                &&intelligence.preparingDefense(c.id,ColonyIntelligence.dayTick(day),intelligenceSettings);
+                &&intelligenceClock(day).filter(clock->intelligence.preparingDefense(c.id,clock.elapsedTick(),intelligenceSettings)).isPresent();
     }
     boolean cautiousExpedition(Region home,Region target,long day) {
         Colony a=colonies.get(home),b=colonies.get(target);
         return intelligenceEnabled&&a!=null&&b!=null&&canLearnStrategy(a)
-                &&intelligence.cautiousAbout(a.id,b.id,ColonyIntelligence.dayTick(day),intelligenceSettings);
+                &&intelligenceClock(day).filter(clock->intelligence.cautiousAbout(a.id,b.id,clock.elapsedTick(),intelligenceSettings)).isPresent();
     }
     private static boolean canLearnStrategy(Colony colony) {
         var traits=CognitionTraits.forSpecies(colony.species.name(),colony.id,false);
@@ -154,60 +164,69 @@ public final class MonsterSocietyState {
     public boolean reportPresenceKnowledge(Region home,UUID leaseId,UUID individualId,
             ColonyIntelligence.Report report,long currentTick) {
         Colony c=colonies.get(home);
-        if (!intelligenceEnabled||c==null||c.extinct()||report==null||currentTick<0||currentTick/24_000L!=c.lastDay
-                ||report.observedTick()>currentTick||report.observedTick()/24_000L<c.founded
+        if (!intelligenceEnabled||c==null||c.extinct()||report==null||currentTick<0
+                ||intelligenceClock.filter(clock->clock.elapsedTick()==currentTick&&clock.ecologyDay()==c.lastDay).isEmpty()
+                ||report.observedTick()>currentTick
                 ||!report.sourceId().equals(individualId)
                 ||presence(home).filter(p->p.id().equals(leaseId)).isEmpty()
                 ||presenceVitals(home).filter(v->v.individualId().equals(individualId)).isEmpty()) return false;
-        return intelligence.record(c.id,report,individualId,ColonyIntelligence.Origin.LIVE_WITNESS,c.lastDay,intelligenceSettings);
+        return intelligence.record(c.id,report,individualId,ColonyIntelligence.Origin.LIVE_WITNESS,intelligenceClock.orElseThrow(),intelligenceSettings);
     }
     private void recordBorderKnowledge(Colony own,Colony rival,long day,int lost) {
-        if (!intelligenceEnabled) return;
+        var clock=intelligenceClock(day).orElse(null);if (!intelligenceEnabled||clock==null) return;
         UUID event=UUID.nameUUIDFromBytes(("hg-border-knowledge-1:"+own.id+":"+rival.id+":"+day).getBytes(StandardCharsets.UTF_8));
         intelligence.record(own.id,new ColonyIntelligence.Report(event,own.id,rival.id,"encounter:border",
-                ColonyIntelligence.dayTick(day),85,lost>0),own.id,ColonyIntelligence.Origin.BORDER_CONTACT,day,intelligenceSettings);
+                clock.elapsedTick(),85,lost>0),own.id,ColonyIntelligence.Origin.BORDER_CONTACT,clock,intelligenceSettings);
     }
     /** The native adapter calls this only while the exact living escapee is being handed to its recorded colony. */
     public boolean reportEscapeKnowledge(UUID incident,UUID creature,Region home,ColonyIntelligence.Report report,long currentTick){
         Colony colony=colonies.get(home);
         if(!intelligenceEnabled||colony==null||colony.extinct()||report==null||currentTick<0
+                ||intelligenceClock.filter(clock->clock.elapsedTick()==currentTick&&clock.ecologyDay()==colony.lastDay()).isEmpty()
                 ||report.observedTick()>currentTick||!creature.equals(report.sourceId())
                 ||disasters.incidentFor(home).filter(i->i.id().equals(incident)).isEmpty())return false;
         var member=disasters.incident(incident).stream().flatMap(i->i.members().stream())
                 .filter(m->m.id().equals(creature)&&m.status()==MonsterDisasters.MemberStatus.TRANSFERRED
                         &&home.equals(m.home())&&m.species()==colony.species()).findFirst();
         if(member.isEmpty())return false;
-        return intelligence.record(colony.id(),report,creature,ColonyIntelligence.Origin.ESCAPE_DEBRIEF,colony.lastDay(),intelligenceSettings);
+        return intelligence.record(colony.id(),report,creature,ColonyIntelligence.Origin.ESCAPE_DEBRIEF,intelligenceClock.orElseThrow(),intelligenceSettings);
     }
     /** A survivor physically/abstractly returning home delivers its actual mission observation once. */
     void debriefExpedition(Region home,MonsterExpeditions.Mission mission,long day) {
         Colony own=colonies.get(home),rival=colonies.get(mission.target());
-        if (!intelligenceEnabled||own==null||own.extinct()||own.lastDay!=day||rival==null||mission.active()
+        var clock=intelligenceClock(day).orElse(null);
+        if (!intelligenceEnabled||clock==null||own==null||own.extinct()||own.lastDay!=day||rival==null||mission.active()
                 ||mission.status()==MonsterExpeditions.Status.DISPERSED
                 ||mission.observation()!=MonsterExpeditions.Observation.RIVAL
                 ||mission.observedDay()<0||mission.observedDay()>day) return;
         boolean raid=mission.kind()==MonsterExpeditions.Kind.RAID;
+        // Abstract mission provenance retains observedDay in its own ecology domain.
+        // This report is observed at the actual returning/debrief operation; never invent
+        // a historical native tick by multiplying that ecology date by 24,000.
         var report=new ColonyIntelligence.Report(mission.id(),mission.id(),rival.id,
-                raid?"encounter:raid":"encounter:scout",ColonyIntelligence.dayTick(mission.observedDay()),
+                raid?"encounter:raid":"encounter:scout",clock.elapsedTick(),
                 raid?90:70,raid&&mission.attackerLosses()>0);
         intelligence.record(own.id,report,mission.id(),raid?ColonyIntelligence.Origin.RAID_DEBRIEF:
-                ColonyIntelligence.Origin.SCOUT_DEBRIEF,day,intelligenceSettings);
+                ColonyIntelligence.Origin.SCOUT_DEBRIEF,clock,intelligenceSettings);
     }
     /** Called only during an actual local allied border meeting. */
     void shareGroupKnowledge(Colony first,Colony second,long day) {
-        if (!intelligenceEnabled||first.extinct()||second.extinct()||first.lastDay!=day||second.lastDay!=day) return;
+        var clock=intelligenceClock(day).orElse(null);
+        if (!intelligenceEnabled||clock==null||first.extinct()||second.extinct()||first.lastDay!=day||second.lastDay!=day) return;
         UUID a=controller(first.region),b=controller(second.region);
         boolean compatible=a.equals(b)||relation(a,b).filter(r->r.stance()==MonsterDiplomacy.Stance.COOPERATIVE).isPresent();
         if (!compatible) return;
-        intelligence.share(first.id,second.id,day,intelligenceSettings);
-        intelligence.share(second.id,first.id,day,intelligenceSettings);
+        intelligence.share(first.id,second.id,clock,intelligenceSettings);
+        intelligence.share(second.id,first.id,clock,intelligenceSettings);
     }
     /** Reinforcements stay at their destination; they cannot telepathically send its reports home. */
-    void deliverReinforcementKnowledge(Region origin,Region destination,long day,long departed) {
+    void deliverReinforcementKnowledge(Region origin,Region destination,long day,long departed,long departedTick) {
         Colony first=colonies.get(origin),second=colonies.get(destination);
-        if (!intelligenceEnabled||first==null||second==null||first.extinct()||second.extinct()||first.lastDay!=day||second.lastDay!=day
+        var clock=intelligenceClock(day).orElse(null);
+        if (!intelligenceEnabled||clock==null||departedTick<0||departedTick>clock.elapsedTick()
+                ||first==null||second==null||first.extinct()||second.extinct()||first.lastDay!=day||second.lastDay!=day
                 ||!controller(origin).equals(controller(destination))) return;
-        intelligence.share(first.id,second.id,day,departed,intelligenceSettings);
+        intelligence.share(first.id,second.id,clock,departed,departedTick,intelligenceSettings);
     }
     public MonsterDisasters disasters() { return disasters; }
     public MonsterCampaigns campaigns() { return campaigns; }
@@ -756,7 +775,7 @@ public final class MonsterSocietyState {
             if (schema >= 11 || schema == 10 && legacyIntelligence) {
                 Map<UUID,Long> colonyDays=new HashMap<>();
                 for (Colony c:state.colonies.values()) colonyDays.put(c.id,c.lastDay);
-                state.intelligence.read(in,colonyDays);
+                state.intelligence.read(in,colonyDays,schema<12);
             }
             if (schema >= 11 || schema == 10 && !legacyIntelligence) state.objectives.read(in,state);
             for (Colony c : state.colonies.values()) {

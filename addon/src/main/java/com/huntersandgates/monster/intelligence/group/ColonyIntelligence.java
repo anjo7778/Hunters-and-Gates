@@ -12,6 +12,13 @@ public final class ColonyIntelligence {
     public static final int MAX_GROUPS = 1024, MAX_FACTS = 6, MAX_RECEIPTS = 16;
     public enum Origin { LIVE_WITNESS, SCOUT_DEBRIEF, RAID_DEBRIEF, BORDER_CONTACT, SHARED_CONTACT, ESCAPE_DEBRIEF }
 
+    /** Independent authoritative clocks: elapsed ticks never inherit the solar/calendar rate. */
+    public record Clock(long elapsedTick, long ecologyDay) {
+        public Clock {
+            if (elapsedTick < 0 || ecologyDay < 0) throw new IllegalArgumentException("Invalid intelligence clock sample");
+        }
+    }
+
     /** The witness and original event stay unchanged when a survivor or messenger reports a fact. */
     public record Report(UUID eventId, UUID sourceId, UUID opponentId, String cue,
                          long observedTick, int confidence, boolean harmful) {
@@ -34,12 +41,12 @@ public final class ColonyIntelligence {
     }
 
     public record Knowledge(UUID eventId, UUID sourceId, UUID messengerId, UUID opponentId, String cue,
-                            long observedTick, long deliveredDay, int confidence, int exposures,
+                            long observedTick, long deliveredDay, long deliveredTick, int confidence, int exposures,
                             int harmfulExposures, boolean lastHarmful, Origin origin) {
         public Knowledge {
             Objects.requireNonNull(eventId); Objects.requireNonNull(sourceId); Objects.requireNonNull(messengerId);
             Objects.requireNonNull(opponentId); Objects.requireNonNull(origin); validateCue(cue);
-            if (observedTick < 0 || deliveredDay < 0 || observedTick / 24_000L > deliveredDay
+            if (observedTick < 0 || deliveredDay < 0 || deliveredTick < observedTick
                     || confidence < 1 || confidence > 100 || exposures < 1 || exposures > 255
                     || harmfulExposures < 0 || harmfulExposures > exposures
                     || lastHarmful && harmfulExposures == 0)
@@ -57,17 +64,19 @@ public final class ColonyIntelligence {
         final NavigableMap<Key,Knowledge> facts=new TreeMap<>();
         final LinkedHashMap<UUID,Long> receipts=new LinkedHashMap<>();
         long discardedThrough=-1;
+        long checkpointTick=-1;
     }
     private final NavigableMap<UUID,Group> groups=new TreeMap<>();
 
     /** Callers authenticate the existing witness, operation or real social meeting before recording. */
     public boolean record(UUID colonyId, Report report, UUID messengerId, Origin origin,
-                          long deliveredDay, IntelligenceSettings settings) {
+                          Clock delivery, IntelligenceSettings settings) {
         Objects.requireNonNull(colonyId); Objects.requireNonNull(report); Objects.requireNonNull(messengerId);
-        Objects.requireNonNull(origin); Objects.requireNonNull(settings);
-        if (deliveredDay < 0 || report.observedTick()/24_000L > deliveredDay
-                || settings.retention().expired(report.observedTick(),dayTick(deliveredDay))) return false;
+        Objects.requireNonNull(origin); Objects.requireNonNull(settings); Objects.requireNonNull(delivery);
+        if (report.observedTick()>delivery.elapsedTick()
+                || settings.retention().expired(report.observedTick(),delivery.elapsedTick())) return false;
         Group group=groups.get(colonyId);
+        if (group!=null && delivery.elapsedTick()<group.checkpointTick) return false;
         if (group==null) {
             if (groups.size()>=MAX_GROUPS) return false;
             group=new Group(); groups.put(colonyId,group);
@@ -89,7 +98,8 @@ public final class ColonyIntelligence {
         // A contradicted defensive expectation loses confidence; counts themselves are not a damage modifier.
         int confidence=previous==null?report.confidence():Math.min(100,(previous.confidence()+report.confidence())/2);
         group.facts.put(key,new Knowledge(report.eventId(),report.sourceId(),messengerId,report.opponentId(),
-                report.cue(),report.observedTick(),deliveredDay,confidence,exposures,harms,report.harmful(),origin));
+                report.cue(),report.observedTick(),delivery.ecologyDay(),delivery.elapsedTick(),confidence,exposures,harms,report.harmful(),origin));
+        group.checkpointTick=delivery.elapsedTick();
         group.receipts.put(report.eventId(),report.observedTick());
         while (group.receipts.size()>MAX_RECEIPTS) {
             var first=group.receipts.entrySet().iterator(); var oldest=first.next();
@@ -101,7 +111,7 @@ public final class ColonyIntelligence {
     public List<Knowledge> knowledge(UUID colonyId,long now,IntelligenceSettings settings) {
         if (now<0) throw new IllegalArgumentException("Invalid knowledge clock");
         Group group=groups.get(colonyId); if (group==null) return List.of();
-        return group.facts.values().stream().filter(k->k.observedTick()<=now&&k.deliveredDay()<=now/24_000L
+        return group.facts.values().stream().filter(k->k.observedTick()<=now&&k.deliveredTick()<=now
                 && !settings.retention().expired(k.observedTick(),now)).toList();
     }
 
@@ -118,22 +128,23 @@ public final class ColonyIntelligence {
     }
 
     /** A real local meeting delivers a bounded number of facts; kinship or faction alone never calls this. */
-    public int share(UUID sourceColony,UUID recipientColony,long day,IntelligenceSettings settings) {
-        return share(sourceColony,recipientColony,day,day,settings);
+    public int share(UUID sourceColony,UUID recipientColony,Clock delivery,IntelligenceSettings settings) {
+        return share(sourceColony,recipientColony,delivery,delivery.ecologyDay(),delivery.elapsedTick(),settings);
     }
     /** A traveling messenger can carry only information its origin had before the recorded departure. */
-    public int share(UUID sourceColony,UUID recipientColony,long day,long knownByDay,IntelligenceSettings settings) {
-        if (knownByDay<0||knownByDay>day) throw new IllegalArgumentException("Invalid messenger chronology");
+    public int share(UUID sourceColony,UUID recipientColony,Clock delivery,long knownByDay,long knownByTick,IntelligenceSettings settings) {
+        if (knownByDay<0||knownByDay>delivery.ecologyDay()||knownByTick<0||knownByTick>delivery.elapsedTick())
+            throw new IllegalArgumentException("Invalid messenger chronology");
         if (sourceColony.equals(recipientColony) || settings.sophistication()==IntelligenceSettings.Sophistication.BASIC) return 0;
-        List<Knowledge> available=knowledge(sourceColony,dayTick(knownByDay),settings).stream()
-                .filter(k->k.deliveredDay()<=knownByDay).toList();
+        List<Knowledge> available=knowledge(sourceColony,delivery.elapsedTick(),settings).stream()
+                .filter(k->k.deliveredDay()<=knownByDay&&k.deliveredTick()<=knownByTick).toList();
         int delivered=0;
         for (Knowledge k:available.stream().sorted(Comparator.comparingLong(Knowledge::observedTick).reversed()
                 .thenComparing(Knowledge::cue)).limit(Math.min(2,settings.maxReports())).toList()) {
             // Relays preserve source/event/time and lose confidence, never launder reports into firsthand evidence.
             Report report=new Report(k.eventId(),k.sourceId(),k.opponentId(),k.cue(),k.observedTick(),
                     Math.max(1,k.confidence()*3/4),k.lastHarmful());
-            if (record(recipientColony,report,sourceColony,Origin.SHARED_CONTACT,day,settings)) delivered++;
+            if (record(recipientColony,report,sourceColony,Origin.SHARED_CONTACT,delivery,settings)) delivered++;
         }
         return delivered;
     }
@@ -147,13 +158,13 @@ public final class ColonyIntelligence {
     public void write(DataOutput out) throws IOException {
         out.writeInt(groups.size());
         for (var entry:groups.entrySet()) {
-            uuid(out,entry.getKey()); Group group=entry.getValue(); out.writeLong(group.discardedThrough);
+            uuid(out,entry.getKey()); Group group=entry.getValue(); out.writeLong(group.discardedThrough);out.writeLong(group.checkpointTick);
             out.writeByte(group.receipts.size());
             for (var receipt:group.receipts.entrySet()) { uuid(out,receipt.getKey());out.writeLong(receipt.getValue()); }
             out.writeByte(group.facts.size());
             for (Knowledge k:group.facts.values()) {
                 uuid(out,k.eventId());uuid(out,k.sourceId());uuid(out,k.messengerId());uuid(out,k.opponentId());
-                out.writeUTF(k.cue());out.writeLong(k.observedTick());out.writeLong(k.deliveredDay());
+                out.writeUTF(k.cue());out.writeLong(k.observedTick());out.writeLong(k.deliveredDay());out.writeLong(k.deliveredTick());
                 out.writeByte(k.confidence());out.writeByte(k.exposures());out.writeByte(k.harmfulExposures());
                 out.writeBoolean(k.lastHarmful());out.writeByte(k.origin().ordinal());
             }
@@ -161,33 +172,50 @@ public final class ColonyIntelligence {
     }
 
     public void read(DataInput in,Map<UUID,Long> colonyDays) throws IOException {
+        read(in,colonyDays,false);
+    }
+    /** Schema 10/11 chronology is validated in its original domain before migration. */
+    public void read(DataInput in,Map<UUID,Long> colonyDays,boolean legacy) throws IOException {
         if (!groups.isEmpty()) throw new IllegalStateException("Group knowledge must decode into empty owner");
         int count=in.readInt(); if (count<0 || count>MAX_GROUPS) throw new IllegalArgumentException("Invalid group count");
         for (int i=0;i<count;i++) {
             UUID colony=uuid(in); Long latestDay=colonyDays.get(colony);
             if (latestDay==null || groups.containsKey(colony)) throw new IllegalArgumentException("Unknown or duplicate intelligence colony");
             Group group=new Group(); group.discardedThrough=in.readLong();
-            long latestTick=dayTick(latestDay)==Long.MAX_VALUE?Long.MAX_VALUE:Math.min(Long.MAX_VALUE-23_999,dayTick(latestDay))+23_999;
+            long latestTick=legacy ? dayTick(latestDay)==Long.MAX_VALUE?Long.MAX_VALUE:Math.min(Long.MAX_VALUE-23_999,dayTick(latestDay))+23_999
+                    : in.readLong();
+            if (latestTick<0) throw new IllegalArgumentException("Invalid elapsed knowledge checkpoint");
+            group.checkpointTick=legacy?-1:latestTick;
             if (group.discardedThrough< -1 || group.discardedThrough>latestTick) throw new IllegalArgumentException("Invalid group replay watermark");
             int receipts=in.readUnsignedByte(); if (receipts>MAX_RECEIPTS) throw new IllegalArgumentException("Too many group receipts");
             for (int r=0;r<receipts;r++) {
                 UUID event=uuid(in); long tick=in.readLong();
                 if (tick<0 || tick>latestTick || group.receipts.putIfAbsent(event,tick)!=null)
                     throw new IllegalArgumentException("Invalid group receipt");
+                if (legacy) group.checkpointTick=Math.max(group.checkpointTick,tick);
             }
             int facts=in.readUnsignedByte(); if (facts>MAX_FACTS) throw new IllegalArgumentException("Too many group facts");
             for (int f=0;f<facts;f++) {
                 UUID event=uuid(in),source=uuid(in),messenger=uuid(in),opponent=uuid(in);
                 String cue=in.readUTF();long tick=in.readLong(),day=in.readLong();
+                // This is exactly the earliest visibility allowed by the old two predicates;
+                // no original observation/event is retimestamped and no later receipt is invented.
+                long delivered=legacy?Math.max(tick,dayTick(day)):in.readLong();
                 int confidence=in.readUnsignedByte(),exposures=in.readUnsignedByte(),harms=in.readUnsignedByte();
                 int harmful=in.readUnsignedByte(),origin=in.readUnsignedByte();
                 if (harmful>1 || origin>=Origin.values().length) throw new IllegalArgumentException("Invalid group fact enum");
-                Knowledge k=new Knowledge(event,source,messenger,opponent,cue,tick,day,confidence,exposures,harms,harmful==1,Origin.values()[origin]);
-                if (day>latestDay || group.facts.putIfAbsent(new Key(opponent,cue),k)!=null
+                Knowledge k=new Knowledge(event,source,messenger,opponent,cue,tick,day,delivered,confidence,exposures,harms,harmful==1,Origin.values()[origin]);
+                if (legacy&&tick/24_000L>day || day>latestDay || delivered>latestTick || group.facts.putIfAbsent(new Key(opponent,cue),k)!=null
                         || !Objects.equals(group.receipts.get(event),tick) && tick>group.discardedThrough)
                     throw new IllegalArgumentException("Invalid group fact ownership or chronology");
+                if (legacy) group.checkpointTick=Math.max(group.checkpointTick,delivered);
             }
             if (facts==0 && receipts==0) throw new IllegalArgumentException("Empty group record");
+            if (legacy) group.checkpointTick=Math.max(group.checkpointTick,group.discardedThrough);
+            long evidenceTick=Math.max(group.discardedThrough,Math.max(
+                    group.receipts.values().stream().mapToLong(Long::longValue).max().orElse(-1),
+                    group.facts.values().stream().mapToLong(Knowledge::deliveredTick).max().orElse(-1)));
+            if(group.checkpointTick!=evidenceTick)throw new IllegalArgumentException("Unsubstantiated elapsed knowledge checkpoint");
             groups.put(colony,group);
         }
     }

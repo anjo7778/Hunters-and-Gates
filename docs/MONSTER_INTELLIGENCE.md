@@ -14,7 +14,7 @@ with native NPC locomotion `b3dcdaf111b0031fc2b457a9f3165af9f42c7974`.
 The earlier validation records below belong to their identified source commits;
 the combined source still requires its own complete native and rendered gates.
 
-Monster Society schema 11 stores both colony intelligence and individual elite
+Monster Society schema 12 stores both colony intelligence and individual elite
 objectives. The two independent schema-10 layouts are decoded strictly as
 objective-only or intelligence-only legacy saves, preserving their identities,
 physical leases, knowledge and replay ownership. Ambiguous unequal interpretations,
@@ -23,6 +23,33 @@ checkpoint ceiling is now 8,000,000 bytes because simultaneously capped colony
 knowledge and all retained elite objective histories exceed the former 4 MB
 ceiling. The capacity fixture populates both ledgers and requires an exact
 round-trip without discarded historical records.
+
+Schema 12 separates elapsed knowledge time from ecology dates. Native observations
+keep their original elapsed tick, event and witness. Each group now persists an
+elapsed delivery tick and a bounded elapsed checkpoint; each mission persists its
+actual elapsed departure tick. Retention and replay never multiply a Living Time
+ecology date by 24,000. A healthy paused calendar retains its frozen ecology day
+while actual observations, deliveries and elapsed expiry continue. Missing or
+corrupt ecology authority refuses group mutations and strategic overrides.
+
+Schema 10 and 11 knowledge is first validated with its original wire format and
+chronology. Its inferred elapsed delivery is the earliest time allowed by the
+old visibility predicates: `max(observedTick, deliveredDay * 24000)`. Original
+observation ticks and IDs remain unchanged. Legacy missions retain the old
+day-start departure cutoff. New missions carry an observed elapsed departure
+tick through every transition and restart; a messenger excludes knowledge
+delivered after either its elapsed departure tick or its ecology departure day.
+New abstract border/debrief reports use the actual owner operation commit tick;
+the original encounter date remains in the mission's ecology provenance.
+
+The focused Java model suite passes 66 tests with no skips. Genuine schema-10/11
+fixtures include an outbound mission and were generated with the unchanged
+schema-11 parent classes, not by relabeling the new writer. The simultaneously
+saturated schema-12 checkpoint is 6,342,452 bytes. A conservative sum of all
+current serialized record caps, maximum enum spellings, 128-byte ASCII cues and
+64 supplementary-code-point incident names is 6,574,581 bytes, below the
+8,000,000-byte ceiling. These are model/codec results; native adapters and the
+combined candidate still require their own native and rendered acceptance.
 
 Temporary cognition controls only the six reviewed vanilla summon bodies. Newer
 Monarch bodies retain their existing native paid controller, and each summon

@@ -42,6 +42,13 @@ public final class MonsterSocietyServer {
     private static final Map<MinecraftServer, MonsterSocietySavedData> ACTIVE = new WeakHashMap<>();
     private MonsterSocietyServer() {}
     private static long day(MinecraftServer server) { return LivingTimeServer.ecologyDay(server).orElse(-1); }
+    /** Bind native elapsed time and the existing ecology authority without converting either. */
+    public static void configureIntelligenceClock(MinecraftServer server,MonsterSocietyState state) {
+        var clocks=LivingTimeServer.clocks(server);
+        state.configureIntelligenceClock(clocks.ecology().map(ecology->
+                new com.huntersandgates.monster.intelligence.group.ColonyIntelligence.Clock(
+                        clocks.routines().elapsed().ticks(),ecology.day())));
+    }
     /** Real native casualties retain their source date while the calendar needs recovery. */
     static long outcomeDay(MinecraftServer server, MonsterSocietySavedData saved, UUID incident) {
         long current = day(server);
@@ -170,7 +177,7 @@ public final class MonsterSocietyServer {
                 Math.clamp(damage,0,1_000_000),Math.clamp(speed,.01,2),Math.clamp(armor,0,1000));
         if (!saved.state().disasters().transfer(saved.state(),incident,mob.getUUID(),home,currentDay,profile)) return false;
         // Tombstone and conserved census are committed before retiring the original. A stale entity save is rejected on join.
-        com.huntersandgates.monster.intelligence.MonsterKnowledgeContinuity.adoptedEscape(level,mob,incident,home,saved);
+        com.huntersandgates.monster.intelligence.MonsterKnowledgeContinuity.adoptedEscape(level,mob,incident,home,saved,currentDay);
         saved.setDirty(); mob.discard(); return true;
     }
     public static void escapeDied(ServerLevel level, UUID incident, UUID creature) {
@@ -322,6 +329,7 @@ public final class MonsterSocietyServer {
                 var cognition = MonsterIntelligenceRuntime.data(server.overworld());
                 boolean enabled = cognition.healthy(seed(server)) && cognition.enabled();
                 saved.state().configureIntelligence(enabled ? cognition.settings() : IntelligenceSettings.defaults(),enabled);
+                configureIntelligenceClock(server,saved.state());
             }
             MonsterGuardRuntime.tick(server,saved);
             if (saved != null && saved.healthy(seed(server))) {

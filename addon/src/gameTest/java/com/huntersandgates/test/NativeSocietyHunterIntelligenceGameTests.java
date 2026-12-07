@@ -168,6 +168,8 @@ public final class NativeSocietyHunterIntelligenceGameTests {
         var observer=TestHunters.unawakened(helper);cleanup(helper,observer::close);
         observer.player.setPos(body.getX()+8,body.getY(),body.getZ());helper.getLevel().addNewPlayer(observer.player);
         p.combatPersonality="TACTICAL";p.combatStrategy="COUNTER_ATTACK";p.discipline=80;p.bravery=40;p.aggression=50;
+        long configuredTick=fixture.server.overworld().getGameTime();
+        String configuredDisposition=withdrawalDisposition(p);
         body.setTarget(enemy);body.setHealth(body.getMaxHealth()*.30F);
         HunterCombatMovementManager.begin(body);HunterCombatMovementManager.tick(body);
         helper.assertTrue(!"RETREAT".equals(body.getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT)),
@@ -190,10 +192,12 @@ public final class NativeSocietyHunterIntelligenceGameTests {
             String beforeDecision=withdrawalObservation(fixture,p,body,enemy);
             HunterCombatMovementManager.begin(body);HunterCombatMovementManager.tick(body);
             String afterDecision=withdrawalObservation(fixture,p,body,enemy);
-            com.mojang.logging.LogUtils.getLogger().info("HG_HUNTER_WITHDRAWAL before={} after={}",beforeDecision,afterDecision);
+            com.mojang.logging.LogUtils.getLogger().info("HG_HUNTER_WITHDRAWAL configuredTick={} configured={} before={} after={}",
+                    configuredTick,configuredDisposition,beforeDecision,afterDecision);
             helper.assertTrue("RETREAT".equals(body.getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT))
                     &&body.getHealth()==health&&enemy.getHealth()==enemyHealth&&p.xp==xp&&p.power==power,
                     "Verified danger changes the actual native movement intent without manufacturing escape, healing, damage, rewards or power"
+                            +"; configuredTick="+configuredTick+"; configured="+configuredDisposition
                             +"; before="+beforeDecision+"; after="+afterDecision);
             fixture.wall(true);helper.assertTrue(!NativeHunterIntelligence.shouldWithdraw(body,p),"The learned private input cannot identify an occluded current opponent");fixture.wall(false);
             var cognition=MonsterIntelligenceRuntime.data(fixture.server.overworld());cognition.enabled(false);
@@ -216,8 +220,21 @@ public final class NativeSocietyHunterIntelligenceGameTests {
                 +",registered="+(fixture.data.getHunterProfile(profile.hunterId)==profile)
                 +",bodyOwner="+(HunterPresenceManager.profileFor(fixture.data,body)==profile)
                 +",anchored="+profile.presenceAnchored+",canonical="+profile.canonical
+                +",disposition={"+withdrawalDisposition(profile)+"}"
                 +",head="+body.getYHeadRot()+",yaw="+body.getYRot()+",distance="+body.distanceTo(enemy)
                 +",nativeLock="+com.nexshey.huntersociety.combat.CanonicalRulerVesselAI.isMovementLocked(body);
+    }
+
+    /** Read-only bounded evidence; never initializes the native dossier or rewrites its traits. */
+    private static String withdrawalDisposition(SocietyHunterProfile profile){
+        return "hunter="+profile.hunterId+",dossierAssigned="+profile.societyDossierAssigned
+                +",personality="+boundedDisposition(profile.combatPersonality)
+                +",strategy="+boundedDisposition(profile.combatStrategy)
+                +",discipline="+profile.discipline+",bravery="+profile.bravery+",aggression="+profile.aggression;
+    }
+
+    private static String boundedDisposition(String value){
+        String text=String.valueOf(value);return text.substring(0,Math.min(48,text.length()));
     }
 
     private static void cleanup(GameTestHelper helper,Runnable task){

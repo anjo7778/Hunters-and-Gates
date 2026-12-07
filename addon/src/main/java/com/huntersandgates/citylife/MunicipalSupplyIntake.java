@@ -12,7 +12,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -54,15 +53,16 @@ public final class MunicipalSupplyIntake {
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
+            var spec=RepairProductionPlan.Recipe.find(d.item()).orElse(null);
+            // Preserve earlier template quotes. The native ore-supplier
+            // policy can account for its actual in-process iron/copper.
+            if(source.municipalOreSupplier()&&spec!=null&&!spec.input.equals(item)
+                    &&(item.equals("minecraft:raw_iron")||item.equals("minecraft:raw_copper")||item.equals("minecraft:coal")))
+                desired=MunicipalRawSupply.intakeTarget(level,state,source,stock,spec,item);
             if(d.item().equals("minecraft:water_bucket")&&MunicipalWaterSupply.bucketNeeded(level,state,source)){
                 if(item.equals("minecraft:bucket"))desired=1;
-                else {
-                    var recipe=RepairProductionPlan.Recipe.BUCKET;
-                    if(recipe.input.equals(item)||source.municipalOreSupplier()){
-                        int missing=Math.max(0,recipe.inputCount-MunicipalRawSupply.count(stock,Items.IRON_INGOT));
-                        desired=Math.max(desired,RepairMaterialPolicy.recipeInputTarget(recipe,item,missing));
-                    }
-                }
+                else desired=Math.max(desired,MunicipalRawSupply.intakeTarget(level,state,source,stock,
+                        RepairProductionPlan.Recipe.BUCKET,item));
             }
             if(desired<=0)continue;
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);

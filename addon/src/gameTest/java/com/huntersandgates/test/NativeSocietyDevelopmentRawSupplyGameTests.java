@@ -72,6 +72,34 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
                             &&(Integer)intake.invoke(null,f.level,f.state,f.source,stockBefore,
                             new ItemStack(Items.RAW_COPPER),"minecraft:raw_copper")==0,
                     "The existing funded intake sees exactly one missing raw iron, no duplicate stored fuel and no unrelated ore");
+            // Declare a read-only native in-process inventory control.
+            // Move the original coal into its real furnace, and declare one
+            // raw input. No cooking time, output or fee is simulated.
+            var originalCoal=f.stock.getItem(2).copy();
+            f.stock.setItem(2,ItemStack.EMPTY);
+            try{
+                f.furnace.setItem(0,new ItemStack(Items.RAW_IRON));
+                f.furnace.setItem(1,originalCoal.copy());
+                var inProcessStock=java.util.stream.IntStream.range(0,f.stock.getContainerSize())
+                        .mapToObj(i->f.stock.getItem(i).copy()).toList();
+                helper.assertTrue((Integer)intake.invoke(null,f.level,f.state,f.source,inProcessStock,
+                                new ItemStack(Items.RAW_IRON),"minecraft:raw_iron")==0
+                                &&(Integer)intake.invoke(null,f.level,f.state,f.source,inProcessStock,
+                                new ItemStack(Items.COAL),"minecraft:coal")==0,
+                        "Matching native queued ore and loaded fuel suppress the duplicate purchases");
+                f.furnace.setItem(1,ItemStack.EMPTY);
+                helper.assertTrue((Integer)intake.invoke(null,f.level,f.state,f.source,inProcessStock,
+                                new ItemStack(Items.COAL),"minecraft:coal")==1,
+                        "Queued raw ore still requires fuel when neither the native furnace nor barrel has any");
+                f.furnace.setItem(0,new ItemStack(Items.RAW_COPPER));
+                helper.assertTrue((Integer)intake.invoke(null,f.level,f.state,f.source,inProcessStock,
+                                new ItemStack(Items.RAW_IRON),"minecraft:raw_iron")==1,
+                        "Unrelated native ore cannot satisfy the original iron input");
+            }finally{
+                f.furnace.setItem(0,ItemStack.EMPTY);
+                f.furnace.setItem(1,ItemStack.EMPTY);
+                f.stock.setItem(2,originalCoal);
+            }
             // One additional finite finished input is declared for this
             // synchronous priority control and stays in the actual barrel.
             f.stock.setItem(4,new ItemStack(Items.IRON_BARS));

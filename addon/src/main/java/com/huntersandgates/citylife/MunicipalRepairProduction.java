@@ -185,11 +185,10 @@ final class MunicipalRepairProduction {
             if(spec==null||stock==null)continue;
             var inventory=MunicipalRawSupply.snapshot(stock);
             if(MunicipalRawSupply.count(inventory,item(spec.product))>0)continue;
-            // Earlier workshop policies may still buy their original direct
-            // recipe inputs, but only the ore supplier owns native smelting.
-            if(!spec.input.equals(offered)&&!source.municipalOreSupplier())continue;
-            int missing=Math.max(0,spec.inputCount-MunicipalRawSupply.count(inventory,item(spec.input)));
-            demand=Math.max(demand,RepairMaterialPolicy.recipeInputTarget(spec,offered,missing));
+            // Earlier workshop policies retain their direct input offers.
+            // A valid original native furnace is the owner of queued raw ore,
+            // output and loaded fuel; never count that material twice.
+            demand=Math.max(demand,MunicipalRawSupply.intakeTarget(level,state,source,inventory,spec,offered));
         }
         return demand;
     }

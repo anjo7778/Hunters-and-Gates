@@ -74,6 +74,19 @@ final class RepairMaterialPolicy {
         }
         return 0;
     }
+    /** Additional standing upstream stock after the observed native furnace
+     * input, output and fuel are accounted for. Queued ore is not yet an
+     * ingot and still needs fuel; unobserved burn time is never credited. */
+    static int upstreamTarget(RepairProductionPlan.Recipe recipe,String offered,int missing,
+                              int queuedRaw,int readyOutput,int loadedFuel){
+        if(recipe==null||offered==null||offered.equals(recipe.input)
+                ||missing<0||missing>recipe.inputCount||queuedRaw<0||queuedRaw>64
+                ||readyOutput<0||readyOutput>64||loadedFuel<0||loadedFuel>64)return 0;
+        int remaining=Math.max(0,missing-readyOutput);
+        if(offered.equals("minecraft:coal"))
+            return Math.max(0,recipeInputTarget(recipe,offered,remaining)-loadedFuel);
+        return recipeInputTarget(recipe,offered,Math.max(0,remaining-queuedRaw));
+    }
     private RepairMaterialPolicy(){}
     static long price(String item){return item==null?0:PRICES.getOrDefault(item,0L);}
     static String itemFor(String block){

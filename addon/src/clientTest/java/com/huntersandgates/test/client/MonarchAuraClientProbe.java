@@ -19,7 +19,9 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.client.CameraType;
@@ -416,10 +418,54 @@ public final class MonarchAuraClientProbe {
         return Map.copyOf(result);
     }
 
+    /** Diagnostic serialization only; equality below still uses the original values and registered object. */
+    private static void describeDifference(Map<String,Object> differences, String path, Object expected, Object actual) {
+        if (Objects.equals(expected, actual)) return;
+        if (expected instanceof CompoundTag expectedTag && actual instanceof CompoundTag actualTag) {
+            var keys = new TreeSet<>(expectedTag.getAllKeys());
+            keys.addAll(actualTag.getAllKeys());
+            for (String key : keys) describeDifference(differences, path + "." + key, expectedTag.get(key), actualTag.get(key));
+            return;
+        }
+        differences.put(path, Map.of(
+                "expected", expected == null ? "<absent>" : expected.toString(),
+                "actual", actual == null ? "<absent>" : actual.toString(),
+                "expected_type", expected == null ? "<absent>" : expected.getClass().getName(),
+                "actual_type", actual == null ? "<absent>" : actual.getClass().getName()));
+    }
+
+    private static Map<String,Object> describeVessel(Vessel vessel) {
+        return vessel == null ? Map.of("present", false) : Map.of(
+                "present", true, "id", vessel.id().toString(), "kind", vessel.kind().name(),
+                "class", vessel.getClass().getName());
+    }
+
     void verifyAuraUnchanged(ServerPlayer player) {
-        require(claimedProgression != null && claimedProgression.equals(progression(player)) && claimedClaims.equals(claims(player))
-                && VesselRegistry.of(player).orElse(null) == JudgmentNativeAccess.definition(),
-                "Aura input/configuration changed native ownership, qualification, skills or claim ledger");
+        var actualProgression = progression(player);
+        var actualClaims = claims(player);
+        var actualVessel = VesselRegistry.of(player).orElse(null);
+        var expectedVessel = JudgmentNativeAccess.definition();
+        boolean unchanged = claimedProgression != null && claimedProgression.equals(actualProgression) && claimedClaims.equals(actualClaims)
+                && actualVessel == expectedVessel;
+        Map<String,Object> failure = new LinkedHashMap<>();
+        if (!unchanged) {
+            var differences = new LinkedHashMap<String,Object>();
+            if (claimedProgression == null) describeDifference(differences, "progression", null, actualProgression);
+            else {
+                var keys = new TreeSet<>(claimedProgression.keySet());
+                keys.addAll(actualProgression.keySet());
+                for (String key : keys) describeDifference(differences, "progression." + key, claimedProgression.get(key), actualProgression.get(key));
+            }
+            describeDifference(differences, "claim_ledger", claimedClaims, actualClaims);
+            failure.put("player_uuid", player.getUUID().toString());
+            failure.put("changed_fields", differences);
+            failure.put("expected_native_vessel", describeVessel(expectedVessel));
+            failure.put("actual_native_vessel", describeVessel(actualVessel));
+            failure.put("registered_object_identity_matches", actualVessel == expectedVessel);
+            observations.put("unchanged_invariant_failure", failure);
+        }
+        require(unchanged, "Aura input/configuration changed native ownership, qualification, skills or claim ledger"
+                + (unchanged ? "" : ": " + failure));
         require(Double.isFinite(HunterMana.current(player)) && HunterMana.current(player) >= 0
                 && HunterMana.current(player) <= HunterMana.maximum(player) && player.getHealth() > 0 && player.getHealth() <= player.getMaxHealth(),
                 "Native resources left their actual owner bounds");

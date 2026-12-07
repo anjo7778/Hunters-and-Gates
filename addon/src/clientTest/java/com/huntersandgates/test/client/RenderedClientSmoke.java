@@ -161,6 +161,8 @@ public final class RenderedClientSmoke {
     private static final double GALLERY_PROJECTILE_DISTANCE = 16;
     private static final int MAX_CAPTURE_DIAGNOSTICS = 1024;
     private static final int MAX_CAPTURE_DIAGNOSTIC_FRAMES = 20_000;
+    private static final int SHORT_BEAM_FRAME_CAP = 60;
+    private static final long SHORT_BEAM_OBSERVATION_NS = 30_000_000_000L;
     private static final Set<String> LEGACY_GALLERY=Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
@@ -188,6 +190,8 @@ public final class RenderedClientSmoke {
     }
     private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
+    private final Map<String, ShortBeamObservation> shortBeamObservations = new LinkedHashMap<>();
+    private volatile ShortBeamObservation activeShortBeamObservation;
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
     private Step current;
@@ -225,6 +229,13 @@ public final class RenderedClientSmoke {
     private CameraType cameraBeforeArenaCapture;
     private CameraType cameraBeforeEffectGallery;
     private boolean hudBeforeEffectGallery;
+    private net.minecraft.world.entity.Entity cameraEntityBeforeEffectGallery;
+    private net.minecraft.world.entity.Entity effectGalleryObserver;
+    private VisualQuality qualityBeforeEffectGallery;
+    private volatile net.minecraft.server.level.ServerLevel effectGalleryLevel;
+    private volatile Map<BlockPos,net.minecraft.world.level.block.state.BlockState> effectGalleryOriginalBlocks=Map.of();
+    private volatile Map<BlockPos,net.minecraft.world.level.block.state.BlockState> effectGalleryPlacedBlocks=Map.of();
+    private volatile Map<String,Object> effectGalleryEvidence=Map.of();
     private boolean hudBeforeArenaCapture;
     private int arenaClearTick=-1,arenaClearWorldFrame=-1;
     private java.lang.reflect.Field nativeCinematicCurrent;
@@ -355,6 +366,14 @@ public final class RenderedClientSmoke {
                             && !(ModList.get().isLoaded("hunter_society")
                                     && (NativeSocietyClientProbe.isFixturePresence(hunter)||NativeKineticClientProbe.isFixturePresence(hunter))))
                     .forEach(net.minecraft.world.entity.Entity::discard);
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event)->{
+            var observation=activeShortBeamObservation;
+            if(finished||observation==null)return;
+            var player=event.getServer().getPlayerList().getPlayer(observation.owner);
+            if(player!=null)observation.observe("server",player.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,
+                    player.getBoundingBox().inflate(96),formation->formation.ownedBy(player)
+                            &&formation.sourceAbility().equals(observation.source)),player.serverLevel().getGameTime(),false);
         });
         plan();
         report("running", null);
@@ -1341,25 +1360,21 @@ public final class RenderedClientSmoke {
             serverAwait("ranked live "+rank+" native terminal boss", NativeOreTrialLiveProbe::awaitBoss);
             serverAwait("ranked live "+rank+" completion and return portal", NativeOreTrialLiveProbe::finishWhenPortalReady);
         }
-        // Reconnect and native gate feedback leave a third-person camera and
-        // chat over the lower trail. Give every renderer mode the same explicit
-        // neutral fixture; require the actual effect pixels without HUD/body
-        // occlusion or blue-sky tint determining the material color predicate.
-        serverAction("prepare neutral gallery backdrop",p->{
-            resetPosition(p);
-            for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
-                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
-        });
-        action("select fixed first person gallery viewpoint",()->{
-            cameraBeforeEffectGallery=mc.options.getCameraType();hudBeforeEffectGallery=mc.options.hideGui;
-            mc.options.setCameraType(CameraType.FIRST_PERSON);
-            mc.options.hideGui=true;
-            mc.gui.getChat().clearMessages(false);
-        });
-        waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+        // The retained dda87f8b Auras frame has rain and an unidentified cyan
+        // foreground particle over eleven otherwise-warm trail sample points.
+        // Observe this cosmetic fixture behind a test-owned wall/canopy, away
+        // from the real actor. Do not clear particles, effects or native Aura
+        // state, and do not change weather clocks or the original pixel gate.
+        serverAction("prepare neutral gallery backdrop",this::prepareEffectGalleryBackdrop);
+        action("select fixed first person gallery viewpoint",this::prepareEffectGalleryObserver);
+        waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,-1)).is(Blocks.GRAY_CONCRETE)
+                &&effectGalleryPlacedBlocks.entrySet().stream().allMatch(entry->mc.level.getBlockState(entry.getKey()).equals(entry.getValue()))
                 &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
                 &&mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.options.hideGui
+                &&mc.getCameraEntity()==effectGalleryObserver
+                &&mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(new Vec3(.5,mc.player.getEyeY(),-7.5))<.04
                 &&galleryBasis().forward().z>.99);
+        waitTicks("neutral cosmetic observer and native lighting settle",10);
         screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
@@ -1386,7 +1401,7 @@ public final class RenderedClientSmoke {
         action("restore local visual quality and clear gallery", () -> {
             galleryQuality = null;
             animationGalleryProgress=-1;
-            check(ClientVisualSettings.set(VisualQuality.BALANCED), "Could not restore Balanced quality");
+            check(ClientVisualSettings.set(qualityBeforeEffectGallery), "Could not restore original local visual quality");
         });
         action("start stable gate gallery", () -> gateGallery=0);
         screenshot("gate_gallery_stable", -1);
@@ -1401,9 +1416,11 @@ public final class RenderedClientSmoke {
         action("enable test-only gate labels", () -> gateGallery=5);
         screenshot("gate_gallery_labels", -1);
         action("clear isolated gate gallery", () -> {
-            gateGallery=-1;mc.options.hideGui=hudBeforeEffectGallery;
-            mc.options.setCameraType(cameraBeforeEffectGallery);
+            restoreEffectGalleryClient();
         });
+        serverAction("restore exact cosmetic gallery blocks",p->restoreEffectGalleryBlocks());
+        waitFor("restored cosmetic gallery blocks synchronize",()->effectGalleryOriginalBlocks.entrySet().stream()
+                .allMatch(entry->mc.level.getBlockState(entry.getKey()).equals(entry.getValue())));
         action("open read-only gate inspection fixture", () -> mc.setScreen(new GateInspectionScreen(
                 GateInspection.reported(GateAppearance.of("OMEGA","RED","UNSTABLE"),2380))));
         waitFor("gate inspector exposes exact reported snapshot", () -> mc.screen instanceof GateInspectionScreen screen
@@ -1945,6 +1962,7 @@ public final class RenderedClientSmoke {
             familyProbe.ifPresent(probe->probe.beforeCast(familyProbeHost(skill),skill));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
+                beginShortBeamObservation(skill);
                 int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&!Set.of("armament","arsenal_recall").contains(s.text("behavior","")))?PowerConstructEntity.SWORD
@@ -4467,6 +4485,8 @@ public final class RenderedClientSmoke {
         inTick = true;
         try {
             tick++;
+            expireShortBeamObservation();
+            observeShortBeamClient("client_sync");
             if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
@@ -4509,6 +4529,8 @@ public final class RenderedClientSmoke {
                 if (mc.screen != null && renderedFrames == lastGuiStepFrame) return;
                 current = steps.poll();
                 if (current == null) {
+                    restoreShortBeamObservation("suite_complete");
+                    check(effectGalleryLevel==null&&effectGalleryObserver==null,"Cosmetic observer fixture was not restored");
                     finished = true;
                     report(focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()?"passed":"focused_passed", null);
                     if(MonarchAuraClientProbe.requested())LOG.info("HUNTERS_GATES_MONARCH_AURA_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
@@ -4542,6 +4564,7 @@ public final class RenderedClientSmoke {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         for(var observer:List.copyOf(familyFrameObservers))observer.accept(event);
         worldFrames++;
+        observeShortBeamClient("rendered");
         FormationPerformanceProbe.rendered(event);
         MonsterClientProbe.frame(event.getFrustum());
         SanctuaryClientProbe.frame(event.getFrustum());
@@ -5315,6 +5338,12 @@ public final class RenderedClientSmoke {
                 if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
                         ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep"))
                     capture.put("viewpoint","test-only "+mc.options.getCameraType().name()+" viewport; actual production world render");
+                if(effectGalleryObserver!=null&&(name.startsWith("fx_")||name.startsWith("gate_gallery_"))){
+                    var position=mc.gameRenderer.getMainCamera().getPosition();
+                    capture.put("viewpoint","test-only independent first-person cosmetic observer; actual production world render; actor state unchanged");
+                    capture.put("cosmetic_observer_position",List.of(position.x,position.y,position.z));
+                    capture.put("physical_rain_shelter",true);
+                }
                 if (name.equals("tournament_arena")) {
                     var announcements = nativeCinematicState();
                     var camera=mc.gameRenderer.getMainCamera();
@@ -5593,6 +5622,9 @@ public final class RenderedClientSmoke {
                 screenshots.put(name, Map.copyOf(capture));
             }
             if(diagnostic!=null)diagnostic.captured=true;
+            var shortBeam=activeShortBeamObservation;
+            if(shortBeam!=null&&name.equals("firing_"+shortBeam.source))
+                restoreShortBeamObservation("original_firing_capture_saved");
             // Arm the second frame immediately rather than spending several game ticks
             // advancing the scripted steps while a short beam is already firing.
             if(captureSource!=null&&name.equals("family_"+captureSource)){
@@ -5618,6 +5650,136 @@ public final class RenderedClientSmoke {
             mc.options.setCameraType(cameraBeforeLootCapture);
             cameraBeforeLootCapture = null;
         }
+    }
+
+    private synchronized void effectGalleryEvidence(String key,Object value){
+        var copy=new LinkedHashMap<>(effectGalleryEvidence);copy.put(key,value);effectGalleryEvidence=Map.copyOf(copy);
+    }
+
+    /** A physical, reversible shelter for cosmetic samples, not a weather/effect override. */
+    private void prepareEffectGalleryBackdrop(ServerPlayer player){
+        check(player.server.isSameThread()&&WORLD.equals(player.server.getWorldData().getLevelName())
+                &&effectGalleryLevel==null,"Cosmetic shelter belongs only to the disposable test world");
+        resetPosition(player);
+        var level=player.serverLevel();
+        var placed=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        // Keep the original gray wall 6.5 blocks ahead of the observer. Glass
+        // stops native precipitation while retaining skylight and live weather.
+        for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+            placed.put(new BlockPos(x,y,-1),Blocks.GRAY_CONCRETE.defaultBlockState());
+        for(int x=-10;x<=10;x++)for(int z=-15;z<=-1;z++)
+            placed.put(new BlockPos(x,91,z),Blocks.GLASS.defaultBlockState());
+        var original=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        for(var pos:placed.keySet()){
+            check(level.hasChunkAt(pos)&&level.getBlockEntity(pos)==null,
+                    "Cosmetic shelter must not replace an unloaded block or block entity: "+pos);
+            original.put(pos,level.getBlockState(pos));
+        }
+        for(int x=-3;x<=3;x++)for(int y=81;y<=86;y++)for(int z=-9;z<=-2;z++)
+            check(level.getBlockState(new BlockPos(x,y,z)).isAir(),"Cosmetic observer volume is not empty");
+        effectGalleryOriginalBlocks=Map.copyOf(original);effectGalleryPlacedBlocks=Map.copyOf(placed);
+        effectGalleryLevel=level;
+        effectGalleryEvidence("scope","reversible cosmetic-only camera and physical shelter experiment; qualification pending");
+        effectGalleryEvidence("historical_cyan_particle_owner","unknown in retained dda87f8b artifact; no native Aura, particle or status state cleared");
+        effectGalleryEvidence("weather_or_native_effect_state_modified",false);
+        effectGalleryEvidence("blocks_snapshotted",original.size());
+        effectGalleryEvidence("game_time_before",level.getGameTime());
+        effectGalleryEvidence("raining_before",level.isRaining());
+        for(var entry:placed.entrySet())level.setBlockAndUpdate(entry.getKey(),entry.getValue());
+        effectGalleryEvidence("shelter_prepared",true);
+    }
+
+    /** Read-only attribution aids; missing private diagnostics never alter particle rendering. */
+    private Map<String,Object> cosmeticActorObservation(){
+        var result=new LinkedHashMap<String,Object>();
+        result.put("owner_uuid",mc.player.getUUID().toString());
+        result.put("active_effects",mc.player.getActiveEffects().stream().limit(32).map(effect->Map.of(
+                "effect",net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString(),
+                "remaining_native_ticks",effect.getDuration(),"amplifier",effect.getAmplifier())).toList());
+        if(SlrAuraClientProbe.requested())result.put("native_aura_visible",auraTrial.visible());
+        try{
+            var field=net.minecraft.client.particle.ParticleEngine.class.getDeclaredField("particles");field.setAccessible(true);
+            Object raw=field.get(mc.particleEngine);
+            if(raw instanceof Map<?,?> buckets){
+                var nearby=new LinkedHashMap<String,Integer>();var auraOwners=new HashSet<String>();
+                int visited=0,unlisted=0;boolean truncated=false;
+                outer:for(Object value:buckets.values())if(value instanceof Iterable<?> particles)for(Object object:particles){
+                    if(visited++>=4096){truncated=true;break outer;}
+                    if(!(object instanceof net.minecraft.client.particle.Particle particle)
+                            ||particle.getBoundingBox().getCenter().distanceToSqr(mc.player.getEyePosition())>16)continue;
+                    String type=particle.getClass().getName();
+                    if(nearby.containsKey(type)||nearby.size()<24)nearby.merge(type,1,Integer::sum);else unlisted++;
+                    if(type.equals("net.slraura.client.particle.BlueSmokeParticle")&&auraOwners.size()<8){
+                        var owner=particle.getClass().getDeclaredField("followId");owner.setAccessible(true);
+                        auraOwners.add(String.valueOf(owner.get(particle)));
+                    }
+                }
+                result.put("near_actor_particle_classes",Map.copyOf(nearby));
+                result.put("observed_native_aura_follow_owners",auraOwners.stream().sorted().toList());
+                result.put("particle_scan_truncated",truncated);result.put("unlisted_particle_types_count",unlisted);
+            }
+        }catch(ReflectiveOperationException|RuntimeException unavailable){
+            result.put("particle_attribution_unavailable",unavailable.toString());
+        }
+        return Map.copyOf(result);
+    }
+
+    private void prepareEffectGalleryObserver(){
+        check(mc.player!=null&&mc.level!=null&&effectGalleryObserver==null,"Cosmetic observer fixture is not ready");
+        effectGalleryEvidence("actor_before",cosmeticActorObservation());
+        cameraBeforeEffectGallery=mc.options.getCameraType();hudBeforeEffectGallery=mc.options.hideGui;
+        cameraEntityBeforeEffectGallery=mc.getCameraEntity();qualityBeforeEffectGallery=ClientVisualSettings.quality();
+        check(cameraEntityBeforeEffectGallery!=null,"Cosmetic fixture must retain its actual previous camera entity");
+        // This marker is never added to a level or ticked. Only the cosmetic
+        // viewpoint changes; the real player's native effects/physics continue.
+        var observer=EntityType.ARMOR_STAND.create(mc.level);
+        check(observer!=null,"Cannot create the unregistered cosmetic camera marker");
+        observer.moveTo(.5,mc.player.getEyeY()-observer.getEyeHeight(),-7.5,0,0);
+        effectGalleryObserver=observer;mc.setCameraEntity(observer);
+        mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        mc.gui.getChat().clearMessages(false);
+        effectGalleryEvidence("observer_kind","unregistered unticked client camera marker, eight blocks behind the real actor");
+        effectGalleryEvidence("original_camera_uuid",cameraEntityBeforeEffectGallery.getUUID().toString());
+        effectGalleryEvidence("original_camera_type",cameraBeforeEffectGallery.name());
+        effectGalleryEvidence("original_hide_gui",hudBeforeEffectGallery);
+        effectGalleryEvidence("original_quality",qualityBeforeEffectGallery.name());
+    }
+
+    private void restoreEffectGalleryClient(){
+        galleryQuality=null;animationGalleryProgress=-1;gateGallery=-1;
+        if(cameraBeforeEffectGallery==null)return;
+        mc.setCameraEntity(cameraEntityBeforeEffectGallery);
+        mc.options.setCameraType(cameraBeforeEffectGallery);mc.options.hideGui=hudBeforeEffectGallery;
+        check(ClientVisualSettings.set(qualityBeforeEffectGallery),"Could not restore original cosmetic fixture quality");
+        check(mc.getCameraEntity()==cameraEntityBeforeEffectGallery
+                &&mc.options.getCameraType()==cameraBeforeEffectGallery&&mc.options.hideGui==hudBeforeEffectGallery
+                &&ClientVisualSettings.quality()==qualityBeforeEffectGallery,"Cosmetic client state did not restore exactly");
+        effectGalleryObserver=null;cameraBeforeEffectGallery=null;cameraEntityBeforeEffectGallery=null;qualityBeforeEffectGallery=null;
+        effectGalleryEvidence("client_state_restored",true);
+        if(mc.player!=null)effectGalleryEvidence("actor_after",cosmeticActorObservation());
+    }
+
+    private void restoreEffectGalleryBlocks(){
+        var level=effectGalleryLevel;if(level==null)return;
+        check(level.getServer().isSameThread(),"Cosmetic blocks must restore on their owning server thread");
+        for(var entry:effectGalleryOriginalBlocks.entrySet()){
+            var current=level.getBlockState(entry.getKey());
+            check(current.equals(entry.getValue())||current.equals(effectGalleryPlacedBlocks.get(entry.getKey())),
+                    "Cosmetic shelter restoration would overwrite another owner's block: "+entry.getKey());
+        }
+        for(var entry:effectGalleryOriginalBlocks.entrySet())level.setBlockAndUpdate(entry.getKey(),entry.getValue());
+        check(effectGalleryOriginalBlocks.entrySet().stream().allMatch(entry->level.getBlockState(entry.getKey()).equals(entry.getValue())),
+                "Cosmetic shelter did not restore every original block");
+        effectGalleryEvidence("blocks_restored",true);effectGalleryEvidence("game_time_after",level.getGameTime());
+        effectGalleryEvidence("raining_after",level.isRaining());effectGalleryLevel=null;
+    }
+
+    private void cleanupEffectGalleryAfterFailure(Throwable primary){
+        try{restoreEffectGalleryClient();}catch(Throwable error){primary.addSuppressed(error);}
+        var server=mc.getSingleplayerServer();
+        if(server==null||effectGalleryLevel==null)return;
+        try{server.submit(this::restoreEffectGalleryBlocks).get(5,java.util.concurrent.TimeUnit.SECONDS);}
+        catch(Throwable error){primary.addSuppressed(error);effectGalleryEvidence("restoration_error",error.toString());}
     }
 
     private void captureArmedFamilyFrames()throws Exception{
@@ -5651,6 +5813,124 @@ public final class RenderedClientSmoke {
         TRANSFORMATION_NOT_SYNCED,SUMMON_NOT_VISIBLE,CONSTRUCT_TOO_YOUNG,
         NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY,
         DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY,MONSTER_NOT_READY,FAMILY_CONDITION
+    }
+
+    private void beginShortBeamObservation(PowerCatalog.Ability skill){
+        var beam=skill.steps().stream().filter(step->step.type()==PowerCatalog.Operator.BEAM
+                &&step.text("mode","").equals("sequential")&&step.integer("node_count",0)>1).findFirst();
+        if(beam.isEmpty())return;
+        int nodes=beam.get().integer("node_count",0);
+        int overlap=beam.get().integer("duration_ticks",20)-(nodes-1)*beam.get().integer("firing_gap",2);
+        if(overlap<=0||overlap>4)return;
+        check(activeShortBeamObservation==null&&shortBeamObservations.size()<8
+                &&!shortBeamObservations.containsKey(skill.id()),"Short beam observation must be bounded and non-overlapping");
+        var observation=new ShortBeamObservation(skill.id(),skill.family(),mc.player.getUUID(),nodes,overlap,
+                mc.options.framerateLimit().get());
+        shortBeamObservations.put(skill.id(),observation);activeShortBeamObservation=observation;
+        // Scheduling experiment only: the original native phase, simulation,
+        // renderer and same-frame node/pixel acceptance predicates stay intact.
+        mc.options.framerateLimit().set(SHORT_BEAM_FRAME_CAP);
+        observation.appliedCap=mc.options.framerateLimit().get();
+        check(observation.appliedCap==SHORT_BEAM_FRAME_CAP,"Short beam frame-cap experiment did not apply");
+    }
+
+    private void expireShortBeamObservation(){
+        var observation=activeShortBeamObservation;
+        if(observation!=null&&System.nanoTime()-observation.started>=SHORT_BEAM_OBSERVATION_NS)
+            restoreShortBeamObservation("bounded_observation_deadline; original capture remains required");
+    }
+
+    private void observeShortBeamClient(String layer){
+        var observation=activeShortBeamObservation;
+        if(observation==null||mc.level==null)return;
+        var formations=new ArrayList<PowerFormationEntity>();
+        for(var entity:mc.level.entitiesForRendering())if(entity instanceof PowerFormationEntity formation
+                &&!formation.isRemoved()&&formation.sourceAbility().equals(observation.source)){
+            formations.add(formation);if(formations.size()==4)break;
+        }
+        observation.observe(layer,formations,mc.level.getGameTime(),layer.equals("rendered"));
+    }
+
+    private void restoreShortBeamObservation(String reason){
+        var observation=activeShortBeamObservation;if(observation==null)return;
+        activeShortBeamObservation=null;
+        try{mc.options.framerateLimit().set(observation.originalCap);}
+        finally{observation.close(reason,mc.options.framerateLimit().get());}
+        check(mc.options.framerateLimit().get()==observation.originalCap,"Short beam experiment did not restore its actual original frame cap");
+    }
+
+    /** Per-source, per-instance snapshots; no fabricated/cached frame can satisfy acceptance. */
+    private static final class ShortBeamObservation {
+        private static final int MAX_OBSERVATIONS=4096,MAX_PHASES=96;
+        private final String source,family;
+        private final UUID owner;
+        private final int nodes,overlap,originalCap;
+        private final long started=System.nanoTime();
+        private final Map<String,PhaseSamples> layers=new LinkedHashMap<>();
+        private int appliedCap,restoredCap;
+        private long stopped;
+        private String stopReason="active";
+        private ShortBeamObservation(String source,String family,UUID owner,int nodes,int overlap,int originalCap){
+            this.source=source;this.family=family;this.owner=owner;this.nodes=nodes;this.overlap=overlap;this.originalCap=originalCap;
+            for(String layer:List.of("server","client_sync","rendered"))layers.put(layer,new PhaseSamples());
+        }
+        private synchronized void observe(String layer,List<PowerFormationEntity> entities,long gameTime,boolean actualRender){
+            if(stopped!=0||System.nanoTime()-started>=SHORT_BEAM_OBSERVATION_NS)return;
+            var samples=layers.get(layer);if(samples.observations>=MAX_OBSERVATIONS){samples.saturated=true;return;}
+            samples.observations++;samples.maximumMatchingInstances=Math.max(samples.maximumMatchingInstances,entities.size());
+            if(entities.isEmpty()){samples.absent++;return;}
+            // Multiple instances must not be merged into a fictitious 8/8 frame.
+            if(entities.size()!=1||entities.getFirst().visualOwner().filter(owner::equals).isEmpty()){
+                samples.ambiguous++;return;
+            }
+            var formation=entities.getFirst();var nativeNodes=formation.visualNodes();
+            var ages=nativeNodes.stream().limit(PowerFormationEntity.MAX_NODES).map(PowerFormationEntity.Node::age).toList();
+            int enabled=(int)nativeNodes.stream().filter(PowerFormationEntity.Node::enabled).count();
+            int firing=formation.firingNodes();
+            boolean drawn=actualRender&&FamilyRenderAudit.inFrame(source,family,"formation_nodes_"+enabled)
+                    &&firing>0&&FamilyRenderAudit.inFrame(source,family,"formation_firing_"+firing);
+            samples.maximumEnabled=Math.max(samples.maximumEnabled,enabled);samples.maximumFiring=Math.max(samples.maximumFiring,firing);
+            if(enabled==nodes&&firing==nodes&&(!actualRender||drawn))samples.allFiring++;
+            String id=formation.getUUID().toString();if(samples.instances.size()<4)samples.instances.add(id);
+            String signature=id+":"+ages+":"+enabled+":"+firing+":"+drawn;
+            if(signature.equals(samples.lastSignature))return;samples.lastSignature=signature;
+            if(samples.phases.size()>=MAX_PHASES){samples.saturated=true;return;}
+            samples.phases.add(Map.of("formation_uuid",id,"level_game_time",gameTime,
+                    "elapsed_ms",(System.nanoTime()-started)/1_000_000L,"entity_tick",formation.tickCount,
+                    "node_ages",ages,"enabled_nodes",enabled,"firing_nodes",firing,"actual_source_drawn",drawn));
+        }
+        private synchronized void close(String reason,int cap){stopped=System.nanoTime();stopReason=reason;restoredCap=cap;}
+        private synchronized Map<String,Object> snapshot(){
+            var result=new LinkedHashMap<String,Object>();
+            result.put("scope","bounded 60 FPS scheduling experiment; no cure or acceptance inferred from diagnostics");
+            result.put("source_ability",source);result.put("owner_uuid",owner.toString());
+            result.put("required_simultaneous_nodes",nodes);result.put("native_overlap_ticks",overlap);
+            result.put("original_frame_cap",originalCap);result.put("applied_frame_cap",appliedCap);
+            result.put("deadline_ms",SHORT_BEAM_OBSERVATION_NS/1_000_000L);
+            result.put("stopped",stopped!=0);result.put("stop_reason",stopReason);
+            result.put("elapsed_ms",((stopped==0?System.nanoTime():stopped)-started)/1_000_000L);
+            result.put("restored_frame_cap",restoredCap);result.put("original_cap_restored",stopped!=0&&restoredCap==originalCap);
+            result.put("native_clock_phase_physics_modified",false);
+            result.put("client_sampling","native synchronized state sampled after client ticks and actual entity rendering; not a packet-interception claim");
+            var rows=new LinkedHashMap<String,Object>();layers.forEach((name,samples)->rows.put(name,samples.snapshot()));
+            result.put("layers",rows);return result;
+        }
+        private static final class PhaseSamples {
+            private int observations,absent,ambiguous,maximumMatchingInstances,maximumEnabled,maximumFiring,allFiring;
+            private boolean saturated;
+            private String lastSignature="";
+            private final Set<String> instances=new HashSet<>();
+            private final List<Map<String,Object>> phases=new ArrayList<>();
+            private Map<String,Object> snapshot(){
+                var result=new LinkedHashMap<String,Object>();result.put("observations",observations);
+                result.put("absent_observations",absent);result.put("ambiguous_observations",ambiguous);
+                result.put("maximum_matching_instances",maximumMatchingInstances);
+                result.put("maximum_enabled_nodes",maximumEnabled);result.put("maximum_firing_nodes",maximumFiring);
+                result.put("all_nodes_firing_observations",allFiring);result.put("formation_uuids",instances.stream().sorted().toList());
+                result.put("bounded_phase_snapshots",List.copyOf(phases));result.put("saturated",saturated);
+                return result;
+            }
+        }
     }
 
     /** Fixed counters only: no unbounded per-frame or per-entity diagnostic log. */
@@ -5721,6 +6001,8 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve("failure-frame.png"));
             }
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
+        try{restoreShortBeamObservation("failure");}catch(Throwable cleanupError){error.addSuppressed(cleanupError);}
+        cleanupEffectGalleryAfterFailure(error);
         restoreLootCamera();
         restoreArenaCamera();
         auraTrial.restoreCamera();
@@ -5762,8 +6044,12 @@ public final class RenderedClientSmoke {
             if(mc.player!=null)evidence.put("player_aim",List.of(mc.player.getYRot(),mc.player.getXRot()));
             if(!frameIntervals.isEmpty()){
                 var samples=frameIntervals.stream().sorted().toList();
-                evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
+                evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","Nominal 30 FPS integrated-client smoke, bounded 60 FPS short-beam experiment and existing 120 FPS formation benchmark, including setup/reconnect; diagnostic, not steady-state FPS"));
             }
+            var shortBeamReport=new LinkedHashMap<String,Object>();
+            shortBeamObservations.forEach((source,observation)->shortBeamReport.put(source,observation.snapshot()));
+            evidence.put("short_beam_observation_experiments",shortBeamReport);
+            evidence.put("cosmetic_gallery_fixture",effectGalleryEvidence);
             // Running/failure receipts must not manufacture a completion
             // witness or repeatedly hash the archive at every client step.
             if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())

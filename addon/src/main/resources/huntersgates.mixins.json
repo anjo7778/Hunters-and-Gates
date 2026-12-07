@@ -23,6 +23,7 @@
     "ChargedDamageCommitMixin",
     "JudgmentVesselSelectionMixin",
     "JudgmentVesselAssignmentMixin",
+    "NativeContributedVesselReconcileMixin",
     "OsteoforgeMenuCustodyMixin",
     "OsteoforgeEquipmentUpdateAccessor",
     "OsteoforgeHandPacketMixin",

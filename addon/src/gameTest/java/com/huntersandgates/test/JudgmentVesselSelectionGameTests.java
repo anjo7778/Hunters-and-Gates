@@ -8,12 +8,15 @@ import com.huntersandgates.integration.auras.MonarchAuraBridge;
 import com.huntersandgates.integration.auras.SlrAuraPins;
 import net.neoforged.fml.ModList;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.vessel.Vessel;
 import net.solocraft.api.vessel.VesselRegistry;
 import net.solocraft.init.SololevelingModGameRules;
 import net.solocraft.util.JobChangeQuestManager;
 import net.solocraft.util.VesselClaimSavedData;
+import net.solocraft.util.VesselManager;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentVesselSelectionGameTests {
@@ -67,6 +70,7 @@ public final class JudgmentVesselSelectionGameTests {
                 h.assertTrue(f.state().Level==level&&java.util.Objects.equals(skills,f.state().abilities),
                         "Selection does not grant other vessel powers, free levels or native Authority");
                 auraReadOnly(h,p,true);
+                nativeReconcilePreservesExistingClaim(h,p);
                 p.setHealth((float)(baseHealth*.5));f.state().MP=baseMana*.5;combat.setStamina((float)(baseStamina*.5));
                 double hp=p.getHealth(),mana=f.state().MP,stamina=combat.getStamina();
                 int previousTick=p.tickCount;p.tickCount+=20-Math.floorMod(p.tickCount,20);
@@ -111,6 +115,110 @@ public final class JudgmentVesselSelectionGameTests {
                 h.assertTrue(VesselRegistry.of(p).orElse(null)==vessel&&claims.count("vessel:"+identity())==before+1,
                         "Duplicate native selection is harmless");
             }finally{claims.release(p.getUUID());}
+        }
+        h.succeed();
+    }
+
+    /** Direct calls to the real native lifecycle handler are component regressions;
+     * the focused rendered fixture remains responsible for actual world save/rejoin. */
+    private static void nativeReconcilePreservesExistingClaim(GameTestHelper h, net.minecraft.server.level.ServerPlayer player) {
+        var state = player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
+        var before = state.serializeNBT(player.registryAccess()).copy();
+        var persistent = player.getPersistentData().copy();
+        var ledger = VesselClaimSavedData.get(player.serverLevel());
+        var claims = ledger.save(new CompoundTag(), player.registryAccess()).copy();
+        var family = player.getData(PowerProfiles.FAMILY);
+        var progression = player.getData(PowerProfiles.PROGRESSION).copy();
+        var certificate = JudgmentTrialStore.read(player).orElseThrow();
+        for (int i = 0; i < 3; i++) {
+            if (i < 2) VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
+            else VesselManager.onPlayerRespawn(new PlayerEvent.PlayerRespawnEvent(player, false));
+            h.assertTrue(before.equals(state.serializeNBT(player.registryAccess()))
+                            && persistent.equals(player.getPersistentData())
+                            && claims.equals(ledger.save(new CompoundTag(), player.registryAccess()))
+                            && family.equals(player.getData(PowerProfiles.FAMILY))
+                            && progression.equals(player.getData(PowerProfiles.PROGRESSION))
+                            && certificate.equals(JudgmentTrialStore.read(player).orElseThrow())
+                            && VesselRegistry.of(player).orElse(null) == JudgmentNativeAccess.definition(),
+                    "Native login/respawn reconciliation preserves the actual registered owner, whole claim ledger and qualification without regranting");
+        }
+    }
+
+    @GameTest(template="formation_arena",batch="judgment_native_vessel_selection",setupTicks=4,timeoutTicks=100)
+    public static void nativeReconciliationRejectsMalformedMissingAndOtherOwnedClaims(GameTestHelper h) {
+        for (String fault : java.util.List.of("unknown_identity", "wrong_namespace", "noncanonical_identity", "wrong_type", "fractional_job", "missing_claim", "other_owner")) {
+            try (var f = FormationGameTests.prepare(h, PowerMastery.ADVANCED)) {
+                var p = f.player;
+                var ledger = VesselClaimSavedData.get(p.serverLevel());
+                var before = ledger.save(new CompoundTag(), p.registryAccess()).copy();
+                int beforeCount = ledger.count("vessel:" + identity());
+                var other = java.util.UUID.randomUUID();
+                try {
+                    pending(f);
+                    JudgmentSelectionFixture.certify(p);
+                    JobChangeQuestManager.selectVessel(p, type(), identity());
+                    h.assertTrue(VesselRegistry.of(p).orElse(null) == JudgmentNativeAccess.definition()
+                                    && ledger.count("vessel:" + identity()) == beforeCount + 1,
+                            "Negative reconciliation fixture starts with an actual guarded native claim");
+                    var expected = before.copy();
+                    // Deliberately corrupt only this disposable fixture after a real native claim.
+                    // A count for another UUID or a stale unrelated key must not protect this owner.
+                    switch (fault) {
+                        case "unknown_identity" -> f.state().vesselIdentity = "huntersgates:unknown_reconcile_fixture";
+                        case "wrong_namespace" -> f.state().vesselIdentity = "unregistered_fixture:soul_warden";
+                        case "noncanonical_identity" -> f.state().vesselIdentity = " " + identity() + " ";
+                        case "wrong_type" -> f.state().vesselType = "ruler";
+                        case "fractional_job" -> f.state().JOB = VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR + .5;
+                        case "missing_claim", "other_owner" -> {
+                            ledger.release(p.getUUID());
+                            if (fault.equals("other_owner")) {
+                                h.assertTrue(ledger.tryClaim("vessel:" + identity(), other, 0), "Explicit negative fixture reserves another native owner");
+                                expected = ledger.save(new CompoundTag(), p.registryAccess()).copy();
+                            }
+                            h.assertTrue(ledger.tryClaim("vessel:huntersgates:stale_reconcile_fixture", p.getUUID(), 0),
+                                    "Explicit negative fixture installs this owner's stale unrelated claim");
+                        }
+                        default -> throw new AssertionError(fault);
+                    }
+                    var variables = f.state().serializeNBT(p.registryAccess()).copy();
+                    VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(p));
+                    h.assertTrue(expected.equals(ledger.save(new CompoundTag(), p.registryAccess()))
+                                    && variables.equals(f.state().serializeNBT(p.registryAccess())),
+                            "Native invalid-owner cleanup remains active without reassigning or regranting: " + fault);
+                } finally {
+                    ledger.release(p.getUUID());
+                    ledger.release(other);
+                }
+                h.assertTrue(before.equals(ledger.save(new CompoundTag(), p.registryAccess())), "Negative fixture restores the complete native claim ledger");
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="formation_arena",batch="judgment_native_vessel_selection",setupTicks=4,timeoutTicks=100)
+    public static void explicitNativeReleaseAndResetStayAuthoritative(GameTestHelper h) {
+        for (boolean reset : new boolean[]{false, true}) {
+            try (var f = FormationGameTests.prepare(h, PowerMastery.ADVANCED)) {
+                var p = f.player;
+                var ledger = VesselClaimSavedData.get(p.serverLevel());
+                var before = ledger.save(new CompoundTag(), p.registryAccess()).copy();
+                try {
+                    pending(f);
+                    JudgmentSelectionFixture.certify(p);
+                    JobChangeQuestManager.selectVessel(p, type(), identity());
+                    h.assertTrue(VesselRegistry.of(p).orElse(null) == JudgmentNativeAccess.definition(), "Actual guarded native claim before explicit release/reset");
+                    if (reset) VesselManager.resetPlayer(p);
+                    else VesselManager.releaseClaim(p);
+                    h.assertTrue(before.equals(ledger.save(new CompoundTag(), p.registryAccess())), "Explicit native release/reset removes the claim");
+                    h.assertTrue(reset ? VesselRegistry.of(p).isEmpty() : VesselRegistry.of(p).orElse(null) == JudgmentNativeAccess.definition(),
+                            "The original native release/reset retains its own identity semantics");
+                    var variables = f.state().serializeNBT(p.registryAccess()).copy();
+                    VesselManager.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(p));
+                    h.assertTrue(before.equals(ledger.save(new CompoundTag(), p.registryAccess()))
+                                    && variables.equals(f.state().serializeNBT(p.registryAccess())),
+                            "Reconciliation never recreates an absent claim or reassigns a released/reset owner");
+                } finally { ledger.release(p.getUUID()); }
+            }
         }
         h.succeed();
     }

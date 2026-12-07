@@ -6,9 +6,10 @@ registration, selection, claims, Job Change, System access and progression. Nati
 Auras continues to own its key, on/off state, packets, tracking synchronization,
 particles, flame geometry, eyes and glow. No donor archive is changed.
 
-The implementation and focused harness are present in the continuation source.
-Native and rendered acceptance of that source is pending; the published
-pre-bridge checkpoint and older runtime receipts do not qualify this adapter.
+The adapter, focused harness and native claim reconciliation correction are
+present in the continuation source. Original focused runs exposed a real claim
+loss after save/rejoin; the exact diagnosis is recorded below. Runtime acceptance
+of the corrected source is pending. Older pre-bridge receipts do not qualify it.
 
 ## Identity and style contract
 
@@ -122,9 +123,90 @@ counts only finite opacity greater than `0.01`; the receipt retains the measured
 minimum. Original native palettes, geometry and framebuffer capture remain in
 use. These observation hooks exist only in the disposable focused test mod.
 
-Native and rendered execution of these new gates remains pending. The original
-complete native and rendered profiles still apply, and historical Auras
-receipts do not qualify this adapter or its new focused harness.
+Original focused execution reached the native claim and three pre-save captures,
+then failed the reload invariant in both profiles. The original complete native
+and rendered profiles still apply. Historical Auras receipts and the failed
+diagnostic runs do not qualify the corrected source.
+
+## Original save/rejoin diagnosis and correction boundary
+
+The original focused `auras` and `both` jobs at
+`dda87f8b52c15f5410ed842a95d3b958f1af840d` in
+[run 47743921875](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875)
+both reached `actual reload preserves native Monarch claim and identity`, then
+failed its composite equality assertion. Those receipts establish the failure
+at that source; they do not identify which field changed.
+
+The separate diagnostic commit
+`07f5b02b012edff6cfadb7d7343f41c374ffaa14` has parent `dda87f8b` and tree
+`0d26e258d6fca87376afcfe979a47bc1f7e01b62`. Its only changes are expected/actual
+diagnostics in the existing probe and a two-profile focused workflow. No
+production correction or acceptance-condition change is present in that source.
+[Run 47842274493](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47842274493)
+retains these original results:
+
+| Profile | Job | Original artifact | Completed checks | Captures | Strict result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `auras` | `146708757696` | `16069219278` | 58 | 3 | Failed at reload invariant |
+| `both` | `146708757076` | `16069083048` | 58 | 3 | Failed at reload invariant |
+
+Both profiles show exactly one changed field, `claim_ledger.Claims`. Before
+save, it contains the native `vessel:huntersgates:soul_warden` claim for the actual
+player UUID `bcea6c39-8116-346a-aa3e-4bd30f40bfae`. After the saved world reopens,
+the list is empty. The expected NBT Owner array decodes to that same UUID.
+`registered_object_identity_matches` remains true, and no compared progression
+field differs. This is loss of the real owner's native claim, not transient
+ledger metadata: the original native ledger serializes only `Key` and `Owner`.
+
+The three retained stages are AUTO BLUE, forced RED with WHITE smoke, and silent
+AUTO restoration to BLUE. The native server transition and actual donor flame
+and smoke observations completed before save. No `auto_rejoined` capture exists.
+The original strict verifier failed both jobs even though their Gradle launch
+steps returned success. Failure cleanup records restoration of the prepared
+native variables, whole ledger, attachments/persistent data, gamerules and client
+configuration; it does not establish successful completion of the reload gates.
+The [machine-readable diagnostic record](verification/slr-monarch-rejoin-07f5b02b.json)
+retains exact source identities, original ZIP/result/log/screenshot hashes,
+field differences and the qualification limits.
+
+Inspection of the exact SLR archive explains the failure. The public native
+contributed selection writes the claim and stores the contributed JOB sentinel
+`1000`. Native `VesselManager` login and respawn reconciliation instead resolves
+its private legacy definition list, whose job IDs are 1 through 10. When that
+lookup cannot resolve the contributed identity, `reconcileExistingPlayer`
+invokes `releaseClaim` and returns. Native `VesselRegistry.of` still resolves the
+persisted contributed object, which explains the observed intact identity and
+missing ledger entry.
+
+The continuation now contains `NativeContributedVesselClaims` and
+`NativeContributedVesselReconcileMixin`. The correction wraps only that one
+legacy reconciliation call to `releaseClaim`. It preserves a claim only for an
+actual server-thread owner whose resolved contributed Vessel is the canonical
+registered object, whose full stored identity/type/JOB exactly match that object,
+and whose exact `vessel:<full ID>` ledger entry belongs to the same UUID. A
+conflicting key for that UUID, missing claim, other-owner claim or invalid native
+identity declines protection and retains the original release behavior. The
+guard reads the public native serialization; a claim count alone is insufficient
+proof of ownership.
+
+The correction does not assign a Vessel, create a claim or restore a snapshot.
+Explicit native release/reset operations and the original legacy assignment
+branch remain authoritative. It uses the existing required SLR `[1.3.3]` version,
+exact pack-lock archive and a single required injection
+(`require=expect=allow=1`), without depending on optional Auras. The exact
+progression equality, complete-ledger equality and registered-object identity
+invariants remain unchanged.
+
+Runtime qualification of this correction is pending. The component regressions
+exercise the original native login/respawn handlers, malformed and other-owner
+state, and explicit release/reset without regranting. They do not replace actual
+saved-world rejoin. The corrected source still needs both original focused
+verifiers, the fourth native capture and normal restoration/fallback checks, and
+the original full native/rendered gates. No fixed-source pass, earned unlock,
+other Monarch qualification or actual death/respawn Aura-refresh result is
+claimed by this diagnostic record.
+
+## Original multiplayer outline limitation
 
 The inspected original `HunterMonarchAuraRenderer` uses one client scoreboard
 team named `slraura_monarch` for every glowing player and changes that team's

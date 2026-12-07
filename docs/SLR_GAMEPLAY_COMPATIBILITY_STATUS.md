@@ -2,42 +2,126 @@
 
 ## Current completion checkpoint
 
-The intact original compatibility source, before the Monarch palette bridge,
-is published at
-`01c2fc5cdaeb76418f5e288274ec8be98645da62` on
-[PR 260](https://github.com/anjo7778/Hunters-and-Gates/pull/260). The native
-Monarch palette bridge is implemented and its focused qualification harness is
-prepared in the continuation checkout. Recorded local checks include
-**1,063 passing JVM tests, including eight new Aura controls**, production,
-GameTest and client-test compilation, and **118 passing Python controls**
-(98 original, 15 Monarch verifier methods and five combined-planner methods).
-Native and rendered acceptance of the continued source remains pending. The
-published pre-bridge checkpoint and historical runtime receipts retain their
-original source identities; the next commit and its receipts will identify the
-new implementation separately.
+The original hosted compatibility run has completed at
+`dda87f8b52c15f5410ed842a95d3b958f1af840d` on
+[PR 260](https://github.com/anjo7778/Hunters-and-Gates/pull/260).
+[Run 47743921875](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875)
+finished with **five successful jobs and six failed jobs**. Compatibility is
+**not fully accepted**: the completed passes below belong to this exact source,
+and the remaining failures require new qualification. The
+[exact workflow](https://github.com/anjo7778/Hunters-and-Gates/blob/dda87f8b52c15f5410ed842a95d3b958f1af840d/.github/workflows/slr-gameplay-compatibility.yml)
+and [machine-readable original-run receipt](verification/slr-gameplay-dda87f8b.json)
+identify all 11 job scopes, their results, and the original artifact SHA-256
+hashes. Historical results below retain their original source identities.
 
-The bridge reads actual registered native Monarch Vessels and selects existing
-Auras presets while preserving native input, configuration, synchronization and
-progression ownership. Soul Warden is the only contributed Monarch registered
-in this compatibility source. The four mappings for `huntersgates:plague`,
+| Original job scope | Result at `dda87f8b` | Evidence and remaining limit |
+| --- | --- | --- |
+| [Native — HunterLife](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265922) | **Pass** | Same-source baseline and candidate each contain 1,029 native records, with five original Wukong tests each. Original Wukong and strict native coverage/archive/policy verifiers passed. |
+| [Native — Auras](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265949) | **Fail in baseline** | Endurance stopped at 41/90 combat seconds and 2/3 waves. The candidate invocation and final strict verifier did not run. |
+| [Native — both](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265957) | **Fail in baseline** | The Earth grounded-field target-strike assertion failed. The candidate invocation and final strict verifier did not run. |
+| [Complete rendered — baseline](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265652) | **Pass** | 5,687 checks and 653 captures; original complete rendered and Wukong verifiers passed. |
+| [Complete rendered — HunterLife](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265939) | **Pass** | 5,727 checks and 657 captures; original complete rendered and Wukong verifiers passed. |
+| [Complete rendered — Auras](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265912) | **Fail** | 5,501 completed checks and 616 captures. The late cosmetic FX image contained seven warm samples against the unchanged requirement of more than eight. |
+| [Complete rendered — both](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266162) | **Fail** | 2,729 completed checks and 281 captures. The actual eight-of-eight firing frame for `sans_blaster_barrage` timed out. |
+| [Focused System routing — pinned](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266012) | **Pass** | 76 checks and four captures, including the native System key and an actual saved-world rejoin. |
+| [Focused System routing — prefer-SLS](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266023) | **Pass** | 76 checks and four captures under the alternate provider preference, including actual save/rejoin. |
+| [Focused Monarch Aura — Auras](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266019) | **Fail after rejoin** | 58 completed checks and three captures. The original unchanged native progression/claim-ledger/registered-identity assertion failed after an actual saved-world rejoin. |
+| [Focused Monarch Aura — both](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266040) | **Fail after rejoin** | The same strict rejoin assertion failed after 58 completed checks and three captures. Neither focused profile has a passing final receipt. |
+
+The original Auras native job also completed **1,063 JVM tests**, with no
+failures, errors or skips across 248 XML reports. This is a successful step
+inside that job, not a twelfth job or a replacement for runtime acceptance. The
+1,029-record native suites contain 1,020 distinct test names; record totals
+include original repeated invocations and are not a claim of 1,029 unique tests.
+The native Auras and combined failures occurred in their baseline invocations,
+so they do not establish a regression caused by either candidate graph.
+
+The Wukong companion receipts inside the failed Auras and combined rendered
+archives each report 216 checks and 29 captures. Their original CI Wukong
+verifier steps were skipped after the full rendered verifier failed. A separate
+read-only audit ran the exact-source original Wukong verifier against untouched
+copies of those hosted artifacts; both passed, covering four stances, 21
+original combos, 29 distinct captures and native Focus 4.0. These companion
+successes remain valid in that limited native staff scope. They do not change
+the failed full rendered results or grant Sans provider admission.
+
+The focused System passes establish native-key routing to exactly one SLS
+`StatusWindow`, prepared Architect authority, preserved native progression,
+reopening and actual save/rejoin. They do not establish earned unlock
+progression, complete rendered acceptance or approval to activate a profile.
+
+### Findings from the original failures
+
+The original late FX comparison shows all 17 fixture quads submitted, while an
+unidentified cyan foreground particle covers 11 sample points that were warm
+in the same-source baseline capture. Rain is visible in the Auras image. The
+historical particle's owner remains unknown; a visual resemblance to a status
+effect is not an identification of native Aura state. These observations
+support a test-scene isolation experiment while preserving the original
+sampling region and `goldPixels > 8` requirement.
+
+The combined barrage's whole-lifetime render audit contains firing groups of
+one through seven nodes, but no eight-node firing group. The same-source
+baseline and Auras runs captured an actual eight-of-eight frame at native age
+38. The original eight-node formation has a two-tick simultaneous overlap at
+ages 38–39, equivalent to 100 ms at ordinary 20 TPS. The original receipt cannot
+distinguish a missing synchronized client snapshot from a render scheduling
+stall. Its native durations, clock, physics and same-frame eight-node assertion
+remain required.
+
+Both focused Monarch runs completed the actual native Soul Warden claim and
+pre-save blue-to-red-to-blue captures. Those receipts include native submitted
+flame vertices, original smoke draws with positive measured opacity and an
+active RED-to-AUTO configuration refresh without an explicit resync, new key
+input or config reload event. Both then failed the original unchanged-state
+check after real save/rejoin. The original `dda87f8b` receipts contain no
+expected/actual field snapshots, so they cannot identify which part of the
+progression/whole-ledger/registered-object conjunction changed. Static review
+of the exact native SLR bytecode identified a possible contributed-claim loss
+in legacy-only login reconciliation; confirmation from a later diagnostic
+source must remain attributed to that separate source.
+
+### Follow-up source remains unqualified
+
+Prepared local test-fixture and diagnostic changes are **not qualified by this
+run**. They include exact-restoration camera and physical-shelter isolation for
+the cosmetic FX fixture, bounded server/client/render phase observations for
+short beam captures, an **experimental** temporary 60 FPS cap with original-cap
+restoration, native Endurance readiness preparation, Earth diagnostics and
+expected/actual Monarch rejoin-state diagnostics. The frame cap is an
+experiment, not a proven cure. Original pixel thresholds, geometry, materials,
+required nodes, native gameplay clocks, physics, combat durations, state
+preservation assertions and strict verifiers remain the acceptance gates.
+
+A separate diagnostic at
+`07f5b02b012edff6cfadb7d7343f41c374ffaa14`,
+[run 47842274493](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47842274493),
+confirmed in both profiles that the real saved-world rejoin removed the Soul
+Warden claim-ledger entry while the compared progression fields and canonical
+registered object identity remained unchanged. Both diagnostic jobs still
+failed the original strict assertion; this is a cause diagnosis, not acceptance.
+That confirmation belongs to `07f5b02b`, not the original `dda87f8b` receipt.
+
+The reviewed production guard for an already owned canonical contributed
+Vessel claim is now **implemented with runtime qualification pending**, with
+two native regression cases. It preserves an existing canonical native claim
+at the legacy reconciliation boundary; it does not grant or recreate one.
+The guard and other follow-up source need their own exact-source runtime
+receipts; no pass from `dda87f8b` transfers to them. Completion still requires
+the full native baseline/candidate Auras and combined profiles, both failing
+full rendered profiles, and both focused Monarch profiles through successful
+actual rejoin.
+
+Soul Warden remains the only contributed Monarch registered in this
+compatibility source. The four mappings for `huntersgates:plague`,
 `huntersgates:iron_body`, `huntersgates:creation` and `huntersgates:void` remain
-dormant until the separate Monarch owner implementation registers and awards
-them. The focused harness targets an actual native Soul Warden claim with
-disclosed synthetic prerequisites, native draws, configuration precedence and
-save/rejoin; it does not establish earned progression or runtime acceptance of
-the other four identities.
-
-The automatic color-refresh observer currently has source review and pure-unit
-coverage. Its prepared focused gate now changes an already active Soul Warden
-from forced RED to AUTO without an explicit resync, config reload event or new
-key input, and requires the original server tracker to change from RED to BLUE
-while remaining active. Native capture evidence also requires submitted flame
-vertices and original smoke draws with measured positive opacity. Execution of
-these new gates remains pending; identity-change, death and respawn refresh
-behavior is not runtime-qualified by the configuration transition. The
-original native glow renderer uses one shared scoreboard team for all glowing
-players, so independently colored multiplayer outlines remain a known
-limitation. See [the Aura bridge contract and qualification limits](AURAS_MONARCH_BRIDGE.md).
+dormant until their separate owner implementation registers and awards them.
+The focused fixture uses disclosed synthetic prerequisites and does not prove
+earned progression. Its pre-save configuration transition does not qualify
+identity-change, death or respawn refresh behavior. The original native glow
+renderer's shared scoreboard team still limits independently colored
+multiplayer outlines. See the
+[Aura bridge contract and qualification limits](AURAS_MONARCH_BRIDGE.md).
 
 ## Historical qualification checkpoint — 8e30328b
 

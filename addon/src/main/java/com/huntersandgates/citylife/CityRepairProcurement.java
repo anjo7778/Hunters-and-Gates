@@ -56,9 +56,9 @@ final class CityRepairProcurement {
     }
     private static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state,RepairCargo cargo){
         var f=supplier(level,state);
-        return f!=null&&f.id().equals(cargo.supplier())?f:null;
+        return f!=null&&f.id().equals(cargo.supplier())&&(!"minecraft:bucket".equals(cargo.item())||f.municipalWaterSupplier())?f:null;
     }
-    private static int slot(net.minecraft.world.level.block.entity.BarrelBlockEntity barrel,Item item){
+    static int slot(net.minecraft.world.level.block.entity.BarrelBlockEntity barrel,Item item){
         if(barrel==null)return -1;
         for(int i=0;i<barrel.getContainerSize();i++)if(MunicipalRepairSupply.matches(barrel.getItem(i),item))return i;
         return -1;
@@ -93,16 +93,15 @@ final class CityRepairProcurement {
         // reservation waits for a loaded recheck without claiming any item.
         if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())<0
                 &&!MunicipalRepairProduction.available(level,state,source,d.item())
-                &&MunicipalWaterSupply.task(level,state,source,d.item())==null
                 &&MunicipalRawSupply.task(level,state,source,d.item())==null
                 &&(job.repairWorker==null||level.hasChunkAt(MunicipalRepairSupply.locker(source))
                     &&level.hasChunkAt(MunicipalRepairProduction.bench(source))))return false;
         return CityRepairCrew.reserveWorker(level,state,job,state.property(job.facility),company)!=null;
     }
-    private static boolean settledAt(Civilian worker,InfrastructurePlan.Facility f){
+    static boolean settledAt(Civilian worker,InfrastructurePlan.Facility f){
         return worker.trip==null&&worker.destination.isEmpty()&&f.id().equals(worker.location);
     }
-    private static boolean atLocker(ServerLevel level,Civilian worker,InfrastructurePlan.Facility f){
+    static boolean atLocker(ServerLevel level,Civilian worker,InfrastructurePlan.Facility f){
         return settledAt(worker,f)&&CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),f,MunicipalRepairSupply.locker(f));
     }
     private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
@@ -158,9 +157,13 @@ final class CityRepairProcurement {
     }
     private static boolean returnCargo(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,InfrastructurePlan.Facility source){
         var cargo=job.repairCargo;
-        if(cargo==null||!cargo.carrier().equals(worker.id)||!source.id().equals(cargo.supplier())||!atLocker(level,worker,source))return false;
-        if(!MunicipalRepairSupply.insert(MunicipalRepairSupply.storage(level,state,source),item(cargo)))return false;
-        job.repairCargo=null;worker.lastRoutineSlot=-1;changed(level,state);return true;
+        if(state.reconstructionCommit||job.writing||cargo==null||!cargo.carrier().equals(worker.id)||!source.id().equals(cargo.supplier())||!atLocker(level,worker,source)
+                ||job.emptyBucketCargo()&&(!job.completedWaterRefill()||job.bucketReturnPending()||job.repairWorker!=null||!source.municipalWaterSupplier()))return false;
+        job.writing=true;state.reconstructionCommit=true;
+        try{
+            if(!MunicipalRepairSupply.insert(MunicipalRepairSupply.storage(level,state,source),item(cargo)))return false;
+            job.repairCargo=null;worker.lastRoutineSlot=-1;changed(level,state);return true;
+        }finally{job.writing=false;state.reconstructionCommit=false;}
     }
     static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return true;
@@ -191,8 +194,7 @@ final class CityRepairProcurement {
         if(settledAt(worker,source)){
             worker.routine=Routine.WORKING;
             if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)pickup(level,state,d,worker,source);
-            else if(!MunicipalWaterSupply.collect(level,state,d,source,worker)
-                    &&!MunicipalRepairProduction.produce(level,state,d,source,worker))
+            else if(!MunicipalRepairProduction.produce(level,state,d,source,worker))
                 MunicipalRawSupply.work(level,state,d,source,worker);
             return true;
         }
@@ -205,7 +207,7 @@ final class CityRepairProcurement {
     static boolean recoveryDuty(ServerLevel level,CityLifeState state,Civilian worker){
         var job=carriedJob(state,worker);
         if(state.reconstructionCommit)return job!=null;
-        if(job==null||worker.health<16||worker.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,worker)
+        if(job==null||job.writing||worker.health<16||worker.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,worker)
                 ||worker.routine==Routine.EVACUATING||worker.routine==Routine.SHELTERED||worker.routine==Routine.RESPONDING)return false;
         var source=supplier(level,state,job.repairCargo);
         if(source==null||!InfrastructureServer.isReady(level,source.id()))return false;
@@ -226,13 +228,12 @@ final class CityRepairProcurement {
             var f=assigned==carried&&stillNeeded(level,d,cargo)&&!alreadySupplied(level,state,d)?d.facility():supplier(level,state,cargo);
             return f!=null&&settledAt(worker,f)?new Approach(f,MunicipalRepairSupply.locker(f)):null;
         }
+        if(assigned!=null&&assigned.bucketReturnPending())return MunicipalBucketReturn.approach(level,state,assigned,worker);
         var d=destination(level,state,assigned);var source=supplier(level,state);
         if(d==null||source==null||!source.id().equals(worker.workplace)||!settledAt(worker,source)||alreadySupplied(level,state,d)
                 ||!MunicipalRepairSelection.ready(level,d.facility(),d.job()))return null;
         if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)
             return new Approach(source,MunicipalRepairSupply.locker(source));
-        var water=MunicipalWaterSupply.task(level,state,source,d.item());
-        if(water!=null)return new Approach(source,water);
         if(MunicipalRepairProduction.available(level,state,source,d.item()))
             return new Approach(source,MunicipalRepairProduction.bench(source));
         var raw=MunicipalRawSupply.task(level,state,source,d.item());
@@ -254,19 +255,24 @@ final class CityRepairProcurement {
         if(d==null||source==null)return status(job);
         if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)
             return "Finished supplier stock available; physical collection and delivery required.";
-        if(MunicipalWaterSupply.task(level,state,source,d.item())!=null)
-            return "Finite full workshop reservoir and empty bucket available; assigned engineer must attend the original reservoir.";
-        if(d.item().equals("minecraft:water_bucket")&&MunicipalWaterSupply.hasWater(level,state,source))
-            return "Workshop reservoir has water; waiting for an ordinary empty bucket and room for its filled result.";
         if(MunicipalRepairProduction.available(level,state,source,d.item()))
             return "Raw materials and native recipe ready; assigned engineer must reach the workshop bench.";
         var raw=MunicipalRawSupply.task(level,state,source,d.item());
-        if(raw!=null)return raw.kind()==MunicipalRawSupply.Kind.MINE?"Finite public ore stock available; assigned engineer must extract it with the actual stock tool."
-                :"Native furnace material processing or collection pending; ordinary burn and cooking time required.";
+        if(raw!=null)return switch(raw.kind()){
+            case MINE->"Finite public ore stock available; assigned engineer must extract it with the actual stock tool.";
+            case FURNACE->"Native furnace material processing or collection pending; ordinary burn and cooking time required.";
+            case WATER->"Actual water and an empty bucket are ready; the assigned engineer must attend the selected collector or intake.";
+        };
+        if(MunicipalWaterSupply.WATER.equals(d.item())&&source.municipalWaterSupplier())
+            return MunicipalWaterSupply.hasWater(level,state,source)
+                    ?"Actual water is available; waiting for an ordinary empty bucket or its materials and room for the filled result."
+                    :"Awaiting finished water stock or an available original collector or intake. Empty sources do not refill on a timer.";
         var recipe=RepairProductionPlan.Recipe.find(d.item()).orElse(null);
         return recipe==null?status(job):"Awaiting finished stock or "+recipe.inputCount+" "+recipe.input+" at the commissioned supplier; intact bench and output space required.";
     }
     static String status(RepairJob job){
+        if(job.bucketReturnPending())return "Refill complete; an assigned engineer must collect one actual empty bucket from the civic locker.";
+        if(job.emptyBucketCargo())return "One actual empty bucket is held by its original carrier for unpaid return to the workshop.";
         return job.repairCargo==null?"Procurement waits for actual public workshop stock and an eligible worker."
                 :"One exact unpaid "+job.repairCargo.item()+" held by its original carrier; awaiting physical delivery or return.";
     }

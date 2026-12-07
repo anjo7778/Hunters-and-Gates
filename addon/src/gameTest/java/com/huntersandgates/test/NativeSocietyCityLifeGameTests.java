@@ -2013,6 +2013,8 @@ public final class NativeSocietyCityLifeGameTests {
         final String municipalUtilityTemplate;
         final boolean municipalOreSupplier;
         final String municipalSupplierTemplate;
+        final boolean municipalRainSupplier;
+        final boolean municipalReserveSupplier;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
@@ -2025,9 +2027,24 @@ public final class NativeSocietyCityLifeGameTests {
         Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY,additional);
         }
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,boolean municipalRainSupplier,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,municipalOreSupplier,municipalRainSupplier,false,additional);
+        }
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,boolean municipalRainSupplier,boolean municipalReserveSupplier,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,supplierTemplate(municipalOreSupplier,municipalRainSupplier,municipalReserveSupplier),additional);
+        }
+        private static String supplierTemplate(boolean municipalOreSupplier,boolean municipalRainSupplier,boolean municipalReserveSupplier){
+            if(municipalRainSupplier&&!municipalOreSupplier||municipalReserveSupplier&&!municipalRainSupplier)
+                throw new IllegalArgumentException("Reserve retains rain and ore; rain retains ore");
+            return municipalReserveSupplier?InfrastructurePlan.RESERVE_SUPPLIER_TEMPLATE_POLICY
+                    :municipalRainSupplier?InfrastructurePlan.RAIN_SUPPLIER_TEMPLATE_POLICY
+                    :municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY;
+        }
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,FacilityKind...additional)throws Exception{
             this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
             this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
+            this.municipalReserveSupplier=InfrastructurePlan.RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
+            this.municipalRainSupplier=municipalReserveSupplier||InfrastructurePlan.RAIN_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();

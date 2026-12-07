@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
  * public ore stockpile has finite authored cells and one actual issued tool.
  * Native loot and native furnace ticking own the outputs, not a supplier timer. */
 final class MunicipalRawSupply {
-    enum Kind { MINE, FURNACE }
+    enum Kind { MINE, FURNACE, WATER }
     record Task(Kind kind,BlockPos position,MunicipalOreYard.Cell cell,Item raw,int need){}
     private record Mining(UUID job,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
     private static final WeakHashMap<ServerLevel,Mining> WORK=new WeakHashMap<>();
@@ -134,6 +134,12 @@ final class MunicipalRawSupply {
      * in-progress native furnace never acquires another item type. */
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         if(!source.municipalOreSupplier()||!level.getServer().isSameThread())return null;
+        if(MunicipalWaterSupply.WATER.equals(product)){
+            var intake=MunicipalWaterSupply.task(level,state,source,product);
+            if(intake!=null)return new Task(Kind.WATER,intake,null,null,0);
+            if(!MunicipalWaterSupply.needsBucket(level,state,source))return null;
+            product=MunicipalWaterSupply.BUCKET;
+        }
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null)return null;
@@ -159,6 +165,7 @@ final class MunicipalRawSupply {
     }
     private static boolean assigned(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination d,
                                     InfrastructurePlan.Facility source,Civilian worker){
+        if(d.job().work==RepairWork.WATER_REFILL)return MunicipalWaterSupply.requested(level,state,d,source,worker);
         var job=d.job();var company=state.business(source.id());
         var plan=InfrastructureServer.planFor(level).orElse(null);
         return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier().filter(source::equals).isPresent()
@@ -223,10 +230,12 @@ final class MunicipalRawSupply {
     }
     static boolean work(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination d,
                         InfrastructurePlan.Facility source,Civilian worker){
-        if(!assigned(level,state,d,source,worker))return false;
+        if(state.reconstructionCommit||!level.getServer().isSameThread()||d==null||source==null||worker==null
+                ||state.civilian(worker.id)!=worker||!assigned(level,state,d,source,worker))return false;
         var task=task(level,state,source,d.item());
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
+        if(task.kind()==Kind.WATER)return MunicipalWaterSupply.collect(level,state,d,source,worker);
         if(task.kind()==Kind.FURNACE)return furnaceWork(level,state,source,task);
         if(body.isOnFire()||body.isInWater()||body.isPassenger())return false;
         var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return false;

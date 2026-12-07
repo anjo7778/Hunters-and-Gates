@@ -1,6 +1,9 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.MunicipalRainCollector;
+import com.huntersandgates.city.infrastructure.MunicipalWaterReservoir;
+import net.minecraft.world.level.block.Blocks;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
@@ -36,6 +39,7 @@ public final class CityReconstruction {
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
             BlockState previous=level.getBlockState(pos);if(previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())continue;
+            previous=emptyWaterVessel(facility,pos,previous);
             var structural=MunicipalRepairSupply.structuralCell(facility,pos);
             // Do not turn an unrelated replacement into a template repair order.
             if(structural!=null&&!previous.is(structural))continue;
@@ -64,7 +68,11 @@ public final class CityReconstruction {
     private static int advancePass(ServerLevel level,CityLifeState state,long cycle,int budget){
         int written=0,inspected=0;
         for(RepairJob job:List.copyOf(state.repairs.values())){
-            if(inspected>=budget)break;if(job.writing)continue;if(job.complete()){CityRepairCrew.release(level,state,job);continue;}if(cycle<=job.observedCycle)continue;
+            if(inspected>=budget)break;if(job.writing)continue;if(job.complete()){
+                if(job.bucketReturnPending())MunicipalBucketReturn.releaseInvalid(level,state,job);
+                else CityRepairCrew.release(level,state,job);
+                continue;
+            }if(cycle<=job.observedCycle)continue;
             // A blocked early job must not monopolize every bounded pass.
             // The existing ordered save array preserves this round-robin
             // scheduling position; each job retains its original block cursor.
@@ -98,7 +106,7 @@ public final class CityReconstruction {
                 if(inspected+inspectionCost>budget)break;
                 inspected+=inspectionCost;
                 if(support&&!MunicipalRepairSelection.ready(level,facility,job))break;
-                BlockState previous=restore(repair);
+                BlockState previous=emptyWaterVessel(facility,pos,restore(repair));
                 boolean inspectDoor=facility.municipalStructuralRepairPilot()&&previous!=null
                         &&MunicipalRepairUnit.doorNeedsInspection(level,facility,pos,previous);
                 if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()
@@ -168,7 +176,7 @@ public final class CityReconstruction {
             if(job.restored>restoredBefore||job.complete())
                 CityHistoryRuntime.repair(level,property,job,cycle);
         }
-        state.repairs.entrySet().removeIf(e->e.getValue().complete()&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
+        state.repairs.entrySet().removeIf(e->e.getValue().complete()&&!e.getValue().bucketReturnPending()&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
         return written;
     }
     /** Exact current native work item; no client supplies its block, position or price. */
@@ -186,7 +194,7 @@ public final class CityReconstruction {
                 ||!MunicipalRepairSelection.ready(level,facility,job))return null;
         int index=job.workIndex();var repair=job.blocks.get(index);var point=repair.position();
         var pos=new BlockPos(point.x(),point.y(),point.z());
-        var previous=restore(repair);
+        var previous=emptyWaterVessel(facility,pos,restore(repair));
         boolean inspectDoor=facility.municipalStructuralRepairPilot()&&previous!=null&&level.hasChunkAt(pos)
                 &&MunicipalRepairUnit.doorNeedsInspection(level,facility,pos,previous);
         if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()||
@@ -253,7 +261,8 @@ public final class CityReconstruction {
         for(var job:state.repairs.values()){
             if(!job.facility.equals(facility.id()))continue;
             if(job.complete()){
-                if(job.repairCargo!=null){rows.add(CityRepairProcurement.status(job));rows.add("Repair complete; unused cargo retained for return.");}
+                if(job.bucketReturnPending()||job.repairCargo!=null){rows.add(CityRepairProcurement.status(job));
+                    if(!job.bucketReturnPending()&&!job.emptyBucketCargo())rows.add("Repair complete; unused cargo retained for return.");}
                 if(rows.size()>=8)break;
                 continue;
             }
@@ -295,6 +304,15 @@ public final class CityReconstruction {
                 level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),entity->
                         entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty()&&
                 level.setBlock(pos,previous,3);
+    }
+
+    /** The vessel is infrastructure; collected water is finite stock. A
+     * legacy saved full-collector or reservoir record must not restore water for a fee. */
+    private static BlockState emptyWaterVessel(InfrastructurePlan.Facility facility,BlockPos pos,BlockState previous){
+        if(previous==null||!previous.is(Blocks.WATER_CAULDRON))return previous;
+        boolean collector=facility.municipalRainSupplier()&&MunicipalRainCollector.position(facility).equals(pos);
+        return collector||MunicipalWaterReservoir.cells(facility).contains(pos)
+                ?Blocks.CAULDRON.defaultBlockState():previous;
     }
 
     static BlockState restore(RepairBlock repair){

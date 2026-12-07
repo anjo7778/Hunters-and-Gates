@@ -71,7 +71,7 @@ public final class MunicipalWaterMaintenance {
                         || !needsWater(level.getBlockState(pos)) || level.getBlockEntity(pos) != null) continue;
                 var point = new Position(pos.getX(), pos.getY(), pos.getZ());
                 boolean pending = state.repairs.values().stream().anyMatch(j -> j.facility.equals(facility.id())
-                        && (!j.complete() || j.repairCargo != null)
+                        && (!j.complete() || j.repairCargo != null && !j.emptyBucketCargo())
                         && j.blocks.subList(Math.min(j.cursor, j.blocks.size() - 1), j.blocks.size()).stream()
                             .anyMatch(b -> b.position().equals(point)));
                 if (pending) continue;
@@ -155,6 +155,9 @@ public final class MunicipalWaterMaintenance {
         company.cash++;
         job.restored++;
         state.payWork(worker.id, cycle);
+        // The work payment and full cistern are already real. Only the
+        // original public bucket remainder can now create return duty.
+        MunicipalBucketReturn.schedule(level,state,job,worker,facility);
         finish(level, state, job);
         MunicipalWaterService.refresh(level, state, plan);
         return 1;
@@ -162,7 +165,7 @@ public final class MunicipalWaterMaintenance {
 
     private static void finish(ServerLevel level, CityLifeState state, RepairJob job) {
         job.cursor = job.blocks.size();
-        CityRepairCrew.release(level, state, job);
+        if(!job.bucketReturnPending())CityRepairCrew.release(level, state, job);
         state.changed();
         SocietyServices.changed(level.getServer());
     }

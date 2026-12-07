@@ -53,8 +53,9 @@ public final class MunicipalSupplyIntake {
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
-            if(item.equals("minecraft:bucket")&&d.item().equals("minecraft:water_bucket")
-                    &&MunicipalWaterSupply.hasWater(level,state,source))desired=1;
+            if(MunicipalWaterSupply.WATER.equals(d.item())&&MunicipalWaterSupply.needsBucket(level,state,source))
+                desired=Math.max(desired,MunicipalWaterSupply.BUCKET.equals(item)?1
+                        :RepairMaterialPolicy.intakeTarget(MunicipalWaterSupply.BUCKET,item));
             if(desired<=0)continue;
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.cityprovider.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CityMarketClipboardMixin",
+    "CityMarketFrontageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

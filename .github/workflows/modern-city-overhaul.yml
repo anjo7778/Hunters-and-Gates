@@ -4,6 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206]
+  pull_request:
+    branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206]
+    paths:
+      - 'addon/**'
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/modern-city-overhaul.yml'
 
 permissions:
   contents: read
@@ -32,21 +39,32 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify original generator and pack bytes
+        id: native_dependencies
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
           python tools/fetch_city_provider_dependencies.py
       - name: Verify original architecture is reproducible
+        id: native_assets
         run: python tools/build_city_architecture.py --check
       - name: Run Python regressions
         if: matrix.society == 'present'
         run: python -m unittest discover -s tests
+      - name: Compile native provider and test fixtures
+        id: native_compile
+        if: ${{ !cancelled() && steps.native_dependencies.outcome == 'success' && steps.native_assets.outcome == 'success' }}
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :compileGameTestJava :compileCityProviderJava :compileCityProviderTestJava
       - name: Run JVM and real native regressions with replacement generators loaded
         working-directory: addon
         shell: bash
         run: |
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
-          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :compileCityProviderJava :compileCityProviderTestJava :runCityProviderNative :runGameTestServer
+          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :runCityProviderNative :runGameTestServer
       - name: Independently verify the native physical provider component
         run: python tools/verify_city_provider_native.py addon/build/city-provider-native/city-provider-native-result.json --source "$GITHUB_SHA"
       - name: Independently require real native Roads movement and obstruction proof
@@ -56,22 +74,25 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then WORLD=addon/build/gametest-without-society; fi
           python tools/verify_roads_native.py "$WORLD" --source "$GITHUB_SHA"
       - name: Verify actual original buildings and native upstairs navigation
+        if: ${{ !cancelled() && steps.native_compile.outcome == 'success' }}
         working-directory: addon
         shell: bash
         run: |
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
-          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --market-frontage
       - name: Walk from actual native asphalt through original doors to upper homes
+        if: ${{ !cancelled() && steps.native_compile.outcome == 'success' }}
         working-directory: addon
         shell: bash
         run: |
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityArchitectureStreetProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture-street :runCityProviderNative
-          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access --market-frontage
       - name: Reserve native facility space and reopen its real saved world
+        if: ${{ !cancelled() && steps.native_compile.outcome == 'success' }}
         working-directory: addon
         shell: bash
         run: |
@@ -148,13 +169,14 @@ jobs:
         working-directory: addon
         env:
           JAVA_TOOL_OPTIONS: -Dhuntersgates.cityPreviewSchematic=${{ matrix.schematic }}
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=${{ matrix.architecture }} -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=${{ matrix.architecture }} -PcityPreviewMarketFrontage=${{ matrix.variant == 'market-close-views' }} -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
       - name: Independently reject missing, failed or stale preview evidence
         env:
           EXPECT_ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           EXTRA=()
-          if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture); fi
+          if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture --market-frontage); fi
+          if [ "${{ matrix.variant }}" = market-close-views ]; then EXTRA+=(--market-walk --market-walk-route native_opening_then_shop_v2); fi
           python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla "${EXTRA[@]}"
       - name: Preserve native screenshots and failure diagnostics
         if: always()
@@ -268,9 +290,11 @@ jobs:
       - name: Verify all four actual frames and saved-world geography
         run: |
           ARCHITECTURE=
-          if [ "${{ matrix.architecture }}" = true ]; then ARCHITECTURE=--architecture; fi
+          if [ "${{ matrix.architecture }}" = true ]; then ARCHITECTURE='--architecture --market-frontage'; fi
           python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus $ARCHITECTURE
-          python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-tellus-dev-export --source "$GITHUB_SHA" --seed 9
+          EXPORT_IDENTITY=
+          if [ "${{ matrix.architecture }}" = true ]; then EXPORT_IDENTITY=--market-frontage; fi
+          python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-tellus-dev-export --source "$GITHUB_SHA" --seed 9 $EXPORT_IDENTITY
       - name: Preserve original source identities and native evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -334,6 +358,19 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :test :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-native-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA"
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path('build/city-provider-native-country-sites')
+          out=Path('../work/evidence/native-country-sites-fresh')
+          (out/'world/data').mkdir(parents=True)
+          shutil.copy2(source/'city-civilization-native-result.json',out/'city-civilization-native-result.json')
+          shutil.copy2(source/'world/level.dat',out/'world/level.dat')
+          for owner in ('huntersgates_physical_cities','huntersgates_city_provider','huntersgates_countries'):
+              shutil.copy2(source/'world/data'/f'{owner}.dat',out/'world/data'/f'{owner}.dat')
+          (out/'EVIDENCE_ONLY.txt').write_text('Original fresh saved-byte evidence only; never used as a native fixture world.\n')
+          PY
+          python ../tools/verify_city_civilization_native.py ../work/evidence/native-country-sites-fresh/city-civilization-native-result.json --world ../work/evidence/native-country-sites-fresh/world --source "$GITHUB_SHA"
           ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityCivilizationReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-reopen-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA" --reopen
       - name: Preserve original source, saved-owner and native failure evidence
@@ -343,6 +380,7 @@ jobs:
           name: native-country-sites-${{ matrix.society }}-${{ github.sha }}
           path: |
             docs/modern-city-overhaul/vendor/cityworld-civilization/
+            work/evidence/native-country-sites-fresh/
             work/vendor-build/native-country-sites/hg-terrain-build.json
             work/vendor-build/native-country-sites/hg-terrain-build*.log
             addon/build/test-results/

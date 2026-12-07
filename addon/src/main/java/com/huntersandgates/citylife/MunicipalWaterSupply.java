@@ -2,6 +2,8 @@ package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.MunicipalRainCollector;
+import com.huntersandgates.city.infrastructure.MunicipalReserveIntake;
 import com.huntersandgates.city.infrastructure.MunicipalWaterFixtures;
 import com.huntersandgates.city.infrastructure.MunicipalWaterReservoir;
 import com.huntersandgates.citylife.CityLifeState.*;
@@ -15,10 +17,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** One actual full reservoir and one plain empty bucket supply the original
- * repair courier. No second account, new stock counter or remote production. */
+/** One collection owner for the saved reservoir, rain and powered-reserve
+ * layouts. Actual water and a plain bucket enter the original supplier stock;
+ * the existing repair job, worker, courier and accounts remain authoritative. */
 final class MunicipalWaterSupply {
+    static final String WATER="minecraft:water_bucket",BUCKET="minecraft:bucket";
+    private record Water(BlockPos approach,BlockPos cell,BlockState original,BlockState empty){}
+    private record Draw(MunicipalRepairSupply.Input input,Water water){}
     private MunicipalWaterSupply(){}
+
     private static boolean observed(ServerLevel level,BlockPos pos,BlockState expected){
         return level.hasChunkAt(pos)&&level.getBlockEntity(pos)==null&&level.getBlockState(pos).equals(expected);
     }
@@ -34,29 +41,56 @@ final class MunicipalWaterSupply {
         return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier().filter(source::equals).isPresent()
                 ?MunicipalRepairSupply.storage(level,state,source):null;
     }
-    static boolean hasWater(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
-        return storage(level,state,source)!=null&&MunicipalWaterReservoir.cells(source).stream().anyMatch(p->full(level,p));
+    /** Prefer the actual full rain collector. Frozen two-cauldron suppliers
+     * keep their own original cells, and reserve layouts require the real
+     * powered intake and sealed source. No missing source is reconstructed. */
+    private static Water water(ServerLevel level,InfrastructurePlan.Facility source){
+        if(source.municipalRainSupplier()){
+            var rain=MunicipalRainCollector.position(source);
+            if(full(level,rain))return new Water(rain,rain,level.getBlockState(rain),Blocks.CAULDRON.defaultBlockState());
+        }
+        for(var cell:MunicipalWaterReservoir.cells(source))
+            if(full(level,cell))return new Water(cell,cell,level.getBlockState(cell),Blocks.CAULDRON.defaultBlockState());
+        var reserve=MunicipalReserveWater.availableCell(level,source);
+        return reserve==null?null:new Water(MunicipalReserveIntake.pump(source),reserve,
+                level.getBlockState(reserve),Blocks.AIR.defaultBlockState());
     }
-    private static int bucketSlot(BarrelBlockEntity barrel){
+    static boolean hasWater(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        return storage(level,state,source)!=null&&water(level,source)!=null;
+    }
+    /** Native crafting/mining or voluntary intake may provide a bucket only
+     * when there is real accessible water and no finished or empty stock. */
+    static boolean needsBucket(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        var barrel=storage(level,state,source);
+        if(barrel==null||water(level,source)==null)return false;
         var stock=MunicipalRawSupply.snapshot(barrel);
-        if(MunicipalRawSupply.count(stock,Items.WATER_BUCKET)>0)return -1;
+        return MunicipalRawSupply.count(stock,Items.WATER_BUCKET)==0&&MunicipalRawSupply.count(stock,Items.BUCKET)==0;
+    }
+    private static Draw prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        var barrel=storage(level,state,source);if(barrel==null)return null;
+        var selected=water(level,source);if(selected==null)return null;
+        var stock=MunicipalRawSupply.snapshot(barrel);
+        if(MunicipalRawSupply.count(stock,Items.WATER_BUCKET)>0)return null;
         for(int i=0;i<stock.size();i++){
             var bucket=stock.get(i);
             if(!MunicipalRepairSupply.matches(bucket,Items.BUCKET)||bucket.getCount()>bucket.getMaxStackSize())continue;
             var after=new ArrayList<>(stock);
             after.set(i,bucket.getCount()==1?ItemStack.EMPTY:bucket.copyWithCount(bucket.getCount()-1));
-            if(MunicipalRawSupply.insert(after,new ItemStack(Items.WATER_BUCKET)))return i;
+            if(MunicipalRawSupply.insert(after,new ItemStack(Items.WATER_BUCKET)))
+                return new Draw(new MunicipalRepairSupply.Input(MunicipalRepairSupply.locker(source),barrel,i,
+                        new MunicipalRepairSupply.Required(Items.BUCKET,selected.empty())),selected);
         }
-        return -1;
+        return null;
     }
     static BlockPos task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
-        if(!"minecraft:water_bucket".equals(item))return null;
-        var barrel=storage(level,state,source);
-        if(barrel==null||bucketSlot(barrel)<0)return null;
-        return MunicipalWaterReservoir.cells(source).stream().filter(p->full(level,p)).findFirst().orElse(null);
+        if(!WATER.equals(item))return null;
+        var draw=prepare(level,state,source);return draw==null?null:draw.water().approach();
     }
-    static boolean collect(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
-                           InfrastructurePlan.Facility source,Civilian worker){
+    /** The same live funded refill authorizes bucket production and collection.
+     * A stale assignment cannot keep consuming upstream materials after its
+     * destination, custody, employer or municipal funding has changed. */
+    static boolean requested(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
+                             InfrastructurePlan.Facility source,Civilian worker){
         if(state.reconstructionCommit||!level.getServer().isSameThread()||demand==null||source==null
                 ||!source.municipalWaterSupplier()||worker==null)return false;
         var job=demand.job();var company=state.business(source.id());
@@ -72,20 +106,33 @@ final class MunicipalWaterSupply {
                 ||!source.id().equals(worker.location)||!source.id().equals(worker.workplace)
                 ||company==null||!company.employees.contains(worker.id)||!CityRepairCrew.incidentFree(state,worker)
                 ||CityRepairProcurement.carriedJob(state,worker)!=null)return false;
-        var pos=task(level,state,source,demand.item());var barrel=storage(level,state,source);
-        if(pos==null||barrel==null||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,pos))return false;
-        int slot=bucketSlot(barrel);if(slot<0)return false;
-        var original=level.getBlockState(pos);var dry=Blocks.CAULDRON.defaultBlockState();
-        var input=new MunicipalRepairSupply.Input(MunicipalRepairSupply.locker(source),barrel,slot,
-                new MunicipalRepairSupply.Required(Items.BUCKET,dry));
+        return storage(level,state,source)!=null;
+    }
+    static boolean collect(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
+                           InfrastructurePlan.Facility source,Civilian worker){
+        if(!requested(level,state,demand,source,worker))return false;
+        var attended=task(level,state,source,demand.item());
+        if(attended==null||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,attended))return false;
+        return collectAt(level,state,source,attended);
+    }
+    /** Shared native transaction, also exercised directly by component tests.
+     * Production reaches it only through the full demand/attendance entry.
+     * Re-selecting rain versus pump cannot change the point the worker attended. */
+    static boolean collectAt(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,BlockPos attended){
+        if(state.reconstructionCommit||!level.getServer().isSameThread()||attended==null)return false;
+        var draw=prepare(level,state,source);
+        if(draw==null||!draw.water().approach().equals(attended))return false;
+        var input=draw.input();var selected=draw.water();var pos=selected.cell();
         boolean[] attempted={false};
         state.reconstructionCommit=true;
         try{
             return MunicipalRepairSupply.exchangeForWrite(level,input,new ItemStack(Items.WATER_BUCKET),()->{
-                    if(storage(level,state,source)!=barrel||!full(level,pos)||!observed(level,pos,original))return false;
+                    if(storage(level,state,source)!=input.barrel()||!selected.equals(water(level,source))
+                            ||!observed(level,pos,selected.original()))return false;
                     attempted[0]=true;
-                    return level.setBlock(pos,dry,3)&&observed(level,pos,dry);
-                },()->!attempted[0]||observed(level,pos,original),()->attempted[0]&&observed(level,pos,dry));
+                    return level.setBlock(pos,selected.empty(),3)&&observed(level,pos,selected.empty());
+                },()->!attempted[0]||observed(level,pos,selected.original()),
+                ()->attempted[0]&&observed(level,pos,selected.empty()));
         }finally{
             try{state.changed();SocietyServices.changed(level.getServer());}
             finally{state.reconstructionCommit=false;}

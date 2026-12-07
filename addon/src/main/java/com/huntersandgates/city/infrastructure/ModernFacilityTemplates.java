@@ -23,6 +23,9 @@ public final class ModernFacilityTemplates {
         var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
         var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
         var reservoir=MunicipalWaterReservoir.block(f,x,h,z);if(reservoir!=null)return reservoir;
+        var reserve=MunicipalReserveIntake.block(f,x,h,z);if(reserve!=null)return reserve;
+        if(f.municipalRainSupplier()&&h==1&&MunicipalRainCollector.position(f).equals(new BlockPos(worldX,y,worldZ)))
+            return Blocks.CAULDRON.defaultBlockState();
         // A separate, explicitly authored and initially empty construction stock locker.
         if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
         if(f.municipalOreSupplier()&&h==1){

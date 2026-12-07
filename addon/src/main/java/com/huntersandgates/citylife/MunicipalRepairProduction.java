@@ -45,6 +45,10 @@ final class MunicipalRepairProduction {
     }
     private static Batch prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         if(!level.getServer().isSameThread()||!station(level,source))return null;
+        if(MunicipalWaterSupply.WATER.equals(product)){
+            if(!MunicipalWaterSupply.needsBucket(level,state,source))return null;
+            product=MunicipalWaterSupply.BUCKET;
+        }
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null||barrel==null||barrel.getContainerSize()!=27)return null;
@@ -86,14 +90,17 @@ final class MunicipalRepairProduction {
      * attendance are all required. No client can select an output or input. */
     static boolean produce(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination demand,
                            InfrastructurePlan.Facility source,Civilian worker){
+        if(state.reconstructionCommit||!level.getServer().isSameThread()||demand==null||source==null||worker==null)return false;
         var job=demand.job();var company=state.business(source.id());
-        if(!source.municipalRepairSupplier()||job.complete()||state.repairs.get(job.id)!=job||job.repairCargo!=null
+        if(job.work==RepairWork.WATER_REFILL&&!MunicipalWaterSupply.requested(level,state,demand,source,worker))return false;
+        if(state.civilian(worker.id)!=worker||!source.municipalRepairSupplier()||job.complete()||state.repairs.get(job.id)!=job||job.repairCargo!=null
                 ||!worker.id.equals(job.repairWorker)||worker.health<16||worker.recoveryUntil>=0||worker.job!=Job.ENGINEER
                 ||worker.trip!=null||!worker.destination.isEmpty()||worker.routine!=Routine.WORKING
                 ||!source.id().equals(worker.workplace)||!source.id().equals(worker.location)
                 ||company==null||!company.employees.contains(worker.id)||!CityRepairCrew.incidentFree(state,worker)
-                ||!level.hasChunkAt(demand.position())||!level.getBlockState(demand.position()).isAir()
-                ||level.getBlockEntity(demand.position())!=null
+                ||(job.work==RepairWork.WATER_REFILL?!CityRepairProcurement.needsWork(level,demand)
+                    :!level.hasChunkAt(demand.position())||!level.getBlockState(demand.position()).isAir()
+                    ||level.getBlockEntity(demand.position())!=null)
                 ||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),source,bench(source)))return false;
         var batch=prepare(level,state,source,demand.item());
         if(batch==null||MunicipalRepairSupply.storage(level,state,source)!=batch.barrel())return false;

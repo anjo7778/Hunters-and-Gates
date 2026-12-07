@@ -270,6 +270,7 @@ sourceSets {
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
+            java.exclude '**/CityMarketFrontageNativeChecks.java'
             java.exclude '**/CityFurnitureNativeProbe.java'
             resources.exclude 'data/huntersgates/dimension/city_provider_native_test.json'
         }
@@ -317,6 +318,11 @@ sourceSets {
 if (cityConstructionEnabled) {
     sourceSets.gameTest.compileClasspath += sourceSets.cityProvider.output
     sourceSets.gameTest.runtimeClasspath += sourceSets.cityProvider.output
+}
+// The isolated market walk observes the actual selected admission policy and native lots.
+if (cityProviderPreviewEnabled) {
+    sourceSets.cityProviderTest.compileClasspath += sourceSets.cityProvider.output
+    sourceSets.cityProviderTest.runtimeClasspath += sourceSets.cityProvider.output
 }
 
 configurations {
@@ -422,6 +428,10 @@ neoForge {
             systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewCivilization', cityConstructionEnabled.toString()
             systemProperty 'huntersgates.cityPreviewFurnishings', cityFurnishingsEnabled.toString()
+            def marketFrontageWalk = providers.gradleProperty('cityPreviewMarketFrontage').getOrElse('false').toBoolean()
+            if (marketFrontageWalk && (!cityArchitectureEnabled || cityFurnishingsEnabled || cityConstructionEnabled || providers.gradleProperty('cityPreviewTerrain').getOrElse('false').toBoolean()))
+                throw new GradleException('Three-shop frontage walking requires the original architecture vanilla preview.')
+            systemProperty 'huntersgates.cityPreviewMarketFrontage', marketFrontageWalk.toString()
             systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')

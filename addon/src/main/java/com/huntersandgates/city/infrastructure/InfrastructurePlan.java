@@ -27,6 +27,8 @@ public final class InfrastructurePlan {
     public static final String REPAIR_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_repair_supplier";
     public static final String ORE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_ore_supplier";
     public static final String WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_water_supplier";
+    public static final String RAIN_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_supplier";
+    public static final String RESERVE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_reserve_supplier";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -60,7 +62,8 @@ public final class InfrastructurePlan {
                         ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
-                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
+                            ||RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
                     ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -76,7 +79,11 @@ public final class InfrastructurePlan {
         public boolean municipalDevelopmentLot(){return DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
-        public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        /** Shared collection capability does not change any frozen layout. */
+        public boolean municipalWaterSupplier(){return municipalReservoirSupplier()||municipalRainSupplier();}
+        public boolean municipalReservoirSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalRainSupplier(){return RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalReserveSupplier();}
+        public boolean municipalReserveSupplier(){return RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -303,7 +310,7 @@ public final class InfrastructurePlan {
         String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
         return placed.stream().map(f->{
             String policy=f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())?utilityPolicy
-                    :f.equals(supplier)?WATER_SUPPLIER_TEMPLATE_POLICY:null;
+                    :f.equals(supplier)?RESERVE_SUPPLIER_TEMPLATE_POLICY:null;
             return policy==null?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),policy,f.rooms());
         }).toList();
     }

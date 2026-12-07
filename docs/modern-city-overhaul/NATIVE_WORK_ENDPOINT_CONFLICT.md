@@ -39,7 +39,7 @@ that path before the city's existing precise finisher observes it. The
 phase trace supports this ownership conflict. It does not by itself qualify
 a production correction.
 
-## Prospective causal control
+## First native control and its limitation
 
 The new native case
 `retiredWorkEndpointMustFinishWhileNativeVillagerWorkBrainRemainsActive`
@@ -65,7 +65,40 @@ ownership, source conservation, and incomplete-building checks remain.
 The two existing prefix-45 and prefix-105 controls retain their original
 inputs, predicates and budgets. No full-shop assertion or clock changes.
 
-Native execution is pending. The next production candidate must preserve
+On published source `ceecc8fd02345e4f6119cb21e7650e90daf442d4`, tree
+`1fb069efd1b298864af1d78737faeab2878f3165`, this case passed with unchanged
+production code. Payment advanced from 54 to 55 after eight ticks following
+publication, while native WORK remained active. The initial native job path
+moved the body inside the precise arrival radius before the work owner
+selected its route. This positive result does not reproduce or discriminate
+the historical stall. Its original XML SHA-256 is
+`ebc448dd5a80feb93465259cc677f11dca2ed377b62651b163a347d39c984f87`;
+the preserved `prefix-54.json` receipt is
+`0e5ee85b4767346151d23cbcc329bfa333938c8d8c1a0000c8cec7e8eaa01f30`.
+
+## Separate initially selected endpoint control
+
+`initiallySelectedWorkEndpointMustFinishAcrossNativeBrainHandoff` retains
+the first control and its original result. At initial publication only, it
+also invokes the original construction physical-response owner once. It
+requires that owner to install an actual reachable, unfinished one-node
+path to the historical floor endpoint, without moving the body, consuming
+the carried block or changing the paid prefix or escrow. This supplies the
+selected-path state observed during the historical stall before ordinary
+native Brain updates resume. It does not manufacture a Path or advance a
+node. Successful completion additionally requires native navigation to have
+retired that original selected Path object. Its separate receipt is
+`prefix-54-selected.json`; its gameplay budget remains 600 ticks. Native
+execution of this separate case is pending.
+
+The evidence-reader inventory now requires all four annotated entry cases.
+The previous hosted compatibility run stopped in its Python inventory check
+because the expected count was still two after the first Brain case was
+added. That run never reached the native boot and produced no artifact; it
+is retained as a failure. The reader still checks each case's omission,
+duplicate and nonpassing evidence independently.
+
+The next production candidate must preserve
 and revalidate a path actually installed for the same body/project/work
 endpoint; a reachability query or Brain path is not proof that the city
 installed or completed a route. It must retain the original traffic,

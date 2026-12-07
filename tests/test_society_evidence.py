@@ -172,7 +172,7 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assert_actual_domain_required("city_development_journey", 1)
 
     def test_city_development_entry_requires_each_actual_native_case(self):
-        self.assert_actual_domain_required("city_development_entry", 2)
+        self.assert_actual_domain_required("city_development_entry", 4)
 
     def test_city_development_supplier_return_requires_actual_native_case(self):
         self.assert_actual_domain_required("city_development_supplier_return", 1)

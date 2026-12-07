@@ -70,9 +70,15 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
     public static void retiredWorkEndpointMustFinishWhileNativeVillagerWorkBrainRemainsActive(GameTestHelper helper)throws Exception{
         new Work(helper,54).start();
     }
+    @GameTest(template="empty",batch="huntersgates_development_brain_endpoint_handoff",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void initiallySelectedWorkEndpointMustFinishAcrossNativeBrainHandoff(GameTestHelper helper)throws Exception{
+        new Work(helper,54,true).start();
+    }
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
         final int prefix,inputs;
+        final boolean initialWorkSelection;
         final NativeSocietyCityLifeGameTests.Fixture fixture;
         final ServerLevel level;
         final CityLifeState state;
@@ -102,9 +108,11 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         double walked,largestStep;
         int observations;
         boolean competingBrainObserved;
+        Path selectedBeforeBrain;
 
-        Work(GameTestHelper helper,int prefix)throws Exception{
-            this.helper=helper;this.prefix=prefix;inputs=prefix==105?4:1;
+        Work(GameTestHelper helper,int prefix)throws Exception{this(helper,prefix,false);}
+        Work(GameTestHelper helper,int prefix,boolean initialWorkSelection)throws Exception{
+            this.helper=helper;this.prefix=prefix;this.initialWorkSelection=initialWorkSelection;inputs=prefix==105?4:1;
             fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;state=fixture.state;
             try{
                 state.density(0);createPlans();buildOriginalGeometry();state.bind(plan.fingerprint());
@@ -304,6 +312,16 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                     body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(jobSite,.5F,9));
                     helper.assertTrue(body.getBrain().isActive(Activity.WORK),
                             "The current unmodified native day schedule admits the declared librarian WORK Brain");
+                    if(initialWorkSelection){
+                        var physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);physical.setAccessible(true);
+                        var before=body.position();physical.invoke(null,level,state,worker,body);selectedBeforeBrain=body.getNavigation().getPath();
+                        var endpoint=new BlockPos(target.footprint().minX()+7,target.groundY()+1,target.footprint().minZ()+12);
+                        helper.assertTrue(selectedBeforeBrain!=null&&selectedBeforeBrain.canReach()&&!selectedBeforeBrain.isDone()
+                                        &&selectedBeforeBrain.getNodeCount()==1&&selectedBeforeBrain.getTarget().equals(endpoint)
+                                        &&selectedBeforeBrain.getEndNode().asBlockPos().equals(endpoint)&&body.position().equals(before)
+                                        &&project.cursor()==prefix&&project.escrow()==escrow&&cargo()==1,
+                                "One initial original work-owner selection installs the actual one-node floor path without movement, material consumption or payment");
+                    }
                 }
                 published=true;started=level.getGameTime();
                 observe("after_publication");return;
@@ -337,6 +355,8 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                     "An admitted exact original entrance path and actual arrival precede the native floor approach and paid work");
             if(prefix==54)helper.assertTrue(competingBrainObserved,
                     "The native Brain actually selected its competing lectern route before the construction endpoint finished");
+            if(initialWorkSelection)helper.assertTrue(selectedBeforeBrain.isDone(),
+                    "Native navigation actually retires the original selected endpoint without synthetic node advancement");
             for(var cell:steps.get(prefix).cells())helper.assertTrue(DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state()),
                     "The one paid original block survives native placement and neighbor updates");
             helper.assertTrue(!InfrastructureServer.isReady(level,target.id())&&state.property(target.id())==null&&state.business(target.id())==null,
@@ -379,6 +399,8 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 observe("before_cleanup");var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("scope","Finite original paid prefix and initial pose; actual native movement, stock custody and one paid cell only");
                 report.put("prefix",prefix);report.put("budget",600);report.put("original_road_distance",path==null?-1:path.distance());
                 if(prefix==54){report.put("declared_brain_input","Actual original lectern JOB_SITE, librarian profession, WALK_TARGET speed0.5/close9, current native WORK schedule; installed once at initial publication only.");report.put("competing_brain_path_observed",competingBrainObserved);}
+                report.put("initial_original_work_selection",initialWorkSelection);
+                if(selectedBeforeBrain!=null)report.put("initial_work_path_at_cleanup",pathObservation(selectedBeforeBrain));
                 report.put("diagnostic",target==null?"setup_not_complete":diagnostics());report.put("total_observations",observations);
                 report.put("commissioned_tool_transfer",commissioningCustody==null?Map.of():Map.of(
                         "source",position(stock.getBlockPos()),"retained_barrel",position(commissioningCustody.getBlockPos()),
@@ -387,7 +409,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                         "same_item_components",ItemStack.isSameItemSameComponents(commissioningCustody.getItem(0),commissionedTool)));
                 report.put("early",early);report.put("last",List.copyOf(tail));report.put("observations_read_only",true);
                 var directory=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("development-entry-delay-evidence");
-                Files.createDirectories(directory);Files.writeString(directory.resolve("prefix-"+prefix+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+                Files.createDirectories(directory);Files.writeString(directory.resolve("prefix-"+prefix+(initialWorkSelection?"-selected":"")+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception failure){
                 receiptFailure=new IllegalStateException("Could not preserve native entry-delay diagnostic",failure);
                 com.mojang.logging.LogUtils.getLogger().error("Native entry-delay receipt failed",failure);

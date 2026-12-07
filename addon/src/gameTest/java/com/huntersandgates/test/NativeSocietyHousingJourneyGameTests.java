@@ -117,6 +117,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         final List<Map<String, Object>> workshopReceipts = new ArrayList<>();
         MoneyBoundary baselineMoney, observedMoney;
         TransportFlow baselineWorkerFlow;
+        Map<String, Object> commissioningWorkerBoundary = Map.of();
         boolean closed, passed, roadsInstalled, demandCreated;
         String lastStage = "preparation";
 
@@ -425,10 +426,12 @@ public final class NativeSocietyHousingJourneyGameTests {
             }
             observeMovement();observeResidents();
             helper.assertTrue(level.getEntity(worker.id())==body && body.isAlive()&&!body.isRemoved(),"The same original engineer survives the full native construction and occupancy component");
-            boolean construction=commissionedTick<0;
+            // The native owner can commission, release this worker and book
+            // its ordinary next trip before the fixture observes that same tick.
+            boolean construction=!project.commissioned();
+            if(commissionedTick<0)helper.assertTrue(now-started<BUILD_TICKS && CityLifeService.cycle(level.getServer())==buildCycle,
+                    "All original house steps and deed settlement must fit the new unchanged23,999-tick single-cycle construction window: "+diagnostics());
             if(construction){
-                helper.assertTrue(now-started<BUILD_TICKS && CityLifeService.cycle(level.getServer())==buildCycle,
-                        "All original house steps and deed settlement must fit the new unchanged23,999-tick single-cycle construction window: "+diagnostics());
                 helper.assertTrue(!body.isPassenger()&&!body.isNoAi()&&!body.isNoGravity(),"Construction retains ordinary independent native movement and gravity");
                 double movement=body.position().distanceTo(previousPosition);walked+=movement;largestStep=Math.max(largestStep,movement);
                 helper.assertTrue(movement<=1.5,"Construction rejects body repositioning or synthetic arrival on every actual tick: "+movement);
@@ -439,7 +442,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                     &&(project.commissioned()?project.worker()==null:project.worker()==null||worker.id().equals(project.worker())),
                     "The same bounded house receipt follows the retained original shop and sole eligible engineer without a fabricated repair");
             observeWorkshopTransactions();observedMoney=moneyBoundary();assertCityMoney();
-            if(construction)helper.assertTrue(observedMoney.total()==baselineMoney.total(),
+            if(commissionedTick<0)helper.assertTrue(observedMoney.total()==baselineMoney.total(),
                     "Every construction tick conserves the original complete native-wallet, city and escrow money boundary");
             int cursor=project.cursor(),carried=cargoCount();String carriedItem=cargoItem();assertMaterials(cursor,carriedItem,carried);
             if(carried>previousCargo){
@@ -464,12 +467,20 @@ public final class NativeSocietyHousingJourneyGameTests {
             helper.assertTrue(project.escrow()==(project.commissioned()?0:EXPECTED_COMMITMENT-cursor)
                     &&ItemStack.isSameItemSameComponents(commissioningStock.getItem(0),commissioningTool)&&commissioningStock.getItem(0).getCount()==1,
                     "Original labor escrow and the separately retained finite commissioned tool remain exact throughout");
-            if(construction){
+            long workerNetTransportPaid=0;
+            if(!construction&&commissionedTick<0){
+                var flow=transportFlow(new Actor(ActorKind.CIVILIAN,worker.id()));
+                workerNetTransportPaid=(flow.paid()-baselineWorkerFlow.paid())-(flow.refunded()-baselineWorkerFlow.refunded());
+                commissioningWorkerBoundary=Map.of("tick",now,"commissioned",project.commissioned(),"worker_released",project.worker()==null,
+                        "wallet",worker.gold(),"baseline_transport",baselineWorkerFlow,"current_transport",flow,
+                        "net_transport_paid_since_publication",workerNetTransportPaid,"supplier_wages_since_publication",company.totalWages()-baselineWages);
+            }
+            if(commissionedTick<0){
                 long settled=observedMoney.settledCountryZero()-baselineMoney.settledCountryZero();
                 helper.assertTrue(company.cash()+company.totalWages()+stockValue(company)==baselineSupplierValue+cursor+verifiedWorkshopSales-verifiedWorkshopCost
                         &&company.totalSales()==baselineSupplierSales+verifiedWorkshopSales
                         &&state.publicBalance(0)==baselinePublic+stockValue()-baselineStockValue+verifiedWorkshopCost+settled+(state.housing().purchased()?12_000:0)
-                        &&company.totalWages()-baselineWages==worker.gold()-200,
+                        &&company.totalWages()-baselineWages==worker.gold()-200+workerNetTransportPaid,
                         "Existing labor, wages, paid supply stock and the once-settled12,000 deed conserve their original accounts");
             }
             if(!project.commissioned())helper.assertTrue(!InfrastructureServer.isReady(level,target.id())&&state.property(target.id())==null
@@ -480,7 +491,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             if(!project.commissioned())return;
             if(commissionedTick<0){
                 commissionedTick=now;helper.assertTrue(cursor==EXPECTED_STEPS&&observedCursor==EXPECTED_STEPS&&pickups==EXPECTED_PICKUPS&&carried==0
-                        &&sourceMaterials().values().stream().allMatch(v->v==0)&&worker.gold()==245&&company.totalWages()==baselineWages+45
+                        &&sourceMaterials().values().stream().allMatch(v->v==0)&&worker.gold()+workerNetTransportPaid==245&&company.totalWages()==baselineWages+45
                         &&walked>100&&state.housing().purchased()&&state.housing().heldGold()==0&&!state.housing().occupied(),
                         "The original engineer builds every house step from finite actual pickups, earns one unchanged45-gold wage, and settles the original funded deed");
                 helper.assertTrue(InfrastructureGeneration.developmentClear(level,target,steps,steps.size())&&InfrastructureServer.isReady(level,target.id())
@@ -1217,6 +1228,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("actual_native_dismount_calls",residentBodies.entrySet().stream().map(e->Map.of("person",e.getKey(),"calls",((NativeJourneyVillager)e.getValue()).history())).toList());
                 evidence.put("initial_native_worker_gold", 200); evidence.put("ordinary_daily_worker_wage", 45);
                 evidence.put("baseline_worker_transport", baselineWorkerFlow);
+                evidence.put("commissioning_worker_boundary", commissioningWorkerBoundary);
                 evidence.put("baseline_money", baselineMoney); evidence.put("last_observed_money", observedMoney);
                 evidence.put("actual_workshop_shipments", workshopReceipts); evidence.put("original_accounts_before_cleanup", allAccounts());
                 try { evidence.put("city_checkpoint_before_cleanup", com.google.gson.JsonParser.parseString(CityLifeCodec.encode(state))); }

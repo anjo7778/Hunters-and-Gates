@@ -1,0 +1,132 @@
+import copy
+import sys
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from integration_acceptance import COMPATIBILITY_REQUIRED, REQUIRED, REQUIRED_GROUPS, validate_jobs, checkout_identity
+
+HEAD = "a" * 40
+
+
+def fixture():
+    jobs = []
+    for index, (name, required) in enumerate(REQUIRED.items(), 1):
+        jobs.append({"id": index, "name": name, "run_id": 42, "run_attempt": 1,
+                     "head_sha": HEAD, "status": "completed", "conclusion": "success",
+                     "steps": [{"name": step, "status": "completed", "conclusion": "success"}
+                               for step in required]})
+    return [{"total_count": len(jobs), "jobs": jobs}], {
+        group: {"result": "success"} for group in REQUIRED_GROUPS}
+
+
+class AcceptanceTests(unittest.TestCase):
+    def check(self, pages, needs):
+        return validate_jobs(pages, needs, HEAD, 42, 1)
+
+    def test_complete_and_paginated_inventory(self):
+        pages, needs = fixture()
+        self.assertEqual(self.check(pages, needs), [])
+        jobs = pages[0]["jobs"]
+        split = [{"total_count": len(jobs), "jobs": jobs[:5]},
+                 {"total_count": len(jobs), "jobs": jobs[5:]}]
+        self.assertEqual(self.check(split, needs), [])
+
+    def test_failed_skipped_cancelled_or_unfinished_leaf(self):
+        for status, conclusion in (("completed", "failure"), ("completed", "skipped"),
+                                   ("completed", "cancelled"), ("in_progress", None)):
+            pages, needs = fixture()
+            pages[0]["jobs"][0].update(status=status, conclusion=conclusion)
+            self.assertTrue(self.check(pages, needs))
+
+    def test_successful_parent_cannot_hide_skipped_critical_step(self):
+        pages, needs = fixture()
+        pages[0]["jobs"][0]["steps"][-1]["conclusion"] = "skipped"
+        self.assertTrue(self.check(pages, needs))
+
+    def test_wrong_source_attempt_or_run_cannot_pass(self):
+        for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99)):
+            pages, needs = fixture()
+            pages[0]["jobs"][0][field] = value
+            self.assertTrue(self.check(pages, needs))
+
+    def test_missing_duplicate_or_new_matrix_leaf_blocks(self):
+        pages, needs = fixture()
+        pages[0]["jobs"].pop()
+        self.assertTrue(self.check(pages, needs))
+        pages, needs = fixture()
+        pages[0]["jobs"].append(copy.deepcopy(pages[0]["jobs"][0]))
+        pages[0]["total_count"] += 1
+        self.assertTrue(self.check(pages, needs))
+        pages, needs = fixture()
+        pages[0]["jobs"][0]["name"] = "unreviewed"
+        self.assertTrue(self.check(pages, needs))
+
+    def test_dependency_group_failure_blocks(self):
+        pages, needs = fixture()
+        needs["modern-smoke"]["result"] = "failure"
+        self.assertTrue(self.check(pages, needs))
+
+    def test_compatibility_requires_its_own_successful_native_server_evidence(self):
+        def check(pages, needs):
+            return validate_jobs(pages, needs, HEAD, 42, 1, scope="compatibility")
+        steps = [{"name": step, "status": "completed", "conclusion": "success"}
+                 for step in COMPATIBILITY_REQUIRED["compatibility"]]
+        job = {"id": 1, "name": "compatibility", "run_id": 42, "run_attempt": 1,
+               "head_sha": HEAD, "status": "completed", "conclusion": "success",
+               "steps": steps}
+        pages = [{"total_count": 1, "jobs": [job]}]
+        needs = {"compatibility": {"result": "success"}}
+        self.assertEqual(check(pages, needs), [])
+        for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99),
+                             ("conclusion", "failure")):
+            bad = copy.deepcopy(pages)
+            bad[0]["jobs"][0][field] = value
+            self.assertTrue(check(bad, needs))
+        for step in steps:
+            bad = copy.deepcopy(pages)
+            for entry in bad[0]["jobs"][0]["steps"]:
+                if entry["name"] == step["name"]:
+                    entry["conclusion"] = "skipped"
+            self.assertTrue(check(bad, needs))
+        self.assertTrue(check(pages, {"compatibility": {"result": "failure"}}))
+        self.assertTrue(self.check(pages, needs))
+        powers_pages, powers_needs = fixture()
+        self.assertTrue(check(powers_pages, powers_needs))
+
+    def test_checkout_requires_exact_ordered_event_parents_and_clean_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", tmp, *args], text=True).strip()
+            git("init", "-q")
+            git("config", "user.name", "fixture")
+            git("config", "user.email", "fixture@example.invalid")
+            git("config", "commit.gpgsign", "false")
+            (repo / "file").write_text("base", encoding="utf-8")
+            git("add", "file")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            git("checkout", "-qb", "feature")
+            (repo / "file").write_text("feature", encoding="utf-8")
+            git("commit", "-qam", "head")
+            head = git("rev-parse", "HEAD")
+            git("checkout", "--detach", base)
+            git("merge", "--no-ff", "-m", "fixture", head)
+            merge = git("rev-parse", "HEAD")
+            event = {"pull_request": {"number": 7, "base": {"sha": base}, "head": {"sha": head}}}
+            receipt = checkout_identity(repo, event, merge)
+            self.assertEqual(receipt["tree"], git("rev-parse", "HEAD^{tree}"))
+            event["pull_request"]["base"]["sha"] = head
+            with self.assertRaises(ValueError):
+                checkout_identity(repo, event, merge)
+            event["pull_request"]["base"]["sha"] = base
+            (repo / "file").write_text("dirty", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                checkout_identity(repo, event, merge)
+
+
+if __name__ == "__main__":
+    unittest.main()

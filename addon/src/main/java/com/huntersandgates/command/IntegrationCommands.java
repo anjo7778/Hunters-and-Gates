@@ -2,6 +2,8 @@ package com.huntersandgates.command;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.IntegrationDiagnosticCenter;
+import com.huntersandgates.integration.IntegrationHealthReport;
 import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.integration.IntegrationPerformance;
 import com.huntersandgates.integration.IntegrationTickMetrics;
@@ -26,6 +28,9 @@ public final class IntegrationCommands {
                 .requires(source -> source.hasPermission(2))
                 .executes(ctx -> status(ctx.getSource()))
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                .then(Commands.literal("report").executes(ctx -> report(ctx.getSource(), false))
+                        .then(Commands.literal("issues").executes(ctx -> report(ctx.getSource(), true))))
+                .then(Commands.literal("mods").executes(ctx -> mods(ctx.getSource())))
                 .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
                 .then(Commands.literal("clock").executes(ctx -> clock(ctx.getSource())))
                 .then(Commands.literal("performance").executes(ctx -> performance(ctx.getSource())))
@@ -38,6 +43,29 @@ public final class IntegrationCommands {
                 .then(Commands.literal("facility")
                         .then(Commands.argument("id", StringArgumentType.greedyString())
                                 .executes(ctx -> facility(ctx.getSource(), StringArgumentType.getString(ctx, "id"))))));
+    }
+
+    private static int report(CommandSourceStack source, boolean issuesOnly) {
+        var report = IntegrationDiagnosticCenter.collect(source.getServer());
+        info(source, "Integration Diagnostic Center — " + report.overall());
+        var findings = issuesOnly ? report.problems() : report.findings();
+        for (var finding : findings) {
+            String message = "[" + finding.level() + "] " + finding.code() + ": " + finding.detail();
+            if (finding.level() == IntegrationHealthReport.Level.BLOCKED)
+                source.sendFailure(Component.literal(message));
+            else info(source, message);
+        }
+        if (findings.isEmpty()) info(source, "No issues in the checked scope.");
+        info(source, "Read-only partial observations; not full modpack, save, or gameplay acceptance.");
+        info(source, "Details: /hgintegration mods, status, transport, clock, performance, city, facility.");
+        return report.overall() == IntegrationHealthReport.Overall.BLOCKED ? 0 : 1;
+    }
+
+    private static int mods(CommandSourceStack source) {
+        info(source, "Observed loaded runtime versions (not complete dependency-lock validation):");
+        for (var mod : IntegrationDiagnosticCenter.runtimeMods(source.getServer()))
+            info(source, mod.id() + ": " + (mod.present() ? mod.version() : "absent"));
+        return 1;
     }
 
     private static int status(CommandSourceStack source) {

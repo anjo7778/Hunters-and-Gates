@@ -295,3 +295,220 @@ domains, duplicate samples, independent sessions, overflow and minimum queue
 progress. Actual workload measurements, cross-domain budget admission,
 loaded/offscreen transition verification, larger population testing and native
 performance regressions remain mandatory before introducing adaptive limits.
+
+## INT-10 — consolidated read-only integration diagnostics
+
+`/hgintegration report` and `/hgintegration report issues` combine the published
+country/city/infrastructure identity checks, provider gates, physical-road
+publication, explicit native network state, fixed modern save-recovery markers,
+and completed integration-work samples into eight stable diagnostic codes.
+Missing optional providers in inactive worlds are not failures. Native network
+preparation, failure and ready are separate owner observations. Missing
+performance evidence is unobserved, not zero-cost or successful. A blocked
+finding takes precedence over warnings; the highest successful summary is
+NO_BLOCKERS_OBSERVED, never full pack acceptance. The original detail commands
+are preserved. `/hgintegration mods` displays actual loader-reported internal
+versions for the known runtime IDs; it is not a byte/hash lock audit.
+
+The center is operator-only, on-demand, bounded, and read-only. It never loads
+or creates a Society save, generates a chunk, registers a route, edits settings,
+or repairs data. It does not open files for decoding; recovery checks only
+inspect fixed paths. Existing save owners remain responsible for validation.
+A native-client graphical screen, client keybind conflict reporting, remaining
+private/freight/medical route inspection, other save-owner diagnostics and
+complete native verification remain open. The initial implementation is a
+chat-command report, not an implemented graphical dashboard. Unit fixtures
+cover absent optional providers, missing active dependencies, native preparing
+vs failed states, save recovery precedence and absent performance evidence.
+
+## INT-11 — exact-checkout acceptance gate
+
+The powers workflow now has a non-publishing `integration-acceptance` job for
+system-stability PRs. It runs after all five original acceptance groups,
+checks their required twelve native/rendered/build execution leaves (including
+both city and modern seed pairs), and requires critical original steps rather
+than accepting a green parent over skipped work. It checks the complete job
+inventory for the current run and attempt, PR head identity, and the actual
+checkout commit/tree and ordered event parents. Any missing, failed, skipped,
+wrong-attempt, stale-head or unknown test leaf blocks its receipt. Partial
+reruns are intentionally not combined with older attempts. The job uses
+read-only permissions and uploads a scoped JSON receipt; no release or main
+branch protection settings change. Existing evidence verifiers remain the
+source of actual native evidence. The gate trusts the existing reviewed jobs'
+default checkout behavior; the API job head field alone is not the merge SHA.
+It does not certify independent compatibility or delivery runs, future feature
+specific workflows, or a replacement city provider. Those are separate
+required acceptance gates before a final integrated release.
+
+### Current native blocker
+
+PR #208 run 47370282937 failed `nativetournamentreturnmovesonlyaftersectiontraversal`
+in both build-and-test's optional-Society-absent profile (job 145171183109)
+and native-modern (job 145171183148). The ordinary native System suite passed
+in the same build job. Logs report the combined safe-departure assertion;
+the exact failed predicate is not yet established. Add failure-only values
+for distance, retained return, pending cleanup, health and removed witnesses
+without changing the original one-tick assertion or tolerance. Root cause and
+native retest remain open. Do not waive this regression or infer that a
+successful compatibility run proves combined gameplay acceptance.
+
+## INT-11 follow-up — independent compatibility receipt
+
+The follow-up branch preserves the original powers run on its frozen head.
+Changes to either integration preflight or acceptance script now trigger
+the powers PR workflow. Source preflight additionally compares the pack,
+installer manifest and explicit Gradle Minecraft/NeoForge versions; it
+rejects missing or duplicate ordinary runtime assignments.
+
+The standalone NeoForge compatibility workflow now has a non-publishing
+`integration-compatibility-acceptance` job on system-stability PRs. It uses
+the same exact checkout and same-attempt inventory checks under a separate
+compatibility scope, requires the original family-source check, complete
+transaction regression suite and disposable server boot/tick/save/stop
+step, and rejects powers receipts in that scope. Its artifact is named
+`integration-compatibility-acceptance-<checkout>-<attempt>`. The powers
+receipt still covers its original twelve leaves only. Neither receipt
+alone constitutes combined acceptance: reviewers must require both
+successful receipts for the same PR base, head, checkout and tree, plus
+the remaining feature-specific native and delivery evidence. A change in
+the tested source invalidates earlier acceptance. No previous CI has
+been cancelled, no release or pack pins have been changed, and the
+follow-up still requires its own verification.
+
+To check the downloaded receipts against a reviewed candidate, run from the
+follow-up source checkout (replace all placeholder values with the exact
+reviewed PR identity):
+
+```sh
+python tools/integration_receipts.py --powers powers.json --compatibility compatibility.json --base BASE_SHA --head HEAD_SHA --checkout MERGE_SHA --tree TREE_SHA --pull-request PR_NUMBER
+```
+
+The matcher requires the full expected job inventory for both scopes and
+distinct valid run IDs, with matching base, head, checkout, tree and PR.
+It checks receipt contents only; reviewers must obtain original artifacts
+from GitHub, independently verify each workflow's conclusion and confirm
+that the reviewed candidate is still current. Independent workflows may
+have different attempt numbers. This is not a signed attestation, a
+merge permission, or a release/activation gate by itself.
+
+## Transport owner reconciliation — Phase 7 / Food and Credits interfaces
+
+This isolated branch retains the frozen PR #211 source as its base. It
+does not incorporate the complete Phase 7 or Food/Credits feature lanes.
+The existing TransportState ledger remains the sole transport owner.
+
+- Manual closure and legacy incident-release mutations refuse an exhausted
+  transport revision before altering closure state. Repeated unchanged
+  commands remain no-ops. The legacy release delegates to the same atomic
+  source-scoped closure operation used by typed incident events.
+- Booking, cancellation and refund claim preflight reject revision
+  exhaustion. TransportService checks the claim before crediting the
+  original wallet and requires the corresponding ledger claim to succeed.
+- The reviewed Phase 7 identity-only predicate is now shared in
+  TransportState. Public route status, closure availability, commissioned
+  endpoints, current infrastructure identity and native physical admission
+  remain separate requirements. Existing passenger planning behavior is
+  not relaxed.
+- The Food/Credits funded-refund retention interface is available in the
+  existing ledger, with amount, capacity and revision checks. It is for
+  trusted server-side callers that have already proved funding and
+  deduplicated their own settlement; it does not debit, mint currency,
+  reserve future revisions or deduplicate external operations by itself.
+  No bank or new currency is enabled by this change.
+
+Regression fixtures cover overlapping incidents and manual closures during
+a funded journey, conserved escrow/revenue/refunds, unchanged state on
+revision exhaustion, identity versus readiness, and bounded funded refund
+retention. The new branch needs its own compilation, unit tests and native
+verification. Physical paid journey, freight, medical, save/reopen and
+actual Food/Credits transaction integration remain required. Do not treat
+successful earlier candidate tests as evidence for this changed tree.
+
+## Native freight recovery regression — exact-source diagnostic
+
+Core PR #210's native-modern job 145200677750 (run 47378713996) failed
+`crashednativefreightretainsexactparceluntiltimedrecoveryandreturnsonlyattheactualgarage`.
+The original entity was retired, the carrier ticket was cancelled, and the
+parcel retained the exact incident/vehicle/generation attachment. The vehicle
+remained RECOVERING at the unchanged 2700-tick fixture guard. The previous
+tournament-return failure did not recur in this job. The reported ticket
+lastCycle is not the tow's saved last/elapsed/duration; the evidence does not
+establish whether the tow's route, readiness, scheduler or fixture time is
+responsible. Do not classify the timeout as a successful recovery.
+
+This follow-up is stacked on the frozen PR #212 head. It adds read-only,
+failure-only recovery evidence (saved clock, exact identity, restored route,
+construction and facility readiness, blocking cells, original entity presence),
+records actual admission timing, and checks that the paid tow begins at zero
+elapsed time and reaches its entire quoted duration before the existing exact
+cargo claim. No production behavior, world-clock speed, queue limits, cargo or
+payment owners, deadline, or original assertion is altered. Native compilation
+and exact-candidate CI remain required. The underlying regression is not yet fixed.
+
+## Transport revision headroom — route, vehicle and shared journey writes
+
+A static review of the PR #213 candidate found that several existing transport
+state methods changed their map or policy fields before `changed()` could
+reject an exhausted revision. The follow-up moves the refusal ahead of
+route, policy and native vehicle registration/capture writes, rejects exhausted
+reservation, movement, ownership and arrival operations, and leaves scheduled
+pruning/advancement idle at the limit. The bounded work cursor checks both
+increments for a new cycle. Shared arrival preflight checks room for one
+revision per current passenger before the native caller attempts settlement.
+
+Three regression fixtures cover unchanged route/options/vehicle custody,
+including RECOVERING cargo, sufficient versus insufficient shared arrival
+headroom with conserved revenue, and atomic scheduled cursor admission.
+Existing normal revision increments, clocks, fares, schema, native physical
+admission and test deadlines are retained. This is scoped to TransportState;
+other cross-owner callers still require their own transaction preflight. It
+is not a demonstrated root-cause fix for the freight timeout. Compile and
+run all native acceptance on this exact source before any merge.
+
+## Funded transport entry points — wallet preflight
+
+Follow-up to PR #214: the Food/Credits branch #200 already has a saved
+public-currency authority, while this branch retains the native Gold path.
+Before combining those providers, make the exact ticket validation available
+as a side-effect-free preflight shared with the final booking constructor.
+Registered, medical and general paid ticket entry points now use the same
+identity, manifest, route and capacity checks before any wallet debit.
+
+Require enough ledger revisions for the complete registration/revenue pair
+on vehicle purchases, rentals and repairs, and for both transfer and native
+payload updates on used sales. Check the public revenue handoff before
+crediting the city treasury, and the owned-car reservation before creating
+its ticket. Guard the rental expiry sum and return removal. These checks
+are synchronous preflight only, not reservations or a transactional protocol
+for external banks. Existing prices, labels, clocks, wallet providers,
+refund owners, native physical admission and saved formats remain unchanged.
+The complete Food/Credits adapter and its durable provider-failure handling
+still need separate reconciliation. No freight timeout root cause is claimed.
+A regression fixture rejects invalid paid manifests and duplicate identities
+before any ledger writes. Hosted compilation and native acceptance are pending.
+
+## Recovery pause accounting — road readiness and saved time
+
+Follow-up to PR #215: a separate, directly visible source defect existed
+in the paid recovery loop. A valid saved tow returned early when its road
+plan, route construction proof, cache admission or original retirement was
+unavailable, leaving the last observation second stale. On a later ready
+sample that stale time could be credited as movement. The recovery loop now
+checkpoints the saved elapsed clock on blocked observations without granting
+travel. Identity/decoder failures remain preserved without repair. A stored
+outcome still requires current verified readiness and full quoted duration.
+No new clock, storage schema, scheduler, native payment, cargo owner, route
+construction, forced chunks, deadline or completion shortcut is introduced.
+This uses the existing bounded scheduler's sampling granularity; it is not
+continuous reconstruction of unobserved intervals.
+
+The new dependency-free RecoveryProgress class compiled on Java 21 and
+passed seven standalone controls covering blocked/resumed, repeated and
+regressed clocks, bounded completion and invalid input. Matching JUnit
+controls are included. The existing native roadside recovery fixture also
+withholds its road-plan view for the first half of its original 80-tick
+closure wait, requiring the saved observation clock to advance without
+travel; it restores the same view and retains all original closure, custody,
+charge, collection and deadline assertions. Hosted native compilation and
+execution are still required. The earlier freight timeout's actual cause
+is not established by this source defect or these isolated controls.

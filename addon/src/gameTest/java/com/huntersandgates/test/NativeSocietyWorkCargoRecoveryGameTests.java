@@ -28,7 +28,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
     @GameTest(template="empty",batch=BATCH+"_repair",timeoutTicks=160)
     public static void deceasedRepairEngineerDropsOnlyTheOriginalUnpaidItem(GameTestHelper h)throws Exception{
         var f=new RepairFixture(h);observe("repair","before_readiness",f.level,f.state,f.body,f.origin,f.area,f.material,-1);
-        var retained=RetainedDeathArea.retain(f.level,f.state,f.body,f.area,f.material,f::close);
+        var retained=RetainedDeathArea.retain("repair",f.level,f.state,f.body,f.area,f.material,f::close);
         retained.whenReady(h,()->{
         f.captureMoney();
         observe("repair","before_kill",f.level,f.state,f.body,f.origin,f.area,f.material,-1);f.body.kill();
@@ -91,7 +91,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
                     &&f.area.contains(item.position())){denied[0]++;event.setCanceled(true);}
         };
         observe("denied","before_readiness",f.level,f.state,f.body,f.origin,f.area,f.material,denied[0]);
-        var retained=RetainedDeathArea.retain(f.level,f.state,f.body,f.area,f.material,()->{NeoForge.EVENT_BUS.unregister(cancel);f.close();});
+        var retained=RetainedDeathArea.retain("denied",f.level,f.state,f.body,f.area,f.material,()->{NeoForge.EVENT_BUS.unregister(cancel);f.close();});
         retained.whenReady(h,()->{
         f.captureMoney();
         NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,cancel);
@@ -122,7 +122,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         var stock=(BarrelBlockEntity)read(fixture,"stock");var company=(CityLifeState.Business)read(fixture,"company");
         var area=body.getBoundingBox().inflate(4);
         observe("development","before_readiness",level,state,body,stock,area,Items.IRON_DOOR,-1);
-        var retained=RetainedDeathArea.retain(level,state,body,area,Items.IRON_DOOR,()->{
+        var retained=RetainedDeathArea.retain("development",level,state,body,area,Items.IRON_DOOR,()->{
             level.getEntitiesOfClass(ItemEntity.class,area).forEach(ItemEntity::discard);
             try{fixture.close();}catch(Exception failure){throw new RuntimeException(failure);}
         });
@@ -155,14 +155,16 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
      * wait inside the unchanged 160-tick test, and never recreate or move it. */
     private static final class RetainedDeathArea implements AutoCloseable {
         final ServerLevel level;final CityLifeState state;final Villager body;final AABB dropArea;final Item material;final Runnable cleanup;
-        final int originalDensity;TestHunters observer;
+        final String caseName;final int originalDensity;TestHunters observer;
+        final java.util.List<java.util.Map<String,Object>> readiness=new java.util.ArrayList<>();
+        long readinessStartedTick;int readinessPolls;
         final java.util.Set<Long> chunks=new java.util.LinkedHashSet<>(),acquired=new java.util.LinkedHashSet<>();
         final long started=System.nanoTime();boolean closed;
-        private RetainedDeathArea(ServerLevel level,CityLifeState state,Villager body,AABB dropArea,Item material,Runnable cleanup){
-            this.level=level;this.state=state;this.body=body;this.dropArea=dropArea;this.material=material;this.cleanup=cleanup;originalDensity=state.density();
+        private RetainedDeathArea(String caseName,ServerLevel level,CityLifeState state,Villager body,AABB dropArea,Item material,Runnable cleanup){
+            this.caseName=caseName;this.level=level;this.state=state;this.body=body;this.dropArea=dropArea;this.material=material;this.cleanup=cleanup;originalDensity=state.density();
         }
-        static RetainedDeathArea retain(ServerLevel level,CityLifeState state,Villager body,AABB dropArea,Item material,Runnable cleanup){
-            var result=new RetainedDeathArea(level,state,body,dropArea,material,cleanup);
+        static RetainedDeathArea retain(String caseName,ServerLevel level,CityLifeState state,Villager body,AABB dropArea,Item material,Runnable cleanup){
+            var result=new RetainedDeathArea(caseName,level,state,body,dropArea,material,cleanup);
             try{
                 int cx=body.getBlockX()>>4,cz=body.getBlockZ()>>4;
                 for(int x=cx-1;x<=cx+1;x++)for(int z=cz-1;z<=cz+1;z++){
@@ -179,24 +181,57 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
             }catch(RuntimeException|Error failure){result.closeAfter(failure);throw failure;}
         }
         void whenReady(GameTestHelper h,CheckedAction action){
+            readinessStartedTick=h.getTick();
             new Runnable(){
                 int waited;
                 @Override public void run(){
+                    readinessPolls++;
                     try{
+                        if(waited<3||waited%20==0)captureReadiness(h,"poll",waited);
                         checkObserver(h);
                         if(NativeFixtureReadiness.ready(level,chunks,body.getBlockY())&&level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isRemoved()&&stockSettled()){
                             com.mojang.logging.LogUtils.getLogger().info("HG_WORK_CARGO_PREREQUISITE ready uuid={} native_ticks={} setup_ticks={} acquired={} stock_cycle={} observer={} {}",
                                     body.getUUID(),body.tickCount,waited,acquired.size(),CityLifeService.cycle(level.getServer()),observer.player.position(),NativeFixtureReadiness.describe(level,chunks,body.getBlockY(),started));
-                            watchObserver(h);action.run();return;
+                            captureReadiness(h,"ready",waited);watchObserver(h);action.run();return;
                         }
                         h.assertTrue(waited++<120,"Original body/drop area must become native entity-ready inside the unchanged 160-tick test: "
                                 +NativeFixtureReadiness.describe(level,chunks,body.getBlockY(),started)
                                 +"/same_body="+(level.getEntity(body.getUUID())==body)+"/removed="+body.isRemoved()+"/stock_settled="+stockSettled());
-                        h.runAfterDelay(1,this);
-                    }catch(Exception failure){closeAfter(failure);throw failure instanceof RuntimeException runtime?runtime:new RuntimeException(failure);}
-                    catch(Error failure){closeAfter(failure);throw failure;}
+                        // GameTestInfo removes the executing Runnable key after
+                        // run(); a same-key reschedule is therefore erased.
+                        Runnable poller=this;
+                        h.runAfterDelay(1,new Runnable(){@Override public void run(){poller.run();}});
+                    }catch(Exception failure){captureReadiness(h,"failure",waited);closeAfter(failure);throw failure instanceof RuntimeException runtime?runtime:new RuntimeException(failure);}
+                    catch(Error failure){captureReadiness(h,"failure",waited);closeAfter(failure);throw failure;}
                 }
             }.run();
+        }
+        /** At most sixteen read-only samples, written before any failure cleanup. */
+        private void captureReadiness(GameTestHelper h,String phase,int waited){
+            try{
+                var row=new java.util.LinkedHashMap<String,Object>();
+                row.put("case",caseName);row.put("phase",phase);row.put("poll_count",readinessPolls);row.put("waited_counter",waited);
+                row.put("game_tick",level.getGameTime());row.put("test_tick",h.getTick());row.put("elapsed_setup_ticks",h.getTick()-readinessStartedTick);
+                row.put("native_ready",NativeFixtureReadiness.ready(level,chunks,body.getBlockY()));row.put("native_body",bodyObservation(level,body));
+                row.put("same_body",level.getEntity(body.getUUID())==body);row.put("body_alive",body.isAlive());row.put("stock_settled",stockSettled());
+                row.put("native_cycle",CityLifeService.cycle(level.getServer()));row.put("gold",state.totalGold());row.put("treasury",state.publicBalance(0));
+                var stock=new java.util.ArrayList<Object>();
+                for(var business:state.businesses()){
+                    var property=state.property(business.facility());var entry=new java.util.LinkedHashMap<String,Object>();
+                    entry.put("facility",business.facility());entry.put("required",property!=null&&java.util.Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(property.kind()));
+                    entry.put("last_restock_cycle",read(business,"lastRestockCycle"));entry.put("cash",business.cash());entry.put("stock",business.stock());stock.add(entry);
+                }
+                row.put("businesses",stock);var chunkRows=new java.util.ArrayList<Object>();
+                for(long key:chunks)chunkRows.add(chunkObservation(level,new net.minecraft.core.BlockPos(net.minecraft.world.level.ChunkPos.getX(key)*16+8,body.getBlockY(),net.minecraft.world.level.ChunkPos.getZ(key)*16+8)));
+                row.put("chunks",chunkRows);row.put("acquired_tickets",acquired.size());
+                row.put("observer_present",observer!=null&&!observer.player.isRemoved());
+                if(observer!=null){row.put("observer_position",List.of(observer.player.getX(),observer.player.getY(),observer.player.getZ()));row.put("observer_outside_area",!observer.player.getBoundingBox().inflate(2).intersects(dropArea));}
+                if(readiness.size()==16)readiness.remove(readiness.size()-1);readiness.add(row);
+                var json=new com.google.gson.GsonBuilder().serializeNulls().disableHtmlEscaping().create();
+                com.mojang.logging.LogUtils.getLogger().info("HG_WORK_CARGO_READINESS {}",json.toJson(row));
+                var folder=java.nio.file.Path.of("work-cargo-recovery-evidence",caseName);java.nio.file.Files.createDirectories(folder);
+                java.nio.file.Files.writeString(folder.resolve("readiness-polls.json"),json.toJson(readiness)+"\n");
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve work-cargo readiness {} {}",caseName,phase,failure);}
         }
         /** Read original owner receipts; never invoke restock or edit a ledger. */
         private boolean stockSettled()throws Exception{
@@ -218,7 +253,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         }
         private void watchObserver(GameTestHelper h){
             if(closed)return;
-            try{checkObserver(h);h.runAfterDelay(1,()->watchObserver(h));}
+            try{checkObserver(h);h.runAfterDelay(1,new Runnable(){@Override public void run(){watchObserver(h);}});}
             catch(RuntimeException|Error failure){closeAfter(failure);throw failure;}
         }
         private void closeAfter(Throwable primary){try{close();}catch(RuntimeException|Error cleanupFailure){primary.addSuppressed(cleanupFailure);}}

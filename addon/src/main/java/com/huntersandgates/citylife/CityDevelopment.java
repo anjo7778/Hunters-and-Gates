@@ -181,32 +181,30 @@ public final class CityDevelopment {
         if(target==null||!sourceReady(level,state,source)){DevelopmentFloorApproach.clear(body);return true;}
         var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
         if(returnCargo(p,steps)){
-            DevelopmentFloorApproach.clear(body);
-            if(!worker.location.equals(source.id()))return true;
+            if(!worker.location.equals(source.id())){DevelopmentFloorApproach.clear(body);return true;}
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos))returnToSource(level,state,p,source,stock);
-            return CityRepairCrew.navigate(level,worker,body,source,pos);
+            return navigateSupply(level,worker,body,p,target,source,pos);
         }
         if(p.cargoCount==0){
-            DevelopmentFloorApproach.clear(body);
-            if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0)return true;
+            if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0){DevelopmentFloorApproach.clear(body);return true;}
             // No new cargo is acquired while retained fragments or changed
             // paid cells hold the original whole-lot inspection.
-            if(!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex))return true;
+            if(!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex)){DevelopmentFloorApproach.clear(body);return true;}
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             var wanted=steps.get(workIndex(p)).item();
             String product=BuiltInRegistries.ITEM.getKey(wanted).toString();
             if(stock!=null&&MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),wanted)==0
                     &&MunicipalRepairProduction.available(level,state,source,product)){
                 MunicipalRepairProduction.produceDevelopment(level,state,p,source,worker,product);
-                return CityRepairCrew.navigate(level,worker,body,source,MunicipalRepairProduction.bench(source));
+                return navigateSupply(level,worker,body,p,target,source,MunicipalRepairProduction.bench(source));
             }
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
                 int desired=p.repairIndex>=0?1:0;
                 if(p.repairIndex<0)for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;
                 collectFromSource(level,state,p,source,stock,wanted,desired);
             }
-            return CityRepairCrew.navigate(level,worker,body,source,pos);
+            return navigateSupply(level,worker,body,p,target,source,pos);
         }
         if(!worker.location.equals(p.anchor)||p.cursor>=steps.size()&&p.repairIndex<0){DevelopmentFloorApproach.clear(body);return true;}
         var step=steps.get(workIndex(p));
@@ -388,6 +386,53 @@ public final class CityDevelopment {
         BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false),path->supportedPath(level,body,path));
         if(best==null){body.getNavigation().stop();return;}
         if(!travelToWork(level,body,best))approach.invalidate();
+    }
+    /** Empty or invalidated cargo still needs a real return to its public
+     * supplier. A distant locker can exceed native exact-path reach while
+     * the unfinished interior also contains unsafe shortcut supports. Reuse
+     * the existing bounded floor intent to leave this reserved building, then
+     * its supplier's original entrance; every segment is an actual native path. */
+    private static boolean navigateSupply(ServerLevel level,Civilian worker,Villager body,DevelopmentProject project,
+                                          InfrastructurePlan.Facility site,InfrastructurePlan.Facility source,BlockPos point){
+        worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        if(!body.onGround())return true;
+        if(CityRepairCrew.present(level,body,source,point)){
+            DevelopmentFloorApproach.clear(body);return CityRepairCrew.navigate(level,worker,body,source,point);
+        }
+        if(!loadedApproach(level,body,point)){body.getNavigation().stop();return true;}
+        var approach=DevelopmentFloorApproach.current(body,project,site,point);
+        if(approach!=null&&approach.destination()!=null){
+            if(!approach.arrived(body)){
+                if(travelToWork(level,body,approach.destination()))return true;
+                approach.invalidate();
+            }
+        }
+        // The Crew boolean is ownership, not a successful path receipt. Check
+        // its actual installed route before retaining a final supply stance.
+        CityRepairCrew.navigate(level,worker,body,source,point);
+        var installed=body.getNavigation().getPath();
+        if(installed!=null&&exactPath(installed,installed.getTarget())&&supportedPath(level,body,installed)){
+            if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
+            approach.finishAt(installed.getTarget());return true;
+        }
+        body.getNavigation().stop();
+        if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
+        if(site.footprint().contains(body.getBlockX(),body.getBlockZ())
+                &&body.distanceToSqr(Vec3.atBottomCenterOf(site.entrance()))>WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS){
+            if(!loaded(level,site))return true;
+            var endpoint=approach.select(level,body,List.of(site.entrance()),path->supportedPath(level,body,path));
+            if(endpoint!=null&&!travelToWork(level,body,endpoint))approach.invalidate();
+            return true;
+        }
+        var entrance=source.entrance();
+        if(body.distanceToSqr(Vec3.atBottomCenterOf(entrance))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS
+                ||!loadedApproach(level,body,entrance)||!CityLifeService.safeSpawn(level,entrance,body))return true;
+        var path=body.getNavigation().createPath(entrance,0);
+        if(path!=null&&exactPath(path,entrance)&&supportedPath(level,body,path)){
+            approach.finishAt(entrance);
+            if(!travelToWork(level,body,entrance))approach.invalidate();
+        }
+        return true;
     }
     private static boolean loadedApproach(ServerLevel level,Villager body,BlockPos destination){
         int minX=Math.min(body.getBlockX(),destination.getX())-8,maxX=Math.max(body.getBlockX(),destination.getX())+8;

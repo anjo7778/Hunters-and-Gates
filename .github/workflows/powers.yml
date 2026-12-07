@@ -296,6 +296,7 @@ jobs:
               'npc-companion-restoration.json': 'npc-companion-restoration.json',
               'npc-entrant-combat-observation.json': 'npc-entrant-combat-observation.json',
               'npc-native-spawn-provenance-observation.json': 'npc-native-spawn-provenance-observation.json',
+              'npc-native-motion-observation.json': 'npc-native-motion-observation.json',
               'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',
               'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',
               'npc-entrant-detour-observation.json': 'npc-entrant-detour-observation.json',
@@ -315,6 +316,7 @@ jobs:
                        'npc-companion-restoration.json': 8 * 1024,
                        'npc-entrant-combat-observation.json': 32 * 1024,
                        'npc-native-spawn-provenance-observation.json': 64 * 1024,
+                       'npc-native-motion-observation.json': 16 * 1024,
                        'npc-altar-ground-route-observation.json': 32 * 1024,
                        'npc-entrant-approach-observation.json': 16 * 1024,
                        'npc-entrant-detour-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)

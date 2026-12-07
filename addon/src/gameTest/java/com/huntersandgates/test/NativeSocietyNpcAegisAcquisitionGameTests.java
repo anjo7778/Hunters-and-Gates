@@ -181,6 +181,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         double groundMaxSegment,groundMaxRise,groundMaxDrop,groundMaxFinderDisplacement;
         boolean groundRecoveryRequired,altarGroundLogged;
         GroundRecoveryObservation groundRecoveryObservation;
+        NpcNativeMotionObservation nativeMotionObservation;
         static final int ALTAR_FALL_WINDOWS=16,ALTAR_FALL_SEGMENTS=16;
         GroundFallRecovery altarFallRecovery;
         int groundFallSearches,groundFallQueries,groundFallMaxQueries,groundFallStarted,groundFallCompleted,groundFallInvalidations,groundFallMoves;
@@ -369,6 +370,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,
                 net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class,altarDefenseDamageObserver);
+            nativeMotionObservation=NpcNativeMotionObservation.watch(this);
         }
         @Override void confirmEntry(){
             GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"public_team");
@@ -927,7 +929,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(nearby.isEmpty()&&prepareAltarGroundFall(from,now)){advanceAltarGroundFall(now);return false;}
                 groundRecoveryRequired=true;altarGroundWait("no_clear_supported_descent_within_one_metre",now);
                 retainGroundRecoveryRejection();return false;
-            }finally{groundRecoveryObservation=null;}
+            }finally{
+                if(nativeMotionObservation!=null)nativeMotionObservation.recovery(now,kind);
+                groundRecoveryObservation=null;
+            }
         }
         boolean prepareAltarGroundFall(Vec3 from,long now){
             if(lastGroundFallSearchTick!=Long.MIN_VALUE&&now-lastGroundFallSearchTick<20)return false;
@@ -2662,6 +2667,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            if(nativeMotionObservation!=null)nativeMotionObservation.close();
             logAltarNavigation();logAltarGroundRoute();logEntrantApproachObservation();logEntrantDetourObservation();
             logAltarDefense();
             if(spawnProvenance!=null)spawnProvenance.close();

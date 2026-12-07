@@ -29,7 +29,7 @@ import net.minecraft.world.phys.AABB;
  * Native grown blocks, loot, seed custody and real attendance own the resource.
  * There is no timer that produces logs or forces a sapling to grow. */
 final class MunicipalTimberSupply {
-    enum Kind { LOG, LEAF, PLANT }
+    enum Kind { LOG, LEAF, PLANT, TOOL }
     record Task(Kind kind,BlockPos position){}
     private record Work(CityLifeState state,UUID job,UUID worker,String donor,Task task,BlockState block,
                         ItemStack axe,MunicipalOrePolicy.Work progress){}
@@ -90,7 +90,7 @@ final class MunicipalTimberSupply {
         if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return null;
         var before=MunicipalRawSupply.snapshot(stock);
-        if(!missingWood(level,before)||axeSlot(before)<0)return null;
+        if(!missingWood(level,before))return null;
         var root=MunicipalTimberYard.root(donor);
         if(!cellSafe(level,donor,root)||!level.getBlockState(root.below()).is(Blocks.DIRT))return null;
         var b=donor.footprint();Task log=null,leaf=null;boolean tree=false;
@@ -106,14 +106,27 @@ final class MunicipalTimberSupply {
                     if(leaf==null&&actual.is(Blocks.OAK_LEAVES)&&!actual.getValue(LeavesBlock.PERSISTENT)&&cellSafe(level,donor,p))
                         leaf=new Task(Kind.LEAF,p);
                 }
+        // An existing usable axe wins. Only replace an absent tool when
+        // a complete native recipe and actual local plant work remain feasible.
+        boolean needsTool=axeSlot(before)<0;
+        List<ItemStack> effective=before;
+        if(needsTool){
+            if(!MunicipalStorageRecovery.reserveStation(level,donor))return null;
+            var path=MunicipalRepairProduction.timberToolPath(level,before);
+            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished()))return null;
+            effective=path.finished();
+        }
         // A missing seed can be obtained only through real native leaf loot.
         // Existing seed wins; never harvest decorative persistent leaves.
-        if(leaf!=null&&ordinarySlot(before,Items.OAK_SAPLING)<0
-                &&MunicipalRawSupply.insert(new ArrayList<>(before),new ItemStack(Items.OAK_SAPLING)))return leaf;
-        if(log!=null&&MunicipalRawSupply.insert(new ArrayList<>(before),new ItemStack(Items.OAK_LOG)))return log;
-        if(tree||!level.getBlockState(root).isAir()||ordinarySlot(before,Items.OAK_SAPLING)<0)return null;
-        var unit=MunicipalRepairUnit.resolve(donor,root,Blocks.OAK_SAPLING.defaultBlockState());
-        return MunicipalRepairUnit.blocked(level,donor,unit)==null?new Task(Kind.PLANT,root):null;
+        Task next=null;
+        if(leaf!=null&&ordinarySlot(effective,Items.OAK_SAPLING)<0
+                &&MunicipalRawSupply.insert(new ArrayList<>(effective),new ItemStack(Items.OAK_SAPLING)))next=leaf;
+        else if(log!=null&&MunicipalRawSupply.insert(new ArrayList<>(effective),new ItemStack(Items.OAK_LOG)))next=log;
+        else if(!tree&&level.getBlockState(root).isAir()&&ordinarySlot(effective,Items.OAK_SAPLING)>=0){
+            var unit=MunicipalRepairUnit.resolve(donor,root,Blocks.OAK_SAPLING.defaultBlockState());
+            if(MunicipalRepairUnit.blocked(level,donor,unit)==null)next=new Task(Kind.PLANT,root);
+        }
+        return next!=null&&needsTool?new Task(Kind.TOOL,MunicipalStorageRecovery.reserveBench(donor)):next;
     }
     /** The only caller is the current original storage assignment. It
      * separately proves exact target, donor selection and existing worker. */
@@ -131,6 +144,15 @@ final class MunicipalTimberSupply {
             return false;
         }
         var before=MunicipalRawSupply.snapshot(stock);
+        if(task.kind()==Kind.TOOL){
+            if(axeSlot(before)>=0||!MunicipalStorageRecovery.reserveStation(level,donor))return false;
+            var path=MunicipalRepairProduction.timberToolPath(level,before);
+            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished())
+                    ||MunicipalRepairSupply.storage(level,state,donor)!=stock||!MunicipalRawSupply.unchanged(stock,before))return false;
+            WORK.remove(level);state.reconstructionCommit=true;
+            try{MunicipalRawSupply.commit(stock,before,path.first());return true;}
+            finally{try{changed(level,state);}finally{state.reconstructionCommit=false;}}
+        }
         if(task.kind()==Kind.PLANT){
             int slot=ordinarySlot(before,Items.OAK_SAPLING);if(slot<0)return false;
             WORK.remove(level);state.reconstructionCommit=true;

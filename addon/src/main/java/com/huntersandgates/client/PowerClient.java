@@ -25,6 +25,7 @@ public final class PowerClient {
         event.registerEntityRenderer(PowerEntities.FIELD.get(),PowerFieldRenderer::new);
         event.registerEntityRenderer(PowerEntities.ARMAMENT.get(),PowerArmamentRenderer::new);
         event.registerEntityRenderer(PowerEntities.SUMMON.get(),CreatureRenderer::new);
+        event.registerEntityRenderer(PowerEntities.FROST_CONSTRUCT.get(),FrostConstructRenderer::new);
         event.registerEntityRenderer(PowerEntities.EFFECT.get(),PowerEffectRenderer::new);
         event.registerEntityRenderer(PowerEntities.DECOY.get(),PowerDecoyRenderer::new);
         event.registerEntityRenderer(com.huntersandgates.bestiary.MonsterEntities.GREEN_SLIME.get(), GreenSlimeRigRenderer::new);

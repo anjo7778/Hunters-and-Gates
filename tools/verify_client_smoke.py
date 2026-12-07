@@ -19,6 +19,7 @@ from family_evidence import (NATIVE_ADMISSION_DENIALS, MONARCH_QUALIFICATION_ROO
                              verify_npc_only_capabilities, verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures)
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
+from monarch_development_evidence import MONARCH_DEVELOPMENT_FRAMES, verify_monarch_development_frames
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -42,6 +43,7 @@ REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"famil
 REQUIRED |= {'npc_family_'+key for key in NPC_GALLERY}
 REQUIRED|={'active_'+key for key in FIELDS}
 REQUIRED|={'flight_'+key for key in ARMAMENT_FLIGHTS}
+REQUIRED |= {name for key, name in MONARCH_DEVELOPMENT_FRAMES.items() if key in GALLERY}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
                   "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_mastery_wide": "MASTERY", "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
@@ -1001,11 +1003,12 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)
-    verify_lineage_fixtures(CATALOG,result.get('family_lineage_fixtures',{}))
+    verify_lineage_fixtures(CATALOG,result.get('family_lineage_fixtures',{}),advanced=True)
     verify_material_fixtures(CATALOG,result.get('family_material_fixtures',{}))
     verify_route_fixtures(CATALOG,result.get('family_route_fixtures',{}))
     verify_monarch_field_outcomes(CATALOG,result)
     verify_monarch_manifestation_frames(CATALOG,result)
+    verify_monarch_development_frames(CATALOG,result)
     verify_npc_monarch_gallery(CATALOG,result)
     verify_performance(result)
     verify_ranked_gallery_trials(result)

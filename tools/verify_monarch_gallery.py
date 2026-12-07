@@ -12,8 +12,23 @@ from family_evidence import (MONARCH_QUALIFICATION_ROOTS, NPC_ONLY_CAPABILITIES,
 from verify_client_smoke import (CATALOG, CATALOG_SHA, verify_qualification_fixtures,
                                  verify_npc_monarch_gallery, verify_family_probes,verify_monarch_field_outcomes,
                                  verify_monarch_manifestation_frames)
+from monarch_development_evidence import verify_monarch_development_frames
 
 MONARCH_IDS=set(MONARCH_QUALIFICATION_ROOTS)|set(NPC_ONLY_CAPABILITIES)
+
+
+def _verify_frame_image(evidence, name, frame):
+    if frame.get('filename') != name + '.png':
+        raise ValueError('Unexpected focused Monarch screenshot path: ' + name)
+    raw = (evidence / frame['filename']).read_bytes()
+    if (not 1000 <= len(raw) <= 4_000_000 or raw[:8] != b'\x89PNG\r\n\x1a\n'
+            or hashlib.sha256(raw).hexdigest() != frame.get('sha256')):
+        raise ValueError('Focused Monarch framebuffer must match its actual recorded PNG hash: ' + name)
+    width, height = struct.unpack('>II', raw[16:24])
+    if ((width, height) != (frame.get('width'), frame.get('height')) or width < 640 or height < 360
+            or type(frame.get('sampled_colors')) is not int or frame['sampled_colors'] < 33
+            or type(frame.get('world_frame')) is not int or frame['world_frame'] < 1):
+        raise ValueError('Focused Monarch framebuffer is blank, too small or lacks an actual world frame: ' + name)
 
 
 def verify(evidence: Path, expected='local', abilities=None):
@@ -37,12 +52,13 @@ def verify(evidence: Path, expected='local', abilities=None):
             or result.get('family_native_qualification_denied',{})!={}):
         raise ValueError('Every requested player Monarch must have a positive paid native cast; NPC adapters remain separate.')
     verify_qualification_fixtures(catalog,result)
-    verify_lineage_fixtures(catalog,result.get('family_lineage_fixtures',{}))
+    verify_lineage_fixtures(catalog,result.get('family_lineage_fixtures',{}),advanced=True)
     verify_material_fixtures(catalog,result.get('family_material_fixtures',{}))
     verify_route_fixtures(catalog,result.get('family_route_fixtures',{}))
     verify_family_probes(catalog,result)
     verify_monarch_field_outcomes(catalog,result)
     verify_monarch_manifestation_frames(catalog,result)
+    development_frames = verify_monarch_development_frames(catalog,result,focused=True)
     scoped=deepcopy(result)
     scoped['npc_only_capabilities']={key:value for key,value in result['npc_only_capabilities'].items() if key in requested}
     verify_npc_monarch_gallery(catalog,scoped)
@@ -75,17 +91,12 @@ def verify(evidence: Path, expected='local', abilities=None):
                         raise ValueError('Monarch manifestation must render its actual synchronized body scale: '+key)
                 if step['type']=='summon' and step.get('entity') not in result.get('family_native_models',{}).get(key,[]):
                     raise ValueError('Monarch summon must show its actual native body: '+key)
-        if frame.get('filename')!=name+'.png':raise ValueError('Unexpected focused Monarch screenshot path: '+key)
-        raw=(evidence/frame['filename']).read_bytes()
-        if not 1000<=len(raw)<=4_000_000 or raw[:8]!=b'\x89PNG\r\n\x1a\n' or hashlib.sha256(raw).hexdigest()!=frame.get('sha256'):
-            raise ValueError('Focused Monarch framebuffer must match its actual recorded PNG hash: '+key)
-        width,height=struct.unpack('>II',raw[16:24])
-        if ((width,height)!=(frame.get('width'),frame.get('height')) or width<640 or height<360
-                or type(frame.get('sampled_colors')) is not int or frame['sampled_colors']<33
-                or type(frame.get('world_frame')) is not int or frame['world_frame']<1):
-            raise ValueError('Focused Monarch framebuffer is blank, too small or lacks an actual world frame: '+key)
+        _verify_frame_image(evidence,name,frame)
+    for name in development_frames:
+        _verify_frame_image(evidence,name,screenshots[name])
     return {'status':'pass','scope':'focused_monarch_gallery','selected_abilities':len(requested),
             'player_native_casts':len(players),'npc_native_casts':len(npc_only),'verified_ability_frames':len(requested),
+            'verified_development_frames':len(development_frames),
             'complete_client_acceptance':False,'progression_playthrough':False,'human_visual_acceptance':False}
 
 

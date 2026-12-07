@@ -1,13 +1,16 @@
 """Synthetic validator input only; these dictionaries are never native acceptance receipts."""
-from family_evidence import MONARCH_QUALIFICATION_ROOTS, LINEAGE_CERTIFICATES, CREATION_MATERIAL_COSTS, npc_only_capabilities
+from family_evidence import (MONARCH_QUALIFICATION_ROOTS, LINEAGE_CERTIFICATES, MONARCH_DEVELOPMENT_CERTIFICATES,
+                             CREATION_MATERIAL_COSTS, npc_only_capabilities)
+from monarch_development_evidence import MONARCH_DEVELOPMENT_FRAMES
 
 
-def lineages(catalog):
+def lineages(catalog,advanced=False):
+    certificates=LINEAGE_CERTIFICATES | (MONARCH_DEVELOPMENT_CERTIFICATES if advanced else {})
     ids={ability['id'] for ability in catalog['abilities']}
     return {key:{'setup':'synthetic_earned_certificates','progression_playthrough':False,
-                 'monarch_id':identity,'certificate_ids':list(LINEAGE_CERTIFICATES[identity]),
+                 'monarch_id':identity,'certificate_ids':list(certificates[identity]),
                  'authenticated_identity':True,'original_portfolio_restored_on_close':True}
-            for key,identity in MONARCH_QUALIFICATION_ROOTS.items() if key in ids and identity in LINEAGE_CERTIFICATES}
+            for key,identity in MONARCH_QUALIFICATION_ROOTS.items() if key in ids and identity in certificates}
 
 
 def materials(catalog,npc=False):
@@ -31,6 +34,38 @@ def add_field_outcomes(result):
                                                target_health_before=500,target_health_after=498)
     if 'monarch_creation_workshop' in gameplay:
         gameplay['monarch_creation_workshop'].update(original_worn_item_repaired=True,item_damage_before=100,item_damage_after=96)
+
+
+def add_monarch_development(catalog, result, *, focused=False):
+    """Model inputs for rejecting false claims; not output from a native test or renderer."""
+    ids = {ability['id'] for ability in catalog['abilities']}
+    actor = '00000000-0000-4000-8000-000000000101'
+    for key, name in MONARCH_DEVELOPMENT_FRAMES.items():
+        if key not in ids:
+            continue
+        phase = {'actor_scope': 'player', 'caster_uuid': actor,
+                 'certificate_setup': 'synthetic_earned_certificates',
+                 'render_marker_in_frame': True, 'gui_hidden': focused}
+        if key.startswith('monarch_frost_'):
+            pillar = key == 'monarch_frost_domain'
+            count, health = (3, 16) if pillar else (1, 32)
+            bodies = [f'00000000-0000-4000-8001-{i:012d}' for i in range(1, count + 1)]
+            phase.update(monarch_id='frost', body_kind='cold_bastion' if pillar else 'winter_guardian',
+                         render_marker='ice:frost_bastion' if pillar else 'ice:frost_guardian',
+                         server_paid_bodies=True, server_body_uuids=bodies, synced_body_uuids=list(bodies),
+                         synced_body_count=count, body_health=[health] * count, body_max_health=[health] * count)
+        else:
+            phase.update(monarch_id='iron_body', demonstrated_specialization='monarch_iron_tempered_counter',
+                         render_marker='super_strength:effect_5',
+                         aggressor_uuid='00000000-0000-4000-8002-000000000001', native_prevented_damage=2,
+                         native_melee_damage=5, velocity_change_squared=.25, ticks_after_guard=20,
+                         server_counter_uuid='00000000-0000-4000-8003-000000000001',
+                         synced_counter_uuid='00000000-0000-4000-8003-000000000001')
+        result.setdefault('screenshots', {}).setdefault(name, {}).update(
+                world_frame=30, source_ability=key, close_caster_view=True, family_phase=phase)
+        result.setdefault('family_probe_checks', {})[key] = ['Synthetic validator model of the bounded native observation']
+        result.setdefault('family_render_audit', {}).setdefault(key, []).append(phase['render_marker'])
+    return result
 
 
 def add_monarch_forms(catalog,result,focused=False):

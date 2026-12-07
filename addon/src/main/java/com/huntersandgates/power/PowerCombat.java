@@ -100,7 +100,10 @@ public final class PowerCombat {
         var armaments=state(owner).armaments;armaments.removeIf(Entity::isRemoved);
         var decoys=state(owner).decoys;decoys.removeIf(Entity::isRemoved);
         // Tracked in-flight admissions reserve capacity until joined or discarded.
-        return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()+com.huntersandgates.platform.extensions.FamilyConstructs.count(owner);
+        int frost=(int)SHARED_CONSTRUCTS.stream().filter(e->!e.isRemoved()
+                &&e instanceof com.huntersandgates.entity.FrostConstructEntity body&&body.ownedBy(owner)).count();
+        return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()
+                +com.huntersandgates.platform.extensions.FamilyConstructs.count(owner)+frost;
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {

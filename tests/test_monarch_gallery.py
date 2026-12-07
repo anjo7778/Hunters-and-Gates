@@ -9,7 +9,8 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import verify_monarch_gallery as gate
 from family_evidence import npc_only_capabilities
-from monarch_evidence_fixtures import lineages,materials,routes,add_npc_gallery,add_field_outcomes,add_monarch_forms
+from monarch_evidence_fixtures import lineages,materials,routes,add_npc_gallery,add_field_outcomes,add_monarch_forms,add_monarch_development
+from monarch_development_evidence import MONARCH_DEVELOPMENT_FRAMES
 from test_client_evidence import png_fixture
 
 
@@ -90,3 +91,76 @@ class MonarchFocusedGalleryTests(unittest.TestCase):
         ):
             self.result=deepcopy(good);mutate(self.result);self.save()
             with self.subTest(result=self.result),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)
+
+
+class MonarchDevelopmentGalleryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
+        self.ids={'monarch_frost_domain','monarch_frost_manifestation','monarch_iron_rebuke','monarch_iron_manifestation'}
+        self.catalog={'abilities':[a for a in gate.CATALOG['abilities'] if a['id'] in self.ids]}
+        self.result={'schema':1,'status':'focused_passed','verification_scope':'focused_gallery','source_commit':'test',
+                     'catalog_sha256':gate.CATALOG_SHA,'gallery_selection':sorted(self.ids),'family_native_casts':sorted(self.ids),
+                     'family_gameplay':{key:{'mana_before':1000,'mana_after':900,'evolution_eligible':True,'base_scale':1} for key in self.ids},
+                     'family_qualification_fixtures':{key:{'setup':'synthetic_earned_state','progression_playthrough':False,
+                          'monarch_id':gate.MONARCH_QUALIFICATION_ROOTS[key],'native_selection_committed':True,
+                          'native_unique_claim':True,'restores_original_native_state':True} for key in self.ids},
+                     'family_lineage_fixtures':lineages(self.catalog,advanced=True),'family_material_fixtures':{},
+                     'family_route_fixtures':{},'family_render_audit':{},'screenshots':{}}
+        add_npc_gallery(self.catalog,self.result)
+        self.result['npc_only_capabilities']=npc_only_capabilities(gate.CATALOG)
+        add_monarch_forms(self.catalog,self.result,focused=True)
+        add_monarch_development(self.catalog,self.result,focused=True)
+        data=png_fixture()
+        for name,frame in self.result['screenshots'].items():
+            (self.root/(name+'.png')).write_bytes(data)
+            frame.update(filename=name+'.png',width=640,height=360,sampled_colors=120,
+                         world_frame=30,render_frame=40,sha256=hashlib.sha256(data).hexdigest())
+        for ability in self.catalog['abilities']:
+            key=ability['id'];frame=self.result['screenshots']['family_'+key]
+            frame['client_actor_scale']=next((s['scale'] for s in ability['operators'] if s['type']=='transformation' and 'scale' in s),1)
+            self.result['family_render_audit'].setdefault(key,[]).append(ability['family']+':effect_4')
+        self.save()
+
+    def save(self):
+        (self.root/'result.json').write_text(json.dumps(self.result),encoding='utf-8')
+
+    def test_real_development_frames_remain_separate_from_natural_earning_claims(self):
+        receipt=gate.verify(self.root,'test',self.ids)
+        self.assertEqual((receipt['verified_ability_frames'],receipt['verified_development_frames']),(4,3))
+        self.assertFalse(receipt['progression_playthrough'])
+        self.assertFalse(receipt['complete_client_acceptance'])
+
+    def test_development_cannot_substitute_certificates_other_bodies_or_unpaid_effects(self):
+        good=deepcopy(self.result)
+        frost=MONARCH_DEVELOPMENT_FRAMES['monarch_frost_domain'];iron=MONARCH_DEVELOPMENT_FRAMES['monarch_iron_rebuke']
+        for mutate in (
+            lambda e:e['family_lineage_fixtures'].pop('monarch_frost_domain'),
+            lambda e:e['family_lineage_fixtures']['monarch_iron_rebuke'].update(progression_playthrough=True),
+            lambda e:e['screenshots'][frost]['family_phase'].update(server_paid_bodies=False),
+            lambda e:e['screenshots'][frost]['family_phase'].update(synced_body_count=4),
+            lambda e:e['screenshots'][frost]['family_phase']['synced_body_uuids'].pop(),
+            lambda e:e['screenshots'][frost]['family_phase']['body_health'].__setitem__(0,0),
+            lambda e:e['screenshots'][frost]['family_phase'].update(body_kind='unrelated_mob'),
+            lambda e:e['screenshots'][frost]['family_phase'].update(render_marker='ice:effect_4'),
+            lambda e:e['screenshots'][frost]['family_phase'].update(render_marker_in_frame=False),
+            lambda e:e['screenshots'][frost]['family_phase'].update(gui_hidden=False),
+            lambda e:e['screenshots'][iron]['family_phase'].update(native_prevented_damage=0),
+            lambda e:e['screenshots'][iron]['family_phase'].update(native_melee_damage=0),
+            lambda e:e['screenshots'][iron]['family_phase'].update(velocity_change_squared=0),
+            lambda e:e['screenshots'][iron]['family_phase'].update(ticks_after_guard=60),
+            lambda e:e['screenshots'][iron]['family_phase'].update(synced_counter_uuid=e['screenshots'][iron]['family_phase']['aggressor_uuid']),
+            lambda e:e['screenshots'][iron]['family_phase'].update(demonstrated_specialization='monarch_iron_breach_counter'),
+            lambda e:e['screenshots'][iron].update(source_ability='monarch_iron_manifestation'),
+            lambda e:e['family_probe_checks'].pop('monarch_iron_rebuke'),
+        ):
+            self.result=deepcopy(good);mutate(self.result);self.save()
+            with self.subTest(mutate=mutate),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)
+
+    def test_development_frame_files_and_hashes_are_verified_too(self):
+        good=deepcopy(self.result)
+        name=MONARCH_DEVELOPMENT_FRAMES['monarch_frost_manifestation']
+        for changes in ({'filename':'../unexpected.png'},{'sha256':'0'*64},{'world_frame':0},{'close_caster_view':False}):
+            self.result=deepcopy(good);self.result['screenshots'][name].update(changes);self.save()
+            with self.subTest(changes=changes),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)
+        self.result=deepcopy(good);self.save();(self.root/(name+'.png')).unlink()
+        with self.assertRaises(FileNotFoundError):gate.verify(self.root,'test',self.ids)

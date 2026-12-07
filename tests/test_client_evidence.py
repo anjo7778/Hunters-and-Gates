@@ -16,7 +16,7 @@ from test_sans_remote_evidence import receipt as synthetic_remote_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
-from monarch_evidence_fixtures import lineages,materials as monarch_material_receipts,routes as monarch_route_receipts,add_npc_gallery,add_field_outcomes,add_monarch_forms
+from monarch_evidence_fixtures import lineages,materials as monarch_material_receipts,routes as monarch_route_receipts,add_npc_gallery,add_field_outcomes,add_monarch_forms,add_monarch_development
 
 
 @lru_cache(maxsize=64)
@@ -477,12 +477,13 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
-        self.result['family_lineage_fixtures']=lineages(client.CATALOG)
+        self.result['family_lineage_fixtures']=lineages(client.CATALOG,advanced=True)
         self.result['family_material_fixtures']=monarch_material_receipts(client.CATALOG)
         self.result['family_route_fixtures']=monarch_route_receipts(client.CATALOG)
         add_npc_gallery(client.CATALOG,self.result)
         add_field_outcomes(self.result)
         add_monarch_forms(client.CATALOG,self.result)
+        add_monarch_development(client.CATALOG,self.result)
         for key,ability in client.GALLERY.items():
             licensed=[s['model']for s in ability['operators']if s.get('model')]
             self.result['screenshots']['family_'+key]['licensed_creatures']=licensed

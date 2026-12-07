@@ -1776,7 +1776,9 @@ public final class RenderedClientSmoke {
                 if(com.huntersandgates.test.monarch.MonarchQualificationFixture.supports(id)){
                     galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(p,id);
                     galleryQualificationFixtures.put(id,galleryMonarchQualification.evidence());
-                    galleryLineageQualification=com.huntersandgates.test.monarch.MonarchLineageFixture.prepare(p,id);
+                    // This explicit rendered effect scenario supplies learned specializations;
+                    // baseline matrices and the separate real earning cases remain unearned.
+                    galleryLineageQualification=com.huntersandgates.test.monarch.MonarchLineageFixture.prepareAdvanced(p,id);
                     var lineage=galleryLineageQualification.evidence();
                     if(lineage.get("certificate_ids") instanceof List<?> ids&&!ids.isEmpty())galleryLineageFixtures.put(id,lineage);
                 }

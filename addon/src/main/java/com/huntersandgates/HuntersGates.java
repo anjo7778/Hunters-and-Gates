@@ -72,6 +72,7 @@ public final class HuntersGates {
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.SUMMON.get(),com.huntersandgates.entity.PowerSummonEntity.attributes().build()));
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.FROST_CONSTRUCT.get(),com.huntersandgates.entity.FrostConstructEntity.attributes().build()));
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);

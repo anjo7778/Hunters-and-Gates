@@ -26,6 +26,8 @@ public final class MonarchDevelopment {
             Map.entry(MonarchResearch.PLAGUE_ORGANISMS, new Description("Specialized Organisms", "Recover a limited amount of health from your brood's confirmed hits.")),
             Map.entry(MonarchResearch.CREATION_BLUEPRINT, new Description("Guardian Blueprint", "Improve future guardians' health and their attacks through guardian combat.")),
             Map.entry(MonarchResearch.CREATION_WORKSHOP, new Description("Workshop Craft", "Raise each future workshop's repair reserve from 24 to 36 through repairs for recently wounded allies.")),
+            Map.entry(MonarchFrostDevelopment.GUARDIANS, new Description("Winter Guardian", "Confirmed Winter damage across distinct opponents and encounters teaches your paid manifestation to deploy one attackable ice guardian.")),
+            Map.entry(MonarchFrostDevelopment.BASTION, new Description("Cold Bastion", "After learning Winter Guardian, its real combat teaches your paid Winter field to raise three breakable ice pillars. Crossing attacks spend pillar health; fire and flanking defeat the protection.")),
             Map.entry(MonarchResearch.VOID_FOLD, new Description("Dimensional Fold", "At native level 150, travel between owned, loaded routes in unrestricted dimensions.")),
             Map.entry(MonarchResearch.VOID_BOUNDARY, new Description("Event Horizon", "Raise the field's finite movement-damage bonus through actual domain combat.")));
     private MonarchDevelopment() {}
@@ -46,6 +48,8 @@ public final class MonarchDevelopment {
         for (var certificate : MonarchLineages.certificates())
             if (certificate.monarch().equals(identity)) challenges.add(certificate.challenge());
         challenges.addAll(MonarchResearch.challenges(identity));
+        if (identity.equals("frost")) challenges.addAll(MonarchFrostDevelopment.challenges());
+        if (identity.equals("iron_body")) challenges.addAll(MonarchIronDevelopment.challenges());
         String family = actor instanceof ServerPlayer ? definition.familyId() : definition.npcFamilyId();
         var progress = PowerProgression.get(actor).map(portfolio -> portfolio.families().get(family)).orElse(null);
         if (!challenges.isEmpty()) {
@@ -53,6 +57,10 @@ public final class MonarchDevelopment {
             if (!MonarchResearch.mayEarn(actor, identity)) lines.add("New specialization progress is paused by your current prerequisites or world progression settings. Earned records remain saved.");
             for (var challenge : challenges) {
                 var description = DESCRIPTIONS.get(challenge.id());
+                if (description == null) {
+                    var iron = MonarchIronDevelopment.description(challenge.id());
+                    if (iron != null) description = new Description(iron.name(), iron.benefit());
+                }
                 if (description == null) continue;
                 var evidence = progress == null ? ChallengeProgress.EMPTY : progress.evidence().getOrDefault(challenge.id(), ChallengeProgress.EMPTY);
                 String status = progress != null && progress.completed().contains(challenge.id()) ? "learned"
@@ -64,13 +72,11 @@ public final class MonarchDevelopment {
                         : description.benefit();
                 lines.add(description.name() + ": " + status + ". " + benefit);
             }
-        } else if (identity.equals("frost")) {
-            lines.add("Winter shatters after three confirmed exposure pulses. Heat, lost sight or leaving the field breaks that exposure. Your Ice mastery and native growth continue to strengthen this kit.");
-        } else if (identity.equals("iron_body")) {
-            lines.add("Rebuke spends a finite mitigation reserve and retaliates against nearby visible attackers. Your Strength mastery and native growth continue to strengthen your melee and manifestation.");
         }
         if (identity.equals("creation")) lines.add("Each workshop consumes one owned iron ingot; each guardian consumes two. Repairs and constructs never create replacement materials.");
         if (identity.equals("void")) lines.add("Use /huntermonarch routes to inspect and select owned locations. Sneak-cast to record a safe endpoint; cast normally to travel.");
+        if (identity.equals("frost")) lines.add("Guardian and pillars last only for their original cast. Pillars stay where Winter was cast; moving too far away, fire, destruction or losing the source ends their protection. No terrain blocks are changed.");
+        if (identity.equals("iron_body")) lines.add("Counters expire after three seconds, when the aggressor escapes sight or range, or when Rebuke ends or exhausts its original reserve. Rampart protects direct attacks; it does not redirect indirect projectiles.");
         return List.copyOf(lines);
     }
 }

@@ -62,6 +62,16 @@ public final class PowerMasteryEvents {
         };
         outcome(actor,target,source,kind,actual,true);
     }
+    /** Only a live paid Frost guardian can witness its own real summon damage. */
+    public static void frostGuardianDamage(LivingEntity actor,LivingEntity body,LivingEntity target,
+            PowerEngine.StepLease lease,double actual){
+        if(actor==null||body==null||target==null||lease==null||!Double.isFinite(actual)||actual<=0
+                ||!com.huntersandgates.monarch.MonarchTechniques.FROST_MANIFESTATION.equals(lease.abilityId())
+                ||!PowerRuntime.ownsPaidMonarchLease(actor,lease)
+                ||!com.huntersandgates.monarch.MonarchFrostState.ownsGuardian(actor,lease,body)
+                ||!NativeHunterAccess.isValidTarget(actor,target)||temporary(target))return;
+        outcome(actor,target,lease.abilityId(),Kind.SUMMON_ASSIST,actual,true);
+    }
     public static void control(LivingEntity actor,LivingEntity target,PowerEngine.StepLease lease,boolean changed){
         if(lease==null)return;
         com.huntersandgates.families.sans.JudgmentTrialEvidence.control(actor,target,lease,changed);
@@ -158,6 +168,8 @@ public final class PowerMasteryEvents {
         }
         challenges=com.huntersandgates.monarch.MonarchLineages.withCertificates(actor,ability.family(),challenges);
         challenges=com.huntersandgates.monarch.MonarchResearch.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchFrostDevelopment.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchIronDevelopment.withCertificates(actor,ability.family(),challenges);
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;
     }

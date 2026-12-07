@@ -13,6 +13,25 @@ from monarch_evidence_fixtures import add_npc_gallery,lineages,materials,routes
 
 
 class FamilyClientProbeTests(unittest.TestCase):
+    def test_frost_and_iron_baseline_stays_unearned_while_advanced_setup_is_explicit(self):
+        catalog={'abilities':[{'id':key} for key in ('monarch_frost_domain','monarch_frost_manifestation',
+                                                   'monarch_iron_rebuke','monarch_iron_manifestation')]}
+        self.assertEqual(lineages(catalog),{})
+        verify_lineage_fixtures(catalog,{})
+        advanced=lineages(catalog,advanced=True)
+        verify_lineage_fixtures(catalog,advanced,advanced=True)
+        with self.assertRaises(ValueError):verify_lineage_fixtures(catalog,advanced)
+        with self.assertRaises(ValueError):verify_lineage_fixtures(catalog,{},advanced=True)
+        for mutate in (
+            lambda e:e['monarch_frost_domain']['certificate_ids'].pop(),
+            lambda e:e['monarch_iron_rebuke'].update(progression_playthrough=True),
+            lambda e:e['monarch_iron_manifestation'].update(authenticated_identity=False),
+            lambda e:e['monarch_frost_manifestation'].update(original_portfolio_restored_on_close=False),
+        ):
+            changed=deepcopy(advanced);mutate(changed)
+            with self.subTest(changed=changed),self.assertRaises(ValueError):
+                verify_lineage_fixtures(catalog,changed,advanced=True)
+
     def test_void_placement_receipt_cannot_claim_a_route_travel_playthrough(self):
         catalog={'abilities':[{'id':'monarch_void_route'}]};valid=routes(catalog)
         verify_route_fixtures(catalog,valid)

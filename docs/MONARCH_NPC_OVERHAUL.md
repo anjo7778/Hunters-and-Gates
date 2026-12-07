@@ -10,10 +10,12 @@ supersedes new development of the old 74-family catalogue. Existing identifiers,
 earned abilities, ownership, mastery and saves remain compatibility inputs.
 The other power workers and independent city/economy branches remain intact.
 
-The branch now implements core techniques and authentic NPC ascension for all
-nine identities. This is a playable core overhaul, not a measured claim of
-endgame parity with Shadow or a completed release. Persistent refinements,
-world integration and acceptance limits are distinguished below.
+The branch implements core techniques and authentic NPC ascension for all nine
+identities. The continuation adds earned Frost guardians/fortifications and Iron
+Body counter/protection refinements through the existing casts. This is a
+playable implementation, not a measured claim of endgame parity with Shadow or
+a completed release. Source-specific verification, larger army development and
+world integration remain distinguished below.
 
 ## World rules
 
@@ -115,17 +117,17 @@ player-exclusive family rule remains enforced.
 
 | Technique | Actual runtime behavior |
 | --- | --- |
-| Winter Sovereignty | A finite seven-block field targets at most eight visible hostiles. Three confirmed damage pulses shatter a target; heat or lost exposure breaks the sequence. Slowness uses owned effect cleanup. No terrain is changed. |
-| Frost Monarch Manifestation | Temporary native movement, armor, melee and knockback modifiers, with a native resistance effect and an ice mantle. |
-| Iron Monarch Rebuke | A finite 36-point mitigation reserve absorbs at most 65% of each incoming hit. Half of the blocked amount retaliates only against a valid attacker within five visible blocks. The reserve cannot recharge during the cast. |
+| Winter Sovereignty | A finite seven-block field targets at most eight visible hostiles. Three confirmed damage pulses shatter a target; heat or lost exposure breaks the sequence. Learned Cold Bastion can raise three attackable ice pillars. No terrain is changed. |
+| Frost Monarch Manifestation | Temporary native movement, armor, melee and knockback modifiers, with a native resistance effect and an ice mantle. Learned Winter Guardian adds one finite attackable ice body to the same paid cast. |
+| Iron Monarch Rebuke | A finite 36-point mitigation reserve absorbs at most 65% of each incoming hit. Half of the blocked amount retaliates only against a valid attacker within five visible blocks. Earned counters and positioned ally protection use that same finite source; its reserve never recharges. |
 | Iron Body Manifestation | Temporary native melee, armor and knockback modifiers with a distinct mantle; the original weapon moveset remains in use. |
 
 All four techniques require the exact authenticated Monarch identity and earned
 Master mastery on every cast and delayed lease. They use the existing native
 player mana or Society fatigue, cooldowns, tactical window, targeting and shared
-effect budgets. Ordinary family holders cannot use them. These are working
-initial kits, not a claim that Frost fortifications/guardians, full Iron Body
-development or measured Shadow parity are finished.
+effect budgets. Ordinary family holders cannot use them. The following refinements deepen these
+existing techniques without adding another cast list or changing their native
+resource prices, cooldowns or lifetime. Measured Shadow parity remains unproven.
 
 Iron Body is registered as a real contributed player Vessel. Its native
 selection requires System level 100, earned Master Super Strength and the
@@ -133,6 +135,66 @@ original native Job Change eligibility. A one-use scope protects the actual
 native assignment; direct assignment, creative/free and operator-opened
 selection cannot manufacture the job. Frost retains native Sillad selection;
 its added techniques require owned Master Ice and native System level 100.
+
+### Earned Frost and Iron Body refinements
+
+The continuation after the verified core checkpoint adds five optional
+certificates inside the original Ice and Super Strength portfolios. They require
+authenticated Monarch ownership, earned/effective Master, permitted progression,
+under-pressure outcomes and the exact paid native source. Direct engine execution
+without a native payment cannot earn these records or fund the new mechanics.
+The shared distinct-target/encounter filters remain authoritative. No new XP,
+ability IDs, player animation system or ordinary Master requirement is introduced.
+
+| Certificate | Earned through | Result |
+| --- | --- | --- |
+| Winter Guardian | Nine confirmed Winter-domain outcomes; at least three opponents and three encounters | A later paid manifestation can deploy one 32-health ice guardian for the original cast lifetime. |
+| Cold Bastion | After Guardian, six actual guardian damage outcomes; at least three opponents and three encounters | A later paid Winter domain can deploy three anchored, 16-health ice pillars. |
+| Tempered Counter | Six actual Rebuke guard outcomes; at least three opponents and two encounters | Store a short counter against the responsible attacker, then spend it through a confirmed native melee hit. |
+| Living Rampart | Six useful native melee hits while manifested; at least three opponents and two encounters | Interpose between a nearby ally and a direct attacker to spend the existing Rebuke reserve protecting that ally. |
+| Breach Counter | After Counter and Rampart, six actual ally-protection outcomes; at least three opponents and two encounters | A successful charged native melee hit can distribute its finite stored impact across at most two other nearby visible hostiles. |
+
+Frost's guardian is a real temporary native-health body with a visible ice model.
+It uses loaded collision-safe movement, an ordinary attack cadence and bounded
+native target selection. Its actual damage is attributed as summon assistance,
+not as the owner's melee. Fire disables its attacks and deals doubled native fire
+damage. Unsafe, occupied or unbudgeted deployment locations create no body.
+
+Cold Bastion pillars occupy the visible attackable space and remain anchored at
+the cast location. A crossing hostile attack can spend actual pillar health to
+prevent at most 75% of that hit, capped at eight points per interception. Native
+immunity frames and incoming-damage cancellation remain intact: protection cannot
+claim health that was not actually spent. Flanking, heat, destruction, losing the
+source and leaving its leash provide counterplay. There are no terrain writes,
+free replacement blocks, item drops or permanent constructs. The bodies share
+existing owner/regional construct limits and tournament restrictions.
+
+Iron's new responses do not replenish the original 36-point reserve. Rampart
+requires actual body interposition within four blocks of an ally and protects
+at most 35% of a direct attack. Indirect projectiles and flanking bypass it; one
+external intercession is considered per incoming hit. Ordinary self-defense can
+still apply to the remaining damage under its original rules.
+
+Tempered Counter stores 25% of genuinely prevented hostile harm, with a maximum
+of six impact for one aggressor, nine across the whole cast, and four tracked
+aggressors. A confirmed direct native melee hit against the same visible attacker
+within five blocks spends that receipt once on native knockback. The original
+Epic Fight/WoM weapon attack remains intact. Breach divides at most six of that
+stored impact between two secondary hostiles within three blocks; it does not
+add another hit to the primary target or reset immunity frames. Secondary waves
+cannot recursively fund further counters or protection certificates.
+
+Unused counters expire after 60 normal ticks, escape from range/sight, source
+cleanup, or reserve exhaustion. Consumption and expiry never refund the cast's
+impact budget. Learned certificates persist with the original portfolio; live
+bodies, counter receipts and protection do not survive their original source.
+`/huntermonarch development` and authenticated NPC inspection explain the saved
+requirements and actual benefits.
+
+The focused verification below must distinguish supplied Master/native identity
+or completed-certificate setup from outcomes earned during the run. The first
+Guardian-unlock scenario is scoped to this specialization journey; it does not
+claim a complete new-player awakening-to-endgame playthrough.
 
 ### Remaining Monarch core techniques
 
@@ -350,9 +412,11 @@ Before a complete release:
   NPC-only Shadow adapters require real NPC receipts and rendered NPC bodies;
   they cannot be substituted with player casts or a skipped-case claim.
 - Extend the core kits into the full accepted endgame design: large army
-  development, Frost guardians/fortifications, further Iron Body refinements,
-  individual later trials and every proposed Authority. Current bounded cohorts
-  and optional certificates do not claim to complete those systems. Preserve
+  development, individual later trials and every proposed Authority. Frost now
+  has a bounded guardian/fortification loop, and Iron has earned counter and ally
+  protection refinements; those do not establish full-scale armies or measured
+  endgame balance. Current cohorts and optional certificates do not claim to
+  complete the later systems. Preserve
   Judgment's unavailable roots until their real prerequisites exist.
 - Verify save/rejoin/death/dismissal, friendly-fire policy, native resources,
   finite active work and actual native Epic Fight/WoM presentation.
@@ -364,6 +428,10 @@ changed by this candidate. Test receipts below must distinguish baseline,
 working-tree, exact-commit and full-release evidence.
 
 ### Verified nine-Monarch core implementation
+
+This is the earlier core checkpoint, published as `928a78eb`. The later Frost
+and Iron continuation changes runtime inputs and requires its own verification;
+these historical results are not relabeled as tests of those changes.
 
 The completed local core gates are recorded in the
 [verification bundle](verification/monarch-npc-20261206/README.md) and its

@@ -9,8 +9,9 @@ powers and a small reusable ordinary-Hunter technique catalogue. Ordinary NPCs
 develop native mastery, professions, equipment and teamwork within earned power;
 authenticated Monarchs can develop beyond ordinary limits. Existing native
 progression, ownership, payments, combat and world-simulation owners remain in
-charge. The branch implements all nine core kits and earned NPC ascension. The linked
-acceptance record separates that work from later Authorities, larger armies,
+charge. The branch implements all nine core kits and earned NPC ascension, with
+earned Frost guardians/fortifications and Iron Body counter/protection refinements
+in the continuation. The linked acceptance record separates that work from later Authorities, larger armies,
 world integration and measured endgame parity. Other historical
 phase records below retain their original evidence and future exclusions.
 

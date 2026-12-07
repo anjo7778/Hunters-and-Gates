@@ -17,5 +17,6 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "uncommon"
-  }
+  },
+  "client_test_provider": "com.huntersandgates.families.super_strength.clienttest.MonarchIronClientProbe"
 }

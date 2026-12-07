@@ -1,6 +1,8 @@
 package com.huntersandgates.test.monarch;
 
 import com.huntersandgates.monarch.MonarchLineages;
+import com.huntersandgates.monarch.MonarchFrostDevelopment;
+import com.huntersandgates.monarch.MonarchIronDevelopment;
 import com.huntersandgates.monarch.MonarchNativeAccess;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.policy.PowerMastery;
@@ -27,14 +29,36 @@ public final class MonarchLineageFixture {
     private MonarchLineageFixture() {}
 
     public static Scope prepare(LivingEntity actor, String abilityId) {
-        var identity = MonarchTechniques.requiredIdentity(abilityId).orElse(null);
+        return prepare(actor, abilityId, false);
+    }
+
+    /** Explicit effect/render fixture only. Baseline and real earning scenarios must use prepare or no certificate fixture. */
+    public static Scope prepareAdvanced(LivingEntity actor, String abilityId) {
+        return prepare(actor, abilityId, true);
+    }
+
+    private record Certificates(String family, List<String> ids) {}
+
+    private static Certificates certificates(String identity, boolean advanced) {
+        if (advanced && "frost".equals(identity)) return new Certificates("ice",
+                List.of(MonarchFrostDevelopment.GUARDIANS, MonarchFrostDevelopment.BASTION).stream().sorted().toList());
+        if (advanced && "iron_body".equals(identity)) return new Certificates("super_strength",
+                List.of(MonarchIronDevelopment.TEMPERED_COUNTER, MonarchIronDevelopment.LIVING_RAMPART,
+                        MonarchIronDevelopment.BREACH_COUNTER).stream().sorted().toList());
         var definitions = MonarchLineages.certificates().stream().filter(c -> c.monarch().equals(identity)).toList();
-        var scope = new Scope(actor, identity, definitions.stream().map(c -> c.challenge().id()).sorted().toList());
-        if (definitions.isEmpty()) return scope;
+        return new Certificates(definitions.isEmpty() ? "" : definitions.getFirst().family(),
+                definitions.stream().map(c -> c.challenge().id()).sorted().toList());
+    }
+
+    private static Scope prepare(LivingEntity actor, String abilityId, boolean advanced) {
+        var identity = MonarchTechniques.requiredIdentity(abilityId).orElse(null);
+        var definitions = certificates(identity, advanced);
+        var scope = new Scope(actor, identity, definitions.ids());
+        if (definitions.ids().isEmpty()) return scope;
         if (actor.getServer() == null || !actor.getServer().isSameThread()
                 || !MonarchNativeAccess.identity(actor).filter(identity::equals).isPresent())
             throw new AssertionError("Lineage setup requires prior genuine native Monarch qualification");
-        String family = definitions.getFirst().family();
+        String family = definitions.family();
         var portfolio = PowerProgression.get(actor).orElseThrow();
         var original = portfolio.families().get(family);
         if (original == null || original.earned().ordinal() < PowerMastery.MASTER.ordinal()
@@ -48,7 +72,8 @@ public final class MonarchLineageFixture {
         var next = portfolio.progress(family, supplied);
         boolean changed = actor instanceof ServerPlayer player ? PowerProgression.updatePlayer(player, portfolio.revision(), next)
                 : actor instanceof HunterEntity hunter && SocietyPowerAccess.updatePortfolio(hunter, portfolio.revision(), next);
-        if (!changed || scope.certificates.stream().anyMatch(id -> !MonarchLineages.has(actor, id))) {
+        if (!changed || !PowerProgression.get(actor).map(p -> p.families().get(family))
+                .map(p -> p.completed().containsAll(scope.certificates)).orElse(false)) {
             scope.close();
             throw new AssertionError("Synthetic earned lineage setup did not commit through the actual individual portfolio owner");
         }

@@ -68,6 +68,13 @@ LINEAGE_CERTIFICATES = {
     "judgment": ["monarch_judgment_discipline", "monarch_judgment_guard", "monarch_judgment_verdict"],
 }
 
+# Explicit advanced effect/render setup only. Ordinary family matrices retain
+# their unearned Frost/Iron baseline; real earning scenarios supply no certificates.
+MONARCH_DEVELOPMENT_CERTIFICATES = {
+    "frost": ["monarch_frost_bastion", "monarch_frost_guardians"],
+    "iron_body": ["monarch_iron_breach_counter", "monarch_iron_living_rampart", "monarch_iron_tempered_counter"],
+}
+
 CREATION_MATERIAL_COSTS = {"monarch_creation_workshop": 1, "monarch_creation_construct": 2}
 
 
@@ -98,15 +105,16 @@ def verify_material_fixtures(catalog, fixtures, *, npc=False):
             raise ValueError("Creation materials must debit their exact original owner without a cast refill: "+key)
 
 
-def verify_lineage_fixtures(catalog, fixtures):
+def verify_lineage_fixtures(catalog, fixtures, *, advanced=False):
+    certificates = LINEAGE_CERTIFICATES | (MONARCH_DEVELOPMENT_CERTIFICATES if advanced else {})
     ids = {ability['id'] for ability in catalog['abilities']}
     required = {key: monarch for key, monarch in MONARCH_QUALIFICATION_ROOTS.items()
-                if key in ids and monarch in LINEAGE_CERTIFICATES}
+                if key in ids and monarch in certificates}
     if type(fixtures) is not dict or set(fixtures) != set(required):
         raise ValueError("Monarch lineage gameplay requires exact declared earned-certificate fixtures.")
     for key, monarch in required.items():
         expected = {"setup": "synthetic_earned_certificates", "progression_playthrough": False,
-                    "monarch_id": monarch, "certificate_ids": LINEAGE_CERTIFICATES[monarch],
+                    "monarch_id": monarch, "certificate_ids": certificates[monarch],
                     "authenticated_identity": True, "original_portfolio_restored_on_close": True}
         receipt = fixtures[key]
         if type(receipt) is not dict or set(receipt) != set(expected) or any(

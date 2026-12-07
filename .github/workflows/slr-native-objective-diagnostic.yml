@@ -10,14 +10,14 @@ permissions:
 
 jobs:
   native:
-    # Three independent full baseline/candidate runs observe the original failure.
-    # This diagnostic branch does not replace the eleven compatibility gates.
+    # One fresh scheduling probe after the three-probe run received no runner.
+    # The original queued run remains recorded; the eleven compatibility gates are unchanged.
     if: github.ref == 'refs/heads/checkpoint/slr-native-objective-diagnostic-20261207'
     strategy:
       fail-fast: false
       matrix:
         profile: [auras]
-        probe: [1, 2, 3]
+        probe: [4]
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
@@ -50,14 +50,14 @@ jobs:
         if: matrix.profile == 'hunterlife' || matrix.profile == 'both'
         run: python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
       - name: Complete JVM suite including optional Aura controls
-        if: matrix.profile == 'auras' && matrix.probe == 1
+        if: matrix.profile == 'auras'
         working-directory: addon
         run: |
           ./gradlew --no-daemon --no-parallel --max-workers=2 \
             "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" \
             -PfullPackRuntime=true :test
       - name: Build and inspect exact compatibility candidate archive
-        if: matrix.profile == 'auras' && matrix.probe == 1
+        if: matrix.profile == 'auras'
         env:
           JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
         run: |
@@ -178,4 +178,3 @@ jobs:
             addon/build/slr-addon-gametest-*/hunterlife-mca-policy*.json
             addon/build/slr-addon-gametest-*/config/mca.json
           if-no-files-found: warn
-

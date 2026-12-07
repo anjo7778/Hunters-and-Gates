@@ -223,7 +223,11 @@ jobs:
         run: python tools/collect_addon_results.py
       - name: Package verified first-party addon and checksums
         id: release-bundle
-        run: python tools/publish_power_release.py package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/powers
+          python tools/publish_power_release.py package 2>&1 | tee test-results/powers/package.log
       - name: Upload addon
         id: addon-artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

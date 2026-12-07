@@ -155,6 +155,37 @@ public final class CityDevelopment {
         if(project.worker!=null){var worker=state.civilian(project.worker);if(worker!=null){worker.lastRoutineSlot=-1;if(worker.trip==null)worker.destination="";}}
         project.worker=null;state.changed();
     }
+    /** Yield only idle-handed source attendance to a fully supplied original
+     * hardware repair. Both existing assignment owners change together; the
+     * repair reservation prevents ordinary development from reacquiring this
+     * engineer until repair releases it. Project and material custody stay put. */
+    static Civilian yieldForWorkshopAssetRepair(ServerLevel level,CityLifeState state,RepairJob job,Business company){
+        var source=MunicipalWorkshopAssets.readyWork(level,state,job,company);
+        if(source==null)return null;
+        for(var project:state.developments()){
+            if(project.commissioned||project.worker==null||!source.id().equals(project.supplier)
+                    ||project.cargoCount!=0||!project.cargoItem.isEmpty()||project.cargoReturn)continue;
+            var target=InfrastructureServer.facility(level,project.facility).orElse(null);
+            if(target==null||!target.municipalDevelopmentLot())continue;
+            var steps=DevelopmentBlueprint.steps(target);int index=workIndex(project);
+            if(project.steps!=steps.size()||index<0||index>=steps.size())continue;
+            var worker=state.civilian(project.worker);
+            if(!eligible(state,worker,company)||worker.trip!=null||!worker.destination.isEmpty()
+                    ||worker.routine!=Routine.WORKING||!source.id().equals(worker.location)
+                    ||state.developments().stream().anyMatch(other->other!=project&&worker.id.equals(other.worker)))continue;
+            var body=CityLifeService.transitBody(level,worker.id);
+            if(body==null||level.getEntity(worker.id)!=body
+                    ||!CityRepairCrew.present(level,body,source,MunicipalRepairSupply.locker(source))
+                        &&!CityRepairCrew.present(level,body,source,MunicipalRepairProduction.bench(source))
+                        &&!CityRepairCrew.present(level,body,source,MunicipalOreYard.furnace(source)))continue;
+            project.worker=null;
+            job.repairWorker=worker.id;
+            worker.lastRoutineSlot=-1;changed(level,state);
+            DevelopmentFloorApproach.clear(body);body.getNavigation().stop();
+            return worker;
+        }
+        return null;
+    }
     static boolean duty(ServerLevel level,CityLifeState state,Civilian worker){
         if(state.reconstructionCommit)return assigned(state,worker);
         if(!assigned(state,worker))return false;
@@ -217,11 +248,12 @@ public final class CityDevelopment {
         if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString())){DevelopmentFloorApproach.clear(body);return true;}
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,step.position())&&clearsWork(body.getBoundingBox(),step)){
-            // Keep an actual jump under native movement ownership. A body
-            // already stationary on supported ground also admits the
-            // existing positioned component before its first physics tick.
-            if(!body.onGround()&&(Math.abs(body.getY()-body.getBlockY())>=.01||body.getDeltaMovement().lengthSqr()!=0
-                    ||!CityLifeService.safeSpawn(level,body.blockPosition(),body)))return true;
+            // Native onGround can still describe the preceding vertical
+            // collision after horizontal movement has cleared a ledge. Paid
+            // work requires a real current footprint contact as well. Keep
+            // the stationary supported pre-physics component allowance.
+            if(!actualFootContact(level,body)||!body.onGround()&&(Math.abs(body.getY()-body.getBlockY())>=.01
+                    ||body.getDeltaMovement().lengthSqr()!=0||!CityLifeService.safeSpawn(level,body.blockPosition(),body)))return true;
             DevelopmentFloorApproach.clear(body);
             body.getNavigation().stop();body.getLookControl().setLookAt(step.position().getX()+.5,step.position().getY()+.5,step.position().getZ()+.5);
             long tick=level.getGameTime();var company=state.business(source.id());
@@ -371,9 +403,13 @@ public final class CityDevelopment {
         if(reconsider){
             BlockPos best=workStance(level,body,target,block,step);
             if(best!=null){
-                if(approach!=null)approach.finishAt(best);
+                // Direct admission must belong to the same transient intent
+                // as intermediate approaches. Otherwise the next update
+                // searches again even while its valid native route is active.
+                if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
+                approach.finishAt(best);
                 if(travelToWork(level,body,best))return;
-                if(approach!=null)approach.invalidate();
+                approach.invalidate();
             }
         }
         if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
@@ -440,6 +476,19 @@ public final class CityDevelopment {
                 if(direct!=null&&exactPath(direct,exit)&&supportedPath(level,body,direct)){
                     approach.finishAt(exit);
                     if(travelToWork(level,body,exit))return true;
+                    approach.invalidate();
+                }
+            }
+            // A rejected long shortcut cannot strand an already supported
+            // body one block above this floor. Select only an adjacent clear
+            // landing connected to the same original exit, then let native
+            // navigation perform the actual descent before floor routing.
+            double drop=body.getY()-(site.groundY()+1);
+            if(drop>.01&&drop<=1&&actualFootContact(level,body)){
+                var landing=approach.landing(level,body,List.of(exit),path->supportedPath(level,body,path));
+                if(landing!=null){
+                    approach.finishAt(landing);
+                    if(travelToWork(level,body,landing))return true;
                     approach.invalidate();
                 }
             }
@@ -553,9 +602,31 @@ public final class CityDevelopment {
         // that its destination requires; no substitute terrain is created.
         // Keep the current transition's predecessor, but do not let retired
         // nodes behind the body hold a route after later construction there.
-        for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++)
-            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)
-                    &&(i!=0||!occupiedPathStart(level,body,path)))return false;
+        boolean occupiedStart=false;
+        for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++){
+            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)){
+                if(i!=0||!occupiedPathStart(level,body,path))return false;
+                occupiedStart=true;
+            }
+        }
+        // Two clear native door nodes can still be separated by an open
+        // panel. Reject that blocked cardinal translation so the existing
+        // stance owner can reconsider its retained endpoint. Diagonal native
+        // sliding and height changes keep their original admission rules.
+        for(int i=Math.max(1,path.getNextNodeIndex());i<path.getNodeCount();i++){
+            var from=path.getNode(i-1).asBlockPos();var to=path.getNode(i).asBlockPos();
+            int dx=to.getX()-from.getX(),dz=to.getZ()-from.getZ();
+            if(from.getY()!=to.getY()||Math.abs(dx)+Math.abs(dz)!=1)continue;
+            // The actual first departure may be above its nominal node,
+            // including an already admitted bed or stair contact. Do not
+            // project that body down into its supporting native collision.
+            if(i==1&&(occupiedStart||Math.abs(body.getY()-from.getY())>=.01))continue;
+            var swept=bodyBoxAt(body,from).expandTowards(dx,0,dz);
+            for(int x=Math.floorDiv((int)Math.floor(swept.minX),16);x<=Math.floorDiv((int)Math.floor(swept.maxX),16);x++)
+                for(int z=Math.floorDiv((int)Math.floor(swept.minZ),16);z<=Math.floorDiv((int)Math.floor(swept.maxZ),16);z++)
+                    if(!level.hasChunk(x,z))return false;
+            if(!level.noCollision(body,swept))return false;
+        }
         return true;
     }
     /** Native navigation may choose a stair corner already supporting this
@@ -565,7 +636,8 @@ public final class CityDevelopment {
     private static boolean occupiedPathStart(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
         if(!body.onGround()||path.getNodeCount()<2||path.getNextNodeIndex()>1)return false;
         var first=path.getNode(0).asBlockPos();var next=path.getNode(1).asBlockPos();
-        if(Math.abs(body.getY()-first.getY())>=.01||next.getY()>first.getY()||first.getY()-next.getY()>1
+        if(Math.abs(body.getY()-first.getY())>=.01)return fractionalPathStart(level,body,first,next);
+        if(next.getY()>first.getY()||first.getY()-next.getY()>1
                 ||Math.abs(first.getX()-next.getX())>1||Math.abs(first.getZ()-next.getZ())>1
                 ||!CityLifeService.safeSpawn(level,next,body))return false;
         var actual=body.getBoundingBox();var support=first.below();
@@ -601,6 +673,57 @@ public final class CityDevelopment {
             for(var local:shape.toAabbs()){
                 var contact=local.move(at);
                 if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                        &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
+            }
+        }
+        return false;
+    }
+    /** A native path stores integer node heights, while a bed can support the
+     * original body at a fractional height beside that node. Admit only that
+     * already occupied contact and a clear downward departure to a fully safe
+     * next node. All later nodes retain supportedPath's ordinary admission. */
+    private static boolean fractionalPathStart(ServerLevel level,Villager body,BlockPos first,BlockPos next){
+        double feet=body.getY(),drop=feet-next.getY();
+        int floor=(int)Math.floor(feet);
+        if(feet-floor<.01||feet-floor>.99||(first.getY()!=floor&&first.getY()!=floor+1)
+                ||drop<=0||drop>1||next.getY()>first.getY()||first.getY()-next.getY()>1
+                ||Math.abs(first.getX()-next.getX())>1||Math.abs(first.getZ()-next.getZ())>1
+                ||!CityLifeService.safeSpawn(level,next,body))return false;
+        var actual=body.getBoundingBox();
+        if(actual.maxX<=first.getX()||actual.minX>=first.getX()+1
+                ||actual.maxZ<=first.getZ()||actual.minZ>=first.getZ()+1)return false;
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return false;
+        var destination=Vec3.atBottomCenterOf(next);var delta=destination.subtract(body.position());
+        var centered=actual.move(first.getX()+.5-body.getX(),0,first.getZ()+.5-body.getZ());
+        var horizontal=actual.expandTowards(delta.x,0,delta.z);
+        var descent=actual.move(delta.x,0,delta.z).expandTowards(0,delta.y,0);
+        var area=horizontal.minmax(descent).minmax(centered);
+        for(int x=Math.floorDiv((int)Math.floor(area.minX),16);x<=Math.floorDiv((int)Math.floor(area.maxX),16);x++)
+            for(int z=Math.floorDiv((int)Math.floor(area.minZ),16);z<=Math.floorDiv((int)Math.floor(area.maxZ),16);z++)
+                if(!level.hasChunk(x,z))return false;
+        for(var space:List.of(actual,centered,horizontal,descent))
+            if(!level.noCollision(body,space)||level.containsAnyLiquid(space)
+                    ||!level.getEntities(body,space,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        return actualFootContact(level,body);
+    }
+    /** Read only the loaded collision tops beneath this actual small body.
+     * A stale native grounding flag cannot replace the missing surface. */
+    private static boolean actualFootContact(ServerLevel level,Villager body){
+        var actual=body.getBoundingBox();double feet=body.getY();
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return false;
+        int supportY=(int)Math.floor(feet-1.0e-7);
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)
+            if(!level.hasChunkAt(new BlockPos(x,supportY,z)))return false;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            var at=new BlockPos(x,supportY,z);
+            var shape=level.getBlockState(at).getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+            for(var local:shape.toAabbs()){
+                var contact=local.move(at);
+                if(Math.abs(contact.maxY-feet)<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
                         &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
             }
         }

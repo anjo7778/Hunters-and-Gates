@@ -43,10 +43,14 @@ public final class NativeSocietyDevelopmentOwnCellGameTests {
     public static void otherOccupantAndUnsafeStanceKeepOriginalMaterialAndWriterGuards(GameTestHelper helper)throws Exception{
         new Work(helper,true).start();
     }
+    @GameTest(template="empty",batch="huntersgates_development_direct_stance53",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+201)
+    public static void firstDirectWorkStanceRetainsOriginalNativeIntent(GameTestHelper helper)throws Exception{
+        new Work(helper,false,true).start();
+    }
     private static final class Work implements AutoCloseable {
         static final int PREFIX=53;
         final GameTestHelper helper;
-        final boolean foreign;
+        final boolean foreign,retainDirect;
         final AutoCloseable original;
         final ServerLevel level;
         final CityLifeState state;
@@ -70,8 +74,11 @@ public final class NativeSocietyDevelopmentOwnCellGameTests {
         long started=-1,joinedTick=-1,money,inflow,outflow,supplierValue;
         double walked,largestStep;
 
-        @SuppressWarnings("unchecked") Work(GameTestHelper helper,boolean foreign)throws Exception{
-            this.helper=helper;this.foreign=foreign;
+        Work(GameTestHelper helper,boolean foreign)throws Exception{
+            this(helper,foreign,false);
+        }
+        @SuppressWarnings("unchecked") Work(GameTestHelper helper,boolean foreign,boolean retainDirect)throws Exception{
+            this.helper=helper;this.foreign=foreign;this.retainDirect=retainDirect;
             var type=Class.forName(NativeSocietyDevelopmentRaisedReturnDiagnosticGameTests.class.getName()+"$Work");
             var constructor=type.getDeclaredConstructor(GameTestHelper.class);constructor.setAccessible(true);
             original=(AutoCloseable)constructor.newInstance(helper);
@@ -110,7 +117,7 @@ public final class NativeSocietyDevelopmentOwnCellGameTests {
             }catch(Exception|Error failure){original.close();throw failure;}
         }
         void start(){
-            NativeFixtureReadiness.run(helper,foreign?"development_foreign_cell53":"development_own_cell53",
+            NativeFixtureReadiness.run(helper,retainDirect?"development_direct_stance53":foreign?"development_foreign_cell53":"development_own_cell53",
                     ()->NativeFixtureReadiness.ready(level,chunks,target.groundY()+1),200,
                     ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
         }
@@ -150,6 +157,10 @@ public final class NativeSocietyDevelopmentOwnCellGameTests {
                 helper.assertTrue(ownClear==foreign,"The positive hold is the original worker's own overlap; the negative hold belongs only to the other body");
                 admission.put("initial_own_clear",ownClear);admission.put("initial_native_writer_admitted",false);
                 if(foreign)checkStanceGuards();else checkOwnClearanceRoute();
+                if(retainDirect){
+                    checkDirectIntent();
+                    passed=true;observe("direct_intent_retained");writeReport();close();helper.succeed();return;
+                }
                 money=state.totalGold();inflow=state.externalInflow();outflow=state.externalOutflow();supplierValue=company.cash()+company.totalWages()+stockValue();
                 state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
                 joined=true;joinedTick=level.getGameTime();observe("joined_original_owner");return;
@@ -200,6 +211,36 @@ public final class NativeSocietyDevelopmentOwnCellGameTests {
                     "Read-only stance and native path queries do not install a route or move the original body");
             admission.put("clear_stance",selected.toShortString());admission.put("native_clear_route",path(route));
         }
+        /** Direct invocation is a bounded route-owner component only:
+         * no fixture hook, tick, position, payment or work step is advanced. */
+        private void checkDirectIntent()throws Exception{
+            var step=steps.get(PREFIX);
+            var owner=Class.forName("com.huntersandgates.citylife.DevelopmentFloorApproach");
+            var current=owner.getDeclaredMethod("current",Villager.class,Object.class,InfrastructurePlan.Facility.class,BlockPos.class);current.setAccessible(true);
+            var navigate=CityDevelopment.class.getDeclaredMethod("navigate",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class,Object.class,DevelopmentBlueprint.Step.class);navigate.setAccessible(true);
+            var clearIntent=owner.getDeclaredMethod("clear",Villager.class);clearIntent.setAccessible(true);
+            long total=state.totalGold();
+            helper.assertTrue(current.invoke(null,body,project,target,step.position())==null,"Initial direct work has no previously retained route intent");
+            try{
+                navigate.invoke(null,level,body,target,step.position(),project,step);
+                var intent=current.invoke(null,body,project,target,step.position());
+                helper.assertTrue(intent!=null,"The first admitted direct native work stance must retain its original project intent");
+                var destination=intent.getClass().getDeclaredMethod("destination");destination.setAccessible(true);
+                var selected=(BlockPos)destination.invoke(intent);
+                var route=body.getNavigation().getPath();
+                helper.assertTrue(selected!=null&&route!=null&&route.canReach()&&route.getTarget().equals(selected)
+                                &&route.getEndNode()!=null&&route.getEndNode().asBlockPos().equals(selected)
+                                &&(Boolean)supported.invoke(null,level,body,route),
+                        "Retained endpoint is backed by the actual exact supported native path");
+                navigate.invoke(null,level,body,target,step.position(),project,step);
+                helper.assertTrue(current.invoke(null,body,project,target,step.position())==intent&&selected.equals(destination.invoke(intent)),
+                        "A second update retains the same valid direct endpoint instead of replacing its route owner");
+                helper.assertTrue(body.position().equals(initial)&&project.cursor()==PREFIX&&cargo()==7&&remaining()==333
+                                &&project.escrow()==5340&&state.totalGold()==total&&materials().equals(initialMaterials),
+                        "Route ownership alone does not move the body or spend its original custody or labor");
+                admission.put("retained_direct_stance",selected.toShortString());
+            }finally{clearIntent.invoke(null,body);}
+        }
         @SuppressWarnings("unchecked") private void checkStanceGuards()throws Exception{
             var step=steps.get(PREFIX);var selected=(BlockPos)stance.invoke(null,level,body,target,step.position(),step);
             helper.assertTrue(selected!=null&&(Boolean)safe.invoke(null,level,selected,body)
@@ -242,10 +283,10 @@ public final class NativeSocietyDevelopmentOwnCellGameTests {
             if(early.size()<128)early.add(row);tail.addLast(row);while(tail.size()>32)tail.removeFirst();
         }
         private void writeReport()throws Exception{
-            if(receiptWritten)return;var report=new LinkedHashMap<String,Object>();report.put("scope","Finite declared53-prefix endpoint; original normal movement/work hooks; not a zero-prefix or source journey");
+            if(receiptWritten)return;var report=new LinkedHashMap<String,Object>();report.put("scope",retainDirect?"Finite declared53-prefix direct route-owner component; no movement or placement claimed":"Finite declared53-prefix endpoint; original normal movement/work hooks; not a zero-prefix or source journey");
             report.put("passed",passed);report.put("started",started);report.put("joined",joinedTick);report.put("initial",initial==null?List.of():vector(initial));report.put("worker",worker.id().toString());
             report.put("admission",admission);report.put("walked",walked);report.put("largest_step",largestStep);report.put("saw_native_movement_intent",sawNativeMovementIntent);report.put("early",early);report.put("tail",List.copyOf(tail));report.put("diagnostics",diagnostics());
-            var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("development-journey-evidence/"+(foreign?"foreign-cell53-guards.json":"own-cell53-movement.json"));
+            var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("development-journey-evidence/"+(retainDirect?"direct-stance53-intent.json":foreign?"foreign-cell53-guards.json":"own-cell53-movement.json"));
             Files.createDirectories(file.getParent());var encoded=new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n";
             helper.assertTrue(encoded.length()<=8*1024*1024,"The bounded original collision evidence fits its explicit receipt limit");Files.writeString(file,encoded,java.nio.file.StandardOpenOption.CREATE_NEW);receiptWritten=true;
         }

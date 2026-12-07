@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.citylife.*;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import java.lang.reflect.Method;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -15,13 +16,18 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -47,7 +53,7 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
     public static void constructionStanceRejectsPartialWallTopPathAndKeepsReachableFloor(GameTestHelper helper)throws Exception{
         new Work(helper).startStanceRegression();
     }
-    private static final class Work implements AutoCloseable {
+    static final class Work implements AutoCloseable {
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture fixture;
         final ServerLevel level;
@@ -67,6 +73,7 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
         long started=-1,lastPlacement=-1;
         int observedCursor;
         boolean closed;
+        MovementReceipt movementReceipt;
         Work(GameTestHelper helper)throws Exception{
             this.helper=helper;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;
             try{
@@ -133,6 +140,8 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             if(!level.getForcedChunks().contains(chunk.toLong())){level.setChunkForced(chunk.x,chunk.z,true);forced.add(chunk);}
         }
         void start(){
+            movementReceipt=new MovementReceipt(this,"upper-trim-native-walking.json",
+                    "Original 2400-tick forty-four-placement walk; paid prefix 153 and finite carried cargo 44 are fixture inputs");
             NativeFixtureReadiness.run(helper,"development_upper_trim_walk",()->NativeFixtureReadiness.ready(level,readiness,target.groundY()+1),2_400,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,
                     this::diagnostics);
@@ -269,7 +278,8 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             return path!=null&&path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null
                     &&path.getEndNode().asBlockPos().equals(destination);
         }
-        private String diagnostics(){
+        String diagnostics(){
+            if(movementReceipt!=null)movementReceipt.capture();
             var point=project.cursor()<steps.size()?steps.get(project.cursor()).position():null;
             var path=body==null?null:body.getNavigation().getPath();
             return NativeFixtureReadiness.describe(level,readiness,target.groundY()+1,setupStarted)+"/cursor="+project.cursor()+"/target="+point
@@ -293,6 +303,7 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                 lastPlacement=tick;observedCursor=project.cursor();
             }
             helper.assertTrue(fixture.state.totalGold()==money&&project.escrow()==escrow-(project.cursor()-first),"Every real movement/placement conserves original funds and exact work escrow");
+            if(movementReceipt!=null)movementReceipt.capture();
             if(project.cursor()<last)return;
             helper.assertTrue(project.cursor()==last&&body.position().distanceToSqr(initial)>16,"Native navigation actually carries the engineer away from the entrance through every original upper trim placement");
             for(var step:steps.subList(first,last))for(var cell:step.cells())helper.assertTrue(DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state()),"Every original upper trim cell exists after actual attended movement");
@@ -300,9 +311,93 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             close();helper.succeed();
         }
         @Override public void close(){
-            if(closed)return;closed=true;if(body!=null)body.discard();for(var chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);
-            if(observer!=null)observer.close();fixture.close();
+            if(closed)return;closed=true;
+            try{if(movementReceipt!=null)movementReceipt.write();}
+            finally{if(body!=null)body.discard();for(var chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);
+                if(observer!=null)observer.close();fixture.close();}
         }
+    }
+    /** Bounded observation only. It never asks for or installs a path, moves
+     * a body, changes an owner, or alters the original fixture's assertions. */
+    static final class MovementReceipt {
+        final Work work;
+        final String file;
+        final JsonObject report=new JsonObject();
+        final JsonArray first=new JsonArray(),placements=new JsonArray();
+        final ArrayDeque<JsonObject> tail=new ArrayDeque<>();
+        Vec3 previous;
+        long lastTick=-1,frames,blockedDoorCollisionTicks;
+        int lastCursor=-1;
+        double walked,largestStep;
+        MovementReceipt(Work work,String file,String scope){
+            this.work=work;this.file=file;report.addProperty("schema",1);report.addProperty("scope",scope);
+            report.addProperty("initial_cursor",work.project.cursor());report.addProperty("initial_escrow",work.project.escrow());
+        }
+        void capture(){
+            var body=work.body;long tick=work.level.getGameTime();if(body==null||tick==lastTick)return;lastTick=tick;frames++;
+            double step=previous==null?0:body.position().distanceTo(previous);previous=body.position();walked+=step;largestStep=Math.max(largestStep,step);
+            var row=new JsonObject();row.addProperty("tick",tick);row.addProperty("body_tick",body.tickCount);row.addProperty("cursor",work.project.cursor());
+            row.add("position",vector(body.position()));row.add("delta",vector(body.getDeltaMovement()));row.addProperty("observed_step",step);
+            row.add("body_box",box(body.getBoundingBox()));row.addProperty("on_ground",body.onGround());row.addProperty("horizontal_collision",body.horizontalCollision);
+            var navigation=body.getNavigation();var path=navigation.getPath();row.addProperty("navigation_done",navigation.isDone());
+            row.addProperty("native_cache_target",String.valueOf(navigation.getTargetPos()));row.add("path",pathSnapshot(path));
+            var move=body.getMoveControl();row.addProperty("move_has_wanted",move.hasWanted());row.addProperty("move_speed",move.getSpeedModifier());
+            row.add("move_wanted",vector(new Vec3(move.getWantedX(),move.getWantedY(),move.getWantedZ())));
+            row.addProperty("brain_walk_target",body.getBrain().getMemory(MemoryModuleType.WALK_TARGET)
+                    .map(w->w.getTarget().currentBlockPosition()+"/radius="+w.getCloseEnoughDist()+"/speed="+w.getSpeedModifier()).orElse("none"));
+            row.add("brain_path",pathSnapshot(body.getBrain().getMemory(MemoryModuleType.PATH).orElse(null)));
+            if(path!=null&&!path.isDone()){
+                var edge=sweep(work.level,body,body.position(),path.getNextEntityPos(body));row.add("actual_to_next_node_sweep",edge);
+                if(body.horizontalCollision&&edge.get("door_contacts").getAsInt()>0){
+                    blockedDoorCollisionTicks++;if(!report.has("first_blocked_door_collision"))report.add("first_blocked_door_collision",row.deepCopy());
+                }
+            }
+            if(first.size()<4)first.add(row);if(tail.size()==32)tail.removeFirst();tail.addLast(row);
+            if(lastCursor!=work.project.cursor()&&placements.size()<64)placements.add(row);lastCursor=work.project.cursor();
+        }
+        void write(){
+            capture();report.addProperty("observed_frames",frames);report.addProperty("final_cursor",work.project.cursor());
+            report.addProperty("final_escrow",work.project.escrow());report.addProperty("walked",walked);report.addProperty("largest_observed_step",largestStep);
+            report.addProperty("blocked_door_collision_ticks",blockedDoorCollisionTicks);report.add("first_frames",first);report.add("cursor_observations",placements);
+            var rows=new JsonArray();tail.forEach(rows::add);report.add("last_frames",rows);
+            var destination=work.level.getServer().getWorldPath(LevelResource.ROOT).resolve("development-journey-evidence").resolve(file);
+            try{java.nio.file.Files.createDirectories(destination.getParent());java.nio.file.Files.writeString(destination,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));}
+            catch(java.io.IOException failure){throw new IllegalStateException("Could not retain native trim movement evidence",failure);}
+        }
+        static JsonObject pathSnapshot(Path path){
+            var row=new JsonObject();row.addProperty("present",path!=null);if(path==null)return row;
+            row.addProperty("identity",System.identityHashCode(path));row.addProperty("target",String.valueOf(path.getTarget()));
+            row.addProperty("can_reach",path.canReach());row.addProperty("done",path.isDone());row.addProperty("next_node_index",path.getNextNodeIndex());
+            row.addProperty("node_count",path.getNodeCount());row.addProperty("all_nodes_recorded",path.getNodeCount()<=64);
+            var nodes=new JsonArray();for(int i=0;i<Math.min(64,path.getNodeCount());i++){
+                var node=new JsonObject();node.addProperty("position",path.getNode(i).asBlockPos().toString());node.addProperty("native_type",path.getNode(i).type.name());nodes.add(node);
+            }
+            row.add("nodes",nodes);return row;
+        }
+        /** The AABB is an exact translation sweep for cardinal same-height
+         * edges; for diagonal edges it is only a conservative diagnostic. */
+        static JsonObject sweep(ServerLevel level,Villager body,Vec3 from,Vec3 to){
+            var row=new JsonObject();row.add("from",vector(from));row.add("to",vector(to));row.addProperty("door_contacts",0);
+            var delta=to.subtract(from);boolean bounded=Math.abs(delta.y)<.01&&Math.abs(delta.x)<=4&&Math.abs(delta.z)<=4;
+            row.addProperty("bounded_same_height",bounded);if(!bounded)return row;
+            var swept=body.getBoundingBox().move(from.subtract(body.position())).expandTowards(delta);row.add("swept_box",box(swept));
+            row.addProperty("cardinal_translation",delta.x==0||delta.z==0);
+            var min=BlockPos.containing(swept.minX,swept.minY,swept.minZ);var max=BlockPos.containing(swept.maxX,swept.maxY,swept.maxZ);
+            boolean loaded=true;for(var at:BlockPos.betweenClosed(min,max))if(!level.hasChunkAt(at)){loaded=false;break;}
+            row.addProperty("loaded",loaded);if(!loaded)return row;
+            row.addProperty("collision_clear",level.noCollision(body,swept));var contacts=new JsonArray();int doors=0,total=0;
+            for(var at:BlockPos.betweenClosed(min,max)){
+                var state=level.getBlockState(at);
+                for(var local:state.getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(body)).toAabbs()){
+                    var collision=local.move(at);if(!collision.intersects(swept))continue;total++;if(state.getBlock() instanceof DoorBlock)doors++;
+                    if(contacts.size()<8){var contact=new JsonObject();contact.addProperty("block",at.toString());contact.addProperty("state",state.toString());contact.add("collision_box",box(collision));contacts.add(contact);}
+                }
+            }
+            row.addProperty("door_contacts",doors);row.addProperty("block_collision_contacts",total);row.add("first_block_contacts",contacts);
+            row.addProperty("all_block_contacts_recorded",total<=8);return row;
+        }
+        static JsonArray vector(Vec3 value){var row=new JsonArray();row.add(value.x);row.add(value.y);row.add(value.z);return row;}
+        private static JsonArray box(AABB value){var row=new JsonArray();for(double n:new double[]{value.minX,value.minY,value.minZ,value.maxX,value.maxY,value.maxZ})row.add(n);return row;}
     }
     private static InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z,String template){
         var box=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);

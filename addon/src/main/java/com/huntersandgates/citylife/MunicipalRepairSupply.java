@@ -58,8 +58,9 @@ public final class MunicipalRepairSupply {
     }
     /** Every recorded repair in the supplied structural cohort must resolve
      * a finite material. Unsupported records must never use the legacy branch. */
-    static boolean required(InfrastructurePlan.Facility f,BlockPos pos){return f.municipalStructuralRepairPilot()||expected(f,pos)!=null;}
+    static boolean required(InfrastructurePlan.Facility f,BlockPos pos){return f.municipalStructuralRepairPilot()||expected(f,pos)!=null||MunicipalWorkshopAssets.cell(f,pos);}
     static Required requiredItem(InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
+        if(MunicipalWorkshopAssets.cell(f,pos))return MunicipalWorkshopAssets.required(f,pos,original);
         if(original==null||original.isAir()||original.hasBlockEntity()||!original.getFluidState().isEmpty())return null;
         Block expected=expected(f,pos);
         if(expected==null&&!f.municipalStructuralRepairPilot())return null;

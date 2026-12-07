@@ -1,0 +1,178 @@
+# Original public workshop hardware repair
+
+## Scope and admission
+
+The source adds bounded material-backed replacement of the municipal supplier's
+original crafting table and furnace. It uses the existing `RepairJob`, actual
+public stock barrel, repair crew, native placement writer, one-gold work fee and
+ordinary wage owner. It adds no ledger, cargo type, production recipe, material
+source, currency, price or clock.
+
+The explicit template policy is `modern_furnished_v5_workshop_assets`. The real
+fresh-authorized branch in `InfrastructureServer` calls
+`InfrastructurePlan.create(...existing owner capabilities...)
+.withWorkshopAssetRepair()` before the existing coastal and road admission.
+Only the already admitted rain-water supplier is enrolled. The new supplier
+inherits its existing repair-supply, ore, water and rain capabilities; it is not
+another structural-repair, procurement or power-pilot facility. Its native
+layout, original access points, rooms, site and stock owner remain unchanged.
+
+Existing planner overloads retain their previous policy choices. Reopening a
+world restores its exact saved template identities and fingerprint through
+`withSavedTemplatePolicies`; this feature does not migrate an existing finite
+or rain-water supplier. The separately owned Phase 6 industrial workshop
+machines, providers and scheduler are outside this change.
+
+The only newly admitted hardware cells are:
+
+| Asset | Original position | Finite repair input | Existing intake quote |
+| --- | --- | --- | ---: |
+| Crafting table | `minX + 9`, `groundY + 1`, `maxZ - 4` | One ordinary crafting-table item | 4 gold |
+| Furnace | `minX + 10`, `groundY + 1`, `minZ + 12` | One ordinary furnace item | 16 gold |
+
+Observation requires the actual template block at that cell, a bound original
+plan, the exact public country/city/workshop property, no renter and no lock.
+The original furnace may be lit when threatened, but its fixed facing must
+match the original template. Noncanonical furnaces, foreign blocks in these
+cells, private assets and the source barrel are not hardware repair records.
+
+## Material, work and native contents
+
+An ordinary explosion observation retains only the existing original block
+record. After the actual cell becomes loaded air, the repair consumes the exact
+default-component replacement item from the original source barrel. Modified
+items and raw ingredients cannot substitute for finished hardware. An eligible
+engineer must actually attend the site for automatic work, and the existing
+one-gold fee and wage are paid only after the native writer verifies success.
+The existing on-site sponsor path uses the same material and placement checks
+with its original player-wallet payment contract.
+
+The source barrel is also the worksite barrel. No material courier is created
+from the supplier to itself, and no supplier delivery sale is charged. For a
+currently missing recorded asset with no required stock, the existing public
+terminal can quote one ordinary finished hardware item held by a player. The
+ordinary live demand, distance, wallet, treasury reserve, capacity and custody
+checks still govern the actual sale. The crafting table uses the existing
+repair-intake quote; the furnace uses the existing development-intake quote.
+Once native stock satisfies the requirement, that hardware demand disappears.
+The missing bench cannot produce its own replacement from raw planks.
+
+A furnace replacement is a newly placed ordinary native furnace in its original
+orientation, unlit and empty. Success also requires zero native `BurnTime` and
+`CookTime`, no used-recipe credit, no custom name and no lock. Those native
+integer fields are read at their full width. No furnace NBT, stored item, fuel,
+cooking progress, output or experience credit is reconstructed from a snapshot
+or replayed from the destroyed machine.
+
+Preexisting block entities and occupied cells are never overwritten. A
+surviving furnace keeps its actual inventory and process. If a synchronous
+native callback changes the newly written furnace's inventory or process, the
+attempt receives no restored-work credit, fee or wage. The writer preserves the
+block entity and retains the consumed hardware unless rollback can prove that
+the attempted cell returned to air without a block entity. It never empties or
+resets a native machine to make the check pass. The existing reconstruction
+inspection may later advance past an occupied cell, but does so without
+promoting it to paid restored work or refunding material that still exists in
+the world.
+
+Pending hardware repair does not revoke the source's global infrastructure
+readiness. Stock access, intake and the repair employer need that existing
+readiness to repair the source. Individual crafting and smelting actions
+continue to check their actual original bench or furnace, so a missing machine
+still blocks the production that needs it.
+
+## Labor and recovery limits
+
+There is no guaranteed spare supplier engineer. Registering a workshop creates
+its existing business and cash, not a new civilian. Ordinary employment may
+assign up to eight people to a business; it sets no minimum supplier workforce
+and reserves no separate repair position. Health, incidents, attendance and
+other retained work can further reduce the eligible crew.
+
+The normal development owner admits HOUSE only after SHOP is commissioned, so
+normal fresh admission has at most one active development engineer at a time.
+Even one active project can occupy every available supplier engineer when the
+workshop has only one. The original crew eligibility still excludes development
+assignments; ordinary free repair workers are selected first.
+
+To break that reachable wait, the original development owner may yield its
+engineer to a current hardware repair only when ordinary crew reservation found
+nobody. The exact new-policy repair must already have its real finished input,
+safe loaded missing work cell, original public source account and one-gold
+funding. The development project must be uncommissioned, retain its original
+admitted lot and blueprint identity, and carry no item, quantity or return duty.
+Its original engineer must be healthy and incident-free, WORKING at that same
+source with no trip or destination, and physically present at the original
+locker, bench or furnace endpoint. A passenger, absent body, different provider,
+retained cargo or unavailable material cannot trigger the handover.
+
+Under the existing reconstruction guard, the development owner clears only its
+worker assignment and immediately reserves that same identity on the existing
+repair job before notifying or touching native navigation. It then clears the
+old transient construction intent. Project identity, cursor, repair index,
+escrow, native inventory, wage history and body position do not change. Existing
+development eligibility excludes that repair reservation, so normal development
+cannot immediately reacquire the worker. Repair uses its ordinary actual
+approach, material write, settlement and release; subsequent normal development
+may reserve an available engineer again. This adds no person, scheduler, cargo
+transfer, pose change or recipe dependency model. It is bounded local hardware
+priority, not a general interruption mechanism for construction.
+
+Automatic repair still waits if no eligible engineer reaches one of those
+source endpoints, if cargo or an active trip must first finish, or if funding,
+real stock or native access is unavailable. The existing on-site sponsored
+repair remains a player recovery path using actual supplied hardware. The
+component controls do not establish an unassisted traveled recovery for every
+such condition.
+
+A destroyed original source barrel remains an explicit unresolved bootstrap
+case. Its contents are not copied into a replacement, another inventory, a
+ledger or courier cargo. Hardware repair remains pending while its actual
+material owner is absent. Loss of the original supplier terminal also blocks
+the player intake path. No substitute terminal, inventory, raw material source
+or unrecorded-machine recovery is supplied here.
+
+## Verification scope
+
+The workshop increment at source
+`6a87604c5059f4c1c25f493c2d1f8e290d471c87` compiled with the full pack and
+passed all fourteen dedicated native component cases in a fresh process with
+normal world saving and exit code zero. The retained run is
+`workshop-assets-6a87604-28e83d8c`; its result XML SHA-256 is
+`21dc10da0fb7363eb8bb8e747af79e944e5bae702b64aeae32753c5fcbf3040a`.
+That source also passed 1,064 JVM tests in 253 suites and the native/client
+compilation and runtime-isolation checks. These results qualify that exact
+component source. Later movement, sleep, boarding and road-arrival changes
+require their own source-specific rerun; no whole-city or combined integration
+acceptance follows from the predecessor results.
+
+Nine `NativeSocietyWorkshopAssetRepairGameTests` cases cover finite stock and
+modified-item refusal, missing engineer attendance and funding, original save
+decoding, empty furnace reconstruction without inventory or process replay,
+actual player intake at the existing 4/16 quotes, one-gold fees and same-cycle
+wage conservation, no self-delivery sale, surviving and foreign block entities,
+exact public/policy/cell admission, preserved legacy behavior, and the explicit
+lost-barrel hold. Native neighbor callbacks test both a populated furnace and
+an empty furnace with nonzero 65,536-valued integer process counters. Both
+changed machines must retain their consumed input and receive no paid work.
+
+`InfrastructureWorkshopAssetPolicyGameTests` checks the new fresh planner chain,
+unchanged native cell layout and reservation geometry, no capability escalation
+for older or absent suppliers, and exact native SavedData round-trips/reopen
+fingerprints for finite, rain-water and new asset policies. The registry and
+SavedData checks use the existing native infrastructure-test convention rather
+than an artificial plain-JVM substitute.
+
+Separate `NativeSocietyWorkshopAssetDutyGameTests` controls exercise the original
+reconstruction entry point and development assignment owner for the sole-worker
+handover, retained project/cargo/account boundaries and reacquisition after
+repair. They are included in the fourteen-case predecessor result above.
+
+These are bounded component fixtures. They explicitly author finite inputs and
+damage, and position an existing native engineer at the tested endpoint. One
+furnace setup invokes a single declared native callback to create genuine
+pre-damage process data; it does not represent elapsed-time smelting. The tests
+do not establish a naturally traveled worker recovery, a generated whole-city
+scenario, uninterrupted downstream production, new-JVM machine restart,
+arbitrary mod callback transactions or
+crash atomicity across native inventory, player-wallet and Society saves.

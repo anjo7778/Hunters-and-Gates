@@ -1,0 +1,136 @@
+name: Citylife exact-source native restart qualification
+
+# New coverage only. The existing normal-time runners and verifiers own every
+# native phase, source/compiled manifest, saved world and acceptance boundary.
+on:
+  workflow_dispatch:
+  push:
+    branches: [checkpoint/citylife-direct-work-intent-20261207]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: citylife-restart-qualification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-restart:
+    name: ${{ matrix.chain }} native restart
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chain: development
+            runner: tools/run_development_restart.py
+            verifier: tools/verify_development_restart.py
+            report_flag: '--report'
+            evidence_test: test_development_restart_evidence.py
+            evidence_dir: addon/build/development-restart/runs
+            # 35 minutes of unchanged phase caps, plus 25 for preparation/upload.
+            job_minutes: 60
+          - chain: repair
+            runner: tools/run_repair_restart.py
+            verifier: tools/verify_repair_restart.py
+            report_flag: '--report'
+            evidence_test: test_repair_restart_evidence.py
+            evidence_dir: addon/build/repair-restart/runs
+            # 40 minutes of unchanged phase caps, plus 20 for preparation/upload.
+            job_minutes: 60
+          - chain: confirmed-cargo
+            runner: tools/run_confirmed_cargo_restart.py
+            verifier: tools/verify_confirmed_cargo_restart.py
+            report_flag: ''
+            evidence_test: test_confirmed_cargo_restart_evidence.py
+            evidence_dir: addon/build/confirmed-cargo-restart/runs
+            # 10 minutes of unchanged phase caps, plus 20 for preparation/upload.
+            job_minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.job_minutes }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      RESTART_RUNNER: ${{ matrix.runner }}
+      RESTART_VERIFIER: ${{ matrix.verifier }}
+      RESTART_REPORT_FLAG: ${{ matrix.report_flag }}
+      RESTART_EVIDENCE: ${{ matrix.evidence_dir }}
+      RESTART_EVIDENCE_TEST: ${{ matrix.evidence_test }}
+      CI_EVIDENCE_DIR: test-results/citylife-restart-ci/${{ matrix.chain }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require the exact checkpoint branch and event source
+        run: |
+          set -euo pipefail
+          mkdir -p "$CI_EVIDENCE_DIR"
+          test "$GITHUB_REF" = refs/heads/checkpoint/citylife-direct-work-intent-20261207
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format=fuller HEAD | tee "$CI_EVIDENCE_DIR/source.txt"
+      - name: Run the original strict evidence regression cases
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p "$RESTART_EVIDENCE_TEST" -v 2>&1 | tee "$CI_EVIDENCE_DIR/evidence-tests.log"
+      - name: Fetch hash-verified pinned full-pack dependencies
+        run: |
+          set -euo pipefail
+          python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$CI_EVIDENCE_DIR/dependencies.log"
+      - name: Prepare the exact ordinary dedicated legacy profile and verify isolation
+        run: |
+          set -euo pipefail
+          (
+            cd addon
+            ./gradlew --no-daemon \
+              -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+              -PwithoutSociety=false -PcityProviderPreview=false \
+              :prepareDevelopmentRestartRun :prepareDevelopmentRestartEnvironment \
+              :verifyGameTestRuntimeIsolation
+          ) 2>&1 | tee "$CI_EVIDENCE_DIR/preparation.log"
+      - name: Run the unchanged normal-time native restart chain
+        run: |
+          set -euo pipefail
+          python "$RESTART_RUNNER" --source "$GITHUB_SHA" 2>&1 | tee "$CI_EVIDENCE_DIR/runner.log"
+      - name: Independently require the exact-source original native receipts
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$CI_EVIDENCE_DIR"
+          python - <<'PY' 2>&1 | tee "$CI_EVIDENCE_DIR/independent-verifier.log"
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          reports = sorted(Path(os.environ['RESTART_EVIDENCE']).glob('*/host-result.json'))
+          if len(reports) != 1:
+              raise SystemExit(f'Exactly one original host report is required; found {len(reports)}')
+          command = [sys.executable, os.environ['RESTART_VERIFIER']]
+          flag = os.environ['RESTART_REPORT_FLAG']
+          if flag:
+              command.append(flag)
+          command.extend([str(reports[0]), '--source', os.environ['GITHUB_SHA']])
+          subprocess.run(command, check=True)
+          PY
+      - name: Preserve original native worlds, manifests and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: citylife-restart-${{ matrix.chain }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.CI_EVIDENCE_DIR }}/
+            ${{ matrix.evidence_dir }}/
+            addon/build/development-restart/prepared-source.json
+            addon/build/development-restart/template/
+            addon/build/moddev/developmentRestartRunVmArgs.txt
+            addon/build/moddev/developmentRestartRunProgramArgs.txt
+          if-no-files-found: error
+          retention-days: 14

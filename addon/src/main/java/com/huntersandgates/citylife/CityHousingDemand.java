@@ -7,7 +7,12 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.behavior.BlockPosTracker;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.Villager;
 
 /** A single fresh reserved home uses existing household savings and identities.
@@ -15,6 +20,60 @@ import net.minecraft.world.entity.npc.Villager;
  * never manufactures residents, construction materials, routes or arrivals. */
 public final class CityHousingDemand {
     private CityHousingDemand(){}
+    /** A settled move still awaits actual all-member entry. Its former native
+     * bed must not steer that same arrived resident back to the old apartment;
+     * saved home and property migration remain completeHousingOccupancy's. */
+    static void beforeNativeTick(Entity entity){
+        if(!(entity instanceof Villager body)||!(body.level() instanceof ServerLevel level))return;
+        var brain=body.getBrain();var home=brain.getMemory(MemoryModuleType.HOME).orElse(null);
+        if(!formerHomeOfArrivedMover(level,body,home))return;
+        var walk=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+        boolean sameHomeTarget=walk!=null&&walk.getTarget() instanceof BlockPosTracker
+                &&walk.getTarget().currentBlockPosition().equals(home.pos());
+        body.releasePoi(MemoryModuleType.HOME);
+        if(brain.getMemory(MemoryModuleType.HOME).filter(home::equals).isPresent())
+            brain.eraseMemory(MemoryModuleType.HOME);
+        if(sameHomeTarget&&brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==walk)
+            brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+        // MoveToTargetSink observes the absent target and stops its own native
+        // path. No other target, activity, navigation or body position is set.
+    }
+    /** AcquirePoi may run later in the same native tick. Keep actual native
+     * sleep admission from aligning the pending mover with its former bed. */
+    public static boolean mayStartNativeSleep(ServerLevel level,LivingEntity entity){
+        if(!(entity instanceof Villager body))return true;
+        return !formerHomeOfArrivedMover(level,body,body.getBrain().getMemory(MemoryModuleType.HOME).orElse(null));
+    }
+    private static boolean formerHomeOfArrivedMover(ServerLevel level,Villager body,GlobalPos home){
+        if(home==null||!home.dimension().equals(level.dimension())||!level.getServer().isSameThread()
+                ||body.level()!=level||!body.isAlive()||body.isRemoved()||body.isPassenger()||body.isSleeping()||body.isNoAi()
+                ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                ||level.getEntity(body.getUUID())!=body||!level.hasChunkAt(home.pos()))return false;
+        var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan)||state.reconstructionCommit)return false;
+        var demand=state.housing;var person=state.civilian(body.getUUID());
+        if(demand==null||!demand.purchased||demand.occupied||person==null||!demand.members.contains(person.id)
+                ||!demand.household.equals(person.household)||!demand.origin.equals(person.home)
+                ||!demand.facility.equals(person.location)||person.trip!=null||!person.destination.isEmpty()
+                ||person.health<16||person.recoveryUntil>=0
+                ||person.routine!=Routine.HOME&&person.routine!=Routine.COMMUTING
+                ||!state.housingApplicantIntact()||!CityRepairCrew.incidentFree(state,person)
+                ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
+                ||state.repairs.values().stream().anyMatch(job->person.id.equals(job.repairWorker)))return false;
+        var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
+        if(transport!=null&&transport.activeMedicalCrew(person.id)!=null)return false;
+        var project=state.housingDevelopment;var target=plan.facility(demand.facility).orElse(null);
+        var origin=plan.facility(demand.origin).orElse(null);var property=state.property(demand.facility);
+        if(project==null||!project.commissioned||!project.facility.equals(demand.facility)
+                ||target==null||!target.municipalHousingLot()||!InfrastructureServer.isReady(level,target.id())
+                ||origin==null||origin.kind()!=FacilityKind.APARTMENT
+                ||!origin.usableBounds().contains(home.pos().getX()+.5,home.pos().getY(),home.pos().getZ()+.5)
+                ||property==null||property.version!=demand.deedVersion
+                ||!property.owner.equals(new Owner(OwnerKind.CIVILIAN,demand.members.getFirst()))
+                ||property.renter!=null||!property.guests.containsAll(demand.members)
+                ||!property.mayEnter(person.id,CityLifeService.cycle(level.getServer())))return false;
+        return true;
+    }
     static void advance(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target,long cycle){
         if(state.reconstructionCommit||!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan)
                 ||!target.municipalHousingLot()||state.development==null||!state.development.commissioned)return;

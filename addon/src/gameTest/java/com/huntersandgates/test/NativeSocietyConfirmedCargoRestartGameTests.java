@@ -19,6 +19,7 @@ import java.time.Instant;
 import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
@@ -29,10 +30,12 @@ import net.minecraft.server.level.*;
 import net.minecraft.server.network.*;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.entity.EntitySectionStorage;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
@@ -70,6 +73,8 @@ public final class NativeSocietyConfirmedCargoRestartGameTests {
     private static final class Scenario {
         final MinecraftServer server;final ServerLevel level;final Path directory,world;final String stage,run;final long bootTime;
         final Map<String,Object> report=new LinkedHashMap<>();final List<Map<String,Object>> publications=new ArrayList<>();
+        final List<EntityJoinLevelEvent> publicationEvents=new ArrayList<>();
+        final List<Map<String,Object>> publicationOwnership=new ArrayList<>();
         final Set<Long> chunks=new TreeSet<>();final List<ServerPlayer> players=new ArrayList<>();final List<EmbeddedChannel> channels=new ArrayList<>();
         final Set<UUID> candidates=new LinkedHashSet<>();
         Object endpoint,original;Villager body;CityLifeState state;CityLifeState.Civilian worker;CityLifeState.RepairJob job;
@@ -84,10 +89,11 @@ public final class NativeSocietyConfirmedCargoRestartGameTests {
             check(List.of("checkpoint","resume").contains(stage)&&Files.readString(directory.resolve("confirmed-cargo-restart-run.marker")).trim().equals(run),"Exact same isolated host run and stage");
             check(world.startsWith(directory)&&world.getFileName().toString().equals("native-world")&&server.tickRateManager().tickrate()==20F,"Original native world and unchanged 20-TPS clock");
             check(!Files.exists(directory.resolve(stage+"-result.json")),"No process overwrites earlier evidence");
-            report.put("schema",1);report.put("run",run);report.put("stage",stage);report.put("pid",ProcessHandle.current().pid());
+            report.put("schema",2);report.put("run",run);report.put("stage",stage);report.put("pid",ProcessHandle.current().pid());
             report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());report.put("started",Instant.now().toString());
             report.put("world",world.toString());report.put("native_seed",level.getSeed());report.put("boot_time",bootTime);report.put("tick_rate",20);
             report.put("phase_tick_limit",PHASE_TICKS);report.put("death_interval",DEATH_TICKS);report.put("publications",publications);
+            report.put("publication_ownership",publicationOwnership);
             report.put("scope","Fresh finite endpoint setup; actual denied death publication, normal saved stop and new-JVM retry; no walking or crash-atomicity claim");
         }
         @SuppressWarnings("unchecked") void prepare(GameTestHelper helper) {
@@ -162,7 +168,7 @@ public final class NativeSocietyConfirmedCargoRestartGameTests {
         void observePublication(EntityJoinLevelEvent event) {
             if(event.getLevel()!=level||!(event.getEntity() instanceof ItemEntity item)||!plain(item)||!area.contains(item.position()))return;
             try {
-                check(publications.size()<16,"Bounded original publication evidence");candidates.add(item.getUUID());
+                check(publications.size()<16,"Bounded original publication evidence");candidates.add(item.getUUID());publicationEvents.add(event);
                 var row=new LinkedHashMap<String,Object>();row.put("tick",level.getGameTime());row.put("uuid",item.getUUID().toString());
                 row.put("item",BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).toString());row.put("count",item.getItem().getCount());row.put("position",List.of(item.getX(),item.getY(),item.getZ()));
                 row.put("guarded",value(state,"reconstructionCommit"));row.put("proof_reserved",worker.workCargoDeath()==null);row.put("cargo_reserved",job.repairCargo()==null);
@@ -190,17 +196,51 @@ public final class NativeSocietyConfirmedCargoRestartGameTests {
                 source=loadedSource();
                 if(source!=null)check(source.saveWithFullMetadata(level.registryAccess()).equals(witness.getCompound("source_barrel")),"Actual original native source barrel reloads exactly");
                 if(job.repairCargo()!=null)return;
-                var accepted=accepted();check(accepted.size()==1&&accepted.getFirst().getItem().getCount()==1&&publications.size()==1,"Exactly one original finite item is published through ordinary native recovery");
+                check(publications.size()==1&&publicationEvents.size()==1&&candidates.size()==1,
+                        "Exactly one original publication event owns the released finite cargo");
+                var published=(ItemEntity)publicationEvents.getFirst().getEntity();
+                boolean accessible=observePublicationOwnership(published,publicationEvents.getFirst());
                 if(acceptedTick<0){
                     var event=publications.getFirst();
-                    check(accepted.getFirst().getUUID().toString().equals(event.get("uuid")),"The accepted entity is the exact observed native publication");
+                    check(published.getUUID().toString().equals(event.get("uuid")),"The accepted entity is the exact observed native publication");
                     acceptedTick=((Number)event.get("tick")).longValue();
                     check(acceptedTick>bootTime&&acceptedTick<=level.getGameTime(),"Replay observation starts at the actual publication tick, independent of equal-priority subscriber ordering");
                 }
+                // Publication may precede native section visibility on reopen.
+                // Wait only while the exact live item remains installed in its
+                // original native section; loss still fails on this same tick.
+                if(!accessible)return;
+                var accepted=accepted();check(accepted.size()==1&&accepted.getFirst().getItem().getCount()==1&&publications.size()==1,"Exactly one original finite item is published through ordinary native recovery");
                 if(source==null||!NativeFixtureReadiness.ready(level,chunks,BlockPos.containing(pose).getY())||level.getGameTime()-acceptedTick<DEATH_TICKS)return;
+                var ownership=publicationOwnership.getLast();
+                if(!"TICKING".equals(ownership.get("section_status"))||!Boolean.TRUE.equals(ownership.get("entities_loaded"))
+                        ||!Boolean.TRUE.equals(ownership.get("position_ticking")))return;
                 check(worker.workCargoDeath()==null&&job.repairWorker()==null&&source.isEmpty(),"Accepted publication clears original cargo, confirmation and staffing, without restoring native source stock");
                 report.put("exact_native_barrel_loaded",true);report.put("native_entity_chunks_ready",true);report.put("no_replay_ticks",level.getGameTime()-acceptedTick);stop();
             }catch(Throwable failure){fail(failure);}
+        }
+        @SuppressWarnings("unchecked") boolean observePublicationOwnership(ItemEntity item,EntityJoinLevelEvent event)throws Exception {
+            var manager=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();
+            var storage=(EntitySectionStorage<Entity>)value(manager,"sectionStorage");
+            var section=storage.getSection(SectionPos.asLong(item.blockPosition()));
+            var members=section==null?List.<Entity>of():section.getEntities().filter(e->e.getUUID().equals(item.getUUID())).toList();
+            var visible=level.getEntity(item.getUUID());boolean accessible=section!=null&&section.getStatus().isAccessible();
+            var row=new LinkedHashMap<String,Object>();row.put("tick",level.getGameTime());row.put("uuid",item.getUUID().toString());
+            row.put("item",BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).toString());row.put("count",item.getItem().getCount());
+            row.put("position",List.of(item.getX(),item.getY(),item.getZ()));row.put("level_matches",item.level()==level);
+            row.put("alive",item.isAlive());row.put("removed",item.isRemoved());row.put("added",item.isAddedToLevel());row.put("always_ticking",item.isAlwaysTicking());
+            row.put("known_uuid",manager.isLoaded(item.getUUID()));row.put("section_count",members.size());
+            row.put("exact_section_member",members.size()==1&&members.getFirst()==item);row.put("section_status",section==null?null:section.getStatus().name());
+            row.put("section_accessible",accessible);row.put("visible_same",visible==item);row.put("visible_absent",visible==null);
+            row.put("entities_loaded",level.areEntitiesLoaded(new ChunkPos(item.blockPosition()).toLong()));
+            row.put("position_ticking",level.isPositionEntityTicking(item.blockPosition()));row.put("event_canceled",event.isCanceled());
+            check(publicationOwnership.size()<PHASE_TICKS,"Native publication ownership evidence remains within the original phase bound");publicationOwnership.add(row);
+            check(item.level()==level&&item.isAlive()&&!item.isRemoved()&&item.isAddedToLevel()&&!item.isAlwaysTicking()
+                    &&plain(item)&&item.getItem().getCount()==1&&!event.isCanceled()&&manager.isLoaded(item.getUUID())
+                    &&members.size()==1&&members.getFirst()==item,
+                    "Released cargo remains the same live one-item entity installed in its actual native section");
+            check(accessible?visible==item:visible==null,"Native UUID visibility agrees with the original item's actual section status");
+            return accessible;
         }
         void invariant() {
             check(job.cursor()==0&&job.restored()==0&&job.supportIndex()==2&&job.paidAhead().isEmpty()

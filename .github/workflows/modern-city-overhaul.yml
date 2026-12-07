@@ -3,7 +3,7 @@ name: Modern city overhaul (development only)
 on:
   workflow_dispatch:
   push:
-    branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206]
+    branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206, checkpoint/citylife-direct-work-intent-20261207]
 
 permissions:
   contents: read
@@ -110,6 +110,7 @@ jobs:
             addon/build/gametest-world/water-container-finance-evidence/
             addon/build/gametest-world/native-arrival-evidence/
             addon/build/gametest-world/housing-journey-evidence/
+            addon/build/gametest-world/world/housing-journey-evidence/
             addon/build/gametest-world/world/development-write-evidence/
             addon/build/gametest-world/world/development-custody-evidence/
             addon/build/gametest-world/world/development-inventory-evidence/

@@ -4,8 +4,11 @@ import com.huntersandgates.worldgen.CityGenerationCoordinator;
 import com.huntersandgates.city.infrastructure.ModernFeatureCoordinator;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BooleanSupplier;
+import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTaskPriorityQueueSorter;
 import net.minecraft.server.level.GenerationChunkHolder;
@@ -31,7 +34,20 @@ public abstract class ChunkMapCityGenerationMixin {
 
     @ModifyVariable(method = "processUnloads", at = @At("HEAD"), argsOnly = true, require = 1, allow = 1)
     private BooleanSupplier huntersgates$yieldDrainingUnloads(BooleanSupplier nativeBudget) {
-        return CityGenerationCoordinator.limitUnloadPass(level, nativeBudget);
+        BooleanSupplier ownedBudget = CityGenerationCoordinator.limitUnloadPass(level, nativeBudget);
+        return CityGenerationCoordinator.limitObservedNativeShutdownPass(level, ownedBudget);
+    }
+
+    @WrapOperation(method = "lambda$scheduleUnload$12(Lnet/minecraft/server/level/ChunkHolder;J)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ChunkHolder;isReadyForSaving()Z"),
+            require = 1)
+    private boolean huntersgates$observeNativeShutdownRetry(ChunkHolder holder, Operation<Boolean> original,
+            @Local(argsOnly = true) long key) {
+        if (!level.getServer().isStopped()) return original.call(holder);
+        var saveFutureBefore = holder.getSaveSyncFuture();
+        boolean ready = original.call(holder);
+        if (!ready) CityGenerationCoordinator.observedNativeShutdownRetry(level, holder, key, saveFutureBefore);
+        return ready;
     }
 
     @WrapMethod(method = "applyStep", require = 1)

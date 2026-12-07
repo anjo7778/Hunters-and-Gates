@@ -177,24 +177,45 @@ public final class RoadTrafficServer {
             }
             var destination = drive.path.sample(drive.path.distance(), 0);
             double remaining = drive.path.distance() - progress;
-            if (remaining <= AutomobilityAdapter.parkingApproach(auto) && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z())) < Math.pow(AutomobilityAdapter.parkingApproach(auto)+2,2)) {
+            boolean brakingWindow = remaining <= AutomobilityAdapter.parkingApproach(auto)
+                    && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z()))
+                        < Math.pow(AutomobilityAdapter.parkingApproach(auto) + 2, 2);
+            boolean finalTaxiApproach = brakingWindow && route.mode() == Mode.TAXI
+                    && state.passengers(registration.id()).stream().anyMatch(passenger ->
+                        passenger.actor().kind() == ActorKind.CIVILIAN && passenger.leg() + 1 == passenger.routes().size());
+            if (brakingWindow && !finalTaxiApproach) {
                 AutomobilityAdapter.halt(auto);
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
-            var target = lookAhead(drive.path, progress, auto);
+            // The braking margin is not a civilian's completed arrival. This
+            // final taxi leg follows its existing lane to a checked endpoint
+            // that leaves the actual native front on original pavement.
+            var target = finalTaxiApproach ? drive.path.sample(Math.max(0, drive.path.distance() - 2), 2)
+                    : lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
             if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !AutomobilityAdapter.clearRoad(level,
                     RoadConstructionServer.planFor(level).orElse(null),
-                    new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
+                    new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))
+                    || finalTaxiApproach && !AutomobilityAdapter.clearTerminalApproach(level,
+                        RoadConstructionServer.planFor(level).orElse(null), auto, new Vec3(target.x(), target.y(), target.z()))) {
                 AutomobilityAdapter.halt(auto);
-                if (!player && stuck >= 200) retire(level, state, auto, trip, cycle);
+                if (!player && stuck >= 200 && !observedCivilianPassenger(level,state,auto,trip,registration))
+                    retire(level, state, auto, trip, cycle);
+                continue;
+            }
+            if (finalTaxiApproach && auto.position().subtract(new Vec3(target.x(), target.y(), target.z()))
+                    .multiply(1, 0, 1).lengthSqr() <= .25) {
+                AutomobilityAdapter.halt(auto);
+                if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
             if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level, auto.position(), new Vec3(target.x(),target.y(),target.z()), auto.getLookAngle(), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
-            AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
-            if (stuck >= 1000 && !player) retire(level, state, auto, trip, cycle);
+            if (finalTaxiApproach) AutomobilityAdapter.approachTerminal(auto, new Vec3(target.x(), target.y() + 0.5, target.z()));
+            else AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
+            if (stuck >= 1000 && !player && !observedCivilianPassenger(level,state,auto,trip,registration))
+                retire(level, state, auto, trip, cycle);
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
             int budget = Math.min(4, state.options().trafficDensity() - active.size());
@@ -365,6 +386,37 @@ public final class RoadTrafficServer {
         return auto.getPassengers().isEmpty();
     }
 
+    /** A traffic hold is not authority to discard an observed civilian's
+     * original body and re-create its ride. The existing offscreen/density
+     * branch still owns view retirement; visible stalls retain the same native
+     * driver, seat and refundable ticket while the original road checks retry. */
+    private static boolean observedCivilianPassenger(ServerLevel level,TransportState state,AutomobileEntity auto,Trip primary,Vehicle vehicle){
+        var city=CityLifeService.state(level.getServer());
+        if(city==null||city.density()==0||vehicle.status()!=VehicleStatus.TRAVELLING
+                ||!primary.equals(state.trip(primary.id()))||primary.status()!=Status.TRAVELLING
+                ||primary.terminal()||!primary.materialized()||!vehicle.id().equals(primary.vehicle())
+                ||!vehicle.entityId().equals(auto.getUUID())
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!vehicle.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                ||!primary.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
+                ||!TransportState.sharedRoad(vehicle)&&!primary.id().equals(vehicle.trip()))return false;
+        for(Trip ticket:state.passengers(vehicle.id())){
+            if(ticket.actor().kind()!=ActorKind.CIVILIAN||ticket.status()!=Status.TRAVELLING||ticket.terminal()
+                    ||!ticket.materialized()||!vehicle.id().equals(ticket.vehicle())
+                    ||!primary.currentRoute().equals(ticket.currentRoute())||primary.departureCycle()!=ticket.departureCycle())continue;
+            var person=city.civilian(ticket.actor().id());var entity=level.getEntity(ticket.actor().id());
+            if(person!=null&&person.health()>0&&ticket.id().equals(person.trip())
+                    &&entity instanceof Villager body&&body.isAlive()&&!body.isRemoved()
+                    &&body.getVehicle()==auto&&auto.getPassengers().contains(body)
+                    &&body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                    &&body.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    &&ticket.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
+                    &&nearPlayer(level,body.position(),96))return true;
+        }
+        return false;
+    }
+
     /** Reuses the authoritative visible civilian instead of creating a second passenger. */
     private static boolean materializeCivilian(ServerLevel level,Trip trip,AutomobileEntity auto){
         Entity existing=level.getEntity(trip.actor().id());
@@ -442,6 +494,10 @@ public final class RoadTrafficServer {
         auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicleId);
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
+        // This freshly restored body has not yet had a native driving tick.
+        // A prior generation's consecutive stall count cannot retire it before
+        // physics can make progress. Same-generation reloads retain their count.
+        auto.getPersistentData().putInt(STUCK,0);
         auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
         auto.setCustomName(Component.literal(trip.purpose()==Purpose.EMERGENCY&&route.mode()==Mode.TAXI?"Medical ambulance":route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
         long cycle = TransportService.clock(level.getServer());

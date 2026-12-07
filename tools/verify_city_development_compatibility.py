@@ -86,14 +86,22 @@ def verify_components(path):
     if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
         raise ValueError('Native GameTest XML cannot contain external/entity declarations')
     root = ET.fromstring(raw)
-    if root.tag != 'testsuite' or any(node.tag != 'testcase' for node in root):
+    suite, suites = root, (root,)
+    # The pinned native JUnitLikeTestReporter emits one testsuite wrapper
+    # around its actual suite. Accept only that exact extra level, preserving
+    # the complete document and original raw-byte hash for all checks.
+    if root.tag == 'testsuite' and len(root) == 1 and root[0].tag == 'testsuite':
+        suite = root[0]
+        suites = (root, suite)
+    if root.tag != 'testsuite' or any(node.tag != 'testcase' for node in suite):
         raise ValueError('Expected the final native GameTest suite')
-    cases = list(root)
+    cases = list(suite)
     if len(cases) != 2 or {node.get('name') for node in cases} != COMPONENT_CASES:
         raise ValueError('Both exact unchanged capability GameTests must execute once, with no other cases')
-    for key, expected in [('tests', 2), ('failures', 0), ('errors', 0), ('skipped', 0)]:
-        if key in root.attrib and root.get(key) != str(expected):
-            raise ValueError('Native GameTest suite reports missing, failed or skipped work')
+    for reported_suite in suites:
+        for key, expected in [('tests', 2), ('failures', 0), ('errors', 0), ('skipped', 0)]:
+            if key in reported_suite.attrib and reported_suite.get(key) != str(expected):
+                raise ValueError('Native GameTest suite reports missing, failed or skipped work')
     for node in cases:
         if node.get('classname') != 'huntersgates:empty' or list(node):
             raise ValueError('A capability GameTest failed, errored, skipped or used another fixture')

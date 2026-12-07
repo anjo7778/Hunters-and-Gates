@@ -181,6 +181,47 @@
       "non_authority_roots": 66,
       "ordinary_non_authority_roots_still_required": 64,
       "judgment_signatures_now_required_unlearned": 2
+    },
+    "validation_scope": "Historical source review before compilation. The original validation statement is preserved verbatim; its no-build status is superseded only by the later compile-only observation below. No native or rendered acceptance is implied."
+  },
+  "compile_only_qualification": {
+    "scope": "Corrected ordinary Sans client fixture compilation only; no native/rendered execution",
+    "status": "passed",
+    "source_commit": "8b257cdcc5a2b458204cd435995963413fc882ba",
+    "source_tree": "764b4703ffd9be07270529d1955e75b75843e27a",
+    "source_after": "8b257cdcc5a2b458204cd435995963413fc882ba",
+    "source_dirty_after": false,
+    "command": [
+      "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+      "-p",
+      "addon",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx512m",
+      "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+      "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+      "-PfullPackRuntime=true",
+      ":compileClientTestJava"
+    ],
+    "started_at": "2026-12-07T19:48:36.656220+00:00",
+    "finished_at": "2026-12-07T19:49:11.527035+00:00",
+    "process_elapsed_seconds": 34.870815,
+    "exit_code": 0,
+    "execution_record": {
+      "file": "sans-native-sync-compile-8b257.json",
+      "size_bytes": 925,
+      "sha256": "3c248502bd66bd7967f72f358e7e3d18508428df325324ecf800fe12633b3811"
+    },
+    "compile_log": {
+      "file": "sans-native-sync-compile-8b257.log",
+      "size_bytes": 1682,
+      "sha256": "b202d2efa1d7dcf3bf60cb1f85377f88a2901f9d3d7872f404198a7a7dcf0577"
+    },
+    "conclusion": "The corrected client-test source compiled successfully at the recorded clean source. This command did not execute a native or rendered client scenario.",
+    "corrected_rendered_gate": {
+      "status": "pending",
+      "requirement": "The complete rendered-client gate and all original evidence verifiers must pass in one complete fresh Powers attempt on the continuation PR exact source. The earlier failed source and this compile-only observation cannot substitute for that gate."
     }
   }
 }

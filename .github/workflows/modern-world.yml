@@ -39,16 +39,23 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Test physical roads, native engines, aircraft, ownership and civilian integration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
+        run: |
+          python ../tools/verify_modern_native.py prepare --profile full --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
       - name: Reject stale transport test holders when switching to the city-only runtime
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
       - name: Verify optional Society absence with city and transport engines installed
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
+        run: |
+          python ../tools/verify_modern_native.py prepare --profile without-society --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Restore the full test profile without inheriting absence-run outputs
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Require complete fresh native reports for both transport profiles
+        if: always()
+        run: python tools/verify_modern_native.py verify --source "$GITHUB_SHA"
       - name: Preserve exact-source native acceptance records
         if: always()
         run: |

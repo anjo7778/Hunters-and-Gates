@@ -70,6 +70,23 @@ class AcceptanceTests(unittest.TestCase):
                     else: step["conclusion"] = defect
                     self.assertTrue(self.check(pages, needs))
 
+    def test_modern_native_success_requires_both_fresh_report_verification(self):
+        name = "modern-smoke / native-modern"
+        required_step = "Require complete fresh native reports for both transport profiles"
+        self.assertIn(required_step, REQUIRED[name])
+        for defect in ("missing", "failure", "skipped", "cancelled", "pending"):
+            with self.subTest(defect=defect):
+                pages, needs = fixture()
+                job = next(row for row in pages[0]["jobs"] if row["name"] == name)
+                step = next(row for row in job["steps"] if row["name"] == required_step)
+                if defect == "missing":
+                    job["steps"].remove(step)
+                elif defect == "pending":
+                    step.update(status="in_progress", conclusion=None)
+                else:
+                    step["conclusion"] = defect
+                self.assertIn(f"required step did not pass: {name} / {required_step}", self.check(pages, needs))
+
     def test_wrong_source_attempt_or_run_cannot_pass(self):
         for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99)):
             pages, needs = fixture()

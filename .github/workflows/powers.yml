@@ -30,6 +30,7 @@ on:
       - '.github/workflows/phase6-workshop-preflight.yml'
       - '.github/workflows/phase6-workshop-restart.yml'
       - 'tools/verify_native_street_navigation.py'
+      - 'tools/verify_modern_native.py'
       - 'tools/verify_modern_smoke.py'
       - 'tools/verify_modern_journeys.py'
       - 'tools/verify_native_boarding_rejection.py'

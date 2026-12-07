@@ -70,6 +70,7 @@ REQUIRED = {
         "Reject stale transport test holders when switching to the city-only runtime",
         "Verify optional Society absence with city and transport engines installed",
         "Restore the full test profile without inheriting absence-run outputs",
+        "Require complete fresh native reports for both transport profiles",
         "Preserve exact-source native acceptance records",
     ),
     "modern-smoke / rendered-journeys": (

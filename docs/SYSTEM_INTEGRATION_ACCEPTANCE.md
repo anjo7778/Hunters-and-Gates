@@ -59,6 +59,23 @@ owner files, exact source/classes/runtime, paid taxi and parcel identities,
 commissioning interruption recovery and original Living Time continuity.
 See `modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for its complete contract.
 
+## Native startup and report completeness
+
+Minecraft can catch a native startup exception and exit zero. The modern-native
+leaf therefore requires independent XML verification for both its full and
+Society-absent profiles in addition to the unchanged Gradle commands. Each launch
+removes only its disposable build XML and records its source/run/attempt and
+preparation time. Worlds and other files remain intact. Both reports must be new,
+nonempty native Hunters & Gates inventories without failed, errored, skipped,
+disabled, duplicated or non-running cases. Missing, malformed or stale XML and
+reports from another mod cannot supply acceptance even when Gradle exits zero.
+
+The independent verification is a required critical step of the original
+modern-native leaf; the inventory remains 33 leaves and 11 groups, now with 131
+critical steps. All previous execution commands, native assertions, profile
+isolation checks and timeout bounds are unchanged. A filtered local diagnostic
+or the Wukong subproject's separate cases cannot replace either full profile.
+
 ## Original Windows and restart gates
 
 The Windows workshop leaf retains the original Java 21 execution requirements:

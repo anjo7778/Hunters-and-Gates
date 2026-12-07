@@ -17,9 +17,9 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Original public production and intake assets, not an inventory recovery owner.
- * The existing repair record, native supplier barrel, crew and payment own
- * replacement. A destroyed source locker has no bootstrap path here. */
+/** Original public production, intake and storage assets. The existing
+ * repair record, real stock/cargo, native writer, crew and payment own
+ * replacement. No original inventory contents are recorded or replayed. */
 final class MunicipalWorkshopAssets {
     private MunicipalWorkshopAssets(){}
     static boolean cell(InfrastructurePlan.Facility facility,BlockPos position){
@@ -158,7 +158,8 @@ final class MunicipalWorkshopAssets {
                     ||!source.id().equals(job.facility)||job.supportState())continue;
             var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
             var required=required(source,position,CityReconstruction.restore(record));
-            if(required==null||!BuiltInRegistries.ITEM.getKey(required.item()).toString().equals(item))continue;
+            if(required==null||required.item()==Items.BARREL
+                    ||!BuiltInRegistries.ITEM.getKey(required.item()).toString().equals(item))continue;
             var unit=MunicipalRepairUnit.resolve(source,position,required.replacement());
             if(MunicipalRepairUnit.blocked(level,source,unit)==null)return 1;
         }

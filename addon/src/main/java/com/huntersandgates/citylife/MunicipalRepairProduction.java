@@ -46,14 +46,16 @@ final class MunicipalRepairProduction {
     private static ItemStack nativeResult(ServerLevel level,RepairProductionPlan.Recipe spec){
         Item input=item(spec.input),output=item(spec.product);
         if(input==Items.AIR||output==Items.AIR||input==output)return ItemStack.EMPTY;
-        var recipe=level.getServer().getRecipeManager().byKey(ResourceLocation.parse(spec.product)).orElse(null);
-        if(recipe==null||!(recipe.value() instanceof CraftingRecipe nativeRecipe)||nativeRecipe.isSpecial())return ItemStack.EMPTY;
         var grid=new ArrayList<ItemStack>();
         for(int i=0;i<spec.pattern.length();i++)grid.add(spec.pattern.charAt(i)=='#'?new ItemStack(input):ItemStack.EMPTY);
-        var nativeInput=CraftingInput.of(spec.width,spec.height,grid);
+        return nativeResult(level,spec.product,output,spec.outputCount,CraftingInput.of(spec.width,spec.height,grid));
+    }
+    private static ItemStack nativeResult(ServerLevel level,String id,Item output,int count,CraftingInput nativeInput){
+        var recipe=level.getServer().getRecipeManager().byKey(ResourceLocation.parse(id)).orElse(null);
+        if(recipe==null||!(recipe.value() instanceof CraftingRecipe nativeRecipe)||nativeRecipe.isSpecial())return ItemStack.EMPTY;
         if(!nativeRecipe.matches(nativeInput,level))return ItemStack.EMPTY;
         var result=nativeRecipe.assemble(nativeInput,level.registryAccess());
-        if(result.isEmpty()||!ItemStack.matches(result,new ItemStack(output,spec.outputCount))
+        if(result.isEmpty()||!ItemStack.matches(result,new ItemStack(output,count))
                 ||nativeRecipe.getRemainingItems(nativeInput).stream().anyMatch(stack->!stack.isEmpty()))return ItemStack.EMPTY;
         return result;
     }
@@ -153,12 +155,36 @@ final class MunicipalRepairProduction {
         return repairDemand(level,state,demand,source,worker)
                 &&commit(level,state,source,nextBatch(level,state,source,demand.item()));
     }
-    /** Only the original public workshop's current missing furnace may
-     * produce its own replacement at the surviving original bench. This
-     * deliberately bypasses no storage, worksite, material or payment owner.
-     * Production is not a courier transaction or a completed repair. */
-    private static Batch workshopFurnaceBatch(ServerLevel level,CityLifeState state,RepairJob job,
-                                             InfrastructurePlan.Facility source){
+    /** One mixed native lectern recipe, with both inputs reserved together in
+     * a private snapshot. A failed match, insufficient second ingredient or
+     * lack of output space never changes the live stock. No generic recipe
+     * admission or upstream material creation is introduced. */
+    private static Batch prepareLectern(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        if(!level.getServer().isSameThread()||!station(level,source))return null;
+        var barrel=MunicipalRepairSupply.storage(level,state,source);
+        if(barrel==null||barrel.getContainerSize()!=27)return null;
+        var before=MunicipalRawSupply.snapshot(barrel);
+        if(MunicipalRawSupply.count(before,Items.LECTERN)>0)return null;
+        // Reject corrupt overstacked exact inputs rather than normalizing or
+        // consuming them. Other items, including modified inputs, are untouched.
+        if(before.stream().anyMatch(s->(MunicipalRepairSupply.matches(s,Items.OAK_SLAB)
+                ||MunicipalRepairSupply.matches(s,Items.BOOKSHELF))&&s.getCount()>Math.min(64,s.getMaxStackSize())))return null;
+        var grid=CraftingInput.of(3,3,List.of(new ItemStack(Items.OAK_SLAB),new ItemStack(Items.OAK_SLAB),
+                new ItemStack(Items.OAK_SLAB),ItemStack.EMPTY,new ItemStack(Items.BOOKSHELF),ItemStack.EMPTY,
+                ItemStack.EMPTY,new ItemStack(Items.OAK_SLAB),ItemStack.EMPTY));
+        var result=nativeResult(level,"minecraft:lectern",Items.LECTERN,1,grid);
+        if(result.isEmpty())return null;
+        var after=new ArrayList<>(before);
+        if(!MunicipalRawSupply.remove(after,Items.OAK_SLAB,4)
+                ||!MunicipalRawSupply.remove(after,Items.BOOKSHELF,1)
+                ||!MunicipalRawSupply.insert(after,result))return null;
+        return new Batch(barrel,List.copyOf(before),List.copyOf(after));
+    }
+    /** Only current missing original furnace or intake-terminal hardware
+     * may be produced at the surviving original bench. Production is not
+     * a courier transaction or a completed repair. */
+    private static Batch workshopHardwareBatch(ServerLevel level,CityLifeState state,RepairJob job,
+                                              InfrastructurePlan.Facility source){
         if(source==null||!source.municipalWorkshopAssetRepair()||job==null
                 ||state.repairs.get(job.id)!=job||job.complete()||job.writing||job.repairCargo!=null
                 ||job.work!=RepairWork.RESTORE_BLOCK||job.supportState()||job.paidAhead.contains(job.cursor)
@@ -168,17 +194,23 @@ final class MunicipalRepairProduction {
         var original=job.blocks.get(job.cursor);var point=original.position();
         var position=new BlockPos(point.x(),point.y(),point.z());
         var required=MunicipalWorkshopAssets.required(source,position,CityReconstruction.restore(original));
-        if(required==null||required.item()!=Items.FURNACE
+        if(required==null||(required.item()!=Items.FURNACE&&required.item()!=Items.LECTERN)
                 ||MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))!=null)
             return null;
-        return prepare(level,state,source,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,false);
+        return required.item()==Items.FURNACE
+                ?prepare(level,state,source,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,false)
+                :prepareLectern(level,state,source);
+    }
+    static boolean workshopHardwareAvailable(ServerLevel level,CityLifeState state,RepairJob job,
+                                              InfrastructurePlan.Facility source){
+        return !state.reconstructionCommit&&workshopHardwareBatch(level,state,job,source)!=null;
     }
     /** Called from the bounded reconstruction pass. Reserve the original
      * local engineer, never create a new worker or carry stock to itself. */
-    static boolean requestWorkshopFurnace(ServerLevel level,CityLifeState state,RepairJob job){
+    static boolean requestWorkshopHardware(ServerLevel level,CityLifeState state,RepairJob job){
         if(!state.reconstructionCommit)return false;
         var source=CityRepairProcurement.supplier(level,state);
-        return workshopFurnaceBatch(level,state,job,source)!=null
+        return workshopHardwareBatch(level,state,job,source)!=null
                 &&CityRepairCrew.reserveWorker(level,state,job,state.property(job.facility),state.business(source.id()))!=null;
     }
     private static boolean localWorkshopEngineer(CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,Civilian worker){
@@ -186,17 +218,17 @@ final class MunicipalRepairProduction {
                 &&worker.id.equals(job.repairWorker)&&worker.trip==null&&worker.destination.isEmpty()
                 &&worker.routine==Routine.WORKING&&source.id().equals(worker.location)&&source.id().equals(worker.workplace);
     }
-    static CityRepairProcurement.Approach workshopFurnaceApproach(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+    static CityRepairProcurement.Approach workshopHardwareApproach(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return null;
         var source=CityRepairProcurement.supplier(level,state);
-        return localWorkshopEngineer(state,job,source,worker)&&workshopFurnaceBatch(level,state,job,source)!=null
+        return localWorkshopEngineer(state,job,source,worker)&&workshopHardwareBatch(level,state,job,source)!=null
                 ?new CityRepairProcurement.Approach(source,bench(source)):null;
     }
-    static boolean workshopFurnaceDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+    static boolean workshopHardwareDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return false;
         var source=CityRepairProcurement.supplier(level,state);
         if(!localWorkshopEngineer(state,job,source,worker))return false;
-        var batch=workshopFurnaceBatch(level,state,job,source);
+        var batch=workshopHardwareBatch(level,state,job,source);
         if(batch==null)return false;
         if(workerAtBench(level,state,source,worker))commit(level,state,source,batch);
         return true;

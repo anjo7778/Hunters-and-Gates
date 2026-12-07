@@ -327,3 +327,34 @@ crafting, subsequent pristine reconstruction and replay refusal. Endpoint
 attendance is declared, not evidence of a naturally walked route or a new-JVM
 restart. The fifth focused case is additive; full native/addon acceptance is
 still required. Compilation and native execution of this successor are pending.
+
+
+## Finite mixed-ingredient terminal production — successor review
+
+Stacked on exact PR #272 head `eabbfe7582ea0e0389df84fbb6b08d0fdf97bddb`.
+Its focused five-case native run 47914674216 remained queued at inspection;
+no new baseline pass is claimed.
+
+The exact current original missing municipal intake lectern may now be made
+by the existing assigned engineer at the surviving original crafting bench.
+The actual registered Minecraft lectern recipe must accept four ordinary oak
+slabs and one ordinary bookshelf and return exactly one plain lectern without
+remainders. Both ingredient reservations and full output insertion are planned
+on a private native barrel snapshot, with original custody rechecked at commit.
+Insufficient second ingredients, modified items, overstacked exact inputs,
+invalid recipes and unavailable output space cause no live mutation.
+Finished stock wins over new production. This adds no generic recipe, free
+resources, market sale, cargo, fee or repair-cursor advancement. The existing
+local engineer assignment, loaded original worksite, funding, bench attendance,
+physical terminal repair and empty native lectern checks are preserved.
+The supply status identifies when a hardware recipe is ready for attendance.
+The original restricted emergency sale remains an alternative.
+
+The additional sixth focused regression declares an actual destroyed
+book-containing terminal, insufficient slabs, modified bookshelf, absent
+attendance, successful two-ingredient native batch, original Society decoding,
+no duplicate production, empty terminal restoration and paid-work replay
+refusal. Component endpoint setup does not certify a naturally walked route,
+a fresh native JVM restart or whole-city reconstruction. Existing five cases
+remain required. No autonomous timber, bookshelf, slab or barrel sourcing is
+claimed; no existing main, playable version or original city parent is changed.

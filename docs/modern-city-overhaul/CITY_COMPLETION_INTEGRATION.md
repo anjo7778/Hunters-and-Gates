@@ -8,7 +8,35 @@ PR241's finite water supply and PR259's rain, reserve and bucket return addition
 
 This candidate preserves all three source histories: PR241 `896e2be60e2652314876a20ac25b20aaf6f97203`, PR259 `5581423c03882badf08ffd4b37b12eee29f0728c`, and PR251 `5733a07e1305e103f749c6fccaa48850b81603f5`. It retains their original acceptance cases and the union of their build and evidence gates. No dependency version, native clock, movement bound, payment owner, player save, or existing-world template is migrated.
 
-## Current qualified checkpoint: source 494
+## Current qualified checkpoint: source 49d
+
+Published source `49d836d631696257d6fd8c69ce3210ea2df50f76`, tree
+`054383e060f01aad90e115a1bd7f63473863ff1d`, passes all **66 exact required
+city native cases** across 18 completed processes, each with exit 0, normal
+saving/shutdown and its verified stopped-world archive. Its full build also
+passes 1,049 JVM cases, native/client compilation, 278-holder isolation and
+31 evidence-reader controls. The exact native summary SHA-256 is
+`6d7b50474a7971feb1e2c0b17b7a92be2624a938bf9df55e06d65f4d9e22d68a`.
+
+The eight additional mixed-recipe cases pass on this source. The unchanged
+original full shop again completes 393 paid placements, 82 pickups, opening,
+restock and first sale. Its recorded fresh-cycle wait is 23,993 ticks within
+the original 24,000 limit; construction/use takes **23,123 of 23,999 ticks**.
+The receipt SHA-256 is
+`f49e6dc764ec248a958ee077fe46f8833ff7679c2db871841e428ebd21d89b1d`, and XML
+SHA-256 is `0a1c1623a89a2b16d801f4d5162cdc268dd03e6939e9dd500eac98d17c7b59d0`.
+The retained long pause shifts to cursor 54–55 and lasts 5,430 ticks. A pass
+does not establish timing stability or explain that delay.
+
+The optional observer was compiled and enabled but produced no file in the
+closed native world. Its annotation named the production module while its
+source belongs to the separate test module. This is preserved as a diagnostic
+failure, independent of the original full-shop pass. The successor registers
+with `HuntersGatesTestMod.MOD_ID` and writes listener counts plus an explicit
+no-project/error record on enabled normal shutdown. Actual observations on
+that corrected source still require execution; the original fixture is unchanged.
+
+## Retained qualified checkpoint: source 494
 
 Published source `494abe68d1902dc11799c98eca29375c6b83befc`, tree
 `790998137074896db7d2e8cbdbee37db35e1022f`, passes the agreed **58 exact city
@@ -48,17 +76,29 @@ callback controls and the original authority/source controls also pass.
 These are finite authored ore cells; interrupted foreign custody can leave
 explicitly unavailable reserved input, without creating replacement material.
 
-## Successor source awaiting exact qualification
+## Mixed-recipe scope and smelting successor
 
-The successor adds five direct mixed-ingredient bench recipes: barrel,
+Source 49d adds five direct mixed-ingredient bench recipes: barrel,
 smoker, lectern, light-blue stained glass and sea lantern. Actual supplied
 ingredients, complete native recipe validation, existing funded intake and
 the original guarded reservation writer remain mandatory. Eight new native
-cases are required individually by the evidence collector. Source review
-does not substitute for their execution or the affected existing gates; the
-494 results above are not relabeled as results for this successor.
+cases are required individually by the evidence collector and pass on 49d
+alongside its affected existing gates. The separate 494 results above retain
+their original source attribution.
 See `MUNICIPAL_MIXED_BUILDING_PRODUCTION.md` for its explicit endpoint and
 finite-input limits.
+
+The next source adds three ordinary furnace conversions: quartz block to
+smooth quartz, stone to smooth stone, and sand to glass. Selection is limited
+to the current funded material or one ingredient of its exact bench recipe.
+Actual paid raw stock, coal, native 200-tick recipes and the original furnace
+own production. Live repair authority and task-compatible machine contents
+are rechecked across recipe callbacks before reservation and publication.
+Eight new native cases are individually required, bringing this successor's
+city inventory to 74. All 32 reader controls pass locally; compilation and
+native execution remain pending for this source. See
+`MUNICIPAL_BUILDING_SMELTING.md`. No natural raw source, recursive recipe
+search, concrete manufacture or fully manufactured shop is implied.
 
 An optional GameTest-source observer, enabled only by
 `huntersgates.development.observeMovement53=true`, records bounded existing
@@ -71,9 +111,11 @@ tick fields identify the phase actually observed. Its observations are
 diagnostic evidence, not an additional acceptance pass.
 
 The exact original provider build remains unexecuted locally after its
-original NeoForm decompiler cache key missed. The original 4 GiB decompiler
-heap exceeds the most recently measured available memory. The different
-cached heap spelling is not a valid original-key hit. Both original
+original NeoForm decompiler cache key missed. Its recorded resource
+assessment found 3.68 GiB available against an original 4 GiB heap ceiling;
+that ceiling is not a measurement of resident demand. An externally monitored
+original-command warm-up is being assessed, with an abort on actual memory
+pressure. The different cached heap spelling is not an original-key hit. Both original
 normal-clock process restarts, combined provider/optional-absence/transport,
 visual/performance and the mandatory implementation scope below remain open.
 

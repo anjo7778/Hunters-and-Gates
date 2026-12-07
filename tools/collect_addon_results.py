@@ -25,6 +25,7 @@ SOCIETY_TESTS = {
     "municipal_furnace_custody": "NativeSocietyRawSupplyCustodyGameTests",
     "municipal_building_production": "NativeSocietyBuildingProductionGameTests",
     "municipal_mixed_building_production": "NativeSocietyMixedBuildingProductionGameTests",
+    "municipal_building_smelting": "NativeSocietyBuildingSmeltingGameTests",
     "municipal_development_raw": "NativeSocietyDevelopmentRawSupplyGameTests",
     "city_development_journey": "NativeSocietyDevelopmentJourneyGameTests",
     "city_development_entry": "NativeSocietyDevelopmentEntryDelayGameTests",

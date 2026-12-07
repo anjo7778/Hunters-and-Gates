@@ -215,6 +215,7 @@ jobs:
           python -B -m unittest tests.test_monarch_authority_expedition -v
           python -B -m unittest tests.test_monarch_authority_expiry -v
       - name: Prepare the pinned original native runtime
+        id: authority-runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Complete two distinct actual native Authority expeditions in a fresh world
         working-directory: addon
@@ -226,6 +227,7 @@ jobs:
           --source '${{ github.sha }}'
           --output test-results/powers/monarch-authority-expedition/verified
       - name: Observe paid Authority progress expiring through ordinary native idle ticks in its own fresh world
+        if: ${{ !cancelled() && steps.authority-runtime.outcome == 'success' }}
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 5m ./gradlew --no-daemon -PfullPackRuntime=true :runMonarchAuthorityExpiryGameTest
       - name: Require the separate idle-expiry case and exact original source and saved state
@@ -410,6 +412,7 @@ jobs:
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
       - name: Earn the authentic God discovery in a separate always-fresh native world
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :runGodAcquisitionGameTest
       - name: Require exactly one genuine God acquisition and original saved receipts

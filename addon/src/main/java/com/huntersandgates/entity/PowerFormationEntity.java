@@ -132,7 +132,11 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(entity.refinementFunding==null||!level.addFreshEntity(entity)){entity.discard();return false;}
         PowerCombat.trackFormation(owner,entity);return true;
     }
-    public SansSustainedProfiles.Mode refinementMode(){return refinement==null?SansSustainedProfiles.Mode.NONE:refinement.mode();}
+    /** The synchronized frame is presentation only; the server retains the original paid quote. */
+    public SansSustainedProfiles.Mode refinementMode(){
+        if(level().isClientSide)return SansSustainedProfiles.presentedMode(sourceAbility(),entityData.get(FRAME).getString("refinement_mode"),renderAdmitted());
+        return refinement==null?SansSustainedProfiles.Mode.NONE:refinement.mode();
+    }
     public boolean refinementPlanValid(){
         return refinement!=null&&ownerId!=null&&level() instanceof ServerLevel level&&level.getEntity(ownerId) instanceof ServerPlayer owner
                 &&refinement.mayBegin(owner)&&lease!=null&&lease.planningValid(owner)&&!isRemoved()
@@ -458,7 +462,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             float amount=(float)(damage*Arrays.stream(shares).sum());
             if(blasters.aroundHits(owner,target,lease,indices,shares,()->PowerTargets.hit(owner,target,amount,spec,lease)))FormationCombatBudget.hit(owner,target.getUUID());
         }
-        var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
+        var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);
+        frame.putString("refinement_mode",refinement.mode().id());entityData.set(FRAME,frame);
         syncCorridorBeams(continuations);
         if(cueDue)com.huntersandgates.families.sans.SansRemoteCues.publish(this,owner.getUUID(),sourceAbility(),appearance(),cues);
     }

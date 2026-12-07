@@ -2071,6 +2071,43 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 LogUtils.getLogger().info("HG_NPC_ENTRANT_DETOUR_OBSERVATION {}",new GsonBuilder().setPrettyPrinting().create().toJson(facts));
             }catch(Exception failure){LogUtils.getLogger().warn("HG_NPC_ENTRANT_DETOUR_UNAVAILABLE {}",failure.toString());}
         }
+        /** Keep the original, observed combat pair ticking when its natural chase crosses
+         * the fixture's prepared boss-room footprint. This is test-only loading, not
+         * permission for the entrant to attack outside the original lair. */
+        void retainCustodyCombatChunks(LivingEntity target,ItemEntity drop){
+            if(dungeon.isPositionEntityTicking(raidBody.blockPosition())
+                    &&dungeon.isPositionEntityTicking(target.blockPosition()))return;
+            if(drop.isRemoved()||!drop.isAlive()||raidBody.level()!=dungeon
+                    ||!raidBody.isAlive()||raidBody.isRemoved()||dungeon.getEntity(raidBody.getUUID())!=raidBody
+                    ||!admittedParty.body().equals(raidBody.getUUID())||!nativeHelpers.contains(raidBody)
+                    ||raidBody.distanceToSqr(drop)>32*32||target.distanceToSqr(drop)>32*32)return;
+            // Use the same original native provenance guards as entrant assistance.
+            // Only ticking and current lair geometry may be absent; the latter still
+            // independently prohibits player assistance outside that lair.
+            var facts=entrantTarget(target).facts();
+            for(String key:List.of("post_boss","nonboss","current_finder_target","alive","exact_loaded",
+                    "native_hostile","instance_matches","origin_encounter_present","origin_marker_unique"))
+                if(!Boolean.TRUE.equals(facts.get(key)))return;
+            if(!(facts.get("native_spawn_witness") instanceof java.util.Map<?,?> witness)
+                    ||!Boolean.TRUE.equals(witness.get("scope_healthy")))return;
+            var bodyChunk=raidBody.chunkPosition();var targetChunk=target.chunkPosition();
+            int minX=(lair.bounds().min().getX()>>4)-1,maxX=(lair.bounds().max().getX()>>4)+1;
+            int minZ=(lair.bounds().min().getZ()>>4)-1,maxZ=(lair.bounds().max().getZ()>>4)+1;
+            for(var chunk:List.of(bodyChunk,targetChunk))
+                if(chunk.x<minX||chunk.x>maxX||chunk.z<minZ||chunk.z>maxZ)return;
+            if(tickets.containsKey(bodyChunk.toLong())&&tickets.containsKey(targetChunk.toLong()))return;
+            // The existing release routine retains the exact finder, player, entry,
+            // boss-room and requested destination. The original 16-ticket cap and
+            // baseline native forced-chunk ownership are unchanged.
+            releaseOldNavigationTickets(targetChunk.toLong());
+            var missing=new java.util.LinkedHashSet<ChunkPos>();
+            if(!tickets.containsKey(bodyChunk.toLong()))missing.add(bodyChunk);
+            if(!tickets.containsKey(targetChunk.toLong()))missing.add(targetChunk);
+            if(tickets.size()+missing.size()>16)return;
+            for(var chunk:missing)force(chunk.x,chunk.z);
+            LogUtils.getLogger().info("HG_NPC_CUSTODY_COMBAT_CHUNKS finder={} target={} retained={} tickets={}",
+                    raidBody.getUUID(),target.getUUID(),missing,tickets.size());
+        }
         void assistOriginalNonbossCombat(LivingEntity target,ItemEntity drop,long now)throws Exception{
             // This is the already-qualified entrant's ordinary public-party role after
             // the sole NPC boss kill. It is not evidence of a player-free autonomous raid.
@@ -2267,7 +2304,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     keepPlayerClearOfOriginalCore(drop);
                     var nativeTarget=raidBody.getTarget();
                     boolean nativeCombatActive=nativeTarget!=null&&nativeTarget.isAlive();
-                    if(nativeCombatActive)assistOriginalNonbossCombat(nativeTarget,drop,now);
+                    if(nativeCombatActive){
+                        retainCustodyCombatChunks(nativeTarget,drop);
+                        assistOriginalNonbossCombat(nativeTarget,drop,now);
+                    }
                     // The original collector refuses live combat. Let its unchanged native AI
                     // finish that combat instead of clearing the target and undoing its chase.
                     if(!nativeCombatActive&&!drop.isRemoved()&&drop.isAlive()){

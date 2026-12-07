@@ -709,6 +709,7 @@ public final class RenderedModernTransitJourneys {
                                 boolean captured=renderSample!=null&&renderSample.fresh()
                                         &&renderSample.cars().size()==cars.size()
                                         &&renderSample.cars().get(car).model().equals(pair.left().getVehicleId());
+                                detail.put("car",car);
                                 detail.put("guidance_pose_source","raw_native_car_sample");
                                 detail.put("original_render_pose_available",captured);
                                 if(captured)try{
@@ -760,14 +761,35 @@ public final class RenderedModernTransitJourneys {
                 facts.put("last_server_tick",leg.nativeReading.serverTick());facts.put("last_native_millis",leg.nativeReading.nativeMillis());
                 facts.put("last_native_fleet",leg.nativeReading.fleet());
             }
-            Map<String,Object> safe=Map.copyOf(facts);
+            Map<String,Object> safe=Map.copyOf(facts),latestRailPose=Map.of();
+            if(rail){
+                // Keep new pose detail once per leg, not in all sixteen history samples.
+                // The complete current facts are still logged below on every diagnostic poll.
+                latestRailPose=Map.of("scope","Latest-only original TRAIN render observation; no admission or guidance change",
+                        "journey",ride.name,"leg",ride.legs.indexOf(leg)+1,"sample",leg.diagnosticSamples,
+                        "client_tick",facts.get("client_tick"),"player_uuid",mc.player.getUUID().toString(),
+                        "dimension",mc.level.dimension().location().toString(),
+                        "vehicle_samples",List.copyOf(renderPoseFacts),"doors",List.copyOf(doorFacts));
+                var history=new LinkedHashMap<String,Object>(facts);history.remove("original_render_pose_samples");
+                history.put("doors",doorFacts.stream().map(detail->{
+                    var original=new LinkedHashMap<String,Object>(detail);
+                    for(String added:List.of("car","guidance_pose_source","original_render_pose_available",
+                            "original_render_world_target","raw_to_render_distance_squared","original_render_local_player",
+                            "original_render_box_contains_player","original_render_pose_error"))original.remove(added);
+                    return Map.copyOf(original);
+                }).toList());
+                safe=Map.copyOf(history);
+            }
             if(leg.boardingDecisions.size()==MAX_BOARDING_DECISIONS)leg.boardingDecisions.removeFirst();
             leg.boardingDecisions.addLast(safe);
             var decisions=new LinkedHashMap<String,Object>(Map.of(
                     "schema",1,"kind","read_only_native_boarding_decisions_v1","interval_millis",BOARDING_DECISION_NANOS/1_000_000L,
                     "history_limit",MAX_BOARDING_DECISIONS,"observations_total",leg.diagnosticSamples,"history",List.copyOf(leg.boardingDecisions),
                     "scope","Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests"));
-            if(rail)decisions.put("rail_trace",railTrace.cachedSnapshot(leg,mc.level.getGameTime(),now));
+            if(rail){
+                decisions.put("rail_trace",railTrace.cachedSnapshot(leg,mc.level.getGameTime(),now));
+                decisions.put("latest_train_render_pose",latestRailPose);
+            }
             h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding_decisions",Map.copyOf(decisions));
             LOG.info("Native passenger boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
             if(bounded&&leg.nativeReading!=null)LOG.info("Native passenger timetable diagnostic {}",new com.google.gson.Gson().toJson(Map.of(

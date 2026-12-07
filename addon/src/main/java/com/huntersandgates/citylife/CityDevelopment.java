@@ -155,8 +155,9 @@ public final class CityDevelopment {
         if(project.worker!=null){var worker=state.civilian(project.worker);if(worker!=null){worker.lastRoutineSlot=-1;if(worker.trip==null)worker.destination="";}}
         project.worker=null;state.changed();
     }
-    /** Yield only idle-handed source attendance to a fully supplied original
-     * hardware repair. Both existing assignment owners change together; the
+    /** Yield only idle-handed source attendance to an original hardware
+     * repair with finished stock or a complete finite native production path.
+     * Both existing assignment owners change together; the
      * repair reservation prevents ordinary development from reacquiring this
      * engineer until repair releases it. Project and material custody stay put. */
     static Civilian yieldForWorkshopAssetRepair(ServerLevel level,CityLifeState state,RepairJob job,Business company){

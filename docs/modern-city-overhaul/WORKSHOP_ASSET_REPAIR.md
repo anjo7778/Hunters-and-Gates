@@ -392,3 +392,35 @@ refusal. All six predecessor cases remain required. These are declared native
 endpoints, not actual walked routes or a fresh native process restart. No
 fresh compilation or acceptance of this successor is claimed. Main, existing
 city parents, playable installation and player saves remain untouched.
+
+
+## Exclusive engineer handover for finite hardware production — successor review
+
+Stacked on exact PR #276 head `99df0ba00f60bc48070cdd4cf8799f9d0dcfc486`.
+The #272 compatibility check passed, but #272/#274/#276 focused runs
+remained queued. No new native acceptance is implied.
+
+A workshop with its sole engineer assigned to an existing funded development
+could not begin its own otherwise-ready hardware production. The existing
+reconstruction reservation now tries ordinary free local crew first, then
+uses the original development handover only if the exact current missing
+hardware has an entire feasible finite native production path. The same
+handover owner still requires a settled healthy idle-handed engineer at an
+original source endpoint with no trip, destination, incident, cargo or return
+obligation. The original worksite, recipe, funding, inventory and ownership
+checks remain. No handover for missing bench materials, insufficient recipe
+inputs or unready production. No new person, job, item movement, payment,
+clock, saved field, project cursor or escrow change on handover. The existing
+repair assignment excludes development reacquisition while the engineer
+produces and installs the hardware; ordinary development may resume after
+release. A later missing material or unsafe condition still blocks work.
+
+The eighth focused native component case exercises insufficient cobblestone,
+a retained return obligation, exact exclusive assignment with existing save
+decoding, real furnace crafting, original pristine placement and one-time
+payment, and the same engineer resuming the original iron-bar construction
+recipe. The earlier missing-bench and existing duty controls are not weakened.
+Declared endpoints do not prove a traveled route or a fresh native restart.
+No local compilation or new native pass is claimed. No raw resource acquisition,
+automatic barrel replacement or combined-city acceptance follows. Parent
+branches, main, installed modpack and existing saves are unchanged.

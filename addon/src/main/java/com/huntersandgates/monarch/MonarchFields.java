@@ -30,6 +30,7 @@ public final class MonarchFields {
     private final Map<UUID,Boolean> carriers=new HashMap<>();
     private final Map<UUID,Long> cleansedUntil=new LinkedHashMap<>();
     private boolean seeded;
+    private final MonarchPlagueRecovery recovery=new MonarchPlagueRecovery();
     private int repairReserve;
 
     private MonarchFields(LivingEntity actor,PowerEngine.StepLease lease){
@@ -62,6 +63,7 @@ public final class MonarchFields {
                 carriers.remove(id);cooldown(id,now+60);
             }
         }
+        if(MonarchTechniques.PLAGUE_DOMAIN.equals(lease.abilityId()))recovery.observe(now,seeded,carriers.isEmpty());
     }
     private LivingEntity target(UUID id){
         var found=level.getEntity(id);
@@ -98,19 +100,25 @@ public final class MonarchFields {
             actual+=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
         }
         int admitted=0;
+        // Recovery is a single paid-cast privilege, never a new free field or a same-pulse cascade.
+        boolean mayRecover=seeded&&carriers.isEmpty()&&MonarchResearch.has(actor,MonarchResearch.PLAGUE_RECOVERY)
+                &&PowerRuntime.ownsPaidMonarchLease(actor,lease);
         for(var candidate:nearby){
             if(!live()||carriers.size()>=8||admitted>=2)break;
             if(carriers.containsKey(candidate.getUUID())||cleansedUntil.containsKey(candidate.getUUID())||!infectable(candidate))continue;
-            if(seeded&&spreadFrom.stream().noneMatch(origin->origin.distanceToSqr(candidate)<=9&&PowerCombat.hasLoadedLineOfSight(origin,candidate)))continue;
+            boolean recovering=mayRecover&&recovery.canReseed(level.getGameTime(),candidate.getUUID());
+            if(seeded&&!recovering&&spreadFrom.stream().noneMatch(origin->origin.distanceToSqr(candidate)<=9&&PowerCombat.hasLoadedLineOfSight(origin,candidate)))continue;
             float before=candidate.getHealth()+candidate.getAbsorptionAmount();
             PowerTargets.hit(actor,candidate,PowerEngine.damage(actor,lease.step().number("damage",1.5)),lease.step(),lease);
             float confirmed=Math.max(0,before-candidate.getHealth()-candidate.getAbsorptionAmount());
             if(confirmed>0&&PowerRuntime.ownsStatus(actor,candidate,MobEffects.POISON,lease)){
                 carriers.put(candidate.getUUID(),true);admitted++;actual+=confirmed;
+                if(recovering)recovery.consume();
+                recovery.recordCarrier(candidate.getUUID());
                 var from=spreadFrom.isEmpty()?actor:spreadFrom.getFirst();
                 com.huntersandgates.entity.PowerEffectEntity.spawn(actor,lease.abilityId(),com.huntersandgates.entity.PowerEffectEntity.TETHER,
                         from.getEyePosition(),candidate.getEyePosition(),.06f,12);
-                if(!seeded){seeded=true;break;} // Later generations spread on later paid-field pulses.
+                if(!seeded||recovering){seeded=true;break;} // Later generations spread on later paid-field pulses.
             }else cooldown(candidate.getUUID(),level.getGameTime()+40);
         }
         if(live()&&actual>0&&MonarchResearch.has(actor,MonarchResearch.PLAGUE_SYMBIOSIS)){

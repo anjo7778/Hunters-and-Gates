@@ -24,6 +24,7 @@ public final class MonarchDevelopment {
             Map.entry(MonarchLineages.DISCIPLINE, new Description("Soul Discipline", "Improve manifested movement through successful Judgment control.")),
             Map.entry(MonarchResearch.PLAGUE_SYMBIOSIS, new Description("Symbiosis", "Recover a limited amount of health from your infection field's confirmed damage.")),
             Map.entry(MonarchResearch.PLAGUE_ORGANISMS, new Description("Specialized Organisms", "Recover a limited amount of health from your brood's confirmed hits.")),
+            Map.entry(MonarchResearch.PLAGUE_RECOVERY, new Description("Colony Recovery", "After Symbiosis and Specialized Organisms, learn from paid domain combat. If every carrier is lost, one new susceptible hostile may seed the same field after two seconds. Previously infected targets cannot seed recovery.")),
             Map.entry(MonarchResearch.CREATION_BLUEPRINT, new Description("Guardian Blueprint", "Improve future guardians' health and their attacks through guardian combat.")),
             Map.entry(MonarchResearch.CREATION_WORKSHOP, new Description("Workshop Craft", "Raise each future workshop's repair reserve from 24 to 36 through repairs for recently wounded allies.")),
             Map.entry(MonarchFrostDevelopment.GUARDIANS, new Description("Winter Guardian", "Confirmed Winter damage across distinct opponents and encounters teaches your paid manifestation to deploy one attackable ice guardian.")),

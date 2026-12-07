@@ -18,18 +18,20 @@ import net.solocraft.entity.HunterEntity;
 public final class MonarchResearch {
     public static final String PLAGUE_SYMBIOSIS="monarch_plague_symbiosis";
     public static final String PLAGUE_ORGANISMS="monarch_plague_organisms";
+    public static final String PLAGUE_RECOVERY="monarch_plague_colony_recovery";
     public static final String CREATION_BLUEPRINT="monarch_creation_blueprint";
     public static final String CREATION_WORKSHOP="monarch_creation_workshop_craft";
     public static final String VOID_FOLD="monarch_void_fold";
     public static final String VOID_BOUNDARY="monarch_void_boundary";
     private static final Map<String,String> FAMILIES=Map.of(
-            PLAGUE_SYMBIOSIS,"poison",PLAGUE_ORGANISMS,"poison",
+            PLAGUE_SYMBIOSIS,"poison",PLAGUE_ORGANISMS,"poison",PLAGUE_RECOVERY,"poison",
             CREATION_BLUEPRINT,"creation",CREATION_WORKSHOP,"creation",
             VOID_FOLD,"dimensional_manipulation",VOID_BOUNDARY,"dimensional_manipulation");
     private static final Map<String,List<MasteryChallenge>> CHALLENGES=Map.of(
             "plague",List.of(
                     challenge(PLAGUE_SYMBIOSIS,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.PLAGUE_DOMAIN,12,3,3),
-                    challenge(PLAGUE_ORGANISMS,MasteryEvidence.Kind.SUMMON_ASSIST,MonarchTechniques.PLAGUE_BROOD,12,3,3)),
+                    challenge(PLAGUE_ORGANISMS,MasteryEvidence.Kind.SUMMON_ASSIST,MonarchTechniques.PLAGUE_BROOD,12,3,3),
+                    challenge(PLAGUE_RECOVERY,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.PLAGUE_DOMAIN,12,4,3)),
             "creation",List.of(
                     challenge(CREATION_BLUEPRINT,MasteryEvidence.Kind.SUMMON_ASSIST,MonarchTechniques.CREATION_CONSTRUCT,12,3,3),
                     challenge(CREATION_WORKSHOP,MasteryEvidence.Kind.REPAIR,MonarchTechniques.CREATION_WORKSHOP,8,1,3)),
@@ -69,12 +71,21 @@ public final class MonarchResearch {
         var added=CHALLENGES.get(identity);
         if(added==null||!mayEarn(actor,identity)||added.stream().noneMatch(c->family.equals(FAMILIES.get(c.id()))))return base;
         var result=new ArrayList<>(base);
-        for(var challenge:added)if(result.stream().noneMatch(c->c.id().equals(challenge.id())))result.add(challenge);
+        for(var challenge:added){
+            if(challenge.id().equals(PLAGUE_RECOVERY)&&(!has(actor,PLAGUE_SYMBIOSIS)||!has(actor,PLAGUE_ORGANISMS)
+                    ||!com.huntersandgates.platform.PowerRuntime.hasPaidMonarchOutcomeSource(actor,MonarchTechniques.PLAGUE_DOMAIN)))continue;
+            if(result.size()<64&&result.stream().noneMatch(c->c.id().equals(challenge.id())))result.add(challenge);
+        }
         return List.copyOf(result);
     }
 
     public static boolean has(LivingEntity actor,String certificate){
         if(actor==null||certificate==null)return false;
+        if(certificate.equals(PLAGUE_RECOVERY)&&(actor.getServer()==null||!actor.getServer().isSameThread()
+                ||!PowerPolicyServer.healthy(actor.getServer())||MonarchNativeAccess.identity(actor).filter("plague"::equals).isEmpty()
+                ||!PowerProgression.owns(actor,"poison")||PowerProgression.earned(actor,"poison").ordinal()<PowerMastery.MASTER.ordinal()
+                ||PowerProgression.effective(actor,"poison").ordinal()<PowerMastery.MASTER.ordinal()
+                ||!has(actor,PLAGUE_SYMBIOSIS)||!has(actor,PLAGUE_ORGANISMS)))return false;
         String family=FAMILIES.get(certificate);
         return family!=null&&PowerProgression.get(actor).map(p->p.families().get(family))
                 .map(p->p.completed().contains(certificate)).orElse(false);

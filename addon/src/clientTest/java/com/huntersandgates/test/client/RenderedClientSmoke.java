@@ -260,6 +260,12 @@ public final class RenderedClientSmoke {
     private String familyCaptureAbility;
     private final Set<String> galleryCasts=new HashSet<>();
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
+    private static final Set<String> ORDINARY_SANS_UNAVAILABLE_MONARCH=Set.of(
+            "monarch_judgment_domain","monarch_judgment_manifestation");
+    private record NativeFamilySync(PowerFamily family,List<PowerAbilities.Definition> roots,Map<String,Object> server) {}
+    private volatile NativeFamilySync nativeFamilySync;
+    // One server/latest-client snapshot per prepared family, at most 128 rows and 256 characters per name; no poll history.
+    private final Map<String,Object> familySkillSyncDiagnostics=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Map<String,Object>> galleryNativeDenied=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryQualificationFixtures=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryLineageFixtures=new LinkedHashMap<>();
@@ -3860,11 +3866,61 @@ public final class RenderedClientSmoke {
             vars(p).combatmode = true;
             refill(p);
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
+            var roots=PowerAbilities.forFamily(family).stream()
+                    .filter(a->!PowerCatalog.get().abilities().get(a.id()).tier().equals("authority")).toList();
+            var inventory=roots.stream().limit(128).map(a->Map.<String,Object>of("id",a.id(),
+                    "name",a.name().substring(0,Math.min(256,a.name().length())),
+                    "required_learned",ordinaryFamilyRoot(family,a),"learned",NativeHunterAccess.hasLearned(p,a.name()),
+                    "eligible",PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(a.id())))).toList();
+            var missing=roots.stream().filter(a->ordinaryFamilyRoot(family,a)&&!NativeHunterAccess.hasLearned(p,a.name()))
+                    .map(PowerAbilities.Definition::id).toList();
+            var server=Map.<String,Object>of("inventory",inventory,"inventory_truncated",roots.size()>128,
+                    "missing_required",missing.stream().limit(128).toList(),"missing_required_count",missing.size(),
+                    "system_player",NativeHunterAccess.isSystemPlayer(p),"native_level",NativeHunterAccess.level(p),
+                    "monarch_identity",com.huntersandgates.monarch.MonarchNativeAccess.identity(p).orElse("none"),
+                    "combat_mode",vars(p).combatmode,"skill_page",vars(p).PskillPage);
+            nativeFamilySync=new NativeFamilySync(family,roots,server);
+            familySkillSyncDiagnostics.put(family.id(),Map.of("server",server));
+            if(family==PowerFamily.SANS){
+                // The gallery restores its exact native capability, including learned skills. Its temporary Judgment
+                // identity must not leak into this later ordinary fighter, and mastery alone cannot supply that identity.
+                check(roots.stream().filter(a->a.id().startsWith("monarch_")).map(PowerAbilities.Definition::id)
+                                .collect(java.util.stream.Collectors.toSet()).equals(ORDINARY_SANS_UNAVAILABLE_MONARCH),
+                        "Ordinary Sans fixture must account for exactly the two native Judgment signatures");
+                check(!NativeHunterAccess.isSystemPlayer(p)&&NativeHunterAccess.level(p)==1
+                                &&com.huntersandgates.monarch.MonarchNativeAccess.identity(p).isEmpty(),
+                        "Restored Sans fixture must retain its ordinary native identity and level");
+                for(var id:ORDINARY_SANS_UNAVAILABLE_MONARCH){
+                    var ability=PowerCatalog.get().abilities().get(id);
+                    check(ability!=null&&ability.family().equals("sans")&&ability.tier().equals("signature")
+                                    &&com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(id).filter("judgment"::equals).isPresent(),
+                            "Ordinary Sans exception must remain an authenticated Judgment signature: "+id);
+                    check(!PowerEvolution.canUse(p,ability)&&!NativeHunterAccess.hasLearned(p,ability.name()),
+                            "Restored ordinary Sans cannot retain or qualify the temporary Judgment signature: "+id);
+                }
+            }
+            check(missing.isEmpty(),"Prepared native family lacks required ordinary skills: "+missing);
         });
-        waitFor(family.id() + " native skills synchronized", () -> clientVars() != null && clientVars().combatmode
-                && clientVars().PskillPage == 1 && PowerAbilities.forFamily(family).stream()
-                        .filter(a->!com.huntersandgates.platform.PowerCatalog.get().abilities().get(a.id()).tier().equals("authority"))
-                        .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
+        waitFor(family.id() + " native skills synchronized", () -> {
+            var expected=nativeFamilySync;
+            if(expected==null||expected.family()!=family)return false;
+            var state=clientVars();
+            var inventory=expected.roots().stream().limit(128).map(a->Map.<String,Object>of("id",a.id(),
+                    "name",a.name().substring(0,Math.min(256,a.name().length())),
+                    "required_learned",ordinaryFamilyRoot(family,a),"learned",NativeHunterAccess.hasLearned(mc.player,a.name()))).toList();
+            var mismatches=expected.roots().stream()
+                    .filter(a->ordinaryFamilyRoot(family,a)!=NativeHunterAccess.hasLearned(mc.player,a.name()))
+                    .map(PowerAbilities.Definition::id).toList();
+            var client=Map.<String,Object>of("capability_present",state!=null,"combat_mode",state!=null&&state.combatmode,
+                    "skill_page",state==null?-1:state.PskillPage,"inventory",inventory,"inventory_truncated",expected.roots().size()>128,
+                    "mismatches",mismatches.stream().limit(128).toList(),"mismatch_count",mismatches.size());
+            familySkillSyncDiagnostics.put(family.id(),Map.of("server",expected.server(),"client",client));
+            return state!=null&&state.combatmode&&state.PskillPage==1&&mismatches.isEmpty();
+        });
+    }
+
+    private static boolean ordinaryFamilyRoot(PowerFamily family,PowerAbilities.Definition ability){
+        return family!=PowerFamily.SANS||!ORDINARY_SANS_UNAVAILABLE_MONARCH.contains(ability.id());
     }
 
     private void planSansFacingDirections(){
@@ -5852,6 +5908,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_render_audit",FamilyRenderAudit.snapshot());
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
             evidence.put("family_gameplay",galleryGameplay);
+            evidence.put("family_skill_synchronization",familySkillSyncDiagnostics);
             evidence.put("family_native_qualification_denied",galleryNativeDenied);
             evidence.put("family_qualification_fixtures",galleryQualificationFixtures);
             evidence.put("family_lineage_fixtures",galleryLineageFixtures);

@@ -32,7 +32,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyRoadBoardingGameTests {
     private NativeSocietyRoadBoardingGameTests(){}
-    private enum Case { LARGE, SMALL_THEN_JUMP, CANCELLED, MARKER_CHANGED, OWNER_CHANGED, VEHICLE_JUMP, BEFORE_SEAT_JUMP }
+    private enum Case { LARGE, SMALL_THEN_JUMP, CANCELLED, MARKER_CHANGED, OWNER_CHANGED, VEHICLE_JUMP, BEFORE_SEAT_JUMP,
+        CANCELLED_RETRIES, WAITING_RETRIES }
 
     @GameTest(template="empty",batch="huntersgates_native_boarding_large",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void paidNativeBoardingSeparatesOnlyItsFirstActualSeatWrite(GameTestHelper h)throws Exception{run(h,Case.LARGE);}
@@ -48,6 +49,10 @@ public final class NativeSocietyRoadBoardingGameTests {
     public static void firstNativeSeatingCannotHideAnOriginalVehicleRelocation(GameTestHelper h)throws Exception{run(h,Case.VEHICLE_JUMP);}
     @GameTest(template="empty",batch="huntersgates_native_boarding_before",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void anUnrelatedWriteBeforeFirstSeatingRemainsRejected(GameTestHelper h)throws Exception{run(h,Case.BEFORE_SEAT_JUMP);}
+    @GameTest(template="empty",batch="huntersgates_native_boarding_cancel_retries",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void repeatedCancelledMountsPreserveTheLaterOriginalNativeSeat(GameTestHelper h)throws Exception{run(h,Case.CANCELLED_RETRIES);}
+    @GameTest(template="empty",batch="huntersgates_native_boarding_waiting_retries",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void repeatedUnownedMountsCannotConsumeNativeSeatingAuthority(GameTestHelper h)throws Exception{run(h,Case.WAITING_RETRIES);}
 
     private static void run(GameTestHelper h,Case kind)throws Exception{
         var run=new Boarding(h,kind);
@@ -62,6 +67,7 @@ public final class NativeSocietyRoadBoardingGameTests {
         final GameTestHelper h;final Case kind;final NativeSocietyMunicipalJourneyGameTests.Journey j;
         final TransportState transport;final List<NativeJourneyVillager.Frame> frames=new ArrayList<>();
         final Consumer<EntityMountEvent> cancel=this::cancelMount;
+        Map<String,Object> deniedCheckpoint=Map.of();
         NativeJourneyVillager body;AutomobileEntity auto;Trip ticket;Vehicle registration;
         Vec3 initial,previous;long previousTick,started=-1,money,workerGold,inflow,outflow,revenue;
         int stage,cancelled;boolean listening,passed,closed;
@@ -72,7 +78,7 @@ public final class NativeSocietyRoadBoardingGameTests {
         }
 
         void cancelMount(EntityMountEvent event){
-            if(kind==Case.CANCELLED&&event.isMounting()&&event.getLevel()==j.level
+            if((kind==Case.CANCELLED||kind==Case.CANCELLED_RETRIES)&&event.isMounting()&&event.getLevel()==j.level
                     &&event.getEntityMounting()==body&&event.getEntityBeingMounted()==auto){cancelled++;event.setCanceled(true);}
         }
 
@@ -107,8 +113,10 @@ public final class NativeSocietyRoadBoardingGameTests {
             auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG,id);auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,ticket.id());
             auto.getPersistentData().putLong("huntersgates_generation",1);
             auto.getPersistentData().putDouble("huntersgates_progress",along);
-            h.assertTrue(transport.materialize(ticket.id(),id,cycle),"The original paid ticket owns the registered native seat before publication");
-            transport.captureVehicle(id,AutomobilityAdapter.capture(auto).toString(),0,100,VehicleStatus.TRAVELLING);
+            if(kind!=Case.WAITING_RETRIES)
+                h.assertTrue(transport.materialize(ticket.id(),id,cycle),"The original paid ticket owns the registered native seat before publication");
+            transport.captureVehicle(id,AutomobilityAdapter.capture(auto).toString(),0,100,
+                    kind==Case.WAITING_RETRIES?VehicleStatus.PARKED:VehicleStatus.TRAVELLING);
             ticket=transport.trip(ticket.id());registration=transport.vehicle(id);
             h.assertTrue(j.level.addFreshEntity(auto)&&j.level.getEntity(entity)==auto,"The original road join guard admits the exact registered native automobile");
             j.state.density(1);body=new NativeJourneyVillager(j.level,j.state);j.body=body;body.setUUID(j.worker.id());body.setPersistenceRequired();
@@ -118,11 +126,51 @@ public final class NativeSocietyRoadBoardingGameTests {
             h.assertTrue(!body.isNoAi()&&!body.isNoGravity()&&j.level.addFreshEntity(body)&&j.level.getEntity(j.worker.id())==body,
                     "Only initial setup publishes the same original civilian with ordinary native AI and gravity");
             previous=initial;previousTick=j.level.getGameTime();
-            if(kind==Case.CANCELLED){NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,EntityMountEvent.class,cancel);listening=true;}
+            if(kind==Case.CANCELLED||kind==Case.CANCELLED_RETRIES){NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,EntityMountEvent.class,cancel);listening=true;}
             var board=RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,Trip.class,AutomobileEntity.class);board.setAccessible(true);
-            boolean boarded=(Boolean)board.invoke(null,j.level,ticket,auto);
-            h.assertTrue(body.position().equals(initial),"The original mount owner attaches the edge without positioning or relocating the rider");
             money=j.state.totalGold();workerGold=j.worker.gold();inflow=j.state.externalInflow();outflow=j.state.externalOutflow();revenue=transport.revenue(0);
+            if(retries()){
+                if(kind==Case.WAITING_RETRIES)h.assertTrue(ticket.status()==Status.WAITING&&!ticket.materialized()
+                                &&registration.status()==VehicleStatus.PARKED&&registration.trip()==null,
+                        "The original waiting ticket has no seat in this actually registered parked native taxi");
+                for(int attempt=0;attempt<65;attempt++){
+                    // The native automobile's nearby-mob pickup calls this same
+                    // unforced native API. Only the original city guard denies
+                    // the WAITING control; it has no test cancellation listener.
+                    boolean mounted=kind==Case.WAITING_RETRIES?body.startRiding(auto):(Boolean)board.invoke(null,j.level,ticket,auto);
+                    h.assertTrue(!mounted&&!body.isPassenger()&&!auto.getPassengers().contains(body)&&body.position().equals(initial),
+                            "Each of the 65 actual native denials retains both missing passenger edges and the unchanged original body");
+                }
+                var still=sample();deniedCheckpoint=body.observation();
+                deniedCheckpoint.put("large_position_writes",List.copyOf((List<?>)deniedCheckpoint.get("large_position_writes")));
+                h.assertTrue(still.valid()&&still.ordinaryDistance()==0&&still.nativeBoardings()==0&&still.nativeExits()==0
+                                &&!body.observedBoarding(ticket.id())&&!body.observedArrival(ticket.id())
+                                &&((Number)deniedCheckpoint.get("limit")).intValue()==64
+                                &&((Number)deniedCheckpoint.get("boarding_calls")).longValue()==65
+                                &&((Number)deniedCheckpoint.get("boarding_rejected")).longValue()==65
+                                &&((Number)deniedCheckpoint.get("boarding_unqualified")).longValue()==65
+                                &&((Number)deniedCheckpoint.get("boarding_retained")).intValue()==0,
+                        "More than 64 denied attempts retain no first-seat authority and cannot poison unchanged ordinary movement");
+                var recent=(List<?>)deniedCheckpoint.get("recent_native_boardings");
+                h.assertTrue(recent.size()==4&&recent.stream().allMatch(value->value instanceof Map<?,?> row
+                                &&Boolean.TRUE.equals(row.get("event_cancelled"))&&Boolean.FALSE.equals(row.get("mount_returned"))
+                                &&Boolean.FALSE.equals(row.get("joined_mount"))&&((Number)row.get("native_events")).intValue()==1),
+                        "Exactly four recent real cancelled events remain diagnostic, with exact counters for the complete bounded control");
+                if(kind==Case.CANCELLED_RETRIES)h.assertTrue(cancelled==65,"Every declared cancellation retry reached the actual native mounting event");
+                unchangedMoney();
+                body.setPos(body.position().add(0,0,-4));var fault=sample();
+                h.assertTrue(fault.valid()&&fault.nativeBoardings()==0&&fault.nativeExits()==0&&fault.ordinaryDistance()>1.5,
+                        "An explicit unrelated body relocation after all denials remains ordinary and violates the unchanged movement bound");
+                if(listening){NeoForge.EVENT_BUS.unregister(cancel);listening=false;}
+                if(kind==Case.WAITING_RETRIES){
+                    h.assertTrue(transport.materialize(ticket.id(),id,cycle),"Only the original transport owner may now grant the paid waiting ticket its actual native seat");
+                    transport.captureVehicle(id,AutomobilityAdapter.capture(auto).toString(),0,100,VehicleStatus.TRAVELLING);
+                    ticket=transport.trip(ticket.id());registration=transport.vehicle(id);
+                }
+            }
+            Vec3 beforeMount=body.position();
+            boolean boarded=(Boolean)board.invoke(null,j.level,ticket,auto);
+            h.assertTrue(body.position().equals(beforeMount),"The original mount owner attaches the edge without positioning or relocating the rider");
             if(kind==Case.CANCELLED){
                 h.assertTrue(!boarded&&cancelled==1&&!body.isPassenger()&&!auto.getPassengers().contains(body),
                         "One actual cancelled native mount preserves its original unmounted body and pending ticket");
@@ -151,7 +199,7 @@ public final class NativeSocietyRoadBoardingGameTests {
                 if(frame.boardings().isEmpty()){
                     h.assertTrue(frame.nativeBoardings()==0&&frame.nativeExitDistance()==0,"No seating boundary is invented before the actual native passenger tick");return;
                 }
-                if(kind!=Case.LARGE&&kind!=Case.SMALL_THEN_JUMP){
+                if(kind!=Case.LARGE&&kind!=Case.SMALL_THEN_JUMP&&!retries()){
                     h.assertTrue(!frame.valid()&&frame.nativeBoardings()==0&&!body.observedBoarding(ticket.id())
                             &&frame.nativeExits()==0&&!body.observedArrival(ticket.id()),
                             "Changed original identity or a pre-seating relocation cannot borrow a real native seating write: "+kind+"/"+frame);
@@ -161,12 +209,17 @@ public final class NativeSocietyRoadBoardingGameTests {
                         &&body.observedBoarding(ticket.id())&&!body.observedArrival(ticket.id())
                         &&ticket.equals(transport.trip(ticket.id()))&&body.getVehicle()==auto,
                         "The first native passenger-tick write joins only its own successful original paid mount, with no arrival or settled fare");
-                h.assertTrue(kind==Case.LARGE?frame.nativeBoardingDistance()>1.5:frame.nativeBoardingDistance()>0&&frame.nativeBoardingDistance()<=1.5,
+                h.assertTrue(kind==Case.LARGE?frame.nativeBoardingDistance()>1.5
+                                :frame.nativeBoardingDistance()>0&&(retries()||frame.nativeBoardingDistance()<=1.5),
                         "The declared large/small control measures the actual first native seat displacement");
+                if(retries())h.assertTrue(((Number)body.observation().get("boarding_calls")).longValue()==66
+                                &&((Number)body.observation().get("boarding_retained")).intValue()==1
+                                &&((Number)body.observation().get("boarding_unqualified")).longValue()==65,
+                        "Only the later original successful mount consumes one of the unchanged 64 retained seating records");
                 var again=body.movement(body.position(),j.level.getGameTime());frames.add(again);
                 h.assertTrue(again.valid()&&again.nativeBoardings()==0&&again.ordinaryDistance()==0,
                         "A second observation cannot consume the original native seating write again");
-                if(kind==Case.SMALL_THEN_JUMP){
+                if(kind==Case.SMALL_THEN_JUMP||retries()){
                     body.setPos(body.position().add(4,0,0));var fault=sample();
                     h.assertTrue(fault.valid()&&fault.nativeBoardings()==0&&fault.ordinaryDistance()>1.5,
                             "After even a small first seat, a declared large rider relocation stays ordinary and violates the unchanged movement bound");
@@ -176,13 +229,14 @@ public final class NativeSocietyRoadBoardingGameTests {
             h.assertTrue(frame.valid()&&frame.nativeBoardings()==0&&frame.nativeExits()==0&&frame.boardings().isEmpty()
                     &&body.observedBoarding(ticket.id())&&!body.observedArrival(ticket.id()),
                     "Later actual native rider updates cannot reuse the first seating boundary or manufacture arrival");
-            h.assertTrue(kind==Case.SMALL_THEN_JUMP?frame.ordinaryDistance()>1.5:frame.ordinaryDistance()<=1.5,
+            h.assertTrue(kind==Case.SMALL_THEN_JUMP||retries()?frame.ordinaryDistance()>1.5:frame.ordinaryDistance()<=1.5,
                     "An actual later native correction of the declared rider relocation remains over the unchanged bound; ordinary valid riding remains bounded");
             finish();
         }
         NativeJourneyVillager.Frame sample(){
             var frame=body.movement(previous,previousTick);frames.add(frame);previous=body.position();previousTick=j.level.getGameTime();return frame;
         }
+        boolean retries(){return kind==Case.CANCELLED_RETRIES||kind==Case.WAITING_RETRIES;}
         void unchangedMoney(){
             var current=transport.trip(ticket.id());
             h.assertTrue(j.state.totalGold()==money&&j.worker.gold()==workerGold&&j.state.externalInflow()==inflow&&j.state.externalOutflow()==outflow
@@ -199,6 +253,7 @@ public final class NativeSocietyRoadBoardingGameTests {
                 var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("case",kind);
                 report.put("scope","Declared original-road paid boarding checkpoint; actual native mount and passenger ticks, plus explicit denial faults. No full journey or arrival claim.");
                 report.put("frames",frames);report.put("observation",body==null?Map.of():body.observation());report.put("diagnostic",diagnostic());
+                if(!deniedCheckpoint.isEmpty())report.put("denied_mount_checkpoint",deniedCheckpoint);
                 var folder=Path.of("native-arrival-evidence");Files.createDirectories(folder);
                 Files.writeString(folder.resolve("boarding-"+kind.name().toLowerCase(Locale.ROOT)+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception failure){if(passed)reportFailure=new IllegalStateException("Native boarding requires its actual receipt",failure);}

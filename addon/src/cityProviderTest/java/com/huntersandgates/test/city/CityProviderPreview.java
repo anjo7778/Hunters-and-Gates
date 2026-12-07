@@ -247,7 +247,7 @@ public final class CityProviderPreview {
                         if(civilization)checks.add(ConstructionSpaceDiagnostics.observe(level,city));
                         throw new IllegalStateException("No actual residence within the bounded preview area");
                     }
-                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::previewRoad,128,8,30_000L);
+                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::residentialPreviewRoad,128,8,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
                     return new ResidenceView(house,List.copyOf(roads));
                 });
@@ -393,6 +393,14 @@ public final class CityProviderPreview {
         // country-aligned site can share that map with wilderness; its actual
         // HG road reservation and later real asphalt columns decide this view.
         return lot.isRoad()&&(civilization?constructionRoads!=null&&constructionRoads.reservesChunk(lot.chunk().x,lot.chunk().z):lot.naturePercent()<.6);
+    }
+    private boolean residentialPreviewRoad(LotInfo lot){
+        // The named original residence is already fixed. Its actual streets
+        // may share a sparse platmap; district density cannot exclude them
+        // before the unchanged native asphalt, body and facade probes.
+        // Construction views retain their original reserved-road authority.
+        if(originalResidence&&!requestedBuilding.isEmpty()&&!civilization)return lot.isRoad();
+        return previewRoad(lot);
     }
     /** Optional transport-bearing types load only in the admitted full construction diagnostic. */
     private static final class ConstructionSpaceDiagnostics {

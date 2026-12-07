@@ -51,6 +51,7 @@ import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
+import yesman.epicfight.world.entity.ai.goal.TargetChasingGoal;
 
 /** Native geometry, entity, damage and save contracts for the intelligence adapter. */
 @GameTestHolder("huntersgates")
@@ -722,11 +723,47 @@ public final class NativeMonsterIntelligenceGameTests {
         boolean[] reacted = {false}, pending = {false};
         double[] largestLateralMotion = {0}, distanceAtCast = {0};
         long[] castAt = {0};
+        long[] nativeFacingSince = {-1};
         var observations = new ArrayList<String>();
         var navigationSnapshots = new ArrayList<String>();
         // Sequence polling does not add thousands of scheduled tasks while the
         // GameTest callback map is itself being iterated.
-        helper.startSequence().thenExecuteAfter(5, () -> {
+        helper.startSequence().thenIdle(5).thenWaitUntil(() -> {
+            long now = level.getServer().overworld().getGameTime();
+            var nativeState = nativePatch.getEntityState();
+            double distance = observer.distanceTo(caster.player);
+            double facing = Vec3.directionFromRotation(observer.getXRot(), observer.getYHeadRot())
+                    .dot(caster.player.getEyePosition().subtract(observer.getEyePosition()).normalize());
+            var look = observer.getLookControl();
+            boolean trackingCaster = look.isLookingAtTarget()
+                    && new Vec3(look.getWantedX(), look.getWantedY(), look.getWantedZ())
+                            .distanceToSqr(caster.player.getEyePosition()) < .01;
+            boolean nativePursuit = observer.goalSelector.getAvailableGoals().stream()
+                    .anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof TargetChasingGoal);
+            boolean engaged = !observer.isNoAi() && observer.onGround() && observer.getTarget() == caster.player
+                    && distance > 12 && distance < 24 && facing > .98 && trackingCaster && nativePursuit
+                    && MonsterIntelligenceRuntime.canSee(observer, caster.player)
+                    && !observer.swinging && observer.hurtTime == 0 && !nativePatch.isStunned()
+                    && !nativeState.attacking() && !nativeState.inaction()
+                    && !nativeState.hurt() && !nativeState.knockDown();
+            if (!engaged) nativeFacingSince[0] = -1;
+            else if (nativeFacingSince[0] < 0) nativeFacingSince[0] = now;
+            // Initial spawn orientation is not native visual engagement: an
+            // ordinary look goal may still turn away before pursuit starts.
+            // Wait for sustained native pursuit/facing and a fresh observation,
+            // so the one finite paid warning can test reaction and navigation.
+            // No goal, orientation, clock, decision or attack deadline is reset.
+            var decision = MonsterIntelligenceRuntime.lastDecision(observer);
+            boolean observedWhileFacing = nativeFacingSince[0] >= 0 && now > nativeFacingSince[0]
+                    && MonsterIntelligenceRuntime.lastDecisionTick(observer) >= nativeFacingSince[0]
+                    && decision.filter(chosen -> chosen.action() == Action.CONTINUE_NATIVE
+                            && caster.player.getUUID().equals(chosen.targetId())
+                            && chosen.reason().equals("native_attack_opportunity")).isPresent();
+            helper.assertTrue(engaged && observedWhileFacing,
+                    "The ordinary native look and cognition owners must engage the visible ranged opponent before casting"
+                            + "; distance=" + distance + " facing=" + facing + " tracking=" + trackingCaster
+                            + " pursuit=" + nativePursuit + " decision=" + decision);
+        }).thenExecute(() -> {
             distanceAtCast[0] = observer.distanceTo(caster.player);
             castAt[0] = level.getGameTime();
             var nativeState = nativePatch.getEntityState();

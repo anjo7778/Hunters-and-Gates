@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "scope": "Only the two actually selected family matrices; not the full74-family release gate. Raw collector receipt is unmodified.",
+  "source_commit": "3930a211ebf9c0f65e55527bb9be069bbf4e43b1",
+  "catalog_sha256": "372b3741a1c3b4b1846d1ec5ec57f921bd1229326d955456ee547613840d49e5",
+  "families": {
+    "ice": {
+      "player_casts": 5,
+      "npc_casts": 5
+    },
+    "super_strength": {
+      "player_casts": 5,
+      "npc_casts": 5
+    }
+  },
+  "exact_monarch_ids": [
+    "monarch_frost_domain",
+    "monarch_frost_manifestation",
+    "monarch_iron_manifestation",
+    "monarch_iron_rebuke"
+  ],
+  "explicit_native_qualification_fixture_count": 4,
+  "advanced_frost_iron_certificates_supplied_in_baseline_matrices": false,
+  "npc_casts_present": true,
+  "natural_progression_playthrough": false,
+  "receipt_sha256": "d4e1d6040982f1995f815e6bfb9e4b4d08827367a3ea8d849a1977fee43efff4",
+  "repository_validation_module_sha256": "743805f7e2170d54d9ecbcd6b01b8857f8ecdb4d19a839a599f27ff8a8801226",
+  "scoped_validator_sha256": "abc864dcb3701f2641247588da11dea72a3b24d022547d821d8e1f0aaf6003d3",
+  "global_npc_only_declarations_counted_as_casts": false
+}

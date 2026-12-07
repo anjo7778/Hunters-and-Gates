@@ -1,0 +1,27 @@
+{
+  "profile": "gallery",
+  "exit": 0,
+  "evidence": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-58-20261207T003829",
+  "source_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+  "output_paths": {
+    "routing_enabled": true,
+    "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+    "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+    "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+    "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+    "gradle_build_cache_enabled": false,
+    "source_and_prior_outputs_unchanged": true
+  },
+  "actual_head": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+  "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "validation_stable": true,
+  "passed": false,
+  "verification_error": "Focused Monarch evidence must match the exact requested selection, source and catalog."
+}

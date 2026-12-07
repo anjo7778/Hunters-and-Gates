@@ -1,0 +1,9 @@
+{
+  "observed_samples": 81,
+  "max_pre_collection_mib": 736,
+  "max_post_collection_mib": 629,
+  "max_reported_capacity_mib": 777,
+  "oome_in_native_gc": false,
+  "oome_in_gradle_log": false,
+  "actual_limits_receipt": "native-launch-settings.json"
+}

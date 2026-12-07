@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-06T23:50:51.798580+00:00",
+  "scope": "Observed local unittest tool results on the current targeted validator snapshot; no full Python suite claim",
+  "status": "pass",
+  "tests": 133,
+  "runs": [
+    {
+      "command": "python -m unittest discover -s tests -p 'test_family_client_probes.py'",
+      "tests": 13,
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -p 'test_monarch_gallery.py'",
+      "tests": 7,
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -p 'test_client_evidence.py'",
+      "tests": 113,
+      "exit": 0
+    }
+  ],
+  "files": {
+    "tools/family_evidence.py": "743805f7e2170d54d9ecbcd6b01b8857f8ecdb4d19a839a599f27ff8a8801226",
+    "tools/monarch_development_evidence.py": "99cb02a0414f5caf0cdefd2c35c73c75a70d032d4a2a52bb12183b461661d691",
+    "tools/verify_client_smoke.py": "b6f481ee6c0c1e929f374b23b6b185f234e4277beaa1ee6a836e03538d70f11c",
+    "tools/verify_monarch_gallery.py": "8c2e678f6762af3765906af55feb18664054c59c9d6c5ef1d37f95d083517b76",
+    "tests/monarch_evidence_fixtures.py": "32c3a7622df8b06dd944554b8e940aa5492a7590c30d1e404005122ef2a8ecc4",
+    "tests/test_family_client_probes.py": "2e6f36df6f6557ceaf39afa46a05656bf9ae24639eca8436eb241f6be7532120",
+    "tests/test_client_evidence.py": "090d81eccf799a8b841b305491acd5ded1c680db0a19214cb6f553535d8f743a",
+    "tests/test_monarch_gallery.py": "67add30d1fed9824c8afe318abf696f68e98931830759b0f85ace898ec77ff23"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "profile": "compile",
+  "exit": 0,
+  "evidence": "/tmp/hunters-monarchs-verification-20261206/frost-iron-compile-49-20261207T000415",
+  "source_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+  "output_paths": {
+    "routing_enabled": true,
+    "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+    "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+    "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+    "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+    "gradle_build_cache_enabled": false,
+    "source_and_prior_outputs_unchanged": true
+  },
+  "actual_head": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+  "source_digest": "4dbfb2320d2514f31a7e348de763ee483253d686d32341c62fb7117d4cc40206",
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "validation_stable": true,
+  "passed": true,
+  "jvm_tests": 1116,
+  "jvm_failures": []
+}

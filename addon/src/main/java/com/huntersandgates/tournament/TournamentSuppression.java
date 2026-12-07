@@ -306,7 +306,8 @@ public final class TournamentSuppression {
         if (step == null || UNSAFE.contains(step.type()) || !equipmentIssue(actor, cap(actor)).isEmpty()) return false;
         int index = cap(actor).ordinal();
         if (step.type() == PowerCatalog.Operator.DOMAIN && index < Rank.B.ordinal()) return false;
-        if (step.type() == PowerCatalog.Operator.SUMMON && step.integer("count", 1) > summonLimit(actor)) return false;
+        if (step.type() == PowerCatalog.Operator.SUMMON
+                && com.huntersandgates.monarch.MonarchRetainers.admissionCount(actor, step) > summonLimit(actor)) return false;
         // Grouped controllers do not turn many simultaneous weapons into one
         // sanctioned construct. New extension handlers need a separate review.
         if (step.integer("node_count", 0) > constructLimit(actor)) return false;

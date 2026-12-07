@@ -16,7 +16,9 @@ import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.progression.FamilyProgress;
 import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.NativePowerStorage;
 import com.huntersandgates.society.SocietyPowerAccess;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -27,6 +29,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -37,7 +40,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Actual paid Society outcomes and saves, with separately labeled earned-state setup for the guardian benefit. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyFrostDevelopmentGameTests {
-    @GameTest(template = "formation_arena", batch = "native_frost_construction_development", timeoutTicks = 260)
+    @GameTest(template = "formation_arena", batch = "native_frost_construction_development", timeoutTicks = 320)
     public static void nativeWinterAndGuardianDamageWriteDistinctSavedResearchWithoutFreeCertificates(GameTestHelper helper) {
         new Scene(helper).start();
     }
@@ -52,7 +55,7 @@ public final class NativeSocietyFrostDevelopmentGameTests {
         PvpBatchFixture.Registration registration;
         FrostConstructEntity guardian;
         long start, formAt;
-        boolean form, closed;
+        boolean preparedForm, observedReadinessDenial, form, closed;
         Scene(GameTestHelper helper) { this.helper = helper; original = PowerPolicyServer.policy(helper.getLevel().getServer()); }
 
         void start() {
@@ -89,7 +92,7 @@ public final class NativeSocietyFrostDevelopmentGameTests {
 
         void observe() {
             long now = helper.getLevel().getGameTime();
-            if (!form) {
+            if (!preparedForm) {
                 var evidence = progress().evidence().get(MonarchFrostDevelopment.GUARDIANS);
                 if (now - start < 35 || evidence == null) {
                     helper.assertTrue(now - start < 100, "Actual paid winter must expose a useful native research outcome within its finite field");
@@ -106,6 +109,18 @@ public final class NativeSocietyFrostDevelopmentGameTests {
                 helper.assertTrue(SocietyPowerAccess.updatePortfolio(fixture.hunter, portfolio.revision(), portfolio.progress("ice",
                                 new FamilyProgress(progress.earned(), completed, progress.evidence(), progress.legacyAbilities(), progress.lastOutcomeTick()))),
                         "A separately labeled synthetic Guardian certificate isolates the paid learned benefit; this is not a completed research playthrough");
+                preparedForm = true;
+            }
+            if (!form) {
+                // A different ability still shares the original native global action
+                // deadline. Clearing Winter's world source never clears that deadline.
+                if (!ready(MonarchTechniques.FROST_MANIFESTATION)) {
+                    if (!observedReadinessDenial) observePrematureDenial();
+                    helper.assertTrue(now - start < 160,
+                            "The native global action window must reopen through real ticks: " + readiness());
+                    return;
+                }
+                com.mojang.logging.LogUtils.getLogger().info("HG_FROST_NATIVE_READY {}", readiness());
                 place();
                 cast(MonarchTechniques.FROST_MANIFESTATION);
                 guardian = PowerRuntime.liveOwnedSummons(fixture.hunter).stream().filter(FrostConstructEntity.class::isInstance)
@@ -149,9 +164,48 @@ public final class NativeSocietyFrostDevelopmentGameTests {
         }
         void cast(String id) {
             int before = fixture.fatigue();
-            helper.assertTrue(PowerEngine.castNpc(fixture.hunter, PowerCatalog.get().abilities().get(id))
-                            && fixture.fatigue() > before && fixture.cooldown(id),
-                    "The real native caller pays its unchanged fatigue and cooldown for " + id);
+            boolean accepted = PowerEngine.castNpc(fixture.hunter, PowerCatalog.get().abilities().get(id));
+            helper.assertTrue(accepted && fixture.fatigue() > before && fixture.cooldown(id),
+                    "The real native caller pays its unchanged fatigue and cooldown for " + id
+                            + ": accepted=" + accepted + " before=" + before + " " + readiness());
+        }
+        boolean ready(String id) {
+            var tag = fixture.hunter.getPersistentData();
+            return NativePowerStorage.state(fixture.hunter).orElseThrow()
+                    .ready(id, helper.getLevel().getServer().overworld().getGameTime())
+                    && tag.contains(HunterCombatAIManager.TAG_GLOBAL_READY, Tag.TAG_LONG)
+                    && helper.getLevel().getGameTime() >= tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
+        }
+        void observePrematureDenial() {
+            var previous = NativePowerStorage.state(fixture.hunter).orElseThrow();
+            var profile = (SocietyHunterProfile) fixture.profile;
+            var tag = fixture.hunter.getPersistentData();
+            int fatigue = fixture.fatigue(), receipts = payments.size();
+            int nativeFatigue = tag.getInt(HunterCombatAIManager.TAG_FATIGUE);
+            long nativeReady = tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
+            long used = profile.combatSkillsUsed;
+            String before = readiness();
+            boolean accepted = PowerEngine.castNpc(fixture.hunter,
+                    PowerCatalog.get().abilities().get(MonarchTechniques.FROST_MANIFESTATION));
+            helper.assertTrue(!accepted && fixture.fatigue() == fatigue && profile.combatSkillsUsed == used
+                            && payments.size() == receipts && NativePowerStorage.state(fixture.hunter).orElseThrow().equals(previous)
+                            && tag.getInt(HunterCombatAIManager.TAG_FATIGUE) == nativeFatigue
+                            && tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY) == nativeReady
+                            && PowerRuntime.liveOwnedSummons(fixture.hunter).isEmpty() && PowerRuntime.activeCount(fixture.hunter) == 0,
+                    "The premature native form is denied without a debit, cooldown change or free source: " + before);
+            observedReadinessDenial = true;
+            com.mojang.logging.LogUtils.getLogger().info("HG_FROST_NATIVE_WAIT_DENIAL {}", before);
+        }
+        String readiness() {
+            long now = helper.getLevel().getGameTime();
+            var state = NativePowerStorage.state(fixture.hunter).orElseThrow();
+            var tag = fixture.hunter.getPersistentData();
+            return "age=" + (now - start) + " now=" + now + " global_ready=" + state.globalReadyAt()
+                    + " native_ready=" + tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)
+                    + " fatigue=" + fixture.fatigue() + " eligible=" + SocietyPowerAccess.eligible(fixture.hunter)
+                    + " admitted=" + PowerCombat.canUseAbility(fixture.hunter, MonarchTechniques.FROST_MANIFESTATION)
+                    + " target=" + SocietyPowerAccess.validTarget(fixture.hunter, fixture.hunter.getTarget())
+                    + " los=" + (fixture.hunter.getTarget() != null && PowerCombat.hasLoadedLineOfSight(fixture.hunter, fixture.hunter.getTarget()));
         }
         FamilyProgress progress() { return PowerProgression.get(fixture.hunter).orElseThrow().families().get("ice"); }
         void saved() {

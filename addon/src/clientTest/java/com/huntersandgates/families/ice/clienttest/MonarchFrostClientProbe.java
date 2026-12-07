@@ -38,7 +38,7 @@ public final class MonarchFrostClientProbe implements FamilyClientProbe {
         });
         host.armCasterFrameCapture(capture(ability), ability.id(),
                 () -> ready(ability),
-                () -> details(ability));
+                () -> details(ability), pillar(ability) ? -40.6f : 40.6f);
     }
 
     public void plan(Host host, PowerCatalog.Ability ability) {

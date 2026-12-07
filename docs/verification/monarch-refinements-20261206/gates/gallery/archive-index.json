@@ -1,0 +1,411 @@
+{
+  "label": "gallery",
+  "passed": true,
+  "original_archive": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133",
+  "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "execution_commit_scope": "Archive invocation identity only; reused XML report origins are recorded separately.",
+  "execution_classification": {
+    "status": "completed",
+    "basis": "Original passing terminal summary and preserved execution inputs."
+  },
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "qualification_changed_files": [],
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+  "xml_cases": 0,
+  "xml_case_count_scope": "Observed preserved reports, not a fresh-execution count.",
+  "xml_reports_present": false,
+  "xml_report_count": 0,
+  "actually_executed_xml_cases": 0,
+  "case_execution": {
+    "jvm": {
+      "gradle_task": {
+        "path": ":test",
+        "status": "UNOBSERVED",
+        "log_sha256": "d165575119428eb95c1c9b52c30d017a3eb87b1c86b45548ac2ebd0c088da34a"
+      },
+      "xml_reports": {
+        "file_count": 0,
+        "testcase_nodes": 0,
+        "failure_nodes": 0,
+        "error_nodes": 0,
+        "skipped_nodes": 0
+      },
+      "fresh_case_execution_confirmed": false,
+      "executed_case_count": 0,
+      "case_execution_commit": null,
+      "report_origin": {
+        "execution_commit": null,
+        "relation": "unresolved"
+      },
+      "count_scope": "Observed XML cases are not automatically fresh execution; unknown report origins remain null."
+    },
+    "native": {
+      "gradle_task": {
+        "path": ":runGameTestServer",
+        "status": "UNOBSERVED",
+        "log_sha256": "d165575119428eb95c1c9b52c30d017a3eb87b1c86b45548ac2ebd0c088da34a"
+      },
+      "xml_reports": {
+        "file_count": 0,
+        "testcase_nodes": 0,
+        "failure_nodes": 0,
+        "error_nodes": 0,
+        "skipped_nodes": 0
+      },
+      "fresh_case_execution_confirmed": false,
+      "executed_case_count": 0,
+      "case_execution_commit": null,
+      "report_origin": {
+        "execution_commit": null,
+        "relation": "unresolved"
+      },
+      "count_scope": "Observed XML cases are not automatically fresh execution; unknown report origins remain null."
+    }
+  },
+  "xml_problems": [],
+  "files": [
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/countries_creation.png",
+      "original_bytes": 62343,
+      "original_sha256": "d40896f86178003aceb1fea115d2c871ece70a501b4df2413281a94a67b9b890",
+      "encoding": "original",
+      "path": "client-evidence/countries_creation.png",
+      "bytes": 62343,
+      "sha256": "d40896f86178003aceb1fea115d2c871ece70a501b4df2413281a94a67b9b890"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/family_monarch_frost_domain.png",
+      "original_bytes": 198419,
+      "original_sha256": "6ee89ddcc4526304a8aca710e80f790df430354b465968c0f109b59f6ae40fdd",
+      "encoding": "original",
+      "path": "client-evidence/family_monarch_frost_domain.png",
+      "bytes": 198419,
+      "sha256": "6ee89ddcc4526304a8aca710e80f790df430354b465968c0f109b59f6ae40fdd"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/family_monarch_frost_manifestation.png",
+      "original_bytes": 206645,
+      "original_sha256": "1ec618bdf3463115f59e13f5e3d0969e01e676962a8a9e1409d251e028fa0b94",
+      "encoding": "original",
+      "path": "client-evidence/family_monarch_frost_manifestation.png",
+      "bytes": 206645,
+      "sha256": "1ec618bdf3463115f59e13f5e3d0969e01e676962a8a9e1409d251e028fa0b94"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/family_monarch_iron_manifestation.png",
+      "original_bytes": 190305,
+      "original_sha256": "e6d5ed800e0fedb8f2bcbdb7015b1394453e0d39792c6169754aef234362c00f",
+      "encoding": "original",
+      "path": "client-evidence/family_monarch_iron_manifestation.png",
+      "bytes": 190305,
+      "sha256": "e6d5ed800e0fedb8f2bcbdb7015b1394453e0d39792c6169754aef234362c00f"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/family_monarch_iron_rebuke.png",
+      "original_bytes": 214180,
+      "original_sha256": "61db953e30882c6182cfa7d4ebf9770140d929e126081931fe91a2a6783f84a3",
+      "encoding": "original",
+      "path": "client-evidence/family_monarch_iron_rebuke.png",
+      "bytes": 214180,
+      "sha256": "61db953e30882c6182cfa7d4ebf9770140d929e126081931fe91a2a6783f84a3"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/probe_monarch_frost_domain_constructs.png",
+      "original_bytes": 198419,
+      "original_sha256": "6ee89ddcc4526304a8aca710e80f790df430354b465968c0f109b59f6ae40fdd",
+      "encoding": "original",
+      "path": "client-evidence/probe_monarch_frost_domain_constructs.png",
+      "bytes": 198419,
+      "sha256": "6ee89ddcc4526304a8aca710e80f790df430354b465968c0f109b59f6ae40fdd"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/probe_monarch_frost_manifestation_constructs.png",
+      "original_bytes": 206645,
+      "original_sha256": "1ec618bdf3463115f59e13f5e3d0969e01e676962a8a9e1409d251e028fa0b94",
+      "encoding": "original",
+      "path": "client-evidence/probe_monarch_frost_manifestation_constructs.png",
+      "bytes": 206645,
+      "sha256": "1ec618bdf3463115f59e13f5e3d0969e01e676962a8a9e1409d251e028fa0b94"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/probe_monarch_iron_rebuke_counter.png",
+      "original_bytes": 214180,
+      "original_sha256": "61db953e30882c6182cfa7d4ebf9770140d929e126081931fe91a2a6783f84a3",
+      "encoding": "original",
+      "path": "client-evidence/probe_monarch_iron_rebuke_counter.png",
+      "bytes": 214180,
+      "sha256": "61db953e30882c6182cfa7d4ebf9770140d929e126081931fe91a2a6783f84a3"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/result.json",
+      "original_bytes": 41941,
+      "original_sha256": "e8d2aab0bafdc6778f3c3d099f55198bd08a731bca4a2dae5673b724568dc3e7",
+      "encoding": "original",
+      "path": "client-evidence/result.json",
+      "bytes": 41941,
+      "sha256": "e8d2aab0bafdc6778f3c3d099f55198bd08a731bca4a2dae5673b724568dc3e7"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/settings_availability.png",
+      "original_bytes": 72184,
+      "original_sha256": "b9b170292fbda658c1cd5eb523b455dfd628bafd2f415f0ef8c0b1eb2e47df51",
+      "encoding": "original",
+      "path": "client-evidence/settings_availability.png",
+      "bytes": 72184,
+      "sha256": "b9b170292fbda658c1cd5eb523b455dfd628bafd2f415f0ef8c0b1eb2e47df51"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/settings_awakening.png",
+      "original_bytes": 66712,
+      "original_sha256": "f4e47b27c0e222f4819d159e47c7b9a665d29f8cbecb9d8d4f6164e570dd34fa",
+      "encoding": "original",
+      "path": "client-evidence/settings_awakening.png",
+      "bytes": 66712,
+      "sha256": "f4e47b27c0e222f4819d159e47c7b9a665d29f8cbecb9d8d4f6164e570dd34fa"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/settings_conflict.png",
+      "original_bytes": 70173,
+      "original_sha256": "1216c04d7c64b0f4a2f76306c9eb83ad2c0484106f2fb2906c3a1c0f8319e621",
+      "encoding": "original",
+      "path": "client-evidence/settings_conflict.png",
+      "bytes": 70173,
+      "sha256": "1216c04d7c64b0f4a2f76306c9eb83ad2c0484106f2fb2906c3a1c0f8319e621"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/settings_creation.png",
+      "original_bytes": 68925,
+      "original_sha256": "e6f13d204eba0891ac4c7f7395c52fc265531464e35578ce8748c69620145bd6",
+      "encoding": "original",
+      "path": "client-evidence/settings_creation.png",
+      "bytes": 68925,
+      "sha256": "e6f13d204eba0891ac4c7f7395c52fc265531464e35578ce8748c69620145bd6"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/settings_mastery.png",
+      "original_bytes": 65889,
+      "original_sha256": "087f966ece9e22d5d4838db180d61a29e87065e802770d203000892ac547c193",
+      "encoding": "original",
+      "path": "client-evidence/settings_mastery.png",
+      "bytes": 65889,
+      "sha256": "087f966ece9e22d5d4838db180d61a29e87065e802770d203000892ac547c193"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-evidence/settings_mastery_wide.png",
+      "original_bytes": 73879,
+      "original_sha256": "9080c9ecf8d6479ba05761fa75cd07c56569f3e3aec1a0a5de470a9b44124c51",
+      "encoding": "original",
+      "path": "client-evidence/settings_mastery_wide.png",
+      "bytes": 73879,
+      "sha256": "9080c9ecf8d6479ba05761fa75cd07c56569f3e3aec1a0a5de470a9b44124c51"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/client-launch-settings.json",
+      "original_bytes": 301,
+      "original_sha256": "4c33556284469de625c065415296f56ce5a9af206997289f75dea38b68180c71",
+      "encoding": "original",
+      "path": "client-launch-settings.json",
+      "bytes": 301,
+      "sha256": "4c33556284469de625c065415296f56ce5a9af206997289f75dea38b68180c71"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/command.json",
+      "original_bytes": 263,
+      "original_sha256": "31e3c38d5556e7cdbfe01a11ac78d9afa34933c951b5aebe9470372d30b2aa60",
+      "encoding": "original",
+      "path": "command.json",
+      "bytes": 263,
+      "sha256": "31e3c38d5556e7cdbfe01a11ac78d9afa34933c951b5aebe9470372d30b2aa60"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/effective-build-paths.json",
+      "original_bytes": 327,
+      "original_sha256": "eaa8fab244a7d21b2bc129bf6821e69644d94f26577ec3d9f109d726a6ae30ba",
+      "encoding": "original",
+      "path": "effective-build-paths.json",
+      "bytes": 327,
+      "sha256": "eaa8fab244a7d21b2bc129bf6821e69644d94f26577ec3d9f109d726a6ae30ba"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/filesystem-space-before.json",
+      "original_bytes": 799,
+      "original_sha256": "6fb45defd50acb162cab45e9fc71ef661fee8572f8ebd1cfe83130c877a741a7",
+      "encoding": "original",
+      "path": "filesystem-space-before.json",
+      "bytes": 799,
+      "sha256": "6fb45defd50acb162cab45e9fc71ef661fee8572f8ebd1cfe83130c877a741a7"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/fresh-world-setup.json",
+      "original_bytes": 882,
+      "original_sha256": "4e38acadefa054aa6c110d5eefdc778a079bc801ffc21516025cd06546134cd3",
+      "encoding": "original",
+      "path": "fresh-world-setup.json",
+      "bytes": 882,
+      "sha256": "4e38acadefa054aa6c110d5eefdc778a079bc801ffc21516025cd06546134cd3"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/gallery-validation.json",
+      "original_bytes": 320,
+      "original_sha256": "70d2d3c7b25054e0ce9eba4dfcf46d2be3a68cd0c4a865bb7db2ca0e159e1bed",
+      "encoding": "original",
+      "path": "gallery-validation.json",
+      "bytes": 320,
+      "sha256": "70d2d3c7b25054e0ce9eba4dfcf46d2be3a68cd0c4a865bb7db2ca0e159e1bed"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/gc-summary.json",
+      "original_bytes": 323,
+      "original_sha256": "97b42d9dc2e514372c098c7fc5baa5186fa00fa936124a30d04f9ebf56bd13b7",
+      "encoding": "original",
+      "path": "gc-summary.json",
+      "bytes": 323,
+      "sha256": "97b42d9dc2e514372c098c7fc5baa5186fa00fa936124a30d04f9ebf56bd13b7"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/gradle.log",
+      "original_bytes": 279458,
+      "original_sha256": "d165575119428eb95c1c9b52c30d017a3eb87b1c86b45548ac2ebd0c088da34a",
+      "encoding": "lossless-gzip",
+      "path": "gradle.log.gz",
+      "bytes": 27981,
+      "sha256": "a3d083ce233e0d5b7f962478c2d57c814bb2314e2af8a07104b1c532c2d5bae7"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/latest.log",
+      "original_bytes": 281389,
+      "original_sha256": "7299118233375e7947b7bd09d052efc0b3889a73ba4c87f432bea44adf293c81",
+      "encoding": "lossless-gzip",
+      "path": "latest.log.gz",
+      "bytes": 27317,
+      "sha256": "b2779a3633028111dd13d466c60f045436a9072faf3e79bcd0a4f0c10e758790"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/local-native-runtime.gradle",
+      "original_bytes": 7146,
+      "original_sha256": "92ea1144d74a37c0a17913325c1d00297238da0a722242a051813c0fc39dcadd",
+      "encoding": "original",
+      "path": "local-native-runtime.gradle",
+      "bytes": 7146,
+      "sha256": "92ea1144d74a37c0a17913325c1d00297238da0a722242a051813c0fc39dcadd"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/native-gc.log",
+      "original_bytes": 34109,
+      "original_sha256": "7802c6899b49620b0f1c789a4b9790b5fe3e12cec2734f6b9c8cd70f57883c5a",
+      "encoding": "lossless-gzip",
+      "path": "native-gc.log.gz",
+      "bytes": 4613,
+      "sha256": "a39471f57d7010bde9adeabafe83a45e73238f97a5236f20cbeea54fb0405908"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/output-paths.json",
+      "original_bytes": 405,
+      "original_sha256": "b1f38ace2c6c67dc0676258f277dbee3f0f899c4067ce1574333388487713a3f",
+      "encoding": "original",
+      "path": "output-paths.json",
+      "bytes": 405,
+      "sha256": "b1f38ace2c6c67dc0676258f277dbee3f0f899c4067ce1574333388487713a3f"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/owned-gradle-process.json",
+      "original_bytes": 57,
+      "original_sha256": "6c001e33e84772fb325e4b67b9e1ed7b1eb833eac45e9e44af1cf70fe37ba5e0",
+      "encoding": "original",
+      "path": "owned-gradle-process.json",
+      "bytes": 57,
+      "sha256": "6c001e33e84772fb325e4b67b9e1ed7b1eb833eac45e9e44af1cf70fe37ba5e0"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/owned-process-memory-summary.json",
+      "original_bytes": 1137,
+      "original_sha256": "50abb9de244455a9874c2734076e4d8892d7e821014e75d6ae0ce1670c0bec1c",
+      "encoding": "original",
+      "path": "owned-process-memory-summary.json",
+      "bytes": 1137,
+      "sha256": "50abb9de244455a9874c2734076e4d8892d7e821014e75d6ae0ce1670c0bec1c"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/owned-process-memory.jsonl",
+      "original_bytes": 4437,
+      "original_sha256": "35f3b362be70f12d4cf09faa84518b9c701a71b6dcbeca2191d453a28997bfcd",
+      "encoding": "lossless-gzip",
+      "path": "owned-process-memory.jsonl.gz",
+      "bytes": 517,
+      "sha256": "c837d77b56a8a8c1212cf09747b101ed867956a2747200300cd317f3c90a327c"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/runtime-path-normalization.json",
+      "original_bytes": 1439,
+      "original_sha256": "55d08a6d940f1fdb38c91776d5ccad66cac091940dd3cf9ba2c9ee3886e56495",
+      "encoding": "original",
+      "path": "runtime-path-normalization.json",
+      "bytes": 1439,
+      "sha256": "55d08a6d940f1fdb38c91776d5ccad66cac091940dd3cf9ba2c9ee3886e56495"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/runtime-settings.json",
+      "original_bytes": 270,
+      "original_sha256": "4646170f52d380c9f7512cac033bfabd06f20004ff63f86fd7c9dca4e744cab1",
+      "encoding": "original",
+      "path": "runtime-settings.json",
+      "bytes": 270,
+      "sha256": "4646170f52d380c9f7512cac033bfabd06f20004ff63f86fd7c9dca4e744cab1"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/source-after.json.compression.json",
+      "original_bytes": 346,
+      "original_sha256": "126b5f149c3d7c0344b571a2887b1c1fff470de3fe941a500682481f9f2e674b",
+      "encoding": "original",
+      "path": "source-after.json.compression.json",
+      "bytes": 346,
+      "sha256": "126b5f149c3d7c0344b571a2887b1c1fff470de3fe941a500682481f9f2e674b"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/source-after.json.gz",
+      "original_bytes": 200185,
+      "original_sha256": "6a76e3eb58b37caebe37a197dfc29ea2106d7a7870d12962fd0c995a790172a6",
+      "encoding": "original",
+      "path": "source-after.json.gz",
+      "bytes": 200185,
+      "sha256": "6a76e3eb58b37caebe37a197dfc29ea2106d7a7870d12962fd0c995a790172a6"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/source-before.json.compression.json",
+      "original_bytes": 348,
+      "original_sha256": "2534c26126495879738aa3dbde8d6fd344b20939a636f88a213b9f1374969db8",
+      "encoding": "original",
+      "path": "source-before.json.compression.json",
+      "bytes": 348,
+      "sha256": "2534c26126495879738aa3dbde8d6fd344b20939a636f88a213b9f1374969db8"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/source-before.json.gz",
+      "original_bytes": 200185,
+      "original_sha256": "a7acd4639fa2fac48608e23f7f74a5200961ec7c064ea4584ef952eccaccbf9f",
+      "encoding": "original",
+      "path": "source-before.json.gz",
+      "bytes": 200185,
+      "sha256": "a7acd4639fa2fac48608e23f7f74a5200961ec7c064ea4584ef952eccaccbf9f"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/summary.json",
+      "original_bytes": 1488,
+      "original_sha256": "7d2087e1b2d94815fcbc5a57efb5bcba3fe1c456bb72309c06c8653b696074a3",
+      "encoding": "original",
+      "path": "summary.json",
+      "bytes": 1488,
+      "sha256": "7d2087e1b2d94815fcbc5a57efb5bcba3fe1c456bb72309c06c8653b696074a3"
+    },
+    {
+      "source_path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/working-tree.patch",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "original",
+      "path": "working-tree.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

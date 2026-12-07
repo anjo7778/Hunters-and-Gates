@@ -1,0 +1,38 @@
+{
+  "errors": 0,
+  "failures": 0,
+  "finished_utc": "2026-12-07T00:53:04.204308+00:00",
+  "input_files": 29,
+  "input_manifest_sha256": "e840e570b3e2561323c57a5d8278fa17e0498232f4df3b4b3601fa6bd8a24360",
+  "passed": 133,
+  "passed_by_module": {
+    "test_client_evidence": 113,
+    "test_family_client_probes": 13,
+    "test_monarch_gallery": 7
+  },
+  "returncode": 0,
+  "reviewed_delta_base": "516c33a8",
+  "reviewed_delta_files": [
+    "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+    "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java"
+  ],
+  "schema": 1,
+  "scope": "existing Python catalogue and client-evidence contracts only; no Java compilation, native execution, image capture, or full client acceptance",
+  "skipped": 0,
+  "source_commit": "0479184f714d8fb702abb0adeb6772f76a134206",
+  "source_stable": true,
+  "source_tree": "5a32bde519a16486d3b20cef909151b75968b85d",
+  "started_utc": "2026-12-07T00:52:29.740629+00:00",
+  "status": "passed",
+  "test_modules": [
+    "test_family_client_probes",
+    "test_client_evidence",
+    "test_monarch_gallery"
+  ],
+  "tests_run": 133,
+  "unittest_log_sha256": "3834a60b8260e316d81a0468dd8262d0e4f59d924a8bc8d58ba0976c72c4c5d7",
+  "unittest_seconds": 34.054,
+  "wall_seconds": 34.15215698999964
+}

@@ -1,0 +1,12 @@
+{
+  "actual_task": "runGameTestServer",
+  "legacy_gc_filename": "native-gc.log",
+  "observed_samples": 69,
+  "max_pre_collection_mib": 694,
+  "max_post_collection_mib": 673,
+  "max_reported_capacity_mib": 739,
+  "oome_in_gc": false,
+  "oome_in_gradle_log": false,
+  "actual_limits_receipt": "runtime-settings.json",
+  "scope": "Post-run summary derived only from this original preserved GC/log stream, not a new native execution."
+}

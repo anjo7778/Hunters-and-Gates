@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-06T23:51:32.387678+00:00",
+  "scope": "Targeted follow-up for the real counter expiry boundary: now < guardTick+60; earlier 133-test receipt is retained at its prior input hashes",
+  "status": "pass",
+  "tests": 7,
+  "command": "python -m unittest discover -s tests -p 'test_monarch_gallery.py'",
+  "files": {
+    "tools/monarch_development_evidence.py": "19c9bd8443cdc4373bc24eb5cd1fd006518b57a73c3b2a33b91356f6d252d1f1",
+    "tests/test_monarch_gallery.py": "21bd073aa4a32416ab8b49dc45b554dca817b58541aba3a87da6d88fff185703"
+  }
+}

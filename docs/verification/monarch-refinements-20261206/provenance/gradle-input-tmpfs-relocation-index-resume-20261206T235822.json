@@ -1,0 +1,17 @@
+{
+  "records": [
+    {
+      "source": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/artifacts",
+      "target": "/tmp/hunters-monarchs-gradle-inputs-20261206/neoform-downloads",
+      "files_count": 5,
+      "total_bytes": 88382548,
+      "workspace_free_before": 1580699648,
+      "workspace_free_after": 1668390912,
+      "tmp_free_after": 3853451264,
+      "receipt": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-neoform-downloads-relocation.json",
+      "receipt_sha256": "69dc8ce68736756716986806b1cee79fffcc7c01a8beb7c44c3696571db09216"
+    }
+  ],
+  "free_bytes": 1668390912,
+  "minimum_free_bytes": 1610612736
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-07T01:05:48.565380+00:00",
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "scope": "Validation-only source-content binding, not a Python or gameplay execution result.",
+  "previous_binding": {
+    "path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-a1545a97-to-8f25f7de.json",
+    "sha256": "e635996c91ac9cebbd7e25781f550edc498ea81b742cc1843d9e4cec5418cd6e",
+    "preserved_unchanged": true
+  },
+  "source_map_basis": {
+    "original_execution_commit": "a1545a97922443b52cd378aa40540ec6f45a1018",
+    "manifest": {
+      "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-61-20261207T005605/source-before.json.gz",
+      "stored_sha256": "6eba3be96cbf0381de88e479afa8c90b967de101f072e1f599d896d6ff449f56",
+      "uncompressed_sha256": "386bf2e06fa56164520bebaf2bbf3b72109ef20950795de1221c16931a0d7609"
+    },
+    "derivation": "Original Gallery61 map plus the exact client-test Git changes already bound through8f25f7de."
+  },
+  "transition": {
+    "from_commit": "8f25f7def40dc0b573e458a153e256764b220196",
+    "to_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+    "git_name_status": [
+      "M\ttests/monarch_evidence_fixtures.py",
+      "M\ttests/test_monarch_gallery.py",
+      "M\ttools/monarch_development_evidence.py"
+    ],
+    "added": [],
+    "removed": [],
+    "changed": {
+      "tests/monarch_evidence_fixtures.py": {
+        "category": "python_validation_test_or_fixture",
+        "before_sha256": "32c3a7622df8b06dd944554b8e940aa5492a7590c30d1e404005122ef2a8ecc4",
+        "after_sha256": "deea6a71c9875fda81312427d36a0d1ff0d74cac500e0647cf5a7e0c19c14932",
+        "before_git_blob": "94506e1d1dc3279b19de5f868b4b822de7e50167",
+        "after_git_blob": "0b6a553dc0ccd856b8a8f8db9c6ff7d12f4467df"
+      },
+      "tests/test_monarch_gallery.py": {
+        "category": "python_validation_test_or_fixture",
+        "before_sha256": "21bd073aa4a32416ab8b49dc45b554dca817b58541aba3a87da6d88fff185703",
+        "after_sha256": "a30aeb4566b1171f952c93b474fceda644b25ef545d16257e1548ccce21aef60",
+        "before_git_blob": "825e21aa9bc11653c3faeeaf89ee8ecc6f9f3165",
+        "after_git_blob": "19e8840558e1861caf4a2b531a410a6a52895ace"
+      },
+      "tools/monarch_development_evidence.py": {
+        "category": "evidence_validator",
+        "before_sha256": "19c9bd8443cdc4373bc24eb5cd1fd006518b57a73c3b2a33b91356f6d252d1f1",
+        "after_sha256": "921dfb9b582ee5d394320cc7376cf5070de3d12586cd14240c4563dda5c26dc4",
+        "before_git_blob": "07ba1e3c537342faafc2fa99ff9e3ba96f12f3c1",
+        "after_git_blob": "f8649f86ab7f056e2a9f31f4fad458691fc964ec"
+      }
+    },
+    "source_files_changed": 0,
+    "source_files_unchanged": 4183,
+    "source_digest_before": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+    "source_digest_after": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+    "validation_files_changed": 3,
+    "validation_files_unchanged": 261,
+    "validation_digest_before": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+    "validation_digest_after": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57"
+  },
+  "snapshots": [
+    {
+      "commit": "8f25f7def40dc0b573e458a153e256764b220196",
+      "git_tree": "df79c79267f63d88f79825d6f3a3f76e9ea2ebb3",
+      "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+      "source_files": 4183,
+      "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+      "validation_files": 264,
+      "basis": "Committed Git content derived from preserved execution inputs; no new execution is inferred."
+    },
+    {
+      "commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+      "git_tree": "fe5fb72eea8ecfbeb3b2eac9bb807b0f4b21fddf",
+      "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+      "source_files": 4183,
+      "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+      "validation_files": 264,
+      "basis": "Committed Git content derived from preserved execution inputs; no new execution is inferred."
+    }
+  ],
+  "exact_patch": "diff --git a/tests/monarch_evidence_fixtures.py b/tests/monarch_evidence_fixtures.py\nindex 94506e1d..0b6a553d 100644\n--- a/tests/monarch_evidence_fixtures.py\n+++ b/tests/monarch_evidence_fixtures.py\n@@ -60,7 +60,12 @@ def add_monarch_development(catalog, result, *, focused=False):\n                          aggressor_uuid='00000000-0000-4000-8002-000000000001', native_prevented_damage=2,\n                          native_melee_damage=5, velocity_change_squared=.25, ticks_after_guard=20,\n                          server_counter_uuid='00000000-0000-4000-8003-000000000001',\n-                         synced_counter_uuid='00000000-0000-4000-8003-000000000001')\n+                         synced_counter_uuid='00000000-0000-4000-8003-000000000001',\n+                         native_follow_up={'mode':'controlled_native_key_mapping', 'key_down_observed':True,\n+                             'released_before_melee':True, 'guard_actor_position':[.5,81,.5],\n+                             'guard_aggressor_position':[.5,81,2], 'melee_actor_position':[.5,81,2],\n+                             'melee_aggressor_position':[.5,81,4], 'forward_travel':1.5,\n+                             'native_interaction_range':3, 'native_reachable':True})\n         result.setdefault('screenshots', {}).setdefault(name, {}).update(\n                 world_frame=30, source_ability=key, close_caster_view=True, family_phase=phase)\n         result.setdefault('family_probe_checks', {})[key] = ['Synthetic validator model of the bounded native observation']\ndiff --git a/tests/test_monarch_gallery.py b/tests/test_monarch_gallery.py\nindex 825e21aa..19e88405 100644\n--- a/tests/test_monarch_gallery.py\n+++ b/tests/test_monarch_gallery.py\n@@ -164,3 +164,45 @@ class MonarchDevelopmentGalleryTests(unittest.TestCase):\n             with self.subTest(changes=changes),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)\n         self.result=deepcopy(good);self.save();(self.root/(name+'.png')).unlink()\n         with self.assertRaises(FileNotFoundError):gate.verify(self.root,'test',self.ids)\n+\n+    def test_iron_follow_up_requires_real_input_release_bounded_motion_and_native_reach(self):\n+        good=deepcopy(self.result)\n+        name=MONARCH_DEVELOPMENT_FRAMES['monarch_iron_rebuke']\n+        mutations=(\n+            lambda value:value.pop('mode'),\n+            lambda value:value.update(unexpected=True),\n+            lambda value:value.update(mode='teleport'),\n+            lambda value:value.update(key_down_observed=False),\n+            lambda value:value.update(key_down_observed=1),\n+            lambda value:value.update(released_before_melee=False),\n+            lambda value:value.update(native_reachable=False),\n+            lambda value:value.update(forward_travel=0),\n+            lambda value:value.update(forward_travel=.01),\n+            lambda value:value.update(forward_travel=65),\n+            lambda value:value.update(forward_travel=float('nan')),\n+            lambda value:value.update(native_interaction_range=0),\n+            lambda value:value.update(native_interaction_range=True),\n+            lambda value:value.update(native_interaction_range=float('inf')),\n+            lambda value:value.update(native_interaction_range=65),\n+            lambda value:value.update(guard_actor_position=[0,0]),\n+            lambda value:value.update(guard_actor_position=[False,81,.5]),\n+            lambda value:value.update(melee_actor_position=[float('nan'),81,2]),\n+            lambda value:value.update(melee_actor_position=[30_000_001,81,2]),\n+            lambda value:value.update(guard_aggressor_position=[.5,81,6]),\n+            lambda value:value.update(melee_aggressor_position=[.5,81,8]),\n+        )\n+        for mutate in mutations:\n+            self.result=deepcopy(good)\n+            mutate(self.result['screenshots'][name]['family_phase']['native_follow_up'])\n+            self.save()\n+            with self.subTest(mutate=mutate),self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)\n+        self.result=deepcopy(good)\n+        self.result['screenshots'][name]['family_phase'].pop('native_follow_up')\n+        self.save()\n+        with self.assertRaises(ValueError):gate.verify(self.root,'test',self.ids)\n+        # Native reach uses the target's box, so valid body-origin separation can exceed it.\n+        self.result=deepcopy(good)\n+        follow=self.result['screenshots'][name]['family_phase']['native_follow_up']\n+        follow['melee_aggressor_position']=[.5,81,5.2]\n+        self.save()\n+        self.assertEqual(gate.verify(self.root,'test',self.ids)['verified_development_frames'],3)\ndiff --git a/tools/monarch_development_evidence.py b/tools/monarch_development_evidence.py\nindex 07ba1e3c..f8649f86 100644\n--- a/tools/monarch_development_evidence.py\n+++ b/tools/monarch_development_evidence.py\n@@ -21,6 +21,32 @@ def _positive(value):\n     return type(value) in (int, float) and math.isfinite(value) and value > 0\n \n \n+def _verify_native_follow_up(value):\n+    fields = {'mode', 'key_down_observed', 'released_before_melee', 'guard_actor_position',\n+              'guard_aggressor_position', 'melee_actor_position', 'melee_aggressor_position',\n+              'forward_travel', 'native_interaction_range', 'native_reachable'}\n+    if (type(value) is not dict or set(value) != fields\n+            or value.get('mode') != 'controlled_native_key_mapping'\n+            or value.get('key_down_observed') is not True\n+            or value.get('released_before_melee') is not True\n+            or value.get('native_reachable') is not True\n+            or not _positive(value.get('forward_travel')) or not .01 < value['forward_travel'] <= 64\n+            or not _positive(value.get('native_interaction_range')) or value['native_interaction_range'] > 64):\n+        raise ValueError('Iron follow-up requires bounded native movement input, release and actual interaction reach.')\n+    for field in ('guard_actor_position', 'guard_aggressor_position', 'melee_actor_position', 'melee_aggressor_position'):\n+        position = value[field]\n+        if (type(position) is not list or len(position) != 3\n+                or any(type(number) not in (int, float) or not math.isfinite(number)\n+                       or abs(number) > 30_000_000 for number in position)):\n+            raise ValueError('Iron follow-up positions must be three finite native world coordinates.')\n+    for stage in ('guard', 'melee'):\n+        actor, aggressor = value[stage + '_actor_position'], value[stage + '_aggressor_position']\n+        if sum((left - right) ** 2 for left, right in zip(actor, aggressor)) > 25:\n+            raise ValueError('Iron follow-up must retain the original five-block counter geometry.')\n+    # Native reach measures eye-to-bounding-box distance, not these body origins.\n+    # Preserve its actual boolean/range observation without substituting a center-distance rule.\n+\n+\n def verify_monarch_development_frames(catalog, result, *, focused=False):\n     \"\"\"The gallery supplies certificates; its real payment, bodies, damage and frames remain required.\"\"\"\n     ids = {ability['id'] for ability in catalog['abilities']}\n@@ -71,7 +97,7 @@ def verify_monarch_development_frames(catalog, result, *, focused=False):\n             fields = {'actor_scope', 'caster_uuid', 'monarch_id', 'certificate_setup', 'demonstrated_specialization',\n                       'render_marker', 'render_marker_in_frame', 'aggressor_uuid', 'native_prevented_damage',\n                       'native_melee_damage', 'velocity_change_squared', 'ticks_after_guard', 'server_counter_uuid',\n-                      'synced_counter_uuid', 'gui_hidden'}\n+                      'synced_counter_uuid', 'gui_hidden', 'native_follow_up'}\n             ticks = phase.get('ticks_after_guard')\n             if (set(phase) != fields or phase.get('monarch_id') != 'iron_body'\n                     or phase.get('demonstrated_specialization') != 'monarch_iron_tempered_counter'\n@@ -82,6 +108,7 @@ def verify_monarch_development_frames(catalog, result, *, focused=False):\n                     or phase['native_prevented_damage'] > 36 or phase['velocity_change_squared'] <= 1.0e-8\n                     or type(ticks) is not int or not 0 <= ticks < 60):\n                 raise ValueError('Iron rendering requires real finite guard prevention, native melee and the same synchronized counter burst: ' + key)\n+            _verify_native_follow_up(phase['native_follow_up'])\n         if phase.get('render_marker') != marker or marker not in result.get('family_render_audit', {}).get(key, []):\n             raise ValueError('The actual learned Monarch renderer marker must match its exact paid source: ' + key)\n     if len(casters) > 1:\n",
+  "unchanged_scopes": [
+    "All addon/powers source-manifest entries, including production Java/resources, client production, JVM/native tests, shared native test support, client-test probes and catalogues/assets."
+  ],
+  "read_only_review": {
+    "iron_root_field_count": 16,
+    "native_follow_up_exact_field_count": 10,
+    "literal_true_input_release_and_native_reach_required": true,
+    "finite_positive_bounded_motion_and_range_required": true,
+    "four_finite_three_coordinate_positions_required": true,
+    "original_guard_and_melee_five_block_bound_retained": true,
+    "native_eye_to_box_reach_not_replaced_by_center_distance": true,
+    "existing_identity_payment_damage_burst_and_time_checks_preserved": true,
+    "no_concrete_blocking_issue_found": true
+  },
+  "limits": [
+    "This change invalidates any assertion that the previous264-entry validator snapshot is unchanged at6fede8a7; exactly3 validation files differ.",
+    "Earlier Python execution results retain their original commits. The changed validator/test fixture needs its own Python execution receipt.",
+    "Java/source identity is unchanged and does not relabel previous native or gallery execution commits.",
+    "No tests, Gradle commands, repository edits or existing receipt edits were performed to create this binding."
+  ],
+  "preserved_execution_manifest_matches": [
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/final-client-python-6fede8a7-20261207T010426",
+      "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/final-client-python-6fede8a7-20261207T010426/source-before.json.gz",
+        "stored_sha256": "9a6fb3ffd6af98d8386972e39e7323f867985bdc165add5f79be39558c3275dd",
+        "uncompressed_sha256": "0e700d85e8350aaa22ca77e619b40dbd50cd07aadfd3ccf257f0c984c602eab4"
+      },
+      "scope": "Manifest identity only; consult that original terminal result for acceptance."
+    },
+    {
+      "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-62-20261207T010539",
+      "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+      "manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-62-20261207T010539/source-before.json.gz",
+        "stored_sha256": "478bb87ce03514c863fdb79a836e997de34557d8c5f26caca53c117d2a9d201b",
+        "uncompressed_sha256": "6798f0a4b7f566c9613d48bf96e2caa0bba5709131cf54974d24bf7a5e8a7a1b"
+      },
+      "scope": "Manifest identity only; consult that original terminal result for acceptance."
+    }
+  ]
+}

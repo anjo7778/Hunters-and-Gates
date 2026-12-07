@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-07T01:03:36.560797+00:00",
+  "qualification_commit": "8f25f7def40dc0b573e458a153e256764b220196",
+  "scope": "Exact source-content binding. New client-test changes are not a completed rendered result.",
+  "previous_binding": {
+    "path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-516c33a8-via-8c612a37-0479184f-to-a1545a97.json",
+    "sha256": "d4aeb25116f9ad07f8d361fb3b593783a0f8f3486907973ef9ed91b5e176da08",
+    "preserved_unchanged": true
+  },
+  "transition": {
+    "from_commit": "a1545a97922443b52cd378aa40540ec6f45a1018",
+    "to_commit": "8f25f7def40dc0b573e458a153e256764b220196",
+    "git_name_status": [
+      "M\taddon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+      "M\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "M\taddon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java"
+    ],
+    "added": [],
+    "removed": [],
+    "changed": {
+      "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java": {
+        "category": "client_test_probe",
+        "before_sha256": "dcceeaf590c27191ef0638e3d38cbcca591fe0d8f9962c19cce9eae47d3dcda2",
+        "after_sha256": "fe8c00f8d9ed070b339f25200e10c30c28ba5d936716311e1a6f7f9b4ea2c667",
+        "before_git_blob": "8f5e770194d8dbdbfdcccaeffeb1828b1e5c04b3",
+        "after_git_blob": "ada525eec0c2c8db873c1e8f495afbaa97193dca"
+      },
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": {
+        "category": "client_test_gallery_support",
+        "before_sha256": "90c2889e171f25c264fa27dac779384947cd702de1e02e41ae2dacc8b6fc19a4",
+        "after_sha256": "94b6c7d80b65feace5d248818b19821a963e707d0a73c35a795789aa6ebe89f3",
+        "before_git_blob": "d0e575a99f8665b5cf7272740bda4d25800dc157",
+        "after_git_blob": "c8c63d8f0ba1fc88242547d34b9f1314cb584ad1"
+      },
+      "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java": {
+        "category": "client_test_gallery_support",
+        "before_sha256": "a525bd6c1214d8913cbbad3233b84cc1bf40e4604619e920f564498c64c3a415",
+        "after_sha256": "50a6ebac87a4afc1a769f2356cd75531347b795007840f05b6e4a7ded028f3af",
+        "before_git_blob": "da03b5150bfc54c7f88d22f117069143cea57d26",
+        "after_git_blob": "7f603cc9c799b5f6c7e6c13fa67e0c895670629b"
+      }
+    },
+    "unchanged_source_files": 4180,
+    "source_digest_before": "45d2b22f11c8bfbfdeaea862029717521db979b480a94dd291459e5453c16449",
+    "source_digest_after": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d"
+  },
+  "exact_patch": "diff --git a/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java b/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java\nindex 8f5e7701..ada525ee 100644\n--- a/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java\n+++ b/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java\n@@ -10,6 +10,7 @@ import com.huntersandgates.platform.PowerTargets;\n import com.huntersandgates.power.PowerCombat;\n import com.huntersandgates.test.client.extensions.FamilyClientProbe;\n import java.util.LinkedHashMap;\n+import java.util.List;\n import java.util.Map;\n import java.util.UUID;\n import java.util.function.Consumer;\n@@ -35,6 +36,9 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {\n     private volatile Map<String, Object> outcome = Map.of();\n     private long guardTick;\n     private double prevented;\n+    private Vec3 guardActorPosition, guardAggressorPosition, lastActorPosition, approachHeading;\n+    private double forwardTravel;\n+    private volatile boolean forwardInputObserved, forwardInputReleased;\n     private boolean drawn;\n \n     public String familyId() { return \"super_strength\"; }\n@@ -43,6 +47,7 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {\n     public void beforeCast(Host host, PowerCatalog.Ability ability) {\n         host.action(\"reset learned Iron counter observation\", () -> {\n             aggressor = null; burst = null; outcome = Map.of(); drawn = false;\n+            forwardInputObserved = forwardInputReleased = false; forwardTravel = 0;\n         });\n         host.serverAction(\"prepare controlled grounded hostile geometry before Iron payment\", actor -> {\n             host.check(MonarchIronDevelopment.has(actor, MonarchIronDevelopment.TEMPERED_COUNTER)\n@@ -78,6 +83,7 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {\n         });\n         host.observeFrames(event -> {\n             if (FamilyRenderAudit.inFrame(ability.id(), \"super_strength\", \"effect_\" + PowerEffectEntity.BURST)) drawn = true;\n+            if (Minecraft.getInstance().options.keyUp.isDown()) forwardInputObserved = true;\n         });\n         host.armCasterFrameCapture(CAPTURE, ability.id(), () -> clientBurst() != null\n                         && !outcome.isEmpty() && FamilyRenderAudit.inFrame(ability.id(), \"super_strength\", \"effect_\" + PowerEffectEntity.BURST),\n@@ -102,9 +108,15 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {\n             finally { NeoForge.EVENT_BUS.unregister(receipt); }\n             prevented = observed[0] == null ? 0 : incoming[0] - observed[0].getAmount();\n             guardTick = actor.serverLevel().getGameTime();\n+            guardActorPosition = actor.position(); guardAggressorPosition = target.position();\n+            lastActorPosition = guardActorPosition;\n+            approachHeading = actor.getViewVector(1).multiply(1, 0, 1).normalize();\n             host.check(incoming[0] > 0 && prevented > 0 && actor.isAlive(),\n                     \"The original native damage event records actual Iron prevention without an immunity or resource reset\");\n+            host.check(approachHeading.dot(target.position().subtract(actor.position()).multiply(1, 0, 1).normalize()) > .95,\n+                    \"The real native player aim faces the aggressor before the controlled forward follow-up\");\n         });\n+        host.setForwardInput(true);\n         host.serverAwait(\"wait for genuine same-aggressor native melee readiness\", actor -> {\n             host.check(actor.serverLevel().getGameTime() - guardTick < 60,\n                     \"The real native attack becomes ready within the original finite counter memory\");\n@@ -113,14 +125,39 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {\n                     \"Native Iron counter geometry was lost while waiting: elapsed=\" + (actor.serverLevel().getGameTime() - guardTick)\n                             + \" distanceSquared=\" + actor.distanceToSqr(target) + \" visible=\" + actor.hasLineOfSight(target)\n                             + \" nativeImmunity=\" + target.invulnerableTime);\n+            observeApproach(actor);\n             return target.invulnerableTime == 0 && actor.getAttackStrengthScale(.5f) >= .95f\n-                    && !com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(actor);\n+                    && !com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(actor)\n+                    && actor.canInteractWithEntity(target, 0);\n+        });\n+        host.setForwardInput(false);\n+        host.action(\"verify native forward input released before Iron melee\", () -> {\n+            host.check(forwardInputObserved && !Minecraft.getInstance().options.keyUp.isDown(),\n+                    \"The controlled follow-up uses actual forward KeyMapping input and releases it before attacking\");\n+            forwardInputReleased = true;\n         });\n         host.serverAction(\"perform the actual native melee that spends the learned counter\", actor -> {\n             var target = target(actor);\n             host.check(actor.distanceToSqr(target) <= 25 && NativeHunterAccess.isValidTarget(actor, target)\n-                            && actor.hasLineOfSight(target),\n+                            && actor.hasLineOfSight(target) && actor.canInteractWithEntity(target, 0)\n+                            && actor.serverLevel().getGameTime() - guardTick < 60 && target.invulnerableTime == 0\n+                            && actor.getAttackStrengthScale(.5f) >= .95f\n+                            && !com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(actor),\n                     \"The native counter strikes the same living visible aggressor inside its original range\");\n+            observeApproach(actor);\n+            host.check(forwardInputObserved && forwardInputReleased && forwardTravel > .01,\n+                    \"The same connected player actually approaches through native movement before its reachable counter\");\n+            var followUp = new LinkedHashMap<String, Object>();\n+            followUp.put(\"mode\", \"controlled_native_key_mapping\");\n+            followUp.put(\"key_down_observed\", forwardInputObserved);\n+            followUp.put(\"released_before_melee\", forwardInputReleased);\n+            followUp.put(\"guard_actor_position\", coordinates(guardActorPosition));\n+            followUp.put(\"guard_aggressor_position\", coordinates(guardAggressorPosition));\n+            followUp.put(\"melee_actor_position\", coordinates(actor.position()));\n+            followUp.put(\"melee_aggressor_position\", coordinates(target.position()));\n+            followUp.put(\"forward_travel\", forwardTravel);\n+            followUp.put(\"native_interaction_range\", actor.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE));\n+            followUp.put(\"native_reachable\", actor.canInteractWithEntity(target, 0));\n             float[] nativeDamage = {0};\n             Consumer<LivingDamageEvent.Post> receipt = event -> {\n                 if (event.getEntity() == target && event.getSource().getEntity() == actor\n@@ -141,13 +178,19 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {\n             outcome = Map.of(\"aggressor_uuid\", aggressor.toString(), \"native_prevented_damage\", prevented,\n                     \"native_melee_damage\", nativeDamage[0], \"velocity_change_squared\", velocityChange,\n                     \"ticks_after_guard\", actor.serverLevel().getGameTime() - guardTick,\n-                    \"server_counter_uuid\", burst.toString());\n+                    \"server_counter_uuid\", burst.toString(), \"native_follow_up\", Map.copyOf(followUp));\n         });\n         host.awaitCapture(CAPTURE);\n         host.action(\"verify production learned Iron counter renderer\", () -> host.check(drawn,\n                 \"The actual same-aggressor Iron counter burst was drawn by the production renderer\"));\n     }\n \n+    private void observeApproach(ServerPlayer actor) {\n+        forwardTravel += Math.max(0, actor.position().subtract(lastActorPosition).dot(approachHeading));\n+        lastActorPosition = actor.position();\n+    }\n+    private static List<Double> coordinates(Vec3 position) { return List.of(position.x, position.y, position.z); }\n+\n     private LivingEntity target(ServerPlayer actor) {\n         if (!(actor.serverLevel().getEntity(aggressor) instanceof LivingEntity target) || !target.isAlive() || target.isRemoved())\n             throw new AssertionError(\"The original Iron gallery aggressor is no longer alive\");\ndiff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\nindex d0e575a9..c8c63d8f 100644\n--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\n+++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\n@@ -2071,6 +2071,11 @@ public final class RenderedClientSmoke {\n             @Override public void serverAction(String name,Consumer<ServerPlayer> task){RenderedClientSmoke.this.serverAction(name,task);}\n             @Override public void serverAwait(String name,java.util.function.Predicate<ServerPlayer> condition){RenderedClientSmoke.this.serverAwait(name,condition::test);}\n             @Override public void await(String name,BooleanSupplier condition){waitFor(name,condition);}\n+            @Override public void setForwardInput(boolean held){\n+                action(\"family native forward input \"+skill.id()+(held?\" down\":\" up\"),()->{\n+                    holdPhaseForward=held;mc.options.keyUp.setDown(held);\n+                });\n+            }\n             @Override public void capture(String name,String source,int kind,int minimumAge){\n                 if(!source.equals(skill.id())||!name.startsWith(\"probe_\"+skill.id()+\"_\")||minimumAge<0||minimumAge>1200)\n                     throw new IllegalArgumentException(\"Family probe captures must be scoped to their own ability\");\ndiff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java b/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java\nindex da03b515..7f603cc9 100644\n--- a/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java\n+++ b/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java\n@@ -21,6 +21,8 @@ public interface FamilyClientProbe {\n         void serverAction(String name,Consumer<ServerPlayer> action);\n         void serverAwait(String name,Predicate<ServerPlayer> condition);\n         void await(String name,BooleanSupplier condition);\n+        /** Schedule ordinary connected-client forward input; the host releases it on failure. */\n+        default void setForwardInput(boolean held){throw new UnsupportedOperationException(\"This host does not support native forward input\");}\n         /** Native input, resource reset and known test fixture setup remain explicit named actions. */\n         void capture(String name,String abilityId,int constructKind,int minimumAge);\n         /** Preserve the ordinary gallery frame before a family opens its real management UI. */\n",
+  "aggregate_516c33a8_to_8f25f7de": {
+    "from_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+    "to_commit": "8f25f7def40dc0b573e458a153e256764b220196",
+    "git_name_status": [
+      "M\taddon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+      "M\taddon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+      "M\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "M\taddon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java"
+    ],
+    "added": [],
+    "removed": [],
+    "changed": {
+      "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java": {
+        "category": "client_test_probe",
+        "before_sha256": "55460a2da6e42a625ee42da3f570ccfa34ea24a2d0db2d4e3b1f244c88063ca2",
+        "after_sha256": "bcd3accc1edfe0a4cb3f567b0c1a3f60a5dc2e2238111095346e1b62c792590a",
+        "before_git_blob": "7cac317722833ed1f8a86cf751d1eec361a93100",
+        "after_git_blob": "bc380ca7d29d25b2ae043e7dc1f88932165c3780"
+      },
+      "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java": {
+        "category": "client_test_probe",
+        "before_sha256": "0af7ba17accf2767d6815cab1d310d11cccccd8dae169efef38b83b59bb60aea",
+        "after_sha256": "fe8c00f8d9ed070b339f25200e10c30c28ba5d936716311e1a6f7f9b4ea2c667",
+        "before_git_blob": "c264b70447990825e1f1257f02f834a68fc74356",
+        "after_git_blob": "ada525eec0c2c8db873c1e8f495afbaa97193dca"
+      },
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": {
+        "category": "client_test_gallery_support",
+        "before_sha256": "273ea9292d0fd3777ba04cce0837258e32eb630a2028f217bf53c2c469738db2",
+        "after_sha256": "94b6c7d80b65feace5d248818b19821a963e707d0a73c35a795789aa6ebe89f3",
+        "before_git_blob": "40720fea087c6412fe328d10fd53703a293585df",
+        "after_git_blob": "c8c63d8f0ba1fc88242547d34b9f1314cb584ad1"
+      },
+      "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java": {
+        "category": "client_test_gallery_support",
+        "before_sha256": "56ab3b6be277658543abaf5acfeab9562fedf3a53277c33d74aba62b7310ad02",
+        "after_sha256": "50a6ebac87a4afc1a769f2356cd75531347b795007840f05b6e4a7ded028f3af",
+        "before_git_blob": "83244ae3afc1a83f05f96c7289b1fda050f795b7",
+        "after_git_blob": "7f603cc9c799b5f6c7e6c13fa67e0c895670629b"
+      }
+    },
+    "unchanged_source_files": 4179,
+    "source_digest_before": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+    "source_digest_after": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d"
+  },
+  "original_516c_execution_manifest": {
+    "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-before.json",
+    "stored_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce",
+    "uncompressed_sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce"
+  },
+  "prior_gallery_execution": {
+    "receipt": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-61-20261207T005605",
+    "execution_commit": "a1545a97922443b52cd378aa40540ec6f45a1018",
+    "source_digest": "45d2b22f11c8bfbfdeaea862029717521db979b480a94dd291459e5453c16449",
+    "before_manifest": {
+      "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-61-20261207T005605/source-before.json.gz",
+      "stored_sha256": "6eba3be96cbf0381de88e479afa8c90b967de101f072e1f599d896d6ff449f56",
+      "uncompressed_sha256": "386bf2e06fa56164520bebaf2bbf3b72109ef20950795de1221c16931a0d7609"
+    },
+    "after_manifest": {
+      "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-61-20261207T005605/source-after.json.gz",
+      "stored_sha256": "a40fb770ed62c82b9665a8bcf67b0fd10185d340a8b15f2874d11936df8848c6",
+      "uncompressed_sha256": "121d9d9e0a301a5fdc3c89b14e91d71272bdbbf8d083ac270418bf476ea0935c"
+    },
+    "source_stable": true,
+    "summary_sha256": "eafe60e2ed5e5d6b203d1eeeb06fa4c39aba98cc3dc94d8a070993cad4a06e04",
+    "passed": false,
+    "process_exit": 0,
+    "observed_failure": {
+      "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-61-20261207T005605/gradle.log",
+      "sha256": "fa6141dc9ca2decf3aa2f435329dd9ea1651d862f2a4ef06fca9e02990e3e619",
+      "matching_lines": [
+        {
+          "line": 1813,
+          "text": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native Iron counter geometry was lost while waiting: elapsed=17 distanceSquared=25.74061550662577 visible=true nativeImmunity=3"
+        },
+        {
+          "line": 1830,
+          "text": "Caused by: java.lang.IllegalStateException: Native Iron counter geometry was lost while waiting: elapsed=17 distanceSquared=25.74061550662577 visible=true nativeImmunity=3"
+        }
+      ]
+    },
+    "limit": "Process exit0 is not gallery acceptance. The failed17-tick range observation remains attached to this original source."
+  },
+  "new_snapshot": {
+    "commit": "8f25f7def40dc0b573e458a153e256764b220196",
+    "git_tree": "df79c79267f63d88f79825d6f3a3f76e9ea2ebb3",
+    "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+    "source_files": 4183,
+    "basis": "Derived from the preserved Gallery61 source manifest and exact three changed Git blobs; no execution is inferred."
+  },
+  "unchanged_categories": {
+    "main_java": {
+      "prefix": "addon/src/main/java/",
+      "file_count": 1212,
+      "identical": true
+    },
+    "main_resources": {
+      "prefix": "addon/src/main/resources/",
+      "file_count": 1578,
+      "identical": true
+    },
+    "jvm_tests": {
+      "prefix": "addon/src/test/",
+      "file_count": 277,
+      "identical": true
+    },
+    "native_gametests": {
+      "prefix": "addon/src/gameTest/",
+      "file_count": 350,
+      "identical": true
+    },
+    "native_test_support": {
+      "prefix": "addon/src/nativeTestSupport/",
+      "file_count": 10,
+      "identical": true
+    },
+    "power_catalogues_providers_and_assets": {
+      "prefix": "powers/",
+      "file_count": 600,
+      "identical": true
+    },
+    "validators": {
+      "prefixes": [
+        "tools/",
+        "tests/"
+      ],
+      "file_count": 264,
+      "identical": true,
+      "digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b"
+    }
+  },
+  "read_only_review": {
+    "metadata_top_level_entries": 16,
+    "metadata_host_bound": 16,
+    "native_follow_up_nested_entries": 10,
+    "coordinate_list_length": 3,
+    "success_key_release": "Explicit setForwardInput(false), then keyUp release assertion before final native attack readiness/reach checks.",
+    "failure_key_release": "Existing RenderedClientSmoke.fail clears holdPhaseForward and keyUp.",
+    "native_counter_time_range_los_guards_retained": true,
+    "native_interaction_reach_checks_added": true,
+    "no_blocking_issue_found": true
+  },
+  "limits": [
+    "Gallery61 remains a failed a1545a97 execution. No preceding execution commit or Python result is relabeled.",
+    "All source changes here are client-test-only; production runtime, JVM/native tests, catalogues and validator contents are unchanged.",
+    "The follow-up uses controlled real KeyMapping movement with synthetic earned certificates; it is not a natural progression playthrough.",
+    "The new client probe needs its own completed rendered acceptance; this receipt does not supply one."
+  ]
+}

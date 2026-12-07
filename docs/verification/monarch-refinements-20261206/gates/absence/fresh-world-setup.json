@@ -1,0 +1,9 @@
+{
+  "profile": "absence",
+  "implementation_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+  "fresh_world_path": "/tmp/hunters-monarchs-build-20261206/addon/gametest-without-society/world",
+  "reason": "Existing unique-artifact test requires a genuinely unissued world; preserve all prior original saved owners unchanged.",
+  "preserved_world_path": null,
+  "preserved_files": {},
+  "fresh_world_absent_before_native_launch": true
+}

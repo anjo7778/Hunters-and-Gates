@@ -1,0 +1,42 @@
+{
+  "source_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "gallery_archive": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133",
+  "reviewed_utc": "2026-12-07T01:13:52.260368+00:00",
+  "gallery_status": "focused_passed",
+  "all_screenshot_hashes_verified": 14,
+  "inspected_frames": [
+    {
+      "frame": "probe_monarch_frost_domain_constructs",
+      "filename": "probe_monarch_frost_domain_constructs.png",
+      "sha256": "6ee89ddcc4526304a8aca710e80f790df430354b465968c0f109b59f6ae40fdd",
+      "width": 960,
+      "height": 540,
+      "observation": "Textured ice-pillar wall geometry is visible. The player obscures part of the left/lower wall; the native red hostile outline overlays the right face. No blank or missing-texture checkerboard is visible."
+    },
+    {
+      "frame": "probe_monarch_frost_manifestation_constructs",
+      "filename": "probe_monarch_frost_manifestation_constructs.png",
+      "sha256": "1ec618bdf3463115f59e13f5e3d0969e01e676962a8a9e1409d251e028fa0b94",
+      "width": 960,
+      "height": 540,
+      "observation": "The complete packed-ice humanoid guardian is visibly separated to the player left; head, torso, arms and legs are readable. Native hostile outline partly crosses the guardian vicinity without hiding its overall silhouette."
+    },
+    {
+      "frame": "probe_monarch_iron_rebuke_counter",
+      "filename": "probe_monarch_iron_rebuke_counter.png",
+      "sha256": "61db953e30882c6182cfa7d4ebf9770140d929e126081931fe91a2a6783f84a3",
+      "width": 960,
+      "height": 540,
+      "observation": "The close melee scene shows the target taking damage and bright impact/ring geometry around the actors. Production current-frame burst attribution and synchronized UUID are supported by the separate native receipt; this pixel inspection alone does not attribute every visible ring to that burst."
+    }
+  ],
+  "observer": "Assistant inspection of the actual local PNGs",
+  "scope": "Specific readability observations only; not a human approval, animation/audio audition, physical-input playthrough, performance benchmark or complete client acceptance.",
+  "visible_presentation_limits": [
+    "Native power HUD remains visible along bottom/right despite ordinary GUI hiding.",
+    "Epic Fight test-version overlay remains visible.",
+    "Bastion left/lower geometry is partly occluded by the player; native target outlines remain."
+  ],
+  "human_visual_acceptance": false,
+  "complete_client_acceptance": false
+}

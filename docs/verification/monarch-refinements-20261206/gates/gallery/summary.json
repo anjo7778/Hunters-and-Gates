@@ -1,0 +1,42 @@
+{
+  "profile": "gallery",
+  "exit": 0,
+  "evidence": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133",
+  "source_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "output_paths": {
+    "routing_enabled": true,
+    "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+    "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+    "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+    "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+    "gradle_build_cache_enabled": false,
+    "source_and_prior_outputs_unchanged": true
+  },
+  "actual_head": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "validation_stable": true,
+  "passed": true,
+  "gallery_validation": {
+    "status": "pass",
+    "scope": "focused_monarch_gallery",
+    "selected_abilities": 4,
+    "player_native_casts": 4,
+    "npc_native_casts": 0,
+    "verified_ability_frames": 4,
+    "verified_development_frames": 3,
+    "complete_client_acceptance": false,
+    "progression_playthrough": false,
+    "human_visual_acceptance": false
+  },
+  "screenshots": 14,
+  "checks": 172,
+  "world_frames": 473,
+  "rendered_frames": 749
+}

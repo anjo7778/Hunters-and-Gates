@@ -1,0 +1,302 @@
+{
+  "files": [
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-1c26771c-to-3930a211.json",
+      "path": "provenance/source-binding-1c26771c-to-3930a211.json",
+      "original_bytes": 2593,
+      "original_sha256": "dfb789025ea94244cba4f0aef3ee52f990f430e1f6daba5e0708d8febc372050",
+      "bytes": 2593,
+      "sha256": "dfb789025ea94244cba4f0aef3ee52f990f430e1f6daba5e0708d8febc372050",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-3930a211-to-516c33a8.json",
+      "path": "provenance/source-binding-3930a211-to-516c33a8.json",
+      "original_bytes": 1782,
+      "original_sha256": "5a07f0c8704192e6e6d71204642354c2916f82c900a788f08a01a1adda13c1ba",
+      "bytes": 1782,
+      "sha256": "5a07f0c8704192e6e6d71204642354c2916f82c900a788f08a01a1adda13c1ba",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-516c33a8-via-8c612a37-to-0479184f.json",
+      "path": "provenance/source-binding-516c33a8-via-8c612a37-to-0479184f.json",
+      "original_bytes": 12417,
+      "original_sha256": "4172432903b4d140d567a176735cfdaf5e80a6f036aca538f0c806376005b0ac",
+      "bytes": 12417,
+      "sha256": "4172432903b4d140d567a176735cfdaf5e80a6f036aca538f0c806376005b0ac",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-516c33a8-via-8c612a37-0479184f-to-a1545a97.json",
+      "path": "provenance/source-binding-516c33a8-via-8c612a37-0479184f-to-a1545a97.json",
+      "original_bytes": 17268,
+      "original_sha256": "d4aeb25116f9ad07f8d361fb3b593783a0f8f3486907973ef9ed91b5e176da08",
+      "bytes": 17268,
+      "sha256": "d4aeb25116f9ad07f8d361fb3b593783a0f8f3486907973ef9ed91b5e176da08",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-a1545a97-to-8f25f7de.json",
+      "path": "provenance/source-binding-a1545a97-to-8f25f7de.json",
+      "original_bytes": 22153,
+      "original_sha256": "e635996c91ac9cebbd7e25781f550edc498ea81b742cc1843d9e4cec5418cd6e",
+      "bytes": 22153,
+      "sha256": "e635996c91ac9cebbd7e25781f550edc498ea81b742cc1843d9e4cec5418cd6e",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-8f25f7de-to-6fede8a7.json",
+      "path": "provenance/source-binding-8f25f7de-to-6fede8a7.json",
+      "original_bytes": 15739,
+      "original_sha256": "77ce6a2a7517da9f52fcf1d0dbd7ca0ff2f846341dd44f79a4bf837259832810",
+      "bytes": 15739,
+      "sha256": "77ce6a2a7517da9f52fcf1d0dbd7ca0ff2f846341dd44f79a4bf837259832810",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source-binding-refinement-gates-to-6fede8a7.json",
+      "path": "provenance/source-binding-refinement-gates-to-6fede8a7.json",
+      "original_bytes": 12545,
+      "original_sha256": "4e5d6417e6794dec6916514234743b80da8ca362e4e1cd5bf23bd1e52deaaa65",
+      "bytes": 12545,
+      "sha256": "4e5d6417e6794dec6916514234743b80da8ca362e4e1cd5bf23bd1e52deaaa65",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/refinements-source-publication-plan.json",
+      "path": "provenance/refinements-source-publication-plan.json",
+      "original_bytes": 305,
+      "original_sha256": "7f222bda1e5ecff3956695c465c8c0faebd07cee2ffa4ef43dc8131fdecbdd97",
+      "bytes": 305,
+      "sha256": "7f222bda1e5ecff3956695c465c8c0faebd07cee2ffa4ef43dc8131fdecbdd97",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/refinements-source-publication-receipt.json",
+      "path": "provenance/refinements-source-publication-receipt.json",
+      "original_bytes": 400,
+      "original_sha256": "7f3c2823022856dd3860a586ed7b9e07e832b87b62a72749a50b8967a1b555bc",
+      "bytes": 400,
+      "sha256": "7f3c2823022856dd3860a586ed7b9e07e832b87b62a72749a50b8967a1b555bc",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/neoform-assets-tmpfs-relocation.json",
+      "path": "provenance/neoform-assets-tmpfs-relocation.json.gz",
+      "original_bytes": 749789,
+      "original_sha256": "916899c9f0d23a92d466a85c10e1b33bdf486a04e9977f3c3a8e70b1cc3e8ae9",
+      "bytes": 271417,
+      "sha256": "b056cec234ff47dc85c4b3fc3adb4fc2bc8a80dfc97f07017b517cf0c7a9ed7f",
+      "encoding": "lossless-gzip"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-tmpfs-relocation-index.json",
+      "path": "provenance/gradle-input-tmpfs-relocation-index.json",
+      "original_bytes": 1275,
+      "original_sha256": "573fb48b6cea4d4582a4b2d6ef0eb14b7efdcfdb216bdc8840a153f67c65c7a0",
+      "bytes": 1275,
+      "sha256": "573fb48b6cea4d4582a4b2d6ef0eb14b7efdcfdb216bdc8840a153f67c65c7a0",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-tmpfs-relocation-index-resume-20261206T235822.json",
+      "path": "provenance/gradle-input-tmpfs-relocation-index-resume-20261206T235822.json",
+      "original_bytes": 677,
+      "original_sha256": "ef89da75582845aae51132393a47d8e8cc2c4aff670ff42398a42994ef16bed2",
+      "bytes": 677,
+      "sha256": "ef89da75582845aae51132393a47d8e8cc2c4aff670ff42398a42994ef16bed2",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-neoform-intermediate-relocation.json",
+      "path": "provenance/gradle-input-neoform-intermediate-relocation.json",
+      "original_bytes": 10510,
+      "original_sha256": "658a5cf362293f145f15dc677ee5f16529599c9b9e49d83548ebbe904f8f9810",
+      "bytes": 10510,
+      "sha256": "658a5cf362293f145f15dc677ee5f16529599c9b9e49d83548ebbe904f8f9810",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-module-files-relocation.json",
+      "path": "provenance/gradle-input-module-files-relocation.json.gz",
+      "original_bytes": 180783,
+      "original_sha256": "b839a46d37ccc947286c704270d27dd9e6a0c32e97c1d7610bd83f436dfb3ac0",
+      "bytes": 49905,
+      "sha256": "9f01cbd8896f2c86c3ee3ff417f93da3d4caf6a165439a7103f2becb319aa056",
+      "encoding": "lossless-gzip"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/jdk-tmpfs-relocation.json",
+      "path": "provenance/jdk-tmpfs-relocation.json",
+      "original_bytes": 88326,
+      "original_sha256": "0cca8c4369a6014155c6d9983ff99ea479f852d153ad31b59c07ea50e5be2b81",
+      "bytes": 88326,
+      "sha256": "0cca8c4369a6014155c6d9983ff99ea479f852d153ad31b59c07ea50e5be2b81",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/disabled-build-cache-tmpfs-relocation.json",
+      "path": "provenance/disabled-build-cache-tmpfs-relocation.json",
+      "original_bytes": 14082,
+      "original_sha256": "b7daad8737c8bfb672f366a9bf4decc5444810109b7be427bd428a2f3989b0ab",
+      "bytes": 14082,
+      "sha256": "b7daad8737c8bfb672f366a9bf4decc5444810109b7be427bd428a2f3989b0ab",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/final-runtime-log-compression-20261207T011116.json",
+      "path": "provenance/final-runtime-log-compression-20261207T011116.json",
+      "original_bytes": 7430,
+      "original_sha256": "479618b427f895b1bf6c7933711a247b715401b56a5f5ee798d098c599f25e91",
+      "bytes": 7430,
+      "sha256": "479618b427f895b1bf6c7933711a247b715401b56a5f5ee798d098c599f25e91",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/runtime-log-compression-20261207T011054.json",
+      "path": "provenance/runtime-log-compression-20261207T011054.json",
+      "original_bytes": 59076,
+      "original_sha256": "e0b655e25116ce80d16ccca44e6fff251a9aa28a864d335feb1a10ff8c3fa0ba",
+      "bytes": 59076,
+      "sha256": "e0b655e25116ce80d16ccca44e6fff251a9aa28a864d335feb1a10ff8c3fa0ba",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-gradle-distribution-relocation.json",
+      "path": "provenance/gradle-input-gradle-distribution-relocation.json",
+      "original_bytes": 78149,
+      "original_sha256": "28489dbf923884d51981c0881b08579bb3abcf6a7a7e1dbc81adaf294c7f25e5",
+      "bytes": 78149,
+      "sha256": "28489dbf923884d51981c0881b08579bb3abcf6a7a7e1dbc81adaf294c7f25e5",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-validator-python-summary.json",
+      "path": "provenance/frost-iron-validator-python-summary.json",
+      "original_bytes": 1509,
+      "original_sha256": "fea6a9bcf0803be0e16384a79ffe9f2fd9cd07b507fefeb424f429e8bc5c53f8",
+      "bytes": 1509,
+      "sha256": "fea6a9bcf0803be0e16384a79ffe9f2fd9cd07b507fefeb424f429e8bc5c53f8",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/frost-iron-validator-expiry-followup.json",
+      "path": "provenance/frost-iron-validator-expiry-followup.json",
+      "original_bytes": 562,
+      "original_sha256": "84b3137ccdb5fbeb89428a8e1bbe75833f481e00efc34e457b00e3466337b784",
+      "bytes": 562,
+      "sha256": "84b3137ccdb5fbeb89428a8e1bbe75833f481e00efc34e457b00e3466337b784",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/run_gradle.py",
+      "path": "provenance/run_gradle.py",
+      "original_bytes": 6159,
+      "original_sha256": "cfa47eaf36e65c867459a19860cf734e174e200c2a07b581ade512998fc681af",
+      "bytes": 6159,
+      "sha256": "cfa47eaf36e65c867459a19860cf734e174e200c2a07b581ade512998fc681af",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/run_development_checkpoint.py",
+      "path": "provenance/run_development_checkpoint.py",
+      "original_bytes": 6446,
+      "original_sha256": "ad74eb68f157ebe04b324cf5d6e8a108e76f3a42d66c7d84b71f9fa2498d6c9a",
+      "bytes": 6446,
+      "sha256": "ad74eb68f157ebe04b324cf5d6e8a108e76f3a42d66c7d84b71f9fa2498d6c9a",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/run_native_cases.py",
+      "path": "provenance/run_native_cases.py",
+      "original_bytes": 6201,
+      "original_sha256": "dbc7df82db15eab954bb5850e287e372354534deef6e9d159b2ca632297f9768",
+      "bytes": 6201,
+      "sha256": "dbc7df82db15eab954bb5850e287e372354534deef6e9d159b2ca632297f9768",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/run_rendered_gallery.py",
+      "path": "provenance/run_rendered_gallery.py",
+      "original_bytes": 2324,
+      "original_sha256": "15340354756f1efa1c238dac89d9af126415e95039fe52008d3b499c8dc9d798",
+      "bytes": 2324,
+      "sha256": "15340354756f1efa1c238dac89d9af126415e95039fe52008d3b499c8dc9d798",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/local_output_paths.py",
+      "path": "provenance/local_output_paths.py",
+      "original_bytes": 2400,
+      "original_sha256": "466c0a57d0ab829441ad1ee07c7c17797db2122f6c252b258ced0f7ceb72b354",
+      "bytes": 2400,
+      "sha256": "466c0a57d0ab829441ad1ee07c7c17797db2122f6c252b258ced0f7ceb72b354",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/source_checkpoint.py",
+      "path": "provenance/source_checkpoint.py",
+      "original_bytes": 1812,
+      "original_sha256": "d37aeb6cc5e0dfbd354b754bf138b41f45af3ce2a7730ba60c9cc5e38975b976",
+      "bytes": 1812,
+      "sha256": "d37aeb6cc5e0dfbd354b754bf138b41f45af3ce2a7730ba60c9cc5e38975b976",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/canonical-runtime-paths.gradle.template",
+      "path": "provenance/canonical-runtime-paths.gradle.template",
+      "original_bytes": 3438,
+      "original_sha256": "d4b58785467b493aa97218dd30fbc4a08e7eaff55df1a7b223889e8e07dff9f0",
+      "bytes": 3438,
+      "sha256": "d4b58785467b493aa97218dd30fbc4a08e7eaff55df1a7b223889e8e07dff9f0",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/package_refinement_evidence.py",
+      "path": "provenance/package_refinement_evidence.py",
+      "original_bytes": 18329,
+      "original_sha256": "bc606a03510295eda11ea04f7fcbab3a2a744219b79cb7ea5554b06d441bfc6f",
+      "bytes": 18329,
+      "sha256": "bc606a03510295eda11ea04f7fcbab3a2a744219b79cb7ea5554b06d441bfc6f",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/run_refinement_python.py",
+      "path": "provenance/run_refinement_python.py",
+      "original_bytes": 3344,
+      "original_sha256": "e9447cf921b91df3d0e8e6a31c01d91b8ffbb97434f85dc069abecf925dcf2ac",
+      "bytes": 3344,
+      "sha256": "e9447cf921b91df3d0e8e6a31c01d91b8ffbb97434f85dc069abecf925dcf2ac",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/finalize_refinement_evidence.py",
+      "path": "provenance/finalize_refinement_evidence.py",
+      "original_bytes": 26111,
+      "original_sha256": "bdf83f61f7c9655da9dc7006460e1bfdff526b1925e556f2783f4fa5788db102",
+      "bytes": 26111,
+      "sha256": "bdf83f61f7c9655da9dc7006460e1bfdff526b1925e556f2783f4fa5788db102",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/record_refinement_build_execution.py",
+      "path": "provenance/record_refinement_build_execution.py",
+      "original_bytes": 7403,
+      "original_sha256": "2e28381a39b38ea9992bb415ec4ef3d86f9c9f9332e228db08161153640e6033",
+      "bytes": 7403,
+      "sha256": "2e28381a39b38ea9992bb415ec4ef3d86f9c9f9332e228db08161153640e6033",
+      "encoding": "original"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-neoform-downloads-relocation.json",
+      "path": "provenance/gradle-input-neoform-downloads-relocation.json",
+      "original_bytes": 2198,
+      "original_sha256": "69dc8ce68736756716986806b1cee79fffcc7c01a8beb7c44c3696571db09216",
+      "bytes": 2198,
+      "sha256": "69dc8ce68736756716986806b1cee79fffcc7c01a8beb7c44c3696571db09216",
+      "encoding": "original"
+    }
+  ],
+  "scope": "Original receipts retain their identities. Helper scripts are their final local versions, not claims about earlier helper contents."
+}

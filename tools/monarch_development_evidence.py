@@ -21,6 +21,32 @@ def _positive(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
+def _verify_native_follow_up(value):
+    fields = {'mode', 'key_down_observed', 'released_before_melee', 'guard_actor_position',
+              'guard_aggressor_position', 'melee_actor_position', 'melee_aggressor_position',
+              'forward_travel', 'native_interaction_range', 'native_reachable'}
+    if (type(value) is not dict or set(value) != fields
+            or value.get('mode') != 'controlled_native_key_mapping'
+            or value.get('key_down_observed') is not True
+            or value.get('released_before_melee') is not True
+            or value.get('native_reachable') is not True
+            or not _positive(value.get('forward_travel')) or not .01 < value['forward_travel'] <= 64
+            or not _positive(value.get('native_interaction_range')) or value['native_interaction_range'] > 64):
+        raise ValueError('Iron follow-up requires bounded native movement input, release and actual interaction reach.')
+    for field in ('guard_actor_position', 'guard_aggressor_position', 'melee_actor_position', 'melee_aggressor_position'):
+        position = value[field]
+        if (type(position) is not list or len(position) != 3
+                or any(type(number) not in (int, float) or not math.isfinite(number)
+                       or abs(number) > 30_000_000 for number in position)):
+            raise ValueError('Iron follow-up positions must be three finite native world coordinates.')
+    for stage in ('guard', 'melee'):
+        actor, aggressor = value[stage + '_actor_position'], value[stage + '_aggressor_position']
+        if sum((left - right) ** 2 for left, right in zip(actor, aggressor)) > 25:
+            raise ValueError('Iron follow-up must retain the original five-block counter geometry.')
+    # Native reach measures eye-to-bounding-box distance, not these body origins.
+    # Preserve its actual boolean/range observation without substituting a center-distance rule.
+
+
 def verify_monarch_development_frames(catalog, result, *, focused=False):
     """The gallery supplies certificates; its real payment, bodies, damage and frames remain required."""
     ids = {ability['id'] for ability in catalog['abilities']}
@@ -71,7 +97,7 @@ def verify_monarch_development_frames(catalog, result, *, focused=False):
             fields = {'actor_scope', 'caster_uuid', 'monarch_id', 'certificate_setup', 'demonstrated_specialization',
                       'render_marker', 'render_marker_in_frame', 'aggressor_uuid', 'native_prevented_damage',
                       'native_melee_damage', 'velocity_change_squared', 'ticks_after_guard', 'server_counter_uuid',
-                      'synced_counter_uuid', 'gui_hidden'}
+                      'synced_counter_uuid', 'gui_hidden', 'native_follow_up'}
             ticks = phase.get('ticks_after_guard')
             if (set(phase) != fields or phase.get('monarch_id') != 'iron_body'
                     or phase.get('demonstrated_specialization') != 'monarch_iron_tempered_counter'
@@ -82,6 +108,7 @@ def verify_monarch_development_frames(catalog, result, *, focused=False):
                     or phase['native_prevented_damage'] > 36 or phase['velocity_change_squared'] <= 1.0e-8
                     or type(ticks) is not int or not 0 <= ticks < 60):
                 raise ValueError('Iron rendering requires real finite guard prevention, native melee and the same synchronized counter burst: ' + key)
+            _verify_native_follow_up(phase['native_follow_up'])
         if phase.get('render_marker') != marker or marker not in result.get('family_render_audit', {}).get(key, []):
             raise ValueError('The actual learned Monarch renderer marker must match its exact paid source: ' + key)
     if len(casters) > 1:

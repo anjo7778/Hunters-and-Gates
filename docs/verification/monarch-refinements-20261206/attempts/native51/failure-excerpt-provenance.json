@@ -1,0 +1,22 @@
+{
+  "original_log": "gradle.log",
+  "original_log_sha256": "3bc03561140ee5b9c64499874a5746ee35507492f33e1784a73c2eeb7e59c824",
+  "ranges": [
+    {
+      "marker": "HG_NATIVE_IRON_TRACE",
+      "first_line_1_based": 471,
+      "last_line_1_based": 491
+    },
+    {
+      "marker": "HG_IRON_DEVELOPMENT_TRACE",
+      "first_line_1_based": 550,
+      "last_line_1_based": 570
+    },
+    {
+      "marker": "HG_NATIVE_FAILURE nativewinterandguardiandamage",
+      "first_line_1_based": 769,
+      "last_line_1_based": 789
+    }
+  ],
+  "scope": "Exact numbered lines from the completed native51 log; no reconstructed causal claim"
+}

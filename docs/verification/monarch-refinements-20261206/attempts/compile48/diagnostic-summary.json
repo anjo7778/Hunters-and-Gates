@@ -1,0 +1,29 @@
+{
+  "scope": "First exact-173 diagnostic compilation/JVM attempt; no native runtime or client execution was reached",
+  "source_commit": "173b067601e747b0ae1bcc8905e1e05c936a1c50",
+  "main_java_compile": "passed",
+  "jvm_tests": 1116,
+  "jvm_failures": 48,
+  "causes": [
+    {
+      "cause": "PowerCatalog rejects authored detail above its existing 600-character bound",
+      "cascade_failures": 47,
+      "authored_lengths": {
+        "monarch_frost_domain": 821,
+        "monarch_frost_manifestation": 759,
+        "monarch_iron_rebuke": 741
+      },
+      "production_guard_changed": false
+    },
+    {
+      "cause": "The alleged temporary Frost observation supplied temporary=false and training=true; the legitimate pressured observation was accepted",
+      "test": "temporaryAndUnpressuredOutcomesCannotUnlockFrostConstruction",
+      "production_issue_established": false
+    }
+  ],
+  "native_and_client_compile": "not reached after JVM gate failed",
+  "evidence": {
+    "junit/TEST-com.huntersandgates.appearance.PowerIconCatalogTest.xml": "1ad0fb76247caff3dc5ff48dd3dbcfe4c009d4a2900617e3d510005aed9acce3",
+    "junit/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": "645091b490bbd21c0f764ad8a7d8b0e20f94a5179c536232e0aeb0d66234ac64"
+  }
+}

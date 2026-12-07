@@ -427,6 +427,38 @@ No release pin, user world, installed pack or independent development branch is
 changed by this candidate. Test receipts below must distinguish baseline,
 working-tree, exact-commit and full-release evidence.
 
+### Verified Frost and Iron Body refinements
+
+The continuation's [verification bundle](verification/monarch-refinements-20261206/README.md)
+and [receipt](verification/monarch-refinements-20261206/receipt.json) record the
+completed scoped gates. Code qualification is `6fede8a7a3b60368d599f739a60d00b248c9e9d6`. Each earlier
+execution retains its actual source; the final documentation/evidence commit
+does not relabel those runs.
+
+| Gate | Result | Actual execution |
+| --- | --- | --- |
+| JVM and native/client compilation | **1,116 JVM cases passed** | `1c26771c` |
+| Focused native gameplay | **18/18 passed** | `3930a211`; 11 refinement cases, four Ice/Strength player/NPC matrices and three existing cases |
+| Society absent | **9/9 passed** | `516c33a8`; player-only refinement cases and two player matrices |
+| Targeted Python contracts | **134/134 passed** | `6fede8a7`; includes strict native follow-up evidence rejection |
+| Focused rendered gallery | **172 checks / 14 PNGs** | `6fede8a7`; four paid player casts, three development frames |
+| Final development build | **Passed** | `6fede8a7`; JVM reports reused unchanged from Compile49, no duplicate test total |
+
+The actual first Guardian and Tempered Counter journeys begin with explicit
+Master/job prerequisites and earn their first certificate through paid outcomes
+and real encounter breaks. Later benefits and gallery scenes explicitly supply
+completed certificates. Iron's captured follow-up uses native forward input and
+actual melee reach; it retains the original counter time/range and damage guards.
+The complete natural later-certificate journeys, full client/reconnect and
+measured Shadow parity remain open. The two-family checks do not constitute a
+fresh full-catalogue regression run.
+
+The current addon is `huntersgates-0.6.0-alpha.4.jar`, **21,342,679 bytes**, SHA-256
+`056ca6c26dffa53a0c1ec0e6bdd15a181e3ce2f48f3a9d91d8eb629dcefeb292`. This is a development candidate; release pins and the installed
+pack retain their existing state. Original failed attempts, source transitions,
+screenshots and invocation-only environment adjustments are preserved alongside
+the passing results.
+
 ### Verified nine-Monarch core implementation
 
 This is the earlier core checkpoint, published as `928a78eb`. The later Frost

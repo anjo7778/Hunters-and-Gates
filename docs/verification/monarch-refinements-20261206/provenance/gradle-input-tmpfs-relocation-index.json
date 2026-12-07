@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "source": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/intermediate_results",
+      "target": "/tmp/hunters-monarchs-gradle-inputs-20261206/neoform-intermediate",
+      "files_count": 35,
+      "total_bytes": 221012295,
+      "workspace_free_before": 1198026752,
+      "workspace_free_after": 1416232960,
+      "tmp_free_after": 4148895744,
+      "receipt": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-neoform-intermediate-relocation.json",
+      "receipt_sha256": "658a5cf362293f145f15dc677ee5f16529599c9b9e49d83548ebbe904f8f9810"
+    },
+    {
+      "source": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/modules-2/files-2.1",
+      "target": "/tmp/hunters-monarchs-gradle-inputs-20261206/module-files",
+      "files_count": 408,
+      "total_bytes": 206230496,
+      "workspace_free_before": 1414672384,
+      "workspace_free_after": 1623064576,
+      "tmp_free_after": 3941842944,
+      "receipt": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle-input-module-files-relocation.json",
+      "receipt_sha256": "b839a46d37ccc947286c704270d27dd9e6a0c32e97c1d7610bd83f436dfb3ac0"
+    }
+  ],
+  "free_bytes": 1623064576,
+  "minimum_free_bytes": 1610612736
+}

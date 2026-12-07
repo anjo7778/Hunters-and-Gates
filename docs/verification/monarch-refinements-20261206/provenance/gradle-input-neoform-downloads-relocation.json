@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-12-06T23:58:20.136518+00:00",
+  "source": "/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/artifacts",
+  "target": "/tmp/hunters-monarchs-gradle-inputs-20261206/neoform-downloads",
+  "scope": "Only this session-owned immutable Gradle content inputs; no evidence, source, worlds, locks or mutable module metadata.",
+  "files": {
+    "minecraft_1.21.1_client.jar": {
+      "size": 26836906,
+      "sha256": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 26836992
+    },
+    "minecraft_1.21.1_client_mappings.txt": {
+      "size": 9598610,
+      "sha256": "140c47931cccc8fc9e4c22d7603e2d714d1a953a146f51ea7397d95c955536ec",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 9601024
+    },
+    "minecraft_1.21.1_server.jar": {
+      "size": 51627615,
+      "sha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 51634176
+    },
+    "minecraft_1.21.1_version_manifest.json": {
+      "size": 38472,
+      "sha256": "7f8cb7b0dbf55968946ef7404654919ddc9c4fd13a5ad2574dec811468e5da8f",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 40960
+    },
+    "minecraft_launcher_manifest.json": {
+      "size": 280945,
+      "sha256": "71ec0ff4c7e0ed7c0158d8e55d27b41842dca0a2a1ea60c8665b54829ede9f18",
+      "mode": 420,
+      "original_nlink": 1,
+      "original_allocated_bytes": 282624
+    }
+  },
+  "directory_modes": {
+    ".": 493
+  },
+  "total_bytes": 88382548,
+  "files_count": 5,
+  "workspace_free_before": 1580699648,
+  "tmp_free_before": 3941842944,
+  "restore": "Stop this session's Gradle/native processes. Verify relocated bytes/sizes/modes using files. Remove only source symlink, copy target back to source preserving bytes/modes, and verify the same inventory before removing a redundant copy.",
+  "stage": "completed",
+  "verified_all_file_bytes_sizes_modes": true,
+  "original_path_is_symlink": true,
+  "workspace_free_after": 1668390912,
+  "tmp_free_after": 3853451264
+}

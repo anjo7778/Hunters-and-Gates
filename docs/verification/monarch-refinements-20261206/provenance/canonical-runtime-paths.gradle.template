@@ -1,0 +1,41 @@
+            if (name == 'runGameTestServer' || name == 'runClientSmoke') {
+                doFirst {
+                    def originalEntries = classpath.files.toList()
+                    def normalizedEntries = originalEntries.collect { original ->
+                        def physical = original.exists() ? original.canonicalFile : original
+                        if (original.exists() && !java.nio.file.Files.isSameFile(original.toPath(), physical.toPath()))
+                            throw new GradleException('Canonical path changed an actual runtime entry')
+                        physical
+                    }
+                    classpath = project.files(normalizedEntries)
+                    def roots = [
+                        '@CACHE@/gradle/caches/modules-2/files-2.1',
+                        '@CACHE@/gradle/caches/neoformruntime/assets',
+                        '@CACHE@/gradle/caches/neoformruntime/intermediate_results',
+                        '@CACHE@/gradle/caches/neoformruntime/artifacts'
+                    ].collectEntries { spelling ->
+                        def original = new File(spelling)
+                        [(spelling): original.canonicalPath]
+                    }
+                    def runKey = name == 'runGameTestServer' ? 'gameTestServer' : 'clientSmoke'
+                    def records = []
+                    def sha = { bytes -> java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance('SHA-256').digest(bytes)) }
+                    ['LegacyClasspath.txt', 'RunVmArgs.txt'].each { suffix ->
+                        def argumentFile = new File(project.layout.buildDirectory.get().asFile, 'moddev/' + runKey + suffix)
+                        if (!argumentFile.isFile()) throw new GradleException('Missing actual runtime argument file: ' + suffix)
+                        def originalBytes = argumentFile.bytes
+                        def text = new String(originalBytes, java.nio.charset.StandardCharsets.UTF_8)
+                        roots.each { spelling, physical -> text = text.replace(spelling, physical) }
+                        def normalizedBytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+                        new File('@EVIDENCE@', runKey + suffix + '.before-normalization').bytes = originalBytes
+                        if (text != new String(originalBytes, java.nio.charset.StandardCharsets.UTF_8)) argumentFile.bytes = normalizedBytes
+                        records.add([file: argumentFile.absolutePath, beforeSha256: sha(originalBytes), afterSha256: sha(normalizedBytes)])
+                    }
+                    new File('@EVIDENCE@/runtime-path-normalization.json').text = groovy.json.JsonOutput.toJson([
+                        task: name, originalClasspathEntries: originalEntries.size(), normalizedClasspathEntries: classpath.files.size(),
+                        changedClasspathSpellings: originalEntries.indices.findAll { index -> originalEntries[index].path != normalizedEntries[index].path }.collect { index -> [before: originalEntries[index].path, after: normalizedEntries[index].path] },
+                        existingEntriesVerifiedSameFile: true, argumentRootReplacements: roots, argumentFiles: records,
+                        scope: 'Only equivalent physical path spellings; no dependency bytes, versions, module guards or gameplay inputs changed.'
+                    ]) + '\n'
+                }
+            }

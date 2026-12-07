@@ -1,0 +1,19 @@
+--- Original gradle.log lines 1811-1818 ---
+[19:57:12] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: wait for genuine same-aggressor native melee readiness
+[19:57:13] [Render thread/ERROR] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_FAILED at wait for genuine same-aggressor native melee readiness
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native Iron counter geometry was lost while waiting: elapsed=17 distanceSquared=25.74061550662577 visible=true nativeImmunity=3
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:315) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:320) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1770) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.TickTask.run(TickTask.java:18) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+
+--- Original gradle.log lines 1828-1835 ---
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?] {}
+Caused by: java.lang.IllegalStateException: Native Iron counter geometry was lost while waiting: elapsed=17 distanceSquared=25.74061550662577 visible=true nativeImmunity=3
+	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.4/com.huntersandgates.test.client.RenderedClientSmoke.check(RenderedClientSmoke.java:5870) ~[%23180!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.4/com.huntersandgates.test.client.RenderedClientSmoke$1.check(RenderedClientSmoke.java:2116) ~[%23180!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.4/com.huntersandgates.families.super_strength.clienttest.MonarchIronClientProbe.lambda$plan$7(MonarchIronClientProbe.java:112) ~[%23180!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.4/com.huntersandgates.test.client.RenderedClientSmoke$1Poll.lambda$getAsBoolean$0(RenderedClientSmoke.java:4429) ~[%23180!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?] {}

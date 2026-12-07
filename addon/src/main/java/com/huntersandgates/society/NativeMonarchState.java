@@ -11,10 +11,11 @@ import java.util.UUID;
 public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
                                  long trainingCheckpoint, long raidCheckpoint, long winCheckpoint,
                                  int trainingEarned, int raidsEarned, int winsEarned, long revision,
-                                 List<Retainer> retainers, List<Waypoint> waypoints) {
+                                 List<Retainer> retainers, List<Waypoint> waypoints, NativeShadowArmy army) {
     public enum Stage { CANDIDATE, TRIAL_COMPLETE, SOVEREIGN }
     public enum RetainerKind { GUARD, ARCHER, SPECTER, BEAST }
-    public static final int MAX_RETAINERS = 6, MAX_WAYPOINTS = 4;
+    public static final int MAX_RETAINERS = NativeShadowArmy.MAX_RETAINERS, MAX_WAYPOINTS = 4;
+    public static final int LEGACY_MAX_RETAINERS = 6;
     /** Provenance of an earned NPC retainer, never a native player Shadow storage record or an entity save. */
     public record Retainer(UUID id, String sourceType, String name, RetainerKind kind, long earnedTick) {
         public Retainer {
@@ -36,7 +37,7 @@ public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
     public static final int REQUIRED_TRAINING = 12, REQUIRED_RAIDS = 6, REQUIRED_WINS = 5;
 
     public NativeMonarchState {
-        Objects.requireNonNull(hunterId); Objects.requireNonNull(stage);
+        Objects.requireNonNull(hunterId); Objects.requireNonNull(stage); Objects.requireNonNull(army);
         retainers = List.copyOf(retainers); waypoints = List.copyOf(waypoints);
         if (hunterId.equals(new UUID(0, 0)) || monarchId == null || !monarchId.matches("[a-z][a-z0-9_]{0,79}")
                 || trainingCheckpoint < 0 || raidCheckpoint < 0 || winCheckpoint < 0 || winCheckpoint > raidCheckpoint
@@ -48,14 +49,31 @@ public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
             throw new IllegalArgumentException("Invalid native Monarch candidacy");
         if (retainers.size() > MAX_RETAINERS || waypoints.size() > MAX_WAYPOINTS
                 || !retainers.isEmpty() && !monarchId.equals("shadow")
+                || !army.equals(NativeShadowArmy.EMPTY) && (!monarchId.equals("shadow") || stage != Stage.SOVEREIGN)
+                || retainers.size() > army.rosterCapacity()
                 || !waypoints.isEmpty() && (!monarchId.equals("void") || stage != Stage.SOVEREIGN))
             throw new IllegalArgumentException("Invalid owned Monarch records");
         var retainerIds = new HashSet<UUID>();
         for (var retainer : retainers) if (retainer.id().equals(hunterId) || !retainerIds.add(retainer.id()))
             throw new IllegalArgumentException("Duplicate or invalid retainer owner");
+        if (army.general() != null && !retainerIds.contains(army.general()))
+            throw new IllegalArgumentException("Foreign Shadow general");
+        for (var battle : army.battles()) if (!retainerIds.contains(battle.retainer()) || battle.target().equals(hunterId))
+            throw new IllegalArgumentException("Foreign Shadow service history");
+        for (var recovery : army.recovery()) if (!retainerIds.contains(recovery.retainer()))
+            throw new IllegalArgumentException("Foreign Shadow recovery record");
         var slots = new HashSet<Integer>();
         for (var waypoint : waypoints) if (!slots.add(waypoint.slot()))
             throw new IllegalArgumentException("Duplicate Monarch waypoint slot");
+    }
+
+    /** Schema-two compatibility: provenance and routes retain their values without new development. */
+    public NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
+                              long trainingCheckpoint, long raidCheckpoint, long winCheckpoint,
+                              int trainingEarned, int raidsEarned, int winsEarned, long revision,
+                              List<Retainer> retainers, List<Waypoint> waypoints) {
+        this(hunterId, monarchId, stage, trainingCheckpoint, raidCheckpoint, winCheckpoint,
+                trainingEarned, raidsEarned, winsEarned, revision, retainers, waypoints, NativeShadowArmy.EMPTY);
     }
 
     /** Schema-one compatibility: existing earned identity and checkpoints remain intact. */
@@ -84,7 +102,7 @@ public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
         Stage next = stage == Stage.SOVEREIGN ? stage : nextTraining == REQUIRED_TRAINING
                 && nextRaids == REQUIRED_RAIDS && nextWins == REQUIRED_WINS ? Stage.TRIAL_COMPLETE : Stage.CANDIDATE;
         return new NativeMonarchState(hunterId, monarchId, next, training, raids, wins,
-                nextTraining, nextRaids, nextWins, revision + 1, retainers, waypoints);
+                nextTraining, nextRaids, nextWins, revision + 1, retainers, waypoints, army);
     }
 
     /** Discard activity earned while progression is paused; retain every previously earned trial outcome. */
@@ -93,7 +111,7 @@ public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
             throw new IllegalArgumentException("Native Monarch activity counters moved backwards");
         if (training == trainingCheckpoint && raids == raidCheckpoint && wins == winCheckpoint || revision == Long.MAX_VALUE) return this;
         return new NativeMonarchState(hunterId, monarchId, stage, training, raids, wins,
-                trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, waypoints);
+                trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, waypoints, army);
     }
 
     /** Called only after a real supported kit and native world claim have committed. */
@@ -102,17 +120,17 @@ public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
         if (stage != Stage.TRIAL_COMPLETE || revision == Long.MAX_VALUE)
             throw new IllegalStateException("A completed career trial is required");
         return new NativeMonarchState(hunterId, monarchId, Stage.SOVEREIGN, trainingCheckpoint, raidCheckpoint,
-                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, waypoints);
+                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, waypoints, army);
     }
 
     NativeMonarchState withRetainer(Retainer retainer) {
         Objects.requireNonNull(retainer);
         if (!monarchId.equals("shadow")) throw new IllegalStateException("Only Shadow records extracted retainers");
-        if (revision == Long.MAX_VALUE || retainers.size() >= MAX_RETAINERS
+        if (revision == Long.MAX_VALUE || retainers.size() >= army.rosterCapacity()
                 || retainers.stream().anyMatch(r -> r.id().equals(retainer.id()))) return this;
         var next = new ArrayList<>(retainers); next.add(retainer);
         return new NativeMonarchState(hunterId, monarchId, stage, trainingCheckpoint, raidCheckpoint,
-                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, next, waypoints);
+                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, next, waypoints, army);
     }
 
     NativeMonarchState withWaypoints(List<Waypoint> next) {
@@ -122,7 +140,16 @@ public record NativeMonarchState(UUID hunterId, String monarchId, Stage stage,
         next = next.stream().sorted(Comparator.comparingInt(Waypoint::slot)).toList();
         if (revision == Long.MAX_VALUE || waypoints.equals(next)) return this;
         return new NativeMonarchState(hunterId, monarchId, stage, trainingCheckpoint, raidCheckpoint,
-                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, next);
+                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, next, army);
+    }
+
+    NativeMonarchState withArmy(NativeShadowArmy next) {
+        Objects.requireNonNull(next);
+        if (!monarchId.equals("shadow") || stage != Stage.SOVEREIGN)
+            throw new IllegalStateException("Only a Shadow sovereign commands earned retainers");
+        if (revision == Long.MAX_VALUE || army.equals(next)) return this;
+        return new NativeMonarchState(hunterId, monarchId, stage, trainingCheckpoint, raidCheckpoint,
+                winCheckpoint, trainingEarned, raidsEarned, winsEarned, revision + 1, retainers, waypoints, next);
     }
 
     private static boolean resourceId(String value) {

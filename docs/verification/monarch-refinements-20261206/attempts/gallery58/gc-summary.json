@@ -1,0 +1,11 @@
+{
+  "actual_task": "runClientSmoke",
+  "legacy_gc_filename": "native-gc.log",
+  "observed_samples": 90,
+  "max_pre_collection_mib": 1565,
+  "max_post_collection_mib": 1037,
+  "max_reported_capacity_mib": 1649,
+  "oome_in_gc": false,
+  "oome_in_gradle_log": false,
+  "actual_limits_receipt": "client-launch-settings.json"
+}

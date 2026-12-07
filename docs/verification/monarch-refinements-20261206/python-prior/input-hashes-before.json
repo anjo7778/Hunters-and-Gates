@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "bytes": 2932,
+      "path": "addon/shader-test.lock.json",
+      "sha256": "e5b30bff7e5ff5b7c01c3aa855fc61ae7e768e516f27508752b1d0dbdf354e3c"
+    },
+    {
+      "bytes": 6193,
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+      "sha256": "bcd3accc1edfe0a4cb3f567b0c1a3f60a5dc2e2238111095346e1b62c792590a"
+    },
+    {
+      "bytes": 11880,
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+      "sha256": "939d5a1d81c2255d9179510fafe06f45a4d8b6f4b72827a7da92dfb06ec3929c"
+    },
+    {
+      "bytes": 464737,
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "sha256": "90c2889e171f25c264fa27dac779384947cd702de1e02e41ae2dacc8b6fc19a4"
+    },
+    {
+      "bytes": 3358,
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java",
+      "sha256": "a525bd6c1214d8913cbbad3233b84cc1bf40e4604619e920f564498c64c3a415"
+    },
+    {
+      "bytes": 298540,
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "sha256": "372b3741a1c3b4b1846d1ec5ec57f921bd1229326d955456ee547613840d49e5"
+    },
+    {
+      "bytes": 33888,
+      "path": "tests/fixtures/sans_colossus_menu.json",
+      "sha256": "a0b9b8bb825d5849eea61a30d8f0d9b0107c90f3e4b58801a51df1f84145238d"
+    },
+    {
+      "bytes": 32829,
+      "path": "tests/fixtures/sans_eye_acceptance.json",
+      "sha256": "c797d29cd90d1873956538661a04848a07c11ef715ab711e198c26fee8d9971d"
+    },
+    {
+      "bytes": 8152,
+      "path": "tests/interface_journey_fixtures.py",
+      "sha256": "f970f01539589091a71ac02581e76502decd02b82c14537c3cb976a6e82a42f8"
+    },
+    {
+      "bytes": 7797,
+      "path": "tests/monarch_evidence_fixtures.py",
+      "sha256": "32c3a7622df8b06dd944554b8e940aa5492a7590c30d1e404005122ef2a8ecc4"
+    },
+    {
+      "bytes": 5733,
+      "path": "tests/osteoforge_fixtures.py",
+      "sha256": "5f0839eb79adad6debd3fe6b94b5fcbf697c118a36ff9eb3f2d1d1ebaf6468bd"
+    },
+    {
+      "bytes": 175763,
+      "path": "tests/test_client_evidence.py",
+      "sha256": "090d81eccf799a8b841b305491acd5ded1c680db0a19214cb6f553535d8f743a"
+    },
+    {
+      "bytes": 15153,
+      "path": "tests/test_family_client_probes.py",
+      "sha256": "2e6f36df6f6557ceaf39afa46a05656bf9ae24639eca8436eb241f6be7532120"
+    },
+    {
+      "bytes": 12475,
+      "path": "tests/test_monarch_gallery.py",
+      "sha256": "21bd073aa4a32416ab8b49dc45b554dca817b58541aba3a87da6d88fff185703"
+    },
+    {
+      "bytes": 12716,
+      "path": "tests/test_sans_remote_evidence.py",
+      "sha256": "347155460b378a5f1323029901efc1897523ae0a3d02e79c97a0befc881f4804"
+    },
+    {
+      "bytes": 4280,
+      "path": "tests/tournament_enrollment_fixtures.py",
+      "sha256": "4f7e36c31769986e8ede8c5a0e63e4d165ae442eb597c3267184ec2f61cde8fb"
+    },
+    {
+      "bytes": 14287,
+      "path": "tools/compatibility.py",
+      "sha256": "a545c4a866831142212d8289fb9c720c6b0399efd97971248f2f3ce774c72181"
+    },
+    {
+      "bytes": 13142,
+      "path": "tools/family_evidence.py",
+      "sha256": "743805f7e2170d54d9ecbcd6b01b8857f8ecdb4d19a839a599f27ff8a8801226"
+    },
+    {
+      "bytes": 6126,
+      "path": "tools/monarch_development_evidence.py",
+      "sha256": "19c9bd8443cdc4373bc24eb5cd1fd006518b57a73c3b2a33b91356f6d252d1f1"
+    },
+    {
+      "bytes": 15031,
+      "path": "tools/osteoforge_evidence.py",
+      "sha256": "d107bc071ed6d73daa13abd2a3ba3390c1d49908a69e7e169e553654e0774654"
+    },
+    {
+      "bytes": 53089,
+      "path": "tools/packlib.py",
+      "sha256": "9993c28f7595181022dd1d9611f78ba74be69b6a1bf2f47a9df5d85050a1c402"
+    },
+    {
+      "bytes": 2059,
+      "path": "tools/patch_automobility.py",
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+    },
+    {
+      "bytes": 19335,
+      "path": "tools/sans_eye_evidence.py",
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf"
+    },
+    {
+      "bytes": 18135,
+      "path": "tools/sans_menu_evidence.py",
+      "sha256": "2e6fa6c4d5b7cc2b1fbbe92374c3fe90ea0eb4cd40cf53ce0195a9121425ad75"
+    },
+    {
+      "bytes": 11810,
+      "path": "tools/sans_remote_evidence.py",
+      "sha256": "4f6ed43b7fb54c647ea3eedc98b1264736be5b2172e0769ed606ccf88abf27f6"
+    },
+    {
+      "bytes": 163987,
+      "path": "tools/verify_client_smoke.py",
+      "sha256": "b6f481ee6c0c1e929f374b23b6b185f234e4277beaa1ee6a836e03538d70f11c"
+    },
+    {
+      "bytes": 14631,
+      "path": "tools/verify_interface_journeys.py",
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d"
+    },
+    {
+      "bytes": 7692,
+      "path": "tools/verify_monarch_gallery.py",
+      "sha256": "8c2e678f6762af3765906af55feb18664054c59c9d6c5ef1d37f95d083517b76"
+    },
+    {
+      "bytes": 9656,
+      "path": "tools/verify_tournament_enrollment.py",
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649"
+    }
+  ],
+  "selection": "three test modules, transitive local Python imports, referenced static JSON fixtures/catalog/lock, and four reviewed client delta files"
+}

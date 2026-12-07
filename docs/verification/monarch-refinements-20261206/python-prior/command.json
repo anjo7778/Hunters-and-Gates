@@ -1,0 +1,24 @@
+{
+  "allowed_test_modules": [
+    "test_family_client_probes",
+    "test_client_evidence",
+    "test_monarch_gallery"
+  ],
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_family_client_probes",
+    "test_client_evidence",
+    "test_monarch_gallery"
+  ],
+  "cwd": "/workspace/scratch/91228df107c9/hunters-monarchs",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/workspace/scratch/91228df107c9/hunters-monarchs/tests:/workspace/scratch/91228df107c9/hunters-monarchs/tools",
+    "TMPDIR": "/tmp/hunters-monarchs-verification-20261206/final-client-python-0479184f-20261207T005229/temporary"
+  },
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}

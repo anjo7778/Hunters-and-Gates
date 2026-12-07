@@ -8716,7 +8716,7 @@
       "family": "necromancy",
       "name": "Hunter Shadow Monarch Retinue",
       "summary": "NPC Shadow Monarch: deploy retainers earned from confirmed hostile defeats.",
-      "detail": "Requires an authenticated Society Shadow Monarch and earned Master Necromancy. Up to three individually recorded retainers deploy from a durable roster of six eligible hostile defeats. Reviewed guard, archer, specter and beast bodies share the existing command controller, have finite health and duration, and yield no loot or experience. Native Society fatigue and cooldown must commit before deployment. Native player Ashborn storage remains separate.",
+      "detail": "Requires an authenticated Society Shadow Monarch and earned Master Necromancy. Genuine paid assistance develops a general, Command and Legion: up to 6, 32 or 128 retained defeats, with 3, 4 or 6 active bodies. Command follows native targets, guards or recalls wounded units. Defeated bodies recover before another paid deployment; a general recovers sooner. Original fatigue, cooldown, finite lifetime and tournament limits apply. No loot or experience is created. Native player Ashborn storage is unchanged.",
       "color": "DARK_PURPLE",
       "cost": "HIGH",
       "cooldown_ticks": 400,
@@ -8726,7 +8726,7 @@
           "type": "summon",
           "mode": "monarch_shadow",
           "entity": "minecraft:skeleton",
-          "count": 3,
+          "count": 6,
           "duration_ticks": 240,
           "health": 36,
           "damage": 5

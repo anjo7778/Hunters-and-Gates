@@ -1,0 +1,15 @@
+{
+  "names": [
+    "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+    "manifestednativemeleestartssavedrampartwithoutinventingbreach",
+    "nativewinterandguardiandamagewritedistinctsavedresearchwithoutfreecertificates"
+  ],
+  "regex": "^(realnativemeleespendsoneaggressorsimpactonaboundedbreach|manifestednativemeleestartssavedrampartwithoutinventingbreach|nativewinterandguardiandamagewritedistinctsavedresearchwithoutfreecertificates)$",
+  "arguments": [
+    "python",
+    "/workspace/scratch/91228df107c9/monarch-build-cache/run_gradle.py",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=^(realnativemeleespendsoneaggressorsimpactonaboundedbreach|manifestednativemeleestartssavedrampartwithoutinventingbreach|nativewinterandguardiandamagewritedistinctsavedresearchwithoutfreecertificates)$",
+    ":runGameTestServer"
+  ]
+}

@@ -89,5 +89,10 @@ saved, and no terrain blocks are placed or removed.
 The visible bodies reuse Minecraft packed-ice and blue-ice block textures through
 the existing entity renderer path. This implementation does not complete the
 separately planned normal-family Absolute Winter cells, Frost Bridge or Ice Prison.
-Native gameplay, rendering and regression acceptance for this new construction
-branch remains pending until the dedicated current-source gates are recorded.
+The dedicated refinement gates now pass within their recorded scope: the first
+Guardian is earned through real paid encounter outcomes; paid body/protection,
+save/cleanup and selected player/NPC cases pass; actual guardian/pillar render
+frames are verified. The exact source identities and explicit certificate
+fixtures are recorded in [the continuation evidence](../../../docs/verification/monarch-refinements-20261206/README.md).
+This does not certify the full family, every natural later research journey,
+human visual acceptance or measured endgame balance.

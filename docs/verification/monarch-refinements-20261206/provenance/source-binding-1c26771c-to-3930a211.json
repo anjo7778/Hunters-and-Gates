@@ -1,0 +1,47 @@
+{
+  "base_execution": {
+    "commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+    "source_digest": "4dbfb2320d2514f31a7e348de763ee483253d686d32341c62fb7117d4cc40206",
+    "receipt": "frost-iron-compile-49-20261207T000415",
+    "scope": "Actual1116 passing JVM cases and main/GameTest/client source compilation; no native/client gameplay execution claim."
+  },
+  "new_snapshot": {
+    "commit": "3930a211ebf9c0f65e55527bb9be069bbf4e43b1",
+    "source_digest": "366ee52c7e78c6d65222b73a7913a2a624e1ed264a58f362fc4a35a5ee2fd362",
+    "manifest": "/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/source-before.json",
+    "scope": "Committed native fixture follow-up. Qualification56 was in progress when this identity binding was created; consult its terminal summary independently."
+  },
+  "git_diff_exactly_matches_source_manifest_diff": true,
+  "added": [],
+  "removed": [],
+  "changed": {
+    "addon/src/gameTest/java/com/huntersandgates/test/IronBodyDevelopmentGameTests.java": {
+      "before_sha256": "ea4913749633c8488e36d268a1678a763b1ce26c1ae30c673897362ce3de0b42",
+      "after_sha256": "04654bc243e0ddcce05e81e006c44c0c8fb3aac3b2f59dee1878fd6c2098f482"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFrostDevelopmentGameTests.java": {
+      "before_sha256": "e6a0d9bbfa156336d62eb0f0229488f4c3a7a77018aecd2a279935dd1ec73094",
+      "after_sha256": "5302ea87c7ea7b5dcc789c800ca74550f8cba7c5c3dbb5abb9bae08adcffecf1"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyIronDevelopmentGameTests.java": {
+      "before_sha256": "afb8f41710eb99566afa894d1b2e87bf95852b4cb0edfe9caa69bc1421b6f94c",
+      "after_sha256": "99e2e08643153312d17cd267aada0c7828cec94fa3b864dc299d2fbdf914ded7"
+    }
+  },
+  "unchanged_source_files": 4180,
+  "unchanged_validation_files": 264,
+  "validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+  "unchanged_scopes": [
+    "Production Java and runtime resources",
+    "Client production code and rendered probes",
+    "JVM test source",
+    "Native shared qualification support",
+    "Power catalogues, generated assets and family providers",
+    "tools and tests source manifest entries"
+  ],
+  "limits": [
+    "This binds identical file contents; it does not relabel the compile49 execution commit.",
+    "Only the files enumerated by the two preserved manifests are covered.",
+    "Invocation-only output routing, canonical equivalent dependency paths and JDK relocation have separate configuration/provenance receipts."
+  ]
+}

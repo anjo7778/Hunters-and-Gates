@@ -1,0 +1,72 @@
+// Local invocation-only resource/output settings; no repository or gameplay inputs are edited.
+gradle.beforeProject { p ->
+    if (p.rootProject.projectDir.canonicalPath != '/workspace/scratch/91228df107c9/hunters-monarchs/addon') throw new GradleException('Unexpected source project for local routing')
+    if (p.path == ':') p.layout.buildDirectory.set(new File('/tmp/hunters-monarchs-build-20261206/addon'))
+    else if (p.path == ':wukongProvider') p.layout.buildDirectory.set(new File('/tmp/hunters-monarchs-build-20261206/wukongProvider'))
+    else throw new GradleException('Unexpected subproject for local routing')
+}
+gradle.projectsEvaluated {
+    new File('/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/owned-gradle-process.json').text = groovy.json.JsonOutput.toJson([
+        pid: java.lang.ProcessHandle.current().pid(), observedBy: 'owned local Gradle init script'
+    ]) + '\n'
+    new File('/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/effective-build-paths.json').text = groovy.json.JsonOutput.toJson(rootProject.allprojects.collectEntries { p ->
+        [(p.path): [sourceProjectDir: p.projectDir.absolutePath, buildDirectory: p.layout.buildDirectory.get().asFile.absolutePath]]
+    }) + '\n'
+    allprojects {
+        tasks.withType(org.gradle.api.tasks.JavaExec).configureEach {
+            if (name == 'runGameTestServer' || name == 'runClientSmoke') {
+                doFirst {
+                    def originalEntries = classpath.files.toList()
+                    def normalizedEntries = originalEntries.collect { original ->
+                        def physical = original.exists() ? original.canonicalFile : original
+                        if (original.exists() && !java.nio.file.Files.isSameFile(original.toPath(), physical.toPath()))
+                            throw new GradleException('Canonical path changed an actual runtime entry')
+                        physical
+                    }
+                    classpath = project.files(normalizedEntries)
+                    def roots = [
+                        '/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/modules-2/files-2.1',
+                        '/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/assets',
+                        '/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/intermediate_results',
+                        '/workspace/scratch/91228df107c9/monarch-build-cache/gradle/caches/neoformruntime/artifacts'
+                    ].collectEntries { spelling ->
+                        def original = new File(spelling)
+                        [(spelling): original.canonicalPath]
+                    }
+                    def runKey = name == 'runGameTestServer' ? 'gameTestServer' : 'clientSmoke'
+                    def records = []
+                    def sha = { bytes -> java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance('SHA-256').digest(bytes)) }
+                    ['LegacyClasspath.txt', 'RunVmArgs.txt'].each { suffix ->
+                        def argumentFile = new File(project.layout.buildDirectory.get().asFile, 'moddev/' + runKey + suffix)
+                        if (!argumentFile.isFile()) throw new GradleException('Missing actual runtime argument file: ' + suffix)
+                        def originalBytes = argumentFile.bytes
+                        def text = new String(originalBytes, java.nio.charset.StandardCharsets.UTF_8)
+                        roots.each { spelling, physical -> text = text.replace(spelling, physical) }
+                        def normalizedBytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+                        new File('/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336', runKey + suffix + '.before-normalization').bytes = originalBytes
+                        if (text != new String(originalBytes, java.nio.charset.StandardCharsets.UTF_8)) argumentFile.bytes = normalizedBytes
+                        records.add([file: argumentFile.absolutePath, beforeSha256: sha(originalBytes), afterSha256: sha(normalizedBytes)])
+                    }
+                    new File('/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/runtime-path-normalization.json').text = groovy.json.JsonOutput.toJson([
+                        task: name, originalClasspathEntries: originalEntries.size(), normalizedClasspathEntries: classpath.files.size(),
+                        changedClasspathSpellings: originalEntries.indices.findAll { index -> originalEntries[index].path != normalizedEntries[index].path }.collect { index -> [before: originalEntries[index].path, after: normalizedEntries[index].path] },
+                        existingEntriesVerifiedSameFile: true, argumentRootReplacements: roots, argumentFiles: records,
+                        scope: 'Only equivalent physical path spellings; no dependency bytes, versions, module guards or gameplay inputs changed.'
+                    ]) + '\n'
+                }
+            }
+            if (name == 'runGameTestServer') {
+                minHeapSize = '256m'
+                maxHeapSize = '2048m'
+                jvmArgs '-XX:ActiveProcessorCount=2', '-XX:+PrintCommandLineFlags',
+                        '-Xlog:gc=info,gc+heap=info:file=/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/native-gc.log:utctime,uptime,pid,level,tags'
+                doFirst {
+                    logger.lifecycle('HG_LOCAL_NATIVE_LIMITS heapMiB=2048 processors=2')
+                    new File('/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/native-launch-settings.json').text = groovy.json.JsonOutput.toJson([task: name,
+                        minHeapSize: minHeapSize, maxHeapSize: maxHeapSize,
+                        resourceJvmArgs: allJvmArgs.findAll { it.startsWith('-Xmx') || it.startsWith('-Xms') || it.startsWith('-XX:ActiveProcessorCount=') || it.startsWith('-Xlog:gc=') }]) + '\n'
+                }
+            }
+        }
+    }
+}

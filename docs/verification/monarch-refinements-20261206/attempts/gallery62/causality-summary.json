@@ -1,0 +1,21 @@
+{
+  "execution_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "source_stable": true,
+  "validation_stable": true,
+  "actual_client_status": "running",
+  "actual_step": "switch settings to desktop GUI scale without changing the draft",
+  "native_client_exit": 137,
+  "gradle_exit": 1,
+  "strict_verification_passed": false,
+  "actual_monarch_native_cast_count": 0,
+  "actual_family_probe_checks": {},
+  "raw_result": "client-evidence/result.json",
+  "raw_result_sha256": "2c751d8e53f9875170ccc4b8d5381e30f5f86833cc00d3166cde998144622864",
+  "client_limits": "client-launch-settings.json",
+  "memory_evidence": "owned-process-memory-summary.json",
+  "failure_excerpt_provenance": "failure-excerpt-provenance.json",
+  "cause_scope": "Process termination occurred during world-settings GUI before any selected Monarch scene. Exit137 and sampled RSS do not establish an OOM cause; no Java OutOfMemoryError was observed and the last logged GC retained754MiB.",
+  "cgroup_counters": "Unavailable: /proc/self/cgroup reports0::/ but no cgroup mount or memory.events/max/current files are exposed.",
+  "limits": "No selected ability gameplay, new follow-up behavior or complete rendered acceptance is claimed from this interrupted execution. Same source is eligible for a fresh retry when resource preflights pass."
+}

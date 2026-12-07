@@ -1,0 +1,139 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java b/addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java
+index 7cac3177..bc380ca7 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java
++++ b/addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java
+@@ -38,7 +38,7 @@ public final class MonarchFrostClientProbe implements FamilyClientProbe {
+         });
+         host.armCasterFrameCapture(capture(ability), ability.id(),
+                 () -> ready(ability),
+-                () -> details(ability));
++                () -> details(ability), pillar(ability) ? -40.6f : 40.6f);
+     }
+ 
+     public void plan(Host host, PowerCatalog.Ability ability) {
+diff --git a/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java b/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java
+index c264b704..32ce203a 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java
++++ b/addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java
+@@ -19,6 +19,8 @@ import net.minecraft.core.Direction;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.damagesource.DamageTypes;
+ import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.entity.Mob;
++import net.minecraft.world.entity.ai.attributes.Attributes;
+ import net.minecraft.world.phys.Vec3;
+ import net.neoforged.bus.api.EventPriority;
+ import net.neoforged.neoforge.common.NeoForge;
+@@ -42,7 +44,7 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {
+         host.action("reset learned Iron counter observation", () -> {
+             aggressor = null; burst = null; outcome = Map.of(); drawn = false;
+         });
+-        host.serverAction("prepare original hostile geometry before Iron payment", actor -> {
++        host.serverAction("prepare controlled grounded hostile geometry before Iron payment", actor -> {
+             host.check(MonarchIronDevelopment.has(actor, MonarchIronDevelopment.TEMPERED_COUNTER)
+                             && MonarchIronDevelopment.has(actor, MonarchIronDevelopment.LIVING_RAMPART)
+                             && MonarchIronDevelopment.has(actor, MonarchIronDevelopment.BREACH_COUNTER),
+@@ -50,6 +52,14 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {
+             var threats = PowerTargets.hostiles(actor, 8, 1);
+             host.check(threats.size() == 1, "The original gallery supplies one actual hostile aggressor");
+             var target = threats.getFirst();
++            host.check(target instanceof Mob, "The disposable Iron aggressor has an original native movement pipeline");
++            var mob = (Mob) target;
++            var movement = mob.getAttribute(Attributes.MOVEMENT_SPEED);
++            host.check(movement != null, "The controlled Iron setup can retain native physics with zero initial approach speed");
++            // Controlled pre-payment setup, not natural AI-combat acceptance:
++            // NoAI suppresses vanilla travel, including ordinary ground contact.
++            movement.setBaseValue(0);
++            mob.setNoAi(false);
+             target.setNoGravity(false);
+             target.setPos(actor.position().add(0, 0, 3)); target.setDeltaMovement(Vec3.ZERO);
+             aggressor = target.getUUID();
+@@ -58,7 +68,7 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {
+         });
+         host.serverAwait("wait for grounded native aggressor and damage immunity before Iron payment", actor -> {
+             var target = target(actor);
+-            host.check(!target.isNoGravity()
++            host.check(target instanceof Mob mob && !mob.isNoAi() && !target.isNoGravity()
+                             && PowerCombat.isLoadedAndUnobstructed(actor.serverLevel(), target, target.getBoundingBox()),
+                     "The pre-payment Iron aggressor uses ordinary gravity in real loaded collision-free space");
+             var support = BlockPos.containing(target.getX(), target.getBoundingBox().minY - .01, target.getZ());
+@@ -75,7 +85,6 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {
+     }
+ 
+     public void plan(Host host, PowerCatalog.Ability ability) {
+-        host.awaitCapture("family_" + ability.id());
+         host.serverAction("observe one real hostile hit against the paid Iron source", actor -> {
+             var target = target(actor);
+             host.check(actor.invulnerableTime == 0 && actor.distanceToSqr(target) <= 25,
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java
+index 40720fea..d0e575a9 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java
+@@ -180,8 +180,9 @@ public final class RenderedClientSmoke {
+     private final Map<String, Object> screenshots = new LinkedHashMap<>();
+     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
+     private final Map<String,Set<String>> familyProbeChecks=new LinkedHashMap<>();
+-    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
+-        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false);}
++    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView,float cameraYawOffset){
++        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false,-40.6f);}
++        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){this(source,ready,details,casterView,-40.6f);}
+     }
+     private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
+     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
+@@ -2100,9 +2101,16 @@ public final class RenderedClientSmoke {
+             @Override public void armCasterFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
+                 arm(name,source,ready,details,true);
+             }
++            @Override public void armCasterFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,float yawOffset){
++                arm(name,source,ready,details,true,yawOffset);
++            }
+             private void arm(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
++                arm(name,source,ready,details,casterView,-40.6f);
++            }
++            private void arm(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView,float yawOffset){
+                 if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_"))throw new IllegalArgumentException("Short frame capture must belong to its family ability");
+-                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView));});
++                if(!Float.isFinite(yawOffset)||Math.abs(yawOffset)>90)throw new IllegalArgumentException("Test camera yaw offset must remain within ninety degrees");
++                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView,yawOffset));});
+             }
+             @Override public void check(boolean condition,String message){
+                 RenderedClientSmoke.this.check(condition,message);
+@@ -4228,8 +4236,11 @@ public final class RenderedClientSmoke {
+     }
+ 
+     private void captureView(ViewportEvent.ComputeCameraAngles event) {
+-        if(!finished&&mc.level!=null&&mc.player!=null&&armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
+-            event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
++        if(!finished&&mc.level!=null&&mc.player!=null){
++            var casterFrame=armedFamilyFrames.values().stream().filter(ArmedFamilyFrame::casterView).findFirst();
++            if(casterFrame.isPresent()){
++                event.setYaw(mc.player.getYRot()+casterFrame.get().cameraYawOffset());event.setPitch(13);event.setRoll(0);return;
++            }
+         }
+         if(!finished&&FormationPerformanceProbe.active()&&mc.level!=null&&mc.player!=null){
+             event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
+@@ -5613,6 +5624,10 @@ public final class RenderedClientSmoke {
+                 capture.put("world_frame",worldFrames);capture.put("source_ability",request.source());capture.put("construct_kind",-1);capture.put("construct_age",0);
+                 capture.put("viewpoint","test-only "+mc.options.getCameraType().name()+" viewport; actual production world render");
+                 capture.put("close_caster_view",request.casterView());
++                if(request.casterView()){
++                    capture.put("camera_yaw_offset_degrees",request.cameraYawOffset());
++                    capture.put("camera_yaw_degrees",mc.gameRenderer.getMainCamera().getYRot());
++                }
+                 capture.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name+".png")))));
+                 var details=request.details().get();check(details!=null&&details.size()<=16,"Unbounded short-phase metadata");capture.put("family_phase",Map.copyOf(details));
+                 screenshots.put(name,Map.copyOf(capture));armedFamilyFrames.remove(name);
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java b/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java
+index 83244ae3..da03b515 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java
+@@ -32,6 +32,8 @@ public interface FamilyClientProbe {
+         /** Same actual framebuffer capture, with a temporary four-block caster view.
+          * This changes only the test camera, never actor aim or production rendering. */
+         default void armCasterFrameCapture(String name,String abilityId,BooleanSupplier ready,Supplier<java.util.Map<String,Object>> details){throw new UnsupportedOperationException("This host does not support close caster captures");}
++        /** Same four-block test camera, with a bounded yaw offset for an otherwise occluded native body. */
++        default void armCasterFrameCapture(String name,String abilityId,BooleanSupplier ready,Supplier<java.util.Map<String,Object>> details,float yawOffset){throw new UnsupportedOperationException("This host does not support a bounded caster camera angle");}
+         /** Frame callbacks must observe real production-rendered geometry; no proxy drawing. */
+         void observeFrames(Consumer<RenderLevelStageEvent> observer);
+         void check(boolean condition,String message);

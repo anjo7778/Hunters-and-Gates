@@ -1,0 +1,8 @@
+{
+  "uncompressed_name": "source-before.json",
+  "uncompressed_size": 662911,
+  "uncompressed_sha256": "40c72ac1be40f4efad1c70557004165e10bbf25491afd5a5cbb664ec820ed3bc",
+  "compressed_name": "source-before.json.gz",
+  "compressed_sha256": "04fe09c3df7f85740c07dd7ba7838a01b15a16b94bd58585d65068ec3ec02e7c",
+  "verified_decompressed_bytes": true
+}

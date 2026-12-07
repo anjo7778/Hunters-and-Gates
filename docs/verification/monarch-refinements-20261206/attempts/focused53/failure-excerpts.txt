@@ -1,0 +1,27 @@
+--- Original gradle.log lines 442-452 ---
+[19:24:19] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE realnativemeleespendsoneaggressorsimpactonaboundedbreach
+net.minecraft.gametest.framework.GameTestAssertException: Controlled bodies occupy real loaded collision-free space
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:896) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests$Scene.move(NativeSocietyIronDevelopmentGameTests.java:337) ~[%23129!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests.lambda$realNativeMeleeSpendsOneAggressorsImpactOnABoundedBreach$11(NativeSocietyIronDevelopmentGameTests.java:142) ~[%23129!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests$Scene.guard(NativeSocietyIronDevelopmentGameTests.java:408) ~[%23129!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests.realNativeMeleeSpendsOneAggressorsImpactOnABoundedBreach(NativeSocietyIronDevelopmentGameTests.java:130) ~[%23129!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:DiagnosticGameTestFilterMixin from mod huntersgates_test,pl:mixin:APP:huntersgates.judgment-tests.mixins.json:JudgmentGameTestSelectionMixin from mod huntersgates_test,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:40) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,re:classloading}
+
+--- Original gradle.log lines 475-475 ---
+[19:24:20] [Server thread/INFO] [co.hu.te.NativeSocietyFrostDevelopmentGameTests$Scene/]: HG_FROST_NATIVE_WAIT_DENIAL age=35 now=129 global_ready=191 native_ready=191 fatigue=31 eligible=true admitted=true target=true los=true
+
+--- Original gradle.log lines 479-479 ---
+[19:24:20] [Server thread/INFO] [co.hu.te.NativeSocietyFrostDevelopmentGameTests$Scene/]: HG_FROST_NATIVE_READY age=97 now=191 global_ready=191 native_ready=191 fatigue=30 eligible=true admitted=true target=true los=true
+
+--- Original gradle.log lines 504-510 ---
+[19:24:21] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE IN 3.589 s ======================
+[19:24:21] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+[19:24:21] [Server thread/INFO] [minecraft/GameTestServer]:    - realnativemeleespendsoneaggressorsimpactonaboundedbreach
+[19:24:21] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[19:24:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:24:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:24:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds

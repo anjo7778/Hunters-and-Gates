@@ -1,0 +1,10 @@
+{
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "qualification_tree": "fe5fb72eea8ecfbeb3b2eac9bb807b0f4b21fddf",
+  "bundle": "qualification-source-history.bundle",
+  "bytes": 110401,
+  "sha256": "28d8f2dd462fb0f5c87c5ac11ae57a9a751e6fbd47e9c21a448a29472f278f3c",
+  "prerequisite_commit": "928a78eb4b53cda1276be7ddc49513866f6a32a5",
+  "verify_stdout": "The bundle contains this ref:\n6fede8a7a3b60368d599f739a60d00b248c9e9d6 HEAD\nThe bundle requires this ref:\n928a78eb4b53cda1276be7ddc49513866f6a32a5 \nThe bundle uses this hash algorithm: sha1\n",
+  "verify_stderr": "/workspace/scratch/91228df107c9/hunters-monarchs/docs/verification/monarch-refinements-20261206/qualification-source-history.bundle is okay\n"
+}

@@ -48,6 +48,8 @@ public final class MonarchDevelopment {
             lines.add(actor instanceof ServerPlayer
                     ? "Your native Shadow army, extraction, generals and upgrades use their existing Shadow controls."
                     : "Earn distinct retainers by defeating eligible hostile creatures. Owned retainers persist; each deployment has a finite duration and native fatigue cost.");
+            if (actor instanceof net.solocraft.entity.HunterEntity hunter && net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
+                lines.addAll(com.huntersandgates.society.NativeSocietyShadowRetainers.describe(hunter));
             return List.copyOf(lines);
         }
         var challenges = new ArrayList<MasteryChallenge>();

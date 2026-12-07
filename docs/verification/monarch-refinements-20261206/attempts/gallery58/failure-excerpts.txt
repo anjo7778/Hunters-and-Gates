@@ -1,0 +1,9 @@
+--- Original gradle.log lines 2293-2300 ---
+[19:40:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] the Proving Yard stands to the south, about 1083 blocks away. The Instructor and Quartermaster await you for training, world quests, and supplies!
+[19:41:45] [Render thread/ERROR] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_FAILED at wait for grounded native aggressor and damage immunity before Iron payment
+java.lang.IllegalStateException: Timed out: wait for grounded native aggressor and damage immunity before Iron payment; screen=none
+	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.4/com.huntersandgates.test.client.RenderedClientSmoke.tick(RenderedClientSmoke.java:4496) ~[%23180!/:?] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23138!/:?] {}
+	at TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.client.ClientHooks.fireClientTickPost(ClientHooks.java:1077) ~[neoforge-21.1.259.jar%23179!/:?] {re:classloading}

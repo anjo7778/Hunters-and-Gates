@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-12-07T01:10:47.404945+00:00",
+  "meminfo": {
+    "MemTotal": "10206448 kB",
+    "MemFree": "4834756 kB",
+    "MemAvailable": "5127512 kB",
+    "Cached": "2713608 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB",
+    "Shmem": "2455152 kB"
+  },
+  "cgroup": "0::/",
+  "cgroup_mount_lines": [],
+  "filesystems": {
+    "/tmp": {
+      "total": 5225701376,
+      "used": 2472030208,
+      "free": 2753671168
+    },
+    "/workspace/scratch/91228df107c9": {
+      "total": 20957446144,
+      "used": 19333767168,
+      "free": 533159936
+    }
+  },
+  "scope": "Post-termination observation, not peak or causal OOM evidence."
+}

@@ -111,8 +111,14 @@ public final class MonarchResourceAndRouteGameTests {
                     "The qualified player has exactly the expected Artificer access");
             for (var stack : player.getAllSlots()) if (stack.isDamageableItem()) stack.setDamageValue(0);
             helper.assertTrue(scene.iron() == 0, "The disposable player has no pre-existing iron");
-            int slot = player.getInventory().getFreeSlot();
-            helper.assertTrue(slot >= 0, "Original finite material stock fits an inventory slot");
+            // The equipment under test replaces MAIN_HAND. Keep its material
+            // stock in a separate backpack slot so equipping the sword cannot
+            // replace the one remaining ingot before the native payment.
+            int slot = -1;
+            for (int i = 9; i < 36; i++) if (player.getInventory().getItem(i).isEmpty()) {
+                slot = i; break;
+            }
+            helper.assertTrue(slot >= 0, "Original finite material stock fits a separate backpack slot");
             player.getInventory().setItem(slot, new ItemStack(Items.IRON_INGOT, 3));
             player.getInventory().setChanged();
             scene.paid(MonarchTechniques.CREATION_CONSTRUCT);
@@ -132,6 +138,8 @@ public final class MonarchResourceAndRouteGameTests {
                     helper.assertTrue(scene.iron() == 1 && guardian.getHealth() == 58,
                             "The damaged guardian alone cannot admit an unlearned repair field");
                     player.setItemInHand(InteractionHand.MAIN_HAND, sword);
+                    helper.assertTrue(scene.iron() == 1,
+                            "Equipping damaged equipment preserves the original material needed to fund its repair");
                 }
                 scene.paid(MonarchTechniques.CREATION_WORKSHOP);
                 helper.assertTrue(scene.iron() == 0 && PowerRuntime.hasPaidMonarchOutcomeSource(player, MonarchTechniques.CREATION_WORKSHOP),

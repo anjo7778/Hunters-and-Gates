@@ -1,0 +1,58 @@
+{
+  "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+  "source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+  "source_stable": true,
+  "actual_client_status": "failed",
+  "actual_error": "java.lang.IllegalStateException: Timed out: wait for grounded native aggressor and damage immunity before Iron payment; screen=none",
+  "actual_step": "wait for grounded native aggressor and damage immunity before Iron payment",
+  "gradle_exit": 0,
+  "strict_verification_passed": false,
+  "initial_controlled_gap_blocks": 3,
+  "frozen_probe_source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+    "sha256": "0af7ba17accf2767d6815cab1d310d11cccccd8dae169efef38b83b59bb60aea",
+    "matches": [
+      {
+        "line": 53,
+        "text": "            target.setNoGravity(false);"
+      },
+      {
+        "line": 54,
+        "text": "            target.setPos(actor.position().add(0, 0, 3)); target.setDeltaMovement(Vec3.ZERO);"
+      },
+      {
+        "line": 65,
+        "text": "            return target.onGround() && actor.serverLevel().hasChunkAt(support)"
+      },
+      {
+        "line": 100,
+        "text": "            host.check(actor.serverLevel().getGameTime() - guardTick < 60,"
+      },
+      {
+        "line": 103,
+        "text": "            if (actor.distanceToSqr(target) > 25 || !actor.hasLineOfSight(target)) host.check(false,"
+      }
+    ]
+  },
+  "captured_pngs": {
+    "countries_creation.png": "d40896f86178003aceb1fea115d2c871ece70a501b4df2413281a94a67b9b890",
+    "failure-frame.png": "2c27b777525cca1aa7720c5da58839ad1fab56fcdb59ce396f4ff04b2808c3c6",
+    "family_monarch_frost_domain.png": "89f9108a3a5bb831b6e0296487ab6c28e409fc5161dfb16fe47f20f5a027842b",
+    "family_monarch_frost_manifestation.png": "ec9e5f954c60f627a2484446f5b31f0ab4242a1be341adf490ed7362293ac83f",
+    "family_monarch_iron_manifestation.png": "32a9d6bdeddf92fd437a32b96b1312c3b748546b527d47b37c3d90afe33a7c72",
+    "probe_monarch_frost_domain_constructs.png": "89f9108a3a5bb831b6e0296487ab6c28e409fc5161dfb16fe47f20f5a027842b",
+    "probe_monarch_frost_manifestation_constructs.png": "ec9e5f954c60f627a2484446f5b31f0ab4242a1be341adf490ed7362293ac83f",
+    "settings_availability.png": "2796555af6c62e064c03d71f41e3ff20e0e987ae72003e13c4f32e59c31f62b6",
+    "settings_awakening.png": "f4e47b27c0e222f4819d159e47c7b9a665d29f8cbecb9d8d4f6164e570dd34fa",
+    "settings_conflict.png": "1216c04d7c64b0f4a2f76306c9eb83ad2c0484106f2fb2906c3a1c0f8319e621",
+    "settings_creation.png": "e6f13d204eba0891ac4c7f7395c52fc265531464e35578ce8748c69620145bd6",
+    "settings_mastery.png": "087f966ece9e22d5d4838db180d61a29e87065e802770d203000892ac547c193",
+    "settings_mastery_wide.png": "9080c9ecf8d6479ba05761fa75cd07c56569f3e3aec1a0a5de470a9b44124c51"
+  },
+  "raw_result": "client-evidence/result.json",
+  "raw_result_sha256": "5a5c4df4b3b92cbac284caa947d174fe7d11cddecd8449fc5c4a94fa655cb547",
+  "client_limits": "client-launch-settings.json",
+  "failure_excerpt_provenance": "failure-excerpt-provenance.json",
+  "cause_scope": "The pre-payment ground/immunity await timed out. Pinned native source shows NoAI prevents Mob.isEffectiveAi, and ordinary LivingEntity.travel is guarded by Entity.isControlledByLocalInstance; restoring gravity alone did not restore that travel path.",
+  "limits": "The old predicate did not log each live readiness value. The source-level NoAI mismatch is preserved separately from the actual timeout, not invented as an observed numeric state."
+}

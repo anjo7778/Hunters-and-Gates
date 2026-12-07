@@ -500,22 +500,27 @@ public final class PowerRuntime {
     }
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||!lease.valid(actor))return false;
-        if(!com.huntersandgates.tournament.TournamentSuppression.allowSummons(actor,Math.min(4,spec.integer("count",1))))return false;
         if(!canStartTimed(actor,id))return false;
         boolean roster=MonarchRetainers.source(lease.abilityId());
-        var deployments=roster?MonarchRetainers.plan(actor,lease,spec.integer("count",1)):List.<MonarchRetainers.Deployment>of();
+        int maximum=MonarchTechniques.SHADOW_RETINUE.equals(lease.abilityId())
+                ?MonarchRetainers.admissionCount(actor,spec):Math.min(4,spec.integer("count",1));
+        var deployments=roster?MonarchRetainers.plan(actor,lease,maximum):List.<MonarchRetainers.Deployment>of();
         if(roster&&deployments.isEmpty())return false;
+        if(!com.huntersandgates.tournament.TournamentSuppression.allowSummons(actor,roster?deployments.size():maximum))return false;
         var material=MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())?MonarchMaterials.quote(actor,2):Optional.<MonarchMaterials.Payment>empty();
         if(MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())&&(material.isEmpty()||!material.get().ready()))return false;
         ServerLevel level=(ServerLevel)actor.level();List<PreparedSummon> prepared=new ArrayList<>();
-        for(int i=0;i<Math.min(4,roster?deployments.size():spec.integer("count",1));i++){
+        for(int i=0;i<Math.min(maximum,roster?deployments.size():spec.integer("count",1));i++){
             var deployment=roster?deployments.get(i):null;
             String type=deployment==null?spec.text("entity","minecraft:wolf"):deployment.entityType();
             boolean safe=Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand","huntersgates:power_summon").contains(type)
                     ||deployment!=null&&Set.of("minecraft:polar_bear","huntersgates:young_dragon").contains(type)
                     ||MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())&&type.equals("minecraft:cave_spider");
             if(!safe)continue;
-            Vec3 pos=actor.position().add(actor.getLookAngle().multiply(1,0,1).normalize().scale(2)).add(i,0,0);
+            Vec3 pos=MonarchTechniques.SHADOW_RETINUE.equals(lease.abilityId())
+                    ?actor.position().add(Math.cos(i*Math.PI*2/Math.max(1,deployments.size()))*2.5,0,
+                            Math.sin(i*Math.PI*2/Math.max(1,deployments.size()))*2.5)
+                    :actor.position().add(actor.getLookAngle().multiply(1,0,1).normalize().scale(2)).add(i,0,0);
             EntityType<?> entityType=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(type));Entity entity=entityType.create(level);
             if(!(entity instanceof LivingEntity living))continue;
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature&&!creature.bind(actor,id,spec)){creature.discard();continue;}
@@ -698,14 +703,30 @@ public final class PowerRuntime {
         }
     }
     private static void tickSummons(LivingEntity actor,Active state){
+        if(state.summons.isEmpty())return;
+        // One finite target query per paid source, shared by every member of its formation.
+        var candidates=PowerTargets.hostiles(actor,12,8);
+        boolean shadow=MonarchTechniques.SHADOW_RETINUE.equals(state.lease.abilityId())
+                &&net.neoforged.fml.ModList.get().isLoaded("hunter_society");
         for(var pet:state.summons){
+            if(!valid(actor,state,actor.level().getGameTime()))break;
             if(!pet.isAlive()||pet.isRemoved())continue;
             com.huntersandgates.tournament.TournamentSuppression.maintain(pet);
             pet.clearFire();
             var role=MonarchRetainers.role(pet);
-            LivingEntity target=PowerTargets.hostiles(actor,12,8).stream()
-                    .filter(t->MonarchFormationRules.pursues(role,actor.distanceToSqr(t))
-                            &&t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
+            var order=shadow?com.huntersandgates.society.NativeSocietyShadowRetainers.order(actor,pet,state.lease)
+                    :com.huntersandgates.society.NativeShadowOrders.Order.STANDARD;
+            LivingEntity nativeTarget=actor instanceof net.solocraft.entity.HunterEntity hunter?hunter.getTarget():null;
+            LivingEntity target=order==com.huntersandgates.society.NativeShadowOrders.Order.RECALL?null:candidates.stream()
+                    .filter(t->t.isAlive()&&!t.isRemoved()&&t.level()==state.level
+                            &&state.level.getEntity(t.getUUID())==t&&actor.distanceToSqr(t)<=144
+                            &&NativeHunterAccess.isValidTarget(actor,t)&&PowerCombat.hasLoadedLineOfSight(actor,t)
+                            &&MonarchFormationRules.pursues(role,actor.distanceToSqr(t))
+                            &&(order!=com.huntersandgates.society.NativeShadowOrders.Order.GUARD||actor.distanceToSqr(t)<=16)
+                            &&t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t))
+                    .min(Comparator.comparingDouble(t->!shadow?actor.distanceToSqr(t)
+                            :order==com.huntersandgates.society.NativeShadowOrders.Order.FOCUS
+                                    &&t==nativeTarget?-1:pet.distanceToSqr(t))).orElse(null);
             boolean healer=state.spec.text("mode","").equals("healer");
             Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
             Vec3 delta=goal.subtract(pet.position());
@@ -726,7 +747,9 @@ public final class PowerRuntime {
                     pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
                     double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;
+                    var assistance=shadow?com.huntersandgates.society.NativeSocietyShadowRetainers.captureAssistance(actor,pet,state.lease,target):null;
                     PowerTargets.hit(actor,target,PowerEngine.damage(actor,MonarchFormationRules.damage(role,state.spec.number("damage",3)+refinement)),state.spec,state.lease);
+                    if(assistance!=null)assistance.complete();
                     float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
                     if(actual>0&&state.lease.valid(actor)&&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.PLAGUE_ORGANISMS)){
@@ -746,6 +769,7 @@ public final class PowerRuntime {
         if(!event.getEntity().level().isClientSide&&event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon")){
             // Defeated constructs disappear before native/addon death rewards.
             // Cancelling only vanilla XP drops would leave custom progression payouts.
+            MonarchRetainers.defeated(event.getEntity());
             event.setCanceled(true);event.getEntity().discard();
         }
     }

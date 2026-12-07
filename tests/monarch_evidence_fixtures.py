@@ -60,7 +60,12 @@ def add_monarch_development(catalog, result, *, focused=False):
                          aggressor_uuid='00000000-0000-4000-8002-000000000001', native_prevented_damage=2,
                          native_melee_damage=5, velocity_change_squared=.25, ticks_after_guard=20,
                          server_counter_uuid='00000000-0000-4000-8003-000000000001',
-                         synced_counter_uuid='00000000-0000-4000-8003-000000000001')
+                         synced_counter_uuid='00000000-0000-4000-8003-000000000001',
+                         native_follow_up={'mode':'controlled_native_key_mapping', 'key_down_observed':True,
+                             'released_before_melee':True, 'guard_actor_position':[.5,81,.5],
+                             'guard_aggressor_position':[.5,81,2], 'melee_actor_position':[.5,81,2],
+                             'melee_aggressor_position':[.5,81,4], 'forward_travel':1.5,
+                             'native_interaction_range':3, 'native_reachable':True})
         result.setdefault('screenshots', {}).setdefault(name, {}).update(
                 world_frame=30, source_ability=key, close_caster_view=True, family_phase=phase)
         result.setdefault('family_probe_checks', {})[key] = ['Synthetic validator model of the bounded native observation']

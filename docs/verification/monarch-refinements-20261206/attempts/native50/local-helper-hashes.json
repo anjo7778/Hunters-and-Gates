@@ -1,0 +1,11 @@
+{
+  "scope": "Exact local invocation/receipt helpers for this native run; source files remain in the actual Git repository",
+  "files": {
+    "local_output_paths.py": "466c0a57d0ab829441ad1ee07c7c17797db2122f6c252b258ced0f7ceb72b354",
+    "run_native_cases.py": "086edf52f19b73953e699dfd529a120b2367597a9316977a90fadc5e3b4ff850",
+    "run_gradle.py": "c2456d1d92c349187e646a6cc0ed468b86e3c417a4ae50d8dbecac1d4546ae65",
+    "owned_process_memory.py": "4788a26e872b7bccf6375a2fa068586bf551343624929441636d24300765dbbf",
+    "source_checkpoint.py": "d37aeb6cc5e0dfbd354b754bf138b41f45af3ce2a7730ba60c9cc5e38975b976",
+    "prepare_fresh_native_world.py": "5eaf30b856bfca130727a138bf6ccdb7938389aecc57f188519ee7de9438651f"
+  }
+}

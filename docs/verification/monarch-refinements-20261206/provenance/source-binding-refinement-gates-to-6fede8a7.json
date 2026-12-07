@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+  "qualification_tree": "fe5fb72eea8ecfbeb3b2eac9bb807b0f4b21fddf",
+  "source_digest": "00d0891ab722cb9e437ba68b1865e91df67bb249d61721ccb8f41dfef5bdae5d",
+  "validation_digest": "19fb1cb3e3215fd885b2d78d2ab592a173d87c05ab6bdf2b16cd3ceb5f0f6f57",
+  "qualification_gallery_manifest": {
+    "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/source-before.json.gz",
+    "sha256": "a7acd4639fa2fac48608e23f7f74a5200961ec7c064ea4584ef952eccaccbf9f"
+  },
+  "qualification_gallery_after_manifest": {
+    "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-gallery-63-20261207T011133/source-after.json.gz",
+    "sha256": "6a76e3eb58b37caebe37a197dfc29ea2106d7a7870d12962fd0c995a790172a6"
+  },
+  "qualification_manifest_stable": true,
+  "records": [
+    {
+      "gate": "compile49",
+      "execution_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+      "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+      "original_manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-compile-49-20261207T000415/source-before.json.gz",
+        "sha256": "8c19377fefcf00c13e449670908d6955fbb24ac8e78c45e3355ba8660568aac8"
+      },
+      "original_after_manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-compile-49-20261207T000415/source-after.json.gz",
+        "sha256": "481dda44417c946d8d98c9fe598bb4e9b17284f77cf516c2a7e810af29f6048e"
+      },
+      "original_source_digest": "4dbfb2320d2514f31a7e348de763ee483253d686d32341c62fb7117d4cc40206",
+      "original_validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+      "files": {
+        "unchanged_file_count": 4176,
+        "changed": [
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+            "execution_sha256": "55460a2da6e42a625ee42da3f570ccfa34ea24a2d0db2d4e3b1f244c88063ca2",
+            "qualification_sha256": "bcd3accc1edfe0a4cb3f567b0c1a3f60a5dc2e2238111095346e1b62c792590a"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+            "execution_sha256": "09b840ee83e9887f841d3848204b86945913e4b048978ec0284048ec0d468530",
+            "qualification_sha256": "fe8c00f8d9ed070b339f25200e10c30c28ba5d936716311e1a6f7f9b4ea2c667"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+            "execution_sha256": "273ea9292d0fd3777ba04cce0837258e32eb630a2028f217bf53c2c469738db2",
+            "qualification_sha256": "94b6c7d80b65feace5d248818b19821a963e707d0a73c35a795789aa6ebe89f3"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java",
+            "execution_sha256": "56ab3b6be277658543abaf5acfeab9562fedf3a53277c33d74aba62b7310ad02",
+            "qualification_sha256": "50a6ebac87a4afc1a769f2356cd75531347b795007840f05b6e4a7ded028f3af"
+          },
+          {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/IronBodyDevelopmentGameTests.java",
+            "execution_sha256": "ea4913749633c8488e36d268a1678a763b1ce26c1ae30c673897362ce3de0b42",
+            "qualification_sha256": "04654bc243e0ddcce05e81e006c44c0c8fb3aac3b2f59dee1878fd6c2098f482"
+          },
+          {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFrostDevelopmentGameTests.java",
+            "execution_sha256": "e6a0d9bbfa156336d62eb0f0229488f4c3a7a77018aecd2a279935dd1ec73094",
+            "qualification_sha256": "5302ea87c7ea7b5dcc789c800ca74550f8cba7c5c3dbb5abb9bae08adcffecf1"
+          },
+          {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyIronDevelopmentGameTests.java",
+            "execution_sha256": "afb8f41710eb99566afa894d1b2e87bf95852b4cb0edfe9caa69bc1421b6f94c",
+            "qualification_sha256": "99e2e08643153312d17cd267aada0c7828cec94fa3b864dc299d2fbdf914ded7"
+          }
+        ],
+        "git_diff_names_match_manifests": true
+      },
+      "validation_files": {
+        "unchanged_file_count": 261,
+        "changed": [
+          {
+            "path": "tests/monarch_evidence_fixtures.py",
+            "execution_sha256": "32c3a7622df8b06dd944554b8e940aa5492a7590c30d1e404005122ef2a8ecc4",
+            "qualification_sha256": "deea6a71c9875fda81312427d36a0d1ff0d74cac500e0647cf5a7e0c19c14932"
+          },
+          {
+            "path": "tests/test_monarch_gallery.py",
+            "execution_sha256": "21bd073aa4a32416ab8b49dc45b554dca817b58541aba3a87da6d88fff185703",
+            "qualification_sha256": "a30aeb4566b1171f952c93b474fceda644b25ef545d16257e1548ccce21aef60"
+          },
+          {
+            "path": "tools/monarch_development_evidence.py",
+            "execution_sha256": "19c9bd8443cdc4373bc24eb5cd1fd006518b57a73c3b2a33b91356f6d252d1f1",
+            "qualification_sha256": "921dfb9b582ee5d394320cc7376cf5070de3d12586cd14240c4563dda5c26dc4"
+          }
+        ],
+        "git_diff_names_match_manifests": true
+      }
+    },
+    {
+      "gate": "native56",
+      "execution_commit": "3930a211ebf9c0f65e55527bb9be069bbf4e43b1",
+      "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+      "original_manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/source-before.json",
+        "sha256": "03e2da0e619028b37c747a2226774715c45963d1dd002ad1444b587d6143a572"
+      },
+      "original_after_manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-qualified-native-56-20261207T003336/source-after.json",
+        "sha256": "c40e13b7fcc554a3ac843cd1bd000da68dcba42e37d2d841acfa1b954209d981"
+      },
+      "original_source_digest": "366ee52c7e78c6d65222b73a7913a2a624e1ed264a58f362fc4a35a5ee2fd362",
+      "original_validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+      "files": {
+        "unchanged_file_count": 4179,
+        "changed": [
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+            "execution_sha256": "55460a2da6e42a625ee42da3f570ccfa34ea24a2d0db2d4e3b1f244c88063ca2",
+            "qualification_sha256": "bcd3accc1edfe0a4cb3f567b0c1a3f60a5dc2e2238111095346e1b62c792590a"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+            "execution_sha256": "09b840ee83e9887f841d3848204b86945913e4b048978ec0284048ec0d468530",
+            "qualification_sha256": "fe8c00f8d9ed070b339f25200e10c30c28ba5d936716311e1a6f7f9b4ea2c667"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+            "execution_sha256": "273ea9292d0fd3777ba04cce0837258e32eb630a2028f217bf53c2c469738db2",
+            "qualification_sha256": "94b6c7d80b65feace5d248818b19821a963e707d0a73c35a795789aa6ebe89f3"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java",
+            "execution_sha256": "56ab3b6be277658543abaf5acfeab9562fedf3a53277c33d74aba62b7310ad02",
+            "qualification_sha256": "50a6ebac87a4afc1a769f2356cd75531347b795007840f05b6e4a7ded028f3af"
+          }
+        ],
+        "git_diff_names_match_manifests": true
+      },
+      "validation_files": {
+        "unchanged_file_count": 261,
+        "changed": [
+          {
+            "path": "tests/monarch_evidence_fixtures.py",
+            "execution_sha256": "32c3a7622df8b06dd944554b8e940aa5492a7590c30d1e404005122ef2a8ecc4",
+            "qualification_sha256": "deea6a71c9875fda81312427d36a0d1ff0d74cac500e0647cf5a7e0c19c14932"
+          },
+          {
+            "path": "tests/test_monarch_gallery.py",
+            "execution_sha256": "21bd073aa4a32416ab8b49dc45b554dca817b58541aba3a87da6d88fff185703",
+            "qualification_sha256": "a30aeb4566b1171f952c93b474fceda644b25ef545d16257e1548ccce21aef60"
+          },
+          {
+            "path": "tools/monarch_development_evidence.py",
+            "execution_sha256": "19c9bd8443cdc4373bc24eb5cd1fd006518b57a73c3b2a33b91356f6d252d1f1",
+            "qualification_sha256": "921dfb9b582ee5d394320cc7376cf5070de3d12586cd14240c4563dda5c26dc4"
+          }
+        ],
+        "git_diff_names_match_manifests": true
+      }
+    },
+    {
+      "gate": "absence57",
+      "execution_commit": "516c33a8c1bc7f99fef1a8b323cacfd5d872cdf9",
+      "qualification_commit": "6fede8a7a3b60368d599f739a60d00b248c9e9d6",
+      "original_manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-before.json",
+        "sha256": "141cc5872b44c4864b18a46823e9cb80070d6762a14c732b216de3277a1b89ce"
+      },
+      "original_after_manifest": {
+        "path": "/tmp/hunters-monarchs-verification-20261206/frost-iron-absence-57-20261207T003625/source-after.json",
+        "sha256": "4b60e69ff7d618407364477577fc52b5f161d3f5e7602eda52c9a12e6d7cc755"
+      },
+      "original_source_digest": "7a39252adc5f26bc2589eeb9347889974d6c936b2d2e1e7dec258d1c7becd6ed",
+      "original_validation_digest": "99da60d5226cfbf5e39787401b596107ffe30281de800daa198c2401cf558d1b",
+      "files": {
+        "unchanged_file_count": 4179,
+        "changed": [
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/families/ice/clienttest/MonarchFrostClientProbe.java",
+            "execution_sha256": "55460a2da6e42a625ee42da3f570ccfa34ea24a2d0db2d4e3b1f244c88063ca2",
+            "qualification_sha256": "bcd3accc1edfe0a4cb3f567b0c1a3f60a5dc2e2238111095346e1b62c792590a"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/families/super_strength/clienttest/MonarchIronClientProbe.java",
+            "execution_sha256": "0af7ba17accf2767d6815cab1d310d11cccccd8dae169efef38b83b59bb60aea",
+            "qualification_sha256": "fe8c00f8d9ed070b339f25200e10c30c28ba5d936716311e1a6f7f9b4ea2c667"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+            "execution_sha256": "273ea9292d0fd3777ba04cce0837258e32eb630a2028f217bf53c2c469738db2",
+            "qualification_sha256": "94b6c7d80b65feace5d248818b19821a963e707d0a73c35a795789aa6ebe89f3"
+          },
+          {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/FamilyClientProbe.java",
+            "execution_sha256": "56ab3b6be277658543abaf5acfeab9562fedf3a53277c33d74aba62b7310ad02",
+            "qualification_sha256": "50a6ebac87a4afc1a769f2356cd75531347b795007840f05b6e4a7ded028f3af"
+          }
+        ],
+        "git_diff_names_match_manifests": true
+      },
+      "validation_files": {
+        "unchanged_file_count": 261,
+        "changed": [
+          {
+            "path": "tests/monarch_evidence_fixtures.py",
+            "execution_sha256": "32c3a7622df8b06dd944554b8e940aa5492a7590c30d1e404005122ef2a8ecc4",
+            "qualification_sha256": "deea6a71c9875fda81312427d36a0d1ff0d74cac500e0647cf5a7e0c19c14932"
+          },
+          {
+            "path": "tests/test_monarch_gallery.py",
+            "execution_sha256": "21bd073aa4a32416ab8b49dc45b554dca817b58541aba3a87da6d88fff185703",
+            "qualification_sha256": "a30aeb4566b1171f952c93b474fceda644b25ef545d16257e1548ccce21aef60"
+          },
+          {
+            "path": "tools/monarch_development_evidence.py",
+            "execution_sha256": "19c9bd8443cdc4373bc24eb5cd1fd006518b57a73c3b2a33b91356f6d252d1f1",
+            "qualification_sha256": "921dfb9b582ee5d394320cc7376cf5070de3d12586cd14240c4563dda5c26dc4"
+          }
+        ],
+        "git_diff_names_match_manifests": true
+      }
+    }
+  ],
+  "scope": "Exact original execution identities are retained. Changed native fixtures are already covered by the later scoped native gate; later client and Python validation changes do not relabel prior native or JVM executions. Production/main Java, resources, JVM tests and catalogue remain byte-identical to compile49. No aggregate duplicate case count is asserted."
+}

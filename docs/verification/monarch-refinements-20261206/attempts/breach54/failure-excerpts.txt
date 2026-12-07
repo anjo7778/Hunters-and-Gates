@@ -1,0 +1,29 @@
+--- Original gradle.log lines 542-542 ---
+[19:28:35] [Server thread/ERROR] [co.hu.te.NativeSocietyIronDevelopmentGameTests/]: HG_NATIVE_IRON_TRACE failure=A bounded real hostile encounter must supply actual prevented pressure [tick=171, fatigue=30, nativeHits=1, breachHits=0] incoming=[] breach={} forces=[0.4000000059604645] native= eligible=true admitted=true removed=false noAi=false fatigue=30 family=Optional[com.huntersandgates.power.PowerFamily@cd554c85] target_valid=true aim=(-0.3266591487631287, 0.06471956984792665, 0.9429237391263662) los=true ray_end=(-1.1928397427231912E7, -56.25999999046326, 1555326.8571891447) eye=(-1.1928396367298512E7, -56.47000002861023, 1555323.7976196567) target_eye=(-1.1928397427231912E7, -56.25999999046326, 1555326.8571891447) target=Husk['Husk'/2, l='ServerLevel[Test Level]', x=-11928397.43, y=-58.00, z=1555326.86] position=(-1.1928396367298512E7, -58.0, 1555323.7976196567) native_state=Optional[NativePowerState[hunterId=146d53b5-efe6-453a-af77-ad42af48717f, familyId=super_strength, globalReadyAt=158, readyAt={monarch_iron_rebuke=361}, earnedMastery=TRANSCENDENT, portfolio=PowerPortfolio[primary=super_strength, families={super_strength=FamilyProgress[earned=TRANSCENDENT, completed=[monarch_iron_breach_counter, monarch_iron_tempered_counter, monarch_iron_living_rampart], evidence={}, legacyAbilities=[super_strength_1, super_strength_2], lastOutcomeTick=-1]}, fusions={}, controls={}, revision=4]]]
+
+--- Original gradle.log lines 546-555 ---
+[19:28:36] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE realnativemeleespendsoneaggressorsimpactonaboundedbreach
+net.minecraft.gametest.framework.GameTestAssertException: A bounded real hostile encounter must supply actual prevented pressure [tick=171, fatigue=30, nativeHits=1, breachHits=0]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:896) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests.lambda$realNativeMeleeSpendsOneAggressorsImpactOnABoundedBreach$9(NativeSocietyIronDevelopmentGameTests.java:179) ~[%23129!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests$Scene.guard(NativeSocietyIronDevelopmentGameTests.java:414) ~[%23129!/:?] {re:classloading}
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.NativeSocietyIronDevelopmentGameTests.lambda$realNativeMeleeSpendsOneAggressorsImpactOnABoundedBreach$10(NativeSocietyIronDevelopmentGameTests.java:155) ~[%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:39) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}
+
+--- Original gradle.log line 543 characters 2718:3023 (zero based, end exclusive) ---
+after_guard_1_prevented=0.0 tick=69,globalReady=158,temp=true,breach=true,distance=3.8,los=true,hostile=true,targetIFrames=0,nativeHits=0,owner=(-1.19283995E7, -58.0, 1555318.5),target=(-1.19283995E7, -58.0, 1555322.3),source={until=241,paid=true,reserve=36.0,lease=true,owned=true,credited=0.0,bank={}}, 
+
+--- Original gradle.log line 543 characters 10304:10620 (zero based, end exclusive) ---
+native_damage=11.614274 tick=94,globalReady=158,temp=true,breach=true,distance=1.773177,los=true,hostile=true,targetIFrames=20,nativeHits=1,owner=(-1.19283995E7, -58.0, 1555320.5268230077),target=(-1.19283995E7, -58.0, 1555322.3),source={until=241,paid=true,reserve=36.0,lease=true,owned=true,credited=0.0,bank={}}, 
+
+--- Original gradle.log line 543 characters 10931:11269 (zero based, end exclusive) ---
+after_guard_2_prevented=0.0 tick=94,globalReady=158,temp=true,breach=true,distance=3.8,los=true,hostile=true,targetIFrames=19,nativeHits=1,owner=(-1.1928399319302296E7, -58.0, 1555320.54451094),target=(-1.1928399319302296E7, -58.0, 1555324.3445109401),source={until=241,paid=true,reserve=36.0,lease=true,owned=true,credited=0.0,bank={}}, 
+
+--- Original gradle.log line 543 characters 19504:19842 (zero based, end exclusive) ---
+after_guard_3_prevented=0.0 tick=119,globalReady=158,temp=true,breach=true,distance=3.8,los=true,hostile=true,targetIFrames=0,nativeHits=1,owner=(-1.1928398698587792E7, -58.0, 1555322.513156965),target=(-1.1928398698587792E7, -58.0, 1555326.313156965),source={until=241,paid=true,reserve=36.0,lease=true,owned=true,credited=0.0,bank={}}, 
+
+--- Original gradle.log line 543 characters 28060:28400 (zero based, end exclusive) ---
+after_guard_4_prevented=0.0 tick=144,globalReady=158,temp=true,breach=true,distance=3.8,los=true,hostile=true,targetIFrames=0,nativeHits=1,owner=(-1.1928397427231912E7, -58.0, 1555323.0571891447),target=(-1.1928397427231912E7, -58.0, 1555326.8571891447),source={until=241,paid=true,reserve=36.0,lease=true,owned=true,credited=0.0,bank={}}, 

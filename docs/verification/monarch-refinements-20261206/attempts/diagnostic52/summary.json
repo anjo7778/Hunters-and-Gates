@@ -1,0 +1,50 @@
+{
+  "exit": 1,
+  "expected_count": 3,
+  "evidence": "/tmp/hunters-monarchs-verification-20261206/frost-iron-diagnostic-52-20261207T001547",
+  "excluded_stale_files": [],
+  "output_paths": {
+    "routing_enabled": true,
+    "source_repository": "/workspace/scratch/91228df107c9/hunters-monarchs",
+    "addon_build": "/tmp/hunters-monarchs-build-20261206/addon",
+    "wukong_provider_build": "/tmp/hunters-monarchs-build-20261206/wukongProvider",
+    "new_evidence_root": "/tmp/hunters-monarchs-verification-20261206",
+    "gradle_build_cache_enabled": false,
+    "source_and_prior_outputs_unchanged": true
+  },
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "2048",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "source_digest": "04fe9695062fe0fe4bfe4d22702a1f5647f84ffe58415b7c86fd02a2e666bc7c",
+  "source_files": 4183,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "count": 3,
+  "missing": [],
+  "unexpected": [],
+  "failures": [
+    {
+      "name": "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+      "kind": "failure",
+      "message": "(-11651604, -60, 6210717) The original paid counter scene completes within its own finite source lifetime [tick=196, fatigue=28, nativeHits=3, breachHits=0]"
+    },
+    {
+      "name": "nativewinterandguardiandamagewritedistinctsavedresearchwithoutfreecertificates",
+      "kind": "failure",
+      "message": "(-11651567, -60, 6210717) No value present"
+    },
+    {
+      "name": "manifestednativemeleestartssavedrampartwithoutinventingbreach",
+      "kind": "failure",
+      "message": "(-11651530, -60, 6210717) The confirmed native sword hit during the paid manifestation starts Rampart evidence [tick=293, receipts=1, HP=20.0]"
+    }
+  ],
+  "passed": false
+}

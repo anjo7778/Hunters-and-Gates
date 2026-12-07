@@ -1,0 +1,23 @@
+{
+  "names": [
+    "huntersgates:family_player_ice",
+    "huntersgates:family_player_super_strength",
+    "threepaidwinterencountersearnthefirstguardianthroughtheactualsavedportfolio",
+    "unpaidwintercannotearnconstructionfromanunfundedenginesource",
+    "frostguardianneedslearnedownershipandonenativepaymentthenretiresonidentityloss",
+    "frostbastionspendsactualpillarhealthonlyoncrossinghostilityandexpireswithoutterrain",
+    "paidnativeguardsearntemperedcounteracrossrealencounters",
+    "manifestednativemeleestartssavedrampartwithoutinventingbreach",
+    "unpaiddirectexecutioncannotearnironcertificates"
+  ],
+  "regex": "^(huntersgates:family_player_ice|huntersgates:family_player_super_strength|threepaidwinterencountersearnthefirstguardianthroughtheactualsavedportfolio|unpaidwintercannotearnconstructionfromanunfundedenginesource|frostguardianneedslearnedownershipandonenativepaymentthenretiresonidentityloss|frostbastionspendsactualpillarhealthonlyoncrossinghostilityandexpireswithoutterrain|paidnativeguardsearntemperedcounteracrossrealencounters|manifestednativemeleestartssavedrampartwithoutinventingbreach|unpaiddirectexecutioncannotearnironcertificates)$",
+  "arguments": [
+    "python",
+    "/workspace/scratch/91228df107c9/monarch-build-cache/run_gradle.py",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=^(huntersgates:family_player_ice|huntersgates:family_player_super_strength|threepaidwinterencountersearnthefirstguardianthroughtheactualsavedportfolio|unpaidwintercannotearnconstructionfromanunfundedenginesource|frostguardianneedslearnedownershipandonenativepaymentthenretiresonidentityloss|frostbastionspendsactualpillarhealthonlyoncrossinghostilityandexpireswithoutterrain|paidnativeguardsearntemperedcounteracrossrealencounters|manifestednativemeleestartssavedrampartwithoutinventingbreach|unpaiddirectexecutioncannotearnironcertificates)$",
+    "-PwithoutSociety=true",
+    ":compileClientTestJava",
+    ":runGameTestServer"
+  ]
+}

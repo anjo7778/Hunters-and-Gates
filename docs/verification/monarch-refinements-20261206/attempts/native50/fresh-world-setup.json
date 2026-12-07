@@ -1,0 +1,9 @@
+{
+  "profile": "core",
+  "implementation_commit": "1c26771c1cd15d53c4a00db965dcaa070d2452ca",
+  "fresh_world_path": "/tmp/hunters-monarchs-build-20261206/addon/gametest-world/world",
+  "reason": "Existing unique-artifact test requires a genuinely unissued world; preserve all prior original saved owners unchanged.",
+  "preserved_world_path": null,
+  "preserved_files": {},
+  "fresh_world_absent_before_native_launch": true
+}

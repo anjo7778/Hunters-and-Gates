@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "command.json",
+      "bytes": 809,
+      "sha256": "078197edc0b21811928f6e550732e5321baf239a4274273637de490091b8135f"
+    },
+    {
+      "path": "source-after.json.gz",
+      "bytes": 200185,
+      "sha256": "fdd5813347d58bec17b9aabc2462040b034b4b80ae99aa6f0ff7d0f4faadcf26"
+    },
+    {
+      "path": "source-before.json.gz",
+      "bytes": 200185,
+      "sha256": "9a6fb3ffd6af98d8386972e39e7323f867985bdc165add5f79be39558c3275dd"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 990,
+      "sha256": "3228995414087a2f70e6c560f228ca75bb132972a8c1d83f9b427e07aa553ef7"
+    },
+    {
+      "path": "unittest.log",
+      "bytes": 24045,
+      "sha256": "b6744dbaa2c529aa542a48226ec9c3ffee4504b5ec4659537259fcc47fe688d0"
+    }
+  ]
+}

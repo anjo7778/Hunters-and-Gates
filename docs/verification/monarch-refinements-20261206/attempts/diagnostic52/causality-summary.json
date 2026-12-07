@@ -1,0 +1,94 @@
+{
+  "execution_commit": "9f0746b13736f9623b35cf328e0a4d903cb0e999",
+  "source_digest": "04fe9695062fe0fe4bfe4d22702a1f5647f84ffe58415b7c86fd02a2e666bc7c",
+  "result": "3 selected native cases completed; all 3 failed; no passing native acceptance claim",
+  "source_stable": true,
+  "observations": [
+    {
+      "case": "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+      "log_lines": [
+        445,
+        446,
+        449
+      ],
+      "observed": "Paid/owned lease remains true. At tick 137 distance=5.049234 and bank contains 1.2999999523 impact; at tick 138 distance=5.165592 and bank is empty. At tick 146 a real positive native melee occurs after test repositioning to distance=2, but the bank is already empty.",
+      "interpretation": "Matches existing 5-block hostile-geometry pruning; source reads establish no ability failure from this trace. The earlier artificial no-gravity fixture drift invalidated the stored charge before the positive attack."
+    },
+    {
+      "case": "nativewinterandguardiandamagewritedistinctsavedresearchwithoutfreecertificates",
+      "log_lines": [
+        477,
+        478,
+        479,
+        480
+      ],
+      "observed": "NoSuchElementException at Scene.lambda$start$1 line 86 before outcome assertions. Frozen source calls NativeCastCommits.observe(...,300,...). The unchanged observer guard refuses ticks>200.",
+      "interpretation": "The newly added diagnostic subscription requested an unsupported duration. It does not establish a native payment/cooldown failure."
+    },
+    {
+      "case": "manifestednativemeleestartssavedrampartwithoutinventingbreach",
+      "log_lines": [
+        504,
+        505,
+        506
+      ],
+      "observed": "Original paid source, manifestation, research eligibility, hostility and LOS are true; direct native player hit reduces target HP by 0.31809974 at native attack strength 0.1. Saved Rampart evidence remains zero.",
+      "interpretation": "The actual hit is below the unchanged challenge minimum magnitude 0.5; the fixture needs ordinary fake-player native maintenance/readiness, not a lowered production evidence threshold."
+    }
+  ],
+  "frozen_source_evidence": {
+    "frost_test": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFrostDevelopmentGameTests.java",
+      "sha256": "fce920842c205b6009d6bf9292c3a4a3bc1c0cee7ae7d493ef571332d3b7ebad",
+      "matches": [
+        {
+          "line": 86,
+          "text": "                subscription = NativeCastCommits.observe(fixture.hunter, 300, payments::add).orElseThrow();"
+        }
+      ]
+    },
+    "observe_guard": {
+      "path": "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java",
+      "sha256": "ffa9c429ab7818531d61f2a2a1dd7e8bbba24df4aeac3b968e597e251e3a46ad",
+      "matches": [
+        {
+          "line": 337,
+          "text": "        if(!owningThread(source)||ticks<1||ticks>200||qualification==null||observer==null||holder(source)==null)return Optional.empty();"
+        }
+      ]
+    },
+    "iron_challenge": {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/MonarchIronDevelopment.java",
+      "sha256": "27029a220e48240e70b2aea8186ae412ea910b238419d5e4b9fa822e76e74611",
+      "matches": [
+        {
+          "line": 36,
+          "text": "                6, 3, 2, 100, .5, false, Set.of(MasteryEvidence.Tactic.UNDER_PRESSURE));"
+        }
+      ]
+    },
+    "iron_runtime": {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/IronDefense.java",
+      "sha256": "2784942870e1e301d0a7b2559080791c3e9c781c2522f71b61d3d4e98d491ec7",
+      "matches": [
+        {
+          "line": 125,
+          "text": "            if (!(found instanceof LivingEntity target) || !hostile(target, IronDefenseRules.COUNTER_RANGE)) impacts.forget(id);"
+        }
+      ]
+    },
+    "iron_rules": {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/IronDefenseRules.java",
+      "sha256": "ce7fa0ecb74ab0713eb61892905bee6e136b2ce5fae83ee56f53bd05b4961e0e",
+      "matches": [
+        {
+          "line": 15,
+          "text": "    public static final double COUNTER_RANGE = 5;"
+        }
+      ]
+    }
+  },
+  "provenance": "failure-excerpt-provenance.json",
+  "full_trace_preserved_in": "gradle.log",
+  "source_edit_policy": "No source edit or rerun was performed while archiving. Owners are preparing isolated fixture corrections separately."
+}

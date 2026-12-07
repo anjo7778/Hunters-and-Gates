@@ -1,0 +1,29 @@
+{
+  "execution_commit": "51684e57ec3413da4b9841fb22d02be75455ecb6",
+  "source_digest": "bcb75acc859d124546162b570d1a53775f2b52bbeb00b356817e69651a854cf1",
+  "source_stable": true,
+  "selected": 4,
+  "passed": 3,
+  "failed": 1,
+  "failure": {
+    "case": "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+    "message": "Controlled bodies occupy real loaded collision-free space",
+    "stage": "pre-payment setup, Scene.move line337 called at case line142; the paid cast follows after this block",
+    "cause_scope": "Observed fixture placement rejection. Exact floor geometry is being checked by the owner; no production failure established."
+  },
+  "new_positive_receipts": [
+    "nativewinterandguardiandamagewritedistinctsavedresearchwithoutfreecertificates",
+    "manifestednativemeleestartssavedrampartwithoutinventingbreach",
+    "unpaiddirectexecutioncannotearnironcertificates"
+  ],
+  "frost_native_clock_observations": {
+    "early_denial_age": 35,
+    "early_world_tick": 129,
+    "original_global_ready": 191,
+    "original_native_ready": 191,
+    "actual_payment_ready_age": 97,
+    "actual_payment_world_tick": 191
+  },
+  "provenance": "failure-excerpt-provenance.json",
+  "next_action": "Hold runs until owned fixture correction is reviewed and committed; do not run18-case qualification yet."
+}

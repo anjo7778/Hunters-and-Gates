@@ -19,7 +19,8 @@ import net.minecraft.world.phys.Vec3;
 /** Local municipal intake purchases actual voluntarily offered plain items.
  * This is not an upstream NPC mine, automatic freight or a synthetic restock.
  * The existing public account, native player wallet and supplier barrel own
- * all settlement. Only current repair demand can authorize a bounded purchase. */
+ * all settlement. Only existing repair or funded development demand can
+ * authorize a bounded purchase. */
 public final class MunicipalSupplyIntake {
     private MunicipalSupplyIntake(){}
     public record Quote(boolean available,String item,int count,long total,String message){}
@@ -59,11 +60,15 @@ public final class MunicipalSupplyIntake {
             if(desired<=0)continue;
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0
+                    &&(MunicipalWaterSupply.WATER.equals(d.item())&&MunicipalWaterSupply.BUCKET.equals(item)
+                        ||MunicipalRepairProduction.recipeAvailable(level,state,source,d.item()))
                     &&!MunicipalRepairProduction.available(level,state,source,d.item())
                     &&MunicipalWaterSupply.task(level,state,source,d.item())==null)
                 inputTarget=Math.max(inputTarget,desired);
         }
-        int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
+        int development=Math.max(CityDevelopment.intakeDemand(level,state,source,item),
+                MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
+        int target=Math.max(Math.max(Math.min(16,finished),inputTarget),development);
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
     private static Sale prepare(ServerPlayer player,String facility){

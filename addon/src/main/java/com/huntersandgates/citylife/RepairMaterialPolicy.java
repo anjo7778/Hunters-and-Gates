@@ -47,6 +47,7 @@ final class RepairMaterialPolicy {
             case "minecraft:copper_ingot"->2;
             case "minecraft:raw_copper","minecraft:redstone"->1;
             case "minecraft:coal"->2;
+            case "minecraft:oak_planks"->1;
             default->0;
         };
     }

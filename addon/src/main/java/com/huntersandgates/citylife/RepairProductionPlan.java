@@ -13,7 +13,15 @@ final class RepairProductionPlan {
         IRON("iron_ingot", "iron_block", 3, 3, "#########", 1),
         BARS("iron_ingot", "iron_bars", 3, 2, "######", 16),
         CISTERN("iron_ingot", "cauldron", 3, 3, "#.##.####", 1),
-        BUCKET("iron_ingot", "bucket", 3, 2, "#.#.#.", 1);
+        BUCKET("iron_ingot", "bucket", 3, 2, "#.#.#.", 1),
+        DOOR("iron_ingot", "iron_door", 2, 3, "######", 3),
+        QUARTZ_SLAB("smooth_quartz", "smooth_quartz_slab", 3, 1, "###", 6),
+        STONE_SLAB("smooth_stone", "smooth_stone_slab", 3, 1, "###", 6),
+        QUARTZ_STAIRS("smooth_quartz", "smooth_quartz_stairs", 3, 3, "#..##.###", 4),
+        PLANKS("oak_log", "oak_planks", 1, 1, "#", 4),
+        OAK_STAIRS("oak_planks", "oak_stairs", 3, 3, "#..##.###", 4),
+        PRESSURE_PLATE("oak_planks", "oak_pressure_plate", 2, 1, "##", 1),
+        CRAFTING_TABLE("oak_planks", "crafting_table", 2, 2, "####", 1);
         final String input, product, pattern;
         final int width,height,outputCount,inputCount;
         Recipe(String input,String product,int width,int height,String pattern,int outputCount){

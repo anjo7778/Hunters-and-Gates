@@ -37,7 +37,7 @@ public final class CityDevelopment {
     static boolean assigned(CityLifeState state,Civilian worker){
         return worker!=null&&state.development!=null&&!state.development.commissioned&&worker.id.equals(state.development.worker);
     }
-    private static boolean eligible(CityLifeState state,Civilian worker,Business company){
+    static boolean eligible(CityLifeState state,Civilian worker,Business company){
         return worker!=null&&company!=null&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
                 &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
                 &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)
@@ -182,8 +182,20 @@ public final class CityDevelopment {
             if(steps.get(workIndex(p)).cells().stream().anyMatch(c->level.hasChunkAt(c.position())
                     &&(!level.getBlockState(c.position()).isAir()||level.getBlockEntity(c.position())!=null))){DevelopmentFloorApproach.clear(body);return true;}
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
+            var wanted=steps.get(workIndex(p)).item();
+            String product=BuiltInRegistries.ITEM.getKey(wanted).toString();
+            // Finished stock still follows the original locker pickup. One
+            // missing batch may instead be processed at the original bench;
+            // its output remains native stock until a later attended pickup.
+            if(stock!=null&&CityRepairProcurement.slot(stock,wanted)<0
+                    &&MunicipalRepairProduction.developmentAvailable(level,state,p,source,product)){
+                var bench=MunicipalRepairProduction.bench(source);
+                if(CityRepairCrew.present(level,body,source,bench))
+                    MunicipalRepairProduction.produceDevelopment(level,state,p,source,worker,product);
+                return navigateToSupply(level,worker,body,target,source,bench,p);
+            }
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
-                var wanted=steps.get(workIndex(p)).item();int desired=p.repairIndex>=0?1:0;
+                int desired=p.repairIndex>=0?1:0;
                 if(p.repairIndex<0)for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;
                 for(int slot=0;slot<stock.getContainerSize();slot++)if(MunicipalRepairSupply.matches(stock.getItem(slot),wanted)){
                     int amount=Math.min(desired,stock.getItem(slot).getCount());var cargo=stock.removeItem(slot,amount);

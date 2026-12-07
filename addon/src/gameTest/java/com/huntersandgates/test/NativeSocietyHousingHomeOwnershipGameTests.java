@@ -57,8 +57,14 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
     @GameTest(template="empty",batch="huntersgates_housing_home_stale_deed",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void staleHouseDeedRetainsOriginalNativeHomeTicketAndSleep(GameTestHelper h)throws Exception{new Probe(h,Mode.STALE_DEED).start();}
 
-    private enum Mode { ARRIVED_MATCHED, ARRIVED_UNRELATED, ARRIVED_SLEEP, UNARRIVED, ORDINARY, STALE_DEED;
-        boolean eligible(){return this==ARRIVED_MATCHED||this==ARRIVED_UNRELATED||this==ARRIVED_SLEEP;}
+    @GameTest(template="empty",batch="huntersgates_housing_home_occupied",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void migratedHouseholdReleasesStaleFormerHomeAndDeniesSleep(GameTestHelper h)throws Exception{new Probe(h,Mode.OCCUPIED_MATCHED).start();}
+    @GameTest(template="empty",batch="huntersgates_housing_home_occupied_open",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void migratedHouseholdRetainsHomeWhenFormerApartmentAllowsAccess(GameTestHelper h)throws Exception{new Probe(h,Mode.OCCUPIED_OPEN).start();}
+
+    private enum Mode { ARRIVED_MATCHED, ARRIVED_UNRELATED, ARRIVED_SLEEP, UNARRIVED, ORDINARY, STALE_DEED, OCCUPIED_MATCHED, OCCUPIED_OPEN;
+        boolean eligible(){return this==ARRIVED_MATCHED||this==ARRIVED_UNRELATED||this==ARRIVED_SLEEP||this==OCCUPIED_MATCHED;}
+        boolean occupied(){return this==OCCUPIED_MATCHED||this==OCCUPIED_OPEN;}
     }
     private record Snapshot(GlobalPos home,WalkTarget walk,int freeTickets,Vec3 position,String city,String transport,
                             Routine routine,String location,String destination,UUID trip,long totalGold) {}
@@ -159,7 +165,7 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
             if(mode.eligible()){
                 h.assertTrue(beforePre.location().equals(target.id())&&beforePre.destination().isEmpty()&&beforePre.trip()==null
                         &&(beforePre.routine()==Routine.HOME||beforePre.routine()==Routine.COMMUTING),
-                        "Only an actually observed settled original pending mover is eligible at the event boundary");
+                        "Only an actually observed settled original mover is eligible at the event boundary");
                 h.assertTrue(afterPre.home()==null&&afterPre.freeTickets()==1,
                         "The first native Pre releases the arrived mover's original apartment HOME and actual owned POI ticket");
                 h.assertTrue(mode==Mode.ARRIVED_UNRELATED?afterPre.walk()==declaredWalk:afterPre.walk()==null,
@@ -178,6 +184,25 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
             passed=true;close();h.succeed();
         }
         void publish()throws ReflectiveOperationException{
+            if(mode.occupied()){
+                // Declare logical arrivals for the finite component, then use the
+                // real occupancy owner; this does not claim a physical journey.
+                long gold=state.totalGold();var members=Set.copyOf(state.housing().members());
+                for(var id:members){var member=state.civilian(id);field(member,"location",target.id());
+                    field(member,"destination","");field(member,"trip",null);}
+                var complete=CityLifeState.class.getDeclaredMethod("completeHousingOccupancy",long.class,Set.class);
+                complete.setAccessible(true);
+                h.assertTrue((Boolean)complete.invoke(state,CityLifeService.cycle(level.getServer()),members)
+                        &&state.housing().occupied()&&person.home().equals(target.id())&&state.totalGold()==gold,
+                        "Actual saved occupancy owner migrates the declared original household and conserves funds");
+                var former=state.property(origin.id());
+                h.assertTrue(!former.mayEnter(person.id(),CityLifeService.cycle(level.getServer())),
+                        "The original former apartment no longer permits the migrated member");
+                // Declared positive access control: an open property is not a
+                // forbidden former home, even after the original guest release.
+                if(mode==Mode.OCCUPIED_OPEN){field(former,"locked",false);
+                    h.assertTrue(former.mayEnter(person.id(),CityLifeService.cycle(level.getServer())),"Open former property permits this resident");}
+            }
             boolean arrived=mode!=Mode.UNARRIVED&&mode!=Mode.ORDINARY;
             declaredRoutine=mode==Mode.ARRIVED_UNRELATED||mode==Mode.ARRIVED_SLEEP?Routine.COMMUTING:Routine.HOME;
             field(person,"location",arrived?target.id():origin.id());field(person,"destination","");field(person,"trip",null);
@@ -214,7 +239,7 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                     "The declared native HOME and exact WalkTarget, rather than a projected Path endpoint, own the comparison");
             observe("published",snapshot());
             observeNativeBoundary("published_before_listener_registration");
-            if(mode==Mode.ARRIVED_SLEEP){
+            if(mode==Mode.ARRIVED_SLEEP||mode==Mode.OCCUPIED_MATCHED){
                 tryNativeSleep();
                 h.assertTrue(!sleepStarted&&body.sleepCalls==0&&!body.isSleeping()
                         &&beforeSleep.position().equals(afterSleep.position())&&beforeSleep.city().equals(afterSleep.city())
@@ -323,7 +348,7 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
             if(closed)return;observeNativeBoundary("cleanup_before_native_mutation");closed=true;if(listening)NeoForge.EVENT_BUS.unregister(beforeListener);
             try{
                 var result=new LinkedHashMap<String,Object>();result.put("passed",passed);result.put("mode",mode.name());
-                result.put("scope","Original finite paid HOUSE commissioning fixture; declared post-arrival logical checkpoint only. Actual native Pre and SleepInBed, real HOME POI ticket and original same-body ownership; no household journey or occupancy claim.");
+                result.put("scope",mode.occupied()?"Original finite paid HOUSE commissioning fixture; declared logical arrival and actual saved occupancy transaction, not a physical journey. Actual native Pre and SleepInBed, real HOME POI ticket and same body.":"Original finite paid HOUSE commissioning fixture; declared post-arrival logical checkpoint only. Actual native Pre and SleepInBed, real HOME POI ticket and original same-body ownership; no household journey or occupancy claim.");
                 result.put("person",person==null?"":person.id().toString());result.put("declared_routine",declaredRoutine);
                 result.put("house",target.id());result.put("bed",bed==null?"":bed.toShortString());result.put("sleep_started",sleepStarted);
                 result.put("frames",frames);result.put("diagnostic",diagnostic());

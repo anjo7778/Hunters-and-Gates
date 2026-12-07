@@ -156,6 +156,9 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_municipal_building_production_requires_each_actual_annotated_case(self):
         self.assert_actual_domain_required("municipal_building_production", 5)
 
+    def test_municipal_mixed_building_production_requires_each_actual_annotated_case(self):
+        self.assert_actual_domain_required("municipal_mixed_building_production", 8)
+
     def test_municipal_development_raw_requires_each_actual_annotated_case(self):
         self.assert_actual_domain_required("municipal_development_raw", 7)
 

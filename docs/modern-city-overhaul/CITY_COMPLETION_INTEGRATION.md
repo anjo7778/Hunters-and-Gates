@@ -8,7 +8,76 @@ PR241's finite water supply and PR259's rain, reserve and bucket return addition
 
 This candidate preserves all three source histories: PR241 `896e2be60e2652314876a20ac25b20aaf6f97203`, PR259 `5581423c03882badf08ffd4b37b12eee29f0728c`, and PR251 `5733a07e1305e103f749c6fccaa48850b81603f5`. It retains their original acceptance cases and the union of their build and evidence gates. No dependency version, native clock, movement bound, payment owner, player save, or existing-world template is migrated.
 
-## Current qualification: two native failures remain
+## Current qualified checkpoint: source 494
+
+Published source `494abe68d1902dc11799c98eca29375c6b83befc`, tree
+`790998137074896db7d2e8cbdbee37db35e1022f`, passes the agreed **58 exact city
+native cases**, including the original full shop, nine movement cases and
+seven raw-development cases. Its full build passes 1,049 JVM cases across
+251 suites, native/client compilation, 277-holder isolation and all 30
+evidence-reader controls. All 16 native processes completed with final XML,
+exit 0, normal saving/shutdown and separately verified stopped-world archives.
+The exact-case summary SHA-256 is
+`cee2c91487cc168fdb8f2bcecbdf5e06d5ff462307e045a6a663e8c13265e364`.
+
+The unchanged original full-shop journey completed **393/393 paid placements
+and 82/82 pickups**, commissioned the shop, funded its restock and made the
+first real sale. Cargo, source materials and construction escrow were empty.
+It retained the original 24,000-tick preparation and completed construction
+and use in **23,483 of 23,999 ticks**. Receipt SHA-256:
+`141b2cd13eef402a921cbdb1d04da4043c5ff20a9136a7e48ea2e0ce7a9e2e7c`;
+XML SHA-256:
+`ec44599d50e23f5cf1a1fa4a075425bb89824c876e6df0d21b3209590fce1f88`.
+The 516-tick margin and retained 5,460-tick cursor-53 interval do not establish
+timing stability. This fixture starts with explicit finished materials; it
+does not prove their upstream manufacture or natural availability.
+
+The occupied-cell correction requires the worker's body to clear every next
+write cell before treating range and visibility as work attendance. The
+existing supported path planner then selects a different original floor.
+The original native placement guard, reach, arrival radius, movement, money
+and clocks remain unchanged. Its new fixture first reproduced the failure
+on unchanged production, then passed with this correction. An earlier
+fixture-only coordinate error also remains preserved as a failure.
+
+The raw-development journey mines six actual iron ore cells and one coal
+cell, records pickaxe wear, runs six native 200-tick smelts and crafts and
+collects the original three-door batch. It completed in 1,781 native ticks,
+within its 4,800-tick bound, with 154.06 blocks of actual walking. Five
+callback controls and the original authority/source controls also pass.
+These are finite authored ore cells; interrupted foreign custody can leave
+explicitly unavailable reserved input, without creating replacement material.
+
+## Successor source awaiting exact qualification
+
+The successor adds five direct mixed-ingredient bench recipes: barrel,
+smoker, lectern, light-blue stained glass and sea lantern. Actual supplied
+ingredients, complete native recipe validation, existing funded intake and
+the original guarded reservation writer remain mandatory. Eight new native
+cases are required individually by the evidence collector. Source review
+does not substitute for their execution or the affected existing gates; the
+494 results above are not relabeled as results for this successor.
+See `MUNICIPAL_MIXED_BUILDING_PRODUCTION.md` for its explicit endpoint and
+finite-input limits.
+
+An optional GameTest-source observer, enabled only by
+`huntersgates.development.observeMovement53=true`, records bounded existing
+worker, navigation, MoveControl and Brain state around cursors 52–54. It
+does not query a new path, initialize Society state, drive work, move the
+body or change the original full-shop fixture or its assertions. All three
+event listeners use LOWEST priority; relative order among equal-priority
+city and observer listeners is unspecified. Recorded cursor and last-paid
+tick fields identify the phase actually observed. Its observations are
+diagnostic evidence, not an additional acceptance pass.
+
+The exact original provider build remains unexecuted locally after its
+original NeoForm decompiler cache key missed. The original 4 GiB decompiler
+heap exceeds the most recently measured available memory. The different
+cached heap spelling is not a valid original-key hit. Both original
+normal-clock process restarts, combined provider/optional-absence/transport,
+visual/performance and the mandatory implementation scope below remain open.
+
+## Retained earlier checkpoint: b12 has two native failures
 
 The material-production candidate `b12d525138d3f264750bd834475087f44ae31a66`
 (tree `605df0c138d4361b082f310aabd29c56d3e4ad5a`) is **not qualified**. Its

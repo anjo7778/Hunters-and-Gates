@@ -33,9 +33,13 @@ public final class MonarchFields {
     private final MonarchPlagueRecovery recovery=new MonarchPlagueRecovery();
     private int repairReserve;
     private final boolean maintenanceLearned;
+    private final boolean dragLearned;
+    private final MonarchVoidDragRules drag=new MonarchVoidDragRules();
 
     private MonarchFields(LivingEntity actor,PowerEngine.StepLease lease){
         this.actor=actor;this.lease=lease;level=(ServerLevel)actor.level();
+        dragLearned=MonarchTechniques.VOID_DOMAIN.equals(lease.abilityId())
+                &&MonarchResearch.has(actor,MonarchResearch.VOID_DRAG);
         maintenanceLearned=MonarchTechniques.CREATION_WORKSHOP.equals(lease.abilityId())
                 &&MonarchResearch.has(actor,MonarchResearch.CREATION_ARTIFICER);
         repairReserve=MonarchTechniques.CREATION_WORKSHOP.equals(lease.abilityId())
@@ -146,11 +150,42 @@ public final class MonarchFields {
             double moved=previous==null?0:previous.distanceTo(target.position());
             double cap=lease.step().number("amount",6)+(MonarchResearch.has(actor,MonarchResearch.VOID_BOUNDARY)?2:0);
             double damage=lease.step().number("damage",2)+Math.min(cap,moved*2);
+            double speedBefore=target.getDeltaMovement().horizontalDistanceSqr();
+            float healthBefore=target.getHealth()+target.getAbsorptionAmount();
             PowerTargets.hit(actor,target,PowerEngine.damage(actor,damage),lease.step(),lease);
+            if(previous!=null&&healthBefore>target.getHealth()+target.getAbsorptionAmount())
+                applySpatialDrag(target,moved,speedBefore);
             if(previous!=null&&moved>.1)com.huntersandgates.entity.PowerEffectEntity.spawn(actor,lease.abilityId(),
                     com.huntersandgates.entity.PowerEffectEntity.ARC,previous.add(0,1,0),target.getEyePosition(),.05f,12);
         }
         positions.keySet().retainAll(present);
+    }
+    private void applySpatialDrag(LivingEntity target,double moved,double speedBefore){
+        if(!dragLearned||drag.remaining()<=0||!live()
+                ||!MonarchResearch.has(actor,MonarchResearch.VOID_DRAG)
+                ||!PowerRuntime.ownsPaidMonarchField(actor,lease,this)
+                ||target(target.getUUID())!=target
+                ||target.isPassenger()||target.isVehicle()
+                ||com.huntersandgates.platform.PowerOperations.externalMotionBlocked(target)
+                ||com.huntersandgates.tournament.TournamentSuppression.limited(actor)
+                ||com.huntersandgates.tournament.TournamentSuppression.limited(target)
+                ||!PowerCombat.isLoadedAndUnobstructed(level,target,target.getBoundingBox()))return;
+        if(target instanceof ServerPlayer player&&(player.isSleeping()
+                ||com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player)
+                ||com.huntersandgates.integration.ParCoolTraversalBridge.isActionLocked(player)))return;
+        var attribute=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        double resistance=attribute==null?0:attribute.getValue();
+        Vec3 motion=target.getDeltaMovement();
+        double speedSquared=Math.min(speedBefore,motion.horizontalDistanceSqr());
+        if(!Double.isFinite(motion.x)||!Double.isFinite(motion.y)||!Double.isFinite(motion.z))return;
+        double fraction=drag.quote(target.getUUID(),moved,speedSquared,resistance);
+        if(fraction<=0||!drag.commit(target.getUUID(),moved,speedSquared,resistance))return;
+        // One horizontal impulse only: do not move the body, reset falling, or install a competing control.
+        target.setDeltaMovement(motion.x*(1-fraction),motion.y,motion.z*(1-fraction));
+        target.hurtMarked=true;
+        com.huntersandgates.entity.PowerEffectEntity.spawn(actor,lease.abilityId(),
+                com.huntersandgates.entity.PowerEffectEntity.TETHER,
+                actor.getEyePosition(),target.getEyePosition(),.1f,12);
     }
     private static List<LivingEntity> repairableGuardians(LivingEntity actor,double range){
         return PowerRuntime.livePaidCreationGuardians(actor).stream()

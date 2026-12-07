@@ -328,7 +328,7 @@ public final class PowerRuntime {
         states.add(state);
         if(Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
                 MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION,
-                MonarchTechniques.PLAGUE_DOMAIN).contains(lease.abilityId())){
+                MonarchTechniques.PLAGUE_DOMAIN,MonarchTechniques.VOID_DOMAIN).contains(lease.abilityId())){
             NativeCastCommits.afterCommit(actor,lease,receipt->{
                 if(paid(actor,lease,receipt)&&ACTIVE.get(actor)==states&&states.contains(state)
                         &&valid(actor,state,actor.level().getGameTime())){

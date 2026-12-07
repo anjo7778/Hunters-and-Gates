@@ -236,6 +236,52 @@ public final class NativeSocietyMonarchLineageGameTests {
         });
     }
 
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_void_drag_research", timeoutTicks = 150)
+    public static void paidVoidDomainStartsSpatialDragResearchWithoutGrantingIt(GameTestHelper helper) {
+        var scene = new Scene(helper, "dimensional_manipulation");
+        scene.guard(() -> {
+            scene.setup();
+            var ability = scene.ability("monarch_void_domain");
+            scene.qualify(ability);
+            scene.prepareBreathGeometry();
+            var point = scene.fixture.hunter.position().add(new Vec3(1, 0, 1).normalize().scale(5));
+            scene.moveBreathBody(scene.fixture.target, point, "actual domain hostile");
+            scene.fixture.hunter.setTarget(scene.fixture.target);
+            var portfolio = PowerProgression.get(scene.fixture.hunter).orElseThrow();
+            var progress = portfolio.families().get(scene.family);
+            var completed = new HashSet<>(progress.completed());
+            completed.add(MonarchResearch.VOID_FOLD);
+            completed.add(MonarchResearch.VOID_BOUNDARY);
+            helper.assertTrue(SocietyPowerAccess.updatePortfolio(scene.fixture.hunter, portfolio.revision(),
+                    portfolio.progress(scene.family, new FamilyProgress(progress.earned(), completed, progress.evidence(),
+                            progress.legacyAbilities(), progress.lastOutcomeTick()))),
+                    "Explicit synthetic Fold and Boundary prerequisites isolate actual paid research; no natural earning claim");
+            helper.assertTrue(!MonarchResearch.has(scene.fixture.hunter, MonarchResearch.VOID_DRAG),
+                    "Core research alone cannot grant the advanced control privilege");
+            float before = scene.fixture.target.getHealth();
+            scene.cast(ability);
+            helper.assertTrue(PowerRuntime.hasPaidMonarchOutcomeSource(scene.fixture.hunter, ability.id()),
+                    "The original native Void payment authenticates the live domain");
+            long start = helper.getLevel().getGameTime();
+            helper.onEachTick(() -> {
+                if (scene.closed) return;
+                scene.guard(() -> {
+                    var evidence = scene.progress().evidence().get(MonarchResearch.VOID_DRAG);
+                    if (evidence == null) {
+                        helper.assertTrue(helper.getLevel().getGameTime() - start < 100,
+                                "An actual useful paid domain pulse must begin Drag research");
+                        return;
+                    }
+                    helper.assertTrue(evidence.outcomes() == 1 && scene.fixture.target.getHealth() < before
+                                    && !MonarchResearch.has(scene.fixture.hunter, MonarchResearch.VOID_DRAG),
+                            "Real native hostile damage records one outcome without granting advanced spatial control");
+                    scene.assertSavedEvidence();
+                    scene.finish();
+                });
+            });
+        });
+    }
+
     @GameTest(template = "empty", batch = "huntersgates_monarch_judgment_native", timeoutTicks = 240)
     public static void judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn(GameTestHelper helper) {
         var scene = new Scene(helper, "sans");

@@ -24,10 +24,12 @@ public final class MonarchResearch {
     public static final String CREATION_ARTIFICER="monarch_creation_field_artificer";
     public static final String VOID_FOLD="monarch_void_fold";
     public static final String VOID_BOUNDARY="monarch_void_boundary";
+    public static final String VOID_DRAG="monarch_void_spatial_drag";
     private static final Map<String,String> FAMILIES=Map.of(
             PLAGUE_SYMBIOSIS,"poison",PLAGUE_ORGANISMS,"poison",PLAGUE_RECOVERY,"poison",
             CREATION_BLUEPRINT,"creation",CREATION_WORKSHOP,"creation",CREATION_ARTIFICER,"creation",
-            VOID_FOLD,"dimensional_manipulation",VOID_BOUNDARY,"dimensional_manipulation");
+            VOID_FOLD,"dimensional_manipulation",VOID_BOUNDARY,"dimensional_manipulation",
+            VOID_DRAG,"dimensional_manipulation");
     private static final Map<String,List<MasteryChallenge>> CHALLENGES=Map.of(
             "plague",List.of(
                     challenge(PLAGUE_SYMBIOSIS,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.PLAGUE_DOMAIN,12,3,3),
@@ -39,7 +41,8 @@ public final class MonarchResearch {
                     challenge(CREATION_ARTIFICER,MasteryEvidence.Kind.REPAIR,MonarchTechniques.CREATION_WORKSHOP,10,3,3)),
             "void",List.of(
                     challenge(VOID_FOLD,MasteryEvidence.Kind.TELEPORT,MonarchTechniques.VOID_ROUTE,8,2,3),
-                    challenge(VOID_BOUNDARY,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.VOID_DOMAIN,12,3,3)));
+                    challenge(VOID_BOUNDARY,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.VOID_DOMAIN,12,3,3),
+                    challenge(VOID_DRAG,MasteryEvidence.Kind.DOMAIN,MonarchTechniques.VOID_DOMAIN,12,4,3)));
 
     private MonarchResearch() {}
 
@@ -78,6 +81,8 @@ public final class MonarchResearch {
                     ||!com.huntersandgates.platform.PowerRuntime.hasPaidMonarchOutcomeSource(actor,MonarchTechniques.PLAGUE_DOMAIN)))continue;
             if(challenge.id().equals(CREATION_ARTIFICER)&&(!has(actor,CREATION_BLUEPRINT)||!has(actor,CREATION_WORKSHOP)
                     ||!com.huntersandgates.platform.PowerRuntime.hasPaidMonarchOutcomeSource(actor,MonarchTechniques.CREATION_WORKSHOP)))continue;
+            if(challenge.id().equals(VOID_DRAG)&&(!has(actor,VOID_FOLD)||!has(actor,VOID_BOUNDARY)
+                    ||!com.huntersandgates.platform.PowerRuntime.hasPaidMonarchOutcomeSource(actor,MonarchTechniques.VOID_DOMAIN)))continue;
             if(result.size()<64&&result.stream().noneMatch(c->c.id().equals(challenge.id())))result.add(challenge);
         }
         return List.copyOf(result);
@@ -95,6 +100,12 @@ public final class MonarchResearch {
                 ||!PowerProgression.owns(actor,"creation")||PowerProgression.earned(actor,"creation").ordinal()<PowerMastery.MASTER.ordinal()
                 ||PowerProgression.effective(actor,"creation").ordinal()<PowerMastery.MASTER.ordinal()
                 ||!has(actor,CREATION_BLUEPRINT)||!has(actor,CREATION_WORKSHOP)))return false;
+        if(certificate.equals(VOID_DRAG)&&(actor.getServer()==null||!actor.getServer().isSameThread()
+                ||!PowerPolicyServer.healthy(actor.getServer())||MonarchNativeAccess.identity(actor).filter("void"::equals).isEmpty()
+                ||!PowerProgression.owns(actor,"dimensional_manipulation")
+                ||PowerProgression.earned(actor,"dimensional_manipulation").ordinal()<PowerMastery.MASTER.ordinal()
+                ||PowerProgression.effective(actor,"dimensional_manipulation").ordinal()<PowerMastery.MASTER.ordinal()
+                ||!has(actor,VOID_FOLD)||!has(actor,VOID_BOUNDARY)))return false;
         String family=FAMILIES.get(certificate);
         return family!=null&&PowerProgression.get(actor).map(p->p.families().get(family))
                 .map(p->p.completed().contains(certificate)).orElse(false);

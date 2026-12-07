@@ -33,7 +33,8 @@ public final class MonarchDevelopment {
             Map.entry(MonarchFrostDevelopment.GUARDIANS, new Description("Winter Guardian", "Confirmed Winter damage across distinct opponents and encounters teaches your paid manifestation to deploy one attackable ice guardian.")),
             Map.entry(MonarchFrostDevelopment.BASTION, new Description("Cold Bastion", "After learning Winter Guardian, its real combat teaches your paid Winter field to raise three breakable ice pillars. Crossing attacks spend pillar health; fire and flanking defeat the protection.")),
             Map.entry(MonarchResearch.VOID_FOLD, new Description("Dimensional Fold", "At native level 150, travel between owned, loaded routes in unrestricted dimensions.")),
-            Map.entry(MonarchResearch.VOID_BOUNDARY, new Description("Event Horizon", "Raise the field's finite movement-damage bonus through actual domain combat.")));
+            Map.entry(MonarchResearch.VOID_BOUNDARY, new Description("Event Horizon", "Raise the field's finite movement-damage bonus through actual domain combat.")),
+            Map.entry(MonarchResearch.VOID_DRAG, new Description("Spatial Drag", "After Fold and Event Horizon, earn this through paid domain combat. Confirmed damage against a continuously observed moving target may brake horizontal momentum by up to 60 percent, reduced by knockback resistance. At most three distinct targets per cast; no teleport or persistent root.")));
     private MonarchDevelopment() {}
 
     public static List<String> describe(LivingEntity actor) {

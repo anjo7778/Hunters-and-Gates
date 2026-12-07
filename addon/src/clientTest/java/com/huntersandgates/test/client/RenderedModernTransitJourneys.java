@@ -601,6 +601,7 @@ public final class RenderedModernTransitJourneys {
         if(rail)railTrace.arm(leg,ride.name+"/leg_"+(ride.legs.indexOf(leg)+1));
         boolean ferryPose=ride.filter.equals("FERRY");
         if(ferryPose)NativeFerryBoardingPoseObservation.begin();
+        else if(rail)NativeFerryBoardingPoseObservation.begin(org.mtr.core.data.TransportMode.TRAIN);
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
@@ -610,7 +611,7 @@ public final class RenderedModernTransitJourneys {
             stopWalking();
             boolean complete=!bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
             if(rail&&complete)railTrace.disarm();
-            if(complete&&ferryPose)NativeFerryBoardingPoseObservation.end();
+            if(complete&&(ferryPose||rail))NativeFerryBoardingPoseObservation.end();
             return complete;
         }
         if(mc.player==null||mc.level==null||mc.screen!=null){
@@ -645,12 +646,17 @@ public final class RenderedModernTransitJourneys {
                         "native_doors_open",vehicle.persistentVehicleData.checkCanOpenDoors(),"moving",vehicle.isMoving(),
                         "head",List.of(head.x(),head.y(),head.z())));
             }
-            var renderSample=ferryPose?NativeFerryBoardingPoseObservation.latest(vehicle):null;
-            if(ferryPose&&diagnostic&&renderPoseFacts.size()<6&&(origin||route)){
+            var renderSample=(ferryPose||rail)?NativeFerryBoardingPoseObservation.latest(vehicle):null;
+            if((ferryPose||rail)&&diagnostic&&renderPoseFacts.size()<6&&(origin||route)){
                 Map<String,Object> sample=new LinkedHashMap<>();sample.put("vehicle",Long.toString(vehicle.getId()));
                 sample.put("available",renderSample!=null);sample.put("fresh",renderSample!=null&&renderSample.fresh());
                 sample.put("client_spectator",mc.player.isSpectator());sample.put("client_vanilla_passenger",mc.player.isPassenger());
                 sample.put("can_mount_from_existing_state",(VehicleRidingMovement.isRiding(0)||VehicleRidingMovement.isRiding(vehicle.getId()))&&!mc.player.isPassenger());
+                if(rail){
+                    sample.put("native_unmounted",VehicleRidingMovement.isRiding(0));
+                    sample.put("native_riding_this_vehicle",VehicleRidingMovement.isRiding(vehicle.getId()));
+                    sample.put("scope","Pure passenger state and captured pose; not the native canMountOn result");
+                }
                 if(renderSample!=null){
                     sample.put("native_render_tick",renderSample.tick());sample.put("age_ticks",renderSample.ageTicks());
                     sample.put("original_elapsed_millis",renderSample.originalElapsedMillis());
@@ -696,6 +702,30 @@ public final class RenderedModernTransitJourneys {
                                 detail.put("render_local_player",point(riderLocal));
                                 detail.put("render_box_contains_player",RenderVehicleHelper.boxContains(box,riderLocal.x,riderLocal.y,riderLocal.z));
                             }
+                            if(rail){
+                                // Compare the original render sample without changing raw-pose guidance.
+                                boolean captured=renderSample!=null&&renderSample.fresh()
+                                        &&renderSample.cars().size()==cars.size()
+                                        &&renderSample.cars().get(car).model().equals(pair.left().getVehicleId());
+                                detail.put("guidance_pose_source","raw_native_car_sample");
+                                detail.put("original_render_pose_available",captured);
+                                if(captured)try{
+                                    var actualPose=renderSample.cars().get(car).pose();
+                                    Vec3 actualTarget=actualPose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                                    Vec3 actualLocal=actualPose.transformBackwards(mc.player.position(),Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                                    double difference=target.distanceToSqr(actualTarget);
+                                    if(Double.isFinite(actualTarget.x)&&Double.isFinite(actualTarget.y)&&Double.isFinite(actualTarget.z)
+                                            &&Double.isFinite(actualLocal.x)&&Double.isFinite(actualLocal.y)&&Double.isFinite(actualLocal.z)
+                                            &&Double.isFinite(difference)){
+                                        detail.put("original_render_world_target",point(actualTarget));
+                                        detail.put("raw_to_render_distance_squared",difference);
+                                        detail.put("original_render_local_player",point(actualLocal));
+                                        detail.put("original_render_box_contains_player",RenderVehicleHelper.boxContains(box,actualLocal.x,actualLocal.y,actualLocal.z));
+                                    }else detail.put("original_render_pose_error","non_finite");
+                                }catch(RuntimeException unavailable){
+                                    detail.put("original_render_pose_error",unavailable.getClass().getSimpleName());
+                                }
+                            }
                             doorFacts.add(Map.copyOf(detail));
                         }
                         if(!platform)continue;
@@ -720,7 +750,7 @@ public final class RenderedModernTransitJourneys {
             facts.put("route",Long.toString(leg.nativeRoute));facts.put("counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));
             facts.put("counts_order",List.of("visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"));
             facts.put("fleet",fleetFacts);facts.put("doors",doorFacts);facts.put("selected",selected==null?"none":Long.toString(selected.vehicle));
-            if(ferryPose)facts.put("original_render_pose_samples",renderPoseFacts);
+            if(ferryPose||rail)facts.put("original_render_pose_samples",renderPoseFacts);
             facts.put("on_ground",mc.player.onGround());facts.put("horizontal_collision",mc.player.horizontalCollision);
             facts.put("below_player",mc.level.getBlockState(mc.player.blockPosition().below()).toString());
             if(rail)facts.put("actual_waiting_input",railClientPosture());

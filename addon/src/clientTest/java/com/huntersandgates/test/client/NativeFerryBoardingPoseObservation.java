@@ -14,13 +14,14 @@ import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectObjectImmutablePair;
 import org.mtr.render.PositionAndRotation;
 
-/** Copies the original renderer's BOAT sample. Never asks native smoothing to run a second time. */
+/** Copies the armed BOAT or TRAIN renderer sample. Never runs native smoothing a second time. */
 public final class NativeFerryBoardingPoseObservation {
     private static final int MAX_VEHICLES=16,MAX_CARS=16,MAX_AGE_TICKS=2;
     private static final Map<Long,Snapshot> SAMPLES=new LinkedHashMap<>();
     private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
     private static ClientLevel world;
     private static boolean active;
+    private static TransportMode armedMode;
     private static int unavailableReports;
 
     public record Car(String model,PositionAndRotation pose) {}
@@ -33,15 +34,20 @@ public final class NativeFerryBoardingPoseObservation {
     private NativeFerryBoardingPoseObservation() {}
 
     public static void begin(){
-        if(active)return;
-        SAMPLES.clear();world=null;unavailableReports=0;active=true;
+        begin(TransportMode.BOAT);
     }
-    public static void end(){active=false;SAMPLES.clear();world=null;unavailableReports=0;}
+    public static void begin(TransportMode mode){
+        if(mode!=TransportMode.BOAT&&mode!=TransportMode.TRAIN)
+            throw new IllegalArgumentException("Only original BOAT and TRAIN boarding poses are observed");
+        if(active&&armedMode==mode)return;
+        SAMPLES.clear();world=null;unavailableReports=0;armedMode=mode;active=true;
+    }
+    public static void end(){active=false;armedMode=null;SAMPLES.clear();world=null;unavailableReports=0;}
 
     /** Called only after the original native render invocation has returned its sample. */
     public static void capture(VehicleExtension vehicle,long elapsedMillis,
             ObjectArrayList<ObjectObjectImmutablePair<VehicleCar,ObjectArrayList<Vehicle.BogiePosition>>> original) {
-        if(!active||vehicle.getTransportMode()!=TransportMode.BOAT)return;
+        if(!active||vehicle.getTransportMode()!=armedMode)return;
         var level=Minecraft.getInstance().level;
         if(level==null)return;
         if(world!=level){SAMPLES.clear();world=level;unavailableReports=0;}

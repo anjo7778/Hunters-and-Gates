@@ -134,9 +134,23 @@ public final class NativeSocietyMonarchLineageGameTests {
             helper.assertTrue(scene.fixture.hunter.getAttribute(Attributes.ARMOR).getModifier(key).amount() == 4
                             && MonarchLineages.traits(scene.fixture.hunter, form.id()).equals(MonarchLineages.FormTraits.NONE),
                     "The initial paid form has its reviewed base attributes and no unearned specialization");
+            float initialVitality = scene.fixture.target.getHealth() + scene.fixture.target.getAbsorptionAmount();
+            java.util.function.BooleanSupplier observedNativeHit = () -> {
+                var evidence = scene.progress().evidence().get(MonarchLineages.PREDATOR);
+                return evidence != null && evidence.outcomes() == 1
+                        && evidence.targets().contains(scene.fixture.target.getUUID())
+                        && scene.fixture.target.getHealth() + scene.fixture.target.getAbsorptionAmount() < initialVitality
+                        && scene.fixture.target.getLastHurtByMob() == scene.fixture.hunter;
+            };
             scene.fixture.target.teleportTo(scene.fixture.hunter.getX(), scene.fixture.hunter.getY(), scene.fixture.hunter.getZ() + 2);
-            scene.later(12, () -> helper.assertTrue(scene.fixture.hunter.doHurtTarget(scene.fixture.target),
-                    "A genuine native melee hit lands during the paid evolving form"));
+            scene.later(12, () -> {
+                // Native AI can already have landed this hit. Observe its real
+                // damage and source-owned evidence before attempting another
+                // attack that ordinary hurt immunity may legitimately reject.
+                if (!observedNativeHit.getAsBoolean()) scene.fixture.hunter.doHurtTarget(scene.fixture.target);
+                helper.assertTrue(observedNativeHit.getAsBoolean(),
+                        "A genuine native melee hit damages the actual hostile and earns its paid evolving-form evidence");
+            });
             scene.later(20, () -> {
                 var evidence = scene.progress().evidence().get(MonarchLineages.PREDATOR);
                 helper.assertTrue(evidence != null && evidence.outcomes() == 1

@@ -176,6 +176,7 @@ public final class PowerMasteryEvents {
         challenges=com.huntersandgates.monarch.MonarchResearch.withCertificates(actor,ability.family(),challenges);
         challenges=com.huntersandgates.monarch.MonarchFrostDevelopment.withCertificates(actor,ability.family(),challenges);
         challenges=com.huntersandgates.monarch.MonarchIronDevelopment.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchSovereignResistance.withCertificates(actor,ability.family(),challenges);
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;
     }

@@ -20,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.fml.ModList;
 import net.solocraft.entity.HunterEntity;
@@ -99,9 +100,9 @@ public final class MonarchRetainers {
         var plans = owned(actor, SOURCES.get(lease.abilityId()));
         var holder = holder(actor); if (holder == null || plans.isEmpty()) return List.of();
         if (!lease.abilityId().equals(MonarchTechniques.SHADOW_RETINUE)) {
-            boolean guard = MonarchFormationRules.defensive(actor instanceof ServerPlayer, actor.isShiftKeyDown(),
-                    actor.getHealth(), actor.getMaxHealth());
-            plans = MonarchFormationRules.formation(plans, Deployment::role, guard);
+            var guard = MonarchArmyOrders.defensive(actor);
+            if (guard.isEmpty()) return List.of();
+            plans = MonarchFormationRules.formation(plans, Deployment::role, guard.get());
         }
         var current = BINDINGS.get(actor.getServer());
         var result = new ArrayList<Deployment>();
@@ -159,6 +160,16 @@ public final class MonarchRetainers {
     public static Optional<UUID> record(LivingEntity actor, LivingEntity body, PowerEngine.StepLease lease) {
         var binding = authenticated(actor, body, lease);
         return binding != null && binding.live() ? Optional.of(binding.deployment.id()) : Optional.empty();
+    }
+
+    /** Native target/melee paths do not pass through addon effect targeting.
+     * Only the actual owner's still-live, paid NPC Shadow binding is protected.
+     * Copied tags, other casters and expired sources never gain this permission. */
+    public static boolean protectsOwnedShadow(Entity actor, LivingEntity body) {
+        if (!(actor instanceof HunterEntity hunter) || body == null
+                || !ModList.get().isLoaded("hunter_society")) return false;
+        var binding = BODIES.get(body);
+        return binding != null && record(hunter, body, binding.lease).isPresent();
     }
 
     /** Only the runtime's final disposition of its own defeated body may place a record in recovery. */

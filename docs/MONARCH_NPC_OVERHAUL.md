@@ -12,7 +12,13 @@ The other power workers and independent city/economy branches remain intact.
 
 The branch implements core techniques and authentic NPC ascension for all nine
 identities. The continuation adds earned Frost guardians/fortifications and Iron
-Body counter/protection refinements through the existing casts. This is a
+Body counter/protection refinements through the existing casts. Later development
+adds earned Shadow command/general/legion service, dragon and beast reserve
+formations, and [finite Sovereign Resistance](MONARCH_SOVEREIGN_RESISTANCE.md).
+The [army controls](MONARCH_ARMY_ORDERS.md) document their exact ownership and
+payment boundaries. These additions require their own current-source validation;
+the historical verification tables below retain their original source commits.
+This is a
 playable implementation, not a measured claim of endgame parity with Shadow or
 a completed release. Source-specific verification, larger army development and
 world integration remain distinguished below.
@@ -205,7 +211,7 @@ never gives an NPC player capabilities, a System, or native player-only skills.
 
 | Monarch | Implemented core mechanics | Persistent earned development |
 | --- | --- | --- |
-| Shadow | Two NPC-only adapters deploy authenticated retained creatures and a finite Shadow mantle. Real hostile defeat provenance is required; allied, farm, temporary and player bodies are rejected. | Up to six distinct defeated-creature records survive the original Society profile save. At most three reviewed bodies deploy at once under existing finite summon work and fatigue. Native player extraction, armies and generals remain unchanged. |
+| Shadow | Two NPC-only adapters deploy authenticated retained creatures and a finite Shadow mantle. Real hostile defeat provenance is required; allied, farm, temporary and player bodies are rejected. | The initial six stored retainers and three active bodies develop into Command (32 stored/four active) and Legion (128 stored/six active) through actual retainer service, an earned general and bounded recovery. The original Society profile and native summon/fatigue owners remain authoritative. Native player extraction, armies and generals remain unchanged. |
 | Destruction | Ruin Breath commits a telegraphed cone before three finite volleys. Turning the caster cannot redirect the paid source. Manifestation preserves native melee and can deploy earned dragons. | Dragon Heart, Vanguard and Legion certificates earn a first, second and third dragon and corresponding form traits. Combat evidence lives in the original family portfolio. |
 | Judgment | A bounded verdict field records actual hostile harm to the owner or native allies, then spends a finite whole-cast retaliation budget. Leaving or losing sight clears that target's debt. Manifestation adds an existing native bone guard. | Verdict, Guard and Discipline certificates improve the finite budget and form traits. The existing six-chamber player trial, Osteoforge, Gaster formations, Colossus and unavailable Authority roots keep their original gates. |
 | Evolution | The manifested base body can earn predator and defensive traits. Pack deployment fails without a learned lineage. | Real manifested attacks, useful Adaptive Carapace defense and pack assistance unlock wolves, an armored bear, a third cohort and native form improvements. |
@@ -453,7 +459,7 @@ The complete natural later-certificate journeys, full client/reconnect and
 measured Shadow parity remain open. The two-family checks do not constitute a
 fresh full-catalogue regression run.
 
-The current addon is `huntersgates-0.6.0-alpha.4.jar`, **21,342,679 bytes**, SHA-256
+The addon from this historical checkpoint is `huntersgates-0.6.0-alpha.4.jar`, **21,342,679 bytes**, SHA-256
 `056ca6c26dffa53a0c1ec0e6bdd15a181e3ce2f48f3a9d91d8eb629dcefeb292`. This is a development candidate; release pins and the installed
 pack retain their existing state. Original failed attempts, source transitions,
 screenshots and invocation-only environment adjustments are preserved alongside

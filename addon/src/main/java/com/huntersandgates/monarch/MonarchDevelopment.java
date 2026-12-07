@@ -44,6 +44,7 @@ public final class MonarchDevelopment {
         if (definition == null) return List.of("Earn a Monarch identity through its native selection or career trial before developing its specializations.");
         var lines = new ArrayList<String>();
         lines.add(definition.name() + " development");
+        lines.addAll(MonarchSovereignResistance.describe(actor));
         if (identity.equals("shadow")) {
             lines.add(actor instanceof ServerPlayer
                     ? "Your native Shadow army, extraction, generals and upgrades use their existing Shadow controls."
@@ -84,9 +85,7 @@ public final class MonarchDevelopment {
             }
         }
         if (identity.equals("destruction") || identity.equals("evolution"))
-            lines.add(actor instanceof ServerPlayer
-                    ? "After Command is learned, crouch while casting the original summon technique to select its defensive reserve; otherwise deploy its assault reserve. Maximum three active retainers."
-                    : "After Command is learned, this Hunter chooses its defensive reserve at half health or lower, otherwise its assault reserve. Maximum three active retainers.");
+            lines.addAll(MonarchArmyOrders.describe(actor));
         if (identity.equals("creation")) lines.add("Each workshop consumes one owned iron ingot; each guardian consumes two. Repairs and constructs never create replacement materials.");
         if (identity.equals("void")) lines.add("Use /huntermonarch routes to inspect and select owned locations. Sneak-cast to record a safe endpoint; cast normally to travel.");
         if (identity.equals("frost")) lines.add("Guardian and pillars last only for their original cast. Pillars stay where Winter was cast; moving too far away, fire, destruction or losing the source ends their protection. No terrain blocks are changed.");

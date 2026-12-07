@@ -124,6 +124,8 @@ public final class NativeCastCommits {
     private static final ThreadLocal<Integer> DEPTH=ThreadLocal.withInitial(()->0);
     private static final Map<MinecraftServer,List<Watch>> WATCHES=new IdentityHashMap<>();
     private static final Map<LivingEntity,Deque<Receipt>> PAID_PROOFS=new WeakHashMap<>();
+    private static final int MAX_NPC_PROOF_ACTORS=256,MAX_NPC_PROOFS_PER_ACTOR=8,PAID_PROOF_TICKS=1200;
+    private static final Map<LivingEntity,Deque<Receipt>> NPC_PAID_PROOFS=new WeakHashMap<>();
     private static final StackWalker WALKER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final System.Logger LOG=System.getLogger(NativeCastCommits.class.getName());
     private static final class Frame {
@@ -213,6 +215,18 @@ public final class NativeCastCommits {
         return proofs.stream().anyMatch(r->r.eventId().equals(lease.nativeCastIdentity())&&r.abilityId().equals(lease.abilityId())
                 &&r.paymentKind()==PaymentKind.PLAYER_MANA&&r.paidAmount()>0&&!r.borrowed()&&r.level()==actor.level()
                 &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(actor,r.castSession()));
+    }
+    /** The same original completed payment proof for native players and managed Hunters; never a new permission or resource. */
+    public static boolean paidLease(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor instanceof ServerPlayer player)return paidPlayerLease(player,lease);
+        if(!(actor instanceof HunterEntity)||!owningThread(actor)||lease==null||lease.nativeCastIdentity()==null||!lease.valid(actor))return false;
+        var proofs=NPC_PAID_PROOFS.get(actor);if(proofs==null)return false;
+        long now=actor.level().getGameTime();
+        return proofs.stream().anyMatch(r->r.actorId().equals(actor.getUUID())&&r.eventId().equals(lease.nativeCastIdentity())
+                &&r.abilityId().equals(lease.abilityId())&&r.paymentKind()==PaymentKind.MANAGED_FATIGUE
+                &&r.paidAmount()>0&&!r.borrowed()&&r.level()==actor.level()&&r.tick()>=0&&now>=r.tick()
+                &&now-r.tick()<=PAID_PROOF_TICKS&&Objects.equals(r.holder(),holder(actor))
+                &&PowerCombat.isCurrentSession(actor,r.castSession()));
     }
     /** A root funded execution never obtains an effect permission, even after its controller activates. */
     public static BooleanSupplier effectPermission(LivingEntity actor,String id,PowerCatalog.Step step){
@@ -448,6 +462,16 @@ public final class NativeCastCommits {
             proofs.removeIf(r->r.level()!=frame.level||frame.level.getGameTime()-r.tick()>1200);
             while(proofs.size()>=32)proofs.removeFirst();proofs.addLast(receipt);
         }
+        if(frame.payment==PaymentKind.MANAGED_FATIGUE&&frame.paid>0&&!receipt.borrowed()){
+            if(NPC_PAID_PROOFS.size()>=MAX_NPC_PROOF_ACTORS)pruneNpcProofs(frame.level.getServer());
+            if(NPC_PAID_PROOFS.containsKey(frame.actor)||NPC_PAID_PROOFS.size()<MAX_NPC_PROOF_ACTORS){
+                var proofs=NPC_PAID_PROOFS.computeIfAbsent(frame.actor,key->new ArrayDeque<>());
+                proofs.removeIf(r->r.level()!=frame.level||r.tick()<0||frame.level.getGameTime()<r.tick()
+                        ||frame.level.getGameTime()-r.tick()>PAID_PROOF_TICKS||!r.castSession().equals(frame.session));
+                while(proofs.size()>=MAX_NPC_PROOFS_PER_ACTOR)proofs.removeFirst();
+                proofs.addLast(receipt);
+            }
+        }
         // Fix qualifications at the commit boundary, before any observer or deferred
         // callback can move a character or recursively enter another native cast.
         var qualified=frame.audience.stream().filter(w->w.live()&&w.qualifies()).toList();
@@ -455,6 +479,20 @@ public final class NativeCastCommits {
         for(var deferred:frame.deferred)if(valid(frame)&&deferred.lease().valid(frame.actor))notify(deferred.action(),receipt);
     }
     private static void notify(Consumer<Receipt> action,Receipt receipt){try{action.accept(receipt);}catch(RuntimeException error){LOG.log(System.Logger.Level.ERROR,"Native cast observer failed after commit",error);}}
-    @SubscribeEvent public static void tick(ServerTickEvent.Post event){var watches=WATCHES.get(event.getServer());if(watches!=null)watches.removeIf(w->!w.live());}
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){WATCHES.remove(event.getServer());PAID_PROOFS.clear();CALLS.remove();DEPTH.remove();}
+    private static void pruneNpcProofs(MinecraftServer server){
+        NPC_PAID_PROOFS.entrySet().removeIf(entry->{
+            var actor=entry.getKey();
+            if(actor!=null&&actor.getServer()!=server)return false;
+            if(actor==null||actor.isRemoved()||!actor.isAlive())return true;
+            long now=actor.level().getGameTime();
+            entry.getValue().removeIf(r->r.level()!=actor.level()||r.tick()<0||now<r.tick()||now-r.tick()>PAID_PROOF_TICKS
+                    ||!PowerCombat.isCurrentSession(actor,r.castSession())||!Objects.equals(r.holder(),holder(actor)));
+            return entry.getValue().isEmpty();
+        });
+    }
+    @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+        var watches=WATCHES.get(event.getServer());if(watches!=null)watches.removeIf(w->!w.live());
+        if(event.getServer().getTickCount()%20==0)pruneNpcProofs(event.getServer());
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){WATCHES.remove(event.getServer());PAID_PROOFS.clear();NPC_PAID_PROOFS.clear();CALLS.remove();DEPTH.remove();}
 }

@@ -18,6 +18,8 @@ import com.huntersandgates.monarch.MonarchResearch;
 import com.huntersandgates.monarch.MonarchRetainers;
 import com.huntersandgates.monarch.MonarchFrostState;
 import com.huntersandgates.monarch.IronDefense;
+import com.huntersandgates.monarch.MonarchSovereignResistance;
+import com.huntersandgates.monarch.MonarchSovereignResistanceRules;
 import com.huntersandgates.progression.PowerMasteryEvents;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -67,6 +69,7 @@ public final class PowerRuntime {
         final MonarchFields monarchField;
         final MonarchFrostState frostState;
         final IronDefense ironDefense;
+        final MonarchSovereignResistance sovereignResistance;
         String damageType="";int repeatedHits;
         final Map<UUID,Integer> frostExposure=new HashMap<>();
         double ironReserve;
@@ -79,6 +82,7 @@ public final class PowerRuntime {
             monarchField=MonarchFields.create(actor,lease);
             frostState=MonarchFrostState.create(actor,lease);
             ironDefense=IronDefense.create(actor,lease);
+            sovereignResistance=MonarchSovereignResistance.create(actor,lease);
             ironReserve=MonarchTechniques.IRON_REBUKE.equals(lease.abilityId())?spec.number("capacity",0):-1;
         }
     }
@@ -121,6 +125,14 @@ public final class PowerRuntime {
                 &&abilityId.equals(state.lease.abilityId())&&state.level==level
                 &&level.getGameTime()<state.until&&state.lease.valid(actor));
     }
+    /** Manifestation evidence belongs to the paid transformation itself, not an adjacent summon step. */
+    public static boolean hasPaidMonarchManifestationSource(LivingEntity actor,String abilityId){
+        if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||MonarchSovereignResistanceRules.manifestation(abilityId)==null)return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.nativePaid
+                &&state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&abilityId.equals(state.lease.abilityId())
+                &&valid(actor,state,level.getGameTime()));
+    }
     /** Command research is witnessed by a paid SUMMON step, not an adjacent form or fabricated invocation. */
     public static boolean hasPaidMonarchSummonOutcomeSource(LivingEntity actor,String abilityId){
         if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)
@@ -143,6 +155,31 @@ public final class PowerRuntime {
     public static boolean ownsIronDefense(LivingEntity actor,PowerEngine.StepLease lease,IronDefense source){
         return source!=null&&ownsPaidMonarchLease(actor,lease)
                 &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.ironDefense==source);
+    }
+    /** An observed lease cannot manufacture a second resistance allowance. */
+    public static boolean ownsSovereignResistance(LivingEntity actor,PowerEngine.StepLease lease,MonarchSovereignResistance source){
+        return source!=null&&ownsPaidMonarchLease(actor,lease)
+                &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.sovereignResistance==source);
+    }
+    /** PowerOperations supplies an opaque proof of its actual accepted hostile control. */
+    public static boolean canResistAcceptedControl(PowerOperations.AcceptedControl incoming){
+        if(incoming==null||!incoming.valid())return false;
+        return ACTIVE.getOrDefault(incoming.target(),List.of()).stream().anyMatch(state->
+                state.sovereignResistance!=null&&state.sovereignResistance.canResist(incoming));
+    }
+    public static int resistAcceptedControl(PowerOperations.AcceptedControl incoming){
+        if(incoming==null||!incoming.valid())return 0;
+        for(var state:ACTIVE.getOrDefault(incoming.target(),List.of()))if(state.sovereignResistance!=null){
+            int prevented=state.sovereignResistance.resist(incoming);
+            if(prevented>0)return prevented;
+        }
+        return 0;
+    }
+    /** Read-only diagnostics for the currently paid form, never a saved or transferable balance. */
+    public static int sovereignResponsesRemaining(LivingEntity actor){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return 0;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().filter(state->state.nativePaid&&state.sovereignResistance!=null
+                &&valid(actor,state,level.getGameTime())).mapToInt(state->state.sovereignResistance.responsesRemaining()).max().orElse(0);
     }
     /** Read-only view of real live owned summon leases; untrusted tags alone never establish ownership. */
     public static List<LivingEntity> liveOwnedSummons(LivingEntity actor){
@@ -328,7 +365,8 @@ public final class PowerRuntime {
         states.add(state);
         if(Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
                 MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION,
-                MonarchTechniques.PLAGUE_DOMAIN,MonarchTechniques.VOID_DOMAIN).contains(lease.abilityId())){
+                MonarchTechniques.PLAGUE_DOMAIN,MonarchTechniques.VOID_DOMAIN).contains(lease.abilityId())
+                ||state.sovereignResistance!=null){
             NativeCastCommits.afterCommit(actor,lease,receipt->{
                 if(paid(actor,lease,receipt)&&ACTIVE.get(actor)==states&&states.contains(state)
                         &&valid(actor,state,actor.level().getGameTime())){
@@ -794,6 +832,7 @@ public final class PowerRuntime {
         if(state.protectiveIndexed){state.protectiveIndexed=false;protectiveSources=Math.max(0,protectiveSources-1);}
         if(state.frostState!=null)state.frostState.close();
         if(state.ironDefense!=null)state.ironDefense.close();
+        if(state.sovereignResistance!=null)state.sovereignResistance.close();
         PowerOperations.releaseControls(actor,state.lease);
         retireStatuses(actor,state.lease);
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);

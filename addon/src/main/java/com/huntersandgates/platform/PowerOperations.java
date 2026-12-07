@@ -38,12 +38,35 @@ public final class PowerOperations {
     private static final ResourceLocation DOMINION_CONTROL=ResourceLocation.fromNamespaceAndPath("huntersgates","sans_dominion_control");
     private record Echo(PowerCatalog.Ability ability,long until,PowerEngine.StepLease lease) {}
     private static final class Control {
-        final LivingEntity owner;final String mode;final long until;final ServerLevel level;final Vec3 anchor;final boolean noAi;final PowerEngine.StepLease lease;
+        final LivingEntity owner;final String mode;long until;final ServerLevel level;final Vec3 anchor;final boolean noAi;final PowerEngine.StepLease lease;
         final PowerEffectEntity marker;long lastPulse=-100;
         Control(LivingEntity owner,LivingEntity target,String mode,int ticks,PowerEngine.StepLease lease){
             this.owner=owner;this.mode=mode;this.level=(ServerLevel)owner.level();this.until=level.getGameTime()+ticks;this.anchor=target.position();
             this.noAi=target instanceof Mob mob&&mob.isNoAi();this.lease=lease;
             marker=Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma","soul_dominion").contains(mode)?PowerEffectEntity.soulState(owner,target,lease.abilityId(),mode,ticks):null;
+        }
+    }
+    /** Opaque read-only witness of an actual admitted control. Proposed, replaced or cancelled controls cannot spend resistance. */
+    public static final class AcceptedControl {
+        private final LivingEntity target;
+        private final Control control;
+        private AcceptedControl(LivingEntity target,Control control){this.target=target;this.control=control;}
+        public LivingEntity owner(){return control.owner;}
+        public LivingEntity target(){return target;}
+        public String mode(){return control.mode;}
+        public PowerEngine.StepLease lease(){return control.lease;}
+        public int remainingTicks(){
+            long now=control.level.getGameTime();
+            return now>=0&&control.until>now&&control.until-now<=200?(int)(control.until-now):0;
+        }
+        public boolean valid(){
+            return target.level()==control.level&&control.level.getServer().isSameThread()
+                    &&CONTROLS.get(target)==control&&!target.isRemoved()&&remainingTicks()>0
+                    &&(target instanceof Mob||!Set.of("confuse","interrupt").contains(control.mode))
+                    &&!com.huntersandgates.platform.extensions.NewControlAdmission.immune(target)
+                    &&PowerOperations.valid(target,control)
+                    &&(control.marker==null&&!Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock").contains(control.mode)
+                        ||control.marker!=null&&control.marker.isAddedToLevel()&&!control.marker.isRemoved());
         }
     }
     private static final class State {
@@ -203,6 +226,20 @@ public final class PowerOperations {
                         -SansAdvancedTechniqueRules.slow(dominionResistance(target)),net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             }
         }
+        var admitted=new AcceptedControl(target,control);
+        if(PowerRuntime.canResistAcceptedControl(admitted)){
+            if(NativeCastCommits.paidLease(owner,lease))resist(admitted);
+            else NativeCastCommits.afterCommit(owner,lease,receipt->resist(admitted));
+        }
+    }
+    private static void resist(AcceptedControl admitted){
+        if(!admitted.valid()||!NativeCastCommits.paidLease(admitted.owner(),admitted.lease()))return;
+        int prevented=PowerRuntime.resistAcceptedControl(admitted);
+        if(prevented<=0)return;
+        // No callbacks or additional admission gates occur between the finite debit and this exact original deadline change.
+        admitted.control.until-=prevented;
+        com.huntersandgates.platform.extensions.NewControlAdmission.observe(admitted.target(),admitted.control,
+                admitted.mode(),admitted.remainingTicks());
     }
     private static double dominionResistance(LivingEntity target){
         var attribute=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);

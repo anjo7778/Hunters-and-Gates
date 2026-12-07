@@ -3,9 +3,12 @@ package com.huntersandgates.families.sans.clienttest;
 import com.huntersandgates.families.sans.SansMenuNetwork;
 import com.huntersandgates.families.sans.SansQualification;
 import com.huntersandgates.families.sans.client.SansControlScreen;
+import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.test.client.extensions.FamilyClientProbe.Host;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.nbt.CompoundTag;
@@ -14,15 +17,51 @@ import net.minecraft.nbt.CompoundTag;
  * server packet. Page clicks use the actual widgets and all captures use the framebuffer. */
 final class SansMenuClientProbe {
     private static final String ID="sans_gaster_constellation",PREFIX="probe_"+ID+"_menu_";
+    // Preserve the complete pre-Monarch inventory independently of the live catalogue.
+    // Exact packet equality below additionally requires every newly registered Sans root.
+    private static final Set<String> LEGACY_ROOT_IDS=Set.of(
+            "bone_barrage","gaster_blaster","sans_absolute_dominion","sans_absolute_judgment",
+            "sans_authority","sans_autonomous_bone_manipulation","sans_battle_trance","sans_blaster_barrage",
+            "sans_blaster_dome","sans_blaster_formation","sans_blaster_shield","sans_blaster_tunnel",
+            "sans_blaster_wall","sans_blastermination","sans_blue_bones","sans_blue_soul",
+            "sans_bone_armor","sans_bone_cage","sans_bone_fortress","sans_bone_lance",
+            "sans_bone_platform","sans_bone_prison","sans_bone_spikes","sans_bone_storm",
+            "sans_bone_vortex","sans_bone_wall","sans_bone_wave","sans_causality_lock",
+            "sans_chain_shortcut","sans_concentrated_judgment","sans_counter_blaster","sans_crossfire",
+            "sans_dimensional_shortcut","sans_emergency_shortcut","sans_final_judgment","sans_gaster_armageddon",
+            "sans_gaster_colossus","sans_gaster_constellation","sans_gravity_reversal","sans_infinite_corridor",
+            "sans_instinctive_dodge","sans_judgment_domain","sans_judgment_rain","sans_karmic_retribution",
+            "sans_orange_bones","sans_orbital_blasters","sans_osteoforge","sans_phantom_step",
+            "sans_quad_blasters","sans_shortcut_anchor","sans_skeletal_cataclysm","sans_skeletal_reconstruction",
+            "sans_soul_crush","sans_soul_dominion","sans_soul_drain","sans_soul_grip",
+            "sans_soul_immobilization","sans_soul_impact","sans_soul_levitation","sans_soul_marionette",
+            "sans_soul_overdrive","sans_soul_restoration","sans_soul_slam","sans_spatial_exchange",
+            "sans_spatial_prison","sans_spatial_pursuit","sans_tracking_blasters","sans_twin_blasters","shortcut");
+    private static final Set<String> MONARCH_ROOT_IDS=Set.of("monarch_judgment_domain","monarch_judgment_manifestation");
     private SansMenuClientProbe() {}
     static void plan(Host host){
         CompoundTag[] progression={null};
-        host.serverAction("retain actual qualification before opening Sans controls",p->progression[0]=p.getData(PowerProfiles.PROGRESSION).copy());
+        var expectedRoots=new AtomicReference<Map<String,String>>(Map.of());
+        host.serverAction("retain actual qualification before opening Sans controls",p->{
+            progression[0]=p.getData(PowerProfiles.PROGRESSION).copy();
+            var roots=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans"))
+                    .collect(Collectors.toUnmodifiableMap(PowerCatalog.Ability::id,PowerCatalog.Ability::name));
+            host.check(roots.keySet().containsAll(LEGACY_ROOT_IDS)&&roots.keySet().containsAll(MONARCH_ROOT_IDS),
+                    "The original Sans roots and both Monarch techniques remain registered before native menu transport");
+            expectedRoots.set(roots);
+        });
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
                 &&screen().observedState().owner().equals(Minecraft.getInstance().player.getUUID()));
-        host.action("assert the native server supplied the full loadout",()->host.check(screen().observedState().abilities().size()==69,
-                "The production Loadout page received all 69 original and new native roots"));
+        host.action("assert the native server supplied the full loadout",()->{
+            var received=screen().observedState().abilities().stream()
+                    .collect(Collectors.toUnmodifiableMap(SansMenuNetwork.Ability::id,SansMenuNetwork.Ability::name));
+            var expected=expectedRoots.get();
+            boolean complete=received.equals(expected);
+            host.check(complete,
+                    "The production Loadout page received every registered Sans root with its exact native ID and name"
+                            + (complete?"":"; expected="+new TreeMap<>(expected)+"; received="+new TreeMap<>(received)));
+        });
         capture(host,SansControlScreen.Page.LOADOUT);
         page(host,SansControlScreen.Page.BLASTERS,"Blasters");
         host.action("assert the production Judgment button retains native qualification",()->host.check(screen().children().stream()

@@ -29,6 +29,9 @@ public final class PowerProfiles {
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> MONARCH_ROUTES=ATTACHMENTS.register(
             "monarch_routes",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
                 .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> MONARCH_ARMY_ORDERS=ATTACHMENTS.register(
+            "monarch_army_orders",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
 
     private PowerProfiles() {}
 

@@ -28,6 +28,11 @@ public final class MonarchCommands {
                 .then(Commands.literal("roster").executes(c -> roster(c.getSource())))
                 .then(Commands.literal("inspect").executes(c -> inspect(c.getSource())))
                 .then(Commands.literal("development").executes(c -> development(c.getSource())))
+                .then(Commands.literal("army").executes(c -> army(c.getSource()))
+                        .then(Commands.literal("formation").then(Commands.argument("formation", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(MonarchArmyOrderState.Formation.values())
+                                        .map(MonarchArmyOrderState.Formation::id), b))
+                                .executes(c -> formation(c.getSource(), StringArgumentType.getString(c, "formation"))))))
                 .then(Commands.literal("routes").executes(c -> routes(c.getSource()))
                         .then(Commands.literal("select").then(Commands.argument("slot",IntegerArgumentType.integer(1,4))
                                 .executes(c->{
@@ -73,13 +78,31 @@ public final class MonarchCommands {
         return 1;
     }
 
+    private static int army(CommandSourceStack source) throws CommandSyntaxException {
+        for (var line : MonarchArmyOrders.describe(source.getPlayerOrException()))
+            source.sendSuccess(() -> Component.literal(line), false);
+        return 1;
+    }
+
+    private static int formation(CommandSourceStack source, String requested) throws CommandSyntaxException {
+        final MonarchArmyOrderState.Formation selected;
+        try { selected = MonarchArmyOrderState.Formation.valueOf(requested.toUpperCase(Locale.ROOT)); }
+        catch (IllegalArgumentException unknown) {
+            source.sendFailure(Component.literal("Choose an army formation: auto, assault or guard."));
+            return 0;
+        }
+        var denial = MonarchArmyOrders.select(source.getPlayerOrException(), selected);
+        if (denial.isPresent()) { source.sendFailure(Component.literal(denial.get())); return 0; }
+        return army(source);
+    }
+
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         var player = source.getPlayerOrException();
         var monarch = MonarchNativeAccess.definition(player);
         source.sendSuccess(() -> Component.literal(monarch.map(d -> d.name() + " lineage. Native level: " + NativeHunterAccess.level(player)
                 + ". Authority, trial stages and abilities retain their earned requirements.")
                 .orElse("No registered Monarch lineage. Complete the native Job Change requirements and your power's trial before selection.")), false);
-        source.sendSuccess(() -> Component.literal("Use /huntermonarch development, /huntermonarch roster, /huntermonarch selection, /huntermonarch inspect or /huntermonarch world."), false);
+        source.sendSuccess(() -> Component.literal("Use /huntermonarch development, /huntermonarch army, /huntermonarch roster, /huntermonarch selection, /huntermonarch inspect or /huntermonarch world."), false);
         return 1;
     }
 

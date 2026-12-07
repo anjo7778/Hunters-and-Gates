@@ -1,6 +1,5 @@
 package com.huntersandgates.test;
 
-import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.MonarchRetainers;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
@@ -28,6 +27,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -50,6 +50,7 @@ public final class NativeSocietyShadowArmyGameTests {
         PowerCatalog.Ability ability;
         PvpBatchFixture.Registration registration;
         List<LivingEntity> current = List.of();
+        LivingEntity recoveryOpponent;
         Vec3 origin;
         long castTick = -1;
         int casts, round;
@@ -73,12 +74,21 @@ public final class NativeSocietyShadowArmyGameTests {
                 fixture.hunter.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
                 fixture.hunter.setHealth(1024);
                 origin = helper.absoluteVec(new Vec3(12.5, 2, 12.5));
+                // A physical pen separates the summoner's ordinary melee from
+                // these deliberately fragile opponents. Native AI and collision
+                // remain active; nobody is held in place by per-tick teleports.
+                for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+                    helper.setBlock(new BlockPos(12 + x, 1, 12 + z), Blocks.STONE);
+                    if (x != 0 || z != 0) helper.setBlock(new BlockPos(12 + x, 2, 12 + z), Blocks.OAK_FENCE);
+                }
                 fixture.hunter.setPos(origin); fixture.hunter.setDeltaMovement(Vec3.ZERO);
-                fixture.target.setPos(origin.add(0, 0, 20)); fixture.target.setDeltaMovement(Vec3.ZERO);
+                // Qualification has finished. Leaving this unrelated hostile
+                // nearby creates a second native fight during encounter breaks.
+                fixture.target.discard(); fixture.hunter.setTarget(null);
                 profile.presenceX = origin.x; profile.presenceY = origin.y; profile.presenceZ = origin.z;
                 ((NativeSocietyCombatGameTests.Fixture) fixture.nativeFixture).observer().player.connection
-                        .teleport(origin.x, origin.y, origin.z - 3, 0, 0);
-                for (var position : List.of(origin, origin.add(0, 0, 20), origin.add(8, 0, 8))) {
+                        .teleport(origin.x, origin.y, origin.z - 6, 0, 0);
+                for (var position : List.of(origin, origin.add(6, 0, 3), origin.add(8, 0, 8))) {
                     var chunk = new ChunkPos(BlockPos.containing(position));
                     if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) {
                         helper.getLevel().setChunkForced(chunk.x, chunk.z, true); forced.add(chunk);
@@ -117,26 +127,31 @@ public final class NativeSocietyShadowArmyGameTests {
             var restored = SocietyHunterProfile.load(profile.save());
             helper.assertTrue(state().equals(((NativeGrowthCarrier) (Object) restored).hg$getMonarch()),
                     "The real Society serializer preserves earned Command, general, Legion, provenance and service receipts");
-            fixture.target.setPos(origin.add(0, 0, 5));
-            fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024); fixture.target.setHealth(1024);
-            helper.assertTrue(fixture.prepareForAbility(ability), "A seventh cast uses an actual reacquired native target");
+            recoveryOpponent = hostile(origin.add(5.4, 0, 0), 1024);
+            helper.assertTrue(fixture.prepareForAbility(ability, recoveryOpponent),
+                    "A seventh cast uses a new real native hostile instead of a target lost in an earlier encounter");
             cast(); finalDeployment = true;
         }
         void beginWave() {
             var created = new ArrayList<LivingEntity>();
             for (int i = 0; i < 4; i++) {
-                var target = EntityType.HUSK.create(helper.getLevel());
-                helper.assertTrue(target != null, "Real hostile encounter bodies can be created");
-                target.setPos(origin.add((i - 1.5) * 1.2, 0, 3.4));
-                target.setNoAi(true); target.setNoGravity(true);
-                target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
-                target.setHealth(1); // Authored fragile hostile setup, never an award, health reset or paid-source substitute.
-                helper.assertTrue(helper.getLevel().addFreshEntity(target), "Every eligible opponent enters the real level before combat");
-                created.add(target); waves.add(target);
+                // All four are outside the summoner's melee reach and on the
+                // open side of the pen for the real retainer movement owner.
+                created.add(hostile(origin.add(5.4, 0, (i - 1.5) * 1.2), 1));
             }
             current = List.copyOf(created);
             helper.assertTrue(fixture.prepareForAbility(ability, current.getFirst()), "Each new encounter reacquires an eligible native target without resource resets");
             cast(); fighting = true;
+        }
+        LivingEntity hostile(Vec3 position, float health) {
+            var target = EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(target != null, "Real hostile encounter bodies can be created");
+            target.setPos(position); target.setNoAi(true); target.setNoGravity(true);
+            target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+            if (health > target.getMaxHealth()) target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
+            target.setHealth(health); // Authored setup only; no later health reset or fabricated paid outcome.
+            helper.assertTrue(helper.getLevel().addFreshEntity(target), "Every eligible opponent enters the real level before combat");
+            waves.add(target); return target;
         }
         void cast() {
             int before = fixture.fatigue();
@@ -151,7 +166,8 @@ public final class NativeSocietyShadowArmyGameTests {
                     "A new genuine paid Legion cast deploys six distinct live bodies, rather than only enlarging an archive");
             var general = bodies.stream().filter(b -> b.getName().getString().startsWith("General ")).findFirst().orElseThrow();
             var record = state().army().general(); var provenance = state().retainers();
-            helper.assertTrue(NativeHunterAccess.hurt(fixture.target, general, 2048), "Actual attributed native damage defeats the deployed general");
+            helper.assertTrue(general.hurt(recoveryOpponent.damageSources().mobAttack(recoveryOpponent), 2048),
+                    "Actual hostile mob damage defeats the deployed general without treating the Husk as a Hunter caster");
             long now = helper.getLevel().getServer().overworld().getGameTime();
             helper.assertTrue(general.isRemoved() && state().army().recovering(record, now)
                             && state().army().recovery().stream().anyMatch(r -> r.retainer().equals(record) && r.until() == now + 300)
@@ -173,6 +189,9 @@ public final class NativeSocietyShadowArmyGameTests {
         String diagnostics() {
             return "round=" + round + " casts=" + casts + " fatigue=" + fixture.fatigue()
                     + " army=" + state().army() + " live=" + PowerRuntime.liveOwnedSummons(fixture.hunter).size()
+                    + " opponents=" + current.stream().map(target -> target.getUUID() + ":alive=" + target.isAlive()
+                            + ",removed=" + target.isRemoved() + ",distance=" + fixture.hunter.distanceTo(target)
+                            + ",lastAttacker=" + (target.getLastHurtByMob() == null ? "none" : target.getLastHurtByMob().getType())).toList()
                     + " " + fixture.diagnostic(ability.id());
         }
         void guard(Runnable action) {

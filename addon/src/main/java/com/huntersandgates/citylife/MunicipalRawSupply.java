@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.Item;
@@ -45,15 +46,6 @@ final class MunicipalRawSupply {
     }
     static int count(List<ItemStack> stock,Item item){
         return stock.stream().filter(s->MunicipalRepairSupply.matches(s,item)).mapToInt(ItemStack::getCount).sum();
-    }
-    private static boolean remove(List<ItemStack> stock,Item item,int amount){
-        if(amount<0||count(stock,item)<amount)return false;
-        for(int i=0;i<stock.size()&&amount>0;i++){
-            var s=stock.get(i);if(!MunicipalRepairSupply.matches(s,item))continue;
-            int n=Math.min(amount,s.getCount());amount-=n;
-            stock.set(i,n==s.getCount()?ItemStack.EMPTY:s.copyWithCount(s.getCount()-n));
-        }
-        return true;
     }
     static boolean insert(List<ItemStack> stock,ItemStack incoming){
         if(incoming.isEmpty()||incoming.getCount()>incoming.getMaxStackSize())return false;
@@ -176,31 +168,140 @@ final class MunicipalRawSupply {
                 &&company!=null&&company.employees.contains(worker.id)&&CityRepairCrew.incidentFree(state,worker)
                 &&level.hasChunkAt(d.position())&&level.getBlockState(d.position()).isAir()&&level.getBlockEntity(d.position())==null;
     }
+    private static List<ItemStack> inventory(Container container){
+        var result=new ArrayList<ItemStack>();
+        for(int i=0;i<container.getContainerSize();i++)result.add(container.getItem(i).copy());
+        return result;
+    }
+    private static boolean sameInventory(Container container,List<ItemStack> expected){
+        if(container.getContainerSize()!=expected.size())return false;
+        for(int i=0;i<expected.size();i++)if(!ItemStack.matches(container.getItem(i),expected.get(i)))return false;
+        return true;
+    }
+    private static boolean ownsMachine(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                       BarrelBlockEntity barrel,FurnaceBlockEntity machine){
+        return MunicipalRepairSupply.storage(level,state,source)==barrel&&furnace(level,source)==machine;
+    }
+    /** Only an exact reserved source plus an entirely unchanged destination
+     * can be refunded. A completed or foreign write never recreates its input. */
+    private static void refundMachineTransfer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                               BarrelBlockEntity barrel,FurnaceBlockEntity machine,Container from,int slot,
+                                               ItemStack original,List<ItemStack> reservedStock,List<ItemStack> reservedMachine){
+        if(ownsMachine(level,state,source,barrel,machine)&&unchanged(barrel,reservedStock)
+                &&sameInventory(machine,reservedMachine))from.setItem(slot,original.copy());
+    }
+    /** One native slot changes custody at a time. Reserve its actual source
+     * before publishing the destination, including callbacks from furnace
+     * recipe lookup and container notifications. No timer or recipe executes
+     * here; the ordinary furnace remains the sole smelting owner. */
+    private static boolean machineTransfer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                            BarrelBlockEntity barrel,FurnaceBlockEntity machine,
+                                            boolean intoMachine,int fromSlot,int toSlot,int maximum){
+        if(!state.reconstructionCommit||!ownsMachine(level,state,source,barrel,machine))return false;
+        var stockBefore=snapshot(barrel);var machineBefore=inventory(machine);
+        Container from=intoMachine?barrel:machine,to=intoMachine?machine:barrel;
+        var fromBefore=(intoMachine?stockBefore:machineBefore).get(fromSlot);
+        var toBefore=(intoMachine?machineBefore:stockBefore).get(toSlot);
+        if(fromBefore.isEmpty()||fromBefore.getCount()>fromBefore.getMaxStackSize()
+                ||!toBefore.isEmpty()&&!ItemStack.isSameItemSameComponents(fromBefore,toBefore))return false;
+        int amount=Math.min(Math.min(maximum,fromBefore.getCount()),
+                Math.min(to.getMaxStackSize(fromBefore),fromBefore.getMaxStackSize())-toBefore.getCount());
+        if(amount<=0)return false;
+        var remaining=fromBefore.getCount()==amount?ItemStack.EMPTY:fromBefore.copyWithCount(fromBefore.getCount()-amount);
+        var received=fromBefore.copyWithCount(toBefore.getCount()+amount);
+        var stockReserved=new ArrayList<>(stockBefore);var machineReserved=new ArrayList<>(machineBefore);
+        (intoMachine?stockReserved:machineReserved).set(fromSlot,remaining);
+        var stockAfter=new ArrayList<>(stockReserved);var machineAfter=new ArrayList<>(machineReserved);
+        (intoMachine?machineAfter:stockAfter).set(toSlot,received);
+        Throwable pending=null;boolean reservationAttempted=false;
+        try{
+            if(!ownsMachine(level,state,source,barrel,machine)||!unchanged(barrel,stockBefore)
+                    ||!sameInventory(machine,machineBefore))return false;
+            reservationAttempted=true;
+            from.setItem(fromSlot,remaining.copy());
+            if(!ownsMachine(level,state,source,barrel,machine)||!unchanged(barrel,stockReserved)
+                    ||!sameInventory(machine,machineReserved))return false;
+            to.setItem(toSlot,received.copy());
+            if(ownsMachine(level,state,source,barrel,machine)&&unchanged(barrel,stockAfter)
+                    &&sameInventory(machine,machineAfter))return true;
+            refundMachineTransfer(level,state,source,barrel,machine,from,fromSlot,fromBefore,stockReserved,machineReserved);
+            return false;
+        }catch(RuntimeException|Error failure){
+            pending=failure;
+            try{if(reservationAttempted)refundMachineTransfer(level,state,source,barrel,machine,from,fromSlot,fromBefore,stockReserved,machineReserved);}
+            catch(RuntimeException|Error rollback){failure.addSuppressed(rollback);}
+            throw failure;
+        }finally{
+            // Furnace output/fuel setters do not mark their owner dirty.
+            // Preserve both native owners even when a notification threw.
+            try{
+                try{barrel.setChanged();}
+                catch(RuntimeException|Error dirty){if(pending!=null)pending.addSuppressed(dirty);else{pending=dirty;throw dirty;}}
+            }finally{
+                try{machine.setChanged();}
+                catch(RuntimeException|Error dirty){if(pending!=null)pending.addSuppressed(dirty);else throw dirty;}
+            }
+        }
+    }
+    private static int firstSlot(List<ItemStack> stock,Item item){
+        for(int i=0;i<stock.size();i++)if(MunicipalRepairSupply.matches(stock.get(i),item))return i;
+        return -1;
+    }
+    private static int receiveSlot(List<ItemStack> stock,ItemStack output){
+        for(int i=0;i<stock.size();i++){
+            var current=stock.get(i);
+            if(ItemStack.isSameItemSameComponents(current,output)&&current.getCount()<current.getMaxStackSize())return i;
+        }
+        for(int i=0;i<stock.size();i++)if(stock.get(i).isEmpty())return i;
+        return -1;
+    }
     /** Native furnace owns burn time, recipe execution and stored output.
-     * Do not set cook progress, spawn an ingot or claim absent output. */
+     * The same reconstruction guard covers all callback-capable reads and
+     * both directions of the existing native inventory transfer. */
     private static boolean furnaceWork(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task){
+        if(state.reconstructionCommit||!level.getServer().isSameThread())return false;
+        state.reconstructionCommit=true;
+        try{return furnaceWorkGuarded(level,state,source,task);}
+        finally{
+            try{state.changed();SocietyServices.changed(level.getServer());}
+            finally{state.reconstructionCommit=false;}
+        }
+    }
+    private static boolean furnaceWorkGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task){
         var barrel=MunicipalRepairSupply.storage(level,state,source);var f=furnace(level,source);
         if(barrel==null||f==null||!safeMachine(level,f))return false;
-        var before=snapshot(barrel);var after=new ArrayList<>(before);
+        var before=snapshot(barrel);
         var input=f.getItem(0).copy();var fuel=f.getItem(1).copy();var output=f.getItem(2).copy();
         if(!output.isEmpty()){
-            if(!insert(after,output)||!unchanged(barrel,before)||!ItemStack.matches(f.getItem(2),output))return false;
-            commit(barrel,before,after);f.setItem(2,ItemStack.EMPTY);f.setChanged();
+            // Keep the original full-output capacity admission. Each partial
+            // stack takes custody separately, leaving any uncollected result
+            // in the actual furnace if a callback interrupts this operation.
+            if(!insert(new ArrayList<>(before),output))return false;
+            for(int n=0;n<barrel.getContainerSize()&&!f.getItem(2).isEmpty();n++){
+                var remaining=f.getItem(2).copy();
+                if(!ItemStack.isSameItemSameComponents(remaining,output))return false;
+                int slot=receiveSlot(snapshot(barrel),remaining);
+                if(slot<0||!machineTransfer(level,state,source,barrel,f,false,2,slot,remaining.getCount()))return false;
+            }
+            if(!f.getItem(2).isEmpty())return false;
         }else{
             boolean lit=level.getBlockState(task.position()).getValue(AbstractFurnaceBlock.LIT);
             boolean addFuel=!lit&&fuel.isEmpty();
             int load=input.isEmpty()?Math.min(Math.min(8,task.need()),count(before,task.raw())):0;
             if(load==0&&input.isEmpty()||load>0&&!recipe(level,task.raw()))return false;
             if(!addFuel&&load==0)return false; // Native cooking is already underway.
-            if(addFuel&&!remove(after,Items.COAL,1))return false;
-            if(load>0&&!remove(after,task.raw(),load))return false;
-            if(!unchanged(barrel,before)||!ItemStack.matches(f.getItem(0),input)||!ItemStack.matches(f.getItem(1),fuel))return false;
-            commit(barrel,before,after);
-            if(load>0)f.setItem(0,new ItemStack(task.raw(),load));
-            if(addFuel)f.setItem(1,new ItemStack(Items.COAL));
-            f.setChanged();
+            int fuelSlot=firstSlot(before,Items.COAL),rawSlot=firstSlot(before,task.raw());
+            if(addFuel&&fuelSlot<0||load>0&&rawSlot<0)return false;
+            int remaining=load;
+            for(int slot=0;slot<before.size()&&remaining>0;slot++)if(MunicipalRepairSupply.matches(before.get(slot),task.raw())){
+                int amount=Math.min(remaining,before.get(slot).getCount());
+                if(!machineTransfer(level,state,source,barrel,f,true,slot,0,amount))return false;
+                remaining-=amount;
+            }
+            if(remaining>0)return false;
+            if(addFuel&&!machineTransfer(level,state,source,barrel,f,true,fuelSlot,1,1))return false;
         }
-        state.changed();SocietyServices.changed(level.getServer());return true;
+        barrel.setChanged();f.setChanged();return true;
     }
     /** Actual native loot, exact tool wear, bounded original cell receipt. A
      * plain borrowed stock tool loses one durability; no artificial item grant. */

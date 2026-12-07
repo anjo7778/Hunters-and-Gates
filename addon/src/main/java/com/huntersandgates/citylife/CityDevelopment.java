@@ -190,6 +190,11 @@ public final class CityDevelopment {
         if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString()))return true;
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,step.position())){
+            // Keep an actual jump under native movement ownership. A body
+            // already stationary on supported ground also admits the
+            // existing positioned component before its first physics tick.
+            if(!body.onGround()&&(Math.abs(body.getY()-body.getBlockY())>=.01||body.getDeltaMovement().lengthSqr()!=0
+                    ||!CityLifeService.safeSpawn(level,body.blockPosition(),body)))return true;
             body.getNavigation().stop();body.getLookControl().setLookAt(step.position().getX()+.5,step.position().getY()+.5,step.position().getZ()+.5);
             long tick=level.getGameTime();var company=state.business(source.id());
             if(tick<=p.lastBuildTick||p.lastBuildTick>=0&&tick-p.lastBuildTick<20||company.cash>=CityLifeState.MAX_MONEY
@@ -244,6 +249,9 @@ public final class CityDevelopment {
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
     }
     private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        // Native ground navigation cannot update a path during a jump. A
+        // temporary null query must not retire an already committed route.
+        if(!body.onGround())return;
         BlockPos best=workStance(level,body,target,block);
         if(best!=null){
             // A native reachability query updates its cached target, but does
@@ -252,6 +260,11 @@ public final class CityDevelopment {
             var path=body.getNavigation().getPath();
             if(path!=null&&!path.getTarget().equals(best))body.getNavigation().stop();
             HunterCityTravel.navigateTransit(level,body,best,WORK_ARRIVAL_RADIUS);
+            // The travel owner may perform another native query. Admit only
+            // its actual installed path, after its original traffic and
+            // loaded-terrain guards have run on this same server thread.
+            var installed=body.getNavigation().getPath();
+            if(installed!=null&&!supportedPath(level,body,installed))body.getNavigation().stop();
         }else body.getNavigation().stop();
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
@@ -262,6 +275,7 @@ public final class CityDevelopment {
         // positioned on supported ground before its first physics tick.
         if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
                 &&attended)return feet;
+        if(!body.onGround())return null;
         var candidates=new ArrayList<BlockPos>();
         // Corner work can be attended from an interior diagonal floor even
         // when the cardinal lines contain walls or exterior forecourts.
@@ -285,9 +299,19 @@ public final class CityDevelopment {
             // stairs. Partial native paths cannot authorize that work stance.
             var path=body.getNavigation().createPath(pos,0);
             if(path!=null&&path.canReach()&&path.getTarget().equals(pos)&&path.getEndNode()!=null
-                    &&path.getEndNode().asBlockPos().equals(pos))return pos;
+                    &&path.getEndNode().asBlockPos().equals(pos)&&supportedPath(level,body,path))return pos;
         }
         return null;
+    }
+    private static boolean supportedPath(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        // Native pathfinding permits a jump onto a narrow iron-bar post.
+        // Work travel requires the same supported, clear body at each active node
+        // that its destination requires; no substitute terrain is created.
+        // Keep the current transition's predecessor, but do not let retired
+        // nodes behind the body hold a route after later construction there.
+        for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++)
+            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body))return false;
+        return true;
     }
     static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
         var p=state==null?null:state.development;if(p==null||p.commissioned||!p.supplier.equals(source.id()))return 0;

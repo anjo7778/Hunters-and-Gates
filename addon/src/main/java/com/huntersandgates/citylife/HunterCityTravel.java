@@ -244,14 +244,33 @@ public final class HunterCityTravel {
         // node through ordinary MoveControl and native collision physics.
         if(precise&&navigation.isDone()&&path!=null&&path.canReach()&&path.getTarget().equals(boarding)
                 &&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(boarding)
-                &&actor.onGround()&&Math.abs(actor.getY()-destination.y)<.01&&actor.distanceToSqr(destination)<=1
-                &&level.noCollision(actor,actor.getBoundingBox().expandTowards(destination.subtract(actor.position())))){
+                &&actor.onGround()&&actor.distanceToSqr(destination)<=1
+                &&preciseFinishingClear(level,actor,boarding,destination)){
             actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return;
         }
         if(navigation.isDone()||level.getGameTime()%10==0){
             if(precise)navigation.moveTo(destination.x,destination.y,destination.z,0,1.05);
             else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
         }
+    }
+    /** Preserve the original same-height centering. A construction villager
+     * can also finish a retired exact floor node from a shallow (one-eighth
+     * block) native support edge inside that same block. Sweep horizontally
+     * at the current height, then down at the destination: the combined
+     * downward bounding box would include the supporting edge underneath
+     * the departing body. Ordinary gravity and collision still move it. */
+    private static boolean preciseFinishingClear(ServerLevel level,net.minecraft.world.entity.Mob actor,
+                                                 BlockPos boarding,Vec3 destination){
+        Vec3 delta=destination.subtract(actor.position());
+        var box=actor.getBoundingBox();
+        if(Math.abs(delta.y)<.01)return level.noCollision(actor,box.expandTowards(delta));
+        if(!(actor instanceof net.minecraft.world.entity.npc.Villager)
+                ||delta.y>=0||delta.y<-.126||actor.getBlockX()!=boarding.getX()||actor.getBlockZ()!=boarding.getZ()
+                ||!CityLifeService.safeSpawn(level,boarding,actor))return false;
+        var horizontal=box.expandTowards(delta.x,0,delta.z);
+        var descent=box.move(delta.x,0,delta.z).expandTowards(0,delta.y,0);
+        return level.noCollision(actor,horizontal)&&level.noCollision(actor,descent)
+                &&!level.containsAnyLiquid(horizontal)&&!level.containsAnyLiquid(descent);
     }
     static HunterEntity view(ServerLevel level,SocietyHunterProfile profile,HunterJourney journey){
         Entity existing=profile.presenceEntityId==null?null:level.getEntity(profile.presenceEntityId);

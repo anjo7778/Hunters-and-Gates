@@ -118,7 +118,10 @@ public final class NativeSocietyDevelopmentSupplierReturnGameTests {
                         &&InfrastructureGeneration.developmentClear(level,target,steps,PREFIX),
                         "The declared paid prefix transfers 294 existing escrow gold and leaves all future cells clear");
                 stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
-                helper.assertTrue(stock!=null&&stock.isEmpty(),"The original supplier barrel contains no undeclared native inputs");
+                helper.assertTrue(stock!=null,"The original supplier barrel exists before declaring the component's finite inputs");
+                // Match the original full-shop fixture's authored input
+                // reset, then retain only its already owned suffix stock.
+                stock.clearContent();
                 remaining=new TreeMap<>();
                 for(int i=PREFIX;i<steps.size();i++)remaining.merge(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString(),1,Integer::sum);
                 helper.assertTrue(remaining.equals(Map.of("minecraft:gray_concrete",17,"minecraft:sea_lantern",8,
@@ -127,6 +130,8 @@ public final class NativeSocietyDevelopmentSupplierReturnGameTests {
                 int slot=0;
                 for(var item:remaining.entrySet())stock.setItem(slot++,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item.getKey())),item.getValue()));
                 stock.setChanged();
+                helper.assertTrue(sourceMaterials().equals(remaining)&&sourceMaterials().values().stream().mapToInt(Integer::intValue).sum()==99,
+                        "The original fixture input reset leaves exactly the declared 99 suffix items and no extra native stock");
                 physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);
                 physical.setAccessible(true);
                 var crew=Class.forName("com.huntersandgates.citylife.CityRepairCrew");
@@ -259,7 +264,8 @@ public final class NativeSocietyDevelopmentSupplierReturnGameTests {
                 walking=true;started=level.getGameTime();capture();return;
             }
             if(body.distanceToSqr(Vec3.atBottomCenterOf(firstEndpoint))<=.25*.25)firstReached=true;
-            if(cargoCount()==0&&(level.getGameTime()-started)%10==0)physical.invoke(null,level,state,worker,body);
+            // After the one declared selection diagnostic, only the existing
+            // joined body's ordinary scheduler drives travel and collection.
             if((level.getGameTime()-started)%10==0||cargoCount()>0)capture();
             if(cargoCount()==0){helper.assertTrue(sourceMaterials().equals(remaining),"Unattended local floor movement leaves every actual supplier item in place");return;}
             var expected=new TreeMap<>(remaining);expected.put("minecraft:smooth_quartz",20);

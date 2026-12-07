@@ -52,6 +52,17 @@ def make_jar(extra=None, metadata=METADATA, bytecode=CLASS):
     return stream.getvalue()
 
 
+def make_sized_jar(size, extra=None):
+    contents = dict(extra or {})
+    padding = "assets/huntersgates/size-boundary.bin"
+    contents[padding] = b""
+    overhead = len(make_jar(contents))
+    if size < overhead:
+        raise ValueError("Requested size cannot contain the addon fixture.")
+    contents[padding] = b"\0" * (size - overhead)
+    return make_jar(contents)
+
+
 class FakeGitHub:
     """In-memory release API: tests never contact GitHub or publish anything."""
     def __init__(self):
@@ -150,6 +161,55 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
+
+    def test_exact_24_mib_addon_survives_inspection_and_bundle_roundtrip(self):
+        self.jar = make_sized_jar(24 * 1024 * 1024)
+        self.assertEqual(len(self.jar), 24 * 1024 * 1024)
+        release.inspect_jar(self.jar, VERSION)
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        record, jar, checksums = self.packaged()
+        self.assertEqual(jar, self.jar)
+        self.assertEqual(record["size"], 24 * 1024 * 1024)
+        self.assertEqual(record["sha256"], release.digest(self.jar))
+        self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
+
+    def test_empty_and_one_byte_over_24_mib_addons_are_rejected(self):
+        for label, data in (("empty", b""), ("one byte over", make_sized_jar(24 * 1024 * 1024 + 1))):
+            with self.subTest(case=label), self.assertRaisesRegex(release.ReleaseError, "Unexpected addon JAR size"):
+                release.inspect_jar(data, VERSION)
+
+    def test_compressed_archive_still_rejects_more_than_100_mib_expanded(self):
+        stream = io.BytesIO(make_jar())
+        with zipfile.ZipFile(stream, "a", compression=zipfile.ZIP_DEFLATED) as jar:
+            with jar.open("assets/huntersgates/expanded-size.bin", "w") as payload:
+                chunk = b"\0" * (1024 * 1024)
+                for _ in range(100):
+                    payload.write(chunk)
+                payload.write(b"\0")
+        data = stream.getvalue()
+        self.assertLess(len(data), 24 * 1024 * 1024)
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            self.assertGreater(sum(entry.file_size for entry in jar.infolist()), 100 * 1024 * 1024)
+        with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
+            release.inspect_jar(data, VERSION)
+
+    def test_archive_still_rejects_more_than_10000_entries(self):
+        data = make_jar({f"assets/huntersgates/count/{index}.txt": b"" for index in range(9999)})
+        self.assertLess(len(data), 24 * 1024 * 1024)
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            self.assertEqual(len(jar.infolist()), 10001)
+        with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
+            release.inspect_jar(data, VERSION)
+
+    def test_above_old_size_limit_still_rejects_foreign_test_and_nested_payloads(self):
+        for name, message in (
+                ("net/foreign/Vendor.class", "test or third-party classes"),
+                ("com/huntersandgates/test/Fixture.class", "test or third-party classes"),
+                ("META-INF/jarjar/extra.jar", "unexpected bundled file")):
+            data = make_sized_jar(20 * 1024 * 1024 + 1, {name: CLASS})
+            self.assertEqual(len(data), 20 * 1024 * 1024 + 1)
+            with self.subTest(name=name), self.assertRaisesRegex(release.ReleaseError, message):
+                release.inspect_jar(data, VERSION)
 
     def test_exact_native_landmark_group_survives_package_and_bundle_verification(self):
         name = "huntersgates.dungeons.mixins.json"

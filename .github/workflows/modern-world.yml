@@ -23,7 +23,9 @@ jobs:
   native-modern:
     if: ${{ !inputs.journeys_only }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # Both original native suites and both profile-isolation checks run in
+    # sequence. Leave host time for restoration; native test budgets stay fixed.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:

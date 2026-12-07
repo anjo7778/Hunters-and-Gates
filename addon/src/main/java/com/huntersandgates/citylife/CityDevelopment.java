@@ -602,9 +602,31 @@ public final class CityDevelopment {
         // that its destination requires; no substitute terrain is created.
         // Keep the current transition's predecessor, but do not let retired
         // nodes behind the body hold a route after later construction there.
-        for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++)
-            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)
-                    &&(i!=0||!occupiedPathStart(level,body,path)))return false;
+        boolean occupiedStart=false;
+        for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++){
+            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)){
+                if(i!=0||!occupiedPathStart(level,body,path))return false;
+                occupiedStart=true;
+            }
+        }
+        // Two clear native door nodes can still be separated by an open
+        // panel. Reject that blocked cardinal translation so the existing
+        // stance owner can reconsider its retained endpoint. Diagonal native
+        // sliding and height changes keep their original admission rules.
+        for(int i=Math.max(1,path.getNextNodeIndex());i<path.getNodeCount();i++){
+            var from=path.getNode(i-1).asBlockPos();var to=path.getNode(i).asBlockPos();
+            int dx=to.getX()-from.getX(),dz=to.getZ()-from.getZ();
+            if(from.getY()!=to.getY()||Math.abs(dx)+Math.abs(dz)!=1)continue;
+            // The actual first departure may be above its nominal node,
+            // including an already admitted bed or stair contact. Do not
+            // project that body down into its supporting native collision.
+            if(i==1&&(occupiedStart||Math.abs(body.getY()-from.getY())>=.01))continue;
+            var swept=bodyBoxAt(body,from).expandTowards(dx,0,dz);
+            for(int x=Math.floorDiv((int)Math.floor(swept.minX),16);x<=Math.floorDiv((int)Math.floor(swept.maxX),16);x++)
+                for(int z=Math.floorDiv((int)Math.floor(swept.minZ),16);z<=Math.floorDiv((int)Math.floor(swept.maxZ),16);z++)
+                    if(!level.hasChunk(x,z))return false;
+            if(!level.noCollision(body,swept))return false;
+        }
         return true;
     }
     /** Native navigation may choose a stair corner already supporting this

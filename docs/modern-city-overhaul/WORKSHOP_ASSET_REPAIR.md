@@ -524,3 +524,43 @@ journey or new native process restart. No fresh compilation or native
 qualification is claimed. Destroyed storage still requires the existing
 real player contribution; NPC upstream sourcing and freight remain separate.
 Parent branches, main, active pack and existing saves are unchanged.
+
+## Finite source reservoir production — successor review
+
+Stacked on exact PR #280 head `2d5116a5ba470ecc95783dc5c57c8dcea6e7c728`.
+At inspection all fourteen focused cases for that predecessor were still
+queued; no new baseline qualification is claimed.
+
+The canonical current missing original source water vessel in the workshop
+asset policy can now use the already registered native seven-iron cauldron
+recipe at the surviving original bench. Finished stock wins. The same
+existing worker reservation, local stock and guarded recipe commit apply.
+If the recipe is short of iron, the prospective output and exact input
+capacity must be feasible before the original finite ore/furnace owner
+can be requested. Native tools, finite ore cells and loot receipts, coal,
+furnace storage, real cooking time and attendance remain authoritative.
+The transient mining demand includes the exact original job and cursor.
+No self-delivery sale, cargo, synthetic water, new currency, worker,
+inventory, persisted plan or mining scheduler is added. One native dry
+vessel is later consumed by the existing paid placement. Native weather
+and existing reservoir behavior own its actual future water contents.
+No source repair may inspect future records or assume remote stock exists.
+
+Ordinary free crew is reserved first. A settled idle-handed development
+engineer may yield under the existing exact handover only when finished
+stock or the complete direct recipe is ready, not for speculative ore
+work. Older saved supplier policies retain the original contract.
+No intake quote scope or price is changed.
+
+Two additional focused native components cover the seven-ingot recipe,
+modified and insufficient stock, absence of physical attendance,
+intermediate Society decoding, dry reconstruction and replay refusal; and
+the actual raw iron/coal transfer into the native furnace with one declared
+native cooking-start callback and no immediate ingot, repair or payment.
+The latter is a component check of the new local admission, not proof of
+elapsed cooking, extraction, or a naturally traveled recovery. The prior
+elapsed-water native mining/cooking test and all fourteen focused cases
+remain required. Fresh compilation and native qualification are pending.
+Destroyed storage still requires the existing real player contribution.
+Regional procurement and complete autonomous disaster recovery remain
+unimplemented; no parent, main, installed pack or player save is changed.

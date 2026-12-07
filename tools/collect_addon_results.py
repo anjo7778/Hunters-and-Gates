@@ -33,6 +33,7 @@ SOCIETY_TESTS = {
     "city_development_supplier_return": "NativeSocietyDevelopmentSupplierReturnGameTests",
     "city_development_raised_origin": "NativeSocietyDevelopmentRaisedOriginGameTests",
     "city_development_occupied_cell": "NativeSocietyDevelopmentOccupiedCellGameTests",
+    "city_development_occupied_bar": "NativeSocietyDevelopmentOccupiedBarGameTests",
     "city_service_discovery": "NativeSocietyCityServiceDiscoveryGameTests",
     "workshop_pickup": "NativeSocietyWorkshopPickupGameTests",
     "city_property_exit": "NativeSocietyPropertyExitGameTests",

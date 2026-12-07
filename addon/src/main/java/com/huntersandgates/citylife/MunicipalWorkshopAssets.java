@@ -97,8 +97,10 @@ final class MunicipalWorkshopAssets {
                 ||state.publicBalance(source.countryId())<1)return null;
         var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
         var original=CityReconstruction.restore(record);var required=required(source,position,original);
-        return required!=null&&MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
+        return required!=null
                 &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
+                &&(MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
+                    ||MunicipalRepairProduction.workshopHardwareReadyForHandover(level,state,job,source))
                 ?source:null;
     }
     /** A lost recorded terminal can be behind other original damage in

@@ -245,13 +245,22 @@ final class MunicipalRepairProduction {
                                               InfrastructurePlan.Facility source){
         return !state.reconstructionCommit&&workshopHardwareBatch(level,state,job,source)!=null;
     }
-    /** Called from the bounded reconstruction pass. Reserve the original
-     * local engineer, never create a new worker or carry stock to itself. */
+    /** The existing handover owner can inspect the same complete finite
+     * production path inside reconstruction's guarded reservation pass. */
+    static boolean workshopHardwareReadyForHandover(ServerLevel level,CityLifeState state,RepairJob job,
+                                                     InfrastructurePlan.Facility source){
+        return state.reconstructionCommit&&workshopHardwareBatch(level,state,job,source)!=null;
+    }
+    /** Reserve ordinary free crew first. Only when unavailable may the
+     * existing development owner yield its idle-handed local engineer.
+     * No stock or work credit changes during assignment. */
     static boolean requestWorkshopHardware(ServerLevel level,CityLifeState state,RepairJob job){
         if(!state.reconstructionCommit)return false;
         var source=CityRepairProcurement.supplier(level,state);
-        return workshopHardwareBatch(level,state,job,source)!=null
-                &&CityRepairCrew.reserveWorker(level,state,job,state.property(job.facility),state.business(source.id()))!=null;
+        if(workshopHardwareBatch(level,state,job,source)==null)return false;
+        var company=state.business(source.id());
+        return CityRepairCrew.reserveWorker(level,state,job,state.property(job.facility),company)!=null
+                ||CityDevelopment.yieldForWorkshopAssetRepair(level,state,job,company)!=null;
     }
     private static boolean localWorkshopEngineer(CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,Civilian worker){
         return source!=null&&job!=null&&worker!=null&&state.civilian(worker.id)==worker

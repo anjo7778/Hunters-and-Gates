@@ -166,6 +166,62 @@ public final class NativeSocietyWorkshopAssetDutyGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void soleEngineerYieldsOnlyForCompleteFiniteFurnaceProduction(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true)){
+            var furnace=MunicipalOreYard.furnace(f.source);
+            var before=f.accounts();var bodyPosition=f.body.position();
+            f.stock.setItem(0,new ItemStack(Items.COBBLESTONE,7));
+            h.assertTrue(f.repair()==0&&f.worker.id().equals(f.project.worker())&&f.job.repairWorker()==null
+                    &&f.count(Items.COBBLESTONE)==7&&f.count(Items.FURNACE)==0
+                    &&f.body.position().equals(bodyPosition)&&f.accounts().equals(before),
+                    "An incomplete finite recipe cannot displace the original development assignment");
+            f.stock.setItem(0,new ItemStack(Items.COBBLESTONE,8));
+            field(f.project,"cargoReturn",true);
+            h.assertTrue(f.repair()==0&&f.worker.id().equals(f.project.worker())&&f.job.repairWorker()==null
+                    &&f.count(Items.COBBLESTONE)==8&&f.count(Items.FURNACE)==0&&f.accounts().equals(before),
+                    "Even a complete production path cannot take an engineer with an existing return obligation");
+            field(f.project,"cargoReturn",false);
+            h.assertTrue(f.repair()==0&&f.project.worker()==null&&f.worker.id().equals(f.job.repairWorker())
+                    &&f.body.position().equals(bodyPosition)&&f.job.cursor()==0&&f.job.repairCargo()==null
+                    &&f.cargo()==0&&f.project.escrow()==f.escrow&&f.count(Items.COBBLESTONE)==8
+                    &&f.count(Items.FURNACE)==0&&f.accounts().equals(before),
+                    "The original guarded repair pass yields the settled idle-handed engineer without advancing work, consuming stock or paying");
+            CityDevelopment.advance(f.level,f.state,f.cycle+1);
+            h.assertTrue(f.project.worker()==null&&f.worker.id().equals(f.job.repairWorker()),
+                    "The original development owner cannot reacquire its reserved engineer");
+            var decoded=CityLifeCodec.decode(CityLifeCodec.encode(f.state));
+            h.assertTrue(decoded.development().worker()==null&&decoded.repairs().stream().anyMatch(j->j.id().equals(f.job.id())
+                    &&f.worker.id().equals(j.repairWorker())&&j.cursor()==0&&j.repairCargo()==null),
+                    "Original save decoding retains the exclusive production duty");
+            f.at(f.bench);f.repairDuty();
+            h.assertTrue(f.project.worker()==null&&f.worker.id().equals(f.job.repairWorker())
+                    &&f.job.cursor()==0&&f.job.restored()==0&&f.count(Items.COBBLESTONE)==0&&f.count(Items.FURNACE)==1
+                    &&f.level.getBlockState(furnace).isAir()&&f.accounts().equals(before),
+                    "The yielded engineer makes the actual furnace at the surviving original bench; no fee, sale or repair credit");
+            f.at(furnace);
+            h.assertTrue(f.repair()==1&&f.job.complete()&&f.job.restored()==1&&f.job.repairWorker()==null
+                    &&f.project.worker()==null&&f.count(Items.FURNACE)==0
+                    &&f.level.getBlockEntity(furnace) instanceof net.minecraft.world.level.block.entity.FurnaceBlockEntity restored&&restored.isEmpty(),
+                    "The subsequent original attended repair installs the one produced pristine native furnace");
+            var paid=f.accounts();
+            h.assertTrue(paid.treasury()==before.treasury()-1&&paid.cash()+paid.wages()==before.cash()+before.wages()+1
+                    &&paid.wages()==before.wages()+45&&paid.workerGold()==before.workerGold()+45
+                    &&paid.sales()==before.sales()&&paid.total()==before.total()
+                    &&paid.inflow()==before.inflow()&&paid.outflow()==before.outflow(),
+                    "The existing repair fee and wage are paid once, without a self-sale");
+            CityDevelopment.advance(f.level,f.state,f.cycle+1);f.at(f.bench);f.work();
+            h.assertTrue(f.worker.id().equals(f.project.worker())&&f.state.development()==f.project
+                    &&f.project.cursor()==0&&f.project.escrow()==f.escrow&&f.cargo()==0
+                    &&f.count(Items.IRON_INGOT)==0&&f.count(Items.IRON_BARS)==16
+                    &&f.level.getEntity(f.worker.id())==f.body&&f.accounts().equals(paid),
+                    "The same original engineer resumes the unchanged funded development recipe after repair");
+            f.repair();CityDevelopment.advance(f.level,f.state,f.cycle+1);
+            h.assertTrue(f.job.repairWorker()==null&&f.worker.id().equals(f.project.worker())&&f.accounts().equals(paid),
+                    "Repeated passes cannot reclaim completed production or duplicate settlement");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void savedEarlierSupplierRepairDoesNotTakeItsDevelopmentEngineer(GameTestHelper h)throws Exception{
         try(var f=new Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY)){
             var before=f.accounts();var position=f.body.position();
@@ -188,6 +244,9 @@ public final class NativeSocietyWorkshopAssetDutyGameTests {
         final CityLifeState.Business company;final CityLifeState.RepairJob job;final BarrelBlockEntity stock;final BlockPos bench;
         final Method physical,present,safe;final long cycle,escrow;Villager body;
         Fixture(GameTestHelper h,String supplierPolicy)throws Exception{
+            this(h,supplierPolicy,false);
+        }
+        Fixture(GameTestHelper h,String supplierPolicy,boolean furnaceDamage)throws Exception{
             this.h=h;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             try{
                 state.density(0);int x=1_600_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getX(),1000)*256;
@@ -227,13 +286,20 @@ public final class NativeSocietyWorkshopAssetDutyGameTests {
                 body=EntityType.VILLAGER.create(level);h.assertTrue(body!=null,"The original engineer has one declared native endpoint body");
                 body.setUUID(worker.id());body.setNoAi(true);body.setNoGravity(true);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
                 at(MunicipalRepairSupply.locker(source));h.assertTrue(level.addFreshEntity(body),"The actual body publishes under its original civilian identity");
-                h.assertTrue(level.getBlockState(bench).is(Blocks.CRAFTING_TABLE),"Only the authored original canonical bench is threatened");
-                CityReconstruction.observe(level,List.of(bench));level.setBlock(bench,Blocks.AIR.defaultBlockState(),18);
+                var damaged=furnaceDamage?MunicipalOreYard.furnace(source):bench;
+                h.assertTrue(level.getBlockState(damaged).is(furnaceDamage?Blocks.FURNACE:Blocks.CRAFTING_TABLE),
+                        "Only the declared authored original canonical hardware is threatened");
+                CityReconstruction.observe(level,List.of(damaged));level.setBlock(damaged,Blocks.AIR.defaultBlockState(),18);
                 job=state.repairs().stream().filter(j->j.facility().equals(source.id())&&!j.complete()).findFirst().orElseThrow();
             }catch(Exception|Error failure){close();throw failure;}
         }
         int repair(){return CityReconstruction.advance(level,state,cycle+1,8);}
         void work()throws Exception{h.assertTrue((Boolean)physical.invoke(null,level,state,worker,body),"The original development owner handles its assigned native body");}
+        void repairDuty()throws Exception{
+            var duty=method(Class.forName("com.huntersandgates.citylife.CityRepairCrew"),"duty",
+                    ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);
+            h.assertTrue((Boolean)duty.invoke(null,level,state,worker),"The existing repair owner handles the assigned engineer");
+        }
         boolean present(BlockPos point)throws Exception{return (Boolean)present.invoke(null,level,body,source,point);}
         void at(BlockPos point)throws Exception{
             h.assertTrue(worker.trip()==null&&!body.isPassenger(),"Declared endpoint setup never interrupts an existing trip or passenger");

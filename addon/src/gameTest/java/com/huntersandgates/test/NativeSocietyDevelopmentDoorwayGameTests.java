@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.huntersandgates.city.infrastructure.DevelopmentBlueprint;
 import com.huntersandgates.city.infrastructure.InfrastructureGeneration;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
@@ -47,7 +48,7 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
         final CityLifeState.Business company;
         final BarrelBlockEntity stock;
         final BlockPos point,originalEndpoint;
-        final long money,escrow,supplierValue,sales;
+        final long money,escrow,supplierValue,sales,initialStockValue;
         long walkingStarted=-1;
         boolean queried;
         Doorway(NativeSocietyDevelopmentWalkingGameTests.Work work)throws ReflectiveOperationException{
@@ -69,10 +70,11 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
                 helper.assertTrue(door.is(Blocks.IRON_DOOR)&&door.getValue(DoorBlock.OPEN)&&door.getValue(DoorBlock.FACING)==Direction.NORTH
                         &&door.getValue(DoorBlock.HINGE)==DoorHingeSide.LEFT,"The original three native open door panels are unchanged");
             }
-            money=work.fixture.state.totalGold();escrow=work.project.escrow();supplierValue=company.cash()+company.totalWages();sales=company.totalSales();
+            money=work.fixture.state.totalGold();escrow=work.project.escrow();supplierValue=company.cash()+company.totalWages();sales=company.totalSales();initialStockValue=stockValue();
             work.movementReceipt=new NativeSocietyDevelopmentWalkingGameTests.MovementReceipt(work,"upper-trim-doorway-prefix178.json",
                     "400-tick native doorway component; original paid prefix 178 and finite carried cargo 19; no preceding journey or full-build claim");
             work.movementReceipt.report.addProperty("initial_cargo",CARGO);work.movementReceipt.report.addProperty("original_endpoint",originalEndpoint.toString());
+            work.movementReceipt.report.add("finance_declared_inputs",finance("declared_inputs"));
         }
         void start(){
             NativeFixtureReadiness.run(helper,"development_doorway_paid178_cargo19",()->NativeFixtureReadiness.ready(level,work.readiness,work.target.groundY()+1),400,
@@ -91,13 +93,16 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
                     "The original engineer remains the same live independently moving native body");
             if(!queried){
                 if(!body.onGround()){work.movementReceipt.capture();return;}
+                work.movementReceipt.report.add("finance_before_native_query",finance("after_readiness_before_native_query"));
                 inspectOriginalRoute();queried=true;walkingStarted=level.getGameTime();
                 work.fixture.state.density(24);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
             }
             if((level.getGameTime()-walkingStarted)%10==0){
+                if(level.getGameTime()==walkingStarted)work.movementReceipt.report.add("finance_before_first_duty",finance("before_first_original_duty"));
                 work.physical.invoke(null,level,work.fixture.state,work.worker,body);work.duty.invoke(null,level,work.fixture.state,work.worker);
             }
             work.movementReceipt.capture();int completed=work.project.cursor()-PREFIX;
+            work.movementReceipt.report.add("finance_latest_assertion",finance("before_original_combined_assertion"));
             helper.assertTrue(completed>=0&&completed<=1&&cargo()==CARGO-completed&&work.project.escrow()==escrow-completed
                     &&work.fixture.state.totalGold()==money&&company.cash()+company.totalWages()==supplierValue+completed
                     &&company.totalSales()==sales&&stock.isEmpty(),"Native walking preserves sole cargo custody and original money; only one actual attended placement may settle one slab and one funded labor unit");
@@ -135,6 +140,30 @@ public final class NativeSocietyDevelopmentDoorwayGameTests {
             helper.assertTrue(body.position().equals(actual)&&clearNodes&&blockedDoorEdges>0,
                     "A genuine native route must expose individually clear supported nodes separated by an actual cardinal open-door collision; no path or movement is fabricated");
         }
+        /** Exact operands only; retain the original assertion until its actual
+         * failed conjunct is established by a native run. */
+        JsonObject finance(String phase)throws ReflectiveOperationException{
+            int completed=work.project.cursor()-PREFIX,carried=cargo();long cash=company.cash(),wages=company.totalWages(),retailValue=stockValue();
+            var row=new JsonObject();row.addProperty("phase",phase);row.addProperty("tick",level.getGameTime());row.addProperty("completed",completed);
+            row.addProperty("cargo",carried);row.addProperty("cargo_expected",CARGO-completed);row.addProperty("escrow",work.project.escrow());row.addProperty("escrow_expected",escrow-completed);
+            row.addProperty("total_gold",work.fixture.state.totalGold());row.addProperty("total_gold_expected",money);
+            row.addProperty("supplier_cash",cash);row.addProperty("supplier_wages",wages);row.addProperty("supplier_value_without_stock",cash+wages);
+            row.addProperty("supplier_value_without_stock_expected",supplierValue+completed);row.addProperty("supplier_stock_value",retailValue);
+            row.addProperty("initial_supplier_stock_value",initialStockValue);row.addProperty("supplier_value_with_stock",cash+wages+retailValue);
+            row.addProperty("supplier_value_with_stock_expected",supplierValue+initialStockValue+completed);
+            row.addProperty("supplier_sales",company.totalSales());row.addProperty("supplier_sales_expected",sales);row.addProperty("native_barrel_empty",stock.isEmpty());
+            var originalChecks=new JsonObject();originalChecks.addProperty("one_or_zero_completed",completed>=0&&completed<=1);
+            originalChecks.addProperty("sole_cargo",carried==CARGO-completed);originalChecks.addProperty("exact_escrow",work.project.escrow()==escrow-completed);
+            originalChecks.addProperty("total_gold",work.fixture.state.totalGold()==money);originalChecks.addProperty("supplier_without_stock",cash+wages==supplierValue+completed);
+            originalChecks.addProperty("no_sale",company.totalSales()==sales);originalChecks.addProperty("empty_native_source",stock.isEmpty());row.add("original_assertion_operands",originalChecks);
+            var retail=new JsonObject();company.stock().forEach((good,count)->retail.addProperty(good.item()+"/supplier_price="+good.supplierPrice(),count));row.add("saved_supplier_retail_stock",retail);
+            var nativeItems=new JsonArray();for(int slot=0;slot<stock.getContainerSize();slot++)if(!stock.getItem(slot).isEmpty()){
+                var item=new JsonObject();item.addProperty("slot",slot);item.addProperty("item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stock.getItem(slot).getItem()).toString());
+                item.addProperty("count",stock.getItem(slot).getCount());nativeItems.add(item);
+            }
+            row.add("native_source_items",nativeItems);return row;
+        }
+        long stockValue(){return company.stock().entrySet().stream().mapToLong(entry->entry.getKey().supplierPrice()*entry.getValue()).sum();}
         int cargo()throws ReflectiveOperationException{var field=work.project.getClass().getDeclaredField("cargoCount");field.setAccessible(true);return field.getInt(work.project);}
     }
     private static void field(Object target,String name,Object value)throws ReflectiveOperationException{var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);}

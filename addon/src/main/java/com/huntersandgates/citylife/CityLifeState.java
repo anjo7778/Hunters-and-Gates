@@ -231,6 +231,8 @@ public final class CityLifeState {
             if(block==null||!block.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||block.length()>128)throw new IllegalArgumentException("Invalid reconstruction block");
             properties=Map.copyOf(properties);if(properties.size()>16)throw new IllegalArgumentException("Unbounded block properties");
             properties.forEach((key,value)->{text(key,48);text(value,48);});
+            // Native service byte arrays must survive a fresh JVM's map iteration order.
+            properties=java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(properties));
         }
     }
     /** One ordinary replacement item or a completed refill's empty bucket,

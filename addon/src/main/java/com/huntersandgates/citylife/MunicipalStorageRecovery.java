@@ -134,9 +134,13 @@ final class MunicipalStorageRecovery {
                 &&level.getWorldBorder().isWithinBounds(p)&&!level.isOutsideBuildHeight(p)
                 &&!TrainingService.blocksAt(level,p)&&!TournamentService.protectedBlock(level,p);
     }
+    private static BarrelBlockEntity donorStock(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
+        if(!originalCell(level,donor,MunicipalRepairSupply.locker(donor)))return null;
+        return MunicipalRepairSupply.storage(level,state,donor);
+    }
     private static MunicipalRepairProduction.Batch reserveBatch(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
         if(!reserveStation(level,donor))return null;
-        var stock=MunicipalRepairSupply.storage(level,state,donor);
+        var stock=donorStock(level,state,donor);
         if(stock==null||stock.getContainerSize()!=27)return null;
         var before=java.util.List.copyOf(MunicipalRawSupply.snapshot(stock));
         var after=MunicipalRepairProduction.reserveBarrelFirstBatch(level,before);
@@ -159,7 +163,7 @@ final class MunicipalStorageRecovery {
         var donors=plan.powerFacilities().stream().filter(f->donorIdentity(level,state,job,f.id())!=null)
                 .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
                         .thenComparing(InfrastructurePlan.Facility::id)).toList();
-        for(var f:donors)if(spare(MunicipalRepairSupply.storage(level,state,f))>=0)return f;
+        for(var f:donors)if(spare(donorStock(level,state,f))>=0)return f;
         for(var f:donors)if(reserveBatch(level,state,f)!=null)return f;
         return null;
     }
@@ -195,7 +199,7 @@ final class MunicipalStorageRecovery {
         if(state.reconstructionCommit||target(level,state,job)==null||job.repairCargo!=null
                 ||!worker.id.equals(job.repairWorker)||CityRepairProcurement.carriedJob(state,worker)!=null
                 ||!at(level,worker,donor)||donorIdentity(level,state,job,donor.id())==null)return false;
-        var stock=MunicipalRepairSupply.storage(level,state,donor);int slot=spare(stock);
+        var stock=donorStock(level,state,donor);int slot=spare(stock);
         if(slot<0)return false;
         state.reconstructionCommit=true;
         try{
@@ -230,7 +234,7 @@ final class MunicipalStorageRecovery {
         if(donor==null){CityRepairCrew.release(level,state,job);return true;}
         if(settled(worker,donor)){
             worker.routine=Routine.WORKING;
-            if(spare(MunicipalRepairSupply.storage(level,state,donor))>=0)pickup(level,state,job,worker,donor);
+            if(spare(donorStock(level,state,donor))>=0)pickup(level,state,job,worker,donor);
             else produceReserve(level,state,job,worker,donor);
         }
         else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,donor.id());}
@@ -245,7 +249,7 @@ final class MunicipalStorageRecovery {
                 ||!settled(worker,donor)||!donor.equals(donor(level,state,job))
                 ||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),donor,reserveBench(donor)))return false;
         var batch=reserveBatch(level,state,donor);
-        if(batch==null||MunicipalRepairSupply.storage(level,state,donor)!=batch.barrel()
+        if(batch==null||donorStock(level,state,donor)!=batch.barrel()
                 ||!MunicipalRawSupply.unchanged(batch.barrel(),batch.before()))return false;
         state.reconstructionCommit=true;
         try{
@@ -265,7 +269,7 @@ final class MunicipalStorageRecovery {
             if(at(level,worker,donor)&&!state.reconstructionCommit){
                 state.reconstructionCommit=true;
                 try{
-                    var stock=MunicipalRepairSupply.storage(level,state,donor);
+                    var stock=donorStock(level,state,donor);
                     if(stock==null)return true;
                     var before=MunicipalRawSupply.snapshot(stock);var after=new java.util.ArrayList<>(before);
                     if(!MunicipalRawSupply.insert(after,new ItemStack(Items.BARREL))||!MunicipalRawSupply.unchanged(stock,before))return true;
@@ -285,7 +289,7 @@ final class MunicipalStorageRecovery {
         var f=cargo(job)?assigned&&target(level,state,job)!=null?workshop(level,state,job)
                 :donorIdentity(level,state,job,job.repairCargo.supplier()):assigned?donor(level,state,job):null;
         if(f==null||!settled(worker,f))return null;
-        var point=!cargo(job)&&spare(MunicipalRepairSupply.storage(level,state,f))<0&&reserveBatch(level,state,f)!=null
+        var point=!cargo(job)&&spare(donorStock(level,state,f))<0&&reserveBatch(level,state,f)!=null
                 ?reserveBench(f):MunicipalRepairSupply.locker(f);
         return new CityRepairProcurement.Approach(f,point);
     }

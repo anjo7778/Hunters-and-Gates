@@ -176,7 +176,12 @@ final class CityRepairCrew {
         // native navigation still decides whether the actual route is usable.
         var candidates=new ArrayList<BlockPos>();
         int[] rises=facility.municipalStructuralRepairPilot()?new int[]{0,1,-1,-2,-3,-4}:new int[]{0};
-        for(int rise:rises)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=2;distance<=4;distance++){
+        // The original public terminal is on the outer boundary of the
+        // workshop. Its one-block inward forecourt stance is inside the
+        // usable bounds, whereas the two-block stance can be a facade wall.
+        // Keep the original safe-spawn, ray, native path and body checks.
+        int minimumDistance=facility.municipalWorkshopAssetRepair()&&target.equals(facility.terminal())?1:2;
+        for(int rise:rises)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=minimumDistance;distance<=4;distance++){
             var approach=target.relative(direction,distance).above(rise);
             var feet=Vec3.atBottomCenterOf(approach);
             if(!facility.usableBounds().contains(feet)||feet.distanceToSqr(Vec3.atCenterOf(target))>36

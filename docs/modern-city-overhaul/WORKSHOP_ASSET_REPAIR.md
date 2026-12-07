@@ -264,3 +264,28 @@ not autonomous procurement or a traveled journey. A blocked nonhardware
 record, missing stock, unavailable engineer or unsafe worksite still
 requires its own original recovery condition. Compilation and native
 execution are pending.
+
+
+## Terminal boundary correction and isolated native diagnostics
+
+The published terminal case at f6de61bb failed its original combined
+emergency-sale assertion in both ordinary and city-runtime hosted runs.
+The original logs do not distinguish denial, wrong stock, or accounting
+operands. Source inspection finds two concrete geometry boundaries:
+the fixture loads only the footprint although the original terminal
+is at its outermost coordinate and the writer checks a two-block native
+neighbor halo; the fixture's original generic north-two attendance is
+outside the facility usable bounds. Also, the production repair path
+search previously starts at distance two, which can select the solid
+facade instead of the narrow one-cell forecourt.
+
+The original placement guard and safe-spawn/line-of-sight/native route
+checks remain. Only the exact workshop asset terminal adds distance one
+to the existing candidate search. Test-only setup loads the original
+neighbor halo and authors the existing template floor/forecourt/facade;
+the two terminal cases declare actual one-cell inward endpoint attendance.
+The failed original sale assertion retains every operand and now prints
+the actual result, held stock, inventory, account deltas and repair status
+on failure. No proven causal attribution or native pass yet. The new
+focused CI is additive and cannot substitute for any full gate. No existing
+test or gameplay clock, deadline, owner or payment assertion is removed.

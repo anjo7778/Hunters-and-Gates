@@ -9,7 +9,19 @@ accepted main Food/Credits, the existing Monarch/NPC progression, Phase 8,
 paid transport and shared system owners. Independent feature branches, player
 worlds and active pack pins are unchanged.
 
-Local executable checkpoint `109bdeb025964a9bf7576a75f5e8412eb7157218` passed a clean local
+The follow-up correction source `cb01bbae76308381c53373158dd158f87d23d295` passed
+all 1,469 Java tests, production/native/client compilation, archive/provider
+inspection, and seven selected native summon/support/aircraft cases. Separate
+beam absence/wallet checks and actual Linux legacy-save migration also passed at
+their recorded sources. The first hosted candidate failed six execution leaves;
+the original journey total remains strict and its baseline comparison does not
+establish a new clock or planner defect. A local unfiltered native attempt exited
+137 without final XML and supplies no full acceptance. See the
+[correction records and exact scopes](docs/verification/unified-20261207/candidate-fixes/README.md).
+The next complete hosted attempt, publication and installed-pack activation are
+still required. The prepared ordinary schema-3 alpha.5 definition is inactive.
+
+Initial executable checkpoint `109bdeb025964a9bf7576a75f5e8412eb7157218` passed a clean local
 build, all 1,469 Java tests, all 1,359 Python checks and 53 selected native
 regressions (42 intelligence plus 11 Iron/Frost/transport cases). Production,
 native-test and client-test sources compile; the actual JAR passed strict

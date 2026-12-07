@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+    rootProject.extensions.getByName('neoForge').runs.named('gameTestServer').configure {
+        jvmArgument '-Xmx1536m'
+        jvmArgument '-XX:ActiveProcessorCount=2'
+    }
+}

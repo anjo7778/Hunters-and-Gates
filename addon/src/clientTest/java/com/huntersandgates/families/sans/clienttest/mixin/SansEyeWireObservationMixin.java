@@ -4,6 +4,8 @@ import com.huntersandgates.appearance.SansEyeStateNetwork;
 import com.huntersandgates.appearance.SansEyePulse;
 import com.huntersandgates.client.appearance.ClientEyeCues;
 import com.huntersandgates.families.sans.clienttest.SansEyeClientProbe;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -56,12 +58,25 @@ public abstract class SansEyeWireObservationMixin {
         }catch(Throwable error){SansEyeClientProbe.nativeDiagnosticError("receive_after",error);}
         finally{huntersgates$receiveBefore=null;huntersgates$receiveRawBefore=null;huntersgates$receivePlayer=null;}
     }
+    @Inject(method="current",at=@At("HEAD"))
+    private static void huntersgates$beginActualCue(AbstractClientPlayer player,CallbackInfoReturnable<SansEyePulse.Cue> ci){
+        SansEyeClientProbe.beginActualCueLookup(player);
+    }
+    // current() first reads sources, then settings. Observe the actual second Map.get,
+    // invoke it exactly once, and retain its unmodified immutable snapshot or null.
+    @WrapOperation(method="current",at=@At(value="INVOKE",target="Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=1))
+    private static Object huntersgates$observeOriginalSettingsLookup(Map<?,?> map,Object key,Operation<Object> original){
+        Object snapshot=original.call(map,key);
+        SansEyeClientProbe.actualSettingsLookup(key,snapshot);
+        if(key instanceof AbstractClientPlayer player&&SansEyeClientProbe.nativeLookupDiagnosticsActive(player)){
+            try{SansEyeClientProbe.nativeLookup(player,huntersgates$nativeSnapshot(player,snapshot));}
+            catch(Throwable error){SansEyeClientProbe.nativeDiagnosticError("cue_lookup",error);}
+        }
+        return snapshot;
+    }
     @Inject(method="current",at=@At("RETURN"))
     private static void huntersgates$observeActualCue(AbstractClientPlayer player,CallbackInfoReturnable<SansEyePulse.Cue> ci){
-        SansEyeClientProbe.actualCueReturn(player,ci.getReturnValue());
-        if(!SansEyeClientProbe.nativeLookupDiagnosticsActive(player))return;
-        try{SansEyeClientProbe.nativeLookup(player,huntersgates$nativeSnapshot(player,settings.get(player)));}
-        catch(Throwable error){SansEyeClientProbe.nativeDiagnosticError("cue_lookup",error);}
+        SansEyeClientProbe.actualCueReturn(player,ci.getReturnValue(),level);
     }
     @Inject(method="tick",at=@At("HEAD"))
     private static void huntersgates$observeBeforeEyeTick(ClientTickEvent.Post event,CallbackInfo ci){
@@ -85,7 +100,7 @@ public abstract class SansEyeWireObservationMixin {
         finally{huntersgates$tickBefore=null;huntersgates$tickRawBefore=null;huntersgates$tickPlayer=null;}
     }
 
-    /** One local-key lookup per observation. Private record getters are resolved once, never per frame. */
+    /** Snapshot from the actual cue lookup or receive/tick observation. Private record getters are resolved once. */
     @Unique private static SansEyeClientProbe.NativeSnapshot huntersgates$nativeSnapshot(AbstractClientPlayer player,Object snapshot){
         var mc=Minecraft.getInstance();var nativeWorld=level;var clientWorld=mc.level;
         var tracked=nativeWorld==null||player==null?null:nativeWorld.getEntity(player.getId());

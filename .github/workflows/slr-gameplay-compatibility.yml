@@ -2,7 +2,7 @@ name: SLR gameplay compatibility
 
 on:
   push:
-    branches: ['checkpoint/slr-gameplay-compatibility-20261206']
+    branches: ['checkpoint/slr-gameplay-compatibility-20261206', 'checkpoint/slr-routing-combined-20261207']
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   native:
-    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206'
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/checkpoint/slr-routing-combined-20261207'
     strategy:
       fail-fast: false
       matrix:
@@ -177,7 +177,7 @@ jobs:
           if-no-files-found: warn
 
   monarch_aura:
-    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206'
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/checkpoint/slr-routing-combined-20261207'
     strategy:
       fail-fast: false
       matrix:
@@ -249,7 +249,7 @@ jobs:
           if-no-files-found: warn
 
   routing:
-    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206'
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/checkpoint/slr-routing-combined-20261207'
     strategy:
       fail-fast: false
       matrix:
@@ -306,7 +306,7 @@ jobs:
           if-no-files-found: warn
 
   rendered:
-    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206'
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/checkpoint/slr-routing-combined-20261207'
     strategy:
       fail-fast: false
       matrix:

@@ -170,13 +170,53 @@ jobs:
         timeout-minutes: 8
         run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
-        # The four-vCPU hosted runner shares CPU with the integrated server.
-        # Bound llvmpipe raster workers; keep actual rendering, resolution, FPS,
-        # view/simulation distances, native clock and every deadline unchanged.
+        # On the four-vCPU software-rendered runner, the server and render
+        # threads share CPU with raster and chunk workers. Test one raster worker
+        # after the two-worker activation retry hit the unchanged total limit.
+        # Keep actual rendering, resolution, FPS cap, view/simulation distances,
+        # native clock, routes, physics and every deadline unchanged.
         env:
-          LP_NUM_THREADS: '2'
+          LP_NUM_THREADS: '1'
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
+        run: |
+          # Bound and retain host pressure and native thread CPU counters. No
+          # command lines, environment, world data, or additional test inputs.
+          observation="$RUNNER_TEMP/modern-journey-runner.txt"
+          (
+            printf 'schema=1 interval_seconds=10 max_samples=468 available_processors=%s\n' "$(nproc)"
+            for ((sample=0; sample<468; sample++)); do
+              printf '\nsample=%s utc=%s\n' "$sample" "$(date -u +%FT%TZ)"
+              head -n 1 /proc/stat
+              cat /proc/loadavg
+              grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo
+              for resource in cpu memory io; do
+                if [[ -r /proc/pressure/$resource ]]; then
+                  printf 'pressure_%s\n' "$resource"
+                  cat "/proc/pressure/$resource"
+                fi
+              done
+              if [[ -r /sys/fs/cgroup/cpu.stat ]]; then
+                printf 'cgroup_cpu\n'
+                cat /sys/fs/cgroup/cpu.stat
+              fi
+              printf 'native_thread pid tid state cumulative_cpu_time name\n'
+              ps -eLo pid,tid,stat,time,comm --no-headers | awk '($5=="Render" || $5=="Server") && $6=="thread" && NF==6'
+              sleep 10
+            done
+          ) > "$observation" &
+          sampler=$!
+          finish_observation() {
+            status=$?
+            trap - EXIT
+            kill "$sampler" 2>/dev/null || true
+            wait "$sampler" 2>/dev/null || true
+            if [[ -s "$observation" ]]; then
+              mkdir -p build/modern-test-world/modern-evidence && cp "$observation" build/modern-test-world/modern-evidence/diagnostic-runner-pressure.txt || true
+            fi
+            exit "$status"
+          }
+          trap finish_observation EXIT
+          timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
       - name: Independently verify original frames, every paid leg and native reload evidence
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics

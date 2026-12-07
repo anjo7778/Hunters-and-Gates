@@ -246,6 +246,39 @@ public final class NativeSocietyMunicipalWaterMaintenanceGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void throwingWaterRefillRetainsEmptyBucketInsteadOfDuplicatingWater(GameTestHelper helper)throws Exception{
+        try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT)){
+            var level=fixture.level;var state=fixture.state;var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var civic=plan.waterFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var tank=MunicipalWaterFixtures.cells(civic).stream().filter(c->c.block()==Blocks.WATER_CAULDRON).findFirst().orElseThrow().position();
+            level.setBlock(tank,Blocks.CAULDRON.defaultBlockState(),3);
+            var barrel=locker(level,civic);barrel.clearContent();barrel.setItem(0,new ItemStack(Items.WATER_BUCKET));
+            var refill=MunicipalWaterMaintenance.class.getDeclaredMethod("refill",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,BlockPos.class);
+            refill.setAccessible(true);
+            boolean[] fired={false};
+            java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent> callback=event->{
+                if(!fired[0]&&event.getLevel()==level&&event.getPos().equals(tank)
+                        &&MunicipalWaterFixtures.waterLevel(level.getBlockState(tank))==3){
+                    fired[0]=true;throw new IllegalStateException("Declared water transfer callback failure");
+                }
+            };
+            long money=state.totalGold(),treasury=state.publicBalance(0);
+            Throwable caught=null;
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent.class,callback);
+            try{refill.invoke(null,level,state,civic,tank);}
+            catch(java.lang.reflect.InvocationTargetException failure){caught=failure.getCause();}
+            finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(callback);}
+            helper.assertTrue(fired[0]&&caught!=null&&MunicipalWaterFixtures.waterLevel(level.getBlockState(tank))==3,
+                    "Native callback throws only after the actual full cistern exists");
+            helper.assertTrue(barrel.getItem(0).is(Items.BUCKET)&&barrel.getItem(0).getCount()==1
+                    &&state.totalGold()==money&&state.publicBalance(0)==treasury,
+                    "A verified transferred bucket returns only its empty container, with no duplicate water or work payment");
+            helper.assertTrue(!(boolean)refill.invoke(null,level,state,civic,tank)&&barrel.getItem(0).is(Items.BUCKET),
+                    "A full cistern cannot replay the exchange");
+        }helper.succeed();
+    }
+
     private static void observe(ServerLevel level, CityLifeState state, InfrastructurePlan plan, long cycle) throws Exception {
         var method = MunicipalWaterMaintenance.class.getDeclaredMethod("observe", ServerLevel.class, CityLifeState.class, InfrastructurePlan.class, long.class);
         method.setAccessible(true); method.invoke(null, level, state, plan, cycle);

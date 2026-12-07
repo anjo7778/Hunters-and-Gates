@@ -110,6 +110,9 @@ final class CityRepairCrew {
      * Arrival is updated only by the original transport owner. */
     static boolean duty(ServerLevel level,CityLifeState state,Civilian person){
         var job=assigned(state,person);
+        // Native callbacks cannot release or advance another repair assignment
+        // while its owner is settling a material exchange or construction write.
+        if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,person)!=null;
         if(job==null)return CityRepairProcurement.recoveryDuty(level,state,person);
         if(job.writing)return true;
         var company=state.business(person.workplace);

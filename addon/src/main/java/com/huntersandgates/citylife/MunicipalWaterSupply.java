@@ -78,12 +78,14 @@ final class MunicipalWaterSupply {
         var original=level.getBlockState(pos);var dry=Blocks.CAULDRON.defaultBlockState();
         var input=new MunicipalRepairSupply.Input(MunicipalRepairSupply.locker(source),barrel,slot,
                 new MunicipalRepairSupply.Required(Items.BUCKET,dry));
+        boolean[] attempted={false};
         state.reconstructionCommit=true;
         try{
-            return MunicipalRepairSupply.exchangeForWrite(level,input,new ItemStack(Items.WATER_BUCKET),()->
-                    storage(level,state,source)==barrel&&full(level,pos)&&observed(level,pos,original)
-                    &&level.setBlock(pos,dry,3)&&observed(level,pos,dry),
-                    ()->observed(level,pos,original),()->observed(level,pos,dry));
+            return MunicipalRepairSupply.exchangeForWrite(level,input,new ItemStack(Items.WATER_BUCKET),()->{
+                    if(storage(level,state,source)!=barrel||!full(level,pos)||!observed(level,pos,original))return false;
+                    attempted[0]=true;
+                    return level.setBlock(pos,dry,3)&&observed(level,pos,dry);
+                },()->!attempted[0]||observed(level,pos,original),()->attempted[0]&&observed(level,pos,dry));
         }finally{
             try{state.changed();SocietyServices.changed(level.getServer());}
             finally{state.reconstructionCommit=false;}

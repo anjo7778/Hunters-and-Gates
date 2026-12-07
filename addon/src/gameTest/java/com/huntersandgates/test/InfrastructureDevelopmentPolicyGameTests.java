@@ -32,6 +32,9 @@ public final class InfrastructureDevelopmentPolicyGameTests {
     @GameTest(template="empty",timeoutTicks=600)
     public static void freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations(GameTestHelper helper)throws Exception{
         var present=create(true);var absent=create(false);
+        helper.assertTrue(present.repairSupplier().filter(InfrastructurePlan.Facility::municipalWaterSupplier).isPresent()
+                &&absent.repairSupplier().filter(InfrastructurePlan.Facility::municipalWaterSupplier).isPresent(),
+                "Fresh admission explicitly versions finite supplier reservoirs without changing optional development identity");
         var shop=present.facilities().stream().filter(InfrastructurePlan.Facility::municipalDevelopmentLot).findFirst().orElseThrow();
         helper.assertTrue(present.facilities().stream().filter(InfrastructurePlan.Facility::municipalDevelopmentLot).count()==1
                         &&present.powerFacilities().size()==4&&absent.powerFacilities().size()==4,

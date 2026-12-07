@@ -1046,7 +1046,12 @@ tasks.register('prepareWorkshopRestartEnvironment') {
         sources.addAll(sourceSets.main.allSource.files)
         sources.addAll(sourceSets.gameTest.allSource.files)
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
-                       file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py')])
+                       file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py'),
+                       file('../tools/run_monster_save_migration.py'), file('../tools/verify_monster_save_migration.py'),
+                       file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
+                       file('../tools/world_backup.py'), file('../tests/test_monster_save_migration.py'),
+                       file('../.github/workflows/legacy-save-migration.yml')])
+        sources.addAll(fileTree('src/test/resources/com/huntersandgates/monster/legacy-intelligence').files)
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }

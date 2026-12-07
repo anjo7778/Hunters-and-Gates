@@ -370,9 +370,48 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
     }
     private static Object chunkObservation(ServerLevel level,net.minecraft.core.BlockPos pos){
         long chunk=net.minecraft.world.level.ChunkPos.asLong(pos.getX()>>4,pos.getZ()>>4);
-        return java.util.Map.of("key",chunk,"loaded",level.hasChunkAt(pos),"entity_io_loaded",level.areEntitiesLoaded(chunk),
-                "entity_ticking",level.isPositionEntityTicking(pos),
-                "entity_tick_range",level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(chunk));
+        boolean io=level.areEntitiesLoaded(chunk),ticking=level.isPositionEntityTicking(pos);
+        var row=new java.util.LinkedHashMap<String,Object>();
+        row.put("key",chunk);row.put("loaded",level.hasChunkAt(pos));row.put("entity_io_loaded",io);
+        row.put("entity_ticking",ticking);
+        row.put("entity_tick_range",level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(chunk));
+        row.put("chunk_x",pos.getX()>>4);row.put("chunk_z",pos.getZ()>>4);
+        row.put("forced",level.getForcedChunks().contains(chunk));
+        // Observe only existing unready owners. No chunk request, future completion,
+        // entity-manager tick, clock change, or readiness decision occurs here.
+        if(!io||!ticking){
+            try{
+                var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(chunk);
+                row.put("holder_present",holder!=null);
+                if(holder!=null){
+                    row.put("holder_identity",System.identityHashCode(holder));
+                    row.put("ticket_level",holder.getTicketLevel());row.put("queue_level",holder.getQueueLevel());
+                    row.put("full_future",nativeFutureObservation(holder.getFullChunkFuture()));
+                    row.put("ticking_future",nativeFutureObservation(holder.getTickingChunkFuture()));
+                    row.put("entity_ticking_future",nativeFutureObservation(holder.getEntityTickingChunkFuture()));
+                }
+                var manager=read(level,"entityManager");
+                var loads=(it.unimi.dsi.fastutil.longs.Long2ObjectMap<?>)read(manager,"chunkLoadStatuses");
+                var visibility=(it.unimi.dsi.fastutil.longs.Long2ObjectMap<?>)read(manager,"chunkVisibility");
+                var unloading=(it.unimi.dsi.fastutil.longs.LongSet)read(manager,"chunksToUnload");
+                row.put("entity_load_status",String.valueOf(loads.get(chunk)));
+                row.put("entity_visibility",String.valueOf(visibility.get(chunk)));
+                row.put("entity_unload_queued",unloading.contains(chunk));
+            }catch(Exception failure){row.put("native_observation_error",failure.getClass().getName());}
+        }
+        return row;
+    }
+    /** Nonblocking snapshots of the original holder's existing native futures. */
+    private static Object nativeFutureObservation(java.util.concurrent.CompletableFuture<
+            net.minecraft.server.level.ChunkResult<net.minecraft.world.level.chunk.LevelChunk>> future){
+        var row=new java.util.LinkedHashMap<String,Object>();
+        row.put("identity",System.identityHashCode(future));row.put("done",future.isDone());
+        row.put("cancelled",future.isCancelled());row.put("exceptional",future.isCompletedExceptionally());
+        if(future.isDone()&&!future.isCancelled()&&!future.isCompletedExceptionally()){
+            var value=future.getNow(null);
+            row.put("result_present",value!=null);row.put("result_success",value!=null&&value.isSuccess());
+        }
+        return row;
     }
     private static final class RepairFixture implements AutoCloseable{
         final AutoCloseable original;final ServerLevel level;final CityLifeState state;final CityLifeState.RepairJob job;

@@ -76,6 +76,13 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
             }
             super.tick();
         }
+        @Override public void remove(Entity.RemovalReason reason){
+            try{
+                if(probe!=null&&!probe.closed)probe.observeNativeRemoval(this,reason);
+            }catch(RuntimeException failure){
+                if(probe!=null)probe.nativeRemovalDiagnosticFailure=failure.getClass().getName();
+            }finally{super.remove(reason);}
+        }
         @Override public void startSleeping(BlockPos position){
             sleepCalls++;entered=position.immutable();beforeSleep=position();super.startSleeping(position);
             afterSleep=position();nativeSleeping=isSleeping()&&getSleepingPos().filter(position::equals).isPresent();
@@ -86,8 +93,9 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
         final InfrastructurePlan.Facility target,origin;final DevelopmentProject project;final Civilian person;
         final Set<Long> chunks=new LinkedHashSet<>(),forced=new LinkedHashSet<>();
         final List<Map<String,Object>> frames=new ArrayList<>();final long setupStarted=System.nanoTime();
-        final List<Map<String,Object>> nativeBoundaries=new ArrayList<>();
-        long preEventsSeen,matchingPreEvents,nativeTickCalls;
+        final List<Map<String,Object>> nativeBoundaries=new ArrayList<>(),nativeRemovals=new ArrayList<>();
+        long preEventsSeen,matchingPreEvents,nativeTickCalls,nativeRemoveCalls;
+        String nativeRemovalDiagnosticFailure="";
         final Consumer<EntityTickEvent.Pre> beforeListener=this::beforeNative;
         BlockPos bed;ObservedVillager body;TestHunters observer;WalkTarget declaredWalk;GlobalPos declaredHome;
         Snapshot beforePre,afterPre,beforeSleep,afterSleep;boolean listening,closed,passed,sleepAttempted,sleepStarted;
@@ -260,6 +268,17 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
             return value;
         }
         void observeNativeBoundary(String stage){if(nativeBoundaries.size()<12)nativeBoundaries.add(nativeBoundary(stage));}
+        void observeNativeRemoval(ObservedVillager removed,Entity.RemovalReason reason){
+            nativeRemoveCalls++;
+            if(nativeRemovals.size()>=2)return;
+            var value=nativeBoundary("before_native_remove");
+            value.put("requested_removal_reason",Objects.toString(reason,""));
+            value.put("callback_body_is_original",removed==body);
+            value.put("callback_body_identity",System.identityHashCode(removed));
+            value.put("callback_body_uuid",removed.getUUID().toString());
+            value.put("caller_stack",StackWalker.getInstance().walk(stack->stack.limit(16).map(StackWalker.StackFrame::toString).toList()));
+            nativeRemovals.add(value);
+        }
         String diagnostic(){return "mode="+mode+"/first_native_tick="+firstNativeTick+"/home="+(body==null?"none":body.getBrain().getMemory(MemoryModuleType.HOME))
                 +"/body_ticks="+(body==null?-1:body.tickCount)+"/native_tick_calls="+nativeTickCalls
                 +"/body_alive="+(body!=null&&body.isAlive())+"/body_removed="+(body!=null&&body.isRemoved())
@@ -277,6 +296,9 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                 result.put("frames",frames);result.put("diagnostic",diagnostic());
                 result.put("native_boundary_observation_limit",12);result.put("native_boundaries",nativeBoundaries);
                 result.put("final_native_boundary",nativeBoundary("receipt_before_native_cleanup"));
+                result.put("native_remove_calls",nativeRemoveCalls);result.put("native_removal_observation_limit",2);
+                result.put("native_removal_stack_limit",16);result.put("native_removals",nativeRemovals);
+                result.put("native_removal_diagnostic_failure",nativeRemovalDiagnosticFailure);
                 var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("housing-journey-evidence/home-ownership-"+mode.name().toLowerCase(Locale.ROOT)+".json");
                 Files.createDirectories(file.getParent());Files.writeString(file,new GsonBuilder().setPrettyPrinting().create().toJson(result));
             }catch(Exception failure){if(passed)throw new IllegalStateException("HOME ownership controls require their receipt",failure);}

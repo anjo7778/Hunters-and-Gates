@@ -564,3 +564,50 @@ remain required. Fresh compilation and native qualification are pending.
 Destroyed storage still requires the existing real player contribution.
 Regional procurement and complete autonomous disaster recovery remain
 unimplemented; no parent, main, installed pack or player save is changed.
+
+## Original supplier storage: finite civic reserve transfer — successor review
+
+Stacked on exact PR #282 head `747f9b568633fd12e72df7a9101aa151f2b9cdfc`.
+All sixteen predecessor focused jobs were queued at inspection; this is
+not a qualified baseline.
+
+An observed canonical original public workshop barrel can now have one
+independent original reconstruction record. Hardware records retain their
+order and identities; storage is separated so an earlier damaged furnace
+cannot deadlock the missing inventory owner. The record contains native
+block properties, never old container contents. No repair is authorized
+for a foreign storage location or newly private property.
+
+An eligible existing workshop engineer may collect one real plain spare
+barrel from the original public government facility's managed native
+locker in the same country and city, with actual physical attendance.
+No private inventory, modified item, new donor container, stock seed,
+purchase quote, extra salary or free material is introduced. The ordinary
+civilian travel owner controls travel and retry timing. The existing repair
+cargo and Society codec retain one exact barrel, donor identity and carrier;
+the codec admits that special item only for the single original barrel
+record and government-to-workshop transfer. Runtime checks still require
+the exact original loaded native cells, public property and template policy.
+No new saved field or material price is needed, but this adds a new
+restricted cargo meaning which an older binary will not recognize.
+
+The existing reconstruction pass consumes that retained item only at
+actual workshop attendance and uses the guarded native writer to install
+an empty barrel. One original work fee and wage settle only after verified
+completion. No lost inventory or money is replayed. If a player restores
+storage first, the job receives no restored-work credit and the unused
+barrel returns through the original carrier to the original donor. Locked,
+absent or full donor storage holds the item rather than recreating it.
+The existing player contribution remains available. Unrecorded losses
+and cases without a real civic spare still require independent recovery.
+No autonomous crafting or stocking of the donor reserve is added.
+
+Two new native components cover independent damage claims, modified and
+locked reserve rejection, actual attendance, finite stock, saved cargo
+decoding, dry empty storage installation, one payment, external restoration,
+and original-donor return. The older hardware-only negative now checks a
+foreign storage cell and private original storage; the existing no-spare
+and player-donation controls remain. Tests declare endpoints, not naturally
+traveled journeys, and do not certify crash atomicity or a new JVM restart.
+Fresh compilation, actual native results and combined acceptance remain
+pending. Parent branches, main, the active pack and player saves are untouched.

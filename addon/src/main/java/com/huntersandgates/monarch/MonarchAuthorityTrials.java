@@ -248,8 +248,8 @@ public final class MonarchAuthorityTrials {
     public static Optional<String> preferredAbility(LivingEntity actor) {
         var session = SESSIONS.get(actor);
         if (session == null || !live(session, false)) return Optional.empty();
-        return MonarchAuthorityProof.next(PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt))
-                .filter(g -> !g.incoming()).map(MonarchAuthorityProof.Goal::ability);
+        return MonarchAuthorityProof.nextPaidCastAbility(
+                PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
     }
     public static boolean observing(LivingEntity actor) {
         return actor != null && actor.getServer() != null && actor.getServer().isSameThread() && SESSIONS.containsKey(actor);
@@ -411,23 +411,53 @@ public final class MonarchAuthorityTrials {
                 || actor.level().isClientSide || actor.tickCount % 20 != 0) return;
         var session = SESSIONS.get(actor);
         if (session != null) { if (!live(session, false)) retire(actor); return; }
-        // Native NPCs follow the same original custody and trial path in their real raid body. No offscreen advancement.
-        if (!(actor instanceof HunterEntity) || actor.tickCount % 200 != 0 || admission(actor, Stage.ATTUNED) == null) return;
+        // Retain the existing slower attunement and recovery cadence outside combat.
+        if (actor instanceof HunterEntity hunter && hunter.tickCount % 200 == 0)
+            considerNpcAuthority(hunter, true);
+    }
+
+    /**
+     * Invoked at the original native offensive decision, before choosing an
+     * optional paid custom action. A newly admitted session needs a later
+     * native tick for a qualifying payment. Defer only that optional action;
+     * the caller's ordinary native skill/fallback remains available.
+     */
+    public static boolean deferNpcCastForAdmission(HunterEntity hunter) {
+        if (hunter == null || !(hunter.level() instanceof ServerLevel level)
+                || !level.getServer().isSameThread() || !hunter.isAlive() || hunter.isRemoved()
+                || !level.dimension().location().toString().equals(DIMENSION)
+                || !hunter.getPersistentData().hasUUID("hs_party_owner")) return false;
+        var session = SESSIONS.get(hunter);
+        if (session == null && instanceId(hunter) != null) {
+            considerNpcAuthority(hunter, false);
+            session = SESSIONS.get(hunter);
+        }
+        return session != null && session.level == level && session.localStart == level.getGameTime();
+    }
+
+    private static void considerNpcAuthority(HunterEntity actor, boolean allowAttune) {
+        if (SESSIONS.containsKey(actor) || admission(actor, Stage.ATTUNED) == null) return;
         var owner = AuthorityFragmentCustody.holder(actor); String identity = MonarchNativeAccess.identity(actor).orElse("");
         var ledger = PowerPolicyServer.authorityLedger(actor.getServer()); var progress = ledger.progress(owner, identity).orElse(null);
         if (progress == null) {
-            if (actor.level().dimension().equals(Level.OVERWORLD) && (AuthorityFragmentCustody.ownedFragment(actor, identity).isPresent()
+            if (allowAttune && actor.level().dimension().equals(Level.OVERWORLD) && (AuthorityFragmentCustody.ownedFragment(actor, identity).isPresent()
                     || ledger.attempts().values().stream().anyMatch(a -> a.holder().equals(owner) && a.monarch().equals(identity)
                         && a.stage() == Stage.ATTUNED && a.status() == AttemptStatus.ACTIVE))) attune(actor);
         } else if (progress.stage() != Stage.COMPLETE) {
             var id = instanceId(actor);
+            if (id == null) return;
             var stage = progress.stage() == Stage.ATTUNED ? Stage.PARTIAL : Stage.COMPLETE;
+            if (!ledger.settings().permits(owner, identity, stage)) return;
+            if (stage == Stage.COMPLETE) {
+                var partial = MonarchAuthorityProof.headerFact(ledger.attempts().get(progress.partial()));
+                if (partial == null || id.equals(partial.encounter())) return;
+            }
             // One autonomous expedition per native instance/stage. Failed helpers must reach a new real raid;
             // they cannot fill the durable bounded journal by retrying every AI scheduling interval.
-            boolean attempted = id != null && ledger.attempts().values().stream().anyMatch(a -> a.holder().equals(owner)
+            boolean attempted = ledger.attempts().values().stream().anyMatch(a -> a.holder().equals(owner)
                     && a.monarch().equals(identity) && a.stage() == stage && MonarchAuthorityProof.headerFact(a) != null
                     && MonarchAuthorityProof.headerFact(a).encounter().equals(id));
-            if (!attempted && id != null && expedition(actor, id, false) != null) begin(actor, stage);
+            if (!attempted && expedition(actor, id, false) != null) begin(actor, stage);
         }
     }
     /** Registered players run their living tick through the native connection's doTick owner.

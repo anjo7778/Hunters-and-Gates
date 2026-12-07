@@ -243,6 +243,10 @@ public final class NativeSocietyPowerBridge {
         if (hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
                 .startsWith(CUSTOM_SKILL_PREFIX)
                 && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile))) return false;
+        // Admit an eligible attuned helper before its first custom offensive
+        // decision, rather than spending the relevant cast during the old
+        // 200-tick background polling gap. Native fallback is untouched.
+        if (com.huntersandgates.monarch.MonarchAuthorityTrials.deferNpcCastForAdmission(hunter)) return false;
         var situation = tacticalSituation(hunter,profile,state,now);
         // Preserve native emergency recovery and confirmed guard priorities, then
         // use bounded tactical utility before the original least-recently-used tie break.

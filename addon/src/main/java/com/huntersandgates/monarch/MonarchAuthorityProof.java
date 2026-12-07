@@ -132,6 +132,12 @@ public final class MonarchAuthorityProof {
         var goals = goals(attempt.monarch(), attempt.stage());
         return prefix.objectives().size() < goals.size() ? Optional.of(goals.get(prefix.objectives().size())) : Optional.empty();
     }
+    /** Advisory NPC cast preference. An incoming hit or a continuation of an
+     * existing paid cast cannot be earned by prioritizing a fresh cast. */
+    public static Optional<String> nextPaidCastAbility(Attempt attempt) {
+        return next(attempt).filter(goal -> !goal.incoming()
+                && !(goal.castReference() >= 0 && goal.sameCast())).map(Goal::ability);
+    }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);
         return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt.monarch(), attempt.stage()).size();

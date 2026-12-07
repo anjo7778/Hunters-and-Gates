@@ -138,8 +138,16 @@ damage totals:
 | Judgment NPC | Actual hostile harm, Verdict against that aggressor, native guard and useful aid to real party allies |
 
 The authoritative status message gives the current exact next action. Native
-NPC scheduling prefers that action only after emergency healing and defense;
-it does not grant a ready cast, refill fatigue or produce offscreen trial facts.
+NPC scheduling can admit an already-attuned eligible original raid helper
+before its first optional custom offensive decision instead of waiting for the
+200-tick background poll. On the admission tick, the optional custom action
+defers to the existing native fallback; a qualifying paid cast must still
+occur strictly later. Overworld attunement and recovery keep their original
+cadence. The advisor prefers a new paid action only when the authored goal
+needs a new source; incoming harm or an outcome from the same paid source does
+not prioritize a redundant fresh cast. Emergency recovery and confirmed guard
+priorities remain. This does not grant a ready cast, refill fatigue, guarantee
+a target relation or produce offscreen trial facts.
 An autonomous NPC makes at most one attempt at a given stage in the same native
 instance. A failed attempt requires a later real raid.
 

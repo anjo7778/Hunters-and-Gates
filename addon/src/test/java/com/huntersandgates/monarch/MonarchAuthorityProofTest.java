@@ -99,6 +99,32 @@ final class MonarchAuthorityProofTest {
         }
         assertEquals(9, partialShapes.size()); assertEquals(9, fullShapes.size());
     }
+    @Test void npcAdvisoryPreferenceRequestsOnlyNewPaymentsAcrossEveryAuthoredPrefix() {
+        for (String identity : MonarchAuthorityProof.IDENTITIES) {
+            for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
+                var full = objectives(NPC, identity, stage, random(), 100);
+                var initial = MonarchAuthorityProof.headerFact(full);
+                var prefix = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                        full.startedAt(), Map.of(initial.event(), initial), AttemptStatus.ACTIVE, -1, Set.of(), null);
+                var goals = MonarchAuthorityProof.goals(identity, stage);
+                for (int i = 0; i < goals.size(); i++) {
+                    var goal = goals.get(i);
+                    assertEquals(goal, MonarchAuthorityProof.next(prefix).orElseThrow());
+                    var expected = goal.incoming() || goal.castReference() >= 0 && goal.sameCast()
+                            ? java.util.Optional.<String>empty() : java.util.Optional.of(goal.ability());
+                    assertEquals(expected, MonarchAuthorityProof.nextPaidCastAbility(prefix), identity + " " + goal.name());
+                    var fact = goalFact(full, i);
+                    if (fact.nativeCast() != null) {
+                        var paid = full.facts().get(MonarchAuthorityProof.paymentEvent(fact.nativeCast()));
+                        if (!prefix.facts().containsKey(paid.event())) prefix = with(prefix, paid);
+                    }
+                    prefix = with(prefix, fact);
+                }
+                assertTrue(MonarchAuthorityProof.readyForBoss(prefix));
+                assertTrue(MonarchAuthorityProof.nextPaidCastAbility(prefix).isEmpty());
+            }
+        }
+    }
     @Test void allSupportedCompleteChainsRetainOriginalConsumedFragmentAndDistinctAttempts() {
         for (String identity : MonarchAuthorityProof.IDENTITIES) {
             var ledger = attuned(NPC, identity);

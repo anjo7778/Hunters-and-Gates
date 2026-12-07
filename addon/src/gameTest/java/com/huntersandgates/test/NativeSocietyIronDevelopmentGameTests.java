@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.IronDefense;
+import com.huntersandgates.monarch.IronDefenseRules;
 import com.huntersandgates.monarch.MonarchIronDevelopment;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
@@ -132,17 +133,33 @@ public final class NativeSocietyIronDevelopmentGameTests {
             var second = scene.husk(new Vec3(8, 0, 5));
             var third = scene.husk(new Vec3(9, 0, 5));
             var extra = scene.husk(new Vec3(10, 0, 5));
+            // Keep the original self-hit counter scenario on its real support surface.
+            // Hovering bodies retain knockback instead of ordinary ground friction,
+            // so the paid aggressor receipt can legitimately leave its five-block range.
+            double ground = helper.getBounds().minY + 1;
+            for (var body : List.of(scene.fixture.hunter, scene.fixture.target, scene.ally, second, third, extra)) {
+                body.setNoGravity(false);
+                scene.move(body, new Vec3(body.getX(), ground, body.getZ()));
+                var support = body.blockPosition().below();
+                helper.assertTrue(helper.getLevel().hasChunkAt(support)
+                                && helper.getLevel().getBlockState(support).isFaceSturdy(helper.getLevel(), support, net.minecraft.core.Direction.UP),
+                        "The original self-hit counter scene stands above actual native template support");
+            }
+            ((SocietyHunterProfile) scene.fixture.profile).presenceY = scene.fixture.hunter.getY();
+            scene.counterTracing = true;
             scene.paid(MonarchTechniques.IRON_REBUKE);
             long began = scene.now(); long[] funded = {-1}, discharged = {-1};
             double[] impact = {0}; int[] attempts = {0}, nativeHitsAfterCounter = {0};
             helper.onEachTick(() -> { if (!scene.closed) scene.guard(() -> {
                 long elapsed = scene.now() - began;
+                scene.traceCounter("before_tick");
                 if (funded[0] < 0 && elapsed >= 8 + attempts[0] * 25 && attempts[0] < 4) {
                     attempts[0]++;
                     scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 3.8));
                     double reserve = scene.reserve();
                     scene.fixture.hunter.hurt(scene.fixture.hunter.damageSources().mobAttack(scene.fixture.target), 8);
                     double prevented = reserve - scene.reserve();
+                    scene.traceCounter("after_original_self_hit prevented=" + prevented);
                     if (prevented > 0) {
                         funded[0] = scene.now(); impact[0] = prevented * .25;
                         scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
@@ -155,7 +172,9 @@ public final class NativeSocietyIronDevelopmentGameTests {
                 helper.assertTrue(elapsed < 110 || funded[0] >= 0, "A bounded real hostile encounter must supply actual prevented pressure" + scene.brief());
                 if (funded[0] >= 0 && discharged[0] < 0 && scene.now() - funded[0] >= 22 && scene.fixture.target.invulnerableTime <= 0) {
                     scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
+                    scene.traceCounter("before_original_native_melee");
                     scene.fixture.hunter.doHurtTarget(scene.fixture.target);
+                    scene.traceCounter("after_original_native_melee");
                 }
                 if (discharged[0] < 0 && !scene.breachDamage.isEmpty()) {
                     discharged[0] = scene.now(); nativeHitsAfterCounter[0] = scene.nativeMelee;
@@ -218,6 +237,7 @@ public final class NativeSocietyIronDevelopmentGameTests {
         final Map<LivingIncomingDamageEvent, Float> before = new IdentityHashMap<>();
         final Map<UUID, Double> breachDamage = new LinkedHashMap<>();
         final List<Double> counterForces = new ArrayList<>();
+        final List<String> counterTrace = new ArrayList<>();
         final Set<ChunkPos> forced = new HashSet<>();
         ManagedFamilyFixture fixture;
         Wolf ally;
@@ -225,19 +245,26 @@ public final class NativeSocietyIronDevelopmentGameTests {
         NativeCastCommits.Subscription paymentObserver;
         PvpBatchFixture.Registration cleanup;
         int nativeMelee, breachEvents;
-        boolean listening, closed;
+        boolean listening, closed, counterTracing;
         final Consumer<LivingIncomingDamageEvent> incomingBefore = event -> {
             if (!closed && event.getEntity() == ally && event.getSource().getEntity() == fixture.target) before.put(event, event.getAmount());
+            if (!closed && counterTracing && event.getEntity() == fixture.hunter && event.getSource().getEntity() == fixture.target)
+                traceCounter("self_incoming_high amount=" + event.getAmount() + ", canceled=" + event.isCanceled());
         };
         final Consumer<LivingIncomingDamageEvent> incomingAfter = event -> {
             var originalAmount = before.remove(event);
             if (!closed && originalAmount != null && !event.isCanceled()) incoming.add(new Incoming(originalAmount, event.getAmount(),
                     event.getSource().getDirectEntity() != event.getSource().getEntity()));
+            if (!closed && counterTracing && event.getEntity() == fixture.hunter && event.getSource().getEntity() == fixture.target)
+                traceCounter("self_incoming_low amount=" + event.getAmount() + ", canceled=" + event.isCanceled());
         };
         final Consumer<LivingDamageEvent.Post> damage = event -> {
+            if (!closed && counterTracing && fixture != null && event.getEntity() == fixture.hunter && event.getSource().getEntity() == fixture.target)
+                traceCounter("self_damage_post amount=" + event.getNewDamage());
             if (closed || fixture == null || event.getNewDamage() <= 0 || event.getSource().getEntity() != fixture.hunter) return;
             if (event.getSource().getDirectEntity() == fixture.hunter && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK)) nativeMelee++;
             if (IronDefense.countering()) { breachEvents++; breachDamage.merge(event.getEntity().getUUID(), (double) event.getNewDamage(), Double::sum); }
+            if (counterTracing) traceCounter("outgoing_damage_post amount=" + event.getNewDamage() + ", counter=" + IronDefense.countering());
         };
         final Consumer<LivingKnockBackEvent> knocked = event -> {
             if (!closed && fixture != null && event.getEntity() == fixture.target && !event.isCanceled()) counterForces.add((double) event.getStrength());
@@ -327,6 +354,39 @@ public final class NativeSocietyIronDevelopmentGameTests {
                 return 0;
             } catch (ReflectiveOperationException error) { throw new AssertionError("Cannot observe the original paid reserve", error); }
         }
+        /** Bounded observations only: no clock, receipt, targeting or source mutation. */
+        void traceCounter(String phase) {
+            if (!counterTracing || counterTrace.size() >= 256 || fixture == null) return;
+            try {
+                String source = "absent";
+                Field active = PowerRuntime.class.getDeclaredField("ACTIVE"); active.setAccessible(true);
+                var states = ((Map<?, ?>) active.get(null)).get(fixture.hunter);
+                if (states instanceof List<?> list) for (var state : list) {
+                    var lease = (PowerEngine.StepLease) readCounterField(state, "lease");
+                    if (!MonarchTechniques.IRON_REBUKE.equals(lease.abilityId())) continue;
+                    var defense = (IronDefense) readCounterField(state, "ironDefense");
+                    var receipts = defense == null ? null : (IronDefenseRules) readCounterField(defense, "impacts");
+                    source = "until=" + readCounterField(state, "until") + ",paid=" + readCounterField(state, "nativePaid")
+                            + ",reserve=" + readCounterField(state, "ironReserve")
+                            + ",credited=" + (receipts == null ? "none" : receipts.credited())
+                            + ",bank=" + (receipts == null ? "none" : readCounterField(receipts, "impacts"));
+                    break;
+                }
+                counterTrace.add(phase + " tick=" + now() + ",distance=" + fixture.hunter.distanceTo(fixture.target)
+                        + ",nativeHits=" + nativeMelee + ",breachHits=" + breachEvents
+                        + ",owner=" + fixture.hunter.position() + ",ownerMotion=" + fixture.hunter.getDeltaMovement()
+                        + ",ownerHP=" + fixture.hunter.getHealth() + ",ownerIFrames=" + fixture.hunter.invulnerableTime
+                        + ",target=" + fixture.target.position() + ",targetMotion=" + fixture.target.getDeltaMovement()
+                        + ",targetHP=" + fixture.target.getHealth() + ",targetIFrames=" + fixture.target.invulnerableTime
+                        + ",source={" + source + "}");
+            } catch (ReflectiveOperationException | RuntimeException error) {
+                // Observation cannot replace the original gameplay failure or grant a pass.
+                counterTrace.add(phase + " observation_failed=" + error.getClass().getSimpleName());
+            }
+        }
+        private static Object readCounterField(Object owner, String name) throws ReflectiveOperationException {
+            Field field = owner.getClass().getDeclaredField(name); field.setAccessible(true); return field.get(owner);
+        }
         Incoming last() { return incoming.getLast(); }
         long now() { return helper.getLevel().getGameTime(); }
         void saved() {
@@ -351,6 +411,7 @@ public final class NativeSocietyIronDevelopmentGameTests {
             try { work.run(); } catch (RuntimeException | Error failure) {
                 LOGGER.error("HG_NATIVE_IRON_TRACE failure={} incoming={} breach={} forces={} native={}", failure.getMessage(), incoming, breachDamage, counterForces,
                         fixture == null ? "none" : fixture.diagnostic(MonarchTechniques.IRON_REBUKE));
+                if (!counterTrace.isEmpty()) LOGGER.error("HG_NATIVE_IRON_SELF_COUNTER_TIMELINE {}", counterTrace);
                 close(); throw failure;
             }
         }

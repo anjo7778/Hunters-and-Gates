@@ -8,6 +8,7 @@ import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
 import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicy;
 import com.huntersandgates.policy.PowerPolicyServer;
@@ -26,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -35,9 +37,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.api.HunterMana;
@@ -99,27 +107,37 @@ public final class IronBodyDevelopmentGameTests {
         scene.guard(() -> {
             scene.setup();
             var hostile = scene.hostile(new Vec3(0, 0, 2));
+            scene.observeWeapon(hostile);
             scene.fixture.player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
             scene.paid(MonarchTechniques.IRON_MANIFESTATION);
-            var timeline = new TreeMap<Integer, Runnable>();
-            timeline.put(10, () -> {
+            long began = helper.getLevel().getGameTime();
+            long[] firstHit = {-1};
+            helper.onEachTick(() -> { if (!scene.closed) scene.guard(() -> {
+                scene.maintainNativePlayer();
+                long now = helper.getLevel().getGameTime();
+                long age = now - began;
+                helper.assertTrue(age < 60, "The genuine native weapon scenario finishes inside the original paid form" + scene.brief());
+                if (age < 10 || scene.fixture.player.getAttackStrengthScale(.5f) < .95f
+                        || !scene.fixture.player.getAttribute(Attributes.ATTACK_DAMAGE).hasModifier(Item.BASE_ATTACK_DAMAGE_ID)
+                        || com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(scene.fixture.player)
+                        || hostile.invulnerableTime > 0 || firstHit[0] >= 0 && now - firstHit[0] < 20) return;
                 scene.place(hostile, scene.fixture.player.position().add(0, 0, 2));
                 float before = hostile.getHealth();
+                double received = scene.nativeWeaponDamage;
+                scene.weaponTrace.add("before_native_attack " + scene.formSnapshot(hostile));
                 scene.fixture.player.attack(hostile);
-                helper.assertTrue(hostile.getHealth() < before && scene.evidence(MonarchIronDevelopment.LIVING_RAMPART) == 1,
-                        "A real native sword hit during the paid manifestation starts Rampart evidence" + scene.brief());
-            });
-            timeline.put(35, () -> {
-                scene.place(hostile, scene.fixture.player.position().add(0, 0, 2));
-                scene.fixture.player.attack(hostile);
-                helper.assertTrue(scene.evidence(MonarchIronDevelopment.LIVING_RAMPART) == 1
-                                && scene.progress().completed().stream().noneMatch(id -> id.startsWith("monarch_iron_"))
+                scene.weaponTrace.add("after_native_attack " + scene.formSnapshot(hostile));
+                helper.assertTrue(before > hostile.getHealth() && scene.nativeWeaponDamage - received >= .5,
+                        "The naturally ready native sword deals a real useful hit above the unchanged research minimum" + scene.brief());
+                helper.assertTrue(scene.evidence(MonarchIronDevelopment.LIVING_RAMPART) == 1,
+                        "The confirmed native sword hit during the paid manifestation starts Rampart evidence" + scene.brief());
+                if (firstHit[0] < 0) { firstHit[0] = now; return; }
+                helper.assertTrue(scene.progress().completed().stream().noneMatch(id -> id.startsWith("monarch_iron_"))
                                 && scene.fixture.player.getMainHandItem().is(Items.IRON_SWORD),
                         "Repeated hits cannot manufacture a certificate and the original native weapon remains equipped");
                 scene.saved();
                 scene.finish();
-            });
-            scene.timeline(timeline);
+            }); });
         });
     }
 
@@ -129,6 +147,7 @@ public final class IronBodyDevelopmentGameTests {
         scene.guard(() -> {
             scene.setup();
             var hostile = scene.hostile(new Vec3(0, 0, 2));
+            scene.observeWeapon(hostile);
             double mana = HunterMana.current(scene.fixture.player);
             helper.assertTrue(PowerEngine.execute(scene.fixture.player, PowerCatalog.get().abilities().get(MonarchTechniques.IRON_REBUKE)),
                     "The compatibility engine can create its baseline source without inventing an original native payment");
@@ -144,7 +163,22 @@ public final class IronBodyDevelopmentGameTests {
             });
             timeline.put(35, () -> {
                 scene.place(hostile, scene.fixture.player.position().add(0, 0, 2));
+                helper.assertTrue(scene.fixture.player.getAttackStrengthScale(.5f) >= .95f && hostile.invulnerableTime <= 0,
+                        "The unpaid negative case still waits for the original native melee opportunity");
+                helper.assertTrue(MonarchResearch.mayEarn(scene.fixture.player, "iron_body")
+                                && PowerRuntime.activeTechniques(scene.fixture.player, PowerCatalog.Operator.TRANSFORMATION).contains(MonarchTechniques.IRON_MANIFESTATION)
+                                && !PowerRuntime.hasPaidMonarchOutcomeSource(scene.fixture.player, MonarchTechniques.IRON_MANIFESTATION)
+                                && NativeHunterAccess.isValidTarget(scene.fixture.player, hostile)
+                                && PowerCombat.hasLoadedLineOfSight(scene.fixture.player, hostile)
+                                && !PowerTargets.hostiles(scene.fixture.player, 24, 1).isEmpty()
+                                && !hostile.getPersistentData().contains("huntersgates_summoner")
+                                && !hostile.getPersistentData().getBoolean("huntersgates_mastery_farm"),
+                        "The unpaid form satisfies identity, Master mastery, active research, actual hostility and pressure while lacking native payment");
+                float before = hostile.getHealth();
+                double received = scene.nativeWeaponDamage;
                 scene.fixture.player.attack(hostile);
+                helper.assertTrue(before > hostile.getHealth() && scene.nativeWeaponDamage - received >= .5,
+                        "The unpaid form's actual native hit exceeds the unchanged research floor");
                 helper.assertTrue(scene.evidence(MonarchIronDevelopment.LIVING_RAMPART) == 0 && scene.payments.isEmpty()
                                 && HunterMana.current(scene.fixture.player) == mana,
                         "A real hit from an unpaid form neither manufactures native payment nor earns Rampart");
@@ -160,12 +194,38 @@ public final class IronBodyDevelopmentGameTests {
         final List<LivingEntity> entities = new ArrayList<>();
         final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
         final Set<ChunkPos> forced = new HashSet<>();
+        final List<String> weaponTrace = new ArrayList<>();
         TestHunters fixture;
         MonarchQualificationFixture.Scope qualification;
         NativeCastCommits.Subscription paymentObserver;
         PvpBatchFixture.Registration cleanup;
         long began;
+        long lastNativeTick = -1;
+        double nativeWeaponDamage;
         boolean closed;
+        LivingEntity observedTarget;
+        boolean weaponListening;
+        final Consumer<AttackEntityEvent> attacks = event -> {
+            if (!closed && fixture != null && event.getEntity() == fixture.player && event.getTarget() == observedTarget && weaponTrace.size() < 24)
+                weaponTrace.add("attack_event canceled=" + event.isCanceled() + " " + formSnapshot(observedTarget));
+        };
+        final Consumer<LivingIncomingDamageEvent> incoming = event -> {
+            if (!closed && fixture != null && event.getEntity() == observedTarget && weaponTrace.size() < 24)
+                weaponTrace.add("incoming amount=" + event.getAmount() + ",canceled=" + event.isCanceled()
+                        + ",kind=" + event.getSource().getMsgId() + ",actor=" + event.getSource().getEntity()
+                        + ",direct=" + event.getSource().getDirectEntity() + " " + formSnapshot(observedTarget));
+        };
+        final Consumer<LivingDamageEvent.Post> damage = event -> {
+            if (closed || fixture == null || event.getEntity() != observedTarget) return;
+            if (event.getNewDamage() > 0 && event.getSource().getEntity() == fixture.player
+                    && event.getSource().getDirectEntity() == fixture.player
+                    && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK))
+                nativeWeaponDamage += event.getNewDamage();
+            if (weaponTrace.size() < 24)
+                weaponTrace.add("damage amount=" + event.getNewDamage() + ",kind=" + event.getSource().getMsgId()
+                        + ",actor=" + event.getSource().getEntity() + ",direct=" + event.getSource().getDirectEntity()
+                        + " " + formSnapshot(observedTarget));
+        };
         Scene(GameTestHelper helper) { this.helper = helper; original = PowerPolicyServer.policy(helper.getLevel().getServer()); }
         void setup() {
             cleanup = PvpBatchFixture.observe(helper, false, this::close);
@@ -228,6 +288,35 @@ public final class IronBodyDevelopmentGameTests {
                     "One genuine native payment funds this exact Iron source" + brief());
         }
         FamilyProgress progress() { return PowerProgression.get(fixture.player).orElseThrow().families().get("super_strength"); }
+        void observeWeapon(LivingEntity target) {
+            observedTarget = target;
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, AttackEntityEvent.class, attacks);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, incoming);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingDamageEvent.Post.class, damage);
+            weaponListening = true;
+        }
+        /** The embedded transport has no network tick. Run the same player maintenance
+         * normally called by ServerGamePacketListenerImpl once per real server tick. */
+        void maintainNativePlayer() {
+            long now = helper.getLevel().getGameTime();
+            if (weaponListening && !closed && !fixture.player.isRemoved() && lastNativeTick != now) {
+                lastNativeTick = now;
+                fixture.player.doTick();
+            }
+        }
+        String formSnapshot(LivingEntity target) {
+            var player = fixture.player;
+            return "tick=" + helper.getLevel().getGameTime() + ",targetHP=" + target.getHealth()
+                    + ",targetIFrames=" + target.invulnerableTime + ",strength=" + player.getAttackStrengthScale(.5f)
+                    + ",actionLocked=" + com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player)
+                    + ",attackDamage=" + player.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                    + ",paidSource=" + PowerRuntime.hasPaidMonarchOutcomeSource(player, MonarchTechniques.IRON_MANIFESTATION)
+                    + ",forms=" + PowerRuntime.activeTechniques(player, PowerCatalog.Operator.TRANSFORMATION)
+                    + ",mayEarn=" + MonarchResearch.mayEarn(player, "iron_body")
+                    + ",hostile=" + NativeHunterAccess.isValidTarget(player, target)
+                    + ",los=" + PowerCombat.hasLoadedLineOfSight(player, target) + ",distance=" + player.distanceTo(target)
+                    + ",evidence=" + evidence(MonarchIronDevelopment.LIVING_RAMPART);
+        }
         int evidence(String id) { return progress().evidence().getOrDefault(id, ChallengeProgress.EMPTY).outcomes(); }
         void saved() {
             var portfolio = PowerProgression.get(fixture.player).orElseThrow();
@@ -237,6 +326,7 @@ public final class IronBodyDevelopmentGameTests {
         void timeline(TreeMap<Integer, Runnable> work) {
             began = helper.getLevel().getGameTime();
             helper.onEachTick(() -> { if (!closed) guard(() -> {
+                maintainNativePlayer();
                 long elapsed = helper.getLevel().getGameTime() - began;
                 while (!work.isEmpty() && elapsed >= work.firstKey()) work.pollFirstEntry().getValue().run();
             }); });
@@ -249,6 +339,7 @@ public final class IronBodyDevelopmentGameTests {
         void guard(Runnable work) {
             try { work.run(); } catch (RuntimeException | Error failure) {
                 LOGGER.error("HG_IRON_DEVELOPMENT_TRACE failure={} progress={} receipts={}", failure.getMessage(), fixture == null ? null : progress(), payments);
+                if (!weaponTrace.isEmpty()) LOGGER.error("HG_IRON_WEAPON_TIMELINE {}", weaponTrace);
                 close(); throw failure;
             }
         }
@@ -256,6 +347,7 @@ public final class IronBodyDevelopmentGameTests {
         @Override public void close() {
             if (closed) return; closed = true;
             if (paymentObserver != null) paymentObserver.close();
+            if (weaponListening) { NeoForge.EVENT_BUS.unregister(attacks); NeoForge.EVENT_BUS.unregister(incoming); NeoForge.EVENT_BUS.unregister(damage); }
             try { PvpBatchFixture.cleanupAll(() -> { if (qualification != null) qualification.close(); },
                     () -> { if (fixture != null) fixture.close(); }, () -> entities.forEach(LivingEntity::discard)); }
             finally {

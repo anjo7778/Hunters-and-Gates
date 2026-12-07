@@ -9,8 +9,9 @@ Independent feature branches, player worlds and active pack pins are unchanged.
 
 The source uses the system lane's already reserved development version
 `0.6.0-alpha.5`; this does not publish or replace any release. The optional native
-parking provider's exact core-version contract stays aligned. All 32 original
-Powers leaves, independent same-source compatibility, packaged qualification,
+parking provider's exact core-version contract stays aligned. All 33 required
+Powers leaves in 11 groups, including the original 32 and rendered NPC locomotion,
+independent same-source compatibility, packaged qualification,
 Windows delivery and separate activation gates remain required. Earlier-source
 passes and this local merge are not combined gameplay acceptance.
 

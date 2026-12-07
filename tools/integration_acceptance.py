@@ -16,7 +16,7 @@ import sys
 from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
-REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke",
+REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "npc-locomotion-smoke", "city-smoke", "modern-smoke",
                    "native-city-smoke", "workshop-preflight", "workshop-restart", "food-economy", "currency-economy"}
 REQUIRED = {
     "build-and-test": (
@@ -43,6 +43,11 @@ REQUIRED = {
         "Require current successful client evidence",
         "Require current weighted body geometry and appearance evidence",
         "Require current Phase 3.17 history gameplay and archive evidence",
+    ),
+    "npc-locomotion-smoke / rendered-npc-locomotion": (
+        "Prepare verified native runtime",
+        "Render actual NPC idle, walking, running and equipment",
+        "Verify current NPC motion evidence and captures",
     ),
     "city-smoke / rendered-cities": (
         "Verify optional city runtime and existing-world isolation",

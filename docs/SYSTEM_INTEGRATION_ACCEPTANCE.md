@@ -1,6 +1,6 @@
 # Exact-source system integration acceptance
 
-The current system integration PR requires thirty-two execution leaves in the
+The current system integration PR requires thirty-three execution leaves in the
 powers workflow and an independent compatibility receipt. This is the current
 gate inventory; the twelve-leaf descriptions in the historical sections of
 `SYSTEM_INTEGRATION_STABILITY.md` describe earlier development stages.
@@ -37,6 +37,7 @@ its check status cannot replace the two authenticated successful artifacts.
 | `build-and-test` | 1 | Build, complete ordinary native tests, authentic God and NPC Aegis acquisitions, optional Society absence, packaging |
 | `native-staff` | 1 | Native staff registries, control/combat behavior and original rendered evidence |
 | `client-smoke` | 1 | Original rendered client, appearance and history checks, plus actual diagnostics command/widgets/refresh/rejoin and original text pixels |
+| `npc-locomotion-smoke` | 1 | Verified native runtime, actual rendered NPC idle/walking/running/equipment and independent current capture evidence |
 | `city-smoke` | 4 | Actual city save/rejoin, two generation orders and city-disabled controls |
 | `modern-smoke` | 5 | Full native transport, rendered paid journeys, coastal ferry and two independent modern orders |
 | `native-city-smoke` | 7 | Provider present/absent, two rendered seeds, geographic native/rendered proofs, native street navigation and paid parking owner/custody recovery |
@@ -46,7 +47,9 @@ its check status cannot replace the two authenticated successful artifacts.
 | `currency-economy` | 5 | Three native bank profiles, rendered Credits, and original wallet preservation with all food mods installed |
 
 The strict inventory is defined by `tools/integration_acceptance.py`; the powers
-workflow's acceptance job waits for all ten groups.
+workflow's acceptance job waits for all eleven groups. The rendered NPC locomotion leaf is required alongside
+the original thirty-two leaves; earlier receipts without it cannot qualify this
+combined source.
 
 The native-street leaf retains its original road execution and verification
 steps, then requires the separate paid parking proof and independent verifier.
@@ -85,7 +88,7 @@ acceptance.
 
 `tools/integration_receipts.py` requires successful powers and compatibility
 receipts for the same PR number, base, head, checkout and tree. The two receipts
-must come from distinct original workflow runs. It rejects previous nineteen- or twenty-three-leaf powers inventories or a head-only checkout offered for the required
+must come from distinct original workflow runs. It rejects previous nineteen-, twenty-three- or thirty-two-leaf powers inventories or a head-only checkout offered for the required
 merge. Download the artifacts from their original Actions runs and independently
 verify those runs and the current PR identity; the local receipt matcher checks
 contents, not artifact provenance.

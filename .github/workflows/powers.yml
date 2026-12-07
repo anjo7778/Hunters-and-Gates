@@ -397,6 +397,53 @@ jobs:
               'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
               'retained': retained, 'unavailable': unavailable,
           }, indent=2) + '\n', encoding='utf-8')
+
+          # Preserve the existing one-case failure file, without widening whole-log limits.
+          import re
+          from itertools import islice
+          iron_pattern = re.compile(r'full-native-iron-self-counter-failure-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json')
+          iron_limit = 512 * 1024
+          iron = {'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
+                  'case': 'realnativemeleespendsoneaggressorsimpactonaboundedbreach',
+                  'file_limit': 1, 'file_byte_limit': iron_limit, 'retained': {}, 'unavailable': {}}
+          candidates = list(islice((p for p in source.glob('full-native-iron-self-counter-failure-*.json')
+                                    if iron_pattern.fullmatch(p.name)), 2))
+          if len(candidates) != 1:
+              iron['unavailable']['case'] = 'no_failure_file' if not candidates else 'multiple_case_files'
+          else:
+              path = candidates[0]
+              reason = None
+              if not path.is_file() or path.is_symlink():
+                  reason = 'missing_or_linked'
+              else:
+                  try:
+                      with path.open('rb') as stream:
+                          data = stream.read(iron_limit + 1)
+                      if len(data) > iron_limit:
+                          reason = 'exceeds_writer_524288_byte_bound'
+                      else:
+                          report = json.loads(data)
+                          timeline = report.get('timeline') if isinstance(report, dict) else None
+                          count = report.get('retained_events') if isinstance(report, dict) else None
+                          if (not isinstance(report, dict) or report.get('schema') != 1
+                                  or report.get('kind') != 'native_iron_self_counter_failure_v1'
+                                  or report.get('source_commit') != os.environ['GITHUB_SHA']
+                                  or report.get('profile') != 'full'
+                                  or report.get('owner') != iron_pattern.fullmatch(path.name).group(1)
+                                  or str(report.get('test', '')).lower().rsplit(':', 1)[-1].rsplit('.', 1)[-1] != iron['case']
+                                  or report.get('event_limit') != 256 or type(count) is not int or not 0 < count <= 256
+                                  or not isinstance(timeline, list) or len(timeline) != count
+                                  or not all(isinstance(row, str) for row in timeline)):
+                              reason = 'invalid_source_case_or_bounded_timeline'
+                          else:
+                              (output / path.name).write_bytes(data)
+                              iron['retained'][path.name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                                                            'source_commit': report['source_commit'], 'retained_events': count}
+                  except (OSError, ValueError, TypeError):
+                      reason = 'unreadable_or_invalid_json'
+              if reason is not None:
+                  iron['unavailable'][path.name] = reason
+          (output / 'iron-retention.json').write_text(json.dumps(iron, indent=2) + '\n', encoding='utf-8')
       - name: Package verified first-party addon and checksums
         id: release-bundle
         run: python tools/publish_power_release.py package

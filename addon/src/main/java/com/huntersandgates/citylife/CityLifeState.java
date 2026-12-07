@@ -233,12 +233,12 @@ public final class CityLifeState {
             properties.forEach((key,value)->{text(key,48);text(value,48);});
         }
     }
-    /** One ordinary replacement item reserved from the exact public supplier.
-     * No generalized cargo, extra inventory or second transport actor. */
+    /** One ordinary replacement item or a completed refill's empty bucket,
+     * using the same exact supplier and original worker custody. No extra inventory. */
     public record RepairCargo(String supplier,UUID carrier,String item,int cursor){
         public RepairCargo {
             key(supplier);Objects.requireNonNull(carrier);
-            if(RepairMaterialPolicy.price(item)<=0||cursor<0||cursor>=128)
+            if((RepairMaterialPolicy.price(item)<=0&&!"minecraft:bucket".equals(item))||cursor<0||cursor>=128)
                 throw new IllegalArgumentException("Invalid repair cargo");
         }
     }
@@ -258,6 +258,9 @@ public final class CityLifeState {
         transient boolean writing;
         UUID repairWorker;
         RepairCargo repairCargo;
+        // Optional true-only marker; older saved jobs omit it. The completed
+        // refill retains its worker until one physical empty bucket is collected.
+        Boolean bucketReturn;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
@@ -271,6 +274,9 @@ public final class CityLifeState {
         public boolean complete(){return cursor==blocks.size();}
         public UUID repairWorker(){return repairWorker;}
         public RepairCargo repairCargo(){return repairCargo;}
+        public boolean bucketReturnPending(){return Boolean.TRUE.equals(bucketReturn);}
+        boolean completedWaterRefill(){return work==RepairWork.WATER_REFILL&&complete()&&restored==1;}
+        boolean emptyBucketCargo(){return repairCargo!=null&&"minecraft:bucket".equals(repairCargo.item());}
         public RepairWork work(){return work;}
         public int supportIndex(){return supportIndex;}
         public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}

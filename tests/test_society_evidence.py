@@ -103,6 +103,28 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.result.write_text(json.dumps({"society_coverage": result}), encoding="utf-8")
         self.assertEqual(release.verified_society_results(self.root)[domain], len(required))
 
+    def test_municipal_bucket_return_requires_each_actual_annotated_case(self):
+        domain = "municipal_bucket_return"
+        original = Path(__file__).resolve().parents[1] / "addon/src/gameTest/java/com/huntersandgates/test" / (evidence.SOCIETY_TESTS[domain] + ".java")
+        shutil.copyfile(original, self.sources / original.name)
+        required = evidence.society_methods(self.root)[domain]
+        self.assertEqual(len(required), 2)
+        other = [name for name in self.native_names if name not in self.methods[domain]]
+        for missing in required:
+            with self.subTest(missing=missing):
+                self.report(self.native, other + [name for name in required if name != missing] +
+                            ["unrelated_native_" + str(i) for i in range(100)])
+                result = self.coverage()
+                self.assertEqual(result["status"], "fail")
+                self.assertEqual(result["domains"][domain]["missing"], [missing])
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+        self.report(self.native, other + required)
+        result = self.coverage()
+        self.assertEqual(result["status"], "pass")
+        self.result.write_text(json.dumps({"society_coverage": result}), encoding="utf-8")
+        self.assertEqual(release.verified_society_results(self.root)[domain], len(required))
+
     def test_a_missing_domain_or_one_missing_regression_fails(self):
         for omitted in ([self.methods["civic"][0]], self.methods["civic"]):
             with self.subTest(omitted=omitted):

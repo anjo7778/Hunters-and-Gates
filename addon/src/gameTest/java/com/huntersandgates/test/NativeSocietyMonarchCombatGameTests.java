@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -45,6 +46,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
@@ -90,6 +94,7 @@ public final class NativeSocietyMonarchCombatGameTests {
         final List<Long> ticks = new ArrayList<>();
         final List<String> transitions = new ArrayList<>();
         final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
+        final Map<BlockPos, BlockState> casterCellOriginal = new LinkedHashMap<>();
         final Consumer<LivingDamageEvent.Post> observe = this::hit;
         private record PulseObservation(long tick, Map<String, Object> before, Map<String, Object> after) {}
         private static final java.lang.reflect.Field LAST_HURT = lastHurtField();
@@ -132,6 +137,7 @@ public final class NativeSocietyMonarchCombatGameTests {
                     }
                 }
                 moveTarget(fixture.hunter.position().add(0, 0, 6), "initial inside");
+                prepareCasterCell();
                 NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, observe);
                 listening = true;
                 observationListening = true;
@@ -215,6 +221,56 @@ public final class NativeSocietyMonarchCombatGameTests {
             fixture.target.teleportTo(point.x, point.y, point.z);
             if (transitions.size() < 8) transitions.add(phase + "@" + helper.getLevel().getGameTime()
                     + " caster=" + fixture.hunter.position() + " target=" + fixture.target.position());
+        }
+
+        void prepareCasterCell() {
+            var level = helper.getLevel();
+            var caster = fixture.hunter;
+            var feet = caster.blockPosition();
+            var body = caster.getBoundingBox();
+            helper.assertTrue("Fighter".equals(caster.getEntityData().get(net.solocraft.entity.HunterEntity.DATA_HunterClass))
+                            && "Fighter".equals(((SocietyHunterProfile) fixture.profile).hunterClass),
+                    "The original native Fighter role is retained for the isolated Winter source");
+            helper.assertTrue(body.minX >= feet.getX() && body.maxX <= feet.getX() + 1
+                            && body.minZ >= feet.getZ() && body.maxZ <= feet.getZ() + 1
+                            && body.minY >= feet.getY() && body.maxY <= feet.getY() + 2,
+                    "The existing caster body fits the actual one-cell interior without repositioning");
+            // Native melee can suppress a later small magic hit through ordinary damage immunity.
+            // Real collision separates that unrelated attack while native AI and physics keep running.
+            var blocks = new ArrayList<BlockPos>();
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+                if (x != 0 || z != 0) blocks.add(feet.offset(x, 0, z));
+                blocks.add(feet.offset(x, 2, z));
+            }
+            var floor = feet.below(); blocks.add(floor);
+            var originals = new LinkedHashMap<BlockPos, BlockState>();
+            for (var position : blocks) {
+                var lower = Vec3.atLowerCornerOf(position);
+                helper.assertTrue(helper.getBounds().contains(lower)
+                                && helper.getBounds().contains(lower.add(.999999, .999999, .999999)),
+                        "Every isolation block remains inside this test's reserved arena");
+                var chunk = level.getChunkSource().getChunkNow(position.getX() >> 4, position.getZ() >> 4);
+                helper.assertTrue(chunk != null, "Caster isolation uses only already loaded native terrain");
+                var original = chunk.getBlockState(position);
+                if (position.equals(floor) && original.getFluidState().isEmpty()
+                        && original.isCollisionShapeFullBlock(chunk, position)) continue;
+                helper.assertTrue(chunk.getBlockEntity(position) == null && !original.hasBlockEntity(),
+                        "Caster isolation never replaces a block entity");
+                originals.put(position, original);
+            }
+            for (var entry : originals.entrySet()) {
+                var position = entry.getKey(); casterCellOriginal.put(position, entry.getValue());
+                level.setBlock(position, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                helper.assertTrue(level.getBlockState(position).is(Blocks.STONE), "The isolation collision is actual native stone");
+            }
+            double distance2 = caster.distanceToSqr(fixture.target);
+            double meleeReach = 1.25 + (caster.getBbWidth() + fixture.target.getBbWidth()) * .5;
+            helper.assertTrue(PowerCombat.isLoadedAndUnobstructed(level, caster, body)
+                            && PowerCombat.hasLoadedBlockSupport(level, caster)
+                            && level.getBlockState(floor).isCollisionShapeFullBlock(level, floor)
+                            && Math.abs(distance2 - 36) < 1.0e-6 && distance2 > meleeReach * meleeReach && distance2 < 49
+                            && PowerCombat.hasLoadedLineOfSight(caster, fixture.target),
+                    "Actual floor, body clearance and eye ray preserve the six-block Winter target beyond native melee reach");
         }
 
         String diagnostic() {
@@ -345,9 +401,17 @@ public final class NativeSocietyMonarchCombatGameTests {
             }
             try { emitPulseObservations(); }
             catch (RuntimeException failure) { observationError = "emit:" + failure.getClass().getSimpleName(); }
-            if (listening) NeoForge.EVENT_BUS.unregister(observe);
-            try { if (fixture != null) fixture.close(); }
-            finally { for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false); }
+            try { if (listening) NeoForge.EVENT_BUS.unregister(observe); }
+            finally {
+                try { if (fixture != null) fixture.close(); }
+                finally {
+                    try {
+                        for (var entry : casterCellOriginal.entrySet())
+                            helper.getLevel().setBlock(entry.getKey(), entry.getValue(), Block.UPDATE_CLIENTS);
+                        casterCellOriginal.clear();
+                    } finally { for (var chunk : forcedChunks) helper.getLevel().setChunkForced(chunk.x, chunk.z, false); }
+                }
+            }
         }
     }
 

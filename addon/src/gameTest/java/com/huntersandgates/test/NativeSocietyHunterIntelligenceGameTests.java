@@ -11,6 +11,7 @@ import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
 import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
 import com.nexshey.huntersociety.hunter.*;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import com.nexshey.huntersociety.reputation.HunterReputationManager;
 import com.nexshey.huntersociety.simulation.HunterSocietySimulation;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -167,6 +168,8 @@ public final class NativeSocietyHunterIntelligenceGameTests {
         var p=fixture.hunter("Cautious field veteran",10,100);var body=fixture.body(p);var enemy=fixture.enemy();
         var observer=TestHunters.unawakened(helper);cleanup(helper,observer::close);
         observer.player.setPos(body.getX()+8,body.getY(),body.getZ());helper.getLevel().addNewPlayer(observer.player);
+        HunterReputationManager.ensureNpcDossier(p);
+        helper.assertTrue(p.societyDossierAssigned,"The original native owner initializes the dossier before controlled withdrawal traits are assigned");
         p.combatPersonality="TACTICAL";p.combatStrategy="COUNTER_ATTACK";p.discipline=80;p.bravery=40;p.aggression=50;
         long configuredTick=fixture.server.overworld().getGameTime();
         String configuredDisposition=withdrawalDisposition(p);
@@ -188,6 +191,9 @@ public final class NativeSocietyHunterIntelligenceGameTests {
             var known=NativeHunterKnowledgeStorage.find(p);long tick=fixture.server.overworld().getGameTime();
             helper.assertTrue(known!=null&&known.risk(NativeHunterIntelligence.observedIdentity(enemy),tick,fixture.config).harmful()==2,
                     "Two actual accepted outcomes establish this exact opponent's private danger");
+            helper.assertTrue(p.societyDossierAssigned&&"TACTICAL".equals(p.combatPersonality)&&"COUNTER_ATTACK".equals(p.combatStrategy)
+                    &&p.discipline==80&&p.bravery==40&&p.aggression==50,
+                    "The initialized native dossier retains the controlled traits through actual damage and ticking: "+withdrawalDisposition(p));
             body.setTarget(enemy);float health=body.getHealth(),enemyHealth=enemy.getHealth();long xp=p.xp,power=p.power;
             String beforeDecision=withdrawalObservation(fixture,p,body,enemy);
             HunterCombatMovementManager.begin(body);HunterCombatMovementManager.tick(body);
@@ -204,6 +210,66 @@ public final class NativeSocietyHunterIntelligenceGameTests {
             helper.assertTrue(!NativeHunterIntelligence.shouldWithdraw(body,p),"Disabling cognition restores native movement decisions while retaining the notes");cognition.enabled(true);
             helper.succeed();
         });
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=260)
+    public static void hunterKnowledgeControlledTraitsSurviveActualNativeDossierScan(GameTestHelper helper){
+        var server=helper.getLevel().getServer();var data=HunterSocietySavedData.get(server.overworld());
+        var initialized=new SocietyHunterProfile(UUID.randomUUID(),null,"Initialized withdrawal dossier","E","Fighter");
+        var uninitialized=new SocietyHunterProfile(UUID.randomUUID(),null,"Uninitialized withdrawal dossier control","E","Fighter");
+        var expected=new SocietyHunterProfile(uninitialized.hunterId,null,uninitialized.name,uninitialized.rank,uninitialized.hunterClass);
+        helper.assertTrue(data.getHunterProfile(initialized.hunterId)==null&&data.getHunterProfile(uninitialized.hunterId)==null,
+                "Both temporary native identities are new");
+        cleanup(helper,()->{
+            for(var profile:List.of(initialized,uninitialized)){
+                var current=data.getHunterProfile(profile.hunterId);
+                if(current!=null)data.allHunterProfiles().remove(current);
+            }
+            data.setDirty();
+        });
+        helper.assertTrue(HunterReputationManager.ensureNpcDossier(initialized)&&initialized.societyDossierAssigned,
+                "The original owner initializes the controlled profile before customization");
+        for(var profile:List.of(initialized,uninitialized,expected)){
+            profile.combatPersonality="TACTICAL";profile.combatStrategy="COUNTER_ATTACK";
+            profile.discipline=80;profile.bravery=40;profile.aggression=50;
+        }
+        helper.assertTrue(!uninitialized.societyDossierAssigned&&HunterReputationManager.ensureNpcDossier(expected),
+                "The registered control stays uninitialized; only its detached same-identity reference receives the original owner's expected values");
+        String controlledDisposition=withdrawalDisposition(initialized);
+        long[] startedTick={Long.MIN_VALUE},scanBefore={Long.MIN_VALUE};
+        helper.startSequence().thenWaitUntil(()->{
+            long scan=nativeDossierScanTick();
+            helper.assertTrue(scan!=Long.MIN_VALUE&&scan<=server.overworld().getGameTime(),
+                    "The actual periodic reputation owner starts naturally before either fixture identity is registered");
+        }).thenExecute(()->{
+            data.putHunterProfile(initialized);data.putHunterProfile(uninitialized);
+            startedTick[0]=server.overworld().getGameTime();scanBefore[0]=nativeDossierScanTick();
+            helper.assertTrue(!uninitialized.societyDossierAssigned,"The control remains uninitialized at actual registration");
+        }).thenWaitUntil(()->{
+            long tick=server.overworld().getGameTime();
+            helper.assertTrue(tick-startedTick[0]>=200,"Two hundred actual native game ticks elapse without changing either clock");
+            long scan=nativeDossierScanTick();
+            helper.assertTrue(scan>startedTick[0]&&scan-scanBefore[0]>=200&&scan<=tick,
+                    "The original periodic owner completes a real later scan: before="+scanBefore[0]+", after="+scan+", tick="+tick);
+        }).thenExecute(()->{
+            helper.assertTrue(data.getHunterProfile(initialized.hunterId)==initialized&&data.getHunterProfile(uninitialized.hunterId)==uninitialized,
+                    "The real scan retains both registered profile identities");
+            helper.assertTrue(controlledDisposition.equals(withdrawalDisposition(initialized)),
+                    "Original owner initialization protects the controlled traits across a real periodic scan: "+withdrawalDisposition(initialized));
+            helper.assertTrue(uninitialized.societyDossierAssigned&&uninitialized.discipline==expected.discipline
+                    &&uninitialized.bravery==expected.bravery&&uninitialized.aggression==expected.aggression,
+                    "The uninitialized control receives its original UUID-derived native traits: actual="+withdrawalDisposition(uninitialized)
+                            +", expected="+withdrawalDisposition(expected));
+            com.mojang.logging.LogUtils.getLogger().info("HG_HUNTER_DOSSIER_SCAN startedTick={} scanBefore={} tick={} scanAfter={} initialized={} control={}",
+                    startedTick[0],scanBefore[0],server.overworld().getGameTime(),nativeDossierScanTick(),withdrawalDisposition(initialized),withdrawalDisposition(uninitialized));
+            helper.succeed();
+        });
+    }
+
+    /** Observes the original owner's cadence; never invokes its tick method or changes either clock. */
+    private static long nativeDossierScanTick(){
+        try{var field=HunterReputationManager.class.getDeclaredField("lastCheckTick");field.setAccessible(true);return field.getLong(null);}
+        catch(ReflectiveOperationException invalid){throw new AssertionError("Cannot observe the original native dossier scan",invalid);}
     }
 
     private static String withdrawalObservation(Fixture fixture,SocietyHunterProfile profile,HunterEntity body,Mob enemy){

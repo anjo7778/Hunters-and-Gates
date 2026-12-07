@@ -65,6 +65,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         final CityLifeState state;
         final Set<Long> chunks = new TreeSet<>(), forced = new TreeSet<>();
         final List<TestHunters> viewers = new ArrayList<>();
+        Map<String, Object> apartmentObserverAdmission = Map.of();
         final List<Map<String, Object>> trace = new ArrayList<>();
         final ArrayDeque<Map<String, Object>> movementTail = new ArrayDeque<>();
         final Map<String, Integer> initialMaterials = new TreeMap<>();
@@ -159,7 +160,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 supermarketCustomer = addViewer(supermarket.entrance().offset(-3, 0, 0));
                 restaurantCustomer = addViewer(restaurant.entrance().offset(-3, 0, 0));
                 customer = addViewer(target.entrance().offset(0, 0, -4));
-                addViewer(apartment.entrance().offset(-3, 0, 0));
+                addViewer(apartment.entrance().relative(apartment.facing().getOpposite(), 3), true);
                 for (var viewer : viewers) viewer.state().golds = 100;
                 capture("prepared_original_geometry");
             } catch (Exception | Error failure) { close(); throw failure; }
@@ -268,8 +269,39 @@ public final class NativeSocietyHousingJourneyGameTests {
         }
 
         private TestHunters addViewer(BlockPos position) throws Exception {
+            return addViewer(position, false);
+        }
+
+        private TestHunters addViewer(BlockPos position, boolean apartmentLobby) throws Exception {
             var viewer = TestHunters.unawakened(helper); viewers.add(viewer);
-            viewer.player.setPos(Vec3.atBottomCenterOf(position));
+            var feet = Vec3.atBottomCenterOf(position);
+            if (apartmentLobby) {
+                // The original westbound departure sweep must not contain its
+                // stationary observer. Admit only this initial lobby stance.
+                var bodyBox = viewer.player.getBoundingBox().move(feet.subtract(viewer.player.position()));
+                var lobby = apartment.usableBounds();
+                boolean insideLobby = position.equals(apartment.entrance().relative(apartment.facing().getOpposite(), 3))
+                        && lobby.contains(bodyBox.minX, bodyBox.minY, bodyBox.minZ)
+                        && lobby.contains(bodyBox.maxX, bodyBox.maxY, bodyBox.maxZ);
+                boolean loaded = true, supported = true, outsideRoad = true;
+                for (int x = Math.floorDiv((int)Math.floor(bodyBox.minX - 1), 16); x <= Math.floorDiv((int)Math.floor(bodyBox.maxX + 1), 16); x++)
+                    for (int z = Math.floorDiv((int)Math.floor(bodyBox.minZ - 1), 16); z <= Math.floorDiv((int)Math.floor(bodyBox.maxZ + 1), 16); z++)
+                        loaded &= level.hasChunk(x, z);
+                for (int x = (int)Math.floor(bodyBox.minX); x < Math.ceil(bodyBox.maxX); x++)
+                    for (int z = (int)Math.floor(bodyBox.minZ); z < Math.ceil(bodyBox.maxZ); z++) {
+                        outsideRoad &= road.surface(x, z).isEmpty();
+                        var support = new BlockPos(x, position.getY() - 1, z);
+                        supported &= loaded && level.getBlockState(support).isFaceSturdy(level, support, Direction.UP)
+                                && level.getFluidState(support).isEmpty();
+                    }
+                boolean clear = loaded && level.noCollision(viewer.player, bodyBox) && !level.containsAnyLiquid(bodyBox);
+                helper.assertTrue(insideLobby && outsideRoad && loaded && supported && clear,
+                        "The apartment observer begins inside its original supported clear lobby, outside the native departure road");
+                apartmentObserverAdmission = Map.of("viewer", viewer.player.getUUID(), "feet", position(position), "body", box(bodyBox),
+                        "entrance", position(apartment.entrance()), "inside_lobby", insideLobby, "outside_road_surface", outsideRoad,
+                        "loaded", loaded, "full_support", supported, "no_collision", clear);
+            }
+            viewer.player.setPos(feet);
             level.addNewPlayer(viewer.player); society.registerPlayer(viewer.player);
             return viewer;
         }
@@ -792,6 +824,9 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("observed_tick_displacement", previousPosition == null ? 0 : body.position().distanceTo(previousPosition));
             row.put("delta_movement", vector(body.getDeltaMovement())); row.put("on_ground", body.onGround());
             row.put("alive", body.isAlive()); row.put("removed", body.isRemoved()); row.put("passenger", body.isPassenger());
+            row.put("engineer_body", residentBodyObservation(body));
+            row.put("engineer_registered_body", residentBodyObservation(level.getEntity(worker.id())));
+            row.put("engineer_native_ride", residentRideObservation(body,worker));
             row.put("native_activity", activityObservation());
             row.put("yaw", body.getYRot()); row.put("pitch", body.getXRot()); row.put("head_yaw", body.getYHeadRot());
             row.put("body_box", box(body.getBoundingBox())); row.put("native_speed", body.getSpeed());
@@ -905,6 +940,9 @@ public final class NativeSocietyHousingJourneyGameTests {
             var row = new LinkedHashMap<String, Object>();
             row.put("stage", stage); row.put("tick", level.getGameTime()); row.put("native_cycle", CityLifeService.cycle(level.getServer()));
             row.put("position", body == null ? List.of() : List.of(body.getX(), body.getY(), body.getZ()));
+            row.put("engineer_body", residentBodyObservation(body));
+            row.put("engineer_registered_body", residentBodyObservation(worker==null?null:level.getEntity(worker.id())));
+            row.put("engineer_native_ride", residentRideObservation(body,worker));
             row.put("location", worker == null ? "" : worker.location()); row.put("destination", worker == null ? "" : worker.destination());
             row.put("trip", worker == null || worker.trip() == null ? "" : worker.trip().toString());
             row.put("cursor", project == null ? 0 : project.cursor());
@@ -973,6 +1011,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("dimension",entity.level().dimension().location().toString());row.put("removed",entity.isRemoved());
             row.put("removal_reason",String.valueOf(entity.getRemovalReason()));row.put("registered",level.getEntity(entity.getUUID())==entity);
             row.put("alive",entity.isAlive());row.put("on_ground",entity.onGround());row.put("passenger",entity.isPassenger());row.put("no_gravity",entity.isNoGravity());
+            if(entity instanceof net.minecraft.world.entity.LivingEntity living)row.put("health",living.getHealth());
             row.put("civilian_marker",entity.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG));
             row.put("trip_marker",uuidMarker(entity,com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
             if(entity instanceof Villager villager)row.put("no_ai",villager.isNoAi());
@@ -987,8 +1026,23 @@ public final class NativeSocietyHousingJourneyGameTests {
                 var transport=TransportService.state(level.getServer());
                 var ticket=transport==null||person==null||person.trip()==null?null:transport.trip(person.trip());
                 row.put("logical_ticket",residentTicketObservation(transport,ticket));
+                // Read the ticket's registered vehicle independently of the
+                // actual passenger edge: a retirement and same-tick restore
+                // can leave the original body detached from a new generation.
+                var booked=transport==null||ticket==null||ticket.vehicle()==null?null:transport.vehicle(ticket.vehicle());
+                row.put("ticket_registration",residentVehicleRegistration(booked));
+                var registered=booked==null?null:level.getEntity(booked.entityId());
+                row.put("registered_vehicle",residentBodyObservation(registered));
+                if(registered!=null){
+                    row.put("registered_native_counters",nativeVehicleCounters(registered));
+                    row.put("registered_driver",com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(level,booked.id()));
+                }
                 var vehicle=resident==null?null:resident.getVehicle();row.put("vehicle",residentBodyObservation(vehicle));
-                if(vehicle==null)return row;
+                if(vehicle==null){
+                    if(resident!=null&&ticket!=null&&ticket.status()==Status.WAITING)
+                        row.put("nearby_waiting_vehicles",waitingVehicleObservations(resident,transport));
+                    return row;
+                }
                 row.put("vehicle_yaw",vehicle.getYRot());row.put("vehicle_marker",uuidMarker(vehicle,com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG));
                 row.put("vehicle_trip_marker",uuidMarker(vehicle,com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
                 var passengers=vehicle.getPassengers();row.put("passenger_count",passengers.size());row.put("passenger_rows_complete",passengers.size()<=16);
@@ -998,13 +1052,45 @@ public final class NativeSocietyHousingJourneyGameTests {
                 var marker=vehicle.getPersistentData();
                 var marked=transport==null||!marker.hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG)?null:
                         transport.vehicle(marker.getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG));
-                var booked=transport==null||ticket==null||ticket.vehicle()==null?null:transport.vehicle(ticket.vehicle());
-                row.put("marked_registration",residentVehicleRegistration(marked));row.put("ticket_registration",residentVehicleRegistration(booked));
+                row.put("marked_registration",residentVehicleRegistration(marked));
                 var primary=transport==null||!marker.hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG)?null:
                         transport.trip(marker.getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
                 row.put("primary_ticket",residentTicketObservation(transport,primary));
             }catch(RuntimeException failure){row.put("observation_error",failure.toString());}
             return row;
+        }
+        private Map<String,Object> nativeVehicleCounters(net.minecraft.world.entity.Entity vehicle){
+            var data=vehicle.getPersistentData();
+            return Map.of("stuck_ticks",data.getInt("huntersgates_stuck"),"progress",data.getDouble("huntersgates_progress"),
+                    "generation",data.getLong("huntersgates_generation"),"boarding_until",data.getLong("huntersgates_board_until"),
+                    "native_tick",vehicle.tickCount,"velocity",vector(vehicle.getDeltaMovement()));
+        }
+        /** A waiting resident may be blocked by another original actor's car.
+         * Inspect at most four existing vehicles in this loaded eight-block
+         * neighbourhood without allocating a route, body or registration. */
+        private Map<String,Object> waitingVehicleObservations(Villager resident,TransportState transport){
+            var result=new LinkedHashMap<String,Object>();result.put("radius",8);result.put("limit",4);
+            var area=resident.getBoundingBox().inflate(8);boolean loaded=true;
+            for(int x=Math.floorDiv((int)Math.floor(area.minX),16);loaded&&x<=Math.floorDiv((int)Math.floor(area.maxX),16);x++)
+                for(int z=Math.floorDiv((int)Math.floor(area.minZ),16);z<=Math.floorDiv((int)Math.floor(area.maxZ),16);z++)
+                    if(!level.hasChunk(x,z)){loaded=false;break;}
+            result.put("loaded",loaded);if(!loaded)return result;
+            var vehicles=level.getEntities(resident,area,e->e.isAlive()&&!e.isRemoved()&&e.distanceToSqr(resident)<=64
+                    &&com.huntersandgates.transport.vehicle.AutomobilityAdapter.supported(e));
+            result.put("count",vehicles.size());var rows=new ArrayList<Map<String,Object>>();
+            for(var vehicle:vehicles.stream().sorted(Comparator.comparing(net.minecraft.world.entity.Entity::getUUID)).limit(4).toList()){
+                var row=new LinkedHashMap<String,Object>();row.put("native_body",residentBodyObservation(vehicle));
+                row.put("vehicle_marker",uuidMarker(vehicle,com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG));
+                row.put("trip_marker",uuidMarker(vehicle,com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
+                row.put("native_counters",nativeVehicleCounters(vehicle));var marker=vehicle.getPersistentData();
+                var registration=transport==null||!marker.hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG)?null:
+                        transport.vehicle(marker.getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG));
+                row.put("registration",residentVehicleRegistration(registration));
+                boolean joined=registration!=null&&registration.entityId().equals(vehicle.getUUID());row.put("registration_joins_native_uuid",joined);
+                if(joined)row.put("driver",com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(level,registration.id()));
+                rows.add(row);
+            }
+            result.put("vehicles",rows);return result;
         }
         private Map<String,Object> residentVehicleRegistration(Vehicle vehicle){
             var row=new LinkedHashMap<String,Object>();if(vehicle==null){row.put("present",false);return row;}
@@ -1119,6 +1205,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());
                 evidence.put("facility_entrances", plan == null ? List.of() : plan.facilities().stream().map(f -> Map.of("id", f.id(),
                         "position", List.of(f.entrance().getX(), f.entrance().getY(), f.entrance().getZ()), "template", f.templateId())).toList());
+                evidence.put("apartment_observer_initial_admission", apartmentObserverAdmission);
                 evidence.put("declared_native_materials", initialMaterials); evidence.put("expected_steps", EXPECTED_STEPS);
                 evidence.put("expected_cells", EXPECTED_CELLS); evidence.put("expected_pickups", EXPECTED_PICKUPS);
                 evidence.put("expected_commitment", EXPECTED_COMMITMENT); evidence.put("native_cycle_wait_limit", NATIVE_CYCLE_TICKS);

@@ -70,6 +70,11 @@ public final class MunicipalSupplyIntake {
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
     private static Sale prepare(ServerPlayer player,String facility){
+        return prepare(player,facility,false);
+    }
+    /** A deliberately requested terminal-only fallback. Never treat a missing
+     * terminal as general permission to sell at a warehouse. */
+    private static Sale prepare(ServerPlayer player,String facility,boolean emergency){
         var level=player.serverLevel();
         if(!player.server.isSameThread()||level!=player.server.overworld()||!player.isAlive()||player.isRemoved()
                 ||player.isCreative()||player.isSpectator()||TrainingService.active(player))return null;
@@ -78,7 +83,12 @@ public final class MunicipalSupplyIntake {
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.id().equals(facility))return null;
         var terminal=source.terminal();
-        if(!level.hasChunkAt(terminal)||!level.getBlockState(terminal).is(Blocks.LECTERN)
+        if(emergency){
+            var locker=MunicipalRepairSupply.locker(source);
+            if(!player.isShiftKeyDown()||!player.getMainHandItem().is(net.minecraft.world.item.Items.LECTERN)
+                    ||!CityLifeService.mayUse(player,locker,false)||player.distanceToSqr(Vec3.atCenterOf(locker))>8*8
+                    ||!MunicipalWorkshopAssets.terminalRecoveryDemand(level,state,source))return null;
+        }else if(!level.hasChunkAt(terminal)||!level.getBlockState(terminal).is(Blocks.LECTERN)
                 ||player.distanceToSqr(Vec3.atCenterOf(terminal))>8*8)return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null)return null;
@@ -90,7 +100,8 @@ public final class MunicipalSupplyIntake {
                 ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
-        int needed=demand(level,state,source,before,held,item);
+        int needed=emergency?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem()))
+                :demand(level,state,source,before,held,item);
         // Preserve a small working treasury reserve and the existing external
         // outflow bound. No second city budget or alternate payment account.
         long budget=Math.max(0,state.publicBalance(source.countryId())-100);
@@ -114,6 +125,17 @@ public final class MunicipalSupplyIntake {
         var sale=prepare(player,facility);
         if(sale==null||!sale.quote().item().equals(expectedItem)||sale.quote().count()!=expectedCount
                 ||sale.quote().total()!=expectedTotal)return CityLifeService.fail("The original intake quote is unavailable. Refresh the supplier terminal.");
+        return settle(player,facility,sale);
+    }
+    /** Server interaction only: crouch-use the exact surviving supplier
+     * locker with a plain lectern to sell one missing replacement. The native
+     * wallet, quote, reserve and original stock transaction remain unchanged. */
+    public static Outcome recoverTerminalStock(ServerPlayer player,String facility){
+        var sale=prepare(player,facility,true);
+        return sale==null?CityLifeService.fail("No eligible funded emergency terminal replacement."):settle(player,facility,sale);
+    }
+    private static Outcome settle(ServerPlayer player,String facility,Sale sale){
+        int expectedCount=sale.quote().count();long expectedTotal=sale.quote().total();String expectedItem=sale.quote().item();
         var state=sale.state();var country=sale.source().countryId();
         var held=player.getMainHandItem();
         if(!ItemStack.matches(held,sale.held())||MunicipalRepairSupply.storage(player.serverLevel(),state,sale.source())!=sale.barrel()

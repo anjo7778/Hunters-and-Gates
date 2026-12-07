@@ -13,6 +13,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -124,6 +125,12 @@ public final class CityLifeEvents {
             if(block.is(net.minecraft.world.level.block.Blocks.CAULDRON)||block.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON))
                 MunicipalWaterService.invalidateThreatened(level,CityLifeService.state(level.getServer()),InfrastructureServer.planFor(level).orElse(null),java.util.List.of(pos));
         }
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void mount(EntityMountEvent event){
+        if(available()&&event.isMounting()&&event.getLevel() instanceof ServerLevel level
+                &&!CityLifeService.mayBoardRoadVehicle(level,event.getEntityMounting(),event.getEntityBeingMounted()))
+            event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){

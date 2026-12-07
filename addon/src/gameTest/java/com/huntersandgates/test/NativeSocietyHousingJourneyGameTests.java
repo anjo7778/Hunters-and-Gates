@@ -491,12 +491,42 @@ public final class NativeSocietyHousingJourneyGameTests {
                     &&state.externalInflow()==baselineInflow+settled+verifiedWorkshopSales+refunded&&state.externalOutflow()==baselineOutflow+paid,
                     "City money changes only through exact paid original route receipts, joined actual workshop shipments and civilian fare/refund custody");
         }
+        /** Independent read-only join of original ticket, logical actor,
+         * actual body and physical vehicle. Original boarding controls walking
+         * AI while seated; that native behavior is not a fixture bypass. */
+        private boolean ownedResidentRide(net.minecraft.world.entity.npc.Villager body,CityLifeState.Civilian person){
+            if(person==null||person.trip()==null||body==null||!body.isPassenger())return false;
+            var transport=TransportService.state(level.getServer());var ticket=transport==null?null:transport.trip(person.trip());
+            if(ticket==null||ticket.terminal()||!ticket.materialized()||ticket.vehicle()==null
+                    ||!ticket.actor().equals(new Actor(ActorKind.CIVILIAN,person.id()))
+                    ||!body.getPersistentData().hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG)
+                    ||!ticket.id().equals(body.getPersistentData().getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG)))return false;
+            var route=transport.route(ticket.currentRoute());var registration=transport.vehicle(ticket.vehicle());var nativeVehicle=body.getVehicle();
+            if(route==null||!Set.of(Mode.TAXI,Mode.BUS,Mode.CAR).contains(route.mode())||registration==null
+                    ||registration.status()!=VehicleStatus.TRAVELLING||nativeVehicle==null||nativeVehicle.isRemoved()
+                    ||!com.huntersandgates.transport.vehicle.AutomobilityAdapter.supported(nativeVehicle)
+                    ||!registration.entityId().equals(nativeVehicle.getUUID())||level.getEntity(registration.entityId())!=nativeVehicle
+                    ||!nativeVehicle.getPassengers().contains(body)
+                    ||!nativeVehicle.getPersistentData().hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG)
+                    ||!registration.id().equals(nativeVehicle.getPersistentData().getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG))
+                    ||!nativeVehicle.getPersistentData().hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG))return false;
+            UUID primaryId=nativeVehicle.getPersistentData().getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG);
+            if(!com.huntersandgates.transport.service.TransportState.sharedRoad(registration))
+                return ticket.id().equals(registration.trip())&&ticket.id().equals(primaryId);
+            // The original shared bus has no registration.trip. Its native
+            // marker names the original primary passenger, not every rider.
+            var primary=transport.trip(primaryId);
+            return registration.trip()==null&&route.mode()==Mode.BUS&&primary!=null&&!primary.terminal()&&primary.materialized()
+                    &&registration.id().equals(primary.vehicle())&&primary.currentRoute().equals(ticket.currentRoute())
+                    &&primary.departureCycle()==ticket.departureCycle();
+        }
         private void observeResidents(){
             var transport=TransportService.state(level.getServer());
             for(var id:household.members()){
                 var resident=residentBodies.get(id);var person=state.civilian(id);
-                helper.assertTrue(resident!=null&&level.getEntity(id)==resident&&resident.isAlive()&&!resident.isRemoved()&&!resident.isNoAi()&&!resident.isNoGravity(),
-                        "Each original household UUID retains its initial living native body and ordinary AI/gravity");
+                helper.assertTrue(resident!=null&&level.getEntity(id)==resident&&resident.isAlive()&&!resident.isRemoved()&&!resident.isNoGravity()
+                                &&(!resident.isNoAi()||ownedResidentRide(resident,person)),
+                        "Each original household UUID retains its initial living native body and gravity, with ordinary walking AI or verified original native passenger control");
                 double movement=resident.position().distanceTo(residentPrevious.get(id));residentTravelled.merge(id,movement,Double::sum);residentPrevious.put(id,resident.position());
                 if(person.trip()!=null){var trip=transport.trip(person.trip());helper.assertTrue(trip!=null&&trip.actor().equals(new Actor(ActorKind.CIVILIAN,id))&&state.housing().purchased()
                         &&(state.housing().occupied()||trip.origin().equals(apartment.id())&&trip.destination().equals(target.id())),
@@ -505,8 +535,8 @@ public final class NativeSocietyHousingJourneyGameTests {
                 }
                 if(resident.onGround()&&target.usableBounds().contains(resident.position())
                         &&residentTickets.get(id).stream().map(transport::trip).anyMatch(t->t!=null&&t.status()==Status.ARRIVED))residentInsideTick.put(id,level.getGameTime());
-                if(resident.isPassenger())helper.assertTrue(person.trip()!=null&&transport.trip(person.trip()).materialized(),
-                        "Any original paid ride retains the exact visible resident and native materialized ticket");
+                if(resident.isPassenger())helper.assertTrue(person.trip()!=null&&transport.trip(person.trip()).materialized()&&ownedResidentRide(resident,person),
+                        "Any original paid ride retains the exact visible resident, native materialized ticket and its original registered vehicle");
                 var flow=transportFlow(new Actor(ActorKind.CIVILIAN,id));var before=residentBaselineFlow.get(id);
                 helper.assertTrue(person.gold()==residentGold.get(id)-(flow.paid()-before.paid())+(flow.refunded()-before.refunded()),
                         "Each original household wallet pays its real selected fares and receives only actual original refunds after the held deed");
@@ -885,8 +915,72 @@ public final class NativeSocietyHousingJourneyGameTests {
                 row.put("trip",person==null||person.trip()==null?"":person.trip());row.put("gold",person==null?-1:person.gold());row.put("walked",residentTravelled.getOrDefault(id,0D));row.put("observed_tickets",List.copyOf(residentTickets.getOrDefault(id,Set.of())));row.put("last_observed_grounded_arrival_inside_house",residentInsideTick.getOrDefault(id,-1L));
                 row.put("body_lookup_matches",resident!=null&&level.getEntity(id)==resident);row.put("position",resident==null?List.of():vector(resident.position()));
                 if(resident!=null){row.put("on_ground",resident.onGround());row.put("passenger",resident.isPassenger());row.put("path",pathObservation(resident.getNavigation().getPath()));row.put("inside_house",target.usableBounds().contains(resident.position()));}
+                // Read the original and currently registered objects separately;
+                // this does not accept a replacement or count a publication gap.
+                row.put("original_body",residentBodyObservation(resident));
+                row.put("registered_body",residentBodyObservation(level.getEntity(id)));
+                row.put("native_ride",residentRideObservation(resident,person));
                 rows.add(row);
             }return rows;
+        }
+
+        /** Bounded read-only identity/seat evidence for the existing resident
+         * ring. No native path query, entity publication or transport action. */
+        private Map<String,Object> residentBodyObservation(net.minecraft.world.entity.Entity entity){
+            var row=new LinkedHashMap<String,Object>();if(entity==null){row.put("present",false);return row;}
+            row.put("present",true);row.put("object_identity",System.identityHashCode(entity));row.put("uuid",entity.getUUID());
+            row.put("type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());row.put("position",vector(entity.position()));
+            row.put("dimension",entity.level().dimension().location().toString());row.put("removed",entity.isRemoved());
+            row.put("removal_reason",String.valueOf(entity.getRemovalReason()));row.put("registered",level.getEntity(entity.getUUID())==entity);
+            row.put("alive",entity.isAlive());row.put("on_ground",entity.onGround());row.put("passenger",entity.isPassenger());row.put("no_gravity",entity.isNoGravity());
+            row.put("civilian_marker",entity.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG));
+            row.put("trip_marker",uuidMarker(entity,com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
+            if(entity instanceof Villager villager)row.put("no_ai",villager.isNoAi());
+            return row;
+        }
+        private Object uuidMarker(net.minecraft.world.entity.Entity entity,String key){
+            return entity.getPersistentData().hasUUID(key)?entity.getPersistentData().getUUID(key):"";
+        }
+        private Map<String,Object> residentRideObservation(Villager resident,CityLifeState.Civilian person){
+            var row=new LinkedHashMap<String,Object>();
+            try{
+                var transport=TransportService.state(level.getServer());
+                var ticket=transport==null||person==null||person.trip()==null?null:transport.trip(person.trip());
+                row.put("logical_ticket",residentTicketObservation(transport,ticket));
+                var vehicle=resident==null?null:resident.getVehicle();row.put("vehicle",residentBodyObservation(vehicle));
+                if(vehicle==null)return row;
+                row.put("vehicle_yaw",vehicle.getYRot());row.put("vehicle_marker",uuidMarker(vehicle,com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG));
+                row.put("vehicle_trip_marker",uuidMarker(vehicle,com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
+                var passengers=vehicle.getPassengers();row.put("passenger_count",passengers.size());row.put("passenger_rows_complete",passengers.size()<=16);
+                row.put("body_vehicle_edge",resident.getVehicle()==vehicle);row.put("vehicle_body_edge",passengers.contains(resident));
+                row.put("passengers",passengers.stream().limit(16).map(e->Map.of("uuid",e.getUUID(),"object_identity",System.identityHashCode(e),
+                        "type",BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString(),"points_to_vehicle",e.getVehicle()==vehicle)).toList());
+                var marker=vehicle.getPersistentData();
+                var marked=transport==null||!marker.hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG)?null:
+                        transport.vehicle(marker.getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.VEHICLE_TAG));
+                var booked=transport==null||ticket==null||ticket.vehicle()==null?null:transport.vehicle(ticket.vehicle());
+                row.put("marked_registration",residentVehicleRegistration(marked));row.put("ticket_registration",residentVehicleRegistration(booked));
+                var primary=transport==null||!marker.hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG)?null:
+                        transport.trip(marker.getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
+                row.put("primary_ticket",residentTicketObservation(transport,primary));
+            }catch(RuntimeException failure){row.put("observation_error",failure.toString());}
+            return row;
+        }
+        private Map<String,Object> residentVehicleRegistration(Vehicle vehicle){
+            var row=new LinkedHashMap<String,Object>();if(vehicle==null){row.put("present",false);return row;}
+            row.put("present",true);row.put("id",vehicle.id());row.put("native_uuid",vehicle.entityId());row.put("model",vehicle.model());
+            row.put("owner",vehicle.owner());row.put("status",vehicle.status());row.put("garage",vehicle.garage());
+            row.put("trip",vehicle.trip());row.put("renter",vehicle.renter());row.put("shared_road",TransportState.sharedRoad(vehicle));return row;
+        }
+        private Map<String,Object> residentTicketObservation(TransportState transport,Trip ticket){
+            var row=new LinkedHashMap<String,Object>();if(ticket==null){row.put("present",false);return row;}
+            row.put("present",true);row.put("id",ticket.id());row.put("actor",ticket.actor());row.put("status",ticket.status());
+            row.put("origin",ticket.origin());row.put("destination",ticket.destination());row.put("current_route",ticket.currentRoute());
+            row.put("leg",ticket.leg());row.put("departure_cycle",ticket.departureCycle());row.put("elapsed",ticket.elapsed());
+            row.put("vehicle",ticket.vehicle());row.put("materialized",ticket.materialized());row.put("paid",ticket.paid());row.put("refundable",ticket.refundable());
+            var route=transport==null?null:transport.route(ticket.currentRoute());
+            if(route!=null)row.put("route",Map.of("id",route.id(),"mode",route.mode(),"origin",route.origin(),"destination",route.destination(),"fare",route.fare()));
+            return row;
         }
 
         private Map<String, Object> hunterWalletObservations() {

@@ -426,6 +426,19 @@ public final class CityDevelopment {
         if(site.footprint().contains(body.getBlockX(),body.getBlockZ())
                 &&body.distanceToSqr(Vec3.atBottomCenterOf(site.entrance()))>WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS){
             if(!loaded(level,site))return true;
+            // A grounded body may be on original furniture above the bounded
+            // floor graph. Try the actual entrance path before asking that
+            // graph for intermediate floor endpoints; every native node still
+            // has to satisfy the same support and collision admission.
+            var exit=site.entrance();
+            if(CityLifeService.safeSpawn(level,exit,body)){
+                var direct=body.getNavigation().createPath(exit,0);
+                if(direct!=null&&exactPath(direct,exit)&&supportedPath(level,body,direct)){
+                    approach.finishAt(exit);
+                    if(travelToWork(level,body,exit))return true;
+                    approach.invalidate();
+                }
+            }
             var endpoint=approach.select(level,body,List.of(site.entrance()),path->supportedPath(level,body,path));
             if(endpoint!=null&&!travelToWork(level,body,endpoint))approach.invalidate();
             return true;
@@ -545,11 +558,30 @@ public final class CityDevelopment {
                 ||level.containsAnyLiquid(actual)||level.containsAnyLiquid(centered)
                 ||!level.getEntities(body,actual,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty()
                 ||!level.getEntities(body,centered,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
-        var shape=level.getBlockState(support).getCollisionShape(level,support,net.minecraft.world.phys.shapes.CollisionContext.of(body));
-        for(var local:shape.toAabbs()){
+        var nominal=level.getBlockState(support).getCollisionShape(level,support,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+        for(var local:nominal.toAabbs()){
             var contact=local.move(support);
             if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
                     &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
+        }
+        // The nominal feet cell can be beside the full block actually
+        // supporting the native body. Preserve its existing nominal contact
+        // exception and inspect only adjacent loaded full-sturdy tops across
+        // this same small footprint, never a later narrow path node.
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return false;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            var at=new BlockPos(x,support.getY(),z);
+            if(!level.hasChunkAt(at))return false;
+            var block=level.getBlockState(at);
+            if(at.equals(support)||!block.isFaceSturdy(level,at,net.minecraft.core.Direction.UP))continue;
+            var shape=block.getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+            for(var local:shape.toAabbs()){
+                var contact=local.move(at);
+                if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                        &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
+            }
         }
         return false;
     }

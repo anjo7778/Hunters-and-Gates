@@ -10,7 +10,29 @@ This continues the user-approved “Prioritize Gameplay Systems” work. The obj
 - PR218, the market/frontage review branches, Dev006 and player saves remain separately owned. No main merge, production release or activation is authorized before combined acceptance.
 - Existing dependency pins, native clocks, transport admission, payments, collision, worker identities and original mandatory tests remain authoritative.
 
-## Current checkpoint: finite inputs, confirmed cargo recovery and scoped failure diagnosis
+## Current checkpoint: candidate28 verified; candidate29 qualification pending
+
+Candidate28 (`a498b56a03daa465f8581ebc7eb09298962418c7`, tree `81584cd2469d386ac10e713ec616c7a9629ff003`) passed **1,062 fresh JVM cases** and completed **21 native cases: 19 passes and 2 failures**, with no errors, skips, missing or unexpected cases. All eight native worlds saved and shut down normally. Native/client compilation and runtime isolation passed. Independent aggregate receipt: `12300879bdb06fa4fc5cc587ce584b5ad62e2a10eb2a7dafb04ec96686d80cbe`. This is scoped evidence, not full gameplay acceptance.
+
+The native passes comprise the raised-contact/path diagnostic (1), finite development raw supply (3), native lumber prerequisites (4), original work-cargo death controls (5), confirmed-death recovery controls (4), and original production controls (2). Finite development ore extraction, native cooking, recipe production and pickup now have actual component evidence. The raised diagnostic identifies the observed contact/path rejection; it does not prove successful return travel. Confirmed-death save-envelope readback was in the same process and does not qualify a server restart.
+
+Both failures preceded their intended recovery or mining/cooking checks. The bucket-death body remained at tickCount 0 and unloaded before any publication, while cargo, return receipt and accounts remained unchanged. Water-container timing exhausted its original 30-second readiness deadline with only one of four required work chunks entity-ticking; mining and cooking never started. Both failed worlds remain preserved. Source-reviewed readiness corrections await candidate29 execution.
+
+### Candidate29 source scope; execution pending
+
+The successor combines the actual raised-foot-contact return correction and two native controls; original-ticket civilian automobile boarding admission and five controls; the paid-return observer correction that follows actual TAXI/WALK custody; bounded bucket-death and water-work-chunk readiness corrections; and the real two-process confirmed-cargo gate. A narrow HOUSE observer correction recognizes legitimate seated native AI control and shared-bus custody, and records actual body/vehicle ownership. The two-process gate has 33 passing independent reader controls and source review, but no native restart result.
+
+The new bucket observer reconciles actual fares and refunds from original transport receipts instead of requiring an unsupported free-WALK route. The HOUSE observer permits original seated NoAI only after independently joining the exact civilian, ticket, native passenger and registered vehicle. Its initial-body and actual-entry checks remain intact. These correct newly authored observer assumptions; original gameplay inputs, clocks, whole-journey deadlines, movement, custody and payment authority remain unchanged. Original full SHOP and forward-water test sources are byte-identical.
+
+Fresh full JVM tests, native/client compilation, runtime isolation and exact-source native execution are required. The short native selection covers both raised-contact controls, five new boarding controls, the unchanged original 260-tick civilian boarding/reload control, bucket-death recovery and water-container elapsed timing. The complete original SHOP follows only if its raised-contact components qualify. Both the paid bucket-return and HOUSE journeys remain held for the arrival handoff described below. The new normal-stop/new-JVM cargo gate uses two original 160-tick phases at 20 TPS, with 30 actual post-death/publication ticks; it creates no resumed fixture, cargo or chunk ticket.
+
+### Remaining acceptance and implementation boundaries
+
+Candidate28 did not repeat full SHOP, HOUSE or empty-bucket-return journeys; their earlier failures remain open. HOUSE also has a **source-reviewed, unexecuted arrival-handoff gap**: original road arrival completes native tickets but discards civilian passengers; Society then clears saved position and can recreate a view at an interior activity point. The narrow observer correction preserves the original-body invariant. Appearing inside the destination does not establish actual native entrance-to-interior movement. The corrected bucket-return observer likewise requires its original engineer body through actual supplier deposit, so the same native arrival retirement contradicts that observer too. Both full HOUSE and paid bucket return stay blocked pending a separately reviewed physical arrival handoff. This additional return boundary is source review, not an executed candidate29 failure. Source-boundary receipt: `e1f1ac7f0eaac68710659d3ca004776d922e1a82306b06abb4cfffde8389138f`.
+
+Still required are complete SHOP and paid empty-bucket-return journeys; actual household arrival and occupancy; ordinary development restart, three-process recorded-support repair restart and two-process confirmed-death restart; current-source exact-fork generation and optional-absence qualification; district-wide sourcing/services and broader growth/reconstruction; and combined native, performance, rendered and external integration gates. The exact CityWorld fork remains subject to its unchanged resource preflight, original source and dependency pins. PR218 and the final accepted combined source remain separately owned. No main merge, release, activation or player-save change is qualified.
+
+## Candidate28 source checkpoint: finite inputs, confirmed cargo recovery and scoped failure diagnosis
 
 Candidate27 (`44b7e123c70b847b2d32d86a675ee30bf159f148`, tree `8552421724f511608c26563b5b4d7b89cd2761af`) completed its full authorized scope: **1,051 fresh JVM cases passed; 35 distinct native cases finished with29 passes and6 failures across13 fresh worlds.** All native processes saved and shut down normally, with no missing, extra, skipped or error cases. Native/client compilation, runtime isolation and115-entry launch capture passed. The final independent receipt `4df0ea48afc7766b48bd64822c851b26f3b372a03070977f369bba11d2edc9e3` rechecks all5,962 source files,5,016 compiled/resource files and1,370 archived native files. These scoped results do not constitute full gameplay acceptance.
 
@@ -173,7 +195,7 @@ Exact-source hosted combined acceptance remains open. Older remote source `a41a8
 
 Actual empty or partially filled enrolled civic cisterns create explicitly typed work in the existing repair queue. The existing municipal intake can purchase a real water bucket against that demand. The same supplier inventory, unpaid courier custody, native worker attendance and public accounts own collection, delivery and refill. Successful work returns the empty bucket. Changed non-water contents, protected sites, unavailable inventory, workers or funds preserve a pending/denied state instead of granting water.
 
-This restores a missing step after a destroyed cistern is rebuilt dry. It does not add pipes, water treatment, a new groundwater source, household consumption, sewage or automatic regional bucket supply. Empty buckets occupy finite worksite storage; automatic return is still absent.
+This restores a missing step after a destroyed cistern is rebuilt dry. It does not add pipes, water treatment, a new groundwater source, household consumption, sewage or automatic regional bucket supply. After successful refill, the original engineer can return the actual empty bucket through ordinary transport. Pickup by a replacement courier after a lost-item handoff remains unimplemented.
 
 ### Reconstruction scheduling
 
@@ -193,7 +215,7 @@ The original infrastructure writer places exact original blocks without overwrit
 
 Entirely missing steps in an unfinished building create replacement demand without refunding their original labor or resetting the construction cursor. A replacement consumes another real material and one additional public labor payment. Foreign replacements and half-doors hold for inspection. If someone restores the damage while an engineer carries its replacement, the project retains a bounded return receipt through saving until the original engineer physically returns that item to the supplier.
 
-This is a single-shop development loop. It does not implement new districts, housing growth, all settlement scales, autonomous concrete/glass manufacturing, regional construction freight or recovery of a permanently unavailable carrier. After commissioning, ordinary food stock still uses the existing wholesale/restock owner; no fully physical food economy is claimed. Phase4.19 remains separately owned.
+These are bounded single-shop and single-house development loops. They do not implement new districts, general housing growth, all settlement scales, autonomous concrete/glass manufacturing, regional construction freight or an autonomous replacement for a permanently unavailable carrier. After commissioning, ordinary food stock still uses the existing wholesale/restock owner; no fully physical food economy is claimed. Phase4.19 remains separately owned.
 
 ## Verification boundaries
 

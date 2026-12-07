@@ -38,8 +38,11 @@ public final class NativeSocietyMunicipalBucketDeathGameTests {
         final NativeSocietyMunicipalWaterReturnGameTests.Fixture f;
         final CityLifeState.RepairJob job;
         final CityLifeState.RepairCargo originalCargo;
-        final Object accounts;
-        final long totalGold;
+        Object accounts;
+        long totalGold;
+        AutoCloseable retained;
+        final java.util.Map<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState> dropFloor=new java.util.LinkedHashMap<>();
+        final net.minecraft.world.phys.Vec3 initialPosition;
         final AABB area;
         final Set<UUID> publications=new LinkedHashSet<>();
         final Consumer<EntityJoinLevelEvent> observer;
@@ -60,7 +63,7 @@ public final class NativeSocietyMunicipalBucketDeathGameTests {
                         &&originalCargo.carrier().equals(f.worker.id())&&originalCargo.supplier().equals(f.source.id())
                         &&count(Items.BUCKET)==0&&count(Items.WATER_BUCKET)==0,
                         "Actual finite source collection, native delivery/refill and attended empty pickup place the sole real remainder in its original worker custody");
-                area=f.body.getBoundingBox().inflate(4);accounts=f.accounts();totalGold=f.state.totalGold();
+                area=f.body.getBoundingBox().inflate(4);initialPosition=f.body.position();accounts=f.accounts();totalGold=f.state.totalGold();
                 h.assertTrue(dropped()==0,"The death component starts without any native bucket drop");
                 observer=event->{
                     if(event.getLevel()!=f.level||!(event.getEntity() instanceof ItemEntity item)
@@ -80,8 +83,45 @@ public final class NativeSocietyMunicipalBucketDeathGameTests {
             }catch(Exception|Error failure){f.close();throw failure;}
         }
 
-        void start(){
+        void start()throws Exception{
             try{
+                observe("before-readiness",null);authorOriginalDropFloor();
+                var type=Class.forName("com.huntersandgates.test.NativeSocietyWorkCargoRecoveryGameTests$RetainedDeathArea");
+                var actionType=Class.forName("com.huntersandgates.test.NativeSocietyWorkCargoRecoveryGameTests$CheckedAction");
+                var retain=type.getDeclaredMethod("retain",String.class,net.minecraft.server.level.ServerLevel.class,CityLifeState.class,
+                        net.minecraft.world.entity.npc.Villager.class,AABB.class,net.minecraft.world.item.Item.class,Runnable.class);retain.setAccessible(true);
+                retained=(AutoCloseable)retain.invoke(null,"bucket-death",f.level,f.state,f.body,area,Items.BUCKET,(Runnable)this::cleanup);
+                // Include the original source inventory/reservoirs in the same
+                // owned readiness set; no courier journey is claimed here.
+                var chunksField=type.getDeclaredField("chunks");var acquiredField=type.getDeclaredField("acquired");
+                chunksField.setAccessible(true);acquiredField.setAccessible(true);
+                @SuppressWarnings("unchecked") var chunks=(Set<Long>)chunksField.get(retained);
+                @SuppressWarnings("unchecked") var acquired=(Set<Long>)acquiredField.get(retained);
+                var endpoints=new java.util.ArrayList<net.minecraft.core.BlockPos>(f.reservoirs);endpoints.add(MunicipalRepairSupply.locker(f.source));
+                for(var pos:endpoints){long key=net.minecraft.world.level.ChunkPos.asLong(pos);
+                    chunks.add(key);if(!f.level.getForcedChunks().contains(key)){acquired.add(key);f.level.setChunkForced(pos.getX()>>4,pos.getZ()>>4,true);}
+                }
+                var ready=type.getDeclaredMethod("whenReady",GameTestHelper.class,actionType);ready.setAccessible(true);
+                var action=java.lang.reflect.Proxy.newProxyInstance(actionType.getClassLoader(),new Class<?>[]{actionType},(proxy,method,args)->{
+                    if(method.getName().equals("run")){kill();return null;}
+                    if(method.getName().equals("toString"))return "Original bucket-death readiness action";
+                    if(method.getName().equals("hashCode"))return System.identityHashCode(proxy);
+                    return proxy==args[0];
+                });
+                ready.invoke(retained,h,action);
+            }catch(Exception|Error failure){close();throw failure;}
+        }
+        private void kill(){
+            try{
+                h.assertTrue(f.level.getEntity(f.worker.id())==f.body&&f.body.isAlive()&&!f.body.isRemoved()
+                        &&f.level.isPositionEntityTicking(f.body.blockPosition())
+                        &&f.body.position().equals(initialPosition)&&f.worker.trip()==null
+                        &&originalCargo.equals(job.repairCargo())&&job.bucketReturn()&&f.worker.id().equals(job.repairWorker())
+                        &&job.complete()&&job.restored()==1&&job.cursor()==1&&count(Items.BUCKET)==0&&count(Items.WATER_BUCKET)==0,
+                        "Native readiness retains the same actual bucket, original completed work and unmoved registered living carrier before death; it cannot substitute a resumed trip or normalize custody");
+                // Ordinary initial business restock completes during readiness.
+                // Capture its actual accounts now; no ledger is edited.
+                accounts=f.accounts();totalGold=f.state.totalGold();
                 NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,observer);registered=true;
                 observe("before-kill",null);f.body.kill();
                 h.assertTrue(f.body.getHealth()<=0,"Only actual native lethal damage starts this recovery control");
@@ -91,6 +131,31 @@ public final class NativeSocietyMunicipalBucketDeathGameTests {
                     finally{close();}
                 });
             }catch(RuntimeException|Error failure){close();throw failure;}
+        }
+
+        /** This sparse endpoint declared only one stance. Complete only its
+         * missing original civic ground floor for normal native item physics. */
+        private void authorOriginalDropFloor(){
+            var center=f.body.blockPosition().below();
+            if(center.getY()!=f.civic.groundY())throw new IllegalStateException("Original bucket death is not on its civic ground floor");
+            for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++){
+                var pos=center.offset(dx,0,dz);var actual=f.level.getBlockState(pos);
+                var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f.civic,pos.getX(),pos.getY(),pos.getZ());
+                if(expected==null||!expected.isFaceSturdy(f.level,pos,net.minecraft.core.Direction.UP)
+                        ||(!actual.isAir()&&!actual.equals(expected)
+                            &&!(pos.equals(center)&&actual.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE))))
+                    throw new IllegalStateException("Unexpected original civic drop floor at "+pos+": "+actual+" / "+expected);
+                if(actual.isAir())dropFloor.put(pos,expected);
+            }
+            for(var entry:dropFloor.entrySet()){
+                f.level.setBlock(entry.getKey(),entry.getValue(),18);
+                if(!f.level.getBlockState(entry.getKey()).equals(entry.getValue()))throw new IllegalStateException("Original civic floor was not installed at "+entry.getKey());
+            }
+        }
+        private void restoreDropFloor(){
+            for(var entry:dropFloor.entrySet())if(f.level.getBlockState(entry.getKey()).equals(entry.getValue()))
+                f.level.setBlock(entry.getKey(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),18);
+            dropFloor.clear();
         }
 
         private void verify()throws Exception{
@@ -141,7 +206,7 @@ public final class NativeSocietyMunicipalBucketDeathGameTests {
                 row.put("original_worker",f.worker.id());row.put("bucket_return",job.bucketReturn());row.put("cursor",job.cursor());row.put("restored",job.restored());row.put("complete",job.complete());
                 row.put("original_accounts",accounts.toString());var company=f.company();
                 row.put("current_accounts",java.util.Map.of("total",f.state.totalGold(),"treasury",f.state.publicBalance(0),"cash",company.cash(),"sales",company.totalSales(),"wages",company.totalWages(),"worker_gold",f.worker.gold()));
-                row.put("original_total_gold",totalGold);row.put("source_empty_buckets",NativeSocietyMunicipalWaterReturnGameTests.count(f.origin,Items.BUCKET));
+                row.put("original_total_gold",totalGold);row.put("authored_original_floor_cells",dropFloor.size());row.put("source_empty_buckets",NativeSocietyMunicipalWaterReturnGameTests.count(f.origin,Items.BUCKET));
                 row.put("worksite_empty_buckets",NativeSocietyMunicipalWaterReturnGameTests.count(f.destination,Items.BUCKET));
                 row.put("source_water_buckets",NativeSocietyMunicipalWaterReturnGameTests.count(f.origin,Items.WATER_BUCKET));
                 row.put("worksite_water_buckets",NativeSocietyMunicipalWaterReturnGameTests.count(f.destination,Items.WATER_BUCKET));
@@ -171,13 +236,18 @@ public final class NativeSocietyMunicipalBucketDeathGameTests {
             return ItemStack.isSameItemSameComponents(item.getItem(),new ItemStack(Items.BUCKET));
         }
         @Override public void close(){
+            if(retained!=null){var owner=retained;retained=null;
+                try{owner.close();}catch(Exception failure){throw new IllegalStateException(failure);}
+            }else cleanup();
+        }
+        private void cleanup(){
             if(closed)return;closed=true;
             try{
                 if(registered){NeoForge.EVENT_BUS.unregister(observer);registered=false;}
                 // Only candidates observed for this declared native transfer
                 // belong to this test's item cleanup.
                 for(UUID id:publications)if(f.level.getEntity(id) instanceof ItemEntity item&&plainBucket(item))item.discard();
-            }finally{f.close();}
+            }finally{try{f.close();}finally{restoreDropFloor();}}
         }
     }
 }

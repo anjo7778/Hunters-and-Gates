@@ -6,6 +6,9 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.TransportState;
+import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.ArrayList;
@@ -18,8 +21,10 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -509,6 +514,40 @@ public final class CityLifeService {
         // NeoForge also fires this event on visibility loss, before native section retirement.
         // Retain that ownership in the density cap until the native UUID is actually released.
         var active=MATERIALIZED.get(level.getServer());if(active!=null&&!knownView(level,entity.getUUID()))active.remove(entity.getUUID());
+    }
+    /** Native automobiles may collect nearby mobs themselves. A registered city vehicle
+     * may collect this original civilian only for its current authoritative seat or crew duty. */
+    static boolean mayBoardRoadVehicle(ServerLevel level,Entity rider,Entity vehicle){
+        if(!(rider instanceof Villager body)||!body.getPersistentData().getBoolean(CIVILIAN_TAG)||vehicle==null
+                ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return true;
+        var transport=TransportService.state(level.getServer());
+        var tag=vehicle.getPersistentData();
+        TransportState.Vehicle registration;
+        if(tag.hasUUID(AutomobilityAdapter.VEHICLE_TAG)){
+            registration=transport==null?null:transport.vehicle(tag.getUUID(AutomobilityAdapter.VEHICLE_TAG));
+            if(registration==null)return false;
+        }else{
+            // Original registered native views can predate the optional vehicle marker.
+            registration=transport==null?null:transport.vehicles().stream()
+                    .filter(v->v.entityId().equals(vehicle.getUUID())).findFirst().orElse(null);
+            if(registration==null)return true; // Unmanaged native vehicles retain their own rules.
+        }
+        var city=state(level.getServer());var person=city==null?null:city.civilian(body.getUUID());
+        if(person==null||person.health()<=0||!body.isAlive()||body.isRemoved()||vehicle.isRemoved()
+                ||body.level()!=level||vehicle.level()!=level||level.getEntity(body.getUUID())!=body
+                ||!registration.entityId().equals(vehicle.getUUID())||level.getEntity(registration.entityId())!=vehicle)return false;
+        var ticket=person.trip()==null?null:transport.trip(person.trip());
+        if(validPassenger(level,body,person)&&roadSeat(transport,ticket,registration))return true;
+        var crew=transport.activeMedicalCrew(person.id());
+        return person.trip()==null&&registration.model().equals("huntersgates:ambulance")
+                &&roadSeat(transport,crew,registration)&&CityMedicalResponse.assignedCrew(crew,body);
+    }
+    private static boolean roadSeat(TransportState transport,TransportState.Trip ticket,TransportState.Vehicle vehicle){
+        if(ticket==null||ticket.terminal()||!ticket.materialized()||!vehicle.id().equals(ticket.vehicle())
+                ||vehicle.status()!=TransportState.VehicleStatus.TRAVELLING)return false;
+        var route=transport.route(ticket.currentRoute());
+        return route!=null&&(route.mode()==TransportState.Mode.TAXI||route.mode()==TransportState.Mode.BUS||route.mode()==TransportState.Mode.CAR)
+                &&(TransportState.sharedRoad(vehicle)||ticket.id().equals(vehicle.trip()));
     }
     private static boolean validPassenger(ServerLevel level,Entity entity,Civilian person){
         String marker=com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG;

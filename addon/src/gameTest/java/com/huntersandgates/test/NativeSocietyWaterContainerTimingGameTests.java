@@ -34,7 +34,7 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         final GameTestHelper h;final NativeSocietyMunicipalWaterReturnGameTests.Fixture f;
         final CityLifeState.RepairJob job;final MunicipalOreYard.Cell ore;
         final BlockPos furnacePos,bench;final FurnaceBlockEntity furnace;
-        final List<TestHunters> observers=new ArrayList<>();final LinkedHashSet<Long> chunks=new LinkedHashSet<>();
+        final List<TestHunters> observers=new ArrayList<>();final LinkedHashSet<Long> chunks=new LinkedHashSet<>(),acquiredChunks=new LinkedHashSet<>();
         final boolean originalGriefing;final long money,treasury,wages,sales,setup=System.nanoTime();
         long start=-1,mined=-1,loaded=-1,output=-1;boolean closed;
         final List<java.util.Map<String,Object>> readiness=new ArrayList<>();
@@ -67,6 +67,16 @@ public final class NativeSocietyWaterContainerTimingGameTests {
             }catch(Exception|Error failure){close();throw failure;}
         }
         void start(){
+            // The actual endpoint component requires native ticking in all
+            // four declared work chunks, including its original furnace.
+            // Retain only these existing inputs; the same real 30-second
+            // readiness and1,200-tick mining/cooking limits still apply.
+            try{
+                observeReadiness("before_retention");
+                for(long key:chunks)if(!f.level.getForcedChunks().contains(key)){
+                    acquiredChunks.add(key);f.level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),true);
+                }
+            }catch(RuntimeException|Error failure){close();throw failure;}
             NativeFixtureReadiness.run(h,"native_water_container_inputs",
                     this::ready,1_200,
                     ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
@@ -113,7 +123,7 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                             "distance_ticking",f.level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(key),
                             "forced",f.level.getForcedChunks().contains(key)));
                 }
-                row.put("chunks",states);if(readiness.size()==16)readiness.remove(readiness.size()-1);readiness.add(row);
+                row.put("chunks",states);row.put("acquired_chunk_tickets",acquiredChunks.size());if(readiness.size()==16)readiness.remove(readiness.size()-1);readiness.add(row);
                 var json=new com.google.gson.GsonBuilder().serializeNulls().disableHtmlEscaping().create();
                 com.mojang.logging.LogUtils.getLogger().info("HG_WATER_CONTAINER_READINESS {}",json.toJson(row));
                 var folder=java.nio.file.Path.of("water-container-readiness-evidence");java.nio.file.Files.createDirectories(folder);
@@ -175,7 +185,11 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         @Override public void close(){
             if(closed)return;observeReadiness("before_cleanup");closed=true;
             f.level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(originalGriefing,f.level.getServer());
-            for(var observer:observers)observer.close();f.close();
+            try{for(var observer:observers)observer.close();f.close();}
+            finally{
+                for(long key:acquiredChunks)f.level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);
+                acquiredChunks.clear();
+            }
         }
     }
 }

@@ -141,6 +141,42 @@ public final class InfrastructureConstructionGameTests {
                 "Versioned supplier identity and finite source geometry survive original plan save decoding");
         helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=300)
+    public static void finiteMunicipalWaterSupplierPreservesFrozenReservoirAndNativeStock(GameTestHelper helper)throws Exception{
+        var old=facility(FacilityKind.WORKSHOP,Direction.NORTH,71);
+        var workshop=new InfrastructurePlan.Facility(old.id(),old.site(),old.kind(),old.footprint(),old.groundY(),old.facing(),
+                InfrastructurePlan.WATER_SUPPLIER_TEMPLATE_POLICY,old.rooms());
+        var legacy=new InfrastructurePlan.Facility(old.id(),old.site(),old.kind(),old.footprint(),old.groundY(),old.facing(),
+                InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY,old.rooms());
+        var civicBox=new InfrastructurePlan.Footprint(64,0,95,31);
+        var retailBox=new InfrastructurePlan.Footprint(112,0,127,15);
+        var civic=new InfrastructurePlan.Facility("f/0/0/government/0",old.site(),FacilityKind.GOVERNMENT,civicBox,71,Direction.NORTH,
+                InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.GOVERNMENT,civicBox,71));
+        var retail=new InfrastructurePlan.Facility("f/0/0/shop/0",old.site(),FacilityKind.SHOP,retailBox,71,Direction.NORTH,
+                InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.SHOP,retailBox,71));
+        var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+        constructor.setAccessible(true);
+        var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(workshop,civic,retail),List.of(),List.of());
+        var previous=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(legacy,civic,retail),List.of(),List.of());
+        helper.assertTrue(plan.withSavedTemplatePolicies(previous).fingerprint().equals(previous.fingerprint()),"Old supplier policy remains frozen on reopen");
+        var cells=com.huntersandgates.city.infrastructure.MunicipalWaterReservoir.cells(workshop);
+        helper.assertTrue(cells.size()==2&&com.huntersandgates.city.infrastructure.MunicipalWaterReservoir.cells(legacy).isEmpty()
+                &&MunicipalOreYard.cells(workshop).size()==48,"Only new supplier owns finite water cells; original ore yard remains intact");
+        Map<Long,ProtoChunk> chunks=new LinkedHashMap<>();
+        for(int x=0;x<2;x++)for(int z=0;z<2;z++){
+            var pos=new ChunkPos(x,z);var chunk=chunk(helper,pos,60);InfrastructureGeneration.build(chunk,plan);chunks.put(pos.toLong(),chunk);
+        }
+        for(var pos:cells)helper.assertTrue(com.huntersandgates.city.infrastructure.MunicipalWaterFixtures.waterLevel(chunks.get(new ChunkPos(pos).toLong()).getBlockState(pos))==3,
+                "Fresh original writer authors a real full native reservoir");
+        var drained=cells.getFirst();var chunk=chunks.get(new ChunkPos(drained).toLong());
+        chunk.setBlockState(drained,Blocks.CAULDRON.defaultBlockState(),false);
+        for(var generated:chunks.values())InfrastructureGeneration.build(generated,plan);
+        helper.assertTrue(chunk.getBlockState(drained).is(Blocks.CAULDRON),"Generation replay cannot replenish drained water");
+        var saved=InfrastructureSavedData.create(plan);
+        var loaded=InfrastructureSavedData.load(saved.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+        helper.assertTrue(loaded.healthy()&&loaded.plan().repairSupplier().filter(workshop::equals).isPresent(),"Native saved plan retains new supplier identity");
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=200)
     public static void nativeFacilityPreflightPreservesExistingChunksAndInventoriesAndRejectsVoid(GameTestHelper helper)throws Exception{
         var f=facility(FacilityKind.HOUSE,Direction.NORTH,71);var plan=plan(f);var old=chunk(helper,new ChunkPos(0,0),60);old.setPersistedStatus(ChunkStatus.FEATURES);long before=hash(old);

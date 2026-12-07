@@ -120,6 +120,13 @@ public final class MunicipalRepairSupply {
         return consumeForWrite(level,input,remainder,write,()->true);
     }
     private static boolean consumeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write,BooleanSupplier refundFailure){
+        return exchangeForWrite(level,input,remainder,write,refundFailure,()->false);
+    }
+    /** A callback failure may still leave the completed world state.
+     * Return the verified container result instead of duplicating the
+     * original material; unknown/conflicting states retain the reservation. */
+    static boolean exchangeForWrite(ServerLevel level,Input input,ItemStack remainder,BooleanSupplier write,
+                                    BooleanSupplier refundFailure,BooleanSupplier remainderOnFailure){
         if(input==null||!level.getServer().isSameThread()||!level.hasChunkAt(input.locker())
                 ||level.getBlockEntity(input.locker())!=input.barrel()
                 ||!matches(input.barrel().getItem(input.slot()),input.required().item()))return false;
@@ -142,8 +149,9 @@ public final class MunicipalRepairSupply {
         try{
             completed=write.getAsBoolean();return completed;
         }finally{
-            if(!completed){if(refundFailure.getAsBoolean())refund(level,input,reserved);}
-            else if(!remainder.isEmpty())refund(level,input,remainder.copy());
+            if(completed||!remainder.isEmpty()&&remainderOnFailure.getAsBoolean()){
+                if(!remainder.isEmpty())refund(level,input,remainder.copy());
+            }else if(refundFailure.getAsBoolean())refund(level,input,reserved);
             if(!input.barrel().isRemoved())input.barrel().setChanged();
         }
     }

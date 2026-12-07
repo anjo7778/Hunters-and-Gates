@@ -108,11 +108,16 @@ public final class MunicipalWaterMaintenance {
         var input = prepare(level, state, facility, pos);
         if (input == null) return false;
         var original = level.getBlockState(pos);
-        return MunicipalRepairSupply.consumeForWrite(level, input, new ItemStack(Items.BUCKET), () ->
+        return MunicipalRepairSupply.exchangeForWrite(level, input, new ItemStack(Items.BUCKET), () ->
                 admitted(level, state, facility) && writable(level, pos)
                         && level.getBlockState(pos).equals(original) && needsWater(original)
                         && level.getBlockEntity(pos) == null && level.setBlock(pos, filled(), 3)
-                        && level.getBlockState(pos).equals(filled()));
+                        && observed(level,pos,filled()),
+                () -> observed(level,pos,original), () -> observed(level,pos,filled()));
+    }
+
+    private static boolean observed(ServerLevel level,BlockPos pos,BlockState state){
+        return level.hasChunkAt(pos)&&level.getBlockEntity(pos)==null&&level.getBlockState(pos).equals(state);
     }
 
     /** Process one explicit refill without entering the air-only block repair

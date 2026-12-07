@@ -53,10 +53,13 @@ public final class MunicipalSupplyIntake {
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
+            if(item.equals("minecraft:bucket")&&d.item().equals("minecraft:water_bucket")
+                    &&MunicipalWaterSupply.hasWater(level,state,source))desired=1;
             if(desired<=0)continue;
             if(item.equals(d.item()))finished+=CityRepairProcurement.missingSupply(level,state,d);
             else if(MunicipalRawSupply.count(stock,d.required().item())==0
-                    &&!MunicipalRepairProduction.available(level,state,source,d.item()))
+                    &&!MunicipalRepairProduction.available(level,state,source,d.item())
+                    &&MunicipalWaterSupply.task(level,state,source,d.item())==null)
                 inputTarget=Math.max(inputTarget,desired);
         }
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
@@ -67,7 +70,7 @@ public final class MunicipalSupplyIntake {
         if(!player.server.isSameThread()||level!=player.server.overworld()||!player.isAlive()||player.isRemoved()
                 ||player.isCreative()||player.isSpectator()||TrainingService.active(player))return null;
         var state=CityLifeService.state(player.server);var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(!MunicipalPowerService.bound(state,plan)||!enabled(plan))return null;
+        if(!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit)return null;
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.id().equals(facility))return null;
         var terminal=source.terminal();
@@ -78,6 +81,7 @@ public final class MunicipalSupplyIntake {
         var held=player.getMainHandItem();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
+        if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
         if(unit<=0&&CityDevelopment.intakeDemand(level,state,source,item)>0)unit=CityDevelopment.intakePrice(item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);

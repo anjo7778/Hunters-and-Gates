@@ -184,6 +184,12 @@ public final class NativeSocietyIronDevelopmentGameTests {
                 helper.assertTrue(elapsed < 110 || funded[0] >= 0, "A bounded real hostile encounter must supply actual prevented pressure" + scene.brief());
                 if (funded[0] >= 0 && discharged[0] < 0 && scene.now() - funded[0] >= 22 && scene.fixture.target.invulnerableTime <= 0) {
                     scene.move(scene.fixture.target, scene.fixture.hunter.position().add(0, 0, 2));
+                    // Native movement continues during the original wait; restore the same encounter
+                    // geometry at the strike instead of leaving the secondary bodies at stale coordinates.
+                    scene.move(second, scene.fixture.hunter.position().add(1.7, 0, 2));
+                    scene.move(third, scene.fixture.hunter.position().add(-1.7, 0, 2));
+                    scene.move(extra, scene.fixture.hunter.position().add(0, 0, 4.8));
+                    scene.move(scene.ally, scene.fixture.hunter.position().add(0, 0, 3.2));
                     scene.traceCounter("before_original_native_melee");
                     scene.fixture.hunter.doHurtTarget(scene.fixture.target);
                     scene.traceCounter("after_original_native_melee");

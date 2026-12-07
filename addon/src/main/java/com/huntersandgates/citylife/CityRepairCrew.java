@@ -124,6 +124,7 @@ final class CityRepairCrew {
         if(job.writing)return true;
         var company=state.business(person.workplace);
         if(!valid(level,state,job,person,company)){release(level,state,job);return CityRepairProcurement.recoveryDuty(level,state,person);}
+        if(MunicipalRepairProduction.workshopFurnaceDuty(level,state,job,person))return true;
         if(CityRepairProcurement.duty(level,state,job,person))return true;
         var server=level.getServer();
         if(person.trip!=null)CityLifeService.updateTrip(server,state,person);
@@ -157,6 +158,8 @@ final class CityRepairCrew {
         var job=assigned(state,worker);
         if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,worker)!=null;
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
+        var furnace=validJob?MunicipalRepairProduction.workshopFurnaceApproach(level,state,job,worker):null;
+        if(furnace!=null)return navigate(level,worker,body,furnace.facility(),furnace.position());
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){
             if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);

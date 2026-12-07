@@ -2,7 +2,7 @@ name: City recovery focused native diagnostics
 
 on:
   push:
-    branches: [review/city-recovery-terminal-boundary-20261207]
+    branches: [review/city-recovery-native-furnace-production-20261207]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
           - orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair
           - donatednativebarrelrestartsintakewithoutreplayingdestroyedstock
           - overlappingdamageretainsonependingclaimandallowslaterdamage
+          - destroyedworkshopfurnaceiscraftedfromfinitenativestock
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -39,7 +40,7 @@ jobs:
       - name: Require exact isolated source and pinned dependencies
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/review/city-recovery-terminal-boundary-20261207
+          test "$GITHUB_REF" = refs/heads/review/city-recovery-native-furnace-production-20261207
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python tools/fetch_addon_dependencies.py --full-pack
       - name: Execute one original required case in the full legacy city and transport profile

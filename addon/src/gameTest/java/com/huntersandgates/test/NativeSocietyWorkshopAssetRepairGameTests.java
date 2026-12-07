@@ -120,6 +120,45 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedWorkshopFurnaceIsCraftedFromFiniteNativeStock(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var furnace=MunicipalOreYard.furnace(f.source);var job=damage(f,furnace);var before=accounts(f);
+            var named=new ItemStack(Items.COBBLESTONE,8);named.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified stone"));
+            f.origin.setItem(0,new ItemStack(Items.COBBLESTONE,7));f.origin.setItem(2,named);
+            f.advance();f.duty();
+            h.assertTrue(job.cursor()==0&&job.repairWorker()==null&&job.repairCargo()==null
+                    &&count(f.origin,Items.FURNACE)==0&&f.origin.getItem(0).getCount()==7
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&accounts(f).equals(before),
+                    "Seven plain inputs and modified stock cannot supply the registered eight-stone recipe");
+            f.origin.setItem(0,new ItemStack(Items.COBBLESTONE,16));
+            f.body.setPos(Vec3.atBottomCenterOf(f.source.entrance().offset(100,0,0)));
+            f.advance();f.duty();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.cursor()==0&&job.repairCargo()==null
+                    &&count(f.origin,Items.FURNACE)==0&&f.origin.getItem(0).getCount()==16
+                    &&accounts(f).equals(before),"The original engineer is reserved but no native bench attendance means no crafting");
+            f.at(f.source,bench(f.source));f.duty();
+            h.assertTrue(job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                    &&count(f.origin,Items.FURNACE)==1&&count(f.origin,Items.COBBLESTONE)==16
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&f.level.getBlockState(furnace).isAir()
+                    &&accounts(f).equals(before),
+                    "One registered native recipe consumes eight ordinary cobblestone, keeps modified stock and grants no repair, fee, wage or sale");
+            job=f.checkpoint(job);f.duty();
+            h.assertTrue(job.cursor()==0&&count(f.origin,Items.FURNACE)==1&&count(f.origin,Items.COBBLESTONE)==16
+                    &&accounts(f).equals(before),"Saved state and repeated duty cannot craft another batch while the needed replacement is already retained");
+            f.at(f.source,furnace);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockEntity(furnace) instanceof FurnaceBlockEntity restored&&restored.isEmpty()
+                    &&f.level.getBlockState(furnace).equals(ModernFacilityTemplates.block(f.source,furnace.getX(),furnace.getY(),furnace.getZ()))
+                    &&count(f.origin,Items.FURNACE)==0&&count(f.origin,Items.COBBLESTONE)==16
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&count(f.origin,Items.GOLD_INGOT)==5,
+                    "Only the subsequent original attended repair consumes the crafted hardware and installs the pristine furnace");
+            var paid=accounts(f);job=f.checkpoint(job);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.restored()==1&&count(f.origin,Items.FURNACE)==0
+                    &&count(f.origin,Items.COBBLESTONE)==16&&accounts(f).equals(paid),
+                    "Completed recovery cannot consume surplus cobblestone or replay the material or settlement");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void finishedHardwareIntakePaysItsActualSellerWithoutSupplierSelfSales(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
             seller.player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));

@@ -21,7 +21,8 @@ final class RepairProductionPlan {
         OAK_STAIRS("oak_planks", "oak_stairs", 3, 3, "#..##.###", 4),
         OAK_PLATE("oak_planks", "oak_pressure_plate", 2, 1, "##", 1),
         CRAFTING_TABLE("oak_planks", "crafting_table", 2, 2, "####", 1),
-        BUCKET("iron_ingot", "bucket", 3, 2, "#.#.#.", 1);
+        BUCKET("iron_ingot", "bucket", 3, 2, "#.#.#.", 1),
+        WORKSHOP_FURNACE("cobblestone", "furnace", 3, 3, "####.####", 1);
         final String input, product, pattern;
         final int width,height,outputCount,inputCount;
         Recipe(String input,String product,int width,int height,String pattern,int outputCount){
@@ -30,7 +31,8 @@ final class RepairProductionPlan {
             this.inputCount=(int)pattern.chars().filter(c->c=='#').count();
         }
         static Optional<Recipe> find(String item){
-            for(var recipe:values())if(recipe.product.equals(item))return Optional.of(recipe);
+            // Self-repair hardware is deliberately excluded from general repair/development production.
+            for(var recipe:values())if(recipe!=WORKSHOP_FURNACE&&recipe.product.equals(item))return Optional.of(recipe);
             return Optional.empty();
         }
     }

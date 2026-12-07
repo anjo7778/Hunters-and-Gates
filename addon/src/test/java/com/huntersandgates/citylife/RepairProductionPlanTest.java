@@ -20,6 +20,15 @@ final class RepairProductionPlanTest {
         assertEquals(new Slot(Kind.RAW,6),before.getFirst());
         assertTrue(Recipe.find("minecraft:diamond_block").isEmpty());
     }
+    @Test void isolatedWorkshopFurnaceUsesEightPlainStoneWithoutGeneralRecipeAdmission(){
+        assertEquals(8,Recipe.WORKSHOP_FURNACE.inputCount);
+        assertEquals(1,Recipe.WORKSHOP_FURNACE.outputCount);
+        assertTrue(Recipe.find("minecraft:furnace").isEmpty());
+        assertTrue(plan(Recipe.WORKSHOP_FURNACE,List.of(new Slot(Kind.RAW,7),new Slot(Kind.EMPTY,0)),64).isEmpty());
+        assertTrue(plan(Recipe.WORKSHOP_FURNACE,List.of(new Slot(Kind.RAW,9),new Slot(Kind.OTHER,0)),64).isEmpty());
+        assertEquals(List.of(new Slot(Kind.RAW,1),new Slot(Kind.OTHER,0),new Slot(Kind.PRODUCT,1)),
+                plan(Recipe.WORKSHOP_FURNACE,List.of(new Slot(Kind.RAW,9),new Slot(Kind.OTHER,0),new Slot(Kind.EMPTY,0)),64).orElseThrow());
+    }
     @Test void generatedSlotCasesPreserveEveryUnrelatedSlotAndConserveMaterial(){
         var random=new Random(6105);
         for(var recipe:Recipe.values())for(int n=0;n<1000;n++){

@@ -221,6 +221,15 @@ public final class CityDevelopment {
         // stance before stopping navigation or reserving construction cargo.
         boolean workCellsClear=step.cells().stream().noneMatch(cell->body.getBoundingBox().intersects(new AABB(cell.position())));
         if(workCellsClear&&present(level,body,step.position())){
+            // Native onGround can retain the previous contact while horizontal
+            // motion leaves a stair. Require contact under the current feet,
+            // using the native support probe without its prior-pose fallback.
+            // An unsupported descent keeps its existing path and physics.
+            if(body.onGround()){
+                var box=body.getBoundingBox();
+                var feet=new AABB(box.minX,box.minY-1.0E-6,box.minZ,box.maxX,box.minY,box.maxZ);
+                if(level.findSupportingBlock(body,feet).isEmpty())return true;
+            }
             // Keep an actual jump under native movement ownership. A body
             // already stationary on supported ground also admits the
             // existing positioned component before its first physics tick.
@@ -470,6 +479,14 @@ public final class CityDevelopment {
         for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++)
             if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)
                     &&(i!=0||!leavesOccupiedStair(level,body,path)))return false;
+        // Open door panels can separate two individually clear node centers.
+        // Reuse the floor graph's exact cardinal sweep for remaining flat
+        // edges; a rectangular union would overstate diagonal/vertical travel.
+        for(int i=Math.max(0,path.getNextNodeIndex()-1);i+1<path.getNodeCount();i++){
+            var point=path.getNode(i).asBlockPos();var next=path.getNode(i+1).asBlockPos();
+            if(point.getY()==next.getY()&&Math.abs(next.getX()-point.getX())+Math.abs(next.getZ()-point.getZ())==1
+                    &&!DevelopmentFloorApproach.clearCardinalStep(level,body,point,next))return false;
+        }
         return true;
     }
     /** Native physics may already have placed this worker on an original

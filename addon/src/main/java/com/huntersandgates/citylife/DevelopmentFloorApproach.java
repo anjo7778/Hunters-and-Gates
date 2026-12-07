@@ -40,6 +40,18 @@ final class DevelopmentFloorApproach {
         var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
     }
 
+    /** The existing construction envelope swept through one flat cardinal
+     * step. Both endpoints must already pass the ordinary support check;
+     * diagonal movement and native height changes have different geometry. */
+    static boolean clearCardinalStep(ServerLevel level,Villager body,BlockPos point,BlockPos next){
+        int dx=next.getX()-point.getX(),dz=next.getZ()-point.getZ();
+        if(next.getY()!=point.getY()||Math.abs(dx)+Math.abs(dz)!=1)return false;
+        var swept=new AABB(point.getX()+.2,point.getY(),point.getZ()+.2,point.getX()+.8,point.getY()+1.95,point.getZ()+.8)
+                .expandTowards(dx,0,dz);
+        return level.noCollision(body,swept)&&!level.containsAnyLiquid(swept)
+                &&level.getEntities(body,swept,e->e.isAlive()&&e instanceof LivingEntity).isEmpty();
+    }
+
     static final class Intent {
         final Object project;
         final InfrastructurePlan.Facility facility;
@@ -138,10 +150,7 @@ final class DevelopmentFloorApproach {
                 int neighbour=floor.neighbour(i,direction);
                 if(neighbour<0||!floor.clear[neighbour])continue;
                 var point=floor.point(i);var next=floor.point(neighbour);
-                var swept=new AABB(point.getX()+.2,point.getY(),point.getZ()+.2,point.getX()+.8,point.getY()+1.95,point.getZ()+.8)
-                        .expandTowards(next.getX()-point.getX(),0,next.getZ()-point.getZ());
-                if(level.noCollision(body,swept)&&!level.containsAnyLiquid(swept)
-                        &&level.getEntities(body,swept,e->e.isAlive()&&e instanceof LivingEntity).isEmpty())floor.edges[i]|=1<<direction;
+                if(clearCardinalStep(level,body,point,next))floor.edges[i]|=1<<direction;
             }
             return floor;
         }

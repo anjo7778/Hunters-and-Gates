@@ -209,7 +209,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
         }
         private void assertAccounts(){
             h.assertTrue(state.totalGold()==money-paid&&state.publicBalance(source.countryId())==treasury-paid&&state.externalOutflow()==outflow+paid&&PlayerGuildFunds.balance(seller.player)==wallet+paid
-                    &&worker.gold()==gold&&company.totalWages()==wages&&providerValue()==companyValue,"Only the original actual intake payment changes accounts; processing grants no wages, supplier value or currency");
+                    &&worker.gold()==gold&&company.totalWages()==wages&&providerValue()==companyValue,"Only the original actual intake payment changes accounts; processing grants no wages, supplier value or currency: "+accounts());
             if(project!=null)h.assertTrue(state.development()==project&&project.cursor()==prefix&&project.escrow()==escrow&&project.repairIndex()==-1,"Processing and pickup earn no original construction step or escrow payment");
             if(repair!=null)h.assertTrue(!repair.complete()&&repair.cursor()==0&&repair.repairCargo()==null,"The interrupted repair has no fabricated collection, paid progress or completion");
         }
@@ -291,15 +291,27 @@ public final class NativeSocietyBuildingSmeltingGameTests {
         }
         private int cargo()throws ReflectiveOperationException{return project==null?0:(int)read(project,"cargoCount");}
         private long providerValue(){return company.cash()+company.totalWages()+company.stock().entrySet().stream().mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();}
+        private Map<String,Object> accounts(){
+            if(company==null||seller==null||worker==null||source==null)return Map.of();
+            var values=new LinkedHashMap<String,Object>();
+            values.put("expected_then_actual_total_gold",List.of(money-paid,state.totalGold()));
+            values.put("expected_then_actual_treasury",List.of(treasury-paid,state.publicBalance(source.countryId())));
+            values.put("expected_then_actual_external_outflow",List.of(outflow+paid,state.externalOutflow()));
+            values.put("expected_then_actual_player_wallet",List.of(wallet+paid,PlayerGuildFunds.balance(seller.player)));
+            values.put("expected_then_actual_worker_gold",List.of(gold,worker.gold()));
+            values.put("expected_then_actual_wages",List.of(wages,company.totalWages()));
+            values.put("expected_then_actual_provider_value",List.of(companyValue,providerValue()));
+            return values;
+        }
         private void capture(String event)throws ReflectiveOperationException{
-            var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("body",body==null?List.of():List.of(body.getX(),body.getY(),body.getZ()));row.put("stock",describe(stock));row.put("machine",describe(furnace));row.put("cargo",cargo());row.put("cook_ticks",cookTicks);row.put("smelts",smelts);row.put("paid",paid);trace.add(row);
+            var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("body",body==null?List.of():List.of(body.getX(),body.getY(),body.getZ()));row.put("stock",describe(stock));row.put("machine",describe(furnace));row.put("cargo",cargo());row.put("cook_ticks",cookTicks);row.put("smelts",smelts);row.put("paid",paid);row.put("accounts",accounts());trace.add(row);
         }
         private String diagnostics(){return NativeFixtureReadiness.describe(level,chunks,source==null?72:source.groundY()+1,setupStarted)+"/mode="+mode+"/material="+spec.id()+"/body="+(body==null?"absent":body.position())+"/stock="+describe(stock)+"/furnace="+describe(furnace)+"/smelts="+smelts+"/cookTicks="+cookTicks+"/walked="+walked+"/callback="+callbackFired;}
         @Override public void close(){
             if(closed)return;closed=true;RuntimeException receiptFailure=null;
             try{var receipt=new LinkedHashMap<String,Object>();receipt.put("passed",passed);receipt.put("mode",mode.name());receipt.put("material",spec.id());receipt.put("paid_prefix",prefix);receipt.put("diagnostic",diagnostics());
                 receipt.put("scope","Explicit finite paid player inputs; original furnace native elapsed cooking and joined worker; declared current prefix or initial repair procurement component admission only. No natural source or full manufactured shop claim.");
-                receipt.put("paid",paid);receipt.put("started",started);receipt.put("native_cooking_ticks",cookTicks);receipt.put("native_smelts",smelts);receipt.put("native_fuel_observed",lit);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("callback_tick",callbackTick);receipt.put("nested_denied",nestedDenied);receipt.put("unavailable_reserved_output",unavailableReserved);receipt.put("foreign_item",foreign==null?Map.of():Map.of("uuid",foreign.getUUID().toString(),"present",level.getEntity(foreign.getUUID())==foreign,"stack",foreign.getItem().toString()));receipt.put("trace",trace);
+                receipt.put("paid",paid);receipt.put("started",started);receipt.put("native_cooking_ticks",cookTicks);receipt.put("native_smelts",smelts);receipt.put("native_fuel_observed",lit);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("callback_tick",callbackTick);receipt.put("nested_denied",nestedDenied);receipt.put("unavailable_reserved_output",unavailableReserved);receipt.put("foreign_item",foreign==null?Map.of():Map.of("uuid",foreign.getUUID().toString(),"present",level.getEntity(foreign.getUUID())==foreign,"stack",foreign.getItem().toString()));receipt.put("accounts",accounts());receipt.put("trace",trace);
                 var folder=java.nio.file.Path.of("development-journey-evidence");Files.createDirectories(folder);Files.writeString(folder.resolve("building-smelting-"+BuiltInRegistries.ITEM.getKey(spec.intermediate()).getPath()+"-"+mode.name().toLowerCase(Locale.ROOT)+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(receipt));
             }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve native building-smelting receipt",failure);if(passed)receiptFailure=new IllegalStateException("A completed native component requires its original receipt",failure);}
             finally{if(originalRecipes!=null)level.getServer().getRecipeManager().replaceRecipes(originalRecipes);if(body!=null)body.discard();if(foreign!=null)foreign.discard();if(seller!=null)seller.close();for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);original.close();}

@@ -497,3 +497,30 @@ changed. The new fixture addresses are a test-only design choice, bounded
 within the infrastructure coordinate limit. Compilation and fresh native
 validation are pending; no claims about other full-suite failures or
 citywide acceptance follow from this isolated correction.
+
+## Original bench hand-crafting — successor review
+
+Stacked on exact PR #279 head `251246cd3665a6b390159c0763fd9a56b95316be`.
+The prior rule that an original missing bench cannot manufacture itself is
+superseded only for the canonical current bench repair. An actual engineer
+attends the surviving original managed stock locker and executes the
+registered ordinary 2x2 crafting-table recipe from four plain oak planks.
+A single ordinary log-to-planks batch is allowed only if detached simulation
+proves that the subsequent exact table batch can finish. Each attended duty
+commits one real native inventory batch through the existing custody guard.
+No intermediate work credit, additional payment, cargo, saved plan, arbitrary
+hand crafting, new stock source or station is introduced. Finished replacement
+stock wins; the existing reconstruction owner still requires actual worksite
+attendance, consumes one table and settles the original fee and wage.
+The original furnace and terminal still require the intact original bench.
+
+The earlier insufficient-input test now declares three rather than four
+plain planks for its negative control; all original finished-item,
+attendance, funding, codec and replay checks remain. A new focused component
+tests modified input, incomplete recipe, remote engineer, two actual recipe
+batches, original codec decoding, preserved surplus, one paid placement and
+replay refusal. It uses declared native endpoints, not a naturally walked
+journey or new native process restart. No fresh compilation or native
+qualification is claimed. Destroyed storage still requires the existing
+real player contribution; NPC upstream sourcing and freight remain separate.
+Parent branches, main, active pack and existing saves are unchanged.

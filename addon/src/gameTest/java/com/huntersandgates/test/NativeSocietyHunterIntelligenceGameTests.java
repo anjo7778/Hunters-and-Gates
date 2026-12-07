@@ -187,15 +187,37 @@ public final class NativeSocietyHunterIntelligenceGameTests {
             helper.assertTrue(known!=null&&known.risk(NativeHunterIntelligence.observedIdentity(enemy),tick,fixture.config).harmful()==2,
                     "Two actual accepted outcomes establish this exact opponent's private danger");
             body.setTarget(enemy);float health=body.getHealth(),enemyHealth=enemy.getHealth();long xp=p.xp,power=p.power;
+            String beforeDecision=withdrawalObservation(fixture,p,body,enemy);
             HunterCombatMovementManager.begin(body);HunterCombatMovementManager.tick(body);
+            String afterDecision=withdrawalObservation(fixture,p,body,enemy);
+            com.mojang.logging.LogUtils.getLogger().info("HG_HUNTER_WITHDRAWAL before={} after={}",beforeDecision,afterDecision);
             helper.assertTrue("RETREAT".equals(body.getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT))
                     &&body.getHealth()==health&&enemy.getHealth()==enemyHealth&&p.xp==xp&&p.power==power,
-                    "Verified danger changes the actual native movement intent without manufacturing escape, healing, damage, rewards or power");
+                    "Verified danger changes the actual native movement intent without manufacturing escape, healing, damage, rewards or power"
+                            +"; before="+beforeDecision+"; after="+afterDecision);
             fixture.wall(true);helper.assertTrue(!NativeHunterIntelligence.shouldWithdraw(body,p),"The learned private input cannot identify an occluded current opponent");fixture.wall(false);
             var cognition=MonsterIntelligenceRuntime.data(fixture.server.overworld());cognition.enabled(false);
             helper.assertTrue(!NativeHunterIntelligence.shouldWithdraw(body,p),"Disabling cognition restores native movement decisions while retaining the notes");cognition.enabled(true);
             helper.succeed();
         });
+    }
+
+    private static String withdrawalObservation(Fixture fixture,SocietyHunterProfile profile,HunterEntity body,Mob enemy){
+        var tag=body.getPersistentData();long tick=fixture.server.overworld().getGameTime();
+        var known=NativeHunterKnowledgeStorage.find(profile);
+        return "tick="+tick+",intent="+tag.getString(HunterCombatMovementManager.TAG_INTENT)
+                +",intentUntil="+tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL)
+                +",nextThink="+tag.getLong(HunterCombatMovementManager.TAG_NEXT_THINK)
+                +",hurtTime="+body.hurtTime+",health="+body.getHealth()+"/"+body.getMaxHealth()
+                +",enemyHealth="+enemy.getHealth()+",xp="+profile.xp+",power="+profile.power
+                +",target="+(body.getTarget()==enemy)+",visible="+NativeHunterIntelligence.canObserve(body,enemy)
+                +",withdraw="+NativeHunterIntelligence.shouldWithdraw(body,profile)
+                +",risk="+(known==null?"absent":known.risk(NativeHunterIntelligence.observedIdentity(enemy),tick,fixture.config))
+                +",registered="+(fixture.data.getHunterProfile(profile.hunterId)==profile)
+                +",bodyOwner="+(HunterPresenceManager.profileFor(fixture.data,body)==profile)
+                +",anchored="+profile.presenceAnchored+",canonical="+profile.canonical
+                +",head="+body.getYHeadRot()+",yaw="+body.getYRot()+",distance="+body.distanceTo(enemy)
+                +",nativeLock="+com.nexshey.huntersociety.combat.CanonicalRulerVesselAI.isMovementLocked(body);
     }
 
     private static void cleanup(GameTestHelper helper,Runnable task){

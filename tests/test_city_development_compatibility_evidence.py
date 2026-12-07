@@ -1,4 +1,4 @@
-"""Reader rejection contracts. These fabricated parser inputs are not native proof."""
+"""Reader contracts; captured old XML and fabricated inputs are not new native proof."""
 from copy import deepcopy
 import hashlib
 import importlib.util
@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 
 SPEC = importlib.util.spec_from_file_location(
@@ -13,6 +14,18 @@ SPEC = importlib.util.spec_from_file_location(
     Path(__file__).parents[1] / 'tools/verify_city_development_compatibility.py')
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+
+
+# Unchanged native output from CI run 47878099613, artifact 16098416100,
+# addon/build/gametest-development-compatibility/gametest-results.xml.
+# This predecessor report tests parsing only; it does not qualify newer source.
+NATIVE_COMPONENT_XML = (
+    b'<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    b'<testsuite><testsuite time="10.952" timestamp="2026-12-07T19:56:58.997569945Z">'
+    b'<testcase classname="huntersgates:empty" name="dependencychangespreservesaveddevelopmentandstructuralpolicies" time="0.207"/>'
+    b'<testcase classname="huntersgates:empty" name="freshabsentdevelopmentownerkeepsfulloriginalshopandexactreservations" time="0.07"/>'
+    b'</testsuite></testsuite>')
+NATIVE_COMPONENT_XML_SHA256 = 'da317e4758afbb003d86d079682541291cfcd9e4f0e2ce6750b53dddbdd4f00d'
 
 
 class DevelopmentCompatibilityEvidenceTests(unittest.TestCase):
@@ -77,6 +90,66 @@ class DevelopmentCompatibilityEvidenceTests(unittest.TestCase):
         self.data['jvm_started_ms'] += 1
         self.data['previous_result_sha256'] = MODULE.sha256(self.original.read_bytes())
         self.data['checks'][1] = {'name': MODULE.REOPEN_CHECK}
+
+    def test_actual_native_reporter_wrapper_keeps_exact_xml_and_required_cases(self):
+        self.assertEqual(NATIVE_COMPONENT_XML_SHA256, MODULE.sha256(NATIVE_COMPONENT_XML))
+        self.components.write_bytes(NATIVE_COMPONENT_XML)
+        result = MODULE.verify_components(self.components)
+        self.assertEqual(MODULE.COMPONENT_SCOPE, result['scope'])
+        self.assertEqual(sorted(MODULE.COMPONENT_CASES), result['cases'])
+        self.assertEqual(NATIVE_COMPONENT_XML_SHA256, result['xml_sha256'])
+
+    def test_native_wrapper_cannot_hide_missing_duplicate_extra_or_failed_work(self):
+        mutations = {
+            'second suite': lambda root: root.append(deepcopy(root[0])),
+            'mixed outer testcase': lambda root: root.append(deepcopy(root[0][0])),
+            'extra nesting': lambda root: root[0].append(ET.Element('testsuite')),
+            'duplicate name': lambda root: root[0][0].set('name', root[0][1].get('name')),
+            'missing case': lambda root: root[0].remove(root[0][1]),
+            'extra case': lambda root: root[0].append(deepcopy(root[0][0])),
+        }
+        for description, mutate in mutations.items():
+            with self.subTest(description=description):
+                root = ET.fromstring(NATIVE_COMPONENT_XML)
+                mutate(root)
+                self.components.write_bytes(ET.tostring(root))
+                with self.assertRaises(ValueError):
+                    MODULE.verify_components(self.components)
+        for tag in ('failure', 'error', 'skipped'):
+            for level in ('outer', 'inner', 'case'):
+                with self.subTest(tag=tag, level=level):
+                    root = ET.fromstring(NATIVE_COMPONENT_XML)
+                    target = {'outer': root, 'inner': root[0], 'case': root[0][0]}[level]
+                    ET.SubElement(target, tag)
+                    self.components.write_bytes(ET.tostring(root))
+                    with self.assertRaises(ValueError):
+                        MODULE.verify_components(self.components)
+
+    def test_native_wrapper_checks_counters_on_both_suites(self):
+        valid = {'tests': '2', 'failures': '0', 'errors': '0', 'skipped': '0'}
+        root = ET.fromstring(NATIVE_COMPONENT_XML)
+        root.attrib.update(valid)
+        root[0].attrib.update(valid)
+        self.components.write_bytes(ET.tostring(root))
+        MODULE.verify_components(self.components)
+        for outer in (True, False):
+            for counter in valid:
+                with self.subTest(outer=outer, counter=counter):
+                    root = ET.fromstring(NATIVE_COMPONENT_XML)
+                    suite = root if outer else root[0]
+                    suite.set(counter, '3' if counter == 'tests' else '1')
+                    self.components.write_bytes(ET.tostring(root))
+                    with self.assertRaises(ValueError):
+                        MODULE.verify_components(self.components)
+
+    def test_actual_wrapped_xml_still_requires_exact_native_observer_hash(self):
+        self.components.write_bytes(NATIVE_COMPONENT_XML)
+        MODULE.verify_components(self.components)
+        with self.assertRaises(ValueError):
+            self.verify()
+        self.data['component_xml_sha256'] = NATIVE_COMPONENT_XML_SHA256
+        self.assertEqual(NATIVE_COMPONENT_XML_SHA256,
+                         self.verify()['detached_components']['xml_sha256'])
 
     def test_complete_parser_contract_keeps_native_and_detached_scopes_separate(self):
         receipt = self.verify()

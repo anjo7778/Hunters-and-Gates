@@ -14,6 +14,9 @@ class RailObserverHistoryTest {
     private RailObserverHistory trace() { return new RailObserverHistory(client, id, "international_train/leg_1"); }
     private static List<JsonObject> flush(RailObserverHistory trace) {
         var lines = new ArrayList<String>(); trace.flushFailure("original_failure", lines::add);
+        return decode(lines);
+    }
+    private static List<JsonObject> decode(List<String> lines) {
         return lines.stream().map(line -> JsonParser.parseString(line.substring(RailObserverHistory.PREFIX.length())).getAsJsonObject()).toList();
     }
     private static long value(List<JsonObject> rows, String field) {
@@ -113,6 +116,52 @@ class RailObserverHistoryTest {
         var trace = trace(); var values = new ArrayList<>(List.of("original"));
         trace.sample(client, 0, "native", () -> Map.of("door", values)); values.set(0, "replacement");
         assertEquals("original", samples(flush(trace)).getFirst().get("value").getAsJsonArray().get(0).getAsString());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<String> cachedRows(Map<String,Object> snapshot) { return (List<String>) snapshot.get("rows"); }
+
+    @Test void cachedSnapshotIsImmutableDetachedAndDoesNotCloseOrRereadNativeSuppliers() {
+        var trace = trace(); var reads = new AtomicInteger(); var nativeValues = new ArrayList<>(List.of("original"));
+        trace.sample(client, 10, "before", () -> { reads.incrementAndGet(); return Map.of("door", nativeValues); });
+        var first = trace.snapshot(10, 1000); var original = Map.copyOf(first);
+        assertThrows(UnsupportedOperationException.class, first::clear);
+        assertThrows(UnsupportedOperationException.class, cachedRows(first)::clear);
+        nativeValues.set(0, "changed_after_capture");
+        assertEquals("original", samples(decode(cachedRows(first))).getFirst().get("value").getAsJsonArray().get(0).getAsString());
+        assertEquals(first, trace.snapshot(10, 1000)); assertEquals(1, reads.get()); assertTrue(trace.owns(client));
+        assertTrue(trace.bindServer(new Object(), id));
+        trace.sample(client, 12, "after", () -> { reads.incrementAndGet(); return Map.of("door", "later"); });
+        assertEquals(2L, trace.snapshot(12, 2000).get("samples_total")); assertEquals(2, reads.get());
+        assertEquals(original, first); assertEquals(2, samples(flush(trace)).size());
+        assertFalse(trace.owns(client)); assertTrue(trace.snapshot(12, 3000).isEmpty()); assertTrue(flush(trace).isEmpty());
+        assertEquals(original, first);
+    }
+
+    @Test void cachedSnapshotBoundsEscapedReportBytesWithoutTruncatingTheOriginalFailureHistory() {
+        var trace = new RailObserverHistory(client, id, "long_native_leg/".repeat(8)); var fields = new LinkedHashMap<String,Object>();
+        String escaped = "🙂漢字\n\"\\".repeat(120);
+        fields.put("client_pose", escaped); fields.put("input_before_mutation", escaped); fields.put("under_center", escaped);
+        for (int i = 0; i < RailObserverHistory.FIELDS + 2; i++) fields.put("field_" + i, escaped);
+        for (int i = 0; i < RailObserverHistory.SAMPLES + 2; i++) trace.sample(client, i * 2L, "waiting", () -> fields);
+        for (int i = 0; i < RailObserverHistory.EVENTS + 2; i++) trace.event(client, 100 + i, "native_push", () -> fields);
+        var snapshot = trace.snapshot(Long.MIN_VALUE, Long.MAX_VALUE); var rows = decode(cachedRows(snapshot));
+        assertTrue(samples(rows).size() > 0 && samples(rows).size() <= RailObserverHistory.CACHED_SAMPLES);
+        long events = rows.stream().filter(r -> r.get("kind").getAsString().equals("native_push")).count();
+        assertTrue(events > 0 && events <= RailObserverHistory.CACHED_EVENTS);
+        for (String field : List.of("client_pose", "input_before_mutation", "under_center"))
+            assertTrue(samples(rows).stream().anyMatch(row -> row.get("field").getAsString().equals(field)), field);
+        assertTrue(((Number)snapshot.get("cached_sample_fields_omitted")).intValue() > 0);
+        assertTrue(((Number)snapshot.get("cached_event_fields_omitted")).intValue() > 0);
+        var report = Map.of("native_journey_observations", Map.of("international_train_leg1_boarding_decisions",
+                Map.of("rail_trace", snapshot)));
+        String encoded = new com.google.gson.GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(report);
+        assertTrue(encoded.getBytes(StandardCharsets.UTF_8).length <= RailObserverHistory.CACHED_BYTES);
+        for (String row : cachedRows(snapshot)) assertTrue(row.substring(RailObserverHistory.PREFIX.length()).getBytes(StandardCharsets.UTF_8).length <= RailObserverHistory.PAYLOAD_BYTES);
+        var original = flush(trace);
+        assertEquals(RailObserverHistory.SAMPLES * RailObserverHistory.FIELDS, samples(original).size());
+        assertEquals(RailObserverHistory.EVENTS * RailObserverHistory.FIELDS,
+                original.stream().filter(r -> r.get("kind").getAsString().equals("native_push")).count());
     }
 
     @Test void readFailureCannotReplaceTheOriginalFailureOrQualifyAcceptance() {

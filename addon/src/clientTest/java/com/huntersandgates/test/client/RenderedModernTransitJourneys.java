@@ -763,10 +763,12 @@ public final class RenderedModernTransitJourneys {
             Map<String,Object> safe=Map.copyOf(facts);
             if(leg.boardingDecisions.size()==MAX_BOARDING_DECISIONS)leg.boardingDecisions.removeFirst();
             leg.boardingDecisions.addLast(safe);
-            h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding_decisions",Map.of(
+            var decisions=new LinkedHashMap<String,Object>(Map.of(
                     "schema",1,"kind","read_only_native_boarding_decisions_v1","interval_millis",BOARDING_DECISION_NANOS/1_000_000L,
                     "history_limit",MAX_BOARDING_DECISIONS,"observations_total",leg.diagnosticSamples,"history",List.copyOf(leg.boardingDecisions),
                     "scope","Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests"));
+            if(rail)decisions.put("rail_trace",railTrace.cachedSnapshot(leg,mc.level.getGameTime(),now));
+            h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding_decisions",Map.copyOf(decisions));
             LOG.info("Native passenger boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
             if(bounded&&leg.nativeReading!=null)LOG.info("Native passenger timetable diagnostic {}",new com.google.gson.Gson().toJson(Map.of(
                     "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),

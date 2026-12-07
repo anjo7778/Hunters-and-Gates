@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -67,10 +68,12 @@ public final class NativeSocietyRoadBoardingGameTests {
         final GameTestHelper h;final Case kind;final NativeSocietyMunicipalJourneyGameTests.Journey j;
         final TransportState transport;final List<NativeJourneyVillager.Frame> frames=new ArrayList<>();
         final Consumer<EntityMountEvent> cancel=this::cancelMount;
-        Map<String,Object> deniedCheckpoint=Map.of();
+        final Consumer<EntityTickEvent.Pre> markerFault=this::injectMarkerFault;
+        Map<String,Object> deniedCheckpoint=Map.of(),markerFaultObservation=Map.of();
         NativeJourneyVillager body;AutomobileEntity auto;Trip ticket;Vehicle registration;
         Vec3 initial,previous;long previousTick,started=-1,money,workerGold,inflow,outflow,revenue;
-        int stage,cancelled;boolean listening,passed,closed;
+        int stage,cancelled,markerMountTick,markerInjections;long markerFaultTick=-1;
+        boolean listening,markerListening,markerTickSeen,passed,closed;
 
         Boarding(GameTestHelper h,Case kind)throws Exception{
             this.h=h;this.kind=kind;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
@@ -80,6 +83,34 @@ public final class NativeSocietyRoadBoardingGameTests {
         void cancelMount(EntityMountEvent event){
             if((kind==Case.CANCELLED||kind==Case.CANCELLED_RETRIES)&&event.isMounting()&&event.getLevel()==j.level
                     &&event.getEntityMounting()==body&&event.getEntityBeingMounted()==auto){cancelled++;event.setCanceled(true);}
+        }
+
+        /** Keep the original marker valid through any intervening civilian
+         * owner pass. Inject this declared fault only on the first actual
+         * passenger tick, immediately before native tick/positionRider work. */
+        void injectMarkerFault(EntityTickEvent.Pre event){
+            if(closed||kind!=Case.MARKER_CHANGED||event.getEntity()!=body||markerTickSeen)return;
+            markerTickSeen=true;long now=j.level.getGameTime();
+            boolean owned=!event.isCanceled()&&stage==1&&body.level()==j.level
+                    &&j.level.getEntity(j.worker.id())==body&&body.isAlive()&&!body.isRemoved()&&!body.isNoGravity()
+                    &&j.level.getEntity(auto.getUUID())==auto&&!auto.isRemoved()
+                    &&body.getVehicle()==auto&&auto.getPassengers().contains(body)
+                    &&body.tickCount==markerMountTick+1&&now==started+1
+                    &&ticket.equals(transport.trip(ticket.id()))&&registration.equals(transport.vehicle(registration.id()))
+                    &&ticket.id().equals(j.worker.trip())&&ticket.origin().equals(j.worker.location())
+                    &&ticket.destination().equals(j.worker.destination())
+                    &&body.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    &&ticket.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG));
+            var row=new LinkedHashMap<String,Object>();row.put("tick",now);row.put("entity_tick",body.tickCount);
+            row.put("mount_entity_tick",markerMountTick);row.put("owned_before_fault",owned);
+            row.put("event_cancelled",event.isCanceled());row.put("ticket",ticket.id());row.put("vehicle",auto.getUUID());
+            row.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+            if(owned){
+                UUID wrong=new UUID(ticket.id().getMostSignificantBits()^1L,ticket.id().getLeastSignificantBits());
+                body.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,wrong);
+                markerInjections++;markerFaultTick=now;row.put("injected_marker",wrong);
+            }
+            row.put("injections",markerInjections);markerFaultObservation=Map.copyOf(row);
         }
 
         void publish()throws Exception{
@@ -181,7 +212,10 @@ public final class NativeSocietyRoadBoardingGameTests {
             }
             h.assertTrue(boarded&&body.getVehicle()==auto&&auto.getPassengers().contains(body),
                     "The real original RoadTraffic owner completed its delegated native mount and both passenger edges");
-            if(kind==Case.MARKER_CHANGED)body.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,UUID.randomUUID());
+            if(kind==Case.MARKER_CHANGED){
+                markerMountTick=body.tickCount;
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityTickEvent.Pre.class,markerFault);markerListening=true;
+            }
             if(kind==Case.OWNER_CHANGED)h.assertTrue(transport.dematerialize(ticket.id(),registration.id(),cycle),
                     "The explicit ownership fault uses the real original dematerialization operation");
             if(kind==Case.VEHICLE_JUMP)auto.setPos(auto.position().add(8,0,0));
@@ -196,9 +230,16 @@ public final class NativeSocietyRoadBoardingGameTests {
                     &&j.level.getEntity(auto.getUUID())==auto&&!auto.isRemoved(),"Every component tick retains the exact original live body, automobile and native gravity");
             var frame=sample();unchangedMoney();
             if(stage==1){
+                if(kind==Case.MARKER_CHANGED&&markerTickSeen)h.assertTrue(markerInjections==1,
+                        "Exactly one wrong-marker fault requires the intact original ticket and taxi edge on the first actual passenger tick: "+markerFaultObservation);
                 if(frame.boardings().isEmpty()){
                     h.assertTrue(frame.nativeBoardings()==0&&frame.nativeExitDistance()==0,"No seating boundary is invented before the actual native passenger tick");return;
                 }
+                if(kind==Case.MARKER_CHANGED)h.assertTrue(markerInjections==1&&frame.boardings().size()==1
+                                &&((Number)frame.boardings().getFirst().get("seat_tick")).longValue()==markerFaultTick
+                                &&((Number)frame.boardings().getFirst().get("seat_entity_tick")).intValue()==markerMountTick+1
+                                &&!ticket.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG)),
+                        "The single declared marker fault must precede the same original body's real first native seating write");
                 if(kind!=Case.LARGE&&kind!=Case.SMALL_THEN_JUMP&&!retries()){
                     h.assertTrue(!frame.valid()&&frame.nativeBoardings()==0&&!body.observedBoarding(ticket.id())
                             &&frame.nativeExits()==0&&!body.observedArrival(ticket.id()),
@@ -254,11 +295,13 @@ public final class NativeSocietyRoadBoardingGameTests {
                 report.put("scope","Declared original-road paid boarding checkpoint; actual native mount and passenger ticks, plus explicit denial faults. No full journey or arrival claim.");
                 report.put("frames",frames);report.put("observation",body==null?Map.of():body.observation());report.put("diagnostic",diagnostic());
                 if(!deniedCheckpoint.isEmpty())report.put("denied_mount_checkpoint",deniedCheckpoint);
+                if(kind==Case.MARKER_CHANGED)report.put("marker_fault",markerFaultObservation);
                 var folder=Path.of("native-arrival-evidence");Files.createDirectories(folder);
                 Files.writeString(folder.resolve("boarding-"+kind.name().toLowerCase(Locale.ROOT)+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception failure){if(passed)reportFailure=new IllegalStateException("Native boarding requires its actual receipt",failure);}
             finally{
                 if(listening)NeoForge.EVENT_BUS.unregister(cancel);
+                if(markerListening)NeoForge.EVENT_BUS.unregister(markerFault);
                 if(body!=null)body.stopObserving();
                 if(auto!=null){auto.discard();auto.hitboxes.forEach(net.minecraft.world.entity.Entity::discard);}
                 j.close();

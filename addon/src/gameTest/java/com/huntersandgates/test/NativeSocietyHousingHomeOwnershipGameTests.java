@@ -66,6 +66,8 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
         final Probe probe;int sleepCalls;BlockPos entered;Vec3 beforeSleep,afterSleep;boolean nativeSleeping;
         ObservedVillager(Probe probe){super(EntityType.VILLAGER,probe.level);this.probe=probe;}
         @Override public void tick(){
+            probe.nativeTickCalls++;
+            if(probe.nativeTickCalls==1)probe.observeNativeBoundary("first_actual_villager_tick");
             // ServerLevel has already fired the real EntityTickEvent.Pre. Take
             // the snapshot before vanilla Brain behavior can replace memories.
             if(probe.beforePre!=null&&probe.afterPre==null){
@@ -84,6 +86,8 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
         final InfrastructurePlan.Facility target,origin;final DevelopmentProject project;final Civilian person;
         final Set<Long> chunks=new LinkedHashSet<>(),forced=new LinkedHashSet<>();
         final List<Map<String,Object>> frames=new ArrayList<>();final long setupStarted=System.nanoTime();
+        final List<Map<String,Object>> nativeBoundaries=new ArrayList<>();
+        long preEventsSeen,matchingPreEvents,nativeTickCalls;
         final Consumer<EntityTickEvent.Pre> beforeListener=this::beforeNative;
         BlockPos bed;ObservedVillager body;TestHunters observer;WalkTarget declaredWalk;GlobalPos declaredHome;
         Snapshot beforePre,afterPre,beforeSleep,afterSleep;boolean listening,closed,passed,sleepAttempted,sleepStarted;
@@ -189,6 +193,7 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                     &&!level.getBlockState(bed).getValue(BedBlock.OCCUPIED),
                     "The declared native HOME and exact WalkTarget, rather than a projected Path endpoint, own the comparison");
             observe("published",snapshot());
+            observeNativeBoundary("published_before_listener_registration");
             if(mode==Mode.ARRIVED_SLEEP){
                 tryNativeSleep();
                 h.assertTrue(!sleepStarted&&body.sleepCalls==0&&!body.isSleeping()
@@ -198,9 +203,14 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                         "Actual native SleepInBed admission refuses the settled COMMUTING mover without alignment or ownership mutation");
             }
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,EntityTickEvent.Pre.class,beforeListener);listening=true;
+            observeNativeBoundary("listener_registered");
         }
         void beforeNative(EntityTickEvent.Pre event){
-            if(event.getEntity()!=body||beforePre!=null)return;
+            preEventsSeen++;
+            if(event.getEntity()!=body)return;
+            matchingPreEvents++;
+            if(beforePre!=null)return;
+            observeNativeBoundary("first_matching_native_pre");
             firstNativeTick=body.tickCount;beforePre=snapshot();observe("before_actual_pre",beforePre);
         }
         void tryNativeSleep(){
@@ -221,16 +231,52 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
             frame.put("city_owner_sha256",sha(value.city()));frame.put("transport_owner_sha256",sha(value.transport()));frame.put("total_gold",value.totalGold());
             frame.put("sleep_calls",body.sleepCalls);frame.put("sleeping",body.isSleeping());frames.add(frame);
         }
+        Map<String,Object> nativeBoundary(String stage){
+            var value=new LinkedHashMap<String,Object>();
+            var registered=person==null?null:level.getEntity(person.id());
+            value.put("stage",stage);value.put("game_tick",level.getGameTime());
+            value.put("listening",listening);value.put("listener_identity",System.identityHashCode(beforeListener));
+            value.put("pre_events_seen",preEventsSeen);value.put("matching_pre_events",matchingPreEvents);
+            value.put("native_tick_calls",nativeTickCalls);value.put("first_native_tick",firstNativeTick);
+            value.put("before_pre_captured",beforePre!=null);value.put("after_pre_captured",afterPre!=null);
+            value.put("body_present",body!=null);value.put("registered_present",registered!=null);
+            value.put("registered_is_original",body!=null&&registered==body);
+            value.put("registered_identity",registered==null?0:System.identityHashCode(registered));
+            value.put("registered_class",registered==null?"":registered.getClass().getName());
+            if(body!=null){
+                value.put("body_identity",System.identityHashCode(body));value.put("body_uuid",body.getUUID().toString());
+                value.put("entity_tick",body.tickCount);value.put("alive",body.isAlive());value.put("removed",body.isRemoved());
+                value.put("removal_reason",Objects.toString(body.getRemovalReason(),""));
+                value.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+                value.put("no_ai",body.isNoAi());value.put("no_gravity",body.isNoGravity());value.put("passenger",body.isPassenger());
+                value.put("civilian_marker",body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG));
+                value.put("home",body.getBrain().getMemory(MemoryModuleType.HOME).map(Object::toString).orElse(""));
+                value.put("same_captured_walk_target",body.getBrain().getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==declaredWalk);
+                value.put("native_sleep_calls",body.sleepCalls);value.put("loaded",level.hasChunkAt(body.blockPosition()));
+                value.put("entity_ticking_position",level.isPositionEntityTicking(body.blockPosition()));
+            }
+            if(person!=null){value.put("routine",person.routine().name());value.put("location",person.location());
+                value.put("destination",person.destination());value.put("trip",Objects.toString(person.trip(),""));}
+            return value;
+        }
+        void observeNativeBoundary(String stage){if(nativeBoundaries.size()<12)nativeBoundaries.add(nativeBoundary(stage));}
         String diagnostic(){return "mode="+mode+"/first_native_tick="+firstNativeTick+"/home="+(body==null?"none":body.getBrain().getMemory(MemoryModuleType.HOME))
+                +"/body_ticks="+(body==null?-1:body.tickCount)+"/native_tick_calls="+nativeTickCalls
+                +"/body_alive="+(body!=null&&body.isAlive())+"/body_removed="+(body!=null&&body.isRemoved())
+                +"/same_lookup="+(body!=null&&level.getEntity(body.getUUID())==body)
+                +"/listening="+listening+"/pre_events="+preEventsSeen+"/matching_pre_events="+matchingPreEvents
+                +"/before_pre="+(beforePre!=null)+"/after_pre="+(afterPre!=null)
                 +"/"+NativeFixtureReadiness.describe(level,chunks,bed==null?81:bed.getY(),setupStarted);}
         @Override public void close(){
-            if(closed)return;closed=true;if(listening)NeoForge.EVENT_BUS.unregister(beforeListener);
+            if(closed)return;observeNativeBoundary("cleanup_before_native_mutation");closed=true;if(listening)NeoForge.EVENT_BUS.unregister(beforeListener);
             try{
                 var result=new LinkedHashMap<String,Object>();result.put("passed",passed);result.put("mode",mode.name());
                 result.put("scope","Original finite paid HOUSE commissioning fixture; declared post-arrival logical checkpoint only. Actual native Pre and SleepInBed, real HOME POI ticket and original same-body ownership; no household journey or occupancy claim.");
                 result.put("person",person==null?"":person.id().toString());result.put("declared_routine",declaredRoutine);
                 result.put("house",target.id());result.put("bed",bed==null?"":bed.toShortString());result.put("sleep_started",sleepStarted);
                 result.put("frames",frames);result.put("diagnostic",diagnostic());
+                result.put("native_boundary_observation_limit",12);result.put("native_boundaries",nativeBoundaries);
+                result.put("final_native_boundary",nativeBoundary("receipt_before_native_cleanup"));
                 var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("housing-journey-evidence/home-ownership-"+mode.name().toLowerCase(Locale.ROOT)+".json");
                 Files.createDirectories(file.getParent());Files.writeString(file,new GsonBuilder().setPrettyPrinting().create().toJson(result));
             }catch(Exception failure){if(passed)throw new IllegalStateException("HOME ownership controls require their receipt",failure);}

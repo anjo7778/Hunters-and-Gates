@@ -176,3 +176,29 @@ do not establish a naturally traveled worker recovery, a generated whole-city
 scenario, uninterrupted downstream production, new-JVM machine restart,
 arbitrary mod callback transactions or
 crash atomicity across native inventory, player-wallet and Society saves.
+
+
+## Original intake terminal recovery — additional review increment
+
+The existing `modern_furnished_v5_workshop_assets` cohort additionally records its exact original
+lectern terminal. A native engineer must attend and consume one plain lectern
+from the original surviving stock barrel. The fixed facing is preserved;
+book/power state is not replayed. An actual empty native lectern is required
+after the write. A changed or occupied cell cannot authorize restored work.
+
+When the original terminal is loaded air and its current recorded repair is
+actionable, a player may crouch-right-click the exact surviving public supplier
+barrel while holding a plain lectern. The existing municipal intake transaction
+purchases at most one missing item for the existing 12-gold development quote,
+retaining normal wallet, treasury reserve, ownership, distance, capacity and
+stock checks. An intact terminal, nonair replacement, remote player, modified
+item or existing replacement stock cannot authorize this emergency purchase.
+Ordinary sales still require the original terminal. Native barrel extraction
+remains blocked. No new ledger, worker, container, route or resource is created.
+
+This is a narrow bootstrap for a lost terminal with surviving storage; it does
+not recover a destroyed stock barrel, automatically acquire a lectern, or
+bypass an earlier blocked record in the same ordered repair job. The new native
+component case covers declared book-containing original, restricted sale and
+empty reconstruction, not a naturally occurring disaster or a new-process
+restart. Actual compilation and GameTest execution are still required.

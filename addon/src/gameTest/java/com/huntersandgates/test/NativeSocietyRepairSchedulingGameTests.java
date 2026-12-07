@@ -51,4 +51,48 @@ public final class NativeSocietyRepairSchedulingGameTests {
         }finally{occupants.forEach(Husk::discard);}
         helper.succeed();
     }
+
+    @GameTest(template="empty",batch="huntersgates_citylife",timeoutTicks=160)
+    public static void overlappingDamageRetainsOnePendingClaimAndAllowsLaterDamage(GameTestHelper helper)throws Exception {
+        try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true)){
+            var level=fixture.level;var state=fixture.state;var shop=fixture.shop;
+            long cycle=CityLifeService.cycle(level.getServer()),treasury=state.publicBalance(0),money=state.totalGold();
+            var first=new BlockPos(shop.footprint().minX()+2,shop.groundY()+1,shop.footprint().minZ()+4);
+            var second=first.offset(4,0,0);
+            helper.assertTrue(state.repairs().isEmpty(),"A fresh fixture has no competing repair job");
+            level.setBlock(first,Blocks.BRICKS.defaultBlockState(),3);
+            level.setBlock(second,Blocks.BRICKS.defaultBlockState(),3);
+            CityReconstruction.observe(level,List.of(first));
+            var original=state.repairs().iterator().next();
+            helper.assertTrue(original.blocks().size()==1,"The initial original native block is retained");
+            CityReconstruction.observe(level,List.of(first,first));
+            helper.assertTrue(state.repairs().size()==1&&state.repairs().contains(original),
+                    "Repeated threatened observation retains the original unpaid job instead of opening a second claim");
+            CityReconstruction.observe(level,List.of(first,second,second));
+            helper.assertTrue(state.repairs().size()==2&&state.repairs().stream().mapToInt(j->j.blocks().size()).sum()==2
+                    &&state.repairs().contains(original)&&state.repairs().stream().anyMatch(j->j!=original
+                    &&j.blocks().getFirst().position().x()==second.getX()),
+                    "A mixed overlapping observation admits only its distinct new original block");
+            var reloaded=CityLifeCodec.decode(CityLifeCodec.encode(state));
+            helper.assertTrue(reloaded.repairs().size()==2&&reloaded.repairs().stream().mapToInt(j->j.blocks().size()).sum()==2
+                    &&reloaded.repairs().stream().anyMatch(j->j.id().equals(original.id())&&j.blocks().equals(original.blocks())),
+                    "Saved original claims retain their identity and one record per outstanding block");
+            level.setBlock(first,Blocks.AIR.defaultBlockState(),3);
+            level.setBlock(second,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(CityReconstruction.advance(level,state,cycle+1,8)==2
+                    &&state.repairs().stream().allMatch(j->j.complete())
+                    &&level.getBlockState(first).is(Blocks.BRICKS)&&level.getBlockState(second).is(Blocks.BRICKS)
+                    &&state.publicBalance(0)==treasury-2&&state.totalGold()==money,
+                    "Only the two actual missing originals receive repair work and conserved fees");
+            CityReconstruction.observe(level,List.of(first));
+            helper.assertTrue(state.repairs().size()==3&&state.repairs().stream().filter(j->!j.complete()).count()==1,
+                    "The previously repaired original is eligible for a new incident");
+            level.setBlock(first,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(CityReconstruction.advance(level,state,cycle+1,8)==1
+                    &&level.getBlockState(first).is(Blocks.BRICKS)&&state.publicBalance(0)==treasury-3
+                    &&state.totalGold()==money,
+                    "A genuine later loss is repaired and paid once; completed history cannot suppress it");
+        }
+        helper.succeed();
+    }
 }

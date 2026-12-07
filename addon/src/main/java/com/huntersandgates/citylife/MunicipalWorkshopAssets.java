@@ -11,18 +11,21 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FurnaceBlock;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Two original public production assets, not an inventory recovery owner.
+/** Original public production and intake assets, not an inventory recovery owner.
  * The existing repair record, native supplier barrel, crew and payment own
  * replacement. A destroyed source locker has no bootstrap path here. */
 final class MunicipalWorkshopAssets {
     private MunicipalWorkshopAssets(){}
     static boolean cell(InfrastructurePlan.Facility facility,BlockPos position){
         return facility!=null&&facility.municipalWorkshopAssetRepair()
-                &&(position.equals(MunicipalRepairProduction.bench(facility))||position.equals(MunicipalOreYard.furnace(facility)));
+                &&(position.equals(MunicipalRepairProduction.bench(facility))||position.equals(MunicipalOreYard.furnace(facility))
+                    ||position.equals(facility.terminal()));
     }
     static MunicipalRepairSupply.Required required(InfrastructurePlan.Facility facility,BlockPos position,BlockState original){
         if(!cell(facility,position)||original==null||!original.getFluidState().isEmpty())return null;
@@ -31,6 +34,12 @@ final class MunicipalWorkshopAssets {
         if(position.equals(MunicipalRepairProduction.bench(facility)))
             return expected.is(Blocks.CRAFTING_TABLE)&&original.equals(expected)
                     ?new MunicipalRepairSupply.Required(Items.CRAFTING_TABLE,expected):null;
+        // The original terminal reopens empty; native books and redstone
+        // activity are not recoverable from the recorded block properties.
+        if(position.equals(facility.terminal()))
+            return expected.is(Blocks.LECTERN)&&original.is(Blocks.LECTERN)
+                    &&original.setValue(LecternBlock.HAS_BOOK,false).setValue(LecternBlock.POWERED,false).equals(expected)
+                    ?new MunicipalRepairSupply.Required(Items.LECTERN,expected):null;
         // LIT is native process state, never replacement fuel or work. Fixed
         // orientation must still be the recorded original template asset.
         return expected.is(Blocks.FURNACE)&&original.is(Blocks.FURNACE)
@@ -39,7 +48,7 @@ final class MunicipalWorkshopAssets {
     }
     static boolean machine(InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
         var required=required(facility,position,state);
-        return required!=null&&required.item()==Items.FURNACE;
+        return required!=null&&(required.item()==Items.FURNACE||required.item()==Items.LECTERN);
     }
     static boolean recordable(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,BlockPos position,BlockState previous){
         if(required(facility,position,previous)==null||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return false;
@@ -48,14 +57,23 @@ final class MunicipalWorkshopAssets {
                 ||property.country()!=facility.countryId()||property.city()!=facility.cityId()
                 ||!property.kind().equals(facility.kind().name())||property.locked()||property.renter()!=null)return false;
         if(!previous.hasBlockEntity())return true;
+        if(previous.is(Blocks.LECTERN))return level.getBlockEntity(position) instanceof LecternBlockEntity lectern
+                &&!lectern.isRemoved()&&lectern.getType()==BlockEntityType.LECTERN;
         return level.getBlockEntity(position) instanceof FurnaceBlockEntity furnace&&!furnace.isRemoved()
                 &&furnace.getType()==BlockEntityType.FURNACE;
     }
     /** Inspect the native object created by this missing-cell write. Never
      * empty, load NBT into, reset or replace a surviving inventory/process. */
     static boolean pristine(ServerLevel level,BlockPos position,BlockState expected){
-        if(!level.hasChunkAt(position)||!level.getBlockState(position).equals(expected)||!expected.is(Blocks.FURNACE)
-                ||expected.getValue(FurnaceBlock.LIT)
+        if(!level.hasChunkAt(position)||!level.getBlockState(position).equals(expected))return false;
+        if(expected.is(Blocks.LECTERN)){
+            if(expected.getValue(LecternBlock.HAS_BOOK)||expected.getValue(LecternBlock.POWERED)
+                    ||!(level.getBlockEntity(position) instanceof LecternBlockEntity lectern)
+                    ||lectern.isRemoved()||lectern.getType()!=BlockEntityType.LECTERN||!lectern.getBook().isEmpty())return false;
+            var tag=lectern.saveWithoutMetadata(level.registryAccess());
+            return !tag.contains("Book")&&tag.getInt("Page")==0;
+        }
+        if(!expected.is(Blocks.FURNACE)||expected.getValue(FurnaceBlock.LIT)
                 ||!(level.getBlockEntity(position) instanceof FurnaceBlockEntity furnace)
                 ||furnace.isRemoved()||furnace.getType()!=BlockEntityType.FURNACE||!furnace.isEmpty())return false;
         var tag=furnace.saveWithoutMetadata(level.registryAccess());
@@ -82,6 +100,13 @@ final class MunicipalWorkshopAssets {
         return required!=null&&MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
                 &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
                 ?source:null;
+    }
+    /** Only an actually missing, presently actionable original intake
+     * terminal can authorize an emergency sale at the surviving stock owner. */
+    static boolean terminalRecoveryDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        var terminal=source.terminal();
+        return level.hasChunkAt(terminal)&&level.getBlockState(terminal).isAir()&&level.getBlockEntity(terminal)==null
+                &&intakeDemand(level,state,source,"minecraft:lectern")==1;
     }
     /** One current actual missing hardware item may use the existing funded
      * supplier intake. No raw recipe can manufacture its own missing bench,

@@ -22,8 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FurnaceBlock;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -291,6 +293,63 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                     &&f.level.getBlockState(furnace).isAir()&&f.level.getBlockState(locker).isAir()
                     &&f.level.getBlockEntity(locker)==null&&accounts(f).equals(before),
                     "A lost original stock owner cannot be regenerated or replaced by a snapshot, item drops, treasury or self-delivery; hardware remains visibly pending");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedOriginalTerminalCanBeRebuiltThroughOneRestrictedNativeSale(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var terminal=f.source.terminal();var locker=MunicipalRepairSupply.locker(f.source);
+            var expected=f.level.getBlockState(terminal);
+            h.assertTrue(expected.is(Blocks.LECTERN)&&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity,
+                    "The real authored original terminal has a native lectern owner");
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LECTERN,2));
+            seller.player.setShiftKeyDown(true);
+            var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(before)&&count(f.origin,Items.LECTERN)==0,
+                    "An intact terminal cannot authorize emergency stock");
+            var original=(LecternBlockEntity)f.level.getBlockEntity(terminal);
+            original.setBook(new ItemStack(Items.WRITABLE_BOOK));
+            f.level.setBlock(terminal,expected.setValue(LecternBlock.HAS_BOOK,true),18);
+            h.assertTrue(!original.getBook().isEmpty(),"The original native terminal actually holds a book before damage");
+            var job=damage(f,terminal);
+            h.assertTrue(job.blocks().size()==1&&job.blocks().getFirst().block().equals("minecraft:lectern")
+                    &&f.level.getBlockState(terminal).isAir()&&f.level.getBlockEntity(terminal)==null,
+                    "The original block record survives, not its native book inventory");
+            seller.player.setShiftKeyDown(false);
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A lost terminal cannot authorize ordinary intake or an unrequested emergency sale");
+            seller.player.setShiftKeyDown(true);
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.offset(100,0,0)));
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok(),"Remote recovery sale is denied");
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));
+            var modified=new ItemStack(Items.LECTERN);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Declared modified terminal"));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,modified);
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet,
+                    "Modified replacement stock is denied without paying or consuming it");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LECTERN,2));
+            h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,Items.LECTERN)==1
+                    &&f.state.publicBalance(0)==before.treasury()-12&&PlayerGuildFunds.balance(seller.player)==wallet+12,
+                    "The surviving original stock owner buys exactly one plain replacement at the existing development intake price");
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&count(f.origin,Items.LECTERN)==1,"Retained stock prevents repeating the emergency purchase");
+            f.at(f.source,terminal);f.advance();var after=accounts(f);
+            h.assertTrue(job.complete()&&job.restored()==1&&job.repairCargo()==null&&count(f.origin,Items.LECTERN)==0
+                    &&f.level.getBlockState(terminal).equals(expected)
+                    &&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restored
+                    &&restored!=original&&restored.getBook().isEmpty()
+                    &&after.treasury()==before.treasury()-13&&after.cash()+after.wages()==before.cash()+before.wages()+1
+                    &&after.sales()==before.sales()&&after.wages()==before.wages()+45
+                    &&after.workerGold()==before.workerGold()+45
+                    &&after.total()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet,
+                    "The original engineer consumes one actual lectern and restores an empty terminal, settling the existing fee and wage once without book or cash duplication");
+            f.advance();h.assertTrue(accounts(f).equals(after)&&!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok(),
+                    "A completed terminal repair cannot replay the sale, replacement or payment");
         }h.succeed();
     }
 

@@ -353,6 +353,73 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void donatedNativeBarrelRestartsIntakeWithoutReplayingDestroyedStock(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var locker=MunicipalRepairSupply.locker(f.source);var floor=locker.below();
+            var original=f.origin;var furnace=MunicipalOreYard.furnace(f.source);
+            f.origin.setItem(0,new ItemStack(Items.FURNACE));var before=accounts(f);
+            long wallet=PlayerGuildFunds.balance(seller.player);
+            CityReconstruction.observe(f.level,List.of(furnace,locker));var job=pending(f,furnace);
+            f.level.setBlock(furnace,Blocks.AIR.defaultBlockState(),18);
+            f.level.setBlock(locker,Blocks.AIR.defaultBlockState(),18);
+            f.at(f.source,furnace);
+            f.advance();
+            h.assertTrue(f.level.getBlockEntity(locker)==null&&!job.complete()&&accounts(f).equals(before),
+                    "A lost stock owner remains absent until an explicit real contribution");
+            h.assertTrue(CityReconstruction.supplyStatus(f.level,f.state,f.source).stream().anyMatch(s->s.contains("Stock barrel destroyed")),
+                    "The original supplier status explains the physical bootstrap");
+            // Declare a supported native placement face. No replacement storage
+            // or contents are installed by the fixture after the damage.
+            f.level.setBlock(floor,Blocks.SMOOTH_STONE.defaultBlockState(),18);
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.south(2)));
+            seller.player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BARREL,2));
+            seller.player.setShiftKeyDown(false);
+            h.assertTrue(!nativePlaceBarrel(seller.player,floor).consumesAction()&&seller.player.getMainHandItem().getCount()==2
+                    &&f.level.getBlockState(locker).isAir(),"Ordinary unauthorized placement remains canceled with native item rollback");
+            seller.player.setShiftKeyDown(true);
+            var named=new ItemStack(Items.BARREL);named.set(DataComponents.CUSTOM_NAME,Component.literal("Declared modified barrel"));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,named);
+            h.assertTrue(!nativePlaceBarrel(seller.player,floor).consumesAction()&&ItemStack.matches(seller.player.getMainHandItem(),named)
+                    &&f.level.getBlockState(locker).isAir(),"Modified container placement cannot enter the municipal inventory owner");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BARREL,2));
+            seller.player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.STICK));
+            h.assertTrue(!nativePlaceBarrel(seller.player,floor).consumesAction()&&seller.player.getMainHandItem().getCount()==2
+                    &&f.level.getBlockState(locker).isAir(),"An ambiguous nonempty offhand cannot authorize the bootstrap");
+            seller.player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            h.assertTrue(nativePlaceBarrel(seller.player,floor).consumesAction()&&seller.player.getMainHandItem().getCount()==1
+                    &&f.level.getBlockEntity(locker) instanceof BarrelBlockEntity replacement&&replacement!=original&&replacement.isEmpty(),
+                    "A genuine native block-item placement consumes one real barrel and creates a distinct empty inventory");
+            f.origin=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            h.assertTrue(accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet
+                    &&count(f.origin,Items.FURNACE)==0&&count(f.origin,Items.GOLD_INGOT)==0,
+                    "No lost furnace, stored gold, fee, wage or purchase is created by the contribution");
+            job=f.checkpoint(job);
+            h.assertTrue(!job.complete()&&f.origin.isEmpty(),"Native Society decoding keeps the pending repair and new empty native storage");
+            seller.player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.FURNACE,2));
+            var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+            h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==16
+                    &&MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&count(f.origin,Items.FURNACE)==1,
+                    "Ordinary intake uses the restored original inventory and one newly purchased real furnace");
+            f.at(f.source,furnace);f.advance();var after=accounts(f);
+            h.assertTrue(job.complete()&&job.restored()==1&&count(f.origin,Items.FURNACE)==0
+                    &&f.level.getBlockEntity(furnace) instanceof FurnaceBlockEntity restored&&restored.isEmpty()
+                    &&after.treasury()==before.treasury()-17&&after.cash()+after.wages()==before.cash()+before.wages()+1
+                    &&after.sales()==before.sales()&&PlayerGuildFunds.balance(seller.player)==wallet+16
+                    &&after.total()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet,
+                    "Existing reconstruction resumes with actual new materials and the original conserved accounts");
+        }h.succeed();
+    }
+
+    private static net.minecraft.world.InteractionResult nativePlaceBarrel(net.minecraft.server.level.ServerPlayer player,BlockPos floor){
+        var hit=new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(floor).add(0,.5,0),Direction.UP,floor,false);
+        return net.neoforged.neoforge.common.CommonHooks.onPlaceItemIntoWorld(
+                new net.minecraft.world.item.context.UseOnContext(player,InteractionHand.MAIN_HAND,hit));
+    }
+
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}
     private static Accounts accounts(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
         var company=f.company();return new Accounts(f.state.publicBalance(0),f.state.totalGold(),company.cash(),company.totalSales(),company.totalWages(),f.worker.gold());

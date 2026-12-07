@@ -202,3 +202,33 @@ bypass an earlier blocked record in the same ordered repair job. The new native
 component case covers declared book-containing original, restricted sale and
 empty reconstruction, not a naturally occurring disaster or a new-process
 restart. Actual compilation and GameTest execution are still required.
+
+
+## Native stock-barrel bootstrap — stacked review
+
+The exact original public supplier stock cell in the workshop-asset cohort may
+be restored by a survival player deliberately crouch-placing an ordinary
+barrel with an empty offhand against an actual supporting block. The server
+only admits a single native placement over an air snapshot with no previous
+block entity, at the original commissioned, loaded and protected public
+supplier location. Native facing is allowed; a new closed, empty barrel with
+no loot table, custom name or lock is required. Private/locked/rented property,
+modified items, creative players, multi-block placements, training/tournament
+protection and occupied cells cannot use this exception.
+
+This is a voluntary contribution, not a purchase or autonomous repair. The
+native NeoForge item placement transaction owns consumption, rollback and
+publication. The new code does not set blocks, change the player's inventory,
+copy a saved barrel, issue a wage/fee or create a stock ledger. Existing
+municipal storage and menu protections immediately govern the replacement.
+Status text identifies the missing cell. If both terminal and barrel were
+lost, restore the barrel first; the separate recorded terminal recovery
+requires an actual lectern and its remaining original eligibility.
+
+The prior automatic lost-locker negative remains unchanged. A new component
+case invokes the native placement transaction, exercises denied attempts and
+a successful contribution, checks empty inventory and unchanged money, and
+uses actual new purchased furnace stock for existing engineer repair. It
+includes Society save decoding, not a new native JVM. Authored tests require
+actual compilation and native execution. No claim of natural disaster,
+automated procurement, or current full qualification is made.

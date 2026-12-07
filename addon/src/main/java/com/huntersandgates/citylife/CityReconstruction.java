@@ -278,6 +278,10 @@ public final class CityReconstruction {
         var property=state.property(facility.id());
         if(property==null||!property.owner.equals(Owner.publicOwner(property.country))||property.renter!=null||property.locked)return List.of();
         var rows=new ArrayList<String>();
+        if(MunicipalStorageRecovery.missing(level,state,facility)){
+            var locker=MunicipalRepairSupply.locker(facility);
+            rows.add("Stock barrel destroyed. Crouch-place one plain barrel with empty offhand at "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". No lost contents or payment restored.");
+        }
         for(var job:state.repairs.values()){
             if(!job.facility.equals(facility.id()))continue;
             if(job.complete()){

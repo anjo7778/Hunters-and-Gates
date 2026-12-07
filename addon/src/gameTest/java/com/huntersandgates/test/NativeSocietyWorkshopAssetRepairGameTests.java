@@ -504,6 +504,84 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void emergencyIntakeBuysOnlyFinalMissingRecipeIngredient(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var terminal=f.source.terminal();prepareTerminalBoundary(h,f);var expected=f.level.getBlockState(terminal);
+            var job=damage(f,terminal);var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
+            f.origin.setItem(0,new ItemStack(Items.OAK_LOG,3));
+            seller.player.setPos(Vec3.atBottomCenterOf(MunicipalRepairSupply.locker(f.source).north(2)));
+            seller.player.setShiftKeyDown(true);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK,2));
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==2&&count(f.origin,Items.BOOK)==0
+                    &&accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet,
+                    "An incomplete offered ingredient cannot unlock the entire terminal recipe; no partial purchase");
+            var named=new ItemStack(Items.BOOK,3);named.set(DataComponents.CUSTOM_NAME,Component.literal("Modified books"));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,named);
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&ItemStack.matches(seller.player.getMainHandItem(),named)&&accounts(f).equals(before),
+                    "Modified ingredients are not eligible stock");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COBBLESTONE,8));
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(before),"An unrelated hardware input cannot authorize a purchase");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK,5));
+            h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==2&&count(f.origin,Items.BOOK)==3
+                    &&count(f.origin,Items.OAK_LOG)==3&&f.state.publicBalance(0)==before.treasury()-6
+                    &&PlayerGuildFunds.balance(seller.player)==wallet+6,
+                    "The original treasury buys exactly the three offered books that unlock the feasible native recipe chain");
+            var purchased=accounts(f);
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(purchased)&&seller.player.getMainHandItem().getCount()==2,
+                    "Once the full recipe is feasible, emergency ingredient demand cannot replay");
+            f.at(f.source,bench(f.source));f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker()),"The actual purchased inputs make the existing repair production eligible");
+            for(int stage=0;stage<6;stage++)f.duty();
+            h.assertTrue(count(f.origin,Items.LECTERN)==1&&count(f.origin,Items.BOOK)==0
+                    &&count(f.origin,Items.OAK_LOG)==0&&count(f.origin,Items.OAK_PLANKS)==3
+                    &&count(f.origin,Items.OAK_SLAB)==2&&job.cursor()==0&&accounts(f).equals(purchased),
+                    "Only original native batches turn actual bought and retained stock into one replacement");
+            attendTerminal(h,f);f.advance();assertPaidOnce(h,f,job,purchased,1);
+            var after=accounts(f);
+            h.assertTrue(f.level.getBlockState(terminal).equals(expected)
+                    &&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restored&&restored.getBook().isEmpty()
+                    &&count(f.origin,Items.LECTERN)==0&&after.total()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet,
+                    "Actual reconstruction restores empty intake and conserves total money");
+            f.advance();h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&accounts(f).equals(after),"Restored terminal closes its scoped emergency sale");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void ordinaryIntakeBuysOnlyMissingFurnaceCobblestone(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var furnace=MunicipalOreYard.furnace(f.source);var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
+            seller.player.setPos(Vec3.atBottomCenterOf(f.source.terminal().north(2)));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COBBLESTONE,4));
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "An intact furnace cannot authorize a recovery-only ingredient quote");
+            var job=damage(f,furnace);f.origin.setItem(0,new ItemStack(Items.COBBLESTONE,7));
+            var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+            h.assertTrue(quote.available()&&quote.item().equals("minecraft:cobblestone")&&quote.count()==1&&quote.total()==1,
+                    "Only the one actually missing cobblestone is needed");
+            h.assertTrue(MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().getCount()==3&&count(f.origin,Items.COBBLESTONE)==8
+                    &&f.state.publicBalance(0)==before.treasury()-1&&PlayerGuildFunds.balance(seller.player)==wallet+1,
+                    "The existing wallet and stock transaction buys one actual ordinary input");
+            var purchased=accounts(f);
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&accounts(f).equals(purchased),"The original quote cannot replay after recipe readiness");
+            f.at(f.source,bench(f.source));f.advance();f.duty();
+            h.assertTrue(count(f.origin,Items.COBBLESTONE)==0&&count(f.origin,Items.FURNACE)==1
+                    &&job.cursor()==0&&accounts(f).equals(purchased),"Original engineer crafts the exact actual purchased and retained stock");
+            f.at(f.source,furnace);f.advance();assertPaidOnce(h,f,job,purchased,1);
+            h.assertTrue(f.level.getBlockEntity(furnace) instanceof FurnaceBlockEntity restored&&restored.isEmpty()
+                    &&count(f.origin,Items.FURNACE)==0&&accounts(f).total()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet,
+                    "Actual repair installs the pristine furnace with conserved funds");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void donatedNativeBarrelRestartsIntakeWithoutReplayingDestroyedStock(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
             var locker=MunicipalRepairSupply.locker(f.source);var floor=locker.below();

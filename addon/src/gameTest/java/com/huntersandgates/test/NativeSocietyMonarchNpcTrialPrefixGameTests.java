@@ -1,0 +1,292 @@
+package com.huntersandgates.test;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.equipment.NativeAegisDiscovery;
+import com.huntersandgates.monarch.*;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerTargets;
+import com.huntersandgates.policy.*;
+import com.huntersandgates.progression.PowerProgression;
+import com.huntersandgates.society.*;
+import com.huntersandgates.test.equipment.AuthorityFragmentFixture;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import fr.saruki.slrdungeons.entity.mob.DungeonMobEntity;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.util.VesselClaimSavedData;
+import static com.huntersandgates.policy.AuthorityLedger.*;
+
+/** Controlled native raid prefix, explicitly not a full earned Authority or natural fragment discovery. */
+@GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
+public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
+    public static final String PROPERTY = "huntersgates.monarchNpcTrialPrefix";
+    public static final String TEST = "huntersgates:monarch_npc_plague_native_trial_prefix";
+    private static final String BATCH = "huntersgates_monarch_npc_plague_trial_prefix";
+    private static final Path EVIDENCE = Path.of("monarch-npc-trial-prefix-evidence.json");
+    @GameTestGenerator public static Collection<TestFunction> nativeNpcTrialPrefix() {
+        return Boolean.getBoolean(PROPERTY) ? List.of(new TestFunction(BATCH, TEST, "huntersgates:empty",
+                16_000, 0, true, NativeSocietyMonarchNpcTrialPrefixGameTests::run)) : List.of();
+    }
+    @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level) {
+        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);
+    }
+    @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level) {
+        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);
+    }
+    private static void run(GameTestHelper helper) {
+        Fixture[] current = {null}; boolean[] closed = {false}; long started = System.nanoTime();
+        Runnable close = () -> { if (!closed[0]) { closed[0] = true; if (current[0] != null) current[0].close(); } };
+        helper.testInfo.addListener(new GameTestListener() {
+            public void testStructureLoaded(GameTestInfo info) {}
+            public void testPassed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testFailed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close.run(); }
+        });
+        helper.onEachTick(() -> {
+            if (closed[0]) return;
+            try {
+                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(240),
+                        "Native trial prefix stays finite: " + (current[0] == null ? "capital" : current[0].status()));
+                if (current[0] == null) {
+                    if (!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel())) return;
+                    current[0] = new Fixture(helper); current[0].prepare();
+                } else if (current[0].tick()) { close.run(); helper.succeed(); }
+            } catch (Throwable failure) {
+                try { close.run(); } catch (Throwable cleanup) { failure.addSuppressed(cleanup); }
+                if (failure instanceof RuntimeException runtime) throw runtime;
+                if (failure instanceof Error error) throw error;
+                throw new IllegalStateException("Native NPC Authority prefix failed", failure);
+            }
+        });
+    }
+
+    private static final class Fixture extends NativeSocietyNpcAegisAcquisitionGameTests.Fixture {
+        final PowerPolicy originalPolicy;
+        final AuthoritySettings originalAuthority;
+        final Set<LivingEntity> originalHostiles = Collections.newSetFromMap(new IdentityHashMap<>());
+        SocietyHunterProfile chosen;
+        HunterEntity startingBody;
+        UUID originalFragment;
+        Consumer<EntityJoinLevelEvent> hostileObserver;
+        boolean prefixVerified, cleanupDone;
+        String nextAction = "prepare original NPC";
+
+        Fixture(GameTestHelper helper) {
+            super(helper);
+            originalPolicy = PowerPolicyServer.policy(server);
+            originalAuthority = PowerPolicyServer.authorityLedger(server).settings();
+        }
+        @Override String runProperty() { return PROPERTY; }
+        @Override String runDirectory() { return "gametest-monarch-npc-trial-prefix"; }
+        @Override Path evidenceFile() { return EVIDENCE; }
+        @Override boolean desiredFinder(SocietyHunterProfile profile) { return profile == chosen; }
+        @Override void beforeEntry() {
+            super.beforeEntry();
+            helper.assertTrue(PowerPolicyServer.authorityLedger(server).progress().isEmpty(),
+                    "The fresh run supplies no Authority history");
+            var families = new LinkedHashMap<>(originalPolicy.families()); var previous = families.get("poison");
+            families.put("poison", new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED, previous.rarity(),
+                    previous.playerWeight(), previous.npcWeight(), true, false,
+                    new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.TRANSCENDENT)));
+            setPolicy(new PowerPolicy(families, originalPolicy.playerPools(), originalPolicy.npcPools(), originalPolicy.npcMastery(),
+                    originalPolicy.playerStart(), new MonarchRules(MonarchRules.Mode.LEGACY, false, 0)));
+            chosen = profiles.getFirst();
+            NativeSocietyGrowthBridge.enroll(chosen);
+            var owner = (NativeGrowthCarrier) (Object) chosen;
+            helper.assertTrue(owner.hg$getGrowth() != null && owner.hg$getPowers() == null
+                            && owner.hg$getQuarantinedPowers() == null && owner.hg$getPendingPowers() == null,
+                    "Only the fresh disposable profile receives the explicit mastery prerequisite");
+            var initial = NativePowerState.fresh(chosen.hunterId, "poison");
+            var portfolio = initial.portfolio(); var mastery = portfolio.families().get("poison");
+            owner.hg$setPowers(initial.withPortfolio(portfolio.progress("poison",
+                    mastery.preserveLegacy(PowerMastery.TRANSCENDENT, mastery.legacyAbilities()))));
+            PowerPolicyServer.observeExisting(server, PowerHolder.nativeHunter(chosen.hunterId), "poison");
+            civic.data.setDirty();
+            HunterPresenceManager.materializeNearPlayer(hunter.player, chosen);
+            helper.assertTrue(chosen.presenceEntityId != null && home.getEntity(chosen.presenceEntityId) instanceof HunterEntity,
+                    "The controlled profile has a real native Overworld presence");
+            startingBody = (HunterEntity) home.getEntity(chosen.presenceEntityId);
+            helper.assertTrue(HunterPresenceManager.profileFor(civic.data, startingBody) == chosen
+                            && PowerProgression.earned(startingBody, "poison") == PowerMastery.TRANSCENDENT,
+                    "The disclosed mastery setup belongs to the real profile");
+            NativeSocietyMonarchFixtures.qualify(helper, startingBody, "plague");
+            setPolicy(PowerPolicyServer.policy(server).withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0)));
+            var rules = new LinkedHashMap<>(originalAuthority.npcAccess()); var prior = rules.get("plague");
+            rules.put("plague", new AuthoritySettings.NpcRule(true, prior.trading(), true, prior.complete()));
+            setAuthority(new AuthoritySettings(true, originalAuthority.npcTrading(), true, false,
+                    originalAuthority.discoveryChancePerMillion(), rules));
+            var fragment = AuthorityFragmentFixture.issue(helper, startingBody, "plague"); originalFragment = fragment.id();
+            String result = MonarchAuthorityTrials.attune(startingBody);
+            var ledger = PowerPolicyServer.authorityLedger(server);
+            var progress = ledger.progress(holder(), "plague").orElseThrow();
+            helper.assertTrue(progress.stage() == Stage.ATTUNED && progress.fragment().equals(originalFragment)
+                            && ledger.fragment(originalFragment).orElseThrow().consumed()
+                            && MonarchAuthorityProof.qualified(ledger, holder(), "plague", Stage.ATTUNED)
+                            && !MonarchAuthorityTrials.partialQualified(startingBody),
+                    "Production attunement earns only attunement: " + result);
+            helper.assertTrue(!MonarchAuthorityTrials.deferNpcCastForAdmission(startingBody)
+                            && chosen.isAvailableForPublicContract(home.getGameTime()),
+                    "An Overworld presence cannot start the trial and remains eligible for the original public matchmaking");
+            hostileObserver = event -> {
+                if (event.getLevel() != dungeon || !(event.getEntity() instanceof DungeonMobEntity body)) return;
+                boolean original = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
+                        frame.getClassName().equals(DungeonMobLevelAdapter.class.getName()) && frame.getMethodName().equals("spawnExact")));
+                if (original) {
+                    helper.assertTrue(originalHostiles.size() < 512, "Native hostile observation is bounded");
+                    originalHostiles.add(body);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, hostileObserver);
+        }
+        PowerHolder holder() { return PowerHolder.nativeHunter(chosen.hunterId); }
+        void setPolicy(PowerPolicy next) {
+            PowerPolicyServer.update(server, PowerPolicyServer.revision(server), next);
+            helper.assertTrue(PowerPolicyServer.policy(server).equals(next), "Disposable policy reaches its original owner");
+        }
+        void setAuthority(AuthoritySettings next) {
+            var old = PowerPolicyServer.authorityLedger(server);
+            if (!old.settings().equals(next)) helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(server,
+                    PowerPolicyServer.revision(server), old, old.withSettings(next)), "Original Authority settings are retained");
+        }
+        @Override boolean readyForBoss() {
+            if (!super.readyForBoss()) return false;
+            helper.assertTrue(raidBody != startingBody && finderProfile == chosen
+                            && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null
+                            && holder().equals(AuthorityFragmentCustody.holder(raidBody)),
+                    "Actual donor-spawned native raid body belongs to the same attuned profile");
+            return true;
+        }
+        boolean actualHostile(LivingEntity body) {
+            if (body == boss || !originalHostiles.contains(body) || !body.isAlive() || body.isRemoved()
+                    || body.level() != dungeon || dungeon.getEntity(body.getUUID()) != body) return false;
+            var tag = body.getPersistentData();
+            if (!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    || !instance.id().toString().equals(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG))) return false;
+            var source = instance.encounter(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)).orElse(null);
+            return source != null && source.activated() && !source.completed() && !source.boss()
+                    && source.trackedMobs().contains(body.getUUID())
+                    && source.markers().stream().anyMatch(m -> m.id().equals(tag.getString(DungeonMobLevelAdapter.MARKER_TAG)))
+                    && instance.rooms().stream().anyMatch(r -> r.bounds().contains(body.blockPosition()))
+                    && SocietyPowerAccess.validTarget(raidBody, body);
+        }
+        Attempt attempt() {
+            var candidates = PowerPolicyServer.authorityLedger(server).attempts().values().stream()
+                    .filter(a -> a.holder().equals(holder()) && a.stage() == Stage.PARTIAL && a.monarch().equals("plague")).toList();
+            helper.assertTrue(candidates.size() <= 1, "No replacement trial fills the original native journal");
+            return candidates.isEmpty() ? null : candidates.getFirst();
+        }
+        Fact objective(Attempt attempt, int index) {
+            String key = MonarchAuthorityProof.objective("plague", Stage.PARTIAL, MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(index));
+            return attempt.facts().values().stream().filter(f -> f.objective().equals(key)).findFirst().orElse(null);
+        }
+        Vec3 approach(LivingEntity target) {
+            for (int dy : new int[]{0,-1,1,-2,2}) for (int angle = 0; angle < 8; angle++) {
+                double a = angle * Math.PI / 4;
+                Vec3 point = new Vec3(target.getX()+3*Math.cos(a), target.blockPosition().getY()+dy, target.getZ()+3*Math.sin(a));
+                if (instance.rooms().stream().anyMatch(room -> room.bounds().contains(BlockPos.containing(point)))
+                        && PowerTargets.standable(raidBody, point) && PowerTargets.standable(hunter.player, point)) return point;
+            }
+            return null;
+        }
+        @Override void fight(long now) throws Exception {
+            helper.assertTrue(now - stageTick < 8_000 && raidBody.isAlive()
+                            && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null,
+                    "The original continuous native party remains admitted: " + status());
+            if (attempt() == null) {
+                nextAction = "native offensive admission";
+                MonarchAuthorityTrials.deferNpcCastForAdmission(raidBody);
+                return;
+            }
+            var a = attempt();
+            helper.assertTrue(a.status() == AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
+                            && instance.id().equals(MonarchAuthorityProof.headerFact(a).encounter())
+                            && raidBody.getUUID().equals(MonarchAuthorityProof.headerFact(a).target()),
+                    "The live trial retains the same admitted original raid body");
+            if (MonarchAuthorityProof.readyForBoss(a)) {
+                verifyPrefix(a); prefixVerified = true; return;
+            }
+            var goal = MonarchAuthorityProof.next(a).orElseThrow(); nextAction = goal.name();
+            var first = objective(a, 0);
+            LivingEntity target;
+            if (first != null) {
+                var body = dungeon.getEntity(first.target());
+                helper.assertTrue(body instanceof LivingEntity && actualHostile((LivingEntity)body),
+                        "Brood must reach the same surviving native enemy as the paid colony");
+                target = (LivingEntity)body;
+            } else {
+                target = originalHostiles.stream().filter(this::actualHostile)
+                        .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
+                if (target == null) return;
+            }
+            var point = approach(target);
+            if (point == null || !moveWithinOriginalParty(point)) return;
+            if (raidBody.distanceToSqr(target) > 36 || !raidBody.hasLineOfSight(target)) return;
+            raidBody.setTarget(target);
+            // Real managed fatigue path; no timer resets, fake facts, or free casts.
+            if (now > a.startedAt() && NativePowerStorage.state(raidBody).orElseThrow().ready(goal.ability(), now))
+                PowerEngine.castNpc(raidBody, PowerCatalog.get().abilities().get(goal.ability()));
+        }
+        void verifyPrefix(Attempt a) throws Exception {
+            var ledger = PowerPolicyServer.authorityLedger(server); var progress = ledger.progress(holder(), "plague").orElseThrow();
+            var first = objective(a, 0); var second = objective(a, 1);
+            helper.assertTrue(first != null && second != null && first.target().equals(second.target())
+                            && first.nativeCast() != null && second.nativeCast() != null && !first.nativeCast().equals(second.nativeCast())
+                            && progress.stage() == Stage.ATTUNED && progress.fragment().equals(originalFragment)
+                            && !MonarchAuthorityTrials.partialQualified(raidBody) && !MonarchAuthorityTrials.completeQualified(raidBody),
+                    "Real ordered outcomes are retained but the boss terminal is unearned");
+            var receipts = new ArrayList<Map<String,Object>>();
+            for (int i=0; i<2; i++) {
+                var outcome=objective(a,i); var goal=MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(i);
+                var payment=a.facts().get(MonarchAuthorityProof.paymentEvent(outcome.nativeCast()));
+                helper.assertTrue(payment != null && payment.target().equals(raidBody.getUUID())
+                                && payment.objective().equals(MonarchAuthorityProof.paymentObjective(holder(), goal.ability()))
+                                && payment.tick() > a.startedAt() && payment.tick() <= outcome.tick(),
+                        "Original post-admission managed-fatigue receipt for " + goal.name());
+                receipts.add(Map.of("objective",goal.name(),"ability",goal.ability(),"event",outcome.event().toString(),
+                        "target",outcome.target().toString(),"native_cast",outcome.nativeCast().toString(),
+                        "payment_tick",payment.tick(),"outcome_tick",outcome.tick()));
+            }
+            helper.assertTrue(MonarchAuthorityProof.qualifyingFacts(a).isEmpty(), "No terminal proof, no Authority award");
+            var evidence=new LinkedHashMap<String,Object>();
+            evidence.put("schema",1); evidence.put("test",TEST); evidence.put("scope","native_npc_partial_prefix_only");
+            evidence.put("status","pass"); evidence.put("fresh_world_run",runId.toString());
+            evidence.put("identity","plague"); evidence.put("holder",holder().key());
+            evidence.put("original_body",raidBody.getUUID().toString()); evidence.put("instance",instance.id().toString());
+            evidence.put("attempt",a.id().toString()); evidence.put("original_consumed_fragment",originalFragment.toString());
+            evidence.put("supplied_earlier_mastery_and_discovery",true); evidence.put("native_party_admission",true);
+            evidence.put("partial_earned",false); evidence.put("complete_earned",false); evidence.put("terminal_observed",false);
+            evidence.put("ordered_paid_outcomes",receipts);
+            Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
+        }
+        @Override boolean tick() throws Exception { super.tick(); return prefixVerified; }
+        @Override String status() { return super.status()+" npc_authority_next="+nextAction; }
+        @Override public void close() {
+            if (cleanupDone) return; cleanupDone=true;
+            try {
+                if (hostileObserver != null) NeoForge.EVENT_BUS.unregister(hostileObserver);
+                if (raidBody != null && MonarchAuthorityTrials.observing(raidBody)) MonarchAuthorityTrials.abandon(raidBody);
+                if (chosen != null) VesselClaimSavedData.get(server.overworld()).release(chosen.hunterId);
+            } finally {
+                try { super.close(); }
+                finally { setAuthority(originalAuthority); setPolicy(originalPolicy); }
+            }
+        }
+    }
+}

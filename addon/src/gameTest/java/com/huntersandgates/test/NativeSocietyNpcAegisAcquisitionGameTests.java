@@ -135,7 +135,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         });
     }
 
-    static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
+    static class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
         static final int CHECKPOINT_FILE_LIMIT=8*1024*1024;
         static final long CHECKPOINT_NBT_BUDGET=64L*1024*1024;
         static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;
@@ -386,6 +386,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             helper.assertTrue(hunter.player.getPersistentData().getString("hs_active_gate_party_type").equals("PUBLIC_PARTY"),
                 "The admitted native party is a real public roster, never a fabricated NPC God entrant");
         }
+        boolean desiredFinder(SocietyHunterProfile profile){return profiles.contains(profile);}
         @Override boolean readyForBoss(){
             spawnProvenance.bind(instance.id());
             var rows=hunter.player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
@@ -400,7 +401,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 helper.assertTrue(p!=null&&party!=null&&party.finder().equals(p.hunterId)&&party.body().equals(body.getUUID()),
                     "Each original helper begins with its exact native profile and private admission before the boss-only pause");
                 originalHelpers.put(body,new OriginalHelper(p,party));
-                if(raidBody==null&&profiles.contains(p)){raidBody=body;finderProfile=p;}
+                if(raidBody==null&&desiredFinder(p)){raidBody=body;finderProfile=p;}
                 // The fixture moves directly to the original boss room. Keep
                 // these same native bodies loaded until their own combat move;
                 // never recreate a helper after chunk unload or native removal.

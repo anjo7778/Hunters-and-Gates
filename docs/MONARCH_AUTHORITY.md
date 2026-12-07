@@ -289,3 +289,15 @@ do not authorize unbounded active bodies or world scans. God/Ascension and
 unsupported God roots remain unavailable. Final source, saved-world, combined
 native, optional runtime and rendered gates must pass before integration or
 release.
+
+## Native NPC trial-prefix diagnostic
+
+The separate `./gradlew --no-daemon -PfullPackRuntime=true :runMonarchNpcTrialPrefixGameTest`
+probe requires original native public-party admission and both ordered Plague
+combat objectives from actual managed fatigue receipts. The earlier mastery,
+career and fragment discovery are explicitly supplied, then production attunement
+consumes the original fragment. The test supplies no later trial or terminal facts.
+It deliberately stops before the original boss defeat: a pass could not establish
+Partial or Complete Authority earning, natural discovery or all-nine NPC completion.
+The original Aegis diagnostic retains its default roster selection and acceptance.
+The new native prefix must be compiled and executed before any acceptance claim.

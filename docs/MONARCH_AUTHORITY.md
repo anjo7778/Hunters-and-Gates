@@ -35,6 +35,49 @@ owner. Changes affect future undecided discoveries and do not redraw old ones.
 The exceptional dungeon's original core, crystal and other rewards retain their
 existing owners.
 
+### Private discovery research
+
+`/huntermonarch authority research` lists the requesting survival player's
+latest 16 verified original fragment discoveries and their total count. It
+reads the existing immutable discovery and committed ISSUE receipts. Failed
+rolls, pending or cancelled issuance, copies and acquired auction items do not
+count as personal discoveries. A later sale or consumption does not erase the
+original finder's history. No family, location, holder or custody information
+from another person's discovery is shown. This is private historical knowledge,
+not an item or progression grant, and is independent of the optional Society
+runtime. Merely viewing this command does not publish a discovery.
+
+### Voluntary public research and news
+
+With native Hunter Society installed, a player with an active, non-concealed
+Association license can use
+`/huntermonarch authority research disclose <discovery UUID>` to publish a
+generic verified discovery report. The journal supplies the caller's original
+discovery UUID; another player's UUID, failed rolls and transferred-in items
+cannot authorize a disclosure. The report intentionally shows the public
+Hunter identity and general discovery fact, not fragment type, private
+Monarch ownership, current custody, encounter coordinates or power progression.
+
+The existing civic news, discovery count, public research dossiers and history
+observers receive the same committed civic event. A bounded permanent civic
+receipt (one per original discovery) prevents repeat awards after the ordinary
+news and event windows expire. Worlds without disclosures retain the previous
+civic save shape; a first actual disclosure writes schema 4, with strict
+migration from schemas 1–3. Players opt in explicitly. Native NPCs report through the existing bounded
+civic actor cursor, not from dungeon combat or a new global tick. An eligible
+original finder must be noncanonical, active, uninjured, operationally idle,
+not travelling, not on independent activity or a public contract, not reserved
+for security, not manually affiliated, publicly registered without concealment,
+and not wanted by the applicable civic policy. As a provisional personality
+rule, reporting requires nonnegative public reputation, morality at least 50,
+and greed below 50. At most one previously unreported original discovery is
+reported per NPC per ordinary Society cycle, oldest first. The original
+discovery survives sale, donation and consumption; ownership of an acquired
+fragment does not create discovery knowledge. No news claim grants a reward,
+changes NPC rank or consumes a professional work slot. The immutable ledger
+lazily indexes original discoveries by typed finder, avoiding a full discovery
+scan for each NPC. Native gameplay and combined-save qualification remain required.
+
 Each fragment has an original identity, provenance, custody revision and exact
 physical component. It is nonstackable and has no crafting recipe or creative
 grant path. A physical copy cannot create a second authentic custody record or

@@ -131,10 +131,18 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                     level.getChunk(x,z);long key=ChunkPos.asLong(x,z);chunks.add(key);
                     if(!level.getForcedChunks().contains(key)){level.setChunkForced(x,z,true);forced.add(key);}
                 }
+                // The authored HOUSE is the arrived mover's logical location.
+                // Retain its existing entrance chunk while the original body
+                // exercises native HOME admission beside the old apartment bed.
+                long targetChunk=new ChunkPos(target.entrance()).toLong();
+                if(!level.getForcedChunks().contains(targetChunk)){
+                    level.setChunkForced(ChunkPos.getX(targetChunk),ChunkPos.getZ(targetChunk),true);forced.add(targetChunk);
+                }
                 observer=TestHunters.unawakened(h);observer.player.setPos(Vec3.atBottomCenterOf(origin.entrance()));level.addNewPlayer(observer.player);
             }catch(Exception|Error failure){close();throw failure;}
         }
         void start(){NativeFixtureReadiness.run(h,"housing_home_"+mode,()->NativeFixtureReadiness.ready(level,chunks,bed.getY())
+                        &&level.hasChunkAt(target.entrance())
                         &&level.getPoiManager().getType(bed).filter(t->t.is(PoiTypes.HOME)).isPresent(),40,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostic);}
         void step()throws ReflectiveOperationException{
@@ -182,6 +190,10 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                 if((Boolean)safe.invoke(null,level,candidate,body)&&bed.closerToCenterThan(Vec3.atBottomCenterOf(candidate),2)){feet=candidate;break;}
             h.assertTrue(feet!=null,"The original apartment supplies loaded collision-safe attendance beside its real bed");
             body.setPos(Vec3.atBottomCenterOf(feet));state.density(1);
+            var location=InfrastructureServer.facility(level,person.location()).orElseThrow();
+            h.assertTrue(level.hasChunkAt(target.entrance())&&level.hasChunkAt(location.entrance())
+                    &&level.players().stream().anyMatch(p->!p.isSpectator()&&p.distanceToSqr(body.position())<=64*64),
+                    "The original logical destination is loaded and the published body has actual native nearby-player visibility");
             h.assertTrue(level.addFreshEntity(body)&&!body.isRemoved()&&!body.isNoAi()&&!body.isNoGravity(),
                     "The same original civilian publishes once with ordinary native AI, collision and gravity");
             h.assertTrue(level.getPoiManager().getFreeTickets(bed)==1,"The original native HOME has one unclaimed ticket");
@@ -263,8 +275,29 @@ public final class NativeSocietyHousingHomeOwnershipGameTests {
                 value.put("native_sleep_calls",body.sleepCalls);value.put("loaded",level.hasChunkAt(body.blockPosition()));
                 value.put("entity_ticking_position",level.isPositionEntityTicking(body.blockPosition()));
             }
+            value.put("native_nearby_non_spectator",body!=null&&level.players().stream()
+                    .anyMatch(p->!p.isSpectator()&&p.distanceToSqr(body.position())<=64*64));
+            if(observer!=null){
+                value.put("observer_uuid",observer.player.getUUID().toString());
+                value.put("observer_in_native_player_list",level.players().contains(observer.player));
+                value.put("observer_alive",observer.player.isAlive());value.put("observer_removed",observer.player.isRemoved());
+                value.put("observer_spectator",observer.player.isSpectator());
+                value.put("observer_position",List.of(observer.player.getX(),observer.player.getY(),observer.player.getZ()));
+                if(body!=null)value.put("observer_distance_squared",observer.player.distanceToSqr(body.position()));
+            }
+            if(target!=null){
+                var entry=target.entrance();value.put("target_entrance",List.of(entry.getX(),entry.getY(),entry.getZ()));
+                value.put("target_chunk_loaded",level.hasChunkAt(entry));
+                value.put("target_chunk_forced",level.getForcedChunks().contains(new ChunkPos(entry).toLong()));
+            }
             if(person!=null){value.put("routine",person.routine().name());value.put("location",person.location());
-                value.put("destination",person.destination());value.put("trip",Objects.toString(person.trip(),""));}
+                value.put("destination",person.destination());value.put("trip",Objects.toString(person.trip(),""));
+                var location=InfrastructureServer.facility(level,person.location()).orElse(null);
+                value.put("logical_location_found",location!=null);
+                if(location!=null){var entry=location.entrance();
+                    value.put("logical_destination_entrance",List.of(entry.getX(),entry.getY(),entry.getZ()));
+                    value.put("logical_destination_chunk_loaded",level.hasChunkAt(entry));}
+            }
             return value;
         }
         void observeNativeBoundary(String stage){if(nativeBoundaries.size()<12)nativeBoundaries.add(nativeBoundary(stage));}

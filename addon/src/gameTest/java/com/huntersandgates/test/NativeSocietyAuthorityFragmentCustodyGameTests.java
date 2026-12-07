@@ -319,6 +319,105 @@ public final class NativeSocietyAuthorityFragmentCustodyGameTests {
         helper.succeed();
     }
 
+    /**
+     * Actual native Society cursor, license checks, Commerce issuance and civic save/reload.
+     * The discovery provenance is deliberately supplied by the custody fixture: this
+     * is a reporting regression, not evidence of naturally earning a Fragment or Authority.
+     */
+    @GameTest(template="empty",batch="huntersgates_authority_disclosure",timeoutTicks=100)
+    public static void nativeDiscoveryReportingUsesOriginalFindersAndPersistsPrivacyAndReplayBounds(GameTestHelper helper) {
+        try (var commerce = new NativeSocietyCommerceGameTests.Fixture(helper); var player = TestHunters.opposing(helper)) {
+            player.observeNativePresences();
+            var npc = commerce.hunter("Original disclosure fixture", 1000);
+            npc.morality = 90; npc.greed = 0; npc.publicReputation = 0; npc.loyalty = 90;
+            try (var region = new DonationGuild(commerce, player, npc)) {
+                var civic = com.huntersandgates.society.SocietyServices.state(commerce.server).civic();
+                long cycle = commerce.data.getSimulationCycle();
+                helper.assertTrue(cycle >= 0, "The original native Society calendar is available");
+                civic.observe(player.player.getUUID(), true, "Disclosure fixture player", 0, "E",
+                        com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE, cycle);
+                civic.observe(npc.hunterId, false, npc.name, 0, "E",
+                        com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE, cycle);
+                var fragment = AuthorityFragmentFixture.issue(helper, player.player, "frost");
+                UUID discovery = fragment.provenance().event();
+                var service = com.huntersandgates.society.SocietyServices.state(commerce.server);
+                long playerGold = WorldCredits.balance(player.player), npcGold = npc.marketGold;
+                civic.conceal(player.player.getUUID(), true);
+                helper.assertTrue(!com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player.player, discovery).ok()
+                                && civic.registration(player.player.getUUID()).discoveries() == 0,
+                        "The native player service refuses disclosure while the actual civic identity is concealed");
+                civic.conceal(player.player.getUUID(), false);
+                helper.assertTrue(!com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player.player, UUID.randomUUID()).ok(),
+                        "An unowned discovery UUID is not native evidence");
+                helper.assertTrue(com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player.player, discovery).ok()
+                                && !com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player.player, discovery).ok(),
+                        "The real player disclosure path accepts the original exactly once");
+                var savedPlayer = com.huntersandgates.society.civic.CivicState.fromJson(civic.toJson());
+                helper.assertTrue(savedPlayer.registration(player.player.getUUID()).discoveries() == 1
+                                && civic.news().stream().filter(n -> n.topic() == com.huntersandgates.society.civic.CivicState.Topic.DISCOVERY).count() == 1
+                                && !civic.toJson().contains(discovery.toString()),
+                        "One generic public fact survives civic reload without exposing the original discovery identifier");
+                helper.assertTrue(WorldCredits.balance(player.player) == playerGold && npc.marketGold == npcGold
+                                && AuthorityFragmentCustody.authentic(commerce.server, fragment, true),
+                        "Public reporting never pays a reward, changes an NPC wallet or consumes the original fragment");
+
+                // Give the actual NPC one real committed Commerce lot with explicit synthetic provenance.
+                // No trial history, native raid victory, or Authority stage is supplied or claimed.
+                var destination = AuthorityFragmentCommerce.discoveryDestination(commerce.server, npc.hunterId);
+                helper.assertTrue(destination != null, "The original NPC warehouse has space for the supplied discovery");
+                UUID npcEvent = UUID.randomUUID(), npcFragment = UUID.randomUUID(), issuance = UUID.randomUUID(), receipt = UUID.randomUUID();
+                var provenance = new Provenance(npcEvent, "fixture_fragment_custody", "minecraft:overworld",
+                        UUID.randomUUID(), commerce.server.overworld().getGameTime());
+                update(helper, commerce.server, ledger -> ledger.prepareDiscovery(provenance, npcFragment, "frost", destination, issuance));
+                var marker = new AuthorityFragmentReceipt(issuance, npcFragment, receipt, 1, AuthorityFragmentReceipt.Role.ISSUED);
+                var item = AuthorityFragmentItem.marked(new AuthorityFragmentItem.Mark(npcFragment, npcEvent, "frost", 1, issuance, receipt));
+                helper.assertTrue(AuthorityFragmentCommerce.receiveDiscovery(commerce.server, destination, item, marker)
+                                && AuthorityFragmentCustody.commitObserved(commerce.server, issuance),
+                        "The actual Commerce owner checkpoints its one supplied original NPC fragment");
+                helper.assertTrue(!com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player.player, npcEvent).ok(),
+                        "A different typed original finder cannot disclose the NPC's discovery through the player command path");
+
+                civic.conceal(npc.hunterId, true);
+                advanceDisclosureCycle(helper, commerce, civic, npc, cycle);
+                helper.assertTrue(civic.registration(npc.hunterId).discoveries() == 0,
+                        "The real bounded Society actor cursor respects NPC concealment");
+                civic.conceal(npc.hunterId, false);
+                long next = commerce.data.nextSimulationCycle();
+                advanceDisclosureCycle(helper, commerce, civic, npc, next);
+                helper.assertTrue(civic.registration(npc.hunterId).discoveries() == 1,
+                        "The next ordinary Society day permits one report from the eligible original NPC");
+                var original = PowerPolicyServer.authorityLedger(commerce.server).fragment(npcFragment).orElseThrow();
+                helper.assertTrue(AuthorityFragmentCustody.authentic(commerce.server, original, true)
+                                && npc.marketGold == npcGold && WorldCredits.balance(player.player) == playerGold
+                                && civic.news().stream().filter(n -> n.topic() == com.huntersandgates.society.civic.CivicState.Topic.DISCOVERY).count() == 2,
+                        "Both reports leave original inventory, NPC warehouse and balances unchanged");
+
+                var restored = com.huntersandgates.society.civic.CivicState.fromJson(civic.toJson());
+                commerce.carrier.hg$setServices(new com.huntersandgates.society.SocietyServicesState(
+                        service.life(), service.commerce(), restored, service.policyRevision(), service.cityLife(), service.transport()));
+                helper.assertTrue(!com.huntersandgates.society.civic.CivicService.discloseAuthorityDiscovery(player.player, discovery).ok(),
+                        "Reload retains the original permanent player disclosure receipt");
+                long later = commerce.data.nextSimulationCycle();
+                advanceDisclosureCycle(helper, commerce, restored, npc, later);
+                helper.assertTrue(restored.registration(npc.hunterId).discoveries() == 1
+                                && restored.registration(player.player.getUUID()).discoveries() == 1
+                                && restored.news().stream().filter(n -> n.topic() == com.huntersandgates.society.civic.CivicState.Topic.DISCOVERY).count() == 2
+                                && !restored.toJson().contains(npcEvent.toString()),
+                        "A later native cursor cannot repeat the original NPC report or expose its private discovery identifier");
+            }
+        }
+        helper.succeed();
+    }
+
+    private static void advanceDisclosureCycle(GameTestHelper helper, NativeSocietyCommerceGameTests.Fixture commerce,
+            com.huntersandgates.society.civic.CivicState civic, SocietyHunterProfile npc, long cycle) {
+        helper.assertTrue(civic.beginCycle(cycle, List.of(npc.hunterId)),
+                "The disposable civic pass schedules only its supplied original NPC profile");
+        helper.assertTrue(com.huntersandgates.society.civic.CivicService.advance(commerce.server, commerce.data, civic, cycle, 1) == 1
+                        && civic.completedCycle() == cycle,
+                "The production bounded civic actor cursor completes the scheduled native cycle");
+    }
+
     private static void maintainLots(GameTestHelper helper, NativeSocietyCommerceGameTests.Fixture commerce,
                                      List<CommerceState.Lot> lots) {
         long cycle = commerce.data.getSimulationCycle();

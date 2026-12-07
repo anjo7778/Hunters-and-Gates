@@ -56,6 +56,14 @@ public final class InfrastructureGeneration {
                         if(f.municipalOreSupplier()&&pos.equals(MunicipalOreYard.stock(f))
                                 &&blockEntity instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel)
                             barrel.setItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+                        // A single finite commissioning tool and spare seed, only
+                        // in the fresh timber policy's original managed locker.
+                        // Chunk proof prevents any reload/reconstruction reseed.
+                        if(f.municipalTimberSupplier()&&pos.equals(MunicipalTimberYard.stock(f))
+                                &&blockEntity instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity timber){
+                            timber.setItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE));
+                            timber.setItem(1,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_SAPLING));
+                        }
                         chunk.setBlockEntity(blockEntity);
                     }
                 }

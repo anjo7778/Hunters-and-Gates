@@ -14,6 +14,7 @@ from verify_slr_addon_trial import (
     native_cases, reviewed_candidates,
 )
 from verify_client_smoke import verify as verify_rendered
+from verify_slr_system_route_recovery import verify_order
 
 PROFILES = ("baseline", "auras", "hunterlife", "both")
 REVIVE_CASE = "restoredcrimequeryreadsexistingnativebleedingwithoutmutation"
@@ -95,6 +96,7 @@ def rendered(source, profile, items):
     evidence = run / "client-evidence"
     result = json.loads(bounded(evidence / "result.json"))
     verify_rendered(evidence, expected=source)
+    verify_order(result.get("native_system_route_order", {}))
     if items:
         check_client(result, items, source)
         check_runtime_log(bounded(run / "logs/latest.log").decode("utf-8"), items,

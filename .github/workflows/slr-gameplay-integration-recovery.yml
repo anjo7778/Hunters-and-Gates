@@ -1,0 +1,209 @@
+name: Consolidated SLR compatibility recovery
+on:
+  push:
+    branches: ['checkpoint/slr-gameplay-integration-recovery-20261206']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: slr-gameplay-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline-and-abi:
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-integration-recovery-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Original offline controls and consolidated negative controls
+        run: |
+          python -m unittest discover -s tests -p 'test_slr*.py' -v
+          python -m unittest discover -s tests -p 'test_hunterlife*.py' -v
+          python -m unittest discover -s tests -p 'test_mca_population_recovery.py' -v
+          python -m unittest discover -s tests -p 'test_plan_slr_combined_runtime.py' -v
+          python tools/plan_slr_combined_runtime.py > "$RUNNER_TEMP/slr-plan.json"
+      - name: Read exact donor signatures for missing native gameplay adapters
+        run: |
+          python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
+          python tools/inspect_hunterlife_recovery_abi.py --directory "$RUNNER_TEMP/hunterlife-trial" > "$RUNNER_TEMP/hunterlife-abi.json"
+          python tools/inspect_mca_population_recovery.py "$RUNNER_TEMP/hunterlife-trial/mca-neoforge-7.7.36-beta.3+1.21.1.jar" > "$RUNNER_TEMP/mca-abi.json"
+      - name: Retain bounded read-only ABI and planning receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-recovery-abi-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-plan.json
+            ${{ runner.temp }}/hunterlife-abi.json
+            ${{ runner.temp }}/mca-abi.json
+            ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  independent:
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-integration-recovery-20261206'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [baseline, auras, hunterlife]
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install original virtual display and software renderer
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Fetch exact baseline dependencies and verify original generated content
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/inspect_sls_icons.py
+      - name: Run original complete native and rendered profiles and reconstructed component gates
+        run: bash tools/run_slr_consolidated_matrix.sh "$PROFILE"
+      - name: Preserve original receipts and captured evidence (no JARs or worlds)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-recovery-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-native-*.json
+            ${{ runner.temp }}/slr-rendered-*.json
+            ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/family-evidence.json
+            addon/build/gametest-world/logs/latest.log
+            addon/build/slr-addon-gametest-*/gametest-results.xml
+            addon/build/slr-addon-gametest-*/family-evidence.json
+            addon/build/slr-addon-gametest-*/logs/latest.log
+            addon/build/slr-addon-gametest-*/config/mca.json
+            addon/build/client-test-world/client-evidence/
+            addon/build/client-test-world/logs/latest.log
+            addon/build/slr-addon-client-*/client-evidence/
+            addon/build/slr-addon-client-*/logs/latest.log
+            addon/build/slr-addon-client-*/config/mca.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  original-system-alternate:
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-integration-recovery-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install original virtual display and software renderer
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Fetch exact baseline dependencies and verify original generated content
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/inspect_sls_icons.py
+      - name: Compile annotation transformation and its negative controls
+        working-directory: addon
+        run: ./gradlew --no-daemon --max-workers=2 -PfullPackRuntime=true :test --tests com.huntersandgates.integration.system.SystemRouteOrderTest
+      - name: Full original alternate System presentation and native key
+        working-directory: addon
+        run: |
+          timeout --signal=TERM --kill-after=30s 40m xvfb-run -a -s '-screen 0 1280x720x24' \
+            ./gradlew --no-daemon --max-workers=2 -PfullPackRuntime=true -PslrSystemPresentation=prefer-sls -PslrSystemOrderTrial=true :runClientSmoke
+      - name: Verify exact alternate config, complete rendered acceptance and native key
+        run: python tools/verify_slr_system_route_recovery.py --profile prefer-sls --source "$GITHUB_SHA" > "$RUNNER_TEMP/system-alternate.json"
+      - name: Preserve alternate native client evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-recovery-system-alternate-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/system-alternate.json
+            addon/build/slr-system-client-off/client-evidence/
+            addon/build/slr-system-client-off/logs/latest.log
+            addon/build/slr-system-client-off/config/slrdungeons-common.toml
+          if-no-files-found: warn
+
+  wukong:
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-integration-recovery-20261206'
+    uses: ./.github/workflows/wukong-staff-port.yml
+
+  combined:
+    if: github.ref == 'refs/heads/checkpoint/slr-gameplay-integration-recovery-20261206'
+    needs: [offline-and-abi, independent, original-system-alternate, wukong]
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install original virtual display and software renderer
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Fetch exact baseline dependencies and verify original generated content
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/inspect_sls_icons.py
+      - name: Full same-source combined diagnostic after independent gates
+        run: bash tools/run_slr_consolidated_matrix.sh both
+      - name: Preserve original receipts and captured evidence (no JARs or worlds)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-recovery-both-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-native-*.json
+            ${{ runner.temp }}/slr-rendered-*.json
+            ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/family-evidence.json
+            addon/build/gametest-world/logs/latest.log
+            addon/build/slr-addon-gametest-*/gametest-results.xml
+            addon/build/slr-addon-gametest-*/family-evidence.json
+            addon/build/slr-addon-gametest-*/logs/latest.log
+            addon/build/slr-addon-gametest-*/config/mca.json
+            addon/build/client-test-world/client-evidence/
+            addon/build/client-test-world/logs/latest.log
+            addon/build/slr-addon-client-*/client-evidence/
+            addon/build/slr-addon-client-*/logs/latest.log
+            addon/build/slr-addon-client-*/config/mca.json
+          if-no-files-found: warn
+          retention-days: 7

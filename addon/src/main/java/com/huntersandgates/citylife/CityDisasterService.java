@@ -74,6 +74,14 @@ public final class CityDisasterService {
         SocietyServices.changed(level.getServer()); return id;
     }
 
+    /** Native clearance can precede the facilities needed for later civic care. */
+    static void observeClearedRoadAccident(ServerLevel level, CityLifeState state, Incident incident) {
+        if (incident.nativeResolved || incident.status == IncidentStatus.CLOSED) return;
+        if (incident.kind == IncidentKind.ROAD_ACCIDENT && net.neoforged.fml.ModList.get().isLoaded("automobility")) {
+            CityTrafficAccidents.observeCleared(level, state, incident);
+        }
+    }
+
     public static void advance(ServerLevel level, CityLifeState state, Incident incident) {
         if (incident.nativeResolved || incident.status == IncidentStatus.CLOSED) return;
         if (incident.kind == IncidentKind.FIRE) {

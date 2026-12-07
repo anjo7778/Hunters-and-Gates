@@ -913,7 +913,10 @@ public final class CityLifeService {
                 incident.responder=nearest(state,incident.country,incident.city,
                         incident.kind==IncidentKind.FIRE?Set.of("FIRE_STATION")
                                 :incident.kind==IncidentKind.ROAD_ACCIDENT?Set.of("POLICE"):Set.of("POLICE","FIRE_STATION"),"");
-                if (incident.shelter.isEmpty()||incident.hospital.isEmpty()||incident.responder.isEmpty()) continue;
+                if (incident.shelter.isEmpty()||incident.hospital.isEmpty()||incident.responder.isEmpty()) {
+                    CityDisasterService.observeClearedRoadAccident(server.overworld(),state,incident);
+                    continue;
+                }
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>=16
                         &&(Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)
                                 ||c.job==Job.SOLDIER&&(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER))

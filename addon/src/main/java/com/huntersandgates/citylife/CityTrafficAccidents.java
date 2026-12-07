@@ -31,21 +31,11 @@ public final class CityTrafficAccidents {
     }
 
     static void advance(ServerLevel level, CityLifeState state, Incident incident) {
-        if (!incident.source.startsWith("native-vehicle:")) return;
-        UUID id;
-        try { id = UUID.fromString(incident.source.substring("native-vehicle:".length())); }
-        catch (IllegalArgumentException unreadable) { return; }
-        var transport = TransportService.state(level.getServer()); var vehicle = transport == null ? null : transport.vehicle(id);
-        if (vehicle == null) return; // Preserve an inconsistent record for inspection rather than declaring success.
-        Entity body = level.getEntity(vehicle.entityId());
-        if (vehicle.status() == TransportState.VehicleStatus.STORED && body == null && storedOriginal(vehicle)) {
-            CityDisasterService.resolve(level, state, incident); return;
-        }
-        if (body instanceof AutomobileEntity driven && driven.getControllingPassenger() != null
-                && body.position().subtract(new Vec3(incident.position.x() + .5, incident.position.y(), incident.position.z() + .5)).horizontalDistanceSqr() > 16 * 16) {
-            // A real driver may clear the road under their own control; the vehicle was actually observed elsewhere.
-            CityDisasterService.resolve(level, state, incident); return;
-        }
+        NativeVehicle observed = observeVehicle(level, incident);
+        if (observed == null || resolveCleared(level, state, incident, observed)) return;
+        UUID id = observed.id();
+        var transport = observed.transport(); var vehicle = observed.vehicle();
+        Entity body = observed.body();
         if (body instanceof AutomobileEntity automobile && automobile.getPassengers().stream().noneMatch(e -> e instanceof net.minecraft.server.level.ServerPlayer)) {
             AutomobilityAdapter.halt(automobile);
         }
@@ -74,6 +64,37 @@ public final class CityTrafficAccidents {
             if (quote.available() && VehicleRecoveryService.requestIncidentRecovery(level, vehicle.owner(), id,
                     destination.id(), incident.id, quote.fare()).ok()) return;
         }
+    }
+
+    /** Observe completed clearance without starting any response or recovery work. */
+    static void observeCleared(ServerLevel level, CityLifeState state, Incident incident) {
+        NativeVehicle observed = observeVehicle(level, incident);
+        if (observed != null) resolveCleared(level, state, incident, observed);
+    }
+
+    private record NativeVehicle(UUID id, TransportState transport, TransportState.Vehicle vehicle, Entity body) {}
+
+    private static NativeVehicle observeVehicle(ServerLevel level, Incident incident) {
+        if (!incident.source.startsWith("native-vehicle:")) return null;
+        UUID id;
+        try { id = UUID.fromString(incident.source.substring("native-vehicle:".length())); }
+        catch (IllegalArgumentException unreadable) { return null; }
+        var transport = TransportService.state(level.getServer()); var vehicle = transport == null ? null : transport.vehicle(id);
+        if (vehicle == null) return null; // Preserve an inconsistent record for inspection rather than declaring success.
+        return new NativeVehicle(id, transport, vehicle, level.getEntity(vehicle.entityId()));
+    }
+
+    private static boolean resolveCleared(ServerLevel level, CityLifeState state, Incident incident, NativeVehicle observed) {
+        var vehicle = observed.vehicle(); Entity body = observed.body();
+        if (vehicle.status() == TransportState.VehicleStatus.STORED && body == null && storedOriginal(vehicle)) {
+            CityDisasterService.resolve(level, state, incident); return true;
+        }
+        if (body instanceof AutomobileEntity driven && driven.getControllingPassenger() != null
+                && body.position().subtract(new Vec3(incident.position.x() + .5, incident.position.y(), incident.position.z() + .5)).horizontalDistanceSqr() > 16 * 16) {
+            // A real driver may clear the road under their own control; the vehicle was actually observed elsewhere.
+            CityDisasterService.resolve(level, state, incident); return true;
+        }
+        return false;
     }
 
     private static boolean storedOriginal(TransportState.Vehicle vehicle) {

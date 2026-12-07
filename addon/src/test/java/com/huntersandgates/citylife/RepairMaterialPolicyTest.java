@@ -19,6 +19,9 @@ final class RepairMaterialPolicyTest {
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:redstone_block","minecraft:coal"));
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:diamond_block","minecraft:diamond_block"));
         assertEquals(0,RepairMaterialPolicy.intakePrice("minecraft:diamond"));
+        assertEquals(16,RepairMaterialPolicy.intakePrice("minecraft:iron_pickaxe"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:iron_door","minecraft:iron_pickaxe"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:iron_pickaxe","minecraft:iron_pickaxe"));
         assertEquals(1,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:water_bucket"));
         assertEquals(13,RepairMaterialPolicy.intakePrice("minecraft:water_bucket"));
         assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:water_bucket","minecraft:bucket"));

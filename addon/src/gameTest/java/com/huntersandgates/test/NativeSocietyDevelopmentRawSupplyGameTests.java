@@ -110,6 +110,58 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
         h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH+"_tool_replacement",timeoutTicks=300)
+    public static void missingMunicipalMiningToolRequiresCurrentFiniteDemandAndPaidNativeIntake(GameTestHelper h)throws Exception{
+        try(var f=new Work(h,Mode.GATES,Items.IRON_DOOR);var seller=TestHunters.unawakened(h)){
+            var terminal=f.source.terminal();
+            seller.player.setPos(Vec3.atBottomCenterOf(terminal.offset(0,0,-2)));
+            seller.state().golds=100;
+            var offered=new ItemStack(Items.IRON_PICKAXE);
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered.copy());
+            long wallet=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player);
+            long treasury=f.state.publicBalance(f.source.countryId()),money=f.state.totalGold(),escrow=f.project.escrow();
+            h.assertTrue(f.task(DOOR)!=null&&!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A usable issued tool already satisfies the original finite demand");
+            var worn=offered.copy();worn.setDamageValue(worn.getMaxDamage()-1);f.stock.setItem(0,worn);
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A remaining usable durability point is not authorization to buy another tool");
+            f.stock.setItem(0,ItemStack.EMPTY);
+            h.assertTrue(f.task(DOOR)==null,"A missing physical tool actually blocks mining");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,worn.copy());
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "A damaged offer cannot be silently normalized to a new tool");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered.copy());
+            Object originalSource=read(f.state,"municipalOreSource");long originalMask=(long)read(f.state,"municipalOreMask");
+            field(f.state,"municipalOreSource",f.source.id());field(f.state,"municipalOreMask",mask(MunicipalOreYard.Resource.IRON));
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "An exhausted finite iron receipt does not authorize another tool");
+            field(f.state,"municipalOreSource",originalSource);field(f.state,"municipalOreMask",originalMask);
+            field(f.project,"escrow",escrow-1);
+            h.assertTrue(!MunicipalSupplyIntake.quote(seller.player,f.source.id()).available(),
+                    "Broken original funding cannot authorize a replacement tool");
+            field(f.project,"escrow",escrow);
+            var quote=MunicipalSupplyIntake.quote(seller.player,f.source.id());
+            h.assertTrue(quote.available()&&quote.count()==1&&quote.total()==16&&quote.item().equals("minecraft:iron_pickaxe"),
+                    "Only the live missing tool that unlocks the exact finite task receives a bounded quote");
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()+1).ok()
+                    &&seller.player.getMainHandItem().is(Items.IRON_PICKAXE)&&f.stock.isEmpty(),
+                    "An altered quote must not move the item");
+            h.assertTrue(MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().isEmpty()&&count(f.stock,Items.IRON_PICKAXE)==1
+                    &&ItemStack.matches(f.stock.getItem(0),offered)&&f.task(DOOR)!=null,
+                    "The original intake pays for exactly one real plain tool and restores mining eligibility");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,offered.copy());
+            h.assertTrue(!MunicipalSupplyIntake.sell(seller.player,f.source.id(),quote.item(),quote.count(),quote.total()).ok()
+                    &&seller.player.getMainHandItem().is(Items.IRON_PICKAXE)&&count(f.stock,Items.IRON_PICKAXE)==1
+                    &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(seller.player)==wallet+16
+                    &&f.state.publicBalance(f.source.countryId())==treasury-16&&f.state.totalGold()==money-16
+                    &&f.project.escrow()==escrow&&f.state.municipalOreMask(f.source.id())==originalMask&&f.furnace.isEmpty(),
+                    "A replay cannot buy excess tools, spend twice, alter construction escrow or regenerate ore");
+            f.passed=true;
+        }
+        h.succeed();
+    }
+
     private static final class Work implements AutoCloseable {
         final GameTestHelper h;final Mode mode;final NativeSocietyCityLifeGameTests.Fixture original;
         final ServerLevel level;final CityLifeState state;

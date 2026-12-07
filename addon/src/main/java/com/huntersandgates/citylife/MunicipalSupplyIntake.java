@@ -55,6 +55,7 @@ public final class MunicipalSupplyIntake {
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
             desired=Math.max(desired,MunicipalRawSupply.smeltingInputDemand(level,state,source,d.item(),item));
+            desired=Math.max(desired,MunicipalRawSupply.replacementToolDemand(level,state,source,d.item(),item));
             if(MunicipalWaterSupply.WATER.equals(d.item())&&MunicipalWaterSupply.needsBucket(level,state,source))
                 desired=Math.max(desired,MunicipalWaterSupply.BUCKET.equals(item)?1
                         :RepairMaterialPolicy.intakeTarget(MunicipalWaterSupply.BUCKET,item));

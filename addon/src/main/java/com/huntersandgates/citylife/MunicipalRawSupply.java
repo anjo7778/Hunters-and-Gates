@@ -209,7 +209,8 @@ final class MunicipalRawSupply {
         boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
         try{
             var project=state.development();String product=MunicipalRepairProduction.developmentProduct(level,state,project,source);
-            int target=smeltingInputDemand(level,state,source,product,offered);
+            int target=Math.max(smeltingInputDemand(level,state,source,product,offered),
+                    replacementToolDemand(level,state,source,product,offered));
             return product!=null&&product.equals(MunicipalRepairProduction.developmentProduct(level,state,project,source))?target:0;
         }finally{state.reconstructionCommit=previous;}
     }
@@ -222,6 +223,32 @@ final class MunicipalRawSupply {
         finally{state.reconstructionCommit=previous;}
     }
     private static Task taskGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
+        return taskGuarded(level,state,source,product,null);
+    }
+    /** Quote-only admission: projected stock is never written or used to
+     * perform mining. A genuine newly offered tool must unlock the exact
+     * existing finite mining task, rather than merely be absent. */
+    static int replacementToolDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                     String product,String offered){
+        if(state==null||source==null||product==null||!"minecraft:iron_pickaxe".equals(offered)
+                ||!source.municipalOreSupplier()||!level.getServer().isSameThread())return 0;
+        boolean previous=state.reconstructionCommit;state.reconstructionCommit=true;
+        try{
+            var barrel=MunicipalRepairSupply.storage(level,state,source);
+            if(barrel==null)return 0;
+            var before=snapshot(barrel);
+            if(toolSlot(before)>=0||count(before,BuiltInRegistries.ITEM.get(ResourceLocation.parse(product)))>0
+                    ||!processingRecipeAvailable(level,state,source,product)
+                    ||MunicipalRepairProduction.available(level,state,source,product))return 0;
+            var projected=new ArrayList<>(before);
+            if(!insert(projected,new ItemStack(Items.IRON_PICKAXE)))return 0;
+            var selected=taskGuarded(level,state,source,product,projected);
+            return selected!=null&&selected.kind()==Kind.MINE
+                    &&MunicipalRepairSupply.storage(level,state,source)==barrel&&unchanged(barrel,before)?1:0;
+        }finally{state.reconstructionCommit=previous;}
+    }
+    private static Task taskGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
+                                    String product,List<ItemStack> projectedStock){
         if(MunicipalWaterSupply.WATER.equals(product)){
             var intake=MunicipalWaterSupply.task(level,state,source,product);
             if(intake!=null)return new Task(Kind.WATER,intake,null,null,0);
@@ -230,7 +257,7 @@ final class MunicipalRawSupply {
         }
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null)return null;
-        var stock=snapshot(barrel);
+        var stock=projectedStock==null?snapshot(barrel):projectedStock;
         var building=buildingDemand(level,state,source,product);
         if(building!=null)return buildingTask(level,state,source,stock,building);
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);

@@ -12,7 +12,7 @@ import uuid
 import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from verify_confirmed_cargo_restart import (DEATH_TICKS, OBSERVER_PROPERTIES, PHASE_TICKS,
-    Nbt, digest, inflate, native_uuid, nbt, proof, region_chunk, verify_native, verify_pair)
+    Nbt, digest, finance, inflate, native_finances, native_uuid, nbt, proof, region_chunk, verify_native, verify_pair)
 
 RUN = "11111111-1111-4111-8111-111111111111"
 JOB = "22222222-2222-4222-8222-222222222222"
@@ -25,7 +25,7 @@ CHUNKS = [[x, z] for z in range(19, 22) for x in range(19, 22)]
 
 def pair():
     finances = {"initialCapital": 1000, "externalInflow": 0, "externalOutflow": 0,
-                "publicFunds": {"0": 900}, "people": {WORKER: 0},
+                "publicFunds": [{"country": 0, "amount": 900}], "people": {WORKER: 0},
                 "companies": {"workshop": {"cash": 100, "totalSales": 0, "totalWages": 0}}}
     records = [{"position": [400, 81, 400], "block": "minecraft:iron_door", "properties": {"half": "lower", "facing": "north"}},
                {"position": [400, 82, 400], "block": "minecraft:iron_door", "properties": {"half": "upper", "facing": "north"}},
@@ -108,7 +108,7 @@ def write_region(path, x, z, value):
 def native_fixture(case: Path, row: dict, prior: bool, change=None):
     """Tiny synthetic native-format files strictly for malformed-reader controls."""
     root = case / ("checkpoint-native-files" if prior else "native-world"); base = row["baseline"]
-    city = dict(initialCapital=1000, externalInflow=0, externalOutflow=0, publicFunds={"0": 900},
+    city = dict(initialCapital=1000, externalInflow=0, externalOutflow=0, publicFunds=[dict(country=0, amount=900)],
                 civilians=[dict(id=WORKER, gold=0, health=0, routine="DECEASED")],
                 businesses=[dict(facility="workshop", cash=100, totalSales=0, totalWages=0)], repairs=[])
     job = dict(id=JOB, cursor=0, restored=0, supportIndex=2, paidAhead=[], blocks=[dict(position=dict(zip(("x", "y", "z"), r["position"])), block=r["block"], properties=r["properties"]) for r in base["records"]])
@@ -173,7 +173,69 @@ class ConfirmedCargoRestartEvidenceTest(unittest.TestCase):
     def test_each_publication_reservation_and_visibility_guard_is_required(self):
         for key in ("guarded", "proof_reserved", "cargo_reserved", "worker_retained", "previously_invisible"):
             with self.subTest(key=key): self.reject(lambda a, b, h: b["publications"][0].update({key: False}))
-    def test_cannot_hide_account_drift(self): self.reject(lambda a, b, h: b["stopped_state"]["finances"]["publicFunds"].update({"0": 901}))
+    def test_cannot_hide_account_drift(self): self.reject(lambda a, b, h: b["stopped_state"]["finances"]["publicFunds"][0].update(amount=901))
+    def test_original_public_fund_array_is_retained_without_reordering_or_copy(self):
+        value = pair()[0]["baseline"]["finances"]
+        value["publicFunds"] = [{"country": 31, "amount": 1_000_000_000_000_000}, {"country": 0, "amount": 0}]
+        self.assertIs(value, finance(value))
+        self.assertEqual([31, 0], [row["country"] for row in value["publicFunds"]])
+
+    def test_original_public_fund_country_bound_accepts_all_32_once(self):
+        value = pair()[0]["baseline"]["finances"]
+        value["publicFunds"] = [{"country": n, "amount": n} for n in range(32)]
+        self.assertIs(value, finance(value))
+
+    def test_public_funds_reject_object_alias_empty_and_unbounded_arrays(self):
+        for funds in ({"0": 900}, [], [{"country": 0, "amount": 900}] * 33, None):
+            value = pair()[0]["baseline"]["finances"]; value["publicFunds"] = funds
+            with self.subTest(funds=funds):
+                with self.assertRaises(ValueError): finance(value)
+
+    def test_public_funds_reject_duplicate_native_country_records(self):
+        value = pair()[0]["baseline"]["finances"]
+        value["publicFunds"] = [{"country": 0, "amount": 900}, {"country": 0, "amount": 0}]
+        with self.assertRaisesRegex(ValueError, "Duplicate"): finance(value)
+
+    def test_public_funds_require_exact_native_record_fields(self):
+        for row in ({"country": 0}, {"amount": 900}, {"country": 0, "amount": 900, "other": 0}, [0, 900]):
+            value = pair()[0]["baseline"]["finances"]; value["publicFunds"] = [row]
+            with self.subTest(row=row):
+                with self.assertRaises(ValueError): finance(value)
+
+    def test_public_fund_country_requires_bounded_integer_not_bool(self):
+        for country in (-1, 32, True, False, "0", 0.0, None):
+            value = pair()[0]["baseline"]["finances"]; value["publicFunds"][0]["country"] = country
+            with self.subTest(country=country):
+                with self.assertRaises(ValueError): finance(value)
+
+    def test_public_fund_amount_requires_native_money_bound_and_integer(self):
+        for amount in (-1, 1_000_000_000_000_001, True, False, "900", 900.0, None):
+            value = pair()[0]["baseline"]["finances"]; value["publicFunds"][0]["amount"] = amount
+            with self.subTest(amount=amount):
+                with self.assertRaises(ValueError): finance(value)
+
+    def test_native_finance_projection_retains_actual_codec_array(self):
+        funds = [{"country": 0, "amount": 900}]
+        city = dict(initialCapital=1000, externalInflow=0, externalOutflow=0, publicFunds=funds,
+                    civilians=[dict(id=WORKER, gold=0)],
+                    businesses=[dict(facility="workshop", cash=100, totalSales=0, totalWages=0)])
+        projected = native_finances(city)
+        self.assertIs(funds, projected["publicFunds"])
+        self.assertEqual(pair()[0]["baseline"]["finances"], finance(projected))
+
+    def test_native_treasury_drift_fails_even_when_native_hashes_match(self):
+        with tempfile.TemporaryDirectory() as temp:
+            case = Path(temp); a, _, _ = pair()
+            native_fixture(case, a, True, lambda city: city["publicFunds"][0].update(amount=901))
+            with self.assertRaisesRegex(ValueError, "cargo/account"): verify_native(case, a, True)
+
+    def test_valid_public_fund_record_order_drift_is_not_normalized(self):
+        a, b, h = pair()
+        for value in (a["baseline"], b["baseline"], a["before_kill"], a["stopped_state"], b["initial_state"], b["stopped_state"]):
+            value["finances"]["publicFunds"] = [{"country": 0, "amount": 900}, {"country": 1, "amount": 0}]
+        b["stopped_state"]["finances"]["publicFunds"].reverse()
+        with self.assertRaisesRegex(ValueError, "money changed"): verify_pair(a, b, h)
+
     def test_cannot_change_original_tick_budgets(self):
         self.reject(lambda a, b, h: b.update(phase_tick_limit=161))
         self.reject(lambda a, b, h: b.update(no_replay_ticks=29))
@@ -213,6 +275,46 @@ class ConfirmedCargoRestartEvidenceTest(unittest.TestCase):
             path = root / "entities/r.0.0.mca"
             write_region(path, 20, 20, {"Position": Ints([20, 20]), "Entities": []}); b["owner_sha256"]["entities/r.0.0.mca"] = digest(path)
             with self.assertRaisesRegex(ValueError, "entity region"): verify_native(case, b, False)
+
+    def test_native_zero_byte_region_means_no_stored_chunks(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "r.0.0.mca"; path.write_bytes(b"")
+            self.assertIsNone(region_chunk(path, 20, 20))
+            self.assertIsNone(region_chunk(path, 31, 31))
+
+    def test_checkpoint_accepts_bound_native_zero_byte_entity_region(self):
+        with tempfile.TemporaryDirectory() as temp:
+            case = Path(temp); a, _, _ = pair(); root, _ = native_fixture(case, a, True)
+            path = root / "entities/r.0.0.mca"; path.write_bytes(b"")
+            a["owner_sha256"]["entities/r.0.0.mca"] = digest(path)
+            self.assertEqual(0, verify_native(case, a, True)["native_saved_items"])
+
+    def test_completed_resume_cannot_replace_its_actual_item_with_empty_region(self):
+        with tempfile.TemporaryDirectory() as temp:
+            case = Path(temp); _, b, _ = pair(); root, _ = native_fixture(case, b, False)
+            path = root / "entities/r.0.0.mca"; path.write_bytes(b"")
+            b["owner_sha256"]["entities/r.0.0.mca"] = digest(path)
+            with self.assertRaisesRegex(ValueError, "entity region"): verify_native(case, b, False)
+
+    def test_nonzero_truncated_region_is_never_an_empty_region(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "r.0.0.mca"
+            for size in (1, 4095, 4096, 8191):
+                with self.subTest(size=size):
+                    path.write_bytes(bytes(size))
+                    with self.assertRaisesRegex(ValueError, "Truncated actual native region header"): region_chunk(path, 20, 20)
+
+    def test_zero_byte_nbt_is_still_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "owner.dat"; path.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "Empty"): nbt(path)
+            with self.assertRaisesRegex(ValueError, "Empty"): Nbt(b"")
+
+    def test_zero_byte_region_symlink_is_still_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); (root / "original.mca").write_bytes(b"")
+            path = root / "r.0.0.mca"; path.symlink_to(root / "original.mca")
+            with self.assertRaisesRegex(ValueError, "linked"): region_chunk(path, 20, 20)
 
     def test_native_barrel_cannot_receive_recreated_input(self):
         with tempfile.TemporaryDirectory() as temp:

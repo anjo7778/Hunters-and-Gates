@@ -36,7 +36,17 @@ public final class CityLifeCodec {
         root.add("households", JSON.toJsonTree(s.households.values())); root.add("businesses", JSON.toJsonTree(s.businesses.values()));
         root.add("incidents", JSON.toJsonTree(s.incidents.values())); root.add("reports", JSON.toJsonTree(s.reports.values()));
         root.add("trainingSessions", JSON.toJsonTree(s.trainingSessions.values()));
-        root.add("repairs",JSON.toJsonTree(s.repairs.values()));
+        var repairs=JSON.toJsonTree(s.repairs.values()).getAsJsonArray();
+        // RepairBlock owns immutable properties, whose Map.copyOf iteration
+        // order can change in another JVM. Persist only those bounded objects
+        // in key order; keep every value and the original job/block order.
+        for(var repair:repairs)for(var raw:repair.getAsJsonObject().getAsJsonArray("blocks")){
+            var block=raw.getAsJsonObject();var ordered=new JsonObject();
+            block.getAsJsonObject("properties").entrySet().stream().sorted(Map.Entry.comparingByKey())
+                    .forEach(entry->ordered.add(entry.getKey(),entry.getValue()));
+            block.add("properties",ordered);
+        }
+        root.add("repairs",repairs);
         if(s.development!=null)root.add("development",JSON.toJsonTree(s.development));
         if(s.housingDevelopment!=null)root.add("housingDevelopment",JSON.toJsonTree(s.housingDevelopment));
         if(s.housing!=null){

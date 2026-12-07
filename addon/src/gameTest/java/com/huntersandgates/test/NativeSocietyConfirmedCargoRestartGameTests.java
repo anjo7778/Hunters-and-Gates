@@ -137,6 +137,7 @@ public final class NativeSocietyConfirmedCargoRestartGameTests {
             check(witness.getString("run").equals(run)&&witness.getString("stage").equals("checkpoint")&&level.getSeed()==witness.getLong("seed")
                     &&bootTime==witness.getLong("saved_time"),"Same native saved world, seed and clock reopen in the new JVM");
             var carrier=(SocietyServicesCarrier)(Object)SocietyServices.nativeData(server);
+            observeResumeEnvelope(carrier);
             check(carrier.hg$getQuarantinedServices()==null&&carrier.hg$getServices()!=null&&services().equals(witness.getCompound("services")),"The original native Society envelope loads exactly before ordinary recovery");
             state=carrier.hg$getServices().cityLife();worker=state.civilian(UUID.fromString(baseline.get("worker").getAsString()));
             job=state.repairs().stream().filter(j->j.id().toString().equals(baseline.get("job").getAsString())).findFirst().orElseThrow();
@@ -287,6 +288,86 @@ public final class NativeSocietyConfirmedCargoRestartGameTests {
         }
         Set<Long> forced(){var result=new TreeSet<Long>();for(long key:level.getForcedChunks())result.add(key);return result;}
         CompoundTag services(){var tag=new CompoundTag();SocietyServicesStorage.write((SocietyServicesCarrier)(Object)SocietyServices.nativeData(server),tag);return tag.getCompound(SocietyServicesStorage.TAG_KEY);}
+        /** Diagnostics only. The original exact native-envelope assertion
+         * below this observation remains authoritative, including JSON bytes.
+         * Parsed JSON equality describes a difference; it cannot admit resume. */
+        void observeResumeEnvelope(SocietyServicesCarrier carrier){
+            var row=new LinkedHashMap<String,Object>();row.put("stage",stage);row.put("run",run);
+            row.put("pid",ProcessHandle.current().pid());row.put("game_tick",level.getGameTime());row.put("boot_time",bootTime);
+            try{
+                row.put("carrier_null",carrier==null);
+                row.put("services_null",carrier==null||carrier.hg$getServices()==null);
+                row.put("quarantine_present",carrier!=null&&carrier.hg$getQuarantinedServices()!=null);
+                var expected=witness.getCompound("services");var actual=services();
+                // The independent gate reader pins this original owner path;
+                // obtaining its path does not request or initialize SavedData.
+                var nativeFile=ownerFile("hunter_society");var nativeRoot=read(nativeFile);
+                var disk=nativeRoot.getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
+                row.put("native_owner_file",relative(nativeFile));row.put("native_owner_sha256",sha(nativeFile));
+                row.put("expected_equals_native_disk",expected.equals(disk));row.put("expected_equals_reencoded",expected.equals(actual));
+                row.put("native_disk_equals_reencoded",disk.equals(actual));
+                var retained=new CompoundTag();retained.put("expected",expected.copy());retained.put("actual_reencoded",actual.copy());retained.put("native_disk",disk.copy());
+                if(carrier!=null&&carrier.hg$getQuarantinedServices()!=null)retained.put("quarantine",carrier.hg$getQuarantinedServices().copy());
+                var retainedPath=directory.resolve("resume-envelope-observation.nbt");
+                if(Files.exists(retainedPath))throw new java.io.IOException("Envelope observation cannot replace earlier evidence");
+                NbtIo.writeCompressed(retained,retainedPath);force(retainedPath);row.put("retained_nbt_sha256",sha(retainedPath));
+                var keys=new TreeSet<String>();keys.addAll(expected.getAllKeys());keys.addAll(actual.getAllKeys());
+                if(keys.size()>32)throw new IllegalStateException("Unexpectedly unbounded service domains");
+                var domains=new LinkedHashMap<String,Object>();
+                for(String key:keys){
+                    var domain=new LinkedHashMap<String,Object>();var before=expected.get(key);var after=actual.get(key);
+                    domain.put("expected_type",before==null?null:before.getId());domain.put("actual_type",after==null?null:after.getId());
+                    domain.put("native_equal",Objects.equals(before,after));
+                    if(before instanceof ByteArrayTag original&&after instanceof ByteArrayTag loaded){
+                        byte[] a=original.getAsByteArray(),b=loaded.getAsByteArray();
+                        domain.put("expected_bytes",a.length);domain.put("actual_bytes",b.length);
+                        domain.put("expected_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(a)));
+                        domain.put("actual_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)));
+                        if(Set.of("life","civic","citylife").contains(key))try{
+                            domain.put("json_values_equal",Objects.equals(strictObservedJson(a),strictObservedJson(b)));
+                        }catch(Exception invalid){domain.put("json_observation_error",invalid.toString());}
+                    }
+                    domains.put(key,domain);
+                }
+                row.put("domains",domains);
+            }catch(Exception failure){row.put("observation_error",failure.toString());}
+            try{
+                String json=JSON.toJson(row);com.mojang.logging.LogUtils.getLogger().info("HG_CARGO_RESUME_ENVELOPE {}",json);
+                var path=directory.resolve("resume-envelope-observation.json");
+                Files.writeString(path,json+"\n",StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);force(path);
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Cargo resume envelope observation_error {}",failure.toString());}
+        }
+        private static Object strictObservedJson(byte[] bytes)throws Exception{
+            String text=StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString();
+            try(var reader=new com.google.gson.stream.JsonReader(new java.io.StringReader(text))){
+                reader.setLenient(false);Object result=strictObservedJson(reader,new int[]{0},0);
+                if(reader.peek()!=com.google.gson.stream.JsonToken.END_DOCUMENT)throw new java.io.IOException("Trailing JSON value");
+                return result;
+            }
+        }
+        private static Object strictObservedJson(com.google.gson.stream.JsonReader reader,int[] nodes,int depth)throws Exception{
+            if(++nodes[0]>2_000_000||depth>64)throw new java.io.IOException("Observed JSON exceeds its structural bound");
+            return switch(reader.peek()){
+                case BEGIN_OBJECT->{
+                    var object=new LinkedHashMap<String,Object>();reader.beginObject();
+                    while(reader.hasNext()){
+                        String key=reader.nextName();if(object.containsKey(key))throw new java.io.IOException("Duplicate observed JSON key");
+                        object.put(key,strictObservedJson(reader,nodes,depth+1));
+                    }
+                    reader.endObject();yield object;
+                }
+                case BEGIN_ARRAY->{
+                    var array=new ArrayList<Object>();reader.beginArray();
+                    while(reader.hasNext())array.add(strictObservedJson(reader,nodes,depth+1));
+                    reader.endArray();yield array;
+                }
+                case STRING->reader.nextString();
+                case NUMBER->new java.math.BigDecimal(reader.nextString());
+                case BOOLEAN->reader.nextBoolean();
+                case NULL->{reader.nextNull();yield null;}
+                default->throw new java.io.IOException("Unexpected observed JSON token");
+            };
+        }
         String societyName(){var data=SocietyServices.nativeData(server);var names=((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==data).map(Map.Entry::getKey).toList();check(names.size()==1,"One original native Society file");return names.getFirst();}
         Path ownerFile(String name){return ((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$dataFile(name).toPath();}
         String relative(Path path){return world.relativize(path.toAbsolutePath().normalize()).toString().replace('\\','/');}

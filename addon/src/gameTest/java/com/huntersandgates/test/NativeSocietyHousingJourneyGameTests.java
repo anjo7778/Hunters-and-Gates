@@ -87,7 +87,8 @@ public final class NativeSocietyHousingJourneyGameTests {
         CityLifeState.Household household;
         final Map<UUID,Villager> residentBodies = new TreeMap<>();
         final Map<UUID,Vec3> residentPrevious = new TreeMap<>(), residentInitial = new TreeMap<>();
-        final Map<UUID,Double> residentTravelled = new TreeMap<>();
+        final Map<UUID,Double> residentTravelled = new TreeMap<>(),residentNativeExitDistance=new TreeMap<>();
+        final Map<UUID,Long> residentMovementTick=new TreeMap<>(),residentFootEntryTick=new TreeMap<>();
         final Map<UUID,Long> residentGold = new TreeMap<>(), residentInsideTick = new TreeMap<>();
         final Map<UUID,TransportFlow> residentBaselineFlow = new TreeMap<>();
         final Map<UUID,Set<UUID>> residentTickets = new TreeMap<>();
@@ -361,7 +362,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             int offset=0;for(var id:household.members()) {
                 var member=state.civilian(id);var feet=apartment.entrance().offset(0,0,offset++);
                 var resident=publishBody(member,feet);residentBodies.put(id,resident);residentPrevious.put(id,resident.position());residentInitial.put(id,resident.position());
-                residentTravelled.put(id,0D);residentGold.put(id,member.gold());residentBaselineFlow.put(id,transportFlow(new Actor(ActorKind.CIVILIAN,id)));residentTickets.put(id,new HashSet<>());
+                residentTravelled.put(id,0D);residentMovementTick.put(id,level.getGameTime());residentNativeExitDistance.put(id,0D);residentGold.put(id,member.gold());residentBaselineFlow.put(id,transportFlow(new Actor(ActorKind.CIVILIAN,id)));residentTickets.put(id,new HashSet<>());
             }
             started=level.getGameTime();baselineGold=state.totalGold();baselinePublic=state.publicBalance(0);baselineInflow=state.externalInflow();baselineOutflow=state.externalOutflow();
             baselineSupplierValue=company.cash()+company.totalWages()+stockValue(company);baselineStockValue=stockValue();baselineWages=company.totalWages();baselineSupplierSales=company.totalSales();
@@ -370,7 +371,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             precedingSourceSales=company.totalSales();precedingRestockCycle=number(company,"lastRestockCycle");observeMovement();capture("published_once_at_fresh_native_cycle");
         }
         private Villager publishBody(CityLifeState.Civilian person,BlockPos feet) throws ReflectiveOperationException {
-            Villager entity=EntityType.VILLAGER.create(level);helper.assertTrue(entity!=null,"An existing identity receives its one native body");
+            Villager entity=household.members().contains(person.id())?new NativeJourneyVillager(level,state):EntityType.VILLAGER.create(level);helper.assertTrue(entity!=null,"An existing identity receives its one native body");
             var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,net.minecraft.world.entity.Entity.class);safe.setAccessible(true);
             helper.assertTrue((Boolean)safe.invoke(null,level,feet,entity),"Only a loaded original supported initial stance admits this body");
             entity.setUUID(person.id());entity.setPersistenceRequired();entity.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);entity.setPos(Vec3.atBottomCenterOf(feet));
@@ -527,14 +528,31 @@ public final class NativeSocietyHousingJourneyGameTests {
                 helper.assertTrue(resident!=null&&level.getEntity(id)==resident&&resident.isAlive()&&!resident.isRemoved()&&!resident.isNoGravity()
                                 &&(!resident.isNoAi()||ownedResidentRide(resident,person)),
                         "Each original household UUID retains its initial living native body and gravity, with ordinary walking AI or verified original native passenger control");
-                double movement=resident.position().distanceTo(residentPrevious.get(id));residentTravelled.merge(id,movement,Double::sum);residentPrevious.put(id,resident.position());
+                helper.assertTrue(resident instanceof NativeJourneyVillager,"The resident keeps its original one-time native observation body");
+                var movementFrame=((NativeJourneyVillager)resident).movement(residentPrevious.get(id),residentMovementTick.get(id));
+                helper.assertTrue(movementFrame.valid(),"A resident native exit must join its exact prior owned seat, native event and new paid ARRIVED receipt: "+movementFrame);
+                double movement=movementFrame.ordinaryDistance();residentTravelled.merge(id,movement,Double::sum);
+                residentNativeExitDistance.merge(id,movementFrame.nativeExitDistance(),Double::sum);residentPrevious.put(id,resident.position());residentMovementTick.put(id,level.getGameTime());
                 if(person.trip()!=null){var trip=transport.trip(person.trip());helper.assertTrue(trip!=null&&trip.actor().equals(new Actor(ActorKind.CIVILIAN,id))&&state.housing().purchased()
                         &&(state.housing().occupied()||trip.origin().equals(apartment.id())&&trip.destination().equals(target.id())),
                         "The original household itinerary begins only after its deed; after occupancy the same actor may resume ordinary paid travel");
                     if(trip.origin().equals(apartment.id())&&trip.destination().equals(target.id()))residentTickets.get(id).add(trip.id());
                 }
-                if(resident.onGround()&&target.usableBounds().contains(resident.position())
-                        &&residentTickets.get(id).stream().map(transport::trip).anyMatch(t->t!=null&&t.status()==Status.ARRIVED))residentInsideTick.put(id,level.getGameTime());
+                boolean arrivedAtHouse=residentTickets.get(id).stream().map(transport::trip).anyMatch(t->t!=null&&t.status()==Status.ARRIVED);
+                for(var ticketId:residentTickets.get(id)){
+                    var ticket=transport.trip(ticketId);if(ticket==null||ticket.status()!=Status.ARRIVED)continue;
+                    var route=transport.route(ticket.currentRoute());
+                    helper.assertTrue(route!=null&&(!Set.of(Mode.TAXI,Mode.BUS,Mode.CAR).contains(route.mode())
+                                    ||((NativeJourneyVillager)resident).observedArrival(ticket.id())),
+                            "Every paid native road arrival joins this original resident's actual exit and exact terminal receipt; ARRIVED alone cannot create a physical entry witness");
+                }
+                // Native vehicle exit alone is never a foot entry, including
+                // an exit that happens to end inside the completed house.
+                if(arrivedAtHouse&&!resident.isPassenger()&&resident.onGround()&&target.usableBounds().contains(resident.position())
+                        &&!target.usableBounds().contains(movementFrame.ordinaryStart())&&movement>0)
+                    residentFootEntryTick.put(id,level.getGameTime());
+                if(resident.onGround()&&target.usableBounds().contains(resident.position())&&arrivedAtHouse
+                        &&residentFootEntryTick.containsKey(id))residentInsideTick.put(id,level.getGameTime());
                 if(resident.isPassenger())helper.assertTrue(person.trip()!=null&&transport.trip(person.trip()).materialized()&&ownedResidentRide(resident,person),
                         "Any original paid ride retains the exact visible resident, native materialized ticket and its original registered vehicle");
                 var flow=transportFlow(new Actor(ActorKind.CIVILIAN,id));var before=residentBaselineFlow.get(id);
@@ -914,6 +932,8 @@ public final class NativeSocietyHousingJourneyGameTests {
                 row.put("id",id);row.put("home",person==null?"":person.home());row.put("location",person==null?"":person.location());row.put("destination",person==null?"":person.destination());
                 row.put("trip",person==null||person.trip()==null?"":person.trip());row.put("gold",person==null?-1:person.gold());row.put("walked",residentTravelled.getOrDefault(id,0D));row.put("observed_tickets",List.copyOf(residentTickets.getOrDefault(id,Set.of())));row.put("last_observed_grounded_arrival_inside_house",residentInsideTick.getOrDefault(id,-1L));
                 row.put("body_lookup_matches",resident!=null&&level.getEntity(id)==resident);row.put("position",resident==null?List.of():vector(resident.position()));
+                row.put("actual_native_exit_distance",residentNativeExitDistance.getOrDefault(id,0D));row.put("actual_foot_entry_tick",residentFootEntryTick.getOrDefault(id,-1L));
+                if(resident instanceof NativeJourneyVillager observed)row.put("native_dismount",observed.observation());
                 if(resident!=null){row.put("on_ground",resident.onGround());row.put("passenger",resident.isPassenger());row.put("path",pathObservation(resident.getNavigation().getPath()));row.put("inside_house",target.usableBounds().contains(resident.position()));}
                 // Read the original and currently registered objects separately;
                 // this does not accept a replacement or count a publication gap.
@@ -1087,6 +1107,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("occupancy_tick_limit", OCCUPANCY_TICKS); evidence.put("actual_occupancy_ticks", commissionedTick<0?-1:level.getGameTime()-commissionedTick);
                 evidence.put("household_route", householdPath==null?"":householdPath.fingerprint()); evidence.put("household_route_distance", householdPath==null?0:householdPath.distance());
                 evidence.put("original_household",household); evidence.put("native_residents_before_cleanup",residentObservations());
+                evidence.put("actual_native_dismount_calls",residentBodies.entrySet().stream().map(e->Map.of("person",e.getKey(),"calls",((NativeJourneyVillager)e.getValue()).history())).toList());
                 evidence.put("initial_native_worker_gold", 200); evidence.put("ordinary_daily_worker_wage", 45);
                 evidence.put("baseline_worker_transport", baselineWorkerFlow);
                 evidence.put("baseline_money", baselineMoney); evidence.put("last_observed_money", observedMoney);
@@ -1110,7 +1131,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 if (passed) receiptFailure = new IllegalStateException("Successful full-house construction and occupancy requires its promised receipt", failure);
             } finally {
                 cleanup(cleanupFailures, () -> { if (body != null) body.discard(); });
-                for(var resident:residentBodies.values())cleanup(cleanupFailures,resident::discard);
+                for(var resident:residentBodies.values())cleanup(cleanupFailures,()->{if(resident instanceof NativeJourneyVillager observed)observed.stopObserving();resident.discard();});
                 cleanup(cleanupFailures, () -> { if (roadsInstalled) { if (previousRoads == null) activeRoads.remove(level); else activeRoads.put(level, previousRoads); } });
                 cleanup(cleanupFailures, () -> TransportService.stopped(level.getServer()));
                 for (long key : forced) cleanup(cleanupFailures, () -> level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false));

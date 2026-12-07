@@ -35,9 +35,15 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         final CityLifeState.RepairJob job;final MunicipalOreYard.Cell ore;
         final BlockPos furnacePos,bench;final FurnaceBlockEntity furnace;
         final List<TestHunters> observers=new ArrayList<>();final LinkedHashSet<Long> chunks=new LinkedHashSet<>(),acquiredChunks=new LinkedHashSet<>();
-        final boolean originalGriefing;final long money,treasury,wages,sales,setup=System.nanoTime();
+        final boolean originalGriefing;final long setup=System.nanoTime();
+        long money,treasury,wages,sales;boolean activeBaseline;
+        com.google.gson.JsonObject declaredCity;
+        net.minecraft.nbt.CompoundTag declaredSource,declaredFurnace;
+        java.util.Map<String,Long> declaredBaseline=java.util.Map.of();
+        final List<java.util.Map<String,Object>> setupRestocks=new ArrayList<>();
         long start=-1,mined=-1,loaded=-1,output=-1;boolean closed;
         final List<java.util.Map<String,Object>> readiness=new ArrayList<>();
+        final List<java.util.Map<String,Object>> finances=new ArrayList<>();
         int readinessPolls;long nextReadinessSample;
         Run(GameTestHelper helper)throws Exception{
             h=helper;f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,false);
@@ -64,6 +70,10 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                     viewer.player.setPos(Vec3.atBottomCenterOf(facility.entrance()));f.level.addNewPlayer(viewer.player);
                 }
                 money=f.state.totalGold();treasury=f.state.publicBalance(0);wages=f.company().totalWages();sales=f.company().totalSales();
+                declaredBaseline=java.util.Map.of("total",money,"treasury",treasury,"wages",wages,"sales",sales,"worker_gold",f.worker.gold());
+                declaredCity=citySnapshot();declaredSource=f.origin.saveWithFullMetadata(f.level.registryAccess());
+                declaredFurnace=furnace.saveWithFullMetadata(f.level.registryAccess());
+                observeFinance("declared_baseline");
             }catch(Exception|Error failure){close();throw failure;}
         }
         void start(){
@@ -81,15 +91,93 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                     this::ready,1_200,
                     ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
         }
-        /** Observe the original two viewers and loaded chunk state only. No
-         * login, tickets, floor, body, clock or readiness predicate is changed. */
+        /** Wait within the original setup deadline for the declared native
+         * chunks and the existing ordinary current-cycle restock receipts.
+         * No owner is advanced or rewritten by this readiness observation. */
         private boolean ready(){
-            boolean result=NativeFixtureReadiness.ready(f.level,chunks,f.source.groundY()+1);
+            boolean result=NativeFixtureReadiness.ready(f.level,chunks,f.source.groundY()+1)&&requiredRestocksReady();
             long now=System.nanoTime();readinessPolls++;
             if(readinessPolls<=3||now>=nextReadinessSample||result){
                 observeReadiness(result?"ready":"poll");nextReadinessSample=now+2_500_000_000L;
             }
             return result;
+        }
+        private com.google.gson.JsonObject citySnapshot(){
+            return com.google.gson.JsonParser.parseString(CityLifeCodec.encode(f.state)).getAsJsonObject();
+        }
+        private boolean requiredRestocksReady(){
+            long cycle=CityLifeService.cycle(f.level.getServer());if(cycle<0)return false;int found=0;
+            for(var raw:citySnapshot().getAsJsonArray("businesses")){
+                var row=raw.getAsJsonObject();var property=f.state.property(row.get("facility").getAsString());
+                if(property!=null&&java.util.Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(property.kind())){
+                    found++;if(row.get("lastRestockCycle").getAsLong()!=cycle)return false;
+                }
+            }
+            return found==4;
+        }
+        private static java.util.Map<String,com.google.gson.JsonObject> businesses(com.google.gson.JsonObject city){
+            var result=new java.util.LinkedHashMap<String,com.google.gson.JsonObject>();
+            for(var raw:city.getAsJsonArray("businesses")){var row=raw.getAsJsonObject();result.put(row.get("facility").getAsString(),row);}
+            return result;
+        }
+        private static java.util.Map<String,Long> wallets(com.google.gson.JsonObject city){
+            var result=new java.util.LinkedHashMap<String,Long>();
+            for(var raw:city.getAsJsonArray("civilians")){var row=raw.getAsJsonObject();result.put(row.get("id").getAsString(),row.get("gold").getAsLong());}
+            return result;
+        }
+        private void establishActiveBaseline(){
+            h.assertTrue(!activeBaseline&&start<0&&mined<0&&loaded<0&&output<0&&job.repairCargo()==null&&job.cursor()==0
+                            &&f.state.municipalOreMask(f.source.id())==0&&f.level.getEntity(f.worker.id())==null
+                            &&NativeFixtureReadiness.ready(f.level,chunks,f.source.groundY()+1)&&requiredRestocksReady(),
+                    "The active baseline is taken once after original readiness and ordinary restock, before publication or any extraction duty");
+            var current=citySnapshot();var beforeBusinesses=businesses(declaredCity);var afterBusinesses=businesses(current);
+            h.assertTrue(beforeBusinesses.keySet().equals(afterBusinesses.keySet()),"Ordinary setup retains every original business account identity");
+            var expectedCosts=java.util.Map.of("WORKSHOP",40L,"SHOP",152L,"SUPERMARKET",72L,"RESTAURANT",72L);
+            var seen=new java.util.HashSet<String>();long total=0;long cycle=CityLifeService.cycle(f.level.getServer());
+            for(var entry:beforeBusinesses.entrySet()){
+                String id=entry.getKey();var before=entry.getValue();var after=afterBusinesses.get(id);var property=f.state.property(id);
+                h.assertTrue(property!=null&&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC
+                                &&before.get("country").equals(after.get("country"))&&before.get("job").equals(after.get("job"))
+                                &&before.get("totalSales").equals(after.get("totalSales"))&&before.get("totalWages").equals(after.get("totalWages")),
+                        "Setup stocking changes neither original public company identity nor any sale or wage receipt");
+                if(!expectedCosts.containsKey(property.kind())){
+                    h.assertTrue(before.get("cash").equals(after.get("cash"))&&before.get("stock").equals(after.get("stock"))
+                                    &&before.get("lastRestockCycle").equals(after.get("lastRestockCycle")),
+                            "Every business outside the four original retail stock owners keeps all its money and goods");
+                    continue;
+                }
+                h.assertTrue(seen.add(property.kind())&&before.get("lastRestockCycle").getAsLong()==-1
+                                &&after.get("lastRestockCycle").getAsLong()==cycle,
+                        "Each original retail owner records exactly its first ordinary current-cycle restock");
+                var expected=before.getAsJsonObject("stock").deepCopy();long paid=0;
+                for(var good:CityLifeState.Good.values())if(good.admitted(property.kind())){
+                    int previous=expected.has(good.name())?expected.get(good.name()).getAsInt():0;
+                    expected.addProperty(good.name(),previous+8);paid+=8*good.supplierPrice();
+                }
+                h.assertTrue(paid==expectedCosts.get(property.kind())&&after.getAsJsonObject("stock").equals(expected)
+                                &&before.get("cash").getAsLong()-after.get("cash").getAsLong()==paid,
+                        "Each declared retail restock gains its exact eight ordinary goods per product for the original finite supplier payment");
+                total+=paid;setupRestocks.add(java.util.Map.of("facility",id,"kind",property.kind(),"cost",paid,
+                        "before_cash",before.get("cash").getAsLong(),"after_cash",after.get("cash").getAsLong(),
+                        "before_stock",before.get("stock").deepCopy(),"after_stock",after.get("stock").deepCopy(),
+                        "before_cycle",-1L,"after_cycle",cycle));
+            }
+            var expectedFunds=declaredCity.getAsJsonArray("publicFunds").deepCopy();
+            for(var raw:expectedFunds){var row=raw.getAsJsonObject();if(row.get("country").getAsInt()==0)row.addProperty("amount",row.get("amount").getAsLong()+total);}
+            h.assertTrue(seen.equals(expectedCosts.keySet())&&total==336&&current.getAsJsonArray("publicFunds").equals(expectedFunds)
+                            &&f.state.publicBalance(0)==declaredBaseline.get("treasury")+total&&f.state.totalGold()==declaredBaseline.get("total")
+                            &&wallets(declaredCity).equals(wallets(current))&&f.worker.gold()==declaredBaseline.get("worker_gold")
+                            &&declaredCity.get("initialCapital").equals(current.get("initialCapital"))
+                            &&declaredCity.get("externalInflow").equals(current.get("externalInflow"))
+                            &&declaredCity.get("externalOutflow").equals(current.get("externalOutflow")),
+                    "The four observed company payments40+152+72+72 account for the entire336 treasury increase while every wallet and total capital remain unchanged");
+            h.assertTrue(declaredSource.equals(f.origin.saveWithFullMetadata(f.level.registryAccess()))
+                            &&declaredFurnace.equals(furnace.saveWithFullMetadata(f.level.registryAccess()))
+                            &&f.original.carrier.hg$getServices()!=null&&f.original.carrier.hg$getServices().cityLife()==f.state
+                            &&f.state.civilian(f.worker.id())==f.worker,
+                    "Setup retains the exact native mining inputs, empty furnace and original state/person owners before work accounting starts");
+            money=f.state.totalGold();treasury=f.state.publicBalance(0);wages=f.company().totalWages();sales=f.company().totalSales();
+            activeBaseline=true;observeFinance("active_baseline");
         }
         private void observeReadiness(String phase){
             try{
@@ -100,6 +188,7 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                 row.put("native_level",f.level.dimension().location().toString());
                 row.put("density",f.state.density());row.put("start",start);row.put("mined",mined);row.put("loaded",loaded);row.put("output",output);
                 row.put("ore_mask",f.state.municipalOreMask(f.source.id()));
+                row.put("finance",finance());
                 row.put("body",java.util.Map.of("uuid",f.body.getUUID().toString(),"position",List.of(f.body.getX(),f.body.getY(),f.body.getZ()),
                         "same_registered",f.level.getEntity(f.body.getUUID())==f.body,"alive",f.body.isAlive(),"removed",f.body.isRemoved(),"tick_count",f.body.tickCount));
                 var viewers=new ArrayList<Object>();
@@ -133,10 +222,13 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         void step()throws Exception{
             if(closed)return;long now=f.level.getGameTime();
             if(start<0){
+                observeFinance("before_first_duty");
+                establishActiveBaseline();
                 start=now;f.state.density(1);h.assertTrue(f.level.addFreshEntity(f.body),"One original native worker is published at the declared mining endpoint only after native readiness");
             }
             h.assertTrue(f.level.getEntity(f.worker.id())==f.body&&f.body.isAlive(),"Original assigned native worker retains actual attendance");
             f.duty();
+            if(now==start)observeFinance("after_first_duty");
             if(mined<0&&f.state.municipalOreMask(f.source.id())!=0){
                 mined=now;
                 h.assertTrue(now-start>=60&&f.level.getBlockState(ore.position()).isAir()
@@ -161,6 +253,9 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                 output=now;h.assertTrue(loaded>=0&&now-loaded>=199,
                         "Actual native iron output observes its original two-hundred-tick recipe; no cook field or world clock is edited");
             }
+            if(f.state.totalGold()!=money||f.state.publicBalance(0)!=treasury
+                    ||f.company().totalWages()!=wages||f.company().totalSales()!=sales)
+                observeFinance("before_financial_assertion");
             h.assertTrue(f.state.totalGold()==money&&f.state.publicBalance(0)==treasury
                     &&f.company().totalWages()==wages&&f.company().totalSales()==sales,
                     "Input extraction, processing and original unpaid custody do not move public funds, sales or wages");
@@ -182,8 +277,60 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         String diagnostics(){return NativeFixtureReadiness.describe(f.level,chunks,f.source.groundY()+1,setup)
                 +"/start="+start+"/mined="+mined+"/loaded="+loaded+"/output="+output+"/cargo="+job.repairCargo()
                 +"/oreMask="+f.state.municipalOreMask(f.source.id())+"/body="+f.body.position()+"/assigned="+job.repairWorker();}
+        /** Read the existing fixture owners before cleanup replaces them.
+         * Retain the declared and once-established active accounting boundaries. */
+        private java.util.Map<String,Object> finance()throws Exception{
+            var row=new java.util.LinkedHashMap<String,Object>();
+            row.put("game_tick",f.level.getGameTime());row.put("test_tick",h.getTick());
+            row.put("cycle",CityLifeService.cycle(f.level.getServer()));
+            row.put("baseline",java.util.Map.of("total",money,"treasury",treasury,"sales",sales,"wages",wages));
+            row.put("declared_baseline",declaredBaseline);row.put("active_baseline_captured",activeBaseline);
+            row.put("setup_restock_attribution",List.copyOf(setupRestocks));
+            var company=f.company();
+            row.put("current",java.util.Map.of("total",f.state.totalGold(),"treasury",f.state.publicBalance(0),
+                    "sales",company.totalSales(),"wages",company.totalWages(),"cash",company.cash(),"worker_gold",f.worker.gold(),
+                    "external_inflow",f.state.externalInflow(),"external_outflow",f.state.externalOutflow()));
+            row.put("equal",java.util.Map.of("total",f.state.totalGold()==money,"treasury",f.state.publicBalance(0)==treasury,
+                    "sales",company.totalSales()==sales,"wages",company.totalWages()==wages));
+            var installed=f.original.carrier.hg$getServices();
+            row.put("same_installed_state",installed!=null&&installed.cityLife()==f.state);
+            row.put("same_logical_worker",f.state.civilian(f.worker.id())==f.worker);
+            row.put("same_registered_body",f.level.getEntity(f.worker.id())==f.body);
+            row.put("body_tick_count",f.body.tickCount);row.put("body_position",List.of(f.body.getX(),f.body.getY(),f.body.getZ()));
+            row.put("start",start);row.put("mined",mined);row.put("loaded",loaded);row.put("output",output);
+            row.put("ore_mask",f.state.municipalOreMask(f.source.id()));
+            var city=com.google.gson.JsonParser.parseString(CityLifeCodec.encode(f.state)).getAsJsonObject();
+            if(city.getAsJsonArray("businesses").size()>64||city.getAsJsonArray("civilians").size()>512)
+                throw new IllegalStateException("Unexpectedly unbounded financial fixture owners");
+            var owners=new com.google.gson.JsonObject();
+            for(String key:List.of("initialCapital","externalInflow","externalOutflow","publicFunds","businessCursor","personCursor",
+                    "businesses","civilians","repairs","development","housingDevelopment","housing"))
+                if(city.has(key))owners.add(key,city.get(key));
+            row.put("city_owners",owners);
+            var registry=f.level.registryAccess();
+            row.put("source_native",f.origin.saveWithFullMetadata(registry).toString());
+            row.put("furnace_native",furnace.saveWithFullMetadata(registry).toString());
+            var sourcePos=MunicipalRepairSupply.locker(f.source);
+            var sourceChunk=f.level.getChunkSource().getChunkNow(sourcePos.getX()>>4,sourcePos.getZ()>>4);
+            var furnaceChunk=f.level.getChunkSource().getChunkNow(furnacePos.getX()>>4,furnacePos.getZ()>>4);
+            row.put("same_native_source",sourceChunk!=null&&sourceChunk.getBlockEntities().get(sourcePos)==f.origin);
+            row.put("same_native_furnace",furnaceChunk!=null&&furnaceChunk.getBlockEntities().get(furnacePos)==furnace);
+            return row;
+        }
+        private void observeFinance(String phase){
+            var row=new java.util.LinkedHashMap<String,Object>();row.put("phase",phase);
+            try{row.putAll(finance());}
+            catch(Exception failure){row.put("observation_error",failure.toString());}
+            try{
+                if(finances.size()==8)finances.remove(finances.size()-1);finances.add(row);
+                var json=new com.google.gson.GsonBuilder().serializeNulls().disableHtmlEscaping().create();
+                com.mojang.logging.LogUtils.getLogger().info("HG_WATER_CONTAINER_FINANCE {}",json.toJson(row));
+                var folder=java.nio.file.Path.of("water-container-finance-evidence");java.nio.file.Files.createDirectories(folder);
+                java.nio.file.Files.writeString(folder.resolve("finance.json"),json.toJson(finances)+"\n");
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Water-container finance observation_error {} {}",phase,failure.toString());}
+        }
         @Override public void close(){
-            if(closed)return;observeReadiness("before_cleanup");closed=true;
+            if(closed)return;observeFinance("before_cleanup");observeReadiness("before_cleanup");closed=true;
             f.level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(originalGriefing,f.level.getServer());
             try{for(var observer:observers)observer.close();f.close();}
             finally{

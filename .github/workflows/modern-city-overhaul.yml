@@ -107,6 +107,8 @@ jobs:
             addon/build/gametest-world/work-cargo-recovery-evidence/
             addon/build/gametest-world/work-cargo-retry-evidence/
             addon/build/gametest-world/water-container-readiness-evidence/
+            addon/build/gametest-world/water-container-finance-evidence/
+            addon/build/gametest-world/native-arrival-evidence/
             addon/build/gametest-world/housing-journey-evidence/
             addon/build/gametest-world/world/development-write-evidence/
             addon/build/gametest-world/world/development-custody-evidence/

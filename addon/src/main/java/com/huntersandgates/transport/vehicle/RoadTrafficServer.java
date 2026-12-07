@@ -44,6 +44,9 @@ public final class RoadTrafficServer {
     private static final long PATIENT_REJOIN_GRACE=200;
     private static final String CANCEL_DISPATCH="huntersgates_cancel_medical_dispatch";
     private static final Set<UUID> REMOVING = new java.util.HashSet<>();
+    // A cancelable native dismount can re-enter this original owner. The
+    // current materialized tickets retain all durable retry authority.
+    private static final Set<UUID> ARRIVING = new java.util.HashSet<>();
     private RoadTrafficServer() {}
 
     public static TransportService.TripResult board(ServerPlayer player, TransportState state, Trip trip) {
@@ -452,6 +455,11 @@ public final class RoadTrafficServer {
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
+        if(!ARRIVING.add(auto.getUUID()))return;
+        try{arriveOnce(level,state,auto,trip,cycle);}
+        finally{ARRIVING.remove(auto.getUUID());}
+    }
+    private static void arriveOnce(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
         UUID vehicleId=trip.vehicle();var route=state.route(trip.currentRoute());
         if(route==null)return;
         var facility=InfrastructureServer.facility(level,route.destination()).orElse(null);
@@ -497,7 +505,28 @@ public final class RoadTrafficServer {
         List<Trip> tickets=state.passengers(vehicleId);Vehicle arriving=state.vehicle(vehicleId);
         boolean owned=NpcVehicleTrips.isReserved(state,trip,arriving);
         if(owned)state.captureVehicle(vehicleId,AutomobilityAdapter.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
+        List<Entity> originalPassengers=List.copyOf(auto.getPassengers());
+        var civilianArrivals=new java.util.LinkedHashMap<Entity,CityLifeService.NativeRoadArrival>();
+        for(Entity passenger:originalPassengers){
+            Trip ticket=ticketForPassenger(level,tickets,passenger);
+            if(ticket==null||ticket.actor().kind()!=ActorKind.CIVILIAN||ticket.leg()+1!=ticket.routes().size())continue;
+            var handoff=CityLifeService.prepareRoadArrival(level,state,ticket,auto,passenger);
+            if(handoff==null)return;
+            civilianArrivals.put(passenger,handoff);
+        }
+        // Native dismount is cancellable. Finish every final civilian dismount
+        // before settling any fare. A refusal leaves all original tickets and
+        // the original active vehicle intact; materializeCivilian reboards any
+        // already-detached same bodies on the next ordinary tick.
+        for(var handoff:civilianArrivals.values())if(!handoff.dismount())return;
+        if(!civilianArrivals.isEmpty()&&(!tickets.equals(state.passengers(vehicleId))||!state.canArriveTogether(vehicleId,cycle)
+                ||!originalPassengers.stream().filter(p->!civilianArrivals.containsKey(p)).toList().equals(auto.getPassengers())
+                ||civilianArrivals.values().stream().anyMatch(h->!h.readyToComplete())))return;
         for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
+        // The completion owner above is pure state mutation: no native callback
+        // intervenes between the final preflight and this exact receipt join.
+        for(var handoff:civilianArrivals.values())if(!handoff.complete(cycle))
+            throw new IllegalStateException("Preflighted native civilian arrival changed on the server thread");
         if(crew!=null){
             CityMedicalResponse.crewDismounted(level,trip,crew,crewExit);
             CityMedicalResponse.releaseDispatchCrew(level.getServer(),trip,true);

@@ -44,7 +44,9 @@ public final class NativeSocietyMunicipalBucketJourneyGameTests {
         final RoadVehicleRoute.Path reverse;
         long returnStarted=-1,pickedUp=-1,booked=-1,arrived=-1,deposited=-1;
         long treasury,stockValue,providerValue,sales,wages,workerGold,settledAtStart;
-        double walkedAtStart;
+        double walkedAtStart,nativeExitDistance;
+        long previousMovementTick=-1;
+        int nativeExits;
         int roadSamples,vehicleSamples,walkingSamples;
         long cityGold,inflow,outflow;
         TransportFlow civilianBaseline,workerBaseline;
@@ -93,7 +95,11 @@ public final class NativeSocietyMunicipalBucketJourneyGameTests {
             h.assertTrue(j.level.getEntity(j.worker.id())==j.body&&j.body.isAlive()&&!j.body.isRemoved()
                     &&!j.body.isNoGravity()&&(j.body.isPassenger()?ownedRide:!j.body.isNoAi()),
                     "The same native engineer walks with ordinary AI or rides only its exact original materialized ticket and registered vehicle; original gravity remains enabled");
-            double movement=j.body.position().distanceTo(j.previousPosition);
+            h.assertTrue(j.body instanceof NativeJourneyVillager,"The original single publication retains its native exit observer body");
+            var movementFrame=((NativeJourneyVillager)j.body).movement(j.previousPosition,previousMovementTick);
+            h.assertTrue(movementFrame.valid(),"Only an actual native exit with the exact prior owned seat, native event and new paid ARRIVED receipt can be separated: "+movementFrame);
+            double movement=movementFrame.ordinaryDistance();nativeExitDistance+=movementFrame.nativeExitDistance();nativeExits+=movementFrame.nativeExits();
+            previousMovementTick=now;
             j.largestStep=Math.max(j.largestStep,movement);j.walked+=movement;
             h.assertTrue(movement<=1.5,"Every native return tick rejects a relocated or synthetic-arrival body: "+movement);
             var money=money();long settled=money.settled()-settledAtStart;
@@ -167,6 +173,8 @@ public final class NativeSocietyMunicipalBucketJourneyGameTests {
                         }else walkingSamples++;
                     }
                 }else if(arrived<0){
+                    h.assertTrue(route.mode()==Mode.WALK?nativeExits==0:nativeExits==1&&((NativeJourneyVillager)j.body).observedArrival(ticket.id()),
+                            "An actual paid return requires this same body's one observed native exit and exact newly completed original ticket; an abstract ARRIVED record is insufficient");
                     arrived=now;
                     h.assertTrue(ticket.status()==Status.ARRIVED&&now>booked
                             &&nearObservedEntrance(j.source.entrance(),16)&&j.walked-walkedAtStart>32&&roadSamples>10
@@ -206,7 +214,7 @@ public final class NativeSocietyMunicipalBucketJourneyGameTests {
                     "The original service can quote the actual reverse corridor without the observer creating or selecting a ticket");
             returnStarted=j.level.getGameTime();treasury=j.state.publicBalance(0);stockValue=stockValue();
             providerValue=providerValue();sales=j.company.totalSales();wages=j.company.totalWages();workerGold=j.worker.gold();
-            settledAtStart=money().settled();walkedAtStart=j.walked;
+            settledAtStart=money().settled();walkedAtStart=j.walked;previousMovementTick=j.level.getGameTime();
             cityGold=j.state.totalGold();inflow=j.state.externalInflow();outflow=j.state.externalOutflow();
             var flows=transportFlows();civilianBaseline=civilianFlow(flows);
             workerBaseline=flows.getOrDefault(new Actor(ActorKind.CIVILIAN,j.worker.id()),new TransportFlow(0,0));
@@ -303,6 +311,8 @@ public final class NativeSocietyMunicipalBucketJourneyGameTests {
             row.put("return_ticket",trip==null?Map.of():trip);row.put("return_route_fingerprint",reverse.fingerprint());
             row.put("return_route_points",reverse.points().stream().map(p->List.of(p.x(),p.z())).toList());
             row.put("return_road_samples",roadSamples);row.put("return_native_distance",original.walked-walkedAtStart);
+            row.put("return_native_exit_count",nativeExits);row.put("return_native_exit_distance",nativeExitDistance);
+            if(original.body instanceof NativeJourneyVillager observed)row.put("return_native_dismount",observed.observation());
             row.put("return_walking_samples",walkingSamples);row.put("return_vehicle_samples",vehicleSamples);row.put("return_observed_vehicles",observedVehicles);
             row.put("return_admitted_routes",admittedReturnRoutes);row.put("return_civilian_fare_baseline",civilianBaseline);row.put("return_worker_fare_baseline",workerBaseline);
             row.put("return_fare_flows",transportFlows().entrySet().stream().map(e->Map.of("actor",e.getKey(),"flow",e.getValue())).toList());

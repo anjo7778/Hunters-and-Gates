@@ -216,7 +216,7 @@ public final class CityDevelopment {
         var step=steps.get(workIndex(p));
         if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString())){DevelopmentFloorApproach.clear(body);return true;}
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
-        if(present(level,body,step.position())){
+        if(present(level,body,step.position())&&clearsWork(body.getBoundingBox(),step)){
             // Keep an actual jump under native movement ownership. A body
             // already stationary on supported ground also admits the
             // existing positioned component before its first physics tick.
@@ -253,7 +253,7 @@ public final class CityDevelopment {
             }
             return true;
         }
-        navigate(level,body,target,step.position(),p);return true;
+        navigate(level,body,target,step.position(),p,step);return true;
     }
     private static void collectFromSource(ServerLevel level,CityLifeState state,DevelopmentProject project,
                                           InfrastructurePlan.Facility source,BarrelBlockEntity stock,Item wanted,int desired){
@@ -350,6 +350,9 @@ public final class CityDevelopment {
         navigate(level,body,target,block,null);
     }
     private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project){
+        navigate(level,body,target,block,project,null);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project,DevelopmentBlueprint.Step step){
         // Native ground navigation cannot update a path during a jump. A
         // temporary null query must not retire an already committed route.
         if(!body.onGround())return;
@@ -358,6 +361,7 @@ public final class CityDevelopment {
         boolean reconsider=approach==null||approach.destination()==null;
         if(approach!=null&&approach.destination()!=null){
             if(approach.arrived(body))reconsider=true;
+            else if(!clearsWork(bodyBoxAt(body,approach.destination()),step)){approach.invalidate();reconsider=true;}
             else if(travelToWork(level,body,approach.destination()))return;
             else{approach.invalidate();reconsider=true;}
         }
@@ -365,7 +369,7 @@ public final class CityDevelopment {
         // Final-stance searches resume at actual intermediate arrival, while
         // an invalid native route causes only a bounded floor-route replan.
         if(reconsider){
-            BlockPos best=workStance(level,body,target,block);
+            BlockPos best=workStance(level,body,target,block,step);
             if(best!=null){
                 if(approach!=null)approach.finishAt(best);
                 if(travelToWork(level,body,best))return;
@@ -389,7 +393,7 @@ public final class CityDevelopment {
             }
             body.getNavigation().stop();return;
         }
-        BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false),path->supportedPath(level,body,path));
+        BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false,step),path->supportedPath(level,body,path));
         if(best==null){body.getNavigation().stop();return;}
         if(!travelToWork(level,body,best))approach.invalidate();
     }
@@ -489,15 +493,21 @@ public final class CityDevelopment {
                 &&path.getEndNode().asBlockPos().equals(destination);
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        return workStance(level,body,target,block,null);
+    }
+    private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,DevelopmentBlueprint.Step step){
         if(!loaded(level,target))return null;
         var feet=body.blockPosition();
-        boolean attended=present(level,body,block);
+        // Reach and sight alone cannot authorize a worker to occupy the cell
+        // it is about to build. Keep the writer's native collision rejection;
+        // the ordinary path owner must first move this same body clear.
+        boolean attended=present(level,body,block)&&clearsWork(body.getBoundingBox(),step);
         // Already attended work needs no travel, including a native body
         // positioned on supported ground before its first physics tick.
         if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
                 &&attended)return feet;
         if(!body.onGround())return null;
-        for(var pos:workCandidates(level,body,target,block,attended)){
+        for(var pos:workCandidates(level,body,target,block,attended,step)){
             // A wall top can support a body and see the work yet have no
             // stairs. Partial native paths cannot authorize that work stance.
             var path=body.getNavigation().createPath(pos,0);
@@ -506,6 +516,9 @@ public final class CityDevelopment {
         return null;
     }
     private static List<BlockPos> workCandidates(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,boolean attended){
+        return workCandidates(level,body,target,block,attended,null);
+    }
+    private static List<BlockPos> workCandidates(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,boolean attended,DevelopmentBlueprint.Step step){
         var candidates=new ArrayList<BlockPos>();
         // Corner work can be attended from an interior diagonal floor even
         // when the cardinal lines contain walls or exterior forecourts.
@@ -513,6 +526,7 @@ public final class CityDevelopment {
             if(dx==0&&dz==0)continue;
             var pos=block.offset(dx,rise,dz);
             if(!target.footprint().contains(pos.getX(),pos.getZ())||!CityLifeService.safeSpawn(level,pos,body)
+                    ||!clearsWork(bodyBoxAt(body,pos),step)
                     ||Vec3.atBottomCenterOf(pos).distanceToSqr(Vec3.atCenterOf(block))>36)continue;
             // An ideal center can see past a glass corner while the actual
             // eye is still blocked inside native arrival tolerance. That
@@ -525,6 +539,13 @@ public final class CityDevelopment {
         }
         candidates.sort(Comparator.comparingDouble(pos->body.distanceToSqr(Vec3.atBottomCenterOf(pos))));
         return candidates;
+    }
+    private static AABB bodyBoxAt(Villager body,BlockPos feet){
+        return body.getBoundingBox().move(Vec3.atBottomCenterOf(feet).subtract(body.position()));
+    }
+    private static boolean clearsWork(AABB bodyBox,DevelopmentBlueprint.Step step){
+        if(step!=null)for(var cell:step.cells())if(bodyBox.intersects(new AABB(cell.position())))return false;
+        return true;
     }
     private static boolean supportedPath(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
         // Native pathfinding permits a jump onto a narrow iron-bar post.

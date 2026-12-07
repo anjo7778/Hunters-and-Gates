@@ -52,11 +52,21 @@ def finance(value: object) -> dict:
             and set(value) <= {"initialCapital", "externalInflow", "externalOutflow", "publicFunds", "people", "companies", "development", "housingDevelopment", "housing"}, "Missing original account boundary")
     for key in ("initialCapital", "externalInflow", "externalOutflow"):
         integer(value, key, 0, 2**63 - 1)
-    for key in ("publicFunds", "people"):
-        require(type(value[key]) is dict and value[key], "Missing original account owner: " + key)
-        for owner, amount in value[key].items():
-            require(type(owner) is str and type(amount) is int and 0 <= amount <= 2**63 - 1, "Invalid original account")
-            if key == "people": exact_uuid(owner)
+    # Preserve CityLifeCodec's original bounded record array and its order.
+    # An object keyed by country is not the native owner schema.
+    funds = value["publicFunds"]
+    require(type(funds) is list and 1 <= len(funds) <= 32, "Missing or unbounded original public funds")
+    countries = set()
+    for row in funds:
+        require(type(row) is dict and set(row) == {"country", "amount"}, "Malformed original public fund record")
+        country = integer(row, "country", 0, 31)
+        integer(row, "amount", 0, 1_000_000_000_000_000)
+        require(country not in countries, "Duplicate original public fund country")
+        countries.add(country)
+    require(type(value["people"]) is dict and value["people"], "Missing original account owner: people")
+    for owner, amount in value["people"].items():
+        require(type(owner) is str and type(amount) is int and 0 <= amount <= 2**63 - 1, "Invalid original account")
+        exact_uuid(owner)
     require(type(value["companies"]) is dict and value["companies"], "Missing original provider accounts")
     for company, accounts in value["companies"].items():
         require(type(company) is str and type(accounts) is dict and set(accounts) == {"cash", "totalSales", "totalWages"}, "Malformed provider account")
@@ -220,6 +230,10 @@ def nbt(path: Path) -> dict: return Nbt(inflate(bounded(path, NBT_LIMIT), 31)).r
 
 
 def region_chunk(path: Path, x: int, z: int) -> dict | None:
+    # Native RegionFile opens a missing region with CREATE and zero offsets.
+    # With no stored chunks, clear/close leave that regular file at zero bytes.
+    # This is an empty MCA region, never an empty NBT payload or a short header.
+    if path.is_file() and not path.is_symlink() and path.stat().st_size == 0: return None
     data = bounded(path, REGION_LIMIT); require(len(data) >= 8192, "Truncated actual native region header")
     offset = 4 * ((x % 32) + 32 * (z % 32)); entry = int.from_bytes(data[offset:offset + 4], "big")
     if entry == 0: return None

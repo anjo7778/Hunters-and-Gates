@@ -708,3 +708,41 @@ execution, crash atomicity or new-process restart. All twenty-two
 predecessor cases remain required. No local build or native execution was
 available; compilation and actual qualification remain pending. Main,
 predecessor branches, the active pack and existing player saves are untouched.
+
+## Finite replacement timber tools — successor review
+
+Stacked on exact PR #287 head `30f885c48285a70211d7839606c15ab3a166360f`.
+Its 25 focused native jobs remained queued at inspection. On the earlier
+#280 candidate run 47931977076, terminal mixed-stock crafting and the
+original elapsed iron mining/cooking case passed; those receipts do not
+qualify this source or the later reserve/timber changes.
+
+The original current missing-workshop-locker job may now manufacture one
+ordinary replacement iron axe if no usable ordinary axe (including a
+partly worn tool) remains in the actual municipal timber repair locker.
+The existing original retail crafting station, native material ownership,
+real assigned engineer, safe loaded timber plot and actionable plant work
+are still required. Finished reserve stock and already-feasible barrel
+production retain priority. No tool manufacture is admitted merely to
+stockpile tools or while a planted sapling has no actionable plant work.
+
+A closed native recipe path consumes three ordinary iron ingots and two
+sticks. Actual planks can become four sticks and one actual oak log can
+first become four planks, if needed. Detached simulation must prove the
+entire path fits and still admits the existing bounded missing-wood recipe
+predicate before committing one batch at the original work cadence and
+station. Modified tools and ingredients are preserved. The entity-tick
+attendance path observes only log/leaf work; it cannot accelerate crafting
+or planting. The existing guard and actual native inventory own the work;
+no added tool, seed, wage, money, cargo, saved field, or independent timer
+is introduced.
+
+One focused regression covers growing-sapling refusal, insufficient plain
+iron, modified stock, remote attendance, exact intermediate and final
+recipe outputs, and same-tick harvest refusal. All 25 predecessor native
+cases remain required. No local build or native execution was available.
+Actual natural growth, positive elapsed extraction, real travel, sustained
+forestry, replenishment of donor iron/seed stock and combined acceptance
+remain unverified or incomplete. This is finite local tool manufacturing,
+not an autonomous iron delivery or tool-purchasing economy. Main, older
+branches, active Test Studio and existing saves remain untouched.

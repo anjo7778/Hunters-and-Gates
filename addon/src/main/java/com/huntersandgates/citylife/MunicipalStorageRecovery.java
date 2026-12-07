@@ -121,12 +121,12 @@ final class MunicipalStorageRecovery {
     private static boolean retailDonor(InfrastructurePlan.Facility donor){
         return !donor.kind().name().equals("GOVERNMENT")&&RepairMaterialPolicy.reserveDonorKind(donor.kind().name());
     }
-    private static BlockPos reserveBench(InfrastructurePlan.Facility donor){
+    static BlockPos reserveBench(InfrastructurePlan.Facility donor){
         return new BlockPos(donor.footprint().minX()+8,donor.groundY()+1,donor.footprint().maxZ()-4);
     }
     /** No retrofit, portable station, or arbitrary nearby table: the exact
      * original public retail crafting table must be loaded and intact. */
-    private static boolean reserveStation(ServerLevel level,InfrastructurePlan.Facility donor){
+    static boolean reserveStation(ServerLevel level,InfrastructurePlan.Facility donor){
         if(!retailDonor(donor))return false;
         var p=reserveBench(donor);var expected=ModernFacilityTemplates.block(donor,p.getX(),p.getY(),p.getZ());
         return expected!=null&&expected.is(Blocks.CRAFTING_TABLE)&&level.hasChunkAt(p)
@@ -274,7 +274,7 @@ final class MunicipalStorageRecovery {
         if(donor==null||!settled(worker,donor)||spare(donorStock(level,state,donor))>=0
                 ||reserveBatch(level,state,donor)!=null)return;
         var task=timberTask(level,state,donor);
-        if(task!=null&&task.kind()!=MunicipalTimberSupply.Kind.PLANT)
+        if(task!=null&&(task.kind()==MunicipalTimberSupply.Kind.LOG||task.kind()==MunicipalTimberSupply.Kind.LEAF))
             MunicipalTimberSupply.work(level,state,job,donor,worker,donorStock(level,state,donor));
     }
     static boolean returnDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){

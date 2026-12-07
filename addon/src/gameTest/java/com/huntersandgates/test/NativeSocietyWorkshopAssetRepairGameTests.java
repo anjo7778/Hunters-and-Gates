@@ -633,6 +633,57 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void timberReserveManufacturesOneActualReplacementAxe(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var table=new BlockPos(retail.footprint().minX()+8,retail.groundY()+1,retail.footprint().maxZ()-4);
+            var before=accounts(f);
+            var modified=new ItemStack(Items.IRON_AXE);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified axe"));
+            var namedIron=new ItemStack(Items.IRON_INGOT);namedIron.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified iron"));
+            stock.setItem(0,modified);stock.setItem(1,new ItemStack(Items.OAK_SAPLING));
+            stock.setItem(2,new ItemStack(Items.IRON_INGOT,3));stock.setItem(3,new ItemStack(Items.OAK_LOG));
+            stock.setItem(4,new ItemStack(Items.OAK_PLANKS));stock.setItem(5,namedIron);f.advance();
+            h.assertTrue(job.repairWorker()==null&&stock.getItem(2).getCount()==3&&stock.getItem(3).getCount()==1,
+                    "An already planted sapling with no actionable harvest cannot request speculative replacement tools");
+            // Declared native tree input; this is not proof of natural growth.
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            stock.setItem(2,new ItemStack(Items.IRON_INGOT,2));f.advance();
+            h.assertTrue(job.repairWorker()==null&&stock.getItem(2).getCount()==2&&stock.getItem(3).getCount()==1
+                    &&ItemStack.matches(stock.getItem(5),namedIron)&&accounts(f).equals(before),
+                    "Two ordinary ingots and one modified ingot cannot authorize native axe manufacturing");
+            stock.setItem(2,new ItemStack(Items.IRON_INGOT,3));f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "A complete finite tool path for actual harvest reserves only the existing engineer");
+            f.at(retail,table);f.body.setPos(Vec3.atBottomCenterOf(retail.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(stock.getItem(2).getCount()==3&&stock.getItem(3).getCount()==1&&count(stock,Items.STICK)==0,
+                    "Logical arrival without native station attendance cannot craft intermediates");
+            f.at(retail,table);f.duty();
+            h.assertTrue(count(stock,Items.OAK_LOG)==0&&count(stock,Items.OAK_PLANKS)==5
+                    &&stock.getItem(2).getCount()==3&&count(stock,Items.STICK)==0&&accounts(f).equals(before),
+                    "One genuine log becomes four native planks, preserving the existing plank and iron");
+            f.duty();
+            h.assertTrue(count(stock,Items.OAK_PLANKS)==3&&count(stock,Items.STICK)==4
+                    &&stock.getItem(2).getCount()==3&&accounts(f).equals(before),
+                    "The registered stick recipe consumes exactly two plain planks");
+            f.duty();
+            int plainAxes=0;
+            for(int i=0;i<stock.getContainerSize();i++)if(ItemStack.matches(stock.getItem(i),new ItemStack(Items.IRON_AXE)))plainAxes++;
+            h.assertTrue(plainAxes==1&&count(stock,Items.IRON_AXE)==2&&stock.getItem(2).getCount()!=3
+                    &&count(stock,Items.IRON_INGOT)==1&&count(stock,Items.STICK)==2
+                    &&count(stock,Items.OAK_PLANKS)==3&&ItemStack.matches(stock.getItem(0),modified)
+                    &&ItemStack.matches(stock.getItem(5),namedIron)&&job.cursor()==0&&job.repairCargo()==null
+                    &&f.level.getBlockState(root).is(Blocks.OAK_LOG)&&accounts(f).equals(before),
+                    "One ordinary native axe consumes three real ingots and two sticks; no modified material, payment or harvest is fabricated");
+            f.at(retail,root);long tick=f.level.getGameTime();
+            for(int i=0;i<80;i++)f.duty();
+            h.assertTrue(f.level.getGameTime()==tick&&count(stock,Items.IRON_AXE)==2&&count(stock,Items.OAK_LOG)==0
+                    &&f.level.getBlockState(root).is(Blocks.OAK_LOG)&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "The replacement tool enables the existing elapsed work path without duplicate tools or same-tick timber");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void finishedGovernmentReserveWinsOverRetailRecipe(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var locker=MunicipalRepairSupply.locker(f.source);var job=damage(f,locker);var before=accounts(f);

@@ -1,0 +1,365 @@
+package com.huntersandgates.test;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.citylife.*;
+import com.huntersandgates.country.CountryModel.*;
+import com.huntersandgates.transport.RoadNetworkPlan;
+import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.huntersandgates.transport.roads.*;
+import com.huntersandgates.transport.service.RoadVehicleRoute;
+import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
+import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Declared original paid prefix 294 and its recorded empty-cargo pose.
+ * Original planners construct the same 25-block street; all later motion
+ * and collection of already owned stock use the original native owners.
+ * This component does not claim to replay the preceding 294 placements,
+ * mature demand, finish the remaining building or qualify a restart. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyDevelopmentSupplierReturnGameTests {
+    private NativeSocietyDevelopmentSupplierReturnGameTests(){}
+
+    @GameTest(template="empty",batch="huntersgates_development_supplier_return",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void emptyEngineerLeavesOriginalPaidShopFloorAndCollectsActualSupplierStock(GameTestHelper helper)throws Exception{
+        new Work(helper).start();
+    }
+
+    private static final class Work implements AutoCloseable {
+        static final int PREFIX=294;
+        final GameTestHelper helper;
+        final NativeSocietyCityLifeGameTests.Fixture fixture;
+        final ServerLevel level;
+        final CityLifeState state;
+        final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
+        final List<Map<String,Object>> rejectedRoutes=new ArrayList<>(),trace=new ArrayList<>();
+        final long setupStarted=System.nanoTime();
+        InfrastructurePlan plan;
+        InfrastructureSavedData infrastructure;
+        RoadConstructionPlan road;
+        RoadVehicleRoute.Path roadPath;
+        InfrastructurePlan.Facility target,source;
+        List<DevelopmentBlueprint.Step> steps;
+        CityLifeState.Civilian worker;
+        CityLifeState.DevelopmentProject project;
+        CityLifeState.Business company;
+        BarrelBlockEntity stock;
+        Map<String,Integer> remaining;
+        Map<ServerLevel,Object> activeRoads;
+        Object previousRoads;
+        TestHunters observer;
+        Method physical,supplierNavigate,supplierPresent,safe;
+        Villager body;
+        Vec3 initial,previous;
+        BlockPos firstEndpoint;
+        long started=-1,money,escrow,supplierValue,workerGold;
+        double walked,largestStep;
+        boolean roadsInstalled,walking,firstReached,closed,passed;
+
+        Work(GameTestHelper helper)throws Exception{
+            this.helper=helper;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
+            level=fixture.level;state=fixture.state;
+            try{
+                state.density(0);createPlans();buildOriginalGeometry();state.bind(plan.fingerprint());
+                for(var facility:plan.facilities())if(!facility.municipalDevelopmentLot()){
+                    helper.assertTrue(InfrastructureServer.isReady(level,facility.id()),"Original native facilities are intact before registration");
+                    helper.assertTrue(state.registerFacility(facility.id(),facility.kind().name(),0,0,facility.address()),
+                            "The original property owner registers each completed fixture facility once");
+                }
+                for(var person:state.civilians())field(person,"routine",CityLifeState.Routine.SHELTERED);
+                int purchases=0;
+                for(var person:state.civilians())if(purchases<16&&state.purchaseNecessities(person.id(),"f/0/0/supermarket/0",2))purchases++;
+                helper.assertTrue(purchases==16,"Existing funded residents supply the original development demand threshold");
+                worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED
+                        &&c.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(state.employ(worker.id(),source.id()),"The existing resident retains original workshop employment");
+                field(worker,"location",source.id());field(worker,"routine",CityLifeState.Routine.WORKING);
+                field(worker,"lastRoutineSlot",level.getGameTime()/6_000);
+                CityDevelopment.advance(level,state,CityLifeService.cycle(level.getServer()));project=state.development();
+                helper.assertTrue(project!=null&&project.anchor().equals(source.id())&&worker.id().equals(project.worker()),
+                        "Original demand, utility, funding and workforce owners admit the same source-anchored project");
+                steps=DevelopmentBlueprint.steps(target);var box=target.footprint();
+                helper.assertTrue(steps.size()==393&&steps.get(PREFIX).item()==Items.SMOOTH_QUARTZ
+                        &&steps.get(PREFIX).position().equals(new BlockPos(box.minX()+3,target.groundY()+5,box.minZ()+10)),
+                        "The component retains original cursor 294, its next material and original east-facing shop geometry");
+                company=state.business(source.id());long funded=state.totalGold();
+                for(int i=0;i<PREFIX;i++)helper.assertTrue(InfrastructureGeneration.placeDevelopmentStep(level,target,steps.get(i)),
+                        "The explicitly declared paid prefix uses only original native template writes");
+                field(project,"cursor",PREFIX);field(project,"escrow",project.escrow()-PREFIX);field(company,"cash",company.cash()+PREFIX);
+                helper.assertTrue(project.escrow()==5099&&state.totalGold()==funded
+                        &&InfrastructureGeneration.developmentClear(level,target,steps,PREFIX),
+                        "The declared paid prefix transfers 294 existing escrow gold and leaves all future cells clear");
+                stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
+                helper.assertTrue(stock!=null&&stock.isEmpty(),"The original supplier barrel contains no undeclared native inputs");
+                remaining=new TreeMap<>();
+                for(int i=PREFIX;i<steps.size();i++)remaining.merge(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString(),1,Integer::sum);
+                helper.assertTrue(remaining.equals(Map.of("minecraft:gray_concrete",17,"minecraft:sea_lantern",8,
+                        "minecraft:smooth_quartz",30,"minecraft:white_concrete",44)),
+                        "Exactly the recorded 99 already owned supplier items remain for the original unbuilt suffix");
+                int slot=0;
+                for(var item:remaining.entrySet())stock.setItem(slot++,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item.getKey())),item.getValue()));
+                stock.setChanged();
+                physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);
+                physical.setAccessible(true);
+                var crew=Class.forName("com.huntersandgates.citylife.CityRepairCrew");
+                supplierNavigate=crew.getDeclaredMethod("navigate",ServerLevel.class,CityLifeState.Civilian.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);
+                supplierNavigate.setAccessible(true);
+                supplierPresent=crew.getDeclaredMethod("present",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);
+                supplierPresent.setAccessible(true);
+                safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,net.minecraft.world.entity.Entity.class);safe.setAccessible(true);
+                observer=TestHunters.unawakened(helper);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance().offset(0,0,-4)));
+                level.addNewPlayer(observer.player);fixture.registerPlayer(observer.player);
+            }catch(Exception|Error failure){close();throw failure;}
+        }
+
+        private void createPlans()throws ReflectiveOperationException{
+            int x=1_800_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),128)*1_024;
+            int z=1_800_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),128)*1_024;
+            var countries=List.of(new Country(0,"Full shop fixture","Council","Association",
+                    new Bounds(x-1_024,z-1_024,x+1_024,z+1_024),
+                    List.of(new City(0,"Declared component street",x+8,z+8,64,true)),Policy.defaults()));
+            var terrain=CityTerrainSurvey.survey(23,countries,(px,pz)->new CityTerrainSurvey.Heights(72,72));
+            var cities=CitySitePlan.of(23,terrain.countries());
+            var graph=RoadNetworkPlan.create(23,terrain.countries(),cities,terrain);
+            int grade=InfrastructurePlan.initialCityGrade(terrain.decisions().getFirst());
+            var facilities=new ArrayList<InfrastructurePlan.Facility>();
+            facilities.add(facility(FacilityKind.WORKSHOP,x+24,z-8,grade,Direction.WEST,InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY));
+            facilities.add(facility(FacilityKind.SHOP,x-16,z,grade,Direction.EAST,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY));
+            facilities.add(facility(FacilityKind.GOVERNMENT,x+24,z+64,grade,Direction.NORTH,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY));
+            facilities.add(facility(FacilityKind.SUPERMARKET,x-128,z+112,grade,Direction.NORTH,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY));
+            facilities.add(facility(FacilityKind.RESTAURANT,x+128,z+112,grade,Direction.NORTH,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY));
+            facilities.add(facility(FacilityKind.APARTMENT,x+192,z+112,grade,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY));
+            facilities.sort(Comparator.comparing(InfrastructurePlan.Facility::id));
+            var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+            constructor.setAccessible(true);
+            plan=(InfrastructurePlan)constructor.newInstance(23L,cities.fingerprint(),graph.fingerprint(),facilities,List.of(),List.of());
+            plan=RoadGradeAdmission.fit(plan,graph,cities,terrain,List.of(),terrain.countries());
+            var access=RoadAccessPlanner.create(graph,List.of(),plan,terrain.countries(),terrain);
+            road=RoadConstructionPlan.create(graph,cities,terrain,access,List.of(),(px,pz)->new CityTerrainSurvey.Heights(70,70));
+            source=plan.repairSupplier().orElseThrow();target=plan.facility("f/0/0/shop/0").orElseThrow();
+            roadPath=new RoadVehicleRoute(road).route(point(source),point(target)).orElseThrow();
+            helper.assertTrue(roadPath.distance()==25&&source.entrance().distSqr(target.entrance())==625,
+                    "Original planners preserve the full journey's 25-block shop-to-workshop street");
+        }
+
+        @SuppressWarnings("unchecked") private void buildOriginalGeometry()throws ReflectiveOperationException{
+            chunks.addAll(RoadConstructionServer.requiredChunks(roadPath.points()));
+            for(var facility:plan.facilities()){
+                var box=facility.footprint();
+                for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)
+                    for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)chunks.add(ChunkPos.asLong(x,z));
+            }
+            for(long key:List.copyOf(chunks))for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                chunks.add(ChunkPos.asLong(ChunkPos.getX(key)+dx,ChunkPos.getZ(key)+dz));
+            infrastructure=InfrastructureSavedData.create(plan);var roads=RoadConstructionSavedData.create(road);
+            int top=plan.facilities().stream().mapToInt(InfrastructurePlan.Facility::maximumY).max().orElseThrow();
+            for(long key:chunks){
+                var position=new ChunkPos(key);
+                if(!level.getForcedChunks().contains(key)){level.setChunkForced(position.x,position.z,true);forced.add(key);}
+                var chunk=RoadFurnitureGameTests.chunk(level,position);
+                for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
+                    for(int y=64;y<70;y++)chunk.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
+                RoadConstruction.build(chunk,road);InfrastructureGeneration.build(chunk,plan);
+                for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++){
+                    final int px=x,pz=z;
+                    if(road.surface(x,z).isEmpty()&&plan.facilities().stream().noneMatch(f->f.footprint().contains(px,pz)))continue;
+                    for(int y=64;y<=top;y++){
+                        var at=new BlockPos(x,y,z);level.setBlock(at,chunk.getBlockState(at),2);
+                        var original=chunk.getBlockEntity(at);var live=level.getBlockEntity(at);
+                        if(original!=null&&live!=null)live.loadWithComponents(original.saveWithFullMetadata(level.registryAccess()),level.registryAccess());
+                    }
+                }
+                if(road.reservesChunk(position.x,position.z)){
+                    roads.markComplete(position.x,position.z,road);
+                    level.getChunk(position.x,position.z).setData(RoadConstructionServer.CHUNK_PROOF,road.fingerprint());
+                }
+                if(plan.reservesChunk(position.x,position.z))infrastructure.markComplete(position.x,position.z);
+            }
+            fixture.active.put(level,infrastructure);
+            var field=RoadConstructionServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);activeRoads=(Map<ServerLevel,Object>)field.get(null);
+            var constructor=Class.forName(RoadConstructionServer.class.getName()+"$Active").getDeclaredConstructor(
+                    RoadConstructionPlan.class,RoadConstructionSavedData.class,RoadConstructionServer.Diagnostics.class,RoadSurfacePalette.class);
+            constructor.setAccessible(true);
+            previousRoads=activeRoads.put(level,constructor.newInstance(road,roads,new RoadConstructionServer.Diagnostics(true,0,0),RoadSurfacePalette.legacy()));
+            roadsInstalled=true;TransportService.stopped(level.getServer());
+            helper.assertTrue(RoadConstructionServer.isReady(level,roadPath.points()),"Original physical roads and chunk proofs retain ordinary route readiness");
+        }
+
+        void start(){
+            NativeFixtureReadiness.run(helper,"development_supplier_return_294",
+                    ()->NativeFixtureReadiness.ready(level,chunks,source.groundY()+1)
+                            &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())&&fixture.data.isWorldAgeInitialized(),
+                    600,()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
+        }
+
+        private void step()throws ReflectiveOperationException{
+            if(closed)return;
+            if(body==null){
+                body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"The original engineer receives one actual native body");
+                body.setUUID(worker.id());body.setPersistenceRequired();var box=target.footprint();
+                initial=new Vec3(box.minX()+4.2419875248,target.groundY()+1,box.minZ()+11.699999988);
+                body.setPos(initial);body.setYRot(27.411041F);previous=initial;
+                helper.assertTrue(level.addFreshEntity(body),"Only initial setup supplies the recorded prefix 294 rear-floor pose");
+                money=state.totalGold();escrow=project.escrow();supplierValue=company.cash()+company.totalWages()+stockValue();workerGold=worker.gold();
+                return;
+            }
+            helper.assertTrue(level.getEntity(worker.id())==body&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()
+                    &&!body.isNoAi()&&!body.isNoGravity(),"The same actual engineer retains ordinary native AI, gravity and independent motion");
+            double distance=body.position().distanceTo(previous);walked+=distance;largestStep=Math.max(largestStep,distance);previous=body.position();
+            helper.assertTrue(distance<=1.5&&body.getY()>=target.groundY()+1-.001,"Every movement after initial publication is bounded native motion above the original ground");
+            helper.assertTrue(state.development()==project&&worker.id().equals(project.worker())&&worker.location().equals(source.id())
+                    &&worker.destination().isEmpty()&&worker.trip()==null&&project.cursor()==PREFIX&&project.repairIndex()==-1
+                    &&project.escrow()==escrow&&state.totalGold()==money&&worker.gold()==workerGold
+                    &&company.cash()+company.totalWages()+stockValue()==supplierValue,
+                    "Returning and collecting preserve the original project, job, accounts and paid 294-step cursor without a new fare or labor payment");
+            if(!walking){
+                if(!body.onGround())return;
+                helper.assertTrue(cargoCount()==0&&sourceMaterials().equals(remaining)
+                        &&!(Boolean)supplierPresent.invoke(null,level,body,source,MunicipalRepairSupply.locker(source)),
+                        "The recorded worker is empty and cannot remotely attend the native supplier inventory");
+                querySupplierRoutes();Vec3 before=body.position();
+                supplierNavigate.invoke(null,level,worker,body,source,MunicipalRepairSupply.locker(source));
+                helper.assertTrue(body.getNavigation().getPath()==null&&body.position().equals(before),
+                        "The unchanged original supplier search rejects the complete distant route from the recorded rear pose: "+rejectedRoutes);
+                state.density(1);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);CityLifeService.joined(level,body);
+                physical.invoke(null,level,state,worker,body);
+                var path=body.getNavigation().getPath();firstEndpoint=path==null?null:path.getTarget().immutable();
+                helper.assertTrue(firstEndpoint!=null&&exactPath(path,firstEndpoint)&&supported(path)
+                        &&firstEndpoint.getY()==target.groundY()+1&&target.footprint().contains(firstEndpoint.getX(),firstEndpoint.getZ())
+                        &&body.position().equals(before)&&cargoCount()==0&&sourceMaterials().equals(remaining)&&project.escrow()==escrow,
+                        "The original development owner selects an exact supported local native route without moving the body or transferring stock during selection");
+                walking=true;started=level.getGameTime();capture();return;
+            }
+            if(body.distanceToSqr(Vec3.atBottomCenterOf(firstEndpoint))<=.25*.25)firstReached=true;
+            if(cargoCount()==0&&(level.getGameTime()-started)%10==0)physical.invoke(null,level,state,worker,body);
+            if((level.getGameTime()-started)%10==0||cargoCount()>0)capture();
+            if(cargoCount()==0){helper.assertTrue(sourceMaterials().equals(remaining),"Unattended local floor movement leaves every actual supplier item in place");return;}
+            var expected=new TreeMap<>(remaining);expected.put("minecraft:smooth_quartz",20);
+            helper.assertTrue(cargoCount()==10&&value(project,"cargoItem").equals("minecraft:smooth_quartz")&&sourceMaterials().equals(expected)
+                    &&firstReached&&walked>25&&body.position().distanceToSqr(initial)>25*25
+                    &&(Boolean)supplierPresent.invoke(null,level,body,source,MunicipalRepairSupply.locker(source)),
+                    "After real floor exit and supplier travel, the original attended pickup moves exactly ten already owned quartz blocks into project custody without paying for a new placement");
+            var loaded=CityLifeCodec.decode(CityLifeCodec.encode(state)).development();
+            helper.assertTrue(loaded!=null&&loaded.cursor()==PREFIX&&loaded.escrow()==escrow&&worker.id().equals(loaded.worker())
+                    &&value(loaded,"cargoItem").equals("minecraft:smooth_quartz")&&(int)value(loaded,"cargoCount")==10,
+                    "The existing owner codec persists the one actual pickup without advancing or repaying the declared prefix");
+            helper.assertTrue(!InfrastructureServer.isReady(level,target.id())&&state.property(target.id())==null&&state.business(target.id())==null
+                    &&InfrastructureGeneration.developmentClear(level,target,steps,PREFIX),
+                    "Resumed material custody does not construct or commission any unpaid suffix cell");
+            passed=true;close();helper.succeed();
+        }
+
+        /** Read the exact original candidate routes before any endpoint is
+         * installed. End distance and native walkedDistance distinguish range
+         * exhaustion from an immediately blocked or unavailable start. */
+        private void querySupplierRoutes()throws ReflectiveOperationException{
+            var locker=MunicipalRepairSupply.locker(source);
+            for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=2;distance<=4;distance++){
+                var candidate=locker.relative(direction,distance);var feet=Vec3.atBottomCenterOf(candidate);
+                if(!source.usableBounds().contains(feet)||feet.distanceToSqr(Vec3.atCenterOf(locker))>36
+                        ||!(Boolean)safe.invoke(null,level,candidate,body))continue;
+                var hit=level.clip(new ClipContext(feet.add(0,body.getEyeHeight(),0),Vec3.atCenterOf(locker),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+                if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(locker))continue;
+                var row=new LinkedHashMap<String,Object>();row.put("candidate",candidate.toShortString());
+                row.put("follow_range",body.getAttributeValue(Attributes.FOLLOW_RANGE));row.put("path",pathSummary(body.getNavigation().createPath(candidate,0)));
+                rejectedRoutes.add(row);
+            }
+            helper.assertTrue(!rejectedRoutes.isEmpty(),"The original source retains real safe visible supplier approaches");
+        }
+        private boolean supported(Path path)throws ReflectiveOperationException{
+            for(int i=0;i<path.getNodeCount();i++)if(!(Boolean)safe.invoke(null,level,path.getNode(i).asBlockPos(),body))return false;
+            return true;
+        }
+        private Map<String,Integer> sourceMaterials(){
+            var result=new TreeMap<String,Integer>();remaining.keySet().forEach(k->result.put(k,0));
+            for(int i=0;i<stock.getContainerSize();i++)if(!stock.getItem(i).isEmpty())
+                result.merge(BuiltInRegistries.ITEM.getKey(stock.getItem(i).getItem()).toString(),stock.getItem(i).getCount(),Integer::sum);
+            return result;
+        }
+        private int cargoCount()throws ReflectiveOperationException{return (int)value(project,"cargoCount");}
+        private long stockValue(){return company.stock().entrySet().stream().mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();}
+        private void capture()throws ReflectiveOperationException{
+            var row=new LinkedHashMap<String,Object>();row.put("tick",level.getGameTime());row.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+            row.put("on_ground",body.onGround());row.put("path",pathSummary(body.getNavigation().getPath()));row.put("cursor",project.cursor());
+            row.put("cargo",cargoCount());row.put("escrow",project.escrow());row.put("first_endpoint_reached",firstReached);trace.add(row);
+        }
+        private String diagnostics(){
+            return NativeFixtureReadiness.describe(level,chunks,source==null?72:source.groundY()+1,setupStarted)
+                    +"/cursor="+(project==null?-1:project.cursor())+"/body="+(body==null?"absent":body.position())
+                    +"/path="+(body==null?"absent":pathSummary(body.getNavigation().getPath()))+"/firstEndpoint="+firstEndpoint
+                    +"/firstReached="+firstReached+"/walked="+walked+"/largestStep="+largestStep+"/rejected="+rejectedRoutes;
+        }
+        @Override public void close(){
+            if(closed)return;closed=true;RuntimeException receiptFailure=null;
+            try{
+                var receipt=new LinkedHashMap<String,Object>();receipt.put("passed",passed);
+                receipt.put("scope","Declared original paid prefix 294, recorded initial pose and 99 already owned supplier items; actual native floor exit and original supplier pickup only.");
+                receipt.put("paid_prefix",PREFIX);receipt.put("declared_remaining_materials",remaining);receipt.put("native_route_queries",rejectedRoutes);
+                receipt.put("original_street_distance",roadPath==null?-1:roadPath.distance());receipt.put("diagnostic",diagnostics());receipt.put("trace",trace);
+                var folder=java.nio.file.Path.of("development-journey-evidence");Files.createDirectories(folder);
+                Files.writeString(folder.resolve("supplier-return-294.json"),new GsonBuilder().setPrettyPrinting().create().toJson(receipt));
+            }catch(Exception failure){
+                com.mojang.logging.LogUtils.getLogger().error("Could not preserve supplier return component receipt",failure);
+                if(passed)receiptFailure=new IllegalStateException("A completed native return requires its diagnostic receipt",failure);
+            }finally{
+                if(body!=null)body.discard();
+                if(roadsInstalled){if(previousRoads==null)activeRoads.remove(level);else activeRoads.put(level,previousRoads);}
+                TransportService.stopped(level.getServer());
+                for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);
+                if(observer!=null)observer.close();fixture.close();
+            }
+            if(receiptFailure!=null)throw receiptFailure;
+        }
+    }
+
+    private static Map<String,Object> pathSummary(Path path){
+        if(path==null)return Map.of("present",false);
+        var end=path.getEndNode();var result=new LinkedHashMap<String,Object>();result.put("present",true);
+        result.put("target",path.getTarget().toShortString());result.put("end",end==null?"none":end.asBlockPos().toShortString());
+        result.put("reachable",path.canReach());result.put("nodes",path.getNodeCount());result.put("done",path.isDone());
+        if(end!=null){result.put("end_walked_distance",end.walkedDistance);result.put("end_distance_to_target",end.asBlockPos().distSqr(path.getTarget()));}
+        return result;
+    }
+    private static boolean exactPath(Path path,BlockPos destination){
+        return path!=null&&path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(destination);
+    }
+    private static InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z,int grade,Direction facing,String policy){
+        var box=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
+        return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,0),kind,box,grade,facing,policy,InfrastructurePlan.rooms(kind,box,grade));
+    }
+    private static Point point(InfrastructurePlan.Facility facility){return new Point(facility.entrance().getX(),facility.entrance().getZ());}
+    private static Object value(Object target,String name)throws ReflectiveOperationException{
+        var field=target.getClass().getDeclaredField(name);field.setAccessible(true);return field.get(target);
+    }
+    private static void field(Object target,String name,Object value)throws ReflectiveOperationException{
+        var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
+    }
+}

@@ -15,6 +15,7 @@ import com.huntersandgates.worldgen.CityTerrainSurvey;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.util.*;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +35,8 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -61,7 +64,8 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
         final ServerLevel level;
         final CityLifeState state;
         final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
-        final List<Map<String,Object>> rejectedRoutes=new ArrayList<>(),trace=new ArrayList<>();
+        final List<Map<String,Object>> rejectedRoutes=new ArrayList<>(),trace=new ArrayList<>(),writeObservations=new ArrayList<>();
+        final Consumer<NeighborNotifyEvent> writeObserver=this::observeWrite;
         final long setupStarted=System.nanoTime();
         InfrastructurePlan plan;
         InfrastructureSavedData infrastructure;
@@ -86,7 +90,7 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
         int exactCandidates,originOnlyRejections,futureSupportRejections;
         long started=-1,money,escrow,supplierValue,workerGold;
         double walked,largestStep;
-        boolean roadsInstalled,walking,firstReached,closed,passed;
+        boolean roadsInstalled,walking,firstReached,closed,passed,writeObserverInstalled;
 
         Work(GameTestHelper helper)throws Exception{
             this.helper=helper;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
@@ -228,6 +232,7 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
         }
 
         void start(){
+            NeoForge.EVENT_BUS.addListener(NeighborNotifyEvent.class,writeObserver);writeObserverInstalled=true;
             NativeFixtureReadiness.run(helper,"development_raised_origin_376",
                     ()->NativeFixtureReadiness.ready(level,chunks,source.groundY()+1)
                             &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())&&fixture.data.isWorldAgeInitialized(),
@@ -290,7 +295,7 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
             if(body.distanceToSqr(Vec3.atBottomCenterOf(firstEndpoint))<=.25*.25)firstReached=true;
             // Only the original joined-body scheduler drives further motion
             // and work after the one declared initial selection diagnostic.
-            if((level.getGameTime()-started)%10==0||placed>0)capture();
+            capture();
             if(placed==0){helper.assertTrue(cargoCount()==2,"Travel cannot consume either original carried lantern");return;}
             helper.assertTrue(cargoCount()==1&&walked>.1&&body.position().distanceToSqr(initial)>.01&&body.onGround()
                     &&(Boolean)present.invoke(null,level,body,steps.get(PREFIX).position()),
@@ -349,8 +354,34 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
         }
         private int cargoCount()throws ReflectiveOperationException{return (int)value(project,"cargoCount");}
         private long stockValue(){return company.stock().entrySet().stream().mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();}
+        /** Read-only observation at the exact native write, before the
+         * infrastructure writer returns and the city owner settles payment.
+         * It cannot steer the body, query a path or change any assertion. */
+        private void observeWrite(NeighborNotifyEvent event){
+            if(closed||!walking||body==null||event.getLevel()!=level||writeObservations.size()>=4
+                    ||!event.getPos().equals(steps.get(PREFIX).position())
+                    ||!level.getBlockState(event.getPos()).is(Blocks.SEA_LANTERN))return;
+            var row=new LinkedHashMap<String,Object>();
+            row.put("tick",level.getGameTime());row.put("entity_tick",body.tickCount);
+            row.put("position",List.of(body.getX(),body.getY(),body.getZ()));row.put("on_ground",body.onGround());
+            var motion=body.getDeltaMovement();row.put("delta",List.of(motion.x,motion.y,motion.z));
+            var below=body.blockPosition().below();var supportState=level.getBlockState(below);
+            row.put("underfoot",below.toShortString());row.put("underfoot_state",supportState.toString());
+            row.put("sturdy_up",supportState.isFaceSturdy(level,below,Direction.UP));
+            row.put("cursor_before_settlement",project.cursor());row.put("escrow_before_settlement",project.escrow());
+            row.put("path",pathSummary(body.getNavigation().getPath()));
+            row.put("owner_callers",StackWalker.getInstance().walk(frames->frames
+                    .filter(f->f.getClassName().startsWith("com.huntersandgates."))
+                    .limit(12).map(f->f.getClassName()+"."+f.getMethodName()).toList()));
+            try{row.put("last_paid_tick_before_settlement",value(project,"lastBuildTick"));row.put("reserved_cargo",cargoCount());}
+            catch(ReflectiveOperationException failure){row.put("observation_error",failure.toString());}
+            writeObservations.add(row);
+        }
         private void capture()throws ReflectiveOperationException{
+            if(trace.size()>=602)return;
             var row=new LinkedHashMap<String,Object>();row.put("tick",level.getGameTime());row.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+            row.put("entity_tick",body.tickCount);row.put("last_paid_tick",value(project,"lastBuildTick"));
+            var motion=body.getDeltaMovement();row.put("delta",List.of(motion.x,motion.y,motion.z));
             row.put("on_ground",body.onGround());row.put("path",pathSummary(body.getNavigation().getPath()));row.put("cursor",project.cursor());
             row.put("cargo",cargoCount());row.put("escrow",project.escrow());row.put("first_endpoint_reached",firstReached);trace.add(row);
         }
@@ -369,6 +400,8 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
                 receipt.put("exact_candidates",exactCandidates);receipt.put("origin_only_rejections",originOnlyRejections);receipt.put("owner_stance",originalStance);
                 receipt.put("future_support_rejections",futureSupportRejections);
                 receipt.put("observed_origin",originObservation);
+                receipt.put("native_write_observations",writeObservations);
+                receipt.put("observation_scope","At most four native write callbacks and 602 per-tick rows; read-only body/owner fields, no path query, movement, clock or assertion change.");
                 receipt.put("original_street_distance",roadPath==null?-1:roadPath.distance());receipt.put("diagnostic",diagnostics());receipt.put("trace",trace);
                 var folder=java.nio.file.Path.of("development-journey-evidence");Files.createDirectories(folder);
                 Files.writeString(folder.resolve("raised-origin-376.json"),new GsonBuilder().setPrettyPrinting().create().toJson(receipt));
@@ -376,6 +409,7 @@ public final class NativeSocietyDevelopmentRaisedOriginGameTests {
                 com.mojang.logging.LogUtils.getLogger().error("Could not preserve raised-origin component receipt",failure);
                 if(passed)receiptFailure=new IllegalStateException("A completed raised-origin component requires its diagnostic receipt",failure);
             }finally{
+                if(writeObserverInstalled)NeoForge.EVENT_BUS.unregister(writeObserver);
                 if(body!=null)body.discard();
                 if(roadsInstalled){if(previousRoads==null)activeRoads.remove(level);else activeRoads.put(level,previousRoads);}
                 TransportService.stopped(level.getServer());

@@ -184,6 +184,7 @@ public final class RenderedClientSmoke {
         ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false);}
     }
     private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
+    private final NativeNpcCasterClientProbe npcCasterProbe=new NativeNpcCasterClientProbe();
     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
@@ -330,6 +331,7 @@ public final class RenderedClientSmoke {
         }
         output = mc.gameDirectory.toPath().resolve("client-evidence");
         NativeIntelligenceClientProbe.installRenderAudit();
+        npcCasterProbe.install();
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){
             // Normal desktop mouse movement must not steer an unattended fixture.
@@ -343,7 +345,7 @@ public final class RenderedClientSmoke {
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
-            NativeIntelligenceClientProbe.beginFrame();
+            NativeIntelligenceClientProbe.beginFrame();npcCasterProbe.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
@@ -927,12 +929,13 @@ public final class RenderedClientSmoke {
             serverAwait("national rankings observe registered native identities", NativePresentationClientProbe::observeCountryRankings);
             registeredCountryPlan();
             serverFixture("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
-            action("arm actual native hunter caster motion",()->armedFamilyFrames.put("probe_gaster_blaster_native_hunter_cast",new ArmedFamilyFrame("gaster_blaster",()->{
-                var id=NativeSocietyClientProbe.casterEntityId();var draw=id==null?null:com.huntersandgates.families.sans.client.SansCastClient.lastDraw(id).orElse(null);
-                return draw!=null&&draw.source().equals("gaster_blaster")&&draw.renderer().equals("native_humanoid")
-                        &&draw.frame()==com.huntersandgates.families.sans.client.SansCastClient.frame()&&Math.abs(draw.armX())>.1&&draw.otherPartsUntouched();
-            },()->com.huntersandgates.families.sans.clienttest.SansCastClientProbe.details(com.huntersandgates.families.sans.client.SansCastClient.lastDraw(NativeSocietyClientProbe.casterEntityId()).orElseThrow(),"managed_native_hunter"))));
+            action("arm actual native hunter caster motion",()->{
+                npcCasterProbe.arm(NativeSocietyClientProbe.casterEntityId());
+                armedFamilyFrames.put("probe_gaster_blaster_native_hunter_cast",new ArmedFamilyFrame(
+                        "gaster_blaster",npcCasterProbe::gestureReady,npcCasterProbe::details));
+            });
             action("arm native NPC blaster framebuffer capture", () -> beginCapture("npc_gaster_blaster", PowerConstructEntity.BLASTER));
+            waitFor("exact native Hunter is tracked and drawn by its installed renderer",npcCasterProbe::clientReady);
             serverAction("give native NPC its hostile target", NativeSocietyClientProbe::startCombat);
             serverAwait("native NPC casts through existing combat AI", NativeSocietyClientProbe::observeCast);
             waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
@@ -4632,7 +4635,7 @@ public final class RenderedClientSmoke {
         MonsterClientProbe.frame(event.getFrustum());
         SanctuaryClientProbe.frame(event.getFrustum());
         if(ModList.get().isLoaded("hunter_society"))NativeSocietyMonarchClientProbe.frame(event.getFrustum());
-        NativeIntelligenceClientProbe.frame(event.getFrustum());
+        NativeIntelligenceClientProbe.frame(event.getFrustum());npcCasterProbe.rendered(event);
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -5969,6 +5972,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
+                if(npcCasterProbe.armed())evidence.put("npc_caster_gesture_diagnostic",npcCasterProbe.evidence());
                 evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());
                 evidence.put("npc_squad", NativeSquadClientProbe.evidence());
                 evidence.put("native_presentation", NativePresentationClientProbe.evidence());

@@ -4,6 +4,9 @@ import com.huntersandgates.families.sans.*;
 import com.huntersandgates.families.sans.gametest.JudgmentSelectionFixture;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.PowerProfiles;
+import com.huntersandgates.integration.auras.MonarchAuraBridge;
+import com.huntersandgates.integration.auras.SlrAuraPins;
+import net.neoforged.fml.ModList;
 import net.minecraft.gametest.framework.*;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.vessel.Vessel;
@@ -39,6 +42,7 @@ public final class JudgmentVesselSelectionGameTests {
                 JobChangeQuestManager.selectVessel(p,type(),identity());
                 h.assertTrue(VesselRegistry.of(p).isEmpty()&&f.state().JOB==0
                         &&claims.count("vessel:"+identity())==before,"Uncertified native selection changes neither ownership nor claims");
+                auraReadOnly(h,p,false);
                 JudgmentSelectionFixture.certify(p);
                 h.assertTrue(JudgmentTrialStore.canRequestNativeJob(p)&&JudgmentVesselClaim.ready(p),
                         "Explicit synthetic certificate setup permits the actual native selection, not a trial playthrough");
@@ -62,6 +66,7 @@ public final class JudgmentVesselSelectionGameTests {
                         "Actual SLR selection owns the native claim, stable job identity and native quest finish");
                 h.assertTrue(f.state().Level==level&&java.util.Objects.equals(skills,f.state().abilities),
                         "Selection does not grant other vessel powers, free levels or native Authority");
+                auraReadOnly(h,p,true);
                 p.setHealth((float)(baseHealth*.5));f.state().MP=baseMana*.5;combat.setStamina((float)(baseStamina*.5));
                 double hp=p.getHealth(),mana=f.state().MP,stamina=combat.getStamina();
                 int previousTick=p.tickCount;p.tickCount+=20-Math.floorMod(p.tickCount,20);
@@ -108,5 +113,34 @@ public final class JudgmentVesselSelectionGameTests {
             }finally{claims.release(p.getUUID());}
         }
         h.succeed();
+    }
+
+    /** Optional-provider assertions extend the existing real guarded selection;
+     * they never seed a native vessel identity or alter its qualification fixture. */
+    private static void auraReadOnly(GameTestHelper h,net.minecraft.server.level.ServerPlayer player,boolean claimed){
+        var state=player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        var before=state.serializeNBT(player.registryAccess()).copy();
+        var persisted=player.getPersistentData().copy();
+        var ledger=VesselClaimSavedData.get(player.serverLevel());
+        var claimsBefore=ledger.save(new net.minecraft.nbt.CompoundTag(),player.registryAccess()).copy();
+        h.assertTrue(MonarchAuraBridge.mappedIdentity(player).orElse("").equals(claimed?identity():"")
+                &&MonarchAuraBridge.paletteName(player).orElse("").equals(claimed?"BLUE":""),
+                "Only the actual registered native Monarch claim supplies its presentation mapping");
+        if(ModList.get().isLoaded("slr_aura")){
+            try{
+                var lookup=Class.forName(SlrAuraPins.TARGET).getMethod("palette",net.minecraft.world.entity.Entity.class);
+                Object actual=lookup.invoke(null,player);
+                h.assertTrue(actual instanceof Enum<?> e&&e.name().equals("BLUE")&&SlrAuraPins.supported(),
+                        "Both original archives and the actual common native lookup injection are required");
+                Object red=java.util.Arrays.stream(Class.forName(MonarchAuraBridge.PALETTE_CLASS).getEnumConstants())
+                        .filter(value->value instanceof Enum<?> e&&e.name().equals("RED")).findFirst().orElseThrow();
+                Object selected=MonarchAuraBridge.overridePalette(player,red);
+                h.assertTrue(claimed?selected==actual:selected==red,
+                        "Actual canonical claim overrides the control color; family-only state preserves the original");
+            }catch(ReflectiveOperationException error){throw new AssertionError("Exact native Aura lookup unavailable",error);}
+        }else h.assertTrue(!SlrAuraPins.supported(),"Absent native Auras retains a disabled injection");
+        h.assertTrue(before.equals(state.serializeNBT(player.registryAccess()))&&persisted.equals(player.getPersistentData())
+                        &&claimsBefore.equals(ledger.save(new net.minecraft.nbt.CompoundTag(),player.registryAccess())),
+                "Aura lookup preserves complete native capability, persistent data and native claim ledger");
     }
 }

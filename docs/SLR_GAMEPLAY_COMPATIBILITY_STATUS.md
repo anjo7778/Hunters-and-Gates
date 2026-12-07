@@ -1,6 +1,47 @@
-# Mod compatibility continuation — remaining qualification blocked
+# Mod compatibility continuation — new-source acceptance pending
 
-The current qualification source is
+## Current completion checkpoint
+
+The intact original compatibility source, before the Monarch palette bridge,
+is published at
+`01c2fc5cdaeb76418f5e288274ec8be98645da62` on
+[PR 260](https://github.com/anjo7778/Hunters-and-Gates/pull/260). The native
+Monarch palette bridge is implemented and its focused qualification harness is
+prepared in the continuation checkout. Recorded local checks include
+**1,063 passing JVM tests, including eight new Aura controls**, production,
+GameTest and client-test compilation, and **118 passing Python controls**
+(98 original, 15 Monarch verifier methods and five combined-planner methods).
+Native and rendered acceptance of the continued source remains pending. The
+published pre-bridge checkpoint and historical runtime receipts retain their
+original source identities; the next commit and its receipts will identify the
+new implementation separately.
+
+The bridge reads actual registered native Monarch Vessels and selects existing
+Auras presets while preserving native input, configuration, synchronization and
+progression ownership. Soul Warden is the only contributed Monarch registered
+in this compatibility source. The four mappings for `huntersgates:plague`,
+`huntersgates:iron_body`, `huntersgates:creation` and `huntersgates:void` remain
+dormant until the separate Monarch owner implementation registers and awards
+them. The focused harness targets an actual native Soul Warden claim with
+disclosed synthetic prerequisites, native draws, configuration precedence and
+save/rejoin; it does not establish earned progression or runtime acceptance of
+the other four identities.
+
+The automatic color-refresh observer currently has source review and pure-unit
+coverage. Its prepared focused gate now changes an already active Soul Warden
+from forced RED to AUTO without an explicit resync, config reload event or new
+key input, and requires the original server tracker to change from RED to BLUE
+while remaining active. Native capture evidence also requires submitted flame
+vertices and original smoke draws with measured positive opacity. Execution of
+these new gates remains pending; identity-change, death and respawn refresh
+behavior is not runtime-qualified by the configuration transition. The
+original native glow renderer uses one shared scoreboard team for all glowing
+players, so independently colored multiplayer outlines remain a known
+limitation. See [the Aura bridge contract and qualification limits](AURAS_MONARCH_BRIDGE.md).
+
+## Historical qualification checkpoint — 8e30328b
+
+The recorded qualification source is
 `8e30328b2ccbe29530409148aaac80bf4f4e8ab0`. It adds targeted city/food population
 preservation, native HunterLife handset access, duty arbitration and canonical
 companion/rescue handoff. The complete baseline and HunterLife native gates
@@ -16,7 +57,7 @@ The new targeted MCA policy preserves ordinary conversion; see
 [the population adapter](MCA_OWNED_POPULATION_BRIDGE.md). Native gameplay and the
 actual contacts UI are described in [the HunterLife adapter](HUNTERLIFE_GAMEPLAY_BRIDGE.md).
 
-## Current qualification results — 8e30328b
+### Recorded qualification results — 8e30328b
 
 | Check | Recorded result | Scope |
 | --- | --- | --- |
@@ -38,10 +79,10 @@ The 13 compatibility cases comprise three revive-reader component cases, eight
 HunterLife action/lifecycle cases and two MCA population cases. The successful
 targeted diagnostic does not replace either full native run. Likewise, native
 acceptance does not establish rendered acceptance. The machine-readable
-[current checkpoint](verification/slr-gameplay-8e30328b.json) records passed,
+[source checkpoint](verification/slr-gameplay-8e30328b.json) records passed,
 failed and unexecuted scopes separately.
 
-### Current rendered baseline attempts
+### Recorded rendered baseline attempts — 8e30328b
 
 | Attempt | Observed outcome | Completed checks / captures at the recorded observation |
 | --- | --- | ---: |
@@ -89,12 +130,14 @@ claim an earned Architect-unlock playthrough or visual-design approval.
 
 ### Native Auras boundary
 
-The optional fixture invokes the registered native SLR Aura key, observes the
+The original optional fixture invokes the registered native SLR Aura key, observes the
 provider's on/off visibility and palette in third person, and checks that the
 vessel and native progression remain unchanged. It grants no vessel and writes
 no upstream aura state. This is native input/visibility coverage, not proof of
-every mesh or particle. A reviewed safe native route for custom Monarch aura
-registration remains unavailable.
+every mesh or particle. The continuation adds the exact-pinned native palette
+bridge and a separate focused claim/render harness described in the current
+completion checkpoint. It uses existing native presets without registering
+additional palettes or replacing the native Vessel owner.
 
 ### Targeted MCA population preservation
 
@@ -218,18 +261,23 @@ invocation executes its tasks sequentially. Focused pinned/prefer-SLS routing
 selects only the root client task. Runtime logs, original captures, resolved
 configuration and separate Wukong receipts are retained.
 
-The workflow now includes the independent Auras native comparison, uses the
+The workflow includes the independent Auras native comparison, uses the
 original native-only Auras verifier, and stages HunterLife providers/policy
-only for the applicable profiles. Its YAML, all 20 shell blocks, and the three
-profile argument/verifier selections were validated locally. This workflow and
-documentation follow-up does not relabel any runtime receipt from `8e30328b`.
+only for the applicable profiles. The continuation adds the complete JVM suite
+and separate focused Monarch Aura jobs for Auras and the combined provider
+graph. The focused jobs require new disposable client directories and retain
+their native configuration, captures and logs. The updated YAML and all 25
+shell blocks pass local syntax checks, and both focused profile argument
+selections were checked. The original native, complete rendered and focused
+System gates remain required. These local checks do not relabel runtime
+receipts from `8e30328b` or qualify the continued source at runtime.
 
-Complete the pending rows in the current-source table, retain every original
-gate and failure, and then add the final source-bound evidence index. There is
-no current combined acceptance receipt. Historical component results and
-incomplete renderer receipts cannot fill pending rows. The concrete next step
-is to publish this isolated branch and run the complete prepared workflow after
-explicit publication authorization; no hosted result has been claimed.
+Complete the native and rendered gates against the final continued source,
+retain every original gate and failure, and then add the source-bound evidence
+index. There is no current combined acceptance receipt. Historical component
+results and incomplete renderer receipts cannot fill pending rows. Publication
+of the intact original source on PR 260 is complete; new-source native and
+rendered acceptance is still pending.
 
 The positive relationship and Architect cases use disclosed prepared fixtures.
 The player rescue fixture temporarily enables native single-player bleeding;
@@ -238,15 +286,17 @@ the documented low-health gate and high downed health. Original values are
 restored. These cases do not claim earned unlocks or changed production
 defaults. Native contacts navigation allows an empty book, and codec round
 trips do not prove nonempty relationship persistence across a saved
-server-process restart. Custom Monarch palettes remain unsupported. Publication,
-managed-pack activation and save migration are separate actions.
+server-process restart. Additional custom palette registration is not part of
+the native-preset bridge. Managed-pack activation and save migration remain
+separate actions.
 
 The original failed HunterLife and provider-isolation runs remain distinct
 evidence. The revive-only diagnostic passed; broader providers/crime diagnostics
 failed their candidate stages. The MCA-only diagnostic failed its baseline, so
 it did not execute a valid MCA-only comparison.
 
-Publication was blocked by automatic approval review because explicit permission
-to publish repository content to GitHub had not been established. The branch is
-local; no pull request was created. Main, the managed/active pack, Test Studio,
-Dev006 and user saves were not changed.
+An earlier publication attempt was blocked by automatic approval review because
+explicit permission to publish repository content to GitHub had not been
+established. That historical block is superseded by the publication recorded
+above. Main, the managed/active pack, Test Studio, Dev006 and user saves were
+not changed by this compatibility continuation.

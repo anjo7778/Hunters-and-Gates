@@ -29,3 +29,7 @@ config="huntersgates.client_test.sls.mixins.json"
 
 [[mixins]]
 config="huntersgates.client_test.sans.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.auras.mixins.json"
+requiredMods=["slr_aura"]

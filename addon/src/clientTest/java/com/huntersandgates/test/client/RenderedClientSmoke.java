@@ -172,6 +172,7 @@ public final class RenderedClientSmoke {
     private Map<String,Map<String,String>> slrAddonCompletion=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final SlrSystemRoutingProbe systemRouting=new SlrSystemRoutingProbe(mc);
+    private final MonarchAuraClientProbe monarchAura=new MonarchAuraClientProbe(mc);
     private final HunterLifeContactsClientProbe hunterLifeContacts=new HunterLifeContactsClientProbe(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
@@ -329,6 +330,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
             SlrSystemRoutingProbe.beginFrame();
+            MonarchAuraClientProbe.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
@@ -391,7 +393,7 @@ public final class RenderedClientSmoke {
             state.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             configureNativeEmergencyQuestFixture(state.getGameRules());
         });
-        if (!SlrSystemRoutingProbe.requested()) {
+        if (!SlrSystemRoutingProbe.requested() && !MonarchAuraClientProbe.requested()) {
         action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
         action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
         waitFor("new world settings use a local draft", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
@@ -472,6 +474,10 @@ public final class RenderedClientSmoke {
         waitTicks("settle native startup and tutorial before short-lived casts",160);
         if (SlrSystemRoutingProbe.requested()) {
             systemRoutingPlan();
+            return;
+        }
+        if (MonarchAuraClientProbe.requested()) {
+            monarchAuraPlan();
             return;
         }
         settingsPlan();
@@ -1747,6 +1753,63 @@ public final class RenderedClientSmoke {
         screenshot("slr_system_" + stage, -1);
         action("close native System window " + stage, systemRouting::close);
         waitFor("native System closes with gameplay focus " + stage, () -> systemRouting.closed() && mc.screen==null);
+    }
+
+    private void monarchAuraPlan() {
+        serverAction("prepare ordinary native hunter for Monarch aura fixture", monarchAura::prepareBaseline);
+        waitTicks("ordinary native Monarch aura fixture settles", 25);
+        serverAction("snapshot original native Monarch aura state", monarchAura::snapshot);
+        action("prepare exact native Monarch aura controls", monarchAura::prepareClient);
+        serverAction("prepare disclosed native Soul Warden eligibility", monarchAura::prepareEligibility);
+        serverAction("claim Soul Warden through native Job Change owner", monarchAura::claimNative);
+        waitFor("actual Soul Warden identity synchronizes", monarchAura::clientClaimReady);
+        waitTicks("native Monarch claim settles before aura input", 25);
+        serverAction("retain settled native Monarch claim before aura input", monarchAura::settleClaimed);
+        pressMapping("activate native Monarch aura", monarchAura::mapping);
+        waitFor("native Monarch aura activates", monarchAura::visible);
+        monarchAuraStage("auto_before");
+        action("force native red flames and white smoke", () -> monarchAura.selectConfig("RED", "WHITE"));
+        monarchAuraStage("manual_red");
+        action("restore native AUTO flames and matched smoke", monarchAura::selectAutomaticConfig);
+        monarchAuraStage("auto_restored");
+        serverAction("native Monarch aura preserves claimed progression", monarchAura::verifyAuraUnchanged);
+        pressMapping("deactivate native Monarch aura before save", monarchAura::mapping);
+        waitFor("native Monarch aura deactivates before save", () -> !monarchAura.visible());
+        serverAwait("native Monarch aura server clears before save", monarchAura::serverInactive);
+        serverAction("retain actual native Monarch claim before save", monarchAura::beforeSave);
+        action("save and disconnect actual Monarch aura world", () -> { reloading=true; disconnectTestWorld(); });
+        waitFor("Monarch aura world fully disconnects", () -> mc.player==null && mc.level==null && mc.getSingleplayerServer()==null);
+        action("reopen saved Monarch aura world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder,
+                () -> fail(new IllegalStateException("Saved Monarch aura world did not reopen"))));
+        waitFor("saved Monarch aura world rejoins", () -> mc.player!=null && mc.level!=null && mc.getSingleplayerServer()!=null && mc.screen==null);
+        action("verify exact Monarch aura runtime after actual rejoin", () -> {
+            com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-reconnected");
+            shaderEnvironment.sample("reconnected");
+        });
+        serverAction("actual reload preserves native Monarch claim and identity", monarchAura::afterRejoin);
+        waitFor("saved native Monarch claim resynchronizes", monarchAura::clientClaimReady);
+        pressMapping("reactivate saved native Monarch aura", monarchAura::mapping);
+        waitFor("saved native Monarch aura activates", monarchAura::visible);
+        monarchAuraStage("auto_rejoined");
+        pressMapping("deactivate native Monarch aura after rejoin", monarchAura::mapping);
+        waitFor("saved native Monarch aura deactivates", () -> !monarchAura.visible());
+        serverAwait("native Monarch aura server clears after rejoin", monarchAura::serverInactive);
+        serverAction("restore original native Monarch eligibility and claim state", monarchAura::restore);
+        waitFor("ordinary native Monarch fallback resynchronizes", monarchAura::clientRestored);
+        action("restore original native Aura configuration and camera", monarchAura::restoreClient);
+        action("verify exact Monarch aura runtime at completion", () -> {
+            slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed");
+            shaderEnvironment.sample("completed");
+        });
+        action("clean native Monarch aura shutdown", this::disconnectTestWorld);
+    }
+
+    private void monarchAuraStage(String stage) {
+        action("prepare native Monarch aura stage " + stage, () -> monarchAura.prepareStage(stage));
+        serverAwait("native Monarch aura server palette " + stage, p -> monarchAura.serverPalette(p, stage));
+        waitFor("native Monarch aura stage ready " + stage, () -> monarchAura.stageReady(stage));
+        action("record native Monarch aura stage " + stage, () -> monarchAura.observe(stage));
+        screenshot("slr_monarch_" + stage, -1);
     }
 
     private static Set<String> focusedGallerySelection(){
@@ -4447,8 +4510,9 @@ public final class RenderedClientSmoke {
                 current = steps.poll();
                 if (current == null) {
                     finished = true;
-                    report(focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()?"passed":"focused_passed", null);
-                    if(SlrSystemRoutingProbe.requested())LOG.info("HUNTERS_GATES_SYSTEM_ROUTING_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
+                    report(focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()?"passed":"focused_passed", null);
+                    if(MonarchAuraClientProbe.requested())LOG.info("HUNTERS_GATES_MONARCH_AURA_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
+                    else if(SlrSystemRoutingProbe.requested())LOG.info("HUNTERS_GATES_SYSTEM_ROUTING_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
                     else if(focusedGallery.isEmpty())LOG.info("HUNTERS_GATES_CLIENT_SMOKE_PASSED: {} checks, {} screenshots", passed.size(), screenshots.size());
                     else LOG.info("HUNTERS_GATES_CLIENT_GALLERY_PASSED: selected={}, {} checks, {} screenshots; complete client acceptance not run", focusedGallery, passed.size(), screenshots.size());
                     mc.stop();
@@ -4852,6 +4916,7 @@ public final class RenderedClientSmoke {
                     (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? mc.screen instanceof SystemIconSmokeScreen :
                     captureName.equals("native_sls_skills") ? nativeSlsWindow.ready() :
                     captureName.startsWith("slr_system_") ? systemRouting.captureReady() :
+                    captureName.startsWith("slr_monarch_") ? monarchAura.stageReady(captureName.substring("slr_monarch_".length())) :
                     (captureName.startsWith("slr_art_")||captureName.startsWith("forgeworks_art_")||captureName.startsWith("epicfight_art_")
                             ||captureName.startsWith("wom_art_")||captureName.startsWith("society_art_")) ? mc.screen instanceof SlrArtSmokeScreen : mc.screen==null;
             if(!correctScreen){captureRejected(CaptureBlocker.SCREEN_OPEN);return;}
@@ -5197,6 +5262,8 @@ public final class RenderedClientSmoke {
                 capture.put("filename", name + ".png");
                 if(name.startsWith("slr_system_"))capture.put("native_system_routing",
                         systemRouting.captureEvidence(name.substring("slr_system_".length())));
+                if(name.startsWith("slr_monarch_"))capture.put("native_monarch_aura",
+                        monarchAura.captureEvidence(name.substring("slr_monarch_".length())));
                 capture.put("soul_state_marker",captureSource!=null&&FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"));
                 if(captureSource!=null)capture.put("licensed_creatures",PowerCatalog.get().abilities().get(captureSource).steps().stream()
                         .filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank()&&FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model","")))
@@ -5657,6 +5724,7 @@ public final class RenderedClientSmoke {
         restoreLootCamera();
         restoreArenaCamera();
         auraTrial.restoreCamera();
+        if(MonarchAuraClientProbe.requested())monarchAura.failureCleanup(error);
         NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
@@ -5670,14 +5738,17 @@ public final class RenderedClientSmoke {
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
             evidence.put("status", status);
-            evidence.put("verification_scope",SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
+            evidence.put("verification_scope",MonarchAuraClientProbe.requested()?"focused_monarch_aura":SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
             if(SlrSystemRoutingProbe.requested())evidence.put("native_system_routing",systemRouting.evidence());
+            if(MonarchAuraClientProbe.requested())evidence.put("native_monarch_aura",monarchAura.evidence());
             evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", SlrSystemRoutingProbe.requested()
+            evidence.put("fixture", MonarchAuraClientProbe.requested()
+                    ? "isolated native Soul Warden claim and Aura render/save-rejoin; synthetic native eligibility and trial certificate, actual guarded Job Change selection, restored afterward; not an earned-unlock playthrough or full client acceptance"
+                    : SlrSystemRoutingProbe.requested()
                     ? "isolated native System key/event/render/save-rejoin routing; test-only System eligibility and native Architect authority grant restored afterward; not an earned-unlock playthrough or full client acceptance"
                     : focusedGallery.isEmpty()
                     ? "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect; the final native window fixture also restores its test-only System flag"

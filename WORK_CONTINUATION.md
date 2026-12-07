@@ -1,19 +1,43 @@
 # Unified gameplay and system integration — December 7, 2026
 
 The isolated `integration/system-stability-unified-20261207` candidate combines
-unified source `fc4884222b07427c374c5de17b09fc8fa5df14d5` (PR #254) with
-system integration `8e99696b0ba32a3b17a748e523228169df73d97a` (PR #247).
-It preserves the accepted main Food/Credits owners, Monarch/NPC progression,
-Phase 8 telemetry, paid transport and the existing shared system owners.
-Independent feature branches, player worlds and active pack pins are unchanged.
+unified source `fc4884222b07427c374c5de17b09fc8fa5df14d5` (PR #254), system
+integration `8e99696b0ba32a3b17a748e523228169df73d97a` (PR #247), monster
+intelligence `83562e17fb9e3d9db0e40a70f3bdaa21220bad2d` (PR #191), and native NPC
+locomotion `b3dcdaf111b0031fc2b457a9f3165af9f42c7974` (PR #194). It preserves
+accepted main Food/Credits, the existing Monarch/NPC progression, Phase 8,
+paid transport and shared system owners. Independent feature branches, player
+worlds and active pack pins are unchanged.
+
+Executable source `109bdeb025964a9bf7576a75f5e8412eb7157218` passed a clean local
+build, all 1,469 Java tests, all 1,359 Python checks and 53 selected native
+regressions (42 intelligence plus 11 Iron/Frost/transport cases). Production,
+native-test and client-test sources compile; the actual JAR passed strict
+archive/provider inspection. The native run is filtered diagnosis, not full
+acceptance. See the committed [local validation record](docs/verification/unified-20261207/local-validation.json)
+and [original native XML](docs/verification/unified-20261207/native-focused.xml).
+
+Schema 12 preserves both historical schema-10 layouts and schema 11 while
+separating native observation/delivery/departure ticks from ecology dates. The
+combined capped checkpoint round-trips 6,342,452 bytes within the finite 8 MB
+limit. The native diagnostic selector is unified; the modern CI gate now
+requires actual fresh nonempty XML from both original profiles even if a server
+startup failure returns zero. Original fixture assertions, physics, payments
+and test time limits remain intact.
 
 The source uses the system lane's already reserved development version
 `0.6.0-alpha.5`; this does not publish or replace any release. The optional native
 parking provider's exact core-version contract stays aligned. All 33 required
-Powers leaves in 11 groups, including the original 32 and rendered NPC locomotion,
+Powers leaves in 11 groups and 131 critical steps, including the original 32
+leaves and rendered NPC locomotion,
 independent same-source compatibility, packaged qualification,
 Windows delivery and separate activation gates remain required. Earlier-source
-passes and this local merge are not combined gameplay acceptance.
+passes and this local merge are not combined gameplay acceptance. Obtain the
+complete same-attempt Powers receipt and independent matching compatibility
+receipt for this PR's exact synthetic merge before promoting to main. Native
+rendering, full journeys, Windows custody, actual process restart, release and
+separate pack activation remain pending. Newer unqualified Monarch, Phase 7,
+compatibility-recovery and full-city candidate heads remain excluded.
 
 See [the exact acceptance contract](docs/SYSTEM_INTEGRATION_ACCEPTANCE.md) and
 [the unified integration record](docs/UNIFIED_GAMEPLAY_ALPHA4_INTEGRATION.md).

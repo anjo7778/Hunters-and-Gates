@@ -1,5 +1,86 @@
 # Unified gameplay integration — development only
 
+## Current combined source — December 7, 2026
+
+`integration/system-stability-unified-20261207` now includes the full system
+source, monster intelligence and native NPC locomotion alongside accepted main
+Food/Credits, the existing Monarch/NPC progression and Phase 8 baseline. Frozen
+executable source **`109bdeb025964a9bf7576a75f5e8412eb7157218`**, tree
+`9dc890704d8a627457513d047f00f657280038d2`, was clean throughout local validation.
+The following documentation/evidence commit does not alter executable source.
+
+| Local check | Result on that source |
+| --- | --- |
+| Java unit suite | 1,469 tests, 313 reports; zero failures, errors or skips |
+| Python suite | 1,359 checks passed with JDK 21 available |
+| Production, native-test and client-test compilation | Passed |
+| Selected native regressions | 53/53 passed: all 42 intelligence cases plus 11 Iron, Frost and transport cases |
+| Actual production JAR inspection | Passed exact archive, metadata, Java 21 and bundled native provider checks |
+| Source/pack consistency | Passed; manifest and pack lock remain byte-identical to accepted main |
+
+The native run used the original complete city/transport/Society runtime and a
+fresh disposable world, with an explicit 53-name diagnostic filter. It selected
+53 of 1,276 registered cases. Its 2 GB local heap and two-processor limit did not
+alter any fixture assertion or timeout. This filtered execution cannot replace
+the unfiltered native, actual rendered, Windows, journey or restart gates.
+See [the machine-readable record](verification/unified-20261207/local-validation.json)
+and [original native XML](verification/unified-20261207/native-focused.xml).
+
+### Integration corrections
+
+Both independent monster branches used schema 10 for different terminal
+ledgers. The combined decoder preserves objective-only and intelligence-only
+schema 10, and combined schema 11. Current schema 12 also separates original
+native observation ticks, delivery ticks and mission departure ticks from
+Living Time ecology dates. Native retention continues with elapsed time while
+a healthy paused ecology day remains frozen; unavailable clock authority
+cannot invent a fallback date. Genuine old serialized fixtures include an
+outbound mission and retain identities, histories, ownership and replay guards.
+
+The previous 4 MB limit could reject legal combined histories. The retained
+ledger caps now fit within an explicit 8,000,000-byte envelope: the saturated
+schema-12 fixture round-trips 6,342,452 bytes, and an independent conservative
+upper bound is 6,574,581 bytes. Summons also retain per-body fresh targets and
+the original controller for unsupported newer Monarch bodies.
+
+The UI probe requires the exact 71 integrated ability identities. Frost waits
+for real native/global readiness; the embedded player receives its original
+once-per-tick native maintenance. The NPC Iron fixture retains its original
+self-hit, finite paid reserve, native counter, secondary-hit and replay checks.
+It uses the established deterministic native nonreaction input and restores
+the original controlled encounter geometry at the strike, preserving normal
+physics, original payments, maximum attempts and the 175-tick limit. These
+fixes resolve observed fixture failures without changing production combat.
+
+The narrow native road-clearance correction releases only incident-owned
+closures when original clearance predicates are satisfied, even while missing
+civic facilities leave care pending. It does not manufacture responders or
+spend funds. All four corresponding native regressions passed locally.
+
+One shared regex selector now owns native diagnostic selection; the duplicate
+Judgment selector interpreted the same property incompatibly. The modern CI
+leaf also requires fresh nonempty native XML from both original profiles, so
+Minecraft catching a startup error and returning zero cannot qualify the job.
+The original 33 leaves / 11 groups remain mandatory, with 131 critical steps.
+
+### Remaining qualification and excluded work
+
+Main remains `83018d47e24310c6add022f7ed8db5d2216584bb`. The combined version is
+development `0.6.0-alpha.5`; no release, installed build or managed-pack
+activation is claimed. Full same-attempt Powers acceptance and independent
+compatibility must identify this PR's actual synthetic merge, ordered parents
+and tree. Publication, native packaged qualification, Windows delivery and
+activation retain their separate requirements.
+
+Newer Monarch `ede91f40bbda38ca7887555afc0f3811ad2bad24`, compatibility recovery
+`dda87f8b52c15f5410ed842a95d3b958f1af840d`, Phase 7
+`f05ff0d53115be9cd526491c06e705353f5d5662` and full-city PR #262
+`165f2ab313e78fe2811d70081b2daea62486b7ca` are not included. Their independent
+branches and active work remain intact. The records below retain their original
+historical source and verification scope.
+
+## Historical integration sequence
+
 Started December 6, 2026 (Toronto). Preserve accepted alpha.4 main `83018d47e24310c6add022f7ed8db5d2216584bb`, including its food/Credits and native gameplay owners, and the original active pack pin. No main merge, release, or activation is implied.
 
 First development checkpoint: Monarch/NPC progression PR #242 at `4ae967c2d72f0db68938d8d6cb4f699caed622e5`, a direct descendant of accepted main; runtime and rendering qualification remains outstanding on the newer Frost/Iron refinements.

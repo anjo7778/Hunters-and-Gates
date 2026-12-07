@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -118,6 +119,81 @@ public final class LostCitiesUnloadDrainGameTests {
             field(CityGenerationCoordinator.class, "stopped").setBoolean(fixture.coordinator, true);
             helper.assertTrue(CityGenerationCoordinator.limitUnloadPass(fixture.level, original) == original,
                     "A stopped session keeps the native supplier instead of continuing to own shutdown work");
+        }
+        helper.succeed();
+    }
+
+    /** Declared stopped checkpoint, not a real stopServer invocation. The original
+     * worksite controls independently exercise the actual shutdown call site. */
+    @GameTest(template = "empty", timeoutTicks = 80, batch = BATCH)
+    @SuppressWarnings("unchecked")
+    public static void witnessedUnownedShutdownRetryPreservesItsNativeClaimUntilTaskPolling(GameTestHelper helper) throws Exception {
+        try (Fixture fixture = new Fixture(helper)) {
+            Field stopped = field(MinecraftServer.class, "stopped");
+            boolean originalStopped = stopped.getBoolean(fixture.server);
+            Set<ServerLevel> witnesses = (Set<ServerLevel>) field(CityGenerationCoordinator.class,
+                    "NATIVE_SHUTDOWN_RETRIES").get(null);
+            helper.assertTrue(!originalStopped && !witnesses.contains(fixture.level),
+                    "The logical stopped checkpoint starts without a stopped server or prior native retry witness");
+            BooleanSupplier unchanged = () -> true;
+            helper.assertTrue(CityGenerationCoordinator.limitUnloadPass(fixture.level, unchanged) == unchanged
+                            && CityGenerationCoordinator.limitObservedNativeShutdownPass(fixture.level, unchanged) == unchanged,
+                    "The ordinary unowned level keeps both original budget identities");
+            fixture.scheduleHeldUnload();
+            var saveFuture = fixture.holder.getSaveSyncFuture();
+            helper.assertTrue(saveFuture.isDone() && fixture.holder.getGenerationRefCount() == 1
+                            && !fixture.holder.isReadyForSaving() && !fixture.sessions.containsKey(fixture.level),
+                    "The real native holder has one live claim and its completed save future without a city session");
+            try {
+                stopped.setBoolean(fixture.server, true);
+                AtomicInteger unwitnessedCalls = new AtomicInteger();
+                BooleanSupplier unwitnessed = CityGenerationCoordinator.limitObservedNativeShutdownPass(fixture.level,
+                        () -> { unwitnessedCalls.incrementAndGet(); return true; });
+                for (int i = 0; i < 600; i++)
+                    helper.assertTrue(unwitnessed.getAsBoolean(),
+                            "Actual stopped state without a retry witness does not impose an unload allowance");
+                helper.assertTrue(unwitnessedCalls.get() == 600 && !witnesses.contains(fixture.level),
+                        "More than 512 original decisions remain unchanged before the native callback supplies the witness");
+
+                AtomicInteger firstCalls = new AtomicInteger();
+                fixture.unloadPass(guardedBudget(firstCalls));
+                helper.assertTrue(firstCalls.get() > 1 && firstCalls.get() <= 512
+                                && witnesses.contains(fixture.level) && !fixture.released.get()
+                                && fixture.holder.getGenerationRefCount() == 1 && !fixture.holder.isReadyForSaving()
+                                && fixture.holder.getSaveSyncFuture() == saveFuture && saveFuture.isDone()
+                                && fixture.unloads.size() == 1 && fixture.pending.get(fixture.key) == fixture.holder
+                                && !fixture.sessions.containsKey(fixture.level),
+                        "The first actual native retry bounds its own pass while preserving its callback, save future and generation claim");
+
+                Runnable retry = fixture.unloads.peek();
+                AtomicInteger falseCalls = new AtomicInteger();
+                fixture.unloadPass(() -> { falseCalls.incrementAndGet(); return false; });
+                helper.assertTrue(falseCalls.get() == 2 && fixture.unloads.peek() == retry
+                                && fixture.unloads.size() == 1 && fixture.holder.getGenerationRefCount() == 1
+                                && fixture.holder.getSaveSyncFuture() == saveFuture && !fixture.released.get(),
+                        "Both original native false budget decisions remain false without executing or replacing the preserved retry");
+
+                // unloadPass has restored all borrowed ChunkMap fields. The
+                // fallback now uses the real native executor outside its iterator.
+                int boundaries = 0;
+                while (!fixture.released.get() && boundaries++ < 64)
+                    CityGenerationCoordinator.pollObservedNativeShutdownTasks(fixture.server);
+                helper.assertTrue(fixture.released.get() && fixture.holder.getGenerationRefCount() == 0
+                                && fixture.holder.isReadyForSaving() && fixture.unloads.size() == 1
+                                && fixture.unloads.peek() == retry && fixture.pending.get(fixture.key) == fixture.holder
+                                && fixture.holder.getSaveSyncFuture() == saveFuture,
+                        "Only the original queued native task releases the claim, leaving the unload callback for its next native pass");
+                fixture.unloadPass(guardedBudget(new AtomicInteger()));
+                helper.assertTrue(fixture.unloads.isEmpty() && !fixture.pending.containsKey(fixture.key)
+                                && fixture.holder.getSaveSyncFuture() == saveFuture && saveFuture.isDone()
+                                && !fixture.sessions.containsKey(fixture.level),
+                        "Native readiness completes the original callback without a replacement future or generation owner");
+            } finally {
+                stopped.setBoolean(fixture.server, originalStopped);
+                // The precondition proved no prior witness. Remove only this
+                // fixture's level entry, never another level's native work.
+                witnesses.remove(fixture.level);
+            }
         }
         helper.succeed();
     }

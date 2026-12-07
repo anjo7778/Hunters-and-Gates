@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.integration.system.mixin",
+  "plugin": "com.huntersandgates.integration.system.mixin.SystemRouteMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SystemRouteAnchorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

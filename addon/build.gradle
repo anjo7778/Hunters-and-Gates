@@ -522,6 +522,7 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
             systemProperty 'huntersgates.slrSystemPresentation', slrSystemPresentation
+            systemProperty 'huntersgates.slrSystemOrderTrial', providers.gradleProperty('slrSystemOrderTrial').getOrElse('false')
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()

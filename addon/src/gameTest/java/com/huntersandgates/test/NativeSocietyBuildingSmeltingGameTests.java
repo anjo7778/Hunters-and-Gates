@@ -78,6 +78,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
         final GameTestHelper h;final Spec spec;final Mode mode;final NativeSocietyCityLifeGameTests.Fixture original;
         final ServerLevel level;final CityLifeState state;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final List<Map<String,Object>> trace=new ArrayList<>();final long setupStarted=System.nanoTime();
+        final List<Map<String,Object>> economyTrace=new ArrayList<>();Map<String,Object> previousEconomy;
         InfrastructurePlan plan;InfrastructurePlan.Facility source,target;List<DevelopmentBlueprint.Step> steps=List.of();
         CityLifeState.DevelopmentProject project;CityLifeState.Civilian worker;CityLifeState.Business company;CityLifeState.RepairJob repair;
         BarrelBlockEntity stock;ObservedFurnace furnace;TestHunters seller;Villager body;ItemEntity foreign;
@@ -109,6 +110,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
                 operate=raw("developmentWork",ServerLevel.class,CityLifeState.class,CityLifeState.DevelopmentProject.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,String.class);
                 present=Class.forName("com.huntersandgates.citylife.CityRepairCrew").getDeclaredMethod("present",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);present.setAccessible(true);
                 seller=TestHunters.unawakened(h);seller.player.setPos(Vec3.atBottomCenterOf(source.terminal().north(2)));level.addNewPlayer(seller.player);original.registerPlayer(seller.player);
+                observeEconomy("initial_registered_owners",true);
             }catch(Exception|Error failure){close();throw failure;}
         }
         private void admitDevelopment()throws Exception{
@@ -151,9 +153,22 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             original.active.put(level,saved);
         }
         void start(int budget){NativeFixtureReadiness.run(h,"building_smelt_"+mode.name().toLowerCase(Locale.ROOT)+"_"+key(spec.intermediate()),
-                ()->NativeFixtureReadiness.ready(level,chunks,source.groundY()+1)&&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())&&original.data.isWorldAgeInitialized(),
+                ()->{try{observeEconomy("readiness",false);return NativeFixtureReadiness.ready(level,chunks,source.groundY()+1)&&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())&&original.data.isWorldAgeInitialized()&&initialRestockReady();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
                 budget,()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);}
+        /** Let the original Society cursor finish its first real daily stock
+         * settlement before this component takes exact financial baselines.
+         * This only reads its checkpoint; no clock or restock is advanced. */
+        private boolean initialRestockReady()throws ReflectiveOperationException{
+            long cycle=CityLifeService.cycle(level.getServer());
+            for(var business:state.businesses()){
+                var property=state.property(business.facility());
+                if(property!=null&&Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(property.kind())
+                        &&(long)read(business,"lastRestockCycle")<cycle)return false;
+            }
+            return true;
+        }
         private void initialize()throws ReflectiveOperationException{
+            observeEconomy("before_financial_baseline",true);
             money=state.totalGold();treasury=state.publicBalance(source.countryId());outflow=state.externalOutflow();wallet=PlayerGuildFunds.balance(seller.player);
             escrow=project==null?0:project.escrow();gold=worker.gold();wages=company.totalWages();companyValue=providerValue();
             var inventory=seller.player.getInventory();for(int i=0;i<3;i++)h.assertTrue(inventory.getItem(i).isEmpty(),"Declared finite player input slots begin empty");
@@ -172,7 +187,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             h.assertTrue(level.addFreshEntity(body),"Only initial fixture setup chooses the body entrance pose");initialized=true;
         }
         private void step()throws ReflectiveOperationException{
-            if(closed)return;if(!initialized){initialize();return;}
+            if(closed)return;observeEconomy("ordinary_tick",false);if(!initialized){initialize();return;}
             h.assertTrue(level.getEntity(worker.id())==body&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&!body.isNoAi()&&!body.isNoGravity(),"Ordinary native AI, gravity and the same physical body remain active");
             double movement=body.position().distanceTo(previous);previous=body.position();walked+=movement;largestStep=Math.max(largestStep,movement);h.assertTrue(movement<=1.5,"Every post-spawn movement is a bounded native physics step");
             if(!joined){if(!body.onGround())return;started=level.getGameTime();joined=true;if(mode==Mode.OUTPUT_CALLBACK||mode==Mode.MACHINE_REPLACEMENT||mode==Mode.REPAIR_AUTHORITY)installCallback();
@@ -303,6 +318,17 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             values.put("expected_then_actual_provider_value",List.of(companyValue,providerValue()));
             return values;
         }
+        private void observeEconomy(String event,boolean force)throws ReflectiveOperationException{
+            var values=new LinkedHashMap<String,Object>();values.put("cycle",CityLifeService.cycle(level.getServer()));values.put("total_gold",state.totalGold());values.put("treasury",state.publicBalance(source.countryId()));values.put("external_outflow",state.externalOutflow());
+            var businesses=new ArrayList<Map<String,Object>>();
+            for(var business:state.businesses().stream().sorted(Comparator.comparing(CityLifeState.Business::facility)).toList()){
+                var row=new LinkedHashMap<String,Object>();row.put("facility",business.facility());var property=state.property(business.facility());row.put("kind",property==null?"absent":property.kind());
+                row.put("last_restock_cycle",read(business,"lastRestockCycle"));row.put("cash",business.cash());row.put("wages",business.totalWages());
+                var stock=new TreeMap<String,Object>();business.stock().forEach((good,count)->stock.put(good.name(),Map.of("count",count,"supplier_price",good.supplierPrice())));row.put("stock",stock);businesses.add(row);
+            }
+            values.put("businesses",businesses);
+            if(force||!values.equals(previousEconomy)){var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("observed",values);if(economyTrace.size()==256)economyTrace.removeFirst();economyTrace.add(row);previousEconomy=values;}
+        }
         private void capture(String event)throws ReflectiveOperationException{
             var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("body",body==null?List.of():List.of(body.getX(),body.getY(),body.getZ()));row.put("stock",describe(stock));row.put("machine",describe(furnace));row.put("cargo",cargo());row.put("cook_ticks",cookTicks);row.put("smelts",smelts);row.put("paid",paid);row.put("accounts",accounts());trace.add(row);
         }
@@ -311,7 +337,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             if(closed)return;closed=true;RuntimeException receiptFailure=null;
             try{var receipt=new LinkedHashMap<String,Object>();receipt.put("passed",passed);receipt.put("mode",mode.name());receipt.put("material",spec.id());receipt.put("paid_prefix",prefix);receipt.put("diagnostic",diagnostics());
                 receipt.put("scope","Explicit finite paid player inputs; original furnace native elapsed cooking and joined worker; declared current prefix or initial repair procurement component admission only. No natural source or full manufactured shop claim.");
-                receipt.put("paid",paid);receipt.put("started",started);receipt.put("native_cooking_ticks",cookTicks);receipt.put("native_smelts",smelts);receipt.put("native_fuel_observed",lit);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("callback_tick",callbackTick);receipt.put("nested_denied",nestedDenied);receipt.put("unavailable_reserved_output",unavailableReserved);receipt.put("foreign_item",foreign==null?Map.of():Map.of("uuid",foreign.getUUID().toString(),"present",level.getEntity(foreign.getUUID())==foreign,"stack",foreign.getItem().toString()));receipt.put("accounts",accounts());receipt.put("trace",trace);
+                receipt.put("paid",paid);receipt.put("started",started);receipt.put("native_cooking_ticks",cookTicks);receipt.put("native_smelts",smelts);receipt.put("native_fuel_observed",lit);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("callback_tick",callbackTick);receipt.put("nested_denied",nestedDenied);receipt.put("unavailable_reserved_output",unavailableReserved);receipt.put("foreign_item",foreign==null?Map.of():Map.of("uuid",foreign.getUUID().toString(),"present",level.getEntity(foreign.getUUID())==foreign,"stack",foreign.getItem().toString()));receipt.put("accounts",accounts());receipt.put("trace",trace);receipt.put("economy_trace",economyTrace);
                 var folder=java.nio.file.Path.of("development-journey-evidence");Files.createDirectories(folder);Files.writeString(folder.resolve("building-smelting-"+BuiltInRegistries.ITEM.getKey(spec.intermediate()).getPath()+"-"+mode.name().toLowerCase(Locale.ROOT)+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(receipt));
             }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve native building-smelting receipt",failure);if(passed)receiptFailure=new IllegalStateException("A completed native component requires its original receipt",failure);}
             finally{if(originalRecipes!=null)level.getServer().getRecipeManager().replaceRecipes(originalRecipes);if(body!=null)body.discard();if(foreign!=null)foreign.discard();if(seller!=null)seller.close();for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);original.close();}

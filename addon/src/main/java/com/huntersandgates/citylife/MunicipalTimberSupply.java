@@ -89,7 +89,24 @@ final class MunicipalTimberSupply {
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
         if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return null;
+        return taskWithStock(level,donor,MunicipalRawSupply.snapshot(stock));
+    }
+    /** Read-only exact shortfall, admitted only when those real ingots would
+     * unlock one tool and actionable native timber work for this reserve.
+     * Never consumes an item or presumes the upstream source owns it. */
+    static int ironNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
+        if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
+                ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return 0;
         var before=MunicipalRawSupply.snapshot(stock);
+        if(axeSlot(before)>=0||!missingWood(level,before))return 0;
+        int missing=3-MunicipalRawSupply.count(before,Items.IRON_INGOT);
+        if(missing<=0)return 0;
+        var prospective=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(prospective,new ItemStack(Items.IRON_INGOT,missing)))return 0;
+        var task=taskWithStock(level,donor,prospective);
+        return task!=null&&task.kind()==Kind.TOOL?missing:0;
+    }
+    private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before){
         if(!missingWood(level,before))return null;
         var root=MunicipalTimberYard.root(donor);
         if(!cellSafe(level,donor,root)||!level.getBlockState(root.below()).is(Blocks.DIRT))return null;

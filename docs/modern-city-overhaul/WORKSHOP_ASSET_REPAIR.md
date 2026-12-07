@@ -746,3 +746,53 @@ forestry, replenishment of donor iron/seed stock and combined acceptance
 remain unverified or incomplete. This is finite local tool manufacturing,
 not an autonomous iron delivery or tool-purchasing economy. Main, older
 branches, active Test Studio and existing saves remain untouched.
+
+## Finite local timber-tool iron delivery — successor review
+
+Stacked on exact PR #289 head `a65d99cdc90abacbf171dcb1c1e6b48d52e12a8f`.
+All 26 predecessor focused jobs were queued at inspection. Earlier
+#280 run 47931977076 had three passing exact cases (mixed-stock
+terminal manufacturing, original elapsed iron mining/cooking, and
+overlapping-damage deduplication). Those source-specific receipts do
+not qualify the later storage, timber, tool, or delivery changes.
+
+The existing emergency workshop storage claim may request ordinary
+iron ingots from a surviving same-city public government, shop or
+restaurant managed municipal repair locker. The exact designated
+timber supermarket, its original functioning crafting station and
+managed inventory are required. Finished replacement barrels, directly
+feasible barrel recipes and actionable local timber work keep priority.
+Only when the exact missing iron quantity (one to three) would unlock
+the complete finite native axe recipe and actual timber work may the
+engineer collect from a donor holding the entire current shortfall.
+Modified materials, private, locked, unloaded and protected lockers
+are excluded. The donor and demand are re-evaluated before each pickup.
+No source creates or smelts iron here.
+
+The existing original repair cargo now also recognizes one ordinary
+iron ingot for that exact single original barrel claim. No separate
+cargo ledger, added saved fields, new price, payment or timer. The
+frozen plan identifies the sole timber destination. The existing NPC
+travel owner carries one exact ingot per journey. Actual loaded
+attendance is required both for extraction and for deposit; only
+verified native inventory changes discharge custody. If a finished
+reserve or a usable local tool appears, the timber site cannot accept
+the ingredient, or the workshop is externally restored, the carried
+unused ingot returns to its original public owner. Previously delivered
+ingredients remain genuine public stock. The existing confirmed-death
+cargo owner remains authoritative. Delivery never counts as a paid
+building placement. Older binaries cannot understand this additional
+restricted cargo meaning.
+
+Two focused regressions cover insufficient and locked source stock,
+modified ingots, remote pickup/deposit denial, three finite individual
+transfers, saved donor/carrier identity, exact replacement axe
+manufacturing, external restoration, unavailable return stock and
+one-time return. These are declared native endpoints, not actual
+journey execution, sustained mining/forestry or crash-atomic proof.
+All previous 26 focused cases and full native gates remain required.
+No local Minecraft build or actual execution was available. The
+finite iron transfer is local, not regional freight, independent iron
+production, continuous stock replenishment or full autonomous
+reconstruction. Main, predecessor branches, Test Studio and existing
+player saves remain untouched.

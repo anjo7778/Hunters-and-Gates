@@ -320,7 +320,8 @@ public final class CityReconstruction {
             }
             if(MunicipalStorageRecovery.claim(job)&&facility.municipalWorkshopAssetRepair()){
                 rows.add(MunicipalStorageRecovery.cargo(job)?"One real public reserve barrel is in original engineer custody; awaiting physical installation or return."
-                        :"Waiting for real public reserve stock, finite native crafting or actual timber growth and an eligible engineer; no stock is generated.");
+                        :MunicipalStorageRecovery.ironCargo(job)?"One real public iron ingot is in the original engineer's custody; awaiting timber tool supply or physical return."
+                        :"Waiting for real public reserve stock, finite native crafting, finite local iron supplies or actual timber growth and an eligible engineer; no stock is generated.");
                 if(rows.size()>=8)break;continue;
             }
             String supportStatus=MunicipalRepairSelection.status(level,facility,job);

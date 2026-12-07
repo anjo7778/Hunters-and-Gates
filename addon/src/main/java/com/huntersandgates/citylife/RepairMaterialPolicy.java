@@ -69,6 +69,8 @@ final class RepairMaterialPolicy {
     }
     /** Restricted public reserve origin kinds; live policy and native stock checks remain separate. */
     static boolean reserveDonorKind(String kind){return kind!=null&&Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
+    /** Only the original storage recovery can carry these unpaid reserve items. */
+    static boolean reserveCargoItem(String item){return "minecraft:barrel".equals(item)||"minecraft:iron_ingot".equals(item);}
     private RepairMaterialPolicy(){}
     static long price(String item){return item==null?0:PRICES.getOrDefault(item,0L);}
     static String itemFor(String block){

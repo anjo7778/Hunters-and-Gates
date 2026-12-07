@@ -33,3 +33,15 @@ The component tests explicitly author source inventories and position a native w
 A missing admitted nearby stop or native path leaves the project pending. Supplier depletion, external material shortages, broken utilities, player construction and missing or injured workers also pause progress. Cargo retained by a deceased or permanently unavailable worker is not silently deleted or reassigned; a full carrier-recovery extension remains needed. Native chunk inventories and Society/infrastructure files are independent crash domains, so abrupt crash-atomic material recovery remains unqualified.
 
 Only this one already reserved original shop can be added. New land/roads, multiple projects, industry with autonomous raw-material replenishment, new households, district expansion, municipal sewage/waste and broader reconstruction remain incomplete. No main merge, release, managed-pack activation or Dev006 change is included.
+
+## Complete original shop qualification
+
+The unchanged full-shop journey subsequently passes at exact published
+`090fbc0813ffb1791ebacd7dce3d6643854a44f3`: 393 placements, 82 pickups,
+commissioning, funded restock and first actual sale in 20,542 of the original
+23,999 construction/use ticks. Its authored six-template street and finite
+finished stock remain explicit inputs. The native output, all eight movement
+components, original earlier failures and exact report hashes are recorded in
+`CITY_COMPLETION_INTEGRATION.md`. The original process restart remains a
+separate gate; this result does not close the upstream industry, regional
+supply or broader growth requirements above.

@@ -10,7 +10,21 @@ This continues the user-approved “Prioritize Gameplay Systems” work. The obj
 - PR218, the market/frontage review branches, Dev006 and player saves remain separately owned. No main merge, production release or activation is authorized before combined acceptance.
 - Existing dependency pins, native clocks, transport admission, payments, collision, worker identities and original mandatory tests remain authoritative.
 
-## Current acceptance checkpoint: candidate 15
+## Current combined navigation checkpoint
+
+The combined city candidate at published `090fbc0813ffb1791ebacd7dce3d6643854a44f3`
+passes the unchanged original full-shop journey: 393 paid placements, 82 actual
+pickups, commissioning, funded restock and first purchase, in 20,542 of the
+original 23,999 construction/use ticks. It also passes all eight targeted
+movement cases and all 1,049 JVM cases. The exact source, original report
+hashes, prior failures and acceptance limits are recorded in
+`CITY_COMPLETION_INTEGRATION.md`. The unfinished-development process restart
+is still running on that exact source; no restart result is claimed here.
+Later building-recipe and furnace-custody changes require their own actual
+compilation and native results. None of these results completes the broader
+original requirements listed at the end of this file.
+
+## Historical acceptance checkpoint: candidate 15
 
 Candidate 15 is local `89bfe2b898ebc045e163087e3ead0f95de9c8874`, tree `acaf9713750f824c7d9bbf26aa1c53c038c1824e`, published to draft PR241 as `bdb58b8d9fddec792c3fcbc8ac84d6bfdd3badb8`. Its full build, native/client compilation and runtime isolation passed. All **1,037 actual JVM cases across 249 suites** passed, with zero failures, errors or skips. The prepared restart manifest hashes 3,029 source files, 4,938 compiled files and all 15 locked runtime JARs; SHA-256 `038266f016b791b676a51f0a676e8c1933108553e74cebf7c28ab36e418dd7ef`.
 
@@ -168,7 +182,7 @@ original 200 gold and 45-gold daily wage. Preparation waits at most 24,000 real
 ticks for a fresh native cycle; the new construction/use segment is bounded
 at 23,999 ticks. These are authored inputs and a new coverage contract, not
 natural generation, upstream production or restart evidence. Compilation passed;
-native execution is recorded above and currently fails before completion. Unmatched original-owner monetary transfers
+native execution of those historical candidates is recorded above and failed before completion. The unchanged full-shop case later passes on the separately identified combined 090 source. Unmatched original-owner monetary transfers
 fail with retained receipts rather than being normalized away.
 
 1. Broader functional utility coverage through the existing population, property, economy and transport owners, with physical sources/connections, capacity, failures/restoration and finite autonomous upstream supply. The original requirements do not prescribe a particular pipe, generator or sewage simulation.

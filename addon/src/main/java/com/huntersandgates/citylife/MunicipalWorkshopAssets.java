@@ -96,7 +96,9 @@ final class MunicipalWorkshopAssets {
                 ||company==null||company!=state.business(source.id())||company.cash>=CityLifeState.MAX_MONEY
                 ||state.publicBalance(source.countryId())<1)return null;
         var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
-        var original=CityReconstruction.restore(record);var required=required(source,position,original);
+        var original=CityReconstruction.restore(record);
+        var required=MunicipalRepairSupply.waterReservoir(source,position)
+                ?MunicipalRepairSupply.requiredItem(source,position,original):required(source,position,original);
         return required!=null
                 &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
                 &&(MunicipalRepairSupply.prepare(level,state,source,position,original)!=null

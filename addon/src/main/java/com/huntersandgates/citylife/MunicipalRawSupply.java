@@ -38,6 +38,7 @@ final class MunicipalRawSupply {
     /** Transient attendance belongs to this exact saved project and work cell.
      * It never creates a second job, stock receipt, timer or material owner. */
     private record DevelopmentDemand(DevelopmentProject project,int cursor,int repairIndex){}
+    private record ReservoirDemand(UUID job,int cursor){}
     private static final WeakHashMap<ServerLevel,Mining> WORK=new WeakHashMap<>();
     private MunicipalRawSupply(){}
 
@@ -278,6 +279,16 @@ final class MunicipalRawSupply {
                         InfrastructurePlan.Facility source,Civilian worker){
         if(!assigned(level,state,d,source,worker))return false;
         return work(level,state,source,worker,d.job().id,task(level,state,source,d.item()));
+    }
+    /** Invoked only by the original local reservoir production duty after
+     * its exact current record, stock, worker and native attendance checks. */
+    static boolean workWorkshopReservoir(ServerLevel level,CityLifeState state,RepairJob job,
+                                         InfrastructurePlan.Facility source,Civilian worker,Task task){
+        if(state.reconstructionCommit||job==null||source==null||worker==null||task==null
+                ||!level.getServer().isSameThread()||state.repairs.get(job.id)!=job||job.complete()||job.writing
+                ||job.repairCargo!=null||!worker.id.equals(job.repairWorker)
+                ||!source.municipalWorkshopAssetRepair()||!source.id().equals(job.facility))return false;
+        return work(level,state,source,worker,new ReservoirDemand(job.id,job.cursor),task);
     }
     private static boolean work(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
                                 Civilian worker,Object demand,Task task){

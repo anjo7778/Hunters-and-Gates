@@ -132,6 +132,74 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedWorkshopReservoirCraftsItsOwnDryReplacement(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var tank=f.reservoirs.getFirst();var other=f.reservoirs.getLast();var job=damage(f,tank);var before=accounts(f);
+            var named=new ItemStack(Items.IRON_INGOT);named.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified iron"));
+            f.origin.setItem(0,new ItemStack(Items.IRON_INGOT,6));f.origin.setItem(2,named);
+            f.advance();f.duty();
+            h.assertTrue(job.cursor()==0&&job.repairWorker()==null&&job.repairCargo()==null
+                    &&count(f.origin,Items.CAULDRON)==0&&f.origin.getItem(0).getCount()==6
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&accounts(f).equals(before),
+                    "Six plain ingots and modified stock cannot manufacture a replacement reservoir");
+            f.origin.setItem(0,new ItemStack(Items.IRON_INGOT,14));
+            f.body.setPos(Vec3.atBottomCenterOf(f.source.entrance().offset(100,0,0)));f.advance();f.duty();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.cursor()==0
+                    &&count(f.origin,Items.CAULDRON)==0&&f.origin.getItem(0).getCount()==14&&accounts(f).equals(before),
+                    "A complete native recipe reserves the existing engineer without remote crafting");
+            f.at(f.source,bench(f.source));f.duty();
+            h.assertTrue(job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                    &&count(f.origin,Items.CAULDRON)==1&&count(f.origin,Items.IRON_INGOT)==8
+                    &&ItemStack.matches(f.origin.getItem(2),named)&&f.level.getBlockState(tank).isAir()
+                    &&accounts(f).equals(before),"One actual registered recipe consumes seven plain ingots with no work credit or payment");
+            job=f.checkpoint(job);f.duty();
+            h.assertTrue(count(f.origin,Items.CAULDRON)==1&&count(f.origin,Items.IRON_INGOT)==8
+                    &&accounts(f).equals(before),"Finished stock prevents repeated production after original Society decoding");
+            f.at(f.source,tank);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(tank).is(Blocks.CAULDRON)
+                    &&f.level.getBlockState(other).is(Blocks.WATER_CAULDRON)
+                    &&count(f.origin,Items.CAULDRON)==0&&count(f.origin,Items.IRON_INGOT)==8
+                    &&count(f.origin,Items.BUCKET)==0&&count(f.origin,Items.WATER_BUCKET)==0
+                    &&ItemStack.matches(f.origin.getItem(2),named),
+                    "The original paid repair consumes the actual vessel and restores it dry; no water is replayed or other reservoir consumed");
+            var paid=accounts(f);job=f.checkpoint(job);f.advance();f.duty();
+            h.assertTrue(job.complete()&&job.restored()==1&&accounts(f).equals(paid)
+                    &&count(f.origin,Items.CAULDRON)==0&&count(f.origin,Items.IRON_INGOT)==8,
+                    "Completed source recovery cannot replay stock or money");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void destroyedWorkshopReservoirUsesOriginalNativeFurnaceForMissingIron(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var tank=f.reservoirs.getFirst();var job=damage(f,tank);var before=accounts(f);
+            var point=MunicipalOreYard.furnace(f.source);var furnace=(FurnaceBlockEntity)f.level.getBlockEntity(point);
+            f.origin.setItem(0,new ItemStack(Items.IRON_INGOT,6));
+            f.origin.setItem(1,new ItemStack(Items.RAW_IRON));f.origin.setItem(2,new ItemStack(Items.COAL));
+            f.body.setPos(Vec3.atBottomCenterOf(f.source.entrance().offset(100,0,0)));f.advance();f.duty();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.cursor()==0&&furnace.isEmpty()
+                    &&count(f.origin,Items.RAW_IRON)==1&&count(f.origin,Items.COAL)==1
+                    &&count(f.origin,Items.CAULDRON)==0&&accounts(f).equals(before),
+                    "Missing iron admits the original finite upstream duty but no remote furnace loading");
+            f.at(f.source,point);f.duty();
+            h.assertTrue(job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                    &&furnace.getItem(0).is(Items.RAW_IRON)&&furnace.getItem(0).getCount()==1
+                    &&furnace.getItem(1).is(Items.COAL)&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty()
+                    &&count(f.origin,Items.RAW_IRON)==0&&count(f.origin,Items.COAL)==0
+                    &&count(f.origin,Items.IRON_INGOT)==6&&count(f.origin,Items.CAULDRON)==0&&accounts(f).equals(before),
+                    "Actual local engineer attendance moves one finite raw iron and coal into the native machine, not a minted ingot");
+            // One explicitly declared native callback observes the cooking start.
+            // Elapsed native cooking remains covered by the independent original case.
+            FurnaceBlockEntity.serverTick(f.level,point,f.level.getBlockState(point),furnace);
+            var process=furnace.saveWithoutMetadata(f.level.registryAccess());f.duty();f.advance();
+            h.assertTrue(process.getInt("BurnTime")>0&&process.getInt("CookTime")>0&&furnace.getItem(2).isEmpty()
+                    &&job.cursor()==0&&job.restored()==0&&f.level.getBlockState(tank).isAir()
+                    &&count(f.origin,Items.IRON_INGOT)==6&&count(f.origin,Items.CAULDRON)==0&&accounts(f).equals(before),
+                    "Native process is underway; repeated repair duties cannot bypass actual cooking or settle reconstruction");
+        }h.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void furnaceRepairDoesNotReplayDestroyedInventoryFuelOrCooking(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){

@@ -323,8 +323,11 @@ public final class CityReconstruction {
             if(MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,facility))
                 rows.add(job.repairWorker==null?"Replacement hardware recipe ready; waiting for an eligible local engineer."
                         :"Replacement hardware recipe ready; assigned engineer must attend the original workshop work point (stock locker for a missing bench).");
-            else rows.add(facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
-                    job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
+            else {
+                var upstream=MunicipalRepairProduction.workshopRawStatus(level,state,job,facility);
+                rows.add(upstream!=null?upstream:facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
+                        job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
+            }
             if(rows.size()>=8)break;
         }
         return rows.stream().limit(8).toList();

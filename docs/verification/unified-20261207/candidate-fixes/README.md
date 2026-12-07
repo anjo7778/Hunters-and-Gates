@@ -1,5 +1,44 @@
 # Alpha.5 correction evidence — December 7, 2026
 
+## Latest reviewed corrections
+
+The executable source most recently compiled is
+`852e286d8b587218edfb742700628d8f7560bed6`, identical tree
+`9be89dc6fb9ac86a0b80403ed23bc6865c3488c0` to uploaded source
+`b0febdfd4c2bf86de0990a02168f73bf17d1b224`.
+The [ordered source mapping](reviewed-client-source-equivalence.json) preserves
+local execution identities and the exact uploaded trees and parents. The final
+PR head additionally contains these evidence records; it requires fresh complete
+qualification. Nothing in this directory publishes or activates alpha.5.
+
+- [Explicit equipment-catalog types](equipment-catalog-type-witness.md) resolve
+  the reported Java inference error without changing any of the 393 entries.
+  Forced compilation passed in the failing preview profile.
+- [Local rail support recovery](rail-support-recovery.json) returns the original
+  passenger through ordinary crouch/forward input onto its actually overlapping
+  support platform. [Bounded passive history](rail-observation-retention.json)
+  survives the existing watchdog report path. Client compilation and all 15
+  focused history tests passed; complete native journeys remain required.
+- [NPC caster renderer correction](npc-caster-renderer-correction.json) verifies
+  the exact weighted renderer introduced by merged NPC locomotion, including a
+  real current draw and finite native matrices. The old vanilla-only predicate
+  was incompatible with that renderer. The original full-pack client profile
+  compiles; corrected rendered acceptance remains pending.
+- [Iron counter evidence](iron-counter-f1-unreproduced.json) preserves a hosted
+  failure that did not reproduce in one unchanged focused run. The next failure
+  retains its existing bounded timeline; no gameplay repair is claimed.
+- [Native AI workload evidence](native-budget-workload-observation.md) preserves
+  a separate hosted invariant failure and one unchanged focused pass. A bounded
+  failure-only XML detail identifies the actual failed body and condition on a
+  future occurrence; its cause remains unresolved.
+
+All original acceptance groups, gameplay and payment assertions, clock rules and
+deadlines remain. One new complete same-attempt 35-leaf / 12-group / 141-step
+result, independent compatibility and packaged qualification are still required.
+Passing pieces from older attempts do not qualify this source.
+
+## Earlier candidate evidence
+
 These records describe individual local executions and diagnosis of the first
 hosted candidate. **They do not qualify a release or activate the managed pack.**
 The corrected executable source is

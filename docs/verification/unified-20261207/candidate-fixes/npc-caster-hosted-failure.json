@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "Original hosted leaf failed; reviewed correction proposed, not yet compiled or rendered",
+  "audited_at": "2026-12-07T22:11:12.243403+00:00",
+  "pull_request": 275,
+  "head": "f1da3c97f5654db0fe3d074263a22a08d420732b",
+  "base": "2c716afdf7c887dd8d38ea3ef60827b4fd94d7eb",
+  "synthetic_commit": "a02ad9f2d08c226729fe9a104ad409bc385e3271",
+  "tree": "e2063fb7f05b69accbfc84d0006022ccfe236a56",
+  "equivalent_local_source": "3981fe83919483638efc0406c1594667eaa3f97e",
+  "workflow_run": 47917725329,
+  "attempt": 1,
+  "job": 146972127938,
+  "artifact_id": 16106493664,
+  "artifact_bytes": 102621910,
+  "artifact_sha256": "513e42538f5161a01dfbe29c3dd59b08487950c3ebd55e584a006b23f54fedc3",
+  "result_bytes": 1736125,
+  "result_sha256": "2f5757558c3eff69f4217b1a835a75a1872f29ec8f0702a3ede375268a98c526",
+  "error": "java.lang.IllegalStateException: Timed out: actual native NPC caster gesture screenshot; screen=none",
+  "current_step": "actual native NPC caster gesture screenshot",
+  "completed_screenshots": 521,
+  "completed_preconditions": [
+    "prepare managed native NPC combat fixture",
+    "arm actual native hunter caster motion",
+    "arm native NPC blaster framebuffer capture",
+    "give native NPC its hostile target",
+    "native NPC casts through existing combat AI",
+    "native NPC blaster rendered screenshot"
+  ],
+  "native_npc_beam_capture": {
+    "gui_hidden": false,
+    "construct_uuid": "6b4190b5-9f3c-46a1-a718-41bcee0abeb7",
+    "client_actor_scale": 1.0,
+    "soul_state_marker": false,
+    "width": 960,
+    "sha256": "a881915591706d4eb43f54391cd1b0a30d1604f8601205040ae19d286e7628e5",
+    "charge_ticks": 24,
+    "construct_kind": 2,
+    "beam_length": 24.0,
+    "construct_age": 25,
+    "render_frame": 18230,
+    "viewpoint": "test-only oblique viewport; player aim unchanged",
+    "actor": "managed_native_npc",
+    "filename": "npc_gaster_blaster.png",
+    "height": 540,
+    "sampled_colors": 424,
+    "world_frame": 18007
+  },
+  "missing_capture": "probe_gaster_blaster_native_hunter_cast",
+  "missing_probe_has_failure_draw_diagnostics": false,
+  "source_finding": "Merged native NPC locomotion registers an exact Hunter BIPED patch/weighted renderer. That native path cancels the vanilla living render and SansCastClient.pose skips its vanilla arm path, while SansCastClient.nativeDraw records epicfight_native. The older NPC predicate demands native_humanoid, excluding the current installed path. A separate missing client/render readiness prerequisite permits an early cue to arrive before the actor; the artifact does not establish that race occurred.",
+  "independent_review": "Integration confirmed pinned EF RenderEngine cancels vanilla Pre after the patched render and inspected original SLR HunterRenderer inheritance. The ordinary armed-frame callback executes before other framebuffer captures, so no serial screenshot-wait blockage was found.",
+  "source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansCastMotions.java",
+      "source_sha256": "9b0512d3a7e93ee6a45743fc4733097f1c98ff3efa067bdb7aca9145bbc8620a",
+      "accepted_main_present": true,
+      "accepted_main_identical": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java",
+      "source_sha256": "108952dbecfa7fb4e8503b9f379cd3f2fad4e1ec0b91fc95befdc6aabaaca306",
+      "accepted_main_present": true,
+      "accepted_main_identical": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeSocietyClientProbe.java",
+      "source_sha256": "22fcd0784b9fc78b6d1f50ce4c88f84e064c36416b39027b6fbfd73269a91823",
+      "accepted_main_present": true,
+      "accepted_main_identical": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/epic/NativeNpcLocomotionClient.java",
+      "source_sha256": "990d76dcf74159c445ba0323d10c7b6453d5147bbc729d8190ef56db92159b67",
+      "accepted_main_present": false,
+      "accepted_main_identical": false
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/epic/NativeHumanLocomotionRenderer.java",
+      "source_sha256": "e8549ad9abd74aa87965bd3c03886d17ab59e5b3fbf727a3863533c2fcf1ab57",
+      "accepted_main_present": false,
+      "accepted_main_identical": false
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/integration/epic/NativeHumanLocomotionPatch.java",
+      "source_sha256": "53651392ea48f1de856b65e0578fe9acd16a1a1cbe56fb95f579000098a1fd54",
+      "accepted_main_present": false,
+      "accepted_main_identical": false
+    }
+  ],
+  "proposed_patch": {
+    "path": "npc-caster-readiness-patch/npc-caster-readiness.patch",
+    "sha256": "789dd3adaa3529684e37e15175659ae9f5713869d0259bd39b82cf2600667fcb",
+    "base": "2bcff35e5129a632c69881ff2474d17e395221fb",
+    "scope": "Test-only exact original Hunter/current installed EF render readiness before existing startCombat, actual finite matrices and same-generation hand motion, original source/current-frame/arm/other-parts checks, bounded passive failure observations. No production replay, native timing, AI/physics/payment or deadline adjustment.",
+    "previous_reviewed_sha256": "8816ca1e0423be127e8ab9095641fb2c96dff421ff073d946eb3d8396a6f91cd",
+    "final_refinements": "RenderFrame.Pre invalidates only the current-frame completion marker; retained completed details remain historical. A bound body is validated by entity ID, UUID, world and liveness without rescanning or replacement. Pinned NeoForge 21.1.259 runs client ticks before RenderFrame.Pre, then GameRenderer.render and RenderFrame.Post, so the existing pre-start readiness tick can observe the preceding completed draw."
+  },
+  "qualification": "Corrected-source compilation and complete rendered acceptance remain pending. The actual failed artifact did not retain a lastDraw record, so the precise historical cue/pose rejection is not asserted."
+}

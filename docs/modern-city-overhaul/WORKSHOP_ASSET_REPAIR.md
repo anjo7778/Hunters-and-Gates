@@ -651,3 +651,60 @@ journeys or crash-atomic persistence. No local compilation or native
 execution was available. No autonomous lumber harvesting, continual
 reserve stocking, cross-city freight or full-city recovery is claimed.
 Main, active pack, predecessor branches and existing saves are untouched.
+
+## Demand-driven native timber courtyard — successor review
+
+Stacked on exact PR #285 head `23cb31d13e64dd9de14df82f57e4541b37d8e8e0`.
+All twenty-two predecessor focused jobs were queued at inspection. No
+new baseline qualification is implied.
+
+The existing fresh-authorized asset cohort may select one original
+supermarket for a dedicated versioned native oak courtyard. Its reserved
+footprint, road, rooms, utility endpoints and managed repair locker remain
+the same. Only the selected new supermarket template changes: an eleven
+by eleven light-transmitting courtyard with a height-eight glass cap
+limits oversized native tree features, and an actual dirt root and planted
+oak sapling provide the initial growth input. An ordinary iron axe and one
+spare ordinary oak sapling are issued once in its original native locker
+during fresh chunk generation, under the original chunk proof. No old
+saved template is retrofitted or reseeded. The three new explicit template
+identities preserve their prior structural, development or housing lineage.
+The existing saved-plan owner retains the actual identity and fingerprint.
+
+Finished government and other public reserves and already-feasible barrel
+recipes retain priority. Only the current original recorded missing workshop
+locker may request timber from that same enrolled public supermarket,
+with its actual intact crafting station and managed public stock. A bounded
+detached recipe check must show that at most three additional actual oak
+logs could complete one current reserve barrel; no speculative unrelated
+harvest is admitted. Native block-work rules, loaded protected site checks,
+real engineer attendance, exact stock axe and the existing elapsed work
+cadence apply. The bounded native plot, actual block and registered block
+loot own the harvested material. An ordinary tool loses durability per
+harvest; no log is regenerated on a timer or by disaster reconstruction.
+If seed stock is empty, actual nonpersistent native oak leaves can supply
+native loot; a seed is not guaranteed. Replanting uses one actual ordinary
+sapling from the original stock and the existing guarded native placement.
+Normal native growth and leaf decay remain authoritative. No fake
+random-tick invocation, forced growth, replacement cargo owner or new
+saved labor receipt is introduced.
+
+This is reactive production for the current storage recovery only. A
+missing axe, lost seed supply, damaged cap, absent native growth, high or
+inaccessible branches, occupied site, exhausted resources or unavailable
+engineer can still hold work. Replanting is demand-driven, not continuous
+forestry maintenance. No tool replenishment, arbitrary landscape cutting,
+unbounded timber collection, full-city harvesting, regional freight or
+guaranteed self-sustaining production is claimed.
+
+Three additive focused cases cover exact fresh/old saved policy round-trip,
+actual one-seed native placement without invented timber, modified tool and
+missing-cap refusal, eighty same-tick duties without progress, and exclusion
+of native plant damage from original building repairs. They use declared
+native endpoints and declared plant inputs. They do not prove the generated
+tree's successful natural growth, elapsed positive extraction, full traveled
+repair, repeated natural harvest/replant cycles, commissioning inventory
+execution, crash atomicity or new-process restart. All twenty-two
+predecessor cases remain required. No local build or native execution was
+available; compilation and actual qualification remain pending. Main,
+predecessor branches, the active pack and existing player saves are untouched.

@@ -48,7 +48,11 @@ public final class CityReconstruction {
             if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)continue;
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
-            BlockState previous=level.getBlockState(pos);if(previous.isAir()||!previous.getFluidState().isEmpty()
+            BlockState previous=level.getBlockState(pos);
+            // Native timber is a renewable resource, not original paid
+            // building material. A disaster must never regenerate its loot.
+            if(com.huntersandgates.city.infrastructure.MunicipalTimberYard.resource(facility,pos,previous))continue;
+            if(previous.isAir()||!previous.getFluidState().isEmpty()
                     ||previous.hasBlockEntity()&&!MunicipalWorkshopAssets.recordable(level,state,facility,pos,previous))continue;
             if(MunicipalWorkshopAssets.cell(facility,pos)&&!MunicipalWorkshopAssets.recordable(level,state,facility,pos,previous))continue;
             var structural=MunicipalRepairSupply.structuralCell(facility,pos);
@@ -315,8 +319,8 @@ public final class CityReconstruction {
                 continue;
             }
             if(MunicipalStorageRecovery.claim(job)&&facility.municipalWorkshopAssetRepair()){
-                rows.add(MunicipalStorageRecovery.cargo(job)?"One real civic reserve barrel is in original engineer custody; awaiting physical installation or return."
-                        :"Waiting for one real civic reserve barrel and eligible engineer; no stock is generated.");
+                rows.add(MunicipalStorageRecovery.cargo(job)?"One real public reserve barrel is in original engineer custody; awaiting physical installation or return."
+                        :"Waiting for real public reserve stock, finite native crafting or actual timber growth and an eligible engineer; no stock is generated.");
                 if(rows.size()>=8)break;continue;
             }
             String supportStatus=MunicipalRepairSelection.status(level,facility,job);

@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.city.infrastructure.MunicipalOreYard;
+import com.huntersandgates.city.infrastructure.MunicipalTimberYard;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.citylife.CityReconstruction;
 import com.huntersandgates.citylife.MunicipalRepairSupply;
@@ -564,6 +565,74 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void timberReservePlantsOneRealSeedAndWaitsForNativeGrowth(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var before=accounts(f);
+            f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.IRON_AXE));
+            var modified=new ItemStack(Items.OAK_SAPLING);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified seed"));
+            stock.setItem(2,modified);f.advance();
+            h.assertTrue(job.repairWorker()==null&&f.level.getBlockState(root).isAir()
+                    &&ItemStack.matches(stock.getItem(2),modified)&&accounts(f).equals(before),
+                    "No ordinary finite seed means no autonomous planting assignment");
+            stock.setItem(1,new ItemStack(Items.OAK_SAPLING));f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null&&f.level.getBlockState(root).isAir(),
+                    "The pending original loss reserves an existing engineer for an actual seed");
+            f.at(retail,root);f.body.setPos(Vec3.atBottomCenterOf(retail.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(f.level.getBlockState(root).isAir()&&stock.getItem(1).getCount()==1&&accounts(f).equals(before),
+                    "A logical location does not substitute for native planting attendance");
+            f.at(retail,root);f.duty();
+            h.assertTrue(f.level.getBlockState(root).is(Blocks.OAK_SAPLING)
+                    &&stock.getItem(1).isEmpty()&&ItemStack.matches(stock.getItem(2),modified)
+                    &&stock.getItem(0).getDamageValue()==0&&count(stock,Items.OAK_LOG)==0
+                    &&count(stock,Items.BARREL)==0&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "The original native writer consumes exactly one ordinary seed and places a real sapling, without creating wood or paying work");
+            CityReconstruction.observe(f.level,List.of(root));f.advance();f.duty();
+            h.assertTrue(f.state.repairs().size()==1&&!job.complete()&&job.restored()==0
+                    &&f.level.getBlockState(root).is(Blocks.OAK_SAPLING)
+                    &&count(stock,Items.OAK_LOG)==0&&ItemStack.matches(stock.getItem(2),modified)&&accounts(f).equals(before),
+                    "The sapling is not a reconstructable building asset; native growth must occur before timber becomes available");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void timberReserveRequiresActualToolCapAndElapsedAttendance(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var before=accounts(f);
+            // A declared native log is the positive input for the cadence
+            // control, not proof of a naturally grown tree.
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            stock.setItem(1,new ItemStack(Items.OAK_SAPLING));
+            var modified=new ItemStack(Items.IRON_AXE);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified axe"));
+            stock.setItem(0,modified);f.advance();
+            h.assertTrue(job.repairWorker()==null&&ItemStack.matches(stock.getItem(0),modified)&&accounts(f).equals(before),
+                    "A modified axe is not the ordinary finite public stock tool");
+            stock.setItem(0,new ItemStack(Items.IRON_AXE));
+            var cap=new BlockPos(root.getX(),retail.groundY()+MunicipalTimberYard.CAP,root.getZ());
+            f.level.setBlock(cap,Blocks.AIR.defaultBlockState(),18);f.advance();
+            h.assertTrue(job.repairWorker()==null&&f.level.getBlockState(root).is(Blocks.OAK_LOG),
+                    "A damaged native growth cap cannot admit bounded timber harvesting");
+            f.level.setBlock(cap,Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(),18);f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null,
+                    "An actual bounded log and ordinary axe admit the original existing engineer");
+            f.at(retail,root);
+            long tick=f.level.getGameTime();
+            for(int i=0;i<80;i++)f.duty();
+            h.assertTrue(f.level.getGameTime()==tick&&f.level.getBlockState(root).is(Blocks.OAK_LOG)
+                    &&stock.getItem(0).getDamageValue()==0&&count(stock,Items.OAK_LOG)==0
+                    &&count(stock,Items.BARREL)==0&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "Repeating a duty eighty times in the same native tick grants no harvest, tool wear, cargo or payment");
+            CityReconstruction.observe(f.level,List.of(root,root));
+            h.assertTrue(f.state.repairs().size()==1&&!job.complete(),
+                    "Repeated damage observations cannot turn the native timber into a building repair or free resource");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void finishedGovernmentReserveWinsOverRetailRecipe(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var locker=MunicipalRepairSupply.locker(f.source);var job=damage(f,locker);var before=accounts(f);
@@ -1045,6 +1114,32 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         try{
             author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());return f;
         }catch(Exception|Error failure){f.close();throw failure;}
+    }
+    private static NativeSocietyMunicipalWaterReturnGameTests.Fixture timberFixture(GameTestHelper h)throws Exception{
+        var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,true);
+        try{author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());return f;}
+        catch(Exception|Error failure){f.close();throw failure;}
+    }
+    private static InfrastructurePlan.Facility timberRetail(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
+        return f.plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalTimberSupplier).findFirst().orElseThrow();
+    }
+    private static BarrelBlockEntity prepareTimberPlot(GameTestHelper h,NativeSocietyMunicipalWaterReturnGameTests.Fixture f,
+                                                       InfrastructurePlan.Facility retail){
+        var b=retail.footprint();var donor=MunicipalRepairSupply.locker(retail);
+        var table=new BlockPos(b.minX()+8,retail.groundY()+1,b.maxZ()-4);
+        f.level.setBlock(donor,ModernFacilityTemplates.block(retail,donor.getX(),donor.getY(),donor.getZ()),18);
+        f.level.setBlock(table,ModernFacilityTemplates.block(retail,table.getX(),table.getY(),table.getZ()),18);
+        for(int x=MunicipalTimberYard.MIN_X;x<=MunicipalTimberYard.MAX_X;x++)
+            for(int z=MunicipalTimberYard.MIN_Z;z<=MunicipalTimberYard.MAX_Z;z++)
+                for(int y=retail.groundY();y<=retail.groundY()+MunicipalTimberYard.CAP;y++){
+                    var pos=new BlockPos(b.minX()+x,y,b.minZ()+z);
+                    f.level.setBlock(pos,ModernFacilityTemplates.block(retail,pos.getX(),pos.getY(),pos.getZ()),18);
+                }
+        var stock=(BarrelBlockEntity)f.level.getBlockEntity(donor);
+        h.assertTrue(stock!=null&&stock.isEmpty()&&f.destination.isEmpty()
+                &&f.level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING),
+                "The declared native timber component uses independent stock and ordinary NPC block-work rules");
+        return stock;
     }
     private static BlockPos bench(InfrastructurePlan.Facility source){
         return new BlockPos(source.footprint().minX()+9,source.groundY()+1,source.footprint().maxZ()-4);

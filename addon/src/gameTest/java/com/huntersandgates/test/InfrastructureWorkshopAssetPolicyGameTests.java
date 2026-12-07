@@ -31,8 +31,8 @@ public final class InfrastructureWorkshopAssetPolicyGameTests {
         var absent=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),false,false,false);
         var finite=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),true);
         var rain=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),true,true,true);
-        // This is the same planner chain selected by InfrastructureServer's
-        // actual freshAuthorized branch, before its ordinary road admission.
+        // The original asset-only enrollment remains a separate frozen
+        // capability, before the newer fresh timber courtyard selection.
         var fresh=rain.withWorkshopAssetRepair();
         h.assertTrue(absent.withWorkshopAssetRepair().fingerprint().equals(absent.fingerprint())
                 &&finite.withWorkshopAssetRepair().fingerprint().equals(finite.fingerprint())
@@ -74,6 +74,41 @@ public final class InfrastructureWorkshopAssetPolicyGameTests {
                 h.assertTrue(reopened.fingerprint().equals(original.fingerprint())&&reopened.facilities().equals(original.facilities()),
                         "Reopening retains the saved policy and fingerprint regardless of a current fresh selection");
             }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=160)
+    public static void freshTimberCourtyardPreservesOldNativePolicies(GameTestHelper h){
+        long seed=9;var countries=CountryModel.generate(seed,new CountryConfig(1,4096,0));
+        var terrain=CityTerrainSurvey.survey(seed,countries,(x,z)->new CityTerrainSurvey.Heights(72,72));
+        var cities=CitySitePlan.of(seed,terrain.countries());var roads=RoadNetworkPlan.create(seed,terrain.countries(),cities,terrain);
+        var original=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),true,true,true).withWorkshopAssetRepair();
+        var fresh=original.withEmergencyTimber();
+        var timber=fresh.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalTimberSupplier).findFirst().orElseThrow();
+        var old=original.facility(timber.id()).orElseThrow();
+        h.assertTrue(fresh.withEmergencyTimber().fingerprint().equals(fresh.fingerprint())
+                &&fresh.repairSupplier().equals(original.repairSupplier())
+                &&fresh.geometryFingerprint().equals(original.geometryFingerprint())&&fresh.roadFingerprint().equals(original.roadFingerprint())
+                &&fresh.facilities().size()==original.facilities().size()
+                &&fresh.facilities().stream().filter(f->!f.equals(original.facility(f.id()).orElseThrow())).count()==1
+                &&old.footprint().equals(timber.footprint())&&old.rooms().equals(timber.rooms())
+                &&old.municipalHousingPilot()==timber.municipalHousingPilot()&&timber.municipalStructuralRepairPilot(),
+                "Exactly one existing original supermarket changes policy; land and utility/development lineage are unchanged");
+        var root=com.huntersandgates.city.infrastructure.MunicipalTimberYard.root(timber);
+        var stock=com.huntersandgates.city.infrastructure.MunicipalTimberYard.stock(timber);
+        h.assertTrue(ModernFacilityTemplates.block(timber,root.getX(),root.getY(),root.getZ()).is(net.minecraft.world.level.block.Blocks.OAK_SAPLING)
+                &&ModernFacilityTemplates.block(timber,root.getX(),root.getY()-1,root.getZ()).is(net.minecraft.world.level.block.Blocks.DIRT)
+                &&ModernFacilityTemplates.block(timber,root.getX(),timber.groundY()+8,root.getZ()).is(net.minecraft.world.level.block.Blocks.LIGHT_BLUE_STAINED_GLASS)
+                &&ModernFacilityTemplates.block(timber,stock.getX(),stock.getY(),stock.getZ()).is(net.minecraft.world.level.block.Blocks.BARREL),
+                "Only native planted sapling, soil and transparent cap are authored; original stock owner survives");
+        for(var plan:List.of(original,fresh)){
+            var tag=InfrastructureSavedData.create(plan).save(new CompoundTag(),h.getLevel().registryAccess());
+            var saved=InfrastructureSavedData.load(tag,h.getLevel().registryAccess());
+            h.assertTrue(saved.healthy()&&tag.equals(saved.save(new CompoundTag(),h.getLevel().registryAccess()))
+                    &&original.withSavedTemplatePolicies(saved.plan()).fingerprint().equals(plan.fingerprint())
+                    &&fresh.withSavedTemplatePolicies(saved.plan()).fingerprint().equals(plan.fingerprint()),
+                    "Old and new saved plans retain their exact geometry policy and fingerprint on reopen");
         }
         h.succeed();
     }

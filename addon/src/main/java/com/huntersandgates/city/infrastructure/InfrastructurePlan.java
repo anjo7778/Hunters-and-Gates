@@ -30,6 +30,20 @@ public final class InfrastructurePlan {
     public static final String WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_water_supplier";
     public static final String RAIN_WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_water_supplier";
     public static final String WORKSHOP_ASSET_TEMPLATE_POLICY="modern_furnished_v5_workshop_assets";
+    public static final String TIMBER_STRUCTURAL_TEMPLATE_POLICY="modern_furnished_v6_structural_timber";
+    public static final String TIMBER_DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v6_development_timber";
+    public static final String TIMBER_HOUSING_TEMPLATE_POLICY="modern_furnished_v6_housing_timber";
+    private static String utilityLineage(String policy){
+        return switch(policy){
+            case TIMBER_STRUCTURAL_TEMPLATE_POLICY->STRUCTURAL_REPAIR_TEMPLATE_POLICY;
+            case TIMBER_DEVELOPMENT_TEMPLATE_POLICY->DEVELOPMENT_TEMPLATE_POLICY;
+            case TIMBER_HOUSING_TEMPLATE_POLICY->HOUSING_TEMPLATE_POLICY;
+            default->policy;
+        };
+    }
+    private static boolean timberPolicy(String policy){
+        return policy!=null&&!policy.equals(utilityLineage(policy));
+    }
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -62,6 +76,8 @@ public final class InfrastructurePlan {
                         ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
                         ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||timberPolicy(templateId)&&kind==FacilityKind.SUPERMARKET
+                        &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||HOUSING_TEMPLATE_POLICY.equals(templateId)&&(MunicipalPowerFixtures.supported(kind)||kind==FacilityKind.HOUSE&&id.endsWith("/0"))
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
@@ -78,8 +94,10 @@ public final class InfrastructurePlan {
         public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
         public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
         public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId)||municipalStructuralRepairPilot();}
-        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)||municipalHousingPilot();}
-        public boolean municipalHousingPilot(){return HOUSING_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(utilityLineage(templateId))
+                ||DEVELOPMENT_TEMPLATE_POLICY.equals(utilityLineage(templateId))||municipalHousingPilot();}
+        public boolean municipalHousingPilot(){return HOUSING_TEMPLATE_POLICY.equals(utilityLineage(templateId));}
+        public boolean municipalTimberSupplier(){return kind==FacilityKind.SUPERMARKET&&timberPolicy(templateId);}
         public boolean municipalHousingLot(){return municipalHousingPilot()&&kind==FacilityKind.HOUSE;}
         public boolean municipalDevelopmentLot(){return (DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)||municipalHousingPilot())&&kind==FacilityKind.SHOP||municipalHousingLot();}
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
@@ -163,7 +181,7 @@ public final class InfrastructurePlan {
                     ||powerFacilities.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).count()!=1
                     ||powerFacilities.stream().map(Facility::kind).distinct().count()!=powerFacilities.size()
                     ||powerFacilities.stream().map(Facility::site).distinct().count()!=1
-                    ||powerFacilities.stream().map(Facility::templateId).distinct().count()!=1)
+                    ||powerFacilities.stream().map(f->utilityLineage(f.templateId())).distinct().count()!=1)
                 throw new IllegalArgumentException("Invalid municipal power pilot group");
         }
         var suppliers=this.facilities.stream().filter(Facility::municipalRepairSupplier).toList();
@@ -171,6 +189,9 @@ public final class InfrastructurePlan {
         if(suppliers.size()!=(procurement?1:0)||procurement&&!suppliers.getFirst().site().equals(powerFacilities.getFirst().site()))
             throw new IllegalArgumentException("Invalid municipal repair supplier reservation");
         repairSupplier=procurement?suppliers.getFirst():null;
+        if(powerFacilities.stream().anyMatch(Facility::municipalTimberSupplier)
+                &&(repairSupplier==null||!repairSupplier.municipalWorkshopAssetRepair()))
+            throw new IllegalArgumentException("Timber courtyard requires the original workshop asset cohort");
         byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
         fingerprint=hash(canonical());
     }
@@ -241,6 +262,25 @@ public final class InfrastructurePlan {
         if(supplier==null)return this;
         var enrolled=facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
                 f.groundY(),f.facing(),WORKSHOP_ASSET_TEMPLATE_POLICY,f.rooms())).toList();
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
+    }
+
+    /** Fresh-only timber courtyard in the existing public supermarket.
+     * The original cohort, land, endpoints and saved policy remain frozen. */
+    public InfrastructurePlan withEmergencyTimber(){
+        if(repairSupplier==null||!repairSupplier.municipalWorkshopAssetRepair())return this;
+        var retail=powerFacilities.stream().filter(f->f.kind()==FacilityKind.SUPERMARKET
+                &&f.municipalStructuralRepairPilot()&&!f.municipalTimberSupplier()).findFirst().orElse(null);
+        if(retail==null)return this;
+        String policy=switch(retail.templateId()){
+            case STRUCTURAL_REPAIR_TEMPLATE_POLICY->TIMBER_STRUCTURAL_TEMPLATE_POLICY;
+            case DEVELOPMENT_TEMPLATE_POLICY->TIMBER_DEVELOPMENT_TEMPLATE_POLICY;
+            case HOUSING_TEMPLATE_POLICY->TIMBER_HOUSING_TEMPLATE_POLICY;
+            default->null;
+        };
+        if(policy==null)return this;
+        var enrolled=facilities.stream().map(f->!f.equals(retail)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),policy,f.rooms())).toList();
         return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
     }
 

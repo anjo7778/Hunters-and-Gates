@@ -165,7 +165,12 @@ final class MunicipalStorageRecovery {
                         .thenComparing(InfrastructurePlan.Facility::id)).toList();
         for(var f:donors)if(spare(donorStock(level,state,f))>=0)return f;
         for(var f:donors)if(reserveBatch(level,state,f)!=null)return f;
+        for(var f:donors)if(timberTask(level,state,f)!=null)return f;
         return null;
+    }
+    private static MunicipalTimberSupply.Task timberTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
+        return donor.municipalTimberSupplier()&&reserveStation(level,donor)
+                ?MunicipalTimberSupply.task(level,state,donor,donorStock(level,state,donor)):null;
     }
     static boolean donorTrip(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         return claim(job)&&job.repairCargo==null&&!worker.destination.isEmpty()
@@ -235,7 +240,9 @@ final class MunicipalStorageRecovery {
         if(settled(worker,donor)){
             worker.routine=Routine.WORKING;
             if(spare(donorStock(level,state,donor))>=0)pickup(level,state,job,worker,donor);
-            else produceReserve(level,state,job,worker,donor);
+            else if(reserveBatch(level,state,donor)!=null)produceReserve(level,state,job,worker,donor);
+            else if(timberTask(level,state,donor)!=null)
+                MunicipalTimberSupply.work(level,state,job,donor,worker,donorStock(level,state,donor));
         }
         else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,donor.id());}
         return true;
@@ -257,6 +264,18 @@ final class MunicipalStorageRecovery {
         }finally{
             try{changed(level,state);}finally{state.reconstructionCommit=false;}
         }
+    }
+    /** Observe real native elapsed work from the existing physical response
+     * cadence; the ordinary duty alone owns the actual seed placement. */
+    static void timberAttendance(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        if(state.reconstructionCommit||!claim(job)||cargo(job)||target(level,state,job)==null
+                ||!worker.id.equals(job.repairWorker))return;
+        var donor=donor(level,state,job);
+        if(donor==null||!settled(worker,donor)||spare(donorStock(level,state,donor))>=0
+                ||reserveBatch(level,state,donor)!=null)return;
+        var task=timberTask(level,state,donor);
+        if(task!=null&&task.kind()!=MunicipalTimberSupply.Kind.PLANT)
+            MunicipalTimberSupply.work(level,state,job,donor,worker,donorStock(level,state,donor));
     }
     static boolean returnDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(!cargo(job)||!job.repairCargo.carrier().equals(worker.id))return false;
@@ -289,8 +308,14 @@ final class MunicipalStorageRecovery {
         var f=cargo(job)?assigned&&target(level,state,job)!=null?workshop(level,state,job)
                 :donorIdentity(level,state,job,job.repairCargo.supplier()):assigned?donor(level,state,job):null;
         if(f==null||!settled(worker,f))return null;
-        var point=!cargo(job)&&spare(donorStock(level,state,f))<0&&reserveBatch(level,state,f)!=null
-                ?reserveBench(f):MunicipalRepairSupply.locker(f);
+        var point=MunicipalRepairSupply.locker(f);
+        if(!cargo(job)&&spare(donorStock(level,state,f))<0){
+            if(reserveBatch(level,state,f)!=null)point=reserveBench(f);
+            else{
+                var timber=timberTask(level,state,f);
+                if(timber!=null)point=timber.position();
+            }
+        }
         return new CityRepairProcurement.Approach(f,point);
     }
     /** The native unit owns the write outcome, including failed callbacks.

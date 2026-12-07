@@ -57,7 +57,7 @@ class AcceptanceTests(unittest.TestCase):
         name = "native-city-smoke / native-street-navigation"
         paid = ("Exercise native parking interruption recovery, paid travel and original parcel custody",
                 "Independently verify native commissioning, paid custody and time continuity")
-        self.assertEqual(len(REQUIRED), 32)
+        self.assertEqual(len(REQUIRED), 33)
         self.assertTrue(all(step in REQUIRED[name] for step in paid))
         for omitted in paid:
             for defect in ("missing", "skipped", "failure", "pending"):
@@ -110,18 +110,19 @@ class AcceptanceTests(unittest.TestCase):
         self.assertTrue(self.check(pages, needs))
 
     def test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart(self):
-        self.assertEqual(len(REQUIRED), 32)
-        self.assertEqual(len(REQUIRED_GROUPS), 10)
+        self.assertEqual(len(REQUIRED), 33)
+        self.assertEqual(len(REQUIRED_GROUPS), 11)
         self.assertTrue(WORKSHOP_LEAVES.issubset(REQUIRED))
         pages, needs = fixture()
         pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in WORKSHOP_LEAVES
-                            and not job["name"].startswith(("food-economy / ", "currency-economy / "))]
+                            and not job["name"].startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / "))]
         pages[0]["total_count"] = len(pages[0]["jobs"])
         self.assertEqual(pages[0]["total_count"], 19)
         needs.pop("workshop-preflight")
         needs.pop("workshop-restart")
         needs.pop("food-economy")
         needs.pop("currency-economy")
+        needs.pop("npc-locomotion-smoke")
         self.assertTrue(self.check(pages, needs))
 
     def test_each_original_windows_and_restart_step_must_execute_on_the_same_attempt(self):
@@ -142,11 +143,12 @@ class AcceptanceTests(unittest.TestCase):
     def test_previous_twenty_three_leaf_run_cannot_omit_food_and_currency(self):
         pages, needs = fixture()
         pages[0]["jobs"] = [job for job in pages[0]["jobs"]
-                            if not job["name"].startswith(("food-economy / ", "currency-economy / "))]
+                            if not job["name"].startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / "))]
         pages[0]["total_count"] = len(pages[0]["jobs"])
         self.assertEqual(pages[0]["total_count"], 23)
         needs.pop("food-economy")
         needs.pop("currency-economy")
+        needs.pop("npc-locomotion-smoke")
         self.assertTrue(self.check(pages, needs))
 
     def test_each_economy_profile_and_critical_step_is_required_on_current_attempt(self):
@@ -169,6 +171,70 @@ class AcceptanceTests(unittest.TestCase):
             pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] != name]
             pages[0]["total_count"] = len(pages[0]["jobs"])
             self.assertTrue(self.check(pages, needs))
+
+    def test_previous_thirty_two_leaf_run_cannot_omit_npc_locomotion(self):
+        name = "npc-locomotion-smoke / rendered-npc-locomotion"
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] != name]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        self.assertEqual(pages[0]["total_count"], 32)
+        needs.pop("npc-locomotion-smoke")
+        self.assertIn(f"missing required job: {name}", self.check(pages, needs))
+
+    def test_npc_locomotion_leaf_and_each_native_step_require_current_success(self):
+        name = "npc-locomotion-smoke / rendered-npc-locomotion"
+        expected_steps = (
+            "Prepare verified native runtime",
+            "Render actual NPC idle, walking, running and equipment",
+            "Verify current NPC motion evidence and captures",
+        )
+        self.assertEqual(REQUIRED[name], expected_steps)
+        self.assertEqual(len(REQUIRED), 33)
+        self.assertEqual(len(REQUIRED_GROUPS), 11)
+        for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
+                             ("conclusion", "failure"), ("conclusion", "skipped"),
+                             ("conclusion", "cancelled"), ("status", "in_progress")):
+            with self.subTest(field=field, value=value):
+                pages, needs = fixture()
+                next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
+                self.assertTrue(self.check(pages, needs))
+        for required_step in expected_steps:
+            for defect in ("missing", "failure", "skipped", "cancelled", "pending"):
+                with self.subTest(step=required_step, defect=defect):
+                    pages, needs = fixture()
+                    job = next(row for row in pages[0]["jobs"] if row["name"] == name)
+                    step = next(row for row in job["steps"] if row["name"] == required_step)
+                    if defect == "missing":
+                        job["steps"].remove(step)
+                    elif defect == "pending":
+                        step.update(status="in_progress", conclusion=None)
+                    else:
+                        step["conclusion"] = defect
+                    self.assertIn(f"required step did not pass: {name} / {required_step}",
+                                  self.check(pages, needs))
+
+    def test_current_npc_workflow_and_publisher_preserve_rendered_gate(self):
+        workflows = Path(__file__).resolve().parents[1] / ".github/workflows"
+        workflow = (workflows / "npc-locomotion.yml").read_text(encoding="utf-8")
+        self.assertIn("  workflow_call:", workflow)
+        job = re.search(r"(?ms)^  rendered-npc-locomotion:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", workflow)
+        self.assertIsNotNone(job)
+        names = re.findall(r"(?m)^      - name: (.+)$", job.group(1))
+        for name in REQUIRED["npc-locomotion-smoke / rendered-npc-locomotion"]:
+            self.assertEqual(names.count(name), 1)
+        powers = (workflows / "powers.yml").read_text(encoding="utf-8")
+        caller = re.search(r"(?ms)^  npc-locomotion-smoke:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", powers)
+        self.assertIsNotNone(caller)
+        self.assertEqual(caller.group(1).strip(), "uses: ./.github/workflows/npc-locomotion.yml")
+        publisher = re.search(r"(?ms)^  publish-prerelease:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", powers)
+        self.assertIsNotNone(publisher)
+        needs = re.findall(r"(?m)^    needs: \[([^\n]+)\]$", publisher.group(1))
+        self.assertEqual(len(needs), 1)
+        groups = [group.strip() for group in needs[0].split(",")]
+        self.assertEqual(len(groups), len(set(groups)))
+        self.assertEqual(set(groups), {"build-and-test", "client-smoke", "npc-locomotion-smoke",
+                                       "city-smoke", "modern-smoke", "native-staff",
+                                       "food-economy", "currency-economy"})
 
     def test_compatibility_requires_its_own_successful_native_server_evidence(self):
         def check(pages, needs):

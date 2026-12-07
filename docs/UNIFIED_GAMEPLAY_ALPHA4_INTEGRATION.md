@@ -55,3 +55,17 @@ all ten dependency groups, exact-source receipt matching, independent
 compatibility, packaged native qualification and delivery/activation gates are
 still required. No native game, rendered journey, Windows acquisition or
 save/reopen success is claimed by conflict resolution or Python source checks.
+
+
+### Required rendered NPC locomotion on the combined source
+
+The incoming monster/NPC integration retains its separate actual rendered NPC
+locomotion workflow. The system acceptance inventory therefore expands to
+**33 execution leaves in 11 groups**, preserving every original leaf and adding
+`npc-locomotion-smoke / rendered-npc-locomotion`. Its exact native runtime
+preparation, rendered idle/walk/run/equipment execution and independent evidence
+verification must all succeed on the same candidate/run/attempt. Missing,
+skipped, failed, cancelled, stale or partial results block acceptance. The
+prerelease publisher also retains this dependency; the old 32-leaf receipt
+cannot certify the combined source. This wiring alone makes no native or
+rendered success claim.

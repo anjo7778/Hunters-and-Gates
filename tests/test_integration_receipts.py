@@ -42,7 +42,7 @@ class ReceiptPairTests(unittest.TestCase):
         powers, compatibility, identity = fixture()
         powers["required_jobs"] = [job for job in powers["required_jobs"]
                                   if not job.startswith(("workshop-preflight / ", "workshop-restart / ",
-                                                         "food-economy / ", "currency-economy / "))]
+                                                         "food-economy / ", "currency-economy / ", "npc-locomotion-smoke / "))]
         self.assertEqual(len(powers["required_jobs"]), 19)
         self.assertTrue(validate_pair(powers, compatibility, identity))
         powers, compatibility, identity = fixture()
@@ -63,9 +63,17 @@ class ReceiptPairTests(unittest.TestCase):
     def test_pre_food_inventory_cannot_certify_current_main_integration(self):
         powers, compatibility, identity = fixture()
         powers["required_jobs"] = [job for job in powers["required_jobs"]
-                                  if not job.startswith(("food-economy / ", "currency-economy / "))]
+                                  if not job.startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / "))]
         self.assertEqual(len(powers["required_jobs"]), 23)
         self.assertTrue(validate_pair(powers, compatibility, identity))
+
+    def test_pre_locomotion_thirty_two_leaf_inventory_cannot_certify_combined_source(self):
+        powers, compatibility, identity = fixture()
+        powers["required_jobs"] = [job for job in powers["required_jobs"]
+                                  if not job.startswith("npc-locomotion-smoke / ")]
+        self.assertEqual(len(powers["required_jobs"]), 32)
+        self.assertIn("powers: incomplete or changed required-job inventory",
+                      validate_pair(powers, compatibility, identity))
 
     def test_invalid_expected_identity_or_non_object(self):
         powers, compatibility, identity = fixture()

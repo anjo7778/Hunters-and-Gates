@@ -34,6 +34,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_slr*.py' -v
           python -m unittest discover -s tests -p 'test_hunterlife*.py' -v
+          python -m unittest discover -s tests -p 'test_plan_slr_combined_runtime.py' -v
+          python -m unittest discover -s tests -p 'test_power_release.py' -v
       - name: Prepare exact baseline dependencies
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -51,6 +53,35 @@ jobs:
           ./gradlew --no-daemon --no-parallel --max-workers=2 \
             "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" \
             -PfullPackRuntime=true :test
+      - name: Build and inspect exact compatibility candidate archive
+        if: matrix.profile == 'auras'
+        env:
+          JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+        run: |
+          (cd addon && ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" :jar)
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'tools')
+          import publish_power_release as release
+          root = pathlib.Path.cwd()
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if source != os.environ['GITHUB_SHA'] or subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
+              raise SystemExit('Candidate packaging requires a clean exact-source checkout.')
+          version = release.version_at(root)
+          artifact = root / 'addon/build/libs' / f'huntersgates-{version}.jar'
+          data = artifact.read_bytes()
+          provider = release.inspect_jar(data, version, require_provider=True)
+          record = {'schema': 1, 'scope': 'candidate-archive-content-inspection',
+                    'source_commit': source,
+                    'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                    'filename': artifact.name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                    'archive_inspection': 'passed', 'provider': provider,
+                    'runtime_acceptance_asserted': False, 'approved_for_activation': False}
+          destination = pathlib.Path(os.environ['RUNNER_TEMP']) / 'slr-candidate-package.json'
+          destination.write_text(json.dumps(record, indent=2) + '\n')
+          print(json.dumps(record, indent=2))
+          PY
       - name: Same-source baseline native suite
         id: baseline_native
         env:
@@ -129,10 +160,12 @@ jobs:
             ${{ runner.temp }}/slr-auras/auras-public-signatures.txt
             ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
             ${{ runner.temp }}/slr-candidate-native.json
+            ${{ runner.temp }}/slr-candidate-package.json
             ${{ runner.temp }}/wukong-native-baseline/
             ${{ runner.temp }}/wukong-native-candidate/
             addon/build/test-results/test/
             addon/build/reports/tests/test/
+            addon/build/libs/huntersgates-*.jar
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-world/family-evidence.json
             addon/build/gametest-world/logs/latest.log

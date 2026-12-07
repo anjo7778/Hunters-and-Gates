@@ -16,6 +16,10 @@ WORKSHOP_LEAVES = {
     "workshop-restart / native-process-restart (ubuntu-latest, Linux)",
     "workshop-restart / native-process-restart (windows-latest, Windows)",
 }
+LEGACY_MIGRATION_LEAVES = {
+    "legacy-save-migration / native-legacy-save (ubuntu-latest, Linux)",
+    "legacy-save-migration / native-legacy-save (windows-latest, Windows)",
+}
 
 
 def fixture():
@@ -57,7 +61,7 @@ class AcceptanceTests(unittest.TestCase):
         name = "native-city-smoke / native-street-navigation"
         paid = ("Exercise native parking interruption recovery, paid travel and original parcel custody",
                 "Independently verify native commissioning, paid custody and time continuity")
-        self.assertEqual(len(REQUIRED), 33)
+        self.assertEqual(len(REQUIRED), 35)
         self.assertTrue(all(step in REQUIRED[name] for step in paid))
         for omitted in paid:
             for defect in ("missing", "skipped", "failure", "pending"):
@@ -127,12 +131,12 @@ class AcceptanceTests(unittest.TestCase):
         self.assertTrue(self.check(pages, needs))
 
     def test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart(self):
-        self.assertEqual(len(REQUIRED), 33)
-        self.assertEqual(len(REQUIRED_GROUPS), 11)
+        self.assertEqual(len(REQUIRED), 35)
+        self.assertEqual(len(REQUIRED_GROUPS), 12)
         self.assertTrue(WORKSHOP_LEAVES.issubset(REQUIRED))
         pages, needs = fixture()
         pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in WORKSHOP_LEAVES
-                            and not job["name"].startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / "))]
+                            and not job["name"].startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / ", "legacy-save-migration / "))]
         pages[0]["total_count"] = len(pages[0]["jobs"])
         self.assertEqual(pages[0]["total_count"], 19)
         needs.pop("workshop-preflight")
@@ -140,6 +144,7 @@ class AcceptanceTests(unittest.TestCase):
         needs.pop("food-economy")
         needs.pop("currency-economy")
         needs.pop("npc-locomotion-smoke")
+        needs.pop("legacy-save-migration")
         self.assertTrue(self.check(pages, needs))
 
     def test_each_original_windows_and_restart_step_must_execute_on_the_same_attempt(self):
@@ -160,12 +165,13 @@ class AcceptanceTests(unittest.TestCase):
     def test_previous_twenty_three_leaf_run_cannot_omit_food_and_currency(self):
         pages, needs = fixture()
         pages[0]["jobs"] = [job for job in pages[0]["jobs"]
-                            if not job["name"].startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / "))]
+                            if not job["name"].startswith(("food-economy / ", "currency-economy / ", "npc-locomotion-smoke / ", "legacy-save-migration / "))]
         pages[0]["total_count"] = len(pages[0]["jobs"])
         self.assertEqual(pages[0]["total_count"], 23)
         needs.pop("food-economy")
         needs.pop("currency-economy")
         needs.pop("npc-locomotion-smoke")
+        needs.pop("legacy-save-migration")
         self.assertTrue(self.check(pages, needs))
 
     def test_each_economy_profile_and_critical_step_is_required_on_current_attempt(self):
@@ -192,10 +198,12 @@ class AcceptanceTests(unittest.TestCase):
     def test_previous_thirty_two_leaf_run_cannot_omit_npc_locomotion(self):
         name = "npc-locomotion-smoke / rendered-npc-locomotion"
         pages, needs = fixture()
-        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] != name]
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] != name
+                            and not job["name"].startswith("legacy-save-migration / ")]
         pages[0]["total_count"] = len(pages[0]["jobs"])
         self.assertEqual(pages[0]["total_count"], 32)
         needs.pop("npc-locomotion-smoke")
+        needs.pop("legacy-save-migration")
         self.assertIn(f"missing required job: {name}", self.check(pages, needs))
 
     def test_npc_locomotion_leaf_and_each_native_step_require_current_success(self):
@@ -206,8 +214,8 @@ class AcceptanceTests(unittest.TestCase):
             "Verify current NPC motion evidence and captures",
         )
         self.assertEqual(REQUIRED[name], expected_steps)
-        self.assertEqual(len(REQUIRED), 33)
-        self.assertEqual(len(REQUIRED_GROUPS), 11)
+        self.assertEqual(len(REQUIRED), 35)
+        self.assertEqual(len(REQUIRED_GROUPS), 12)
         for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
                              ("conclusion", "failure"), ("conclusion", "skipped"),
                              ("conclusion", "cancelled"), ("status", "in_progress")):
@@ -251,7 +259,61 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(len(groups), len(set(groups)))
         self.assertEqual(set(groups), {"build-and-test", "client-smoke", "npc-locomotion-smoke",
                                        "city-smoke", "modern-smoke", "native-staff",
-                                       "food-economy", "currency-economy"})
+                                       "legacy-save-migration", "food-economy", "currency-economy"})
+
+    def test_prior_thirty_three_leaf_receipt_cannot_omit_native_legacy_migration(self):
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in LEGACY_MIGRATION_LEAVES]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        self.assertEqual(pages[0]["total_count"], 33)
+        needs.pop("legacy-save-migration")
+        for name in LEGACY_MIGRATION_LEAVES:
+            self.assertIn(f"missing required job: {name}", self.check(pages, needs))
+
+    def test_each_legacy_migration_leaf_and_native_step_requires_current_success(self):
+        self.assertEqual(len(REQUIRED), 35)
+        self.assertEqual(len(REQUIRED_GROUPS), 12)
+        self.assertEqual(sum(map(len, REQUIRED.values())), 141)
+        expected_steps = (
+            "Verify exact source and migration evidence controls",
+            "Fetch hash-verified original native runtime",
+            "Compile and prepare the normal dedicated native launcher",
+            "Migrate genuine legacy ecology files with native lock and verified backup",
+            "Independently require original bytes and separate-process migration receipts",
+        )
+        for name in LEGACY_MIGRATION_LEAVES:
+            self.assertEqual(REQUIRED[name], expected_steps)
+            for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
+                                 ("conclusion", "failure"), ("conclusion", "skipped"),
+                                 ("conclusion", "cancelled"), ("status", "in_progress")):
+                with self.subTest(leaf=name, field=field, value=value):
+                    pages, needs = fixture()
+                    next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
+                    self.assertTrue(self.check(pages, needs))
+            for required_step in expected_steps:
+                for defect in ("missing", "failure", "skipped", "cancelled", "pending"):
+                    with self.subTest(leaf=name, step=required_step, defect=defect):
+                        pages, needs = fixture()
+                        job = next(row for row in pages[0]["jobs"] if row["name"] == name)
+                        step = next(row for row in job["steps"] if row["name"] == required_step)
+                        if defect == "missing":
+                            job["steps"].remove(step)
+                        elif defect == "pending":
+                            step.update(status="in_progress", conclusion=None)
+                        else:
+                            step["conclusion"] = defect
+                        self.assertIn(f"required step did not pass: {name} / {required_step}", self.check(pages, needs))
+
+    def test_legacy_migration_caller_runs_on_pr_main_and_release_and_blocks_publisher(self):
+        powers = (Path(__file__).resolve().parents[1] / ".github/workflows/powers.yml").read_text()
+        caller = re.search(r"(?ms)^  legacy-save-migration:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", powers)
+        self.assertIsNotNone(caller)
+        self.assertEqual(caller.group(1).strip(), "uses: ./.github/workflows/legacy-save-migration.yml")
+        for job_name in ("integration-acceptance", "publish-prerelease"):
+            job = re.search(rf"(?ms)^  {job_name}:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", powers)
+            needs = re.search(r"(?m)^    needs: \[([^\n]+)\]$", job.group(1))
+            self.assertIn("legacy-save-migration", [group.strip() for group in needs.group(1).split(",")])
+        self.assertIn("      - '.github/workflows/legacy-save-migration.yml'", powers)
 
     def test_compatibility_requires_its_own_successful_native_server_evidence(self):
         def check(pages, needs):

@@ -32,9 +32,10 @@ and test time limits remain intact.
 
 The source uses the system lane's already reserved development version
 `0.6.0-alpha.5`; this does not publish or replace any release. The optional native
-parking provider's exact core-version contract stays aligned. All 33 required
-Powers leaves in 11 groups and 131 critical steps, including the original 32
-leaves and rendered NPC locomotion,
+parking provider's exact core-version contract stays aligned. All 35 required
+Powers leaves in 12 groups and 141 critical steps preserve the prior 33 leaves
+and 131 steps, and add independent Linux/Windows native legacy-save migration.
+The original leaves, rendered NPC locomotion,
 independent same-source compatibility, packaged qualification,
 Windows delivery and separate activation gates remain required. Earlier-source
 passes and this local merge are not combined gameplay acceptance. Obtain the

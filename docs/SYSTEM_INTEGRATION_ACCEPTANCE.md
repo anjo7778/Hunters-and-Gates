@@ -1,6 +1,6 @@
 # Exact-source system integration acceptance
 
-The current system integration PR requires thirty-three execution leaves in the
+The current system integration PR requires thirty-five execution leaves in the
 powers workflow and an independent compatibility receipt. This is the current
 gate inventory; the twelve-leaf descriptions in the historical sections of
 `SYSTEM_INTEGRATION_STABILITY.md` describe earlier development stages.
@@ -43,12 +43,14 @@ its check status cannot replace the two authenticated successful artifacts.
 | `native-city-smoke` | 7 | Provider present/absent, two rendered seeds, geographic native/rendered proofs, native street navigation and paid parking owner/custody recovery |
 | `workshop-preflight` | 2 | Original Linux workshop diagnostic plus actual Windows native/save qualification |
 | `workshop-restart` | 2 | All six original custody boundaries across separate native JVMs on Linux and Windows |
+| `legacy-save-migration` | 2 | Genuine legacy ecology files, actual Minecraft lock refusal, verified backup and separate-process migration/reopen on Linux and Windows |
 | `food-economy` | 4 | Food mods present/absent, Society absent, and original rendered purchase/save/rejoin |
 | `currency-economy` | 5 | Three native bank profiles, rendered Credits, and original wallet preservation with all food mods installed |
 
 The strict inventory is defined by `tools/integration_acceptance.py`; the powers
-workflow's acceptance job waits for all eleven groups. The rendered NPC locomotion leaf is required alongside
-the original thirty-two leaves; earlier receipts without it cannot qualify this
+workflow's acceptance job waits for all twelve groups. The rendered NPC locomotion
+leaf and both legacy-save migration leaves are required alongside the original
+thirty-two leaves. Earlier receipts without these additions cannot qualify the
 combined source.
 
 The native-street leaf retains its original road execution and verification
@@ -77,8 +79,8 @@ identities, and rejects duplicate authored identities or excess XML occurrences.
 Other repeated public case identities remain rejected.
 
 The independent verification is a required critical step of the original
-modern-native leaf; the inventory remains 33 leaves and 11 groups, now with 131
-critical steps. All previous execution commands, native assertions, profile
+modern-native leaf. Its original 33-leaf, 11-group, 131-step contract remains
+intact inside the expanded 35-leaf, 12-group, 141-step inventory. All previous execution commands, native assertions, profile
 isolation checks and timeout bounds are unchanged. A filtered local diagnostic
 or the Wukong subproject's separate cases cannot replace either full profile.
 
@@ -107,11 +109,27 @@ TaCZ and Society-absent profiles cannot supply these receipts. Historical
 evidence keeps its original source and profile; it is not relabeled as current
 acceptance.
 
+## Native legacy-save migration
+
+The separate `legacy-save-migration` matrix adds Linux and Windows qualification
+for schema 12. Each leaf prepares the exact native source and runtime, exercises
+genuine legacy ecology files with an actual Minecraft-held lock and verified
+backup, and independently checks the original bytes and separate-process migration
+receipts. Every preparation, execution and independent verification step must pass
+on the same candidate and attempt. An older 33-leaf receipt cannot supply these
+two native migration results.
+
+The reusable workflow is an unconditional Powers dependency on pull requests,
+main and release pushes. The prerelease publisher also waits for it. These are
+additional leaves; the original workshop Windows proof and six-boundary restart
+matrix retain their existing jobs, steps and deadlines. Wiring the matrix does
+not claim that migration has passed or authorize modifying player worlds.
+
 ## Receipt reconciliation and remaining release work
 
 `tools/integration_receipts.py` requires successful powers and compatibility
 receipts for the same PR number, base, head, checkout and tree. The two receipts
-must come from distinct original workflow runs. It rejects previous nineteen-, twenty-three- or thirty-two-leaf powers inventories or a head-only checkout offered for the required
+must come from distinct original workflow runs. It rejects previous nineteen-, twenty-three-, thirty-two- or thirty-three-leaf powers inventories or a head-only checkout offered for the required
 merge. Download the artifacts from their original Actions runs and independently
 verify those runs and the current PR identity; the local receipt matcher checks
 contents, not artifact provenance.

@@ -66,7 +66,9 @@ One shared regex selector now owns native diagnostic selection; the duplicate
 Judgment selector interpreted the same property incompatibly. The modern CI
 leaf also requires fresh nonempty native XML from both original profiles, so
 Minecraft catching a startup error and returning zero cannot qualify the job.
-The original 33 leaves / 11 groups remain mandatory, with 131 critical steps.
+The original 33 leaves / 11 groups / 131 critical steps remain mandatory. The
+additive Linux/Windows legacy-save migration matrix expands the release candidate
+to 35 leaves / 12 groups / 141 critical steps without changing those original gates.
 
 ### Remaining qualification and excluded work
 

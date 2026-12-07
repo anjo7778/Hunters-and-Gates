@@ -17,7 +17,7 @@ from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
 REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "npc-locomotion-smoke", "city-smoke", "modern-smoke",
-                   "native-city-smoke", "workshop-preflight", "workshop-restart", "food-economy", "currency-economy"}
+                   "native-city-smoke", "workshop-preflight", "workshop-restart", "legacy-save-migration", "food-economy", "currency-economy"}
 REQUIRED = {
     "build-and-test": (
         "Require deterministic family source and generated catalogues",
@@ -152,6 +152,15 @@ REQUIRED = {
             "Compile and prepare the normal dedicated native launcher",
             "Interrupt and reopen all six actual native custody boundaries",
             "Independently require every original process and provider receipt",
+        ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
+    },
+    **{
+        f"legacy-save-migration / native-legacy-save ({runner}, {provider})": (
+            "Verify exact source and migration evidence controls",
+            "Fetch hash-verified original native runtime",
+            "Compile and prepare the normal dedicated native launcher",
+            "Migrate genuine legacy ecology files with native lock and verified backup",
+            "Independently require original bytes and separate-process migration receipts",
         ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
     },
     **{

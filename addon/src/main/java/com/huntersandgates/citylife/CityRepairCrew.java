@@ -159,7 +159,10 @@ final class CityRepairCrew {
         if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,worker)!=null;
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
         var hardware=validJob?MunicipalRepairProduction.workshopHardwareApproach(level,state,job,worker):null;
-        if(hardware!=null)return navigate(level,worker,body,hardware.facility(),hardware.position());
+        if(hardware!=null){
+            MunicipalRepairProduction.workshopRawAttendance(level,state,job,worker);
+            return navigate(level,worker,body,hardware.facility(),hardware.position());
+        }
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){
             if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);

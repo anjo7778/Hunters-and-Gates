@@ -139,6 +139,9 @@ def verify_profile(root: Path, profile: str, identity: dict, inventory: dict) ->
     for public_identity, count in Counter(identities).items():
         expected = len(inventory["cases"].get(public_identity, ())) or 1
         require(count <= expected, "Native case count exceeds its distinct authored holders: " + str(public_identity))
+        if expected > 1:
+            require(count == expected,
+                    "Native repeated case is missing a distinct authored holder: " + str(public_identity))
     return {"status": "pass", "tests": len(cases), "failed": 0, "skipped": 0,
             "xml_sha256": hashlib.sha256(raw).hexdigest(), "prepared_at_ns": prepared}
 

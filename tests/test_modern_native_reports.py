@@ -86,6 +86,32 @@ class ModernNativeReportTests(unittest.TestCase):
                     report_path(self.root, profile).write_text(report(case * count, 'tests="' + str(count) + '"'))
                     self.assert_rejected()
 
+    def test_retained_reports_reject_one_dropped_case_from_each_repeated_identity(self):
+        original = REPOSITORY / "docs/verification/monarch-npc-20261206"
+        inventory = source_case_inventory(self.root)
+        for profile, folder in (("full", "native-core"), ("without-society", "without-society")):
+            raw = (original / folder / "gametest-results.xml").read_bytes()
+            for public, authored in inventory["cases"].items():
+                if len(authored) < 2:
+                    continue
+                with self.subTest(profile=profile, identity=public):
+                    self.prepare_valid()
+                    document = ET.fromstring(raw)
+                    matching = [case for case in document.iter("testcase")
+                                if (case.get("classname"), case.get("name")) == public]
+                    self.assertEqual(len(matching), len(authored))
+                    dropped = matching[0]
+                    parent = next(element for element in document.iter() if dropped in list(element))
+                    parent.remove(dropped)
+                    # Keep declared totals coherent so only the lost authored
+                    # case, rather than a summary mismatch, rejects this report.
+                    for suite in document.iter("testsuite"):
+                        if suite.get("tests") is not None:
+                            suite.set("tests", str(len(list(suite.iter("testcase")))))
+                    report_path(self.root, profile).write_bytes(ET.tostring(document))
+                    with self.assertRaisesRegex(ValueError, "missing a distinct authored holder"):
+                        verify_reports(self.root, IDENTITY)
+
     def test_inventory_rejects_duplicate_authored_holder_and_method_identities(self):
         water = self.root / MULTIPLICITY_HOLDERS[1]
         original = water.read_text()

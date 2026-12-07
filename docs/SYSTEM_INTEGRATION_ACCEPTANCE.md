@@ -76,7 +76,9 @@ therefore legitimately share public template/method names. The verifier derives
 their allowed multiplicities from the 11 explicit current source holders used by
 both full and Society-absent profiles, retains their source hashes and full method
 identities, and rejects duplicate authored identities or excess XML occurrences.
-Other repeated public case identities remain rejected.
+When one of those repeated public identities appears, every authored holder for
+it must be present; a partially reported group also fails. Other repeated public
+case identities remain rejected.
 
 The independent verification is a required critical step of the original
 modern-native leaf. Its original 33-leaf, 11-group, 131-step contract remains

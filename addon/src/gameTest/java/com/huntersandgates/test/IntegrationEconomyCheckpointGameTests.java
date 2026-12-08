@@ -33,7 +33,7 @@ public final class IntegrationEconomyCheckpointGameTests {
         Path directory = Files.createTempDirectory("hg-credits-checkpoint-");
         try {
             var registries = helper.getLevel().registryAccess();
-            helper.assertTrue(WorldCreditsSavedData.readExisting(storage(directory, registries), directory) == null,
+            helper.assertTrue(readAndDrain(WorldCreditsSavedData::readExisting, storage(directory, registries), directory) == null,
                     "Only established absence allows the existing fresh-world currency selection path");
             var owner = UUID.randomUUID();
             for (var backend : CreditsLedger.Backend.values()) {
@@ -47,7 +47,7 @@ public final class IntegrationEconomyCheckpointGameTests {
                 var expected = saved.save(new CompoundTag(), registries);
                 var writer = storage(backendDirectory, registries);
                 writer.set(WorldCreditsSavedData.NAME, saved); writer.save(); IOUtilities.waitUntilIOWorkerComplete();
-                var loaded = WorldCreditsSavedData.readExisting(storage(backendDirectory, registries), backendDirectory);
+                var loaded = readAndDrain(WorldCreditsSavedData::readExisting, storage(backendDirectory, registries), backendDirectory);
                 helper.assertTrue(loaded != null && loaded.healthy() && !loaded.isDirty()
                                 && loaded.ledger().backend() == backend && expected.equals(loaded.save(new CompoundTag(), registries)),
                         "Native reload preserves each selected currency, wallet and receipt without choosing another backend");
@@ -63,7 +63,7 @@ public final class IntegrationEconomyCheckpointGameTests {
         Path directory = Files.createTempDirectory("hg-food-checkpoint-");
         try {
             var registries = helper.getLevel().registryAccess();
-            helper.assertTrue(FoodSavedData.readExisting(storage(directory, registries), directory) == null
+            helper.assertTrue(readAndDrain(FoodSavedData::readExisting, storage(directory, registries), directory) == null
                             && !new FoodSavedData().settings().enabled(),
                     "Established absence retains the existing disabled fresh-world food default");
             var saved = new FoodSavedData();
@@ -76,13 +76,13 @@ public final class IntegrationEconomyCheckpointGameTests {
             var expected = saved.economy().toJson();
             var writer = storage(directory, registries);
             writer.set(FoodSavedData.NAME, saved); writer.save(); IOUtilities.waitUntilIOWorkerComplete();
-            var loaded = FoodSavedData.readExisting(storage(directory, registries), directory);
+            var loaded = readAndDrain(FoodSavedData::readExisting, storage(directory, registries), directory);
             helper.assertTrue(loaded != null && loaded.healthy() && !loaded.isDirty() && loaded.settings().equals(saved.settings())
                             && expected.equals(loaded.economy().toJson()),
                     "Actual native reload preserves the complete stock, customer wallet and saved opt-in settings");
             unreadableCopiesStayIntact(helper, directory, registries, FoodSavedData.NAME,
                     FoodSavedData::readExisting, FoodSavedData::healthy);
-            var blocked = FoodSavedData.readExisting(storage(directory, registries), directory);
+            var blocked = readAndDrain(FoodSavedData::readExisting, storage(directory, registries), directory);
             boolean refused = false;
             try { blocked.settings(new FoodSettings(true, FoodSettings.Hunger.RELAXED)); }
             catch (IllegalStateException expectedFailure) { refused = true; }
@@ -100,9 +100,9 @@ public final class IntegrationEconomyCheckpointGameTests {
         for (int mode = 0; mode < 2; mode++) {
             if (mode == 1) Files.write(primary, corrupt);
             var reader = storage(directory, registries);
-            var blocked = read.apply(reader, directory);
+            var blocked = readAndDrain(read, reader, directory);
             helper.assertTrue(blocked != null && !healthy.test(blocked) && !blocked.isDirty()
-                            && blocked == read.apply(reader, directory),
+                            && blocked == readAndDrain(read, reader, directory),
                     "Recovery-only and unreadable primaries publish one clean read-only owner, never a fresh economy");
             reader.save(); IOUtilities.waitUntilIOWorkerComplete();
             blocked.setDirty();
@@ -115,6 +115,15 @@ public final class IntegrationEconomyCheckpointGameTests {
                             && (mode == 0 ? !Files.exists(primary) : Arrays.equals(corrupt, Files.readAllBytes(primary))),
                     "Normal and forced native saves preserve every original recovery and unreadable primary byte");
         }
+    }
+
+    /** Native reads can enqueue NeoForge temp-file cleanup. Drain it before the fixture
+     * creates, moves, corrupts, saves or deletes any of its own files. Propagate worker failure. */
+    private static <T extends SavedData> T readAndDrain(BiFunction<DimensionDataStorage, Path, T> read,
+            DimensionDataStorage storage, Path directory) {
+        T result = read.apply(storage, directory);
+        IOUtilities.waitUntilIOWorkerComplete();
+        return result;
     }
 
     private static DimensionDataStorage storage(Path directory, HolderLookup.Provider registries) {

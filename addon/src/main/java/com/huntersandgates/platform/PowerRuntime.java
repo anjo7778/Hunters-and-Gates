@@ -688,6 +688,8 @@ public final class PowerRuntime {
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
             living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
+            if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())&&living.getAttribute(Attributes.STEP_HEIGHT)!=null)
+                living.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(Math.clamp(spec.number("step_height",1),0,1));
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
             if(MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent()&&living.getAttribute(Attributes.MAX_HEALTH)!=null){
@@ -933,6 +935,7 @@ public final class PowerRuntime {
     private static void tickSummons(LivingEntity actor,Active state){
         if(state.summons.isEmpty())return;
         // One finite target query per paid source, shared by every member of its formation.
+        boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
         var candidates=new ArrayList<>(PowerTargets.hostiles(actor,12,8));
         if(state.focusTarget!=null&&state.level.getEntity(state.focusTarget) instanceof LivingEntity focus
                 &&focus.isAlive()&&!focus.isRemoved()&&actor.distanceToSqr(focus)<=144
@@ -943,7 +946,6 @@ public final class PowerRuntime {
         if(state.armyAuthority!=null)state.armyAuthority.tick(candidates);
         boolean shadow=MonarchTechniques.SHADOW_RETINUE.equals(state.lease.abilityId())
                 &&net.neoforged.fml.ModList.get().isLoaded("hunter_society");
-        boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
         for(var pet:state.summons){
             if(!valid(actor,state,actor.level().getGameTime()))break;
             if(!pet.isAlive()||pet.isRemoved())continue;
@@ -959,7 +961,7 @@ public final class PowerRuntime {
                             &&NativeHunterAccess.isValidTarget(actor,t)&&PowerCombat.hasLoadedLineOfSight(actor,t)
                             &&MonarchFormationRules.pursues(role,actor.distanceToSqr(t))
                             &&(order!=com.huntersandgates.society.NativeShadowOrders.Order.GUARD||actor.distanceToSqr(t)<=16)
-                            &&t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t))
+                            &&t.distanceToSqr(pet)<100&&(brood||PowerCombat.hasLoadedLineOfSight(pet,t)))
                     .min(Comparator.comparingDouble(t->state.focusTarget!=null&&state.focusTarget.equals(t.getUUID())?-1:!shadow?actor.distanceToSqr(t)
                             :order==com.huntersandgates.society.NativeShadowOrders.Order.FOCUS
                                     &&t==nativeTarget?-1:pet.distanceToSqr(t))).orElse(null);
@@ -998,7 +1000,10 @@ public final class PowerRuntime {
             }
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged")||MonarchRetainers.ranged(pet);
-                if(ranged||pet.distanceToSqr(target)<6){
+                // Brood may approach an owner-visible enemy around a local
+                // obstruction, but contact still requires the organism's own
+                // actual clear line. Stepping never authorizes a wall hit.
+                if((ranged||pet.distanceToSqr(target)<6)&&(!brood||PowerCombat.hasLoadedLineOfSight(pet,target))){
                     pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
                     double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;

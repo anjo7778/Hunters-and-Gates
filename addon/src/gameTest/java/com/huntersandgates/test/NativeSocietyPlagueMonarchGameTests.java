@@ -64,7 +64,7 @@ public final class NativeSocietyPlagueMonarchGameTests {
     }
 
     @GameTest(template="empty",batch="huntersgates_monarch_brood_block_step",timeoutTicks=140)
-    public static void paidBroodJumpsAnOrdinaryBlockButRefusesATallWall(GameTestHelper helper) {
+    public static void paidBroodClimbsAnOrdinaryStepButRefusesATallWall(GameTestHelper helper) {
         broodCrossesSupportedObstacle(helper,true);
     }
 

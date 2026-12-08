@@ -262,6 +262,24 @@ public final class NativeSocietyPowerBridge {
                 currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost));
     }
 
+    /** A healthy actor can walk toward an offensive destination while recovering
+     * its live trial's paid action. Native defensive/support movement wins. */
+    public static boolean prefersAuthorityWalk(HunterEntity hunter, HunterCombatMovementManager.Intent intent) {
+        if (!eligible(hunter) || healthPercent(hunter) <= 50 || intent == null) return false;
+        switch (intent) {
+            case ENGAGE, CHASE, PROBE, STRAFE, FLANK -> { }
+            default -> { return false; }
+        }
+        var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        var preferred = plan.preferredAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        var currentProfile = profile(hunter);
+        if (preferred == null || currentProfile == null || !canUseAbility(hunter, preferred)) return false;
+        int cost = fatigueCost(currentProfile, preferred.cost());
+        int follow = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
+        return !plan.allowsNativeOffense(nativeFatigue(hunter.getPersistentData(), -1), 2,
+                cost + follow + authorityMovementAllowance(plan, currentProfile, cost, follow));
+    }
+
     /** Repeating a taunt against an already self-focused enemy is optional only
      * while a healthy, already protected tank has no other loaded party threat to pull. Unknown or
      * crowded situations retain native support priority. This observes threat,

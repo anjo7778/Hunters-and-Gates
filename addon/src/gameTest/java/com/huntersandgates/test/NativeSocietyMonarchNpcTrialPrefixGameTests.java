@@ -1063,6 +1063,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int clientGravitySteps,clientGroundContacts;
         boolean originalNativeFollowing;
         int playerOnlyRouteSteps,nativeBodyMovementObservations;
+        int bossPlannerCalls,bossPlannerSuccesses;
         Vec3 lastNativeFollowingPosition;
         List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
         int[] originalLairDistance;
@@ -1125,6 +1126,12 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 raidBody.setTarget(null);
                 helper.assertTrue(now-lastBossRouteProgress<400,"Original lair navigation must advance: "+status());
                 approachOriginalLair(now); return;
+            }
+            raidBody.setTarget(boss);
+            refreshPlannerWatch();
+            if(MonarchAuthorityTrials.preferredAbility(raidBody).isPresent()){
+                bossPlannerCalls++;
+                if(NativeSocietyPowerBridge.tickCombat(raidBody))bossPlannerSuccesses++;
             }
             fightOriginalBoss(now);
         }
@@ -1347,6 +1354,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("client_gravity_steps",clientGravitySteps);row.put("client_native_ground_contacts",clientGroundContacts);
             row.put("player_only_route_steps",playerOnlyRouteSteps);
             row.put("original_body_movement_during_player_only_routes",nativeBodyMovementObservations);
+            row.put("boss_phase_planner_calls",bossPlannerCalls);row.put("boss_phase_planner_successes",bossPlannerSuccesses);
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1371,6 +1379,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     +" client_gravity="+clientGravitySteps+"/"+clientGroundContacts
                     +" native_step="+hunter.player.maxUpStep()+"/"+(raidBody==null?-1:raidBody.maxUpStep())
                     +" native_follow="+originalNativeFollowing+"/"+playerOnlyRouteSteps+"/"+nativeBodyMovementObservations
+                    +" boss_planner="+bossPlannerSuccesses+"/"+bossPlannerCalls
                     +" boss_combat="+nativeHits+"/"+damage+" altars="+altarStrikes+" boss_health="+(boss==null?-1:boss.getHealth())
                     +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
                     +" corridor_observations="+corridorObservations

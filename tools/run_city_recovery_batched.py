@@ -34,6 +34,7 @@ REGIONAL_PICKAXE_CASE = 'regionalreplacementpickaxerequirescompletefinitefurnace
 REGIONAL_SMELTING_CASE = 'regionalironsmelterreservesactualrawandfuelwithoutinstantingots'
 REGIONAL_ORE_CASE = 'regionaloreandcoalrequirecompletenativetoolbootstrap'
 REGIONAL_BOOK_CASE = 'regionalpaperandbooksuseactualfinitelecterningredients'
+REGIONAL_CANE_CASE = 'regionalcaneusesnativerootsandharvestsonlygrownupperstalks'
 FULL_PROFILE = 'originalwaterdemandminesitsmissingironandwaitsfornativecooking'
 CASE_TIMEOUT_SECONDS = 35 * 60
 CASES_PER_SHARD = 4
@@ -53,10 +54,10 @@ def required_cases(root):
     names.extend((METADATA_CASE, WORKSHOP_METADATA_CASE, SEED_DELIVERY_CASE, SEED_RETURN_CASE,
                   COMBINED_TIMBER_CASE, LOCAL_AXE_CASE, MUNICIPAL_FREIGHT_CASE,
                   PUBLIC_FREIGHT_CASE, PUBLIC_FREIGHT_RETURN_CASE, REGIONAL_FREIGHT_CASE, REGIONAL_CRAFT_CASE,
-                  REGIONAL_FURNACE_CASE, REGIONAL_LECTERN_CASE, REGIONAL_STONE_CASE, REGIONAL_FORESTRY_CASE, REGIONAL_PICKAXE_CASE, REGIONAL_SMELTING_CASE, REGIONAL_ORE_CASE, REGIONAL_BOOK_CASE))
+                  REGIONAL_FURNACE_CASE, REGIONAL_LECTERN_CASE, REGIONAL_STONE_CASE, REGIONAL_FORESTRY_CASE, REGIONAL_PICKAXE_CASE, REGIONAL_SMELTING_CASE, REGIONAL_ORE_CASE, REGIONAL_BOOK_CASE, REGIONAL_CANE_CASE))
     cases = list(dict.fromkeys(names))
-    if len(cases) != 48 or FULL_PROFILE not in cases:
-        raise ValueError('Expected all forty-eight distinct recovery cases and original full-pack profile')
+    if len(cases) != 49 or FULL_PROFILE not in cases:
+        raise ValueError('Expected all forty-nine distinct recovery cases and original full-pack profile')
     return cases
 
 

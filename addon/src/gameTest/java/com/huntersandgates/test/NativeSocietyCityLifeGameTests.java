@@ -2057,8 +2057,12 @@ public final class NativeSocietyCityLifeGameTests {
                 BlockPos fixtureOrigin,boolean timber,boolean regional,boolean manufacturing,boolean extraction,boolean forestry,boolean smelting,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,timber,regional,manufacturing,extraction,forestry,smelting,false,additional);
         }
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
+                BlockPos fixtureOrigin,boolean timber,boolean regional,boolean manufacturing,boolean extraction,boolean forestry,boolean smelting,boolean ore,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,timber,regional,manufacturing,extraction,forestry,smelting,ore,false,additional);
+        }
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
-                                                BlockPos fixtureOrigin,boolean timber,boolean regional,boolean manufacturing,boolean extraction,boolean forestry,boolean smelting,boolean ore,FacilityKind...additional)throws Exception{
+                                                BlockPos fixtureOrigin,boolean timber,boolean regional,boolean manufacturing,boolean extraction,boolean forestry,boolean smelting,boolean ore,boolean cane,FacilityKind...additional)throws Exception{
             this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
             this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -2083,7 +2087,7 @@ public final class NativeSocietyCityLifeGameTests {
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
             var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
             if(timber)plan=plan.withEmergencyTimber();
-            if(regional)plan=ore?plan.withRegionalRecoveryOre():smelting?plan.withRegionalRecoverySmelting():forestry?plan.withRegionalRecoveryForestry():extraction?plan.withRegionalRecoveryExtraction():manufacturing?plan.withRegionalRecoveryManufacturing():plan.withRegionalRecoveryDonors();
+            if(regional)plan=cane?plan.withRegionalRecoveryCane():ore?plan.withRegionalRecoveryOre():smelting?plan.withRegionalRecoverySmelting():forestry?plan.withRegionalRecoveryForestry():extraction?plan.withRegionalRecoveryExtraction():manufacturing?plan.withRegionalRecoveryManufacturing():plan.withRegionalRecoveryDonors();
             var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());
             for(var facility:plan.facilities()){
                 for(int cx=Math.floorDiv(facility.footprint().minX(),16);cx<=Math.floorDiv(facility.footprint().maxX(),16);cx++)

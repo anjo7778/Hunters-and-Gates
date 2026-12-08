@@ -1378,3 +1378,31 @@ or smelting is proved. All 47 predecessor cases retained, 48 in twelve
 optional shards. Java compilation, native execution and updated runner
 contract tests remain pending. No main, previous branch, active pack,
 Studio, existing save or original automatic workflow change.
+
+## Renewable native regional sugar cane pilot
+
+Stacked on exact #313 head `85825f3039cb1e5d218cc20054c96066314fc9aa`. Fresh v13 reserves add three
+native irrigated interior cane plots without changing the footprint,
+regional cohort, or existing v7–v12 layouts. Only base stems, dirt and
+water are authored; upper stalks use ordinary native random growth.
+Current exact missing lectern demand may harvest only actual uppermost
+native cane, preserving the base, with real eligible local clerk attendance,
+loaded protected-site checks, native loot and stock capacity. The entire
+remaining cane recipe deficit must be feasible using actual other inputs,
+or the existing actionable native timber path. Missing leather still holds
+production. A lost set of stems may consume one real held cane to replant
+an intact irrigated cell; an existing ready stem waits for native growth.
+No accelerated growth, arbitrary terrain work, timer, worker, currency,
+free material or extra work payment. Cane resource cells are excluded from
+reconstruction receipts. Original guarded fresh generation owns planting;
+older saved layouts are not retrofitted. A new endpoint case checks dry plot
+denial, actual seed consumption, same-tick no growth, off-duty refusal,
+actual top-stalk loot, base preservation and exact downstream native lectern
+recipes. Grown stalks are explicitly declared in the test; positive elapsed
+random growth, fresh commissioning, physical travel and full integration
+are not proved. Arbitrary callbacks and cross-file atomicity remain
+unqualified. All 48 prior cases retained, 49 in thirteen optional shards.
+Java compilation, native execution and updated runner contracts pending.
+Leather supply and sustainable depleted-resource procurement remain incomplete.
+Main, previous branches, existing saves, active pack, Studio and original
+automatic CI unchanged.

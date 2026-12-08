@@ -37,6 +37,25 @@ import net.solocraft.network.SololevelingModVariables;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyCombatGameTests {
+    @GameTest(template="formation_arena",timeoutTicks=40)
+    public static void redundantTauntReservationPreservesThreatAndWoundedTankSupport(GameTestHelper helper){
+        try(var fixture=fixture(helper,PowerFamily.SANS)){
+            var hunter=fixture.hunter();var enemy=fixture.target();hunter.setHealth(hunter.getMaxHealth());
+            enemy.setTarget(hunter);
+            helper.assertTrue(!NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A healthy tank already holding its only active threat may reserve its next paid action");
+            enemy.setTarget(fixture.observer().player);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A native threat aimed away from the tank retains taunt priority");
+            enemy.setTarget(hunter);hunter.setHealth(hunter.getMaxHealth()*.5f);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A wounded tank retains its native support priority");
+            hunter.setHealth(hunter.getMaxHealth());enemy.setTarget(null);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "Unknown native threat intent keeps the original taunt decision");
+        }
+        helper.succeed();
+    }
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {

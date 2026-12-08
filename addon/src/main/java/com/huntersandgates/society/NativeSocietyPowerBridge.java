@@ -247,18 +247,35 @@ public final class NativeSocietyPowerBridge {
     public static boolean allowsNativeSkill(HunterEntity hunter, HunterSkillLibrary.Skill skill, int nativeCost) {
         if (skill == null || !eligible(hunter)) return true;
         switch (skill.kind()) {
-            case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE -> { return true; }
+            case HEAL, GROUP_HEAL, DEFENSE, BUFF, STEALTH, ESCAPE -> { return true; }
             default -> { }
         }
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         var preferred = plan.preferredAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
+        if(skill.kind()==HunterSkillLibrary.Kind.TAUNT&&nativeTauntProtectsParty(hunter))return true;
         var currentProfile = profile(hunter);
         int currentCost=currentProfile==null?0:fatigueCost(currentProfile,preferred.cost());
         int followUpCost=currentProfile==null?0:authorityFollowUpCost(hunter,plan,currentProfile,preferred);
         return currentProfile != null && plan.allowsNativeOffense(
                 nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
                 currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost));
+    }
+
+    /** Repeating a taunt against an already self-focused enemy is optional only
+     * while a healthy tank has no other loaded party threat to pull. Unknown or
+     * crowded situations retain native support priority. This observes threat,
+     * never changes targets or authorizes an attack. */
+    public static boolean nativeTauntProtectsParty(HunterEntity hunter){
+        if(!eligible(hunter)||healthPercent(hunter)<=50
+                ||!(hunter.getTarget() instanceof net.minecraft.world.entity.Mob target)||target.getTarget()!=hunter)return true;
+        var threats=com.huntersandgates.platform.PowerTargets.hostiles(hunter,16,17);
+        if(threats.size()>=17)return true;
+        for(var threat:threats)if(threat instanceof net.minecraft.world.entity.Mob mob){
+            var attacked=mob.getTarget();
+            if(attacked!=null&&attacked!=hunter&&!validTarget(hunter,attacked))return true;
+        }
+        return false;
     }
 
     /**

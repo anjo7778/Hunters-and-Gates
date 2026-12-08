@@ -51,6 +51,13 @@ public final class MonarchTrialPositioningGameTests {
             helper.assertTrue(path.stream().anyMatch(p->p.y==low.getY()+1),"The accepted route must cross the actual raised floor");
             var previous=actor.position();
             for(var point:path){helper.assertTrue(MonarchTrialPositioning.safeStep(level,actor,previous,point,bounds),"Every low step is revalidated");previous=point;}
+            level.setBlock(helper.absolutePos(new BlockPos(3,3,2)),Blocks.CANDLE.defaultBlockState(),3);
+            var corner=helper.absolutePos(new BlockPos(3,3,2));actor.setPos(corner.getX()+.05,corner.getY(),corner.getZ()+.05);
+            helper.assertTrue(BoardingApproachPath.supported(level,level::hasChunkAt,actor.position(),actor.getBbWidth(),actor.getBbHeight()),
+                    "The actual off-center starting pose is clear and supported beside the candle");
+            helper.assertTrue(MonarchTrialPositioning.route(level,actor,other,goal,bounds,p->bounds.test(new BlockPos(p.getX(),low.getY(),p.getZ()))).isPresent(),
+                    "A blocked cell center must not hide the safe initial alignment around it");
+            level.setBlock(helper.absolutePos(new BlockPos(3,3,2)),Blocks.AIR.defaultBlockState(),3);
             for(int z=1;z<=3;z++)level.setBlock(helper.absolutePos(new BlockPos(6,4,z)),Blocks.GOLD_BLOCK.defaultBlockState(),3);
             helper.assertTrue(MonarchTrialPositioning.route(level,actor,other,goal,bounds,p->bounds.test(new BlockPos(p.getX(),low.getY(),p.getZ()))).isEmpty(),
                     "The same route cannot climb a two-block wall or escape its original footprint");

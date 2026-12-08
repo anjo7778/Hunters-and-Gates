@@ -52,10 +52,13 @@ public final class MonarchTrialPositioning {
                 && inRoomColumn.test(position);
         double width = Math.max(width(participant), width(npc));
         double height = Math.max(height(participant), height(npc));
-        var planned = BoardingApproachPath.findFlat(level, loadedColumns, start, goal, width, height,
-                state -> true);
-        if (planned.isEmpty()) planned = BoardingApproachPath.find(level, loadedColumns, start, goal, width, height,
-                state -> true);
+        Predicate<Vec3> standing=point->inRoom.test(BlockPos.containing(point));
+        java.util.function.BiPredicate<Vec3,Vec3> edge=(from,to)->safeStep(level,participant,from,to,inRoom)
+                &&safeStep(level,npc,from,to,inRoom);
+        var planned = BoardingApproachPath.findConstrained(level, loadedColumns, start, goal, width, height,
+                state -> true,true,standing,edge);
+        if (planned.isEmpty()) planned = BoardingApproachPath.findConstrained(level, loadedColumns, start, goal, width, height,
+                state -> true,false,standing,edge);
         if (planned.isEmpty() || planned.get().isEmpty()
                 || planned.get().size() > MAX_WAYPOINTS) return Optional.empty();
 

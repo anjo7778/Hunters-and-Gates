@@ -120,18 +120,24 @@ class VoidPursuitVerifierTests(unittest.TestCase):
         self.write()
         self.verify()
 
-    def test_missing_required_source_and_symlink_rejected(self):
+    def test_missing_required_source_rejected(self):
         sources = self.manifest["source_files"]
         name = "addon/src/main/resources/huntersgates.society.mixins.json"
         digest = sources.pop(name)
         self.write()
         with self.assertRaises(ValueError):
             self.verify()
-        sources[name] = digest
+    def test_symlink_rejected(self):
+        name = "addon/src/main/resources/huntersgates.society.mixins.json"
         path = self.repo / name
         replacement = self.repo / "replacement.json"
         path.rename(replacement)
-        path.symlink_to(replacement)
+        try:
+            path.symlink_to(replacement)
+        except OSError as error:
+            if getattr(error,"winerror",None)==1314:
+                self.skipTest("Windows has no symbolic-link privilege; the actual symlink rejection must run on the Linux verifier job")
+            raise
         self.write()
         with self.assertRaises(ValueError):
             self.verify()

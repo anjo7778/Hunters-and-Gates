@@ -58,6 +58,60 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyPlagueMonarchGameTests {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
+    @GameTest(template="empty",batch="huntersgates_monarch_brood_step",timeoutTicks=140)
+    public static void paidBroodCrossesASupportedCarpetStepToItsActualTarget(GameTestHelper helper) {
+        var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());
+        var blocks=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        var origin=fixture.hunter.position();
+        var bites=new ArrayList<Long>();
+        boolean[] closed={false};
+        Consumer<LivingDamageEvent.Post> observe=event->{
+            if(event.getEntity()==fixture.target&&event.getSource().getEntity()==fixture.hunter&&event.getNewDamage()>0
+                    &&StackWalker.getInstance().walk(frames->frames.anyMatch(frame->
+                    frame.getClassName().equals(PowerRuntime.class.getName())&&frame.getMethodName().equals("tickSummons"))))
+                bites.add(fixture.hunter.level().getGameTime());
+        };
+        Runnable close=()->{
+            if(closed[0])return;closed[0]=true;
+            NeoForge.EVENT_BUS.unregister(observe);fixture.close();
+            blocks.forEach((pos,state)->helper.getLevel().setBlockAndUpdate(pos,state));
+        };
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+        });
+        for(int x=-2;x<=7;x++)for(int z=0;z<=12;z++){
+            var pos=helper.absolutePos(new BlockPos(x,1,z));blocks.put(pos,helper.getLevel().getBlockState(pos));
+            helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        }
+        for(int x=-2;x<=7;x++){
+            var pos=helper.absolutePos(new BlockPos(x,2,4));blocks.put(pos,helper.getLevel().getBlockState(pos));
+            helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.WHITE_CARPET.defaultBlockState());
+        }
+        fixture.target.setPos(origin.add(0,0,8));
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);fixture.target.setHealth(4096);
+        fixture.target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+        var ability=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+        helper.assertTrue(fixture.prepareForAbility(ability)&&PowerEngine.castNpc(fixture.hunter,ability),
+                "The original native transaction pays for organisms before the supported carpet barrier");
+        var bodies=PowerRuntime.liveOwnedSummons(fixture.hunter);
+        helper.assertTrue(!bodies.isEmpty(),"The source admitted at least one real organism");
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,observe);
+        helper.onEachTick(()->{
+            if(closed[0])return;
+            fixture.hunter.setPos(origin);fixture.hunter.setDeltaMovement(Vec3.ZERO);
+            fixture.target.setPos(origin.add(0,0,8));fixture.target.setDeltaMovement(Vec3.ZERO);
+        });
+        helper.runAfterDelay(90,()->{
+            helper.assertTrue(!bites.isEmpty()&&bodies.stream().anyMatch(body->body.getZ()>origin.z+4),
+                    "The original paid organism crosses the real low step and lands actual native damage: bites="+bites
+                            +" positions="+bodies.stream().map(LivingEntity::position).toList());
+            close.run();helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", batch = "huntersgates_monarch_brood_readiness", timeoutTicks = 80)
     public static void paidNpcBroodWaitsForTheActualNativeHurtWindow(GameTestHelper helper) {
         var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());

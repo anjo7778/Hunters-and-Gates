@@ -51,7 +51,51 @@ KOREAN_PRESSER_DEFINITION = {
     "compatibilityLevel": "JAVA_21", "mixins": ["KoreanPresserRecipeMixin"],
     "injectors": {"defaultRequire": 1},
 }
+SLR_COMPAT_MIXIN_DEFINITIONS = {
+    "huntersgates.mca_revive.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.revive.mixin",
+        "plugin": "com.huntersandgates.integration.revive.mixin.McaCrimeReviveMixinPlugin",
+        "compatibilityLevel": "JAVA_21", "mixins": ["McaCrimePlayerReviveMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.mca_population.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.mca.mixin",
+        "plugin": "com.huntersandgates.integration.mca.mixin.McaPopulationMixinPlugin",
+        "compatibilityLevel": "JAVA_21", "mixins": ["McaOwnedPopulationMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.hunterlife.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.hunterlife.mixin",
+        "plugin": "com.huntersandgates.integration.hunterlife.mixin.HunterLifeMixinPlugin",
+        "compatibilityLevel": "JAVA_21",
+        "mixins": ["HunterLifePresenceMixin", "HunterLifeMemoryMixin", "HunterLifePhoneMixin",
+                   "HunterLifeActionMixin", "HunterLifeOrderGoalMixin", "HunterLifeTeleportMixin",
+                   "HunterLifeSquadMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.slr_aura.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.auras.mixin",
+        "plugin": "com.huntersandgates.integration.auras.mixin.SlrAuraMixinPlugin",
+        "compatibilityLevel": "JAVA_21", "mixins": ["SlrAuraPaletteMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+}
+SLR_COMPAT_MIXIN_DECLARATIONS = {
+    "huntersgates.mca_revive.mixins.json": {
+        "config": "huntersgates.mca_revive.mixins.json", "requiredMods": ["mcacrime", "playerrevive"]},
+    "huntersgates.mca_population.mixins.json": {
+        "config": "huntersgates.mca_population.mixins.json", "requiredMods": ["mca", "hunter_society"]},
+    "huntersgates.hunterlife.mixins.json": {
+        "config": "huntersgates.hunterlife.mixins.json", "requiredMods": ["hunterbond", "hunter_society"]},
+    "huntersgates.slr_aura.mixins.json": {
+        "config": "huntersgates.slr_aura.mixins.json", "requiredMods": ["slr_aura", "sololeveling"]},
+}
 REVIEWED_MIXIN_DECLARATIONS = {
+    **SLR_COMPAT_MIXIN_DECLARATIONS,
     KOREAN_PRESSER_CONFIG: {"config": KOREAN_PRESSER_CONFIG, "requiredMods": ["korean_food"]},
     "huntersgates.food.mixins.json": {"config": "huntersgates.food.mixins.json"},
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
@@ -180,7 +224,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
+                elif name not in PROVIDER_FILES | SLR_COMPAT_MIXIN_DEFINITIONS.keys() | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json",
                                  "huntersgates.food.mixins.json", KOREAN_PRESSER_CONFIG,
                                  "META-INF/licenses/Food-Original.txt",
@@ -320,6 +364,18 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 if (config != KOREAN_PRESSER_DEFINITION or config.get("required") is not True
                         or type(config["injectors"]["defaultRequire"]) is not int):
                     raise ReleaseError("Unexpected Korean presser mixin configuration.")
+            for name, expected in SLR_COMPAT_MIXIN_DEFINITIONS.items():
+                declarations = [entry for entry in mixins if entry["config"] == name]
+                classes = [expected["plugin"]] + [expected["package"] + "." + item for item in expected["mixins"]]
+                paths = [item.replace(".", "/") + ".class" for item in classes]
+                if declarations or name in archive_paths or any(path in archive_paths for path in paths):
+                    if (declarations != [SLR_COMPAT_MIXIN_DECLARATIONS[name]]
+                            or name not in archive_paths or any(path not in archive_paths for path in paths)):
+                        raise ReleaseError("SLR compatibility configuration, provider conditions and owned classes must agree: " + name)
+                    config = mixin_configuration(jar, name)
+                    # JSON identity keeps booleans distinct from integer values.
+                    if json.dumps(config, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                        raise ReleaseError("Unexpected SLR compatibility mixin configuration: " + name)
             if "huntersgates.food.mixins.json" in seen:
                 config = json.loads(jar.read("huntersgates.food.mixins.json"))
                 if config != {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",

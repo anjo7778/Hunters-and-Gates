@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "scope": "isolated-mod-compatibility-progress",
+  "runtime_source_commit": "db79c563cfb0588522029668bd04794a07f0bcba",
+  "publication_status": "blocked_by_automatic_approval_review",
+  "approved_for_activation": false,
+  "native": {
+    "native-baseline": {
+      "status": "passed",
+      "required_cases": 1019,
+      "failed_or_skipped": 0,
+      "scope": "full original native suite plus three revive component cases",
+      "heap_megabytes": 1536
+    },
+    "native-hunterlife-mca": {
+      "status": "passed",
+      "required_cases": 1019,
+      "failed_or_skipped": 0,
+      "scope": "full original native suite plus three revive component cases",
+      "heap_megabytes": 3072
+    },
+    "wukong-native-baseline": {
+      "status": "passed",
+      "required_cases": 5,
+      "failed_or_skipped": 0,
+      "scope": "isolated companion suite",
+      "heap_megabytes": 1536
+    },
+    "wukong-native-hunterlife": {
+      "status": "passed",
+      "required_cases": 5,
+      "failed_or_skipped": 0,
+      "scope": "isolated companion suite",
+      "heap_megabytes": 3072
+    },
+    "hunterlife_verification": {
+      "schema": 1,
+      "scope": "isolated-hunterlife-native-regression-only",
+      "source_commit": "db79c563cfb0588522029668bd04794a07f0bcba",
+      "profile": "hunterlife",
+      "native_passed": 1019,
+      "verified_top_level": [
+        {
+          "hunterbond": "4.17.0-beta1"
+        },
+        {
+          "mcacrime": "0.7.9"
+        },
+        {
+          "restaurantsandtaverns": "1.5.0-beta1"
+        },
+        {
+          "playerrevive": "2.1.3"
+        },
+        {
+          "creativecore": "2.13.54"
+        },
+        {
+          "mca": "7.7.36-beta.3+1.21.1"
+        },
+        {
+          "brewinandchewin": "4.5.0"
+        },
+        {
+          "refurbished_furniture": "1.0.22"
+        },
+        {
+          "framework": "0.13.11"
+        },
+        {
+          "farmersdelight": "1.3.4"
+        }
+      ],
+      "hunterlife_relationship_gameplay_passed": false,
+      "rendered_passed": false,
+      "approvedForActivation": false,
+      "mca_policy_observation": {
+        "policy": "preserve-hg-owners",
+        "observed_stage": "native-server",
+        "native_config_observed": true,
+        "saved_world_reopen_observed": false
+      }
+    }
+  },
+  "focused_system": [
+    {
+      "profile": "pinned",
+      "source_commit": "c6c7fab8a235471c70765a1f269168916f7bedd4",
+      "status": "focused_passed",
+      "checks": 76,
+      "screenshots": 4,
+      "native_key_route_passed": true,
+      "native_authority_fixture_passed": true,
+      "actual_save_rejoin_passed": true,
+      "fixture_restored": true,
+      "earned_unlock_playthrough_passed": false,
+      "code_unchanged_at_runtime_source": true
+    },
+    {
+      "profile": "prefer-sls",
+      "source_commit": "c6c7fab8a235471c70765a1f269168916f7bedd4",
+      "status": "focused_passed",
+      "checks": 76,
+      "screenshots": 4,
+      "native_key_route_passed": true,
+      "native_authority_fixture_passed": true,
+      "actual_save_rejoin_passed": true,
+      "fixture_restored": true,
+      "earned_unlock_playthrough_passed": false,
+      "code_unchanged_at_runtime_source": true
+    }
+  ],
+  "rendered": [
+    {
+      "profile": "baseline",
+      "source_commit": "db79c563cfb0588522029668bd04794a07f0bcba",
+      "attempt_status": "failed",
+      "heap_megabytes": 3072,
+      "receipt_status": "running",
+      "completed_checks_before_stop": 587,
+      "captures_before_stop": 32,
+      "native_process_exit": 137,
+      "full_rendered_passed": false,
+      "termination_cause_confirmed": false,
+      "termination_reason": "Process exited 137; underlying termination cause unconfirmed"
+    },
+    {
+      "profile": "auras",
+      "source_commit": "db79c563cfb0588522029668bd04794a07f0bcba",
+      "attempt_status": "interrupted",
+      "heap_megabytes": 3072,
+      "receipt_status": "running",
+      "completed_checks_before_stop": 47,
+      "captures_before_stop": 2,
+      "native_process_exit": null,
+      "full_rendered_passed": false,
+      "termination_cause_confirmed": true,
+      "termination_reason": "Manually stopped after the preceding 3 GiB baseline exited 137; no acceptance claimed"
+    },
+    {
+      "profile": "baseline",
+      "source_commit": "db79c563cfb0588522029668bd04794a07f0bcba",
+      "attempt_status": "failed",
+      "heap_megabytes": 2048,
+      "receipt_status": "running",
+      "completed_checks_before_stop": 3379,
+      "captures_before_stop": 364,
+      "native_process_exit": 137,
+      "full_rendered_passed": false,
+      "termination_cause_confirmed": false,
+      "termination_reason": "Process exited 137; underlying termination cause unconfirmed"
+    },
+    {
+      "profile": "auras",
+      "source_commit": "db79c563cfb0588522029668bd04794a07f0bcba",
+      "attempt_status": "failed",
+      "heap_megabytes": 2048,
+      "receipt_status": "running",
+      "completed_checks_before_stop": 0,
+      "captures_before_stop": 0,
+      "native_process_exit": 137,
+      "full_rendered_passed": false,
+      "termination_cause_confirmed": false,
+      "termination_reason": "Process exited 137; underlying termination cause unconfirmed"
+    }
+  ],
+  "remaining_gates": [
+    "complete rendered baseline and Auras acceptance at the candidate source",
+    "HunterLife relationships, companions, phone and death/rescue/custody lifecycle",
+    "saved-world persistence of the HunterLife integration",
+    "MCA global ownership policy adoption decision",
+    "combined Auras/HunterLife qualification",
+    "supported custom Monarch aura registration"
+  ],
+  "jvm_tests": {
+    "tests": 1055,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "offline_controls": {
+    "slr_passed": 31,
+    "hunterlife_passed": 44,
+    "total_passed": 75
+  },
+  "native_resource_attempts": [
+    {
+      "heap_megabytes": 1536,
+      "hunterlife_status": "incomplete_java_heap_exhaustion",
+      "failure_preserved": true
+    },
+    {
+      "heap_megabytes": 3072,
+      "hunterlife_status": "passed",
+      "acceptance_thresholds_changed": false
+    }
+  ],
+  "rendered_review": {
+    "new_routing_observer_dormant_in_full_mode": true,
+    "introduced_accumulating_retention_found": false,
+    "termination_cause_established": false
+  },
+  "retained_evidence": {
+    "filename": "mod-compatibility-evidence-db79c563.zip",
+    "bytes": 116594092,
+    "sha256": "51424f2d3418cb287f5a136150a9100d60a77a24630a1432485645768e33cd7d",
+    "contains_original_reports_logs_configs_and_captures": true,
+    "contains_worlds_or_mod_archives": false
+  }
+}

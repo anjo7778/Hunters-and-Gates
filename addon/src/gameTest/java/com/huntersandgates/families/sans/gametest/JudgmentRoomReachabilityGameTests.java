@@ -73,6 +73,9 @@ public final class JudgmentRoomReachabilityGameTests {
         String lastReport="before admission";
         FirstTrialArsenalObservation arsenalObservation;
         String lastDamage="none",lastActionWait="none";boolean damageWatching,readinessReported;
+        long enduranceFirstReady=-1,enduranceFirstHallReady=-1;
+        int enduranceReadyTicks,enduranceWaitTicks,enduranceHallReadySamples,enduranceHallWaitSamples;
+        String lastEnduranceDiagnostic="before readiness";
         long spaceFirstReady=-1;
         int roomDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
         boolean spaceHazardPresent;
@@ -130,7 +133,7 @@ public final class JudgmentRoomReachabilityGameTests {
             // native casts, guards, hostile wounds and real guardian defeats.
             var originalOpponents=session().enemies().values();
             stageOpponents(originalOpponents);
-            if(room()==1||room()==3||room()==5)completeRoomChunkDependencies();
+            if(room()==1||room()==2||room()==3||room()==5)completeRoomChunkDependencies();
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
@@ -181,6 +184,7 @@ public final class JudgmentRoomReachabilityGameTests {
             boolean ownerTicking=p.serverLevel().isPositionEntityTicking(p.blockPosition());
             Boolean anyZeroTickMob=ownerTicking?mobs.stream().anyMatch(m->m.tickCount==0):null;
             if(arsenalObservation!=null)arsenalObservation.readiness(ownerTicking,anyZeroTickMob,lastReport);
+            if(room()==2)observeEndurance(s,ownerTicking,anyZeroTickMob);
             if(!ownerTicking||Boolean.TRUE.equals(anyZeroTickMob)){
                 if(room()==3)spaceWaitTicks++;
                 if(room()==5){colossusWaitTicks++;observeColossus(s,mobs);}
@@ -250,8 +254,8 @@ public final class JudgmentRoomReachabilityGameTests {
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
         void completeRoomChunkDependencies(){
-            // The accelerated Arsenal, Space and Colossus fixtures cross room chunk
-            // edges during the original melee line, seals, blinks and warning escapes.
+            // The accelerated Arsenal, Endurance, Space and Colossus fixtures use
+            // the whole room during melee, waves, seals, blinks and warning escapes.
             // Complete their native radius-two FULL prerequisites before timed
             // callbacks; actual entity-ticking readiness is still required. The
             // existing Hall ticket owns this footprint; no custom ticket, entity tick,
@@ -267,7 +271,30 @@ public final class JudgmentRoomReachabilityGameTests {
                     net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
             roomDependencyChunks=required.size();
             LOGGER.info("{} completed {} native FULL dependencies for the authored room footprint",
-                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==2?"JUDGMENT_ENDURANCE_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+        }
+        void observeEndurance(JudgmentSessionTestAccess s,boolean ownerTicking,Boolean anyZeroTickMob){
+            long now=f.player.level().getGameTime();
+            boolean fixtureReady=ownerTicking&&!Boolean.TRUE.equals(anyZeroTickMob);
+            if(fixtureReady){enduranceReadyTicks++;if(enduranceFirstReady<0)enduranceFirstReady=now;}
+            else enduranceWaitTicks++;
+            // Sample the Hall's actual position-admission predicate separately from
+            // the fixture's first-entity-tick gate. Neither observation advances it.
+            boolean hallReady=ownerTicking&&s.enemies().values().stream()
+                    .filter(m->!s.killed().contains(m.getUUID()))
+                    .allMatch(m->f.player.serverLevel().isPositionEntityTicking(m.blockPosition()));
+            if(hallReady){enduranceHallReadySamples++;if(enduranceFirstHallReady<0)enduranceFirstHallReady=now;}
+            else enduranceHallWaitSamples++;
+            lastEnduranceDiagnostic=enduranceDiagnostic(s);
+        }
+        String enduranceDiagnostic(JudgmentSessionTestAccess s){
+            return "endurance FULL="+roomDependencyChunks+", worldElapsed="+(f.player.level().getGameTime()-started)
+                    +", nativeElapsed="+s.elapsed()+", wave="+s.wave()+", clearedWaves="+s.clearedWaves()+", spawnedWave="+s.spawnedWave()
+                    +", fixtureFirstReady="+(enduranceFirstReady<0?-1:enduranceFirstReady-started)
+                    +", fixtureReady/wait="+enduranceReadyTicks+"/"+enduranceWaitTicks
+                    +", HallFirstReady="+(enduranceFirstHallReady<0?-1:enduranceFirstHallReady-started)
+                    +", HallAdmissionSamplesReady/wait="+enduranceHallReadySamples+"/"+enduranceHallWaitSamples
+                    +", living/retained="+s.enemies().values().stream().filter(Mob::isAlive).count()+"/"+s.enemies().size();
         }
         void traceSpace(String event){
             spaceTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event);
@@ -315,6 +342,7 @@ public final class JudgmentRoomReachabilityGameTests {
             if(room()==5)return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; "+colossusDiagnostic(s);
             return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; guardians="+
                     s.enemies().values().stream().map(m->m.getId()+":ticks="+m.tickCount+",ticking="+f.player.serverLevel().isPositionEntityTicking(m.blockPosition())+",noAi="+m.isNoAi()+",pos="+m.position()).toList()
+                    +(room()==2?"; "+enduranceDiagnostic(s):"")
                     +(room()==3?"; space FULL="+roomDependencyChunks+", elapsed="+(f.player.level().getGameTime()-started)
                             +", firstReady="+(spaceFirstReady<0?-1:spaceFirstReady-started)+", readyTicks="+spaceReadyTicks+", waitTicks="+spaceWaitTicks
                             +", hazards="+spaceHazards+", paidCasts="+spacePaidCasts+", position="+f.player.position()+", hazard="+s.hazard()
@@ -510,6 +538,10 @@ public final class JudgmentRoomReachabilityGameTests {
         @Override public void close(){
             if(closed)return;closed=true;
             if(arsenalObservation!=null)arsenalObservation.close(lastReport);
+            if(room()==2){
+                var s=session();if(s!=null&&s.chamber()==JudgmentTrialRules.Chamber.ENDURANCE)lastEnduranceDiagnostic=enduranceDiagnostic(s);
+                LOGGER.info("JUDGMENT_ENDURANCE_NATIVE final observation: {}; status={}",lastEnduranceDiagnostic,lastReport);
+            }
             if(room()==3)LOGGER.info("JUDGMENT_SPACE_NATIVE bounded cue/cast trace: {}",spaceTrace);
             if(room()==5){
                 var s=session();if(s!=null&&f.player.level().dimension().equals(JudgmentHall.DIMENSION))lastColossusDiagnostic=colossusDiagnostic(s);

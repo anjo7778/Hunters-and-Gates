@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-07",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+  "source_tree": "717711b13c831ea4a1b5a03a249f699af8892fb0",
+  "source_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8fa2ba28965050e853576e16cc58cff5cb3f5394",
+  "pull_request_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/260",
+  "scope": "original-hosted-native-baseline-and-candidate-artifact-audit",
+  "status": "all-three-native-profiles-passed-and-independently-audited",
+  "complete_rendered_acceptance_asserted": false,
+  "whole_workflow_acceptance_asserted": false,
+  "approved_for_activation": false,
+  "workflow": {
+    "path": ".github/workflows/slr-gameplay-compatibility.yml",
+    "run_id": 47847063711,
+    "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47847063711"
+  },
+  "summary": {
+    "profiles": 3,
+    "addon_invocations": 6,
+    "addon_records_per_invocation": 1031,
+    "addon_unique_identities_per_invocation": 1022,
+    "wukong_invocations": 6,
+    "wukong_records_per_invocation": 5,
+    "native_failures": 0,
+    "native_errors": 0,
+    "native_skips": 0
+  },
+  "profiles": [
+    {
+      "profile": "auras",
+      "job_id": 146725535891,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47847063711/job/146725535891",
+      "conclusion": "success",
+      "artifact": {
+        "id": 16071504312,
+        "name": "slr-gameplay-native-auras-8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "size_bytes": 1172544,
+        "sha256": "c89312ba9a8dd06a000571428af5f582a7807f1f440f2cbdf602215176442664",
+        "matches_github_size_and_digest": true,
+        "zip_crc_verified": true
+      },
+      "original_ci_gates": {
+        "Offline compatibility controls": "success",
+        "Same-source baseline native suite": "success",
+        "Require original Wukong native baseline and inspected archives": "success",
+        "Original native suite with candidate graph": "success",
+        "Require original Wukong companion suite and inspected archives": "success",
+        "Require original coverage, exact loaded archives and applicable native policy": "success"
+      },
+      "reports": {
+        "baseline": {
+          "artifact_path": "Hunters-and-Gates/Hunters-and-Gates/addon/build/gametest-world/gametest-results.xml",
+          "xml_sha256": "a3165b3d6f7d873af2dbc5a2c4c2015996c3eb9800906a58f98b58ba1b89681a",
+          "records": 1031,
+          "unique_identities": 1022,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "candidate": {
+          "artifact_path": "Hunters-and-Gates/Hunters-and-Gates/addon/build/slr-addon-gametest-auras-35357e0b308d8af5fd5120af/gametest-results.xml",
+          "xml_sha256": "fb83dd3b988cc6a3a16872ae839f6129bd1bcaa7977a058548ba7c148b89b29a",
+          "records": 1031,
+          "unique_identities": 1022,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "wukong_baseline": {
+          "artifact_path": "_temp/wukong-native-baseline/gametest-results.xml",
+          "xml_sha256": "310cc80215d9702c4017d63ba1ec12a92983789a25c6b16c9ff84cd2b46decaa",
+          "records": 5,
+          "unique_identities": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "receipt_source_and_xml_hash_verified": true
+        },
+        "wukong_candidate": {
+          "artifact_path": "_temp/wukong-native-candidate/gametest-results.xml",
+          "xml_sha256": "6d9a861ce8356e6c2af29d7803aff015a867ad9ed8436e6b1cc3949f1fc0e1a1",
+          "records": 5,
+          "unique_identities": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "receipt_source_and_xml_hash_verified": true
+        }
+      },
+      "exact_baseline_candidate_case_multiset_preserved": true,
+      "family_evidence_each_invocation": {
+        "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "catalog_sha256": "c1341a653041f40407849cf096addc84f97e6ad1f9c25e577b31c764eb4d2aec",
+        "player_abilities": 74,
+        "npc_abilities": 74,
+        "original_verifier_passed": true
+      },
+      "candidate_loaded_archives_match_reviewed_hashes_and_ids": true,
+      "native_receipt": {
+        "scope": "isolated-slr-addon-native-regression",
+        "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "native_passed": 1031,
+        "runtime_mod_ids": [
+          "slr_aura"
+        ],
+        "rendered_regression_passed": false,
+        "addon_specific_gameplay_passed": false,
+        "approved_for_activation": false,
+        "artifact_path": "_temp/slr-candidate-native.json",
+        "sha256": "8d642bd9b0263bdca34d25cc9cff9489ac28ba5f2f1fb0090ade956b894ed86d"
+      }
+    },
+    {
+      "profile": "hunterlife",
+      "job_id": 146725536432,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47847063711/job/146725536432",
+      "conclusion": "success",
+      "artifact": {
+        "id": 16074705355,
+        "name": "slr-gameplay-native-hunterlife-8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "size_bytes": 559826,
+        "sha256": "25788cd864f7d6e1ba8a54bcc2b74659650a6790c7772a0f60390bd72a5b27e6",
+        "matches_github_size_and_digest": true,
+        "zip_crc_verified": true
+      },
+      "original_ci_gates": {
+        "Offline compatibility controls": "success",
+        "Same-source baseline native suite": "success",
+        "Require original Wukong native baseline and inspected archives": "success",
+        "Original native suite with candidate graph": "success",
+        "Require original Wukong companion suite and inspected archives": "success",
+        "Require original coverage, exact loaded archives and applicable native policy": "success"
+      },
+      "reports": {
+        "baseline": {
+          "artifact_path": "Hunters-and-Gates/Hunters-and-Gates/addon/build/gametest-world/gametest-results.xml",
+          "xml_sha256": "09bcf786566b88a19d34a9c0a7555e215962db282eca88fa2faf29541c3d5c21",
+          "records": 1031,
+          "unique_identities": 1022,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "candidate": {
+          "artifact_path": "Hunters-and-Gates/Hunters-and-Gates/addon/build/slr-addon-gametest-hunterlife-1df7fa503adb6c4ed6bc74d3-mca-owned-population/gametest-results.xml",
+          "xml_sha256": "36167a4e9d82f31abbf7c1255a6cd201db6009f3c96f1ea9c8962b4ef73b5b85",
+          "records": 1031,
+          "unique_identities": 1022,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "wukong_baseline": {
+          "artifact_path": "_temp/wukong-native-baseline/gametest-results.xml",
+          "xml_sha256": "e27a89754969b15987d85cdc9465a603bb9afc3cde19c5edc211bd32bfe1f627",
+          "records": 5,
+          "unique_identities": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "receipt_source_and_xml_hash_verified": true
+        },
+        "wukong_candidate": {
+          "artifact_path": "_temp/wukong-native-candidate/gametest-results.xml",
+          "xml_sha256": "0dbf5f70a92d5f44810cfe283936dcd152b679114ae9068dadc067e0bb925ff2",
+          "records": 5,
+          "unique_identities": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "receipt_source_and_xml_hash_verified": true
+        }
+      },
+      "exact_baseline_candidate_case_multiset_preserved": true,
+      "family_evidence_each_invocation": {
+        "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "catalog_sha256": "c1341a653041f40407849cf096addc84f97e6ad1f9c25e577b31c764eb4d2aec",
+        "player_abilities": 74,
+        "npc_abilities": 74,
+        "original_verifier_passed": true
+      },
+      "candidate_loaded_archives_match_reviewed_hashes_and_ids": true,
+      "native_receipt": {
+        "scope": "isolated-hunterlife-native-regression-only",
+        "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "native_passed": 1031,
+        "hunterlife_relationship_gameplay_passed": true,
+        "rendered_passed": false,
+        "approvedForActivation": false,
+        "mca_policy_observation": {
+          "policy": "preserve-owned-population",
+          "observed_stage": "native-server",
+          "native_config_observed": true,
+          "saved_world_reopen_observed": false
+        },
+        "native_population_gameplay_passed": true,
+        "earned_relationship_unlock_playthrough": false,
+        "saved_server_process_reopen_observed": false,
+        "artifact_path": "_temp/slr-candidate-native.json",
+        "sha256": "cfa0423bda46fdc92e5f636cd24de21faefa430eb81404647185cc2b2e4fb2e5",
+        "runtime_mod_ids": [
+          "brewinandchewin",
+          "creativecore",
+          "farmersdelight",
+          "framework",
+          "hunterbond",
+          "mca",
+          "mcacrime",
+          "playerrevive",
+          "refurbished_furniture",
+          "restaurantsandtaverns"
+        ]
+      }
+    },
+    {
+      "profile": "both",
+      "job_id": 146725536319,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47847063711/job/146725536319",
+      "conclusion": "success",
+      "artifact": {
+        "id": 16073881178,
+        "name": "slr-gameplay-native-both-8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "size_bytes": 539268,
+        "sha256": "7a761d87a9d184ec5c2245918a9787d5af3bf5cee6fac63d7cd84fad12264f04",
+        "matches_github_size_and_digest": true,
+        "zip_crc_verified": true
+      },
+      "original_ci_gates": {
+        "Offline compatibility controls": "success",
+        "Same-source baseline native suite": "success",
+        "Require original Wukong native baseline and inspected archives": "success",
+        "Original native suite with candidate graph": "success",
+        "Require original Wukong companion suite and inspected archives": "success",
+        "Require original coverage, exact loaded archives and applicable native policy": "success"
+      },
+      "reports": {
+        "baseline": {
+          "artifact_path": "Hunters-and-Gates/Hunters-and-Gates/addon/build/gametest-world/gametest-results.xml",
+          "xml_sha256": "52acfb141790e83d15f76e335a2d8027d1edbe649d160e4fa2906fea6e85048e",
+          "records": 1031,
+          "unique_identities": 1022,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "candidate": {
+          "artifact_path": "Hunters-and-Gates/Hunters-and-Gates/addon/build/slr-addon-gametest-both-cbf6cffae2fdac39c6a9601e-mca-owned-population/gametest-results.xml",
+          "xml_sha256": "fd2c9d8f907424f6718ad3a5080f5cd64c13a4304715a8a08db147d380a78ea3",
+          "records": 1031,
+          "unique_identities": 1022,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "wukong_baseline": {
+          "artifact_path": "_temp/wukong-native-baseline/gametest-results.xml",
+          "xml_sha256": "25b16a0fc394445fd65d1e13a9dca8de5b98b8f97dcdccb365e9afbe856fc324",
+          "records": 5,
+          "unique_identities": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "receipt_source_and_xml_hash_verified": true
+        },
+        "wukong_candidate": {
+          "artifact_path": "_temp/wukong-native-candidate/gametest-results.xml",
+          "xml_sha256": "6ba2344cb7f73da5f28f7b810440f9eabde1c297ecdf6af077e38ff135467209",
+          "records": 5,
+          "unique_identities": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "receipt_source_and_xml_hash_verified": true
+        }
+      },
+      "exact_baseline_candidate_case_multiset_preserved": true,
+      "family_evidence_each_invocation": {
+        "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "catalog_sha256": "c1341a653041f40407849cf096addc84f97e6ad1f9c25e577b31c764eb4d2aec",
+        "player_abilities": 74,
+        "npc_abilities": 74,
+        "original_verifier_passed": true
+      },
+      "candidate_loaded_archives_match_reviewed_hashes_and_ids": true,
+      "native_receipt": {
+        "scope": "isolated-hunterlife-native-regression-only",
+        "source_commit": "8fa2ba28965050e853576e16cc58cff5cb3f5394",
+        "native_passed": 1031,
+        "hunterlife_relationship_gameplay_passed": true,
+        "rendered_passed": false,
+        "approvedForActivation": false,
+        "mca_policy_observation": {
+          "policy": "preserve-owned-population",
+          "observed_stage": "native-server",
+          "native_config_observed": true,
+          "saved_world_reopen_observed": false
+        },
+        "native_population_gameplay_passed": true,
+        "earned_relationship_unlock_playthrough": false,
+        "saved_server_process_reopen_observed": false,
+        "artifact_path": "_temp/slr-candidate-native.json",
+        "sha256": "d3af8893917106427a3ad6f0aeddb07454162d6f9ba143d8775c0236de3ba4ec",
+        "runtime_mod_ids": [
+          "brewinandchewin",
+          "creativecore",
+          "farmersdelight",
+          "framework",
+          "hunterbond",
+          "mca",
+          "mcacrime",
+          "playerrevive",
+          "refurbished_furniture",
+          "restaurantsandtaverns",
+          "slr_aura"
+        ]
+      }
+    }
+  ],
+  "jvm": {
+    "profile": "auras",
+    "report_files": 248,
+    "tests": 1063,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_multiplicity": {
+    "huntersgates:empty/allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+    "huntersgates:empty/allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3,
+    "all_other_identities": 1
+  },
+  "named_regressions_pass_once_in_each_of_six_addon_invocations": [
+    "nativeselectionrequirescertificateandneverdirectlygrantsorreplacesjob",
+    "nativereconciliationrejectsmalformedmissingandotherownedclaims",
+    "explicitnativereleaseandresetstayauthoritative",
+    "firsttrialendurancerequiresninetyactualcombatsecondsandthreerealwaves",
+    "huntersgates:family_npc_earth"
+  ],
+  "original_verifiers": {
+    "auras": "tools/verify_slr_addon_trial.py --native-only",
+    "hunterlife_and_both": "tools/verify_hunterlife_native.py --mca-policy preserve-owned-population",
+    "wukong_each_invocation": "tools/verify_wukong_staff_native.py",
+    "independently_rechecked_functions": [
+      "family_evidence.verify_gameplay",
+      "verify_slr_addon_trial.native_cases",
+      "verify_slr_addon_trial.compare_native",
+      "verify_slr_addon_trial.check_runtime_log",
+      "verify_hunterlife_native.check_mca_policy",
+      "verify_hunterlife_native.require_gameplay_cases"
+    ],
+    "wukong_independent_audit": "Each original XML has the exact five passing cases without skips and matches its exact-source native-results.json report hash; runtime/source provider hashes agree. Original CI archive inspection gates succeeded. Provider JAR bytes were not included in these native artifacts and were not independently re-inspected from this run."
+  },
+  "native_diagnostics": {
+    "endurance": {
+      "observations": 6,
+      "native_full_dependencies": 36,
+      "fixture_first_ready_tick": 1,
+      "native_elapsed_each": 2173,
+      "cleared_waves_each": 3,
+      "world_elapsed_range": [
+        2173,
+        2174
+      ],
+      "original_deadline_ticks": 3000,
+      "required_native_combat_ticks": 1800
+    },
+    "npc_earth": {
+      "fault_line_observations": 6,
+      "terrace_observations": 6,
+      "world_elapsed_each": 34,
+      "actual_controller_age_each": 34,
+      "actual_controller_tick_count_each": 34,
+      "fault_line_hits_each": 2,
+      "fault_line_target_health": [
+        500.0,
+        492.128
+      ],
+      "terrace_hits_each": 1,
+      "terrace_target_health": [
+        500.0,
+        494.096
+      ],
+      "target_height_delta_each": 0.0,
+      "nearest_cell_distance_squared_each": 0.0,
+      "native_target_valid_each": true,
+      "loaded_line_of_sight_each": true,
+      "lease_valid_each": true,
+      "entity_ticking_each": true,
+      "physics_or_timing_change_applied": false
+    }
+  },
+  "acceptance_limits": [
+    "This record proves only original native and JVM evidence for source 8fa2ba28965050e853576e16cc58cff5cb3f5394. It does not claim full rendered or whole-workflow acceptance.",
+    "Each native candidate receipt retains its original false rendered/activation fields; HunterLife native actions use disclosed relationship/revive/restraint configuration fixtures.",
+    "Neither naturally earned relationship-unlock playthrough nor saved-server process reopen is established by these native receipts.",
+    "Native claim regressions include synthetic certificate prerequisites and native login/respawn handler calls; focused actual save/rejoin requires its separate original evidence.",
+    "All passing evidence remains bound to this source. Later packaging or fixture changes require their own source-bound qualification."
+  ]
+}

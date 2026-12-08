@@ -142,6 +142,22 @@ public final class NativeSocietyHousingConstructionGameTests {
                     var person=state.civilian(id);long grant=6200-person.gold();
                     @SuppressWarnings("unchecked") var funds=(Map<Integer,Long>)read(state,"publicFunds");funds.put(0,state.publicBalance(0)-grant);field(person,"gold",person.gold()+grant);
                 }
+                // The household is solvent but a foreign native block makes
+                // this original lot unbuildable. No deed or labor funds may
+                // move until the ordinary opening checks admit it.
+                var blocked=DevelopmentBlueprint.steps(target).getFirst().position();
+                var originalBlock=level.getBlockState(blocked);
+                h.assertTrue(originalBlock.isAir(),"Deferred home starts with no free construction at its first step");
+                long before=state.totalGold(),treasury=state.publicBalance(0);
+                var wallets=family.members().stream().map(id->state.civilian(id).gold()).toList();
+                level.setBlock(blocked,Blocks.DIAMOND_BLOCK.defaultBlockState(),18);
+                CityDevelopment.advance(level,state,3);
+                h.assertTrue(state.housing()==null&&state.development(target.id())==null
+                        &&state.publicBalance(0)==treasury&&state.totalGold()==before
+                        &&family.members().stream().map(id->state.civilian(id).gold()).toList().equals(wallets)
+                        &&level.getBlockState(blocked).is(Blocks.DIAMOND_BLOCK),
+                        "Blocked lot preserves original household wallets, treasury and foreign native block");
+                level.setBlock(blocked,originalBlock,18);
                 CityDevelopment.advance(level,state,3);project=state.development(target.id());h.assertTrue(project!=null&&state.housing().heldGold()==12000&&worker.id().equals(project.worker()),"Actual existing savings and utility/funding gates admit one home project");
                 steps=DevelopmentBlueprint.steps(target);int bed=0;while(steps.get(bed).item()!=Items.LIGHT_BLUE_BED)bed++;prefix=bed;step=steps.get(prefix);
                 declarePrefix(h,target,project,steps,complete?steps.size():prefix);

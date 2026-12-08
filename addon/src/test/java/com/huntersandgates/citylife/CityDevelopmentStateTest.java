@@ -104,4 +104,25 @@ final class CityDevelopmentStateTest {
         assertFalse(CityDevelopment.registrationAvailable(state,other,false));
         assertFalse(CityDevelopment.registrationAvailable(state,"f/0/0/house/2",true));
     }
+    @Test void pendingProjectsReserveRegistrySlotsWithoutBlockingTheirOwnCommissioning(){
+        var state=project();String secondSource="f/0/1/workshop/0",secondShop="f/0/1/shop/0";
+        assertTrue(state.registerFacility(secondSource,"WORKSHOP",0,1,"Second original workshop"));
+        var second=new DevelopmentProject(secondShop,secondSource,secondSource,128,10,400);
+        assertTrue(state.addDevelopment(second));state.publicFunds.put(0,state.publicBalance(0)-second.escrow);
+        // Capacity-only fixtures deliberately fill indexes with existing values;
+        // no malformed fixture entry is offered as valid persisted world state.
+        var company=state.business(secondSource);
+        for(int i=0;state.businesses.size()<CityLifeState.MAX_BUSINESSES-2;i++)state.businesses.put("capacity-business-"+i,company);
+        long treasury=state.publicBalance(0),changes=state.changes();
+        assertFalse(CityDevelopment.registrationAvailable(state,"f/0/2/shop/0",false));
+        assertTrue(CityDevelopment.registrationAvailable(state,state.development.facility,false));
+        assertTrue(CityDevelopment.registrationAvailable(state,secondShop,false));
+        assertTrue(CityDevelopment.registrationAvailable(state,"f/0/2/house/0",true));
+        var property=state.property(secondSource);
+        for(int i=0;state.properties.size()<CityLifeState.MAX_PROPERTIES-2;i++)state.properties.put("capacity-property-"+i,property);
+        assertFalse(CityDevelopment.registrationAvailable(state,"f/0/2/house/0",true));
+        assertTrue(CityDevelopment.registrationAvailable(state,state.development.facility,false));
+        assertTrue(CityDevelopment.registrationAvailable(state,secondShop,false));
+        assertEquals(treasury,state.publicBalance(0));assertEquals(changes,state.changes());
+    }
 }

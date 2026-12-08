@@ -8,6 +8,7 @@ import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -34,12 +35,12 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 final class MunicipalRawSupply {
     enum Kind { MINE, FURNACE }
     record Task(Kind kind,BlockPos position,MunicipalOreYard.Cell cell,Item raw,int need){}
-    private record Mining(Object demand,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
+    private record Mining(CityLifeState state,Object demand,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
     /** Transient attendance belongs to this exact saved project and work cell.
      * It never creates a second job, stock receipt, timer or material owner. */
     private record DevelopmentDemand(DevelopmentProject project,int cursor,int repairIndex){}
     private record ReservoirDemand(UUID job,int cursor){}
-    private static final WeakHashMap<ServerLevel,Mining> WORK=new WeakHashMap<>();
+    private static final WeakHashMap<ServerLevel,LinkedHashMap<String,Mining>> WORK=new WeakHashMap<>();
     private MunicipalRawSupply(){}
 
     static List<ItemStack> snapshot(BarrelBlockEntity b){
@@ -175,8 +176,8 @@ final class MunicipalRawSupply {
         if(state.reconstructionCommit||d==null||source==null||worker==null)return false;
         var job=d.job();var company=state.business(source.id());
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier().filter(source::equals).isPresent()
-                &&source.municipalOreSupplier()&&state.repairs.get(job.id)==job&&!job.complete()&&job.repairCargo==null
+        return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier(source.site()).filter(source::equals).isPresent()
+                &&source.site().equals(d.facility().site())&&source.municipalOreSupplier()&&state.repairs.get(job.id)==job&&!job.complete()&&job.repairCargo==null
                 &&worker.id.equals(job.repairWorker)&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
                 &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
                 &&source.id().equals(worker.location)&&source.id().equals(worker.workplace)
@@ -207,7 +208,7 @@ final class MunicipalRawSupply {
                 ||state.repairs.values().stream().anyMatch(job->worker.id.equals(job.repairWorker))
                 ||state.developments().stream().anyMatch(other->other!=project&&worker.id.equals(other.worker)))return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);var company=state.business(source.id());
-        if(!MunicipalPowerService.bound(state,plan)||plan.repairSupplier().filter(source::equals).isEmpty()
+        if(!MunicipalPowerService.bound(state,plan)||plan.repairSupplier(source.site()).filter(source::equals).isEmpty()
                 ||company==null||company.job!=Job.ENGINEER||!company.employees.contains(worker.id)
                 ||company.cash>=CityLifeState.MAX_MONEY
                 ||project.repairIndex>=0&&state.publicBalance(source.countryId())<1)return null;
@@ -305,13 +306,21 @@ final class MunicipalRawSupply {
         if(body.isOnFire()||body.isInWater()||body.isPassenger())return false;
         var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return false;
         var snapshot=snapshot(stock);int slot=toolSlot(snapshot);if(slot<0)return false;
-        var tool=snapshot.get(slot);long now=level.getGameTime();var old=WORK.get(level);
-        if(old!=null&&!old.worker().equals(worker.id)&&now>=old.progress().last()&&now-old.progress().last()<=MunicipalOrePolicy.MAX_GAP)return false;
-        var progress=MunicipalOrePolicy.observe(old!=null&&old.demand().equals(demand)&&old.worker().equals(worker.id)
+        var tool=snapshot.get(slot);long now=level.getGameTime();
+        var attendance=WORK.computeIfAbsent(level,ignored->new LinkedHashMap<>());
+        if(!attendance.containsKey(source.id())&&attendance.size()>=InfrastructurePlan.MAX_MUNICIPAL_SITES){
+            attendance.entrySet().removeIf(e->e.getValue().state()!=state||now<e.getValue().progress().last()
+                    ||now-e.getValue().progress().last()>MunicipalOrePolicy.MAX_GAP);
+            if(attendance.size()>=InfrastructurePlan.MAX_MUNICIPAL_SITES)return false;
+        }
+        var old=attendance.get(source.id());
+        if(old!=null&&old.state()==state&&!old.worker().equals(worker.id)&&now>=old.progress().last()
+                &&now-old.progress().last()<=MunicipalOrePolicy.MAX_GAP)return false;
+        var progress=MunicipalOrePolicy.observe(old!=null&&old.state()==state&&old.demand().equals(demand)&&old.worker().equals(worker.id)
                 &&old.cell()==task.cell().index()&&ItemStack.matches(old.tool(),tool)?old.progress():null,now);
         if(old==null||old.progress().last()!=now)body.swing(InteractionHand.MAIN_HAND);
-        if(!progress.complete()){WORK.put(level,new Mining(demand,worker.id,task.cell().index(),tool.copy(),progress));return false;}
-        WORK.remove(level);state.reconstructionCommit=true;
+        if(!progress.complete()){attendance.put(source.id(),new Mining(state,demand,worker.id,task.cell().index(),tool.copy(),progress));return false;}
+        attendance.remove(source.id());state.reconstructionCommit=true;
         try{return extract(level,state,source,task,body);}
         finally{state.reconstructionCommit=false;}
     }

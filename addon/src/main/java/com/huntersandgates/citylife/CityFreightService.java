@@ -158,18 +158,22 @@ public final class CityFreightService {
         state.changed();data.setDirty();return offered;
     }
 
-    /** At most one public shipment for the frozen original workshop. A
-     * current hardware loss and finite existing public native stock authorize
-     * one item only; no depot, stock generator or material price is added. */
+    /** At most one new public shipment per pass, with at most one outstanding
+     * shipment for each original workshop. Every source remains local to its
+     * saved cohort, except the original primary workshop's regional donors. */
     private static void dispatchMunicipalSupply(MinecraftServer server,CityLifeState state,long cycle){
         if(!server.isSameThread()||state.reconstructionCommit||state.parcels.size()>=512)return;
         var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return;
-        var to=plan.repairSupplier().orElse(null);
-        if(to==null||!to.municipalWorkshopAssetRepair()||state.publicBalance(to.countryId())<=100
+        for(var to:plan.repairSuppliers())if(dispatchMunicipalSupply(server,state,cycle,plan,to))return;
+    }
+    private static boolean dispatchMunicipalSupply(MinecraftServer server,CityLifeState state,long cycle,
+                                                    InfrastructurePlan plan,InfrastructurePlan.Facility to){
+        var level=server.overworld();
+        if(!to.municipalWorkshopAssetRepair()||state.publicBalance(to.countryId())<=100
                 ||MunicipalRepairSupply.storage(level,state,to)==null
                 ||state.parcels.values().stream().anyMatch(p->p.destination.equals(to.id())&&p.status!=ParcelStatus.CLAIMED
-                    &&(p.municipalPublicSupply()||p.municipalDonation())))return;
+                    &&(p.municipalPublicSupply()||p.municipalDonation())))return false;
         int inspected=0;
         for(var job:state.repairs.values()){
             if(++inspected>256)break;
@@ -178,20 +182,21 @@ public final class CityFreightService {
             if(MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,to))continue;
             var item=new ItemStack(type);
             if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)==null)continue;
-            var origins=new ArrayList<>(plan.powerFacilities());
+            var origins=new ArrayList<>(plan.powerFacilities(to.site()));
             origins.addAll(plan.regionalRecoveryDonors());
             for(var from:origins){
-                if(!plan.municipalFreightOrigin(from))continue;
+                if(!plan.municipalFreightOrigin(from,to))continue;
                 var barrel=MunicipalStorageRecovery.donorStock(level,state,from);
                 if(barrel==null)continue;
                 for(int slot=0;slot<barrel.getContainerSize();slot++){
                     var held=barrel.getItem(slot);
                     if(!MunicipalRepairSupply.matches(held,type)||held.getCount()>held.getMaxStackSize())continue;
-                    if(bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return;
+                    if(bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return true;
                     break;
                 }
             }
         }
+        return false;
     }
 
     /** Reuse the one original parcel, public treasury and actual native
@@ -232,13 +237,14 @@ public final class CityFreightService {
         var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan)||MunicipalRegionalProduction.currentDemand(level,state,plan,Items.LECTERN)==null
                 ||state.parcels.values().stream().anyMatch(p->p.municipalRegionalLeather()&&p.status!=ParcelStatus.CLAIMED))return;
-        var origins=new ArrayList<>(plan.powerFacilities());origins.addAll(plan.regionalRecoveryDonors());
+        var workshop=plan.repairSupplier().orElse(null);
+        if(workshop==null)return;
+        var origins=new ArrayList<>(plan.powerFacilities(workshop.site()));origins.addAll(plan.regionalRecoveryDonors());
         // Prefer existing finished stock or a feasible production path only
         // when its original direct municipal delivery can actually be booked.
         // An unreachable reserve must not suppress another viable supplier.
-        var workshop=plan.repairSupplier().orElseThrow();
         for(var f:origins){
-            if(!plan.municipalFreightOrigin(f))continue;
+            if(!plan.municipalFreightOrigin(f,workshop))continue;
             var stock=MunicipalStorageRecovery.donorStock(level,state,f);if(stock==null)continue;
             var held=MunicipalRawSupply.snapshot(stock);
             if((MunicipalRawSupply.count(held,Items.LECTERN)>0
@@ -246,7 +252,7 @@ public final class CityFreightService {
                     &&TransportService.quoteMunicipalFreight(server,f.countryId(),f.id(),workshop.id(),100).available())return;
         }
         for(var to:plan.regionalRecoveryDonors()){
-            if(!to.regionalManufacturing()||!plan.municipalFreightOrigin(to))continue;
+            if(!to.regionalManufacturing()||!plan.municipalFreightOrigin(to,workshop))continue;
             var receiving=MunicipalStorageRecovery.donorStock(level,state,to);if(receiving==null)continue;
             var before=MunicipalRawSupply.snapshot(receiving);
             int needed=MunicipalRegionalProduction.leatherFreightNeed(level,to,before);
@@ -254,7 +260,7 @@ public final class CityFreightService {
             var item=new ItemStack(Items.LEATHER,needed);
             if(MunicipalSupplyIntake.receivingSlot(receiving,before,item)==null)continue;
             for(var from:origins){
-                if(from.equals(to)||!plan.municipalFreightOrigin(from))continue;
+                if(from.equals(to)||!plan.municipalFreightOrigin(from,workshop))continue;
                 var barrel=MunicipalStorageRecovery.donorStock(level,state,from);if(barrel==null)continue;
                 for(int slot=0;slot<barrel.getContainerSize();slot++){
                     var held=barrel.getItem(slot);
@@ -410,17 +416,18 @@ public final class CityFreightService {
             // never implies that cargo returned to the original source.
             var level=server.overworld();var infrastructure=InfrastructureServer.planFor(level).orElse(null);
             if(!MunicipalPowerService.bound(state,infrastructure))return;
-            var workshop=infrastructure.repairSupplier().orElse(null);
-            if(workshop==null||!workshop.municipalWorkshopAssetRepair())return;
-            var source=parcel.municipalRegionalLeather()?infrastructure.facility(parcel.destination).orElse(null):workshop;
-            if(source==null||!source.id().equals(parcel.destination)
-                    ||parcel.municipalRegionalLeather()&&(!source.regionalManufacturing()||!infrastructure.municipalFreightOrigin(source)))return;
+            var source=infrastructure.facility(parcel.destination).orElse(null);
+            var workshop=parcel.municipalRegionalLeather()?infrastructure.repairSupplier().orElse(null):source;
+            if(workshop==null||!workshop.municipalWorkshopAssetRepair()
+                    ||infrastructure.repairSupplier(workshop.site()).filter(workshop::equals).isEmpty())return;
+            if(source==null||parcel.municipalRegionalLeather()&&(!source.regionalManufacturing()
+                    ||!infrastructure.municipalFreightOrigin(source,workshop)))return;
             var originalDonor=infrastructure.facility(parcel.origin).orElse(null);
-            if(!infrastructure.municipalFreightOrigin(originalDonor)||originalDonor.equals(source))return;
+            if(!infrastructure.municipalFreightOrigin(originalDonor,workshop)||originalDonor.equals(source))return;
             var target=returned?infrastructure.facility(parcel.collectionFacility()).orElse(null):source;
             if(target==null||target.countryId()!=source.countryId())return;
             var barrel=target.equals(source)?MunicipalRepairSupply.storage(level,state,target)
-                    :infrastructure.municipalFreightOrigin(target)?MunicipalStorageRecovery.donorStock(level,state,target):null;
+                    :infrastructure.municipalFreightOrigin(target,workshop)?MunicipalStorageRecovery.donorStock(level,state,target):null;
             if(barrel==null)return;
             plan=MunicipalSupplyIntake.receivingSlot(barrel,MunicipalRawSupply.snapshot(barrel),stack);
         }else plan=MunicipalSupplyIntake.donationPlan(server.overworld(),state,parcel.destination,stack);

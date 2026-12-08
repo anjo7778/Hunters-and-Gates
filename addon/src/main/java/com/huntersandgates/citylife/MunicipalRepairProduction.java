@@ -155,7 +155,7 @@ final class MunicipalRepairProduction {
         if(state.reconstructionCommit||demand==null||source==null||worker==null||!workerAtBench(level,state,source,worker))return false;
         var job=demand.job();
         return job.repairCargo==null&&worker.id.equals(job.repairWorker)
-                &&source.equals(CityRepairProcurement.supplier(level,state))
+                &&source.equals(CityRepairProcurement.supplier(level,state,job))
                 &&demand.equals(CityRepairProcurement.destination(level,state,job))
                 &&CityRepairProcurement.needsWork(level,demand)&&!CityRepairProcurement.alreadySupplied(level,state,demand)
                 &&MunicipalRepairSelection.ready(level,demand.facility(),job)
@@ -483,7 +483,7 @@ final class MunicipalRepairProduction {
      * No stock or work credit changes during assignment. */
     static boolean requestWorkshopHardware(ServerLevel level,CityLifeState state,RepairJob job){
         if(!state.reconstructionCommit)return false;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         boolean recipeReady=workshopHardwareBatch(level,state,job,source)!=null;
         if(!recipeReady&&workshopReservoirRawTask(level,state,job,source)==null)return false;
         var company=state.business(source.id());
@@ -497,7 +497,7 @@ final class MunicipalRepairProduction {
     }
     static CityRepairProcurement.Approach workshopHardwareApproach(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return null;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(!localWorkshopEngineer(state,job,source,worker))return null;
         if(workshopHardwareBatch(level,state,job,source)!=null)
             return new CityRepairProcurement.Approach(source,workshopHardwareRequired(level,state,job,source)==Items.CRAFTING_TABLE
@@ -507,7 +507,7 @@ final class MunicipalRepairProduction {
     }
     static boolean workshopHardwareDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return false;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(!localWorkshopEngineer(state,job,source,worker))return false;
         var batch=workshopHardwareBatch(level,state,job,source);
         if(batch==null){
@@ -527,7 +527,7 @@ final class MunicipalRepairProduction {
      * a tick cannot advance the existing finite mining attendance counter. */
     static void workshopRawAttendance(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(!localWorkshopEngineer(state,job,source,worker)||workshopHardwareBatch(level,state,job,source)!=null)return;
         var raw=workshopReservoirRawTask(level,state,job,source);
         if(raw!=null&&workerAtPoint(level,state,source,worker,raw.position()))

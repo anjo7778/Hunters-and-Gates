@@ -298,10 +298,12 @@ public final class TransportService {
             return unavailable("Invalid municipal freight request.");
         var city=CityLifeService.state(server);var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
         var from=plan==null?null:plan.facility(origin).orElse(null);
-        var to=plan==null?null:leather?plan.facility(destination).orElse(null):plan.repairSupplier().orElse(null);
-        if(city==null||from==null||to==null||from.equals(to)||!to.id().equals(destination)
-                ||!(leather?to.regionalManufacturing()&&plan.municipalFreightOrigin(to):to.municipalWorkshopAssetRepair())
-                ||!plan.municipalFreightOrigin(from)||to.countryId()!=country
+        var to=plan==null?null:plan.facility(destination).orElse(null);
+        var workshop=plan==null?null:leather?plan.repairSupplier().orElse(null):to;
+        if(city==null||from==null||to==null||workshop==null||from.equals(to)||!workshop.municipalWorkshopAssetRepair()
+                ||plan.repairSupplier(workshop.site()).filter(workshop::equals).isEmpty()
+                ||!(leather?to.regionalManufacturing()&&plan.municipalFreightOrigin(to,workshop):to.equals(workshop))
+                ||!plan.municipalFreightOrigin(from,workshop)||to.countryId()!=country
                 ||!java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(from.kind().name())
                 ||!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination))
             return unavailable("Original public municipal freight endpoints are unavailable.");

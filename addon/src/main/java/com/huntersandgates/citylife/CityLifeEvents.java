@@ -126,7 +126,7 @@ public final class CityLifeEvents {
                 }else player.displayClientMessage(Component.literal("Regional reserve: crouch-use with ordinary recipe inputs to contribute the exact missing material for current replacement hardware. Furnaces and lecterns require the original regional manufacturing station."),true);
                 return;
             }
-            var source=plan.repairSupplier().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
+            var source=plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(f->f.municipalRepairSupplier()&&MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
             if(source!=null&&source.municipalWorkshopAssetRepair()&&city!=null
                     &&MunicipalWorkshopAssets.terminalRecoveryPending(level,city,source)){
                 if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
@@ -142,7 +142,7 @@ public final class CityLifeEvents {
                 ||city.property(regionalMachine.id()).owner().equals(CityLifeState.Owner.publicOwner(regionalMachine.countryId())))){
             event.setCanceled(true);player.displayClientMessage(Component.literal("Regional public furnace: contribute current needed raw inputs at its reserve locker."),true);return;
         }
-        if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
+        if(MunicipalPowerService.bound(city,plan)&&plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(f->f.municipalOreSupplier()
                 &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))
                 &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))).isPresent()){
             event.setCanceled(true);player.displayClientMessage(Component.literal(MunicipalSupplyIntake.enabled(plan)

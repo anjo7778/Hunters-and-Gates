@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.MunicipalPowerFixtures;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -55,9 +56,15 @@ public final class MunicipalPowerService {
     /** Read no unloaded block. An unloaded facility retains its last physical
      * observation; unknown is not automatically commissioned or powered. */
     static void refresh(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
+        refreshFacilities(level,state,plan,plan==null?List.of():plan.powerFacilities());
+    }
+    static void refresh(ServerLevel level,CityLifeState state,InfrastructurePlan plan,SiteKey site){
+        refreshFacilities(level,state,plan,plan==null?List.of():plan.powerFacilities(site));
+    }
+    private static void refreshFacilities(ServerLevel level,CityLifeState state,InfrastructurePlan plan,List<InfrastructurePlan.Facility> facilities){
         if(!bound(state,plan)||!level.getServer().isSameThread())return;
         boolean changed=false;
-        for(var f:plan.powerFacilities()){
+        for(var f:facilities){
             if(!commissioned(level,state,f))continue;
             var cells=MunicipalPowerFixtures.cells(f);
             if(cells.isEmpty()||cells.stream().anyMatch(c->!level.hasChunkAt(c.position())))continue;
@@ -94,17 +101,17 @@ public final class MunicipalPowerService {
         if(facility==null||!facility.municipalPowerPilot())return new Reading(Status.NOT_ENROLLED,-1,0,0);
         int demand=MunicipalPowerFixtures.demand(facility.kind());
         if(!bound(state,plan)||!level.getServer().isSameThread())return new Reading(Status.SOURCE_PENDING,-1,0,demand);
-        refresh(level,state,plan);
-        var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
+        refresh(level,state,plan,facility.site());
+        var source=plan.powerFacilities(facility.site()).stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!commissioned(level,state,source))return new Reading(Status.SOURCE_PENDING,-1,0,demand);
         int capacity=capacity(state.municipalPowerObservation(source.id()));
         if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
-        var ordered=plan.powerFacilities().stream().filter(f->MunicipalPowerFixtures.consumer(f))
+        var ordered=plan.powerFacilities(facility.site()).stream().filter(f->MunicipalPowerFixtures.consumer(f))
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList();
         var requests=ordered.stream().filter(consumer->commissioned(level,state,consumer)
                 &&state.municipalPowerObservation(consumer.id())==1)
                 .map(consumer->new MunicipalUtilityAllocation.Request(consumer.id(),MunicipalPowerFixtures.demand(consumer.kind()))).toList();
-        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
+        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!commissioned(level,state,facility)||state.municipalPowerObservation(id)<0)status=Status.CONNECTION_PENDING;

@@ -50,12 +50,20 @@ final class CityRepairProcurement {
         if(!item.equals(job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(original.block())))return null;
         return new Destination(job,f,index,position,required,item);
     }
-    static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state){
+    /** Resolve the original supplier from the worksite's saved cohort. A
+     * second city's job must never select the first city's workshop. */
+    static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state,String facility){
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        return MunicipalPowerService.bound(state,plan)?plan.repairSupplier().orElse(null):null;
+        if(!MunicipalPowerService.bound(state,plan)||facility==null)return null;
+        var target=plan.facility(facility).orElse(null);
+        return target==null?null:plan.repairSupplier(target.site()).orElse(null);
+    }
+    static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state,RepairJob job){
+        return job==null?null:supplier(level,state,job.facility);
     }
     private static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state,RepairCargo cargo){
-        var f=supplier(level,state);
+        if(cargo==null)return null;
+        var f=supplier(level,state,cargo.supplier());
         return f!=null&&f.id().equals(cargo.supplier())?f:null;
     }
     private static int slot(net.minecraft.world.level.block.entity.BarrelBlockEntity barrel,Item item){
@@ -77,7 +85,7 @@ final class CityRepairProcurement {
     }
     static boolean request(ServerLevel level,CityLifeState state,RepairJob job){
         if(job.repairCargo!=null)return true;
-        var d=destination(level,state,job);var source=supplier(level,state);
+        var d=destination(level,state,job);var source=supplier(level,state,job);
         if(d==null||source==null||!source.site().equals(d.facility().site())||!MunicipalRepairSelection.ready(level,d.facility(),job)
                 ||MunicipalRepairSupply.storage(level,state,d.facility())==null
                 ||alreadySupplied(level,state,d))return false;
@@ -187,7 +195,7 @@ final class CityRepairProcurement {
         }
         if(d==null||alreadySupplied(level,state,d))return false;
         if(!MunicipalRepairSelection.ready(level,d.facility(),job))return true;
-        var source=supplier(level,state);
+        var source=supplier(level,state,job);
         if(source==null||!source.id().equals(worker.workplace))return false;
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
         if(settledAt(worker,source)){
@@ -233,7 +241,7 @@ final class CityRepairProcurement {
         if(MunicipalStorageRecovery.claim(assigned))return MunicipalStorageRecovery.approach(level,state,worker,assigned,true);
         var returning=MunicipalBucketReturn.approach(level,state,worker,assigned);
         if(returning!=null)return returning;
-        var d=destination(level,state,assigned);var source=supplier(level,state);
+        var d=destination(level,state,assigned);var source=supplier(level,state,assigned);
         if(d==null||source==null||!source.id().equals(worker.workplace)||!settledAt(worker,source)||alreadySupplied(level,state,d)
                 ||!MunicipalRepairSelection.ready(level,d.facility(),d.job()))return null;
         if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)
@@ -249,7 +257,7 @@ final class CityRepairProcurement {
      * civilian cursor passes; work cannot progress by repeating one tick. */
     static void rawAttendance(ServerLevel level,CityLifeState state,Civilian worker,RepairJob job){
         if(state.reconstructionCommit||job==null||job.repairCargo!=null)return;
-        var d=destination(level,state,job);var source=supplier(level,state);
+        var d=destination(level,state,job);var source=supplier(level,state,job);
         if(d!=null&&source!=null&&MunicipalRepairSelection.ready(level,d.facility(),job)&&source.municipalOreSupplier()&&settledAt(worker,source)
                 &&slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())<0
                 &&!alreadySupplied(level,state,d)&&!MunicipalRepairProduction.available(level,state,source,d.item()))
@@ -258,7 +266,7 @@ final class CityRepairProcurement {
     static String status(ServerLevel level,CityLifeState state,RepairJob job){
         if(MunicipalBucketReturn.pending(job))return MunicipalBucketReturn.status(level,state,job);
         if(job.repairCargo!=null)return status(job);
-        var d=destination(level,state,job);var source=supplier(level,state);
+        var d=destination(level,state,job);var source=supplier(level,state,job);
         if(d==null||source==null)return status(job);
         if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)
             return "Finished supplier stock available; physical collection and delivery required.";

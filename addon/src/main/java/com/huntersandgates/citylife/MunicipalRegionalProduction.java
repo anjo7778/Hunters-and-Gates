@@ -27,6 +27,8 @@ public final class MunicipalRegionalProduction {
     private static List<Item> demands(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()
                 ||level!=level.getServer().overworld()||!MunicipalPowerService.bound(state,plan))return List.of();
+        // Regional donors retain their saved original primary workshop;
+        // additional local cohorts do not acquire another city's reserves.
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.municipalWorkshopAssetRepair()||state.publicBalance(source.countryId())<=100
                 ||state.parcels.values().stream().anyMatch(p->p.destination.equals(source.id())&&p.status!=ParcelStatus.CLAIMED
@@ -111,7 +113,7 @@ public final class MunicipalRegionalProduction {
                 ||!person.location.equals(person.workplace)||!CityRepairCrew.incidentFree(state,person)
                 ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
                 ||CityMedicalResponse.reserved(level.getServer(),state,person))return null;
-        if(state.housing!=null&&state.housing.purchased&&!state.housing.occupied&&state.housing.members.contains(person.id))return null;
+        if(state.housingReservations().stream().anyMatch(h->h.purchased&&!h.occupied&&h.members.contains(person.id)))return null;
         var f=plan.facility(person.workplace).orElse(null);
         var company=state.business(person.workplace);
         return f!=null&&f.regionalRecoveryDonor()&&plan.municipalFreightOrigin(f)

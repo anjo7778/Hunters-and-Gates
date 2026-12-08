@@ -250,21 +250,19 @@ public final class NativeSocietyPowerBridge {
         var situation = tacticalSituation(hunter,profile,state,now);
         // Preserve native emergency recovery and confirmed guard priorities, then
         // use bounded tactical utility before the original least-recently-used tie break.
-        var authorityObjective=com.huntersandgates.monarch.MonarchAuthorityTrials.preferredAbility(hunter);
-        // Do not replace the already paid source while the next ordered outcome
-        // explicitly requires that same cast. Emergency recovery/guard still wins.
-        var retainedAuthoritySource=com.huntersandgates.monarch.MonarchAuthorityTrials.retainedCastAbility(hunter);
+        // Preserve paid sources referenced anywhere in the remaining ordered trial,
+        // including across intervening casts. Emergency recovery/guard still wins.
+        var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
                 .thenComparing(Comparator.comparingInt((PowerCatalog.Ability ability)->
-                        authorityObjective.filter(ability.id()::equals).isPresent()?1:0).reversed());
+                        authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()?1:0).reversed());
         if(situation!=null)priority=priority.thenComparing(
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
-                .filter(ability -> tacticalPriority(hunter,ability)>0
-                        || retainedAuthoritySource.filter(ability.id()::equals).isEmpty())
+                .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
             if (tryCast(hunter, ability)) return true;

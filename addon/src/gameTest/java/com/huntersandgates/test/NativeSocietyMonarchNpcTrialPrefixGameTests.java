@@ -1052,7 +1052,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     private static final class PlagueAuthorityFixture extends Fixture {
         final Deque<Vec3> bossPlayerRoute=new ArrayDeque<>(), bossBodyRoute=new ArrayDeque<>();
         final Set<BlockPos> visitedBossWaypoints=new HashSet<>();
-        boolean prefixProven, authorityVerified, completedSaved;
+        boolean prefixProven, authorityVerified, completedSaved, layoutWritten;
         long nextBossRouteSearch;
         int bossRoutePlans, bossRouteSteps;
         int corridorObservations;
@@ -1061,6 +1061,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
         @Override Path evidenceFile() { return Path.of("monarch-npc-plague-authority-evidence.json"); }
         @Override void fight(long now) throws Exception {
+            if(!layoutWritten)writeOriginalLayout(now);
             var a=attempt();
             if (!prefixProven) {
                 if (a==null || !MonarchAuthorityProof.readyForBoss(a)) { super.fight(now); return; }
@@ -1079,6 +1080,26 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 approachOriginalLair(now); return;
             }
             fightOriginalBoss(now);
+        }
+        static List<Integer> bounds(net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds value) {
+            return List.of(value.min().getX(),value.min().getY(),value.min().getZ(),
+                    value.max().getX(),value.max().getY(),value.max().getZ());
+        }
+        void writeOriginalLayout(long now) throws Exception {
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("scope","native_generated_instance_geometry_only");
+            row.put("diagnostic_only",true);row.put("fresh_world_run",runId.toString());
+            row.put("instance",instance.id().toString());row.put("world_tick",now);
+            row.put("original_body",raidBody.getStringUUID());row.put("player",hunter.player.getStringUUID());
+            row.put("player_position",List.of(hunter.player.getX(),hunter.player.getY(),hunter.player.getZ()));
+            row.put("body_position",List.of(raidBody.getX(),raidBody.getY(),raidBody.getZ()));
+            row.put("boss_position",List.of(boss.getX(),boss.getY(),boss.getZ()));row.put("lair",bounds(lair.bounds()));
+            row.put("rooms",instance.rooms().stream().limit(512).map(room->Map.of(
+                    "room",room.roomId(),"structure",room.structureId().toString(),"bounds",bounds(room.bounds()))).toList());
+            row.put("carved_connections",instance.carvedConnections().stream().limit(2048).map(PlagueAuthorityFixture::bounds).toList());
+            row.put("truncated",instance.rooms().size()>512||instance.carvedConnections().size()>2048);
+            Files.writeString(Path.of("monarch-npc-plague-native-layout.json"),new GsonBuilder().setPrettyPrinting().create().toJson(row));
+            layoutWritten=true;
         }
         void approachOriginalLair(long now) throws Exception {
             if (bossPlayerRoute.isEmpty() && bossBodyRoute.isEmpty()) {

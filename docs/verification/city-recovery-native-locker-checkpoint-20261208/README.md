@@ -72,6 +72,18 @@ The 12 JUnit cases belong to the initial source: five locker NBT cases, two
 admission cases, three coordinator cases and two recovery cases. **They were
 not rerun on the corrected source.**
 
+The holder was subsequently renamed from
+`NativeRegionalLeatherCheckpointGameTests` to
+`NativeSocietyRegionalLeatherCheckpointGameTests`. Its filename now follows
+the existing `withoutSociety` exclusion for `NativeSociety*GameTests.java`,
+because its native chunk checkpoint requires the Society-scoped
+`WorkshopChunkMapInvoker` mixin. Only the holder name, filename and constructor
+changed; the method, exact filter, 240-tick bound and all assertions remain
+unchanged. The passing execution recorded here remains attributed to the
+original `e4ca27b` source and original holder filename. This rename does not
+claim a native rerun; optional-runtime compilation and isolation qualification
+are separate results.
+
 The successful native run selected one of 1,297 discovered cases. Its log
 contains the expected injected save exception for fixture chunk
 `-106250,-106250`, followed by a passing native case, all-dimensions-saved

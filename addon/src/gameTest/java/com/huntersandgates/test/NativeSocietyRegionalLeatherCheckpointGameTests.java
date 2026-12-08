@@ -29,11 +29,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * runtime admission, process restart or power-loss durability is asserted. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
-public final class NativeRegionalLeatherCheckpointGameTests {
+public final class NativeSocietyRegionalLeatherCheckpointGameTests {
     // A distinct bounded native lane per invocation, following the existing
     // remote municipal fixture convention. Never reuse a prior saved chunk.
     private static final AtomicInteger NEXT_LANE=new AtomicInteger();
-    private NativeRegionalLeatherCheckpointGameTests(){}
+    private NativeSocietyRegionalLeatherCheckpointGameTests(){}
 
     @GameTest(template="empty",batch="huntersgates_regional_locker_checkpoint",timeoutTicks=240)
     public static void regionalLockerIdentityCheckpointRetriesSameNativeSnapshot(GameTestHelper h)throws Exception{

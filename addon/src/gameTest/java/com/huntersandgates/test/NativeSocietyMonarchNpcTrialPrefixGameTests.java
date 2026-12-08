@@ -1061,6 +1061,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         String bossRouteProbe="unplanned";
         double clientFallSpeed;
         int clientGravitySteps,clientGroundContacts;
+        List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
+        int[] originalLairDistance;
+        int originalLairRoom=-1;
+        final List<Set<Integer>> originalRoomGraph=new ArrayList<>();
         Vec3 currentBossGoal;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
         @Override String runProperty() { return FULL_PROPERTY; }
@@ -1144,30 +1148,37 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if (now<nextBossRouteSearch) return;
                 nextBossRouteSearch=now+20;
                 bossRouteProbe="no eligible goal";
-                Vec3 center=new Vec3((lair.bounds().min().getX()+lair.bounds().max().getX())*.5,
-                        hunter.player.getY(),(lair.bounds().min().getZ()+lair.bounds().max().getZ())*.5);
-                var goals=new ArrayList<Vec3>(); addStandingBossGoals(goals,center.x,center.z,lair.bounds());
-                for (var room:instance.rooms()) {
-                    double x=(room.bounds().min().getX()+room.bounds().max().getX())*.5;
-                    double z=(room.bounds().min().getZ()+room.bounds().max().getZ())*.5;
-                    for (int dx:new int[]{0,-3,3}) for (int dz:new int[]{0,-3,3})
-                        addStandingBossGoals(goals,x+dx,z+dz,room.bounds());
-                }
-                for (var connection:instance.carvedConnections()) {
-                    double x=(connection.min().getX()+connection.max().getX())*.5;
-                    double z=(connection.min().getZ()+connection.max().getZ())*.5;
-                    addStandingBossGoals(goals,x,z,connection);
+                if(originalLairDistance==null)prepareOriginalRoomRoute();
+                int playerRoom=originalRouteRoom(hunter.player.position()),bodyRoom=originalRouteRoom(raidBody.position());
+                helper.assertTrue(playerRoom>=0&&bodyRoom>=0,"Both original party actors remain on the registered room graph: "+status());
+                int current=originalLairDistance[playerRoom]>=originalLairDistance[bodyRoom]?playerRoom:bodyRoom;
+                int next=current==originalLairRoom?current:originalRoomGraph.get(current).stream()
+                        .filter(index->originalLairDistance[index]>=0&&originalLairDistance[index]<originalLairDistance[current])
+                        .min(Comparator.comparingInt(index->originalLairDistance[index])).orElseThrow();
+                var nextBounds=originalRoomBounds.get(next);
+                Vec3 center=new Vec3((nextBounds.min().getX()+nextBounds.max().getX())*.5,hunter.player.getY(),
+                        (nextBounds.min().getZ()+nextBounds.max().getZ())*.5);
+                var goals=new ArrayList<Vec3>();
+                for(int dx:new int[]{0,-3,3})for(int dz:new int[]{0,-3,3})addStandingBossGoals(goals,center.x+dx,center.z+dz,nextBounds);
+                if(current!=next)for(var connection:instance.carvedConnections()){
+                    if(!overlaps(connection,originalRoomBounds.get(current))||!overlaps(connection,nextBounds))continue;
+                    Vec3 door=new Vec3((connection.min().getX()+connection.max().getX())*.5,hunter.player.getY(),
+                            (connection.min().getZ()+connection.max().getZ())*.5);
+                    Vec3 inward=center.subtract(door).multiply(1,0,1);
+                    if(inward.lengthSqr()>0)door=door.add(inward.normalize().scale(3));
+                    addStandingBossGoals(goals,door.x,door.z,nextBounds);
                 }
                 goals.sort(Comparator.comparingDouble(center::distanceToSqr));
                 int inspected=0;
                 for (var goal:goals) {
                     if (inspected>=32) break;
-                    // Explore the nearby room/door frontier before distant
-                    // rooms. Otherwise thirty-two unreachable far goals can
-                    // consume the entire search without checking the next door.
-                    if (goal.distanceToSqr(hunter.player.position())>24*24 || goal.distanceToSqr(hunter.player.position())<4
+                    // Only the next connected native room is considered. Both
+                    // actors must advance; visited rooms may be traversed again
+                    // when a native branch requires backtracking.
+                    if (goal.distanceToSqr(hunter.player.position())>64*64
+                            ||goal.distanceToSqr(hunter.player.position())<4&&goal.distanceToSqr(raidBody.position())<4
                             || goal.distanceToSqr(raidBody.position())>64*64
-                            || visitedBossWaypoints.contains(BlockPos.containing(goal)) || !inRoom(BlockPos.containing(goal))
+                            || !inRoom(BlockPos.containing(goal))
                             || !PowerTargets.standable(raidBody,goal) || !PowerTargets.standable(hunter.player,goal)) continue;
                     inspected++;
                     var player=MonarchTrialPositioning.route(dungeon,hunter.player,raidBody,goal,this::inRoom,this::inRoomColumn);
@@ -1212,9 +1223,49 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 visitedBossWaypoints.add(BlockPos.containing(currentBossGoal));currentBossGoal=null;
             }
         }
+        static boolean overlaps(net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds a,
+                net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds b){
+            return a.min().getX()<=b.max().getX()&&a.max().getX()>=b.min().getX()
+                    &&a.min().getY()<=b.max().getY()&&a.max().getY()>=b.min().getY()
+                    &&a.min().getZ()<=b.max().getZ()&&a.max().getZ()>=b.min().getZ();
+        }
+        void prepareOriginalRoomRoute(){
+            helper.assertTrue(instance.rooms().size()<=512&&instance.carvedConnections().size()<=2048,"Original native room graph remains bounded");
+            originalRoomBounds=instance.rooms().stream().map(room->room.bounds()).toList();
+            for(int i=0;i<originalRoomBounds.size();i++){
+                originalRoomGraph.add(new HashSet<>());
+                if(originalRoomBounds.get(i).equals(lair.bounds()))originalLairRoom=i;
+            }
+            helper.assertTrue(originalLairRoom>=0,"The original lair is an actual registered native room");
+            for(var connection:instance.carvedConnections()){
+                var touched=new ArrayList<Integer>();
+                for(int i=0;i<originalRoomBounds.size();i++)if(overlaps(connection,originalRoomBounds.get(i)))touched.add(i);
+                for(int a:touched)for(int b:touched)if(a!=b)originalRoomGraph.get(a).add(b);
+            }
+            originalLairDistance=new int[originalRoomBounds.size()];Arrays.fill(originalLairDistance,-1);
+            var queue=new ArrayDeque<Integer>();queue.add(originalLairRoom);originalLairDistance[originalLairRoom]=0;
+            while(!queue.isEmpty()){
+                int room=queue.removeFirst();
+                for(int adjacent:originalRoomGraph.get(room))if(originalLairDistance[adjacent]<0){
+                    originalLairDistance[adjacent]=originalLairDistance[room]+1;queue.add(adjacent);
+                }
+            }
+        }
+        int originalRouteRoom(Vec3 point){
+            int best=-1;double distance=Double.POSITIVE_INFINITY;
+            for(int i=0;i<originalRoomBounds.size();i++){
+                if(originalLairDistance[i]<0)continue;
+                var bounds=originalRoomBounds.get(i);
+                double dx=Math.max(bounds.min().getX()-point.x,Math.max(0,point.x-bounds.max().getX()-1));
+                double dz=Math.max(bounds.min().getZ()-point.z,Math.max(0,point.z-bounds.max().getZ()-1));
+                double candidate=dx*dx+dz*dz;
+                if(candidate<distance){best=i;distance=candidate;}
+            }
+            return best;
+        }
         void addStandingBossGoals(List<Vec3> goals,double x,double z,
                 net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds bounds){
-            if(hunter.player.position().distanceToSqr(new Vec3(x,hunter.player.getY(),z))>24*24)return;
+            if(hunter.player.position().distanceToSqr(new Vec3(x,hunter.player.getY(),z))>64*64)return;
             for(int y=bounds.min().getY()-1;y<=Math.min(bounds.min().getY()+3,bounds.max().getY());y++){
                 var at=BlockPos.containing(x,y,z);if(!dungeon.hasChunkAt(at))continue;
                 var state=dungeon.getBlockState(at);if(!state.getFluidState().isEmpty())continue;

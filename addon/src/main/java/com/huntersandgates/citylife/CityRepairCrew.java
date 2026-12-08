@@ -144,7 +144,7 @@ final class CityRepairCrew {
         var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
     }
-    private static boolean loadedBetween(ServerLevel level,BlockPos first,BlockPos last){
+    static boolean loadedBetween(ServerLevel level,BlockPos first,BlockPos last){
         for(int x=Math.floorDiv(Math.min(first.getX(),last.getX()),16);x<=Math.floorDiv(Math.max(first.getX(),last.getX()),16);x++)
             for(int z=Math.floorDiv(Math.min(first.getZ(),last.getZ()),16);z<=Math.floorDiv(Math.max(first.getZ(),last.getZ()),16);z++)
                 if(!level.hasChunk(x,z))return false;
@@ -164,6 +164,8 @@ final class CityRepairCrew {
         }
         if(!validJob||MunicipalBucketReturn.pending(job)||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
+        var salvage=MunicipalStorageRecovery.prepare(level,state,job);
+        if(salvage!=null)return MunicipalStorageRecovery.navigate(level,worker,body,salvage);
         var hardware=MunicipalWorkshopProduction.approach(level,state,job);
         return navigate(level,worker,body,facility,hardware==null?point(job):hardware);
     }

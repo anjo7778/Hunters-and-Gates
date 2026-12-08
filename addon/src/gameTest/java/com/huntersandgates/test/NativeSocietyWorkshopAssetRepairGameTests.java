@@ -46,6 +46,76 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     private static final String BATCH="huntersgates_workshop_asset_repair";
     private NativeSocietyWorkshopAssetRepairGameTests(){}
 
+    @GameTest(template="empty",batch="huntersgates_storage_recovery",timeoutTicks=240)
+    public static void lostPublicLockerConsumesActualNativeBarrelDropAndRestoresEmptyOnce(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.STORAGE_RECOVERY_TEMPLATE_POLICY)){
+            var pos=MunicipalRepairSupply.locker(f.source);author(f,pos.below());
+            CityReconstruction.observe(f.level,List.of(pos));var job=pending(f,pos);var before=accounts(f);var old=f.origin;
+            h.assertTrue(f.level.destroyBlock(pos,true),"The declared native destruction really removes the original public inventory");
+            var drops=storageDrops(f);var barrels=drops.stream().filter(e->e.getItem().is(Items.BARREL)).toList();
+            try{
+                h.assertTrue(barrels.size()==1&&barrels.getFirst().getItem().getCount()==1
+                        &&f.source.identity().equals(barrels.getFirst().getTarget())
+                        &&drops.stream().filter(e->e.getItem().is(Items.GOLD_INGOT)).mapToInt(e->e.getItem().getCount()).sum()==5,
+                        "Native destruction supplies one actual public barrel drop and the five actual original contents, never a snapshot grant");
+                f.at(f.source,pos);f.advance();assertPaidOnce(h,f,job,before,1);
+                h.assertTrue(barrels.getFirst().isRemoved()&&f.level.getBlockEntity(pos) instanceof BarrelBlockEntity restored
+                        &&restored!=old&&restored.isEmpty()&&restored.getCustomName()==null
+                        &&drops.stream().filter(e->e.getItem().is(Items.GOLD_INGOT)).mapToInt(e->e.getItem().getCount()).sum()==5,
+                        "The existing engineer consumes that exact surviving barrel once; the replacement is empty and actual lost contents remain native drops");
+                var paid=accounts(f);f.advance();h.assertTrue(accounts(f).equals(paid)&&job.restored()==1,
+                        "Completed storage recovery cannot replay its material, fee or wage");
+            }finally{drops.forEach(net.minecraft.world.entity.Entity::discard);}
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_storage_recovery",timeoutTicks=240)
+    public static void lostPublicLockerNeverClaimsPrivateUnmarkedOrForeignBarrels(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.STORAGE_RECOVERY_TEMPLATE_POLICY)){
+            var pos=MunicipalRepairSupply.locker(f.source);var job=damage(f,pos);var before=accounts(f);
+            var privateDrop=new net.minecraft.world.entity.item.ItemEntity(f.level,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,new ItemStack(Items.BARREL));
+            h.assertTrue(f.level.addFreshEntity(privateDrop),"The negative control contains a real but unmarked private barrel");
+            try{
+                f.at(f.source,pos);f.advance();
+                h.assertTrue(!job.complete()&&job.cursor()==0&&privateDrop.getItem().getCount()==1&&accounts(f).equals(before),
+                        "A nearby plain private item cannot authorize public recovery or any payment");
+                // Declared malformed authority only: never native acceptance.
+                privateDrop.setTarget(f.source.identity());var marker=new net.minecraft.nbt.CompoundTag();marker.putInt("schema",1);
+                marker.putString("facility",f.source.id());marker.putString("infrastructure","0".repeat(64));
+                privateDrop.getPersistentData().put("huntersgates_municipal_storage_drop",marker);
+                f.advance();h.assertTrue(!job.complete()&&privateDrop.getItem().getCount()==1&&f.level.getBlockEntity(pos)==null&&accounts(f).equals(before),
+                        "A foreign original-plan marker cannot supply a replacement, duplicate a lost inventory or spend money");
+            }finally{privateDrop.discard();}
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_storage_recovery",timeoutTicks=240)
+    public static void lostPublicLockerRetainsOriginalNativeSalvageIdentityAcrossCheckpoint(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.STORAGE_RECOVERY_TEMPLATE_POLICY)){
+            var pos=MunicipalRepairSupply.locker(f.source);author(f,pos.below());
+            CityReconstruction.observe(f.level,List.of(pos));var job=pending(f,pos);var before=accounts(f);
+            h.assertTrue(f.level.destroyBlock(pos,true),"Native destruction supplies the original salvage input");
+            var drops=new java.util.ArrayList<>(storageDrops(f));
+            try{
+                var original=drops.stream().filter(e->e.getItem().is(Items.BARREL)).findFirst().orElseThrow();
+                var id=original.getUUID();var tag=new net.minecraft.nbt.CompoundTag();
+                h.assertTrue(original.save(tag),"The original native ItemEntity serializes its exact identity, target and authority");
+                original.discard();
+                var loaded=net.minecraft.world.entity.EntityType.loadEntityRecursive(tag,f.level,e->e);
+                h.assertTrue(loaded instanceof net.minecraft.world.entity.item.ItemEntity&&loaded.getUUID().equals(id)
+                        &&f.level.addFreshEntity(loaded),"Only the original serialized native salvage returns to this declared checkpoint component");
+                drops.add((net.minecraft.world.entity.item.ItemEntity)loaded);f.origin=null;job=f.checkpoint(job);
+                f.at(f.source,pos);f.advance();assertPaidOnce(h,f,job,before,1);
+                h.assertTrue(loaded.isRemoved()&&f.level.getBlockEntity(pos) instanceof BarrelBlockEntity restored&&restored.isEmpty(),
+                        "The retained original salvage and repair complete once after native NBT and Society decoding; no new source inventory is seeded");
+            }finally{drops.forEach(net.minecraft.world.entity.Entity::discard);}
+        }h.succeed();
+    }
+
+    private static List<net.minecraft.world.entity.item.ItemEntity> storageDrops(NativeSocietyMunicipalWaterReturnGameTests.Fixture f){
+        return f.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new net.minecraft.world.phys.AABB(MunicipalRepairSupply.locker(f.source)).inflate(4));
+    }
+
     @GameTest(template="empty",batch="huntersgates_workshop_autonomy",timeoutTicks=240)
     public static void autonomousTerminalIntakeBuysOnlyCurrentNativeIngredientsOnce(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_AUTONOMY_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){

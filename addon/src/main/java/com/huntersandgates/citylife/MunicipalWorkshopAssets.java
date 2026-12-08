@@ -10,9 +10,11 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.FurnaceBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,12 +27,17 @@ final class MunicipalWorkshopAssets {
     static boolean cell(InfrastructurePlan.Facility facility,BlockPos position){
         return facility!=null&&facility.municipalWorkshopAssetRepair()
                 &&(position.equals(MunicipalRepairProduction.bench(facility))||position.equals(MunicipalOreYard.furnace(facility))
-                    ||position.equals(facility.terminal()));
+                    ||position.equals(facility.terminal())
+                    ||facility.municipalStorageRecovery()&&position.equals(MunicipalRepairSupply.locker(facility)));
     }
     static MunicipalRepairSupply.Required required(InfrastructurePlan.Facility facility,BlockPos position,BlockState original){
         if(!cell(facility,position)||original==null||!original.getFluidState().isEmpty())return null;
         var expected=ModernFacilityTemplates.block(facility,position.getX(),position.getY(),position.getZ());
         if(expected==null)return null;
+        if(facility.municipalStorageRecovery()&&position.equals(MunicipalRepairSupply.locker(facility)))
+            return expected.is(Blocks.BARREL)&&original.is(Blocks.BARREL)
+                    &&original.setValue(BarrelBlock.OPEN,false).equals(expected)
+                    ?new MunicipalRepairSupply.Required(Items.BARREL,expected):null;
         if(position.equals(MunicipalRepairProduction.bench(facility)))
             return expected.is(Blocks.CRAFTING_TABLE)&&original.equals(expected)
                     ?new MunicipalRepairSupply.Required(Items.CRAFTING_TABLE,expected):null;
@@ -48,7 +55,7 @@ final class MunicipalWorkshopAssets {
     }
     static boolean machine(InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
         var required=required(facility,position,state);
-        return required!=null&&(required.item()==Items.FURNACE||required.item()==Items.LECTERN);
+        return required!=null&&(required.item()==Items.FURNACE||required.item()==Items.LECTERN||required.item()==Items.BARREL);
     }
     static boolean recordable(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,BlockPos position,BlockState previous){
         if(required(facility,position,previous)==null||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null)))return false;
@@ -57,6 +64,8 @@ final class MunicipalWorkshopAssets {
                 ||property.country()!=facility.countryId()||property.city()!=facility.cityId()
                 ||!property.kind().equals(facility.kind().name())||property.locked()||property.renter()!=null)return false;
         if(!previous.hasBlockEntity())return true;
+        if(previous.is(Blocks.BARREL))return level.getBlockEntity(position) instanceof BarrelBlockEntity barrel
+                &&!barrel.isRemoved()&&barrel.getType()==BlockEntityType.BARREL;
         if(previous.is(Blocks.LECTERN))return level.getBlockEntity(position) instanceof LecternBlockEntity lectern
                 &&!lectern.isRemoved()&&lectern.getType()==BlockEntityType.LECTERN;
         return level.getBlockEntity(position) instanceof FurnaceBlockEntity furnace&&!furnace.isRemoved()
@@ -66,6 +75,12 @@ final class MunicipalWorkshopAssets {
      * empty, load NBT into, reset or replace a surviving inventory/process. */
     static boolean pristine(ServerLevel level,BlockPos position,BlockState expected){
         if(!level.hasChunkAt(position)||!level.getBlockState(position).equals(expected))return false;
+        if(expected.is(Blocks.BARREL)){
+            if(expected.getValue(BarrelBlock.OPEN)||!(level.getBlockEntity(position) instanceof BarrelBlockEntity barrel)
+                    ||barrel.isRemoved()||barrel.getType()!=BlockEntityType.BARREL||!barrel.isEmpty())return false;
+            var tag=barrel.saveWithoutMetadata(level.registryAccess());
+            return !tag.contains("LootTable")&&!tag.contains("CustomName")&&tag.getString("Lock").isEmpty();
+        }
         if(expected.is(Blocks.LECTERN)){
             if(expected.getValue(LecternBlock.HAS_BOOK)||expected.getValue(LecternBlock.POWERED)
                     ||!(level.getBlockEntity(position) instanceof LecternBlockEntity lectern)
@@ -98,7 +113,7 @@ final class MunicipalWorkshopAssets {
         var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
         var original=CityReconstruction.restore(record);var required=required(source,position,original);
         return required!=null&&(MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
-                ||MunicipalWorkshopProduction.available(level,state,job))
+                ||MunicipalWorkshopProduction.available(level,state,job)||MunicipalStorageRecovery.prepare(level,state,job)!=null)
                 &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
                 ?source:null;
     }

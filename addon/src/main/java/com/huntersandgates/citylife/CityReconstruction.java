@@ -162,11 +162,15 @@ public final class CityReconstruction {
                 // same original block and payment until the world actually changes.
                 Civilian worker=null;
                 MunicipalRepairSupply.Input input=null;
+                MunicipalStorageRecovery.Input salvage=null;
                 if(materialBacked){
                     input=MunicipalRepairSupply.prepare(level,state,facility,pos,previous);
                     if(input==null){
-                        if(MunicipalWorkshopProduction.prepare(level,state,job,property,company))break;
-                        if(!CityRepairProcurement.request(level,state,job))CityRepairCrew.release(level,state,job);break;
+                        salvage=MunicipalStorageRecovery.prepare(level,state,job);
+                        if(salvage==null){
+                            if(MunicipalWorkshopProduction.prepare(level,state,job,property,company))break;
+                            if(!CityRepairProcurement.request(level,state,job))CityRepairCrew.release(level,state,job);break;
+                        }
                     }
                     worker=CityRepairCrew.readyWorker(level,state,job,property,company);
                     if(worker==null)break;
@@ -175,7 +179,8 @@ public final class CityReconstruction {
                 try{
                     if(materialBacked){
                         var reserved=input;
-                        boolean completed=unit==null?MunicipalRepairSupply.consumeForWrite(level,reserved,
+                        boolean completed=salvage!=null?MunicipalStorageRecovery.consume(level,state,salvage,CityLifeService.transitBody(level,worker.id),MunicipalRepairUnit.attempt(level,facility,unit)):
+                                unit==null?MunicipalRepairSupply.consumeForWrite(level,reserved,
                                 ()->writeOriginal(level,pos,reserved.required().replacement())):
                                 MunicipalRepairSupply.consumeForWrite(level,reserved,MunicipalRepairUnit.attempt(level,facility,unit));
                         if(!completed)break;

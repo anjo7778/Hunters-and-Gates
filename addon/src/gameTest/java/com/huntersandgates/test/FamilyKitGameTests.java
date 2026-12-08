@@ -167,7 +167,24 @@ public final class FamilyKitGameTests {
                         if(actor instanceof HunterEntity hunter)hunter.setTarget(target);
                     }
                 }
-                if(cleanupIndex!=index){cleanupAbility();cleanupIndex=index;abilityCleanup=com.huntersandgates.test.extensions.FamilyGameTestProbes.cleanupScope(context(ability));}
+                if(cleanupIndex!=index){
+                    cleanupAbility();cleanupIndex=index;abilityCleanup=com.huntersandgates.test.extensions.FamilyGameTestProbes.cleanupScope(context(ability));
+                    if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)){
+                        // Isolate actual infection from autonomous close-range melee
+                        // and its real hurt window; keep native AI and immunity intact.
+                        var terrain=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+                        for(var at:List.of(actor.blockPosition(),actor.blockPosition().above())){
+                            terrain.put(at,h.getLevel().getBlockState(at));
+                            h.getLevel().setBlockAndUpdate(at,Blocks.COBWEB.defaultBlockState());
+                        }
+                        var previousCleanup=abilityCleanup;
+                        abilityCleanup=()->PvpBatchFixture.cleanupAll(()->terrain.forEach((at,state)->h.getLevel().setBlockAndUpdate(at,state)),previousCleanup);
+                        place(target,large?8.5:3.5,large?13.5:6.5);
+                        h.assertTrue(actor.distanceTo(target)>4&&actor.distanceToSqr(target)<49
+                                        &&PowerCombat.hasLoadedLineOfSight(actor,target),
+                                "The actual infection witness is visible and inside the field, outside ordinary melee");
+                    }
+                }
                 boolean warmTransfer=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"));
                 boolean arsenalRecall=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"));
                 if((warmTransfer||arsenalRecall)&&preparedField!=index){
@@ -332,6 +349,7 @@ public final class FamilyKitGameTests {
                 reconstructionObservation=SansReconstructionObservation.start(context(ability));
                 var extensionEvidence=com.huntersandgates.test.extensions.FamilyGameTestProbes.capture(
                         new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc));
+                if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))observePlague("before_cast");
                 boolean performed;
                 if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
                 else{h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());}
@@ -347,6 +365,7 @@ public final class FamilyKitGameTests {
                 h.assertTrue(npc?managed.cooldown(ability.id()):AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id()),"Native cooldown missing: "+ability.id());
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
+                if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))observePlague("after_cast");
                 trigger(ability);
                 if(extensionEvidence!=null)extensionEvidence.afterCast();
                 if(reconstructionObservation!=null)reconstructionObservation.afterCast();
@@ -388,6 +407,10 @@ public final class FamilyKitGameTests {
                 boolean[] verified={false};
                 h.runAfterDelay(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){close();throw error;}});
             }catch(Throwable error){close();throw error;}
+        }
+        void observePlague(String phase){
+            org.slf4j.LoggerFactory.getLogger(FamilyKitGameTests.class).info("HG_PLAGUE_STATE phase={} tick={} npc={} hp={} before={} hurt={} fire={} poison={} affectable={} distance={} active={} domains={} actualIncoming={} actor={} target={}",
+                    phase,h.getLevel().getGameTime(),npc,target.getHealth(),beforeTarget,target.invulnerableTime,target.isOnFire(),target.hasEffect(MobEffects.POISON),target.canBeAffected(new MobEffectInstance(MobEffects.POISON,40)),actor.distanceTo(target),PowerRuntime.activeCount(actor),PowerRuntime.activeTechniques(actor,PowerCatalog.Operator.DOMAIN),DAMAGE.get(target),actor.position(),target.position());
         }
         double value(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute){var a=actor.getAttribute(attribute);return a==null?0:a.getValue();}
         void trigger(PowerCatalog.Ability ability){
@@ -458,7 +481,10 @@ public final class FamilyKitGameTests {
             }
             var reconstruction=reconstructionObservation;reconstructionObservation=null;
             if(reconstruction!=null)reconstruction.finish(evidence);
-            h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
+            if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))observePlague("verify");
+            h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)
+                    ?"; hp="+target.getHealth()+" before="+beforeTarget+" hurt="+target.invulnerableTime+" fire="+target.isOnFire()+" poison="+target.hasEffect(MobEffects.POISON)+" distance="+actor.distanceTo(target)
+                    :npc?managed.diagnostic(ability.id()):""));
             if(!npc){h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(actor).equals(nativeRank)&&NativeHunterAccess.hunterClass(actor).toString().equals(nativeClass),"Power changed native progression: "+ability.id());}
         }
         void cleanupAbility(){

@@ -1127,8 +1127,23 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 helper.assertTrue(now-lastBossRouteProgress<400,"Original lair navigation must advance: "+status());
                 approachOriginalLair(now); return;
             }
+            lastBossRouteProgress=now;
             raidBody.setTarget(boss);
             refreshPlannerWatch();
+            if(now%100==0){
+                var state=NativePowerStorage.state(raidBody).orElseThrow();var tag=raidBody.getPersistentData();
+                var brood=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+                var row=new LinkedHashMap<String,Object>();
+                row.put("world_tick",now);row.put("fatigue",tag.getInt(HunterCombatAIManager.TAG_FATIGUE));
+                row.put("profile_fatigue",finderProfile.combatFatigue);row.put("native_ready",tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
+                row.put("global_ready",state.globalReadyAt());row.put("brood_ready",state.ready(brood.id(),now));
+                row.put("eligible",NativeSocietyPowerBridge.eligible(raidBody));row.put("can_use",NativeSocietyPowerBridge.canUseAbility(raidBody,brood));
+                row.put("valid_boss",NativeSocietyPowerBridge.validTarget(raidBody,boss));
+                row.put("loaded_los",PowerCombat.hasLoadedLineOfSight(raidBody,boss));row.put("native_los",raidBody.hasLineOfSight(boss));
+                row.put("distance_squared",raidBody.distanceToSqr(boss));row.put("preferred",MonarchAuthorityTrials.preferredAbility(raidBody).orElse("none"));
+                row.put("last_proven",MonarchAuthorityProof.lastProvenActivity(a));
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_BOSS_PLANNER {}",new GsonBuilder().create().toJson(row));
+            }
             if(MonarchAuthorityTrials.preferredAbility(raidBody).isPresent()){
                 bossPlannerCalls++;
                 if(NativeSocietyPowerBridge.tickCombat(raidBody))bossPlannerSuccesses++;

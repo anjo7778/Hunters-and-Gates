@@ -1,8 +1,13 @@
 name: City recovery batched validation
 
-# Opt-in only. The existing branch diagnostics remain independent.
+# Run on the isolated recovery review branch or by explicit dispatch.
+# Documentation-only evidence updates do not repeat all native worlds.
 on:
   workflow_dispatch:
+  push:
+    branches: [review/city-recovery-regional-leather-20261207]
+    paths-ignore:
+      - 'docs/**'
 
 permissions:
   contents: read

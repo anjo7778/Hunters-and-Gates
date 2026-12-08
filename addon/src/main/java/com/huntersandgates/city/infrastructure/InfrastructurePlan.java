@@ -140,7 +140,11 @@ public final class InfrastructurePlan {
                 list.add(facility);
             }
         }
-        byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
+        byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));
+        // Packed chunk keys collide along coordinate diagonals. Preserve the
+        // private HashMap's bounded collision handling instead of rebuilding
+        // MapN's linear probes. Both the map and each bucket remain frozen.
+        byChunk=Collections.unmodifiableMap(frozen);
         fingerprint=hash(canonical());
     }
     public long seed(){return seed;}

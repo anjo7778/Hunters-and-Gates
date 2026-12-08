@@ -722,6 +722,75 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void publicSeedDeliveryUnlocksOneNativeTimberPlanting(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var origin=MunicipalRepairSupply.locker(f.civic);var destination=MunicipalRepairSupply.locker(retail);
+            var before=accounts(f);
+            f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.IRON_AXE));
+            var modified=new ItemStack(Items.OAK_SAPLING);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified seed"));
+            f.destination.setItem(2,modified);f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&ItemStack.matches(f.destination.getItem(2),modified)
+                    &&f.level.getBlockState(root).isAir()&&accounts(f).equals(before),"Modified seeds cannot authorize custody");
+            f.destination.setItem(0,new ItemStack(Items.OAK_SAPLING,2));
+            var property=f.state.property(f.civic.id());field(property,"locked",true);f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&f.destination.getItem(0).getCount()==2,"Locked stock cannot be collected");
+            field(property,"locked",false);
+            var cap=new BlockPos(root.getX(),retail.groundY()+MunicipalTimberYard.CAP,root.getZ());
+            f.level.setBlock(cap,Blocks.AIR.defaultBlockState(),18);f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&f.destination.getItem(0).getCount()==2,"Unsafe plot cannot request seed");
+            f.level.setBlock(cap,Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(),18);f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null,"Actionable planting reserves existing engineer");
+            f.at(f.civic,origin);f.body.setPos(Vec3.atBottomCenterOf(f.civic.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==2,"Remote body cannot collect seed");
+            f.at(f.civic,origin);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:oak_sapling")
+                    &&job.repairCargo().supplier().equals(f.civic.id())&&job.repairCargo().carrier().equals(f.worker.id())
+                    &&f.destination.getItem(0).getCount()==1&&count(stock,Items.OAK_SAPLING)==0&&accounts(f).equals(before),"One actual seed changes custody");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            var loaded=decoded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+            h.assertTrue(job.repairCargo().equals(loaded.repairCargo())&&decoded.totalGold()==before.total(),"Exact seed custody survives decoding");
+            f.at(retail,destination);f.body.setPos(Vec3.atBottomCenterOf(retail.entrance().offset(100,0,0)));f.duty();
+            h.assertTrue(job.repairCargo()!=null&&count(stock,Items.OAK_SAPLING)==0,"Remote body cannot deposit seed");
+            f.at(retail,destination);f.duty();
+            h.assertTrue(job.repairCargo()==null&&count(stock,Items.OAK_SAPLING)==1
+                    &&f.level.getBlockState(root).isAir()&&accounts(f).equals(before),"One attended delivery settles custody");
+            f.advance();f.at(retail,root);f.duty();
+            h.assertTrue(f.level.getBlockState(root).is(Blocks.OAK_SAPLING)&&count(stock,Items.OAK_SAPLING)==0
+                    &&count(stock,Items.OAK_LOG)==0&&count(stock,Items.BARREL)==0
+                    &&f.destination.getItem(0).getCount()==1&&ItemStack.matches(f.destination.getItem(2),modified)
+                    &&job.repairCargo()==null&&job.cursor()==0&&accounts(f).equals(before),"Planting consumes delivered seed without minting wood or money");
+            f.advance();f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==1
+                    &&f.level.getBlockState(root).is(Blocks.OAK_SAPLING)&&accounts(f).equals(before),"Existing sapling waits for actual growth");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void supersededTimberSeedReturnsToOriginalPublicStock(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var locker=MunicipalRepairSupply.locker(f.source);
+            var origin=MunicipalRepairSupply.locker(f.civic);var job=damage(f,locker);var before=accounts(f);
+            f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.IRON_AXE));f.destination.setItem(0,new ItemStack(Items.OAK_SAPLING,2));
+            f.advance();f.at(f.civic,origin);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:oak_sapling")
+                    &&f.destination.getItem(0).getCount()==1&&count(stock,Items.OAK_SAPLING)==0,"One seed held by original cargo");
+            author(f,locker);f.advance();
+            h.assertTrue(job.complete()&&job.restored()==0&&job.repairWorker()==null&&job.repairCargo()!=null
+                    &&accounts(f).equals(before),"External restoration preserves custody without payment");
+            var property=f.state.property(f.civic.id());field(property,"locked",true);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&f.destination.getItem(0).getCount()==1&&accounts(f).equals(before),"Locked return owner holds custody pending");
+            field(property,"locked",false);f.at(f.civic,origin);f.duty();f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==2
+                    &&count(stock,Items.OAK_SAPLING)==0&&f.level.getBlockState(root).isAir()&&accounts(f).equals(before),"Unused seed returns once without payment or planting");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void publicIronTransfersUnlockOneFiniteTimberTool(GameTestHelper h)throws Exception{
         try(var f=timberFixture(h)){
             var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);

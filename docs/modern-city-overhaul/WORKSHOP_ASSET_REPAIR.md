@@ -981,3 +981,27 @@ source. Native Java compilation, execution, physical travel, restart and
 full-pack acceptance remain required. Serialization cost under sustained
 city workloads is not measured. No new manual native run was dispatched.
 Main, predecessor branches, active pack and player saves are unchanged.
+
+## Finite public seed delivery for a depleted timber plot
+
+Stacked on exact PR #297 head `cc86dbc4aba8bf297462df55f45fd1fc5a830a2b`. One existing plain oak sapling
+from a surviving same-city public government, shop or restaurant locker
+can now be carried by the original engineer when it unlocks the exact
+native planting task. Requires usable ordinary axe, intact original bench,
+safe loaded plot and feasible bounded reserve recipe. Finished stock, native
+crafting, actionable timber work and existing iron offers retain priority.
+No new worker, stock generator, wage, purchase, timer or accelerated growth.
+The original one-item repair cargo, physical pickup, deposit and return
+remain authoritative. Planting consumes the real delivered seed. The strict
+saved cargo policy admits this restricted new item; older binaries do not
+understand it. No automatic save migration or activation.
+
+Two added native endpoint tests cover modified and locked stock, unsafe
+plots, remote attendance, exact custody and codec round trip, planting,
+no repeated seed request during growth, external restoration and one-time
+return. All 31 previous cases remain, plus two in the optional 33-case,
+nine-shard plan. No existing automatic matrix or in-flight job is changed.
+The Java build, actual Minecraft execution and updated Python contract tests
+remain unverified here. This only supplies existing seeds, not ongoing seed
+production, combined seed-and-tool shortages, native travel or district-wide
+reconstruction. Earlier native passes are not acceptance of this successor.

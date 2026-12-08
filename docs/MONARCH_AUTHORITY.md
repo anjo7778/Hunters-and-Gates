@@ -327,3 +327,12 @@ or sub-four-block move, target invalidation, no same-tick movement retarget,
 and the ordinary player/other ability controls. Retain original resource and
 deadline checks. No gameplay pass or full NPC Authority earning is claimed
 from this source change.
+
+The directional movement observation is now a one-use object constructible
+only inside the real travel runtime. Its geometry is checked against the
+original departure target position, the actual start/end positions and the
+existing ability range; a moving nearby enemy cannot retroactively qualify
+the direction. The extracted geometry helper also rejects nonfinite inputs,
+sub-four-block moves and travel exceeding the authored range. The helper has
+standalone Java 21 verification, but the native callback, target identity,
+lease, fatigue receipt and dungeon lifecycle still require full runtime tests.

@@ -545,6 +545,39 @@ public final class PowerRuntime {
         if(!admitted(actor,id,spec)||spec.type()!=PowerCatalog.Operator.TELEPORT)return false;
         return teleport(actor,PowerEngine.lease(actor,id,spec));
     }
+    /**
+     * Original directional travel observation, constructible only by this runtime.
+     * It is delivered synchronously and cannot be replayed or manufactured by a
+     * caller supplying arbitrary positions and an otherwise valid ability lease.
+     */
+    public static final class NativeVoidTravelObservation {
+        private final LivingEntity actor, target;
+        private final PowerEngine.StepLease lease;
+        private final ServerLevel level;
+        private final long tick;
+        private final Vec3 start, end, targetAtDeparture;
+        private boolean claimed;
+
+        private NativeVoidTravelObservation(LivingEntity actor, LivingEntity target,
+                PowerEngine.StepLease lease, ServerLevel level, long tick, Vec3 start,
+                Vec3 end, Vec3 targetAtDeparture) {
+            this.actor=actor;this.target=target;this.lease=lease;this.level=level;this.tick=tick;
+            this.start=start;this.end=end;this.targetAtDeparture=targetAtDeparture;
+        }
+        public LivingEntity actor(){return actor;}
+        public LivingEntity target(){return target;}
+        public PowerEngine.StepLease lease(){return lease;}
+        public double distance(){return start.distanceTo(end);}
+        public boolean claim(){
+            if(claimed||!level.getServer().isSameThread()||level.getGameTime()!=tick
+                    ||actor.level()!=level||!actor.position().equals(end))return false;
+            claimed=true;
+            return com.huntersandgates.monarch.VoidTrialTravelRules.qualifies(
+                    start.distanceToSqr(end),start.distanceToSqr(targetAtDeparture),
+                    end.distanceToSqr(targetAtDeparture),lease.step().number("range",6));
+        }
+    }
+
     public static boolean teleport(LivingEntity actor,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(actor)||(lease.step().type()!=PowerCatalog.Operator.TELEPORT&&lease.step().type()!=PowerCatalog.Operator.PORTAL))return false;
         if(actor instanceof net.solocraft.entity.HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)&&!SocietyPowerAccess.mayAdvance(hunter))return false;
@@ -556,19 +589,29 @@ public final class PowerRuntime {
                 &&com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION.equals(lease.abilityId())
                 &&com.huntersandgates.monarch.MonarchAuthorityTrials.observing(actor);
         LivingEntity departureTarget=null;
+        Vec3 targetAtDeparture=null;
+        ServerLevel departureLevel=null;
+        long departureTick=0;
         if(directedTrial&&actor instanceof net.solocraft.entity.HunterEntity hunter
                 &&actor.level() instanceof ServerLevel level){
             var target=hunter.getTarget();
             if(target!=null&&target.isAlive()&&!target.isRemoved()&&target.level()==level
                     &&level.getEntity(target.getUUID())==target
                     &&level.isPositionEntityTicking(target.blockPosition())
-                    &&NativeHunterAccess.isValidTarget(actor,target)&&PowerCombat.hasLoadedLineOfSight(actor,target))
+                    &&NativeHunterAccess.isValidTarget(actor,target)&&PowerCombat.hasLoadedLineOfSight(actor,target)){
                 departureTarget=target;
+                targetAtDeparture=target.position();
+                departureLevel=level;
+                departureTick=level.getGameTime();
+            }
         }
         var start=actor.position();boolean moved=teleportUnchecked(actor,lease.step().number("range",6),lease.abilityId(),lease);
         if(moved){
-            if(directedTrial)PowerMasteryEvents.teleportedNativeVoidTrial(actor,start,actor.position(),lease,departureTarget);
-            else PowerMasteryEvents.teleported(actor,start,actor.position(),lease);
+            if(directedTrial){
+                if(departureTarget!=null)PowerMasteryEvents.teleportedNativeVoidTrial(
+                        new NativeVoidTravelObservation(actor,departureTarget,lease,departureLevel,departureTick,
+                                start,actor.position(),targetAtDeparture));
+            }else PowerMasteryEvents.teleported(actor,start,actor.position(),lease);
         }
         return moved;
     }

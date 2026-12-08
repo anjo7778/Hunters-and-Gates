@@ -891,3 +891,65 @@ environment has Java but no checked-out Minecraft runtime or build
 dependencies. No local native test or combined acceptance is claimed.
 Main, predecessor branches, Test Studio and existing player saves
 remain untouched.
+
+## Batched native recovery validation — opt-in successor
+
+Stacked on exact PR #294 head `4292645a5ac6cb3a16627e0d3de97a9524c7ce67`.
+At review, #278 remained 10/10, #279 reached 6/12, #280 remained 7/14,
+and #282 reached 2/16. No later recovery run had reported a failure.
+The latest 28-case delivery matrix remained queued and the settlement
+diagnostic had no published jobs. Earlier passing results are not
+qualification of this combined source.
+
+The new standard-library runner reads the preserved 28-case matrix
+and four-case settlement matrix, removes only duplicate case names,
+and adds the original metadata-admission regression, for exactly
+30 distinct required recovery cases. It partitions them into eight
+shards of at most four cases. The new manual-only workflow prepares
+pinned dependencies once per worker and retains the original native
+runtime profiles and exact test-name filters. Each case launches a
+separate native server process with a 35-minute process deadline.
+The outer 150-minute shard envelope accommodates four bounded
+launches plus setup; no original per-case workflow deadline or
+mandatory test is changed. A timed-out process ends the shard rather
+than allowing an uncertain worker to be reused.
+
+Execution requires a clean, exact-SHA Linux GitHub Actions checkout.
+The runner refuses existing or redirected disposable world and
+evidence paths. After each completed launch it preserves the generated
+world under a separate case path in the ephemeral build directory,
+so the next native server starts in a new GameTest directory. No
+preexisting world is deleted. The native console log, XML, native logs,
+case identity, source SHA, exit status and per-shard summary remain
+individually available. Only an exit-code-zero process and exactly
+one passing expected XML testcase qualify; malformed, absent, failed,
+skipped, unexpected, duplicate or timeout evidence cannot pass. All
+eight shards must complete with every required case passing. World
+archives are not uploaded, but may increase ephemeral runner disk
+usage; actual runtime and disk cost still need qualification.
+
+The following standard-library contract checks passed locally (7/7)
+on the exact committed Python blobs: complete partitioning, malformed
+or duplicate matrix refusal, preserved profiles and filters, distinct
+native-output directories, refusal to overwrite an existing world,
+invalid XML/nonzero-exit rejection, and process timeout rejection.
+These use small declared subprocess fixtures, not Minecraft. Exact
+repository matrix extraction separately confirmed all 30 distinct
+cases and eight groups.
+
+```sh
+python -m unittest discover -s tools -p test_run_city_recovery_batched.py -v
+python tools/run_city_recovery_batched.py --list
+```
+
+The new `.github/workflows/city-recovery-batched-validation.yml`
+has only a manual trigger. GitHub Actions must register a manual
+workflow on the default branch before it can be dispatched normally;
+this draft does not claim the workflow is already dispatchable.
+No additional native CI has been requested, no existing workflow
+or in-flight job is modified or cancelled, and no gameplay source
+changes are included. This is a proposed 30-case focused-validation
+runner, not a replacement for the remaining mandatory full-pack,
+integration, save/restart or actual gameplay acceptance gates.
+Main, Test Studio, previous branches and all existing saves remain
+untouched.

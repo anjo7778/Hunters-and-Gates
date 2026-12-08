@@ -12,6 +12,10 @@ Complete nineteen-premise food compounds now reserve dry perimeter land before n
 
 The new saved planner lineage 2 searches the actual native-city perimeter before spending the existing 2,048-candidate budget. Original planner overloads and missing-lineage saves retain lineage 1 exactly; unknown or mistyped lineage values quarantine. Nine selected native planning/layout/housing/asset controls passed, including 512-, 1,024- and 2,048-block city cores. Full generated-world qualification of this lineage remains separate.
 
+The first normally generated Food world at `a94d9972` failed before fixture startup because the original road-furniture owner required a second driveway for the Food compound. Its world and crash evidence are retained; Gradle zero was rejected for missing native completion. A shared original-facility road-access classification now preserves Food as an obstacle and binds access/signs only to the paired shop. All 51 Society-absent native Food cases passed with that actual road/access/furniture composition. The fresh/reopen run must be repeated.
+
+The attempted unfiltered built-in Credits run at `54415a6a` cannot qualify original Gold-funded fixtures. Both original workshop/prize native controls passed in an independent preserved-wallet run. The mismatched isolated JVM was deliberately stopped, with all partial logs/world retained and no final XML/pass claim. The complete unfiltered preserved-wallet suite is running separately in its frozen `54415a6a` checkout.
+
 Outstanding implementation includes regional freight/resource replenishment, wider municipal service coverage and storage-loss recovery, population-driven expansion beyond the existing reserved pilots, larger disaster reconstruction, and full normal-generated retail/delivery/rendered acceptance. Preserve original failed evidence. Do not merge, release, activate the pack, or claim Citylife finished while any accepted scope remains open.
 
 ---

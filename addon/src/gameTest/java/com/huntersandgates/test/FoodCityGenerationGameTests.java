@@ -49,6 +49,14 @@ public final class FoodCityGenerationGameTests {
                 &&g.base().facilities().stream().allMatch(f->plan.facility(f.id()).filter(f::equals).isPresent()),
                 "Detached food admission appends one whole compound and its real shop without moving any existing facility");
         var original=FoodDistrictTemplate.plan(food);var source=original.sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
+        var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(g.roads(),List.of(),plan,g.countries(),g.terrain());
+        var road=com.huntersandgates.transport.roads.RoadConstructionPlan.create(g.roads(),g.cities(),g.terrain(),access,List.of(),
+                (x,z)->new CityTerrainSurvey.Heights(72,72));
+        var furniture=com.huntersandgates.transport.roads.RoadFurniturePlan.create(road,plan,g.roads(),g.countries());
+        h.assertTrue(access.stream().anyMatch(a->a.id().equals(shop.id()))&&access.stream().noneMatch(a->a.id().equals(food.id()))
+                &&furniture.snapshot().signs().stream().anyMatch(s->s.id().equals("address/"+shop.id()))
+                &&furniture.snapshot().signs().stream().noneMatch(s->s.id().equals("address/"+food.id())),
+                "Original road access and native sign owners share the paired retail entrance; the compound remains a protected obstacle");
         h.assertTrue(original.sites().size()==19&&shop.foodRetail()&&source.loadingDock().distSqr(shop.entrance())>9
                 &&source.loadingDock().distSqr(shop.entrance())<=24*24,"Every original food premise is retained and the paired doorway obeys the unchanged local delivery bound");
         for(var placement:original.placements())h.assertTrue(placement.state().equals(ModernFacilityTemplates.block(food,

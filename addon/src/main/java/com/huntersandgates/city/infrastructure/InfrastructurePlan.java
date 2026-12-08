@@ -112,6 +112,9 @@ public final class InfrastructurePlan {
         public boolean nativeParking(){return nativeEndpoint!=null;}
         public boolean foodDistrict(){return FOOD_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.FOOD_DISTRICT;}
         public boolean foodRetail(){return FOOD_RETAIL_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
+        /** Food's compound uses its paired retail service entrance. Its
+         * internal premises are not a second mainland road address. */
+        public boolean requiresRoadAccess(){return kind!=FacilityKind.ISLAND_ESTATE&&!foodDistrict();}
         public boolean nativeStorefront(){return storefront!=null;}
         public Vec3 servicePosition(){return nativeParking()?new Vec3(nativeEndpoint.service().x()+.5,nativeEndpoint.service().y(),nativeEndpoint.service().z()+.5):Vec3.atBottomCenterOf(entrance());}
         public BlockPos entrance(){

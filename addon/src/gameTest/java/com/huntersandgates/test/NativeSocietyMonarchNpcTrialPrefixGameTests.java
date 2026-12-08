@@ -1146,23 +1146,26 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 bossRouteProbe="no eligible goal";
                 Vec3 center=new Vec3((lair.bounds().min().getX()+lair.bounds().max().getX())*.5,
                         hunter.player.getY(),(lair.bounds().min().getZ()+lair.bounds().max().getZ())*.5);
-                var goals=new ArrayList<Vec3>(); goals.add(center);
+                var goals=new ArrayList<Vec3>(); addStandingBossGoals(goals,center.x,center.z,lair.bounds());
                 for (var room:instance.rooms()) {
                     double x=(room.bounds().min().getX()+room.bounds().max().getX())*.5;
                     double z=(room.bounds().min().getZ()+room.bounds().max().getZ())*.5;
                     for (int dx:new int[]{0,-3,3}) for (int dz:new int[]{0,-3,3})
-                        goals.add(new Vec3(x+dx,hunter.player.getY(),z+dz));
+                        addStandingBossGoals(goals,x+dx,z+dz,room.bounds());
                 }
                 for (var connection:instance.carvedConnections()) {
                     double x=(connection.min().getX()+connection.max().getX())*.5;
                     double z=(connection.min().getZ()+connection.max().getZ())*.5;
-                    goals.add(new Vec3(x,hunter.player.getY(),z));
+                    addStandingBossGoals(goals,x,z,connection);
                 }
                 goals.sort(Comparator.comparingDouble(center::distanceToSqr));
                 int inspected=0;
                 for (var goal:goals) {
                     if (inspected>=32) break;
-                    if (goal.distanceToSqr(hunter.player.position())>64*64 || goal.distanceToSqr(hunter.player.position())<4
+                    // Explore the nearby room/door frontier before distant
+                    // rooms. Otherwise thirty-two unreachable far goals can
+                    // consume the entire search without checking the next door.
+                    if (goal.distanceToSqr(hunter.player.position())>24*24 || goal.distanceToSqr(hunter.player.position())<4
                             || goal.distanceToSqr(raidBody.position())>64*64
                             || visitedBossWaypoints.contains(BlockPos.containing(goal)) || !inRoom(BlockPos.containing(goal))
                             || !PowerTargets.standable(raidBody,goal) || !PowerTargets.standable(hunter.player,goal)) continue;
@@ -1207,6 +1210,17 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             }
             if(bossPlayerRoute.isEmpty()&&bossBodyRoute.isEmpty()&&currentBossGoal!=null){
                 visitedBossWaypoints.add(BlockPos.containing(currentBossGoal));currentBossGoal=null;
+            }
+        }
+        void addStandingBossGoals(List<Vec3> goals,double x,double z,
+                net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds bounds){
+            if(hunter.player.position().distanceToSqr(new Vec3(x,hunter.player.getY(),z))>24*24)return;
+            for(int y=bounds.min().getY()-1;y<=Math.min(bounds.min().getY()+3,bounds.max().getY());y++){
+                var at=BlockPos.containing(x,y,z);if(!dungeon.hasChunkAt(at))continue;
+                var state=dungeon.getBlockState(at);if(!state.getFluidState().isEmpty())continue;
+                var shape=state.getCollisionShape(dungeon,at);if(shape.isEmpty())continue;
+                var point=new Vec3(x,y+shape.max(net.minecraft.core.Direction.Axis.Y),z);
+                if(inRoom(BlockPos.containing(point))&&PowerTargets.standable(raidBody,point)&&PowerTargets.standable(hunter.player,point))goals.add(point);
             }
         }
         @Override void verifyDeathAndDrops() {

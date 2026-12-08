@@ -30,14 +30,28 @@ an expected native chunk-save error report; passing requires the test's actual
 failure and subsequent successful readback assertions, matching passing XML and
 a successful native process/shutdown.
 
+The fixture allocates a distinct bounded native lane using a monotonically
+increasing index, 1,024-block spacing and a 4,096-invocation cap. Its coordinates
+remain inside the unchanged `CityLifeState.Position` bounds, and the actual
+position is validated before any barrel is placed. The test requires the
+dedicated native `GameTestServer`, refuses a chunk already loaded or present in
+native storage, then requests its target chunk through the original native
+owner and refuses a nonempty target cell. It adds no forced chunk or persistent
+ticket. The save listener is removed in `finally`; the original fixture chunk
+and barrel remain preserved in the disposable world instead of being cleared
+for reuse.
+
 ## Execution contract
 
 - Exact native filter: `regionallockeridentitycheckpointretriessamenativesnapshot$`.
 - Native fixture bound: 240 ticks, using the existing small-component bound.
 - Production code, runtime registration, save/read timeouts and existing tests
   are unchanged.
-- Source added on 2026-12-08. Compilation and native execution are pending until
-  their actual results are recorded separately.
+- Source added on 2026-12-08. The initial native run failed during fixture setup,
+  before marker injection: its template origin had z=13,648,976, outside the
+  unchanged position contract. That failed result remains retained separately.
+  The bounded lane correction is test-only; its compilation and native outcome
+  must be recorded separately and do not replace the original failed run.
 
 ## What this does not qualify
 

@@ -117,6 +117,15 @@ public final class CityLifeEvents {
         var city=CityLifeService.state(level.getServer());
         if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
             event.setCanceled(true);
+            var regional=plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(f->f.regionalRecoveryDonor()
+                    &&MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
+            if(regional!=null){
+                if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
+                    var result=MunicipalRegionalProduction.contribute(player,regional.id());
+                    player.displayClientMessage(Component.literal(result.message()),true);
+                }else player.displayClientMessage(Component.literal("Regional reserve: crouch-use with ordinary oak logs or planks to contribute the exact missing input for current replacement bench demand."),true);
+                return;
+            }
             var source=plan.repairSupplier().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
             if(source!=null&&source.municipalWorkshopAssetRepair()&&city!=null
                     &&MunicipalWorkshopAssets.terminalRecoveryPending(level,city,source)){

@@ -380,7 +380,8 @@ public final class CityLifeService {
                 &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
                 &&(CityDisasterService.physicalResponse(level,state,person,responder)
                     ||CityRepairCrew.physicalResponse(level,state,person,responder)
-                    ||CityDevelopment.physicalResponse(level,state,person,responder))){
+                    ||CityDevelopment.physicalResponse(level,state,person,responder)
+                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -429,7 +430,8 @@ public final class CityLifeService {
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
-                ||CityDevelopment.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
+                ||CityDevelopment.physicalResponse(level,state,person,villager)
+                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }

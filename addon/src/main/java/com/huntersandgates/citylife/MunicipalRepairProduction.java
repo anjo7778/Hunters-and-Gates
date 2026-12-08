@@ -289,13 +289,17 @@ final class MunicipalRepairProduction {
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null||barrel.getContainerSize()!=27)return null;
         var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
-        if(MunicipalRawSupply.count(before,Items.CRAFTING_TABLE)>0)return null;
+        var first=handBenchFirstBatch(level,before);
+        return first==null?null:new Batch(barrel,before,first);
+    }
+    /** Shared detached proof of one complete native 2x2 replacement path. */
+    static List<ItemStack> handBenchFirstBatch(ServerLevel level,List<ItemStack> before){
+        if(!level.getServer().isSameThread()||before.size()!=27||MunicipalRawSupply.count(before,Items.CRAFTING_TABLE)>0)return null;
         var direct=singleRecipeBatch(level,RepairProductionPlan.Recipe.CRAFTING_TABLE,before,false);
-        if(direct!=null)return new Batch(barrel,before,direct);
+        if(direct!=null)return direct;
         if(MunicipalRawSupply.count(before,Items.OAK_PLANKS)>=4)return null;
         var planks=singleRecipeBatch(level,RepairProductionPlan.Recipe.OAK_PLANKS,before,true);
-        return planks!=null&&singleRecipeBatch(level,RepairProductionPlan.Recipe.CRAFTING_TABLE,planks,false)!=null
-                ?new Batch(barrel,before,planks):null;
+        return planks!=null&&singleRecipeBatch(level,RepairProductionPlan.Recipe.CRAFTING_TABLE,planks,false)!=null?planks:null;
     }
     /** Only current missing original workshop hardware may be produced.
      * The bench uses its 2x2 hand recipe at the original locker; furnace

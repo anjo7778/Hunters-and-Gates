@@ -86,6 +86,70 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalReserveCraftsFiniteContributedBenchWithAttendedClerk(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true);
+                var seller=TestHunters.unawakened(h)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var position=MunicipalRepairSupply.locker(remote);
+            var point=bench(f.source);var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            f.level.setBlock(position,ModernFacilityTemplates.block(remote,position.getX(),position.getY(),position.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(position);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id())&&clerk.job()==CityLifeState.Job.CLERK,
+                    "Existing government clerk, not a generated engineer or separate worker");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=net.minecraft.world.entity.EntityType.VILLAGER.create(f.level);
+            h.assertTrue(body!=null,"Actual native regional employee");
+            body.setUUID(clerk.id());body.setNoAi(true);body.setNoGravity(true);
+            body.getPersistentData().putBoolean(com.huntersandgates.citylife.CityLifeService.CIVILIAN_TAG,true);
+            body.setPos(Vec3.atBottomCenterOf(remote.entrance().offset(100,0,0)));
+            h.assertTrue(f.level.addFreshEntity(body),"Original clerk body is published");
+            seller.player.setPos(Vec3.atBottomCenterOf(position.north(2)));seller.player.setShiftKeyDown(true);
+            long wallet=PlayerGuildFunds.balance(seller.player);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_PLANKS,3));
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==3&&stock.isEmpty(),"Incomplete inputs cannot enter the reserve");
+            var modified=new ItemStack(Items.OAK_LOG);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Foreign log"));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,modified);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&ItemStack.matches(seller.player.getMainHandItem(),modified)&&stock.isEmpty(),"Modified raw stock is refused");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_LOG,2));
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(stock,Items.OAK_LOG)==1
+                    &&PlayerGuildFunds.balance(seller.player)==wallet&&accounts(f).equals(before),"Exact voluntary raw contribution, no payment");
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1,"Complete recipe refuses a second contribution");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.OAK_LOG)==1&&count(stock,Items.OAK_PLANKS)==0,"Remote employee does not craft");
+            var stand=position.north(2);
+            f.level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
+            for(int y=0;y<2;y++)for(int z=0;z<2;z++)f.level.setBlock(stand.offset(0,y,z),Blocks.AIR.defaultBlockState(),18);
+            body.setPos(Vec3.atBottomCenterOf(stand));
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.OAK_LOG)==0&&count(stock,Items.OAK_PLANKS)==4&&count(stock,Items.CRAFTING_TABLE)==0,
+                    "First attended native batch converts the actual log");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.OAK_PLANKS)==0&&count(stock,Items.CRAFTING_TABLE)==1
+                    &&job.cursor()==0&&accounts(f).equals(before),"Second batch consumes four real planks and makes one replacement");
+            var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+            transport.register(new com.huntersandgates.transport.service.TransportState.Route("fixture/regional_crafted_bench",remote.id(),f.source.id(),
+                    com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,512,9,1,1,
+                    com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of()));
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            var parcel=f.state.parcels().stream().findFirst().orElseThrow();var trip=transport.trip(parcel.trip());
+            h.assertTrue(parcel.municipalPublicSupply()&&parcel.origin().equals(remote.id())&&count(stock,Items.CRAFTING_TABLE)==0
+                    &&f.state.publicBalance(0)==before.treasury()-9,"The existing public freight owns the actual crafted item and fare");
+            transport.advanceOffscreen(trip.id(),com.huntersandgates.transport.service.TransportService.clock(server)+2);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.CLAIMED&&count(f.origin,Items.CRAFTING_TABLE)==1
+                    &&stock.isEmpty(),"Exact regional delivery consumes the finite produced stock");
+            var paid=accounts(f);job=f.checkpoint(job);f.at(f.source,point);f.advance();assertPaidOnce(h,f,job,paid,1);
+            h.assertTrue(stock.isEmpty()&&count(f.origin,Items.CRAFTING_TABLE)==0,"No recurring stock seed or material replay");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalPublicReserveSuppliesOnlyEnrolledNativeIntercityStock(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true)){
             author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());

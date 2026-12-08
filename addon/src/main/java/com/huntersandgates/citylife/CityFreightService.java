@@ -224,7 +224,10 @@ public final class CityFreightService {
             else if(parcel.municipalDonation()||parcel.municipalPublicSupply())unloadMunicipalSupply(server,state,parcel,cycle);
         }
         boolean removed=state.parcels.entrySet().removeIf(e->e.getValue().status==ParcelStatus.CLAIMED&&cycle-e.getValue().completedCycle>30);if(removed)state.changed();
-        if(budget>0)dispatchMunicipalSupply(server,state,cycle);
+        if(budget>0){
+            dispatchMunicipalSupply(server,state,cycle);
+            MunicipalRegionalProduction.advance(server.overworld(),state);
+        }
     }
     /** A visible native carrier refers to this existing exact-item escrow;
      * creating the vehicle never copies the item into another inventory. */

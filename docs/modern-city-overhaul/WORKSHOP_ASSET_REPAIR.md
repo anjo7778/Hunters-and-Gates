@@ -1135,3 +1135,37 @@ restart, or full-pack integration. All 38 prior cases retained, now 39 in
 ten shards. Java compile, native execution and updated Python tests remain
 pending. No existing automatic workflow, main, active pack, Test Studio or
 existing player save changes.
+
+## Regional finite bench production and voluntary raw intake
+
+Stacked on exact #304 head `6fc3844e9191875121a29c8fd8813382a4608a7d`. For one current original missing
+crafting table when local manufacture and a pending shipment cannot
+supply it, an enrolled regional government clerk may hand-craft the
+replacement at the exact surviving ordinary public locker. The existing
+2x2 native recipe path is shared with the workshop: one actual log yields
+four planks, or existing planks supply the exact table. A detached proof
+must show the complete path before an intermediate batch. Only the
+existing working local clerk, actual body attendance and original native
+navigation can authorize work. At most one batch in the original freight
+advance pass; dispatch of finished stock has priority. No new employee,
+station, payment, recipe, generation seed or persistent timer.
+
+Crouch-use the enrolled regional locker to voluntarily contribute only the
+minimum ordinary log/plank quantity completing the exact path. No wallet
+payment, withdrawal or general stock intake. Already feasible stock or
+modified/insufficient material is refused. Actual receiving-slot receipt
+settles the contribution; arbitrary callback replacement and cross-file
+crash atomicity are not certified. This is finite player-assisted raw intake
+and autonomous native crafting, not autonomous forestry or regional mining.
+The original government-funded freight moves the actual crafted output.
+No new template or geometry, so existing v7 plans retain their own identity.
+
+One additive endpoint regression declares an empty native regional locker,
+existing clerk, actual held inputs and attendance, two native recipe batches,
+original fare, scheduled shipment arrival and reconstruction after reload.
+All 39 predecessor cases retained; 40 in ten shards. Native build and test,
+actual navigation, fresh-world commissioning, physical intercity driving,
+updated Python runner contract and integration remain pending. Furnace and
+lectern manufacture, recurring raw supply and multi-city repair cohorts
+remain incomplete. No main, active pack, existing saves, previous branches
+or original automatic workflow changes.

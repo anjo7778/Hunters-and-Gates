@@ -155,6 +155,15 @@ Readiness must occur by tick 45; the original 80-tick test and the 22-then-12-ti
 post-cast assertions remain unchanged. Actual execution must establish whether
 those native prerequisites mature within the original bound.
 
+The subsequent full baseline at `c566af8e` passed the perception case but exposed
+an independent Iron counter fixture assumption. Its original timeline records
+the owner moving beyond the legitimate five-block aggressor range before the
+scheduled strike, so the runtime correctly retired the stored impact. The
+positive counter fixture now applies ordinary cobweb drag at the grounded
+owner's feet/head and restores exactly those two saved cells on cleanup. Native
+AI, damage and knockback remain active; the range, receipt lifetime, 22-tick
+handoff, finite accounting and original 155/175-tick bounds are unchanged.
+
 Fresh source-bound verification belongs in this child PR. Complete same-source
 Powers, original SLR and compatibility receipts, the ten supplemental Aura cases,
 and the existing packaged/native and installed-pack gates are required before

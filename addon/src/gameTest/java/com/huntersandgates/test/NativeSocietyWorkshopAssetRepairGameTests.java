@@ -441,6 +441,77 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalPaperAndBooksUseActualFiniteLecternIngredients(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true);
+                var seller=TestHunters.unawakened(h)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var point=f.source.terminal();prepareTerminalBoundary(h,f);
+            var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional clerk");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);attendRegionalPoint(f,body,station);
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));seller.player.setShiftKeyDown(true);
+            long wallet=PlayerGuildFunds.balance(seller.player);
+            var modified=new ItemStack(Items.SUGAR_CANE,9);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Foreign paper inputs"));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,modified);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&ItemStack.matches(seller.player.getMainHandItem(),modified)&&stock.isEmpty(),"Modified cane cannot enter public native stock");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.SUGAR_CANE,8));
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&stock.isEmpty()&&seller.player.getMainHandItem().getCount()==8,"Incomplete staged cane quantity is not accepted");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.SUGAR_CANE,10));
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&count(stock,Items.SUGAR_CANE)==9&&seller.player.getMainHandItem().getCount()==1,
+                    "One bounded lectern admits exactly nine real cane, not a general stockpile");
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok(),
+                    "Already supplied cane cannot be contributed twice");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.SUGAR_CANE)==9&&count(stock,Items.PAPER)==0&&count(stock,Items.BOOK)==0,
+                    "Detached staged feasibility cannot create paper while the actual complete path is missing");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LEATHER,2));
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==2,"Partial leather stage is refused");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LEATHER,4));
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&count(stock,Items.LEATHER)==3&&seller.player.getMainHandItem().getCount()==1,"Exact real three-leather stage");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.PAPER)==0&&count(stock,Items.BOOK)==0,"Missing actual wood still holds every batch");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_PLANKS,10));
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&count(stock,Items.OAK_PLANKS)==9&&seller.player.getMainHandItem().getCount()==1,
+                    "The complete real native path admits exactly nine planks");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(count(stock,Items.OAK_SLAB)==6&&count(stock,Items.OAK_PLANKS)==6
+                    &&count(stock,Items.SUGAR_CANE)==9,"First exact native slab recipe");
+            for(int book=0;book<3;book++){
+                com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4+2*book,8);
+                h.assertTrue(count(stock,Items.PAPER)==3&&count(stock,Items.SUGAR_CANE)==6-3*book
+                        &&count(stock,Items.BOOK)==book&&count(stock,Items.LEATHER)==3-book,
+                        "Each native paper batch consumes three actual cane");
+                com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+5+2*book,8);
+                h.assertTrue(count(stock,Items.PAPER)==0&&count(stock,Items.BOOK)==book+1
+                        &&count(stock,Items.LEATHER)==2-book,"Each native book consumes three paper and one leather");
+            }
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+10,8);
+            h.assertTrue(count(stock,Items.BOOKSHELF)==1&&count(stock,Items.BOOK)==0
+                    &&count(stock,Items.OAK_PLANKS)==0,"Three real books and six planks make one bookshelf");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+11,8);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+12,8);
+            h.assertTrue(count(stock,Items.LECTERN)==1&&count(stock,Items.OAK_SLAB)==2&&count(stock,Items.BOOKSHELF)==0
+                    &&count(stock,Items.LEATHER)==0&&count(stock,Items.PAPER)==0&&count(stock,Items.SUGAR_CANE)==0
+                    &&job.cursor()==0&&f.state.parcels().isEmpty()&&PlayerGuildFunds.balance(seller.player)==wallet&&accounts(f).equals(before),
+                    "One complete native lectern and two surplus slabs; no payment, shipment, or material replay");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalLecternManufactureRequiresCompleteFiniteRecipePath(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true);
                 var seller=TestHunters.unawakened(h)){

@@ -76,7 +76,8 @@ public final class MunicipalRegionalProduction {
         if(type==Items.FURNACE)return input==Items.COBBLESTONE?8:input==Items.IRON_INGOT?3:
                 input==Items.STICK||input==Items.OAK_PLANKS?2:input==Items.OAK_LOG?1:0;
         if(type==Items.LECTERN)return input==Items.OAK_LOG?3:input==Items.OAK_PLANKS?9:
-                input==Items.OAK_SLAB?4:input==Items.BOOK?3:input==Items.BOOKSHELF?1:0;
+                input==Items.OAK_SLAB?4:input==Items.BOOK||input==Items.LEATHER?3:
+                input==Items.PAPER||input==Items.SUGAR_CANE?9:input==Items.BOOKSHELF?1:0;
         return 0;
     }
     static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian person){
@@ -92,8 +93,8 @@ public final class MunicipalRegionalProduction {
                 &&company!=null&&company.job==Job.CLERK&&company.employees.contains(person.id)?f:null;
     }
     /** Voluntary contribution only: exact final missing quantity on a
-     * detached native recipe proof. Modified/excess/unrelated items remain
-     * in the player's hand. No purchase or currency is created. */
+     * detached native recipe proof, or the bounded book-ingredient stage
+     * of one current lectern. No payment or speculative production. */
     public static Outcome contribute(ServerPlayer player,String facility){
         var level=player.serverLevel();var state=CityLifeService.state(level.getServer());
         var plan=InfrastructureServer.planFor(level).orElse(null);
@@ -116,6 +117,7 @@ public final class MunicipalRegionalProduction {
         for(var type:required){
             if(workpoint(level,f,type)==null||MunicipalRawSupply.count(before,type)>0
                     ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before)!=null)continue;
+            int bookNeed=type==Items.LECTERN?MunicipalRepairProduction.regionalBookContributionNeed(level,before,held.getItem()):0;
             for(int count=1;count<=Math.min(held.getCount(),contributionLimit(type,held.getItem()));count++){
                 var prospective=new ArrayList<>(before);var offered=held.copyWithCount(count);
                 if(!MunicipalRawSupply.insert(prospective,offered))continue;
@@ -127,7 +129,7 @@ public final class MunicipalRegionalProduction {
                 if(!finishes&&(held.getItem()==Items.RAW_IRON||held.getItem()==Items.COAL)
                         &&MunicipalRegionalIronSupply.plan(level,f,before,type)==null)
                     finishes=MunicipalRegionalIronSupply.plan(level,f,prospective,type)!=null;
-                if(!finishes)continue;
+                if(!finishes&&count!=bookNeed)continue;
                 var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
                 if(receiving==null)continue;
                 int quantity=count;boolean accepted=false;state.reconstructionCommit=true;
@@ -140,11 +142,11 @@ public final class MunicipalRegionalProduction {
                         }
                     }
                 }finally{state.reconstructionCommit=false;}
-                return accepted?CityLifeService.ok("Contributed "+quantity+" actual material(s); local staff must craft the replacement.",facility)
+                return accepted?CityLifeService.ok("Contributed "+quantity+" actual material(s); local staff craft only after the complete native recipe is available.",facility)
                         :CityLifeService.fail("The native reserve did not accept the contribution.");
             }
         }
-        return CityLifeService.fail("The offered material cannot finish an eligible current native recipe.");
+        return CityLifeService.fail("The offered material does not complete an eligible current recipe or its exact book-ingredient stage.");
     }
     /** The existing once-per-second freight pass tries at most one recipe
      * batch. Actual finished reserves are dispatched before this method. */

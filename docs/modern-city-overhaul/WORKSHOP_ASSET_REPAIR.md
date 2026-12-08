@@ -1347,3 +1347,34 @@ actual native extraction, elapsed smelting, real travel, sustained fuel and
 ore replenishment, runner contract tests and full integration remain pending.
 Main, predecessor branches, active pack, Studio, existing saves and original
 automatic workflow jobs remain unchanged.
+
+## Regional finite native paper and book production
+
+Stacked on exact #312 head `46ddc56fc237a2fdba63a1f3ee3ab7c31112da99`. Existing v8+ regional manufacturing
+stations can extend the closed lectern recipe path to registered native
+paper (three sugar cane to three paper) and book (three paper plus one
+leather) recipes. The original local workshop lectern path is unchanged.
+The regional planner proves the entire bounded path from actual stock
+before any recipe batch, up to twelve batches including wood, slabs,
+bookshelf and lectern. Finished stock and existing books remain ahead of
+raw ingredients. Actual eligible regional staff attendance and the
+original intact station remain required; no new worker, fee, template,
+saved fields, stock generation or economy.
+To avoid empty-locker bootstrap deadlock, voluntary cane/paper/leather
+intake has a narrowly scoped staged exception: the exact deficit of one
+book ingredient for one current missing lectern may be accepted before
+other materials arrive, at most nine cane/paper or three leather. A
+read-only detached proof may simulate the other missing book inputs and
+up to three logs, but no hypothetical item is committed and actual
+manufacturing waits until every required ingredient exists. Other intake
+rules, including wood-only refusal without sufficient book ingredients,
+remain unchanged. No extra payment or speculative manufacturing. The
+new endpoint test starts with an empty v8 reserve and checks modified and
+partial cane refusal, exact staged cane and leather, no production until
+wood exists, real per-batch paper and book consumption, actual bookshelf
+and one lectern, surplus slabs and no payment/replay. No actual farming,
+leather production, native movement, freight, or positive elapsed mining
+or smelting is proved. All 47 predecessor cases retained, 48 in twelve
+optional shards. Java compilation, native execution and updated runner
+contract tests remain pending. No main, previous branch, active pack,
+Studio, existing save or original automatic workflow change.

@@ -188,6 +188,17 @@ public final class NativeBudgetIntelligenceGameTests {
                 facts.put("alive",mob.isAlive());facts.put("no_ai",mob.isNoAi());facts.put("removed",mob.isRemoved());
                 facts.put("removal_reason",String.valueOf(mob.getRemovalReason()));
                 facts.put("health",Float.toString(mob.getHealth()));facts.put("max_health",Float.toString(mob.getMaxHealth()));
+                var damage=mob.getLastDamageSource();
+                facts.put("last_damage",damage==null?"none":damage.getMsgId());
+                facts.put("last_damage_owner",damage==null?"none":entityFact(damage.getEntity()));
+                facts.put("last_damage_direct",damage==null?"none":entityFact(damage.getDirectEntity()));
+                facts.put("last_attacker",entityFact(mob.getLastHurtByMob()));
+                facts.put("death_message",mob.getCombatTracker().getDeathMessage().getString());
+                var nearby=new TreeMap<String,Integer>();
+                for(var other:level.getEntities(mob,mob.getBoundingBox().inflate(3)))
+                    nearby.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(other.getType()).toString(),1,Integer::sum);
+                facts.put("nearby_entity_types_within_three_blocks",nearby);
+                facts.put("max_entity_cramming",level.getGameRules().getInt(net.minecraft.world.level.GameRules.RULE_MAX_ENTITY_CRAMMING));
                 facts.put("expected_speed",String.valueOf(speeds.get(mob.getUUID())));
                 facts.put("current_speed",Double.toString(mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
                 var speed=mob.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -226,6 +237,10 @@ public final class NativeBudgetIntelligenceGameTests {
             }catch(RuntimeException error) {
                 return message+"; observation_error="+error.getClass().getName();
             }
+        }
+        static String entityFact(net.minecraft.world.entity.Entity entity) {
+            return entity==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())
+                    +"/"+entity.getUUID()+"@"+entity.position();
         }
         static Map<String,Long> summary(List<Long> samples) {
             var sorted=new ArrayList<>(samples);sorted.sort(Long::compare);

@@ -1,5 +1,12 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.food.FoodSavedData;
+import com.huntersandgates.food.FoodSettings;
+import com.huntersandgates.food.NativeCitySupplySettlement;
+import com.huntersandgates.food.economy.CitySupplyCoordinator;
+import com.huntersandgates.food.economy.CitySupplyRecovery;
+import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.SocietyServicesStorage;
@@ -209,6 +216,123 @@ public final class NativeSocietyServicesGameTests {
             net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
             try(var files=java.nio.file.Files.walk(directory)){
                 for(var path:files.sorted(java.util.Comparator.reverseOrder()).toList())java.nio.file.Files.deleteIfExists(path);
+            }
+        }
+        helper.succeed();
+    }
+
+    /** Exercises the scheduler's shared per-destination visit with original
+     * native owners in isolated storage. Arrival and mapping are declared;
+     * this is neither a physical route nor a separate-process crash test.
+     * Direct domain acknowledgement establishes the unsaved source window;
+     * no injected filesystem-save failure is claimed. */
+    @GameTest(template = "empty", timeoutTicks = 240)
+    public static void cityFoodPersistenceVisitsDoNotRequireFreshDeliveryEligibility(GameTestHelper helper)throws Exception{
+        for(boolean closed:new boolean[]{false,true}){
+            var directory=java.nio.file.Files.createTempDirectory("hg-city-food-persistence-");
+            try{
+                var level=helper.getLevel();var registries=level.registryAccess();
+                String supplier="warehouse",store="f/0/0/shop/0";
+                var pos=new FoodEconomy.Position("minecraft:overworld",0,64,0);
+                var door=new FoodEconomy.Position(pos.dimension(),10,64,0);
+                var foodOwner=new FoodSavedData();foodOwner.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));
+                var food=foodOwner.economy();UUID driver=UUID.randomUUID();
+                food.addBusiness(supplier,FoodEconomy.BusinessKind.WAREHOUSE,"Warehouse",pos,1000,128,0);
+                food.addCitizen(driver,"Driver",FoodEconomy.CitizenKind.CIVILIAN,pos,30);
+                food.assignWorker(driver,supplier,FoodEconomy.WorkerRole.DRIVER,0,0);
+                var goods=java.util.List.of(CityLifeState.Good.BREAD,CityLifeState.Good.APPLE,
+                        CityLifeState.Good.BAKED_POTATO,CityLifeState.Good.COOKED_BEEF);
+                for(var good:goods)food.importStock(supplier,good.item(),8);
+                food.tick(0,128,FoodEconomy.UNLOADED);
+                var nativeOwner=new HunterSocietySavedData();var state=new SocietyServicesState();
+                ((SocietyServicesCarrier)(Object)nativeOwner).hg$setServices(state);
+                var city=state.cityLife();city.bind("a".repeat(64));city.registerFacility(store,"SHOP",0,0,"Market");
+                // Establish the fixture's existing 24-unit stock before finite
+                // enrollment; four real eight-unit deliveries will fill it.
+                helper.assertTrue(city.restock(store,0)&&city.bindFiniteFoodSupplier(store,supplier),
+                        "Existing stock is established before the fixture's finite enrollment");
+                var storage=new net.minecraft.world.level.storage.DimensionDataStorage(directory.toFile(),
+                        net.minecraft.util.datafix.DataFixers.getDataFixer(),registries);
+                storage.set(FoodSavedData.NAME,foodOwner);storage.set("isolated_society_fixture",nativeOwner);
+                foodOwner.setDirty();nativeOwner.setDirty();storage.save();
+                net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+                var sourcePath=directory.resolve(FoodSavedData.NAME+".dat");
+                var cityPath=directory.resolve("isolated_society_fixture.dat");
+                long money=food.totalMoney()+city.totalGold();
+                FoodEconomy.CitySupplyManifest last=null;
+                for(int i=0;i<goods.size();i++){
+                    var good=goods.get(i);
+                    var manifest=food.requestCitySupply(supplier,store,door,good.item(),8,1000);
+                    helper.assertTrue(manifest!=null,"Each delivery reserves only original finite warehouse goods");
+                    if(i==0){
+                        food.setBusinessOpen(supplier,false);
+                        NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,false,
+                                id->{throw new AssertionError("A closed route must not inspect fresh driver eligibility");});
+                        helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==CitySupplyRecovery.Source.RESERVED
+                                        &&manifest.equals(food.pendingCitySupply(store))&&city.business(store).lastFoodIntake()==null,
+                                "An existing pickup reservation saves while operation is closed, without settling the receiver");
+                        food.setBusinessOpen(supplier,true);
+                    }
+                    var gate=new FoodEconomy.WorkGate(){
+                        public boolean workAllowed(FoodEconomy.BusinessView b){return true;}
+                        public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView s){return true;}
+                        public boolean deliveryArrived(FoodEconomy.ShipmentView s){return false;}
+                        public boolean customerPresent(UUID who,String b){return false;}
+                        public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+                        public boolean cityDeliveryArrived(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+                    };
+                    food.tick(food.now()+1,128,gate);food.tick(food.shipments().getFirst().dueAt(),128,gate);
+                    NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,true,id->false);
+                    helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==CitySupplyRecovery.Source.READY,
+                            "Declared arrival must be persisted before receiver application");
+                    byte[] beforeReceiver=java.nio.file.Files.readAllBytes(cityPath);
+                    NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,false,id->true);
+                    helper.assertTrue(java.util.Arrays.equals(beforeReceiver,java.nio.file.Files.readAllBytes(cityPath))
+                                    &&!CitySupplyCoordinator.receipt(manifest).equals(city.business(store).lastFoodIntake()),
+                            "A closed route still cannot apply an unaccepted receiver receipt");
+                    NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,true,id->false);
+                    helper.assertTrue(CitySupplyCoordinator.receipt(manifest).equals(
+                                    SocietyServicesStorage.readPrimaryCity(cityPath).orElseThrow().business(store).lastFoodIntake()),
+                            "Actual native receiver checkpoint precedes domain acknowledgement");
+                    helper.assertTrue(food.acknowledgeDurableCitySupply(manifest),"Declare the exact unsaved source acknowledgement window");
+                    foodOwner.setDirty();last=manifest;
+                    if(i+1<goods.size()){
+                        NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,true,driver::equals);
+                        helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==CitySupplyRecovery.Source.RETIRED
+                                        &&food.pendingCitySupply(store)==null&&!city.foodSupplyDemand(store).isEmpty(),
+                                "Repairing an acknowledgement cannot admit new cargo in the same visit, even with demand and a driver");
+                    }
+                }
+                helper.assertTrue(last!=null&&city.foodSupplyDemand(store).isEmpty(),"The last real shipment fills every food deficit");
+                food.setCitizenAvailability(driver,false);food.setBusinessOpen(supplier,!closed);foodOwner.setDirty();
+                helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,last)==CitySupplyRecovery.Source.READY
+                                &&food.citySupplyEvidence(last)==CitySupplyRecovery.Source.RETIRED,
+                        "The original primary still has ready cargo while the live supplier is already paid");
+                var expectedFood=food.toJson();byte[] expectedCity=java.nio.file.Files.readAllBytes(cityPath);
+                long deliveries=food.completedDeliveries();
+                var wrongDoor=new FoodEconomy.Position(door.dimension(),door.x()+1,door.y(),door.z());
+                NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,wrongDoor,!closed,id->false);
+                NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,"foreign-source",door,!closed,id->false);
+                helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,last)==CitySupplyRecovery.Source.READY,
+                        "A previous paid acknowledgement cannot be repaired through a different source or destination position");
+                NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,!closed,
+                        id->{throw new AssertionError("No fresh driver may be required for a full store's acknowledgement retry");});
+                helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,last)==CitySupplyRecovery.Source.RETIRED
+                                &&FoodSavedData.readPrimary(directory,registries).orElseThrow().economy().toJson().equals(expectedFood)
+                                &&food.toJson().equals(expectedFood)&&food.pendingCitySupply(store)==null
+                                &&food.completedDeliveries()==deliveries&&food.totalMoney()+city.totalGold()==money
+                                &&java.util.Arrays.equals(expectedCity,java.nio.file.Files.readAllBytes(cityPath)),
+                        "Full-store acknowledgement persists with no driver, including closure, without extra money, cargo or receiver writes");
+                byte[] paidSource=java.nio.file.Files.readAllBytes(sourcePath);
+                NativeCitySupplySettlement.visitMapped(level,storage,foodOwner,nativeOwner,store,supplier,door,!closed,id->false);
+                helper.assertTrue(java.util.Arrays.equals(paidSource,java.nio.file.Files.readAllBytes(sourcePath))
+                                &&java.util.Arrays.equals(expectedCity,java.nio.file.Files.readAllBytes(cityPath)),
+                        "A repeated recovery visit does not rewrite either completed owner");
+            }finally{
+                net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+                try(var files=java.nio.file.Files.walk(directory)){
+                    for(var path:files.sorted(java.util.Comparator.reverseOrder()).toList())java.nio.file.Files.deleteIfExists(path);
+                }
             }
         }
         helper.succeed();

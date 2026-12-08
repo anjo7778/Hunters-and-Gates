@@ -34,6 +34,45 @@ public final class NativeCitySupplySettlement {
 
     public record Admission(FoodEconomy.CitySupplyManifest manifest,boolean checkpointVerified){}
 
+    /** One destination visit after the native scheduler has established the
+     * exact commissioned source/destination mapping. Operational closure or
+     * an absent fresh driver may prevent a new order or receiver application,
+     * but must not prevent saving cargo already reserved or an already paid
+     * acknowledgement. The original native owners and primary checkpoints
+     * still authorize every transition; this method creates no route or owner.
+     * Isolated-owner tests may declare the mapping and operational state. */
+    public static void visitMapped(ServerLevel level,DimensionDataStorage storage,FoodSavedData foodOwner,SavedData societyOwner,
+            String destination,String supplier,FoodEconomy.Position position,boolean operational,
+            java.util.function.Predicate<java.util.UUID> driverAllowed){
+        if(level==null||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()
+                ||storage==null||foodOwner==null||!foodOwner.healthy()||!foodOwner.settings().enabled()
+                ||!(societyOwner instanceof SocietyServicesCarrier carrier)||carrier.hg$getQuarantinedServices()!=null
+                ||carrier.hg$getServices()==null||destination==null||supplier==null||position==null||driverAllowed==null)return;
+        var city=carrier.hg$getServices().cityLife();
+        if(!city.hasFiniteFoodSupplier(destination,supplier))return;
+        var food=foodOwner.economy();
+        var manifest=food.pendingCitySupply(destination);
+        if(manifest!=null){
+            if(!supplier.equals(manifest.source())||!position.equals(manifest.position()))return;
+            var shipment=food.shipments().stream().filter(s->s.id().equals(manifest.shipmentId())).findFirst().orElse(null);
+            if(shipment==null||shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_PICKUP
+                    &&shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_CITY_RECEIPT)return;
+            boolean applied=CitySupplyCoordinator.receiverEvidence(city,CitySupplyCoordinator.receipt(manifest))
+                    ==CitySupplyRecovery.Receiver.APPLIED;
+            if(shipment.status()==FoodEconomy.ShipmentStatus.WAITING_FOR_CITY_RECEIPT&&!applied&&!operational)return;
+            advance(level,storage,foodOwner,societyOwner,manifest,CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY,true);
+            return;
+        }
+        var previous=food.latestCitySupplyAcknowledgement(destination);
+        if(previous!=null&&(!supplier.equals(previous.source())||!position.equals(previous.position())))return;
+        if(previous==null&&!operational)return;
+        // A mapped previous acknowledgement reaches its save retry even with
+        // no new demand, a closed route or no driver. A closed route supplies
+        // no eligible driver and can never reserve a new shipment.
+        admit(level,storage,foodOwner,societyOwner,destination,supplier,position,true,
+                operational?driverAllowed:ignored->false);
+    }
+
     /** Admission on the original cached native owners. Route/driver inputs
      * must come from a trusted physical mapping, not a client or timer.
      * A failed reservation save retains the existing live shipment and dirty
@@ -45,7 +84,8 @@ public final class NativeCitySupplySettlement {
         if(level==null||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()
                 ||storage==null||foodOwner==null||!foodOwner.healthy()||!foodOwner.settings().enabled()
                 ||!(societyOwner instanceof SocietyServicesCarrier carrier)||carrier.hg$getQuarantinedServices()!=null
-                ||carrier.hg$getServices()==null||!commissionedLocalRoute||driverAllowed==null)return new Admission(null,false);
+                ||carrier.hg$getServices()==null||destination==null||supplier==null||position==null
+                ||!commissionedLocalRoute||driverAllowed==null)return new Admission(null,false);
         FoodEconomy.CitySupplyManifest reserved=null;
         try{
             var accessor=(WorkshopDataStorageAccessor)(Object)storage;
@@ -65,6 +105,8 @@ public final class NativeCitySupplySettlement {
             // Retry that exact acknowledgement; never admit a new shipment
             // in the same visit as the repaired final checkpoint.
             var previous=food.latestCitySupplyAcknowledgement(destination);
+            if(previous!=null&&(!supplier.equals(previous.source())||!position.equals(previous.position())))
+                return new Admission(null,false);
             if(previous!=null&&food.pendingCitySupply(destination)==null
                     &&food.citySupplyEvidence(previous)==CitySupplyRecovery.Source.RETIRED
                     &&!com.huntersandgates.food.economy.CitySupplyAdmission.previousComplete(food,diskFood.economy(),city,diskCity,destination,supplier)){

@@ -51,7 +51,7 @@ public final class FoodCatalog {
                 item("egg", "Egg", 0, 2), item("bucket", "Reusable bucket", 0, 4),
                 item("milk_bucket", "Milk", 0, 5), item("water_bucket", "Water bucket", 0, 4),
                 item("glass_bottle", "Reusable glass bottle", 0, 1), item("potion", "Water bottle", 0, 1), item("sugar_cane", "Sugar cane", 0, 1),
-                item("sugar", "Sugar", 0, 2), item("bread", "Bread", 5, 4),
+                item("sugar", "Sugar", 0, 2), item("bread", "Bread", 5, 4), item("apple", "Apple", 4, 4),
                 item("baked_potato", "Baked potato", 5, 4), item("dried_kelp", "Dried kelp", 1, 2),
                 item("cookie", "Cookie", 2, 3), item("cocoa_beans", "Cocoa beans", 0, 2),
                 item("bowl", "Reusable bowl", 0, 1), item("beetroot_soup", "Beetroot soup", 6, 6),

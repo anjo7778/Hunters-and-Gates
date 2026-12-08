@@ -2,8 +2,6 @@ package com.huntersandgates.food;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState;
-import com.huntersandgates.food.economy.CitySupplyCoordinator;
-import com.huntersandgates.food.economy.CitySupplyRecovery;
 import com.huntersandgates.food.economy.CitySupplySchedule;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
@@ -87,31 +85,18 @@ final class NativeCitySupplyScheduler {
         if(route==null)return;
         var food=saved.economy();
         var manifest=food.pendingCitySupply(selected);
-        var authority=CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY;
-        if(manifest!=null){
-            if(!supplier.equals(manifest.source())||!manifest.position().equals(FoodRuntime.position(level,route.destination())))return;
-            var status=food.shipments().stream().filter(s->s.id().equals(manifest.shipmentId())).findFirst().orElse(null);
-            if(status==null)return;
-            // Native movement already owns the transit phase. Only admission
-            // save retry or receipt settlement warrants a full checkpoint visit.
-            if(status.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_PICKUP
-                    &&status.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_CITY_RECEIPT)return;
-            boolean applied=CitySupplyCoordinator.receiverEvidence(city,CitySupplyCoordinator.receipt(manifest))
-                    ==CitySupplyRecovery.Receiver.APPLIED;
-            if(!applied&&!route.operational(level,saved,city))return;
-            NativeCitySupplySettlement.advance(level,level.getDataStorage(),saved,owner,manifest,authority,true);
-            return;
+        boolean operational=route.operational(level,saved,city);
+        Set<java.util.UUID> drivers=Set.of();
+        if(manifest==null&&operational&&!city.foodSupplyDemand(selected).isEmpty()){
+            var source=food.business(supplier);
+            drivers=source.workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER&&w.onDuty())
+                    .map(FoodEconomy.WorkerView::id).filter(id->!FoodCollectionTeams.busy(saved,id)
+                            &&FoodWorldActors.cityCourierAtDock(level,id,supplier,route.site().loadingDock(),route.destination())).collect(java.util.stream.Collectors.toSet());
         }
-        if(!route.operational(level,saved,city))return;
-        // No needless disk flush for a full store or absent driver. A paid
-        // previous acknowledgement is still checked in admit before any order.
-        if(city.foodSupplyDemand(selected).isEmpty())return;
-        var source=food.business(supplier);
-        var drivers=source.workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER&&w.onDuty())
-                .map(FoodEconomy.WorkerView::id).filter(id->!FoodCollectionTeams.busy(saved,id)
-                        &&FoodWorldActors.cityCourierAtDock(level,id,supplier,route.site().loadingDock(),route.destination())).collect(java.util.stream.Collectors.toSet());
-        if(drivers.isEmpty())return;
-        NativeCitySupplySettlement.admit(level,level.getDataStorage(),saved,owner,selected,supplier,
-                FoodRuntime.position(level,route.destination()),true,drivers::contains);
+        // Existing cargo and a previous paid acknowledgement get their
+        // bounded persistence visit even when no fresh delivery can operate.
+        if(manifest==null&&food.latestCitySupplyAcknowledgement(selected)==null&&drivers.isEmpty())return;
+        NativeCitySupplySettlement.visitMapped(level,level.getDataStorage(),saved,owner,selected,supplier,
+                FoodRuntime.position(level,route.destination()),operational,drivers::contains);
     }
 }

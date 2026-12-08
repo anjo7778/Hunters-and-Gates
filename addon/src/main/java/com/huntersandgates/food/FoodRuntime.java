@@ -237,7 +237,7 @@ public final class FoodRuntime {
             else if(employee!=null&&employee.onDuty())target=site.workStation(role);
             // A courier with cargo is moved only by its shipment's route, never by its old work schedule.
             boolean carrying=saved.economy.shipments().stream().anyMatch(s->s.courier().equals(c.id()));
-            if(!carrying&&!FoodCollectionTeams.busy(saved,c.id()))moveActor(saved,level,c.id(),site.id(),target,1.7);
+            if(!carrying&&!FoodCollectionTeams.busy(saved,c.id()))moveWorkerToStation(saved,level,c.id(),employee,site,target);
         }
         ACTOR_CURSOR.put(server,cursor);
     }
@@ -261,7 +261,7 @@ public final class FoodRuntime {
             if(citizen==null||!citizen.available()||citizen.activity()==FoodEconomy.Activity.DINING
                     ||citizen.activity()==FoodEconomy.Activity.SHOPPING)return false;
             if(!anyLoaded(level,s)&&level.getEntity(worker.id())==null)return true;
-            return moveActor(saved,level,worker.id(),s.id(),s.workStation(worker.role().name()),1.7)==FoodWorldActors.Status.ARRIVED;
+            return moveWorkerToStation(saved,level,worker.id(),worker,s,s.workStation(worker.role().name()))==FoodWorldActors.Status.ARRIVED;
         }
         public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView shipment){
             var level=level(server,shipment.source().dimension());if(level==null)return true;
@@ -519,6 +519,24 @@ public final class FoodRuntime {
         saved.setDirty();return "Sold one ingredient for "+receipt.cost()+" Credits.";
     }
     static FoodDistrictPlan.Site site(FoodSavedData saved,String id){for(var d:saved.districts)if(d.commissioned)for(var s:d.plan().sites())if(s.id().equals(id))return s;return null;}
+    private static FoodWorldActors.Status moveWorkerToStation(FoodSavedData saved,ServerLevel level,UUID actor,
+                                                               FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site,BlockPos target){
+        boolean localCityDock=NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
+                &&worker.role()==FoodEconomy.WorkerRole.DRIVER
+                &&(site.kind().equals("WAREHOUSE")||site.kind().equals("AGRICULTURAL_CENTER"))
+                &&target.equals(site.loadingDock())
+                &&!FoodCollectionTeams.busy(saved,actor)
+                &&saved.economy.shipments().stream().noneMatch(shipment->shipment.courier().equals(actor));
+        if(localCityDock){
+            var body=FoodWorldActors.loaded(level,actor);
+            // The final local approach uses the same authenticated movement
+            // and radius as pickup. A broader work radius can leave a driver
+            // stopped outside the scheduler's strictly observed dock boundary.
+            if(body!=null&&body.distanceToSqr(Vec3.atBottomCenterOf(target))<=FoodWorldActors.MAX_CITY_WALK*FoodWorldActors.MAX_CITY_WALK)
+                return FoodWorldActors.moveCityCourier(level,actor,site.id(),target);
+        }
+        return moveActor(saved,level,actor,site.id(),target,localCityDock?FoodWorldActors.CITY_ARRIVAL_RADIUS:1.7);
+    }
     private static FoodWorldActors.Status moveActor(FoodSavedData saved,ServerLevel level,UUID actor,String business,BlockPos target,double radius){
         for(var d:saved.districts)if(d.commissioned&&d.dimension.equals(level.dimension().location().toString())&&d.plan().sites().stream().anyMatch(s->s.id().equals(business)))
             return FoodWorldActors.moveAlongDistrict(level,actor,d.plan(),target,radius);

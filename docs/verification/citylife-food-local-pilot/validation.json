@@ -1,0 +1,847 @@
+{
+  "schema": 1,
+  "scope": "draft-local-city-food-domain-and-native-components",
+  "source_parent": "755fa85aae8fb25e499ce0f9d2dd39de46521315",
+  "tested_source_blobs": {
+    "addon/build.gradle": "234a42bb2ad3640d22609028c36391e8892efb1c",
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodWorldGameTests.java": "12e9df4d61bd11a541db7f54a82dbe9bb9ce1599",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyServicesGameTests.java": "3887d444a448eca199d8d63f0d34a09cc7ed300e",
+    "addon/src/main/java/com/huntersandgates/food/FoodRuntime.java": "cc79f962de53e6b87b677e973cfd0aad929fd776",
+    "addon/src/main/java/com/huntersandgates/food/NativeCitySupplyScheduler.java": "966d60ab56851cf32796b5594870973689ba6043",
+    "addon/src/main/java/com/huntersandgates/food/NativeCitySupplySettlement.java": "a50f022d67c542259502b7dde3aad20a336d7bc2",
+    "addon/src/main/java/com/huntersandgates/food/economy/FoodCatalog.java": "01d18177adfa566746fc56c2b3e5c802b6b051f0",
+    "addon/src/main/java/com/huntersandgates/food/world/FoodWorldActors.java": "1bbb7d8e8a8fd64df48ae7a37ad61b9dcfa1e34a",
+    "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyAdmissionTest.java": "19e1af4c012b1e5ceb2221dfce5583258805a514"
+  },
+  "toolchain": {
+    "jdk": "Temurin 21.0.13.1+2",
+    "gradle": "9.2.1",
+    "neoforge": "21.1.259",
+    "final_enabled_server_options": "-Dhuntersgates.cityFoodLocalPilot=true -Xmx1536m -XX:ActiveProcessorCount=2",
+    "final_enabled_gradle_options": "-Xmx768m -XX:ActiveProcessorCount=2; --max-workers=2; isolated task-owned cache"
+  },
+  "domain": {
+    "tests": 82,
+    "passed": 82,
+    "failures": 0,
+    "skipped": 0,
+    "report_sha256": "ea8a9b437983221c8d01615c4607dfdb4e8c4d2d58ed568953d4fede2a103e14",
+    "cases": [
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyScheduleTest",
+        "name": "fixedCadenceRotatesPastBlockedStoresWithoutCatchup()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "guildCafeteriaServesOnlyCurrentMembersAndPersistsRevocation()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "consumedNpcRationSlowsHungerForOneBoundedSavedWindow()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "oldPurchaseRemainsRejectedAfterLaterTransactionsAndSave()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyRecoveryTest",
+        "name": "everyEvidenceCombinationEnforcesBothDurableBarriers()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "interruptedDiningRefundsFromEscrowAndRestoresMeal()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "starvationDoesNotFabricateFoodOrMoney()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "citySupplyReservesOriginalWarehouseStockAndWaitsForDurableReceipt()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "modRecipesAreRegisteredWithExactInputsOutputsAndRemainders()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "courierMustCollectReservedCargoBeforeTravelClockStarts()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "saveRejectsUnknownVersionMissingStateNegativeBalancesAndDanglingCargo()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[1]"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "playerAccountsNeverAutomaticallyShopEatOrEarnEmployeeWages()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[4]"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyScheduleTest",
+        "name": "everyEnrolledStoreGetsOneVisitBeforeWrap()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[3]"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "transactionReplayAndSkippedSequenceCannotDuplicatePurchaseAcrossReload()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[2]"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "restaurantReservesTableMealAndPaymentThenServesExactlyOnce()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "optionalDishContainersSurviveEatingAndSaveReload()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyCoordinatorTest",
+        "name": "actualLedgerSettlementSurvivesBothIndependentCodecBoundaries()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "optionalMenusDoNotCreateTheirFoodDuringCommissioning()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "defaultAppleMetadataDoesNotNormalizeAnExistingSavedCatalog()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "closedShopDoesNotSell()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "paidWorkerMustBePhysicallyAtTheirOwnRoleStation()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "finiteFoodIntakeRejectsFullUnfundedOrRepairHeldDestinationWithoutConsumption()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "districtRunsWithoutPlayerAcrossSaveReloadWithFiniteStocksAndConservedMoney()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "repeatedClockAndClockRewindNeverDoubleHarvest()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "neitherUnsavedEnrollmentNorUnsavedFinalAcknowledgementAdmitsNextShipment()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyCoordinatorTest",
+        "name": "wrongAuthorityMissingOrConflictingSavedCityCannotMutateEitherLedger()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "realConsumerPurchasePaysBusinessOncePerDay()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "menuReconciliationPreservesStockMoneyAndPreviouslyPaidOrdersAcrossReload()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "groceryPurchaseTransfersExactlyOneStockOwnerAndConservesMoney()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyRecoveryTest",
+        "name": "orderedSettlementAndInterruptedCheckpoints()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "civilianBasketUsesExactAlternativeAndPreservesOtherGoods()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "finiteFoodIntakeSettlesStockAndPaymentOnceAcrossSave()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "unpaidWorkersCannotManufactureGoodsAndWagesConserveMoney()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "emptyLegacyMigrationIsAnExactStableEmptyState()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "unloadedDeliveryStillTakesTravelTime()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "districtCollisionFailsBeforeCreatingAnyPartialBusinessesOrMoney()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "forgedMoneyAndBrokenHouseholdReferencesAreRejected()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "playerDiningReturnsRealMealToPantryWithoutSyntheticEatingOrBenefits()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "repeatedCommissioningCannotMintCapitalOrRerollPeople()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "commissioningIsFiniteIdempotentAndContainsEveryRequestedBusiness()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "noWorkerNoSeedNoHarvestAndClosedWorldElapsedTimeCannotMassProduce()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "coffeeAndFriesUseFiniteInputsAndCoffeeReturnsItsOneOwnedBottleOnlyAfterDrinking()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "stockExportsAndPantryDrainsRejectUnderflow()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "unavailableExternalCreditsLeavePurchaseStockCashAndSequenceUnchanged()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "civilianBasketShortageDoesNotConsumePartialStockOrDailyReceipt()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "failedPurchasesDoNotDebitReserveOrAdvanceSequence()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "monsterIngredientSaleRequiresRegisteredInspectedMaterialAndActualPantryStock()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "physicallyAbsentCustomersCannotBuyAndAbsentStaffCannotServe()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "unknownIngredientsAndOverridingRegisteredRecipeIdentitiesAreRejected()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "fullDestinationRetainsCargoAndEscrowWithoutLosingOrCloningItems()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "unavailableExternalCreditsPreserveSaleIngredientsAndBuyerCash()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "removedFoodModFreezesOwnedStockAndRecipeReservationUntilDependencyReturns()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "stockAndPhysicalChecksRunBeforeTouchingExternalCredits()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "citySupplyRejectsMalformedExternalManifestAfterSave()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "name": "readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "savedFiniteSupplierCannotFallBackOrRebindAfterReopen()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "productionReservationPreventsIncomingStockFromOverfillingCommittedOutputs()"
+      },
+      {
+        "class": "com.huntersandgates.citylife.CityLifeStateTest",
+        "name": "pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected()"
+      },
+      {
+        "class": "com.huntersandgates.food.economy.FoodEconomyTest",
+        "name": "dispatchedCargoLeavesSourceImmediatelyAndPersistsUntilActualArrival()"
+      }
+    ],
+    "test_classes": {
+      "com.huntersandgates.citylife.CityLifeStateTest": 28,
+      "com.huntersandgates.food.economy.CitySupplyAdmissionTest": 7,
+      "com.huntersandgates.food.economy.CitySupplyCoordinatorTest": 2,
+      "com.huntersandgates.food.economy.CitySupplyRecoveryTest": 2,
+      "com.huntersandgates.food.economy.CitySupplyScheduleTest": 2,
+      "com.huntersandgates.food.economy.FoodEconomyTest": 41
+    },
+    "compiler": "Temurin javac 21.0.13.1+2, --release 21",
+    "dependencies": [
+      "Gson 2.10.1",
+      "JUnit Platform Console Standalone 1.11.4 (Jupiter 5.11.4)"
+    ],
+    "source_scope": [
+      "addon/src/main/java/com/huntersandgates/food/economy/*.java",
+      "addon/src/main/java/com/huntersandgates/citylife/CityLifeState.java",
+      "addon/src/main/java/com/huntersandgates/citylife/CityLifeCodec.java",
+      "addon/src/test/java/com/huntersandgates/food/economy/*.java",
+      "addon/src/test/java/com/huntersandgates/citylife/CityLifeStateTest.java"
+    ]
+  },
+  "native": [
+    {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "skipped": 0,
+      "report_sha256": "2dcbb050dc93958bab6016cbb14c264a349e86861bbf8fe14d49326f4335628c",
+      "cases": [
+        {
+          "class": "huntersgates:empty",
+          "name": "cityfoodsettlementusesorderednativeownercheckpoints"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "cityfoodpersistencevisitsdonotrequirefreshdeliveryeligibility"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "primarycitycheckpointreadsonlycompletesavedsocietyenvelope"
+        }
+      ],
+      "label": "Original-owner checkpoint components",
+      "pilot_jvm_property": false,
+      "complete_selected_food_profile": false,
+      "log_sha256": "5c82d60b3124c22a3b375b67e8aa2ee55d3de247fa1d4adb00072a71bae3a199"
+    },
+    {
+      "tests": 46,
+      "passed": 46,
+      "failures": 0,
+      "skipped": 0,
+      "report_sha256": "12c2b8262e891f78b9ebfcfc42f2f5b19ba90d4f115b004c132137c41aa3cd38",
+      "cases": [
+        {
+          "class": "huntersgates:empty",
+          "name": "futurenativesaveispreservedinsteadofresetorreseed"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "huntermealbenefitscannotstackbeyondnativeresourcecaps"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "realplayerexhaustionrespectsallworldmodesandinertdefault"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "fullfooddistrictsurvivesactualcompressednbtbeyondthestringlimit"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativefoodworldownerisuniqueandrestoressettings"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "shortlegacyfoodstringsmigratewithoutacceptingoversizedmodifiedutf"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "malformednativeeconomykeepsoriginalcustodyforrecovery"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "corruptbinaryfoodledgerkeepseveryoriginalbyteforrecovery"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativenbtroundtripretainspurchasenoncestockandcustomerownership"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "everyhuntermealconsumesonerealstackwithcorrectnativenutrition"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "primaryfoodshipmentevidencefollowssavednotlivestate"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "disabledhungermakesrealmealsoptionalandrationshalveactivitycost"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "reservedharvestresumesonlyafterpaidfarmerhasactualmatureplants"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "watercommoditypreservescomponentsandunlocksnativebakeryinputs"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "destroyedkitchencannotresumeoffscreenorafterreloaduntilactualrepair"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodcropcommitrequiresmaturityandcannotharvestthesameplantstwice"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "malformedsuspensionrecordsquarantineratherthanerasedamage"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "discoverydoesnotstockbusinessesoroverwriteexistingprices"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "optionalcuisinesfailclosedoruseregisteredfoodandpaidcontainers"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "registerednativebreadrecipekeepsexactinputandoutputcounts"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodconstructionrefusesoccupiedsitewithoutanypartialplacement"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "collectionrefusesreserveddropsuninspectedmeatandinjuredworkers"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "deadcollectionworkerreleasessavedcargoonceforrealrecovery"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "eachloadedcuisinehasasustainableboundedmenuwithnativesourcewitness"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodactorskeepidentityandneverteleportfordelivery"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodpremisescontainnativestationsandsafeemptystorage"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "nativefoodpurchaseusescreditswithoutsocietyandpreservesprivategold"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "unloadednativeharvestkeepsescrowwhilefiniteingredientprocessingcontinues"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "koreanpresserrebuildpublishesonestablenativegeneration"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "optionalcropcommissioningusesrealseedsandpreservesoccupiedplots"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "koreanpresserreadsnativetableandkeepsexactricecakecontract"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodlivestockharvestconsumesonepersistentanimalanddoesnotrespawnit"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodplacementreplaypreservesrealcontainercontents"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativeediblediscoveryrejectsharmfulandmissingitems"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "cityfooddriverclosesthegapbetweenworkandpickupradii"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodcouriercompletesonlyafternativenavigationarrives"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "cityfoodcourierusesoriginaldriverandactuallocalarrival"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "cityfoodcourierreturnstodockbeforeanotherlocaltrip"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "actualcollectionteampicksupfinitecutsandsellsatstaffedkitchen"
+        },
+        {
+          "class": "huntersgates:food_street",
+          "name": "foodlongdeliverywalksservicelanesandwaitsatphysicalroadblock"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativericeisoptionalandregistrationnevercreatesseeds"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "maturetwoblockriceharvesthasonenativeandledgerowner"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "riceplantingdebitsarealseedandcannotreplaceoccupiedordrybeds"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "coffeecommissioningandharvesthavefiniteseedsandoneowner"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "originalcoffeerequiresactualwaterandfriesusethenativepotatorecipe"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "coffeeandfrieshaveongoingsourceproofandrealbusinessmenus"
+        }
+      ],
+      "label": "Complete focused food suite; pilot default off",
+      "pilot_jvm_property": false,
+      "complete_selected_food_profile": true,
+      "log_sha256": "74e9a1318ea830cb07b991cebd909491e14fdd2782d060f9c929cb3a6d474f85",
+      "fixture_readiness": [
+        {
+          "setup_ticks": 0,
+          "search_chunks": 56,
+          "initially_missing": 0
+        },
+        {
+          "setup_ticks": 8,
+          "search_chunks": 56,
+          "initially_missing": 8
+        },
+        {
+          "setup_ticks": 11,
+          "search_chunks": 49,
+          "initially_missing": 7
+        }
+      ]
+    },
+    {
+      "tests": 46,
+      "passed": 46,
+      "failures": 0,
+      "skipped": 0,
+      "report_sha256": "33fc1a41ffe37216bcbd3f9eef0a5adc7433110cfcdcb23b597e583af1b9373b",
+      "cases": [
+        {
+          "class": "huntersgates:empty",
+          "name": "futurenativesaveispreservedinsteadofresetorreseed"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "huntermealbenefitscannotstackbeyondnativeresourcecaps"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "realplayerexhaustionrespectsallworldmodesandinertdefault"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "fullfooddistrictsurvivesactualcompressednbtbeyondthestringlimit"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativefoodworldownerisuniqueandrestoressettings"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "shortlegacyfoodstringsmigratewithoutacceptingoversizedmodifiedutf"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "malformednativeeconomykeepsoriginalcustodyforrecovery"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "corruptbinaryfoodledgerkeepseveryoriginalbyteforrecovery"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativenbtroundtripretainspurchasenoncestockandcustomerownership"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "everyhuntermealconsumesonerealstackwithcorrectnativenutrition"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "primaryfoodshipmentevidencefollowssavednotlivestate"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "disabledhungermakesrealmealsoptionalandrationshalveactivitycost"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "reservedharvestresumesonlyafterpaidfarmerhasactualmatureplants"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "watercommoditypreservescomponentsandunlocksnativebakeryinputs"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "destroyedkitchencannotresumeoffscreenorafterreloaduntilactualrepair"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodcropcommitrequiresmaturityandcannotharvestthesameplantstwice"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "malformedsuspensionrecordsquarantineratherthanerasedamage"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "discoverydoesnotstockbusinessesoroverwriteexistingprices"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "optionalcuisinesfailclosedoruseregisteredfoodandpaidcontainers"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "registerednativebreadrecipekeepsexactinputandoutputcounts"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodconstructionrefusesoccupiedsitewithoutanypartialplacement"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "collectionrefusesreserveddropsuninspectedmeatandinjuredworkers"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "deadcollectionworkerreleasessavedcargoonceforrealrecovery"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "eachloadedcuisinehasasustainableboundedmenuwithnativesourcewitness"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodactorskeepidentityandneverteleportfordelivery"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodpremisescontainnativestationsandsafeemptystorage"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "nativefoodpurchaseusescreditswithoutsocietyandpreservesprivategold"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "unloadednativeharvestkeepsescrowwhilefiniteingredientprocessingcontinues"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "koreanpresserrebuildpublishesonestablenativegeneration"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "koreanpresserreadsnativetableandkeepsexactricecakecontract"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "optionalcropcommissioningusesrealseedsandpreservesoccupiedplots"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "cityfooddriverclosesthegapbetweenworkandpickupradii"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "cityfoodcourierusesoriginaldriverandactuallocalarrival"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodcouriercompletesonlyafternativenavigationarrives"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodlivestockharvestconsumesonepersistentanimalanddoesnotrespawnit"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativeediblediscoveryrejectsharmfulandmissingitems"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "foodplacementreplaypreservesrealcontainercontents"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "cityfoodcourierreturnstodockbeforeanotherlocaltrip"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "actualcollectionteampicksupfinitecutsandsellsatstaffedkitchen"
+        },
+        {
+          "class": "huntersgates:food_street",
+          "name": "foodlongdeliverywalksservicelanesandwaitsatphysicalroadblock"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "nativericeisoptionalandregistrationnevercreatesseeds"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "maturetwoblockriceharvesthasonenativeandledgerowner"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "riceplantingdebitsarealseedandcannotreplaceoccupiedordrybeds"
+        },
+        {
+          "class": "huntersgates:food_site",
+          "name": "coffeecommissioningandharvesthavefiniteseedsandoneowner"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "originalcoffeerequiresactualwaterandfriesusethenativepotatorecipe"
+        },
+        {
+          "class": "huntersgates:empty",
+          "name": "coffeeandfrieshaveongoingsourceproofandrealbusinessmenus"
+        }
+      ],
+      "label": "Complete focused food suite; pilot explicitly on",
+      "pilot_jvm_property": true,
+      "complete_selected_food_profile": true,
+      "log_sha256": "c99ccefbf1df5df680bfa66fb3d2a8155c25491e62375131b0a7b9ffa56a60a0",
+      "fixture_readiness": [
+        {
+          "setup_ticks": 0,
+          "search_chunks": 56,
+          "initially_missing": 0
+        },
+        {
+          "setup_ticks": 17,
+          "search_chunks": 49,
+          "initially_missing": 7
+        },
+        {
+          "setup_ticks": 18,
+          "search_chunks": 56,
+          "initially_missing": 7
+        }
+      ]
+    }
+  ],
+  "earlier_observations": [
+    "Initial expanded native recovery fixture failed on missing default minecraft:apple; baseline catalog now matches existing native discovery without normalizing saved identities.",
+    "A repeated default food run failed initial round-trip preflight before movement; the rejecting predicate was not recorded. Final fixtures establish loaded search and entity-ticking prerequisites with owned tickets and keep all original gameplay bounds.",
+    "One enabled repeat failed before the build started because the shared Gradle journal was locked. The final enabled run uses a separate task-owned Gradle cache; the shared lock was not removed.",
+    "The first isolated-cache launch lost its Gradle daemon during Minecraft initialization before tests ran; no cause was established. The final run bounds the server heap to 1536m, Gradle heap to 768m and active processors/workers to two, without changing test cases or gameplay limits."
+  ],
+  "qualification_limits": [
+    "Local movement and per-destination checkpoint components, not a full generated-city automatic scheduler delivery.",
+    "No separate-process crash/restart, operating-system save-failure injection or power-loss qualification.",
+    "No regional vehicle freight, throughput/save-latency or complete native/rendered acceptance qualification.",
+    "Production pilot remains disabled by default; explicit store enrollment is still required."
+  ]
+}

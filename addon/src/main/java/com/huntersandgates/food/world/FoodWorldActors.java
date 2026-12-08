@@ -120,7 +120,7 @@ public final class FoodWorldActors {
      * use a separately admitted route; this helper never spawns or relocates
      * a body and never credits an unloaded arrival. */
     public static final int MAX_CITY_WALK=24;
-    private static final double CITY_ARRIVAL_RADIUS=1.4;
+    public static final double CITY_ARRIVAL_RADIUS=1.4;
     public static Status moveCityCourier(ServerLevel level,UUID actorId,String sourceBusiness,BlockPos destination){
         requireThread(level);
         if(actorId==null||sourceBusiness==null||destination==null)return Status.MISSING;

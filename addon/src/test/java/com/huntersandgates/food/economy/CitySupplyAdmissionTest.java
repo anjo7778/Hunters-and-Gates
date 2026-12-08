@@ -5,6 +5,8 @@ import com.huntersandgates.citylife.CityLifeState;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class CitySupplyAdmissionTest {
@@ -14,11 +16,12 @@ final class CitySupplyAdmissionTest {
     private static final FoodEconomy.Position DOOR=new FoodEconomy.Position("minecraft:overworld",10,64,0);
     private static final CityLifeState.FoodSupplyAuthority FINITE=CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY;
     private record Fixture(FoodEconomy food,CityLifeState city){}
-    private static Fixture fixture(){
+    private static Fixture fixture(){return fixture(BREAD,5);}
+    private static Fixture fixture(String item,int quantity){
         var food=new FoodEconomy();food.addBusiness(SOURCE,FoodEconomy.BusinessKind.WAREHOUSE,"Warehouse",POS,100,128,0);
         food.addCitizen(DRIVER,"Driver",FoodEconomy.CitizenKind.CIVILIAN,POS,30);
         food.assignWorker(DRIVER,SOURCE,FoodEconomy.WorkerRole.DRIVER,0,0);
-        food.importStock(SOURCE,BREAD,5);food.tick(0,128,FoodEconomy.UNLOADED);
+        food.importStock(SOURCE,item,quantity);food.tick(0,128,FoodEconomy.UNLOADED);
         var city=new CityLifeState();city.bind("a".repeat(64));city.registerFacility(STORE,"SHOP",0,0,"Market");
         assertTrue(city.bindFiniteFoodSupplier(STORE,SOURCE));
         return new Fixture(food,city);
@@ -27,6 +30,81 @@ final class CitySupplyAdmissionTest {
     private static CityLifeState copy(CityLifeState c){return CityLifeCodec.decode(CityLifeCodec.encode(c));}
     private static FoodEconomy.CitySupplyManifest reserve(Fixture f,FoodEconomy savedFood,CityLifeState savedCity){
         return CitySupplyAdmission.reserveNext(f.food,savedFood,f.city,savedCity,STORE,SOURCE,DOOR,true,DRIVER::equals);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value=CityLifeState.Good.class,names={"BREAD","APPLE","BAKED_POTATO","COOKED_BEEF"})
+    void everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(CityLifeState.Good good){
+        var f=fixture(good.item(),8);var food=f.food;var city=f.city;
+        var item=food.food(good.item());assertNotNull(item);assertTrue(item.edible());
+        long price=8L*item.wholesalePrice(),money=food.totalMoney()+city.totalGold();
+        long supplier=food.business(SOURCE).balance(),cash=city.business(STORE).cash();
+        int stock=city.business(STORE).stock().get(good);
+        long totalGoods=food.totalCommodity(good.item())+stock;
+        var originalFood=food.toJson();var originalCity=CityLifeCodec.encode(city);
+        var offer=food.quoteCitySupply(SOURCE,STORE,DOOR,good.item(),8,price,DRIVER::equals);
+        assertNotNull(offer);assertEquals(price,offer.manifest().payment());
+        assertEquals(originalFood,food.toJson());assertEquals(originalCity,CityLifeCodec.encode(city));
+        var savedFood=copy(food);var savedCity=copy(city);
+        var manifest=reserve(f,savedFood,savedCity);
+        assertNotNull(manifest);assertEquals(good.item(),manifest.commodity());assertEquals(8,manifest.quantity());
+        assertFalse(food.business(SOURCE).stock().containsKey(good.item()));
+        assertEquals(totalGoods,food.totalCommodity(good.item())+city.business(STORE).stock().get(good));
+        assertEquals(money,food.totalMoney()+city.totalGold());assertEquals(originalCity,CityLifeCodec.encode(city));
+        var reserved=copy(food);
+        assertEquals(CitySupplyRecovery.Source.RESERVED,reserved.citySupplyEvidence(manifest));
+        food.tick(1,128,FoodEconomy.UNLOADED);
+        assertNull(food.readyCitySupply(manifest.shipmentId()),"No city food may use the ordinary unloaded arrival gate");
+        var gate=new FoodEconomy.WorkGate(){
+            public boolean workAllowed(FoodEconomy.BusinessView b){return true;}
+            public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView s){return true;}
+            public boolean deliveryArrived(FoodEconomy.ShipmentView s){return false;}
+            public boolean customerPresent(UUID who,String b){return false;}
+            public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+            public boolean cityDeliveryArrived(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+        };
+        food.tick(2,128,gate);food.tick(food.shipments().getFirst().dueAt(),128,gate);
+        assertEquals(CitySupplyRecovery.Decision.WAIT_FOR_SOURCE_READY_SAVE,CitySupplyCoordinator.step(food,city,manifest,
+                reserved.citySupplyEvidence(manifest),Optional.of(savedCity),FINITE,true).decision());
+        assertEquals(originalCity,CityLifeCodec.encode(city));
+        var ready=copy(food);
+        assertEquals(CitySupplyRecovery.Decision.APPLY_RECEIVER,CitySupplyCoordinator.step(food,city,manifest,
+                ready.citySupplyEvidence(manifest),Optional.of(savedCity),FINITE,true).decision());
+        assertEquals(stock+8,city.business(STORE).stock().get(good));
+        assertEquals(cash-price,city.business(STORE).cash());assertEquals(supplier,food.business(SOURCE).balance());
+        assertEquals(CitySupplyRecovery.Decision.WAIT_FOR_RECEIVER_SAVE,CitySupplyCoordinator.step(food,city,manifest,
+                ready.citySupplyEvidence(manifest),Optional.of(savedCity),FINITE,true).decision());
+        var applied=copy(city);food=copy(ready);city=copy(applied);
+        assertEquals(CitySupplyRecovery.Decision.ACKNOWLEDGE_SOURCE,CitySupplyCoordinator.step(food,city,manifest,
+                ready.citySupplyEvidence(manifest),Optional.of(applied),FINITE,true).decision());
+        assertEquals(supplier+price,food.business(SOURCE).balance());
+        assertEquals(money,food.totalMoney()+city.totalGold());
+        assertEquals(totalGoods,food.totalCommodity(good.item())+city.business(STORE).stock().get(good));
+        assertEquals(CitySupplyRecovery.Decision.WAIT_FOR_SOURCE_ACK_SAVE,CitySupplyCoordinator.step(food,city,manifest,
+                ready.citySupplyEvidence(manifest),Optional.of(applied),FINITE,true).decision());
+        var paid=copy(food);food=copy(paid);city=copy(applied);
+        var completedFood=food.toJson();var completedCity=CityLifeCodec.encode(city);
+        assertEquals(CitySupplyRecovery.Decision.COMPLETE,CitySupplyCoordinator.step(food,city,manifest,
+                paid.citySupplyEvidence(manifest),Optional.of(applied),FINITE,true).decision());
+        assertFalse(food.acknowledgeDurableCitySupply(manifest));assertEquals(1,food.completedDeliveries());
+        assertTrue(CitySupplyAdmission.previousComplete(food,paid,city,applied,STORE,SOURCE));
+        assertEquals(completedFood,food.toJson());assertEquals(completedCity,CityLifeCodec.encode(city));
+    }
+
+    @Test void defaultAppleMetadataDoesNotNormalizeAnExistingSavedCatalog(){
+        var baseline=new FoodEconomy();var apple=baseline.food("minecraft:apple");
+        assertNotNull(apple);assertEquals(4,apple.nutrition());assertEquals(4,apple.wholesalePrice());
+        assertEquals(0,baseline.totalCommodity(apple.id()));assertEquals(0,baseline.totalMoney());
+        var legacy=fixture().food.toJson();legacy.getAsJsonObject("foods").remove(apple.id());
+        var reopened=FoodEconomy.fromJson(legacy);
+        assertNull(reopened.food(apple.id()));assertEquals(legacy,reopened.toJson(),
+                "Independent checkpoint decoding must not manufacture new catalog evidence");
+        var savedIdentity=new FoodCatalog.Food(apple.id(),"Existing apple",4,7,true,false);
+        reopened.registerFood(savedIdentity);var exactSaved=reopened.toJson();
+        var existing=copy(reopened);
+        assertEquals(savedIdentity,existing.food(apple.id()));assertEquals(exactSaved,existing.toJson());
+        assertThrows(IllegalArgumentException.class,()->existing.registerFood(apple));
+        assertEquals(exactSaved,existing.toJson(),"A new default cannot silently reprice an existing catalog identity");
     }
 
     @Test void readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver(){

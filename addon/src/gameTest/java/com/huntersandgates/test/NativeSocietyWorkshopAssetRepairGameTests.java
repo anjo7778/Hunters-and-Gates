@@ -86,6 +86,51 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalPublicReserveSuppliesOnlyEnrolledNativeIntercityStock(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var position=MunicipalRepairSupply.locker(remote);
+            var point=bench(f.source);var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            h.assertTrue(remote.cityId()!=f.source.cityId()&&remote.countryId()==f.source.countryId()
+                    &&!remote.municipalPowerPilot()&&!remote.municipalMaterialRepairPilot()
+                    &&f.plan.municipalFreightOrigin(remote)&&f.plan.withRegionalRecoveryDonors()==f.plan,
+                    "Regional stock is separately enrolled without a second utility cohort");
+            h.assertTrue(ModernFacilityTemplates.block(remote,position.getX(),position.getY(),position.getZ()).is(Blocks.BARREL),
+                    "The saved regional template owns a distinct native reserve cell");
+            f.level.setBlock(position,ModernFacilityTemplates.block(remote,position.getX(),position.getY(),position.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(position);
+            h.assertTrue(stock!=null&&stock.isEmpty(),"Declared endpoint fixture has an empty actual native locker");
+            stock.setItem(0,new ItemStack(Items.CRAFTING_TABLE,2));
+            var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+            var route=new com.huntersandgates.transport.service.TransportState.Route("fixture/regional_municipal_freight",remote.id(),f.source.id(),
+                    com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,512,9,1,1,
+                    com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of());
+            transport.register(route);
+            var owner=f.state.property(remote.id());field(owner,"locked",true);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.state.parcels().isEmpty()&&stock.getItem(0).getCount()==2&&accounts(f).equals(before),
+                    "A locked regional public stock owner cannot initiate a shipment");
+            field(owner,"locked",false);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            var parcel=f.state.parcels().stream().findFirst().orElseThrow();var trip=transport.trip(parcel.trip());
+            h.assertTrue(parcel.municipalPublicSupply()&&parcel.origin().equals(remote.id())&&trip.paid()==9
+                    &&f.state.publicBalance(0)==before.treasury()-9&&stock.getItem(0).getCount()==1
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0,"One finite intercity item and actual treasury fare own the parcel");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            h.assertTrue(decoded.parcel(parcel.id()).municipalPublicSupply()&&decoded.parcel(parcel.id()).origin().equals(remote.id())
+                    &&decoded.property(remote.id()).city()==remote.cityId(),"Original city identities and public cargo survive decoding");
+            transport.advanceOffscreen(trip.id(),com.huntersandgates.transport.service.TransportService.clock(server)+2);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.CLAIMED&&transport.trip(trip.id())==null
+                    &&count(f.origin,Items.CRAFTING_TABLE)==1&&stock.getItem(0).getCount()==1&&job.cursor()==0,
+                    "Only the matching arrived parcel moves one regional item into workshop stock");
+            var afterFreight=accounts(f);job=f.checkpoint(job);f.at(f.source,point);f.advance();assertPaidOnce(h,f,job,afterFreight,1);
+            h.assertTrue(stock.getItem(0).getCount()==1&&count(f.origin,Items.CRAFTING_TABLE)==0,"Original paid repair consumes one delivered item without reseeding the remote locker");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void publicFreightFundsOneFiniteWorkshopReplacement(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var point=bench(f.source);var job=damage(f,point);var before=accounts(f);

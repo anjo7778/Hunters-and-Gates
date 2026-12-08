@@ -2033,8 +2033,12 @@ public final class NativeSocietyCityLifeGameTests {
         Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,BlockPos fixtureOrigin,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,false,additional);
         }
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
+                BlockPos fixtureOrigin,boolean timber,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,timber,false,additional);
+        }
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
-                                                BlockPos fixtureOrigin,boolean timber,FacilityKind...additional)throws Exception{
+                                                BlockPos fixtureOrigin,boolean timber,boolean regional,FacilityKind...additional)throws Exception{
             this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
             this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -2050,16 +2054,23 @@ public final class NativeSocietyCityLifeGameTests {
             apartment=facility(FacilityKind.APARTMENT,x+368,z);police=facility(FacilityKind.POLICE,x+416,z);school=facility(FacilityKind.SCHOOL,x+464,z);
             List<InfrastructurePlan.Facility> all=new ArrayList<>(List.of(home,training,workshop,hotel,shop,hospital,apartment,police,school));
             for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));
+            if(regional){
+                var kind=FacilityKind.GOVERNMENT;
+                var box=new InfrastructurePlan.Footprint(x+144,z+256,x+144+kind.width()-1,z+256+kind.depth()-1);
+                all.add(new InfrastructurePlan.Facility("f/0/1/government/0",new SiteKey(0,1),kind,box,80,Direction.NORTH,
+                        InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,box,80)));
+            }
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
             var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
             if(timber)plan=plan.withEmergencyTimber();
+            if(regional)plan=plan.withRegionalRecoveryDonors();
             var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());
             for(var facility:plan.facilities()){
                 for(int cx=Math.floorDiv(facility.footprint().minX(),16);cx<=Math.floorDiv(facility.footprint().maxX(),16);cx++)
                     for(int cz=Math.floorDiv(facility.footprint().minZ(),16);cz<=Math.floorDiv(facility.footprint().maxZ(),16);cz++){
                         level.getChunk(cx,cz);checkpoint.markComplete(cx,cz);
                     }
-                state.registerFacility(facility.id(),facility.kind().name(),0,0,facility.address());
+                state.registerFacility(facility.id(),facility.kind().name(),facility.countryId(),facility.cityId(),facility.address());
                 BlockPos entry=facility.entrance();level.setBlock(entry.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);level.setBlock(entry,Blocks.AIR.defaultBlockState(),3);level.setBlock(entry.above(),Blocks.AIR.defaultBlockState(),3);
             }
             active.put(level,checkpoint);

@@ -64,6 +64,16 @@ public final class InfrastructureGeneration {
                             timber.setItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE));
                             timber.setItem(1,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_SAPLING));
                         }
+                        // Explicit one-time commissioning stock: one ordinary
+                        // replacement of each supported hardware type. Never
+                        // seed an existing or reconstructed container.
+                        if(f.regionalRecoveryDonor()&&pos.getX()==f.footprint().minX()+4
+                                &&pos.getY()==f.groundY()+1&&pos.getZ()==f.footprint().maxZ()-3
+                                &&blockEntity instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity reserve){
+                            reserve.setItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CRAFTING_TABLE));
+                            reserve.setItem(1,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FURNACE));
+                            reserve.setItem(2,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LECTERN));
+                        }
                         chunk.setBlockEntity(blockEntity);
                     }
                 }

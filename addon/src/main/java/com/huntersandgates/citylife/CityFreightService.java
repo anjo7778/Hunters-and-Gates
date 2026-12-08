@@ -178,8 +178,10 @@ public final class CityFreightService {
             if(MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,to))continue;
             var item=new ItemStack(type);
             if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)==null)continue;
-            for(var from:plan.powerFacilities()){
-                if(!from.site().equals(to.site())||!RepairMaterialPolicy.reserveDonorKind(from.kind().name()))continue;
+            var origins=new ArrayList<>(plan.powerFacilities());
+            origins.addAll(plan.regionalRecoveryDonors());
+            for(var from:origins){
+                if(!plan.municipalFreightOrigin(from))continue;
                 var barrel=MunicipalStorageRecovery.donorStock(level,state,from);
                 if(barrel==null)continue;
                 for(int slot=0;slot<barrel.getContainerSize();slot++){
@@ -347,10 +349,12 @@ public final class CityFreightService {
             if(!MunicipalPowerService.bound(state,infrastructure))return;
             var source=infrastructure.repairSupplier().orElse(null);
             if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(parcel.destination))return;
+            var originalDonor=infrastructure.facility(parcel.origin).orElse(null);
+            if(!infrastructure.municipalFreightOrigin(originalDonor))return;
             var target=returned?infrastructure.facility(parcel.collectionFacility()).orElse(null):source;
-            if(target==null||!target.site().equals(source.site()))return;
+            if(target==null||target.countryId()!=source.countryId())return;
             var barrel=target.equals(source)?MunicipalRepairSupply.storage(level,state,target)
-                    :RepairMaterialPolicy.reserveDonorKind(target.kind().name())?MunicipalStorageRecovery.donorStock(level,state,target):null;
+                    :infrastructure.municipalFreightOrigin(target)?MunicipalStorageRecovery.donorStock(level,state,target):null;
             if(barrel==null)return;
             plan=MunicipalSupplyIntake.receivingSlot(barrel,MunicipalRawSupply.snapshot(barrel),stack);
         }else plan=MunicipalSupplyIntake.donationPlan(server.overworld(),state,parcel.destination,stack);

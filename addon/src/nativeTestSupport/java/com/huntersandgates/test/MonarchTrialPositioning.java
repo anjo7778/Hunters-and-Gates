@@ -35,8 +35,7 @@ public final class MonarchTrialPositioning {
         if (!actorReady(level, participant) || !actorReady(level, npc)
                 || inRoom == null || inRoomColumn == null || !finite(goal)) return Optional.empty();
         Vec3 start = participant.position();
-        if (!finite(start) || start.distanceToSqr(goal) > MAX_ROUTE_DISTANCE * MAX_ROUTE_DISTANCE
-                || Math.abs(start.y - goal.y) > EPSILON) return Optional.empty();
+        if (!finite(start) || start.distanceToSqr(goal) > MAX_ROUTE_DISTANCE * MAX_ROUTE_DISTANCE) return Optional.empty();
 
         if (safeSegment(level, participant, start, goal, inRoom, MAX_ROUTE_DISTANCE)
                 && safeSegment(level, npc, start, goal, inRoom, MAX_ROUTE_DISTANCE)) {
@@ -55,6 +54,8 @@ public final class MonarchTrialPositioning {
         double height = Math.max(height(participant), height(npc));
         var planned = BoardingApproachPath.findFlat(level, loadedColumns, start, goal, width, height,
                 state -> true);
+        if (planned.isEmpty()) planned = BoardingApproachPath.find(level, loadedColumns, start, goal, width, height,
+                state -> true);
         if (planned.isEmpty() || planned.get().isEmpty()
                 || planned.get().size() > MAX_WAYPOINTS) return Optional.empty();
 
@@ -62,7 +63,6 @@ public final class MonarchTrialPositioning {
         Vec3 previous = start;
         for (Vec3 next : planned.get()) {
             if (!finite(next) || next.distanceToSqr(start) > MAX_ROUTE_DISTANCE * MAX_ROUTE_DISTANCE
-                    || Math.abs(next.y - start.y) > EPSILON
                     || !safeStep(level, participant, previous, next, inRoom)
                     || !safeStep(level, npc, previous, next, inRoom)) return Optional.empty();
             // The first centered node is checked from the actual participant
@@ -74,10 +74,43 @@ public final class MonarchTrialPositioning {
         return Optional.of(List.copyOf(points));
     }
 
-    /** Revalidate one actual, flat, supported step before the fixture moves. */
+    /** Revalidate a flat segment or one ordinary supported low step. */
     public static boolean safeStep(ServerLevel level, LivingEntity actor, Vec3 from, Vec3 to,
             Predicate<BlockPos> inRoom) {
-        return safeSegment(level, actor, from, to, inRoom, MAX_STEP_DISTANCE);
+        if (!actorReady(level,actor)||inRoom==null||!finite(from)||!finite(to))return false;
+        if(Math.abs(from.y-to.y)<=EPSILON)return safeSegment(level, actor, from, to, inRoom, MAX_STEP_DISTANCE);
+        if(Math.abs(from.y-to.y)>1.01||Math.hypot(from.x-to.x,from.z-to.z)>Math.sqrt(2)+EPSILON
+                ||!supported(level,actor,from,inRoom)||!supported(level,actor,to,inRoom))return false;
+        double top=Math.max(from.y,to.y);
+        Vec3 liftedFrom=new Vec3(from.x,top,from.z),liftedTo=new Vec3(to.x,top,to.z);
+        if(!clearSegment(level,actor,from,liftedFrom,inRoom)||!clearSegment(level,actor,liftedFrom,liftedTo,inRoom)
+                ||!clearSegment(level,actor,liftedTo,to,inRoom))return false;
+        int samples=Math.max(1,(int)Math.ceil(liftedFrom.distanceTo(liftedTo)/SUPPORT_SAMPLE_DISTANCE));
+        for(int i=0;i<=samples;i++){
+            Vec3 feet=liftedFrom.lerp(liftedTo,i/(double)samples);boolean floor=false;
+            for(int y=(int)Math.floor(feet.y)-2;y<=(int)Math.floor(feet.y);y++){
+                var at=BlockPos.containing(feet.x,y,feet.z);
+                if(!level.hasChunkAt(at))return false;
+                var shape=level.getBlockState(at).getCollisionShape(level,at);
+                if(shape.isEmpty())continue;
+                double surface=y+shape.max(net.minecraft.core.Direction.Axis.Y);
+                if(surface<=feet.y+EPSILON&&feet.y-surface<=1.01
+                        &&supported(level,actor,new Vec3(feet.x,surface,feet.z),inRoom)){floor=true;break;}
+            }
+            if(!floor)return false;
+        }
+        return true;
+    }
+
+    private static boolean supported(ServerLevel level,LivingEntity actor,Vec3 feet,Predicate<BlockPos> inRoom){
+        return inRoom.test(BlockPos.containing(feet))&&BoardingApproachPath.supported(level,level::hasChunkAt,feet,width(actor),height(actor));
+    }
+    private static boolean clearSegment(ServerLevel level,LivingEntity actor,Vec3 from,Vec3 to,Predicate<BlockPos> inRoom){
+        var swept=actor.getBoundingBox().move(from.subtract(actor.position())).expandTowards(to.subtract(from));
+        if(!PowerCombat.isLoadedAndUnobstructed(level,actor,swept)||level.containsAnyLiquid(swept))return false;
+        int samples=Math.max(1,(int)Math.ceil(from.distanceTo(to)/SUPPORT_SAMPLE_DISTANCE));
+        for(int i=0;i<=samples;i++)if(!inRoom.test(BlockPos.containing(from.lerp(to,i/(double)samples))))return false;
+        return true;
     }
 
     private static boolean safeSegment(ServerLevel level, LivingEntity actor, Vec3 from, Vec3 to,

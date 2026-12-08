@@ -141,6 +141,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         Vec3 plaguePositionEndpoint;
         final Deque<Vec3> plaguePlayerRoute = new ArrayDeque<>(), plagueBodyRoute = new ArrayDeque<>();
         int plaguePositionPlans, plagueBodySteps;
+        int plaguePositionCandidates;
+        long nextPlagueTargetSearch;
         String plaguePositionWait = "unplanned";
         final Set<Long> combatChunks = new LinkedHashSet<>();
         String nextAction = "prepare original NPC";
@@ -747,8 +749,19 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if (actualHostile(plaguePositionTarget)) return plaguePositionTarget;
                 clearPlaguePosition("target_invalid");
             }
-            return originalHostiles.stream().filter(this::actualHostile)
-                    .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
+            // Before any colony exists, a nearer original enemy can be behind
+            // unsupported geometry. Try a bounded set of genuine candidates;
+            // never substitute the target after the first paid outcome.
+            long now = dungeon.getGameTime();
+            if (now < nextPlagueTargetSearch) return null;
+            nextPlagueTargetSearch = now + 20;
+            for (var candidate : originalHostiles.stream().filter(this::actualHostile)
+                    .filter(MonarchFields::infectable)
+                    .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(8).toList()) {
+                plaguePositionCandidates++;
+                if (planPlaguePosition(candidate)) return candidate;
+            }
+            return null;
         }
         boolean approachOriginalTarget(LivingEntity target) throws Exception {
             diagnosticApproach=false;
@@ -800,6 +813,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("body_position",raidBody.position().toString());
             sample.put("player_position",hunter.player.position().toString());
             sample.put("position_plans",plaguePositionPlans); sample.put("body_position_steps",plagueBodySteps);
+            sample.put("position_candidates",plaguePositionCandidates);
             sample.put("player_position_steps",navigationSteps); sample.put("position_wait",plaguePositionWait);
             sample.put("player_waypoints",plaguePlayerRoute.size()); sample.put("body_waypoints",plagueBodyRoute.size());
             sample.put("player_next",plaguePlayerRoute.isEmpty() ? "none" : plaguePlayerRoute.peekFirst().toString());

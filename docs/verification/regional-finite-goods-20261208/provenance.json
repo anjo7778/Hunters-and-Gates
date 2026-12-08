@@ -1,0 +1,123 @@
+{
+  "source_commit": "e97e25a657320e6cae3f77d97254b41d833eaaac",
+  "started_utc": "2026-12-08T22:48:23.571517+00:00",
+  "finished_utc": "2026-12-08T22:48:29.615928+00:00",
+  "source_kind": "Exact git objects, frozen outside working tree before compilation; no production stubs",
+  "compile_exit": 0,
+  "test_exit": 0,
+  "summary": {
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sources": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeCodec.java",
+      "sha256": "89622d6f03dd8c4e0cb551cba7cb7d870abdbb5cfa3abdfbeca42ba2a459e4c1",
+      "bytes": 28283
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeState.java",
+      "sha256": "ac7df5fa864ebda206d3717b83b25e11a5324930c0682a13a97b33b072b3a3ad",
+      "bytes": 55589
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyAdmission.java",
+      "sha256": "da6c9f864644ab93c7a2a4bbec51a62fcb8924be7e4bae313c0394853c4228ae",
+      "bytes": 4507
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyCoordinator.java",
+      "sha256": "13c8a48f06adb01d87fbb8a3e327a1cca48c2e4bb2cbc957d9c54f77aa5cebbf",
+      "bytes": 4527
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyRecovery.java",
+      "sha256": "310ee90ee91a9cb81a056c0ad506f3c8a6d508fc43981d98a76aa699fe0ead89",
+      "bytes": 3226
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplySchedule.java",
+      "sha256": "61befbfd638d6310e17415c9a4a1a42271677093bbe64ea3d8992e7a6cf30585",
+      "bytes": 1120
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/FoodCatalog.java",
+      "sha256": "02694861bc20c0051c8c5c52163f54fc37e2ddf61d453775d6dcac5335f25239",
+      "bytes": 15821
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/FoodEconomy.java",
+      "sha256": "87c81b8b9429eaf8292322794f8b615de4b1daf948302ee9bc899b6e523a0cda",
+      "bytes": 76831
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyAdmissionTest.java",
+      "sha256": "ff02c5eead0e9fb83c865dc411bb774c9d467e6c06fd2ee32b57f709bb21f955",
+      "bytes": 12536
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyCoordinatorTest.java",
+      "sha256": "88f60b46f944702dba0715667a3469a7edab178c9fd33540ee6d2e013d5e3f7a",
+      "bytes": 7075
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyRecoveryTest.java",
+      "sha256": "d84f947d80c3646b5824393a0f6852604bd66617340063fa3ce4b5599cbad996",
+      "bytes": 2770
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyScheduleTest.java",
+      "sha256": "27ecb450bacaa6f7530c38c4bd81b6e41d64a66c41bffaefd741e6df65b9e899",
+      "bytes": 1455
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodEconomyTest.java",
+      "sha256": "cfde13ff2cd9aeff5df45753e79b609811bc53add76f1e249550e211e1107276",
+      "bytes": 39931
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodReplenishmentTest.java",
+      "sha256": "f47e212afb692741f7444538de9b021f6800b22beecc2738bf54b58dee26e25c",
+      "bytes": 13016
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodSupplierSelectionTest.java",
+      "sha256": "b845172216a0a402ee459a641dfcdcb51742bfd029db9d6e55f0a57b7d87417a",
+      "bytes": 9518
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/FiniteGoodsSupplyCoordinator.java",
+      "sha256": "47d44b3dfd3960cf437a753660843d176a85f7e62eb2e708a3ca32c480386541",
+      "bytes": 8486
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/citylife/CityLifeStateTest.java",
+      "sha256": "5dd6bca397353a350bccbef2b0951fc9243473fe4e031d12923a5c1bf2c7ce52",
+      "bytes": 41077
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/citylife/FiniteGoodsSupplyTest.java",
+      "sha256": "a917fe0d339ced77d8c05429d59b271f603cc7cc78aaa7d1262a7026fc48fdbd",
+      "bytes": 25877
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "gson-2.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+      "published_sha1": "b3add478d4382b78ea20b1671390a858002feb6c",
+      "size": 283367
+    },
+    {
+      "name": "junit-platform-console-standalone-1.11.4.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar",
+      "sha256": "b016ef6b1c3454d6d7c2c88ce081dabf289699686af6622d6e4e2e1b54b4a2fc",
+      "published_sha1": "44650aaff63a4dbb63cb0bf0f3725a4eb9406da1",
+      "size": 2809597
+    }
+  ],
+  "boundary": "Domain tests with explicit finite source-adapter fixtures; no Gradle, native source primary readers, game process, arrival, or crash qualification"
+}

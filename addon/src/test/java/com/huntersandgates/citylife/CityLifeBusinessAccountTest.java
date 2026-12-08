@@ -1,0 +1,72 @@
+package com.huntersandgates.citylife;
+
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class CityLifeBusinessAccountTest {
+    private static final String STORE = "f/0/0/shop/0";
+    private static CityLifeState city() {
+        var city = new CityLifeState(); assertTrue(city.bind("a".repeat(64)));
+        assertTrue(city.registerFacility(STORE, "SHOP", 0, 0, "Market"));
+        return city;
+    }
+    @Test void stableAccountUsesOnlyOriginalBusinessCashAndSurvivesOriginalCodec() {
+        var city = city(); var account = CityLifeState.businessAccount(STORE);
+        assertEquals(CityLifeState.identity("business:" + STORE), account);
+        assertSame(city.business(STORE), city.businessAccount(account));
+        long cash = city.business(STORE).cash(), total = city.totalGold();
+        assertTrue(city.spendBusiness(account, 37));
+        assertEquals(cash - 37, city.balanceBusiness(account));
+        assertEquals(total - 37, city.totalGold()); assertEquals(37, city.externalOutflow());
+        var restored = CityLifeCodec.decode(CityLifeCodec.encode(city));
+        assertEquals(cash - 37, restored.balanceBusiness(account));
+        assertTrue(restored.creditBusiness(account, 37));
+        assertEquals(cash, restored.business(STORE).cash()); assertEquals(total, restored.totalGold());
+        assertEquals(37, restored.externalInflow()); assertEquals(37, restored.externalOutflow());
+        assertEquals(CityLifeCodec.encode(restored), CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(restored))));
+    }
+    @Test void absentAndWrongIdentityCannotCreateAccountsOrAcceptEvenZeroMoney() {
+        var city = city(); String before = CityLifeCodec.encode(city); long revision = city.changes();
+        for (UUID account : new UUID[]{new UUID(0, 1), CityLifeState.identity(STORE), CityLifeState.businessAccount("missing")}) {
+            assertNull(city.businessAccount(account)); assertEquals(0, city.balanceBusiness(account));
+            assertFalse(city.spendBusiness(account, 0)); assertFalse(city.creditBusiness(account, 0));
+            assertFalse(city.spendBusiness(account, 1)); assertFalse(city.creditBusiness(account, 1));
+        }
+        assertNull(city.businessAccount((UUID)null));
+        assertEquals(before, CityLifeCodec.encode(city)); assertEquals(revision, city.changes());
+    }
+    @Test void insufficientMoneyAndInvalidAmountsAreReadOnly() {
+        var city = city(); var account = CityLifeState.businessAccount(STORE);
+        String before = CityLifeCodec.encode(city); long revision = city.changes();
+        for (long amount : new long[]{-1, Long.MIN_VALUE, Long.MAX_VALUE, CityLifeState.MAX_MONEY + 1}) {
+            assertFalse(city.spendBusiness(account, amount)); assertFalse(city.creditBusiness(account, amount));
+        }
+        assertFalse(city.spendBusiness(account, city.balanceBusiness(account) + 1));
+        assertEquals(before, CityLifeCodec.encode(city)); assertEquals(revision, city.changes());
+    }
+    @Test void closedOriginalBusinessCanReceiveItsOwnRefund() {
+        var city = city(); var account = CityLifeState.businessAccount(STORE); long cash = city.balanceBusiness(account);
+        assertTrue(city.spendBusiness(account, 25));
+        city.property(STORE).locked = true; city.property(STORE).listed = true;
+        assertTrue(city.creditBusiness(account, 25)); assertEquals(cash, city.balanceBusiness(account));
+    }
+    @Test void exhaustedFlowCountersAndRevisionDoNotLoseMoney() {
+        var city = city(); var account = CityLifeState.businessAccount(STORE); long cash = city.balanceBusiness(account);
+        city.externalOutflow = CityLifeState.MAX_MONEY;
+        assertFalse(city.canSpendBusiness(account, 1)); assertFalse(city.spendBusiness(account, 1));
+        city.externalInflow = CityLifeState.MAX_MONEY;
+        assertFalse(city.canCreditBusiness(account, 1)); assertFalse(city.creditBusiness(account, 1));
+        city.externalInflow = 0; city.externalOutflow = 0; city.changes = Long.MAX_VALUE;
+        assertFalse(city.spendBusiness(account, 0)); assertFalse(city.creditBusiness(account, 0));
+        assertFalse(city.spendBusiness(account, 1)); assertFalse(city.creditBusiness(account, 1));
+        assertEquals(cash, city.balanceBusiness(account)); assertEquals(Long.MAX_VALUE, city.changes());
+    }
+    @Test void fullBusinessWalletRejectsCreditBeforeMutation() {
+        var city = city(); var account = CityLifeState.businessAccount(STORE);
+        city.business(STORE).cash = CityLifeState.MAX_MONEY; long revision = city.changes();
+        assertFalse(city.creditBusiness(account, 1)); assertFalse(city.canCreditBusiness(account, 1));
+        assertEquals(CityLifeState.MAX_MONEY, city.balanceBusiness(account));
+        assertEquals(0, city.externalInflow()); assertEquals(revision, city.changes());
+    }
+}

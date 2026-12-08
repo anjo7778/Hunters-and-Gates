@@ -976,6 +976,9 @@ public final class CityLifeService {
     public static long balanceCivilian(MinecraftServer server,UUID id) { var state=state(server); var p=state==null?null:state.civilian(id); return p==null?0:p.gold; }
     public static boolean spendCivilian(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.spendCivilian(id,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditCivilian(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.creditCivilian(id,amount); if(ok)SocietyServices.changed(server); return ok; }
+    public static long balanceBusiness(MinecraftServer server,UUID id) { var state=state(server); return state==null?0:state.balanceBusiness(id); }
+    public static boolean spendBusiness(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.spendBusiness(id,amount); if(ok)SocietyServices.changed(server); return ok; }
+    public static boolean creditBusiness(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.creditBusiness(id,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return WorldClockDomains.serviceCycle(SocietyServices.nativeData(server).getSimulationCycle()); }

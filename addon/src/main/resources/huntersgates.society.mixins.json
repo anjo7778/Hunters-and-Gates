@@ -65,6 +65,7 @@
     "CityHunterIndependentTravelMixin",
     "CityEntitySectionsAccessor",
     "CityCivilianViewPersistenceMixin",
+    "CityCivilianSleepMixin",
     "TournamentReservationMixin",
     "TournamentThreatMixin",
     "TournamentHunterTargetMixin",

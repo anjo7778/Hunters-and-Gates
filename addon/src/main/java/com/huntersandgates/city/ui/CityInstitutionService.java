@@ -9,6 +9,7 @@ import com.huntersandgates.society.SocietyPortal;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.society.life.PlayerAcademyService;
 import com.huntersandgates.society.network.SocietyNetwork;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.network.SocietyView.*;
@@ -130,6 +131,8 @@ public final class CityInstitutionService {
             if (!pages.contains(page)) return false;
             if (verb.equals("read") || verb.equals("filter") || verb.equals("browse")) return true;
             return switch (page) {
+                case ACADEMY -> Set.of("academy_enroll", "academy_exam", "academy_withdraw").contains(verb)
+                        && personalAcademy(target);
                 case MARKET -> Set.of("auction_open", "auction_bid", "auction_cancel", "fixed_price_open", "fixed_price_buy", "fixed_price_cancel", "lot_claim", "proceeds_claim").contains(verb)
                         ||pressCounter()&&Set.of("commission_magazine","commission_card").contains(verb);
                 case NEWS -> verb.equals("standings_country")||pressCounter()
@@ -143,6 +146,13 @@ public final class CityInstitutionService {
         }
 
         private boolean pressCounter(){return facility.kind()==FacilityKind.SHOP||facility.kind()==FacilityKind.NEWSROOM;}
+
+        private boolean personalAcademy(String target){
+            var course=PlayerAcademyService.view(player,state);
+            // The original academy owner still checks the license, available
+            // instructor, current native clears and optimistic record version.
+            return course.card().country()==facility.countryId()&&course.target().equals(target);
+        }
 
         private boolean service(String verb, String target) {
             if (verb.equals("accept_offer") || verb.equals("decline_offer")) return true;
@@ -180,6 +190,7 @@ public final class CityInstitutionService {
 
         @Override public List<Row> project(Page page, List<Row> rows) {
             if (!pages.contains(page)) return List.of();
+            var course=page==Page.ACADEMY?PlayerAcademyService.view(player,state):null;
             List<Row> result = new ArrayList<>();
             result.add(new Row("institution", facility.kind().label(), List.of(facility.address(),
                     "Country " + facility.countryId() + " · city " + facility.cityId(),
@@ -188,7 +199,9 @@ public final class CityInstitutionService {
                 boolean offer = row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"));
                 boolean include = offer ? page == Page.SERVICES : switch (page) {
                     case HUNTERS -> staff.contains(uuid(row.id()));
-                    case ACADEMY -> row.id().equals(Integer.toString(facility.countryId())) || row.id().equals("academy");
+                    case ACADEMY -> row.id().equals(Integer.toString(facility.countryId())) || row.id().equals("academy")
+                            || row.id().equals("academy-programs")
+                            || row.card() instanceof PlayerAcademy&&course.target().equals(row.id());
                     case OVERVIEW -> guildTarget(row.id());
                     case SERVICES -> row.id().equals("insurance") ? facility.kind() == FacilityKind.INSURANCE
                             : staff.contains(uuid(row.id())) || service("order_claim", row.id()) || service("contract_cancel", row.id());

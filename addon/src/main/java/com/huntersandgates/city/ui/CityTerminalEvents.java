@@ -29,9 +29,11 @@ public final class CityTerminalEvents {
         boolean exterior=facility.terminal().equals(event.getPos());
         boolean interior=!exterior&&CityTerminalAccess.permittedInterior(player,facility.id(),event.getPos());
         boolean passenger=!exterior&&!interior&&CityTerminalAccess.permittedTravelInterior(player,facility.id(),event.getPos());
-        if((!exterior&&!interior&&!passenger)||!CityTerminalAccess.permitted(player,facility.id()))return;
+        boolean training=!exterior&&!interior&&!passenger&&CityTerminalAccess.permittedTrainingInterior(player,facility.id(),event.getPos());
+        if((!exterior&&!interior&&!passenger&&!training)||!CityTerminalAccess.permitted(player,facility.id()))return;
         event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);
         CityTerminalNetwork.open(player,facility.id(),passenger?CityTerminalNetwork.Section.TRAVEL:
+                training?CityTerminalNetwork.Section.TRAINING:
                 interior?CityTerminalNetwork.Section.SERVICES:CityTerminalNetwork.Section.OVERVIEW);
     }
 }

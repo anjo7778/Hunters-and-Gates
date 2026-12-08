@@ -130,6 +130,7 @@ public final class ModernFacilityTemplates {
         return forecourt(f,x,h,z,w,d);
     }
     private static BlockState residence(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){
+        var household=ResidentialFixtures.block(f,x,h,z);if(household!=null)return household;
         int ly=(h-1)%5;
         if(ly!=0&&ly!=1)return AIR;
         if(f.kind()==FacilityKind.PENTHOUSE&&h<(f.kind().floors()-2)*5+1){

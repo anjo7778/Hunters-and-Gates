@@ -54,7 +54,7 @@ public final class InfrastructureServer {
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler);
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
-            var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted(),
+            var planned=InfrastructurePlan.createFresh(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted(),
                             ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"))
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());

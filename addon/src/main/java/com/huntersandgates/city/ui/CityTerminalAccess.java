@@ -1,6 +1,5 @@
 package com.huntersandgates.city.ui;
 
-import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
@@ -33,6 +32,17 @@ public final class CityTerminalAccess {
         var expected=ModernFacilityTemplates.block(facility,pos.getX(),pos.getY(),pos.getZ());
         return expected!=null&&expected.is(Blocks.LECTERN)?Optional.of(pos):Optional.empty();
     }
+    /** The authored observation lectern operates the existing training systems.
+     * It is equipment, not a reception counter or a civilian staff destination. */
+    public static Optional<BlockPos> trainingConsolePosition(InfrastructurePlan.Facility facility){
+        if(!facility.kind().training())return Optional.empty();
+        return facility.rooms().stream().filter(room->room.kind().equals("observation"))
+                .map(room->new BlockPos(room.minX(),room.minY(),room.minZ()))
+                .filter(pos->{
+                    var expected=ModernFacilityTemplates.block(facility,pos.getX(),pos.getY(),pos.getZ());
+                    return facility.usableBounds().contains(Vec3.atCenterOf(pos))&&expected!=null&&expected.is(Blocks.LECTERN);
+                }).findFirst();
+    }
     /** Authored passenger-desk positions, separate from civilian work counters.
      * No arbitrary lectern, control tower, depot or boarding platform is admitted. */
     public static List<BlockPos> travelCounterPositions(InfrastructurePlan.Facility facility){
@@ -56,7 +66,7 @@ public final class CityTerminalAccess {
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
                 &&(player.blockPosition().distSqr(facility.terminal())<=24*24||nearInterior(player,facility)
-                    ||nearTravelCounter(player,facility));
+                    ||nearTravelCounter(player,facility)||nearTrainingConsole(player,facility));
     }
     /** Only an existing, loaded original interior block can open the indoor counter. */
     public static boolean permittedInterior(ServerPlayer player,String id,BlockPos clicked){
@@ -72,6 +82,13 @@ public final class CityTerminalAccess {
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
                 &&travelCounterPositions(facility).contains(clicked)&&nearCounter(player,facility,clicked);
     }
+    public static boolean permittedTrainingInterior(ServerPlayer player,String id,BlockPos clicked){
+        if(!ModernWorldServer.enabled(player.serverLevel()))return false;
+        var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
+        return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
+                &&trainingConsolePosition(facility).filter(clicked::equals).isPresent()
+                &&nearCounter(player,facility,clicked);
+    }
     /** Local booking admission only; never a boarding, route or ticket receipt. */
     public static boolean permittedTravelCounter(ServerPlayer player,String id){
         if(!ModernWorldServer.enabled(player.serverLevel()))return false;
@@ -83,6 +100,9 @@ public final class CityTerminalAccess {
     }
     private static boolean nearTravelCounter(ServerPlayer player,InfrastructurePlan.Facility facility){
         return travelCounterPositions(facility).stream().anyMatch(pos->nearCounter(player,facility,pos));
+    }
+    private static boolean nearTrainingConsole(ServerPlayer player,InfrastructurePlan.Facility facility){
+        return nearCounter(player,facility,trainingConsolePosition(facility).orElse(null));
     }
     private static boolean nearCounter(ServerPlayer player,InfrastructurePlan.Facility facility,BlockPos pos){
         if(!player.isAlive()||player.isRemoved()||player.isSpectator()||!ModList.get().isLoaded("hunter_society")

@@ -349,6 +349,7 @@ public final class CityLifeService {
             }
         }
         if(person.trip!=null&&existing instanceof Villager traveler&&validPassenger(level,existing,person)){
+            CityResidenceActivity.release(traveler);
             person.position=new Position(existing.getBlockX(),existing.getBlockY(),existing.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(traveler.getHealth()),1,20);
             if(existing.isPassenger()){active.add(person.id);return;}
@@ -395,6 +396,7 @@ public final class CityLifeService {
             active.add(person.id);
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
             person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
+            if(CityResidenceActivity.tick(level,state,person,villager))return;
             BlockPos counterPoint=CityCounterActivity.destination(level,state,location,person,villager);
             BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager):counterPoint;
             double arrivalDistance=counterPoint==null?4:1;
@@ -406,7 +408,10 @@ public final class CityLifeService {
         active.removeIf(id -> !knownView(level,id));
         if (active.size() >= state.density) return;
         BlockPos spawn=person.position==null?null:new BlockPos(person.position.x(),person.position.y(),person.position.z());
-        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null))spawn=activityPoint(level,location,person.id,null);
+        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null)){
+            spawn=CityResidenceActivity.destination(level,state,person,null);
+            if(spawn==null)spawn=activityPoint(level,location,person.id,null);
+        }
         if(spawn==null)return;
         Villager villager=createView(level,person,spawn,null);
         if(villager!=null){active.add(person.id);person.position=new Position(spawn.getX(),spawn.getY(),spawn.getZ());}
@@ -426,6 +431,7 @@ public final class CityLifeService {
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        if(CityResidenceActivity.tick(level,state,person,villager))return;
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
@@ -484,6 +490,7 @@ public final class CityLifeService {
     static void discardView(MinecraftServer server, Civilian person) {
         Entity view = server.overworld().getEntity(person.id);
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
+            if(view instanceof Villager villager)CityResidenceActivity.release(villager);
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
             person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ());
             com.huntersandgates.society.commerce.DutyArmamentService.release(view);
@@ -506,6 +513,7 @@ public final class CityLifeService {
     }
     public static void leaving(ServerLevel level,Entity entity){
         if(!(entity instanceof Villager civilian)||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
+        CityResidenceActivity.release(civilian);
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null){person.position=new Position(entity.getBlockX(),entity.getBlockY(),entity.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);

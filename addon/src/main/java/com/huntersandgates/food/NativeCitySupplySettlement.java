@@ -82,6 +82,9 @@ public final class NativeCitySupplySettlement {
                 ||storage==null||foodOwner==null||!foodOwner.healthy()||!foodOwner.settings().enabled()
                 ||!(societyOwner instanceof SocietyServicesCarrier carrier)||carrier.hg$getQuarantinedServices()!=null
                 ||carrier.hg$getServices()==null||manifest==null
+                // Domain staging has no qualified native recovery/locker
+                // mapping yet. Do not enable a live leather receipt.
+                ||manifest.regionalLeather()
                 ||authority!=CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY||!commissioned)return blocked();
         CityLifeState city=carrier.hg$getServices().cityLife();
         try{

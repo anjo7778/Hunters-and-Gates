@@ -18,7 +18,7 @@ public final class CitySupplyCoordinator {
 
     public static FoodIntakeReceipt receipt(FoodEconomy.CitySupplyManifest manifest){
         if(manifest==null)return null;
-        for(var good:Good.values())if(good.foodSupply()&&good.item().equals(manifest.commodity()))
+        for(var good:Good.values())if(good.finiteSupply()&&good.item().equals(manifest.commodity()))
             return new FoodIntakeReceipt(manifest.sequence(),manifest.source(),manifest.destination(),good,manifest.quantity(),manifest.payment());
         return null;
     }
@@ -27,7 +27,10 @@ public final class CitySupplyCoordinator {
         if(city==null)return CitySupplyRecovery.Receiver.UNAVAILABLE;
         if(receipt==null||city.infrastructureFingerprint().isEmpty())return CitySupplyRecovery.Receiver.CONFLICT;
         var business=city.business(receipt.destination());var property=city.property(receipt.destination());
-        if(business==null||property==null||business.country()!=property.country()||!receipt.good().admitted(property.kind()))
+        if(business==null||property==null||business.country()!=property.country()||!receipt.good().admitted(property.kind())
+                ||receipt.good().regionalMaterial()&&(!city.hasFiniteFoodSupplier(receipt.destination(),receipt.source())
+                    ||!property.owner().equals(CityLifeState.Owner.publicOwner(property.country()))
+                    ||!receipt.destination().equals("f/"+property.country()+"/"+property.city()+"/government/0")))
             return CitySupplyRecovery.Receiver.CONFLICT;
         var previous=business.lastFoodIntake();
         if(previous!=null){

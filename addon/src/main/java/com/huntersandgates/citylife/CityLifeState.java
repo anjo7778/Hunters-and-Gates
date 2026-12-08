@@ -40,7 +40,8 @@ public final class CityLifeState {
         PRESS_PAPER("minecraft:paper","Printing paper",2), PRESS_BOOK("minecraft:book","Blank book",5),
         PRESS_INK("minecraft:ink_sac","Printing ink",3), PRESS_MAP("minecraft:map","Blank map",8),
         PRESS_FRAME("minecraft:item_frame","Display frame",5),
-        IRON_INGOT("minecraft:iron_ingot","Workshop iron ingot",8), STICK("minecraft:stick","Workshop stick",2);
+        IRON_INGOT("minecraft:iron_ingot","Workshop iron ingot",8), STICK("minecraft:stick","Workshop stick",2),
+        REGIONAL_LEATHER("minecraft:leather","Received regional leather",2);
         public boolean pressSupply(){return name().startsWith("PRESS_");}
         private final String item,label;private final long price;
         Good(String item,String label,long price){this.item=item;this.label=label;this.price=price;}
@@ -48,7 +49,10 @@ public final class CityLifeState {
         public long supplierPrice(){return Math.max(1,price/2);}
         public boolean workshopSupply(){return this==IRON_INGOT||this==STICK;}
         public boolean foodSupply(){return this==BREAD||this==APPLE||this==BAKED_POTATO||this==COOKED_BEEF;}
-        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):foodSupply()&&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
+        public boolean regionalMaterial(){return this==REGIONAL_LEATHER;}
+        public boolean finiteSupply(){return foodSupply()||regionalMaterial();}
+        public boolean admitted(String kind){return regionalMaterial()?kind.equals("GOVERNMENT"):
+                workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):foodSupply()&&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
     }
     public record Owner(OwnerKind kind, UUID id) {
         public Owner { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
@@ -395,7 +399,7 @@ public final class CityLifeState {
             long capital = Math.min(5_000, publicBalance(country));
             publicFunds.put(country, publicBalance(country) - capital);
             Business business=new Business(id,country,job(kind),capital);
-            for(Good good:Good.values())if(good.admitted(kind)&&!good.pressSupply())business.stock.put(good,good.workshopSupply()?0:16);
+            for(Good good:Good.values())if(good.admitted(kind)&&!good.pressSupply()&&!good.regionalMaterial())business.stock.put(good,good.workshopSupply()?0:16);
             businesses.put(id,business);
         }
         if(kind.equals("TRAINING_CENTER")||kind.equals("ACADEMY")){
@@ -495,10 +499,24 @@ public final class CityLifeState {
      * one-way: an outage, absent supplier or restart must not restore abstract
      * food generation. A separate qualified migration is needed to rebind. */
     public boolean bindFiniteFoodSupplier(String facility,String supplier){
+        return bindFiniteSupplier(facility,supplier,false);
+    }
+    /** Explicit trusted staging enrollment only. The future native adapter
+     * must verify the exact regional recovery template and demand. */
+    public boolean bindFiniteRegionalLeatherSupplier(String facility,String supplier){
+        return bindFiniteSupplier(facility,supplier,true);
+    }
+    static boolean regionalLeatherReceiver(Property p){
+        return p!=null&&p.kind.equals("GOVERNMENT")
+                &&p.id.equals("f/"+p.country+"/"+p.city+"/government/0")
+                &&p.owner.equals(Owner.publicOwner(p.country));
+    }
+    private boolean bindFiniteSupplier(String facility,String supplier,boolean regional){
         var b=businesses.get(facility);var p=properties.get(facility);
         if(b==null||p==null||b.country!=p.country||infrastructureFingerprint.isEmpty()
                 ||supplier==null||supplier.isBlank()||supplier.length()>128||supplier.chars().anyMatch(c->c<32)
-                ||supplier.equals(facility)||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind))return false;
+                ||supplier.equals(facility)||!(regional?regionalLeatherReceiver(p):
+                    Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         if(b.finiteFoodSupplier!=null)return b.finiteFoodSupplier.equals(supplier);
         if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(facility)
                 ||b.lastFoodIntake!=null&&!supplier.equals(b.lastFoodIntake.source()))return false;
@@ -510,6 +528,7 @@ public final class CityLifeState {
     }
     private static final int SUPPLY_TARGET=32,SUPPLY_BATCH=8;
     private static int supplyDeficit(Business business,Good good){
+        if(good.regionalMaterial())return Math.max(0,3-business.stock.getOrDefault(good,0));
         return Math.min(SUPPLY_BATCH,Math.max(0,SUPPLY_TARGET-business.stock.getOrDefault(good,0)));
     }
     /** Read-only maximum intake per eligible food item. This is a deficit,
@@ -531,7 +550,7 @@ public final class CityLifeState {
     public record FoodIntakeReceipt(long shipmentSequence,String source,String destination,Good good,int quantity,long payment){
         public FoodIntakeReceipt {
             source=key(source);destination=key(destination);Objects.requireNonNull(good);
-            if(shipmentSequence<=0||!good.foodSupply()||quantity<1||quantity>SUPPLY_BATCH
+            if(shipmentSequence<=0||!good.finiteSupply()||quantity<1||quantity>(good.regionalMaterial()?3:SUPPLY_BATCH)
                     ||payment<=0||payment>100_000L*quantity)throw new IllegalArgumentException("Invalid finite food intake");
         }
     }
@@ -547,7 +566,9 @@ public final class CityLifeState {
         if(receipt==null||authority!=FoodSupplyAuthority.FINITE_DELIVERY_ONLY)return FoodIntakeResult.REJECTED;
         Business b=businesses.get(receipt.destination());Property p=properties.get(receipt.destination());
         if(b==null||p==null||b.country!=p.country||!receipt.good().admitted(p.kind)
-                ||b.finiteFoodSupplier!=null&&!b.finiteFoodSupplier.equals(receipt.source()))return FoodIntakeResult.REJECTED;
+                ||b.finiteFoodSupplier!=null&&!b.finiteFoodSupplier.equals(receipt.source())
+                ||receipt.good().regionalMaterial()&&(!regionalLeatherReceiver(p)||!receipt.source().equals(b.finiteFoodSupplier)))
+            return FoodIntakeResult.REJECTED;
         var previous=b.lastFoodIntake;
         if(previous!=null){
             if(previous.equals(receipt))return FoodIntakeResult.ALREADY_ACCEPTED;
@@ -558,7 +579,9 @@ public final class CityLifeState {
         if(businesses.values().stream().anyMatch(other->other.lastFoodIntake!=null
                 &&other.lastFoodIntake.shipmentSequence()==receipt.shipmentSequence()))return FoodIntakeResult.REJECTED;
         if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(p.id)
-                ||supplyDeficit(b,receipt.good())<receipt.quantity()||b.cash<receipt.payment()
+                ||supplyDeficit(b,receipt.good())<receipt.quantity()
+                ||(receipt.good().regionalMaterial()?publicBalance(p.country)<100||receipt.payment()>publicBalance(p.country)-100:
+                    b.cash<receipt.payment())
                 ||externalOutflow>MAX_MONEY-receipt.payment())return FoodIntakeResult.REJECTED;
         return FoodIntakeResult.ACCEPTED;
     }
@@ -566,7 +589,9 @@ public final class CityLifeState {
         var result=quoteFoodIntake(receipt,authority);
         if(result!=FoodIntakeResult.ACCEPTED)return result;
         Business b=businesses.get(receipt.destination());
-        b.cash-=receipt.payment();externalOutflow+=receipt.payment();
+        if(receipt.good().regionalMaterial())publicFunds.put(b.country,publicBalance(b.country)-receipt.payment());
+        else b.cash-=receipt.payment();
+        externalOutflow+=receipt.payment();
         b.stock.put(receipt.good(),b.stock.getOrDefault(receipt.good(),0)+receipt.quantity());
         b.lastFoodIntake=receipt;changed();return FoodIntakeResult.ACCEPTED;
     }
@@ -584,7 +609,7 @@ public final class CityLifeState {
                 ||(!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
-            if(!good.admitted(p.kind)||good.foodSupply()
+            if(good.regionalMaterial()||!good.admitted(p.kind)||good.foodSupply()
                     &&(b.finiteFoodSupplier!=null||authority==FoodSupplyAuthority.FINITE_DELIVERY_ONLY))continue;
             int units=(int)Math.min(supplyDeficit(b,good),b.cash/good.supplierPrice());
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;

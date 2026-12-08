@@ -308,3 +308,42 @@ reviewed food/currency dependencies. Publication and actual Test Studio activati
 follow the combined-runtime and installed-pack gates described in
 [the integration record](PHASE419_PHASE4_INTEGRATION.md). Automatic food-district
 placement in normal city generation remains outside this candidate.
+
+### Regional recovery leather: isolated source/receiver staging contract
+
+Review source `74a44b6b9e34d2aeb55bd2029a33a6144c2caa9e` (food handoff #301, reconciled after the source-side quote and admission update), coordinated with the separate
+recovery #315 head `afa7b9a7d60d7101d3e2b1ed01824bb0745f8d74`.
+The existing FoodEconomy herd harvest already produces real finite leather
+in the food ledger. A trusted explicit regional leather reservation may
+use the original warehouse/agricultural-center stock, paid driver,
+shipment ID, quote, default-deny pickup/arrival gates and durable source
+acknowledgement. The existing read-only offer, original driver predicate,
+prior-completion barrier, and independently observed live/saved treasury
+and recipient admission are reused. Destination IDs and commodity/quantity are paired: only
+one-to-three leather for a government /0 facility; ordinary food requests
+remain retail-only. The CityLife recipient reuses the existing business
+stock, finite supplier binding and exact latest receipt, with a capacity
+of three leather, no commissioning stock, no legacy replenishment and
+no new purse. The original country treasury pays the exact invoice, keeping
+100 gold in reserve. The source is paid only after an independently observed
+saved receiver receipt; previous or mismatched receipts cannot pay again.
+
+This is an isolated domain staging increment, not a native delivery or
+materialization. No new parallel shipment registry or livestock herd.
+No native runtime scheduler calls the new reservation, and the existing
+native settlement adapter explicitly blocks leather until the recovery
+stack, exact regional template/coordinates, demand authority, route evidence
+and native locker release protocol are reconciled and qualified. A durable
+city stock receipt is not a native barrel receipt. Never copy the staged
+quantity into a barrel or enable live exports without a verified transfer
+and restart/recovery boundary. The three-item staging cap intentionally
+holds further deliveries until a future qualified release exists.
+
+Added a domain test for finite warehouse source custody, exact target and
+funds, default-deny arrival, saved checkpoints in order, country-treasury
+payment, source credit once, native-unrelated legacy restock denial, codec
+roundtrips and replay. Test uses declared warehouse stock and declared
+arrival gates, not actual elapsed livestock production or physical freight.
+Native mapping, positive live delivery, cross-save restart and actual test
+execution remain pending. No main merge, predecessor branch, recovery
+branch, active pack, Test Studio, existing save or runtime activation.

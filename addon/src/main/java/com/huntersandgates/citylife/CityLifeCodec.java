@@ -217,11 +217,19 @@ public final class CityLifeCodec {
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
             if(b.stock.keySet().stream().anyMatch(good->!good.admitted(facility.kind)))throw invalid();
             if(b.finiteFoodSupplier!=null&&(s.infrastructureFingerprint.isEmpty()
-                    ||b.finiteFoodSupplier.equals(b.facility)||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind)
+                    ||b.finiteFoodSupplier.equals(b.facility)||!(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind)
+                        ||CityLifeState.regionalLeatherReceiver(facility))
                     ||b.lastFoodIntake!=null&&!b.finiteFoodSupplier.equals(b.lastFoodIntake.source())))throw invalid();
+            int regionalLeather=b.stock.getOrDefault(Good.REGIONAL_LEATHER,0);
+            if(b.stock.containsKey(Good.REGIONAL_LEATHER)&&(regionalLeather<1||regionalLeather>3
+                    ||!CityLifeState.regionalLeatherReceiver(facility)||b.finiteFoodSupplier==null
+                    ||b.lastFoodIntake==null||b.lastFoodIntake.good()!=Good.REGIONAL_LEATHER
+                    ||regionalLeather<b.lastFoodIntake.quantity()))throw invalid();
             if(b.lastFoodIntake!=null){
                 var receipt=b.lastFoodIntake;
                 if(!receipt.destination().equals(b.facility)||!receipt.good().admitted(facility.kind)
+                        ||receipt.good().regionalMaterial()&&(!CityLifeState.regionalLeatherReceiver(facility)
+                            ||b.finiteFoodSupplier==null||regionalLeather<receipt.quantity())
                         ||!latestFoodShipments.add(receipt.shipmentSequence())
                         ||latestIntakePayments>s.externalOutflow-receipt.payment())throw invalid();
                 latestIntakePayments+=receipt.payment();

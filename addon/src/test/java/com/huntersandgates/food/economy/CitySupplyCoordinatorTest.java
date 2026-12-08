@@ -94,4 +94,87 @@ final class CitySupplyCoordinatorTest {
                 Optional.of(wrong),FINITE,true).decision());
         assertEquals(beforeFood,food.toJson());assertEquals(beforeCity,CityLifeCodec.encode(city));
     }
+
+    @Test void regionalLeatherUsesOriginalFiniteShipmentAndSavedPublicReceipt(){
+        String leather="minecraft:leather",government="f/0/1/government/0";
+        var food=new FoodEconomy();
+        food.addBusiness("warehouse",FoodEconomy.BusinessKind.WAREHOUSE,"Warehouse",POS,100,128,0);
+        UUID driver=new UUID(0,78);
+        food.addCitizen(driver,"Driver",FoodEconomy.CitizenKind.CIVILIAN,POS,30);
+        food.assignWorker(driver,"warehouse",FoodEconomy.WorkerRole.DRIVER,0,0);
+        food.importStock("warehouse",leather,5);food.tick(0,128,FoodEconomy.UNLOADED);
+        var city=new CityLifeState();city.bind("a".repeat(64));
+        city.registerFacility(government,"GOVERNMENT",0,1,"Regional receiving office");
+        city.registerFacility(STORE,"SHOP",0,0,"Market");
+        var good=CityLifeState.Good.REGIONAL_LEATHER;
+        assertFalse(city.business(government).stock().containsKey(good),"No commissioning leather");
+        assertFalse(city.bindFiniteFoodSupplier(government,"warehouse"));
+        assertFalse(city.bindFiniteRegionalLeatherSupplier(STORE,"warehouse"));
+        assertTrue(city.bindFiniteRegionalLeatherSupplier(government,"warehouse"));
+        assertFalse(city.bindFiniteRegionalLeatherSupplier(government,"different"));
+        var target=new FoodEconomy.Position(POS.dimension(),10,64,0);
+        assertNull(food.requestCitySupply("warehouse",government,target,leather,3,100));
+        assertNull(food.quoteRegionalLeatherSupply("warehouse",STORE,target,3,100,id->true));
+        assertNull(food.quoteRegionalLeatherSupply("warehouse",government,target,4,100,id->true));
+        assertNull(food.quoteRegionalLeatherSupply("warehouse",government,target,3,0,id->true));
+        var originalFood=copy(food);var originalCity=copy(city);
+        var quote=food.quoteRegionalLeatherSupply("warehouse",government,target,3,100,driver::equals);
+        assertNotNull(quote);assertEquals(originalFood.toJson(),food.toJson());
+        assertNull(CitySupplyAdmission.reserveRegionalLeather(food,originalFood,city,originalCity,government,"warehouse",target,3,false,driver::equals));
+        assertNull(CitySupplyAdmission.reserveRegionalLeather(food,originalFood,city,originalCity,government,"warehouse",target,3,true,id->false));
+        var unbound=new CityLifeState();unbound.bind("a".repeat(64));
+        unbound.registerFacility(government,"GOVERNMENT",0,1,"Regional receiving office");
+        assertNull(CitySupplyAdmission.reserveRegionalLeather(food,originalFood,city,unbound,government,"warehouse",target,3,true,driver::equals));
+        long total=city.totalGold()+food.totalMoney(),treasury=city.publicBalance(0);
+        long businessCash=city.business(government).cash(),sourceMoney=food.business("warehouse").balance();
+        long sourceGoods=food.totalCommodity(leather);
+        var manifest=CitySupplyAdmission.reserveRegionalLeather(food,originalFood,city,originalCity,government,"warehouse",target,3,true,driver::equals);
+        assertNotNull(manifest);assertTrue(manifest.regionalLeather());
+        long price=manifest.payment();
+        assertEquals(2,food.business("warehouse").stock().get(leather));
+        assertNull(CitySupplyAdmission.reserveRegionalLeather(food,originalFood,city,originalCity,government,"warehouse",target,1,true,driver::equals));
+        assertEquals(sourceGoods,food.totalCommodity(leather),"Reserved cargo remains under the original food owner");
+        food.tick(1000,128,FoodEconomy.UNLOADED);
+        assertNull(food.readyCitySupply(manifest.shipmentId()),"Default gate cannot fabricate a regional arrival");
+        var gate=new FoodEconomy.WorkGate(){
+            public boolean workAllowed(FoodEconomy.BusinessView b){return true;}
+            public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView s){return true;}
+            public boolean deliveryArrived(FoodEconomy.ShipmentView s){return false;}
+            public boolean customerPresent(UUID who,String b){return false;}
+            public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+            public boolean cityDeliveryArrived(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+        };
+        food.tick(1001,128,gate);food.tick(food.shipments().getFirst().dueAt(),128,gate);
+        assertEquals(manifest,food.readyCitySupply(manifest.shipmentId()));
+        var fixture=new Fixture(food,city,manifest);var sourceReady=copy(food);var receiverBefore=copy(city);
+        assertEquals(WAIT_FOR_SOURCE_READY_SAVE,CitySupplyCoordinator.step(food,city,manifest,
+                CitySupplyRecovery.Source.RESERVED,Optional.of(receiverBefore),FINITE,true).decision());
+        assertEquals(BLOCKED,CitySupplyCoordinator.step(food,city,manifest,
+                CitySupplyRecovery.Source.READY,Optional.of(receiverBefore),FINITE,false).decision());
+        assertEquals(APPLY_RECEIVER,step(fixture,sourceReady,receiverBefore).decision());
+        assertEquals(3,city.business(government).stock().get(good));
+        assertEquals(treasury-price,city.publicBalance(0));
+        assertEquals(businessCash,city.business(government).cash());
+        assertEquals(sourceMoney,food.business("warehouse").balance());
+        assertEquals(WAIT_FOR_RECEIVER_SAVE,step(fixture,sourceReady,receiverBefore).decision());
+        var savedReceiver=copy(city);
+        assertEquals(CityLifeState.FoodIntakeResult.ALREADY_ACCEPTED,
+                city.settleFoodIntake(CitySupplyCoordinator.receipt(manifest),FINITE));
+        assertEquals(CityLifeState.FoodIntakeResult.REJECTED,city.quoteFoodIntake(
+                new CityLifeState.FoodIntakeReceipt(manifest.sequence()+1,"warehouse",government,good,1,1),FINITE));
+        city.restock(government,2,CityLifeState.FoodSupplyAuthority.LEGACY_ABSTRACT);
+        assertEquals(3,city.business(government).stock().get(good),"Legacy restock cannot create leather");
+        var reopened=new Fixture(copy(sourceReady),copy(savedReceiver),manifest);
+        assertEquals(ACKNOWLEDGE_SOURCE,step(reopened,sourceReady,savedReceiver).decision());
+        assertEquals(sourceMoney+price,reopened.food.business("warehouse").balance());
+        assertEquals(sourceGoods-3,reopened.food.totalCommodity(leather));
+        assertEquals(total,reopened.city.totalGold()+reopened.food.totalMoney());
+        assertEquals(WAIT_FOR_SOURCE_ACK_SAVE,step(reopened,sourceReady,savedReceiver).decision());
+        var paid=copy(reopened.food);var complete=new Fixture(copy(paid),copy(savedReceiver),manifest);
+        assertEquals(COMPLETE,step(complete,paid,savedReceiver).decision());
+        assertEquals(COMPLETE,step(complete,paid,savedReceiver).decision());
+        assertEquals(3,complete.city.business(government).stock().get(good));
+        assertEquals(1,complete.food.completedDeliveries());
+        assertEquals(total,complete.city.totalGold()+complete.food.totalMoney());
+    }
 }

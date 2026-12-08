@@ -314,14 +314,13 @@ public final class RenderedModernTransitJourneys {
                 var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
                 var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
                 leg.railSetupReading=MtrJourneyServer.fleet(simulator,plan).values().stream()
-                        .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN
-                                &&NativeAirArrivalPreview.trainServesNextStop(v,leg.originPlatform,simulator.routeIdMap.get(leg.nativeRoute),
-                                        simulator.depotIdMap.get(v.vehicleExtraData.getDepotId())))
-                        .map(v->NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform)))
+                        .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN)
+                        .map(v->NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform),
+                                simulator.routeIdMap.get(leg.nativeRoute),simulator.depotIdMap.get(v.vehicleExtraData.getDepotId()),leg.destinationPlatform))
                         .filter(Objects::nonNull)
                         .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
                                 .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);
-                require(leg.railSetupReading!=null,"No original next-stop train geometry is available for initial platform setup");
+                require(leg.railSetupReading!=null,"No original future-departure train geometry is available for initial platform setup");
             });
             h.action("select existing native door-side platform for "+ride.name,()->selectRailSetupPlatform(ride));
         }
@@ -430,7 +429,7 @@ public final class RenderedModernTransitJourneys {
         }
         leg.railSetupPlatform=candidates.stream().min(Comparator.comparingDouble(v->v.distanceToSqr(Vec3.atBottomCenterOf(leg.origin.boarding())))).orElse(null);
         require(leg.railSetupPlatform!=null,"No existing loaded platform supports the original native next-stop door side");
-        h.receipt(ride.name+"_rail_waiting_pose",Map.of("setup_only",true,"policy","original_next_stop_door_side_v1",
+        h.receipt(ride.name+"_rail_waiting_pose",Map.of("setup_only",true,"policy","original_future_departure_door_side_v2",
                 "platform",point(leg.railSetupPlatform),"native_vehicle",Long.toString(reading.vehicle()),
                 "native_model",reading.cars().getFirst().definition().getVehicleId(),"remaining_native_distance",reading.remaining(),
                 "boarding_asserted",false));

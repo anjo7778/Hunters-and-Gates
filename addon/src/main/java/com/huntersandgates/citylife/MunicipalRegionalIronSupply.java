@@ -60,7 +60,8 @@ final class MunicipalRegionalIronSupply {
     /** Simulate only the complete finite missing-iron path. A previously
      * usable pickaxe, actionable forestry or ready hardware recipe wins.
      * The detached stock never becomes actual ingots. */
-    static Plan plan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Item product){
+    record Inputs(FurnaceBlockEntity machine,int ingots,int raw,boolean fuel){}
+    static Inputs inputs(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Item product){
         if(!level.getServer().isSameThread()||before.size()!=27||!facility.regionalSmelting()
                 ||(product!=Items.FURNACE&&product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN)
                 ||MunicipalRegionalProduction.workpoint(level,facility,Items.FURNACE)==null
@@ -82,10 +83,16 @@ final class MunicipalRegionalIronSupply {
         int cooking=Math.max(0,missing-output.getCount());
         int burn=furnace.saveWithoutMetadata(level.registryAccess()).getInt("BurnTime");
         boolean fuelNeeded=cooking>0&&burn<cooking*ticks&&fuel.isEmpty();
+        return new Inputs(furnace,missing,needRaw,fuelNeeded);
+    }
+    static Plan plan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Item product){
+        var needs=inputs(level,facility,before,product);
+        if(needs==null)return null;
+        var furnace=needs.machine();var output=furnace.getItem(2);
         var projected=new ArrayList<>(before);
-        if(!MunicipalRawSupply.remove(projected,Items.RAW_IRON,needRaw)
-                ||fuelNeeded&&!MunicipalRawSupply.remove(projected,Items.COAL,1)
-                ||!MunicipalRawSupply.insert(projected,new ItemStack(Items.IRON_INGOT,missing)))return null;
+        if(!MunicipalRawSupply.remove(projected,Items.RAW_IRON,needs.raw())
+                ||needs.fuel()&&!MunicipalRawSupply.remove(projected,Items.COAL,1)
+                ||!MunicipalRawSupply.insert(projected,new ItemStack(Items.IRON_INGOT,needs.ingots())))return null;
         boolean downstream;
         if(product==Items.FURNACE)downstream=MunicipalRegionalStoneSupply.replacementBatch(level,facility,projected)!=null;
         else{
@@ -93,7 +100,7 @@ final class MunicipalRegionalIronSupply {
             downstream=timber!=null&&timber.kind()==MunicipalTimberSupply.Kind.TOOL;
         }
         if(!downstream)return null;
-        Kind kind=!output.isEmpty()?Kind.COLLECT:fuelNeeded?Kind.FUEL:needRaw>0?Kind.LOAD:Kind.WAIT;
+        Kind kind=!output.isEmpty()?Kind.COLLECT:needs.fuel()?Kind.FUEL:needs.raw()>0?Kind.LOAD:Kind.WAIT;
         return new Plan(kind,MunicipalRegionalSmelter.furnace(facility),furnace);
     }
 

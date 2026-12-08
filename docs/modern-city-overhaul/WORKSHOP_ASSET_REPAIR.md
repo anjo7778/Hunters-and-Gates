@@ -1317,3 +1317,33 @@ bootstrap after all initial materials are exhausted, positive elapsed
 smelting, sustained iron/fuel production and full integration are incomplete.
 No main, earlier branch, active pack, Test Studio, existing world or original
 automatic workflow change.
+
+## Finite regional iron and coal extraction
+
+Stacked on exact #311 head `bb4efdbd4413076d5b5537265f9cee634ed0d7c2`. Fresh v12 regional reserves add
+8 native iron ore and 4 native coal ore cells at distinct positions inside
+the existing footprint. Existing v7–v11 plans remain unchanged; initial
+v11 furnace charge is preserved. The same finite stone extraction owner
+now supports actual ordinary raw iron and coal loot for the exact current
+replacement-tool dependency. A detached proof must establish the whole
+remaining shortage, original pickaxe durability, actual safe loaded ore
+and fuel cells, native smelting, downstream tool and hardware recipe and
+stock space. Existing adequate tools, ready hardware, complete recipes and
+already feasible smelting win; coal precedes iron when both are missing.
+The original tool cannot assume its own replacement is already available.
+Existing observed 60-tick work / 20-tick gap rules, exact demand ID/cursor,
+product, donor, worker, cell, selected tool slot and actual block state
+bind attendance. Only native loot and real tool wear follow actual removal.
+Resource cells are not reconstruction assets; no ore regeneration, new
+worker, currency, persistent timer, arbitrary terrain mining or synthetic
+fuel. Player-placed real replacement blocks are physical contributed inputs,
+not a hidden claim or automatic replenishment. The new endpoint case checks
+v12 bounded cells, missing fuel, insufficient original tool durability,
+adequate later-tool priority, exact coal-first planning, resource exclusion
+and same-tick denial. No positive elapsed extraction or smelting is claimed.
+All 46 earlier cases retained; 47 in twelve optional shards. Earlier distinct
+reservoir checkpoint passed 16/16 at inspection. The new Java candidate,
+actual native extraction, elapsed smelting, real travel, sustained fuel and
+ore replenishment, runner contract tests and full integration remain pending.
+Main, predecessor branches, active pack, Studio, existing saves and original
+automatic workflow jobs remain unchanged.

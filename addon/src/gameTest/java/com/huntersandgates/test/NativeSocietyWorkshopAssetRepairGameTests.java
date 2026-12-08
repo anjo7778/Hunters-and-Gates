@@ -86,6 +86,75 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalOreAndCoalRequireCompleteNativeToolBootstrap(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true,true,true)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var smelter=com.huntersandgates.city.infrastructure.MunicipalRegionalSmelter.furnace(remote);
+            var iron=com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.cells(remote,
+                    com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.Resource.IRON);
+            var coal=com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.cells(remote,
+                    com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.Resource.COAL);
+            h.assertTrue(remote.regionalOre()&&remote.regionalSmelting()&&iron.size()==8&&coal.size()==4
+                    &&f.plan.withRegionalRecoveryOre()==f.plan,"Frozen bounded new regional ore reserves");
+            for(var pos:List.of(locker,station,smelter))
+                f.level.setBlock(pos,ModernFacilityTemplates.block(remote,pos.getX(),pos.getY(),pos.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            var furnace=(FurnaceBlockEntity)f.level.getBlockEntity(smelter);
+            for(var cell:iron){
+                h.assertTrue(ModernFacilityTemplates.block(remote,cell.getX(),cell.getY(),cell.getZ()).is(Blocks.IRON_ORE),"Exact original iron cell");
+                f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            }
+            for(var cell:coal){
+                h.assertTrue(ModernFacilityTemplates.block(remote,cell.getX(),cell.getY(),cell.getZ()).is(Blocks.COAL_ORE),"Exact original coal cell");
+                f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            }
+            var stones=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
+            for(var cell:stones)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            for(var cell:stones.subList(0,3))f.level.setBlock(cell,Blocks.STONE.defaultBlockState(),18);
+            f.level.setBlock(iron.getFirst(),Blocks.IRON_ORE.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.COBBLESTONE,5));stock.setItem(1,new ItemStack(Items.IRON_INGOT,2));
+            stock.setItem(2,new ItemStack(Items.STICK,2));
+            var worn=new ItemStack(Items.IRON_PICKAXE);worn.setDamageValue(worn.getMaxDamage()-2);stock.setItem(3,worn.copy());
+            var job=damage(f,MunicipalOreYard.furnace(f.source));var before=accounts(f);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional clerk");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);
+            var supply=Class.forName("com.huntersandgates.citylife.MunicipalRegionalStoneSupply");
+            var task=supply.getDeclaredMethod("oreTask",net.minecraft.server.level.ServerLevel.class,InfrastructurePlan.Facility.class,
+                    List.class,net.minecraft.world.item.Item.class);task.setAccessible(true);
+            var raw=Class.forName("com.huntersandgates.citylife.MunicipalRawSupply");
+            var snapshot=raw.getDeclaredMethod("snapshot",BarrelBlockEntity.class);snapshot.setAccessible(true);
+            h.assertTrue(task.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.FURNACE)==null,
+                    "Missing actual coal denies speculative iron extraction");
+            f.level.setBlock(coal.getFirst(),Blocks.COAL_ORE.defaultBlockState(),18);
+            var almostBroken=worn.copy();almostBroken.setDamageValue(almostBroken.getMaxDamage()-1);stock.setItem(3,almostBroken);
+            h.assertTrue(task.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.FURNACE)==null,
+                    "An insufficient original tool cannot assume its replacement exists");
+            stock.setItem(3,worn.copy());
+            h.assertTrue(coal.getFirst().equals(task.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.FURNACE)),
+                    "Complete actual ore and fuel with exactly sufficient original durability unlock coal first");
+            stock.setItem(4,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(task.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.FURNACE)==null,
+                    "An adequate existing later-slot tool makes upstream extraction unnecessary");
+            stock.setItem(4,ItemStack.EMPTY);
+            CityReconstruction.observe(f.level,List.of(iron.getFirst(),coal.getFirst()));
+            h.assertTrue(f.state.repairs().size()==1&&!job.complete(),"Finite ore cells cannot become free repair stock");
+            attendRegionalPoint(f,body,coal.getFirst());
+            long now=f.level.getGameTime();var server=f.level.getServer();
+            for(int n=0;n<80;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.level.getGameTime()==now&&f.level.getBlockState(coal.getFirst()).is(Blocks.COAL_ORE)
+                    &&f.level.getBlockState(iron.getFirst()).is(Blocks.IRON_ORE)&&ItemStack.matches(stock.getItem(3),worn)
+                    &&count(stock,Items.IRON_INGOT)==2&&count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0
+                    &&furnace.isEmpty()&&job.cursor()==0&&f.state.parcels().isEmpty()&&accounts(f).equals(before),
+                    "Same-tick work cannot mine, smelt, manufacture a tool or pay freight");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalIronSmelterReservesActualRawAndFuelWithoutInstantIngots(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true,true);
                 var contributor=TestHunters.unawakened(h)){

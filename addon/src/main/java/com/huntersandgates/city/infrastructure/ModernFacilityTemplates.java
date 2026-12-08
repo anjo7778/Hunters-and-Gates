@@ -30,6 +30,8 @@ public final class ModernFacilityTemplates {
         if(MunicipalRegionalSmelter.cell(f,new BlockPos(worldX,y,worldZ)))
             return Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.NORTH);
         if(MunicipalRegionalStoneYard.cell(f,new BlockPos(worldX,y,worldZ)))return Blocks.STONE.defaultBlockState();
+        var regionalOre=MunicipalRegionalOreYard.resource(f,new BlockPos(worldX,y,worldZ));
+        if(regionalOre!=null)return regionalOre.block.defaultBlockState();
         // A separate, explicitly authored and initially empty construction stock locker.
         if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
         if(f.municipalOreSupplier()&&h==1){

@@ -53,10 +53,15 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     public static final String TEST = "huntersgates:monarch_npc_plague_native_trial_prefix";
     private static final String BATCH = "huntersgates_monarch_npc_plague_trial_prefix";
     private static final String VOID_PROPERTY = "huntersgates.monarchNpcVoidPursuit";
+    private static final String FULL_PROPERTY = "huntersgates.monarchNpcFullTrial";
+    private static final String FULL_TEST = "huntersgates:monarch_npc_plague_native_authority";
     private static final String VOID_TEST = "huntersgates:monarch_npc_void_native_pursuit_handoff";
     private static final Path VOID_EVIDENCE = Path.of("monarch-npc-void-pursuit-evidence.json");
     private static final Path EVIDENCE = Path.of("monarch-npc-trial-prefix-evidence.json");
     @GameTestGenerator public static Collection<TestFunction> nativeNpcTrialPrefix() {
+        if (Boolean.getBoolean(FULL_PROPERTY))
+            return List.of(new TestFunction(BATCH, FULL_TEST, "huntersgates:empty",
+                    24_000, 0, true, helper -> run(helper, false)));
         if (Boolean.getBoolean(VOID_PROPERTY))
             return List.of(new TestFunction(BATCH, VOID_TEST, "huntersgates:empty",
                     16_000, 0, true, helper -> run(helper, true)));
@@ -81,11 +86,12 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         helper.onEachTick(() -> {
             if (closed[0]) return;
             try {
-                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(240),
+                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(Boolean.getBoolean(FULL_PROPERTY) ? 480 : 240),
                         "Native trial prefix stays finite: " + (current[0] == null ? "capital" : current[0].status()));
                 if (current[0] == null) {
                     if (!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel())) return;
-                    current[0] = voidPursuit ? new VoidPursuitFixture(helper) : new Fixture(helper);
+                    current[0] = voidPursuit ? new VoidPursuitFixture(helper) : Boolean.getBoolean(FULL_PROPERTY)
+                            ? new PlagueAuthorityFixture(helper) : new Fixture(helper);
                     current[0].prepare();
                 } else if (current[0].tick()) { close.run(); helper.succeed(); }
             } catch (Throwable failure) {
@@ -908,6 +914,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 } finally { plaguePlannerSnapshot("controlled_after", result); }
             }
         }
+        void fightOriginalBoss(long now) throws Exception { super.fight(now); }
         void verifyPrefix(Attempt a) throws Exception {
             var ledger = PowerPolicyServer.authorityLedger(server); var progress = ledger.progress(holder(), "plague").orElseThrow();
             var first = objective(a, 0); var second = objective(a, 1);
@@ -1040,6 +1047,129 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     finally { setAuthority(originalAuthority); setPolicy(originalPolicy); }
                 }
             }
+        }
+    }
+
+    /** Full original NPC Partial trial: the prefix alone never counts as its award. */
+    private static final class PlagueAuthorityFixture extends Fixture {
+        final Deque<Vec3> bossPlayerRoute=new ArrayDeque<>(), bossBodyRoute=new ArrayDeque<>();
+        final Set<BlockPos> visitedBossWaypoints=new HashSet<>();
+        boolean prefixProven, authorityVerified, completedSaved;
+        long nextBossRouteSearch;
+        int bossRoutePlans, bossRouteSteps;
+        PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
+        @Override String runProperty() { return FULL_PROPERTY; }
+        @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
+        @Override Path evidenceFile() { return Path.of("monarch-npc-plague-authority-evidence.json"); }
+        @Override void fight(long now) throws Exception {
+            var a=attempt();
+            if (!prefixProven) {
+                if (a==null || !MonarchAuthorityProof.readyForBoss(a)) { super.fight(now); return; }
+                verifyPrefix(a); prefixProven=true;
+                clearPlaguePosition("full_trial_original_boss");
+            }
+            helper.assertTrue(a.status()==AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
+                            && NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
+                    "The original paid sequence remains live through the same native boss expedition: "+status());
+            nextAction="original boss and native altar window";
+            if (!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition())) {
+                approachOriginalLair(now); return;
+            }
+            fightOriginalBoss(now);
+        }
+        void approachOriginalLair(long now) throws Exception {
+            if (bossPlayerRoute.isEmpty() && bossBodyRoute.isEmpty()) {
+                if (now<nextBossRouteSearch) return;
+                nextBossRouteSearch=now+20;
+                Vec3 center=new Vec3((lair.bounds().min().getX()+lair.bounds().max().getX())*.5,
+                        hunter.player.getY(),(lair.bounds().min().getZ()+lair.bounds().max().getZ())*.5);
+                var goals=new ArrayList<Vec3>(); goals.add(center);
+                for (var room:instance.rooms()) {
+                    double x=(room.bounds().min().getX()+room.bounds().max().getX())*.5;
+                    double z=(room.bounds().min().getZ()+room.bounds().max().getZ())*.5;
+                    for (int dx:new int[]{0,-3,3}) for (int dz:new int[]{0,-3,3})
+                        goals.add(new Vec3(x+dx,hunter.player.getY(),z+dz));
+                }
+                goals.sort(Comparator.comparingDouble(center::distanceToSqr));
+                int inspected=0;
+                for (var goal:goals) {
+                    if (inspected>=32) break;
+                    if (goal.distanceToSqr(hunter.player.position())>64*64 || goal.distanceToSqr(hunter.player.position())<4
+                            || visitedBossWaypoints.contains(BlockPos.containing(goal)) || !inRoom(BlockPos.containing(goal))
+                            || !PowerTargets.standable(raidBody,goal) || !PowerTargets.standable(hunter.player,goal)) continue;
+                    inspected++;
+                    var player=MonarchTrialPositioning.route(dungeon,hunter.player,raidBody,goal,this::inRoom,this::inRoomColumn);
+                    var body=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,goal,this::inRoom,this::inRoomColumn);
+                    if (player.isEmpty() || body.isEmpty()) continue;
+                    bossPlayerRoute.addAll(player.get()); bossBodyRoute.addAll(body.get());
+                    visitedBossWaypoints.add(BlockPos.containing(goal)); bossRoutePlans++; break;
+                }
+            }
+            while (!bossPlayerRoute.isEmpty() && hunter.player.position().distanceToSqr(bossPlayerRoute.peekFirst())<.001) bossPlayerRoute.removeFirst();
+            while (!bossBodyRoute.isEmpty() && raidBody.position().distanceToSqr(bossBodyRoute.peekFirst())<.001) bossBodyRoute.removeFirst();
+            if (!bossPlayerRoute.isEmpty()) {
+                var next=bossPlayerRoute.peekFirst();
+                if (!MonarchTrialPositioning.safeStep(dungeon,hunter.player,hunter.player.position(),next,this::inRoom)) {
+                    bossPlayerRoute.clear(); bossBodyRoute.clear(); return;
+                }
+                if (!moveWithinOriginalParty(next,false)) return;
+                bossPlayerRoute.removeFirst();
+            }
+            if (!bossBodyRoute.isEmpty()) {
+                var next=bossBodyRoute.peekFirst();
+                if (!moveOriginalNpc(next)) { bossPlayerRoute.clear(); bossBodyRoute.clear(); return; }
+                bossBodyRoute.removeFirst(); bossRouteSteps++;
+            }
+        }
+        @Override void verifyDeathAndDrops() {
+            super.verifyDeathAndDrops();
+            var ledger=PowerPolicyServer.authorityLedger(server); var earned=attempt();
+            helper.assertTrue(prefixProven && earned.status()==AttemptStatus.COMPLETED
+                            && MonarchAuthorityProof.qualified(ledger,holder(),"plague",Stage.PARTIAL)
+                            && MonarchAuthorityTrials.partialQualified(raidBody)
+                            && !MonarchAuthorityTrials.completeQualified(raidBody) && !MonarchAuthorityTrials.observing(raidBody),
+                    "The actual original NPC boss death awards exactly the earned Partial stage");
+            var terminal=earned.facts().values().stream()
+                    .filter(f->f.objective().equals(MonarchAuthorityProof.terminal("plague",Stage.PARTIAL))).findFirst().orElseThrow();
+            helper.assertTrue(terminal.target().equals(boss.getUUID()) && terminal.encounter().equals(instance.id())
+                            && terminal.nativeCast()==null && terminal.tick()==earned.endedAt(),
+                    "The terminal fact names the actually defeated original native boss and instance");
+            authorityVerified=true;
+        }
+        @Override boolean afterDrops(long now) throws Exception {
+            if (completedSaved) return true;
+            helper.assertTrue(authorityVerified && PowerPolicyServer.checkpointAuthority(server),
+                    "The actual completed NPC Authority chain is durably checkpointed");
+            var storage=home.getDataStorage(); storage.save();
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            var saved=com.huntersandgates.policy.PowerPolicySavedData.load(storage.readTagFromDisk(
+                    com.huntersandgates.policy.PowerPolicySavedData.NAME,null,
+                    net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion()).getCompound("data"),server.registryAccess());
+            helper.assertTrue(saved.healthy() && MonarchAuthorityProof.qualified(saved.authority(),holder(),"plague",Stage.PARTIAL)
+                            && !MonarchAuthorityProof.qualified(saved.authority(),holder(),"plague",Stage.COMPLETE),
+                    "Readback from the real compressed world save retains Partial without inventing Complete");
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1); row.put("status","pass"); row.put("test",FULL_TEST);
+            row.put("scope","native_npc_planner_partial_authority_trial");
+            row.put("fresh_world_run",runId.toString()); row.put("source_commit",System.getenv("GITHUB_SHA"));
+            row.put("holder",holder().key()); row.put("original_body",raidBody.getStringUUID());
+            row.put("instance",instance.id().toString()); row.put("boss",boss.getStringUUID());
+            row.put("attempt",attempt().id().toString()); row.put("fragment",originalFragment.toString());
+            row.put("partial_earned",true); row.put("complete_earned",false); row.put("terminal_observed",true);
+            row.put("native_boss_hits",nativeHits); row.put("native_boss_damage",damage);
+            row.put("native_deaths",realDeaths); row.put("native_drops",realDrops);
+            row.put("boss_original_health",initialBossHealth); row.put("boss_original_max_health",initialBossMaxHealth);
+            row.put("boss_state_unmodified",true); row.put("direct_ability_calls",0);
+            row.put("supplied_earlier_mastery_and_fragment",true); row.put("controlled_survival_and_navigation",true);
+            row.put("boss_route_plans",bossRoutePlans); row.put("boss_route_steps",bossRouteSteps);
+            row.put("saved_world_readback",true);
+            row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
+            Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
+            completedSaved=true;
+            return true;
+        }
+        @Override boolean tick() throws Exception {
+            super.tick(); return completedSaved;
         }
     }
 

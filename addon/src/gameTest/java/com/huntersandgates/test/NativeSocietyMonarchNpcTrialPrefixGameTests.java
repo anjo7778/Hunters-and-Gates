@@ -5,6 +5,9 @@ import com.huntersandgates.equipment.NativeAegisDiscovery;
 import com.huntersandgates.monarch.*;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.platform.PowerTargets;
+import com.huntersandgates.test.equipment.MonarchAuthorityRuntimeFixture;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
 import com.huntersandgates.policy.*;
 import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.society.*;
@@ -38,10 +41,16 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     public static final String PROPERTY = "huntersgates.monarchNpcTrialPrefix";
     public static final String TEST = "huntersgates:monarch_npc_plague_native_trial_prefix";
     private static final String BATCH = "huntersgates_monarch_npc_plague_trial_prefix";
+    private static final String VOID_PROPERTY = "huntersgates.monarchNpcVoidPursuit";
+    private static final String VOID_TEST = "huntersgates:monarch_npc_void_native_pursuit_handoff";
+    private static final Path VOID_EVIDENCE = Path.of("monarch-npc-void-pursuit-evidence.json");
     private static final Path EVIDENCE = Path.of("monarch-npc-trial-prefix-evidence.json");
     @GameTestGenerator public static Collection<TestFunction> nativeNpcTrialPrefix() {
+        if (Boolean.getBoolean(VOID_PROPERTY))
+            return List.of(new TestFunction(BATCH, VOID_TEST, "huntersgates:empty",
+                    16_000, 0, true, helper -> run(helper, true)));
         return Boolean.getBoolean(PROPERTY) ? List.of(new TestFunction(BATCH, TEST, "huntersgates:empty",
-                16_000, 0, true, NativeSocietyMonarchNpcTrialPrefixGameTests::run)) : List.of();
+                16_000, 0, true, helper -> run(helper, false))) : List.of();
     }
     @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level) {
         NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);
@@ -49,7 +58,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level) {
         NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);
     }
-    private static void run(GameTestHelper helper) {
+    private static void run(GameTestHelper helper, boolean voidPursuit) {
         Fixture[] current = {null}; boolean[] closed = {false}; long started = System.nanoTime();
         Runnable close = () -> { if (!closed[0]) { closed[0] = true; if (current[0] != null) current[0].close(); } };
         helper.testInfo.addListener(new GameTestListener() {
@@ -65,7 +74,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         "Native trial prefix stays finite: " + (current[0] == null ? "capital" : current[0].status()));
                 if (current[0] == null) {
                     if (!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel())) return;
-                    current[0] = new Fixture(helper); current[0].prepare();
+                    current[0] = voidPursuit ? new VoidPursuitFixture(helper) : new Fixture(helper);
+                    current[0].prepare();
                 } else if (current[0].tick()) { close.run(); helper.succeed(); }
             } catch (Throwable failure) {
                 try { close.run(); } catch (Throwable cleanup) { failure.addSuppressed(cleanup); }
@@ -76,7 +86,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         });
     }
 
-    private static final class Fixture extends NativeSocietyNpcAegisAcquisitionGameTests.Fixture {
+    private static class Fixture extends NativeSocietyNpcAegisAcquisitionGameTests.Fixture {
         final PowerPolicy originalPolicy;
         final AuthoritySettings originalAuthority;
         final Set<LivingEntity> originalHostiles = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -100,12 +110,17 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override String runDirectory() { return "gametest-monarch-npc-trial-prefix"; }
         @Override Path evidenceFile() { return EVIDENCE; }
         @Override boolean desiredFinder(SocietyHunterProfile profile) { return profile == chosen; }
+        String trialIdentity() { return "plague"; }
+        String trialFamily() { return "poison"; }
+        Stage trialStage() { return Stage.PARTIAL; }
+        void prepareEarlierHistory() {}
         @Override void beforeEntry() {
             super.beforeEntry();
             helper.assertTrue(PowerPolicyServer.authorityLedger(server).progress().isEmpty(),
                     "The fresh run supplies no Authority history");
-            var families = new LinkedHashMap<>(originalPolicy.families()); var previous = families.get("poison");
-            families.put("poison", new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED, previous.rarity(),
+            String family = trialFamily(), identity = trialIdentity();
+            var families = new LinkedHashMap<>(originalPolicy.families()); var previous = families.get(family);
+            families.put(family, new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED, previous.rarity(),
                     previous.playerWeight(), previous.npcWeight(), true, false,
                     new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.TRANSCENDENT)));
             setPolicy(new PowerPolicy(families, originalPolicy.playerPools(), originalPolicy.npcPools(), originalPolicy.npcMastery(),
@@ -116,32 +131,33 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             helper.assertTrue(owner.hg$getGrowth() != null && owner.hg$getPowers() == null
                             && owner.hg$getQuarantinedPowers() == null && owner.hg$getPendingPowers() == null,
                     "Only the fresh disposable profile receives the explicit mastery prerequisite");
-            var initial = NativePowerState.fresh(chosen.hunterId, "poison");
-            var portfolio = initial.portfolio(); var mastery = portfolio.families().get("poison");
-            owner.hg$setPowers(initial.withPortfolio(portfolio.progress("poison",
+            var initial = NativePowerState.fresh(chosen.hunterId, family);
+            var portfolio = initial.portfolio(); var mastery = portfolio.families().get(family);
+            owner.hg$setPowers(initial.withPortfolio(portfolio.progress(family,
                     mastery.preserveLegacy(PowerMastery.TRANSCENDENT, mastery.legacyAbilities()))));
-            PowerPolicyServer.observeExisting(server, PowerHolder.nativeHunter(chosen.hunterId), "poison");
+            PowerPolicyServer.observeExisting(server, PowerHolder.nativeHunter(chosen.hunterId), family);
             civic.data.setDirty();
             HunterPresenceManager.materializeNearPlayer(hunter.player, chosen);
             helper.assertTrue(chosen.presenceEntityId != null && home.getEntity(chosen.presenceEntityId) instanceof HunterEntity,
                     "The controlled profile has a real native Overworld presence");
             startingBody = (HunterEntity) home.getEntity(chosen.presenceEntityId);
             helper.assertTrue(HunterPresenceManager.profileFor(civic.data, startingBody) == chosen
-                            && PowerProgression.earned(startingBody, "poison") == PowerMastery.TRANSCENDENT,
+                            && PowerProgression.earned(startingBody, family) == PowerMastery.TRANSCENDENT,
                     "The disclosed mastery setup belongs to the real profile");
-            NativeSocietyMonarchFixtures.qualify(helper, startingBody, "plague");
+            NativeSocietyMonarchFixtures.qualify(helper, startingBody, identity);
             setPolicy(PowerPolicyServer.policy(server).withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0)));
-            var rules = new LinkedHashMap<>(originalAuthority.npcAccess()); var prior = rules.get("plague");
-            rules.put("plague", new AuthoritySettings.NpcRule(true, prior.trading(), true, prior.complete()));
-            setAuthority(new AuthoritySettings(true, originalAuthority.npcTrading(), true, false,
+            var rules = new LinkedHashMap<>(originalAuthority.npcAccess()); var prior = rules.get(identity);
+            boolean complete = trialStage() == Stage.COMPLETE;
+            rules.put(identity, new AuthoritySettings.NpcRule(true, prior.trading(), true, complete || prior.complete()));
+            setAuthority(new AuthoritySettings(true, originalAuthority.npcTrading(), true, complete,
                     originalAuthority.discoveryChancePerMillion(), rules));
-            var fragment = AuthorityFragmentFixture.issue(helper, startingBody, "plague"); originalFragment = fragment.id();
+            var fragment = AuthorityFragmentFixture.issue(helper, startingBody, identity); originalFragment = fragment.id();
             String result = MonarchAuthorityTrials.attune(startingBody);
             var ledger = PowerPolicyServer.authorityLedger(server);
-            var progress = ledger.progress(holder(), "plague").orElseThrow();
+            var progress = ledger.progress(holder(), identity).orElseThrow();
             helper.assertTrue(progress.stage() == Stage.ATTUNED && progress.fragment().equals(originalFragment)
                             && ledger.fragment(originalFragment).orElseThrow().consumed()
-                            && MonarchAuthorityProof.qualified(ledger, holder(), "plague", Stage.ATTUNED)
+                            && MonarchAuthorityProof.qualified(ledger, holder(), identity, Stage.ATTUNED)
                             && !MonarchAuthorityTrials.partialQualified(startingBody),
                     "Production attunement earns only attunement: " + result);
             helper.assertTrue(!MonarchAuthorityTrials.deferNpcCastForAdmission(startingBody)
@@ -157,6 +173,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 }
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, hostileObserver);
+            prepareEarlierHistory();
         }
         PowerHolder holder() { return PowerHolder.nativeHunter(chosen.hunterId); }
         void setPolicy(PowerPolicy next) {
@@ -210,7 +227,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         }
         Attempt attempt() {
             var candidates = PowerPolicyServer.authorityLedger(server).attempts().values().stream()
-                    .filter(a -> a.holder().equals(holder()) && a.stage() == Stage.PARTIAL && a.monarch().equals("plague")).toList();
+                    .filter(a -> a.holder().equals(holder()) && a.stage() == trialStage() && a.monarch().equals(trialIdentity())).toList();
             helper.assertTrue(candidates.size() <= 1, "No replacement trial fills the original native journal");
             return candidates.isEmpty() ? null : candidates.getFirst();
         }
@@ -325,6 +342,148 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 try { super.close(); }
                 finally { setAuthority(originalAuthority); setPolicy(originalPolicy); }
             }
+        }
+    }
+
+    /** Controlled real native movement handoff, with explicitly supplied earlier objectives. */
+    private static final class VoidPursuitFixture extends Fixture {
+        MonarchAuthorityRuntimeFixture.PendingStage earlier;
+        LivingEntity oldTarget, selected;
+        long offeredAt = -1;
+        String oldIntent;
+        long oldDeadline;
+        UUID syntheticAttempt;
+        VoidPursuitFixture(GameTestHelper helper) { super(helper); }
+        @Override String trialIdentity() { return "void"; }
+        @Override String trialFamily() { return "dimensional_manipulation"; }
+        @Override Stage trialStage() { return Stage.COMPLETE; }
+        @Override String runProperty() { return VOID_PROPERTY; }
+        @Override String runDirectory() { return "gametest-monarch-npc-void-pursuit"; }
+        @Override Path evidenceFile() { return VOID_EVIDENCE; }
+        @Override int expectedDepositCount() { return 2; }
+        @Override void prepareEarlierHistory() {
+            earlier = MonarchAuthorityRuntimeFixture.beginSyntheticStage(helper, startingBody, Stage.PARTIAL);
+        }
+        @Override void confirmEntry() { earlier.finish(helper); super.confirmEntry(); }
+
+        @Override void fight(long now) throws Exception {
+            helper.assertTrue(now - stageTick < 8_000 && raidBody.isAlive()
+                    && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null,
+                    "Original native party and finite movement diagnostic: " + status());
+            var tag = raidBody.getPersistentData();
+            if (offeredAt >= 0) {
+                nextAction = "native owner renews pursuit";
+                helper.assertTrue(now - offeredAt < 160 && actualHostile(selected),
+                        "Fresh native pursuit must follow the same live selected enemy");
+                HunterCombatMovementManager.tick(raidBody);
+                if (raidBody.getTarget() != selected || !SocietyPowerAccess.mayAdvance(raidBody)) return;
+                String intent = tag.getString(HunterCombatMovementManager.TAG_INTENT);
+                helper.assertTrue(tag.getString(HunterCombatMovementManager.TAG_TARGET_ID).equals(selected.getUUID().toString())
+                        && tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL) > dungeon.getGameTime()
+                        && (intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
+                        || intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name())),
+                        "The original movement owner establishes its fresh matching pursuit");
+                helper.assertTrue(!MonarchAuthorityTrials.completeQualified(raidBody),
+                        "No Complete Authority award was produced");
+                var evidence = new LinkedHashMap<String,Object>();
+                evidence.put("schema",1); evidence.put("scope","native_void_pursuit_handoff_only");
+                evidence.put("status","pass"); evidence.put("test",VOID_TEST);
+                evidence.put("fresh_world_run",runId.toString());
+                evidence.put("identity","void"); evidence.put("holder",holder().key());
+                evidence.put("original_body",raidBody.getUUID().toString());
+                evidence.put("instance",instance.id().toString());
+                evidence.put("attempt",syntheticAttempt.toString());
+                evidence.put("supplied_partial_and_first_two_complete_objectives",true);
+                evidence.put("old_target",oldTarget.getUUID().toString());
+                evidence.put("selected_target",selected.getUUID().toString());
+                evidence.put("old_intent",oldIntent); evidence.put("old_deadline",oldDeadline);
+                evidence.put("offered_at",offeredAt); evidence.put("new_intent",intent);
+                evidence.put("new_deadline",tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL));
+                evidence.put("native_intent_stale_after_offer",true);
+                evidence.put("offer_preserved_position_payment_and_journal",true);
+                evidence.put("complete_earned",false);
+                Files.writeString(VOID_EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
+                prefixVerified = true; return;
+            }
+            nextAction = "locate original hostile pair and native pursuit";
+            if (attempt() == null) { MonarchAuthorityTrials.deferNpcCastForAdmission(raidBody); return; }
+            var a = attempt();
+            helper.assertTrue(a.status()==AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
+                    && instance.id().equals(MonarchAuthorityProof.headerFact(a).encounter())
+                    && raidBody.getUUID().equals(MonarchAuthorityProof.headerFact(a).target()),
+                    "An actual admitted Complete session owns the controlled diagnostic");
+            if (now <= a.startedAt()) return;
+            if (syntheticAttempt == null) {
+                var nearby = PowerTargets.hostiles(raidBody,16,8).stream().filter(this::actualHostile).toList();
+                var alternative = nearby.stream().filter(body -> VoidTrialTravelRules.pursuitCandidate(
+                        raidBody.distanceToSqr(body),10)).findFirst().orElse(null);
+                var first = alternative == null ? null : nearby.stream().filter(body -> body != alternative).findFirst().orElse(null);
+                if (first == null) {
+                    var bodies = originalHostiles.stream().filter(this::actualHostile)
+                            .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(8).toList();
+                    for (var candidate : bodies) for (int angle=0;angle<8;angle++) {
+                        double theta=angle*Math.PI/4;
+                        Vec3 point=candidate.position().add(14*Math.cos(theta),0,14*Math.sin(theta));
+                        if (bodies.stream().noneMatch(body -> body!=candidate && body.distanceToSqr(point)<=16*16)) continue;
+                        if (instance.rooms().stream().noneMatch(room -> room.bounds().contains(BlockPos.containing(point)))
+                                || !PowerTargets.standable(raidBody,point) || !PowerTargets.standable(hunter.player,point)) continue;
+                        moveWithinOriginalParty(point); return;
+                    }
+                    return;
+                }
+                helper.assertTrue(a.facts().size()==1,
+                        "Do not replace any organically observed current objective in this isolated handoff test");
+                if (raidBody.getTarget()!=first) { raidBody.setTarget(first); HunterCombatMovementManager.begin(raidBody); }
+                HunterCombatMovementManager.tick(raidBody);
+                if (raidBody.getTarget()!=first || !SocietyPowerAccess.mayAdvance(raidBody)
+                        || !NativePowerStorage.state(raidBody).orElseThrow().ready(MonarchAuthorityProof.VOID_EVASION,now)) return;
+                // Explicit supplied prefix, not production-native payment evidence.
+                var goals = MonarchAuthorityProof.goals("void",Stage.COMPLETE);
+                var records = new ArrayList<Fact>();
+                for(int i=0;i<2;i++){
+                    UUID cast=UUID.randomUUID();
+                    records.add(new Fact(MonarchAuthorityProof.paymentEvent(cast),
+                            MonarchAuthorityProof.paymentObjective(holder(),goals.get(i).ability()),
+                            instance.id(),raidBody.getUUID(),cast,now));
+                    records.add(new Fact(UUID.randomUUID(),MonarchAuthorityProof.objective("void",Stage.COMPLETE,goals.get(i)),
+                            instance.id(),first.getUUID(),cast,now));
+                }
+                var ledger=PowerPolicyServer.authorityLedger(server);
+                helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),
+                        ledger,ledger.recordFacts(a.id(),records)),
+                        "Explicit diagnostic prefix reaches the original active journal");
+                oldTarget=first; syntheticAttempt=a.id();
+                helper.assertTrue(MonarchAuthorityProof.next(attempt()).orElseThrow().name().equals("second_spatial_evasion"),
+                        "The distinct-target objective is now active");
+            }
+            if (raidBody.getTarget()!=oldTarget || !SocietyPowerAccess.mayAdvance(raidBody)) return;
+            var expected=MonarchAuthorityTrials.alternativeVoidPursuitTarget(raidBody,10);
+            if (expected==null || expected==oldTarget) return;
+            var before=NativePowerStorage.state(raidBody).orElseThrow();
+            var beforeFacts=attempt().facts();
+            int fatigue=tag.getInt(HunterCombatAIManager.TAG_FATIGUE);
+            long global=tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
+            oldIntent=tag.getString(HunterCombatMovementManager.TAG_INTENT);
+            oldDeadline=tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL);
+            var position=raidBody.position();
+            NativeSocietyPowerBridge.offerVoidTrialPursuit(raidBody);
+            if (raidBody.getTarget()==oldTarget) return;
+            selected=raidBody.getTarget();
+            helper.assertTrue(selected==expected && actualHostile(selected) && selected!=oldTarget
+                    && VoidTrialTravelRules.pursuitCandidate(raidBody.distanceToSqr(selected),10),
+                    "The production offer selects a distinct original eligible hostile");
+            helper.assertTrue(!SocietyPowerAccess.mayAdvance(raidBody)
+                    && tag.getString(HunterCombatMovementManager.TAG_TARGET_ID).equals(oldTarget.getUUID().toString())
+                    && oldIntent.equals(tag.getString(HunterCombatMovementManager.TAG_INTENT))
+                    && oldDeadline==tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL),
+                    "A target switch cannot borrow the old movement intent");
+            helper.assertTrue(raidBody.position().equals(position)
+                    && before.equals(NativePowerStorage.state(raidBody).orElseThrow())
+                    && fatigue==tag.getInt(HunterCombatAIManager.TAG_FATIGUE)
+                    && global==tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)
+                    && beforeFacts.equals(attempt().facts()),
+                    "The offer changes only the target, not movement, payment or trial evidence");
+            offeredAt=now;
         }
     }
 }

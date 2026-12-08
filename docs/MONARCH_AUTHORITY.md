@@ -356,3 +356,25 @@ loads, old-target intent cannot authorize the new-target teleport, the native
 owner creates a valid fresh intent, alternative selection is rejected during
 recovery and for invalid or too-near enemies, and the eventual paid travel
 retains its original target identity. Existing queued checkpoints are unchanged.
+
+### Opt-in native Void pursuit handoff probe
+
+Run from the addon directory using the pinned full-pack runtime:
+
+`./gradlew --no-daemon -PfullPackRuntime=true -PmonarchNpcVoidPursuit=true :runMonarchNpcTrialPrefixGameTest`
+
+The probe has a separate fresh disposable world and evidence file. Without
+the opt-in property, the original Plague trial-prefix probe remains selected.
+The Void fixture enters an authentic native public party, explicitly supplies
+prior Partial history and the first two Complete objectives, then exercises
+the production alternate-target offer. The offer must preserve position,
+fatigue, cooldowns, original movement intent and the active trial journal.
+The old intent must fail authorization for the new target, and the real
+native movement manager must independently establish fresh matching pursuit.
+
+This is a controlled movement-handoff diagnostic only. It does not establish
+a paid evasion, organic acquisition, completed Authority or balance.
+The fixture calls the production offer directly to isolate its state effects;
+the native movement tick subsequently exercises the original movement owner.
+Actual geometry availability, compilation and runtime verification remain
+pending.

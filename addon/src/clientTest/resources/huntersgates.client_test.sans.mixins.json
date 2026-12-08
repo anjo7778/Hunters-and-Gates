@@ -5,6 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": ["JudgmentStoreClientTestAccess"],
   "client": ["ColossusMenuReceiptMixin", "ColossusMenuRequestObservationMixin", "SansEyeDrawObservationMixin", "SansEpicEyeObservationMixin",
-    "SansEyeBillboardObservationMixin", "SansEyeWireObservationMixin", "OsteoforgeHeldRenderObservationMixin", "OsteoforgeShaftObservationMixin"],
+    "SansEyeBillboardObservationMixin", "SansEyeWireObservationMixin", "FormationMetadataObservationMixin", "OsteoforgeHeldRenderObservationMixin", "OsteoforgeShaftObservationMixin"],
   "injectors": {"defaultRequire": 1}
 }

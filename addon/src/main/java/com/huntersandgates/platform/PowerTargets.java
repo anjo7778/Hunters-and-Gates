@@ -21,8 +21,15 @@ public final class PowerTargets {
         return PowerCombat.aim(actor);
     }
     public static List<LivingEntity> hostiles(LivingEntity actor,double range,int limit){
+        return hostiles(actor,range,limit,t->true);
+    }
+    /** Apply a caller's additional eligibility rule before ranking and limiting nearby native hostiles. */
+    public static List<LivingEntity> hostiles(LivingEntity actor,double range,int limit,
+                                              java.util.function.Predicate<LivingEntity> accepted){
+        Objects.requireNonNull(accepted);
         return actor.level().getEntitiesOfClass(LivingEntity.class,actor.getBoundingBox().inflate(range),
-                t->NativeHunterAccess.isValidTarget(actor,t)&&t.distanceToSqr(actor)<=range*range&&PowerCombat.hasLoadedLineOfSight(actor,t))
+                t->t.distanceToSqr(actor)<=range*range&&NativeHunterAccess.isValidTarget(actor,t)
+                        &&accepted.test(t)&&PowerCombat.hasLoadedLineOfSight(actor,t))
                 .stream().sorted(Comparator.comparingDouble(actor::distanceToSqr)).limit(Math.min(16,limit)).toList();
     }
     public static LivingEntity aimed(LivingEntity actor,double range){

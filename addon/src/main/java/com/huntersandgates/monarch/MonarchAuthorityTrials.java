@@ -284,9 +284,9 @@ public final class MonarchAuthorityTrials {
                     && eligibleTrialTarget(session, hunter, candidate)) return candidate;
             return null;
         }
-        return PowerTargets.hostiles(hunter, 16, 8).stream()
-                .filter(candidate -> rule.matches(candidate.getUUID()) && eligibleTrialTarget(session, hunter, candidate))
-                .findFirst().orElse(null);
+        return PowerTargets.hostiles(hunter, 16, 8,
+                candidate -> rule.matches(candidate.getUUID()) && eligibleTrialTarget(session, hunter, candidate))
+                .stream().findFirst().orElse(null);
     }
     /**
      * Offer a different original raid enemy only for the upcoming fresh Void
@@ -305,11 +305,11 @@ public final class MonarchAuthorityTrials {
         if (!eligibleTrialTarget(session, hunter, current)) return null;
         if (VoidTrialTravelRules.keepPursuitTarget(rule.matches(current.getUUID()),
                 hunter.distanceToSqr(current), range)) return null;
-        return PowerTargets.hostiles(hunter, 16, 8).stream()
-                .filter(candidate -> candidate != current && rule.matches(candidate.getUUID())
+        return PowerTargets.hostiles(hunter, 16, 8,
+                candidate -> candidate != current && rule.matches(candidate.getUUID())
+                        && VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range)
                         && eligibleTrialTarget(session, hunter, candidate))
-                .filter(candidate -> VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range))
-                .findFirst().orElse(null);
+                .stream().findFirst().orElse(null);
     }
 
     private static boolean eligibleTrialTarget(Session session, HunterEntity hunter, LivingEntity target) {

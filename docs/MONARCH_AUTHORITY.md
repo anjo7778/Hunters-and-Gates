@@ -408,3 +408,25 @@ relation controls. This is not execution of the actual native movement
 manager or live candidate scan. The earlier focused workflow remains
 attached to its original checkpoint; the staged correction has not been
 compiled with the full addon or accepted in Minecraft.
+
+### Crowded-encounter candidate filtering
+
+The bounded native hostile query now supports an additional eligibility
+predicate before sorting and limiting its results. Distinct-target Monarch
+objectives and the Void alternate-pursuit offer use this predicate, rather
+than filtering only the nearest eight ordinary hostiles after truncation.
+The 16-block search radius, eight returned trial candidates and general
+16-result cap are unchanged. Original native hostility, loaded visibility,
+raid provenance and valid movement intent still apply. The default hostile
+query preserves its prior result selection.
+
+The extracted query overload was compiled and executed in a standalone Java
+21 harness with synthetic entities, mocked native targeting/visibility and
+the exact committed Void geometry helper. All 383 assertions passed across
+65 crowd sizes (0 through 64 too-close enemies), old-target/foreign/ally/
+occluded/out-of-range rejection, nearest eligible order, ordinary query
+equivalence and the result cap. Tested overload source fingerprint:
+FNV-1a 8a8389f5 (903 characters); geometry blob
+034434290b59a7d0679ccc856ce559c64cf9745f. This is source-slice verification,
+not full addon compilation or native dungeon execution. Existing queued
+checkpoints remain unchanged.

@@ -1,6 +1,8 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.citylife.CityLifeState.RepairJob;
 import com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard;
 import com.huntersandgates.citylife.CityLifeState.Civilian;
 import com.huntersandgates.society.SocietyServices;
@@ -28,8 +30,9 @@ import net.minecraft.world.phys.AABB;
  * own the receipt. There is no automatic respawn or remote mining. */
 final class MunicipalRegionalStoneSupply {
     private MunicipalRegionalStoneSupply(){}
-    private record Attendance(CityLifeState state,String donor,UUID worker,BlockPos cell,
+    private record Attendance(CityLifeState state,UUID job,int cursor,String donor,UUID worker,BlockPos cell,
                               ItemStack tool,MunicipalOrePolicy.Work progress){}
+    private record Extraction(BlockPos cell,int slot){}
     private static final WeakHashMap<ServerLevel,Attendance> WORK=new WeakHashMap<>();
 
     private static boolean safe(ServerLevel level,InfrastructurePlan.Facility f,BlockPos pos){
@@ -49,38 +52,65 @@ final class MunicipalRegionalStoneSupply {
      * with real remaining safe stone cells, tool durability and stock space.
      * Actual native loot is still checked at every extraction. */
     static BlockPos task(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock){
+        var plan=extraction(level,f,stock);
+        return plan==null?null:plan.cell();
+    }
+    private static Extraction extraction(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock){
         if(!level.getServer().isSameThread()||!f.regionalExtraction()||stock.size()!=27
                 ||MunicipalRawSupply.count(stock,Items.FURNACE)>0
                 ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,stock)!=null)return null;
         int missing=8-MunicipalRawSupply.count(stock,Items.COBBLESTONE);
-        int slot=MunicipalRawSupply.toolSlot(stock);
-        if(missing<=0||missing>8||slot<0)return null;
-        var tool=stock.get(slot);
-        if(tool.getMaxDamage()-tool.getDamageValue()<missing)return null;
-        var cells=MunicipalRegionalStoneYard.cells(f).stream().filter(pos->safe(level,f,pos)
-                &&tool.isCorrectToolForDrops(level.getBlockState(pos))).toList();
+        if(missing<=0||missing>8)return null;
+        var cells=MunicipalRegionalStoneYard.cells(f).stream().filter(pos->safe(level,f,pos)).toList();
         if(cells.size()<missing)return null;
-        var projected=new ArrayList<>(stock);
-        for(int n=1;n<=missing;n++){
-            projected.set(slot,worn(tool,n));
-            if(!MunicipalRawSupply.insert(projected,new ItemStack(Items.COBBLESTONE)))return null;
+        // Do not let an insufficiently durable earlier slot conceal a
+        // suitable later pickaxe. Keep all unrelated or worn tools intact.
+        for(int slot=0;slot<stock.size();slot++){
+            var tool=stock.get(slot);
+            if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<missing)continue;
+            var eligible=cells.stream().filter(pos->tool.isCorrectToolForDrops(level.getBlockState(pos))).toList();
+            if(eligible.size()<missing)continue;
+            var projected=new ArrayList<>(stock);boolean fits=true;
+            for(int n=1;n<=missing;n++){
+                projected.set(slot,worn(tool,n));
+                if(!MunicipalRawSupply.insert(projected,new ItemStack(Items.COBBLESTONE))){fits=false;break;}
+            }
+            if(fits&&MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,projected)!=null)
+                return new Extraction(eligible.getFirst(),slot);
         }
-        return MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,projected)!=null?cells.getFirst():null;
+        return null;
     }
-    static boolean work(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,Civilian person,Villager body,
+    /** Return only the first actual recipe batch after proving a complete
+     * replacement pickaxe, all remaining extraction, and final furnace.
+     * Existing usable tools and complete hardware recipes always win. */
+    static List<ItemStack> replacementBatch(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before){
+        if(!f.regionalExtraction()||MunicipalRegionalProduction.workpoint(level,f,Items.FURNACE)==null
+                ||MunicipalRawSupply.count(before,Items.FURNACE)>0
+                ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,before)!=null
+                ||extraction(level,f,before)!=null)return null;
+        var tool=MunicipalRepairProduction.regionalPickaxePath(level,before);
+        return tool!=null&&extraction(level,f,tool.finished())!=null?tool.first():null;
+    }
+    static boolean work(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility f,Civilian person,Villager body,
                         BarrelBlockEntity barrel,List<ItemStack> before,BlockPos pos){
-        if(state.reconstructionCommit||!pos.equals(task(level,f,before))
+        var infrastructure=InfrastructureServer.planFor(level).orElse(null);
+        var extraction=extraction(level,f,before);
+        if(state.reconstructionCommit||job==null||infrastructure==null||extraction==null||!pos.equals(extraction.cell())
+                ||MunicipalRegionalProduction.currentDemand(level,state,infrastructure,Items.FURNACE)!=job
+                ||!f.equals(MunicipalRegionalProduction.donor(level,state,infrastructure,person))
+                ||MunicipalRegionalProduction.workpoint(level,f,Items.FURNACE)==null
                 ||!CityRepairCrew.present(level,body,f,pos)||body.isOnFire()||body.isInWater()
                 ||MunicipalStorageRecovery.donorStock(level,state,f)!=barrel||!MunicipalRawSupply.unchanged(barrel,before)){
             WORK.remove(level);return false;
         }
-        int slot=MunicipalRawSupply.toolSlot(before);if(slot<0)return false;
+        int slot=extraction.slot();
         var tool=before.get(slot);long now=level.getGameTime();var old=WORK.get(level);
-        var progress=MunicipalOrePolicy.observe(old!=null&&old.state()==state&&old.donor().equals(f.id())
-                &&old.worker().equals(person.id)&&old.cell().equals(pos)&&ItemStack.matches(old.tool(),tool)?old.progress():null,now);
+        var progress=MunicipalOrePolicy.observe(old!=null&&old.state()==state&&old.job().equals(job.id)&&old.cursor()==job.cursor
+                &&old.donor().equals(f.id())&&old.worker().equals(person.id)&&old.cell().equals(pos)
+                &&ItemStack.matches(old.tool(),tool)?old.progress():null,now);
         if(old==null||old.progress().last()!=now)body.swing(InteractionHand.MAIN_HAND);
         if(!progress.complete()){
-            WORK.put(level,new Attendance(state,f.id(),person.id,pos,tool.copy(),progress));return false;
+            WORK.put(level,new Attendance(state,job.id,job.cursor,f.id(),person.id,pos,tool.copy(),progress));return false;
         }
         WORK.remove(level);
         var block=level.getBlockState(pos);var drops=Block.getDrops(block,level,pos,null,body,tool);

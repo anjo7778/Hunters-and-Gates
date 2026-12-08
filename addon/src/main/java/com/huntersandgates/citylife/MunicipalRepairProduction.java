@@ -178,7 +178,8 @@ final class MunicipalRepairProduction {
         LECTERN("lectern",Items.LECTERN,1,3,3,Items.OAK_SLAB,Items.BOOKSHELF,"###.+..#."),
         BARREL("barrel",Items.BARREL,1,3,3,Items.OAK_PLANKS,Items.OAK_SLAB,"#+##.##+#"),
         STICKS("stick",Items.STICK,4,1,2,Items.OAK_PLANKS,null,"##"),
-        IRON_AXE("iron_axe",Items.IRON_AXE,1,2,3,Items.IRON_INGOT,Items.STICK,"###+.+");
+        IRON_AXE("iron_axe",Items.IRON_AXE,1,2,3,Items.IRON_INGOT,Items.STICK,"###+.+"),
+        IRON_PICKAXE("iron_pickaxe",Items.IRON_PICKAXE,1,3,3,Items.IRON_INGOT,Items.STICK,"###.+..+.");
         final String id,pattern;final Item output,primary,secondary;final int count,width,height;
         HardwareRecipe(String id,Item output,int count,int width,int height,Item primary,Item secondary,String pattern){
             this.id="minecraft:"+id;this.output=output;this.count=count;this.width=width;this.height=height;
@@ -267,16 +268,23 @@ final class MunicipalRepairProduction {
      * Simulate every batch before admitting the first. Existing usable axes
      * are checked separately (including ordinary partly worn tools). */
     static TimberToolPath timberToolPath(ServerLevel level,List<ItemStack> before){
+        return toolPath(level,before,HardwareRecipe.IRON_AXE);
+    }
+    /** Regional mining uses the same finite native tool planner. */
+    static TimberToolPath regionalPickaxePath(ServerLevel level,List<ItemStack> before){
+        return toolPath(level,before,HardwareRecipe.IRON_PICKAXE);
+    }
+    private static TimberToolPath toolPath(ServerLevel level,List<ItemStack> before,HardwareRecipe tool){
         if(!level.getServer().isSameThread()||before.size()!=27
                 ||MunicipalRawSupply.count(before,Items.IRON_INGOT)<3)return null;
         List<ItemStack> current=before,first=null;
         for(int step=0;step<3;step++){
-            HardwareRecipe next=MunicipalRawSupply.count(current,Items.STICK)>=2?HardwareRecipe.IRON_AXE
+            HardwareRecipe next=MunicipalRawSupply.count(current,Items.STICK)>=2?tool
                     :MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=2?HardwareRecipe.STICKS:HardwareRecipe.PLANKS;
             var after=mixedBatch(level,current,next);
             if(after==null)return null;
             if(first==null)first=after;
-            if(next==HardwareRecipe.IRON_AXE)return new TimberToolPath(first,after);
+            if(next==tool)return new TimberToolPath(first,after);
             current=after;
         }
         return null;

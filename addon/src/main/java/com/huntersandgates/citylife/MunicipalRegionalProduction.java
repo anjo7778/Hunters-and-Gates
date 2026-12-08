@@ -71,7 +71,8 @@ public final class MunicipalRegionalProduction {
     /** Only the minimum final missing input for a complete bounded native path. */
     private static int contributionLimit(Item type,Item input){
         if(type==Items.CRAFTING_TABLE)return input==Items.OAK_LOG?1:input==Items.OAK_PLANKS?4:0;
-        if(type==Items.FURNACE)return input==Items.COBBLESTONE?8:0;
+        if(type==Items.FURNACE)return input==Items.COBBLESTONE?8:input==Items.IRON_INGOT?3:
+                input==Items.STICK||input==Items.OAK_PLANKS?2:input==Items.OAK_LOG?1:0;
         if(type==Items.LECTERN)return input==Items.OAK_LOG?3:input==Items.OAK_PLANKS?9:
                 input==Items.OAK_SLAB?4:input==Items.BOOK?3:input==Items.BOOKSHELF?1:0;
         return 0;
@@ -115,8 +116,13 @@ public final class MunicipalRegionalProduction {
                     ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before)!=null)continue;
             for(int count=1;count<=Math.min(held.getCount(),contributionLimit(type,held.getItem()));count++){
                 var prospective=new ArrayList<>(before);var offered=held.copyWithCount(count);
-                if(!MunicipalRawSupply.insert(prospective,offered)
-                        ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,prospective)==null)continue;
+                if(!MunicipalRawSupply.insert(prospective,offered))continue;
+                boolean finishes=MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,prospective)!=null;
+                if(!finishes&&type==Items.FURNACE&&held.getItem()!=Items.COBBLESTONE
+                        &&MunicipalRegionalStoneSupply.task(level,f,before)==null
+                        &&MunicipalRegionalStoneSupply.replacementBatch(level,f,before)==null)
+                    finishes=MunicipalRegionalStoneSupply.replacementBatch(level,f,prospective)!=null;
+                if(!finishes)continue;
                 var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
                 if(receiving==null)continue;
                 int quantity=count;boolean accepted=false;state.reconstructionCommit=true;
@@ -148,6 +154,8 @@ public final class MunicipalRegionalProduction {
             var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
             var after=MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before);
             var mining=after==null&&type==Items.FURNACE?MunicipalRegionalStoneSupply.task(level,f,before):null;
+            if(after==null&&mining==null&&type==Items.FURNACE)
+                after=MunicipalRegionalStoneSupply.replacementBatch(level,f,before);
             var timber=after==null&&mining==null?MunicipalTimberSupply.regionalTask(level,state,f,barrel,type):null;
             if(after==null&&mining==null&&timber==null)continue;
             var target=timber!=null?timber.position():mining==null?point:mining;
@@ -168,7 +176,7 @@ public final class MunicipalRegionalProduction {
                 }
                 MunicipalTimberSupply.stopRegional(level);
                 if(mining!=null){
-                    MunicipalRegionalStoneSupply.work(level,state,f,person,body,barrel,before,mining);
+                    MunicipalRegionalStoneSupply.work(level,state,currentDemand(level,state,plan,type),f,person,body,barrel,before,mining);
                     return;
                 }
                 MunicipalRegionalStoneSupply.stopped(level);
@@ -203,6 +211,8 @@ public final class MunicipalRegionalProduction {
                 return CityRepairCrew.navigate(level,person,body,f,point);
             var mining=type==Items.FURNACE?MunicipalRegionalStoneSupply.task(level,f,before):null;
             if(mining!=null)return CityRepairCrew.navigate(level,person,body,f,mining);
+            if(type==Items.FURNACE&&MunicipalRegionalStoneSupply.replacementBatch(level,f,before)!=null)
+                return CityRepairCrew.navigate(level,person,body,f,point);
             var timber=MunicipalTimberSupply.regionalTask(level,state,f,barrel,type);
             if(timber!=null)return CityRepairCrew.navigate(level,person,body,f,timber.position());
         }

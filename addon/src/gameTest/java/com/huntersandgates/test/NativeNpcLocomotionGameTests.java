@@ -251,7 +251,14 @@ public final class NativeNpcLocomotionGameTests {
             cleanup(helper, mob::discard);
             mob.setNoAi(true);
             mob.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3))));
-            helper.assertTrue(helper.getLevel().addFreshEntity(mob), "The native comparison body joins the world");
+            boolean joined = helper.getLevel().addFreshEntity(mob);
+            helper.assertTrue(joined, joined ? "The native comparison body joins the world"
+                    : "The native comparison body joins the world; OBSERVATION_ONLY_NO_ACCEPTANCE"
+                    + " requested=" + BuiltInRegistries.ENTITY_TYPE.getKey(type)
+                    + " original=" + entityDescription(mob) + " uuid=" + mob.getUUID()
+                    + " class=" + mob.getClass().getName() + " removed=" + mob.isRemoved()
+                    + " removalReason=" + mob.getRemovalReason() + " noAi=" + mob.isNoAi()
+                    + " levelContainsOriginal=" + (helper.getLevel().getEntity(mob.getUUID()) == mob));
             var patch = EpicFightCapabilities.getEntityPatch(mob, LivingEntityPatch.class);
             helper.assertTrue(!(patch instanceof NativeHumanLocomotionPatch<?>),
                     "A cow, ordinary villager and species-specific guard retain their own presentation: "
@@ -417,12 +424,32 @@ public final class NativeNpcLocomotionGameTests {
             return new Owners(Set.copyOf(mob.goalSelector.getAvailableGoals()),
                     Set.copyOf(mob.targetSelector.getAvailableGoals()), mob.getNavigation(), mob.isNoAi());
         }
+        // Bounded failure-only observations of original native goal membership.
+        // No provider is identified merely from a goal class, and no goal is changed.
+        private static List<String> goalDifference(Set<WrappedGoal> from, Set<WrappedGoal> to) {
+            return from.stream().filter(goal -> !to.contains(goal))
+                    .map(goal -> goal.getPriority() + ":" + goal.getGoal().getClass().getName()
+                            + "@" + Integer.toHexString(System.identityHashCode(goal)))
+                    .sorted().limit(16).toList();
+        }
         void assertRetained(GameTestHelper helper, Mob mob) {
-            helper.assertTrue(goals.equals(mob.goalSelector.getAvailableGoals())
-                            && targetGoals.equals(mob.targetSelector.getAvailableGoals()) && navigation == mob.getNavigation()
-                            && noAi == mob.isNoAi(),
-                    "Every original goal object, target goal, navigation owner and native AI admission remains installed for "
-                            + entityDescription(mob));
+            boolean retained = goals.equals(mob.goalSelector.getAvailableGoals())
+                    && targetGoals.equals(mob.targetSelector.getAvailableGoals()) && navigation == mob.getNavigation()
+                    && noAi == mob.isNoAi();
+            String message = "Every original goal object, target goal, navigation owner and native AI admission remains installed for "
+                    + entityDescription(mob);
+            helper.assertTrue(retained, retained ? message : message + "; OBSERVATION_ONLY_NO_ACCEPTANCE"
+                    + " uuid=" + mob.getUUID() + " nativeClass=" + mob.getClass().getName()
+                    + " goalsBefore=" + goals.size() + " goalsAfter=" + mob.goalSelector.getAvailableGoals().size()
+                    + " removedGoals=" + goalDifference(goals, mob.goalSelector.getAvailableGoals())
+                    + " addedGoals=" + goalDifference(mob.goalSelector.getAvailableGoals(), goals)
+                    + " targetGoalsBefore=" + targetGoals.size() + " targetGoalsAfter=" + mob.targetSelector.getAvailableGoals().size()
+                    + " removedTargets=" + goalDifference(targetGoals, mob.targetSelector.getAvailableGoals())
+                    + " addedTargets=" + goalDifference(mob.targetSelector.getAvailableGoals(), targetGoals)
+                    + " sameNavigation=" + (navigation == mob.getNavigation())
+                    + " navigationBefore=" + navigation.getClass().getName()
+                    + " navigationAfter=" + mob.getNavigation().getClass().getName()
+                    + " noAiBefore=" + noAi + " noAiAfter=" + mob.isNoAi());
             helper.assertTrue(mob.goalSelector.getAvailableGoals().stream().noneMatch(goal -> {
                 String name = goal.getGoal().getClass().getName();
                 return name.equals("yesman.epicfight.world.entity.ai.goal.AnimatedAttackGoal")

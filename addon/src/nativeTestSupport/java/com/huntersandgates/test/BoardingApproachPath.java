@@ -42,11 +42,22 @@ public final class BoardingApproachPath {
             java.util.function.BiPredicate<Vec3,Vec3> edge){
         return find(world,loaded,from,door,width,height,platform,flat,standing,edge,true);
     }
+    public static Optional<List<Vec3>> findConstrained(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
+            java.util.function.BiPredicate<Vec3,Vec3> edge,double maximumRise){
+        return find(world,loaded,from,door,width,height,platform,flat,standing,edge,true,maximumRise);
+    }
     private static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
             double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
             java.util.function.BiPredicate<Vec3,Vec3> edge,boolean align){
+        return find(world,loaded,from,door,width,height,platform,flat,standing,edge,align,1.01);
+    }
+    private static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
+            java.util.function.BiPredicate<Vec3,Vec3> edge,boolean align,double maximumRise){
         if (!finite(from)||!finite(door)||!Double.isFinite(width)||!Double.isFinite(height)
-                ||width<=0||width>2||height<=0||height>4||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();
+                ||width<=0||width>2||height<=0||height>4||!Double.isFinite(maximumRise)||maximumRise<1||maximumRise>2.5
+                ||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();
         int sx=(int)Math.floor(from.x),sz=(int)Math.floor(from.z),low=(int)Math.floor(Math.min(from.y,door.y))-6;
         int high=(int)Math.ceil(Math.max(from.y,door.y))+2;
         if(high-low>16) return Optional.empty();
@@ -94,7 +105,7 @@ public final class BoardingApproachPath {
                     double rise=next.feet.y-e.node.feet.y;
                     // A real ordinary step/jump or stair descent only. A gap
                     // several blocks below the starting jetbridge is no edge.
-                    if(rise>1.01||rise< -1.01)continue;
+                    if(rise>maximumRise||rise< -maximumRise)continue;
                     boolean passage=true;
                     for(int sample=1;sample<4;sample++){
                         var midpoint=e.node.feet.lerp(next.feet,sample/4.0);

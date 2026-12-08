@@ -1135,6 +1135,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("original_body",raidBody.getStringUUID());row.put("player",hunter.player.getStringUUID());
             row.put("player_position",List.of(hunter.player.getX(),hunter.player.getY(),hunter.player.getZ()));
             row.put("body_position",List.of(raidBody.getX(),raidBody.getY(),raidBody.getZ()));
+            row.put("actual_native_step_height",Map.of("player",hunter.player.maxUpStep(),"original_body",raidBody.maxUpStep()));
+            row.put("actual_native_jump_strength",Map.of("player",hunter.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH),
+                    "original_body",raidBody.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH)));
             row.put("boss_position",List.of(boss.getX(),boss.getY(),boss.getZ()));row.put("lair",bounds(lair.bounds()));
             row.put("rooms",instance.rooms().stream().limit(512).map(room->Map.of(
                     "room",room.roomId(),"structure",room.structureId().toString(),"bounds",bounds(room.bounds()))).toList());
@@ -1344,6 +1347,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     +" precise_party="+(hunter==null?"pending":hunter.player.position())+"/"+(raidBody==null?"pending":raidBody.position())
                     +" route_probe="+bossRouteProbe
                     +" client_gravity="+clientGravitySteps+"/"+clientGroundContacts
+                    +" native_step="+hunter.player.maxUpStep()+"/"+(raidBody==null?-1:raidBody.maxUpStep())
                     +" boss_combat="+nativeHits+"/"+damage+" altars="+altarStrikes+" boss_health="+(boss==null?-1:boss.getHealth())
                     +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
                     +" corridor_observations="+corridorObservations

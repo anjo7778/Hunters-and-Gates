@@ -55,10 +55,11 @@ public final class MonarchTrialPositioning {
         Predicate<Vec3> standing=point->inRoom.test(BlockPos.containing(point));
         java.util.function.BiPredicate<Vec3,Vec3> edge=(from,to)->safeStep(level,participant,from,to,inRoom)
                 &&safeStep(level,npc,from,to,inRoom);
+        double rise=Math.min(maximumRise(participant),maximumRise(npc));
         var planned = BoardingApproachPath.findConstrained(level, loadedColumns, start, goal, width, height,
-                state -> true,true,standing,edge);
+                state -> true,true,standing,edge,rise);
         if (planned.isEmpty()) planned = BoardingApproachPath.findConstrained(level, loadedColumns, start, goal, width, height,
-                state -> true,false,standing,edge);
+                state -> true,false,standing,edge,rise);
         if (planned.isEmpty() || planned.get().isEmpty()
                 || planned.get().size() > MAX_WAYPOINTS) return Optional.empty();
 
@@ -82,7 +83,8 @@ public final class MonarchTrialPositioning {
             Predicate<BlockPos> inRoom) {
         if (!actorReady(level,actor)||inRoom==null||!finite(from)||!finite(to))return false;
         if(Math.abs(from.y-to.y)<=EPSILON)return safeSegment(level, actor, from, to, inRoom, MAX_STEP_DISTANCE);
-        if(Math.abs(from.y-to.y)>1.01||Math.hypot(from.x-to.x,from.z-to.z)>Math.sqrt(2)+EPSILON
+        double maximumRise=maximumRise(actor);
+        if(Math.abs(from.y-to.y)>maximumRise||Math.hypot(from.x-to.x,from.z-to.z)>Math.sqrt(2)+EPSILON
                 ||!supported(level,actor,from,inRoom)||!supported(level,actor,to,inRoom))return false;
         double top=Math.max(from.y,to.y);
         Vec3 liftedFrom=new Vec3(from.x,top,from.z),liftedTo=new Vec3(to.x,top,to.z);
@@ -91,19 +93,22 @@ public final class MonarchTrialPositioning {
         int samples=Math.max(1,(int)Math.ceil(liftedFrom.distanceTo(liftedTo)/SUPPORT_SAMPLE_DISTANCE));
         for(int i=0;i<=samples;i++){
             Vec3 feet=liftedFrom.lerp(liftedTo,i/(double)samples);boolean floor=false;
-            for(int y=(int)Math.floor(feet.y)-2;y<=(int)Math.floor(feet.y);y++){
+            for(int y=(int)Math.floor(feet.y)-(int)Math.ceil(maximumRise)-1;y<=(int)Math.floor(feet.y);y++){
                 var at=BlockPos.containing(feet.x,y,feet.z);
                 if(!level.hasChunkAt(at))return false;
                 var state=level.getBlockState(at);var shape=state.getCollisionShape(level,at);
                 if(shape.isEmpty()||!state.getFluidState().isEmpty()||state.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
                         ||state.is(net.minecraft.world.level.block.Blocks.CACTUS)||state.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW))continue;
                 double surface=y+shape.max(net.minecraft.core.Direction.Axis.Y);
-                if(surface<=feet.y+EPSILON&&feet.y-surface<=1.01
+                if(surface<=feet.y+EPSILON&&feet.y-surface<=maximumRise
                         &&inRoom.test(BlockPos.containing(feet.x,surface,feet.z))){floor=true;break;}
             }
             if(!floor)return false;
         }
         return true;
+    }
+    private static double maximumRise(LivingEntity actor){
+        return Math.clamp(Math.max(1.01,actor.maxUpStep()),1.01,2.5);
     }
 
     private static boolean supported(ServerLevel level,LivingEntity actor,Vec3 feet,Predicate<BlockPos> inRoom){

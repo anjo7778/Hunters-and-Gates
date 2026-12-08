@@ -1053,9 +1053,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         final Deque<Vec3> bossPlayerRoute=new ArrayDeque<>(), bossBodyRoute=new ArrayDeque<>();
         final Set<BlockPos> visitedBossWaypoints=new HashSet<>();
         boolean prefixProven, authorityVerified, completedSaved, layoutWritten;
-        long nextBossRouteSearch;
+        long nextBossRouteSearch, lastBossRouteProgress;
         int bossRoutePlans, bossRouteSteps;
         int corridorObservations;
+        String bossRouteProbe="unplanned";
         Vec3 currentBossGoal;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
         @Override String runProperty() { return FULL_PROPERTY; }
@@ -1081,6 +1082,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     return;
                 }
                 verifyPrefix(a); prefixProven=true;
+                lastBossRouteProgress=now;
                 clearPlaguePosition("full_trial_original_boss");
             }
             helper.assertTrue(a.status()==AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
@@ -1092,6 +1094,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 // sequence is already earned; do not keep pursuing its old
                 // carrier in the opposite direction during the boss transfer.
                 raidBody.setTarget(null);
+                helper.assertTrue(now-lastBossRouteProgress<400,"Original lair navigation must advance: "+status());
                 approachOriginalLair(now); return;
             }
             fightOriginalBoss(now);
@@ -1120,6 +1123,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if (bossPlayerRoute.isEmpty() && bossBodyRoute.isEmpty()) {
                 if (now<nextBossRouteSearch) return;
                 nextBossRouteSearch=now+20;
+                bossRouteProbe="no eligible goal";
                 Vec3 center=new Vec3((lair.bounds().min().getX()+lair.bounds().max().getX())*.5,
                         hunter.player.getY(),(lair.bounds().min().getZ()+lair.bounds().max().getZ())*.5);
                 var goals=new ArrayList<Vec3>(); goals.add(center);
@@ -1145,6 +1149,21 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     inspected++;
                     var player=MonarchTrialPositioning.route(dungeon,hunter.player,raidBody,goal,this::inRoom,this::inRoomColumn);
                     var body=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,goal,this::inRoom,this::inRoomColumn);
+                    if(inspected==1){
+                        var raw=BoardingApproachPath.findFlat(dungeon,p->dungeon.hasChunkAt(p)&&inRoomColumn(p),
+                                hunter.player.position(),goal,Math.max(hunter.player.getBbWidth(),raidBody.getBbWidth()),
+                                Math.max(hunter.player.getBbHeight(),raidBody.getBbHeight()),s->true);
+                        bossRouteProbe="goal:"+goal+",player:"+player.isPresent()+",body:"+body.isPresent()+",flat:"+raw.isPresent();
+                        if(raw.isPresent()){
+                            Vec3 previous=hunter.player.position();
+                            for(var next:raw.get()){
+                                boolean p=MonarchTrialPositioning.safeStep(dungeon,hunter.player,previous,next,this::inRoom);
+                                boolean b=MonarchTrialPositioning.safeStep(dungeon,raidBody,previous,next,this::inRoom);
+                                if(!p||!b){bossRouteProbe+=",refused:"+previous+"->"+next+",actors:"+p+"/"+b;break;}
+                                previous=next;
+                            }
+                        }
+                    }
                     if (player.isEmpty() || body.isEmpty()) continue;
                     bossPlayerRoute.addAll(player.get()); bossBodyRoute.addAll(body.get());
                     currentBossGoal=goal; bossRoutePlans++; break;
@@ -1164,6 +1183,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 var next=bossBodyRoute.peekFirst();
                 if (!moveOriginalNpc(next)) { bossPlayerRoute.clear(); bossBodyRoute.clear();currentBossGoal=null; return; }
                 bossBodyRoute.removeFirst(); bossRouteSteps++;
+                lastBossRouteProgress=now;
             }
             if(bossPlayerRoute.isEmpty()&&bossBodyRoute.isEmpty()&&currentBossGoal!=null){
                 visitedBossWaypoints.add(BlockPos.containing(currentBossGoal));currentBossGoal=null;
@@ -1231,6 +1251,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override String status() {
             return super.status()+" boss_routes="+bossRoutePlans+" boss_steps="+bossRouteSteps
                     +" precise_party="+(hunter==null?"pending":hunter.player.position())+"/"+(raidBody==null?"pending":raidBody.position())
+                    +" route_probe="+bossRouteProbe
                     +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
                     +" corridor_observations="+corridorObservations
                     +" lair="+(lair==null?"pending":lair.bounds().toString());

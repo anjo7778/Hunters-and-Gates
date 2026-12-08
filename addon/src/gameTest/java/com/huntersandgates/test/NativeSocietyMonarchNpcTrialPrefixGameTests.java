@@ -338,12 +338,12 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("nominal_brood_damage", PowerEngine.damage(raidBody, 2.5));
             sample.put("pulse_path", pulse.path());
             sample.put("source_attribution", pulse.sources().size() == 1 ? "unique_live_lease_in_filtered_stack" : "unresolved_or_multiple_live_leases");
-            sample.put("source_candidates", pulse.sources().stream().map(source -> {
-                var receipt = NativeCastCommits.paidReceipt(raidBody, source.lease()).orElse(null);
+            sample.put("source_candidates", pulse.sources().stream().map(activeSource -> {
+                var receipt = NativeCastCommits.paidReceipt(raidBody, activeSource.lease()).orElse(null);
                 var value = new LinkedHashMap<String,Object>();
-                value.put("ability", source.lease().abilityId());
-                value.put("native_cast", source.lease().nativeCastIdentity() == null ? "unavailable" : source.lease().nativeCastIdentity().toString());
-                value.put("paid_receipt_present", receipt != null); value.put("until_native_tick", source.until());
+                value.put("ability", activeSource.lease().abilityId());
+                value.put("native_cast", activeSource.lease().nativeCastIdentity() == null ? "unavailable" : activeSource.lease().nativeCastIdentity().toString());
+                value.put("paid_receipt_present", receipt != null); value.put("until_native_tick", activeSource.until());
                 if (receipt != null) { value.put("payment_tick", receipt.tick()); value.put("paid_fatigue", receipt.paidAmount()); }
                 return value;
             }).toList());

@@ -172,7 +172,10 @@ public final class NativeSocietyCombatGameTests {
                     com.nexshey.huntersociety.combat.HunterSkillLibrary.Skill.class, double.class);
             damage.setAccessible(true);
             var skill = com.nexshey.huntersociety.combat.HunterSkillLibrary.skillsFor(ally.profile()).stream()
-                    .filter(s -> s.kind() == com.nexshey.huntersociety.combat.HunterSkillLibrary.Kind.STRIKE).findFirst().orElseThrow();
+                    .filter(s -> switch (s.kind()) {
+                        case STRIKE, HEAVY_STRIKE, DASH_STRIKE, RANGED, AOE, CONTROL, ULTIMATE -> true;
+                        default -> false;
+                    }).findFirst().orElseThrow();
             float health = body.getHealth();
             helper.assertTrue(!com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), body),
                     "Native targeting excludes a real allied paid summon");

@@ -27,6 +27,7 @@ public final class MonarchFields {
     private final LivingEntity actor;
     private final PowerEngine.StepLease lease;
     private final ServerLevel level;
+    private final UUID intendedSeed;
     private final Map<UUID,Vec3> positions=new HashMap<>();
     private final Map<UUID,Boolean> carriers=new HashMap<>();
     private final Map<UUID,Long> cleansedUntil=new LinkedHashMap<>();
@@ -46,6 +47,7 @@ public final class MonarchFields {
 
     private MonarchFields(LivingEntity actor,PowerEngine.StepLease lease){
         this.actor=actor;this.lease=lease;level=(ServerLevel)actor.level();
+        intendedSeed=actor instanceof HunterEntity hunter&&hunter.getTarget()!=null?hunter.getTarget().getUUID():null;
         partialAuthority=MonarchAuthorityTrials.partialQualified(actor);
         completeAuthority=MonarchAuthorityTrials.completeQualified(actor);
         authorityAnchor=actor.position();
@@ -182,7 +184,8 @@ public final class MonarchFields {
         // incidental enemy must not consume the sole initial carrier slot.
         // Admission remains loaded, visible, hostile, in-range and infectable.
         if(actor instanceof HunterEntity hunter){
-            var focus=hunter.getTarget();
+            var focus=!seeded&&intendedSeed!=null?target(intendedSeed):hunter.getTarget();
+            if(focus==null)focus=hunter.getTarget();
             if(focus!=null&&target(focus.getUUID())==focus&&eligible.test(focus)){
                 nearby.remove(focus);nearby.addFirst(focus);
                 if(nearby.size()>8)nearby.removeLast();

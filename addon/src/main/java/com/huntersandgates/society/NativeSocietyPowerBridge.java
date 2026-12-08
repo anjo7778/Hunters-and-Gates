@@ -313,11 +313,14 @@ public final class NativeSocietyPowerBridge {
             if (!allowsAuthorityBudget(hunter, ability, authorityPlan)) continue;
             // Apply the trial relation only to the ordinary preferred cast.
             // Emergency priorities and all other native decisions stay intact.
-            if (tacticalPriority(hunter,ability)==0 && authorityPlan.targetRule().isPresent()
+            if (tacticalPriority(hunter,ability)==0 && (authorityPlan.targetRule().isPresent()
+                    || com.huntersandgates.monarch.MonarchTechniques.PLAGUE_DOMAIN.equals(ability.id()))
                     && authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()) {
                 var original = hunter.getTarget();
-                var selected = com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
-                        hunter, authorityPlan.targetRule().orElseThrow());
+                var selected = authorityPlan.targetRule().isPresent()
+                        ? com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
+                                hunter, authorityPlan.targetRule().orElseThrow())
+                        : com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPlagueSeed(hunter);
                 if (selected == null) continue;
                 // Void evasion requires a fresh native movement intent bound
                 // to its current target. The offensive decision must not swap

@@ -270,6 +270,17 @@ public final class MonarchAuthorityTrials {
      * targeting remains authoritative: never start a fight, load a chunk, move a
      * body, change an encounter, or select through a native visibility veto.
      */
+    public static LivingEntity targetForPlagueSeed(HunterEntity hunter) {
+        var session = SESSIONS.get(hunter);
+        if (session == null || !live(session, false)
+                || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter, hunter.getTarget())) return null;
+        var current = hunter.getTarget();
+        if (eligibleTrialTarget(session, hunter, current) && MonarchFields.infectable(current)) return current;
+        return PowerTargets.hostiles(hunter, 16, 8,
+                candidate -> eligibleTrialTarget(session, hunter, candidate) && MonarchFields.infectable(candidate))
+                .stream().findFirst().orElse(null);
+    }
+
     public static LivingEntity targetForPreferredCast(HunterEntity hunter, MonarchAuthorityProof.NpcTargetRule rule) {
         var session = SESSIONS.get(hunter);
         if (rule == null || session == null || !live(session, false)) return null;

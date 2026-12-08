@@ -231,7 +231,7 @@ public final class CityLifeService {
                             .thenComparingInt(b->b.employees.size()).thenComparing(Business::facility))
                     .limit(8).anyMatch(b -> state.employ(person.id, b.facility));
         }
-        if(person.trip!=null)updateTrip(server,state,person);
+        settleRoutineTrip(server,state,person,plan,cycle,now/6_000);
         if(person.routine==Routine.RECOVERING&&person.trip==null&&person.recoveryUntil>=0&&person.recoveryUntil<=cycle){
             var clinic=state.business(person.location);var property=state.property(person.location);
             if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8){
@@ -283,16 +283,41 @@ public final class CityLifeService {
         }
         if(settled&&person.routine==Routine.SHOPPING){
             if(person.lastNeedsCycle<cycle){
-                boolean purchased=InfrastructureServer.isReady(server.overworld(),person.location)
-                        &&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
-                        &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
-                        &&state.purchaseNecessities(person.id,person.location,cycle);
-                if(!purchased)tryAlternateNecessities(server,state,person,plan,cycle);
+                if(!purchaseSettledNecessities(server,state,person,plan,cycle))
+                    tryAlternateNecessities(server,state,person,plan,cycle);
             }
             if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
         materialize(server, state, person, plan);
+    }
+
+    /** Honor a completed shopping ticket before a new routine supersedes it.
+     * Only an exact arrived civilian SHOP ticket may cross the slot boundary.
+     * Same-slot purchasing, cancelled trips and all other purposes keep their
+     * existing processing. The sale reuses the original retail owner. */
+    private static void settleRoutineTrip(MinecraftServer server,CityLifeState state,Civilian person,
+                                          InfrastructurePlan plan,long cycle,long slot){
+        if(person.trip==null)return;
+        boolean lateShopping=person.routine==Routine.SHOPPING&&person.lastRoutineSlot!=slot
+                &&person.lastNeedsCycle<cycle&&person.recoveryUntil<0
+                &&plan.fingerprint().equals(state.infrastructureFingerprint());
+        var ticket=lateShopping?TransportService.trip(server,person.trip):null;
+        boolean arrived=ticket!=null&&ticket.status()==TransportState.Status.ARRIVED
+                &&ticket.purpose()==TransportState.Purpose.SHOP
+                &&ticket.actor().equals(new TransportState.Actor(TransportState.ActorKind.CIVILIAN,person.id))
+                &&ticket.destination().equals(person.destination);
+        updateTrip(server,state,person);
+        if(arrived&&person.trip==null&&person.destination.isEmpty()&&person.location.equals(ticket.destination()))
+            purchaseSettledNecessities(server,state,person,plan,cycle);
+    }
+
+    private static boolean purchaseSettledNecessities(MinecraftServer server,CityLifeState state,Civilian person,
+                                                      InfrastructurePlan plan,long cycle){
+        return InfrastructureServer.isReady(server.overworld(),person.location)
+                &&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                &&state.purchaseNecessities(person.id,person.location,cycle);
     }
 
     /** Called at the original slot boundary with the native day part. A

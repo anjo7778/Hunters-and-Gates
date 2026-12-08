@@ -953,3 +953,31 @@ runner, not a replacement for the remaining mandatory full-pack,
 integration, save/restart or actual gameplay acceptance gates.
 Main, Test Studio, previous branches and all existing saves remain
 untouched.
+
+## Shared native municipal stock admission — continuation
+
+Stacked on PR #296 head `4185801c4efba1c5e64fdc9442f97dc781d2167a`. The original reserve-only
+metadata guard did not protect ordinary repair supply: the shared
+`MunicipalRepairSupply.storage` admitted any nonremoved native barrel
+at an otherwise eligible original locker, and `prepare` immediately
+read its slots. The exact existing metadata rule now applies at that
+shared admission boundary before callers read stock. The separate empty
+replacement requirement remains. This does not cover unrelated inventories
+or arbitrary callback mutations. No stock is destroyed, created, renamed,
+unlocked or automatically moved. Plain public stock, real native recipes,
+labor and payment remain unchanged.
+
+An additive endpoint regression declares actual locked, named and unrealized
+loot-backed original workshop containers, requires unchanged serialized
+stock and no material, repair or payment, then verifies the original paid
+plain-stock path and replay refusal. The optional batched plan retains all
+30 previous cases and adds this one for 31 cases in the same eight shards.
+The original automatic matrices and in-flight jobs are unchanged.
+
+At inspection earlier focused runs reported #278 10/10, #279 10/12,
+#280 8/14, #282 4/16, and #291 0/28 (queued); the #293 diagnostic
+was pending without published jobs. These are not qualification of this
+source. Native Java compilation, execution, physical travel, restart and
+full-pack acceptance remain required. Serialization cost under sustained
+city workloads is not measured. No new manual native run was dispatched.
+Main, predecessor branches, active pack and player saves are unchanged.

@@ -47,6 +47,44 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     private static final String BATCH="huntersgates_workshop_asset_repair";
     private NativeSocietyWorkshopAssetRepairGameTests(){}
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void workshopRepairRejectsForeignNativeSupplyMetadata(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var point=bench(f.source);var locker=MunicipalRepairSupply.locker(f.source);
+            var job=damage(f,point);var before=accounts(f);
+            f.origin.setItem(0,new ItemStack(Items.CRAFTING_TABLE,2));
+            var registries=f.level.registryAccess();
+            var plain=f.origin.saveWithFullMetadata(registries);
+            var locked=plain.copy();locked.putString("Lock","Declared foreign workshop lock");
+            var named=plain.copy();named.putString("CustomName","{\"text\":\"Declared foreign workshop stock\"}");
+            var loot=plain.copy();loot.remove("Items");
+            loot.putString("LootTable","minecraft:chests/simple_dungeon");loot.putLong("LootTableSeed",1337L);
+            for(var tag:List.of(locked,named,loot)){
+                var foreign=new BarrelBlockEntity(locker,f.level.getBlockState(locker));
+                foreign.loadWithComponents(tag,registries);f.level.setBlockEntity(foreign);f.origin=foreign;
+                var snapshot=foreign.saveWithoutMetadata(registries);
+                h.assertTrue(f.level.getBlockEntity(locker)==foreign
+                        &&(snapshot.contains("LootTable")||snapshot.contains("CustomName")||!snapshot.getString("Lock").isEmpty()),
+                        "The original workshop locker really contains foreign native metadata");
+                f.at(f.source,point);f.advance();f.duty();
+                // Never read the loot-backed slots, including in the assertion.
+                h.assertTrue(foreign.saveWithoutMetadata(registries).equals(snapshot)
+                        &&job.cursor()==0&&job.restored()==0&&job.repairCargo()==null
+                        &&f.level.getBlockState(point).isAir()&&accounts(f).equals(before),
+                        "Ordinary workshop demand cannot read, realize, consume or pay for foreign native stock");
+            }
+            var replacement=new BarrelBlockEntity(locker,f.level.getBlockState(locker));
+            replacement.loadWithComponents(plain,registries);f.level.setBlockEntity(replacement);f.origin=replacement;
+            f.at(f.source,point);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(point).is(Blocks.CRAFTING_TABLE)
+                    &&count(replacement,Items.CRAFTING_TABLE)==1,
+                    "The same original plain public stock still supports exactly one paid repair");
+            var paid=accounts(f);f.advance();f.duty();
+            h.assertTrue(job.complete()&&count(replacement,Items.CRAFTING_TABLE)==1&&accounts(f).equals(paid),
+                    "The ordinary repair cannot replay its material or payment");
+        }h.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void benchRepairRequiresExactStockAttendanceAndFundingAcrossOriginalSave(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){

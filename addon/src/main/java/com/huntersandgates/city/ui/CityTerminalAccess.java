@@ -18,10 +18,13 @@ import net.neoforged.fml.ModList;
 public final class CityTerminalAccess {
     private CityTerminalAccess(){}
     public static Optional<BlockPos> interiorPosition(InfrastructurePlan.Facility facility){
-        // These five original templates already contain a ground-floor lectern at (5,1,9).
-        // Do not reinterpret classroom, private residential or arbitrary schematic furniture.
+        // Only authored reception lecterns may act as service counters. These
+        // institutional templates expose existing Society pages, not new services.
+        // Training equipment, private homes and restricted annexes are not counters.
         if(!switch(facility.kind()){
-            case SHOP,SUPERMARKET,RESTAURANT,HOSPITAL,CLINIC->true;
+            case SHOP,SUPERMARKET,RESTAURANT,HOSPITAL,CLINIC,
+                 GUILD_HQ,ASSOCIATION,GOVERNMENT,POLICE,CONTAINMENT,WORKSHOP,
+                 AUCTION_HOUSE,BANK,INSURANCE,NEWSROOM,UNIVERSITY,FREIGHT_TERMINAL->true;
             default->false;
         })return Optional.empty();
         var box=facility.footprint();

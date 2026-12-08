@@ -1,0 +1,11 @@
+# Functional generated buildings — institutional reception counters
+
+Development-only candidate from city gameplay checkpoint `63f0eea8932fe1deea49540da3be3ca94ce022a8`. Existing original Hunter institution pages can now be opened at the authored ground-floor reception lectern of twelve more facility kinds: guild headquarters, Association, government, police, containment, workshop, auction house, bank, insurance office, newsroom, university and freight terminal. The existing five retail and medical counters are retained.
+
+The exact existing template lectern, loaded block, original infrastructure readiness, proximity and property admission remain required for indoor access. Existing institution staff assignment and page/action permissions, inventory, credits/gold, property, transport, construction and persistence remain authoritative. This does not create additional businesses, wallets, staff or services. Existing CityCounterActivity may use an admitted counter for already assigned employees under its existing role checks; this needs natural native walking verification.
+
+Academy/training-center/laboratory/arena equipment is not repurposed as a counter. Residential, restricted annex and arbitrary CityWorld lots are not newly admitted. Generic native CityWorld lot commissioning and full native generation/restart/service acceptance remain open.
+
+Added one native component GameTest covering all 12 new template kinds across four orientations and physical indoor reception/page checks at workshop, police, guild and Association facilities. The disposable fixture explicitly places the original template blocks and uses the existing infrastructure fixture; it is not natural generation evidence. No test execution is claimed at authoring. Run the pinned full-pack build and original native and rendered city gates, including exact-source native component, actual natural generated buildings, access/employee movement, paid services and reopen before integration. Do not change test limits or publish/activate the production mod.
+
+No existing branch, save, owner or template policy is changed. Reconcile with the current city gameplay and independent Citylife, City Recovery and system integration branches before final acceptance.

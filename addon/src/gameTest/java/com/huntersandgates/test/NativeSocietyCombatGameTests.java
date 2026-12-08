@@ -177,6 +177,11 @@ public final class NativeSocietyCombatGameTests {
                         default -> false;
                     }).findFirst().orElseThrow();
             float health = body.getHealth();
+            var purity = Class.forName("fr.saruki.slrdungeons.dungeon.DungeonPurityHandler")
+                    .getDeclaredMethod("trespasser", net.minecraft.world.entity.monster.Monster.class);
+            purity.setAccessible(true);
+            helper.assertTrue(PowerRuntime.isLiveOwnedSummon(body) && Boolean.FALSE.equals(purity.invoke(null,body)),
+                    "The real dungeon purity predicate retains the authenticated paid Brood body");
             helper.assertTrue(!com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), body),
                     "Native targeting excludes a real allied paid summon");
             damage.invoke(null, ally.hunter(), body, ally.profile(), skill, 1.0);
@@ -185,6 +190,8 @@ public final class NativeSocietyCombatGameTests {
             var forged = helper.spawnWithNoFreeWill(EntityType.CAVE_SPIDER, new BlockPos(5, 2, 5));
             try {
                 forged.getPersistentData().merge(body.getPersistentData().copy());
+                helper.assertTrue(!PowerRuntime.isLiveOwnedSummon(forged) && Boolean.TRUE.equals(purity.invoke(null,forged)),
+                        "The original purity policy still removes a vanilla intruder with copied summon tags");
                 helper.assertTrue(!NativeSocietyPowerBridge.alliedOwnedSummon(ally.hunter(), forged)
                                 && com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), forged),
                         "Copied tags cannot manufacture ownership or native friendly-fire protection");

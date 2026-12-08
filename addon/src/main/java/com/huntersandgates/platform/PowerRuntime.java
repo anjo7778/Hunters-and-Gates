@@ -67,6 +67,7 @@ public final class PowerRuntime {
     private static final class Active {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
+        final UUID focusTarget;
         final List<DebuffLease> debuffs;
         final MonarchFields monarchField;
         final MonarchFrostState frostState;
@@ -83,6 +84,9 @@ public final class PowerRuntime {
                PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs){
             this.id=id;this.spec=spec;this.until=until;this.level=level;this.summons=summons;this.effect=effect;
             this.lease=lease;this.debuffs=new ArrayList<>(debuffs);
+            focusTarget=MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
+                    &&actor instanceof net.solocraft.entity.HunterEntity hunter&&hunter.getTarget()!=null
+                    ?hunter.getTarget().getUUID():null;
             monarchField=MonarchFields.create(actor,lease);
             frostState=MonarchFrostState.create(actor,lease);
             ironDefense=IronDefense.create(actor,lease);
@@ -229,6 +233,17 @@ public final class PowerRuntime {
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
     }
+    /** A loaded runtime ownership lease, never a tag alone, authorizes dungeon persistence. */
+    public static boolean isLiveOwnedSummon(Entity entity) {
+        if (!(entity instanceof LivingEntity body) || !(body.level() instanceof ServerLevel level)
+                || !level.getServer().isSameThread()
+                || !body.getPersistentData().getBoolean("huntersgates_temporary_summon")) return false;
+        UUID owner;
+        try { owner=UUID.fromString(body.getPersistentData().getString("huntersgates_summoner")); }
+        catch (IllegalArgumentException invalid) { return false; }
+        return level.getEntity(owner) instanceof LivingEntity actor && liveOwnedSummons(actor).contains(body);
+    }
+
     /** Exact live material-funded guardians, not other summons or bodies with copied tags. */
     public static List<LivingEntity> livePaidCreationGuardians(LivingEntity actor){
         if(actor==null||!actor.isAlive()||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
@@ -910,7 +925,13 @@ public final class PowerRuntime {
     private static void tickSummons(LivingEntity actor,Active state){
         if(state.summons.isEmpty())return;
         // One finite target query per paid source, shared by every member of its formation.
-        var candidates=PowerTargets.hostiles(actor,12,8);
+        var candidates=new ArrayList<>(PowerTargets.hostiles(actor,12,8));
+        if(state.focusTarget!=null&&state.level.getEntity(state.focusTarget) instanceof LivingEntity focus
+                &&focus.isAlive()&&!focus.isRemoved()&&actor.distanceToSqr(focus)<=144
+                &&NativeHunterAccess.isValidTarget(actor,focus)&&PowerCombat.hasLoadedLineOfSight(actor,focus)){
+            candidates.remove(focus);candidates.addFirst(focus);
+            if(candidates.size()>8)candidates.removeLast();
+        }
         if(state.armyAuthority!=null)state.armyAuthority.tick(candidates);
         boolean shadow=MonarchTechniques.SHADOW_RETINUE.equals(state.lease.abilityId())
                 &&net.neoforged.fml.ModList.get().isLoaded("hunter_society");
@@ -930,7 +951,7 @@ public final class PowerRuntime {
                             &&MonarchFormationRules.pursues(role,actor.distanceToSqr(t))
                             &&(order!=com.huntersandgates.society.NativeShadowOrders.Order.GUARD||actor.distanceToSqr(t)<=16)
                             &&t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t))
-                    .min(Comparator.comparingDouble(t->!shadow?actor.distanceToSqr(t)
+                    .min(Comparator.comparingDouble(t->state.focusTarget!=null&&state.focusTarget.equals(t.getUUID())?-1:!shadow?actor.distanceToSqr(t)
                             :order==com.huntersandgates.society.NativeShadowOrders.Order.FOCUS
                                     &&t==nativeTarget?-1:pet.distanceToSqr(t))).orElse(null);
             boolean healer=state.spec.text("mode","").equals("healer");

@@ -99,6 +99,13 @@ public final class CityDevelopment {
         CityHousingDemand.advance(level,state,plan,house,cycle);
         advanceProject(level,state,cycle,plan,house,state.housingDevelopment);
     }
+    /** Reject duplicate or saturated registration before opening escrow,
+     * and recheck at commissioning. Existing paid projects keep custody. */
+    static boolean registrationAvailable(CityLifeState state,String facility,boolean housing){
+        return state.property(facility)==null&&state.business(facility)==null
+                &&state.properties.size()<CityLifeState.MAX_PROPERTIES
+                &&(housing||state.businesses.size()<CityLifeState.MAX_BUSINESSES);
+    }
     private static void advanceProject(ServerLevel level,CityLifeState state,long cycle,InfrastructurePlan plan,
                                        InfrastructurePlan.Facility target,DevelopmentProject project){
         var infrastructure=InfrastructureServer.checkpointFor(level).orElse(null);
@@ -108,7 +115,8 @@ public final class CityDevelopment {
         boolean housing=target.municipalHousingLot();var steps=DevelopmentBlueprint.steps(target);
         if(project==null){
             long sales=housing?0:realizedSales(state,target),cost=DevelopmentPolicy.commitment(steps.size(),housing);
-            if((housing?!state.canCommissionHousing(target.id(),target.countryId(),target.cityId()):sales<DevelopmentPolicy.SALES_THRESHOLD)
+            if(!registrationAvailable(state,target.id(),housing)
+                    ||(housing?!state.canCommissionHousing(target.id(),target.countryId(),target.cityId()):sales<DevelopmentPolicy.SALES_THRESHOLD)
                     ||state.publicBalance(source.countryId())<cost+100||!loaded(level,target)||!spareUtilities(level,state,plan,target))return;
             var anchor=plan.bySite(target.site()).stream().filter(f->!f.id().equals(target.id())&&InfrastructureServer.isReady(level,f.id())
                     &&state.property(f.id())!=null&&!state.property(f.id()).locked&&state.property(f.id()).renter==null
@@ -129,8 +137,7 @@ public final class CityDevelopment {
         }
         if(project.cursor==project.steps&&project.repairIndex<0&&project.cargoCount==0){
             if(!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,steps.size())
-                    ||state.property(target.id())!=null||state.properties.size()>=CityLifeState.MAX_PROPERTIES
-                    ||!housing&&state.businesses.size()>=CityLifeState.MAX_BUSINESSES
+                    ||!registrationAvailable(state,target.id(),housing)
                     ||housing&&!state.canCommissionHousing(target.id(),target.countryId(),target.cityId())
                     ||state.publicBalance(source.countryId())>CityLifeState.MAX_MONEY-project.escrow)return;
             long capital=project.escrow;

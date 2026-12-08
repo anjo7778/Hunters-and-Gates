@@ -77,4 +77,31 @@ final class CityDevelopmentStateTest {
         assertEquals(RepairWork.RESTORE_BLOCK,CityLifeCodec.decode(old.toString()).repairs.get(refill.id).work());
         assertThrows(IllegalArgumentException.class,()->new RepairJob(UUID.randomUUID(),refill.facility,List.of(new RepairBlock(block.position(),block.block(),Map.of("level","1"))),1,RepairWork.WATER_REFILL));
     }
+    @Test void registrationAdmissionRejectsExistingLotsAndFullRegistriesBeforeNewEscrow(){
+        var state=project();
+        String shop=state.development.facility,house="f/0/0/house/0";
+        long money=state.totalGold(),treasury=state.publicBalance(0);
+        assertTrue(CityDevelopment.registrationAvailable(state,shop,false));
+        assertTrue(CityDevelopment.registrationAvailable(state,house,true));
+        assertTrue(state.registerFacility(shop,"SHOP",0,0,"New shop"));
+        assertFalse(CityDevelopment.registrationAvailable(state,shop,false));
+        assertFalse(CityDevelopment.registrationAvailable(state,shop,true));
+        assertTrue(state.registerFacility(house,"HOUSE",0,0,"Existing home"));
+        assertFalse(CityDevelopment.registrationAvailable(state,house,true));
+        assertEquals(money,state.totalGold());
+        assertEquals(treasury-5000,state.publicBalance(0));
+        // Deliberately saturate the existing indexes with test-only entries:
+        // the admission predicate must neither allocate nor mutate anything.
+        String other="f/0/0/shop/1";
+        var company=state.business(shop);
+        for(int i=0;state.businesses.size()<CityLifeState.MAX_BUSINESSES;i++)
+            state.businesses.put("test-business-"+i,company);
+        assertFalse(CityDevelopment.registrationAvailable(state,other,false));
+        assertTrue(CityDevelopment.registrationAvailable(state,"f/0/0/house/2",true));
+        var property=state.property(house);
+        for(int i=0;state.properties.size()<CityLifeState.MAX_PROPERTIES;i++)
+            state.properties.put("test-property-"+i,property);
+        assertFalse(CityDevelopment.registrationAvailable(state,other,false));
+        assertFalse(CityDevelopment.registrationAvailable(state,"f/0/0/house/2",true));
+    }
 }

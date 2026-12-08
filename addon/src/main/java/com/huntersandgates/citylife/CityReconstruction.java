@@ -71,7 +71,7 @@ public final class CityReconstruction {
                 // that itself requires this destroyed stock.
                 storageClaims.putIfAbsent(facility.id(),record);continue;
             }
-            var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());if(blocks.size()>=128)continue;
+            var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());
             if(blocks.stream().anyMatch(b->b.position().equals(position)))continue;
             blocks.add(record);
         }
@@ -81,11 +81,49 @@ public final class CityReconstruction {
             var job=new RepairJob(UUID.randomUUID(),entry.getKey(),List.of(entry.getValue()),cycle);
             state.repairs.put(job.id,job);state.changed();
         }
+        // Keep the original bounded job and save codec. Large incidents
+        // can create several jobs for a facility instead of losing records.
+        groupJobs:
         for(var entry:groups.entrySet()){
-            if(state.repairs.size()>=256)break;
-            var job=new RepairJob(UUID.randomUUID(),entry.getKey(),entry.getValue(),cycle);state.repairs.put(job.id,job);state.changed();
+            for(var batch:observationBatches(entry.getValue())){
+                if(state.repairs.size()>=256)break groupJobs;
+                var job=new RepairJob(UUID.randomUUID(),entry.getKey(),batch,cycle);
+                state.repairs.put(job.id,job);state.changed();
+            }
         }
         if(!groups.isEmpty()||!storageClaims.isEmpty())SocietyServices.changed(level.getServer());
+    }
+    /** Preserve observed order within each job, keeping both original iron
+     * door halves and their supporting floor together across job boundaries.
+     * Small incidents retain their existing exact order. */
+    static List<List<RepairBlock>> observationBatches(List<RepairBlock> blocks){
+        if(blocks.isEmpty())return List.of();
+        if(blocks.size()<=128)return List.of(List.copyOf(blocks));
+        var sizes=new LinkedHashMap<Position,Integer>();
+        for(var block:blocks)sizes.merge(observationUnit(block),1,Integer::sum);
+        var batches=new LinkedHashMap<Position,Integer>();
+        var rows=new ArrayList<List<RepairBlock>>();
+        rows.add(new ArrayList<>());
+        int used=0;
+        for(var entry:sizes.entrySet()){
+            int size=entry.getValue();
+            // Distinct original positions admit at most the floor and two
+            // door halves per key, within the original persisted job bound.
+            if(used+size>128){rows.add(new ArrayList<>());used=0;}
+            batches.put(entry.getKey(),rows.size()-1);used+=size;
+        }
+        for(var block:blocks)rows.get(batches.get(observationUnit(block))).add(block);
+        return rows.stream().map(List::copyOf).toList();
+    }
+    private static Position observationUnit(RepairBlock block){
+        var p=block.position();
+        if(!"minecraft:iron_door".equals(block.block()))return p;
+        int offset=switch(block.properties().getOrDefault("half","lower")){
+            case "lower" -> 1;
+            case "upper" -> 2;
+            default -> 0;
+        };
+        return p.y()-offset>=-64?new Position(p.x(),p.y()-offset,p.z()):p;
     }
     @SuppressWarnings({"rawtypes","unchecked"}) private static String propertyValue(Property property,Comparable value){return property.getName(value);}
     public static int advance(ServerLevel level,CityLifeState state,long cycle,int budget){

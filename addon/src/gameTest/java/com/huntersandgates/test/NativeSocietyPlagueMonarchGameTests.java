@@ -94,8 +94,10 @@ public final class NativeSocietyPlagueMonarchGameTests {
         fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);fixture.target.setHealth(4096);
         fixture.target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         var ability=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
-        helper.assertTrue(fixture.prepareForAbility(ability)&&PowerEngine.castNpc(fixture.hunter,ability),
-                "The original native transaction pays for organisms before the supported carpet barrier");
+        helper.assertTrue(fixture.prepareForAbility(ability),"The original NPC qualifies for the real carpet scene: "+fixture.diagnostic(ability.id()));
+        fixture.hunter.setYRot(0);fixture.hunter.setXRot(0);
+        helper.assertTrue(PowerEngine.castNpc(fixture.hunter,ability),
+                "The original native transaction pays for organisms before the supported carpet barrier: "+fixture.diagnostic(ability.id()));
         var bodies=PowerRuntime.liveOwnedSummons(fixture.hunter);
         helper.assertTrue(!bodies.isEmpty(),"The source admitted at least one real organism");
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,observe);

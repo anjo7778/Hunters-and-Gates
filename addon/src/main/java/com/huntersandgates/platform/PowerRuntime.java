@@ -548,8 +548,29 @@ public final class PowerRuntime {
     public static boolean teleport(LivingEntity actor,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(actor)||(lease.step().type()!=PowerCatalog.Operator.TELEPORT&&lease.step().type()!=PowerCatalog.Operator.PORTAL))return false;
         if(actor instanceof net.solocraft.entity.HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)&&!SocietyPowerAccess.mayAdvance(hunter))return false;
+        // The managed Void trial's actual movement aim belongs to the native
+        // combat target at departure, not whichever enemy happens to be nearest
+        // after the teleport. Capture only this existing live target.
+        boolean directedTrial=actor instanceof net.solocraft.entity.HunterEntity hunter
+                &&SocietyPowerAccess.isManaged(hunter)
+                &&com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION.equals(lease.abilityId())
+                &&com.huntersandgates.monarch.MonarchAuthorityTrials.observing(actor);
+        LivingEntity departureTarget=null;
+        if(directedTrial&&actor instanceof net.solocraft.entity.HunterEntity hunter
+                &&actor.level() instanceof ServerLevel level){
+            var target=hunter.getTarget();
+            if(target!=null&&target.isAlive()&&!target.isRemoved()&&target.level()==level
+                    &&level.getEntity(target.getUUID())==target
+                    &&level.isPositionEntityTicking(target.blockPosition())
+                    &&NativeHunterAccess.isValidTarget(actor,target)&&PowerCombat.hasLoadedLineOfSight(actor,target))
+                departureTarget=target;
+        }
         var start=actor.position();boolean moved=teleportUnchecked(actor,lease.step().number("range",6),lease.abilityId(),lease);
-        if(moved)com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,actor.position(),lease);return moved;
+        if(moved){
+            if(directedTrial)PowerMasteryEvents.teleportedNativeVoidTrial(actor,start,actor.position(),lease,departureTarget);
+            else PowerMasteryEvents.teleported(actor,start,actor.position(),lease);
+        }
+        return moved;
     }
     private static boolean teleportUnchecked(LivingEntity actor,double range,String abilityId,PowerEngine.StepLease lease){
         if(!(actor.level() instanceof ServerLevel)||!Double.isFinite(range)||range<=0||range>64)return false;

@@ -301,3 +301,29 @@ It deliberately stops before the original boss defeat: a pass could not establis
 Partial or Complete Authority earning, natural discovery or all-nine NPC completion.
 The original Aegis diagnostic retains its default roster selection and acceptance.
 The new native prefix must be compiled and executed before any acceptance claim.
+
+## Pending NPC Void target-attribution diagnostic
+
+For the managed Void battlefield trial's directional evasion, the original
+native combat target is captured before teleportation. Credit requires the
+same live, loaded, visible target afterward, actual movement of at least four
+blocks toward it, and the original paid native cast and expedition proof. A
+nearer different enemy is not substituted. Ordinary player and non-trial
+teleport evidence retains its existing behavior.
+
+The optional offensive planner does not swap the evasion target in the same
+invocation: native movement authorization requires a fresh, matching pursuit
+intent. The existing native target/movement owner must establish that intent;
+this change does not grant an independent NPC navigation or retarget scheduler.
+It does not guarantee the second distinct target becomes available before
+the trial deadline.
+
+Native acceptance is still required: in an authenticated NPC Void expedition,
+observe two original hostile bodies with distinct UUIDs, a current native
+pursuit target and actual loaded landing. Make a different valid hostile closer
+after landing and verify the original aimed target, not the nearer body,
+receives the actual paid evasion fact. Check missing/stale intent, a rejected
+or sub-four-block move, target invalidation, no same-tick movement retarget,
+and the ordinary player/other ability controls. Retain original resource and
+deadline checks. No gameplay pass or full NPC Authority earning is claimed
+from this source change.

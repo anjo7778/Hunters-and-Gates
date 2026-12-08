@@ -98,6 +98,29 @@ public final class PowerMasteryEvents {
         com.huntersandgates.families.sans.JudgmentTrialEvidence.teleported(actor,start,end,lease);
         teleported(actor,start,end,lease.abilityId(),lease);
     }
+    /** Called by the real managed directional teleport with its observed departure target.
+     * Never substitute a nearby enemy when that original target or native session is lost. */
+    public static void teleportedNativeVoidTrial(LivingEntity actor,Vec3 start,Vec3 end,
+            PowerEngine.StepLease lease,LivingEntity departureTarget){
+        if(!(actor instanceof net.solocraft.entity.HunterEntity hunter)
+                ||!com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
+                ||!MonarchAuthorityTrials.observing(actor)||lease==null||!lease.valid(actor)
+                ||lease.step().type()!=PowerCatalog.Operator.TELEPORT
+                ||!com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION.equals(lease.abilityId())
+                ||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||departureTarget==null||hunter.getTarget()!=departureTarget
+                ||!departureTarget.isAlive()||departureTarget.isRemoved()||departureTarget.level()!=level
+                ||level.getEntity(departureTarget.getUUID())!=departureTarget
+                ||!level.isPositionEntityTicking(departureTarget.blockPosition())
+                ||!NativeHunterAccess.isValidTarget(actor,departureTarget)
+                ||actor.distanceToSqr(departureTarget)>24*24
+                ||!PowerCombat.hasLoadedLineOfSight(actor,departureTarget)
+                ||!actor.position().equals(end)||start.distanceToSqr(end)<16
+                ||!(end.distanceToSqr(departureTarget.position())<start.distanceToSqr(departureTarget.position())))return;
+        // Existing outcome owner still requires the real native paid receipt,
+        // original expedition, ordered objective, and distinct target relation.
+        outcome(actor,departureTarget,lease.abilityId(),Kind.TELEPORT,start.distanceTo(end),true,Set.of(),lease);
+    }
     public static void teleported(LivingEntity actor,Vec3 start,Vec3 end,String source){teleported(actor,start,end,source,null);}
     private static void teleported(LivingEntity actor,Vec3 start,Vec3 end,String source,PowerEngine.StepLease lease){
         if(start.distanceToSqr(end)<4)return;

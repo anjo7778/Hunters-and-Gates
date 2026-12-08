@@ -274,6 +274,12 @@ public final class NativeSocietyPowerBridge {
                 var selected = com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
                         hunter, authorityPlan.targetRule().orElseThrow());
                 if (selected == null) continue;
+                // Void evasion requires a fresh native movement intent bound
+                // to its current target. The offensive decision must not swap
+                // that target and try to spend the cast in the same invocation.
+                // Let ordinary native targeting/movement choose a valid enemy.
+                if (selected != original
+                        && com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION.equals(ability.id())) continue;
                 if (selected != original) hunter.setTarget(selected);
                 if (hunter.getTarget() != selected) continue; // Native retarget veto.
                 boolean cast = false;

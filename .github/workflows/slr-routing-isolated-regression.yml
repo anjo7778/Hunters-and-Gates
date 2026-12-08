@@ -1,0 +1,80 @@
+name: Isolated SLR routing regression diagnostic
+
+on:
+  push:
+    branches: ['checkpoint/slr-economy-io-barrier-20261207']
+    paths:
+      - '.github/workflows/slr-routing-isolated-regression.yml'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/IntegrationEconomyCheckpointGameTests.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-economy-recovery:
+    if: github.ref == 'refs/heads/checkpoint/slr-economy-io-barrier-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare exact reviewed full-pack dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+      - name: Repeat the complete original optional-Society-absent native suite
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Require all 699 original cases and the twelve previously failing cases
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, os, xml.etree.ElementTree as ET
+          path = pathlib.Path('addon/build/gametest-without-society/gametest-results.xml')
+          raw = path.read_bytes()
+          cases = list(ET.fromstring(raw).iter('testcase'))
+          assert len(cases) == 699, f'Expected original full 699-case profile, observed {len(cases)}'
+          assert all(not any(c.find(tag) is not None for tag in ('failure','error','skipped')) for c in cases), 'Native suite contains unsuccessful cases'
+          names = [c.attrib.get('name','').lower() for c in cases]
+          affected = '''nativecurrencyrecoverycannotselectareplacementauthority
+          nativefoodrecoverycannotreseedorenabletheeconomy
+          deadsourcecancelsitspendingterrainwork
+          destructiveattackpreservescontainersbedrockandfluids
+          placingthenremovingablockinvalidatesautomaticrestoration
+          defaultoffpreservesblocksandcreatesnodamage
+          actualdamagejournalsurvivesnativenbtroundtrip
+          actualclippedbeamqueuesonejournaledwallmutation
+          visualmodedoesnotmutateorjournalblocks
+          paidnativeblasterdamagesterrainonlyatitsfiretransition
+          negativebeamfacetargetsthestruckcellwithoutextendingbehindit
+          unloadedboundarycannotacquireachunkordamageclaim'''.split()
+          for name in affected:
+              assert sum(n == name or n.endswith('.' + name) or n.endswith(':' + name) for n in names) == 1, f'Missing or duplicate affected identity: {name}'
+          receipt = dict(scope='isolated regression only; not full integrated acceptance', source_commit=os.environ['GITHUB_SHA'], native_cases=len(cases), affected_cases=affected, xml_sha256=hashlib.sha256(raw).hexdigest())
+          output = pathlib.Path('test-results/routing-isolated-recovery.json')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, indent=2))
+          PY
+      - name: Retain original native test report and source-bound diagnostic receipt
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: routing-isolated-native-${{ github.sha }}
+          path: |
+            addon/build/gametest-without-society/gametest-results.xml
+            test-results/routing-isolated-recovery.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  repeat-original-client:
+    if: github.ref == 'refs/heads/checkpoint/slr-economy-io-barrier-20261207'
+    uses: ./.github/workflows/client.yml

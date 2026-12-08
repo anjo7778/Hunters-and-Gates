@@ -1,0 +1,46 @@
+{
+  "source_sha": "local",
+  "scenario": "commissioned_local_automatic_cycle",
+  "pilot_enabled": true,
+  "completed_deliveries": 2,
+  "source_initial": 16,
+  "source_final": 0,
+  "receiver_initial": 16,
+  "receiver_final": 32,
+  "money_initial": 1001100,
+  "money_final": 1001100,
+  "original_driver_uuid": "24d9cee3-8777-41de-b46c-1870660d3307",
+  "original_driver_preserved": true,
+  "actual_return_observed": true,
+  "walked_distance": 83.30408345791467,
+  "began_world_tick": 172,
+  "finished_world_tick": 2221,
+  "elapsed_world_ticks": 2049,
+  "scheduler_interval_ticks": 200,
+  "checkpoint_tick_semantics": "first_observed_world_ticks_not_write_timestamps",
+  "journeys": [
+    {
+      "sequence": 1,
+      "quantity": 8,
+      "payment": 32,
+      "admitted_tick": 201,
+      "arrival_tick": 269,
+      "source_ready_saved_tick": 601,
+      "receiver_saved_tick": 801,
+      "source_paid_saved_tick": 1001,
+      "return_to_dock_tick": 1189
+    },
+    {
+      "sequence": 2,
+      "quantity": 8,
+      "payment": 32,
+      "admitted_tick": 1201,
+      "arrival_tick": 1263,
+      "source_ready_saved_tick": 1601,
+      "receiver_saved_tick": 1801,
+      "source_paid_saved_tick": 2001,
+      "return_to_dock_tick": 2193
+    }
+  ],
+  "cleanup_verified": true
+}

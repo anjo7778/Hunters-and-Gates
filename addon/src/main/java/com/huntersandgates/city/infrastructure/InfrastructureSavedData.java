@@ -23,7 +23,7 @@ public final class InfrastructureSavedData extends SavedData {
         this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.nativeCommissioner=commissioner;this.nativeCommitted=committed;
     }
     public static InfrastructureSavedData prepareNative(InfrastructurePlan plan,UUID commissioner){
-        if(plan==null||!plan.nativePlan()||commissioner==null)throw new IllegalArgumentException("Native commissioning requires its exact authorized manifest");
+        if(plan==null||!plan.nativePlan()||plan.nativeRoot()!=plan||commissioner==null)throw new IllegalArgumentException("Native commissioning requires its exact authorized root manifest");
         var value=new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,false);value.setDirty();return value;
     }
     public Optional<UUID> nativeCommissioner(){return Optional.ofNullable(nativeCommissioner);}
@@ -43,7 +43,7 @@ public final class InfrastructureSavedData extends SavedData {
     public static InfrastructureSavedData load(CompoundTag tag,HolderLookup.Provider provider){
         try{
             int schema=integer(tag,"schema");
-            if(schema==3)return loadNative(tag);
+            if(schema==3||schema==4)return loadNative(tag);
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
             else if(schema==2)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed");
             else throw new IllegalArgumentException("Unknown infrastructure schema");
@@ -112,7 +112,8 @@ public final class InfrastructureSavedData extends SavedData {
     }
     private static InfrastructureSavedData loadNative(CompoundTag tag){
         exact(tag,"schema","source","seed","geometry","fingerprint","binding","commissioner","committed","endpoints");
-        if(!NativeParkingEndpoint.POLICY.equals(string(tag,"source",48))||!tag.contains("binding",Tag.TAG_COMPOUND)
+        boolean base=integer(tag,"schema")==4;
+        if(!(base?NativeStorefrontEndpoint.BASE_POLICY:NativeParkingEndpoint.POLICY).equals(string(tag,"source",48))||!tag.contains("binding",Tag.TAG_COMPOUND)
                 ||!tag.contains("committed",Tag.TAG_BYTE)||(tag.getByte("committed")!=0&&tag.getByte("committed")!=1))
             throw new IllegalArgumentException("Invalid native commissioning envelope");
         String actor=string(tag,"commissioner",36);UUID commissioner=UUID.fromString(actor);
@@ -124,8 +125,11 @@ public final class InfrastructureSavedData extends SavedData {
                     integer(e,"chunk_x"),integer(e,"chunk_z"),integer(e,"hint"),new SiteKey(integer(e,"country"),integer(e,"city")),
                     columns(e,"connector",NativeParkingEndpoint.MAX_CONNECTOR),columns(e,"berth",49)));
         }
-        var plan=InfrastructurePlan.restoreNative(longValue(tag,"seed"),string(tag,"geometry",64),
-                com.huntersandgates.worldgen.provider.CityProviderBinding.load(tag.getCompound("binding")),endpoints,string(tag,"fingerprint",64));
+        var binding=com.huntersandgates.worldgen.provider.CityProviderBinding.load(tag.getCompound("binding"));
+        if(base&&!endpoints.isEmpty())throw new IllegalArgumentException("A storefront-only root cannot introduce parking");
+        var plan=base?InfrastructurePlan.nativeStorefrontBase(longValue(tag,"seed"),string(tag,"geometry",64),binding)
+                :InfrastructurePlan.restoreNative(longValue(tag,"seed"),string(tag,"geometry",64),binding,endpoints,string(tag,"fingerprint",64));
+        if(!plan.fingerprint().equals(string(tag,"fingerprint",64)))throw new IllegalArgumentException("Native root identity changed");
         return new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,tag.getBoolean("committed"));
     }
     private static List<NativeParkingEndpoint.Column> columns(CompoundTag tag,String key,int maximum){
@@ -136,7 +140,8 @@ public final class InfrastructureSavedData extends SavedData {
         }return List.copyOf(result);
     }
     private CompoundTag saveNative(CompoundTag tag){
-        tag.putInt("schema",3);tag.putString("source",NativeParkingEndpoint.POLICY);tag.putLong("seed",plan.seed());
+        if(plan.nativeRoot()!=plan)throw new IllegalStateException("A storefront catalogue view cannot replace its frozen root checkpoint");
+        tag.putInt("schema",plan.nativeStorefrontBase()?4:3);tag.putString("source",plan.nativeStorefrontBase()?NativeStorefrontEndpoint.BASE_POLICY:NativeParkingEndpoint.POLICY);tag.putLong("seed",plan.seed());
         tag.putString("geometry",plan.geometryFingerprint());tag.putString("fingerprint",plan.fingerprint());
         tag.put("binding",plan.nativeBinding().orElseThrow().save());tag.putString("commissioner",nativeCommissioner.toString());tag.putBoolean("committed",nativeCommitted);
         var endpoints=new ListTag();for(var facility:plan.facilities()){

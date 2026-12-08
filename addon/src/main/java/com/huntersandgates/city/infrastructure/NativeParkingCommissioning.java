@@ -89,11 +89,12 @@ public final class NativeParkingCommissioning {
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))throw new IllegalStateException("The original Hunter Society owner is required to restore this native parking checkpoint; its records are preserved");
         var services=SocietyServices.state(level.getServer());if(services==null)throw new IllegalStateException("Preserved Society records are unavailable");
         var state=services.cityLife();var plan=saved.plan();
+        var storefronts=NativeStorefrontRegistration.allowedForRestore(level,plan);
         if(saved.nativeCommitted()){
-            requireRegistered(state,plan); // committed public money/property cannot be silently recreated
+            requireRegistered(state,plan,storefronts); // committed public money/property cannot be silently recreated
         }else{
-            var copy=CityLifeCodec.decode(CityLifeCodec.encode(state));register(copy,plan);
-            register(state,plan);SocietyServices.changed(level.getServer());
+            var copy=CityLifeCodec.decode(CityLifeCodec.encode(state));register(copy,plan,storefronts);
+            register(state,plan,storefronts);SocietyServices.changed(level.getServer());
             durableSociety(level,state); // original economic owner, no second wallet or journal
             saved.commitNative();durableInfrastructure(level,saved);
         }
@@ -104,15 +105,24 @@ public final class NativeParkingCommissioning {
      * PARKING retains the original one-million-per-country public bootstrap;
      * it creates no business, household, civilian, grant or additional ledger. */
     static void register(CityLifeState state,InfrastructurePlan plan){
+        register(state,plan,List.of());
+    }
+    private static void register(CityLifeState state,InfrastructurePlan plan,List<NativeStorefrontEndpoint> storefronts){
+        NativeStorefrontRegistration.validateAdditions(state,plan,storefronts);
         if(!plan.nativePlan()||!state.infrastructureFingerprint().isEmpty()&&!state.infrastructureFingerprint().equals(plan.fingerprint())
-                ||state.properties().stream().anyMatch(p->plan.facility(p.id()).isEmpty()))
+                ||state.properties().stream().anyMatch(p->plan.withStorefronts(storefronts).facility(p.id()).isEmpty()))
             throw new IllegalStateException("Existing CityLife property identity conflicts with the frozen native manifest");
         if(!state.bind(plan.fingerprint()))throw new IllegalStateException("CityLife is bound to another infrastructure plan");
         for(var f:plan.facilities())state.registerFacility(f.id(),f.kind().name(),f.countryId(),f.cityId(),f.address());
-        requireRegistered(state,plan);
+        requireRegistered(state,plan,storefronts);
     }
     static void requireRegistered(CityLifeState state,InfrastructurePlan plan){
-        if(!state.infrastructureFingerprint().equals(plan.fingerprint())||state.properties().size()!=plan.facilities().size())
+        requireRegistered(state,plan,List.of());
+    }
+    private static void requireRegistered(CityLifeState state,InfrastructurePlan plan,List<NativeStorefrontEndpoint> storefronts){
+        NativeStorefrontRegistration.validateAdditions(state,plan,storefronts);
+        long extras=state.properties().stream().filter(p->plan.facility(p.id()).isEmpty()).count();
+        if(!state.infrastructureFingerprint().equals(plan.fingerprint())||state.properties().size()!=plan.facilities().size()+extras)
             throw new IllegalStateException("The native commissioning receipt and CityLife owner disagree");
         for(var f:plan.facilities()){
             var p=state.property(f.id());

@@ -10,12 +10,13 @@ import xml.etree.ElementTree as ET
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
 from phase8_simulation_evidence import from_files as phase8_baseline
-from retain_native_observations import retain as retain_native_observations
+from retain_native_observations import LIMITS as NATIVE_OBSERVATION_LIMITS, retain as retain_native_observations
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
 SOCIETY_TESTS = {
     "services": "NativeSocietyServicesGameTests", "portal": "NativeSocietyPortalGameTests",
+    "city_food_supply": "NativeSocietyCityFoodPilotGameTests",
     "life": "NativeSocietyLifeGameTests", "lineage": "NativeSocietyLineageGameTests",
     "civic": "NativeSocietyCivicGameTests", "commerce": "NativeSocietyCommerceGameTests",
     "guild": "NativeSocietyGuildGameTests", "wire": "SocietyWireGameTests",
@@ -37,6 +38,14 @@ INTELLIGENCE_DOMAINS = ("monster_intelligence", "monster_intelligence_adapters",
                         "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant",
                         "monster_intelligence_perception", "monster_intelligence_lifecycle")
 INTELLIGENCE_BENCHMARK_MARKER = "HG_INTELLIGENCE_BENCH "
+# XML and incidental diagnostics retain their existing whole-file limit. The
+# two benchmark-source logs are scanned and retained completely, one line at a
+# time, within the existing finite native-observation scan ceiling.
+MAX_REPORT_BYTES = 16 * 1024 * 1024
+MAX_BENCHMARK_LOG_BYTES = NATIVE_OBSERVATION_LIMITS["scan_bytes"]
+MAX_BENCHMARK_PAYLOAD_BYTES = 64 * 1024
+_UNFINISHED_SECRET = re.compile(
+    r"(?i)(?:authorization|access_token|refresh_token|password|secret|api[_-]?key)\s*(?:[=:]\s*)?$")
 _INTELLIGENCE_PAIRS = {(sophistication, retention)
                        for sophistication in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME")
                        for retention in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME")}
@@ -74,7 +83,7 @@ def _society_cases(files: list[Path]) -> tuple[dict[str, list[bool]], list[str]]
     invalid = []
     for path in files:
         try:
-            if path.stat().st_size > 16 * 1024 * 1024:
+            if path.stat().st_size > MAX_REPORT_BYTES:
                 raise ValueError("oversized report")
             document = ET.parse(path).getroot()
             for case in document.iter("testcase"):
@@ -149,20 +158,71 @@ def validate_intelligence_benchmark(benchmark: object) -> list[str]:
     return errors
 
 
+def _benchmark_log_lines(path: Path):
+    """Read the complete bounded source; neither prefixes nor tails certify it."""
+    before = path.stat()
+    if before.st_size > MAX_BENCHMARK_LOG_BYTES:
+        raise ValueError("oversized native benchmark log")
+    scanned = 0
+    with path.open("rb") as stream:
+        while raw := stream.readline(MAX_BENCHMARK_LOG_BYTES + 1 - scanned):
+            scanned += len(raw)
+            if scanned > MAX_BENCHMARK_LOG_BYTES:
+                raise ValueError("oversized native benchmark log")
+            yield raw.decode("utf-8", errors="replace")
+    after = path.stat()
+    identity = lambda value: (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns)
+    if identity(before) != identity(after) or scanned != before.st_size:
+        raise ValueError("native benchmark log changed during read")
+
+
+def _retain_benchmark_log(source: Path, target: Path) -> None:
+    """Retain the complete scrubbed source for packaging's independent re-read."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    pending = ""
+    written = 0
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    try:
+        with temporary.open("w", encoding="utf-8", newline="") as output:
+            for line in _benchmark_log_lines(source):
+                text = scrub(pending + line)
+                # scrub() permits whitespace, including newlines, around a
+                # secret delimiter. Preserve that protection across reads.
+                unfinished = _UNFINISHED_SECRET.search(text)
+                pending = text[unfinished.start():] if unfinished else ""
+                if len(pending.encode("utf-8")) > MAX_BENCHMARK_PAYLOAD_BYTES:
+                    raise ValueError("oversized unfinished log credential")
+                clean = text[:unfinished.start()] if unfinished else text
+                written += len(clean.encode("utf-8"))
+                if written > MAX_BENCHMARK_LOG_BYTES:
+                    raise ValueError("oversized retained native benchmark log")
+                output.write(clean)
+            clean = scrub(pending)
+            written += len(clean.encode("utf-8"))
+            if written > MAX_BENCHMARK_LOG_BYTES:
+                raise ValueError("oversized retained native benchmark log")
+            output.write(clean)
+        temporary.replace(target)
+    except (OSError, ValueError):
+        temporary.unlink(missing_ok=True)
+        target.unlink(missing_ok=True)  # A failed copy cannot leave prior successful evidence.
+        raise
+
+
 def _intelligence_benchmark(files: list[Path]) -> dict:
     measurements = []
     errors = []
     for path in sorted({report.parent / "logs/latest.log" for report in files}):
         try:
-            if path.stat().st_size > 16 * 1024 * 1024:
-                raise ValueError("oversized native log")
-            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            for line in _benchmark_log_lines(path):
                 if INTELLIGENCE_BENCHMARK_MARKER not in line:
                     continue
-                payload = line.split(INTELLIGENCE_BENCHMARK_MARKER, 1)[1]
-                if len(payload) > 64 * 1024:
+                payload = line.split(INTELLIGENCE_BENCHMARK_MARKER, 1)[1].rstrip("\r\n")
+                if len(payload.encode("utf-8")) > MAX_BENCHMARK_PAYLOAD_BYTES:
                     raise ValueError("oversized intelligence benchmark")
                 measurements.append(json.loads(payload))
+                if len(measurements) > 1:
+                    break  # Already invalid; retain no unbounded list of duplicates.
         except (OSError, ValueError) as error:
             errors.append("Cannot read native intelligence benchmark: " + type(error).__name__)
     if len(measurements) != 1:
@@ -278,21 +338,41 @@ def collect(root: Path) -> dict:
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
         files.extend((build / "gametest-world" / directory).glob(pattern))
         files.extend((build / "gametest-without-society" / directory).glob(pattern))
+    benchmarks = result["society_coverage"].get("monster_intelligence_benchmarks", {})
+    benchmark_profiles = (("full", "gametest-world"), ("without_optional_society", "gametest-without-society"))
+    benchmark_logs = {build / folder / "logs/latest.log" for profile, folder in benchmark_profiles
+                      if profile in benchmarks.get("profiles", {})}
     for source in files:
-        if source.stat().st_size <= 16 * 1024 * 1024:
+        if source not in benchmark_logs and source.stat().st_size <= MAX_REPORT_BYTES:
             relative = source.relative_to(build)
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
-    # Keep compact original failure observations even when the complete native
-    # log exceeds the unchanged whole-log bound. This separate transcript never
+    # Keep compact original failure observations even when a complete native
+    # log cannot be retained. This separate transcript never
     # supplies or replaces XML, custody receipts, or any acceptance result.
     for profile, folder in (("full", "gametest-world"), ("without-society", "gametest-without-society"),
                             ("npc-aegis", "gametest-npc-aegis-acquisition")):
         retain_native_observations(build / folder / "logs/latest.log", output / "native-observations", profile, root=root)
     # Keep measurements from the two native profiles distinct. Packaging re-reads
     # their copied logs through society_coverage; counts alone cannot certify them.
-    benchmarks = result["society_coverage"].get("monster_intelligence_benchmarks", {})
+    for profile, folder in benchmark_profiles:
+        report = benchmarks.get("profiles", {}).get(profile)
+        if report is None:
+            continue  # Incidental logs retain the original 16-MiB policy.
+        source = build / folder / "logs/latest.log"
+        target = output / folder / "logs/latest.log"
+        try:
+            _retain_benchmark_log(source, target)
+            if report is not None and _intelligence_benchmark([target.parent.parent / "gametest-results.xml"]) != report:
+                raise ValueError("retained benchmark differs from the current source measurement")
+        except (OSError, ValueError) as error:
+            target.unlink(missing_ok=True)
+            if report is not None:
+                report.update(status="fail", measurement=None)
+                report["errors"].append("Cannot retain complete native benchmark log: " + type(error).__name__)
+                benchmarks["status"] = "fail"
+                result["society_coverage"]["status"] = "fail"
     for profile, report in benchmarks.get("profiles", {}).items():
         target = output / ("intelligence-benchmark-" + profile + ".json")
         if report["status"] == "pass":
@@ -303,7 +383,7 @@ def collect(root: Path) -> dict:
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"
-    if native_log.is_file() and native_log.stat().st_size <= 16 * 1024 * 1024:
+    if native_log.is_file() and native_log.stat().st_size <= MAX_REPORT_BYTES:
         for line in native_log.read_text(encoding="utf-8", errors="replace").splitlines():
             if "HG_POPULATION_BENCH " not in line:
                 continue

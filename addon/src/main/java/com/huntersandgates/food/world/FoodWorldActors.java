@@ -116,6 +116,71 @@ public final class FoodWorldActors {
         return tick - tag.getLong(LAST_PROGRESS) > 200 ? Status.BLOCKED : Status.MOVING;
     }
 
+    /** Conservative local Citylife handoff only. Long-distance freight must
+     * use a separately admitted route; this helper never spawns or relocates
+     * a body and never credits an unloaded arrival. */
+    public static final int MAX_CITY_WALK=24;
+    public static final double CITY_ARRIVAL_RADIUS=1.4;
+    public static Status moveCityCourier(ServerLevel level,UUID actorId,String sourceBusiness,BlockPos destination){
+        requireThread(level);
+        if(actorId==null||sourceBusiness==null||destination==null)return Status.MISSING;
+        Entity entity=level.getEntity(actorId);
+        if(entity==null)return level.hasChunkAt(destination)?Status.MISSING:Status.UNLOADED;
+        if(!(entity instanceof Villager actor)||!isFoodActor(actor)||!sourceBusiness.equals(businessId(actor))
+                ||!"DRIVER".equals(role(actor)))return Status.FOREIGN;
+        if(!actor.isAlive())return Status.DEAD;
+        if(actor.isPassenger()||actor.isNoAi())return holdCityCourier(level,actorId,sourceBusiness,Status.BLOCKED);
+        Vec3 target=Vec3.atBottomCenterOf(destination);
+        if(actor.distanceToSqr(target)>MAX_CITY_WALK*MAX_CITY_WALK)
+            return holdCityCourier(level,actorId,sourceBusiness,Status.BLOCKED);
+        if(!citySearchLoaded(level,actor,destination))return holdCityCourier(level,actorId,sourceBusiness,Status.UNLOADED);
+        if(!FoodDistrictBuilder.walkable(level,destination)||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),target))
+            return holdCityCourier(level,actorId,sourceBusiness,Status.BLOCKED);
+        return move(level,actorId,destination,CITY_ARRIVAL_RADIUS);
+    }
+
+    /** Read-only admission preflight: the original living driver is at the
+     * source dock, not returning from a prior job or using another vehicle.
+     * Endpoint and chunk checks are not proof of a complete navigable path. */
+    public static boolean cityCourierAtDock(ServerLevel level,UUID id,String sourceBusiness,BlockPos dock,BlockPos destination){
+        requireThread(level);
+        if(id==null||sourceBusiness==null||dock==null||destination==null)return false;
+        var actor=loaded(level,id);
+        return actor!=null&&actor.isAlive()&&!actor.isPassenger()&&!actor.isNoAi()
+                &&sourceBusiness.equals(businessId(actor))&&"DRIVER".equals(role(actor))
+                &&!actor.getBrain().isActive(Activity.PANIC)
+                &&actor.distanceToSqr(Vec3.atBottomCenterOf(dock))<=CITY_ARRIVAL_RADIUS*CITY_ARRIVAL_RADIUS
+                &&actor.distanceToSqr(Vec3.atBottomCenterOf(destination))<=MAX_CITY_WALK*MAX_CITY_WALK
+                &&citySearchLoaded(level,actor,destination)&&FoodDistrictBuilder.walkable(level,dock)
+                &&FoodDistrictBuilder.walkable(level,destination);
+    }
+
+    private static boolean citySearchLoaded(ServerLevel level,Villager actor,BlockPos destination){
+        // Native follow range is 32; require the surrounding search region
+        // to be present, rather than issuing a path into absent chunks.
+        int minX=Math.min(actor.getBlockX()-40,destination.getX()-8),maxX=Math.max(actor.getBlockX()+40,destination.getX()+8);
+        int minZ=Math.min(actor.getBlockZ()-40,destination.getZ()-8),maxZ=Math.max(actor.getBlockZ()+40,destination.getZ()+8);
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)
+            for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
+                if(level.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
+    }
+
+    /** Only the original authenticated courier's navigation may be held.
+     * Panic retains its own escape target and a passenger stays with transit. */
+    public static Status holdCityCourier(ServerLevel level,UUID actorId,String sourceBusiness,Status reason){
+        requireThread(level);
+        if(actorId==null||sourceBusiness==null)return reason;
+        var actor=loaded(level,actorId);
+        if(actor!=null&&actor.isAlive()&&!actor.isPassenger()
+                &&sourceBusiness.equals(businessId(actor))&&"DRIVER".equals(role(actor))
+                &&!actor.getBrain().isActive(Activity.PANIC)){
+            actor.getNavigation().stop();actor.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+            actor.getBrain().eraseMemory(MemoryModuleType.PATH);
+        }
+        return reason;
+    }
+
     /** Routes long cross-district walks along the actual connected front/left service lanes in <=10-block legs. */
     public static Status moveAlongDistrict(ServerLevel level, UUID actorId, FoodDistrictPlan plan, BlockPos destination, double radius) {
         requireThread(level);

@@ -96,6 +96,12 @@ public final class CityWorldProvider implements CityGenerationProvider {
         // MallLot, generic buildings and schematic lots are not this capability.
         return lot!=null&&!lot.road()&&lot.nativeType().equals("ParkingLot")&&lot.schematic().isEmpty();
     }
+    @Override public boolean nativeStorefrontLot(Lot lot){
+        // The pinned StoreBuildingLot owns one classified shop per chunk,
+        // including connected buildings. Mall slices are not individual shops.
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("StoreBuildingLot")
+                &&lot.schematic().isEmpty()&&lot.retail().isPresent();
+    }
     @Override public Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot){
         if(!supports(level))return state->false;
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
@@ -195,6 +201,7 @@ public final class CityWorldProvider implements CityGenerationProvider {
         String identity=prefix+"/lot/"+c.x+"/"+c.z;
         // District identity follows the native ten-chunk platmap, including negative coordinates.
         String district=prefix+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
-        return Optional.of(new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),streetLevel,nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName())));
+        var retail=Optional.ofNullable(nativeLot.shop()).map(shop->new Retail(shop.scale().name(),shop.trade().name()));
+        return Optional.of(new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),streetLevel,nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName()),retail));
     }
 }

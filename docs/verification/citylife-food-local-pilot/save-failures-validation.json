@@ -1,0 +1,1068 @@
+{
+  "schema": 1,
+  "scope": "Original native Food and Society owners in isolated storage; declared mapping and arrival; actual POSIX temporary-file creation denial, two failed writes and normal retry; no physical travel, process restart, interrupted-write or power-loss qualification",
+  "base_commit": "60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+  "source_attribution": {
+    "mode": "working_tree_diagnostic",
+    "native_marker": "local",
+    "note": "Native execution precedes publication. Runtime source input hashes and compiled entrypoints bind the run; tooling identities bind the later independent verifier and rejection controls. No future commit is substituted into original reports."
+  },
+  "acceptance_inputs": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodSaveFailureGameTests.java": {
+      "git_blob_sha": "17c9cdd33ca13b178c9534d5dc0fbf54a9ddecc5",
+      "sha256": "64ea266bc64479b9ec5cec42efa76d700a7e924a1300b5321a0efd826c20c2dc"
+    },
+    "tools/verify_city_food_save_failures.py": {
+      "git_blob_sha": "86b2db271ebd2cb8ef5687bb2589cbc8252420e4",
+      "sha256": "9ce78492788a813d01aade3fc832027fdcc681153e2467622f0d94a6d0111f1c"
+    },
+    "tests/test_city_food_save_failures.py": {
+      "git_blob_sha": "40257ea85b0591e1e746f5dcfdd573aea142ea55",
+      "sha256": "5b9d4f2a0e99dcb26f220d0ad526204a8aebd08803f105f64f3b6df29f7a5f65"
+    },
+    ".github/workflows/food-economy.yml": {
+      "git_blob_sha": "f78892f2ae4fea2592312846351e6a473ca70e38",
+      "sha256": "7e100c001ddbe73aa9b703f9b9f880bcd00b18a949acb75f5b5103977f8c28f9"
+    }
+  },
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "java": "21.0.13.1+2-LTS",
+    "os": "Linux",
+    "filesystem": "ext4",
+    "provider": "sun.nio.fs.LinuxFileSystemProvider",
+    "profile": "pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz",
+    "source_input_count": 3410,
+    "source_input_manifest_sha256": "1825d00374ea967915161fe01a08fd8ae8ea4ac737207829475029a8a0daa5e4",
+    "compiled_entrypoints": {
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz/com/huntersandgates/test/NativeSocietyCityFoodSaveFailureGameTests$Phase.class": "47591bf487485bc8729d52e7cc45f2be2dc7071f159275276ec4e43b804ee0a5",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz/com/huntersandgates/test/NativeSocietyCityFoodSaveFailureGameTests.class": "80b85fe19f70d81e268a8027a4339bfb9ec6b1719d34827e49857a5939f845f7",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz/com/huntersandgates/test/NativeSocietyCityFoodSaveFailureGameTests$NativeFailureObserver.class": "7636e78d7757156939e057abc57937ed792d8605924655e348ecd80813e3038d",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz/com/huntersandgates/test/NativeSocietyCityFoodSaveFailureGameTests$Fixture.class": "78b67b1f10d3014a96954a3c293c0441272b3ac0906057e26dba6a6735370491",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz/com/huntersandgates/test/NativeSocietyCityFoodSaveFailureGameTests$Fixture$1.class": "109bcdd8f3b6bd2ae358035202920027f2dbf001a237103233628d256c6fa7cb"
+    },
+    "process_id": 137
+  },
+  "native_execution": {
+    "gradle_args": [
+      ":runGameTestServer",
+      "-PfullPackRuntime=true",
+      "-PcurrencyBackend=builtin",
+      "-PgameTestFilter=^huntersgates:city_food_save_failure_(reservation|ready|receiver|ack)$",
+      "--no-daemon",
+      "--max-workers=2",
+      "--console=plain"
+    ],
+    "java_tool_options": "-Dhuntersgates.cityFoodSaveFailures=true -Xmx1536m -XX:ActiveProcessorCount=2",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "cases": [
+      {
+        "name": "huntersgates:city_food_save_failure_reservation",
+        "class": "huntersgates:empty"
+      },
+      {
+        "name": "huntersgates:city_food_save_failure_ready",
+        "class": "huntersgates:empty"
+      },
+      {
+        "name": "huntersgates:city_food_save_failure_receiver",
+        "class": "huntersgates:empty"
+      },
+      {
+        "name": "huntersgates:city_food_save_failure_ack",
+        "class": "huntersgates:empty"
+      }
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_sha256": "ff5806b2039f7f3cc38a5e6c676fe379eedd35cb2e60850d0641365a36611267",
+    "log_sha256": "ad47f7c2e94f4167bff3ffa01e68c12b25a02ff8cc6c93bd63c81dc29297d275"
+  },
+  "native_reports": {
+    "reservation": {
+      "file": "save-failures-native-reservation.json",
+      "sha256": "bfa4df84af68fb61a626e7f756f0721e76738b12ab073f20e00933e83410c8d1"
+    },
+    "ready": {
+      "file": "save-failures-native-ready.json",
+      "sha256": "96a95f4f44b1cbae2c08c1ab6a47a19ad4af8a19e807fb4d59b393b65dcae28d"
+    },
+    "receiver": {
+      "file": "save-failures-native-receiver.json",
+      "sha256": "ddb5cda3719068afd727c7082ca7672bf0c26179a03c752fecc16b3cd730fb92"
+    },
+    "ack": {
+      "file": "save-failures-native-ack.json",
+      "sha256": "b8b233e4e54d62634b00c044f112e1f7bbc5e28283966bed0f8f93f4087ce662"
+    }
+  },
+  "independent_verification": {
+    "schema": 1,
+    "status": "passed",
+    "scope": "Original native Food and Society owners in isolated storage; declared mapping and arrival; actual POSIX temporary-file creation denial, two failed writes and normal retry; no physical travel, process restart, interrupted-write or power-loss qualification",
+    "source_sha": "local",
+    "required_source": null,
+    "source_attribution": "native_report_marker_only",
+    "native_cases": 4,
+    "failed_native_writes": 8,
+    "decoded_owner_snapshots": 48,
+    "xml_sha256": "ff5806b2039f7f3cc38a5e6c676fe379eedd35cb2e60850d0641365a36611267",
+    "phases": [
+      {
+        "phase": "reservation",
+        "status": "passed",
+        "run": "4b784676-9813-4334-b2dc-2dd04df821ce",
+        "driver": "0d3ea3d7-5a0c-439b-92ef-e8836200b2dd",
+        "source_sha": "local",
+        "process_id": 137,
+        "os": "Linux",
+        "java": "21.0.13.1+2-LTS",
+        "file_store": {
+          "type": "ext4",
+          "name": "/dev/vdb"
+        },
+        "filesystem_provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "target_owner": "food",
+        "result_sha256": "bfa4df84af68fb61a626e7f756f0721e76738b12ab073f20e00933e83410c8d1",
+        "failed_native_writes": 2,
+        "snapshot_sha256": {
+          "baseline": {
+            "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "3a30ea2eeebaedace12886a11fee6a29f6c5abe81c0bfcbb3bbd6af1755e3589",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "before": {
+            "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "3a30ea2eeebaedace12886a11fee6a29f6c5abe81c0bfcbb3bbd6af1755e3589",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "failed": {
+            "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "repeated": {
+            "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "retried": {
+            "food.dat": "19d43a53dc5e6cdc88466ea7703d90923dcc065d5524229b735645660bb0cc3e",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "completed": {
+            "food.dat": "4a24f6def825040413451b7249f7af1d8c320736ca8faff84af828b6616a279d",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "92c7623c383d2483a69efa34486790488efa6a0a281d6553639d7a2a896791a9",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          }
+        },
+        "completed": {
+          "source_state": "RETIRED",
+          "receiver_state": "APPLIED",
+          "source_stock": 8,
+          "receiver_stock": 24,
+          "source_balance": 1030,
+          "driver_balance": 102,
+          "shop_cash": 4968,
+          "food_total_money": 1132,
+          "city_total_money": 999968,
+          "external_outflow": 32,
+          "completed_deliveries": 1,
+          "shipment_count": 0,
+          "pending_manifest": null,
+          "latest_ack": {
+            "shipment_id": "shipment:1",
+            "sequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "commodity": "minecraft:bread",
+            "quantity": 8,
+            "payment": 32,
+            "position": {
+              "dimension": "minecraft:overworld",
+              "x": 10,
+              "y": 64,
+              "z": 0
+            }
+          },
+          "receiver_receipt": {
+            "shipmentSequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "good": "BREAD",
+            "quantity": 8,
+            "payment": 32
+          },
+          "pending_receiver_payment": 0,
+          "accounted_money": 1001100,
+          "accounted_bread": 32
+        }
+      },
+      {
+        "phase": "ready",
+        "status": "passed",
+        "run": "124211b8-f32b-4ef5-a9c0-a394e572579d",
+        "driver": "209d700c-fdd3-4f0c-8799-b718534e4e9f",
+        "source_sha": "local",
+        "process_id": 137,
+        "os": "Linux",
+        "java": "21.0.13.1+2-LTS",
+        "file_store": {
+          "type": "ext4",
+          "name": "/dev/vdb"
+        },
+        "filesystem_provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "target_owner": "food",
+        "result_sha256": "96a95f4f44b1cbae2c08c1ab6a47a19ad4af8a19e807fb4d59b393b65dcae28d",
+        "failed_native_writes": 2,
+        "snapshot_sha256": {
+          "baseline": {
+            "food.dat": "c34bd7eb1f64edeef9da6a7f0e69121105fb6d7919ad2699ff3e21a76506ea6a",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "263c9dccda575a87f43b63e789bdf3f9f73e5f7a168ad34bb408a1e3df12541e",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "before": {
+            "food.dat": "4d16148ce556d44051ebb19cc3104745dd5df38fa98259cf2567911a22a9f693",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "failed": {
+            "food.dat": "4d16148ce556d44051ebb19cc3104745dd5df38fa98259cf2567911a22a9f693",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "repeated": {
+            "food.dat": "4d16148ce556d44051ebb19cc3104745dd5df38fa98259cf2567911a22a9f693",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "retried": {
+            "food.dat": "e63dbc1240bad0b070e9650f70594c4664c8ce9ef420858476e4a9be87f525d7",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "completed": {
+            "food.dat": "0f5a7f7735b6244f1db21f76f5ec29f4a6c4c5bacabd1266fcb939c4ccc5339d",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "b01a3dcb9387a00bdcb555f0b7b4b791cdcd37547649b21eed071d93691d943f",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          }
+        },
+        "completed": {
+          "source_state": "RETIRED",
+          "receiver_state": "APPLIED",
+          "source_stock": 8,
+          "receiver_stock": 24,
+          "source_balance": 1030,
+          "driver_balance": 102,
+          "shop_cash": 4968,
+          "food_total_money": 1132,
+          "city_total_money": 999968,
+          "external_outflow": 32,
+          "completed_deliveries": 1,
+          "shipment_count": 0,
+          "pending_manifest": null,
+          "latest_ack": {
+            "shipment_id": "shipment:1",
+            "sequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "commodity": "minecraft:bread",
+            "quantity": 8,
+            "payment": 32,
+            "position": {
+              "dimension": "minecraft:overworld",
+              "x": 10,
+              "y": 64,
+              "z": 0
+            }
+          },
+          "receiver_receipt": {
+            "shipmentSequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "good": "BREAD",
+            "quantity": 8,
+            "payment": 32
+          },
+          "pending_receiver_payment": 0,
+          "accounted_money": 1001100,
+          "accounted_bread": 32
+        }
+      },
+      {
+        "phase": "receiver",
+        "status": "passed",
+        "run": "25ec466c-b0db-406b-9e00-a4f4ae0e6f96",
+        "driver": "2035e636-7159-4075-b438-5fc4e17ff82d",
+        "source_sha": "local",
+        "process_id": 137,
+        "os": "Linux",
+        "java": "21.0.13.1+2-LTS",
+        "file_store": {
+          "type": "ext4",
+          "name": "/dev/vdb"
+        },
+        "filesystem_provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "target_owner": "society",
+        "result_sha256": "ddb5cda3719068afd727c7082ca7672bf0c26179a03c752fecc16b3cd730fb92",
+        "failed_native_writes": 2,
+        "snapshot_sha256": {
+          "baseline": {
+            "food.dat": "8fd97fc633d0f8e4e7bb5ad3b250e83e2df6c8c64a820c7f1855d7b443b6680c",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "aa581c8563a00ebf71e7de476e1c45da162395b749a0b92e6f9bf964fe17830f",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "before": {
+            "food.dat": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "failed": {
+            "food.dat": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "repeated": {
+            "food.dat": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "retried": {
+            "food.dat": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "completed": {
+            "food.dat": "0c71a07f26af3fc6d056d44d697bd5e43bf635708b5fb295180b01a03b5d19ed",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "9b0c769fadd4ef1f2c5180a6c2e65c3d146d671714d2037ff30af3bcfd35ad51",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          }
+        },
+        "completed": {
+          "source_state": "RETIRED",
+          "receiver_state": "APPLIED",
+          "source_stock": 8,
+          "receiver_stock": 24,
+          "source_balance": 1030,
+          "driver_balance": 102,
+          "shop_cash": 4968,
+          "food_total_money": 1132,
+          "city_total_money": 999968,
+          "external_outflow": 32,
+          "completed_deliveries": 1,
+          "shipment_count": 0,
+          "pending_manifest": null,
+          "latest_ack": {
+            "shipment_id": "shipment:1",
+            "sequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "commodity": "minecraft:bread",
+            "quantity": 8,
+            "payment": 32,
+            "position": {
+              "dimension": "minecraft:overworld",
+              "x": 10,
+              "y": 64,
+              "z": 0
+            }
+          },
+          "receiver_receipt": {
+            "shipmentSequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "good": "BREAD",
+            "quantity": 8,
+            "payment": 32
+          },
+          "pending_receiver_payment": 0,
+          "accounted_money": 1001100,
+          "accounted_bread": 32
+        }
+      },
+      {
+        "phase": "ack",
+        "status": "passed",
+        "run": "971a4664-7218-4bbc-9907-236d59df2d04",
+        "driver": "ff14fc16-b336-46e2-b2ea-16605b25f887",
+        "source_sha": "local",
+        "process_id": 137,
+        "os": "Linux",
+        "java": "21.0.13.1+2-LTS",
+        "file_store": {
+          "type": "ext4",
+          "name": "/dev/vdb"
+        },
+        "filesystem_provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "target_owner": "food",
+        "result_sha256": "b8b233e4e54d62634b00c044f112e1f7bbc5e28283966bed0f8f93f4087ce662",
+        "failed_native_writes": 2,
+        "snapshot_sha256": {
+          "baseline": {
+            "food.dat": "294b440904ee101fcf401910540c7991737374af5e98ff17a4497af9b992f658",
+            "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+            "live-food.json": "ae33838edf19da1c7bdd796c151bf91345833e50312b98b8fa9e76c50dd55d8e",
+            "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+          },
+          "before": {
+            "food.dat": "39fd7963d97012b74085b909d1eb284a89c200bed56c822ab0e63e90d1071d37",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "f5f4d69a44386e4ba92a76e51cfdb8ed0ef20ebc83a18a7c2605380044f89795",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "failed": {
+            "food.dat": "39fd7963d97012b74085b909d1eb284a89c200bed56c822ab0e63e90d1071d37",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "repeated": {
+            "food.dat": "39fd7963d97012b74085b909d1eb284a89c200bed56c822ab0e63e90d1071d37",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "retried": {
+            "food.dat": "f8361876c01fe70a866e8196ebeecc6593316fc75f597e319801a2b49bbeca8c",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          },
+          "completed": {
+            "food.dat": "f8361876c01fe70a866e8196ebeecc6593316fc75f597e319801a2b49bbeca8c",
+            "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+            "live-food.json": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4",
+            "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+          }
+        },
+        "completed": {
+          "source_state": "RETIRED",
+          "receiver_state": "APPLIED",
+          "source_stock": 8,
+          "receiver_stock": 24,
+          "source_balance": 1030,
+          "driver_balance": 102,
+          "shop_cash": 4968,
+          "food_total_money": 1132,
+          "city_total_money": 999968,
+          "external_outflow": 32,
+          "completed_deliveries": 1,
+          "shipment_count": 0,
+          "pending_manifest": null,
+          "latest_ack": {
+            "shipment_id": "shipment:1",
+            "sequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "commodity": "minecraft:bread",
+            "quantity": 8,
+            "payment": 32,
+            "position": {
+              "dimension": "minecraft:overworld",
+              "x": 10,
+              "y": 64,
+              "z": 0
+            }
+          },
+          "receiver_receipt": {
+            "shipmentSequence": 1,
+            "source": "warehouse",
+            "destination": "f/0/0/shop/0",
+            "good": "BREAD",
+            "quantity": 8,
+            "payment": 32
+          },
+          "pending_receiver_payment": 0,
+          "accounted_money": 1001100,
+          "accounted_bread": 32
+        }
+      }
+    ]
+  },
+  "tooling": {
+    "schema": 1,
+    "test_command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_city_food_save_failures.py",
+      "-v"
+    ],
+    "test_exit_code": 0,
+    "tests_passed": 15,
+    "test_log_sha256": "90191257fd985ca978991471cbf4bdaacccf630d8acb561b53c9bb4ce8c8b1d2",
+    "verification_command": [
+      "python3",
+      "tools/verify_city_food_save_failures.py",
+      "--root",
+      "/workspace/scratch/cityfood-cycle-20261208/verification/city-food-save-failures-attempt-2/city-food-save-failures",
+      "--xml",
+      "/workspace/scratch/cityfood-cycle-20261208/verification/city-food-save-failures-attempt-2/gametest-results.xml",
+      "--require-os",
+      "Linux",
+      "--output",
+      "/workspace/scratch/cityfood-cycle-20261208/verification/city-food-save-failures-attempt-2/independently-verified-final.json"
+    ],
+    "verification_exit_code": 0,
+    "verification_output_sha256": "e5f3e2e721055601096d4b554af7a0ce535df0d38d0470aa63c48b7461cdf8cc",
+    "verification_log_sha256": "e5f3e2e721055601096d4b554af7a0ce535df0d38d0470aa63c48b7461cdf8cc",
+    "verification_unchanged_after_pre_hash_size_bound": true,
+    "source_files": {
+      "tools/verify_city_food_save_failures.py": {
+        "git_blob_sha": "86b2db271ebd2cb8ef5687bb2589cbc8252420e4",
+        "sha256": "9ce78492788a813d01aade3fc832027fdcc681153e2467622f0d94a6d0111f1c"
+      },
+      "tests/test_city_food_save_failures.py": {
+        "git_blob_sha": "40257ea85b0591e1e746f5dcfdd573aea142ea55",
+        "sha256": "5b9d4f2a0e99dcb26f220d0ad526204a8aebd08803f105f64f3b6df29f7a5f65"
+      }
+    },
+    "native_execution_not_repeated": true
+  },
+  "original_evidence_files": {
+    "city-food-save-failures/ack/baseline/food.dat": {
+      "bytes": 2912,
+      "sha256": "294b440904ee101fcf401910540c7991737374af5e98ff17a4497af9b992f658"
+    },
+    "city-food-save-failures/ack/baseline/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/ack/baseline/live-food.json": {
+      "bytes": 20336,
+      "sha256": "ae33838edf19da1c7bdd796c151bf91345833e50312b98b8fa9e76c50dd55d8e"
+    },
+    "city-food-save-failures/ack/baseline/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/ack/before/food.dat": {
+      "bytes": 3072,
+      "sha256": "39fd7963d97012b74085b909d1eb284a89c200bed56c822ab0e63e90d1071d37"
+    },
+    "city-food-save-failures/ack/before/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/ack/before/live-food.json": {
+      "bytes": 20776,
+      "sha256": "f5f4d69a44386e4ba92a76e51cfdb8ed0ef20ebc83a18a7c2605380044f89795"
+    },
+    "city-food-save-failures/ack/before/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ack/completed/food.dat": {
+      "bytes": 3003,
+      "sha256": "f8361876c01fe70a866e8196ebeecc6593316fc75f597e319801a2b49bbeca8c"
+    },
+    "city-food-save-failures/ack/completed/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/ack/completed/live-food.json": {
+      "bytes": 20598,
+      "sha256": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4"
+    },
+    "city-food-save-failures/ack/completed/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ack/failed/food.dat": {
+      "bytes": 3072,
+      "sha256": "39fd7963d97012b74085b909d1eb284a89c200bed56c822ab0e63e90d1071d37"
+    },
+    "city-food-save-failures/ack/failed/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/ack/failed/live-food.json": {
+      "bytes": 20598,
+      "sha256": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4"
+    },
+    "city-food-save-failures/ack/failed/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ack/native-data/huntersgates_food_economy.dat": {
+      "bytes": 3003,
+      "sha256": "f8361876c01fe70a866e8196ebeecc6593316fc75f597e319801a2b49bbeca8c"
+    },
+    "city-food-save-failures/ack/native-data/isolated_city_food_society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ack/native-failure-1.log": {
+      "bytes": 1698,
+      "sha256": "e67e59836696186fba062316aa8b41c326f4f543d1debbd9082af904778efee0"
+    },
+    "city-food-save-failures/ack/native-failure-2.log": {
+      "bytes": 1697,
+      "sha256": "97130920a59c9f020474527102c731a4508baa45b0ad374f1c0c2bb6809cc22b"
+    },
+    "city-food-save-failures/ack/repeated/food.dat": {
+      "bytes": 3072,
+      "sha256": "39fd7963d97012b74085b909d1eb284a89c200bed56c822ab0e63e90d1071d37"
+    },
+    "city-food-save-failures/ack/repeated/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/ack/repeated/live-food.json": {
+      "bytes": 20598,
+      "sha256": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4"
+    },
+    "city-food-save-failures/ack/repeated/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ack/result.json": {
+      "bytes": 25842,
+      "sha256": "b8b233e4e54d62634b00c044f112e1f7bbc5e28283966bed0f8f93f4087ce662"
+    },
+    "city-food-save-failures/ack/retried/food.dat": {
+      "bytes": 3003,
+      "sha256": "f8361876c01fe70a866e8196ebeecc6593316fc75f597e319801a2b49bbeca8c"
+    },
+    "city-food-save-failures/ack/retried/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/ack/retried/live-food.json": {
+      "bytes": 20598,
+      "sha256": "94523b2498c42ff25491d8604edb70da15de4bcdfea37b17d7d8f29c1c49c5d4"
+    },
+    "city-food-save-failures/ack/retried/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ready/baseline/food.dat": {
+      "bytes": 2912,
+      "sha256": "c34bd7eb1f64edeef9da6a7f0e69121105fb6d7919ad2699ff3e21a76506ea6a"
+    },
+    "city-food-save-failures/ready/baseline/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/ready/baseline/live-food.json": {
+      "bytes": 20336,
+      "sha256": "263c9dccda575a87f43b63e789bdf3f9f73e5f7a168ad34bb408a1e3df12541e"
+    },
+    "city-food-save-failures/ready/baseline/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/ready/before/food.dat": {
+      "bytes": 3071,
+      "sha256": "4d16148ce556d44051ebb19cc3104745dd5df38fa98259cf2567911a22a9f693"
+    },
+    "city-food-save-failures/ready/before/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/ready/before/live-food.json": {
+      "bytes": 20776,
+      "sha256": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec"
+    },
+    "city-food-save-failures/ready/before/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/ready/completed/food.dat": {
+      "bytes": 3003,
+      "sha256": "0f5a7f7735b6244f1db21f76f5ec29f4a6c4c5bacabd1266fcb939c4ccc5339d"
+    },
+    "city-food-save-failures/ready/completed/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/ready/completed/live-food.json": {
+      "bytes": 20598,
+      "sha256": "b01a3dcb9387a00bdcb555f0b7b4b791cdcd37547649b21eed071d93691d943f"
+    },
+    "city-food-save-failures/ready/completed/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ready/failed/food.dat": {
+      "bytes": 3071,
+      "sha256": "4d16148ce556d44051ebb19cc3104745dd5df38fa98259cf2567911a22a9f693"
+    },
+    "city-food-save-failures/ready/failed/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/ready/failed/live-food.json": {
+      "bytes": 20776,
+      "sha256": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec"
+    },
+    "city-food-save-failures/ready/failed/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/ready/native-data/huntersgates_food_economy.dat": {
+      "bytes": 3003,
+      "sha256": "0f5a7f7735b6244f1db21f76f5ec29f4a6c4c5bacabd1266fcb939c4ccc5339d"
+    },
+    "city-food-save-failures/ready/native-data/isolated_city_food_society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/ready/native-failure-1.log": {
+      "bytes": 1700,
+      "sha256": "601d393fd92d4d455c1f39c1f459810a84742e0153b4822efc2aa7f005147893"
+    },
+    "city-food-save-failures/ready/native-failure-2.log": {
+      "bytes": 1699,
+      "sha256": "0b64cada3281c6b6ddee8a2c298a97c2eb16b3f379957d3569c349f10a70f6b1"
+    },
+    "city-food-save-failures/ready/repeated/food.dat": {
+      "bytes": 3071,
+      "sha256": "4d16148ce556d44051ebb19cc3104745dd5df38fa98259cf2567911a22a9f693"
+    },
+    "city-food-save-failures/ready/repeated/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/ready/repeated/live-food.json": {
+      "bytes": 20776,
+      "sha256": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec"
+    },
+    "city-food-save-failures/ready/repeated/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/ready/result.json": {
+      "bytes": 24361,
+      "sha256": "96a95f4f44b1cbae2c08c1ab6a47a19ad4af8a19e807fb4d59b393b65dcae28d"
+    },
+    "city-food-save-failures/ready/retried/food.dat": {
+      "bytes": 3072,
+      "sha256": "e63dbc1240bad0b070e9650f70594c4664c8ce9ef420858476e4a9be87f525d7"
+    },
+    "city-food-save-failures/ready/retried/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/ready/retried/live-food.json": {
+      "bytes": 20776,
+      "sha256": "12d4b2708a19b7619349ebab7912482d5117ccc887dff72fa73ca95be21f20ec"
+    },
+    "city-food-save-failures/ready/retried/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/receiver/baseline/food.dat": {
+      "bytes": 2913,
+      "sha256": "8fd97fc633d0f8e4e7bb5ad3b250e83e2df6c8c64a820c7f1855d7b443b6680c"
+    },
+    "city-food-save-failures/receiver/baseline/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/receiver/baseline/live-food.json": {
+      "bytes": 20336,
+      "sha256": "aa581c8563a00ebf71e7de476e1c45da162395b749a0b92e6f9bf964fe17830f"
+    },
+    "city-food-save-failures/receiver/baseline/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/receiver/before/food.dat": {
+      "bytes": 3072,
+      "sha256": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59"
+    },
+    "city-food-save-failures/receiver/before/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/receiver/before/live-food.json": {
+      "bytes": 20776,
+      "sha256": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5"
+    },
+    "city-food-save-failures/receiver/before/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/receiver/completed/food.dat": {
+      "bytes": 3003,
+      "sha256": "0c71a07f26af3fc6d056d44d697bd5e43bf635708b5fb295180b01a03b5d19ed"
+    },
+    "city-food-save-failures/receiver/completed/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/receiver/completed/live-food.json": {
+      "bytes": 20598,
+      "sha256": "9b0c769fadd4ef1f2c5180a6c2e65c3d146d671714d2037ff30af3bcfd35ad51"
+    },
+    "city-food-save-failures/receiver/completed/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/receiver/failed/food.dat": {
+      "bytes": 3072,
+      "sha256": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59"
+    },
+    "city-food-save-failures/receiver/failed/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/receiver/failed/live-food.json": {
+      "bytes": 20776,
+      "sha256": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5"
+    },
+    "city-food-save-failures/receiver/failed/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/receiver/native-data/huntersgates_food_economy.dat": {
+      "bytes": 3003,
+      "sha256": "0c71a07f26af3fc6d056d44d697bd5e43bf635708b5fb295180b01a03b5d19ed"
+    },
+    "city-food-save-failures/receiver/native-data/isolated_city_food_society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/receiver/native-failure-1.log": {
+      "bytes": 3794,
+      "sha256": "27345a3492623e1e7dc1b235ca43fe6f4d5f5ebdb843aeb805d56465a651ce7a"
+    },
+    "city-food-save-failures/receiver/native-failure-2.log": {
+      "bytes": 3794,
+      "sha256": "c7cf4127d4528f4dc87cf4eac7a3d9b953462c520af3a558e92d853b1145b05f"
+    },
+    "city-food-save-failures/receiver/repeated/food.dat": {
+      "bytes": 3072,
+      "sha256": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59"
+    },
+    "city-food-save-failures/receiver/repeated/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/receiver/repeated/live-food.json": {
+      "bytes": 20776,
+      "sha256": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5"
+    },
+    "city-food-save-failures/receiver/repeated/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/receiver/result.json": {
+      "bytes": 29545,
+      "sha256": "ddb5cda3719068afd727c7082ca7672bf0c26179a03c752fecc16b3cd730fb92"
+    },
+    "city-food-save-failures/receiver/retried/food.dat": {
+      "bytes": 3072,
+      "sha256": "999a9c6113e27228981bf386b07bd4b34cc2f6ffa724c6eea09aca4140a13b59"
+    },
+    "city-food-save-failures/receiver/retried/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/receiver/retried/live-food.json": {
+      "bytes": 20776,
+      "sha256": "723fcbce6e9e9e39c7fe2fd51c85da39c176ec082387233f70f303b5553ac5e5"
+    },
+    "city-food-save-failures/receiver/retried/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/reservation/baseline/food.dat": {
+      "bytes": 2911,
+      "sha256": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b"
+    },
+    "city-food-save-failures/reservation/baseline/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/reservation/baseline/live-food.json": {
+      "bytes": 20336,
+      "sha256": "3a30ea2eeebaedace12886a11fee6a29f6c5abe81c0bfcbb3bbd6af1755e3589"
+    },
+    "city-food-save-failures/reservation/baseline/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/reservation/before/food.dat": {
+      "bytes": 2911,
+      "sha256": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b"
+    },
+    "city-food-save-failures/reservation/before/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/reservation/before/live-food.json": {
+      "bytes": 20336,
+      "sha256": "3a30ea2eeebaedace12886a11fee6a29f6c5abe81c0bfcbb3bbd6af1755e3589"
+    },
+    "city-food-save-failures/reservation/before/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/reservation/completed/food.dat": {
+      "bytes": 3002,
+      "sha256": "4a24f6def825040413451b7249f7af1d8c320736ca8faff84af828b6616a279d"
+    },
+    "city-food-save-failures/reservation/completed/live-city.json": {
+      "bytes": 1149,
+      "sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+    },
+    "city-food-save-failures/reservation/completed/live-food.json": {
+      "bytes": 20598,
+      "sha256": "92c7623c383d2483a69efa34486790488efa6a0a281d6553639d7a2a896791a9"
+    },
+    "city-food-save-failures/reservation/completed/society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/reservation/failed/food.dat": {
+      "bytes": 2911,
+      "sha256": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b"
+    },
+    "city-food-save-failures/reservation/failed/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/reservation/failed/live-food.json": {
+      "bytes": 20795,
+      "sha256": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda"
+    },
+    "city-food-save-failures/reservation/failed/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/reservation/native-data/huntersgates_food_economy.dat": {
+      "bytes": 3002,
+      "sha256": "4a24f6def825040413451b7249f7af1d8c320736ca8faff84af828b6616a279d"
+    },
+    "city-food-save-failures/reservation/native-data/isolated_city_food_society.dat": {
+      "bytes": 1744,
+      "sha256": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "city-food-save-failures/reservation/native-failure-1.log": {
+      "bytes": 1705,
+      "sha256": "454749d878e355380446f0c09bcf1d2c5002d630118598e270e23f0863388433"
+    },
+    "city-food-save-failures/reservation/native-failure-2.log": {
+      "bytes": 1705,
+      "sha256": "3aacb698d63088ffa3cdacc4376d937e6fe99ed035572423d46b8146ae7f0903"
+    },
+    "city-food-save-failures/reservation/repeated/food.dat": {
+      "bytes": 2911,
+      "sha256": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b"
+    },
+    "city-food-save-failures/reservation/repeated/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/reservation/repeated/live-food.json": {
+      "bytes": 20795,
+      "sha256": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda"
+    },
+    "city-food-save-failures/reservation/repeated/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "city-food-save-failures/reservation/result.json": {
+      "bytes": 22896,
+      "sha256": "bfa4df84af68fb61a626e7f756f0721e76738b12ab073f20e00933e83410c8d1"
+    },
+    "city-food-save-failures/reservation/retried/food.dat": {
+      "bytes": 3070,
+      "sha256": "19d43a53dc5e6cdc88466ea7703d90923dcc065d5524229b735645660bb0cc3e"
+    },
+    "city-food-save-failures/reservation/retried/live-city.json": {
+      "bytes": 1017,
+      "sha256": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+    },
+    "city-food-save-failures/reservation/retried/live-food.json": {
+      "bytes": 20795,
+      "sha256": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda"
+    },
+    "city-food-save-failures/reservation/retried/society.dat": {
+      "bytes": 1682,
+      "sha256": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "gametest-results.xml": {
+      "bytes": 580,
+      "sha256": "ff5806b2039f7f3cc38a5e6c676fe379eedd35cb2e60850d0641365a36611267"
+    },
+    "independent-verification-final.log": {
+      "bytes": 17581,
+      "sha256": "e5f3e2e721055601096d4b554af7a0ce535df0d38d0470aa63c48b7461cdf8cc"
+    },
+    "independently-verified-final.json": {
+      "bytes": 17581,
+      "sha256": "e5f3e2e721055601096d4b554af7a0ce535df0d38d0470aa63c48b7461cdf8cc"
+    },
+    "independently-verified.json": {
+      "bytes": 17581,
+      "sha256": "e5f3e2e721055601096d4b554af7a0ce535df0d38d0470aa63c48b7461cdf8cc"
+    },
+    "native-gradle.log": {
+      "bytes": 86616,
+      "sha256": "ad47f7c2e94f4167bff3ffa01e68c12b25a02ff8cc6c93bd63c81dc29297d275"
+    },
+    "native-source-inputs.json": {
+      "bytes": 529358,
+      "sha256": "1825d00374ea967915161fe01a08fd8ae8ea4ac737207829475029a8a0daa5e4"
+    },
+    "negative-tests.log": {
+      "bytes": 2859,
+      "sha256": "90191257fd985ca978991471cbf4bdaacccf630d8acb561b53c9bb4ce8c8b1d2"
+    },
+    "run-record.json": {
+      "bytes": 4187,
+      "sha256": "8e86d7f9bcd5875012a88f10daceeeef00e1d5cdd459f2504ed3dfd5d2ef829d"
+    },
+    "tooling-record.json": {
+      "bytes": 1616,
+      "sha256": "3521deab415a475ba9cf2f172218b0b4b9fd5b948495e1c737f188fe615d6612"
+    }
+  },
+  "earlier_attempt": {
+    "result": "Four setup failures before any failure injection",
+    "cause": "The initial fixture expected source1000/driver100 after tick0, but original saved primaries contain the normal2-Credit startup wage: source998/driver102 and paidUntil1200. The test expectation was corrected; original wage behavior was preserved.",
+    "native_source_blob": "ba4a96e366690b31dc5afa93a7b9eeb8409f3b32",
+    "run_record_sha256": "8df1e2eb13fa0e96f7d867f1b36e64efebe8f09d33dcaa86dd7a8f542e65b47f",
+    "native_log_sha256": "3729ac7d9944e7207bacd982cc8389d73b7b745a1bd8f5d276925d7f9df3a7d5",
+    "xml_sha256": "bc77a989d415a172f20d0f8db3ad455c88a292b7f0f803dc8a9615078785ad02",
+    "source_input_manifest_sha256": "437a5166c0e9edb99a9f698326117aa9440d8910b6a3a882a78abf0911746fa5",
+    "permissions_restored_all_cases": true
+  },
+  "qualification_limits": [
+    "Real temporary-file creation denial on Linux/ext4, not an interrupted write or power loss.",
+    "Original native owners and adapter calls in isolated storage; mapping and arrival are declared.",
+    "Running-process retry, not process interruption during a failed write.",
+    "READY repair retains its existing operational-route requirement; reservation, accepted receiver and ACK repair also execute while closed.",
+    "No naturally generated retail, full-district placement, regional freight, bank/Windows provider or performance qualification.",
+    "The opt-in cases and exact-source CI job are new; previous committed restart CI is recorded separately."
+  ]
+}

@@ -30,6 +30,7 @@ public final class SaveCheckpointGuard {
     /** The named physical dependents are only created by the full modern-world owner. */
     public static boolean hasModernDependents(Path dataDirectory) {
         return List.of("huntersgates_infrastructure", "huntersgates_road_construction",
+                "huntersgates_native_storefronts",
                 "huntersgates_rail_infrastructure", "huntersgates_waterway_survey",
                 "huntersgates_modern_generation_quarantine").stream()
                 .anyMatch(name -> mayHaveCheckpoint(dataDirectory, name));

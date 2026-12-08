@@ -1,0 +1,860 @@
+{
+  "schema": 1,
+  "scope": "Published-source CI for the original single commissioned complete-checkpoint restart; no qualification for later save-failure additions.",
+  "snapshot_utc": "2026-12-08T16:22:21Z",
+  "published_head": "60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+  "tested_pr_merge": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+  "published_head_to_tested_merge": {
+    "repository_full_name": "anjo7778/Hunters-and-Gates",
+    "base": "60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+    "head": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/commits/60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/60c6eb788c10548dd23f230586fdbd39e3a3d96e"
+    },
+    "merge_base_commit": {
+      "sha": "60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/commits/60c6eb788c10548dd23f230586fdbd39e3a3d96e",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/60c6eb788c10548dd23f230586fdbd39e3a3d96e"
+    },
+    "files": []
+  },
+  "tested_source_changes": {
+    ".github/workflows/food-economy.yml": {
+      "published_git_blob": "4756d7b5011403a74e20e8a693dd8c9a4d54fd58",
+      "sha256": "7fabfe75575c7c526633754c7f42b41d3c6cf95fff2c880bf72f630d06f80117",
+      "matches_ci_prepared_source": true
+    },
+    "addon/build.gradle": {
+      "published_git_blob": "53539c7a51bb6086b7a9a863534ab81805c37d63",
+      "sha256": "5b204499814365da4062aaca6416feb9a7b582e749a56fc38b435a3d9a748088",
+      "matches_ci_prepared_source": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/CityFoodRestartServer.java": {
+      "published_git_blob": "2fefc49bf9c3a13ed1ce260fa7575644533f4376",
+      "sha256": "5c228be424b541c1e07d7e7e571a1114633cfe026b235122ab3109bbf31efc5e",
+      "matches_ci_prepared_source": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodPilotGameTests.java": {
+      "published_git_blob": "ab433d7d3d2dc4ac636ec5da6dceb4a3e9008244",
+      "sha256": "869bb2bc68e2913c308196515f4109353f0518324903a400be7aeed2d39236d4",
+      "matches_ci_prepared_source": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodRestartGameTests.java": {
+      "published_git_blob": "10c4c9b680a2ab38a7190b57c236270151ecd5bc",
+      "sha256": "4d23359de843e4d1a9b159efba4cd80355c952b8c36c825d89a2339efdadbd2d",
+      "matches_ci_prepared_source": true
+    },
+    "tests/test_city_food_restart.py": {
+      "published_git_blob": "984a51aeaa496bb6f227f52d07b65f7d40f65b6d",
+      "sha256": "f1672f29985bf6deb84a99a4822afddb9b80ad71cdb7d2944e4c7c53fd87d976",
+      "matches_ci_prepared_source": true
+    },
+    "tools/run_city_food_restart.py": {
+      "published_git_blob": "8e1b8d1afda4d5c5466c04e40e75f125d7557e3c",
+      "sha256": "29138de1f72587d40b4a726cc944b791ab7b3632663b12c22195da90d0fd0d49",
+      "matches_ci_prepared_source": true
+    },
+    "tools/verify_city_food_restart.py": {
+      "published_git_blob": "665336c7703ea967466f2693e285c498b03f4a4c",
+      "sha256": "b1f956b714ca50673683673a4ec1dff8e81355e2b2feb0b2b1165c9a9678c63e",
+      "matches_ci_prepared_source": true
+    }
+  },
+  "workflow_run": {
+    "id": 48086447657,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48086447657",
+    "status_at_snapshot": "in_progress"
+  },
+  "artifact_records": [
+    {
+      "id": 16187622976,
+      "name": "city-food-restart-5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "size_in_bytes": 3113983,
+      "digest": "sha256:935a42f411a29840dfc965c889a0f5b76c1c688c313ad001b27b9c752a7eb828",
+      "created_at": "2026-12-08T16:18:07Z",
+      "expires_at": "2026-12-22T16:18:06Z",
+      "role": "restart",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48086447657/artifacts/16187622976"
+    },
+    {
+      "id": 16183528010,
+      "name": "huntersgates-test-results-5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "size_in_bytes": 3559940,
+      "digest": "sha256:263f106c7a96ff0745d9d4e6a6c92fc7632a27a7bf1a0f34ed4342549364d36f",
+      "created_at": "2026-12-08T15:48:14Z",
+      "expires_at": "2026-12-15T15:48:13Z",
+      "role": "main",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48086447657/artifacts/16183528010"
+    },
+    {
+      "id": 16181554766,
+      "name": "huntersgates-rendered-cities-5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "size_in_bytes": 2415896,
+      "digest": "sha256:958a582f50e9652fbcb217dd25ea4e92ad16237ecd38a37cb42861e58e5717fb",
+      "created_at": "2026-12-08T15:41:02Z",
+      "expires_at": "2026-12-15T15:41:00Z",
+      "role": "city",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48086447657/artifacts/16181554766"
+    },
+    {
+      "id": 16180514988,
+      "name": "huntersgates-rendered-client-5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "size_in_bytes": 74522,
+      "digest": "sha256:06d17dd9f1a20d8d8b548e32edc6dbabb0d5af3c92a6474bca7e69e0f3b9ba2b",
+      "created_at": "2026-12-08T15:10:34Z",
+      "expires_at": "2026-12-15T15:10:33Z",
+      "role": "client",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48086447657/artifacts/16180514988"
+    }
+  ],
+  "restart": {
+    "job_id": 147548388626,
+    "conclusion": "success",
+    "source_mode": "exact_committed",
+    "native_source_marker": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+    "scope": "Commissioned city-food scene; one receiver receipt saved before source ACK; explicit full native checkpoint followed by abrupt exit and a separate normal-server JVM; same original world and driver, two paid deliveries and a 220-tick replay observation; preserve-baseline runtime, not world-generation, interrupted-save or power-loss qualification",
+    "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "os": "Linux",
+    "java": "21.0.13.1",
+    "filesystem": "ext4",
+    "prepared_manifest_sha256": "eeb86062cfa3b37416d9401d85e8459e90df0357802514353ab85068dbcc28f0",
+    "source_file_count": 3422,
+    "compiled_file_count": 5727,
+    "native_processes": {
+      "fault_pid": 3207,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 45.36,
+      "fault_host_started": "2026-12-08T16:16:19.054911+00:00",
+      "fault_host_finished": "2026-12-08T16:17:04.414754+00:00",
+      "resume_pid": 3304,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 51.571,
+      "resume_host_started": "2026-12-08T16:17:06.494541+00:00",
+      "resume_host_finished": "2026-12-08T16:17:58.065508+00:00"
+    },
+    "qualification": {
+      "schema": 1,
+      "status": "passed",
+      "source": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "source_mode": "exact_committed",
+      "native_source_marker": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+      "scope": "Commissioned city-food scene; one receiver receipt saved before source ACK; explicit full native checkpoint followed by abrupt exit and a separate normal-server JVM; same original world and driver, two paid deliveries and a 220-tick replay observation; preserve-baseline runtime, not world-generation, interrupted-save or power-loss qualification",
+      "prepared_manifest_sha256": "eeb86062cfa3b37416d9401d85e8459e90df0357802514353ab85068dbcc28f0",
+      "cut": "receipt_saved_before_ack",
+      "run": "a7e363f1-f156-4b3d-9ade-b3f1a3733aa6",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "os": "Linux",
+      "native_processes": 2,
+      "completed_deliveries": 2,
+      "original_driver_uuid": "0545e260-0f6b-497e-b7f6-014c1342acb1",
+      "original_manifest": {
+        "shipment_id": "shipment:1",
+        "sequence": 1,
+        "source": "e04e7f8e-4c59-38f8-ac90-fdfb642ae8aa",
+        "destination": "f/0/0/shop/0",
+        "commodity": "minecraft:bread",
+        "quantity": 8,
+        "payment": 32
+      },
+      "second_manifest": {
+        "shipment_id": "shipment:2",
+        "sequence": 2,
+        "source": "e04e7f8e-4c59-38f8-ac90-fdfb642ae8aa",
+        "destination": "f/0/0/shop/0",
+        "commodity": "minecraft:bread",
+        "quantity": 8,
+        "payment": 32
+      },
+      "no_replay_ticks": 220,
+      "forced_chunk_cleanup_policy": "native_gametest_batch_completion_clears_vanilla_forced_only"
+    },
+    "fault": {
+      "status": "interrupted_at_verified_barrier",
+      "source_sha": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "saved_world_tick": 801,
+      "source_state": "READY",
+      "receiver_state": "APPLIED",
+      "source_ack_present": false,
+      "manifest": {
+        "shipment_id": "shipment:1",
+        "sequence": 1,
+        "source": "e04e7f8e-4c59-38f8-ac90-fdfb642ae8aa",
+        "destination": "f/0/0/shop/0",
+        "commodity": "minecraft:bread",
+        "quantity": 8,
+        "payment": 32
+      },
+      "source_initial": 16,
+      "source_final": 8,
+      "receiver_initial": 16,
+      "receiver_final": 24,
+      "food_initial": 1100,
+      "food_final": 1100,
+      "city_initial": 1000000,
+      "city_final": 999968,
+      "in_flight_payment": 32,
+      "money_initial": 1001100,
+      "money_final": 1001100,
+      "completed_deliveries": 0,
+      "receiver_external_outflow": 32,
+      "source_balance_initial": 998,
+      "source_balance_final": 998,
+      "driver_balance_initial": 102,
+      "driver_balance_final": 102,
+      "receiver_balance_initial": 5000,
+      "receiver_balance_final": 4888
+    },
+    "resume": {
+      "status": "passed",
+      "source_sha": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "saved_world_tick": 801,
+      "boot_time": 801,
+      "finished_tick": 2221,
+      "original_driver_uuid": "0545e260-0f6b-497e-b7f6-014c1342acb1",
+      "original_body_loaded_tick": 803,
+      "original_body_loaded_from_disk": true,
+      "original_body_load_event_count": 1,
+      "helper_attachment_tick": 822,
+      "walked_before_helper": 1.548961321881035,
+      "motion_observation_started_tick": 803,
+      "motion_observation_finished_tick": 2221,
+      "motion_observed_ticks": 1419,
+      "motion_server_post_samples": 1418,
+      "max_observed_tick_displacement": 0.22800111211836338,
+      "walked_distance_after_restart": 31.84334093662144,
+      "original_ack_count": 1,
+      "second_ack_count": 1,
+      "no_replay_ticks": 220,
+      "journeys": [
+        {
+          "sequence": 1,
+          "quantity": 8,
+          "payment": 32,
+          "admitted_tick": 201,
+          "arrival_tick": 269,
+          "source_ready_saved_tick": 601,
+          "receiver_saved_tick": 801,
+          "source_paid_saved_tick": 1001,
+          "return_to_dock_tick": 1108
+        },
+        {
+          "sequence": 2,
+          "quantity": 8,
+          "payment": 32,
+          "admitted_tick": 1201,
+          "arrival_tick": 1263,
+          "source_ready_saved_tick": 1601,
+          "receiver_saved_tick": 1801,
+          "source_paid_saved_tick": 2001,
+          "return_to_dock_tick": 2105
+        }
+      ],
+      "forced_chunk_cleanup_policy": "native_gametest_batch_completion_clears_vanilla_forced_only",
+      "source_initial": 16,
+      "source_final": 0,
+      "receiver_initial": 16,
+      "receiver_final": 32,
+      "food_initial": 1100,
+      "food_final": 1164,
+      "city_initial": 1000000,
+      "city_final": 999936,
+      "in_flight_payment": 0,
+      "money_initial": 1001100,
+      "money_final": 1001100,
+      "completed_deliveries": 2,
+      "receiver_external_outflow": 64,
+      "source_balance_initial": 998,
+      "source_balance_final": 1060,
+      "driver_balance_initial": 102,
+      "driver_balance_final": 104,
+      "receiver_balance_initial": 5000,
+      "receiver_balance_final": 4856
+    },
+    "saved_and_loaded_positions_exactly_equal": true,
+    "checkpoint_forced_chunk_count": 91,
+    "independent_reverification": {
+      "status": "passed",
+      "exit_code": 0,
+      "expected_source": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+      "reader_inputs": {
+        "tools/verify_city_food_restart.py": {
+          "git_blob": "665336c7703ea967466f2693e285c498b03f4a4c",
+          "sha256": "b1f956b714ca50673683673a4ec1dff8e81355e2b2feb0b2b1165c9a9678c63e",
+          "prepared": "b1f956b714ca50673683673a4ec1dff8e81355e2b2feb0b2b1165c9a9678c63e"
+        },
+        "tools/verify_native_parking_commission.py": {
+          "git_blob": "4877cb6b5d411546403c4f3bfe4a02fb47187933",
+          "sha256": "c102d4b1071233737a044af008eef529b0385b6f63930fcd6cd81b44e1e2bdf3",
+          "prepared": "c102d4b1071233737a044af008eef529b0385b6f63930fcd6cd81b44e1e2bdf3"
+        },
+        "tools/verify_workshop_restart.py": {
+          "git_blob": "1c1bc6b271163d4ea6f8a78cb0d4d6893f81103d",
+          "sha256": "331a085c44ed8878886f4dc39f585d4f0aaf1d8eb31c97e8bf71a0fc0512d222",
+          "prepared": "331a085c44ed8878886f4dc39f585d4f0aaf1d8eb31c97e8bf71a0fc0512d222"
+        },
+        "tools/native_parking_profiles.py": {
+          "git_blob": "7e6a789506d89ca2756c96c8da4ab82b146ab9fb",
+          "sha256": "1d32d559f3f221ce35a778142451c53b909f0a74fdfd9d2a24747442c112ac19",
+          "prepared": "1d32d559f3f221ce35a778142451c53b909f0a74fdfd9d2a24747442c112ac19"
+        }
+      },
+      "matches_ci_qualification_and_provider_output": true
+    },
+    "native_xml": {
+      "cases": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_rejection_tests_passed": 17
+  },
+  "main": {
+    "job_id": 147548379524,
+    "conclusion": "success",
+    "unit_tests": {
+      "status": "pass",
+      "tests": 1500,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_integration": {
+      "status": "pass",
+      "tests": 1180,
+      "failed": 0,
+      "skipped": 0
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "tests": 699,
+      "failed": 0,
+      "skipped": 0
+    },
+    "society_coverage": {
+      "status": "pass",
+      "native_expected": 193,
+      "native_passed": 193
+    },
+    "independent_xml_counts": {
+      "unit": {
+        "cases": 1500,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "full_native": {
+        "cases": 1180,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "without_society": {
+        "cases": 699,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "full_log_bytes": 20005354,
+    "full_log_sha256": "4b3458c2170ae5df14973bc6a3af5f80b81154452d11b541581eaf822390075f",
+    "collection_retention_packaging_and_upload_steps": "passed in original CI"
+  },
+  "current_city_profile": {
+    "job_id": 147548381724,
+    "conclusion": "success",
+    "native_xml": {
+      "cases": 1221,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "previously_failing_winter_case": {
+      "name": "briefheatandexitbetweenwinterpulsesresetshatterbuildup",
+      "status": "passed",
+      "interpretation": "Successful observation in this run; the historical failure cause is not diagnosed."
+    }
+  },
+  "observed_client_failure": {
+    "job_id": 147548382392,
+    "conclusion": "failure",
+    "source_commit": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+    "status": "failed",
+    "current_step": "scroll creation world mastery into the native list viewport",
+    "error": "java.lang.IllegalStateException: Native list could not reveal settings control: Balanced",
+    "rendered_frames": 601,
+    "world_frames": 0,
+    "observed_source_locations": [
+      "RenderedClientSmoke.java:3909",
+      "RenderedClientSmoke.java:474",
+      "RenderedClientSmoke.java:6487"
+    ],
+    "interpretation": "Native settings-list visibility failure before a world opens; Gradle exit zero was correctly rejected by the following evidence verifier. Physical cause and causal relation to changes remain unproven."
+  },
+  "other_completed_failed_job": {
+    "id": 147548381775,
+    "name": "modern-smoke / native-modern",
+    "conclusion": "failure",
+    "boundary": "Original artifact independently parsed: 1298 native cases, 1296 passed, two failures in unpaid Iron certification and paid-beam dodge observation.",
+    "log_read": "Initial final-log retrieval failed with connector Transport closed. A later digest-verified original artifact supplied the complete native XML; see native_modern_artifact_review."
+  },
+  "original_evidence_files": {
+    "restart-job.log": {
+      "bytes": 80627,
+      "sha256": "f3688656b978013b23ed9547eda52989bb2c0b319b88151bb587a599fe1bb28e"
+    },
+    "independently-verified-restart.json": {
+      "bytes": 1698,
+      "sha256": "23d1a72f7996e551ac257cc9afe02741bf2676805b8e8c8451bce9ee6c2a50d1"
+    },
+    "independent-restart-verification.log": {
+      "bytes": 1698,
+      "sha256": "23d1a72f7996e551ac257cc9afe02741bf2676805b8e8c8451bce9ee6c2a50d1"
+    },
+    "published-head-vs-tested-merge.json": {
+      "bytes": 907,
+      "sha256": "bcf793257eecbcfe687b685bea07cceb57d363afea11814e54485bccc57e2956"
+    },
+    "restart/host-result.json": {
+      "bytes": 9553,
+      "sha256": "6520bc5bf54251b32dc662c3cb716a17779a1fa8b8815b02031886e57875fdb5"
+    },
+    "restart/prepared-source.json": {
+      "bytes": 1636112,
+      "sha256": "eeb86062cfa3b37416d9401d85e8459e90df0357802514353ab85068dbcc28f0"
+    },
+    "restart/qualification.json": {
+      "bytes": 1698,
+      "sha256": "23d1a72f7996e551ac257cc9afe02741bf2676805b8e8c8451bce9ee6c2a50d1"
+    },
+    "restart/verified-provider.json": {
+      "bytes": 1698,
+      "sha256": "23d1a72f7996e551ac257cc9afe02741bf2676805b8e8c8451bce9ee6c2a50d1"
+    },
+    "restart/receipt_saved_before_ack/fault-result.json": {
+      "bytes": 11127,
+      "sha256": "1fc229990e334d25d03a8348c548d0ff39c0cd931eb036fd0f2b71ed2fe84973"
+    },
+    "restart/receipt_saved_before_ack/resume-result.json": {
+      "bytes": 13366,
+      "sha256": "a9f2fca0e7539c643e2513fc147335368779223a51fc8d7b4e253427f9210e0d"
+    },
+    "restart/receipt_saved_before_ack/fixture.nbt": {
+      "bytes": 1109,
+      "sha256": "f202d9c5ea92518911f560f07576a318293b64192e3e35a75c0be96596cb14ab"
+    },
+    "restart/receipt_saved_before_ack/fault.nbt": {
+      "bytes": 4877,
+      "sha256": "7d2b2a8ee45c7a45fbad35143483f8044b39d93b7deee9a3892b06651e8a1aae"
+    },
+    "restart/receipt_saved_before_ack/result.nbt": {
+      "bytes": 836372,
+      "sha256": "22b4fea1b77b47faa56c72cb124f05a2e7af2837e83d3b70314fabe1d24e3a8a"
+    },
+    "restart/receipt_saved_before_ack/gametest-results.xml": {
+      "bytes": 258,
+      "sha256": "f966aa2e835c8c052b5dc34a7cd1217e445fe939fbf84382816a171aae6c9585"
+    },
+    "restart/receipt_saved_before_ack/fault-console.log": {
+      "bytes": 66877,
+      "sha256": "23c7c947a97ae5f516ec736be622ff7301d4f3e86d69aa25d78de0dd6ef7d3b2"
+    },
+    "restart/receipt_saved_before_ack/resume-console.log": {
+      "bytes": 70460,
+      "sha256": "2058ae6da4635f3880d45eb9e7aff2d8aab8646dfaabd3e32faf09545c7f8173"
+    },
+    "main/result.json": {
+      "bytes": 55560,
+      "sha256": "6615212d85608f687dd966f072b4a2eff96202b5dbeaf85d07e4a09015f900a0"
+    },
+    "main/gametest-world/gametest-results.xml": {
+      "bytes": 141268,
+      "sha256": "2eaff085d0d626c45a584a9f2150a4795b49297246a62a1ad911ff4304367b49"
+    },
+    "main/gametest-without-society/gametest-results.xml": {
+      "bytes": 84622,
+      "sha256": "fdd8bed4c18db55aa118dd798c5102829b319c7f846a68d92269fd38202f81ea"
+    },
+    "main/gametest-world/logs/latest.log": {
+      "bytes": 20005354,
+      "sha256": "4b3458c2170ae5df14973bc6a3af5f80b81154452d11b541581eaf822390075f"
+    },
+    "main/gametest-without-society/logs/latest.log": {
+      "bytes": 11573105,
+      "sha256": "6c1f270942c58595bf1f18a805b161eaf8a710140a150d59746a2584660437fc"
+    },
+    "main/intelligence-benchmark-full.json": {
+      "bytes": 10778,
+      "sha256": "c52630a6247dbb0b8238c334f31282fde8e0e841cf7fe4ad24cc0c3c094e4d15"
+    },
+    "main/intelligence-benchmark-without_optional_society.json": {
+      "bytes": 10792,
+      "sha256": "4565fd2dcf0a003d7a543ec0ede52231e76147f3c9185e1a94f72bf43b774519"
+    },
+    "city/native-city-tests.xml": {
+      "bytes": 146333,
+      "sha256": "026df03fe2e90cbdc2e6bcf5bafee7ad0960d57471c5a94c0266e96ac59a81c1"
+    },
+    "client/result.json": {
+      "bytes": 7729,
+      "sha256": "b6e5802217be3796d77b26edd3455d90639bb740095c9e382f7e444e23fee055"
+    },
+    "client/diagnostic-latest.log.txt": {
+      "bytes": 138050,
+      "sha256": "7143049755709d0795ea75b9a8cd09e8c96315cb0cff760b898c8e2a969f9572"
+    },
+    "client/failure-frame.png": {
+      "bytes": 66395,
+      "sha256": "5306bedeb0dd78dbea9cf5e2c41b56ef7cca308de6d09ff0b8e3e5068ea03573"
+    }
+  },
+  "retained_original_native_files": {
+    "interrupted-native-files/data/chunks.dat": {
+      "bytes": 242,
+      "sha256": "4d634bffb4c5bca8c555d201562e620d54546e3cfe59b978815061eebe5c385e"
+    },
+    "interrupted-native-files/data/hunter_society.dat": {
+      "bytes": 721061,
+      "sha256": "576eb88ff927686c39cfbdaf3b831d4ada8e7fabee4f8feeb51f41428768da35"
+    },
+    "interrupted-native-files/data/huntersgates_food_economy.dat": {
+      "bytes": 3273,
+      "sha256": "a1290e251d2827c01f788712b5c3651b9004e99103fbf3256fbc2af7f3122071"
+    },
+    "interrupted-native-files/data/huntersgates_infrastructure.dat": {
+      "bytes": 381,
+      "sha256": "15760f2abfff4ce00643cf44fffde9971343ad98eb529b6c8acfcf4f0a6d370f"
+    },
+    "interrupted-native-files/data/huntersgates_modern_world.dat": {
+      "bytes": 149,
+      "sha256": "605e75ce06170580dc8257b8c8197e9466e20fda09190b56fb1d758b304e2957"
+    },
+    "interrupted-native-files/entities/r.1953.1953.mca": {
+      "bytes": 13240,
+      "sha256": "7ca9a8bab01bb0df561676f43eae4073f9afd7c3266eb50a440b0db905d455e3"
+    },
+    "interrupted-native-files/level.dat": {
+      "bytes": 6188,
+      "sha256": "ecaa452e8f974039e839423bf00434000ca4f25196a696cda42b0df8508f9896"
+    },
+    "interrupted-native-files/region/r.1953.1952.mca": {
+      "bytes": 139857,
+      "sha256": "de7725a73a524a591c2270bbf94aa74fd16a80711856b316d72a644975716619"
+    },
+    "interrupted-native-files/region/r.1953.1953.mca": {
+      "bytes": 500303,
+      "sha256": "ae2230f3ece33023fac9a1c57b9a497cdba7d0e0ce8009cab28b21e0dc18230f"
+    },
+    "final-native-files/data/chunks.dat": {
+      "bytes": 59,
+      "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+    },
+    "final-native-files/data/hunter_society.dat": {
+      "bytes": 829398,
+      "sha256": "4a435b4488a78a488800385d87f1cd360c9014e4a7eacc91fdce9cab39f1217c"
+    },
+    "final-native-files/data/huntersgates_food_economy.dat": {
+      "bytes": 5274,
+      "sha256": "8343e63761d795fadef1984740602eb9b23296b7d7b9c0b4698cd8677180f88f"
+    },
+    "final-native-files/data/huntersgates_infrastructure.dat": {
+      "bytes": 381,
+      "sha256": "15760f2abfff4ce00643cf44fffde9971343ad98eb529b6c8acfcf4f0a6d370f"
+    },
+    "final-native-files/data/huntersgates_modern_world.dat": {
+      "bytes": 149,
+      "sha256": "605e75ce06170580dc8257b8c8197e9466e20fda09190b56fb1d758b304e2957"
+    },
+    "final-native-files/entities/r.1953.1953.mca": {
+      "bytes": 16384,
+      "sha256": "e2bc8648081ca8edeee2fba0e7d438c62db3831fe1826bca1e86407d6a260615"
+    },
+    "final-native-files/level.dat": {
+      "bytes": 6187,
+      "sha256": "5493a40ab20f9e38e73ee50b9b9a2bee807ff3c0691503ca6b14743ea69b8786"
+    },
+    "final-native-files/region/r.1953.1952.mca": {
+      "bytes": 1269760,
+      "sha256": "afc1f1dbaaf0563819ccde4d2a0d691a7a6a4320dc70e98b4786cafbf4b47247"
+    },
+    "final-native-files/region/r.1953.1953.mca": {
+      "bytes": 1990656,
+      "sha256": "7d3ae79adb2382fd8e1e90fcbad6a5ac47e9274658ee0ee90730289867ce74e3"
+    }
+  },
+  "jobs_snapshot_scope": "Latest attempt, first page returned by the connector; no exhaustive-workflow claim",
+  "jobs_snapshot": [
+    {
+      "id": 147548379524,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381581,
+      "name": "native-staff / native-staff-candidate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381715,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381724,
+      "name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381751,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381762,
+      "name": "workshop-preflight",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 147548381775,
+      "name": "modern-smoke / native-modern",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 147548381835,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381862,
+      "name": "city-smoke / city-disabled-order-control",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548381964,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 147548382048,
+      "name": "city-smoke / independent-city-orders (3)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548382260,
+      "name": "city-smoke / independent-city-orders (23)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548382339,
+      "name": "native-city-smoke",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 147548382392,
+      "name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 147548382531,
+      "name": "npc-locomotion-smoke / rendered-npc-locomotion",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388518,
+      "name": "food-economy / native-local-city-supply (pilot=true)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388530,
+      "name": "food-economy / rendered-food",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388626,
+      "name": "food-economy / native-local-city-supply-restart (saved receiver before acknowledgement)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388670,
+      "name": "food-economy / native-local-city-supply (pilot=false)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388680,
+      "name": "legacy-save-migration / native-legacy-save (ubuntu-latest, Linux)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388738,
+      "name": "legacy-save-migration / native-legacy-save (windows-latest, Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388793,
+      "name": "food-economy / native-food (food-without-society-pilot-requested)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388882,
+      "name": "food-economy / native-food (all-food-mods)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548388942,
+      "name": "food-economy / native-food (food-without-society)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548389006,
+      "name": "food-economy / native-food (no-food-mods)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548389088,
+      "name": "currency-economy / legacy-wallet-with-bank",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 147548389153,
+      "name": "currency-economy / rendered-credits",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548389274,
+      "name": "currency-economy / native-credits (lightman-without-society)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548389409,
+      "name": "currency-economy / native-credits (lightman-phase4-services)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548389467,
+      "name": "currency-economy / native-credits (lightman-with-society)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "workflow_snapshots": [
+    {
+      "id": 48086447767,
+      "name": "Phase 6 native workshop process restart",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 48086447652,
+      "name": "Phase 6 workshop diagnostic preflight",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 48086447657,
+      "name": "Hunter powers addon",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48086447684,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48086447780,
+      "name": "Packaged native city parking qualification",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "qualification_limits": [
+    "One commissioned local scene, one explicitly completed checkpoint and two normal dedicated server JVMs.",
+    "Linux/ext4 only; no interrupted-write, hardware-power-loss or operating-system save-failure qualification.",
+    "No Windows or Lightman-bank restart qualification, generated-city admission, regional freight or performance claim.",
+    "The full workflow remains incomplete and has observed failed jobs; no release or player-world activation.",
+    "Later save-failure component additions require their own exact-source evidence."
+  ],
+  "native_modern_artifact_review": {
+    "reviewed_utc": "2026-12-08T16:40:56.935363+00:00",
+    "artifact_id": 16187463143,
+    "job_id": 147548381775,
+    "source": "5a66309b5718234bbcae2f9b4ec65276c631fc87",
+    "native_cases": 1298,
+    "passed": 1296,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "failures": [
+      {
+        "name": "unpaiddirectexecutioncannotearnironcertificates",
+        "classname": "huntersgates:formation_arena",
+        "kind": "failure",
+        "message": "(10543347, -60, -3902507) The unpaid negative case still waits for the original native melee opportunity; tick=289065,targetHP=1023.39355,targetIFrames=0,strength=0.1,actionLocked=false,attackDamage=1.65,paidSource=false,forms=[monarch_iron_manifestation],mayEarn=true,hostile=true,los=true,distance=2.0,evidence=0,elapsed=35,playerTicks=35,targetTicks=35,targetEntityTicking=true,targetEntitiesLoaded=true"
+      },
+      {
+        "name": "monsterintelligencedodgespaidbeamthroughordinarynavigation",
+        "classname": "huntersgates:empty",
+        "kind": "failure",
+        "message": "(10543273, -60, -3902431) Normal native ticks must pass through noticed reaction delay and then an actual dodge intent; last=Optional[Decision[action=CONTINUE_NATIVE, targetId=ddeb3001-d94d-4afb-a03d-0c2ef8ab2bee, confidence=1.0, reactionTicks=8, reason=native_action_committed]] pending=true reacted=false castDistance=14.290359497070312 finalDistance=14.168299 observed=[CONTINUE_NATIVE/native_attack_opportunity t=0 distance=14.2903595 head=180.0 body=180.0 canSee=true swinging=false hurtTime=0 native=CaveSpiderPatch[stunned=false, attacking=false, inaction=false, hurt=false, knockDown=false], CONTINUE_NATIVE/reaction_pending t=10 distance=12.348176 head=180.0 body=180.0 canSee=true swinging=false hurtTime=0 native=CaveSpiderPatch[stunned=false, attacking=false, inaction=false, hurt=false, knockDown=false], CONTINUE_NATIVE/native_action_committed t=20 distance=12.884079 head=210.12299 body=210.18665 canSee=true swinging=false hurtTime=1 native=CaveSpiderPatch[stunned=false, attacking=false, inaction=false, hurt=false, knockDown=false]] final=pos=(1.0543276716478579E7, -19.41731725749346, -3902412.365388081) goals=[0:false:IntelligentMovementGoal, 0:true:AnimatedAttackGoal, 0:true:AnimatedAttackGoal, 1:false:FloatGoal, 1:false:TargetChasingGoal, 1:true:TargetChasingGoal, 2:false:AvoidEntityGoal, 5:false:WaterAvoidingRandomStrollGoal, 6:false:LookAtPlayerGoal, 6:false:RandomLookAroundGoal] path=BlockPos{x=10543277, y=-20, z=-3902427}/nodes=15/next=2/reaches=true/done=false move=false/1.05432775E7,-20.0,-3902414.5 ground=false pose=STANDING controlled=false intelligence=attached=true, orders=0, starts=0, pathFailures=0, last=none, running=false, destination=null, ownsNavigation=false, legalNow=false"
+      }
+    ],
+    "original_files": {
+      "artifact.zip": {
+        "bytes": 61847,
+        "sha256": "d947e98cd9b0fa8dee6915fff7309f5d1c2414b57ef60c58efcd0d3ea14efbd9"
+      },
+      "full-native.xml": {
+        "bytes": 158466,
+        "sha256": "7cc332cbe261f66a3f6841da0f365ad2446f286083588077e104c32555a5d11a"
+      },
+      "native-report-results.json": {
+        "bytes": 264,
+        "sha256": "328db5526847ab19b9d863db86b6967785f3f5cc5fa5e08a3dd741d82d2f494a"
+      },
+      "source.json": {
+        "bytes": 167,
+        "sha256": "e3be044903a995eefe679341d37a5d88345457f396538e9d3e045d22dca42418"
+      }
+    },
+    "limits": "Observed original native assertions only; physical causes and causal independence from other changes remain unproven."
+  }
+}

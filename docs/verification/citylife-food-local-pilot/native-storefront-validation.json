@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T19:57:18.441922+00:00",
+  "source_sha": "local",
+  "baseline_commit": "8cdeb9fca2addc1cb50e596a3630201afbb9464b",
+  "scope": "Local Windows development source; actual generated CityWorld StoreBuildingLot registration, generic Citylife purchase and normal two-process reopen in two root profiles. Not packaged release or generated-store food delivery acceptance.",
+  "source_attribution": "Native generated-world processes retain their exact pre-lifecycle-isolation source/class hashes. Final source changes only move automatic lifecycle event hooks to a nested subscriber to avoid reflective optional-Society class resolution; final 129 JVM and 47 Society-absent native cases qualify that fix. Exact combined committed-source generation/reopen CI remains separate.",
+  "changed_source_sha256": {
+    ".github/workflows/native-city-storefront.yml": "cf3e4e00bbf800530083549b53aadd9a48efbefb649fa0582f83583f16f44396",
+    "addon/build.gradle": "5ad4d65466621879a2f6d0a120ff1450c00e9552c878231577b91a4cb97c2785",
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldProvider.java": "38c79e474e75bfbe472781ce5bfd3fcda2af249e714953539753868088e3ad5b",
+    "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativeStorefrontProof.java": "dae82e4098f4e6a66930e164cfb948a65a2ebe12b2497d2b8dec37dee1a98961",
+    "addon/src/cityStorefrontTest/resources/META-INF/neoforge.mods.toml": "bfa8a8b2a780e39b30de0562a4f4526a2175595958fcd114702a6546de2447d7",
+    "addon/src/cityStorefrontTest/resources/data/huntersgates_city_storefront_test/cityworld/world_settings/native_storefront.json": "49dc5e06c5fa6afd912fff50a966aa5e483b6212f53e85b3443b242a4b652d0d",
+    "addon/src/cityStorefrontTest/resources/data/huntersgates_city_storefront_test/worldgen/world_preset/native_storefront.json": "324ed03513b7a4b49d9b8c807d1f92a437554921ba08d61868a74e7ee913d817",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructurePlan.java": "3537345d1cb131c08ba8082e995c4477091f79dfdfeadcc131a9748008cd11c1",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureSavedData.java": "51afe9423864e3652436f6b0041392b396da3c2d4634d527adfbfabdcce1d4cc",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java": "d172241bd6018f0eb3ff411f7527bca5338a9d1be96712264178e0b658e90983",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java": "29ded77e5197b205f5a72e6a345954ba99507cfe57acb22d595d373253bb59d0",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernWorldServer.java": "8f502e27b8b2d6cfb6329012c531b4e28763d86211e78ad0a3a6d078df0b582f",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeParkingCommissioning.java": "b31cce80a2ebf6ade6b31d52499cc215df242518ba9f1240d3933360e7063ecf",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontCommands.java": "72d52e66854b58f3f7cbd7eb35195d6d9d2ebe67eb6b129e485e097a449eed24",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontEndpoint.java": "c7c7381d7f85fb3513b3fd44ff3dea46cb44cf3ef367edf87159d4706cbe2ab9",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontObservation.java": "9aab18de33ca85832eeaa46888567d4c65bd5fcb39dd34d637b29f5c9f29f2e0",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontRegistration.java": "36d82c58396e97d804f70e252a84a577ee803c559c42c0da238a859a6888d14f",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontSavedData.java": "e856b3cedd8df098b5d46453337817d4d53f9d9f01805083e682e6b6769b41b9",
+    "addon/src/main/java/com/huntersandgates/food/economy/FoodEconomy.java": "d66171595e30edd548078aff9a7ce9107b350b2a37ff740783e4fef9dd3e5b99",
+    "addon/src/main/java/com/huntersandgates/integration/SaveCheckpointGuard.java": "905a7e956e60b9e5b598bc4f387c700b2a3f4699cc3eecda44d53b7be9609c40",
+    "addon/src/main/java/com/huntersandgates/worldgen/provider/CityGenerationProvider.java": "e30e020681f6a66f90c8e51ed3528ba6d91f635a500e40b545ce97c2586a63da",
+    "addon/src/main/java/com/huntersandgates/worldgen/provider/CityProviderServer.java": "f68b4e43b102b43fd66adf12c1d66d750fe26a9cd5943f3dca79c64f31ce60c3",
+    "addon/src/test/java/com/huntersandgates/city/infrastructure/NativeStorefrontTest.java": "2e2a355493ecf75a5b850ab4090713c8ce735e17e5f9af50504f4c827c5a7b12",
+    "tests/test_native_storefronts.py": "3c3c802291f988b4341142c3407d31268336fd941d55cf6c644967c0a71c8766",
+    "tools/verify_native_storefronts.py": "18444f84e0de2eee29392c13c44ca46a6b84e70ba9a6fe66a1cd365a4774376a"
+  },
+  "native_profiles": {
+    "with-parking": {
+      "verification": {
+        "schema": 1,
+        "source": "local",
+        "storefront_only": false,
+        "scope": "local Windows generated storefront registration, generic paid retail and normal process reopen",
+        "started_utc": "2026-12-08T19:43:37.399005+00:00",
+        "directory": "E:\\CodexWork\\Citylife-Enrollment-20261208\\build\\city-storefront-native-storefront-03",
+        "status": "verified",
+        "infrastructure": "066004db0874f27db7b30b33da945273b6b9372e2daea1c72cabdfd04bf464ee",
+        "store_ids": [
+          "native-storefront/ebf69b12c40dfe3f9beaca34801effc45cbd88b3a08c1ad6a387ad0858658bb1",
+          "native-storefront/4787b3a6a79b931d099bd0f8ae4215e68c5063930ab288fc50cf3fedee5adee3"
+        ],
+        "source_manifest_sha256": "c99cb4b770004b9bc1afb615b8de857aa377e95b9bd7c6d448e51d41960e344b",
+        "verifier_sha256": "18444f84e0de2eee29392c13c44ca46a6b84e70ba9a6fe66a1cd365a4774376a",
+        "original_reports_sha256": {
+          "storefront-fresh.json": "283ed132e313fcce77975418619d2e72a8aab569bddafd1a182d5710620fc00a",
+          "storefront-fresh-stopped.json": "f4783d97b9482a3624430fed3ced50f2da4fb4e9fc5626d9e3ba512856e6e851",
+          "storefront-reopen.json": "c91b5a8166b9b1fae9fe4aa823911c18b690d7943f035b6bf6ed8fc97539ef18",
+          "storefront-reopen-stopped.json": "eb0919f548b7dd051a8518af777e8fe02488b0167e104b6df0c1acd5fbf47df9"
+        },
+        "finished_utc": "2026-12-08T19:44:21.729931+00:00"
+      },
+      "original_reports_sha256": {
+        "storefront-with-parking-fresh.json": "283ed132e313fcce77975418619d2e72a8aab569bddafd1a182d5710620fc00a",
+        "storefront-with-parking-fresh-stopped.json": "f4783d97b9482a3624430fed3ced50f2da4fb4e9fc5626d9e3ba512856e6e851",
+        "storefront-with-parking-reopen.json": "c91b5a8166b9b1fae9fe4aa823911c18b690d7943f035b6bf6ed8fc97539ef18",
+        "storefront-with-parking-reopen-stopped.json": "eb0919f548b7dd051a8518af777e8fe02488b0167e104b6df0c1acd5fbf47df9"
+      },
+      "processes": [
+        {
+          "scope": "local source, real generated native storefront qualification",
+          "source_sha": "local",
+          "command": [
+            "E:\\MinecraftTestStudio\\prism-sandbox\\java\\java-runtime-delta\\bin\\java.exe",
+            "-classpath",
+            "gradle/wrapper/gradle-wrapper.jar",
+            "org.gradle.wrapper.GradleWrapperMain",
+            "--offline",
+            "--no-daemon",
+            "--no-parallel",
+            "--max-workers=2",
+            "--project-cache-dir",
+            "E:/CodexWork/Citylife-Enrollment-20261208/project-cache",
+            "--init-script",
+            "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\continue-citylife-development\\work\\citylife-build.init.gradle",
+            "-Dorg.gradle.jvmargs=-Xmx2G",
+            "-PfullPackRuntime=true",
+            "-PcurrencyBackend=builtin",
+            "-PcityProviderPreview=true",
+            "-PtransportRuntime=true",
+            "-PwukongUpstream=E:/CodexWork/ModernCityOverhaul/.wukong-upstream",
+            "-PcityPreviewRun=storefront-03",
+            ":runCityStorefrontNative"
+          ],
+          "started": "2026-12-08T19:31:27.088193+00:00",
+          "exit_code": 0,
+          "finished": "2026-12-08T19:36:31.396991+00:00",
+          "source_inputs_unchanged": true,
+          "native_directory": "E:\\CodexWork\\Citylife-Enrollment-20261208\\build\\city-storefront-native-storefront-03",
+          "native_status": "passed"
+        },
+        {
+          "scope": "local source, real generated native storefront qualification",
+          "source_sha": "local",
+          "command": [
+            "E:\\MinecraftTestStudio\\prism-sandbox\\java\\java-runtime-delta\\bin\\java.exe",
+            "-classpath",
+            "gradle/wrapper/gradle-wrapper.jar",
+            "org.gradle.wrapper.GradleWrapperMain",
+            "--offline",
+            "--no-daemon",
+            "--no-parallel",
+            "--max-workers=2",
+            "--project-cache-dir",
+            "E:/CodexWork/Citylife-Enrollment-20261208/project-cache",
+            "--init-script",
+            "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\continue-citylife-development\\work\\citylife-build.init.gradle",
+            "-Dorg.gradle.jvmargs=-Xmx2G",
+            "-PfullPackRuntime=true",
+            "-PcurrencyBackend=builtin",
+            "-PcityProviderPreview=true",
+            "-PtransportRuntime=true",
+            "-PwukongUpstream=E:/CodexWork/ModernCityOverhaul/.wukong-upstream",
+            "-PcityPreviewRun=storefront-03",
+            ":runCityStorefrontNativeReopen"
+          ],
+          "started": "2026-12-08T19:37:08.686775+00:00",
+          "exit_code": 0,
+          "finished": "2026-12-08T19:40:05.205530+00:00",
+          "source_inputs_unchanged": true,
+          "native_directory": "E:\\CodexWork\\Citylife-Enrollment-20261208\\build\\city-storefront-native-storefront-03",
+          "native_status": "passed"
+        }
+      ]
+    },
+    "storefront-only": {
+      "verification": {
+        "schema": 1,
+        "source": "local",
+        "storefront_only": true,
+        "scope": "local Windows generated storefront registration, generic paid retail and normal process reopen",
+        "started_utc": "2026-12-08T19:49:55.936195+00:00",
+        "directory": "E:\\CodexWork\\Citylife-Enrollment-20261208\\build\\city-storefront-native-storefront-only-01",
+        "status": "verified",
+        "infrastructure": "9d610a8e6f22152e4c91db41f741028972783521336f53710a272c3f1cbdf6af",
+        "store_ids": [
+          "native-storefront/ebf69b12c40dfe3f9beaca34801effc45cbd88b3a08c1ad6a387ad0858658bb1",
+          "native-storefront/4787b3a6a79b931d099bd0f8ae4215e68c5063930ab288fc50cf3fedee5adee3"
+        ],
+        "source_manifest_sha256": "54ecf63713f0f7667b53c5e0132ea7cdf2eda28a4bb88c955527cad848a40199",
+        "verifier_sha256": "18444f84e0de2eee29392c13c44ca46a6b84e70ba9a6fe66a1cd365a4774376a",
+        "original_reports_sha256": {
+          "storefront-fresh.json": "a63f67b8a22c03c1106d459b0012a129b54c275d06b5a89cfcb7ca6940102be9",
+          "storefront-fresh-stopped.json": "bc9665ff7b3b70feb305b4ca6d1bbbdfb9d60568f86ba0f3a661e8e2e178e3ba",
+          "storefront-reopen.json": "6865d49b64677ad957a16493711fefd8e0c2a6072890269ea884a4c63aa70c7d",
+          "storefront-reopen-stopped.json": "816b2cba53217e391211a9960a9a7f21e357fa35fd1ec103b0f36d2c7eef7e28"
+        },
+        "finished_utc": "2026-12-08T19:50:23.524258+00:00"
+      },
+      "original_reports_sha256": {
+        "storefront-storefront-only-fresh.json": "a63f67b8a22c03c1106d459b0012a129b54c275d06b5a89cfcb7ca6940102be9",
+        "storefront-storefront-only-fresh-stopped.json": "bc9665ff7b3b70feb305b4ca6d1bbbdfb9d60568f86ba0f3a661e8e2e178e3ba",
+        "storefront-storefront-only-reopen.json": "6865d49b64677ad957a16493711fefd8e0c2a6072890269ea884a4c63aa70c7d",
+        "storefront-storefront-only-reopen-stopped.json": "816b2cba53217e391211a9960a9a7f21e357fa35fd1ec103b0f36d2c7eef7e28"
+      },
+      "processes": [
+        {
+          "scope": "local source, real generated native storefront qualification",
+          "source_sha": "local",
+          "command": [
+            "E:\\MinecraftTestStudio\\prism-sandbox\\java\\java-runtime-delta\\bin\\java.exe",
+            "-classpath",
+            "gradle/wrapper/gradle-wrapper.jar",
+            "org.gradle.wrapper.GradleWrapperMain",
+            "--offline",
+            "--no-daemon",
+            "--no-parallel",
+            "--max-workers=2",
+            "--project-cache-dir",
+            "E:/CodexWork/Citylife-Enrollment-20261208/project-cache",
+            "--init-script",
+            "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\continue-citylife-development\\work\\citylife-build.init.gradle",
+            "-Dorg.gradle.jvmargs=-Xmx2G",
+            "-PfullPackRuntime=true",
+            "-PcurrencyBackend=builtin",
+            "-PcityProviderPreview=true",
+            "-PtransportRuntime=true",
+            "-PwukongUpstream=E:/CodexWork/ModernCityOverhaul/.wukong-upstream",
+            "-PcityPreviewRun=storefront-only-01",
+            "-PstorefrontOnly=true",
+            ":runCityStorefrontNative"
+          ],
+          "started": "2026-12-08T19:40:42.569272+00:00",
+          "exit_code": 0,
+          "finished": "2026-12-08T19:46:04.175600+00:00",
+          "source_inputs_unchanged": true,
+          "native_directory": "E:\\CodexWork\\Citylife-Enrollment-20261208\\build\\city-storefront-native-storefront-only-01",
+          "native_status": "passed"
+        },
+        {
+          "scope": "local source, real generated native storefront qualification",
+          "source_sha": "local",
+          "command": [
+            "E:\\MinecraftTestStudio\\prism-sandbox\\java\\java-runtime-delta\\bin\\java.exe",
+            "-classpath",
+            "gradle/wrapper/gradle-wrapper.jar",
+            "org.gradle.wrapper.GradleWrapperMain",
+            "--offline",
+            "--no-daemon",
+            "--no-parallel",
+            "--max-workers=2",
+            "--project-cache-dir",
+            "E:/CodexWork/Citylife-Enrollment-20261208/project-cache",
+            "--init-script",
+            "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\continue-citylife-development\\work\\citylife-build.init.gradle",
+            "-Dorg.gradle.jvmargs=-Xmx2G",
+            "-PfullPackRuntime=true",
+            "-PcurrencyBackend=builtin",
+            "-PcityProviderPreview=true",
+            "-PtransportRuntime=true",
+            "-PwukongUpstream=E:/CodexWork/ModernCityOverhaul/.wukong-upstream",
+            "-PcityPreviewRun=storefront-only-01",
+            "-PstorefrontOnly=true",
+            ":runCityStorefrontNativeReopen"
+          ],
+          "started": "2026-12-08T19:46:29.347910+00:00",
+          "exit_code": 0,
+          "finished": "2026-12-08T19:49:28.845491+00:00",
+          "source_inputs_unchanged": true,
+          "native_directory": "E:\\CodexWork\\Citylife-Enrollment-20261208\\build\\city-storefront-native-storefront-only-01",
+          "native_status": "passed"
+        }
+      ]
+    }
+  },
+  "native_inputs_identical_between_profiles": [
+    "sources",
+    "compiled",
+    "runtime"
+  ],
+  "unit": {
+    "result": {
+      "tests": 129,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "process": {
+      "scope": "local source, real generated native storefront qualification",
+      "source_sha": "local",
+      "command": [
+        "E:\\MinecraftTestStudio\\prism-sandbox\\java\\java-runtime-delta\\bin\\java.exe",
+        "-classpath",
+        "gradle/wrapper/gradle-wrapper.jar",
+        "org.gradle.wrapper.GradleWrapperMain",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=2",
+        "--project-cache-dir",
+        "E:/CodexWork/Citylife-Enrollment-20261208/project-cache",
+        "--init-script",
+        "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\continue-citylife-development\\work\\citylife-build.init.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx2G",
+        "-PfullPackRuntime=true",
+        "-PcurrencyBackend=builtin",
+        "-PcityProviderPreview=true",
+        "-PtransportRuntime=true",
+        "-PwukongUpstream=E:/CodexWork/ModernCityOverhaul/.wukong-upstream",
+        "-PcityPreviewRun=storefront-01",
+        ":test",
+        "--tests",
+        "com.huntersandgates.city.infrastructure.*",
+        "--tests",
+        "com.huntersandgates.citylife.*",
+        "--tests",
+        "com.huntersandgates.food.*"
+      ],
+      "started": "2026-12-08T19:56:17.884980+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-08T19:56:39.841489+00:00",
+      "source_inputs_unchanged": true
+    },
+    "original_xml_sha256": {
+      "TEST-com.huntersandgates.city.infrastructure.ModernFeatureOrderTest.xml": "6ba661318adf68a6ee7da98574ff00e59950e9fbc26c2c51451041ba81e89a59",
+      "TEST-com.huntersandgates.city.infrastructure.NativeParkingEndpointTest.xml": "1b9f4a9aa01087188ee23c87bc5c6453d09f4791e60d90f547b296b899253f46",
+      "TEST-com.huntersandgates.city.infrastructure.NativeStorefrontTest.xml": "b9f57d4bc1f8f51fa0486bd64ea065cd6a39ffd3a8d0d55fc9214bc57e8bf8d5",
+      "TEST-com.huntersandgates.citylife.CityHistoryEventsTest.xml": "8e0c4dfa6bec0d2d8d735fb702dc9e1be17ce9e0b9bf5265e5bd82686398b04b",
+      "TEST-com.huntersandgates.citylife.CityLifeStateTest.xml": "2b14f5b0951a2e7c222820e799b8bc6b2bd449028c75a72f9e9e42a95dff82ad",
+      "TEST-com.huntersandgates.citylife.IncidentIntegrationEventsTest.xml": "d4f4eeabe62838a451d4a9adf9fe968e910efddf69ae3203ffb36d512e54d97d",
+      "TEST-com.huntersandgates.food.compat.FoodCompatibilityTest.xml": "88c3b2b7bbe3f8d28210eeb5dad5ed6fb01ccf00b80d72adc390bbbee68968f0",
+      "TEST-com.huntersandgates.food.compat.FoodSupplyGraphTest.xml": "327ae2850596c600fbc96834a604e941d934628346f576d29e6093a1b2ab96b6",
+      "TEST-com.huntersandgates.food.economy.CitySupplyAdmissionTest.xml": "f4a941e27a637734ea96b3ecc3688b885a0b93bdcb9cdec6028565cfb19397c6",
+      "TEST-com.huntersandgates.food.economy.CitySupplyCoordinatorTest.xml": "59e8671890a04c80fa38bd19e952f93907f564a265ee031f8c461857811ff7c3",
+      "TEST-com.huntersandgates.food.economy.CitySupplyRecoveryTest.xml": "6583dc0ca19bc921804da120072283f0dc0bf9c58359a44fa5a092038d3b0905",
+      "TEST-com.huntersandgates.food.economy.CitySupplyScheduleTest.xml": "8bae92493f3419bf8094a52470c5509ed21f85e1c39d72ea4e5f369facb4e0d5",
+      "TEST-com.huntersandgates.food.economy.FoodEconomyTest.xml": "06024235e704a5fa01f8d235fbb3af638403d834ac5c6eb2cacd876186b37333",
+      "TEST-com.huntersandgates.food.FoodSettingsTest.xml": "7d602165c67547059a121f79c5035fd88d080268711e39031bd2867dafeddd3c"
+    }
+  },
+  "society_absent": {
+    "tests": 47,
+    "pilot_requested": true,
+    "process": {
+      "mode": "absence-storefront-fixed-on",
+      "scope": "local component check; commissioned fixture, not natural generation",
+      "base_commit": "8cdeb9fca2addc1cb50e596a3630201afbb9464b",
+      "source_sha": "local",
+      "command": [
+        "E:\\MinecraftTestStudio\\prism-sandbox\\java\\java-runtime-delta\\bin\\java.exe",
+        "-classpath",
+        "gradle/wrapper/gradle-wrapper.jar",
+        "org.gradle.wrapper.GradleWrapperMain",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=2",
+        "--project-cache-dir",
+        "E:/CodexWork/Citylife-Enrollment-20261208/project-cache",
+        "--init-script",
+        "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\continue-citylife-development\\work\\citylife-build.init.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx2G",
+        "-PfullPackRuntime=true",
+        "-PcurrencyBackend=builtin",
+        "-PwukongUpstream=E:/CodexWork/ModernCityOverhaul/.wukong-upstream",
+        "-PwithoutSociety=true",
+        "-PfoodTestsOnly=true",
+        ":runGameTestServer"
+      ],
+      "java_tool_options": "-Dhuntersgates.cityFoodLocalPilot=true -Xmx1536m -XX:ActiveProcessorCount=2",
+      "started": "2026-12-08T19:53:58.331875+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-08T19:55:46.037537+00:00",
+      "source_inputs_unchanged": true,
+      "source_input_count": 3754,
+      "retained_native_world": "E:\\CodexWork\\Citylife-Enrollment-20261208\\retained-absence-storefront-fixed-on"
+    },
+    "original_xml": "storefront-society-absent-native.xml",
+    "sha256": "6d06489c2f2f58f1138e591963751ee16b1e4dacc351d796fe17a1b1cd60f47e"
+  },
+  "storefront_checker_controls": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "command": "python -m unittest discover -s tests -p test_native_storefronts.py -v",
+    "scope": "Synthetic rejection controls, not native receipts"
+  },
+  "related_checker_controls": {
+    "tests": 93,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "fixture_temp": "E:\\CodexWork\\Citylife-Enrollment-20261208\\python-temp",
+    "namespace": "repository tests; installed tests package excluded",
+    "git_fixture_config": "core.longpaths=true (process only)",
+    "fixture_text_newlines": "LF, matching the existing Linux checker fixture hashes; original Windows CRLF failures retained separately",
+    "native_acceptance": false
+  },
+  "managed_pack_changes": false,
+  "food_pilot_default": false,
+  "native_trade_catalogue_imported": false,
+  "historical_attempts": [
+    {
+      "attempt": "absence-storefront-on",
+      "result": "No tests ran: NeoForge startup reflection on the automatic registration subscriber resolved a Society type captured by a private persistence lambda. Gradle incorrectly returned zero. The required original XML check caught the failure. Moved lifecycle event hooks to a separate nested subscriber; final compatibility result requires all 47 actual XML cases."
+    },
+    {
+      "attempt": "fresh-1",
+      "result": "Preparation failed before a world was generated; corrected the runtime manifest collector to use pinned filenames."
+    },
+    {
+      "attempt": "fresh-2 / storefront-01",
+      "result": "Original generated scene refused all shops because the detector demanded a second solid floor layer. Read-only inspection of retained native region files found single-layer floors over basements. Corrected physical admission to accept that actual support and a one-block entrance step while keeping native road material checks. Original failed world/log/report retained."
+    },
+    {
+      "attempt": "fresh-3/reopen-1 / storefront-02",
+      "result": "Both real processes passed before adding storefront-first coverage and original-owner snapshot retention."
+    },
+    {
+      "attempt": "unit-2",
+      "result": "New damaged-owner test expected decoding to succeed; the original codec already rejects a deed with a missing business. Corrected the test to require that earlier rejection; production owner rules were retained."
+    },
+    {
+      "attempt": "Python regression harness",
+      "result": "Initial Windows run encountered installed tests-package shadowing, long disposable Git fixture paths and synthetic CRLF hash differences. Final related checker controls use the repository namespace, short temporary fixture paths, process-only Git longpaths and LF fixture writes matching their existing Linux hashes. Native Java reports and saved owners were not rewritten."
+    },
+    {
+      "attempt": "Independent reader",
+      "result": "Corrected the initial vanilla packed-coordinate assumption to pinned Tellus global_mercator_land_v2 and used the Java lowercase Direction canonical name. Final reader independently matches the untouched original NBT and recorded storefront manifest hashes."
+    }
+  ],
+  "remaining": [
+    "Committed-source CI",
+    "Injected storefront write failures and crash-cut recovery",
+    "Generated-shop food delivery and normal whole-food-district placement",
+    "Native trade-specific catalogue adoption",
+    "Rendered-client and packaged-release qualification",
+    "Other seeds/terrain and parking expansion after a storefront-only root"
+  ]
+}

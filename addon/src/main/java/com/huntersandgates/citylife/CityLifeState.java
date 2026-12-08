@@ -47,7 +47,8 @@ public final class CityLifeState {
         public String item(){return item;}public String label(){return label;}public long price(){return price;}
         public long supplierPrice(){return Math.max(1,price/2);}
         public boolean workshopSupply(){return this==IRON_INGOT||this==STICK;}
-        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
+        public boolean foodSupply(){return this==BREAD||this==APPLE||this==BAKED_POTATO||this==COOKED_BEEF;}
+        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):foodSupply()&&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
     }
     public record Owner(OwnerKind kind, UUID id) {
         public Owner { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
@@ -164,6 +165,8 @@ public final class CityLifeState {
         final Set<UUID> employees = new LinkedHashSet<>();
         final Map<Good,Integer> stock=new LinkedHashMap<>();
         long lastRestockCycle=-1;
+        FoodIntakeReceipt lastFoodIntake;
+        String finiteFoodSupplier;
         long totalSales, totalWages;
         Business(String facility, int country, Job job, long cash) {
             this.facility = key(facility); geography(country, 0); this.country = country;
@@ -177,6 +180,8 @@ public final class CityLifeState {
         public long totalSales() { return totalSales; }
         public long totalWages() { return totalWages; }
         public Map<Good,Integer> stock(){return Map.copyOf(stock);}
+        public FoodIntakeReceipt lastFoodIntake(){return lastFoodIntake;}
+        public String finiteFoodSupplier(){return finiteFoodSupplier;}
     }
     public static final class Incident {
         final UUID id;
@@ -345,6 +350,16 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    /** Ordinary public retail is held while its existing original-block repair
+     * records await inspection or restoration. A threatened block is not proof
+     * of actual damage. The repair owner advances the saved cursor; no second
+     * closure ledger, timer, or authority is introduced. */
+    public boolean ordinaryRetailRepairPending(String facility){
+        Property p=properties.get(facility);
+        return p!=null&&p.owner.kind()==OwnerKind.PUBLIC&&p.renter==null
+                &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
+                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
+    }
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}
     public Collection<HunterJourney> hunterJourneys(){return List.copyOf(hunterJourneys.values());}
@@ -439,11 +454,34 @@ public final class CityLifeState {
         if (wage > 0) { b.cash -= wage; c.gold += wage; b.totalWages = Math.addExact(b.totalWages, wage); }
         changed(); return wage > 0;
     }
-    public boolean purchaseNecessities(UUID id, String facility, long cycle) {
-        Civilian c = civilians.get(id); Business b = businesses.get(facility); Property p = properties.get(facility);
-        if (c == null || b == null || p == null || c.lastNeedsCycle >= cycle || c.gold < 8
-                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)) return false;
-        c.gold -= 8; b.cash += 8; b.totalSales += 8; c.lastNeedsCycle = cycle; changed(); return true;
+    static final long NECESSITIES_COST=8;
+    private enum NecessityBasket { BREAD, MIXED }
+    /** Read-only admission shared by shopping destinations and actual settlement.
+     * An offer is not a reservation: arrival must recheck the original stock. */
+    private NecessityBasket necessitiesBasket(UUID id,String facility,long cycle){
+        Civilian c=civilians.get(id);Business b=businesses.get(facility);Property p=properties.get(facility);
+        long cost=NECESSITIES_COST;
+        if(c==null||b==null||p==null||c.health<=0||cycle<0||c.lastNeedsCycle>=cycle||c.gold<cost
+                ||b.cash>MAX_MONEY-cost||b.totalSales>Long.MAX_VALUE-cost
+                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
+                ||!p.mayEnter(id,cycle)||ordinaryRetailRepairPending(facility))return null;
+        if(2*Good.BREAD.price()==cost&&b.stock.getOrDefault(Good.BREAD,0)>=2)return NecessityBasket.BREAD;
+        if(Good.APPLE.price()+Good.BAKED_POTATO.price()==cost
+                &&b.stock.getOrDefault(Good.APPLE,0)>=1&&b.stock.getOrDefault(Good.BAKED_POTATO,0)>=1)return NecessityBasket.MIXED;
+        return null;
+    }
+    boolean canPurchaseNecessities(UUID id,String facility,long cycle){return necessitiesBasket(id,facility,cycle)!=null;}
+    /** Daily necessities consume the same finite food stock offered to players.
+     * No sale, partial basket or daily receipt on shortage. */
+    public boolean purchaseNecessities(UUID id,String facility,long cycle){
+        var basket=necessitiesBasket(id,facility,cycle);if(basket==null)return false;
+        Civilian c=civilians.get(id);Business b=businesses.get(facility);long cost=NECESSITIES_COST;
+        if(basket==NecessityBasket.BREAD)b.stock.put(Good.BREAD,b.stock.get(Good.BREAD)-2);
+        else{
+            b.stock.put(Good.APPLE,b.stock.get(Good.APPLE)-1);
+            b.stock.put(Good.BAKED_POTATO,b.stock.get(Good.BAKED_POTATO)-1);
+        }
+        c.gold-=cost;b.cash+=cost;b.totalSales+=cost;c.lastNeedsCycle=cycle;changed();return true;
     }
     public boolean employ(UUID id, String business) {
         Civilian c = civilians.get(id); Business b = businesses.get(business);
@@ -451,15 +489,111 @@ public final class CityLifeState {
                 || c.job == Job.STUDENT || c.job == Job.RETIRED) return false;
         c.workplace = business; c.job = b.job; b.employees.add(id); changed(); return true;
     }
-    /** Bounded supplier deliveries create ordinary retail stock once per native day, using the store's existing funds. */
+    public enum FoodSupplyAuthority { LEGACY_ABSTRACT, FINITE_DELIVERY_ONLY }
+    /** Trusted server enrollment only after physical mapping and supplier
+     * admission. Retains existing stock and accounts. Binding is deliberately
+     * one-way: an outage, absent supplier or restart must not restore abstract
+     * food generation. A separate qualified migration is needed to rebind. */
+    public boolean bindFiniteFoodSupplier(String facility,String supplier){
+        if(!mayBindFiniteFoodSupplier(facility,supplier))return false;
+        var b=businesses.get(facility);
+        if(b.finiteFoodSupplier==null){b.finiteFoodSupplier=supplier;changed();}
+        return true;
+    }
+    /** Read-only enrollment preflight; uses the same one-way rules as binding. */
+    public boolean mayBindFiniteFoodSupplier(String facility,String supplier){
+        var b=businesses.get(facility);var p=properties.get(facility);
+        if(b==null||p==null||b.country!=p.country||infrastructureFingerprint.isEmpty()
+                ||supplier==null||supplier.isBlank()||supplier.length()>128||supplier.chars().anyMatch(c->c<32)
+                ||supplier.equals(facility)||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind))return false;
+        if(b.finiteFoodSupplier!=null)return b.finiteFoodSupplier.equals(supplier);
+        if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(facility)
+                ||b.lastFoodIntake!=null&&!supplier.equals(b.lastFoodIntake.source()))return false;
+        return true;
+    }
+    public boolean hasFiniteFoodSupplier(String facility,String supplier){
+        var b=businesses.get(facility);
+        return b!=null&&supplier!=null&&supplier.equals(b.finiteFoodSupplier);
+    }
+    private static final int SUPPLY_TARGET=32,SUPPLY_BATCH=8;
+    private static int supplyDeficit(Business business,Good good){
+        return Math.min(SUPPLY_BATCH,Math.max(0,SUPPLY_TARGET-business.stock.getOrDefault(good,0)));
+    }
+    /** Read-only maximum intake per eligible food item. This is a deficit,
+     * not an order or reservation: the future delivery owner must account for
+     * incoming shipments, current stock, price, funding, and site readiness. */
+    public Map<Good,Integer> foodSupplyDemand(String facility){
+        Business b=businesses.get(facility);Property p=properties.get(facility);
+        if(b==null||p==null||b.cash<=0||ordinaryRetailRepairPending(facility))return Map.of();
+        Map<Good,Integer> demand=new LinkedHashMap<>();
+        for(Good good:Good.values())if(good.foodSupply()&&good.admitted(p.kind)){
+            int needed=supplyDeficit(b,good);if(needed>0)demand.put(good,needed);
+        }
+        return Map.copyOf(demand);
+    }
+    /** Source ledger shipment sequence is globally increasing at dispatch.
+     * The future bridge must bind the exact source manifest, use one outstanding
+     * shipment per destination, and reconcile its acknowledgement before issuing
+     * a newer one. Never accept a client-supplied or independently minted receipt. */
+    public record FoodIntakeReceipt(long shipmentSequence,String source,String destination,Good good,int quantity,long payment){
+        public FoodIntakeReceipt {
+            source=key(source);destination=key(destination);Objects.requireNonNull(good);
+            if(shipmentSequence<=0||!good.foodSupply()||quantity<1||quantity>SUPPLY_BATCH
+                    ||payment<=0||payment>100_000L*quantity)throw new IllegalArgumentException("Invalid finite food intake");
+        }
+    }
+    public enum FoodIntakeResult { ACCEPTED, ALREADY_ACCEPTED, REJECTED }
+    /** Receiver-side settlement for the future combined-source shipment owner.
+     * Its caller must validate the actual reserved source item, price, mapped
+     * destination, arrival and commissioned site, and retain the reservation
+     * until acknowledgement. This method cannot authenticate another ledger.
+     * Stock, external payment and receipt change together in the city save.
+     * Exact latest receipt retries are idempotent; older/mismatched ones fail.
+     * Cross-save crash recovery must be established before any runtime caller. */
+    public FoodIntakeResult quoteFoodIntake(FoodIntakeReceipt receipt,FoodSupplyAuthority authority){
+        if(receipt==null||authority!=FoodSupplyAuthority.FINITE_DELIVERY_ONLY)return FoodIntakeResult.REJECTED;
+        Business b=businesses.get(receipt.destination());Property p=properties.get(receipt.destination());
+        if(b==null||p==null||b.country!=p.country||!receipt.good().admitted(p.kind)
+                ||b.finiteFoodSupplier!=null&&!b.finiteFoodSupplier.equals(receipt.source()))return FoodIntakeResult.REJECTED;
+        var previous=b.lastFoodIntake;
+        if(previous!=null){
+            if(previous.equals(receipt))return FoodIntakeResult.ALREADY_ACCEPTED;
+            if(receipt.shipmentSequence()<=previous.shipmentSequence())return FoodIntakeResult.REJECTED;
+        }
+        // A live latest receipt must never name a second destination.
+        // The source owner remains responsible for all older consumed manifests.
+        if(businesses.values().stream().anyMatch(other->other.lastFoodIntake!=null
+                &&other.lastFoodIntake.shipmentSequence()==receipt.shipmentSequence()))return FoodIntakeResult.REJECTED;
+        if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(p.id)
+                ||supplyDeficit(b,receipt.good())<receipt.quantity()||b.cash<receipt.payment()
+                ||externalOutflow>MAX_MONEY-receipt.payment())return FoodIntakeResult.REJECTED;
+        return FoodIntakeResult.ACCEPTED;
+    }
+    public FoodIntakeResult settleFoodIntake(FoodIntakeReceipt receipt,FoodSupplyAuthority authority){
+        var result=quoteFoodIntake(receipt,authority);
+        if(result!=FoodIntakeResult.ACCEPTED)return result;
+        Business b=businesses.get(receipt.destination());
+        b.cash-=receipt.payment();externalOutflow+=receipt.payment();
+        b.stock.put(receipt.good(),b.stock.getOrDefault(receipt.good(),0)+receipt.quantity());
+        b.lastFoodIntake=receipt;changed();return FoodIntakeResult.ACCEPTED;
+    }
+    /** Existing worlds on the isolated Citylife lane retain legacy replenishment. */
     public boolean restock(String facility,long cycle){
+        return restock(facility,cycle,FoodSupplyAuthority.LEGACY_ABSTRACT);
+    }
+    /** The existing daily supplier/dividend checkpoint remains the only
+     * clock. Finite-delivery mode must never create or charge for food;
+     * normal non-food replenishment and dividends remain independent. */
+    public boolean restock(String facility,long cycle,FoodSupplyAuthority authority){
+        Objects.requireNonNull(authority);
         Business b=businesses.get(facility);Property p=properties.get(facility);
         if(b==null||p==null||cycle<=b.lastRestockCycle||cycle<0
                 ||(!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
-            if(!good.admitted(p.kind))continue;
-            int missing=32-b.stock.getOrDefault(good,0);int units=(int)Math.min(8,Math.min(Math.max(0,missing),b.cash/good.supplierPrice()));
+            if(!good.admitted(p.kind)||good.foodSupply()
+                    &&(b.finiteFoodSupplier!=null||authority==FoodSupplyAuthority.FINITE_DELIVERY_ONLY))continue;
+            int units=(int)Math.min(supplyDeficit(b,good),b.cash/good.supplierPrice());
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;
             b.cash-=price;publicFunds.put(b.country,publicBalance(b.country)+price);b.stock.put(good,b.stock.getOrDefault(good,0)+units);supplied=true;
         }

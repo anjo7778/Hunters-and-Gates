@@ -18,7 +18,7 @@ public final class ModernFacilityTemplates {
     private static final BlockState AIR=Blocks.AIR.defaultBlockState();
     private ModernFacilityTemplates(){}
     public static BlockState block(InfrastructurePlan.Facility f,int worldX,int y,int worldZ){
-        if(f.nativeParking())throw new IllegalArgumentException("Observed native parking has no generated template");
+        if(f.nativeParking()||f.nativeStorefront())throw new IllegalArgumentException("Observed native facilities have no generated template");
         var box=f.footprint();int x=worldX-box.minX(),z=worldZ-box.minZ(),w=box.width(),d=box.depth(),h=y-f.groundY();
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
         if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);

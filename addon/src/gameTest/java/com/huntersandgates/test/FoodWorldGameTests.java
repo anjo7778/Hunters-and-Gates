@@ -4,16 +4,26 @@ import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodWorldActors;
 import com.huntersandgates.food.world.FoodProductionSites;
+import com.huntersandgates.food.FoodRuntime;
+import com.huntersandgates.food.FoodSavedData;
+import com.huntersandgates.food.FoodSettings;
 import com.huntersandgates.food.economy.FoodCatalog;
+import com.huntersandgates.food.economy.FoodEconomy;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -23,6 +33,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class FoodWorldGameTests {
+    private static final TicketType<UUID> CITY_FIXTURE_TICKET=TicketType.create("hg_city_food_fixture",UUID::compareTo);
+
     @GameTest(template = "food_site", timeoutTicks = 40)
     public static void foodPremisesContainNativeStationsAndSafeEmptyStorage(GameTestHelper helper) {
         var level = helper.getLevel(); var plan = single(helper, "KOREAN_RESTAURANT");
@@ -105,6 +117,205 @@ public final class FoodWorldGameTests {
             helper.assertTrue(spawned.actor().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(destination)) <= 1.4 * 1.4,
                     "Arrival evidence must refer to actual current entity coordinates");
         });
+    }
+
+    /** Native movement component, not a naturally generated city or shipment receipt. */
+    @GameTest(template = "food_site", timeoutTicks = 300)
+    public static void cityFoodCourierUsesOriginalDriverAndActualLocalArrival(GameTestHelper helper){
+        var floor=helper.absolutePos(new BlockPos(1,4,1));
+        citySearchFixture(helper,floor,()->cityFoodLocalArrivalReady(helper,floor));
+    }
+
+    private static void cityFoodLocalArrivalReady(GameTestHelper helper,BlockPos floor){
+        var level=helper.getLevel();
+        for(int x=0;x<13;x++)for(int z=0;z<5;z++)level.setBlock(floor.offset(x,0,z),Blocks.SMOOTH_STONE.defaultBlockState(),2);
+        var start=floor.offset(1,1,2);var destination=floor.offset(10,1,2);
+        UUID id=UUID.randomUUID();
+        var spawned=FoodWorldActors.ensureOnce(level,id,"City courier","warehouse", "DRIVER",start,true);
+        helper.assertTrue(spawned.created()&&spawned.actor()!=null,"One original native driver owns the movement");
+        var before=spawned.actor().position();
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"wrong-owner",destination)==FoodWorldActors.Status.FOREIGN,
+                "A different business cannot use this original driver");
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",start.offset(40,0,0))==FoodWorldActors.Status.BLOCKED,
+                "Unqualified distant delivery cannot use the local walking adapter");
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,UUID.randomUUID(),"warehouse",destination)!=FoodWorldActors.Status.ARRIVED,
+                "An absent body cannot deliver");
+        level.setBlock(destination,Blocks.STONE.defaultBlockState(),3);
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",destination)!=FoodWorldActors.Status.ARRIVED
+                &&spawned.actor().position().equals(before),"A blocked endpoint cannot be reached by teleport or timer");
+        level.setBlock(destination,Blocks.AIR.defaultBlockState(),3);
+        helper.succeedWhen(()->{
+            helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",destination)==FoodWorldActors.Status.ARRIVED,
+                    "The original driver must reach the actual endpoint through native navigation");
+            helper.assertTrue(level.getEntity(id)==spawned.actor()&&spawned.actor().position().distanceToSqr(before)>25
+                    &&spawned.actor().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(destination))<=1.4*1.4,
+                    "Actual displacement and exact original UUID are necessary for arrival");
+        });
+    }
+
+    @GameTest(template = "food_site", timeoutTicks = 160)
+    public static void cityFoodDriverClosesTheGapBetweenWorkAndPickupRadii(GameTestHelper helper){
+        var floor=helper.absolutePos(new BlockPos(1,4,1));
+        citySearchFixture(helper,floor,()->cityFoodDockRadiusReady(helper,floor));
+    }
+
+    private static void cityFoodDockRadiusReady(GameTestHelper helper,BlockPos floor){
+        var level=helper.getLevel();
+        for(int x=0;x<13;x++)for(int z=0;z<5;z++)level.setBlock(floor.offset(x,0,z),Blocks.SMOOTH_STONE.defaultBlockState(),2);
+        var dock=floor.offset(4,1,2);var destination=floor.offset(11,1,2);UUID id=UUID.randomUUID();
+        // An isolated native envelope supplies the real commissioned-site
+        // lookup used by NativeGate. It is never installed in the world's
+        // live FoodRuntime owner and declares no actual shipment or receipt.
+        String districtId="city_dock_radius",dimension=level.dimension().location().toString();
+        var zeroDock=FoodSavedData.createPlan(districtId,BlockPos.ZERO).sites().stream()
+                .filter(site->site.kind().equals("WAREHOUSE")).findFirst().orElseThrow().loadingDock();
+        var district=new FoodSavedData.District(districtId,dimension,dock.subtract(zeroDock));
+        var site=district.plan().sites().stream().filter(candidate->candidate.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
+        var pos=new FoodEconomy.Position(dimension,site.counter().getX(),site.counter().getY(),site.counter().getZ());
+        var original=new FoodSavedData();original.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));
+        original.economy().addBusiness(site.id(),FoodEconomy.BusinessKind.WAREHOUSE,"Dock fixture",pos,100,128,0);
+        original.economy().addCitizen(id,"Dock approach courier",FoodEconomy.CitizenKind.CIVILIAN,pos,30);
+        original.economy().assignWorker(id,site.id(),FoodEconomy.WorkerRole.DRIVER,0,0);
+        original.economy().tick(0,128,FoodEconomy.UNLOADED);
+        var envelope=original.save(new CompoundTag(),level.registryAccess());var row=new CompoundTag();
+        row.putString("id",district.id);row.putString("dimension",district.dimension);row.putLong("origin",district.origin.asLong());
+        row.putString("fingerprint",district.fingerprint);row.putInt("cursor",district.plan().placements().size());row.putBoolean("commissioned",true);
+        envelope.getList("districts",net.minecraft.nbt.Tag.TAG_COMPOUND).add(row);
+        var saved=FoodSavedData.load(envelope,level.registryAccess());
+        helper.assertTrue(saved.healthy()&&saved.districts().size()==1,"The isolated native site fixture must decode normally");
+        var worker=saved.economy().business(site.id()).workers().getFirst();
+        helper.assertTrue(worker.onDuty(),"The original worker must actually be paid and on duty");
+        var gate=new FoodRuntime.NativeGate(level.getServer(),saved);
+        var spawned=FoodWorldActors.ensureOnce(level,id,"Dock approach courier",site.id(),"DRIVER",dock.offset(-2,0,0),true);
+        helper.assertTrue(spawned.created()&&spawned.actor()!=null,"The fixture owns one original driver");
+        // Setup places the body in the real gap: ordinary work considers it
+        // arrived, but the stricter city pickup must still reject it.
+        var dockCenter=net.minecraft.world.phys.Vec3.atBottomCenterOf(dock);
+        spawned.actor().setPos(dockCenter.x-1.5,dockCenter.y,dockCenter.z);
+        var before=spawned.actor().position();
+        helper.assertTrue(FoodWorldActors.move(level,id,dock,1.7)==FoodWorldActors.Status.ARRIVED
+                        &&!FoodWorldActors.cityCourierAtDock(level,id,site.id(),dock,destination),
+                "An ordinary work stop 1.5 blocks away cannot authorize city pickup");
+        // The pilot is a JVM-start option. Run this same production-call
+        // regression both with its default false value and in an explicitly
+        // opted-in disposable server; never toggle the live server's property.
+        if(!Boolean.getBoolean("huntersgates.cityFoodLocalPilot")
+                ||!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){
+            helper.assertTrue(gate.canWork(worker)&&spawned.actor().position().equals(before)
+                            &&!FoodWorldActors.cityCourierAtDock(level,id,site.id(),dock,destination),
+                    "A disabled or unavailable pilot preserves ordinary work's original stopping distance");
+            helper.succeed();return;
+        }
+        helper.assertTrue(!gate.canWork(worker)&&spawned.actor().position().equals(before),
+                "The actual work gate must continue the strict approach without relocating the body");
+        helper.succeedWhen(()->{
+            helper.assertTrue(gate.canWork(worker),"The production work gate must observe physical docking before reporting arrival");
+            helper.assertTrue(FoodWorldActors.cityCourierAtDock(level,id,site.id(),dock,destination)
+                            &&level.getEntity(id)==spawned.actor()&&spawned.actor().position().distanceToSqr(before)>.001,
+                    "Only actual movement of the original driver can make the next pickup eligible");
+        });
+    }
+
+    /** A local movement round trip, not scheduler, invoice or process-restart qualification. */
+    @GameTest(template = "food_site", timeoutTicks = 600)
+    public static void cityFoodCourierReturnsToDockBeforeAnotherLocalTrip(GameTestHelper helper){
+        var floor=helper.absolutePos(new BlockPos(1,4,1));
+        citySearchFixture(helper,floor,()->cityFoodRoundTripReady(helper,floor));
+    }
+
+    private static void cityFoodRoundTripReady(GameTestHelper helper,BlockPos floor){
+        var level=helper.getLevel();
+        for(int x=0;x<13;x++)for(int z=0;z<5;z++)level.setBlock(floor.offset(x,0,z),Blocks.SMOOTH_STONE.defaultBlockState(),2);
+        var dock=floor.offset(1,1,2);var destination=floor.offset(10,1,2);UUID id=UUID.randomUUID();
+        var spawned=FoodWorldActors.ensureOnce(level,id,"Returning city courier","warehouse","DRIVER",dock,true);
+        helper.assertTrue(spawned.created()&&spawned.actor()!=null,"The fixture owns one original driver");
+        var previous=new net.minecraft.world.phys.Vec3[]{spawned.actor().position()};
+        helper.assertTrue(FoodWorldActors.cityCourierAtDock(level,id,"warehouse",dock,destination),
+                "The original driver starts physically docked: "+cityDockDiagnostic(level,spawned.actor(),dock,destination));
+        helper.startSequence().thenWaitUntil(()->{
+            helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",destination)==FoodWorldActors.Status.ARRIVED,
+                    "The first outward leg must physically arrive");
+            helper.assertTrue(level.getEntity(id)==spawned.actor()&&spawned.actor().position().distanceToSqr(previous[0])>25
+                            &&!FoodWorldActors.cityCourierAtDock(level,id,"warehouse",dock,destination),
+                    "Arrival at the city leaves the same driver unavailable for another source pickup");
+        }).thenExecute(()->{
+            previous[0]=spawned.actor().position();
+            helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",dock)!=FoodWorldActors.Status.ARRIVED
+                            &&spawned.actor().position().equals(previous[0])
+                            &&!FoodWorldActors.cityCourierAtDock(level,id,"warehouse",dock,destination),
+                    "Issuing the return path cannot itself authorize the next pickup");
+        }).thenWaitUntil(()->{
+            helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",dock)==FoodWorldActors.Status.ARRIVED,
+                    "The original driver must actually walk back to the source");
+            helper.assertTrue(level.getEntity(id)==spawned.actor()&&spawned.actor().position().distanceToSqr(previous[0])>25
+                            &&FoodWorldActors.cityCourierAtDock(level,id,"warehouse",dock,destination),
+                    "A second local trip becomes eligible only after physical return to the dock");
+        }).thenExecute(()->previous[0]=spawned.actor().position()).thenWaitUntil(()->{
+            helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",destination)==FoodWorldActors.Status.ARRIVED,
+                    "The same native body can complete a second outward leg");
+            helper.assertTrue(level.getEntity(id)==spawned.actor()&&spawned.actor().position().distanceToSqr(previous[0])>25
+                            &&!FoodWorldActors.cityCourierAtDock(level,id,"warehouse",dock,destination),
+                    "The second arrival follows native displacement and preserves original identity");
+        }).thenSucceed();
+    }
+
+    /** Test-only preparation for the native 40-block path-search precondition.
+     * The fixture owns and releases each ticket; production movement remains
+     * read-only with respect to chunk loading. The existing test timeout still
+     * bounds preparation and the unmodified movement assertions together. */
+    private static void citySearchFixture(GameTestHelper helper,BlockPos floor,Runnable scenario){
+        var level=helper.getLevel();UUID owner=UUID.randomUUID();var requested=new ArrayList<ChunkPos>();
+        helper.testInfo.addListener(new GameTestListener(){
+            private boolean closed;
+            private void close(){
+                if(closed)return;closed=true;
+                requested.forEach(chunk->level.getChunkSource().removeRegionTicket(CITY_FIXTURE_TICKET,chunk,2,owner,true));
+            }
+            @Override public void testStructureLoaded(GameTestInfo test){}
+            @Override public void testPassed(GameTestInfo test,GameTestRunner runner){close();}
+            @Override public void testFailed(GameTestInfo test,GameTestRunner runner){close();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){close();}
+        });
+        // Both endpoints and every possible actor position on this 13x5
+        // fixture floor need their surrounding search area, including edges
+        // that an adjacent GameTest may not have loaded at this world origin.
+        for(int x=Math.floorDiv(floor.getX()-48,16);x<=Math.floorDiv(floor.getX()+12+48,16);x++)
+            for(int z=Math.floorDiv(floor.getZ()-48,16);z<=Math.floorDiv(floor.getZ()+4+48,16);z++){
+                var chunk=new ChunkPos(x,z);requested.add(chunk);
+                level.getChunkSource().addRegionTicket(CITY_FIXTURE_TICKET,chunk,2,owner,true);
+            }
+        var floorChunks=new ArrayList<Long>();
+        for(int x=Math.floorDiv(floor.getX(),16);x<=Math.floorDiv(floor.getX()+12,16);x++)
+            for(int z=Math.floorDiv(floor.getZ(),16);z<=Math.floorDiv(floor.getZ()+4,16);z++)floorChunks.add(ChunkPos.asLong(x,z));
+        long started=System.nanoTime();
+        long initiallyMissing=requested.stream().filter(chunk->level.getChunkSource().getChunkNow(chunk.x,chunk.z)==null).count();
+        com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_FIXTURE_PREPARE floor={} search_chunks={} initially_missing={}",floor,requested.size(),initiallyMissing);
+        helper.startSequence().thenWaitUntil(()->{
+            long missing=requested.stream().filter(chunk->level.getChunkSource().getChunkNow(chunk.x,chunk.z)==null).count();
+            helper.assertTrue(missing==0,"City courier fixture awaits real loaded search chunks: missing="+missing+"/"+requested.size());
+            helper.assertTrue(NativeFixtureReadiness.ready(level,floorChunks,floor.getY()+1),
+                    "City courier fixture awaits native entity ticking: "+NativeFixtureReadiness.describe(level,floorChunks,floor.getY()+1,started));
+        }).thenExecute(()->{
+            com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_FIXTURE_READY floor={} setup_ticks={} search_chunks={} initially_missing={}",floor,helper.getTick(),requested.size(),initiallyMissing);
+            scenario.run();
+        });
+    }
+
+    private static String cityDockDiagnostic(net.minecraft.server.level.ServerLevel level,net.minecraft.world.entity.npc.Villager actor,
+                                            BlockPos dock,BlockPos destination){
+        int missing=0;
+        for(int x=Math.floorDiv(Math.min(actor.getBlockX()-40,destination.getX()-8),16);
+            x<=Math.floorDiv(Math.max(actor.getBlockX()+40,destination.getX()+8),16);x++)
+            for(int z=Math.floorDiv(Math.min(actor.getBlockZ()-40,destination.getZ()-8),16);
+                z<=Math.floorDiv(Math.max(actor.getBlockZ()+40,destination.getZ()+8),16);z++)
+                if(level.getChunkSource().getChunkNow(x,z)==null)missing++;
+        return "alive="+actor.isAlive()+", passenger="+actor.isPassenger()+", noAi="+actor.isNoAi()
+                +", panic="+actor.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)
+                +", supplier="+FoodWorldActors.businessId(actor)+", role="+FoodWorldActors.role(actor)
+                +", dock_distance_squared="+actor.distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(dock))
+                +", destination_distance_squared="+actor.distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(destination))
+                +", missing_search_chunks="+missing+", dock_walkable="+FoodDistrictBuilder.walkable(level,dock)
+                +", destination_walkable="+FoodDistrictBuilder.walkable(level,destination);
     }
 
     @GameTest(template = "food_site", timeoutTicks = 40)

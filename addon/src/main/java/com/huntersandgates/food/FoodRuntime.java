@@ -105,6 +105,7 @@ public final class FoodRuntime {
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
+        if(ModList.get().isLoaded("hunter_society"))NativeCitySupplyScheduler.clear(event.getServer());
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();if(!enabled(server))return;
@@ -120,6 +121,8 @@ public final class FoodRuntime {
         if(ModList.get().isLoaded("hunter_society"))FoodSociety.after(server,saved);
         deliverPantries(server,saved);
         saved.setDirty();
+        if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled())
+            NativeCitySupplyScheduler.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
     @SubscribeEvent public static void hunger(PlayerTickEvent.Pre event){
@@ -234,7 +237,7 @@ public final class FoodRuntime {
             else if(employee!=null&&employee.onDuty())target=site.workStation(role);
             // A courier with cargo is moved only by its shipment's route, never by its old work schedule.
             boolean carrying=saved.economy.shipments().stream().anyMatch(s->s.courier().equals(c.id()));
-            if(!carrying&&!FoodCollectionTeams.busy(saved,c.id()))moveActor(saved,level,c.id(),site.id(),target,1.7);
+            if(!carrying&&!FoodCollectionTeams.busy(saved,c.id()))moveWorkerToStation(saved,level,c.id(),employee,site,target);
         }
         ACTOR_CURSOR.put(server,cursor);
     }
@@ -258,7 +261,7 @@ public final class FoodRuntime {
             if(citizen==null||!citizen.available()||citizen.activity()==FoodEconomy.Activity.DINING
                     ||citizen.activity()==FoodEconomy.Activity.SHOPPING)return false;
             if(!anyLoaded(level,s)&&level.getEntity(worker.id())==null)return true;
-            return moveActor(saved,level,worker.id(),s.id(),s.workStation(worker.role().name()),1.7)==FoodWorldActors.Status.ARRIVED;
+            return moveWorkerToStation(saved,level,worker.id(),worker,s,s.workStation(worker.role().name()))==FoodWorldActors.Status.ARRIVED;
         }
         public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView shipment){
             var level=level(server,shipment.source().dimension());if(level==null)return true;
@@ -274,6 +277,55 @@ public final class FoodRuntime {
             var level=level(server,shipment.source().dimension());var source=site(saved,shipment.fromBusiness());
             if(level==null||source==null)return false;
             return moveActor(saved,level,shipment.courier(),source.id(),source.loadingDock(),1.7)==FoodWorldActors.Status.ARRIVED;
+        }
+        /** Bind the live original cargo, worker and both commissioned endpoints.
+         * External routes are limited to a genuinely nearby walkable store.
+         * There is no elapsed-time, missing-body or offscreen delivery fallback. */
+        private BlockPos cityDestination(FoodEconomy.CitySupplyManifest manifest,FoodEconomy.ShipmentView shipment){
+            if(!ModList.get().isLoaded("hunter_society")||!saved.healthy()||!saved.settings.enabled()
+                    ||manifest==null||shipment==null||saved.economy.citySupplyEvidence(manifest)
+                        !=com.huntersandgates.food.economy.CitySupplyRecovery.Source.RESERVED
+                    ||!manifest.shipmentId().equals(shipment.id())||!manifest.source().equals(shipment.fromBusiness())
+                    ||!manifest.destination().equals(shipment.toBusiness())||!manifest.commodity().equals(shipment.commodity())
+                    ||manifest.quantity()!=shipment.quantity()||shipment.escrow()!=0||!manifest.position().equals(shipment.destination())
+                    ||saved.economy.shipments().stream().noneMatch(shipment::equals))return null;
+            if(!NativeCitySupplyScheduler.enabled())return null;
+            var level=server.overworld();
+            var city=com.huntersandgates.society.SocietyServices.publishedCityState(server).orElse(null);
+            var route=NativeCitySupplyScheduler.localRoute(level,saved,city,manifest.destination(),manifest.source());
+            if(route==null||!manifest.position().equals(position(level,route.destination()))
+                    ||!route.operational(level,saved,city)||!workAllowed(saved.economy.business(manifest.source())))return null;
+            var worker=saved.economy.citizen(shipment.courier());
+            var source=saved.economy.business(manifest.source());
+            if(worker==null||!worker.available()||!manifest.source().equals(worker.employer())
+                    ||source.workers().stream().noneMatch(w->w.id().equals(shipment.courier())&&w.role()==FoodEconomy.WorkerRole.DRIVER))return null;
+            return route.destination();
+        }
+
+        @Override public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest manifest,FoodEconomy.ShipmentView shipment){
+            var destination=cityDestination(manifest,shipment);var level=server.overworld();
+            if(destination==null){
+                if(manifest!=null&&shipment!=null)FoodWorldActors.holdCityCourier(level,shipment.courier(),manifest.source(),FoodWorldActors.Status.BLOCKED);
+                return false;
+            }
+            if(shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_PICKUP)return false;
+            var source=site(saved,manifest.source());
+            if(source==null||FoodWorldActors.moveCityCourier(level,shipment.courier(),manifest.source(),source.loadingDock())
+                    !=FoodWorldActors.Status.ARRIVED)return false;
+            // Actual source docking alone is insufficient: original reserved
+            // cargo must already exist on the healthy primary checkpoint.
+            return FoodSavedData.primaryCitySupplyEvidence(server.getWorldPath(LevelResource.ROOT).resolve("data"),
+                    level.registryAccess(),manifest)==com.huntersandgates.food.economy.CitySupplyRecovery.Source.RESERVED;
+        }
+
+        @Override public boolean cityDeliveryArrived(FoodEconomy.CitySupplyManifest manifest,FoodEconomy.ShipmentView shipment){
+            var destination=cityDestination(manifest,shipment);var level=server.overworld();
+            if(destination==null){
+                if(manifest!=null&&shipment!=null)FoodWorldActors.holdCityCourier(level,shipment.courier(),manifest.source(),FoodWorldActors.Status.BLOCKED);
+                return false;
+            }
+            if(shipment.status()!=FoodEconomy.ShipmentStatus.IN_TRANSIT&&shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_ARRIVAL)return false;
+            return FoodWorldActors.moveCityCourier(level,shipment.courier(),manifest.source(),destination)==FoodWorldActors.Status.ARRIVED;
         }
         public boolean customerPresent(UUID id,String business){
             if(FoodCollectionTeams.busy(saved,id))return false;
@@ -467,6 +519,26 @@ public final class FoodRuntime {
         saved.setDirty();return "Sold one ingredient for "+receipt.cost()+" Credits.";
     }
     static FoodDistrictPlan.Site site(FoodSavedData saved,String id){for(var d:saved.districts)if(d.commissioned)for(var s:d.plan().sites())if(s.id().equals(id))return s;return null;}
+    private static FoodWorldActors.Status moveWorkerToStation(FoodSavedData saved,ServerLevel level,UUID actor,
+                                                               FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site,BlockPos target){
+        // The scheduler links optional native Society owners even when only
+        // reading its pilot flag. Guard class resolution before every call.
+        boolean localCityDock=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
+                &&worker.role()==FoodEconomy.WorkerRole.DRIVER
+                &&(site.kind().equals("WAREHOUSE")||site.kind().equals("AGRICULTURAL_CENTER"))
+                &&target.equals(site.loadingDock())
+                &&!FoodCollectionTeams.busy(saved,actor)
+                &&saved.economy.shipments().stream().noneMatch(shipment->shipment.courier().equals(actor));
+        if(localCityDock){
+            var body=FoodWorldActors.loaded(level,actor);
+            // The final local approach uses the same authenticated movement
+            // and radius as pickup. A broader work radius can leave a driver
+            // stopped outside the scheduler's strictly observed dock boundary.
+            if(body!=null&&body.distanceToSqr(Vec3.atBottomCenterOf(target))<=FoodWorldActors.MAX_CITY_WALK*FoodWorldActors.MAX_CITY_WALK)
+                return FoodWorldActors.moveCityCourier(level,actor,site.id(),target);
+        }
+        return moveActor(saved,level,actor,site.id(),target,localCityDock?FoodWorldActors.CITY_ARRIVAL_RADIUS:1.7);
+    }
     private static FoodWorldActors.Status moveActor(FoodSavedData saved,ServerLevel level,UUID actor,String business,BlockPos target,double radius){
         for(var d:saved.districts)if(d.commissioned&&d.dimension.equals(level.dimension().location().toString())&&d.plan().sites().stream().anyMatch(s->s.id().equals(business)))
             return FoodWorldActors.moveAlongDistrict(level,actor,d.plan(),target,radius);

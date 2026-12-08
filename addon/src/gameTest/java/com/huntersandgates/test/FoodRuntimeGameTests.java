@@ -32,6 +32,48 @@ public final class FoodRuntimeGameTests {
     private static final String BATCH="huntersgates_food_runtime";
     private static final FoodEconomy.Position POS=new FoodEconomy.Position("minecraft:overworld",0,64,0);
 
+    /** The optional-dependency matrix also runs this with the pilot JVM flag
+     * enabled: configuration cannot make an absent Society class resolvable. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void foodControllerCanTickAndStopWithoutSociety(GameTestHelper helper){
+        if(net.neoforged.fml.ModList.get().isLoaded("hunter_society")){
+            helper.succeed();return;
+        }
+        helper.succeedWhen(()->{
+            var server=helper.getLevel().getServer();long now=server.overworld().getGameTime();
+            helper.assertTrue(now%20==0,"Wait for an actual controller work tick without changing the world clock");
+            var snapshots=new java.util.ArrayList<Runnable>();
+            try{
+                // The entire callback is synchronous on the server thread.
+                // Restore controller caches even when a linkage error fails
+                // tick or stop; no world owner file is written by this case.
+                for(String fieldName:java.util.List.of("ACTIVE","ACTOR_CURSOR","CROPS","LEASES")){
+                    var field=FoodRuntime.class.getDeclaredField(fieldName);field.setAccessible(true);
+                    @SuppressWarnings("unchecked") var map=(Map<Object,Object>)field.get(null);
+                    if(fieldName.equals("LEASES")){
+                        var before=new java.util.HashMap<>(map);
+                        snapshots.add(()->{map.clear();map.putAll(before);});
+                    }else{
+                        boolean present=map.containsKey(server);Object before=map.get(server);
+                        snapshots.add(()->{if(present)map.put(server,before);else map.remove(server);});
+                    }
+                    if(fieldName.equals("ACTIVE")){
+                        var fixture=new FoodSavedData();fixture.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));
+                        map.put(server,fixture);
+                    }
+                }
+                var fixture=FoodRuntime.data(server);
+                FoodRuntime.tick(new net.neoforged.neoforge.event.tick.ServerTickEvent.Post(()->true,server));
+                helper.assertTrue(FoodRuntime.data(server)==fixture&&fixture.economy().now()==now,
+                        "The real food controller must complete its work tick with Society absent");
+                FoodRuntime.stop(new net.neoforged.neoforge.event.server.ServerStoppedEvent(server));
+                helper.assertTrue(!FoodRuntime.enabled(server),
+                        "The real stop handler must release the food controller without resolving Society");
+            }catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
+            finally{for(int i=snapshots.size()-1;i>=0;i--)snapshots.get(i).run();}
+        });
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void nativeFoodWorldOwnerIsUniqueAndRestoresSettings(GameTestHelper helper){
         var server=helper.getLevel().getServer();var saved=FoodRuntime.data(server);var previous=saved.settings();
@@ -43,6 +85,86 @@ public final class FoodRuntimeGameTests {
             saved.settings(new FoodSettings(false,FoodSettings.Hunger.REALISTIC));
             helper.assertTrue(!FoodRuntime.enabled(server),"Disabling the world immediately makes the feature inert");
         }finally{saved.settings(previous);}
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void primaryFoodShipmentEvidenceFollowsSavedNotLiveState(GameTestHelper helper)throws Exception{
+        var directory=java.nio.file.Files.createTempDirectory("hg-food-city-checkpoint-");
+        try{
+            var registries=helper.getLevel().registryAccess();
+            var saved=new FoodSavedData();var economy=saved.economy();
+            saved.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));
+            economy.addBusiness("warehouse",FoodEconomy.BusinessKind.WAREHOUSE,"Warehouse",POS,100,128,0);
+            UUID driver=UUID.randomUUID();
+            economy.addCitizen(driver,"Driver",FoodEconomy.CitizenKind.CIVILIAN,POS,30);
+            economy.assignWorker(driver,"warehouse",FoodEconomy.WorkerRole.DRIVER,0,0);
+            economy.importStock("warehouse","minecraft:bread",10);
+            economy.tick(0,128,FoodEconomy.UNLOADED);
+            var storage=new net.minecraft.world.level.storage.DimensionDataStorage(directory.toFile(),
+                    net.minecraft.util.datafix.DataFixers.getDataFixer(),registries);
+            storage.set(FoodSavedData.NAME,saved);
+            var destination=new FoodEconomy.Position(POS.dimension(),10,64,0);
+            long price=5L*economy.food("minecraft:bread").wholesalePrice();
+            var expected=new FoodEconomy.CitySupplyManifest(1,"warehouse","f/0/0/shop/0","minecraft:bread",5,price,destination);
+            var unavailable=com.huntersandgates.food.economy.CitySupplyRecovery.Source.UNAVAILABLE;
+            var notReserved=com.huntersandgates.food.economy.CitySupplyRecovery.Source.NOT_RESERVED;
+            var reserved=com.huntersandgates.food.economy.CitySupplyRecovery.Source.RESERVED;
+            var ready=com.huntersandgates.food.economy.CitySupplyRecovery.Source.READY;
+            var retired=com.huntersandgates.food.economy.CitySupplyRecovery.Source.RETIRED;
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,expected)==unavailable,
+                    "No primary checkpoint can authorize a delivery");
+            saved.setDirty();storage.save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,expected)==notReserved,
+                    "The real original primary contains no reservation");
+            var manifest=economy.requestCitySupply("warehouse",expected.destination(),destination,"minecraft:bread",5,price);
+            helper.assertTrue(expected.equals(manifest)&&economy.citySupplyEvidence(manifest)==reserved
+                            &&FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==notReserved,
+                    "An in-memory reservation is not evidence of a native saved reservation");
+            saved.setDirty();storage.save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==reserved,
+                    "Actual native storage publishes the exact reserved cargo");
+            var gate=new FoodEconomy.WorkGate(){
+                public boolean workAllowed(FoodEconomy.BusinessView b){return true;}
+                public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView s){return true;}
+                public boolean deliveryArrived(FoodEconomy.ShipmentView s){return false;}
+                public boolean customerPresent(UUID who,String b){return false;}
+                public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+                public boolean cityDeliveryArrived(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+            };
+            economy.tick(1,128,gate);
+            economy.tick(economy.shipments().getFirst().dueAt(),128,gate);
+            helper.assertTrue(economy.citySupplyEvidence(manifest)==ready
+                            &&FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==reserved,
+                    "A declared arrival changes the live ledger, not the previously saved primary");
+            saved.setDirty();storage.save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==ready,
+                    "Only the new native save establishes ready source evidence");
+            // Declared receiver acknowledgement tests the source checkpoint;
+            // this fixture does not claim actual Citylife or physical arrival.
+            helper.assertTrue(economy.acknowledgeDurableCitySupply(manifest)&&economy.citySupplyEvidence(manifest)==retired
+                            &&FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==ready,
+                    "The old ready primary cannot prove the unsaved supplier payment");
+            saved.setDirty();storage.save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==retired,
+                    "The newly saved supplier credit and exact paid acknowledgement agree");
+            var primary=directory.resolve(FoodSavedData.NAME+".dat");
+            var recovery=directory.resolve(FoodSavedData.NAME+".dat_old");
+            java.nio.file.Files.move(primary,recovery,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            var original=java.nio.file.Files.readAllBytes(recovery);
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==unavailable,
+                    "Recovery-only data never supplies primary payment evidence");
+            byte[] corrupt={0x13,0x37,0x42};java.nio.file.Files.write(primary,corrupt);
+            helper.assertTrue(FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==unavailable
+                            &&java.util.Arrays.equals(original,java.nio.file.Files.readAllBytes(recovery))
+                            &&java.util.Arrays.equals(corrupt,java.nio.file.Files.readAllBytes(primary)),
+                    "Corrupt primary and retained backup remain untouched");
+        }finally{
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            try(var files=java.nio.file.Files.walk(directory)){
+                for(var path:files.sorted(java.util.Comparator.reverseOrder()).toList())java.nio.file.Files.deleteIfExists(path);
+            }
+        }
         helper.succeed();
     }
 

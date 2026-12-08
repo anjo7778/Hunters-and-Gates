@@ -108,16 +108,28 @@ public final class NativeSocietyPlagueMonarchGameTests {
         var bodies=PowerRuntime.liveOwnedSummons(fixture.hunter);
         helper.assertTrue(!bodies.isEmpty(),"The source admitted at least one real organism");
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,observe);
+        Vec3[] chase={origin.add(0,0,8)};long started=helper.getLevel().getGameTime();
+        long[] wallAt={-1};int[] beforeWall={0};
         helper.onEachTick(()->{
             if(closed[0])return;
             fixture.hunter.setPos(origin);fixture.hunter.setDeltaMovement(Vec3.ZERO);
-            fixture.target.setPos(origin.add(0,0,8));fixture.target.setDeltaMovement(Vec3.ZERO);
-        });
-        helper.runAfterDelay(90,()->{
-            helper.assertTrue(!bites.isEmpty()&&bodies.stream().anyMatch(body->body.getZ()>origin.z+4),
-                    "The original paid organism crosses the real low step and lands actual native damage: bites="+bites
-                            +" positions="+bodies.stream().map(LivingEntity::position).toList());
-            close.run();helper.succeed();
+            fixture.target.setPos(chase[0]);fixture.target.setDeltaMovement(Vec3.ZERO);
+            long now=helper.getLevel().getGameTime();
+            if(wallAt[0]<0&&now-started>=90){
+                helper.assertTrue(!bites.isEmpty()&&bodies.stream().allMatch(body->body.isAlive()&&body.getZ()>origin.z+4),
+                        "The original paid organisms cross the real low step and land actual native damage: bites="+bites
+                                +" positions="+bodies.stream().map(LivingEntity::position).toList());
+                for(int x=-2;x<=7;x++)for(int y=2;y<=3;y++){
+                    var pos=helper.absolutePos(new BlockPos(x,y,5));blocks.putIfAbsent(pos,helper.getLevel().getBlockState(pos));
+                    helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                }
+                beforeWall[0]=bites.size();wallAt[0]=now;chase[0]=origin.add(0,0,1);
+                fixture.target.setPos(chase[0]);
+            }else if(wallAt[0]>=0&&now-wallAt[0]>=35){
+                helper.assertTrue(bites.size()==beforeWall[0]&&bodies.stream().allMatch(body->body.getZ()>origin.z+4),
+                        "Native collision and sight still stop the original organisms at a two-block wall; there is no teleport or noclip");
+                close.run();helper.succeed();
+            }
         });
     }
 

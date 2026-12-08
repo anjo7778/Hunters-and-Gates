@@ -404,6 +404,21 @@ public final class PowerCombat {
         return terrain.areaAvailable(box) && terrain.noCollision(context, box);
     }
 
+    /** Native collision resolution may step onto a low obstacle. Requiring a
+     * collision-free endpoint first would prevent that native step entirely.
+     * Check its whole local collision footprint before moving; no chunk load,
+     * teleport, forced grounding or collision bypass is used. */
+    public static boolean moveLoadedWithCollision(LivingEntity body,Vec3 movement) {
+        if(!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||!body.isAlive()||body.isRemoved()||level.getEntity(body.getUUID())!=body
+                ||!Double.isFinite(movement.lengthSqr())||movement.lengthSqr()>4)return false;
+        double step=Math.clamp(body.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT),0,1);
+        var footprint=body.getBoundingBox().expandTowards(movement).expandTowards(0,step,0).inflate(1);
+        if(!new LoadedTerrain(level).areaAvailable(footprint))return false;
+        body.move(net.minecraft.world.entity.MoverType.SELF,movement);
+        return true;
+    }
+
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */
     public static Vec3 shortcutDestination(ServerPlayer player) {
         Vec3 forward = player.getLookAngle().multiply(1, 0, 1);

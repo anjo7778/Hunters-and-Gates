@@ -942,6 +942,7 @@ public final class PowerRuntime {
         if(state.armyAuthority!=null)state.armyAuthority.tick(candidates);
         boolean shadow=MonarchTechniques.SHADOW_RETINUE.equals(state.lease.abilityId())
                 &&net.neoforged.fml.ModList.get().isLoaded("hunter_society");
+        boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
         for(var pet:state.summons){
             if(!valid(actor,state,actor.level().getGameTime()))break;
             if(!pet.isAlive()||pet.isRemoved())continue;
@@ -970,10 +971,20 @@ public final class PowerRuntime {
                 creature.commanded(delta.lengthSqr()>3,false);
                 Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
             }
-            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role)));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
+            if(delta.lengthSqr()>3||brood){
+                Vec3 move=delta.lengthSqr()>3?delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role))):Vec3.ZERO;
+                if(!pet.isNoGravity())move=move.multiply(1,0,1);
+                if(brood){
+                    // NoAI organisms are moved by this bounded controller. A
+                    // small native-gravity component lets real floor contact
+                    // and Entity.move resolve ordinary steps instead of
+                    // suspending a knocked-back body above a carpet forever.
+                    if(!pet.isNoGravity())move=move.add(0,-Math.clamp(pet.getAttributeValue(Attributes.GRAVITY),0,.08),0);
+                    PowerCombat.moveLoadedWithCollision(pet,move);
+                }else if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);
+            }
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             long now=actor.level().getGameTime();
-            boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
             // A newly paid melee organism can act when it first reaches its
             // target. Subsequent attempts retain a full twenty-tick interval;
             // the world's arbitrary pulse phase must not delay its first bite.

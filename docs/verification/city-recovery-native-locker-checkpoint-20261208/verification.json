@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-08",
+  "timezone": "America/Toronto",
+  "status": "passed_native_checkpoint_component",
+  "initial_source": {
+    "commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+    "tree": "04d349c115e515c9a3e8ab3d3a9c20fbeae71251"
+  },
+  "corrected_native_source": {
+    "commit": "e4ca27b3f74956c17990be1c6c6781e72537a556",
+    "tree": "e8651a51ca51cb10e3eea7ff2d6ff99902e2d6aa"
+  },
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "game_test_holders_linked": 291,
+    "profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "selected_cases": 1,
+    "discovered_native_cases": 1297,
+    "full_acceptance": false,
+    "timeout_ticks": 240
+  },
+  "initial_setup_failure": {
+    "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+    "gradle_exit_code": 1,
+    "native_process_exit_code": 1,
+    "xml": {
+      "testcases": 1,
+      "names": [
+        "regionallockeridentitycheckpointretriessamenativesnapshot"
+      ],
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failure": "Invalid civilian position",
+    "phase": "fixture setup before identity marker injection",
+    "template_origin_z": 13648976,
+    "production_position_bounds_changed": false,
+    "failure_injection_reached": false,
+    "normal_save_and_shutdown_logged": true,
+    "world_preserved_path": "addon/build/recovery-preserved/locker-initial-invalid-position-20261208",
+    "original_failure_retained": true
+  },
+  "corrected_native": {
+    "source_commit": "e4ca27b3f74956c17990be1c6c6781e72537a556",
+    "process_exit_code": 0,
+    "exit_observer": "root exec session 68483",
+    "xml": {
+      "testcases": 1,
+      "names": [
+        "regionallockeridentitycheckpointretriessamenativesnapshot"
+      ],
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "fixture_position": [
+      -1699992,
+      80,
+      -1699992
+    ],
+    "native_save_failure_injected": true,
+    "failure_callback_count_asserted_by_passing_test": 1,
+    "native_checkpoint_retries_asserted_by_passing_test": 2,
+    "complete_nbt_and_identity_preserved": true,
+    "native_inventory_unchanged": true,
+    "readback_uses_original_native_chunk_io": true,
+    "all_dimensions_saved_logged": true,
+    "normal_shutdown_logged": true,
+    "gradle_build_successful_logged": true,
+    "world_path_at_evidence_capture": "addon/build/gametest-world",
+    "world_not_reused_or_modified_by_evidence_capture": true,
+    "separate_process_restart_executed": false
+  },
+  "junit": {
+    "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+    "tests": 12,
+    "suites": [
+      {
+        "name": "com.huntersandgates.food.NativeRegionalLeatherLockerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp_utc": "2026-12-08T16:48:25.976Z",
+        "artifact": "junit/TEST-com.huntersandgates.food.NativeRegionalLeatherLockerTest.xml.gz"
+      },
+      {
+        "name": "com.huntersandgates.food.economy.CitySupplyAdmissionTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp_utc": "2026-12-08T16:48:26.656Z",
+        "artifact": "junit/TEST-com.huntersandgates.food.economy.CitySupplyAdmissionTest.xml.gz"
+      },
+      {
+        "name": "com.huntersandgates.food.economy.CitySupplyCoordinatorTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp_utc": "2026-12-08T16:48:26.915Z",
+        "artifact": "junit/TEST-com.huntersandgates.food.economy.CitySupplyCoordinatorTest.xml.gz"
+      },
+      {
+        "name": "com.huntersandgates.food.economy.CitySupplyRecoveryTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp_utc": "2026-12-08T16:48:27.202Z",
+        "artifact": "junit/TEST-com.huntersandgates.food.economy.CitySupplyRecoveryTest.xml.gz"
+      }
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rerun_on_corrected_source": false,
+    "artifact_source_attribution": "Original XML timestamps and initial retained run log; source supplied by executing root"
+  },
+  "commands": {
+    "file": "commands.json",
+    "sha256": "96c37d04656e6b615b8621fb8699579fff64cf4750fefdd4d56011bd023074e2",
+    "initial_full_command_available": false
+  },
+  "qualification_limits": [
+    "No full NativeRegionalLeatherLocker.initialize invocation",
+    "No regional facility mapping or protection qualification",
+    "No food-ledger admission, source retirement, public payment or staged-release integration",
+    "No physical delivery or actual intercity freight",
+    "No callback-interrupted material insertion qualification",
+    "No separate-process same-world restart",
+    "No crash or power-loss durability",
+    "No production activation"
+  ],
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeRegionalLeatherCheckpointGameTests.java": {
+      "git_blob": "1f789ae55a0f516ccfd2e275f39141852f9f024c",
+      "bytes": 8624,
+      "sha256": "82b638b20877c46702910586d02b619100c32c8e07530f8418952f5cfa02a4da"
+    },
+    "addon/src/main/java/com/huntersandgates/food/NativeRegionalLeatherLocker.java": {
+      "git_blob": "18ab5a0cac9218181b712b1312c52bf19306d3ac",
+      "bytes": 12387,
+      "sha256": "d3132d3455d5671714b93862b1a76c9aa25c2fc4277417c2969e89b8e7156e7c"
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.java": {
+      "git_blob": "0e4052a74a9d19a5a68f336f99f789ad5403e97f",
+      "bytes": 9100,
+      "sha256": "869a066916a550ea36f372770b5ec3019b754edfad0bbd65b4aa210b52c3993b"
+    }
+  },
+  "artifacts": {
+    "setup-failure/native.log.gz": {
+      "role": "original complete failed native run log, including compilation and JUnit task execution",
+      "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+      "raw_bytes": 102021,
+      "raw_sha256": "71d0e0d4fd26f39f0acea8f1a2c41738b2a0726d1df4a180513cc8dd42ea33df",
+      "gzip_bytes": 14392,
+      "gzip_sha256": "49dfc0a9c630e9c2b9f39f91868372df3cb0f10affcdf24c302309cc4d040f96"
+    },
+    "setup-failure/gametest-results.xml.gz": {
+      "role": "original single-case setup failure XML",
+      "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+      "raw_bytes": 357,
+      "raw_sha256": "2dac393e65338d2af607bab24ff95725e25e64f4a019f41109d95780190426d5",
+      "gzip_bytes": 269,
+      "gzip_sha256": "71f983666ad1a9320fa5d1125d9b57f83d71880406dfcc5e641cc2b20263a696"
+    },
+    "positive/native.log.gz": {
+      "role": "complete corrected native run log",
+      "source_commit": "e4ca27b3f74956c17990be1c6c6781e72537a556",
+      "raw_bytes": 79720,
+      "raw_sha256": "d0e26ec06f02daa1ed3c2036ced54f1eaf668a528b555f17ddd5c19a88ea1f23",
+      "gzip_bytes": 12999,
+      "gzip_sha256": "3a9fab498cb2d111677265b49d35d04270ff18240524e8df031e9f5f51a86676"
+    },
+    "positive/gametest-results.xml.gz": {
+      "role": "original single-case passing native XML",
+      "source_commit": "e4ca27b3f74956c17990be1c6c6781e72537a556",
+      "raw_bytes": 277,
+      "raw_sha256": "88bd2437769a26149769418b54fe16bdd05b0354d72586604055f4f97eb5319c",
+      "gzip_bytes": 215,
+      "gzip_sha256": "5c718366a74fe75b98dc175df89696c9f7bbf56bdbcad9e7d671eb7518d7ea56"
+    },
+    "junit/TEST-com.huntersandgates.food.NativeRegionalLeatherLockerTest.xml.gz": {
+      "role": "JUnit execution from initial source, not rerun on corrected source",
+      "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+      "raw_bytes": 1294,
+      "raw_sha256": "a50def187919063edfadc5a802d44d44de9877bb9ddd4c521f3a30090b89bd6a",
+      "gzip_bytes": 575,
+      "gzip_sha256": "f10c837cf223d5524d0729c0cef1900ffd00a52f8ac119e7bc261e881bbed688"
+    },
+    "junit/TEST-com.huntersandgates.food.economy.CitySupplyAdmissionTest.xml.gz": {
+      "role": "JUnit execution from initial source, not rerun on corrected source",
+      "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+      "raw_bytes": 685,
+      "raw_sha256": "11f8001fada457b196562fea630958ef6ecf03321955aa6c89fb5e3120238deb",
+      "gzip_bytes": 374,
+      "gzip_sha256": "eb3c7a30c6996611f6a5ef8fa8f648d737ab47b23dfda3fcc56e8e4e2b30ae60"
+    },
+    "junit/TEST-com.huntersandgates.food.economy.CitySupplyCoordinatorTest.xml.gz": {
+      "role": "JUnit execution from initial source, not rerun on corrected source",
+      "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+      "raw_bytes": 859,
+      "raw_sha256": "cdf49442b0790dde55c5066a9b0dfc4dbecc8245d50f4dad4bb86bcddf3d9571",
+      "gzip_bytes": 431,
+      "gzip_sha256": "cfbf29fb035b6cf47b486de2256138f746e2957e8f11dab9981fab9a695a8ad2"
+    },
+    "junit/TEST-com.huntersandgates.food.economy.CitySupplyRecoveryTest.xml.gz": {
+      "role": "JUnit execution from initial source, not rerun on corrected source",
+      "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+      "raw_bytes": 646,
+      "raw_sha256": "584e1fc67a28a0c147fb71a6aed558fb05bd0da1c9eef88ec490c8e4ab53a9ed",
+      "gzip_bytes": 349,
+      "gzip_sha256": "ff91a57dd4549cfa22408981b3a001f59acfa4fc5ecff18a5f1628a27130b811"
+    }
+  }
+}

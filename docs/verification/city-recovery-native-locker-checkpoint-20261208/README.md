@@ -1,5 +1,10 @@
 # Native regional locker checkpoint component
 
+The corrected native component passed on 2026-12-08 at source
+`e4ca27b3f74956c17990be1c6c6781e72537a556`. The original setup failure and its
+separate JUnit results are retained below. This result qualifies only the
+checkpoint component described here.
+
 ## Scope
 
 `regionalLockerIdentityCheckpointRetriesSameNativeSnapshot` exercises an actual
@@ -50,8 +55,46 @@ for reuse.
 - Source added on 2026-12-08. The initial native run failed during fixture setup,
   before marker injection: its template origin had z=13,648,976, outside the
   unchanged position contract. That failed result remains retained separately.
-  The bounded lane correction is test-only; its compilation and native outcome
-  must be recorded separately and do not replace the original failed run.
+  The bounded lane correction is test-only; its successful native outcome does
+  not replace the original failed run.
+
+## Observed execution and retained evidence
+
+| Execution | Exact source | Result |
+| --- | --- | --- |
+| Initial compilation, holder isolation and JUnit | `25063f56d5f2e306b8e51edf803d48dfc428b640` | Production, test and GameTest compilation; 291 holders linked; 12 JUnit cases across four suites passed, with no failures, errors or skips. |
+| Initial native component | `25063f56d5f2e306b8e51edf803d48dfc428b640` | One selected case failed during position setup, before identity marker injection; native and Gradle exit 1. |
+| Corrected native component | `e4ca27b3f74956c17990be1c6c6781e72537a556` | Corrected GameTest compilation and 291-holder isolation; exactly one matching native case passed, with no failure, error or skip; process exit 0. |
+
+The initial root tree is `04d349c115e515c9a3e8ab3d3a9c20fbeae71251` and the
+corrected root tree is `e8651a51ca51cb10e3eea7ff2d6ff99902e2d6aa`.
+The 12 JUnit cases belong to the initial source: five locker NBT cases, two
+admission cases, three coordinator cases and two recovery cases. **They were
+not rerun on the corrected source.**
+
+The successful native run selected one of 1,297 discovered cases. Its log
+contains the expected injected save exception for fixture chunk
+`-106250,-106250`, followed by a passing native case, all-dimensions-saved
+notification, normal GameTest-server shutdown and `BUILD SUCCESSFUL`. The
+executing root collected process exit 0 and independently matched the XML and
+log hashes. The callback-count assertion proves that the injected failure
+occurred once; repeated printing of its exception does not count as another
+injection. Successful save/readback and unchanged identity/inventory are
+assertions of that passing component, not an independent process-restart test.
+
+The complete logs and original XML are stored in `positive/`, `setup-failure/`
+and `junit/` as gzip files. [verification.json](verification.json) records both
+compressed and original byte counts and SHA-256 digests, source identities,
+case counts and qualification limits. [commands.json](commands.json) records
+the exact corrected command, environment and output redirection. The complete
+initial shell command was not retained and has not been reconstructed; its
+observed compilation, test and native tasks remain in the complete failed-run
+log.
+
+The original failed world was retained separately. The successful native world
+was also left intact during evidence capture; neither was reused or edited to
+create these records. The files preserve 185,859 original artifact bytes in
+29,604 gzip bytes, with exact decompression verified.
 
 ## What this does not qualify
 

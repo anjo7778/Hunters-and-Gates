@@ -1,0 +1,47 @@
+{
+  "corrected_native": {
+    "cwd": "/workspace/scratch/9ea4160a4156/city-leather-release",
+    "environment": {
+      "JAVA_HOME": "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2",
+      "GRADLE_USER_HOME": "/workspace/scratch/9ea4160a4156/gradle-recovery-acceptance",
+      "JAVA_TOOL_OPTIONS": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem"
+    },
+    "argv": [
+      "./addon/gradlew",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=2",
+      "--no-parallel",
+      "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+      "-p",
+      "addon",
+      "-PfullPackRuntime=true",
+      "-PcityRuntime=true",
+      "-PtransportRuntime=true",
+      "-PwithoutSociety=false",
+      "-PcityProviderPreview=false",
+      "-PwukongUpstream=/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/.wukong-upstream",
+      "-PgameTestFilter=regionallockeridentitycheckpointretriessamenativesnapshot$",
+      ":verifyGameTestRuntimeIsolation",
+      ":runGameTestServer"
+    ],
+    "stdout_path": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-native.log",
+    "stderr_to_stdout": true,
+    "provenance": "Exact command supplied by root, which executed and collected session 68483 with exit 0"
+  },
+  "initial_native_and_junit": {
+    "source_commit": "25063f56d5f2e306b8e51edf803d48dfc428b640",
+    "full_command_available": false,
+    "reason": "The initial shell command was not preserved in a file and its exact text was unavailable after context compaction; it has not been reconstructed.",
+    "observed_tasks_in_retained_log": [
+      ":compileJava",
+      ":compileTestJava",
+      ":test",
+      ":compileGameTestJava",
+      ":verifyGameTestRuntimeIsolation",
+      ":runGameTestServer"
+    ],
+    "observed_java_tool_options": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+    "gradle_exit_code": 1
+  }
+}

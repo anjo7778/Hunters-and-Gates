@@ -171,6 +171,10 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         int expedition = 1, poseSearches, navigationMoves;
         long lastDomainPayment = Long.MIN_VALUE, trialStarted = -1, trialLocalStarted = -1, lastPoseSearch = Long.MIN_VALUE;
         boolean returned, requestedReturn, verifiedRound, finalEvidence, subclassClosed;
+        // Passive, bounded native return observations. They never create, remove,
+        // retag or select a portal and cannot substitute for the actual return.
+        int returnPortalJoins;
+        boolean returnSnapshotLogged;
         String waiting = "native admission";
         Vec3 groundedAttackPosition;
         record Evasion(Vec3 start, Vec3 end, float yaw, LivingEntity threat) {}
@@ -249,7 +253,12 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
         @Override void observe() {
             super.observe();
             originalObserver = event -> {
-                if (event.getLevel() != dungeon || !(event.getEntity() instanceof DungeonMobEntity body)) return;
+                if (event.getLevel() != dungeon) return;
+                if (event.getEntity() instanceof Portal12Entity portal) {
+                    observeReturnPortalJoin(portal);
+                    return;
+                }
+                if (!(event.getEntity() instanceof DungeonMobEntity body)) return;
                 boolean original = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
                         frame.getClassName().equals(DungeonMobLevelAdapter.class.getName()) && frame.getMethodName().equals("spawnExact")));
                 if (original) {
@@ -654,9 +663,49 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                 throw new IllegalStateException("Actual native checkpoint failed: " + name, failure);
             }
         }
+        private void observeReturnPortalJoin(Portal12Entity portal) {
+            if (returnPortalJoins >= 32) return;
+            returnPortalJoins++;
+            try {
+                var frames = StackWalker.getInstance().walk(stream -> stream
+                        .filter(frame -> frame.getClassName().startsWith("net.solocraft.")
+                                || frame.getClassName().startsWith("fr.saruki.slrdungeons.")
+                                || frame.getClassName().startsWith("com.huntersandgates."))
+                        .limit(12).map(frame -> frame.getClassName() + "#" + frame.getMethodName()).toList());
+                LogUtils.getLogger().info("HG_AUTHORITY_RETURN_JOIN expedition={} tick={} portal={} nativeInstance={} position={} instanceTag={} dungeonTag={} callers={}",
+                        expedition, dungeon.getGameTime(), portal.getUUID(), instance == null ? "unobserved" : instance.id(),
+                        portal.position(), portal.getPersistentData().getString("slr_dungeon_instance"),
+                        portal.getPersistentData().getString("dungeon_tag"), frames);
+            } catch (RuntimeException failure) {
+                LogUtils.getLogger().warn("Authority return join observation unavailable", failure);
+            }
+        }
+        private String returnPortalSnapshot(List<Portal12Entity> portals) {
+            return "count=" + portals.size() + ", bodies=" + portals.stream().limit(12).map(portal ->
+                    portal.getUUID() + "@" + portal.position() + ":alive=" + portal.isAlive()
+                            + ":ticks=" + portal.tickCount
+                            + ":instance=" + portal.getPersistentData().getString("slr_dungeon_instance")
+                            + ":dungeon=" + portal.getPersistentData().getString("dungeon_tag")).toList();
+        }
+        private List<Portal12Entity> nearbyReturnPortals(BlockPos exitPosition) {
+            return exitPosition == null ? List.of() : dungeon.getEntitiesOfClass(Portal12Entity.class,
+                    new AABB(exitPosition).inflate(8), portal -> portal.isAlive());
+        }
+        private void logReturnSnapshot(String beforeReplay, List<Portal12Entity> nearby, List<Portal12Entity> exits) {
+            try {
+                var current = DungeonInstanceSavedData.get(server).getInstance(instance.id()).orElse(null);
+                LogUtils.getLogger().info("HG_AUTHORITY_RETURN_SNAPSHOT expedition={} tick={} instance={} completed={} registeredSame={} registeredCompleted={} exit={} player={} observedJoins={} beforeReplay={} afterReplay={} scoped={}",
+                        expedition, dungeon.getGameTime(), instance.id(), instance.completed(), current == instance,
+                        current != null && current.completed(), instance.exit().orElse(null), hunter.player.position(),
+                        returnPortalJoins, beforeReplay, returnPortalSnapshot(nearby), returnPortalSnapshot(exits));
+            } catch (RuntimeException failure) {
+                LogUtils.getLogger().warn("Authority return snapshot unavailable", failure);
+            }
+        }
         @Override boolean afterDrops(long now) throws Exception {
             helper.assertTrue(verifiedRound, "Actual completed Authority was verified before any native return");
             if (now - stageTick < 12) return false;
+            String beforeReplay = returnPortalSnapshot(nearbyReturnPortals(instance.exit().orElse(null)));
             // Only replay the exact observed real events after completion. This can never authorize a fresh instance.
             var ledger = PowerPolicyServer.authorityLedger(server); long revision = ledger.revision(); int inventoryCopies = ledger.fragments().values().stream()
                     .filter(f -> f.provenance().source().equals("native_absolute_being_boss_v1")).mapToInt(f -> copies(f.id())).sum();
@@ -668,10 +717,16 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
                     "Re-delivery of the observed native death/drop and an already-earned trial request cannot reroll, consume or duplicate anything");
             var exitPosition = instance.exit().orElse(null);
             if (exitPosition == null) return false;
-            var exits = dungeon.getEntitiesOfClass(Portal12Entity.class, new AABB(exitPosition).inflate(8),
-                    portal -> portal.isAlive() && instance.id().toString().equals(portal.getPersistentData().getString("slr_dungeon_instance")));
+            var nearby = nearbyReturnPortals(exitPosition);
+            var exits = nearby.stream().filter(portal -> instance.id().toString()
+                    .equals(portal.getPersistentData().getString("slr_dungeon_instance"))).toList();
+            if (!returnSnapshotLogged || !exits.isEmpty()) {
+                logReturnSnapshot(beforeReplay, nearby, exits);
+                returnSnapshotLogged = true;
+            }
             if (exits.isEmpty()) return false;
-            helper.assertTrue(exits.size() == 1 && instance.completed(), "Native boss completion creates its own one scoped return portal");
+            helper.assertTrue(exits.size() == 1 && instance.completed(), "Native boss completion creates its own one scoped return portal"
+                    + ": scoped=" + exits.size() + ", completed=" + instance.completed());
             var exit = exits.getFirst(); move(exit.position());
             exit.mobInteract(hunter.player, InteractionHand.MAIN_HAND);
             requestedReturn = true; returned = true; stageTick = now; waiting = "original native return";
@@ -689,6 +744,7 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             boundaryTarget = null; boundaryIncoming = boundaryCanceled = boundaryPosts = 0;
             boundaryLastAmount = 0; boundaryActualDamage = 0; objectiveDeadline = -1;
             lastDomainPayment = Long.MIN_VALUE; returned = requestedReturn = verifiedRound = false;
+            returnSnapshotLogged = false;
             instance = null; lair = null; encounter = null; marker = null; boss = null; observedDeath = null; observedDrops = null;
             originalDrops.clear(); nativeHits = attacks = realDeaths = realDrops = attackEvents = canceledAttacks = incomingEvents = canceledIncoming = 0;
             damage = initialBossHealth = initialBossMaxHealth = 0; lastAttack = Long.MIN_VALUE; entryAcknowledged = false;

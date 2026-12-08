@@ -69,6 +69,34 @@ public final class MunicipalSupplyIntake {
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
+    /** Exact current ordinary material demand, with no payment. Freight
+     * donations may unload only one whole stack into one native slot. */
+    record Donation(BarrelBlockEntity barrel,int slot,ItemStack expected){}
+    static Donation donationPlan(ServerLevel level,CityLifeState state,String facility,ItemStack stack){
+        if(!level.getServer().isSameThread()||level!=level.getServer().overworld()||state==null||state.reconstructionCommit
+                ||stack.isEmpty()||stack.getCount()>Math.min(16,stack.getMaxStackSize())
+                ||!MunicipalRepairSupply.matches(stack,stack.getItem()))return null;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan)||!enabled(plan))return null;
+        var source=plan.repairSupplier().orElse(null);
+        if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(facility))return null;
+        var barrel=MunicipalRepairSupply.storage(level,state,source);
+        if(barrel==null)return null;
+        var before=MunicipalRawSupply.snapshot(barrel);
+        String item=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        // Existing ordinary intake policy or exact current workshop hardware;
+        // no arbitrary storage, damaged-slot replacement or speculative stock.
+        if(RepairMaterialPolicy.intakePrice(item)<=0&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)<=0)return null;
+        if(demand(level,state,source,before,stack,item)<stack.getCount())return null;
+        var after=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(after,stack.copy())||!MunicipalRawSupply.unchanged(barrel,before))return null;
+        int slot=-1;
+        for(int i=0;i<before.size();i++)if(!ItemStack.matches(before.get(i),after.get(i))){
+            if(slot>=0)return null;slot=i;
+        }
+        return slot<0?null:new Donation(barrel,slot,after.get(slot));
+    }
+
     private static Sale prepare(ServerPlayer player,String facility){
         return prepare(player,facility,false);
     }

@@ -64,6 +64,10 @@ public final class CityLifeCommands {
         freight.then(Commands.literal("cancel").then(Commands.argument("parcel",UuidArgument.uuid()).executes(ctx->result(ctx.getSource(),CityFreightService.cancel(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"parcel"))))));
         var fare=Commands.argument("fare",LongArgumentType.longArg(0,1_000_000)).executes(ctx->result(ctx.getSource(),CityFreightService.send(ctx.getSource().getPlayerOrException(),id(ctx),StringArgumentType.getString(ctx,"destination"),UuidArgument.getUuid(ctx,"recipient"),LongArgumentType.getLong(ctx,"fare"))));
         freight.then(Commands.literal("send").then(facility().then(Commands.argument("destination",StringArgumentType.string()).then(Commands.argument("recipient",UuidArgument.uuid()).then(fare)))));
+        freight.then(Commands.literal("donate").then(facility().then(Commands.argument("destination",StringArgumentType.string())
+                .then(Commands.argument("fare",LongArgumentType.longArg(0,1_000_000)).executes(ctx->result(ctx.getSource(),
+                        CityFreightService.sendMunicipalSupply(ctx.getSource().getPlayerOrException(),id(ctx),
+                                StringArgumentType.getString(ctx,"destination"),LongArgumentType.getLong(ctx,"fare"))))))));
         root.then(freight);
         root.then(Commands.literal("density").then(Commands.argument("count",IntegerArgumentType.integer(0,64)).executes(ctx->{var player=ctx.getSource().getPlayerOrException();if(!CountryServer.canEdit(player)){ctx.getSource().sendFailure(Component.literal("Only this world's owner can set civilian density."));return 0;}var state=CityLifeService.state(player.server);if(state==null)return 0;state.density(IntegerArgumentType.getInteger(ctx,"count"));SocietyServices.changed(player.server);ctx.getSource().sendSuccess(()->Component.literal("Civilian physical density: "+state.density()),false);return 1;})));
         root.then(Commands.literal("passports").executes(ctx->passportPolicy(ctx.getSource(),null))
@@ -116,7 +120,7 @@ public final class CityLifeCommands {
     private static int list(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.properties().stream().filter(p->p.listed()||p.mayManage(player.getUUID())||p.kind().equals("HOTEL")||!p.equipment().isEmpty()).limit(30).forEach(p->player.sendSystemMessage(button(p.address()+" · "+(p.mayManage(player.getUUID())?"owned":p.price()+" gold"),"/huntercity property "+quote(p.id()))));return 1;}
     private static int reports(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.reports().stream().filter(r->r.actor().equals(player.getUUID())).sorted(java.util.Comparator.comparingLong(TrainingReport::endedTick).reversed()).limit(8).forEach(r->player.sendSystemMessage(Component.literal(r.scenario()+" "+r.grade()+" · "+r.hits()+" hits / "+Math.round(r.damage())+" actual damage / "+r.successes()+" successes · "+r.reason())));return 1;}
     private static int parcels(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.parcels().stream().filter(p->p.sender().equals(player.getUUID())||p.recipient().equals(player.getUUID())).limit(24).forEach(p->{
-        player.sendSystemMessage(Component.literal(p.id()+" · "+p.status()+" · "+p.origin()+" → "+p.destination()));
+        player.sendSystemMessage(Component.literal(p.id()+" · "+p.status()+" · "+p.origin()+" → "+p.destination()+(p.municipalDonation()?" · voluntary municipal supply":"")));
         if(p.recovering())player.sendSystemMessage(Component.literal("Awaiting roadside recovery"));
         else if(p.status()==ParcelStatus.READY||p.status()==ParcelStatus.RETURNED){player.sendSystemMessage(Component.literal("Collect at "+p.collectionFacility()));player.sendSystemMessage(button("[Collect parcel]","/huntercity freight claim "+p.id()));}
     });return 1;}

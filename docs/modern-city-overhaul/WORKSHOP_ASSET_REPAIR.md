@@ -1036,3 +1036,35 @@ modified. Java compilation, native execution and updated Python contract
 tests are pending; regional freight, actual native journeys, save/restart
 and sustained renewable resource production remain unqualified. Main,
 Test Studio and existing player saves are unchanged.
+
+## Voluntary regional freight intake — first bridge
+
+Stacked on exact #300 head `3a8674a0cc22fbcd4f8b3d913ec9851cf1acfcb5`. The frozen municipal plan admits
+only one recovery cohort and one repair supplier; existing freight books
+player or guild shipments. Do not reinterpret generic depots as municipal
+stock or invent a public freight actor. The new explicit command
+`/huntercity freight donate <origin> <destination> <fare>` allows a
+survival player to voluntarily dispatch a whole ordinary stack (1–16)
+from an existing commissioned departure to the original same-country
+workshop. The original native player fare, freight trip, serialized parcel,
+arrival, cancellation and recovery remain authoritative. The command checks
+current eligible demand and a single native receiving-slot plan before
+booking; after a matching arrived terminal trip the same demand and space
+must still hold. The exact parcel is then unloaded automatically without a
+purchase or added compensation, retired once, and normal reconstruction
+can consume real stock. Otherwise the original parcel stays READY and the
+sender may claim it normally; returned shipments remain ordinary returns.
+The optional explicit saved marker cannot coexist with guild cargo, a
+different recipient, or a foreign-country destination. Older binaries do
+not understand this new marker. The native slot receipt does not certify
+arbitrary related-slot callbacks or cross-file crash atomicity.
+
+One additive native endpoint case uses a declared same-city existing
+freight service, original paid booking, offscreen scheduler arrival,
+locked destination, later actual native deposit, codec and repair after
+reload. It is not a physical freight journey or intercity route test.
+All 35 original cases remain; optional batched plan has 36 in nine shards.
+Native compile, execution and updated Python contract tests remain pending.
+Autonomous municipal sourcing, a public freight budget and a multi-city
+recovery cohort are not implemented. No main merge, release, activation,
+existing save or existing automatic matrix change.

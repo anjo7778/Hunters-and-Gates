@@ -408,6 +408,7 @@ public final class CityLifeState {
         ParcelRecovery recovery;
         String returnFacility;
         Integer guildCrystalRank;
+        Boolean municipalDonation;
         Parcel(UUID id,UUID sender,UUID recipient,String origin,String destination,String item,long cycle){
             this.id=Objects.requireNonNull(id);this.sender=Objects.requireNonNull(sender);this.recipient=Objects.requireNonNull(recipient);
             this.origin=key(origin);this.destination=key(destination);if(origin.equals(destination))throw new IllegalArgumentException("Parcel must have a destination");
@@ -417,6 +418,7 @@ public final class CityLifeState {
         public String origin(){return origin;}public String destination(){return destination;}public UUID trip(){return trip;}
         public ParcelStatus status(){return status;}public long openedCycle(){return openedCycle;}public long completedCycle(){return completedCycle;}
         public boolean guildOwned(){return guildCrystalRank!=null;}
+        public boolean municipalDonation(){return Boolean.TRUE.equals(municipalDonation);}
         public Integer guildCrystalRank(){return guildCrystalRank;}
         public boolean recovering(){return recovery!=null&&status==ParcelStatus.IN_TRANSIT;}
         public ParcelRecovery recovery(){return recovery;}

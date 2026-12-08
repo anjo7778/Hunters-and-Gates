@@ -85,6 +85,54 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void municipalFreightDonationUnloadsOnlyMatchingArrivedParcel(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var sender=TestHunters.unawakened(h)){
+            f.original.registerPlayer(sender.player);sender.state().golds=1000;
+            var origin=f.original.shop;var point=bench(f.source);var job=damage(f,point);var before=accounts(f);
+            var server=f.level.getServer();
+            var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+            var route=new com.huntersandgates.transport.service.TransportState.Route("fixture/municipal_freight",origin.id(),f.source.id(),
+                    com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,96,7,1,1,
+                    com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of());
+            transport.register(route);sender.player.setPos(Vec3.atCenterOf(origin.entrance()));
+            var named=new ItemStack(Items.CRAFTING_TABLE);named.set(DataComponents.CUSTOM_NAME,Component.literal("Modified donation"));
+            sender.player.setItemInHand(InteractionHand.MAIN_HAND,named);
+            h.assertTrue(!com.huntersandgates.citylife.CityFreightService.sendMunicipalSupply(sender.player,origin.id(),f.source.id(),20).ok()
+                    &&ItemStack.matches(sender.player.getMainHandItem(),named)&&PlayerGuildFunds.balance(sender.player)==1000,
+                    "Modified stock is refused before fare or custody");
+            sender.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.CRAFTING_TABLE,2));
+            h.assertTrue(!com.huntersandgates.citylife.CityFreightService.sendMunicipalSupply(sender.player,origin.id(),f.source.id(),20).ok()
+                    &&sender.player.getMainHandItem().getCount()==2,"Demand cannot admit two hardware replacements");
+            sender.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.CRAFTING_TABLE));
+            var sent=com.huntersandgates.citylife.CityFreightService.sendMunicipalSupply(sender.player,origin.id(),f.source.id(),20);
+            h.assertTrue(sent.ok()&&sender.player.getMainHandItem().isEmpty()&&PlayerGuildFunds.balance(sender.player)==993,
+                    "Existing paid freight owns exactly the donated material");
+            var id=java.util.UUID.fromString(sent.id());var tripId=f.state.parcel(id).trip();
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.state.parcel(id).status()==CityLifeState.ParcelStatus.IN_TRANSIT&&count(f.origin,Items.CRAFTING_TABLE)==0,
+                    "No unloading before matching arrival");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            h.assertTrue(decoded.parcel(id).municipalDonation()&&decoded.parcel(id).trip().equals(tripId),"Saved parcel retains explicit donation intent");
+            transport.advanceOffscreen(tripId,com.huntersandgates.transport.service.TransportService.clock(server)+2);
+            var property=f.state.property(f.source.id());field(property,"locked",true);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(f.state.parcel(id).status()==CityLifeState.ParcelStatus.READY&&count(f.origin,Items.CRAFTING_TABLE)==0,
+                    "Arrived original stock is retained while the destination is locked");
+            field(property,"locked",false);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(f.state.parcel(id).status()==CityLifeState.ParcelStatus.CLAIMED&&count(f.origin,Items.CRAFTING_TABLE)==1
+                    &&transport.trip(tripId)==null&&job.cursor()==0&&accounts(f).equals(before)
+                    &&PlayerGuildFunds.balance(sender.player)==993,"Exact stock receipt retires the matching parcel once without work payment or sale");
+            sender.player.setPos(Vec3.atCenterOf(f.source.entrance()));
+            h.assertTrue(!com.huntersandgates.citylife.CityFreightService.claim(sender.player,id).ok(),"The delivered material cannot be claimed again");
+            job=f.checkpoint(job);f.at(f.source,point);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(point).is(Blocks.CRAFTING_TABLE)&&count(f.origin,Items.CRAFTING_TABLE)==0
+                    &&f.state.parcel(id).status()==CityLifeState.ParcelStatus.CLAIMED,"Original paid repair consumes the real delivered item after reload");
+        }h.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void benchRepairRequiresExactStockAttendanceAndFundingAcrossOriginalSave(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){

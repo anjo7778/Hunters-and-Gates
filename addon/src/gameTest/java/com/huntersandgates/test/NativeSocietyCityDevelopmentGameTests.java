@@ -84,6 +84,16 @@ public final class NativeSocietyCityDevelopmentGameTests {
             var worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT).findFirst().orElseThrow();
             helper.assertTrue(state.employ(worker.id(),supplier.id()),"Construction uses an existing household identity and employer");
             field(worker,"location",supplier.id());field(worker,"routine",CityLifeState.Routine.WORKING);
+            var civic=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var cisterns=MunicipalWaterFixtures.cells(civic).stream().filter(cell->cell.block()==Blocks.WATER_CAULDRON).toList();
+            var originalWater=cisterns.stream().map(cell->level.getBlockState(cell.position())).toList();
+            for(var cell:cisterns)level.setBlock(cell.position(),Blocks.WATER_CAULDRON.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL,1),18);
+            CityDevelopment.advance(level,state,3);
+            helper.assertTrue(MunicipalWaterService.reading(level.getServer(),"f/0/0/restaurant/0").status()==MunicipalWaterService.Status.CAPACITY_LIMIT
+                    &&state.development()==null&&state.publicBalance(0)==treasury&&state.totalGold()==total,
+                    "Two native water units may serve a small shop after skipping the restaurant, but must not admit expansion or reserve funds");
+            for(int i=0;i<cisterns.size();i++)level.setBlock(cisterns.get(i).position(),originalWater.get(i),18);
             CityDevelopment.advance(level,state,3);
             var project=state.development();helper.assertTrue(project!=null&&project.worker().equals(worker.id())&&project.escrow()>5000,"Actual demand reserves existing funds and an engineer");
             helper.assertTrue(state.totalGold()==total&&state.publicBalance(0)==treasury-project.escrow(),"Construction commitment transfers money into saved escrow without a mint");

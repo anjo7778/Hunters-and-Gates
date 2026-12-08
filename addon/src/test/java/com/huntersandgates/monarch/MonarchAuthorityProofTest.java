@@ -119,6 +119,21 @@ final class MonarchAuthorityProofTest {
                             identity + " " + stage + " " + goal.name());
                     assertFalse(expected.isPresent() && retained.isPresent(),
                             "A new payment and a retained-source follow-up are mutually exclusive");
+                    var plan = MonarchAuthorityProof.npcCastPlan(prefix);
+                    assertEquals(expected, plan.preferredAbility());
+                    var needed = new java.util.HashSet<String>();
+                    for (int pending = i; pending < goals.size(); pending++) {
+                        var future = goals.get(pending);
+                        if (future.sameCast() && future.castReference() >= 0 && future.castReference() < i)
+                            needed.add(goals.get(future.castReference()).ability());
+                    }
+                    assertEquals(needed, plan.retainedAbilities(), identity + " " + stage + " " + goal.name());
+                    for (var authored : goals) {
+                        assertEquals(!needed.contains(authored.ability()), plan.allowsOptionalCast(authored.ability(), false));
+                        assertTrue(plan.allowsOptionalCast(authored.ability(), true), "Emergency native priorities are preserved");
+                    }
+                    expected.ifPresent(ability -> assertTrue(plan.allowsOptionalCast(ability, false),
+                            "The authored new payment cannot conflict with a retained original source"));
                     var fact = goalFact(full, i);
                     if (fact.nativeCast() != null) {
                         var paid = full.facts().get(MonarchAuthorityProof.paymentEvent(fact.nativeCast()));
@@ -131,6 +146,33 @@ final class MonarchAuthorityProofTest {
                 assertTrue(MonarchAuthorityProof.retainedCastAbility(prefix).isEmpty());
             }
         }
+    }
+    @Test void completeShadowRetainsMantleAcrossRetinueAndReleasesEachSourceAfterItsLastUse() {
+        var full = objectives(NPC, "shadow", Stage.COMPLETE, random(), 100);
+        var header = MonarchAuthorityProof.headerFact(full);
+        var prefix = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                full.startedAt(), Map.of(header.event(), header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+        String mantle = MonarchTechniques.SHADOW_MANIFESTATION, retinue = MonarchTechniques.SHADOW_RETINUE;
+        var first = goalFact(full, 0);
+        prefix = with(prefix, full.facts().get(MonarchAuthorityProof.paymentEvent(first.nativeCast())), first);
+        var plan = MonarchAuthorityProof.npcCastPlan(prefix);
+        assertEquals(Set.of(mantle), plan.retainedAbilities());
+        assertEquals(java.util.Optional.of(retinue), plan.preferredAbility());
+        assertTrue(plan.allowsOptionalCast(retinue, false));
+        assertFalse(plan.allowsOptionalCast(mantle, false));
+        assertTrue(plan.allowsOptionalCast(mantle, true));
+        var second = goalFact(full, 1);
+        prefix = with(prefix, full.facts().get(MonarchAuthorityProof.paymentEvent(second.nativeCast())), second);
+        assertEquals(Set.of(mantle, retinue), MonarchAuthorityProof.npcCastPlan(prefix).retainedAbilities());
+        prefix = with(prefix, goalFact(full, 2));
+        assertEquals(Set.of(mantle), MonarchAuthorityProof.npcCastPlan(prefix).retainedAbilities());
+        prefix = with(prefix, goalFact(full, 3));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(prefix));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(
+                without(full, MonarchAuthorityProof.paymentEvent(first.nativeCast()))));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(
+                header(PLAYER, "frost", Stage.PARTIAL, random(), 100)));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(null));
     }
     @Test void allSupportedCompleteChainsRetainOriginalConsumedFragmentAndDistinctAttempts() {
         for (String identity : MonarchAuthorityProof.IDENTITIES) {

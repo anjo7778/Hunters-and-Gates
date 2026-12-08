@@ -199,10 +199,11 @@ public final class FoodWorldGameTests {
         // The pilot is a JVM-start option. Run this same production-call
         // regression both with its default false value and in an explicitly
         // opted-in disposable server; never toggle the live server's property.
-        if(!Boolean.getBoolean("huntersgates.cityFoodLocalPilot")){
+        if(!Boolean.getBoolean("huntersgates.cityFoodLocalPilot")
+                ||!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){
             helper.assertTrue(gate.canWork(worker)&&spawned.actor().position().equals(before)
                             &&!FoodWorldActors.cityCourierAtDock(level,id,site.id(),dock,destination),
-                    "The disabled pilot preserves ordinary work's original stopping distance");
+                    "A disabled or unavailable pilot preserves ordinary work's original stopping distance");
             helper.succeed();return;
         }
         helper.assertTrue(!gate.canWork(worker)&&spawned.actor().position().equals(before),

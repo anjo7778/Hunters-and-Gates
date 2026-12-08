@@ -105,7 +105,7 @@ public final class FoodRuntime {
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
-        NativeCitySupplyScheduler.clear(event.getServer());
+        if(ModList.get().isLoaded("hunter_society"))NativeCitySupplyScheduler.clear(event.getServer());
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();if(!enabled(server))return;
@@ -121,7 +121,7 @@ public final class FoodRuntime {
         if(ModList.get().isLoaded("hunter_society"))FoodSociety.after(server,saved);
         deliverPantries(server,saved);
         saved.setDirty();
-        if(NativeCitySupplyScheduler.enabled()&&ModList.get().isLoaded("hunter_society"))
+        if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled())
             NativeCitySupplyScheduler.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
@@ -521,7 +521,9 @@ public final class FoodRuntime {
     static FoodDistrictPlan.Site site(FoodSavedData saved,String id){for(var d:saved.districts)if(d.commissioned)for(var s:d.plan().sites())if(s.id().equals(id))return s;return null;}
     private static FoodWorldActors.Status moveWorkerToStation(FoodSavedData saved,ServerLevel level,UUID actor,
                                                                FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site,BlockPos target){
-        boolean localCityDock=NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
+        // The scheduler links optional native Society owners even when only
+        // reading its pilot flag. Guard class resolution before every call.
+        boolean localCityDock=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
                 &&worker.role()==FoodEconomy.WorkerRole.DRIVER
                 &&(site.kind().equals("WAREHOUSE")||site.kind().equals("AGRICULTURAL_CENTER"))
                 &&target.equals(site.loadingDock())

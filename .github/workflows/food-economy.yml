@@ -23,14 +23,22 @@ jobs:
       matrix:
         include:
           - profile: all-food-mods
+            city_pilot: 'false'
             args: '-PfullPackRuntime=true -PfoodRuntime=true -PfoodTestsOnly=true -PcurrencyBackend=builtin'
             xml: 'addon/build/gametest-food-world/gametest-results.xml'
             evidence_args: ''
           - profile: food-without-society
+            city_pilot: 'false'
+            args: '-PfullPackRuntime=true -PfoodRuntime=true -PwithoutSociety=true -PfoodTestsOnly=true -PcurrencyBackend=builtin'
+            xml: 'addon/build/gametest-food-world/gametest-results.xml'
+            evidence_args: ''
+          - profile: food-without-society-pilot-requested
+            city_pilot: 'true'
             args: '-PfullPackRuntime=true -PfoodRuntime=true -PwithoutSociety=true -PfoodTestsOnly=true -PcurrencyBackend=builtin'
             xml: 'addon/build/gametest-food-world/gametest-results.xml'
             evidence_args: ''
           - profile: no-food-mods
+            city_pilot: 'false'
             args: '-PfullPackRuntime=true -PfoodTestsOnly=true -PcurrencyBackend=builtin'
             xml: 'addon/build/gametest-food-world/gametest-results.xml'
             evidence_args: '--without-food'
@@ -58,6 +66,8 @@ jobs:
         run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G ${{ matrix.args }} build --max-workers=2
       - name: Exercise native crops, machines, deliveries, commerce and persistence
         working-directory: addon
+        env:
+          JAVA_TOOL_OPTIONS: '-Dhuntersgates.cityFoodLocalPilot=${{ matrix.city_pilot }}'
         run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m ${{ matrix.args }} runGameTestServer --max-workers=2
       - name: Require every current food GameTest
         run: python tools/verify_food_results.py native --root . --xml '${{ matrix.xml }}' --source-sha "$GITHUB_SHA" --output 'test-results/food/${{ matrix.profile }}.json' ${{ matrix.evidence_args }}
@@ -75,6 +85,74 @@ jobs:
             ${{ matrix.xml }}
             addon/build/gametest-food-world/food-runtime.json
             addon/build/gametest-world/food-runtime.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  native-local-city-supply:
+    name: native-local-city-supply (pilot=${{ matrix.city_pilot }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        city_pilot: ['false', 'true']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare exact managed dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise the automatic commissioned local cycle
+        working-directory: addon
+        env:
+          JAVA_TOOL_OPTIONS: '-Dhuntersgates.cityFoodLocalPilot=${{ matrix.city_pilot }} -Xmx1536m -XX:ActiveProcessorCount=2'
+        run: >-
+          timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon
+          -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PcurrencyBackend=builtin
+          '-PgameTestFilter=nativeCityFoodPilotUsesAutomaticTwoDeliveryCycle$'
+          runGameTestServer --max-workers=2
+      - name: Require the exact case and observed runtime mode
+        env:
+          EXPECTED_CITY_PILOT: '${{ matrix.city_pilot }}'
+        run: |
+          python - <<'PY'
+          import json, os, uuid, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path('addon/build/gametest-world')
+          xml = ET.parse(root / 'gametest-results.xml').getroot()
+          cases = list(xml.iter('testcase'))
+          assert len(cases) == 1 and cases[0].get('name', '').lower() == 'nativecityfoodpilotusesautomatictwodeliverycycle'
+          assert not any(list(xml.iter(tag)) for tag in ('failure', 'error', 'skipped'))
+          paths = list(root.rglob('city-food-pilot-result.json'))
+          assert len(paths) == 1 and paths[0].is_file() and paths[0].stat().st_size <= 65536
+          result = json.loads(paths[0].read_text(encoding='utf-8'))
+          enabled = os.environ['EXPECTED_CITY_PILOT'] == 'true'
+          assert result['source_sha'] == os.environ['GITHUB_SHA']
+          assert result['pilot_enabled'] is enabled and result['cleanup_verified'] is True
+          assert result['completed_deliveries'] == (2 if enabled else 0)
+          assert result['source_initial'] == 16 and result['source_final'] == (0 if enabled else 16)
+          assert result['receiver_initial'] == 16 and result['receiver_final'] == (32 if enabled else 16)
+          assert result['money_initial'] == result['money_final']
+          assert result['actual_return_observed'] is enabled
+          assert str(uuid.UUID(result['original_driver_uuid'])) == result['original_driver_uuid']
+          print(json.dumps(result, indent=2, sort_keys=True))
+          PY
+      - name: Upload local cycle evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: city-food-local-pilot-${{ matrix.city_pilot }}-${{ github.sha }}
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/**/city-food-pilot-result.json
+            addon/build/gametest-world/logs/latest.log
           if-no-files-found: warn
           retention-days: 14
 

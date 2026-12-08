@@ -32,6 +32,48 @@ public final class FoodRuntimeGameTests {
     private static final String BATCH="huntersgates_food_runtime";
     private static final FoodEconomy.Position POS=new FoodEconomy.Position("minecraft:overworld",0,64,0);
 
+    /** The optional-dependency matrix also runs this with the pilot JVM flag
+     * enabled: configuration cannot make an absent Society class resolvable. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void foodControllerCanTickAndStopWithoutSociety(GameTestHelper helper){
+        if(net.neoforged.fml.ModList.get().isLoaded("hunter_society")){
+            helper.succeed();return;
+        }
+        helper.succeedWhen(()->{
+            var server=helper.getLevel().getServer();long now=server.overworld().getGameTime();
+            helper.assertTrue(now%20==0,"Wait for an actual controller work tick without changing the world clock");
+            var snapshots=new java.util.ArrayList<Runnable>();
+            try{
+                // The entire callback is synchronous on the server thread.
+                // Restore controller caches even when a linkage error fails
+                // tick or stop; no world owner file is written by this case.
+                for(String fieldName:java.util.List.of("ACTIVE","ACTOR_CURSOR","CROPS","LEASES")){
+                    var field=FoodRuntime.class.getDeclaredField(fieldName);field.setAccessible(true);
+                    @SuppressWarnings("unchecked") var map=(Map<Object,Object>)field.get(null);
+                    if(fieldName.equals("LEASES")){
+                        var before=new java.util.HashMap<>(map);
+                        snapshots.add(()->{map.clear();map.putAll(before);});
+                    }else{
+                        boolean present=map.containsKey(server);Object before=map.get(server);
+                        snapshots.add(()->{if(present)map.put(server,before);else map.remove(server);});
+                    }
+                    if(fieldName.equals("ACTIVE")){
+                        var fixture=new FoodSavedData();fixture.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));
+                        map.put(server,fixture);
+                    }
+                }
+                var fixture=FoodRuntime.data(server);
+                FoodRuntime.tick(new net.neoforged.neoforge.event.tick.ServerTickEvent.Post(()->true,server));
+                helper.assertTrue(FoodRuntime.data(server)==fixture&&fixture.economy().now()==now,
+                        "The real food controller must complete its work tick with Society absent");
+                FoodRuntime.stop(new net.neoforged.neoforge.event.server.ServerStoppedEvent(server));
+                helper.assertTrue(!FoodRuntime.enabled(server),
+                        "The real stop handler must release the food controller without resolving Society");
+            }catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
+            finally{for(int i=snapshots.size()-1;i>=0;i--)snapshots.get(i).run();}
+        });
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void nativeFoodWorldOwnerIsUniqueAndRestoresSettings(GameTestHelper helper){
         var server=helper.getLevel().getServer();var saved=FoodRuntime.data(server);var previous=saved.settings();

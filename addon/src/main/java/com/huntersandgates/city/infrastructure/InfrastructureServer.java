@@ -68,7 +68,7 @@ public final class InfrastructureServer {
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler);
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
-            var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted(),
+            var planned=InfrastructurePlan.createPerimeter(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted(),
                             ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"))
                     .withWorkshopAutonomy()
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
@@ -82,11 +82,13 @@ public final class InfrastructureServer {
                         com.huntersandgates.worldgen.CityTerrainSampler.create(level));
                 planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
             }
-            saved=InfrastructureSavedData.create(planned);
+            saved=InfrastructureSavedData.createPerimeter(planned);
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
             if(!saved.healthy())throw new IllegalStateException("Saved infrastructure is unreadable; original data is preserved");
-            var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts())
+            var expected=(saved.plannerVersion()==2
+                    ?InfrastructurePlan.createPerimeter(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts(),true,false,false)
+                    :InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts()))
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());

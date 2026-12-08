@@ -406,6 +406,19 @@ public final class InfrastructurePlan {
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
                                              boolean developmentAvailable,boolean housingAvailable,boolean rainAvailable) {
+        return create(seed,countries,cities,terrain,roads,coasts,developmentAvailable,housingAvailable,rainAvailable,false);
+    }
+    /** New-world planner lineage. Spend the same finite candidate budget on
+     * actual annex land outside the native core, including large capitals.
+     * The saved owner records this lineage; old create overloads stay exact. */
+    public static InfrastructurePlan createPerimeter(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                             boolean developmentAvailable,boolean housingAvailable,boolean rainAvailable) {
+        return create(seed,countries,cities,terrain,roads,coasts,developmentAvailable,housingAvailable,rainAvailable,true);
+    }
+    private static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                             boolean developmentAvailable,boolean housingAvailable,boolean rainAvailable,boolean perimeter) {
         if(housingAvailable&&!developmentAvailable)throw new IllegalArgumentException("Housing requires the original development owner");
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
@@ -442,9 +455,11 @@ public final class InfrastructurePlan {
             var decision=terrain.decisions().stream().filter(d->d.countryId()==site.countryId()&&d.cityId()==site.cityId()).findFirst().orElseThrow();
             if(!decision.admitted())continue;
             SiteKey key=new SiteKey(site.countryId(),site.cityId());int grade=initialCityGrade(decision);
-            // Each candidate is at most 704 blocks from this city center. Filter once
-            // per city rather than rescanning every country's buildings/roads per lot.
-            int left=site.centerX()-912,right=site.centerX()+912,top=site.centerZ()-912,bottom=site.centerZ()+912;
+            // Include the complete versioned search envelope in every overlap
+            // query. Filtering an expanded search with the old 912-block box
+            // would silently lose foreign facilities or neighbouring cities.
+            int reach=perimeter?site.radius()+1024:912;
+            int left=site.centerX()-reach,right=site.centerX()+reach,top=site.centerZ()-reach,bottom=site.centerZ()+reach;
             List<Facility> nearby=new ArrayList<>(placed.stream().filter(f->f.footprint.minX<=right&&f.footprint.maxX>=left&&f.footprint.minZ<=bottom&&f.footprint.maxZ>=top).toList());
             List<CitySitePlan.Site> nearbyCities=cities.sites().stream().filter(c->c.minChunkX()*16<=right&&c.maxChunkX()*16+15>=left&&c.minChunkZ()*16<=bottom&&c.maxChunkZ()*16+15>=top).toList();
             List<RoadSegment> nearbyRoads=roadSegments.stream().filter(r->r.intersects(left,top,right,bottom,16)).toList();
@@ -455,7 +470,7 @@ public final class InfrastructurePlan {
             for(FacilityKind kind:desired){
                 int ordinal=count.merge(kind,1,Integer::sum)-1;
                 if(pass<2&&essential.contains(kind)!=(pass==0))continue;
-                Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache);
+                Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache,perimeter);
                 if(found==null)omitted.add(new Omission(key,kind,"no_reserved_site"));else{placed.add(found);nearby.add(found);}
             }
         }
@@ -537,11 +552,11 @@ public final class InfrastructurePlan {
         boolean intersects(int minX,int minZ,int maxX,int maxZ,int clearance){return minX-clearance<=Math.max(a.x(),b.x())&&maxX+clearance>=Math.min(a.x(),b.x())&&minZ-clearance<=Math.max(a.z(),b.z())&&maxZ+clearance>=Math.min(a.z(),b.z());}
     }
     private static Facility place(long seed,CitySitePlan.Site site,Country country,SiteKey key,int grade,FacilityKind kind,int ordinal,
-                                  List<Facility> placed,List<CitySitePlan.Site> cities,List<RoadSegment> roads,Map<String,List<Candidate>> candidateCache){
+                                  List<Facility> placed,List<CitySitePlan.Site> cities,List<RoadSegment> roads,Map<String,List<Candidate>> candidateCache,boolean perimeter){
         int width=kind.width(),depth=kind.depth();
         // At most 2,048 deterministic options; large facilities start outside the city core.
-        int radius=kind==FacilityKind.AIRPORT?32:24;
-        List<Candidate> candidates=candidateCache.computeIfAbsent(width+":"+depth+":"+radius,ignored->candidates(seed,site,width,depth,radius));
+        int radius=perimeter?Math.max(kind==FacilityKind.AIRPORT?32:24,Math.ceilDiv(site.radius()+512,16)):kind==FacilityKind.AIRPORT?32:24;
+        List<Candidate> candidates=candidateCache.computeIfAbsent(width+":"+depth+":"+radius,ignored->candidates(seed,site,width,depth,radius,perimeter));
         int tried=0;
         for(Candidate candidate:candidates){
             if(tried++>=MAX_CANDIDATES)break;
@@ -561,10 +576,12 @@ public final class InfrastructurePlan {
         }
         return null;
     }
-    private static List<Candidate> candidates(long seed,CitySitePlan.Site site,int width,int depth,int radius){
+    private static List<Candidate> candidates(long seed,CitySitePlan.Site site,int width,int depth,int radius,boolean perimeter){
         List<Candidate> candidates=new ArrayList<>();int cx=Math.floorDiv(site.centerX(),16),cz=Math.floorDiv(site.centerZ(),16);
         for(int dz=-radius;dz<=radius;dz++)for(int dx=-radius;dx<=radius;dx++){
             int x=(cx+dx)*16,z=(cz+dz)*16;
+            if(perimeter&&x<=site.maxChunkX()*16+23&&x+width-1>=site.minChunkX()*16-8
+                    &&z<=site.maxChunkZ()*16+23&&z+depth-1>=site.minChunkZ()*16-8)continue;
             long distance=(long)(x+width/2-site.centerX())*(x+width/2-site.centerX())+(long)(z+depth/2-site.centerZ())*(z+depth/2-site.centerZ());
             long tie=Math.floorMod(CountryModel.mixed(seed,((long)x<<32)^z),256);
             candidates.add(new Candidate(x,z,distance*256+tie));

@@ -28,6 +28,45 @@ public final class InfrastructurePlanGameTests {
         var roads=RoadNetworkPlan.create(seed,terrain.countries(),geometry,terrain);
         return InfrastructurePlan.create(seed,terrain.countries(),geometry,terrain,roads);
     }
+    @GameTest(template="empty",timeoutTicks=600) public static void perimeterPlannerServesLargeNativeCitiesWithoutChangingLegacyReservations(GameTestHelper helper){
+        for(int radius:new int[]{512,1024,2048}){
+            long seed=9;
+            var countries=List.of(new CountryModel.Country(0,"Country","Government","Association",new CountryModel.Bounds(-4096,-4096,4096,4096),
+                    List.of(new CountryModel.City(0,"Capital",0,0,radius,true)),CountryModel.Policy.defaults()));
+            var terrain=CityTerrainSurvey.survey(seed,countries,(x,z)->new CityTerrainSurvey.Heights(72,72));
+            var sites=CitySitePlan.of(seed,terrain.countries());var roads=RoadNetworkPlan.create(seed,terrain.countries(),sites,terrain);
+            var legacy=InfrastructurePlan.create(seed,terrain.countries(),sites,terrain,roads,List.of(),false,false,false);
+            var next=InfrastructurePlan.createPerimeter(seed,terrain.countries(),sites,terrain,roads,List.of(),true,true,true);
+            assertTrue(legacy.facilities().isEmpty(),()->"Original large-core planner must retain its frozen omissions, radius="+radius);
+            var kinds=next.facilities().stream().map(InfrastructurePlan.Facility::kind).collect(java.util.stream.Collectors.toSet());
+            assertTrue(kinds.containsAll(Set.of(FacilityKind.HOSPITAL,FacilityKind.RAIL_STATION,FacilityKind.APARTMENT,
+                    FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT,FacilityKind.GOVERNMENT,FacilityKind.WORKSHOP)),
+                    ()->"Actual perimeter search lost core services for radius="+radius+": "+next.omissions());
+            var city=sites.sites().getFirst();
+            for(var f:next.facilities()){
+                assertFalse(f.footprint().minX()<=city.maxChunkX()*16+23&&f.footprint().maxX()>=city.minChunkX()*16-8
+                        &&f.footprint().minZ()<=city.maxChunkZ()*16+23&&f.footprint().maxZ()>=city.minChunkZ()*16-8);
+                assertTrue(countries.getFirst().bounds().contains(f.footprint().minX(),f.footprint().minZ()));
+                assertTrue(countries.getFirst().bounds().contains(f.footprint().maxX(),f.footprint().maxZ()));
+                assertFalse(InfrastructurePlan.intersectsRoad(f.footprint(),roads,16));
+            }
+            for(int i=0;i<next.facilities().size();i++)for(int j=i+1;j<next.facilities().size();j++)assertFalse(next.facilities().get(i).footprint().intersects(next.facilities().get(j).footprint(),17));
+            assertEquals(next.fingerprint(),InfrastructurePlan.createPerimeter(seed,terrain.countries(),sites,terrain,roads,List.of(),true,true,true).fingerprint());
+            var registries=helper.getLevel().registryAccess();
+            var saved=InfrastructureSavedData.createPerimeter(next);var tag=saved.save(new net.minecraft.nbt.CompoundTag(),registries);
+            var loaded=InfrastructureSavedData.load(tag,registries);
+            assertTrue(loaded.healthy()&&loaded.plannerVersion()==2);assertEquals(next.fingerprint(),loaded.plan().fingerprint());
+            assertEquals(tag,loaded.save(new net.minecraft.nbt.CompoundTag(),registries));
+            var oldTag=InfrastructureSavedData.create(legacy).save(new net.minecraft.nbt.CompoundTag(),registries);
+            assertFalse(oldTag.contains("planner_version"));assertEquals(1,InfrastructureSavedData.load(oldTag,registries).plannerVersion());
+            for(int version:new int[]{0,1,3,Integer.MAX_VALUE}){
+                var unknown=tag.copy();unknown.putInt("planner_version",version);var held=InfrastructureSavedData.load(unknown,registries);
+                assertFalse(held.healthy());assertEquals(unknown,held.save(new net.minecraft.nbt.CompoundTag(),registries));
+            }
+            var wrongType=tag.copy();wrongType.putByte("planner_version",(byte)2);assertFalse(InfrastructureSavedData.load(wrongType,registries).healthy());
+        }
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=200) public static void originalAssetsReserveEntrancesAndFurnishedRoomsWithoutOverlappingCityShells(GameTestHelper helper){
         for(long seed:new long[]{3,9,23}){
             var config=new CountryConfig(2,4096,1);var plan=create(seed,config);

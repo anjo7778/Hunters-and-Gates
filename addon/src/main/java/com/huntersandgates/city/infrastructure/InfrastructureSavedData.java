@@ -19,6 +19,7 @@ public final class InfrastructureSavedData extends SavedData {
     private final boolean unreadable;
     private final UUID nativeCommissioner;
     private boolean nativeCommitted,foodOwnerBound;
+    private int plannerVersion=1;
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this(plan,completed,preserved,unreadable,null,false);}
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,UUID commissioner,boolean committed){
         this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.nativeCommissioner=commissioner;this.nativeCommitted=committed;
@@ -28,6 +29,8 @@ public final class InfrastructureSavedData extends SavedData {
         var value=new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,false);value.setDirty();return value;
     }
     public boolean foodOwnerBound(){return healthy()&&foodOwnerBound;}
+    public int plannerVersion(){if(!healthy())throw new IllegalStateException("Unreadable infrastructure planner");return plannerVersion;}
+    public static InfrastructureSavedData createPerimeter(InfrastructurePlan plan){var value=create(plan);value.plannerVersion=2;return value;}
     public void markFoodOwnerBound(){
         if(!healthy()||plan.nativePlan()||plan.foodDistricts().isEmpty())throw new IllegalStateException("No original food reservation");
         if(!foodOwnerBound){foodOwnerBound=true;setDirty();}
@@ -65,7 +68,7 @@ public final class InfrastructureSavedData extends SavedData {
             if(schema==3||schema==4)return loadNative(tag);
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
             else if(schema==2){
-                var keys=new HashSet<>(tag.getAllKeys());keys.remove("developments");keys.remove("food_owner_bound");
+                var keys=new HashSet<>(tag.getAllKeys());keys.remove("developments");keys.remove("food_owner_bound");keys.remove("planner_version");
                 if(!keys.equals(Set.of("schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed")))throw new IllegalArgumentException("Unknown infrastructure fields");
             }
             else throw new IllegalArgumentException("Unknown infrastructure schema");
@@ -107,6 +110,10 @@ public final class InfrastructureSavedData extends SavedData {
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
             Set<Long> completed=new HashSet<>();for(long key:receipts)if(!plan.reservesChunk((int)key,(int)(key>>32))||!completed.add(key))throw new IllegalArgumentException("Invalid completion receipt");
             var saved=new InfrastructureSavedData(plan,completed,null,false);
+            if(tag.contains("planner_version")){
+                if(integer(tag,"planner_version")!=2)throw new IllegalArgumentException("Unknown infrastructure planner lineage");
+                saved.plannerVersion=2;
+            }
             if(tag.contains("food_owner_bound")){
                 if(plan.foodDistricts().isEmpty()||!tag.contains("food_owner_bound",Tag.TAG_BYTE)
                         ||tag.getByte("food_owner_bound")!=1)throw new IllegalArgumentException("Invalid original food binding receipt");
@@ -126,6 +133,7 @@ public final class InfrastructureSavedData extends SavedData {
         if(unreadable)throw new IllegalStateException("Unreadable infrastructure file cannot be overwritten");
         if(preserved!=null)return preserved.copy();
         if(plan.nativePlan())return saveNative(tag);
+        if(plannerVersion==2)tag.putInt("planner_version",2);else tag.remove("planner_version");
         tag.putInt("schema",2);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
         ListTag facilities=new ListTag();for(var f:plan.facilities()){
             CompoundTag value=new CompoundTag();value.putString("id",f.id());value.putInt("country",f.countryId());value.putInt("city",f.cityId());value.putString("kind",f.kind().name());

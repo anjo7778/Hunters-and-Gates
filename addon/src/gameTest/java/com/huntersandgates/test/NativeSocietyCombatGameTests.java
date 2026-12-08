@@ -150,6 +150,56 @@ public final class NativeSocietyCombatGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeSkillsRespectAuthenticatedAlliedSummons(GameTestHelper helper) throws Exception {
+        try (var owner = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());
+             var ally = fixture(helper, PowerFamily.SANS);
+             var enemy = fixture(helper, PowerFamily.SANS)) {
+            var ability = PowerCatalog.get().abilities().get(com.huntersandgates.monarch.MonarchTechniques.PLAGUE_BROOD);
+            helper.assertTrue(owner.prepareForAbility(ability) && PowerEngine.castNpc(owner.hunter, ability),
+                    "A genuine native payment admits the original managed Brood bodies");
+            var bodies = PowerRuntime.liveOwnedSummons(owner.hunter);
+            helper.assertTrue(!bodies.isEmpty(), "The paid Brood has a live authenticated runtime body");
+            var body = bodies.getFirst();
+            UUID group = UUID.randomUUID();
+            ((SocietyHunterProfile) owner.profile).presenceGroupId = group;
+            ally.profile().presenceGroupId = group;
+            enemy.profile().presenceGroupId = UUID.randomUUID();
+            helper.assertTrue(NativeSocietyPowerBridge.allied(ally.hunter(), owner.hunter)
+                            && !NativeSocietyPowerBridge.allied(enemy.hunter(), owner.hunter),
+                    "Native group membership distinguishes a real ally from an unrelated Hunter");
+            var damage = HunterCombatAIManager.class.getDeclaredMethod("dealDamage", HunterEntity.class,
+                    net.minecraft.world.entity.LivingEntity.class, SocietyHunterProfile.class,
+                    com.nexshey.huntersociety.combat.HunterSkillLibrary.Skill.class, double.class);
+            damage.setAccessible(true);
+            var skill = com.nexshey.huntersociety.combat.HunterSkillLibrary.skillsFor(ally.profile()).stream()
+                    .filter(s -> s.kind() == com.nexshey.huntersociety.combat.HunterSkillLibrary.Kind.STRIKE).findFirst().orElseThrow();
+            float health = body.getHealth();
+            helper.assertTrue(!com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), body),
+                    "Native targeting excludes a real allied paid summon");
+            damage.invoke(null, ally.hunter(), body, ally.profile(), skill, 1.0);
+            helper.assertTrue(body.isAlive() && body.getHealth() == health,
+                    "The original transformed native damage boundary preserves its ally's summon");
+            var forged = helper.spawnWithNoFreeWill(EntityType.CAVE_SPIDER, new BlockPos(5, 2, 5));
+            try {
+                forged.getPersistentData().merge(body.getPersistentData().copy());
+                helper.assertTrue(!NativeSocietyPowerBridge.alliedOwnedSummon(ally.hunter(), forged)
+                                && com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), forged),
+                        "Copied tags cannot manufacture ownership or native friendly-fire protection");
+                float before = forged.getHealth();
+                damage.invoke(null, ally.hunter(), forged, ally.profile(), skill, 1.0);
+                helper.assertTrue(forged.isRemoved() || forged.getHealth() < before,
+                        "The same real native damage method still harms the unauthenticated hostile control");
+            } finally { forged.discard(); }
+            helper.assertTrue(com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(enemy.hunter(), body),
+                    "An enemy Hunter retains native hostility to the paid summon");
+            damage.invoke(null, enemy.hunter(), body, enemy.profile(), skill, 1.0);
+            helper.assertTrue(body.isRemoved() || body.getHealth() < health,
+                    "Authenticated ownership does not prevent enemy damage");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void ordinaryCustomActionsStillYieldToNativeSkills(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
             var hunter = fixture.hunter();

@@ -183,6 +183,20 @@ public final class NativeSocietyPowerBridge {
         return false;
     }
 
+    /** Authenticate the loaded runtime body before extending its owner's native alliance. */
+    public static boolean alliedOwnedSummon(HunterEntity hunter, LivingEntity target) {
+        if (!isManaged(hunter) || target == null || target.level() != hunter.level()
+                || !target.isAlive() || target.isRemoved()
+                || !target.getPersistentData().getBoolean("huntersgates_temporary_summon")
+                || !(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
+        java.util.UUID ownerId;
+        try { ownerId = java.util.UUID.fromString(target.getPersistentData().getString("huntersgates_summoner")); }
+        catch (IllegalArgumentException invalid) { return false; }
+        var owner = level.getEntity(ownerId);
+        return owner instanceof LivingEntity living && (living == hunter || allied(hunter, living))
+                && com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(living).contains(target);
+    }
+
     /** A persisted checkpoint of native progress, never an award or another XP balance. */
     public static boolean observeMastery(SocietyHunterProfile profile) {
         var server = ServerLifecycleHooks.getCurrentServer();

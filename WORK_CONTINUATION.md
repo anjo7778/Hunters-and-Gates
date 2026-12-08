@@ -1,4 +1,41 @@
-# Food and Credits integration — alpha.4 candidate
+# Monarch NPC diagnostics — current continuation
+
+Continue `diagnostic/monarch-void-pursuit-viability-20261207` from the current
+checkpoint in [Monarch Authority](docs/MONARCH_AUTHORITY.md#native-npc-continuation--december-7-2026)
+and its [retained evidence](docs/verification/monarch-authority-20261207/npc-prefix-continuation-20261207/README.md).
+The exact executed code commit is `f3dc7c5a4a8d531a28b8457f020920c8d9e4e50d`.
+
+The controlled fixtures now acknowledge ordinary client position updates, retain
+bounded ticking combat chunks, use supported local positioning, checkpoint each
+supplied observation separately and require the same live original Void attempt.
+Native movement timers, fatigue, cooldowns, provenance and authored trial rules
+remain production-owned. The diagnostic workflows cover this isolated branch.
+
+Final local checks passed full-pack compilation, 94 selected Monarch JVM tests,
+the single native crowded-hostile query case, and 44 synthetic verifier tests.
+The native Plague prefix and Void handoff both failed; their strict readers
+rejected the actual failed reports. These scopes must remain separate.
+
+Plague now has a concrete blocking observation: a domain paid with 21 fatigue
+hit an authenticated original enemy for about 0.3723 actual health damage, below
+the first objective's single-hit minimum of 1. The original actor's native INT
+was 24; no stats or mitigation were changed. Its trial retained only the header
+and expired. Later native fatigue also prevented affordable retries at sampled
+opportunities. This does not prove that changing the floor would finish the next
+brood objective or the complete trial. Clarify the shared player/NPC infection
+semantics before changing an objective; do not fabricate damage or native INT.
+
+Void's original Complete attempt also expired with only its admission header,
+before the supplied two-goal prefix or movement handoff. Its earlier Partial
+history is explicitly supplied diagnostic setup, not organic NPC earning.
+The next native work must retain the original body/session and produce genuine
+outcomes within the existing resource and deadline rules. Full earning for all
+nine Monarchs, autonomous progression, rendering and balance remain open.
+
+This checkpoint authorizes no merge, release, installed-pack activation or user
+save changes. The Food/Credits and Phase records below are inherited history.
+
+# Historical Food and Credits integration — alpha.4 candidate
 
 The active task in this integration branch is to finish the authorized food and
 Credits expansion while preserving existing worlds and the latest accepted source.

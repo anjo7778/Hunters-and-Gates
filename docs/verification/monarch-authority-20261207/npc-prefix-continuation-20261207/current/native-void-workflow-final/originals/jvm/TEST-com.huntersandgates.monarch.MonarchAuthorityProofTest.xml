@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchAuthorityProofTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-08T04:22:57.370Z" hostname="c572195a143b" time="0.194">
+  <properties/>
+  <testcase name="missingUnpaidOrForeignPaymentCannotValidateAnOutcome()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.021"/>
+  <testcase name="sameCastAndDistinctTargetRequirementsSurviveReloadReview()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.003"/>
+  <testcase name="incorrectOrderSkippedObjectiveAndOverlongCombinationAreDenied()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.004"/>
+  <testcase name="terminalRequiresAllObjectivesExactHolderInstanceEventAndRecentRealActivity()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.003"/>
+  <testcase name="npcAdvisoryPreferenceRequestsOnlyNewPaymentsAcrossEveryAuthoredPrefix()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.047"/>
+  <testcase name="completeCannotReusePartialInstanceEvenWithDifferentAttemptAndBossEvent()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.025"/>
+  <testcase name="allSupportedCompleteChainsRetainOriginalConsumedFragmentAndDistinctAttempts()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.044"/>
+  <testcase name="savedMasterCertificateOrAttunedLabelCannotReplaceOriginalProof()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="completeShadowRetainsMantleAcrossRetinueAndReleasesEachSourceAfterItsLastUse()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.002"/>
+  <testcase name="judgmentReservesItsPaidActionsUntilOriginalIncomingHarm()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.0"/>
+  <testcase name="paymentAtAdmissionOrAfterOutcomeIsDenied()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="abandonedFutureOrExtraneousFactsNeverBecomeACompletedTrial()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="playerShadowAndPlayerJudgmentNeverUseTheBattlefieldAdapter()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.012"/>
+  <testcase name="allNineNativeIdentitiesHaveDistinctPaidPartialAndCompleteSequences()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.012"/>
+  <testcase name="voidUsesNativeShortSpatialEvasionAndPreservesRestrictedRoutes()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="nativeLiveMatchRequiresActualKindMagnitudeAbilityAndNextObjective()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.0"/>
+  <testcase name="plagueTargetsOriginalEnemyWhileVoidRequiresDifferentEnemyForSecondEvasion()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="wrongNativeInstanceAndWrongPlayerBodyDenyTheWholeProof()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.0"/>
+  <testcase name="creationCompleteRequiresARealOtherPatientAndTwoDifferentPatients()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.002"/>
+  <testcase name="plagueReservesBroodUntilColonyOutcomeAndReleasesAfterItsFinalGoal()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="originalPhysicalHarmNeverFabricatesASpellPayment()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.001"/>
+  <testcase name="continuousPaidCombatExtendsBossWindowButIdleOrMissingPaymentCannot()" classname="com.huntersandgates.monarch.MonarchAuthorityProofTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

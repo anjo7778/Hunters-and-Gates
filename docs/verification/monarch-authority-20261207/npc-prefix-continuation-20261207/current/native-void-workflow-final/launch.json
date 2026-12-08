@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "scope": "local-monarch-validation",
+  "stage": "native-void-workflow-final",
+  "source_commit": "f3dc7c5a4a8d531a28b8457f020920c8d9e4e50d",
+  "source_tree": "05adcb6403bb69ffe6f528b49f51ec017a783928",
+  "dirty_source": "",
+  "command": [
+    "./gradlew",
+    "--gradle-user-home",
+    "/workspace/scratch/79c6b79b329a/monarch-gradle-cache",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G -XX:ActiveProcessorCount=2",
+    "-PfullPackRuntime=true",
+    "-PwukongUpstream=/workspace/scratch/4aa2b8bf9df0/hunters-and-gates/.wukong-upstream",
+    ":test",
+    "--rerun",
+    "--tests",
+    "com.huntersandgates.monarch.*",
+    "-PmonarchNpcVoidPursuit=true",
+    "-PgameTestFilter=^eligibleHostileSelectionSurvivesCrowdedNearestLimit$",
+    ":runGameTestServer",
+    ":runMonarchNpcTrialPrefixGameTest"
+  ],
+  "ci_receipt": false,
+  "started_at": "2026-12-08T04:22:45.483040+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-08T04:24:03.507124+00:00",
+  "log_sha256": "98e1de88d959e69a6620620c267dc893071922720ee1523f6f71807331286833"
+}

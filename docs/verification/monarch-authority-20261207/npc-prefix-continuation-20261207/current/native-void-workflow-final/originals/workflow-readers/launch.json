@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "scope": "workflow_readers_reject_actual_failed_native_cases",
+  "source_commit": "f3dc7c5a4a8d531a28b8457f020920c8d9e4e50d",
+  "ci_receipt": false,
+  "results": [
+    {
+      "reader": "void",
+      "workflow": ".github/workflows/monarch-void-pursuit-diagnostic.yml",
+      "step": "Require exact checkout, both one-case native reports and bounded handoff receipt",
+      "script_sha256": "72709afc89617af12c23d94646fe99418dd0947f95fe5979eadde713cbdaab12",
+      "exit_code": 1,
+      "expected": "reject_failed_native_case",
+      "log_sha256": "58f6131bcf336a3477863584d5d7e2d952ab1ba8217ebd9294a3342b74e2ea0f"
+    },
+    {
+      "reader": "plague",
+      "workflow": ".github/workflows/monarch-npc-prefix-diagnostic.yml",
+      "step": "Require exact fresh-world case and prefix-only receipts",
+      "script_sha256": "f3a2a594d216ea1b77b471d82c772c6c47405aef0bddc1a85ba574d3b23c9020",
+      "exit_code": 1,
+      "expected": "reject_failed_native_case",
+      "log_sha256": "be24f0bf65dac18011bfc17ca1b01ecb0b520265e31652e84ca6038e58f5eca3"
+    }
+  ],
+  "completed_at": "2026-12-08T04:24:35.615856+00:00"
+}

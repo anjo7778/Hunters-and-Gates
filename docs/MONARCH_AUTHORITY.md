@@ -1,5 +1,10 @@
 # Earned Monarch Authority
 
+The latest native NPC development status is recorded in
+[the December 7 continuation](#native-npc-continuation--december-7-2026).
+Earlier pending-compilation statements describe their original publication
+checkpoints; the current source-specific result table supersedes those statuses.
+
 Authority is a later, power-specific extension of the nine-Monarch runtime. It
 uses the existing world power policy, native character identity, progression,
 inventory or Society Commerce custody, paid casts and dungeon admission. It
@@ -438,5 +443,97 @@ hostiles, and a neutral bystander in the existing disposable test structure.
 It checks the ordinary nearest-eight exclusion, filtered nearest order and
 limits, neutral rejection, and absence of target, movement or resource
 mutations. This checks the shared query rather than authenticated Authority
-admission or a native Void cast. It has not yet been compiled or executed
-with the pinned Minecraft runtime.
+admission or a native Void cast. At the original `64d6819c` publication checkpoint
+it had not yet been compiled or executed with the pinned Minecraft runtime.
+
+## Native NPC continuation — December 7, 2026
+
+The isolated branch `diagnostic/monarch-void-pursuit-viability-20261207` now has
+actual local execution against the pinned full-pack Minecraft 1.21.1 / NeoForge
+runtime. Executed code commit `f3dc7c5a4a8d531a28b8457f020920c8d9e4e50d` has
+tree `05adcb6403bb69ffe6f528b49f51ec017a783928`. The preceding local compilation
+and verifier run used `cc2556fea2d6eef1f5feda134d6527cbcb67927b`, whose entire
+tree is identical. Original launch records retain both identities.
+
+| Check | Actual result | Scope |
+| --- | --- | --- |
+| Full-pack production, unit-test and GameTest compilation | Passed | Actual pinned runtime classes; no new production behavior in this continuation |
+| Selected Monarch JVM tests | 94 passed, 0 failed/error/skipped, 19 suites | Unit/component tests, rerun on the frozen code |
+| Native crowded-hostile query | 1 passed | Real Minecraft entities and shared eligibility-before-limit query |
+| Evidence verifier unit tests | 7 Void + 37 Authority passed | Synthetic parser/proof controls; not native acquisition |
+| Native Plague planner prefix | Failed, 1 executed case | Original paid domain observed; first objective unearned |
+| Native Void pursuit handoff | Failed, 1 executed case | Original Complete attempt expired before the controlled handoff |
+| Workflow receipt readers | Rejected both actual failed native reports | Crowded case accepted separately; no trial pass manufactured |
+
+The combined JVM/crowded/Void Gradle invocation returned exit 1 because the Void
+case failed. That exit does not erase the separately retained passing JVM and
+crowded reports. These are local executions, not successful GitHub Actions or
+release receipts. The original reports, logs, source/class hashes, fresh-world
+markers, saved Authority journals and historical failed attempts are in the
+[continuation evidence](verification/monarch-authority-20261207/npc-prefix-continuation-20261207/README.md).
+
+### Controlled fixture corrections
+
+The prefix stays at the authenticated entrance while the original remote gate
+actually unloads and its negative admission controls execute. Ordinary client
+teleport acknowledgements and accepted position packets update player chunk
+tracking. At most sixteen fixture chunks retain the entry, original boss and
+small live combat footprint. Local positioning checks loaded collision, room
+membership and support along bounded steps; it does not grant native pursuit.
+
+Each explicitly supplied Void payment/outcome pair uses its own bounded ledger
+observation and durable revision. The original active Complete attempt is
+rechecked around the handoff. No call resets native movement burst timers;
+only the native movement owner can establish the fresh matching intent.
+Plague's controlled planner calls select timing and original targets while the
+production planner retains ability selection, eligibility, payment and readiness.
+Passive, capped receipt and pulse observers report the actual result.
+
+The parent fixture still supplies earlier mastery/discovery and controlled
+survival/navigation; Void also supplies prior Partial history. Neither journey
+is an autonomous earning proof. This continuation changes fixtures, test support
+and branch diagnostic workflows; production combat, payment amounts, objective
+thresholds, native provenance guards and deadlines are unchanged.
+
+### Confirmed Plague obstruction
+
+In the final fresh world, the original NPC paid 21 managed fatigue for
+`monarch_plague_domain` at tick 153 and another 21 for manifestation at tick 205.
+At tick 200 the domain hit an original `slrdungeons:first_draft`. The passive
+observation confirmed its original join, loaded body, exact instance, active
+non-boss encounter, tracked UUID, marker and room membership; no farm or
+summoner marker was present. The paid domain remained active.
+
+The actor's real native INT was 24 and nominal domain damage was 4.6843367.
+The post-damage event reported 0.3723959 health damage with zero absorption;
+the logged native health difference was approximately 0.3723. Authority uses
+actual health-plus-absorption loss, rather than nominal damage or the post-event
+estimate. Both observed amounts are below `colony_takes_hold`'s minimum of 1.
+The current proof compares one observation with this floor; small pulses do
+not accumulate. This is an independently sufficient rejection for the captured
+hit, not evidence that changing the floor would complete the remaining trial.
+
+The original Partial journal started at tick 118 and ended abandoned at 2538
+with only its admission header. No Partial or Complete award was earned. Later
+sampled opportunities also lacked the fatigue capacity for another HIGH-cost
+cast. The donor initializes body INT before attaching the Society profile and
+does not recalculate INT in its combat-profile refresh; Society S rank is not
+proof of a particular spell INT. No replacement stat is inferred or written.
+
+The next design decision is whether colony establishment should prove an actual
+source-owned infection or retain a one-point damage requirement. A semantic
+change must apply consistently to players and NPCs, preserve the original paid
+lease, carrier ownership, target/cast relations and chronology, and address
+compatibility with retained journals. Rounding damage upward, weakening enemies,
+refilling fatigue or changing the fixture to award the outcome is not a valid
+resolution. Brood and later objectives remain independently unverified.
+
+### Remaining Void acceptance
+
+The final native Complete attempt started at tick 86 and ended abandoned at
+2505 with its header only. The supplied current-stage prefix and target handoff
+were not reached. Actual body ticking and bounded positioning therefore do not
+yet establish viable native pursuit before expiry. The separate crowded-query
+pass verifies the eligibility/nearest-limit correction, not a paid Void evasion.
+Continue from the retained geometry, intent, readiness and journal observations
+without replacing the original session or extending its deadlines.

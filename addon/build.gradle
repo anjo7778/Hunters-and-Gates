@@ -1282,6 +1282,8 @@ tasks.register('prepareWorkshopRestartEnvironment') {
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
                        file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py'),
                        file('../tools/run_monster_save_migration.py'), file('../tools/verify_monster_save_migration.py'),
+                       file('../tools/run_regional_locker_reopen.py'), file('../tools/verify_regional_locker_reopen.py'),
+                       file('../tests/test_regional_locker_reopen.py'),
                        file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
                        file('../tools/world_backup.py'), file('../tests/test_monster_save_migration.py'),
                        file('../.github/workflows/legacy-save-migration.yml')])

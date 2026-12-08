@@ -313,11 +313,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 var sample = broodDepartureSample(body);
                 sample.put("removal_reason", body.getRemovalReason() == null ? "none" : body.getRemovalReason().name());
                 sample.put("removal_path", StackWalker.getInstance().walk(frames -> frames
-                        .filter(frame -> frame.getClassName().startsWith("com.huntersandgates.")
-                                || frame.getClassName().startsWith("com.nexshey.")
-                                || frame.getClassName().startsWith("net.solocraft.")
-                                || frame.getClassName().equals("net.minecraft.world.entity.LivingEntity"))
-                        .limit(12).map(frame -> frame.getClassName()+"#"+frame.getMethodName()).toList()));
+                        .filter(frame -> !frame.getClassName().startsWith("net.neoforged.bus.")
+                                && !frame.getClassName().startsWith("org.spongepowered."))
+                        .limit(24).map(frame -> frame.getClassName()+"#"+frame.getMethodName()).toList()));
                 emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_REMOVAL", sample);
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true,

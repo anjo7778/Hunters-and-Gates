@@ -183,12 +183,22 @@ public final class MonarchAuthorityProof {
 
     /** One read supplies priority, original-source dependencies, upcoming cooldown reservations and target relation. */
     public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
-                              Set<String> futureAbilities, Optional<NpcTargetRule> targetRule) {
+                              Set<String> futureAbilities, Optional<NpcTargetRule> targetRule,
+                              Optional<String> followUpAbility) {
         public NpcCastPlan {
             java.util.Objects.requireNonNull(preferredAbility);
             java.util.Objects.requireNonNull(targetRule);
+            java.util.Objects.requireNonNull(followUpAbility);
             retainedAbilities = Set.copyOf(retainedAbilities);
             futureAbilities = Set.copyOf(futureAbilities);
+        }
+        public NpcCastPlan(Optional<String> preferred, Set<String> retained, Set<String> future,
+                           Optional<NpcTargetRule> target) {
+            this(preferred, retained, future, target, Optional.empty());
+        }
+        /** A short consecutive paid objective must remain fundable after this cast. */
+        public boolean allowsPreferredCast(int fatigue, int currentCost, int followUpCost) {
+            return followUpAbility.isEmpty() || followUpCost == 0 || leavesCapacity(fatigue, currentCost, followUpCost);
         }
         public static NpcCastPlan empty() {
             return new NpcCastPlan(Optional.empty(), Set.of(), Set.of(), Optional.empty());
@@ -254,7 +264,12 @@ public final class MonarchAuthorityProof {
                 ? Optional.of(new NpcTargetRule(
                         reviewed.objectives().get(next.targetReference()).target(), next.sameTarget()))
                 : Optional.<NpcTargetRule>empty();
-        return new NpcCastPlan(preferred, retained, future, targetRule);
+        var following = observed + 1 < goals.size() ? goals.get(observed + 1) : null;
+        var followUp = preferred.isPresent() && following != null && !following.incoming()
+                && !(following.castReference() >= 0 && following.sameCast())
+                && following.maximumGap() <= 240
+                ? Optional.of(following.ability()) : Optional.<String>empty();
+        return new NpcCastPlan(preferred, retained, future, targetRule, followUp);
     }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);

@@ -355,6 +355,29 @@ final class MonarchAuthorityProofTest {
         }
     }
 
+    @Test void consecutivePaidTrialActionsReserveTheirActualCombinedCapacity() {
+        var plan = MonarchAuthorityProof.npcCastPlan(header(NPC, "plague", Stage.PARTIAL, random(), 100));
+        assertEquals(java.util.Optional.of(MonarchTechniques.PLAGUE_BROOD), plan.followUpAbility());
+        assertFalse(plan.allowsPreferredCast(74, 21, 21), "The observed late Domain payment would strand Brood");
+        assertTrue(plan.allowsPreferredCast(58, 21, 21));
+        assertFalse(plan.allowsPreferredCast(59, 21, 21));
+        assertFalse(plan.allowsOptionalCast("poison_1", false, 47, 12, 42));
+        assertTrue(plan.allowsOptionalCast("poison_1", false, 46, 12, 42));
+        assertFalse(plan.allowsNativeOffense(47, 12, 42));
+        assertTrue(plan.allowsPreferredCast(74, 21, 0), "An unavailable follow-up cannot reserve capacity");
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var brood = goalFact(full, 1);
+        var last = MonarchAuthorityProof.npcCastPlan(without(without(full, brood.event()),
+                MonarchAuthorityProof.paymentEvent(brood.nativeCast())));
+        assertTrue(last.followUpAbility().isEmpty());
+        assertTrue(last.allowsPreferredCast(79, 21, 21));
+        assertTrue(MonarchAuthorityProof.npcCastPlan(header(PLAYER, "plague", Stage.PARTIAL, random(), 100)).followUpAbility().isEmpty());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(header(NPC, "plague", Stage.COMPLETE, random(), 100)).followUpAbility().isEmpty(),
+                "An intervening same-source spread observation does not invent a second paid cast");
+        assertTrue(MonarchAuthorityProof.npcCastPlan(header(NPC, "judgment", Stage.PARTIAL, random(), 100)).followUpAbility().isEmpty());
+        for (int bad : new int[]{-1, 101, Integer.MAX_VALUE}) assertFalse(plan.allowsPreferredCast(bad,21,21));
+    }
+
     @Test void plagueColonyUsesOneEstablishedInfectionInsteadOfDamageMagnitudeForBothHolders() {
         for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
             var attempt = header(holder, "plague", stage, random(), 100);

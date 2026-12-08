@@ -256,7 +256,7 @@ public final class NativeSocietyPowerBridge {
         var currentProfile = profile(hunter);
         return currentProfile != null && plan.allowsNativeOffense(
                 nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
-                fatigueCost(currentProfile, preferred.cost()));
+                fatigueCost(currentProfile, preferred.cost()) + authorityFollowUpCost(hunter, plan, currentProfile, preferred));
     }
 
     /**
@@ -347,14 +347,29 @@ public final class NativeSocietyPowerBridge {
         boolean emergency = tacticalPriority(hunter, ability) > 0;
         if (!plan.allowsOptionalCast(ability.id(), emergency)) return false;
         var preferredId = plan.preferredAbility().orElse(null);
-        if (emergency || preferredId == null || preferredId.equals(ability.id())) return true;
+        if (emergency || preferredId == null) return true;
         var preferred = PowerCatalog.get().abilities().get(preferredId);
         // An unavailable next action cannot reserve this character's resources.
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
         var currentProfile = profile(hunter);
-        return currentProfile != null && plan.allowsOptionalCast(ability.id(), false,
+        if (currentProfile == null) return false;
+        int preferredCost = fatigueCost(currentProfile, preferred.cost());
+        int followUpCost = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
+        if (preferredId.equals(ability.id())) return plan.allowsPreferredCast(
+                nativeFatigue(hunter.getPersistentData(), -1), preferredCost, followUpCost);
+        return plan.allowsOptionalCast(ability.id(), false,
                 nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),
-                fatigueCost(currentProfile, preferred.cost()));
+                preferredCost + followUpCost);
+    }
+
+    private static int authorityFollowUpCost(HunterEntity hunter, MonarchAuthorityProof.NpcCastPlan plan,
+                                             SocietyHunterProfile profile, PowerCatalog.Ability preferred) {
+        var follow = plan.followUpAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        if (follow == null || !canUseAbility(hunter, follow)) return 0;
+        int cost = fatigueCost(profile, follow.cost());
+        // A combination larger than the entire native pool cannot create an
+        // impossible waiting condition; normal execution and recovery still apply.
+        return cost > 0 && fatigueCost(profile, preferred.cost()) + cost <= 100 ? cost : 0;
     }
 
     private static TacticalActionPriority.Situation tacticalSituation(HunterEntity hunter,SocietyHunterProfile profile,

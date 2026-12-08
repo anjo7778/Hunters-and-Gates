@@ -1,0 +1,58 @@
+{
+  "root_independent_verification": "passed",
+  "scope": "one declared two-city native physical freight component; optional profiles link checks only",
+  "runs": {
+    "physical-without-transport-d6cdcb5": {
+      "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8",
+      "exit_code": 0,
+      "timed_out": false,
+      "holders_linked": 274,
+      "log_sha256": "0e1f3b2ad0889087e512c943fb02f09e2e5cab086a861a79ffbfa5b97456d27d",
+      "elapsed_seconds": 30.9160244420018
+    },
+    "physical-without-society-d6cdcb5": {
+      "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8",
+      "exit_code": 0,
+      "timed_out": false,
+      "holders_linked": 186,
+      "log_sha256": "f190d82ab6abab152b9c8b51768ac45969590f869e3a0454b7731b83c6b2f7dd",
+      "elapsed_seconds": 19.01052382999842
+    },
+    "physical-native-d6cdcb5": {
+      "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8",
+      "exit_code": 0,
+      "timed_out": false,
+      "holders_linked": 300,
+      "log_sha256": "e3048572c610a8e208befab54343b5727e6e207c953fbac97d729dd0a22b852a",
+      "elapsed_seconds": 64.98209144899738,
+      "qualified_native_report": false,
+      "xml_testcases": 0,
+      "limitation": "Physical assertions logged success but external native-event completion skipped the native report listener"
+    },
+    "physical-native-dd0ef16": {
+      "source_commit": "dd0ef164f3dae32826eb29859b789804ada9e88d",
+      "source_tree": "37ec4463085036dfd71459d953f96f9e3506a417",
+      "exit_code": 0,
+      "timed_out": false,
+      "holders_linked": 300,
+      "log_sha256": "95e99f88128c4544736648c434e15059ad0251df0717b0760b2804b775d5d912",
+      "elapsed_seconds": 51.4613842209983,
+      "qualified_native_report": true,
+      "xml_testcases": 1,
+      "xml_sha256": "7518f0bc7cc78fac16c55b1163da71f8572470d1f810d56d20c90111f63b86e0"
+    }
+  },
+  "ordered_original_native_witnesses": {
+    "HG_REGIONAL_FREIGHT_BOOKED": "HG_REGIONAL_FREIGHT_BOOKED parcel=7f6451da-c59f-418a-b52d-d5cf4fd372c9 trip=4a1a03dd-7e8b-4132-a3ea-43349dd5fcf5 cancelled=e4f751a8-9678-4462-b4fb-1c1429166ef4 from=f/0/0/government/0 to=f/0/1/government/0 route=road/31fbcce8-164b-33ed-b32a-3460ff9941cb route_distance=288 fare=1 tick=100",
+    "HG_REGIONAL_FREIGHT_MATERIALIZED": "HG_REGIONAL_FREIGHT_MATERIALIZED vehicle=d3488344-0e28-35ab-b990-34de587fe0be entity=0e14f12d-d37e-336d-a281-c70b0dcd7347 driver=com.huntersandgates.transport.vehicle.CityAutopilotAttachment generation=1 elapsed=0 tick=100",
+    "HG_REGIONAL_FREIGHT_NATIVE_ARRIVAL": "HG_REGIONAL_FREIGHT_NATIVE_ARRIVAL parcel=7f6451da-c59f-418a-b52d-d5cf4fd372c9 trip=4a1a03dd-7e8b-4132-a3ea-43349dd5fcf5 vehicle=d3488344-0e28-35ab-b990-34de587fe0be entity=0e14f12d-d37e-336d-a281-c70b0dcd7347 travelled=282.32322174015 progress=282.14532602159306 largest_step=0.5508085489276704 native_frames=551 speed=0.0 position=(-1514313.6453260216, 81.0, -1296256.710522115) pending_revenue=1 tick=651",
+    "HG_REGIONAL_FREIGHT_PASSED": "HG_REGIONAL_FREIGHT_PASSED scope=declared_two_city_physical_component parcel=7f6451da-c59f-418a-b52d-d5cf4fd372c9 trip=4a1a03dd-7e8b-4132-a3ea-43349dd5fcf5 vehicle=d3488344-0e28-35ab-b990-34de587fe0be entity=0e14f12d-d37e-336d-a281-c70b0dcd7347 route_distance=288 actual_displacement=282.14792283414374 travelled=282.32322174015 native_frames=551 fare=1 treasury_before=980192 treasury_after=980192 business_cash_delta=0 inflow_delta=2 outflow_delta=2 source_leather=2 destination_leather=3 cancellation_refunds=1 earned_fares=1 replay_ticks=40 game_ticks=591"
+  },
+  "normal_save_shutdown": true,
+  "native_attempts": 2,
+  "qualified_native_attempts": 1,
+  "no_production_change": true
+}

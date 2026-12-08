@@ -1,0 +1,130 @@
+{
+  "local_commit": "3d481e7585b541a8a96847a1025f4657e10f4a7a",
+  "tree": "bed21b0358d406306fc1caa341767f849f880fe0",
+  "native_present": {
+    "selected": 19,
+    "registered": 1156,
+    "holder_linkage": 249,
+    "failures": 0,
+    "exit_code": 0,
+    "saved_all_dimensions": true,
+    "runtime_profile": "pack-no-cities-no-transport-society-legacy-city-provider-no-tacz"
+  },
+  "native_absent": {
+    "selected": 6,
+    "registered": 608,
+    "holder_linkage": 160,
+    "failures": 0,
+    "exit_code": 0,
+    "saved_all_dimensions": true,
+    "runtime_profile": "pack-no-cities-no-transport-no-society-legacy-city-provider-no-tacz"
+  },
+  "junit": {
+    "tests": 1058,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 255
+  },
+  "java": "Eclipse Temurin21.0.13.1+2 x64 Linux",
+  "gradle": "9.2.1",
+  "files": [
+    {
+      "path": "docs/evidence/municipal-operating-utilities/build.log",
+      "bytes": 3826,
+      "sha256": "7bf72dcdb4d9706ae17e9add83c8c31380b27af1618b83dbb7208075fe7e6da5"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/native-present.log",
+      "bytes": 86296,
+      "sha256": "b76023bf370d18860b8aeec70d0a6fd536b247b4ebf0251c82ee67b6ae5d201a"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/native-absent.log",
+      "bytes": 60987,
+      "sha256": "fe636c9b72b632fba03b6c8c2a7c0870a2f6ce6aca22901cff2fa24250e412ef"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/native-present.xml",
+      "bytes": 2547,
+      "sha256": "5a6b1f6e176438888115fba394e27cc55d592171fb871bd75678d17e9bd84dec"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/native-absent.xml",
+      "bytes": 906,
+      "sha256": "3ceb9b0b4a09c54d82c8a3f7dd761614d3affb37c03714caca695fa2577e4f9b"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/native-present-selection.json",
+      "bytes": 2682,
+      "sha256": "d8c5b60f51ea28e4582e0f0ec181928e090ffb28a81384c2208d53f54e408156"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/native-absent-selection.json",
+      "bytes": 914,
+      "sha256": "d009931d59396fd109b774c9f15444aef92a535f3b347834d75aef3545130094"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/junit-manifest.json",
+      "bytes": 104084,
+      "sha256": "539b65b2fac0c4004e14453b0d3ec4b4f4f5db665eb05f2e1a32b4a7cae9835c"
+    },
+    {
+      "path": "docs/evidence/municipal-operating-utilities/junit-original-xml.zip",
+      "bytes": 158100,
+      "sha256": "d96c51e9e75c5d026633728eccf9834b7d8b65a2ee384346024abf73193ef691",
+      "original_junit_xml_suites": 255
+    }
+  ],
+  "commands": {
+    "build": [
+      "python",
+      "/workspace/scratch/ef5d17ad81c7/run-municipal-gradle.py",
+      "/workspace/scratch/ef5d17ad81c7/municipal-validation/addon",
+      "-PfullPackRuntime=true",
+      ":build"
+    ],
+    "native_present": [
+      "python",
+      "/workspace/scratch/ef5d17ad81c7/run-municipal-gradle.py",
+      "/workspace/scratch/ef5d17ad81c7/municipal-validation/addon",
+      "-PfullPackRuntime=true",
+      "-PgameTestFilter=^(?:originalTwoHouseReservationsKeepBothConnectionsAndRejectAThird|operatingEquipmentKeepsRealRoomsAndIndependentSavedGeometry|nativeCogenerationBurnsFiniteFuelAndGatesSubstationsAndResidentialLights|ordinaryMedicalAndRetailSettlementsConsumeFiniteWaterOnlyAfterSuccessfulPayment|finiteWaterSettlementFilteringAndSewageRespectNativeCustody|freshDistrictPowerTemplatesRemainLocalAndPersist|freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations|dependencyChangesPreserveSavedDevelopmentAndStructuralPolicies|fundedWaterBucketCourierRefillsCisternAndReopensRetail|partialCisternRefillPreservesBucketsAndRejectsChangedContents|finiteWorkshopWaterCollectionFeedsOriginalCourierWithoutCreatingBuckets|throwingWaterRefillRetainsEmptyBucketInsteadOfDuplicatingWater|municipalRainWaterUsesNativeBucketRecipeAndExistingDelivery|municipalRainCollectionRejectsPartialLavaAndInsufficientStorage|upstreamWaterCallbackReturnsOnlyVerifiedOutputAndBlocksNestedWork|upstreamForeignReplacementNeverRefundsOrInventsWater|legacyFullSupplyVesselRepairReloadsDryForEverySavedLayout|freshRainSupplierHasOneEmptySkyExposedCollectorAndPreservesOldSavedPolicy|essentialPowerDistrictOutageKeepsRemoteGridAndRoutineMedicalPaymentSafe)$",
+      ":runGameTestServer"
+    ],
+    "native_absent": [
+      "python",
+      "/workspace/scratch/ef5d17ad81c7/run-municipal-gradle.py",
+      "/workspace/scratch/ef5d17ad81c7/municipal-validation/addon",
+      "-PfullPackRuntime=true",
+      "-PwithoutSociety=true",
+      "-PgameTestFilter=^(?:originalTwoHouseReservationsKeepBothConnectionsAndRejectAThird|operatingEquipmentKeepsRealRoomsAndIndependentSavedGeometry|freshDistrictPowerTemplatesRemainLocalAndPersist|freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations|dependencyChangesPreserveSavedDevelopmentAndStructuralPolicies|freshRainSupplierHasOneEmptySkyExposedCollectorAndPreservesOldSavedPolicy)$",
+      ":runGameTestServer"
+    ]
+  },
+  "launcher_gradle_options": [
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2"
+  ],
+  "native_environment": {
+    "GITHUB_SHA": "3d481e7585b541a8a96847a1025f4657e10f4a7a"
+  },
+  "jdk_source": {
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e"
+  },
+  "limits": [
+    "Native selections are 19 of 1156 present and 6 of 608 absent, not complete native suites.",
+    "Controlled native fixtures and save/stop are covered; process restart, rendered generated-city gameplay and combined branch acceptance were not run.",
+    "Snapshot1 and snapshot2 results and earlier environment failures are separate from these exact-source results.",
+    "The existing fullPackRuntime profile leaves cityRuntime, transportRuntime, preview-provider and TACZ candidate switches disabled; combined native city/transport integration is not covered."
+  ],
+  "remote_code_commit": "24e3687b02db600b2f7ae806e045a013f8dcdaf5",
+  "source_identity_note": "The tested local commit and remote code commit have the identical complete Git tree. A subsequent documentation/evidence-only commit does not change executable or test source.",
+  "result": "passed_selected_scope",
+  "date": "2026-12-08",
+  "timezone": "America/Toronto",
+  "build_exit_code": 0,
+  "junit_archive_note": "ZIP entries are original unmodified XML bytes. Match each entry basename and SHA-256 against junit-manifest.json; the manifest retains original execution paths."
+}

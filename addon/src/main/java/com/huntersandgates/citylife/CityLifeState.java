@@ -186,6 +186,7 @@ public final class CityLifeState {
         final Set<UUID> employees = new LinkedHashSet<>();
         final Map<Good,Integer> stock=new LinkedHashMap<>();
         long lastRestockCycle=-1;
+        FoodIntakeReceipt lastFoodIntake;
         long totalSales, totalWages;
         Business(String facility, int country, Job job, long cash) {
             this.facility = key(facility); geography(country, 0); this.country = country;
@@ -199,6 +200,7 @@ public final class CityLifeState {
         public long totalSales() { return totalSales; }
         public long totalWages() { return totalWages; }
         public Map<Good,Integer> stock(){return Map.copyOf(stock);}
+        public FoodIntakeReceipt lastFoodIntake(){return lastFoodIntake;}
     }
     public static final class Incident {
         final UUID id;
@@ -791,6 +793,45 @@ public final class CityLifeState {
             int needed=supplyDeficit(b,good);if(needed>0)demand.put(good,needed);
         }
         return Map.copyOf(demand);
+    }
+    /** Source ledger shipment sequence is globally increasing at dispatch.
+     * The future bridge must bind the exact source manifest, use one outstanding
+     * shipment per destination, and reconcile its acknowledgement before issuing
+     * a newer one. Never accept a client-supplied or independently minted receipt. */
+    public record FoodIntakeReceipt(long shipmentSequence,String source,String destination,Good good,int quantity,long payment){
+        public FoodIntakeReceipt {
+            source=key(source);destination=key(destination);Objects.requireNonNull(good);
+            if(shipmentSequence<=0||!good.foodSupply()||quantity<1||quantity>SUPPLY_BATCH
+                    ||payment<=0||payment>100_000L*quantity)throw new IllegalArgumentException("Invalid finite food intake");
+        }
+    }
+    public enum FoodIntakeResult { ACCEPTED, ALREADY_ACCEPTED, REJECTED }
+    /** Receiver-side settlement for the future combined-source shipment owner.
+     * Its caller must validate the actual reserved source item, price, mapped
+     * destination, arrival and commissioned site, and retain the reservation
+     * until acknowledgement. This method cannot authenticate another ledger.
+     * Stock, external payment and receipt change together in the city save.
+     * Exact latest receipt retries are idempotent; older/mismatched ones fail.
+     * Cross-save crash recovery must be established before any runtime caller. */
+    public FoodIntakeResult settleFoodIntake(FoodIntakeReceipt receipt,FoodSupplyAuthority authority){
+        if(receipt==null||authority!=FoodSupplyAuthority.FINITE_DELIVERY_ONLY)return FoodIntakeResult.REJECTED;
+        Business b=businesses.get(receipt.destination());Property p=properties.get(receipt.destination());
+        if(b==null||p==null||b.country!=p.country||!receipt.good().admitted(p.kind))return FoodIntakeResult.REJECTED;
+        var previous=b.lastFoodIntake;
+        if(previous!=null){
+            if(previous.equals(receipt))return FoodIntakeResult.ALREADY_ACCEPTED;
+            if(receipt.shipmentSequence()<=previous.shipmentSequence())return FoodIntakeResult.REJECTED;
+        }
+        // A live latest receipt must never name a second destination.
+        // The source owner remains responsible for all older consumed manifests.
+        if(businesses.values().stream().anyMatch(other->other.lastFoodIntake!=null
+                &&other.lastFoodIntake.shipmentSequence()==receipt.shipmentSequence()))return FoodIntakeResult.REJECTED;
+        if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(p.id)
+                ||supplyDeficit(b,receipt.good())<receipt.quantity()||b.cash<receipt.payment()
+                ||externalOutflow>MAX_MONEY-receipt.payment())return FoodIntakeResult.REJECTED;
+        b.cash-=receipt.payment();externalOutflow+=receipt.payment();
+        b.stock.put(receipt.good(),b.stock.getOrDefault(receipt.good(),0)+receipt.quantity());
+        b.lastFoodIntake=receipt;changed();return FoodIntakeResult.ACCEPTED;
     }
     /** Existing worlds on the isolated Citylife lane retain legacy replenishment. */
     public boolean restock(String facility,long cycle){

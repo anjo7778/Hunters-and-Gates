@@ -144,12 +144,18 @@ public final class CityLifeCodec {
             put(s.civilians,c.id,c);
         }
         for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
-            JsonObject row = object(raw); fields(row,"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
+            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
             Business b = new Business(text(row,"facility",128,false),integer(row,"country",0,31),enumeration(row,"job",Job.class),number(row,"cash",0,CityLifeState.MAX_MONEY));
             for (JsonElement id : array(row,"employees",8)) if (!b.employees.add(uuid(id))) throw invalid();
             JsonObject stock=object(row.get("stock"));if(stock.size()>Good.values().length)throw invalid();
             for(String key:stock.keySet())b.stock.put(Good.valueOf(key),integer(stock,key,0,64));
             b.lastRestockCycle=number(row,"lastRestockCycle",-1,Long.MAX_VALUE);
+            if(row.has("lastFoodIntake")){
+                var receipt=object(row.get("lastFoodIntake"));fields(receipt,"shipmentSequence","source","destination","good","quantity","payment");
+                b.lastFoodIntake=new FoodIntakeReceipt(number(receipt,"shipmentSequence",1,Long.MAX_VALUE),
+                        text(receipt,"source",128,false),text(receipt,"destination",128,false),enumeration(receipt,"good",Good.class),
+                        integer(receipt,"quantity",1,8),number(receipt,"payment",1,CityLifeState.MAX_MONEY));
+            }
             b.totalSales = number(row,"totalSales",0,Long.MAX_VALUE); b.totalWages = number(row,"totalWages",0,Long.MAX_VALUE); put(s.businesses,b.facility,b);
         }
         for (JsonElement raw : array(root,"incidents",CityLifeState.MAX_INCIDENTS)) {
@@ -296,10 +302,19 @@ public final class CityLifeCodec {
         for (Household h : s.households.values()) for (UUID id : h.members()) {
             Civilian c = s.civilians.get(id); if (c == null || !c.household.equals(h.id()) || !c.home.equals(h.home())) throw invalid();
         }
+        long latestIntakePayments=0;
+        Set<Long> latestFoodShipments=new HashSet<>();
         for (Business b : s.businesses.values()) {
             Property facility = s.properties.get(b.facility);
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
             if(b.stock.keySet().stream().anyMatch(good->!good.admitted(facility.kind)))throw invalid();
+            if(b.lastFoodIntake!=null){
+                var receipt=b.lastFoodIntake;
+                if(!receipt.destination().equals(b.facility)||!receipt.good().admitted(facility.kind)
+                        ||!latestFoodShipments.add(receipt.shipmentSequence())
+                        ||latestIntakePayments>s.externalOutflow-receipt.payment())throw invalid();
+                latestIntakePayments+=receipt.payment();
+            }
             if(Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind)&&facility.owner.kind()==OwnerKind.CIVILIAN){
                 var owner=s.civilians.get(facility.owner.id());
                 if(owner==null||owner.country!=facility.country||owner.city!=facility.city||facility.locked||facility.listed||facility.renter!=null)throw invalid();

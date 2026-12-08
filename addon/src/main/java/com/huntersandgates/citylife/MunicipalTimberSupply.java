@@ -94,7 +94,7 @@ final class MunicipalTimberSupply {
         return false;
     }
     static Task task(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
-        if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
+        if(!donor.municipalTimberSupplier()||stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return null;
         return taskWithStock(level,donor,MunicipalRawSupply.snapshot(stock));
     }
@@ -102,7 +102,7 @@ final class MunicipalTimberSupply {
      * unlock one tool and actionable native timber work for this reserve.
      * Never consumes an item or presumes the upstream source owns it. */
     static int ironNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
-        if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
+        if(!donor.municipalTimberSupplier()||stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return 0;
         var before=MunicipalRawSupply.snapshot(stock);
         if(axeSlot(before)>=0||!missingWood(level,before))return 0;
@@ -119,7 +119,7 @@ final class MunicipalTimberSupply {
      * real eligible public donor before custody can be admitted.
      * Simulated items never enter live inventory. */
     static int seedIronNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
-        if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
+        if(!donor.municipalTimberSupplier()||stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return -1;
         var before=MunicipalRawSupply.snapshot(stock);
         if(ordinarySlot(before,Items.OAK_SAPLING)>=0||taskWithStock(level,donor,before)!=null)return -1;

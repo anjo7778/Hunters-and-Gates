@@ -193,17 +193,19 @@ public final class NativeSocietyPlagueMonarchGameTests {
                 long now = fixture.hunter.level().getGameTime();
                 fixture.hunter.setPos(origin);
                 fixture.hunter.setDeltaMovement(Vec3.ZERO);
-                // Keep the cast out of contact range; this case isolates the
-                // first later reach of just one original paid organism.
-                fixture.target.setPos(origin.add(0,0,castAt<0?8:4));
+                fixture.target.setPos(origin.add(0,0,4));
                 fixture.target.setDeltaMovement(Vec3.ZERO);
                 fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);
                 fixture.target.setHealth(fixture.target.getMaxHealth());
                 if (castAt < 0) {
                     if (now % 20 != 1) return;
                     var ability = PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
-                    helper.assertTrue(fixture.prepareForAbility(ability) && PowerEngine.castNpc(fixture.hunter,ability),
-                            "The original native transaction pays for Brood away from the world pulse");
+                    helper.assertTrue(fixture.prepareForAbility(ability),"The original native actor qualifies for the cadence scene");
+                    // This case isolates one body's first later reach. Face
+                    // away so admission poses cannot already touch the enemy.
+                    fixture.hunter.setYRot(180);fixture.hunter.setXRot(0);
+                    helper.assertTrue(PowerEngine.castNpc(fixture.hunter,ability),
+                            "The original native transaction pays for Brood away from the world pulse: "+fixture.diagnostic(ability.id()));
                     var bodies = PowerRuntime.liveOwnedSummons(fixture.hunter);
                     helper.assertTrue(!bodies.isEmpty(), "A paid original organism was admitted");
                     body = bodies.getFirst();

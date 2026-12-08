@@ -1,0 +1,643 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Original native Food and Society owners in isolated storage; declared mapping and arrival; actual POSIX temporary-file creation denial, two failed writes and normal retry; no physical travel, process restart, interrupted-write or power-loss qualification",
+  "phase": "reservation",
+  "game_test": "huntersgates:city_food_save_failure_reservation",
+  "run": "4b784676-9813-4334-b2dc-2dd04df821ce",
+  "driver": "0d3ea3d7-5a0c-439b-92ef-e8836200b2dd",
+  "process_id": 137,
+  "source_sha": "local",
+  "os": "Linux",
+  "java": "21.0.13.1+2-LTS",
+  "file_store": {
+    "type": "ext4",
+    "name": "/dev/vdb"
+  },
+  "filesystem_provider": "sun.nio.fs.LinuxFileSystemProvider",
+  "native_directory": "/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/addon/build/gametest-world/city-food-save-failures/reservation/native-data",
+  "started": "2026-12-08T16:33:02.660288514Z",
+  "owner_files": {
+    "food": "huntersgates_food_economy.dat",
+    "society": "isolated_city_food_society.dat"
+  },
+  "target_owner": "food",
+  "snapshots": {
+    "baseline": {
+      "sha256": {
+        "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+        "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+        "live-food.json": "3a30ea2eeebaedace12886a11fee6a29f6c5abe81c0bfcbb3bbd6af1755e3589",
+        "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+      },
+      "live": {
+        "source_state": "NOT_RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 16,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "primary": {
+        "source_state": "NOT_RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 16,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "dirty": {
+        "food": false,
+        "society": false
+      }
+    },
+    "before": {
+      "sha256": {
+        "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+        "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+        "live-food.json": "3a30ea2eeebaedace12886a11fee6a29f6c5abe81c0bfcbb3bbd6af1755e3589",
+        "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+      },
+      "live": {
+        "source_state": "NOT_RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 16,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "primary": {
+        "source_state": "NOT_RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 16,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "dirty": {
+        "food": false,
+        "society": false
+      }
+    },
+    "failed": {
+      "sha256": {
+        "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+        "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+        "live-food.json": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda",
+        "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+      },
+      "live": {
+        "source_state": "RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 8,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 1,
+        "pending_manifest": {
+          "shipment_id": "shipment:1",
+          "sequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "commodity": "minecraft:bread",
+          "quantity": 8,
+          "payment": 32,
+          "position": {
+            "y": 64,
+            "z": 0,
+            "dimension": "minecraft:overworld",
+            "x": 10
+          }
+        },
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "primary": {
+        "source_state": "NOT_RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 16,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "dirty": {
+        "food": true,
+        "society": false
+      }
+    },
+    "repeated": {
+      "sha256": {
+        "food.dat": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+        "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+        "live-food.json": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda",
+        "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+      },
+      "live": {
+        "source_state": "RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 8,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 1,
+        "pending_manifest": {
+          "shipment_id": "shipment:1",
+          "sequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "commodity": "minecraft:bread",
+          "quantity": 8,
+          "payment": 32,
+          "position": {
+            "y": 64,
+            "z": 0,
+            "dimension": "minecraft:overworld",
+            "x": 10
+          }
+        },
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "primary": {
+        "source_state": "NOT_RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 16,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "dirty": {
+        "food": true,
+        "society": false
+      }
+    },
+    "retried": {
+      "sha256": {
+        "food.dat": "19d43a53dc5e6cdc88466ea7703d90923dcc065d5524229b735645660bb0cc3e",
+        "society.dat": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8",
+        "live-food.json": "f8d9de3a42064f66d29520aedb1eb24325a372c81812c3c187b8fd5174e67dda",
+        "live-city.json": "f670637a8a9186c53eb24e7e944890fd7c64814cfc17173513b1384c435372a7"
+      },
+      "live": {
+        "source_state": "RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 8,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 1,
+        "pending_manifest": {
+          "shipment_id": "shipment:1",
+          "sequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "commodity": "minecraft:bread",
+          "quantity": 8,
+          "payment": 32,
+          "position": {
+            "y": 64,
+            "z": 0,
+            "dimension": "minecraft:overworld",
+            "x": 10
+          }
+        },
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "primary": {
+        "source_state": "RESERVED",
+        "receiver_state": "NOT_APPLIED",
+        "source_stock": 8,
+        "receiver_stock": 16,
+        "source_balance": 998,
+        "driver_balance": 102,
+        "shop_cash": 5000,
+        "food_total_money": 1100,
+        "city_total_money": 1000000,
+        "external_outflow": 0,
+        "completed_deliveries": 0,
+        "shipment_count": 1,
+        "pending_manifest": {
+          "shipment_id": "shipment:1",
+          "sequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "commodity": "minecraft:bread",
+          "quantity": 8,
+          "payment": 32,
+          "position": {
+            "y": 64,
+            "z": 0,
+            "dimension": "minecraft:overworld",
+            "x": 10
+          }
+        },
+        "latest_ack": null,
+        "receiver_receipt": null,
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "dirty": {
+        "food": false,
+        "society": false
+      }
+    },
+    "completed": {
+      "sha256": {
+        "food.dat": "4a24f6def825040413451b7249f7af1d8c320736ca8faff84af828b6616a279d",
+        "society.dat": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c",
+        "live-food.json": "92c7623c383d2483a69efa34486790488efa6a0a281d6553639d7a2a896791a9",
+        "live-city.json": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+      },
+      "live": {
+        "source_state": "RETIRED",
+        "receiver_state": "APPLIED",
+        "source_stock": 8,
+        "receiver_stock": 24,
+        "source_balance": 1030,
+        "driver_balance": 102,
+        "shop_cash": 4968,
+        "food_total_money": 1132,
+        "city_total_money": 999968,
+        "external_outflow": 32,
+        "completed_deliveries": 1,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": {
+          "shipment_id": "shipment:1",
+          "sequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "commodity": "minecraft:bread",
+          "quantity": 8,
+          "payment": 32,
+          "position": {
+            "y": 64,
+            "z": 0,
+            "dimension": "minecraft:overworld",
+            "x": 10
+          }
+        },
+        "receiver_receipt": {
+          "shipmentSequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "good": "BREAD",
+          "quantity": 8,
+          "payment": 32
+        },
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "primary": {
+        "source_state": "RETIRED",
+        "receiver_state": "APPLIED",
+        "source_stock": 8,
+        "receiver_stock": 24,
+        "source_balance": 1030,
+        "driver_balance": 102,
+        "shop_cash": 4968,
+        "food_total_money": 1132,
+        "city_total_money": 999968,
+        "external_outflow": 32,
+        "completed_deliveries": 1,
+        "shipment_count": 0,
+        "pending_manifest": null,
+        "latest_ack": {
+          "shipment_id": "shipment:1",
+          "sequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "commodity": "minecraft:bread",
+          "quantity": 8,
+          "payment": 32,
+          "position": {
+            "y": 64,
+            "z": 0,
+            "dimension": "minecraft:overworld",
+            "x": 10
+          }
+        },
+        "receiver_receipt": {
+          "shipmentSequence": 1,
+          "source": "warehouse",
+          "destination": "f/0/0/shop/0",
+          "good": "BREAD",
+          "quantity": 8,
+          "payment": 32
+        },
+        "pending_receiver_payment": 0,
+        "accounted_money": 1001100,
+        "accounted_bread": 32
+      },
+      "dirty": {
+        "food": false,
+        "society": false
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "failed",
+      "decision": "RESERVE",
+      "food_changed": true,
+      "city_changed": false,
+      "call": "admit",
+      "checkpoint_verified": false
+    },
+    {
+      "name": "repeated",
+      "decision": "WAIT_FOR_ARRIVAL",
+      "food_changed": false,
+      "city_changed": false,
+      "call": "advance",
+      "checkpoint_verified": false
+    },
+    {
+      "name": "repair",
+      "call": "visitMapped",
+      "operational": false,
+      "checkpoint_verified_by_readback": true,
+      "fresh_driver_predicate_called": false,
+      "live_domains_unchanged": true
+    },
+    {
+      "name": "complete_ready",
+      "decision": "WAIT_FOR_SOURCE_READY_SAVE",
+      "food_changed": false,
+      "city_changed": false,
+      "call": "advance",
+      "checkpoint_verified": true
+    },
+    {
+      "name": "complete_receiver",
+      "decision": "APPLY_RECEIVER",
+      "food_changed": false,
+      "city_changed": true,
+      "call": "advance",
+      "checkpoint_verified": true
+    },
+    {
+      "name": "complete_ack",
+      "decision": "ACKNOWLEDGE_SOURCE",
+      "food_changed": true,
+      "city_changed": false,
+      "call": "advance",
+      "checkpoint_verified": true
+    },
+    {
+      "name": "completed_replay",
+      "decision": "COMPLETE",
+      "food_changed": false,
+      "city_changed": false,
+      "call": "advance",
+      "checkpoint_verified": true
+    }
+  ],
+  "permissions": {
+    "original": [
+      "GROUP_EXECUTE",
+      "GROUP_READ",
+      "OTHERS_EXECUTE",
+      "OTHERS_READ",
+      "OWNER_EXECUTE",
+      "OWNER_READ",
+      "OWNER_WRITE"
+    ],
+    "blocked": [
+      "GROUP_EXECUTE",
+      "GROUP_READ",
+      "OTHERS_EXECUTE",
+      "OTHERS_READ",
+      "OWNER_EXECUTE",
+      "OWNER_READ"
+    ],
+    "restored": [
+      "GROUP_EXECUTE",
+      "GROUP_READ",
+      "OTHERS_EXECUTE",
+      "OTHERS_READ",
+      "OWNER_EXECUTE",
+      "OWNER_READ",
+      "OWNER_WRITE"
+    ]
+  },
+  "startup_wage": {
+    "source_before": 1000,
+    "driver_after": 102,
+    "driver_before": 100,
+    "source_after": 998,
+    "amount": 2,
+    "paid_until": 1200,
+    "food_money_after": 1100,
+    "food_money_before": 1100
+  },
+  "manifest": {
+    "shipment_id": "shipment:1",
+    "sequence": 1,
+    "source": "warehouse",
+    "destination": "f/0/0/shop/0",
+    "commodity": "minecraft:bread",
+    "quantity": 8,
+    "payment": 32,
+    "position": {
+      "y": 64,
+      "z": 0,
+      "dimension": "minecraft:overworld",
+      "x": 10
+    }
+  },
+  "initial_accounted_money": 1001100,
+  "initial_accounted_bread": 32,
+  "driver_materialization_claimed": false,
+  "arrival_and_mapping_declared": true,
+  "preconditions": {
+    "both_primary_force_succeeded": true,
+    "regular_original_primaries": true,
+    "owner_sha256": {
+      "food": "e568782212929c2877aa47cc2daf8054f8bbac57ceb00da410403c1ac99edd3b",
+      "society": "579676585097b988b9231795a76ef1308d490135c47c824a3aae24439936f3f8"
+    },
+    "temporary_creation_exception": "java.nio.file.AccessDeniedException",
+    "distinct_primary_files": true,
+    "both_primary_reads_succeeded": true
+  },
+  "permissions_restored": true,
+  "native_failures": [
+    {
+      "action": "failed",
+      "exception_class": "java.nio.file.AccessDeniedException",
+      "file": "/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/addon/build/gametest-world/city-food-save-failures/reservation/native-data/huntersgates_food_economy.dat3311655553309863609.neoforge-tmp",
+      "target_primary": "/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/addon/build/gametest-world/city-food-save-failures/reservation/native-data/huntersgates_food_economy.dat",
+      "original_native_writer": true,
+      "writer": "IOUtilities.atomicWrite",
+      "logger": "net.minecraft.world.level.saveddata.SavedData",
+      "thread": "IO-Worker-3",
+      "message": "Could not save data com.huntersandgates.food.FoodSavedData@58f35784",
+      "stack": [
+        "java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:90)",
+        "java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)",
+        "java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)",
+        "java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)",
+        "java.base/java.nio.file.Files.newByteChannel(Files.java:380)",
+        "java.base/java.nio.file.Files.createFile(Files.java:658)",
+        "java.base/java.nio.file.TempFileHelper.create(TempFileHelper.java:136)",
+        "java.base/java.nio.file.TempFileHelper.createTempFile(TempFileHelper.java:159)",
+        "java.base/java.nio.file.Files.createTempFile(Files.java:879)",
+        "TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.common.IOUtilities.atomicWrite(IOUtilities.java:161)",
+        "TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.common.IOUtilities.writeNbtCompressed(IOUtilities.java:115)",
+        "TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.saveddata.SavedData.lambda$save$0(SavedData.java:44)",
+        "java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:787)",
+        "java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482)",
+        "java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)",
+        "java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)",
+        "java.base/java.lang.Thread.run(Thread.java:1583)"
+      ],
+      "log_file": "native-failure-1.log",
+      "log_sha256": "454749d878e355380446f0c09bcf1d2c5002d630118598e270e23f0863388433"
+    },
+    {
+      "action": "repeated",
+      "exception_class": "java.nio.file.AccessDeniedException",
+      "file": "/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/addon/build/gametest-world/city-food-save-failures/reservation/native-data/huntersgates_food_economy.dat4280602880269785059.neoforge-tmp",
+      "target_primary": "/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/addon/build/gametest-world/city-food-save-failures/reservation/native-data/huntersgates_food_economy.dat",
+      "original_native_writer": true,
+      "writer": "IOUtilities.atomicWrite",
+      "logger": "net.minecraft.world.level.saveddata.SavedData",
+      "thread": "IO-Worker-3",
+      "message": "Could not save data com.huntersandgates.food.FoodSavedData@58f35784",
+      "stack": [
+        "java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:90)",
+        "java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)",
+        "java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)",
+        "java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)",
+        "java.base/java.nio.file.Files.newByteChannel(Files.java:380)",
+        "java.base/java.nio.file.Files.createFile(Files.java:658)",
+        "java.base/java.nio.file.TempFileHelper.create(TempFileHelper.java:136)",
+        "java.base/java.nio.file.TempFileHelper.createTempFile(TempFileHelper.java:159)",
+        "java.base/java.nio.file.Files.createTempFile(Files.java:879)",
+        "TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.common.IOUtilities.atomicWrite(IOUtilities.java:161)",
+        "TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.common.IOUtilities.writeNbtCompressed(IOUtilities.java:115)",
+        "TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.saveddata.SavedData.lambda$save$0(SavedData.java:44)",
+        "java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:787)",
+        "java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482)",
+        "java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)",
+        "java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)",
+        "java.base/java.lang.Thread.run(Thread.java:1583)"
+      ],
+      "log_file": "native-failure-2.log",
+      "log_sha256": "3aacb698d63088ffa3cdacc4376d937e6fe99ed035572423d46b8146ae7f0903"
+    }
+  ],
+  "failed_save_attempts": 2,
+  "completed_replay": {
+    "unchanged": true,
+    "owner_sha256": {
+      "food": "4a24f6def825040413451b7249f7af1d8c320736ca8faff84af828b6616a279d",
+      "society": "d84702b9d747152603453942c25253ae2594ad1441e16dd236071b0efe56a09c"
+    },
+    "live_food_sha256": "92c7623c383d2483a69efa34486790488efa6a0a281d6553639d7a2a896791a9",
+    "live_city_sha256": "be8ce6b7dbd84b89e8c5bbe403466aa7842df23fc03298576581be5d8d1a8f34"
+  },
+  "original_owners_retained": true,
+  "world_tick": 50,
+  "finished": "2026-12-08T16:33:02.811221674Z"
+}

@@ -32,6 +32,45 @@ public final class NativeCitySupplySettlement {
     public record Step(CitySupplyRecovery.Decision decision,boolean cityChanged,boolean foodChanged,
                        boolean checkpointVerified){}
 
+    public record Admission(FoodEconomy.CitySupplyManifest manifest,boolean checkpointVerified){}
+
+    /** Admission on the original cached native owners. Route/driver inputs
+     * must come from a trusted physical mapping, not a client or timer.
+     * A failed reservation save retains the existing live shipment and dirty
+     * owner; the next observation must persist it instead of ordering again.
+     * Not registered as an automatic runtime scheduler. */
+    public static Admission admit(ServerLevel level,DimensionDataStorage storage,FoodSavedData foodOwner,SavedData societyOwner,
+            String destination,String supplier,FoodEconomy.Position position,boolean commissionedLocalRoute,
+            java.util.function.Predicate<java.util.UUID> driverAllowed){
+        if(level==null||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()
+                ||storage==null||foodOwner==null||!foodOwner.healthy()||!foodOwner.settings().enabled()
+                ||!(societyOwner instanceof SocietyServicesCarrier carrier)||carrier.hg$getQuarantinedServices()!=null
+                ||carrier.hg$getServices()==null||!commissionedLocalRoute||driverAllowed==null)return new Admission(null,false);
+        FoodEconomy.CitySupplyManifest reserved=null;
+        try{
+            var accessor=(WorkshopDataStorageAccessor)(Object)storage;
+            var foodPath=ownerPath(accessor,foodOwner);var cityPath=ownerPath(accessor,societyOwner);
+            if(foodPath==null||cityPath==null||foodPath.getParent()==null
+                    ||!foodPath.getFileName().toString().equals(FoodSavedData.NAME+".dat")
+                    ||!foodPath.getParent().equals(cityPath.getParent())||foodPath.equals(cityPath))return new Admission(null,false);
+            IOUtilities.waitUntilIOWorkerComplete();
+            if(!regular(foodPath)||!regular(cityPath)||Files.isSameFile(foodPath,cityPath))return new Admission(null,false);
+            force(foodPath);force(cityPath);
+            var diskFood=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
+            var diskCity=SocietyServicesStorage.readPrimaryCity(cityPath).orElse(null);
+            if(diskFood==null||!diskFood.settings().enabled()||diskCity==null)return new Admission(null,false);
+            reserved=com.huntersandgates.food.economy.CitySupplyAdmission.reserveNext(foodOwner.economy(),diskFood.economy(),
+                    carrier.hg$getServices().cityLife(),diskCity,destination,supplier,position,commissionedLocalRoute,driverAllowed);
+            if(reserved==null)return new Admission(null,false);
+            foodOwner.setDirty();
+            return new Admission(reserved,saveFood(level,foodOwner,foodPath,reserved));
+        }catch(Exception|LinkageError unavailable){
+            if(unavailable instanceof InterruptedException)Thread.currentThread().interrupt();
+            if(reserved!=null)foodOwner.setDirty();
+            return new Admission(reserved,false);
+        }
+    }
+
     /** One bounded action per call: wait, mutate one ledger, or persist one
      * native owner. An isolated storage with the real owners is also valid for
      * qualification. The existing world runtime must not call this before
@@ -70,6 +109,10 @@ public final class NativeCitySupplySettlement {
                         verified=saveFood(level,foodOwner,foodPath,manifest);
                 case APPLY_RECEIVER,WAIT_FOR_RECEIVER_SAVE ->
                         verified=saveCity(level,societyOwner,city,cityPath,manifest);
+                case WAIT_FOR_ARRIVAL -> {
+                    if(savedSource==CitySupplyRecovery.Source.NOT_RESERVED)
+                        verified=saveFood(level,foodOwner,foodPath,manifest);
+                }
                 case COMPLETE -> verified=true;
                 default -> {}
             }
@@ -107,7 +150,8 @@ public final class NativeCitySupplySettlement {
         try{
             var expected=owner.economy().toJson();
             var evidence=owner.economy().citySupplyEvidence(manifest);
-            if(evidence!=CitySupplyRecovery.Source.READY&&evidence!=CitySupplyRecovery.Source.RETIRED)return false;
+            if(evidence!=CitySupplyRecovery.Source.RESERVED&&evidence!=CitySupplyRecovery.Source.READY
+                    &&evidence!=CitySupplyRecovery.Source.RETIRED)return false;
             if(!writeExisting(level,owner,path))return false;
             var root=PrimarySavedDataCheckpoint.read(path,32L*1024*1024);
             if(root.isEmpty())return false;

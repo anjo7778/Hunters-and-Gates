@@ -335,12 +335,25 @@ public final class FoodEconomy {
         return citySupplyAcknowledgements.size()+shipments.values().stream()
                 .filter(s->s.citySupply!=null&&!citySupplyAcknowledgements.containsKey(s.to)).count();
     }
-    /** Reserve actual source stock in the original shipment registry. Trusted
-     * server integration must preflight the mapped city destination and funds.
-     * The source owns the cargo until a durably saved city receipt is confirmed.
-     * One outstanding manifest per city destination; no independent cargo or
-     * money account, and no automatically fabricated offscreen arrival. */
-    public CitySupplyManifest requestCitySupply(String sourceId,String destination,Position position,String item,int quantity,long maxPayment){
+    public record CitySupplyOffer(CitySupplyManifest manifest,UUID driver){
+        public CitySupplyOffer{Objects.requireNonNull(manifest);Objects.requireNonNull(driver);}
+    }
+    /** Only the existing active shipment registry and latest paid receipt
+     * are consulted. These read-only views never reserve an actor or food. */
+    public CitySupplyManifest pendingCitySupply(String destination){
+        return shipments.values().stream().filter(s->s.citySupply!=null&&s.to.equals(destination))
+                .map(s->s.citySupply).findFirst().orElse(null);
+    }
+    public CitySupplyManifest latestCitySupplyAcknowledgement(String destination){
+        return citySupplyAcknowledgements.get(destination);
+    }
+
+    /** Read-only exact offer; driverAllowed must be a side-effect-free
+     * predicate of the original native driver's current eligibility.
+     * No sequence, cargo, account or employee state changes here. */
+    public CitySupplyOffer quoteCitySupply(String sourceId,String destination,Position position,String item,int quantity,long maxPayment,
+                                         java.util.function.Predicate<UUID> driverAllowed){
+        if(driverAllowed==null)return null;
         Business source=businesses.get(sourceId);
         if(!citySourceId(sourceId)||!cityRetailId(destination)||!citySupplier(source)||!source.open
                 ||position==null||!position.dimension().equals(source.position.dimension())||businesses.containsKey(destination)
@@ -355,14 +368,34 @@ public final class FoodEconomy {
         long duration=Math.max(100,(long)(source.position.distance(position)*10));
         if(duration>1_000_000_000L)return null;
         Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
-                &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))).findFirst().orElse(null);
+                &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))
+                &&driverAllowed.test(e.id)).findFirst().orElse(null);
         if(driver==null)return null;
-        var manifest=new CitySupplyManifest(shipmentSequence+1,sourceId,destination,item,quantity,payment,position);
-        Shipment s=new Shipment();s.id=manifest.shipmentId();s.from=sourceId;s.to=destination;s.courier=driver.id;
-        s.item=item;s.quantity=quantity;s.escrow=0;s.travelTicks=duration;s.dueAt=now;s.citySupply=manifest;
-        remove(source.stock,item,quantity);shipmentSequence=manifest.sequence();shipments.put(s.id,s);
-        Citizen courier=citizens.get(driver.id);courier.activity=Activity.DELIVERING;courier.targetBusiness=sourceId;
+        return new CitySupplyOffer(new CitySupplyManifest(shipmentSequence+1,sourceId,destination,item,quantity,payment,position),driver.id);
+    }
+
+    /** Reserve exactly the previously quoted manifest and original driver.
+     * Trusted callers must establish destination mapping, saved enrollment
+     * and the prior paid-receipt barrier before invoking this operation. */
+    public CitySupplyManifest reserveCitySupply(CitySupplyOffer offer,java.util.function.Predicate<UUID> driverAllowed){
+        if(offer==null||driverAllowed==null)return null;
+        var manifest=offer.manifest();
+        var current=quoteCitySupply(manifest.source(),manifest.destination(),manifest.position(),manifest.commodity(),
+                manifest.quantity(),manifest.payment(),id->id.equals(offer.driver())&&driverAllowed.test(id));
+        if(!offer.equals(current))return null;
+        Business source=businesses.get(manifest.source());
+        long duration=Math.max(100,(long)(source.position.distance(manifest.position())*10));
+        Shipment s=new Shipment();s.id=manifest.shipmentId();s.from=manifest.source();s.to=manifest.destination();s.courier=offer.driver();
+        s.item=manifest.commodity();s.quantity=manifest.quantity();s.escrow=0;s.travelTicks=duration;s.dueAt=now;s.citySupply=manifest;
+        remove(source.stock,s.item,s.quantity);shipmentSequence=manifest.sequence();shipments.put(s.id,s);
+        Citizen courier=citizens.get(s.courier);courier.activity=Activity.DELIVERING;courier.targetBusiness=s.from;
         return manifest;
+    }
+
+    /** Original domain fixture/API, retaining its explicit admission contract. */
+    public CitySupplyManifest requestCitySupply(String sourceId,String destination,Position position,String item,int quantity,long maxPayment){
+        var offer=quoteCitySupply(sourceId,destination,position,item,quantity,maxPayment,id->true);
+        return reserveCitySupply(offer,id->true);
     }
 
     public CitySupplyManifest readyCitySupply(String shipmentId){

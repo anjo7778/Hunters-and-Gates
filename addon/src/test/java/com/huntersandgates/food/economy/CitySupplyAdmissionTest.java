@@ -1,0 +1,83 @@
+package com.huntersandgates.food.economy;
+
+import com.huntersandgates.citylife.CityLifeCodec;
+import com.huntersandgates.citylife.CityLifeState;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class CitySupplyAdmissionTest {
+    private static final String STORE="f/0/0/shop/0",SOURCE="warehouse",BREAD="minecraft:bread";
+    private static final UUID DRIVER=new UUID(0,41);
+    private static final FoodEconomy.Position POS=new FoodEconomy.Position("minecraft:overworld",0,64,0);
+    private static final FoodEconomy.Position DOOR=new FoodEconomy.Position("minecraft:overworld",10,64,0);
+    private static final CityLifeState.FoodSupplyAuthority FINITE=CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY;
+    private record Fixture(FoodEconomy food,CityLifeState city){}
+    private static Fixture fixture(){
+        var food=new FoodEconomy();food.addBusiness(SOURCE,FoodEconomy.BusinessKind.WAREHOUSE,"Warehouse",POS,100,128,0);
+        food.addCitizen(DRIVER,"Driver",FoodEconomy.CitizenKind.CIVILIAN,POS,30);
+        food.assignWorker(DRIVER,SOURCE,FoodEconomy.WorkerRole.DRIVER,0,0);
+        food.importStock(SOURCE,BREAD,5);food.tick(0,128,FoodEconomy.UNLOADED);
+        var city=new CityLifeState();city.bind("a".repeat(64));city.registerFacility(STORE,"SHOP",0,0,"Market");
+        assertTrue(city.bindFiniteFoodSupplier(STORE,SOURCE));
+        return new Fixture(food,city);
+    }
+    private static FoodEconomy copy(FoodEconomy f){return FoodEconomy.fromJson(f.toJson());}
+    private static CityLifeState copy(CityLifeState c){return CityLifeCodec.decode(CityLifeCodec.encode(c));}
+    private static FoodEconomy.CitySupplyManifest reserve(Fixture f,FoodEconomy savedFood,CityLifeState savedCity){
+        return CitySupplyAdmission.reserveNext(f.food,savedFood,f.city,savedCity,STORE,SOURCE,DOOR,true,DRIVER::equals);
+    }
+
+    @Test void readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver(){
+        var f=fixture();var food=f.food;var city=f.city;var savedFood=copy(food);var savedCity=copy(city);
+        var originalFood=food.toJson();var originalCity=CityLifeCodec.encode(city);
+        long price=5L*food.food(BREAD).wholesalePrice(),money=food.totalMoney()+city.totalGold();
+        var offer=food.quoteCitySupply(SOURCE,STORE,DOOR,BREAD,5,price,DRIVER::equals);
+        assertNotNull(offer);assertEquals(DRIVER,offer.driver());assertEquals(originalFood,food.toJson());
+        assertNull(CitySupplyAdmission.reserveNext(food,savedFood,city,savedCity,STORE,SOURCE,DOOR,false,DRIVER::equals));
+        assertNull(CitySupplyAdmission.reserveNext(food,savedFood,city,savedCity,STORE,SOURCE,DOOR,true,id->false));
+        assertEquals(originalFood,food.toJson());assertEquals(originalCity,CityLifeCodec.encode(city));
+        var newerPrimary=copy(savedFood);
+        assertNotNull(newerPrimary.requestCitySupply(SOURCE,"f/0/0/shop/1",DOOR,BREAD,1,price));
+        assertNull(reserve(f,newerPrimary,savedCity),"An allocated saved ID cannot be reused by a rolled-back live sequence");
+        assertEquals(originalFood,food.toJson());
+        var manifest=reserve(f,savedFood,savedCity);
+        assertNotNull(manifest);assertEquals(BREAD,manifest.commodity());assertEquals(5,manifest.quantity());assertEquals(price,manifest.payment());
+        assertEquals(5,food.totalCommodity(BREAD));assertFalse(food.business(SOURCE).stock().containsKey(BREAD));
+        assertEquals(money,food.totalMoney()+city.totalGold());assertEquals(originalCity,CityLifeCodec.encode(city));
+        assertEquals(manifest,food.pendingCitySupply(STORE));assertNull(reserve(f,savedFood,savedCity));
+        assertNull(food.reserveCitySupply(offer,DRIVER::equals));
+    }
+
+    @Test void neitherUnsavedEnrollmentNorUnsavedFinalAcknowledgementAdmitsNextShipment(){
+        var f=fixture();var food=f.food;var city=f.city;var savedFood=copy(food);
+        var unbound=new CityLifeState();unbound.bind("a".repeat(64));unbound.registerFacility(STORE,"SHOP",0,0,"Market");
+        assertNull(reserve(f,savedFood,unbound));
+        var savedCity=copy(city);var manifest=reserve(f,savedFood,savedCity);assertNotNull(manifest);
+        var gate=new FoodEconomy.WorkGate(){
+            public boolean workAllowed(FoodEconomy.BusinessView b){return true;}
+            public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView s){return true;}
+            public boolean deliveryArrived(FoodEconomy.ShipmentView s){return false;}
+            public boolean customerPresent(UUID who,String b){return false;}
+            public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+            public boolean cityDeliveryArrived(FoodEconomy.CitySupplyManifest m,FoodEconomy.ShipmentView s){return manifest.equals(m);}
+        };
+        food.tick(1,128,gate);food.tick(food.shipments().getFirst().dueAt(),128,gate);
+        var ready=copy(food);
+        assertEquals(CitySupplyRecovery.Decision.APPLY_RECEIVER,CitySupplyCoordinator.step(food,city,manifest,
+                ready.citySupplyEvidence(manifest),Optional.of(savedCity),FINITE,true).decision());
+        var applied=copy(city);
+        assertEquals(CitySupplyRecovery.Decision.ACKNOWLEDGE_SOURCE,CitySupplyCoordinator.step(food,city,manifest,
+                ready.citySupplyEvidence(manifest),Optional.of(applied),FINITE,true).decision());
+        assertNull(food.pendingCitySupply(STORE));assertEquals(manifest,food.latestCitySupplyAcknowledgement(STORE));
+        food.importStock(SOURCE,BREAD,5);
+        assertNull(reserve(f,ready,applied),"The old saved ready cargo is still outstanding");
+        var paid=copy(food);
+        assertNull(reserve(f,paid,savedCity),"The old saved receiver has no paid receipt");
+        assertTrue(CitySupplyAdmission.previousComplete(food,paid,city,applied,STORE,SOURCE));
+        var next=reserve(f,paid,applied);assertNotNull(next);assertTrue(next.sequence()>manifest.sequence());
+        assertEquals(manifest,food.latestCitySupplyAcknowledgement(STORE));
+        assertEquals(next,food.pendingCitySupply(STORE));
+    }
+}

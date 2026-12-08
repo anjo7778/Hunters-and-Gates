@@ -251,6 +251,9 @@ public final class NativeSocietyPowerBridge {
         // Preserve native emergency recovery and confirmed guard priorities, then
         // use bounded tactical utility before the original least-recently-used tie break.
         var authorityObjective=com.huntersandgates.monarch.MonarchAuthorityTrials.preferredAbility(hunter);
+        // Do not replace the already paid source while the next ordered outcome
+        // explicitly requires that same cast. Emergency recovery/guard still wins.
+        var retainedAuthoritySource=com.huntersandgates.monarch.MonarchAuthorityTrials.retainedCastAbility(hunter);
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
                 .thenComparing(Comparator.comparingInt((PowerCatalog.Ability ability)->
@@ -260,6 +263,8 @@ public final class NativeSocietyPowerBridge {
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
+                .filter(ability -> tacticalPriority(hunter,ability)>0
+                        || retainedAuthoritySource.filter(ability.id()::equals).isEmpty())
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
             if (tryCast(hunter, ability)) return true;

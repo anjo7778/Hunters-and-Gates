@@ -1005,3 +1005,34 @@ The Java build, actual Minecraft execution and updated Python contract tests
 remain unverified here. This only supplies existing seeds, not ongoing seed
 production, combined seed-and-tool shortages, native travel or district-wide
 reconstruction. Earlier native passes are not acceptance of this successor.
+
+## Combined finite seed and tool dependency
+
+Stacked on exact PR #299 head `4319b52e63f5da6b5537b249710cf29cb2bef1a9`. A missing seed could block
+iron acquisition while a missing axe blocked seed delivery. The original
+seed request now proves either a complete local native tool recipe or a
+complete bounded seed-then-iron path on detached stock. In the latter case
+one eligible same-city public locker must actually hold all 1–3 missing
+ordinary ingots before seed pickup and again before deposit. Missing sticks,
+modified stock, insufficient space, absent native recipes, unsafe plot and
+unavailable complete upstream iron still block speculative requests. Direct
+finished stock, crafting, current timber and single-resource iron paths
+retain priority. Delivered seeds become actual public stock; subsequent iron
+trips and native tool fabrication use existing owners. If the upstream offer
+vanishes in transit, the carried seed is returned using existing custody.
+This is a live feasibility proof, not a reservation across multiple trips.
+There is no new saved field, worker, timer, synthetic stock, payment or forced
+growth. No downgrade of the original reserve metadata admission.
+
+Two additive native endpoint regressions cover missing combined stock,
+upstream offer withdrawal and exact seed return, reacquisition, three finite
+iron trips, native axe manufacture and actual planting; and the local axe
+recipe path without external iron. All 33 predecessor cases remain in the
+optional 35-case nine-shard plan. Earlier focused receipts at inspection:
+#278 10/10, #279 12/12, #280 13/14, #282 6/16, #291 0/28 queued.
+No reported focused failure in those runs. These are distinct sources, not
+combined acceptance. No original workflow or existing in-flight job is
+modified. Java compilation, native execution and updated Python contract
+tests are pending; regional freight, actual native journeys, save/restart
+and sustained renewable resource production remain unqualified. Main,
+Test Studio and existing player saves are unchanged.

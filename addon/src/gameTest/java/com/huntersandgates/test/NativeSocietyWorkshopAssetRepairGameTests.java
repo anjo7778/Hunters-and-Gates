@@ -722,6 +722,85 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void combinedTimberShortageRequiresCompleteRealSeedAndIronSupply(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var origin=MunicipalRepairSupply.locker(f.civic);var destination=MunicipalRepairSupply.locker(retail);
+            var table=new BlockPos(retail.footprint().minX()+8,retail.groundY()+1,retail.footprint().maxZ()-4);
+            var before=accounts(f);
+            f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.STICK,2));
+            var named=new ItemStack(Items.IRON_INGOT);named.set(DataComponents.CUSTOM_NAME,Component.literal("Unrelated modified iron"));
+            f.destination.setItem(0,new ItemStack(Items.OAK_SAPLING,2));
+            f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,2));f.destination.setItem(2,named);f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&f.destination.getItem(0).getCount()==2
+                    &&f.destination.getItem(1).getCount()==2&&ItemStack.matches(f.destination.getItem(2),named)
+                    &&accounts(f).equals(before),"A seed and insufficient ordinary iron cannot authorize speculative custody");
+            f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,4));f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null,"A fully feasible finite path admits existing engineer");
+            f.at(f.civic,origin);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:oak_sapling")
+                    &&f.destination.getItem(0).getCount()==1&&count(stock,Items.OAK_SAPLING)==0,"Seed is the first prerequisite");
+            // Withdraw part of the independent upstream stock as a declared external change.
+            f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,2));f.duty();
+            h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==2
+                    &&count(stock,Items.OAK_SAPLING)==0&&accounts(f).equals(before),"A vanished complete iron offer supersedes seed custody; return at actual origin");
+            f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,4));f.advance();
+            f.at(f.civic,origin);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:oak_sapling"),"Restored full stock permits a new real collection");
+            f.at(retail,destination);f.duty();
+            h.assertTrue(job.repairCargo()==null&&count(stock,Items.OAK_SAPLING)==1&&f.destination.getItem(0).getCount()==1
+                    &&count(stock,Items.IRON_AXE)==0&&accounts(f).equals(before),"Seed is delivered without tool, planting or payment");
+            f.advance();
+            for(int n=0;n<3;n++){
+                f.at(f.civic,origin);f.duty();
+                h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:iron_ingot")
+                        &&f.destination.getItem(1).getCount()==3-n&&count(stock,Items.IRON_INGOT)==n,"One exact upstream ingot enters custody");
+                f.at(retail,destination);f.duty();
+                h.assertTrue(job.repairCargo()==null&&count(stock,Items.IRON_INGOT)==n+1&&accounts(f).equals(before),"One attended iron delivery");
+                f.advance();
+            }
+            f.at(retail,table);f.duty();
+            h.assertTrue(count(stock,Items.IRON_AXE)==1&&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==0
+                    &&count(stock,Items.OAK_SAPLING)==1&&f.destination.getItem(1).getCount()==1
+                    &&ItemStack.matches(f.destination.getItem(2),named)&&accounts(f).equals(before),"Three real ingots and two sticks create one ordinary axe");
+            f.advance();f.at(retail,root);f.duty();
+            h.assertTrue(f.level.getBlockState(root).is(Blocks.OAK_SAPLING)&&count(stock,Items.OAK_SAPLING)==0
+                    &&count(stock,Items.OAK_LOG)==0&&count(stock,Items.BARREL)==0&&job.cursor()==0
+                    &&job.repairCargo()==null&&accounts(f).equals(before),"One delivered seed is planted, without forced growth or work payment");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void seedDeliveryAllowsCompleteLocalAxeRecipe(GameTestHelper h)throws Exception{
+        try(var f=timberFixture(h)){
+            var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);
+            var root=MunicipalTimberYard.root(retail);var job=damage(f,MunicipalRepairSupply.locker(f.source));
+            var origin=MunicipalRepairSupply.locker(f.civic);var destination=MunicipalRepairSupply.locker(retail);
+            var table=new BlockPos(retail.footprint().minX()+8,retail.groundY()+1,retail.footprint().maxZ()-4);
+            var before=accounts(f);
+            f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.IRON_INGOT,3));f.destination.setItem(0,new ItemStack(Items.OAK_SAPLING,2));
+            f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null&&f.destination.getItem(0).getCount()==2,
+                    "Missing local sticks prevent a complete recipe path");
+            stock.setItem(1,new ItemStack(Items.STICK,2));f.advance();
+            f.at(f.civic,origin);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:oak_sapling"),"A complete local tool recipe permits one actual seed pickup");
+            f.at(retail,destination);f.duty();f.advance();
+            h.assertTrue(job.repairCargo()==null&&count(stock,Items.OAK_SAPLING)==1,"Actual seed delivery settles custody");
+            f.at(retail,table);f.duty();f.advance();
+            h.assertTrue(count(stock,Items.IRON_AXE)==1&&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==0
+                    &&count(stock,Items.OAK_SAPLING)==1,"Original native recipe consumes only local inputs");
+            f.at(retail,root);f.duty();
+            h.assertTrue(f.level.getBlockState(root).is(Blocks.OAK_SAPLING)&&count(stock,Items.OAK_SAPLING)==0
+                    &&count(stock,Items.OAK_LOG)==0&&f.destination.getItem(0).getCount()==1
+                    &&job.repairCargo()==null&&job.cursor()==0&&accounts(f).equals(before),"No extra seed, upstream iron, free wood or payment");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void publicSeedDeliveryUnlocksOneNativeTimberPlanting(GameTestHelper h)throws Exception{
         try(var f=timberFixture(h)){
             var retail=timberRetail(f);var stock=prepareTimberPlot(h,f,retail);

@@ -571,7 +571,7 @@ public final class FoodEconomy {
             }
         }
         startWork(b,gate);
-        requestDelivery(b);
+        requestDelivery(b,gate);
     }
     private void payWorkers(Business b){
         for(Employment e:b.workers){
@@ -583,6 +583,7 @@ public final class FoodEconomy {
     }
     private void startWork(Business b,WorkGate gate){
         if(b.jobs.size()>=2)return;
+        long space=planningSpace(b);
         List<FoodCatalog.Recipe> choices=recipes.values().stream().filter(r->r.businesses().contains(b.kind)).toList();
         for(int attempt=0;attempt<choices.size();attempt++){
             FoodCatalog.Recipe r=choices.get(Math.floorMod(b.recipeCursor++,choices.size()));
@@ -592,7 +593,7 @@ public final class FoodEconomy {
             boolean enough=r.inputs().entrySet().stream().allMatch(e->count(b.stock,e.getKey())>=e.getValue());
             int inputTotal=r.inputs().values().stream().mapToInt(Integer::intValue).sum();
             int outputTotal=r.outputs().values().stream().mapToInt(Integer::intValue).sum();
-            if(!enough||freeSpace(b)+inputTotal<outputTotal)continue;
+            if(!enough||space+inputTotal<outputTotal)continue;
             // Keep work bounded by local demand and storage. Crop seed remains in its production output.
             if(!r.outputs().isEmpty()&&r.outputs().entrySet().stream().allMatch(e->count(b.stock,e.getKey())>=96))continue;
             r.inputs().forEach((id,qty)->remove(b.stock,id,qty));
@@ -601,16 +602,21 @@ public final class FoodEconomy {
             b.jobs.put(job.recipe,job);break;
         }
     }
-    private void requestDelivery(Business destination){
+    private void requestDelivery(Business destination,WorkGate gate){
         if(shipments.size()>=MAX_SHIPMENTS||shipmentSequence==Long.MAX_VALUE)return;
         // A destination's physical capacity is shared by every outstanding internal parcel,
         // not just the commodity currently being requested. Existing cargo keeps its original
         // custody and arrival rules; this only prevents new automatic orders from overbooking it.
-        long inbound=shipments.values().stream().filter(s->s.citySupply==null&&s.to.equals(destination.id))
-                .mapToLong(s->s.quantity).sum();
-        int intakeSpace=(int)Math.max(0L,(long)freeSpace(destination)-inbound);
+        int intakeSpace=(int)Math.max(0L,planningSpace(destination));
         if(intakeSpace<1)return;
         Map<String,Integer> targets=targets(destination);
+        var sourceTargets=new LinkedHashMap<String,Map<String,Integer>>();
+        List<Business> sources=businesses.values().stream()
+                .filter(source->source!=destination&&source.open&&source.position.dimension.equals(destination.position.dimension))
+                .sorted(Comparator.comparingDouble((Business source)->source.position.distance(destination.position)).thenComparing(source->source.id))
+                .toList();
+        if(sources.isEmpty())return;
+        var producerKinds=netProducerKinds(targets.keySet());
         List<Map.Entry<String,Integer>> needs=targets.entrySet().stream()
                 .sorted(Comparator.<Map.Entry<String,Integer>>comparingInt(e->count(destination.stock,e.getKey())).thenComparing(Map.Entry::getKey)).toList();
         for(var need:needs){
@@ -618,18 +624,30 @@ public final class FoodEconomy {
             if(!itemAvailable(item))continue;
             int incoming=shipments.values().stream().filter(s->s.to.equals(destination.id)&&s.item.equals(item)).mapToInt(s->s.quantity).sum();
             if(have+incoming>=need.getValue())continue;
-            for(Business source:businesses.values()){
-                if(source==destination||!source.open||!source.position.dimension.equals(destination.position.dimension))continue;
-                int available=count(source.stock,item)-reserve(source,item);
+            Set<BusinessKind> producers=producerKinds.getOrDefault(item,Set.of());
+            int destinationStage=supplyStage(destination,producers);
+            for(Business source:sources){
+                int stock=count(source.stock,item);
+                if(stock<=0)continue;
+                int retained=reserve(source,item);
+                if(stock<=retained)continue;
+                // Producers supply distributors and consumers; distributors supply consumers.
+                // Peer or upstream transfers require genuine surplus, otherwise two buyers
+                // can repeatedly buy back the same stock while both remain below target.
+                if(supplyStage(source,producers)>=destinationStage)
+                    retained=Math.max(retained,sourceTargets.computeIfAbsent(source.id,ignored->targets(source)).getOrDefault(item,0));
+                int available=stock-retained;
                 if(available<=0)continue;
-                Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
-                        &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))).findFirst().orElse(null);
-                if(driver==null)continue;
                 int unit=foods.get(item).wholesalePrice();
                 int qty=Math.min(Math.min(16,available),Math.min(need.getValue()-have-incoming,intakeSpace));
                 qty=(int)Math.min(qty,destination.balance/unit);
                 long cost=(long)qty*unit;
                 if(qty<1||source.balance>MAX_BALANCE-cost)continue;
+                if(!gate.workAllowed(view(source)))continue;
+                Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
+                        &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))
+                        &&gate.canWork(new WorkerView(e.id,source.id,e.role,e.start,e.end,true))).findFirst().orElse(null);
+                if(driver==null)continue;
                 remove(source.stock,item,qty);destination.balance-=cost;
                 Shipment s=new Shipment();s.id="shipment:"+(++shipmentSequence);s.from=source.id;s.to=destination.id;s.courier=driver.id;
                 s.item=item;s.quantity=qty;s.escrow=cost;s.travelTicks=Math.max(100,(long)(source.position.distance(destination.position)*10));s.dueAt=now;
@@ -756,6 +774,22 @@ public final class FoodEconomy {
         if(b.menu.containsKey(item))return 4;
         return 0;
     }
+    /** Classify the current target goods once per planning visit, never once per supplier or recipe attempt. */
+    private Map<String,Set<BusinessKind>> netProducerKinds(Set<String> items){
+        var result=new LinkedHashMap<String,Set<BusinessKind>>();
+        for(var recipe:recipes.values()){
+            if(!recipeAvailable(recipe))continue;
+            for(var output:recipe.outputs().entrySet())
+                if(items.contains(output.getKey())&&output.getValue()>recipe.inputs().getOrDefault(output.getKey(),0))
+                    result.computeIfAbsent(output.getKey(),ignored->new LinkedHashSet<>()).addAll(recipe.businesses());
+        }
+        return result;
+    }
+    /** Recipe capability is stable across temporary staffing or ingredient shortages. */
+    private static int supplyStage(Business business,Set<BusinessKind> producers){
+        if(producers.contains(business.kind))return 0;
+        return business.kind==BusinessKind.WAREHOUSE||business.kind==BusinessKind.AGRICULTURAL_CENTER?1:2;
+    }
     private int freeTable(Business b){
         for(int i=0;i<b.tables;i++){int seat=i;if(orders.values().stream().noneMatch(o->o.business.equals(b.id)&&o.table==seat))return i;}return -1;
     }
@@ -767,6 +801,11 @@ public final class FoodEconomy {
     private boolean hasPaidWorker(Business b,WorkerRole role,WorkGate gate){return b.workers.stream().anyMatch(e->e.role==role&&paid(e)
             &&gate.canWork(new WorkerView(e.id,b.id,e.role,e.start,e.end,true)));}
     private int freeSpace(Business b){return b.capacity-total(b.stock)-b.jobs.values().stream().mapToInt(j->total(j.outputs)).sum();}
+    /** Only new automatic reservations share this budget; original cargo still settles into actual free space. */
+    private long planningSpace(Business b){
+        return (long)freeSpace(b)-shipments.values().stream().filter(s->s.citySupply==null&&s.to.equals(b.id))
+                .mapToLong(s->s.quantity).sum();
+    }
     private BusinessView view(Business b){return new BusinessView(b.id,b.kind,b.name,b.position,b.balance,b.capacity,Map.copyOf(b.stock),
             b.workers.stream().map(e->new WorkerView(e.id,b.id,e.role,e.start,e.end,paid(e))).toList(),Map.copyOf(b.menu),b.tables,b.population,b.jobs.size(),b.open);}
     private CitizenView view(Citizen c){return new CitizenView(c.id,c.name,c.kind,c.position,c.balance,Map.copyOf(c.pantry),c.hunger,c.activity,c.targetBusiness,c.employer,c.meals,c.lastMeal,c.available,c.guildMember,c.rationUntil);}

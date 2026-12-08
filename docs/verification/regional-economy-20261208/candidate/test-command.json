@@ -1,0 +1,18 @@
+[
+  "java",
+  "-Xmx512m",
+  "-jar",
+  "/workspace/scratch/9d34ff152c3f/validation-runtime/libs/junit-platform-console-standalone-1.11.4.jar",
+  "execute",
+  "--class-path",
+  "/workspace/scratch/9d34ff152c3f/validation-runtime/committed-37485d9/classes:/workspace/scratch/9d34ff152c3f/validation-runtime/libs/gson-2.10.1.jar",
+  "--scan-class-path",
+  "--include-package",
+  "com.huntersandgates.food.economy",
+  "--fail-if-no-tests",
+  "--reports-dir",
+  "/workspace/scratch/9d34ff152c3f/validation-runtime/committed-37485d9/reports",
+  "--details",
+  "summary",
+  "--disable-ansi-colors"
+]

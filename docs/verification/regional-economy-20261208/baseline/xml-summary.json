@@ -1,0 +1,20 @@
+{
+  "TEST-junit-jupiter.xml": {
+    "tests": "55",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "TEST-junit-platform-suite.xml": {
+    "tests": "0",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "TEST-junit-vintage.xml": {
+    "tests": "0",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+}

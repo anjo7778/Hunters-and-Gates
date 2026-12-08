@@ -87,9 +87,10 @@ arrival gates are explicitly controlled fixtures. A codec reload is not a
 Minecraft process restart; granted domain harvest/arrival gates are not evidence
 of crop growth, worker navigation or intercity travel in a native world.
 
-Exact source hashes, original test reports, baseline failures and candidate
-results are recorded in the adjacent verification record when execution is
-complete. The ordinary Gradle and native acceptance gates remain required.
+The final committed candidate passed 71 domain tests with no failures, errors,
+skips or aborts. Exact source hashes, original test reports and baseline failures
+are preserved in the [verification record](verification/regional-economy-20261208/README.md).
+The ordinary Gradle and native acceptance gates remain required.
 
 ## Remaining regional work
 

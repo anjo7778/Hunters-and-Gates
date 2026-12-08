@@ -1056,6 +1056,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         long nextBossRouteSearch;
         int bossRoutePlans, bossRouteSteps;
         int corridorObservations;
+        Vec3 currentBossGoal;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
         @Override String runProperty() { return FULL_PROPERTY; }
         @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
@@ -1064,7 +1065,21 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if(!layoutWritten)writeOriginalLayout(now);
             var a=attempt();
             if (!prefixProven) {
-                if (a==null || !MonarchAuthorityProof.readyForBoss(a)) { super.fight(now); return; }
+                if (a==null || !MonarchAuthorityProof.readyForBoss(a)) {
+                    super.fight(now);
+                    var current=attempt();
+                    if ((current==null || objective(current,0)==null) && plaguePositionTarget==null) {
+                        // A real party owner must explore the native dungeon;
+                        // waiting at an empty entrance cannot reveal the next
+                        // original encounter. Keep this explicit route control
+                        // separate from native admission/casting and proof.
+                        nextAction="approach original native encounters";
+                        raidBody.setTarget(null);approachOriginalLair(now);
+                    }else if(plaguePositionTarget!=null){
+                        bossPlayerRoute.clear();bossBodyRoute.clear();currentBossGoal=null;
+                    }
+                    return;
+                }
                 verifyPrefix(a); prefixProven=true;
                 clearPlaguePosition("full_trial_original_boss");
             }
@@ -1132,7 +1147,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     var body=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,goal,this::inRoom,this::inRoomColumn);
                     if (player.isEmpty() || body.isEmpty()) continue;
                     bossPlayerRoute.addAll(player.get()); bossBodyRoute.addAll(body.get());
-                    visitedBossWaypoints.add(BlockPos.containing(goal)); bossRoutePlans++; break;
+                    currentBossGoal=goal; bossRoutePlans++; break;
                 }
             }
             while (!bossPlayerRoute.isEmpty() && hunter.player.position().distanceToSqr(bossPlayerRoute.peekFirst())<.001) bossPlayerRoute.removeFirst();
@@ -1140,15 +1155,18 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if (!bossPlayerRoute.isEmpty()) {
                 var next=bossPlayerRoute.peekFirst();
                 if (!MonarchTrialPositioning.safeStep(dungeon,hunter.player,hunter.player.position(),next,this::inRoom)) {
-                    bossPlayerRoute.clear(); bossBodyRoute.clear(); return;
+                    bossPlayerRoute.clear(); bossBodyRoute.clear(); currentBossGoal=null;return;
                 }
                 if (!moveWithinOriginalParty(next,false)) return;
                 bossPlayerRoute.removeFirst();
             }
             if (!bossBodyRoute.isEmpty()) {
                 var next=bossBodyRoute.peekFirst();
-                if (!moveOriginalNpc(next)) { bossPlayerRoute.clear(); bossBodyRoute.clear(); return; }
+                if (!moveOriginalNpc(next)) { bossPlayerRoute.clear(); bossBodyRoute.clear();currentBossGoal=null; return; }
                 bossBodyRoute.removeFirst(); bossRouteSteps++;
+            }
+            if(bossPlayerRoute.isEmpty()&&bossBodyRoute.isEmpty()&&currentBossGoal!=null){
+                visitedBossWaypoints.add(BlockPos.containing(currentBossGoal));currentBossGoal=null;
             }
         }
         @Override void verifyDeathAndDrops() {

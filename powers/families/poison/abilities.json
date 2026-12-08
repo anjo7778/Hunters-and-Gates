@@ -122,7 +122,7 @@
           "mode": "monarch_brood",
           "entity": "minecraft:cave_spider",
           "count": 2,
-          "health": 16,
+          "health": 64,
           "damage": 12,
           "duration_ticks": 220,
           "effect": "minecraft:poison",

@@ -382,7 +382,11 @@ public final class FamilyKitGameTests {
                 }
                 int observation=ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0)?ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+10).max().orElse(30):30;
                 if(extensionEvidence!=null)observation=Math.max(observation,extensionEvidence.observationTicks());
-                h.runAfterDelay(observation,()->{if(closed)return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){close();throw error;}});
+                // Advancing the next ability can add native scheduled work while
+                // this callback is being visited. Validate its original outcome
+                // once before advancing; a replay must not inspect reset state.
+                boolean[] verified={false};
+                h.runAfterDelay(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){close();throw error;}});
             }catch(Throwable error){close();throw error;}
         }
         double value(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute){var a=actor.getAttribute(attribute);return a==null?0:a.getValue();}

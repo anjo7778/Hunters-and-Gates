@@ -1155,6 +1155,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 int next=current==originalLairRoom?current:originalRoomGraph.get(current).stream()
                         .filter(index->originalLairDistance[index]>=0&&originalLairDistance[index]<originalLairDistance[current])
                         .min(Comparator.comparingInt(index->originalLairDistance[index])).orElseThrow();
+                bossRouteProbe="rooms:"+playerRoom+"/"+bodyRoom+",next:"+next+",distance:"+originalLairDistance[current];
                 var nextBounds=originalRoomBounds.get(next);
                 Vec3 center=new Vec3((nextBounds.min().getX()+nextBounds.max().getX())*.5,hunter.player.getY(),
                         (nextBounds.min().getZ()+nextBounds.max().getZ())*.5);
@@ -1187,14 +1188,14 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         var raw=BoardingApproachPath.findFlat(dungeon,p->dungeon.hasChunkAt(p)&&inRoomColumn(p),
                                 hunter.player.position(),goal,Math.max(hunter.player.getBbWidth(),raidBody.getBbWidth()),
                                 Math.max(hunter.player.getBbHeight(),raidBody.getBbHeight()),s->true);
-                        bossRouteProbe="goal:"+goal+",player:"+player.isPresent()+",body:"+body.isPresent()+",flat:"+raw.isPresent();
+                        bossRouteProbe+=",goal:"+goal+",player:"+player.isPresent()+",body:"+body.isPresent()+",flat:"+raw.isPresent();
                         if(raw.isPresent()){
                             Vec3 previous=hunter.player.position();
-                            for(var next:raw.get()){
-                                boolean p=MonarchTrialPositioning.safeStep(dungeon,hunter.player,previous,next,this::inRoom);
-                                boolean b=MonarchTrialPositioning.safeStep(dungeon,raidBody,previous,next,this::inRoom);
-                                if(!p||!b){bossRouteProbe+=",refused:"+previous+"->"+next+",actors:"+p+"/"+b;break;}
-                                previous=next;
+                            for(var point:raw.get()){
+                                boolean p=MonarchTrialPositioning.safeStep(dungeon,hunter.player,previous,point,this::inRoom);
+                                boolean b=MonarchTrialPositioning.safeStep(dungeon,raidBody,previous,point,this::inRoom);
+                                if(!p||!b){bossRouteProbe+=",refused:"+previous+"->"+point+",actors:"+p+"/"+b;break;}
+                                previous=point;
                             }
                         }
                     }
@@ -1252,6 +1253,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             }
         }
         int originalRouteRoom(Vec3 point){
+            for(int i=0;i<originalRoomBounds.size();i++)if(originalRoomBounds.get(i).contains(BlockPos.containing(point)))
+                return originalLairDistance[i]>=0?i:-1;
+            if(instance.carvedConnections().stream().noneMatch(bounds->bounds.contains(BlockPos.containing(point))))return -1;
             int best=-1;double distance=Double.POSITIVE_INFINITY;
             for(int i=0;i<originalRoomBounds.size();i++){
                 if(originalLairDistance[i]<0)continue;

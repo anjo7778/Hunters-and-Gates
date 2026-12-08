@@ -50,6 +50,13 @@ public final class SocietyServices {
         return carrier.hg$getQuarantinedServices() == null ? carrier.hg$getServices() : null;
     }
 
+    /** Existing live city identity only, without starting Society services. */
+    public static java.util.Optional<com.huntersandgates.citylife.CityLifeState> publishedCityState(MinecraftServer server){
+        CountryServer.requireThread(server);
+        var services=publishedServices(server);
+        return services==null?java.util.Optional.empty():java.util.Optional.of(services.cityLife());
+    }
+
     /** Read the city checkpoint from the actual already-published native
      * Society owner. Never guess its filename, call a factory, or create a
      * fresh service state. The returned city is detached and read-only

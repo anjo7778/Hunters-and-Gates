@@ -624,8 +624,12 @@ public final class FoodEconomy {
             // City targets are not FoodEconomy business IDs.
             courier.targetBusiness=null;courier.activity=Activity.DELIVERING;
         }
+        // A physical courier may navigate during the travel interval, not
+        // only after the timer expires. Receipt readiness still needs BOTH
+        // the original minimum travel clock and actual final arrival.
+        boolean arrived=gate.cityDeliveryArrived(s.citySupply,view(s));
         if(now<s.dueAt)return;
-        if(!gate.cityDeliveryArrived(s.citySupply,view(s))){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;return;}
+        if(!arrived){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;return;}
         s.status=ShipmentStatus.WAITING_FOR_CITY_RECEIPT;
     }
     private void advanceCitizen(Citizen c,WorkGate gate){

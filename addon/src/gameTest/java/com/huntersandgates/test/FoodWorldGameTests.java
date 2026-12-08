@@ -107,6 +107,35 @@ public final class FoodWorldGameTests {
         });
     }
 
+    /** Native movement component, not a naturally generated city or shipment receipt. */
+    @GameTest(template = "food_site", timeoutTicks = 300)
+    public static void cityFoodCourierUsesOriginalDriverAndActualLocalArrival(GameTestHelper helper){
+        var level=helper.getLevel();BlockPos floor=helper.absolutePos(new BlockPos(1,4,1));
+        for(int x=0;x<13;x++)for(int z=0;z<5;z++)level.setBlock(floor.offset(x,0,z),Blocks.SMOOTH_STONE.defaultBlockState(),2);
+        var start=floor.offset(1,1,2);var destination=floor.offset(10,1,2);
+        UUID id=UUID.randomUUID();
+        var spawned=FoodWorldActors.ensureOnce(level,id,"City courier","warehouse", "DRIVER",start,true);
+        helper.assertTrue(spawned.created()&&spawned.actor()!=null,"One original native driver owns the movement");
+        var before=spawned.actor().position();
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"wrong-owner",destination)==FoodWorldActors.Status.FOREIGN,
+                "A different business cannot use this original driver");
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",start.offset(40,0,0))==FoodWorldActors.Status.BLOCKED,
+                "Unqualified distant delivery cannot use the local walking adapter");
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,UUID.randomUUID(),"warehouse",destination)!=FoodWorldActors.Status.ARRIVED,
+                "An absent body cannot deliver");
+        level.setBlock(destination,Blocks.STONE.defaultBlockState(),3);
+        helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",destination)!=FoodWorldActors.Status.ARRIVED
+                &&spawned.actor().position().equals(before),"A blocked endpoint cannot be reached by teleport or timer");
+        level.setBlock(destination,Blocks.AIR.defaultBlockState(),3);
+        helper.succeedWhen(()->{
+            helper.assertTrue(FoodWorldActors.moveCityCourier(level,id,"warehouse",destination)==FoodWorldActors.Status.ARRIVED,
+                    "The original driver must reach the actual endpoint through native navigation");
+            helper.assertTrue(level.getEntity(id)==spawned.actor()&&spawned.actor().position().distanceToSqr(before)>25
+                    &&spawned.actor().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(destination))<=1.4*1.4,
+                    "Actual displacement and exact original UUID are necessary for arrival");
+        });
+    }
+
     @GameTest(template = "food_site", timeoutTicks = 40)
     public static void foodCropCommitRequiresMaturityAndCannotHarvestTheSamePlantsTwice(GameTestHelper helper) {
         var level = helper.getLevel(); var plan = single(helper, "FARM"); place(helper, plan);

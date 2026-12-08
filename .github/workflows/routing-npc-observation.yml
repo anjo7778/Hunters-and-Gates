@@ -1,0 +1,82 @@
+name: Isolated original NPC acquisition observations
+
+on:
+  push:
+    branches: ['routing/npc-observation-20261208']
+
+permissions:
+  contents: read
+
+jobs:
+  original-npc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        profile: [baseline, modern]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      JAVA_TOOL_OPTIONS: -Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError
+      OBSERVATION_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch original pinned full runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Fetch original pinned modern runtime
+        if: matrix.profile == 'modern'
+        run: python tools/fetch_city_provider_dependencies.py
+      - name: Observe up to four unchanged original fresh-world acquisitions
+        shell: python {0}
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          addon = root / 'addon'
+          retained = addon / 'build/npc-observation-replays'
+          retained.mkdir(parents=True, exist_ok=False)
+          java = Path(os.environ['JAVA_HOME']) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')
+          command = [str(java), '-classpath', str(addon / 'gradle/wrapper/gradle-wrapper.jar'),
+              'org.gradle.wrapper.GradleWrapperMain', '--no-daemon', '--max-workers=2', '-PfullPackRuntime=true']
+          if os.environ['OBSERVATION_PROFILE'] == 'modern':
+              command += ['-PcityRuntime=true', '-PtransportRuntime=true']
+          command += [':runNpcAegisAcquisitionGameTest']
+          for index in range(1, 5):
+              result = subprocess.run(command, cwd=addon)
+              reader = subprocess.run([sys.executable, 'tools/verify_npc_aegis_acquisition.py',
+                  '--source', os.environ['GITHUB_SHA'], '--output', f'test-results/npc-observation-{index}'], cwd=root)
+              source = (addon / 'build/gametest-npc-aegis-acquisition').resolve()
+              target = (retained / str(index)).resolve()
+              assert source.is_relative_to(addon.resolve()) and target.is_relative_to(retained.resolve())
+              assert not target.exists()
+              if source.exists():
+                  os.rename(source, target)
+              record = dict(source=os.environ['GITHUB_SHA'], profile=os.environ['OBSERVATION_PROFILE'],
+                  invocation=index, command=command, native_exit=result.returncode, reader_exit=reader.returncode,
+                  qualification='diagnostic only; original integration acceptance remains required')
+              (retained / f'invocation-{index}.json').write_text(json.dumps(record, indent=2))
+              if result.returncode or reader.returncode:
+                  raise SystemExit(result.returncode or reader.returncode)
+      - name: Retain original bounded observations and failed receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: original-npc-observation-${{ runner.os }}-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            addon/build/npc-observation-replays/*.json
+            addon/build/npc-observation-replays/*/*.json
+            addon/build/npc-observation-replays/*/*.nbt
+            addon/build/npc-observation-replays/*/fresh-world.marker
+            addon/build/npc-observation-replays/*/gametest-results.xml
+            addon/build/npc-observation-replays/*/logs/latest.log
+            test-results/npc-observation-*/
+          retention-days: 7

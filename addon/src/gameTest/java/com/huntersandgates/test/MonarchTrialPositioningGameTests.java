@@ -39,6 +39,14 @@ public final class MonarchTrialPositioningGameTests {
             java.util.function.Predicate<BlockPos> bounds=p->p.getX()>=low.getX()&&p.getX()<=high.getX()
                     &&p.getZ()>=low.getZ()&&p.getZ()<=high.getZ()&&p.getY()>=low.getY()&&p.getY()<=high.getY();
             var goal=Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(11,3,2)));
+            var raw=BoardingApproachPath.find(level,p->level.hasChunkAt(p)&&bounds.test(new BlockPos(p.getX(),low.getY(),p.getZ())),actor.position(),goal,
+                    actor.getBbWidth(),actor.getBbHeight(),s->true).orElseThrow();
+            var diagnostic=actor.position();
+            for(var point:raw){
+                helper.assertTrue(MonarchTrialPositioning.safeStep(level,actor,diagnostic,point,bounds),"Actor step refused "+diagnostic+" -> "+point);
+                helper.assertTrue(MonarchTrialPositioning.safeStep(level,other,diagnostic,point,bounds),"Other step refused "+diagnostic+" -> "+point);
+                diagnostic=point;
+            }
             var path=MonarchTrialPositioning.route(level,actor,other,goal,bounds,p->bounds.test(new BlockPos(p.getX(),low.getY(),p.getZ()))).orElseThrow();
             helper.assertTrue(path.stream().anyMatch(p->p.y==low.getY()+1),"The accepted route must cross the actual raised floor");
             var previous=actor.position();

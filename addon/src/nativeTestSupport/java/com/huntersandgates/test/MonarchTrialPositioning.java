@@ -24,8 +24,8 @@ public final class MonarchTrialPositioning {
     private MonarchTrialPositioning() {}
 
     /**
-     * Plan on the participant's current floor through already-loaded original
-     * room columns. The caller must recheck its actual hostile pair at the
+     * Plan through already-loaded original room columns, preferring the current
+     * floor and allowing bounded supported low steps. The caller must recheck its actual hostile pair at the
      * returned endpoint: the existing pathfinder may stop near the requested
      * goal. No actor is moved and no chunk is requested by this helper.
      */

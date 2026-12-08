@@ -712,14 +712,18 @@ public final class PowerRuntime {
                 if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
                     prepared.forEach(p->p.body().discard());return;
                 }
-                if(admitSummons(actor,id,spec,lease,prepared)
-                        &&(roster||MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId()))){
+                if(admitSummons(actor,id,spec,lease,prepared)){
                     // The original positive, unborrowed receipt was checked above. Only the
                     // successfully admitted SUMMON state of this exact lease becomes paid.
-                    for(var state:ACTIVE.getOrDefault(actor,List.of()))
+                    for(var state:List.copyOf(ACTIVE.getOrDefault(actor,List.of())))
                         if(state.lease==lease&&state.spec.type()==PowerCatalog.Operator.SUMMON){
-                            state.nativePaid=true;
-                            if(state.creationAuthority!=null&&!state.protectiveIndexed){state.protectiveIndexed=true;protectiveSources++;}
+                            if(roster||MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())){
+                                state.nativePaid=true;
+                                if(state.creationAuthority!=null&&!state.protectiveIndexed){state.protectiveIndexed=true;protectiveSources++;}
+                            }
+                            // Only the original completed payment can activate
+                            // contact. Do not add a movement step on admission.
+                            if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId()))tickSummons(actor,state,false);
                         }
                 }
             });
@@ -935,6 +939,9 @@ public final class PowerRuntime {
         }
     }
     private static void tickSummons(LivingEntity actor,Active state){
+        tickSummons(actor,state,true);
+    }
+    private static void tickSummons(LivingEntity actor,Active state,boolean advance){
         if(state.summons.isEmpty())return;
         // One finite target query per paid source, shared by every member of its formation.
         boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
@@ -976,7 +983,7 @@ public final class PowerRuntime {
                 creature.commanded(delta.lengthSqr()>3,false);
                 Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
             }
-            if(delta.lengthSqr()>3||brood){
+            if(advance&&(delta.lengthSqr()>3||brood)){
                 Vec3 move=delta.lengthSqr()>3?delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role))):Vec3.ZERO;
                 if(!pet.isNoGravity())move=move.multiply(1,0,1);
                 if(brood){
@@ -1016,7 +1023,7 @@ public final class PowerRuntime {
                     // A refused native hurt never occurred. Retry contact when
                     // its real immunity/veto permits it; successful strikes
                     // still have their full per-organism twenty-tick interval.
-                    if(brood&&struck)state.broodStrikeReady.put(pet.getUUID(),now+20);
+                    if(brood)state.broodStrikeReady.put(pet.getUUID(),now+(struck?20:1));
                     if(assistance!=null)assistance.complete();
                     float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
                     if(actual>0&&state.lease.valid(actor)&&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())

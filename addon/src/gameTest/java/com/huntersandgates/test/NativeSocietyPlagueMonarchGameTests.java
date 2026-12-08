@@ -193,7 +193,9 @@ public final class NativeSocietyPlagueMonarchGameTests {
                 long now = fixture.hunter.level().getGameTime();
                 fixture.hunter.setPos(origin);
                 fixture.hunter.setDeltaMovement(Vec3.ZERO);
-                fixture.target.setPos(origin.add(0,0,4));
+                // Keep the cast out of contact range; this case isolates the
+                // first later reach of just one original paid organism.
+                fixture.target.setPos(origin.add(0,0,castAt<0?8:4));
                 fixture.target.setDeltaMovement(Vec3.ZERO);
                 fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);
                 fixture.target.setHealth(fixture.target.getMaxHealth());
@@ -210,6 +212,7 @@ public final class NativeSocietyPlagueMonarchGameTests {
                     bodies.stream().skip(1).forEach(net.minecraft.world.entity.Entity::discard);
                     castAt = now;
                 }
+                fixture.target.setPos(origin.add(0,0,4));
                 body.setPos(fixture.target.position().add(1,0,0));
                 body.setDeltaMovement(Vec3.ZERO);
                 if (now > castAt + 3) helper.assertTrue(!attempts.isEmpty() && attempts.getFirst() <= castAt + 2

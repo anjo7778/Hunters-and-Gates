@@ -76,8 +76,8 @@ public final class CityDevelopment {
             powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f.kind())));
             waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind())));
         }
-        return MunicipalUtilityAllocation.allocate(power,powerRequests,target.municipalHousingPilot()).served().contains(target.id())
-                &&MunicipalUtilityAllocation.allocate(water,waterRequests,target.municipalHousingPilot()).served().contains(target.id());
+        return MunicipalUtilityAllocation.servesAll(power,powerRequests,target.municipalHousingPilot())
+                &&MunicipalUtilityAllocation.servesAll(water,waterRequests,target.municipalHousingPilot());
     }
     private static long realizedSales(CityLifeState state,InfrastructurePlan.Facility target){
         long total=0;for(var p:state.properties.values())if(p.country==target.countryId()&&p.city==target.cityId()
@@ -106,6 +106,28 @@ public final class CityDevelopment {
                 &&state.properties.size()<CityLifeState.MAX_PROPERTIES
                 &&(housing||state.businesses.size()<CityLifeState.MAX_BUSINESSES);
     }
+    /** Shared native admission for new projects, including preflight before
+     * an original household commits its savings. No new owner or route is
+     * created here; normal travel still owns actual route admission. */
+    private static InfrastructurePlan.Facility openingAnchor(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+            InfrastructurePlan.Facility target,InfrastructurePlan.Facility source,List<DevelopmentBlueprint.Step> steps){
+        var infrastructure=InfrastructureServer.checkpointFor(level).orElse(null);
+        boolean housing=target.municipalHousingLot();
+        long cost=DevelopmentPolicy.commitment(steps.size(),housing);
+        if(infrastructure==null||!infrastructure.landReady(target.id())||!sourceReady(level,state,source)
+                ||!registrationAvailable(state,target.id(),housing)
+                ||state.publicBalance(source.countryId())<cost+100||!loaded(level,target)
+                ||!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,0))return null;
+        return plan.bySite(target.site()).stream().filter(f->!f.id().equals(target.id())&&InfrastructureServer.isReady(level,f.id())
+                &&state.property(f.id())!=null&&!state.property(f.id()).locked&&state.property(f.id()).renter==null
+                &&f.entrance().distSqr(target.entrance())<=96*96)
+                .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(target.entrance())).thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
+    }
+    static boolean housingOpeningReady(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target){
+        return !state.reconstructionCommit&&target.municipalHousingLot()&&state.housingDevelopment==null
+                &&state.publicBalance(target.countryId())<=CityLifeState.MAX_MONEY-CityLifeState.price("HOUSE")
+                &&openingAnchor(level,state,plan,target,plan.repairSupplier().orElse(null),DevelopmentBlueprint.steps(target))!=null;
+    }
     private static void advanceProject(ServerLevel level,CityLifeState state,long cycle,InfrastructurePlan plan,
                                        InfrastructurePlan.Facility target,DevelopmentProject project){
         var infrastructure=InfrastructureServer.checkpointFor(level).orElse(null);
@@ -115,14 +137,9 @@ public final class CityDevelopment {
         boolean housing=target.municipalHousingLot();var steps=DevelopmentBlueprint.steps(target);
         if(project==null){
             long sales=housing?0:realizedSales(state,target),cost=DevelopmentPolicy.commitment(steps.size(),housing);
-            if(!registrationAvailable(state,target.id(),housing)
-                    ||(housing?!state.canCommissionHousing(target.id(),target.countryId(),target.cityId()):sales<DevelopmentPolicy.SALES_THRESHOLD)
-                    ||state.publicBalance(source.countryId())<cost+100||!loaded(level,target)||!spareUtilities(level,state,plan,target))return;
-            var anchor=plan.bySite(target.site()).stream().filter(f->!f.id().equals(target.id())&&InfrastructureServer.isReady(level,f.id())
-                    &&state.property(f.id())!=null&&!state.property(f.id()).locked&&state.property(f.id()).renter==null
-                    &&f.entrance().distSqr(target.entrance())<=96*96)
-                    .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(target.entrance())).thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
-            if(anchor==null||!InfrastructureGeneration.developmentClear(level,target,steps,0))return;
+            if(housing?!state.canCommissionHousing(target.id(),target.countryId(),target.cityId()):sales<DevelopmentPolicy.SALES_THRESHOLD)return;
+            var anchor=openingAnchor(level,state,plan,target,source,steps);
+            if(anchor==null)return;
             project=new DevelopmentProject(target.id(),source.id(),anchor.id(),sales,cycle,steps.size(),housing?state.housing.household:null);
             state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-cost);
             if(housing)state.housingDevelopment=project;else state.development=project;changed(level,state);

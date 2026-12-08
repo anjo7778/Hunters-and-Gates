@@ -50,6 +50,12 @@ public final class SocietyServices {
         return carrier.hg$getQuarantinedServices() == null ? carrier.hg$getServices() : null;
     }
 
+    /** Return only the already published, healthy original native owner. */
+    public static java.util.Optional<HunterSocietySavedData> publishedNativeOwner(MinecraftServer server){
+        CountryServer.requireThread(server);
+        return publishedServices(server)==null?java.util.Optional.empty():java.util.Optional.of(PUBLISHED.get(server));
+    }
+
     /** Existing live city identity only, without starting Society services. */
     public static java.util.Optional<com.huntersandgates.citylife.CityLifeState> publishedCityState(MinecraftServer server){
         CountryServer.requireThread(server);

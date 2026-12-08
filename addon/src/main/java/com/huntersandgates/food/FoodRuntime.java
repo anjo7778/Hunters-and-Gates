@@ -105,6 +105,7 @@ public final class FoodRuntime {
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
+        NativeCitySupplyScheduler.clear(event.getServer());
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();if(!enabled(server))return;
@@ -120,6 +121,8 @@ public final class FoodRuntime {
         if(ModList.get().isLoaded("hunter_society"))FoodSociety.after(server,saved);
         deliverPantries(server,saved);
         saved.setDirty();
+        if(NativeCitySupplyScheduler.enabled()&&ModList.get().isLoaded("hunter_society"))
+            NativeCitySupplyScheduler.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
     @SubscribeEvent public static void hunger(PlayerTickEvent.Pre event){
@@ -286,30 +289,17 @@ public final class FoodRuntime {
                     ||!manifest.destination().equals(shipment.toBusiness())||!manifest.commodity().equals(shipment.commodity())
                     ||manifest.quantity()!=shipment.quantity()||shipment.escrow()!=0||!manifest.position().equals(shipment.destination())
                     ||saved.economy.shipments().stream().noneMatch(shipment::equals))return null;
+            if(!NativeCitySupplyScheduler.enabled())return null;
             var level=server.overworld();
-            if(!manifest.position().dimension().equals(level.dimension().location().toString()))return null;
             var city=com.huntersandgates.society.SocietyServices.publishedCityState(server).orElse(null);
-            var plan=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElse(null);
-            var source=saved.economy.business(manifest.source());var sourceSite=site(saved,manifest.source());
-            if(city==null||plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint())
-                    ||!city.hasFiniteFoodSupplier(manifest.destination(),manifest.source())
-                    ||source==null||sourceSite==null||!source.open()||!source.position().equals(position(level,sourceSite.counter()))
-                    ||!workAllowed(source))return null;
+            var route=NativeCitySupplyScheduler.localRoute(level,saved,city,manifest.destination(),manifest.source());
+            if(route==null||!manifest.position().equals(position(level,route.destination()))
+                    ||!route.operational(level,saved,city)||!workAllowed(saved.economy.business(manifest.source())))return null;
             var worker=saved.economy.citizen(shipment.courier());
+            var source=saved.economy.business(manifest.source());
             if(worker==null||!worker.available()||!manifest.source().equals(worker.employer())
                     ||source.workers().stream().noneMatch(w->w.id().equals(shipment.courier())&&w.role()==FoodEconomy.WorkerRole.DRIVER))return null;
-            var facility=plan.facility(manifest.destination()).orElse(null);
-            var property=city.property(manifest.destination());
-            if(facility==null||property==null||city.business(manifest.destination())==null
-                    ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind())
-                    ||!facility.kind().name().equals(property.kind())||property.country()!=facility.countryId()||property.city()!=facility.cityId()
-                    ||property.locked()||property.listed()||property.renter()!=null||city.ordinaryRetailRepairPending(manifest.destination())
-                    ||!com.huntersandgates.city.infrastructure.InfrastructureServer.isReady(level,manifest.destination())
-                    ||!manifest.position().equals(position(level,facility.entrance())))return null;
-            var destination=facility.entrance();var dock=sourceSite.loadingDock();
-            double distance=dock.distSqr(destination);
-            return distance>9&&distance<=FoodWorldActors.MAX_CITY_WALK*FoodWorldActors.MAX_CITY_WALK
-                    &&FoodDistrictBuilder.walkable(level,destination)?destination:null;
+            return route.destination();
         }
 
         @Override public boolean cityPickupAllowed(FoodEconomy.CitySupplyManifest manifest,FoodEconomy.ShipmentView shipment){

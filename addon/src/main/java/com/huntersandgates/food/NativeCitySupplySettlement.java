@@ -59,8 +59,23 @@ public final class NativeCitySupplySettlement {
             var diskFood=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
             var diskCity=SocietyServicesStorage.readPrimaryCity(cityPath).orElse(null);
             if(diskFood==null||!diskFood.settings().enabled()||diskCity==null)return new Admission(null,false);
-            reserved=com.huntersandgates.food.economy.CitySupplyAdmission.reserveNext(foodOwner.economy(),diskFood.economy(),
-                    carrier.hg$getServices().cityLife(),diskCity,destination,supplier,position,commissionedLocalRoute,driverAllowed);
+            var city=carrier.hg$getServices().cityLife();
+            var food=foodOwner.economy();
+            // A previous supplier credit may be live but not yet saved.
+            // Retry that exact acknowledgement; never admit a new shipment
+            // in the same visit as the repaired final checkpoint.
+            var previous=food.latestCitySupplyAcknowledgement(destination);
+            if(previous!=null&&food.pendingCitySupply(destination)==null
+                    &&food.citySupplyEvidence(previous)==CitySupplyRecovery.Source.RETIRED
+                    &&!com.huntersandgates.food.economy.CitySupplyAdmission.previousComplete(food,diskFood.economy(),city,diskCity,destination,supplier)){
+                var retry=CitySupplyCoordinator.step(food,city,previous,diskFood.economy().citySupplyEvidence(previous),
+                        java.util.Optional.of(diskCity),CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY,true);
+                if(retry.decision()==CitySupplyRecovery.Decision.WAIT_FOR_SOURCE_ACK_SAVE)
+                    saveFood(level,foodOwner,foodPath,previous);
+                return new Admission(null,false);
+            }
+            reserved=com.huntersandgates.food.economy.CitySupplyAdmission.reserveNext(food,diskFood.economy(),
+                    city,diskCity,destination,supplier,position,commissionedLocalRoute,driverAllowed);
             if(reserved==null)return new Admission(null,false);
             foodOwner.setDirty();
             return new Admission(reserved,saveFood(level,foodOwner,foodPath,reserved));

@@ -166,6 +166,16 @@ public final class NativeIntelligenceClientProbe {
         return now(player) - spawnedAt >= 5 && observer(player).onGround();
     }
 
+    /** Recheck moving native geometry in the same server turn as the one paid cast. */
+    public static boolean castWhenReady(ServerPlayer player) {
+        require(active && castAt < 0, "The real intelligence attack may be cast only once");
+        require(now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
+        var observer = observer(player);
+        if (!observer.onGround() || !MonsterIntelligenceRuntime.canSee(observer, player)) return false;
+        cast(player);
+        return true;
+    }
+
     /** Exactly one normal native registry cast, after the screenshot is armed. */
     public static void cast(ServerPlayer player) {
         require(active && castAt < 0, "The real intelligence attack may be cast only once");

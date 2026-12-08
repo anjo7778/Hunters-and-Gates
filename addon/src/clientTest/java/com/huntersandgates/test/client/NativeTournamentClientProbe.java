@@ -43,6 +43,8 @@ public final class NativeTournamentClientProbe {
     private static UUID arena, event;
     private static BlockPos pad, observationPlatform;
     private static Vec3 observation;
+    private static ServerPlayer arenaObserver;
+    private static final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingFallEvent> ARENA_FALL = NativeTournamentClientProbe::observeArenaFall;
     private static UUID clientLease;
     private static double uncappedMana, uncappedIntelligence;
     private static Tag previousManaRefresh;
@@ -54,6 +56,7 @@ public final class NativeTournamentClientProbe {
     public static UUID eventId() { return event; }
     public static BlockPos pad() { return pad; }
     public static Vec3 observation() { return observation; }
+    public static BlockPos observationPlatform() { return observationPlatform; }
     public static UUID clientLease() { return clientLease; }
     public static double uncappedMana() { return uncappedMana; }
     public static double uncappedIntelligence() { return uncappedIntelligence; }
@@ -134,7 +137,7 @@ public final class NativeTournamentClientProbe {
         evidence.put("arena_uuid", arena.toString()); evidence.put("arena_packet", true);
     }
 
-    public static void viewArena(ServerPlayer player) {
+    public static void prepareArenaView(ServerPlayer player) {
         var actual = TournamentService.data(player.server).state().arenaSite(arena).arena();
         require(TournamentArena.ready(player.serverLevel(), actual), "The packet-built physical venue must pass its real survey");
         observationPlatform = pad.offset(20, 17, 24);
@@ -152,6 +155,19 @@ public final class NativeTournamentClientProbe {
         require(TournamentArena.safeSpot(level, observation)
                         && !TournamentArena.bounds(actual).contains(observation),
                 "The camera needs supported ground outside the protected venue");
+    }
+
+    public static void viewArena(ServerPlayer player) {
+        require(observation != null && TournamentArena.safeSpot(player.serverLevel(), observation),
+                "The original observation platform remains supported immediately before transfer");
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+            require(player.serverLevel().getBlockState(observationPlatform.offset(x, 0, z)).is(Blocks.SMOOTH_STONE),
+                    "Every original observation support block remains present immediately before transfer");
+        closeArenaObservation();
+        arenaObserver = player;
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.bus.api.EventPriority.LOWEST, false,
+                net.neoforged.neoforge.event.entity.living.LivingFallEvent.class, ARENA_FALL);
         Vec3 aim = Vec3.atBottomCenterOf(pad).subtract(observation.add(0, player.getEyeHeight(), 0));
         float viewYaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
         float viewPitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.sqrt(aim.x * aim.x + aim.z * aim.z)));
@@ -161,10 +177,38 @@ public final class NativeTournamentClientProbe {
     }
 
     public static void returnFromArenaView(ServerPlayer player) {
+        closeArenaObservation();
         player.connection.teleport(pad.getX() + .5, pad.getY(), pad.getZ() + .5, 0, 0);
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
             player.serverLevel().setBlockAndUpdate(observationPlatform.offset(x, 0, z), Blocks.AIR.defaultBlockState());
+    }
+
+    /** Failure-only facts from the actual fall owner; never cancels or changes damage. */
+    private static void observeArenaFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        var player = arenaObserver;
+        if (player == null || event.getEntity() != player || event.getDistance() < 3) return;
+        var facts = new LinkedHashMap<String, Object>();
+        facts.put("native_distance", event.getDistance()); facts.put("native_damage_multiplier", event.getDamageMultiplier());
+        facts.put("position", java.util.List.of(player.getX(), player.getY(), player.getZ()));
+        facts.put("velocity", player.getDeltaMovement().toString()); facts.put("fall_distance", player.fallDistance);
+        facts.put("health_before_fall", player.getHealth()); facts.put("on_ground", player.onGround());
+        facts.put("no_gravity", player.isNoGravity()); facts.put("no_physics", player.noPhysics);
+        facts.put("observation", observation.toString()); facts.put("game_tick", player.level().getGameTime());
+        var blocks = new LinkedHashMap<String, String>();
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+            var position = observationPlatform.offset(x, 0, z);
+            blocks.put(x + "," + z, player.serverLevel().hasChunkAt(position)
+                    ? player.level().getBlockState(position).toString() : "unloaded");
+        }
+        facts.put("actual_platform_blocks", blocks);
+        evidence.put("last_observation_platform_fall", Map.copyOf(facts));
+        com.mojang.logging.LogUtils.getLogger().info("HG_TOURNAMENT_OBSERVATION_FALL {}", new com.google.gson.Gson().toJson(facts));
+    }
+
+    public static void closeArenaObservation() {
+        if (arenaObserver != null) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(ARENA_FALL);
+        arenaObserver = null;
     }
 
     public static void created(ServerPlayer player) {

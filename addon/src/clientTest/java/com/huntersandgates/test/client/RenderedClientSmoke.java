@@ -1093,7 +1093,7 @@ public final class RenderedClientSmoke {
         serverAwait("native intelligence combat arena and ordinary creature settle",NativeIntelligenceClientProbe::awaitSettled);
         waitFor("native intelligence creature synchronizes with its ordinary renderer",NativeIntelligenceClientProbe::clientReady);
         action("arm actual native intelligence firing frame",() -> beginCapture(NativeIntelligenceClientProbe.SCREENSHOT,PowerConstructEntity.BLASTER));
-        serverAction("cast one paid blaster at the ordinary native creature",NativeIntelligenceClientProbe::cast);
+        serverAwait("cast one paid blaster at the ordinary native creature",NativeIntelligenceClientProbe::castWhenReady);
         serverAwait("ordinary native ticks complete delayed movement and actual beam outcome",NativeIntelligenceClientProbe::awaitOutcome);
         waitFor("native intelligence firing screenshot saved",() -> screenshots.containsKey(NativeIntelligenceClientProbe.SCREENSHOT));
         serverAction("begin separate native intelligence frame sweep",NativeIntelligenceClientProbe::beginSweep);
@@ -2532,6 +2532,11 @@ public final class RenderedClientSmoke {
         societyApplied("arena construction");
         serverAction("tournament arena packet creates actual organizer record", NativeTournamentClientProbe::arenaBuilt);
         action("close tournament panel to view actual arena", () -> mc.setScreen(null));
+        waitFor("native cinematic releases the original player before arena observation", () ->
+                mc.player != null && mc.screen == null && nativeCinematicState().clear() && mc.getCameraEntity() == mc.player);
+        serverAction("prepare original supported arena observation platform", NativeTournamentClientProbe::prepareArenaView);
+        waitFor("all nine original observation support blocks reach the client before transfer", () ->
+                arenaObservationSupportReady() && nativeCinematicState().clear() && mc.getCameraEntity() == mc.player);
         serverAction("view packet-built arena from supported observation platform", NativeTournamentClientProbe::viewArena);
         waitFor("physical tournament arena geometry reaches the client", this::arenaGeometryReady);
         waitFor("use unobstructed first-person arena camera", this::prepareArenaCamera);
@@ -3224,6 +3229,14 @@ public final class RenderedClientSmoke {
             mc.player.setXRot(pitch);mc.player.xRotO=pitch;
             arenaClearTick=arenaClearWorldFrame=-1;return false;
         }
+        return true;
+    }
+
+    private boolean arenaObservationSupportReady() {
+        var platform = NativeTournamentClientProbe.observationPlatform();
+        if (mc.level == null || platform == null) return false;
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+            if (!mc.level.getBlockState(platform.offset(x, 0, z)).is(Blocks.SMOOTH_STONE)) return false;
         return true;
     }
 
@@ -4779,7 +4792,8 @@ public final class RenderedClientSmoke {
         try {
             tick++;
             expireShortBeamObservation();
-            if(shortBeamProgressReportDeferred&&activeShortBeamObservation==null){
+            if(shortBeamProgressReportDeferred&&activeShortBeamObservation==null
+                    &&armedFamilyFrames.values().stream().noneMatch(ArmedFamilyFrame::casterView)){
                 shortBeamProgressReportDeferred=false;
                 report("running",null);
             }
@@ -4841,13 +4855,13 @@ public final class RenderedClientSmoke {
                 LOG.info("Client verification: {}", current.name());
                 stepStart = System.nanoTime();
                 // The ordinary step log above still retains progress. During the existing
-                // bounded short-beam window, defer the large running JSON snapshot so its
-                // serialization/IO does not compete with the two-tick native phase.
+                // bounded short-beam or armed native caster capture, defer the large running
+                // JSON snapshot so serialization/IO does not consume the actual finite cue.
                 // Flush after restoration; terminal reports always take the original path.
                 var shortBeam=activeShortBeamObservation;
-                if(shortBeam!=null){
+                if(shortBeam!=null||armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
                     shortBeamProgressReportDeferred=true;
-                    shortBeam.deferProgressReport();
+                    if(shortBeam!=null)shortBeam.deferProgressReport();
                 }else report("running", null);
                 current.begin().run();
             }
@@ -6385,6 +6399,7 @@ public final class RenderedClientSmoke {
             var server=mc.getSingleplayerServer();
             if(server!=null){
                 Runnable cleanup=()->{
+                    NativeTournamentClientProbe.closeArenaObservation();
                     try{closeMonarchQualification();}finally{
                         if(ModList.get().isLoaded("hunter_society")&&NativeSocietyMonarchClientProbe.actorId()!=null){
                             var player=server.getPlayerList().getPlayer(playerId);

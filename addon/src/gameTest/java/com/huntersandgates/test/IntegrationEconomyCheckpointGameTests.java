@@ -95,6 +95,10 @@ public final class IntegrationEconomyCheckpointGameTests {
             HolderLookup.Provider registries, String name, BiFunction<DimensionDataStorage, Path, T> read,
             Predicate<T> healthy) throws IOException {
         Path primary = directory.resolve(name + ".dat"), recovery = directory.resolve(name + ".dat_old");
+        // A successful native read queues NeoForge's asynchronous temporary-file
+        // cleanup. Let that real scan finish before renaming the primary file;
+        // otherwise its directory walk can fail and poison subsequent native saves.
+        IOUtilities.waitUntilIOWorkerComplete();
         Files.move(primary, recovery);
         byte[] original = Files.readAllBytes(recovery), corrupt = new byte[]{0x13, 0x37, 0x42};
         for (int mode = 0; mode < 2; mode++) {

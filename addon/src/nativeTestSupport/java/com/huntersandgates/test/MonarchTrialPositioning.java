@@ -91,11 +91,12 @@ public final class MonarchTrialPositioning {
             for(int y=(int)Math.floor(feet.y)-2;y<=(int)Math.floor(feet.y);y++){
                 var at=BlockPos.containing(feet.x,y,feet.z);
                 if(!level.hasChunkAt(at))return false;
-                var shape=level.getBlockState(at).getCollisionShape(level,at);
-                if(shape.isEmpty())continue;
+                var state=level.getBlockState(at);var shape=state.getCollisionShape(level,at);
+                if(shape.isEmpty()||!state.getFluidState().isEmpty()||state.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
+                        ||state.is(net.minecraft.world.level.block.Blocks.CACTUS)||state.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW))continue;
                 double surface=y+shape.max(net.minecraft.core.Direction.Axis.Y);
                 if(surface<=feet.y+EPSILON&&feet.y-surface<=1.01
-                        &&supported(level,actor,new Vec3(feet.x,surface,feet.z),inRoom)){floor=true;break;}
+                        &&inRoom.test(BlockPos.containing(feet.x,surface,feet.z))){floor=true;break;}
             }
             if(!floor)return false;
         }

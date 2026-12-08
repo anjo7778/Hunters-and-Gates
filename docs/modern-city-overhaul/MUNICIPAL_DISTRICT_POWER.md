@@ -1,0 +1,11 @@
+# Municipal services — independent city power feeds (development candidate)
+
+Base: reviewed city-gates PR #264, `dfc066d688c6e5f4651e4be0385f618bbf8ae94d`. This is a separate power-coverage increment, not complete municipal services or release acceptance.
+
+Fresh infrastructure reservations now keep the original civic/retail development, repair and water cohort. Other admitted cities with a government source and one to three distinct supported retail kinds receive an independent power-only template policy. No additional land, forced chunks, retrofit of saved plans, cross-city generation sharing, new economic owner or alternate clock is introduced.
+
+The existing native feeder/meter cells and original allocation priority/capacity are reused. Readings refresh only the requested city's endpoints; periodic observations and damage invalidation cover all explicitly admitted grids. The existing Society save accepts bounded power observations (32 countries × 9 cities × 4 distinct endpoint kinds), still rejects duplicate endpoint kinds within a city, and preserves the original one-site water observation contract. Older saves can be decoded by the new reader; older readers are not qualified to open expanded saves. Saved infrastructure template lineage remains authoritative.
+
+Limits: physical generation/fuel, cables, substations, residences, hospitals, pumping/treatment, sewage, district water consumption and autonomous maintenance are not completed. New district feeds do not acquire the original municipal repair/procurement authority. Unreserved or unsupported sites remain unenrolled. The allocation is a logical service rating, not electricity throughput.
+
+Tests authored: district plan/template and native NBT round trip; Society observation round trip, separate water scope, invalid duplicate endpoint rejection. These are source changes only until Java compilation, focused native cases, full generation/optional-absence, real two-city outage/retail gameplay and restart, performance and combined owner qualification pass. Existing citylife/recovery/integration branches, release pins and user saves are not changed. Reconcile shared CityLifeState and CityLifeCodec changes against the current Recovery/Citylife heads; do not overwrite their changes. No merge, activation or publication of a playable mod is authorized.

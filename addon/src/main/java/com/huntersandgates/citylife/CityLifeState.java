@@ -413,6 +413,8 @@ public final class CityLifeState {
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
+    // One source and at most three distinct retail kinds per bounded country/city.
+    static final int MAX_POWER_OBSERVATIONS=32*9*4;
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     String municipalOreSource="";
@@ -455,7 +457,13 @@ public final class CityLifeState {
     }
     boolean recordPowerObservation(String facility,int mask){
         if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");
-        if(!powerObservations.containsKey(facility)&&powerObservations.size()>=4)throw new IllegalStateException("Municipal pilot observation bound exceeded");
+        if(!powerObservations.containsKey(facility)){
+            if(powerObservations.size()>=MAX_POWER_OBSERVATIONS)throw new IllegalStateException("Municipal grid observation bound exceeded");
+            var p=properties.get(facility);
+            if(powerObservations.keySet().stream().map(properties::get)
+                    .anyMatch(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)))
+                throw new IllegalArgumentException("Duplicate municipal grid endpoint kind in city");
+        }
         Integer old=powerObservations.put(facility,mask);
         if(old!=null&&old==mask)return false;
         changed();return true;

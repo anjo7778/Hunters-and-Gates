@@ -233,14 +233,17 @@ public final class CityFreightService {
         if(!MunicipalPowerService.bound(state,plan)||MunicipalRegionalProduction.currentDemand(level,state,plan,Items.LECTERN)==null
                 ||state.parcels.values().stream().anyMatch(p->p.municipalRegionalLeather()&&p.status!=ParcelStatus.CLAIMED))return;
         var origins=new ArrayList<>(plan.powerFacilities());origins.addAll(plan.regionalRecoveryDonors());
-        // Avoid paying for raw inputs when an existing reserve already
-        // has a finished lectern or an actually feasible native work path.
+        // Prefer existing finished stock or a feasible production path only
+        // when its original direct municipal delivery can actually be booked.
+        // An unreachable reserve must not suppress another viable supplier.
+        var workshop=plan.repairSupplier().orElseThrow();
         for(var f:origins){
             if(!plan.municipalFreightOrigin(f))continue;
             var stock=MunicipalStorageRecovery.donorStock(level,state,f);if(stock==null)continue;
             var held=MunicipalRawSupply.snapshot(stock);
-            if(MunicipalRawSupply.count(held,Items.LECTERN)>0
-                    ||f.regionalManufacturing()&&MunicipalRegionalProduction.lecternPath(level,f,held))return;
+            if((MunicipalRawSupply.count(held,Items.LECTERN)>0
+                    ||f.regionalManufacturing()&&MunicipalRegionalProduction.lecternPath(level,f,held))
+                    &&TransportService.quoteMunicipalFreight(server,f.countryId(),f.id(),workshop.id(),100).available())return;
         }
         for(var to:plan.regionalRecoveryDonors()){
             if(!to.regionalManufacturing()||!plan.municipalFreightOrigin(to))continue;

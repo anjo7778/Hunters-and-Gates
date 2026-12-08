@@ -176,12 +176,21 @@ public final class NativeSocietyPlagueMonarchGameTests {
     @GameTest(template = "empty", batch = "huntersgates_monarch_brood_cadence", timeoutTicks = 100)
     public static void paidBroodBitesOnFirstReachAndRetainsItsFullAttackInterval(GameTestHelper helper) {
         var fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());
+        var blocks=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        // The one-cell template does not own the rear admission poses. Supply
+        // and restore a bounded physical scene for this later-contact control.
+        for(int x=0;x<=5;x++)for(int z=-2;z<=7;z++)for(int y=1;y<=5;y++){
+            var at=helper.absolutePos(new BlockPos(x,y,z));blocks.put(at,helper.getLevel().getBlockState(at));
+            helper.getLevel().setBlockAndUpdate(at,(y==1?net.minecraft.world.level.block.Blocks.STONE:
+                    net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+        }
         class Cadence implements AutoCloseable {
             final List<Long> attempts = new ArrayList<>();
             final Vec3 origin = fixture.hunter.position();
             long castAt = -1;
             LivingEntity body;
             boolean closed;
+            int refusedCasts;
             final Consumer<LivingDamageEvent.Post> hits = event -> {
                 if (event.getEntity() == fixture.target && event.getSource().getEntity() == fixture.hunter
                         &&event.getNewDamage()>0
@@ -208,7 +217,13 @@ public final class NativeSocietyPlagueMonarchGameTests {
                     // Native basic attacks can still own a stronger recent
                     // hurt window. Wait within the finite test instead of
                     // clearing that immunity or demanding a cast this tick.
-                    if(!PowerEngine.castNpc(fixture.hunter,ability))return;
+                    if(!PowerEngine.castNpc(fixture.hunter,ability)){
+                        if(refusedCasts++<8)LOGGER.info("HG_MONARCH_BROOD_CADENCE_WAIT tick={} immunity={} native_ready={} actual_look={} state={}",
+                                now,fixture.target.invulnerableTime,fixture.hunter.getPersistentData().getLong(
+                                        com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY),
+                                fixture.hunter.getLookAngle(),fixture.diagnostic(ability.id()));
+                        return;
+                    }
                     var bodies = PowerRuntime.liveOwnedSummons(fixture.hunter);
                     helper.assertTrue(!bodies.isEmpty(), "A paid original organism was admitted");
                     body = bodies.getFirst();
@@ -232,7 +247,8 @@ public final class NativeSocietyPlagueMonarchGameTests {
                     close(); helper.succeed();
                 }
             }
-            public void close() { if (!closed) { closed=true; NeoForge.EVENT_BUS.unregister(hits); fixture.close(); } }
+            public void close() { if (!closed) { closed=true; NeoForge.EVENT_BUS.unregister(hits); fixture.close();
+                blocks.forEach((at,state)->helper.getLevel().setBlockAndUpdate(at,state)); } }
         }
         var cadence = new Cadence();
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,

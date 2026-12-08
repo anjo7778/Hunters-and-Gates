@@ -383,3 +383,21 @@ no new order until final save. It declares native observations; it does not
 prove actual Minecraft chunk persistence. Compilation and test execution
 remain pending. Main, predecessor branches, active pack and existing saves
 unchanged.
+
+### Initial regional locker identity checkpoint retry
+
+A failed first identity checkpoint can leave the original unapplied marker in
+the live barrel while its saved snapshot is still unmarked. The isolated
+endpoint now retries that same identity only when neither live nor saved city
+state has a release intent. Removing only that exact marker must reproduce the
+complete independently saved original barrel NBT, including inventory,
+coordinates and unrelated metadata. A saved marker, changed original snapshot,
+malformed marker, applied receipt or pending insertion marker still blocks this
+initial enrollment path. The existing native checkpoint and independent readback
+must succeed before enrollment is reported verified.
+
+Five focused NBT controls cover unchanged retries, preserved persistent data,
+modified inventory/coordinates/metadata, invalid live markers and conflicting
+saved markers. These component controls do not simulate a chunk write or prove
+crash recovery. The endpoint remains unregistered, and actual native save/reopen,
+callback interruption and the combined recovery integration remain required.

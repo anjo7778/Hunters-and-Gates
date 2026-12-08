@@ -159,7 +159,10 @@ public final class NativeCitySupplySettlement {
             var barrel=NativeRegionalLeatherLocker.locker(level,city,manifest.destination());
             if(barrel==null)return new LeatherReleaseStep("BLOCKED",false);
             var live=NativeRegionalLeatherLocker.live(barrel);var disk=NativeRegionalLeatherLocker.saved(level,barrel);
-            if(live==null&&disk==null&&city.business(manifest.destination()).nativeLeatherRelease()==null
+            // Retry only first enrollment, preserving its exact original
+            // identity after a failed marker checkpoint. initialize verifies
+            // the complete unmarked saved snapshot and rejects pending data.
+            if(disk==null&&city.business(manifest.destination()).nativeLeatherRelease()==null
                     &&savedCity.business(manifest.destination()).nativeLeatherRelease()==null)
                 return new LeatherReleaseStep("ENROLL_ORIGINAL_LOCKER",NativeRegionalLeatherLocker.initialize(level,city,receipt,barrel));
             var result=com.huntersandgates.food.economy.RegionalLeatherHandoff.step(foodOwner.economy(),savedFood.economy(),city,

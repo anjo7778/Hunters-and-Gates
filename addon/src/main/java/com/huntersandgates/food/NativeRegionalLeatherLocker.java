@@ -101,19 +101,41 @@ final class NativeRegionalLeatherLocker {
         return parse(disk.getCompound(key).getCompound(KEY),position(barrel));
     }
     /** A new identity is only created for the first handoff when the existing
-     * saved native locker exactly equals its unmarked live owner. Never
-     * re-enroll a replaced/lost locker for an existing release intent. */
+     * saved native locker exactly equals its unmarked live owner. An initial
+     * checkpoint failure may retry the same unapplied identity against that
+     * exact original snapshot. Never re-enroll a replaced/lost locker or
+     * retry a pending insertion marker. */
     static boolean initialize(ServerLevel level,CityLifeState city,FoodIntakeReceipt receipt,BarrelBlockEntity barrel){
         if(receipt==null||!receipt.good().regionalMaterial())return false;
         var business=city.business(receipt.destination());
         if(business==null||business.nativeLeatherRelease()!=null||!receipt.equals(business.lastFoodIntake())
                 ||business.stock().getOrDefault(receipt.good(),0)!=receipt.quantity()
-                ||locker(level,city,receipt.destination())!=barrel||barrel.getPersistentData().contains(KEY))return false;
+                ||locker(level,city,receipt.destination())!=barrel)return false;
         var disk=WorkshopSaveCheckpoint.readRegionalLocker(level,barrel).orElse(null);
-        if(disk==null||!disk.equals(barrel.saveWithFullMetadata(level.registryAccess())))return false;
-        var identity=new RegionalLeatherHandoff.Locker(UUID.randomUUID(),position(barrel),city.infrastructureFingerprint(),receipt.destination(),null);
-        barrel.getPersistentData().put(KEY,marker(identity,false));barrel.setChanged();
+        if(disk==null)return false;
+        var snapshot=barrel.saveWithFullMetadata(level.registryAccess());var identity=live(barrel);
+        if(identity==null){
+            if(barrel.getPersistentData().contains(KEY)||!disk.equals(snapshot))return false;
+            identity=new RegionalLeatherHandoff.Locker(UUID.randomUUID(),position(barrel),city.infrastructureFingerprint(),receipt.destination(),null);
+            barrel.getPersistentData().put(KEY,marker(identity,false));barrel.setChanged();
+        }else if(!identity.position().equals(position(barrel))||!identity.infrastructure().equals(city.infrastructureFingerprint())
+                ||!identity.destination().equals(receipt.destination())
+                ||!unchangedBeforeEnrollment(snapshot,disk,envelope(level,barrel),identity))return false;
         return WorkshopSaveCheckpoint.regionalLocker(level,barrel)&&identity.equals(saved(level,barrel));
+    }
+    /** Read-only retry proof for an initial identity save, before any city
+     * intent or native item insertion. Removing only the exact unapplied
+     * marker must recover the complete independently saved original NBT. */
+    static boolean unchangedBeforeEnrollment(CompoundTag live,CompoundTag saved,String envelope,RegionalLeatherHandoff.Locker identity){
+        if(live==null||saved==null||envelope==null||identity==null||identity.applied()!=null
+                ||!live.contains(envelope,Tag.TAG_COMPOUND)
+                ||!marker(identity,false).equals(live.getCompound(envelope).get(KEY))
+                ||saved.contains(envelope)&&(!saved.contains(envelope,Tag.TAG_COMPOUND)||saved.getCompound(envelope).contains(KEY)))return false;
+        var unmarked=live.copy();unmarked.getCompound(envelope).remove(KEY);
+        // Native serialization may omit an otherwise empty persistent-data
+        // envelope. Preserve an explicitly saved empty envelope if present.
+        if(unmarked.getCompound(envelope).isEmpty()&&!saved.contains(envelope))unmarked.remove(envelope);
+        return unmarked.equals(saved);
     }
     /** Called only after the handoff coordinator proves APPLY_NATIVE using
      * the exact saved intent and the same original native marker. A

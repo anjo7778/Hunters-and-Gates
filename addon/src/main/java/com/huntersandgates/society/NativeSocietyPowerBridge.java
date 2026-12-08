@@ -234,6 +234,8 @@ public final class NativeSocietyPowerBridge {
      * after canonical-vessel and native support priorities.
      * A successful custom action yields the next decision window to native class
      * skills; if no native action is useful, custom actions resume one delay later.
+     * A live Authority trial's next paid action can use that offensive slot
+     * under its normal readiness and payment gates instead of the extra yield.
      */
     public static boolean tickCombat(HunterEntity hunter) {
         NativePowerStorage.ensure(hunter);
@@ -241,9 +243,10 @@ public final class NativeSocietyPowerBridge {
         SocietyHunterProfile profile = profile(hunter);
         NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
         long now = ((ServerLevel) hunter.level()).getServer().overworld().getGameTime();
-        if (hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
+        boolean nativeTurn = hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
                 .startsWith(CUSTOM_SKILL_PREFIX)
-                && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile))) return false;
+                && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile));
+        if (nativeTurn && !com.huntersandgates.monarch.MonarchAuthorityTrials.observing(hunter)) return false;
         // Admit an eligible attuned helper before its first custom offensive
         // decision, rather than spending the relevant cast during the old
         // 200-tick background polling gap. Native fallback is untouched.
@@ -255,6 +258,12 @@ public final class NativeSocietyPowerBridge {
         // independently paid trial abilities until their own objective opens.
         // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        // A live trial's next paid action may compete in this offensive slot
+        // as soon as its actual native and ability cooldowns permit. The extra
+        // custom/native alternation delay must not hand its capacity to a
+        // class attack first. During this turn, no unrelated custom action may
+        // replace the native skill; a failed preferred cast returns to native.
+        if (nativeTurn && authorityPlan.preferredAbility().isEmpty()) return false;
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
                 .thenComparing(Comparator.comparingInt((PowerCatalog.Ability ability)->
@@ -264,6 +273,7 @@ public final class NativeSocietyPowerBridge {
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
+                .filter(ability -> !nativeTurn || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent())
                 .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {

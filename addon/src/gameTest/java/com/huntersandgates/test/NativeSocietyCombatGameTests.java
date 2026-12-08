@@ -150,6 +150,38 @@ public final class NativeSocietyCombatGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void ordinaryCustomActionsStillYieldToNativeSkills(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+            var hunter = fixture.hunter();
+            long now = helper.getLevel().getServer().overworld().getGameTime();
+            var original = NativePowerStorage.state(hunter).orElseThrow();
+            // Isolate the extra alternation turn after the real global gate
+            // has opened. This actor has no Authority trial or trial preference.
+            var ready = new NativePowerState(original.hunterId(), original.familyId(), now,
+                    Map.of(), original.earnedMastery(), original.portfolio());
+            NativePowerStorage.setState(hunter, ready);
+            hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
+            hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "huntersgates:bone_barrage");
+            long used = fixture.profile().combatSkillsUsed;
+            int fatigue = fixture.profile().combatFatigue;
+            helper.assertTrue(ready.ready("bone_barrage", now)
+                            && com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter).preferredAbility().isEmpty(),
+                    "The ordinary fixture is otherwise ready and has no active paid trial objective");
+            helper.assertTrue(!NativeSocietyPowerBridge.tickCombat(hunter)
+                            && ready.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && fixture.profile().combatFatigue == fatigue
+                            && fixture.profile().combatSkillsUsed == used && constructs(hunter).isEmpty(),
+                    "Ordinary ready custom abilities still yield without effects or resource changes");
+            hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "native_skill");
+            helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter)
+                            && fixture.profile().combatSkillsUsed == used + 1
+                            && fixture.profile().combatFatigue > fatigue && constructs(hunter).size() == 3,
+                    "After a native turn, the same ordinary planner pays and executes its available custom action");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void selectionDoesNotStarveBeamBehindTheFirstCheapAbility(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
             var hunter = fixture.hunter();

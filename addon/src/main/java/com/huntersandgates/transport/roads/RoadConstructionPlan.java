@@ -10,6 +10,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -177,7 +178,7 @@ public final class RoadConstructionPlan {
         var frozenTurns = new HashMap<Integer, List<Vertex>>();
         turns.forEach((z, row) -> frozenTurns.put(z, row.stream()
                 .sorted(Comparator.comparingInt(vertex -> vertex.point().x())).toList()));
-        junctions = Map.copyOf(frozenTurns);
+        junctions = Collections.unmodifiableMap(frozenTurns);
     }
 
     public static int initialCityGrade(CityTerrainSurvey.Decision decision) {
@@ -627,7 +628,9 @@ public final class RoadConstructionPlan {
     private static Map<Integer, List<Indexed>> freezeIndex(Map<Integer, List<Indexed>> source) {
         var result = new HashMap<Integer, List<Indexed>>();
         source.forEach((key, list) -> result.put(key, list.stream().sorted(Comparator.comparingInt(Indexed::minimum)).toList()));
-        return Map.copyOf(result);
+        // Sparse grid coordinates can cluster in Map.copyOf's linear probe table.
+        // Retain the private HashMap's mixed hashes and collision tree bins.
+        return Collections.unmodifiableMap(result);
     }
     private static Indexed at(List<Indexed> list, int coordinate) {
         if (list == null) return null;

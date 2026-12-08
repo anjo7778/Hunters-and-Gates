@@ -95,4 +95,37 @@ public final class NativeSocietyRepairSchedulingGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template="empty",batch="huntersgates_citylife",timeoutTicks=160)
+    public static void largeIncidentRetainsLaterNativeClaimsAcrossReload(GameTestHelper helper)throws Exception {
+        try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true)){
+            var level=fixture.level;var state=fixture.state;var shop=fixture.shop;
+            long cycle=CityLifeService.cycle(level.getServer()),treasury=state.publicBalance(0),money=state.totalGold();
+            var points=new ArrayList<BlockPos>();
+            for(int i=0;i<140;i++){
+                var p=new BlockPos(shop.footprint().minX()+2+i%12,shop.groundY()+1,shop.footprint().minZ()+2+i/12);
+                helper.assertTrue(level.hasChunkAt(p),"Original fixture's repair position is loaded");
+                level.setBlock(p,Blocks.BRICKS.defaultBlockState(),3);points.add(p);
+            }
+            CityReconstruction.observe(level,points);
+            var jobs=List.copyOf(state.repairs());
+            helper.assertTrue(jobs.size()==2&&jobs.get(0).blocks().size()==128&&jobs.get(1).blocks().size()==12,
+                    "One native observation retains all 140 original records in existing bounded jobs");
+            CityReconstruction.observe(level,points);
+            helper.assertTrue(state.repairs().size()==2&&state.publicBalance(0)==treasury&&state.totalGold()==money,
+                    "Repeated observation neither duplicates unpaid claims nor spends funds");
+            for(var p:points.subList(128,140))level.setBlock(p,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(CityReconstruction.advance(level,state,cycle+1,8)==0&&state.publicBalance(0)==treasury,
+                    "The original inspection budget does not pay for intact records");
+            var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));
+            helper.assertTrue(recovered.repairs().iterator().next().id().equals(jobs.get(1).id()),
+                    "Saved scheduling retains the later batch ahead of the inspected original job");
+            helper.assertTrue(CityReconstruction.advance(level,recovered,cycle+1,8)==8
+                    &&points.subList(128,136).stream().allMatch(p->level.getBlockState(p).is(Blocks.BRICKS))
+                    &&points.subList(136,140).stream().allMatch(p->level.getBlockState(p).isAir())
+                    &&recovered.publicBalance(0)==treasury-8&&recovered.totalGold()==money,
+                    "The later batch performs only eight actual native writes and conserved fees within the unchanged pass budget");
+        }
+        helper.succeed();
+    }
 }

@@ -28,6 +28,9 @@ public final class CityHousingDemand {
                 long available=family.members().stream().map(state::civilian).filter(java.util.Objects::nonNull)
                         .mapToLong(c->Math.max(0,c.gold-100)).sum();
                 if(available<CityLifeState.price("HOUSE")||!InfrastructureServer.isReady(level,family.home()))continue;
+                // All applicants share this lot. If it cannot open now,
+                // leave every original wallet intact and retry normally.
+                if(!CityDevelopment.housingOpeningReady(level,state,plan,target))break;
                 if(state.reserveHousing(family,target.id(),target.countryId(),target.cityId(),cycle))break;
             }
         }
@@ -73,7 +76,8 @@ public final class CityHousingDemand {
         var house=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
         if(house==null||!viewed.site().equals(house.site()))return List.of();
         var demand=state.housing;
-        if(demand==null)return List.of("Reserved home: waiting for an existing household to fund the "+CityLifeState.price("HOUSE")+"-gold deed from its savings.");
+        if(demand==null)return List.of("Reserved home: requires an eligible household with "+CityLifeState.price("HOUSE")+" gold of available savings.",
+                "Deed funds stay with the household until the original lot, municipal labor funds, nearby anchor and spare utility capacity admit construction.");
         if(demand.occupied)return List.of("Home occupied by the original "+demand.members.size()+" household members at "+house.address()+".");
         var rows=new ArrayList<String>();var project=state.housingDevelopment;
         if(!demand.purchased)rows.add("Household deed reservation: "+demand.heldGold()+" gold held from existing savings.");

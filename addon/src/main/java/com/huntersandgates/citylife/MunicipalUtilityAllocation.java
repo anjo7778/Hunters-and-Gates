@@ -16,6 +16,12 @@ final class MunicipalUtilityAllocation {
     }
     record Result(int allocated,Set<String> served){}
     private MunicipalUtilityAllocation(){}
+    /** New construction must have capacity for the complete admitted cohort,
+     * not merely its own lower-priority connection after a larger existing
+     * consumer was skipped. Ordinary service allocation remains unchanged. */
+    static boolean servesAll(int capacity,List<Request> requests,boolean housingCohort){
+        return allocate(capacity,requests,housingCohort).served().size()==requests.size();
+    }
     static Result allocate(int capacity,List<Request> requests){return allocate(capacity,requests,false);}
     static Result allocate(int capacity,List<Request> requests,boolean housingCohort){
         if(capacity<0||capacity>6||requests.size()>(housingCohort?4:3))throw new IllegalArgumentException("Invalid utility allocation bound");

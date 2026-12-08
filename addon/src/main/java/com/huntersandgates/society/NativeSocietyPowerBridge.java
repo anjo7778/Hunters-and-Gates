@@ -250,19 +250,43 @@ public final class NativeSocietyPowerBridge {
         var situation = tacticalSituation(hunter,profile,state,now);
         // Preserve native emergency recovery and confirmed guard priorities, then
         // use bounded tactical utility before the original least-recently-used tie break.
-        var authorityObjective=com.huntersandgates.monarch.MonarchAuthorityTrials.preferredAbility(hunter);
+        // Preserve paid sources across intervening casts and reserve later
+        // independently paid trial abilities until their own objective opens.
+        // Emergency recovery/guard and ordinary native fallback still win.
+        var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
                 .thenComparing(Comparator.comparingInt((PowerCatalog.Ability ability)->
-                        authorityObjective.filter(ability.id()::equals).isPresent()?1:0).reversed());
+                        authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()?1:0).reversed());
         if(situation!=null)priority=priority.thenComparing(
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
+                .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
-            if (tryCast(hunter, ability)) return true;
+            // Apply the trial relation only to the ordinary preferred cast.
+            // Emergency priorities and all other native decisions stay intact.
+            if (tacticalPriority(hunter,ability)==0 && authorityPlan.targetRule().isPresent()
+                    && authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()) {
+                var original = hunter.getTarget();
+                var selected = com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
+                        hunter, authorityPlan.targetRule().orElseThrow());
+                if (selected == null) continue;
+                if (selected != original) hunter.setTarget(selected);
+                if (hunter.getTarget() != selected) continue; // Native retarget veto.
+                boolean cast = false;
+                try {
+                    cast = tryCast(hunter, ability);
+                    if (cast) return true;
+                } finally {
+                    // Do not replace a target changed by a synchronous native
+                    // callback. A failed optional action must not steal control.
+                    if (!cast && selected != original && hunter.getTarget() == selected
+                            && validTarget(hunter, original)) hunter.setTarget(original);
+                }
+            } else if (tryCast(hunter, ability)) return true;
         }
         return false;
     }

@@ -138,6 +138,75 @@ public final class MonarchAuthorityProof {
         return next(attempt).filter(goal -> !goal.incoming()
                 && !(goal.castReference() >= 0 && goal.sameCast())).map(Goal::ability);
     }
+    /** A same-cast follow-up can only use the already paid source, not a replacement cast. */
+    public static Optional<String> retainedCastAbility(Attempt attempt) {
+        return next(attempt).filter(goal -> !goal.incoming()
+                && goal.castReference() >= 0 && goal.sameCast()).map(Goal::ability);
+    }
+    /** A constraint on a new offensive cast, not permission to acquire or attack a target. */
+    public record NpcTargetRule(UUID reference, boolean sameTarget) {
+        public NpcTargetRule { java.util.Objects.requireNonNull(reference); }
+        public boolean matches(UUID candidate) {
+            return candidate != null && reference.equals(candidate) == sameTarget;
+        }
+    }
+    private static final Set<Kind> TARGETED_CAST_OUTCOMES = Set.of(
+            Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST, Kind.TRANSFORMATION, Kind.TELEPORT);
+
+    /** One read supplies priority, original-source dependencies, upcoming cooldown reservations and target relation. */
+    public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
+                              Set<String> futureAbilities, Optional<NpcTargetRule> targetRule) {
+        public NpcCastPlan {
+            java.util.Objects.requireNonNull(preferredAbility);
+            java.util.Objects.requireNonNull(targetRule);
+            retainedAbilities = Set.copyOf(retainedAbilities);
+            futureAbilities = Set.copyOf(futureAbilities);
+        }
+        public static NpcCastPlan empty() {
+            return new NpcCastPlan(Optional.empty(), Set.of(), Set.of(), Optional.empty());
+        }
+        public boolean allowsOptionalCast(String ability, boolean emergency) {
+            return emergency || !retainedAbilities.contains(ability) && !futureAbilities.contains(ability);
+        }
+    }
+    public static NpcCastPlan npcCastPlan(Attempt attempt) {
+        if (attempt == null || attempt.status() != AttemptStatus.ACTIVE || !attempt.holder().npc())
+            return NpcCastPlan.empty();
+        var reviewed = reviewedPrefix(attempt, false);
+        if (reviewed == null || reviewed.terminal() != null) return NpcCastPlan.empty();
+        var goals = goals(attempt.monarch(), attempt.stage());
+        int observed = reviewed.objectives().size();
+        if (observed >= goals.size()) return NpcCastPlan.empty();
+        var next = goals.get(observed);
+        var preferred = next.incoming() || next.castReference() >= 0 && next.sameCast()
+                ? Optional.<String>empty() : Optional.of(next.ability());
+        var retained = new HashSet<String>();
+        var future = new HashSet<String>();
+        for (int i = observed; i < goals.size(); i++) {
+            var pending = goals.get(i);
+            int reference = pending.castReference();
+            // The original paid source can be required again after several different objectives.
+            if (!pending.incoming() && pending.sameCast() && reference >= 0 && reference < observed
+                    && reviewed.objectives().get(reference).nativeCast() != null)
+                retained.add(goals.get(reference).ability());
+            // A later independently paid action must not be consumed as ordinary
+            // fallback before its turn. Its native cooldown may exceed the
+            // short authored combination window. Never reserve the current
+            // requested cast, or an incoming/same-source observation.
+            if (i > observed && !pending.incoming() && !(reference >= 0 && pending.sameCast())
+                    && preferred.filter(pending.ability()::equals).isEmpty())
+                future.add(pending.ability());
+        }
+        // Reactive guards, friendly repair/heal, incoming harm and outcomes
+        // from an already-paid cast must retain their native target owners.
+        var targetRule = preferred.isPresent() && next.targetReference() >= 0
+                && next.targetReference() < observed
+                && TARGETED_CAST_OUTCOMES.containsAll(next.kinds())
+                ? Optional.of(new NpcTargetRule(
+                        reviewed.objectives().get(next.targetReference()).target(), next.sameTarget()))
+                : Optional.<NpcTargetRule>empty();
+        return new NpcCastPlan(preferred, retained, future, targetRule);
+    }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);
         return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt.monarch(), attempt.stage()).size();

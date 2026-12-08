@@ -1,7 +1,7 @@
-name: Isolated NPC Authority trial prefix diagnostic
+name: Isolated NPC Authority planner prefix diagnostic
 on:
   push:
-    branches: ['diagnostic/monarch-npc-admission-20261207']
+    branches: ['diagnostic/monarch-preserve-paid-trial-source-20261207']
     paths:
       - 'addon/**'
       - '.github/workflows/monarch-npc-prefix-diagnostic.yml'
@@ -25,7 +25,7 @@ jobs:
           java-version: '21'
       - name: Prepare exact pinned full runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise original NPC raid admission and both ordered paid outcomes
+      - name: Exercise original NPC raid admission and both production planner paid outcomes
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon -PfullPackRuntime=true :runMonarchNpcTrialPrefixGameTest
       - name: Require exact fresh-world case and prefix-only receipts
@@ -64,14 +64,18 @@ jobs:
           marker = read('fresh-world.marker',128).decode().strip()
           row = document('monarch-npc-trial-prefix-evidence.json',2*1024*1024)
           assert uuid(marker) and row['fresh_world_run'] == marker
-          assert row['schema'] == 1 and row['status'] == 'pass'
-          assert row['test'] == cases[0].get('name') and row['scope'] == 'native_npc_partial_prefix_only'
+          assert row['schema'] == 2 and row['status'] == 'pass'
+          assert row['test'] == cases[0].get('name') and row['scope'] == 'native_npc_planner_partial_prefix_only'
           assert row['identity'] == 'plague' and row['holder'].startswith('NATIVE_HUNTER:')
           assert uuid(row['holder'].split(':',1)[1])
           for name in ('original_body','instance','attempt','original_consumed_fragment'):
               assert uuid(row[name]), name
           assert row['supplied_earlier_mastery_and_discovery'] is True and row['native_party_admission'] is True
           assert all(row[key] is False for key in ('partial_earned','complete_earned','terminal_observed'))
+          assert row['controlled_target_and_navigation'] is True
+          assert type(row['controlled_planner_calls']) is int and 0 <= row['controlled_planner_calls'] <= 8000
+          assert type(row['direct_ability_calls']) is int and row['direct_ability_calls'] == 0
+          assert type(row['attempt_started_at']) is int and row['attempt_started_at'] >= 0
           outcomes = row['ordered_paid_outcomes']
           assert len(outcomes) == 2
           assert [(o['objective'],o['ability']) for o in outcomes] == [
@@ -81,7 +85,9 @@ jobs:
           for o in outcomes:
               assert all(uuid(o[k]) for k in ('event','target','native_cast'))
               assert type(o['payment_tick']) is int and type(o['outcome_tick']) is int
-              assert 0 <= o['payment_tick'] <= o['outcome_tick']
+              assert row['attempt_started_at'] < o['payment_tick'] <= o['outcome_tick']
+              assert o['planner_receipt'] == o['native_cast']
+              assert type(o['paid_fatigue']) is int and 0 < o['paid_fatigue'] <= 100
           assert 0 <= outcomes[1]['outcome_tick']-outcomes[0]['outcome_tick'] <= 200
           manifest = document('monarch-npc-trial-prefix-source.json',8*1024*1024)
           assert manifest['schema'] == 1 and manifest['fresh_world_run'] == marker
@@ -95,8 +101,18 @@ jobs:
           assert 'addon/src/gameTest/java/com/huntersandgates/test/'+name+'.java' in manifest['source_files']
           for suffix in (name+'.class',name+'$Fixture.class'):
               assert any(key.endswith('/com/huntersandgates/test/'+suffix) for key in manifest['compiled_files'])
+          for package, name in (
+              ('society', 'NativeSocietyPowerBridge'),
+              ('monarch', 'MonarchAuthorityTrials'),
+              ('monarch', 'MonarchAuthorityProof'),
+              ('power', 'NativeCastCommits')):
+              prefix = 'com/huntersandgates/'+package+'/'+name
+              assert 'addon/src/main/java/'+prefix+'.java' in manifest['source_files']
+              assert any(key.endswith('/'+prefix+'.class') for key in manifest['compiled_files'])
+          assert any(key.endswith('/com/huntersandgates/monarch/MonarchAuthorityProof$NpcCastPlan.class')
+                     for key in manifest['compiled_files'])
           assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == os.environ['GITHUB_SHA']
-          print('Verified exact native NPC trial prefix only; no Partial, Complete, natural discovery or release qualification.')
+          print('Verified controlled native NPC planner prefix only; no autonomous navigation, Partial, Complete, natural discovery or release qualification.')
           PY
       - name: Retain bounded diagnostic receipts
         if: always()
@@ -128,6 +144,6 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: monarch-npc-trial-prefix-diagnostic
+          name: monarch-npc-planner-prefix-diagnostic
           path: test-results/monarch-npc-prefix-diagnostic/
           retention-days: 7

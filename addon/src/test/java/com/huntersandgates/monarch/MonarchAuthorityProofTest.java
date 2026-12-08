@@ -113,6 +113,52 @@ final class MonarchAuthorityProofTest {
                     var expected = goal.incoming() || goal.castReference() >= 0 && goal.sameCast()
                             ? java.util.Optional.<String>empty() : java.util.Optional.of(goal.ability());
                     assertEquals(expected, MonarchAuthorityProof.nextPaidCastAbility(prefix), identity + " " + goal.name());
+                    var retained = !goal.incoming() && goal.castReference() >= 0 && goal.sameCast()
+                            ? java.util.Optional.of(goal.ability()) : java.util.Optional.<String>empty();
+                    assertEquals(retained, MonarchAuthorityProof.retainedCastAbility(prefix),
+                            identity + " " + stage + " " + goal.name());
+                    assertFalse(expected.isPresent() && retained.isPresent(),
+                            "A new payment and a retained-source follow-up are mutually exclusive");
+                    var plan = MonarchAuthorityProof.npcCastPlan(prefix);
+                    assertEquals(expected, plan.preferredAbility());
+                    var targetRule = plan.targetRule();
+                    var offensiveKinds = Set.of(Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST,
+                            Kind.TRANSFORMATION, Kind.TELEPORT);
+                    boolean targeted = expected.isPresent() && goal.targetReference() >= 0
+                            && offensiveKinds.containsAll(goal.kinds());
+                    assertEquals(targeted, targetRule.isPresent(), identity + " " + stage + " " + goal.name());
+                    if (targeted) {
+                        UUID reference = goalFact(full, goal.targetReference()).target();
+                        var rule = targetRule.orElseThrow();
+                        assertEquals(reference, rule.reference());
+                        assertEquals(goal.sameTarget(), rule.sameTarget());
+                        assertEquals(goal.sameTarget(), rule.matches(reference));
+                        assertEquals(!goal.sameTarget(), rule.matches(id(987)));
+                        assertFalse(rule.matches(null));
+                    }
+                    var needed = new java.util.HashSet<String>();
+                    for (int pending = i; pending < goals.size(); pending++) {
+                        var future = goals.get(pending);
+                        if (future.sameCast() && future.castReference() >= 0 && future.castReference() < i)
+                            needed.add(goals.get(future.castReference()).ability());
+                    }
+                    assertEquals(needed, plan.retainedAbilities(), identity + " " + stage + " " + goal.name());
+                    var upcoming = new java.util.HashSet<String>();
+                    for (int j = i + 1; j < goals.size(); j++) {
+                        var later = goals.get(j);
+                        if (!later.incoming() && !(later.castReference() >= 0 && later.sameCast())
+                                && expected.filter(later.ability()::equals).isEmpty())
+                            upcoming.add(later.ability());
+                    }
+                    assertEquals(upcoming, plan.futureAbilities(), identity + " " + stage + " " + goal.name());
+                    for (var authored : goals) {
+                        assertEquals(!needed.contains(authored.ability()) && !upcoming.contains(authored.ability()),
+                                plan.allowsOptionalCast(authored.ability(), false));
+                        assertTrue(plan.allowsOptionalCast(authored.ability(), true), "Emergency native priorities are preserved");
+                    }
+                    assertTrue(plan.allowsOptionalCast("unrelated_native_custom_ability", false));
+                    expected.ifPresent(ability -> assertTrue(plan.allowsOptionalCast(ability, false),
+                            "The authored new payment cannot conflict with a retained original source"));
                     var fact = goalFact(full, i);
                     if (fact.nativeCast() != null) {
                         var paid = full.facts().get(MonarchAuthorityProof.paymentEvent(fact.nativeCast()));
@@ -122,8 +168,92 @@ final class MonarchAuthorityProofTest {
                 }
                 assertTrue(MonarchAuthorityProof.readyForBoss(prefix));
                 assertTrue(MonarchAuthorityProof.nextPaidCastAbility(prefix).isEmpty());
+                assertTrue(MonarchAuthorityProof.retainedCastAbility(prefix).isEmpty());
             }
         }
+    }
+    @Test void completeShadowRetainsMantleAcrossRetinueAndReleasesEachSourceAfterItsLastUse() {
+        var full = objectives(NPC, "shadow", Stage.COMPLETE, random(), 100);
+        var header = MonarchAuthorityProof.headerFact(full);
+        var prefix = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                full.startedAt(), Map.of(header.event(), header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+        String mantle = MonarchTechniques.SHADOW_MANIFESTATION, retinue = MonarchTechniques.SHADOW_RETINUE;
+        var first = goalFact(full, 0);
+        prefix = with(prefix, full.facts().get(MonarchAuthorityProof.paymentEvent(first.nativeCast())), first);
+        var plan = MonarchAuthorityProof.npcCastPlan(prefix);
+        assertEquals(Set.of(mantle), plan.retainedAbilities());
+        assertEquals(java.util.Optional.of(retinue), plan.preferredAbility());
+        assertTrue(plan.allowsOptionalCast(retinue, false));
+        assertFalse(plan.allowsOptionalCast(mantle, false));
+        assertTrue(plan.allowsOptionalCast(mantle, true));
+        var second = goalFact(full, 1);
+        prefix = with(prefix, full.facts().get(MonarchAuthorityProof.paymentEvent(second.nativeCast())), second);
+        assertEquals(Set.of(mantle, retinue), MonarchAuthorityProof.npcCastPlan(prefix).retainedAbilities());
+        prefix = with(prefix, goalFact(full, 2));
+        assertEquals(Set.of(mantle), MonarchAuthorityProof.npcCastPlan(prefix).retainedAbilities());
+        prefix = with(prefix, goalFact(full, 3));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(prefix));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(
+                without(full, MonarchAuthorityProof.paymentEvent(first.nativeCast()))));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(
+                header(PLAYER, "frost", Stage.PARTIAL, random(), 100)));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(null));
+    }
+    @Test void plagueReservesBroodUntilColonyOutcomeAndReleasesAfterItsFinalGoal() {
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var header = MonarchAuthorityProof.headerFact(full);
+        var start = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                full.startedAt(), Map.of(header.event(), header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+        String colony = MonarchTechniques.PLAGUE_DOMAIN, brood = MonarchTechniques.PLAGUE_BROOD;
+        var plan = MonarchAuthorityProof.npcCastPlan(start);
+        assertEquals(java.util.Optional.of(colony), plan.preferredAbility());
+        assertEquals(Set.of(brood), plan.futureAbilities());
+        assertFalse(plan.allowsOptionalCast(brood, false));
+        assertTrue(plan.allowsOptionalCast(brood, true));
+        var first = goalFact(full, 0);
+        var afterColony = with(start, full.facts().get(MonarchAuthorityProof.paymentEvent(first.nativeCast())), first);
+        plan = MonarchAuthorityProof.npcCastPlan(afterColony);
+        assertEquals(java.util.Optional.of(brood), plan.preferredAbility());
+        assertTrue(plan.futureAbilities().isEmpty());
+        assertTrue(plan.allowsOptionalCast(brood, false));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(full));
+    }
+
+    @Test void judgmentReservesItsPaidActionsUntilOriginalIncomingHarm() {
+        var start = header(NPC, "judgment", Stage.PARTIAL, random(), 100);
+        var plan = MonarchAuthorityProof.npcCastPlan(start);
+        assertTrue(plan.preferredAbility().isEmpty());
+        assertEquals(Set.of(MonarchTechniques.JUDGMENT_DOMAIN, MonarchTechniques.JUDGMENT_MANIFESTATION),
+                plan.futureAbilities());
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN, false));
+        assertTrue(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_MANIFESTATION, true));
+        var goal = MonarchAuthorityProof.next(start).orElseThrow();
+        var harm = new Fact(random(), MonarchAuthorityProof.objective("judgment", Stage.PARTIAL, goal),
+                MonarchAuthorityProof.headerFact(start).encounter(), random(), null, 110);
+        plan = MonarchAuthorityProof.npcCastPlan(with(start, harm));
+        assertEquals(java.util.Optional.of(MonarchTechniques.JUDGMENT_DOMAIN), plan.preferredAbility());
+        assertEquals(Set.of(MonarchTechniques.JUDGMENT_MANIFESTATION), plan.futureAbilities());
+        assertTrue(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN, false));
+    }
+
+    @Test void plagueTargetsOriginalEnemyWhileVoidRequiresDifferentEnemyForSecondEvasion() {
+        var plague = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var plagueSecond = goalFact(plague, 1);
+        var plaguePrefix = without(without(plague, plagueSecond.event()),
+                MonarchAuthorityProof.paymentEvent(plagueSecond.nativeCast()));
+        var same = MonarchAuthorityProof.npcCastPlan(plaguePrefix).targetRule().orElseThrow();
+        assertTrue(same.matches(goalFact(plague, 0).target()));
+        assertFalse(same.matches(id(999)));
+
+        var complete = objectives(NPC, "void", Stage.COMPLETE, random(), 100);
+        var third = goalFact(complete, 2); var fourth = goalFact(complete, 3);
+        var voidPrefix = without(without(without(without(complete, third.event()),
+                MonarchAuthorityProof.paymentEvent(third.nativeCast())), fourth.event()),
+                MonarchAuthorityProof.paymentEvent(fourth.nativeCast()));
+        var distinct = MonarchAuthorityProof.npcCastPlan(voidPrefix).targetRule().orElseThrow();
+        assertFalse(distinct.matches(goalFact(complete, 0).target()));
+        assertTrue(distinct.matches(third.target()));
+        assertFalse(MonarchAuthorityProof.npcCastPlan(complete).targetRule().isPresent());
     }
     @Test void allSupportedCompleteChainsRetainOriginalConsumedFragmentAndDistinctAttempts() {
         for (String identity : MonarchAuthorityProof.IDENTITIES) {

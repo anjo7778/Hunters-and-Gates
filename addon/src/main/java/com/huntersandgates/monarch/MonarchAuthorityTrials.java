@@ -251,6 +251,50 @@ public final class MonarchAuthorityTrials {
         return MonarchAuthorityProof.nextPaidCastAbility(
                 PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
     }
+    /** Hold only the optional recast of a source needed by the next live trial objective. */
+    public static Optional<String> retainedCastAbility(LivingEntity actor) {
+        var session = SESSIONS.get(actor);
+        if (session == null || !live(session, false)) return Optional.empty();
+        return MonarchAuthorityProof.retainedCastAbility(
+                PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
+    }
+    /** Only a currently admitted original NPC body receives the bounded advisory plan. */
+    public static MonarchAuthorityProof.NpcCastPlan npcCastPlan(HunterEntity hunter) {
+        var session = SESSIONS.get(hunter);
+        if (session == null || !live(session, false)) return MonarchAuthorityProof.NpcCastPlan.empty();
+        return MonarchAuthorityProof.npcCastPlan(
+                PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt));
+    }
+    /**
+     * Resolve only the next preferred offensive cast's target. Ordinary native
+     * targeting remains authoritative: never start a fight, load a chunk, move a
+     * body, change an encounter, or select through a native visibility veto.
+     */
+    public static LivingEntity targetForPreferredCast(HunterEntity hunter, MonarchAuthorityProof.NpcTargetRule rule) {
+        var session = SESSIONS.get(hunter);
+        if (rule == null || session == null || !live(session, false)) return null;
+        var current = hunter.getTarget();
+        // A live, original raid enemy must already be the native combat target.
+        if (!eligibleTrialTarget(session, hunter, current)) return null;
+        if (rule.matches(current.getUUID())) return current;
+        // Re-target only locally, within an already loaded and visible combat area.
+        if (rule.sameTarget()) {
+            var original = session.level.getEntity(rule.reference());
+            if (original instanceof LivingEntity candidate && hunter.distanceToSqr(candidate) <= 16 * 16
+                    && eligibleTrialTarget(session, hunter, candidate)) return candidate;
+            return null;
+        }
+        return PowerTargets.hostiles(hunter, 16, 8).stream()
+                .filter(candidate -> rule.matches(candidate.getUUID()) && eligibleTrialTarget(session, hunter, candidate))
+                .findFirst().orElse(null);
+    }
+    private static boolean eligibleTrialTarget(Session session, HunterEntity hunter, LivingEntity target) {
+        return target != null && target.isAlive() && !target.isRemoved() && target.level() == session.level
+                && session.level.getEntity(target.getUUID()) == target
+                && session.level.isPositionEntityTicking(target.blockPosition())
+                && com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter, target)
+                && PowerCombat.hasLoadedLineOfSight(hunter, target) && nativeHostile(session, target);
+    }
     public static boolean observing(LivingEntity actor) {
         return actor != null && actor.getServer() != null && actor.getServer().isSameThread() && SESSIONS.containsKey(actor);
     }

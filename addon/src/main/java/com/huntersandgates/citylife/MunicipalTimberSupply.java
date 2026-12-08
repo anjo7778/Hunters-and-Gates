@@ -148,7 +148,14 @@ final class MunicipalTimberSupply {
                 ||stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRegionalProduction.workpoint(level,donor,product)==null
                 ||MunicipalStorageRecovery.donorStock(level,state,donor)!=stock)return null;
-        return taskWithStock(level,donor,MunicipalRawSupply.snapshot(stock),product);
+        return regionalTaskWithStock(level,donor,MunicipalRawSupply.snapshot(stock),product);
+    }
+    /** Detached upstream iron feasibility proof only. No live inventory
+     * authority or work receipt is obtained by simulating the stock. */
+    static Task regionalTaskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,Item product){
+        if(!donor.regionalForestry()||(product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN)
+                ||stock.size()!=27||!plotReady(level,donor)||MunicipalRegionalProduction.workpoint(level,donor,product)==null)return null;
+        return taskWithStock(level,donor,stock,product);
     }
     private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before){
         return taskWithStock(level,donor,before,Items.BARREL);

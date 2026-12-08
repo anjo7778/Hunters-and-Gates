@@ -136,6 +136,12 @@ public final class CityLifeEvents {
             }else player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);
             return;
         }
+        var regionalMachine=plan==null?null:plan.at(pos.getX(),pos.getY(),pos.getZ())
+                .filter(f->com.huntersandgates.city.infrastructure.MunicipalRegionalSmelter.cell(f,pos)).orElse(null);
+        if(regionalMachine!=null&&(city==null||city.property(regionalMachine.id())==null
+                ||city.property(regionalMachine.id()).owner().equals(CityLifeState.Owner.publicOwner(regionalMachine.countryId())))){
+            event.setCanceled(true);player.displayClientMessage(Component.literal("Regional public furnace: contribute current needed raw inputs at its reserve locker."),true);return;
+        }
         if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
                 &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))
                 &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))).isPresent()){

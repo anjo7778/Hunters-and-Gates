@@ -86,6 +86,71 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalIronSmelterReservesActualRawAndFuelWithoutInstantIngots(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true,true);
+                var contributor=TestHunters.unawakened(h)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var smelter=com.huntersandgates.city.infrastructure.MunicipalRegionalSmelter.furnace(remote);
+            h.assertTrue(remote.regionalSmelting()&&remote.regionalForestry()&&f.plan.withRegionalRecoverySmelting()==f.plan,
+                    "Only the frozen new regional template owns the smelter");
+            var expected=ModernFacilityTemplates.block(remote,smelter.getX(),smelter.getY(),smelter.getZ());
+            h.assertTrue(expected.is(Blocks.FURNACE),"Original native furnace cell");
+            f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            f.level.setBlock(smelter,expected,18);
+            var furnace=(FurnaceBlockEntity)f.level.getBlockEntity(smelter);
+            var cells=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
+            for(var cell:cells)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            f.level.setBlock(cells.get(0),Blocks.STONE.defaultBlockState(),18);
+            f.level.setBlock(cells.get(1),Blocks.STONE.defaultBlockState(),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            var job=damage(f,MunicipalOreYard.furnace(f.source));var before=accounts(f);
+            stock.setItem(0,new ItemStack(Items.COBBLESTONE,6));
+            stock.setItem(1,new ItemStack(Items.STICK,2));stock.setItem(2,new ItemStack(Items.RAW_IRON,3));
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional employee");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);var server=f.level.getServer();
+            contributor.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));contributor.player.setShiftKeyDown(true);
+            contributor.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COAL,2));
+            long wallet=PlayerGuildFunds.balance(contributor.player);
+            f.level.setBlock(cells.get(1),Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok()
+                    &&contributor.player.getMainHandItem().getCount()==2,"Incomplete downstream stone supply cannot authorize fuel");
+            f.level.setBlock(cells.get(1),Blocks.STONE.defaultBlockState(),18);
+            f.level.setBlock(smelter,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok(),
+                    "Destroyed original smelter cannot request fuel");
+            f.level.setBlock(smelter,expected,18);furnace=(FurnaceBlockEntity)f.level.getBlockEntity(smelter);
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok()
+                    &&contributor.player.getMainHandItem().getCount()==1&&count(stock,Items.COAL)==1
+                    &&PlayerGuildFunds.balance(contributor.player)==wallet,"Only one missing ordinary fuel charge enters native stock");
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok(),
+                    "Existing complete finite smelting path refuses additional fuel");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(furnace.isEmpty()&&count(stock,Items.RAW_IRON)==3&&count(stock,Items.COAL)==1,
+                    "Remote clerk cannot load the actual native machine");
+            attendRegionalPoint(f,body,smelter);
+            furnace.setItem(0,new ItemStack(Items.RAW_COPPER));
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(furnace.getItem(0).is(Items.RAW_COPPER)&&count(stock,Items.COAL)==1&&count(stock,Items.RAW_IRON)==3,
+                    "Foreign recipe in the original machine is retained untouched");
+            furnace.setItem(0,ItemStack.EMPTY);
+            long now=f.level.getGameTime();
+            for(int n=0;n<10;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(f.level.getGameTime()==now&&furnace.getItem(0).is(Items.RAW_IRON)&&furnace.getItem(0).getCount()==3
+                    &&furnace.getItem(1).is(Items.COAL)&&furnace.getItem(1).getCount()==1
+                    &&furnace.getItem(2).isEmpty()&&count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0
+                    &&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.IRON_PICKAXE)==0&&job.cursor()==0
+                    &&f.state.parcels().isEmpty()&&accounts(f).equals(before),
+                    "Only real raw and fuel custody moves; same-tick calls cannot create ingots, tools, shipments or payment");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalReplacementPickaxeRequiresCompleteFiniteFurnacePath(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true);
                 var contributor=TestHunters.unawakened(h)){

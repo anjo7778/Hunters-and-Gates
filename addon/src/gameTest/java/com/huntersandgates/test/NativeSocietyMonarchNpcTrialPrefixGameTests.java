@@ -110,6 +110,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         NativeCastCommits.Subscription plannerWatch;
         long nextWatchRefresh = Long.MIN_VALUE;
         final Map<UUID, NativeCastCommits.Receipt> plannerReceipts = new LinkedHashMap<>();
+        UUID observedColony;
         int controlledPlannerCalls;
         int controlledPlannerSuccesses;
         LivingEntity diagnosticTarget;
@@ -347,6 +348,43 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             String key = MonarchAuthorityProof.objective("plague", Stage.PARTIAL, MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(index));
             return attempt.facts().values().stream().filter(f -> f.objective().equals(key)).findFirst().orElse(null);
         }
+        void verifyFirstColony(Attempt attempt) {
+            var colony=objective(attempt,0);
+            if(colony==null)return;
+            if(observedColony!=null){
+                helper.assertTrue(observedColony.equals(colony.event()),
+                        "The first original infection observation cannot be replaced");
+                return;
+            }
+            var payment=attempt.facts().get(MonarchAuthorityProof.paymentEvent(colony.nativeCast()));
+            var receipt=plannerReceipts.get(colony.nativeCast());
+            var target=dungeon.getEntity(colony.target());
+            var progress=PowerPolicyServer.authorityLedger(server).progress(holder(),"plague").orElseThrow();
+            helper.assertTrue(colony.objective().equals("authority_plague_partial/colony_takes_hold_infection_v2")
+                            &&MonarchAuthorityProof.headerFact(attempt).objective().equals("authority_plague_partial/expedition_infection_v2")
+                            &&target instanceof LivingEntity&&actualHostile((LivingEntity)target)
+                            &&payment!=null&&payment.target().equals(raidBody.getUUID())
+                            &&payment.objective().equals(MonarchAuthorityProof.paymentObjective(holder(),MonarchTechniques.PLAGUE_DOMAIN))
+                            &&colony.nativeCast().equals(payment.nativeCast())
+                            &&payment.tick()>attempt.startedAt()&&payment.tick()<=colony.tick()
+                            &&receipt!=null&&receipt.abilityId().equals(MonarchTechniques.PLAGUE_DOMAIN)
+                            &&receipt.actorId().equals(raidBody.getUUID())&&receipt.holder().equals(holder())
+                            &&receipt.paidAmount()>0&&!receipt.borrowed()
+                            &&progress.stage()==Stage.ATTUNED&&!MonarchAuthorityTrials.partialQualified(raidBody),
+                    "The original paid planner establishes a versioned infection while Authority remains unearned");
+            observedColony=colony.event();
+            var observation=new LinkedHashMap<String,Object>();
+            observation.put("scope","first_native_colony_only");
+            observation.put("world_tick",home.getGameTime());observation.put("attempt",attempt.id().toString());
+            observation.put("body",raidBody.getUUID().toString());observation.put("target",colony.target().toString());
+            observation.put("objective",colony.objective());observation.put("event",colony.event().toString());
+            observation.put("native_cast",colony.nativeCast().toString());observation.put("paid_fatigue",receipt.paidAmount());
+            observation.put("payment_tick",payment.tick());observation.put("outcome_tick",colony.tick());
+            observation.put("poison_present_when_observed",((LivingEntity)target).hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+            observation.put("partial_earned",false);observation.put("complete_earned",false);
+            com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_COLONY_PROVEN {}",
+                    new GsonBuilder().create().toJson(observation));
+        }
         boolean inRoom(BlockPos point) {
             return instance.rooms().stream().anyMatch(room -> room.bounds().contains(point));
         }
@@ -391,6 +429,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                                 && instance.id().equals(MonarchAuthorityProof.headerFact(a).encounter())
                                 && raidBody.getUUID().equals(MonarchAuthorityProof.headerFact(a).target()),
                         "The live trial retains the same admitted original raid body");
+                verifyFirstColony(a);
                 if (MonarchAuthorityProof.readyForBoss(a)) {
                     verifyPrefix(a); prefixVerified = true; return;
                 }

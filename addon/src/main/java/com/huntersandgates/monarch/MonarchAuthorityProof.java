@@ -21,6 +21,7 @@ public final class MonarchAuthorityProof {
     public static final String INCOMING = "native_incoming_harm";
     public static final String VOID_EVASION = "dimensional_manipulation_2";
     private static final String MANA = "authority_paid_mana/", FATIGUE = "authority_paid_fatigue/";
+    private static final String EXPEDITION_V1 = "expedition_v1", PLAGUE_EXPEDITION_V2 = "expedition_infection_v2";
     public static final Set<String> IDENTITIES = Set.of("shadow", "destruction", "frost", "evolution", "plague", "iron_body", "creation", "void", "judgment");
     private MonarchAuthorityProof() {}
 
@@ -76,10 +77,10 @@ public final class MonarchAuthorityProof {
                     g("predator_strikes", EVOLUTION_MANIFESTATION, Kind.TRANSFORMATION).target(0, true).within(100),
                     g("pack_changes_prey", EVOLUTION_PACK, Kind.SUMMON_ASSIST).target(0, false).cast(0, true).within(100));
             case "plague" -> partial ? List.of(
-                    g("colony_takes_hold", PLAGUE_DOMAIN, Kind.DOMAIN),
+                    g("colony_takes_hold", PLAGUE_DOMAIN, Kind.INFECTION, Kind.INFECTION_SPREAD),
                     g("brood_converges", PLAGUE_BROOD, Kind.SUMMON_ASSIST).target(0, true).within(200))
-                    : List.of(g("colony_origin", PLAGUE_DOMAIN, Kind.DOMAIN),
-                    g("colony_spreads", PLAGUE_DOMAIN, Kind.DOMAIN).target(0, false).cast(0, true).within(120),
+                    : List.of(g("colony_origin", PLAGUE_DOMAIN, Kind.INFECTION, Kind.INFECTION_SPREAD),
+                    g("colony_spreads", PLAGUE_DOMAIN, Kind.INFECTION_SPREAD).target(0, false).cast(0, true).within(120),
                     g("brood_reinforces", PLAGUE_BROOD, Kind.SUMMON_ASSIST).target(0, true).within(160),
                     g("living_colony_strikes", PLAGUE_MANIFESTATION, Kind.TRANSFORMATION).target(1, true).within(160));
             case "iron_body" -> partial ? List.of(
@@ -115,8 +116,16 @@ public final class MonarchAuthorityProof {
         };
     }
     public static String attunement(String monarch) { return "authority_" + monarch + "_attuned_original_v1"; }
-    public static String header(String monarch, Stage stage) { return prefix(monarch, stage) + "expedition_v1"; }
-    public static String objective(String monarch, Stage stage, Goal goal) { return prefix(monarch, stage) + goal.name(); }
+    public static String header(String monarch, Stage stage) {
+        return prefix(monarch, stage) + ("plague".equals(monarch) ? PLAGUE_EXPEDITION_V2 : EXPEDITION_V1);
+    }
+    public static String objective(String monarch, Stage stage, Goal goal) {
+        // Persist the observation's meaning. A retained damage-proxy fact has
+        // no kind or magnitude field and cannot be relabelled as an infection.
+        boolean infection = "plague".equals(monarch)
+                && (goal.kinds().contains(Kind.INFECTION) || goal.kinds().contains(Kind.INFECTION_SPREAD));
+        return prefix(monarch, stage) + goal.name() + (infection ? "_infection_v2" : "");
+    }
     public static String terminal(String monarch, Stage stage) { return prefix(monarch, stage) + "exceptional_defeat_v1"; }
     private static String prefix(String monarch, Stage stage) { return "authority_" + monarch + "_" + stage.name().toLowerCase(java.util.Locale.ROOT) + "/"; }
     public static UUID attunementEncounter(UUID attempt) { return derived("authority_attunement:" + attempt); }
@@ -125,7 +134,25 @@ public final class MonarchAuthorityProof {
     private static UUID derived(String value) { return UUID.nameUUIDFromBytes(value.getBytes(StandardCharsets.UTF_8)); }
     public static String paymentObjective(PowerHolder holder, String ability) { return (holder.kind() == PowerHolder.Kind.PLAYER ? MANA : FATIGUE) + ability; }
     public static Fact headerFact(Attempt attempt) {
-        return attempt == null ? null : attempt.facts().values().stream().filter(f -> f.objective().equals(header(attempt.monarch(), attempt.stage()))).findFirst().orElse(null);
+        if (attempt == null) return null;
+        var headers = attempt.facts().values().stream().filter(f ->
+                f.objective().equals(header(attempt.monarch(), attempt.stage()))
+                        || plagueBattlefieldTrial(attempt) && f.objective().equals(prefix("plague", attempt.stage()) + EXPEDITION_V1))
+                .limit(2).toList();
+        return headers.size() == 1 ? headers.getFirst() : null;
+    }
+    private static boolean plagueBattlefieldTrial(Attempt attempt) {
+        return attempt.monarch().equals("plague") && attempt.stage() != Stage.ATTUNED;
+    }
+    /** Historical damage-proxy semantics are read only for already earned awards. */
+    private static List<Goal> legacyPlagueGoals(Stage stage) {
+        return stage == Stage.PARTIAL ? List.of(
+                g("colony_takes_hold", PLAGUE_DOMAIN, Kind.DOMAIN),
+                g("brood_converges", PLAGUE_BROOD, Kind.SUMMON_ASSIST).target(0, true).within(200))
+                : List.of(g("colony_origin", PLAGUE_DOMAIN, Kind.DOMAIN),
+                g("colony_spreads", PLAGUE_DOMAIN, Kind.DOMAIN).target(0, false).cast(0, true).within(120),
+                g("brood_reinforces", PLAGUE_BROOD, Kind.SUMMON_ASSIST).target(0, true).within(160),
+                g("living_colony_strikes", PLAGUE_MANIFESTATION, Kind.TRANSFORMATION).target(1, true).within(160));
     }
     public static Optional<Goal> next(Attempt attempt) {
         var prefix = reviewedPrefix(attempt, false); if (prefix == null || prefix.terminal() != null) return Optional.empty();
@@ -151,7 +178,8 @@ public final class MonarchAuthorityProof {
         }
     }
     private static final Set<Kind> TARGETED_CAST_OUTCOMES = Set.of(
-            Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST, Kind.TRANSFORMATION, Kind.TELEPORT);
+            Kind.BEAM, Kind.DOMAIN, Kind.INFECTION, Kind.INFECTION_SPREAD,
+            Kind.SUMMON_ASSIST, Kind.TRANSFORMATION, Kind.TELEPORT);
 
     /** One read supplies priority, original-source dependencies, upcoming cooldown reservations and target relation. */
     public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
@@ -263,7 +291,14 @@ public final class MonarchAuthorityProof {
         if (header == null || !header.event().equals(attempt.id()) || header.target() == null || header.nativeCast() != null
                 || header.tick() != attempt.startedAt()
                 || attempt.holder().kind() == PowerHolder.Kind.PLAYER && !header.target().equals(attempt.holder().id())) return null;
-        var goals = goals(attempt.monarch(), attempt.stage()); if (goals.isEmpty()) return null;
+        boolean legacy = plagueBattlefieldTrial(attempt)
+                && header.objective().equals(prefix("plague", attempt.stage()) + EXPEDITION_V1);
+        // Header metadata also preserves failed/stale encounter history for
+        // admission's one-autonomous-attempt rule. Only earned old journals
+        // may validate their original damage-proxy facts.
+        if (legacy && attempt.status() != AttemptStatus.COMPLETED) return null;
+        var goals = legacy ? legacyPlagueGoals(attempt.stage()) : goals(attempt.monarch(), attempt.stage());
+        if (goals.isEmpty()) return null;
         var byObjective = new HashMap<String, Fact>();
         for (var fact : attempt.facts().values()) {
             if (!fact.encounter().equals(header.encounter()) || byObjective.putIfAbsent(fact.objective(), fact) != null
@@ -272,7 +307,8 @@ public final class MonarchAuthorityProof {
         var used = new HashSet<UUID>(); used.add(header.event()); var prior = new ArrayList<Fact>();
         boolean gap = false;
         for (var goal : goals) {
-            var fact = byObjective.get(objective(attempt.monarch(), attempt.stage(), goal));
+            var fact = byObjective.get(legacy ? prefix("plague", attempt.stage()) + goal.name()
+                    : objective(attempt.monarch(), attempt.stage(), goal));
             if (fact == null) { gap = true; continue; }
             if (gap || fact.target() == null || !relation(goal, header, prior, fact.target(), fact.nativeCast(), fact.tick())) return null;
             if (goal.incoming()) { if (fact.nativeCast() != null) return null; }

@@ -1,6 +1,7 @@
 package com.huntersandgates.monarch;
 
 import com.huntersandgates.policy.AuthorityLedger;
+import com.huntersandgates.policy.AuthorityLedgerCodec;
 import com.huntersandgates.policy.AuthoritySettings;
 import com.huntersandgates.policy.PowerHolder;
 import com.huntersandgates.progression.MasteryEvidence.Kind;
@@ -86,6 +87,37 @@ final class MonarchAuthorityProofTest {
         var goal = MonarchAuthorityProof.goals(attempt.monarch(), attempt.stage()).get(index);
         return attempt.facts().values().stream().filter(f -> f.objective().equals(MonarchAuthorityProof.objective(attempt.monarch(), attempt.stage(), goal))).findFirst().orElseThrow();
     }
+    /** Frozen pre-infection journal shape, independent of the current goal factory. */
+    private static Attempt legacyPlagueAward(PowerHolder holder, Stage stage, UUID instance, long started) {
+        UUID attempt = random(), first = random(), second = random(), domain = random(), brood = random(), mantle = random();
+        String prefix = "authority_plague_" + stage.name().toLowerCase(java.util.Locale.ROOT) + "/";
+        String[] names = stage == Stage.PARTIAL ? new String[]{"colony_takes_hold", "brood_converges"}
+                : new String[]{"colony_origin", "colony_spreads", "brood_reinforces", "living_colony_strikes"};
+        String[] abilities = stage == Stage.PARTIAL ? new String[]{"monarch_plague_domain", "monarch_plague_brood"}
+                : new String[]{"monarch_plague_domain", "monarch_plague_domain", "monarch_plague_brood", "monarch_plague_manifestation"};
+        UUID[] targets = stage == Stage.PARTIAL ? new UUID[]{first, first} : new UUID[]{first, second, first, second};
+        UUID[] casts = stage == Stage.PARTIAL ? new UUID[]{domain, brood} : new UUID[]{domain, domain, brood, mantle};
+        var facts = new LinkedHashMap<UUID, Fact>();
+        facts.put(attempt, new Fact(attempt, prefix + "expedition_v1", instance, holder.npc() ? BODY : holder.id(), null, started));
+        for (int i = 0; i < names.length; i++) {
+            long tick = started + (i + 1) * 10;
+            UUID payment = MonarchAuthorityProof.paymentEvent(casts[i]);
+            facts.putIfAbsent(payment, new Fact(payment, MonarchAuthorityProof.paymentObjective(holder, abilities[i]),
+                    instance, holder.npc() ? BODY : holder.id(), casts[i], tick - 1));
+            UUID event = random();
+            facts.put(event, new Fact(event, prefix + names[i], instance, targets[i], casts[i], tick));
+        }
+        UUID terminal = MonarchAuthorityProof.terminalEvent(holder, instance);
+        facts.put(terminal, new Fact(terminal, prefix + "exceptional_defeat_v1", instance, random(), null, started + 200));
+        return new Attempt(attempt, holder, "plague", stage, FRAGMENT, started, facts,
+                AttemptStatus.COMPLETED, started + 200, Set.copyOf(facts.keySet()), CONSUME);
+    }
+    /** Reconstruct an already-completed synthetic old save; never use the new live grant matcher. */
+    private static AuthorityLedger retainLegacyAward(AuthorityLedger ledger, Attempt award) {
+        ledger = ledger.beginAttempt(award.id(), award.holder(), award.monarch(), award.stage(), award.fragment(), award.startedAt());
+        for (var fact : award.facts().values()) ledger = ledger.recordFact(award.id(), fact);
+        return ledger.completeAttempt(award.id(), award.qualifyingFacts(), CONSUME, award.endedAt());
+    }
 
     @Test void allNineNativeIdentitiesHaveDistinctPaidPartialAndCompleteSequences() {
         var partialShapes = new java.util.HashSet<List<String>>(); var fullShapes = new java.util.HashSet<List<String>>();
@@ -122,7 +154,7 @@ final class MonarchAuthorityProofTest {
                     var plan = MonarchAuthorityProof.npcCastPlan(prefix);
                     assertEquals(expected, plan.preferredAbility());
                     var targetRule = plan.targetRule();
-                    var offensiveKinds = Set.of(Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST,
+                    var offensiveKinds = Set.of(Kind.BEAM, Kind.DOMAIN, Kind.INFECTION, Kind.INFECTION_SPREAD, Kind.SUMMON_ASSIST,
                             Kind.TRANSFORMATION, Kind.TELEPORT);
                     boolean targeted = expected.isPresent() && goal.targetReference() >= 0
                             && offensiveKinds.containsAll(goal.kinds());
@@ -217,6 +249,132 @@ final class MonarchAuthorityProofTest {
         assertTrue(plan.futureAbilities().isEmpty());
         assertTrue(plan.allowsOptionalCast(brood, false));
         assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(full));
+    }
+
+    @Test void plagueColonyUsesOneEstablishedInfectionInsteadOfDamageMagnitudeForBothHolders() {
+        for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
+            var attempt = header(holder, "plague", stage, random(), 100);
+            var goal = MonarchAuthorityProof.next(attempt).orElseThrow();
+            UUID target = random(), cast = random();
+            assertTrue(MonarchAuthorityProof.headerFact(attempt).objective().endsWith("/expedition_infection_v2"));
+            assertTrue(MonarchAuthorityProof.objective("plague", stage, goal).endsWith("_infection_v2"));
+            for (var kind : List.of(Kind.INFECTION, Kind.INFECTION_SPREAD))
+                assertTrue(MonarchAuthorityProof.matches(attempt, goal, target, cast, goal.ability(), kind, 1, 110, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, goal, target, cast, goal.ability(), Kind.DOMAIN, .3723, 110, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, goal, target, cast, goal.ability(), Kind.DOMAIN, 100, 110, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, goal, target, cast, goal.ability(), Kind.INFECTION, .3723, 110, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, goal, target, null, goal.ability(), Kind.INFECTION, 1, 110, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, goal, target, cast, goal.ability(), Kind.INFECTION, 1, 99, false));
+        }
+        assertEquals("authority_frost_partial/expedition_v1", MonarchAuthorityProof.header("frost", Stage.PARTIAL));
+        assertEquals(1, MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(1).minimum());
+        assertEquals(1, MonarchAuthorityProof.goals("plague", Stage.COMPLETE).get(3).minimum());
+    }
+
+    @Test void plagueSpreadRequiresActualTransmissionFromTheSamePaidCastToAnotherTarget() {
+        for (var holder : List.of(PLAYER, NPC)) {
+            var full = objectives(holder, "plague", Stage.COMPLETE, random(), 100);
+            var first = goalFact(full, 0); var header = MonarchAuthorityProof.headerFact(full);
+            var attempt = new Attempt(full.id(), holder, "plague", Stage.COMPLETE, FRAGMENT, 100,
+                    Map.of(header.event(), header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+            attempt = with(attempt, full.facts().get(MonarchAuthorityProof.paymentEvent(first.nativeCast())), first);
+            var spread = MonarchAuthorityProof.next(attempt).orElseThrow();
+            UUID target = random(); long tick = first.tick() + 120;
+            assertTrue(MonarchAuthorityProof.matches(attempt, spread, target, first.nativeCast(), spread.ability(), Kind.INFECTION_SPREAD, 1, tick, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, spread, target, first.nativeCast(), spread.ability(), Kind.INFECTION, 1, tick, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, spread, target, first.nativeCast(), spread.ability(), Kind.DOMAIN, 100, tick, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, spread, first.target(), first.nativeCast(), spread.ability(), Kind.INFECTION_SPREAD, 1, tick, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, spread, target, random(), spread.ability(), Kind.INFECTION_SPREAD, 1, tick, false));
+            assertFalse(MonarchAuthorityProof.matches(attempt, spread, target, first.nativeCast(), spread.ability(), Kind.INFECTION_SPREAD, 1, tick + 1, false));
+            assertEquals(java.util.Optional.of(MonarchTechniques.PLAGUE_DOMAIN), MonarchAuthorityProof.retainedCastAbility(attempt));
+        }
+    }
+
+    @Test void newPlagueProtocolsRetainBothHolderChainsAcrossUnchangedSaveSchema() {
+        for (var holder : List.of(PLAYER, NPC)) {
+            var ledger = earn(attuned(holder, "plague"), terminal(objectives(holder, "plague", Stage.PARTIAL, random(), 100), 300));
+            ledger = earn(ledger, terminal(objectives(holder, "plague", Stage.COMPLETE, random(), 1000), 1300));
+            var saved = AuthorityLedgerCodec.write(ledger);
+            var loaded = AuthorityLedgerCodec.read(saved);
+            assertEquals(1, saved.getInt("schema"));
+            assertEquals(saved, AuthorityLedgerCodec.write(loaded));
+            assertTrue(MonarchAuthorityProof.qualified(loaded, holder, "plague", Stage.COMPLETE));
+            assertTrue(loaded.attempts().values().stream().filter(a -> a.stage() != Stage.ATTUNED)
+                    .allMatch(a -> MonarchAuthorityProof.headerFact(a).objective().endsWith("/expedition_infection_v2")));
+        }
+    }
+
+    @Test void completedLegacyPlagueAwardsStayHistoricalWithoutRewritingTheirFacts() {
+        for (var holder : List.of(PLAYER, NPC)) {
+            var partial = legacyPlagueAward(holder, Stage.PARTIAL, random(), 100);
+            var complete = legacyPlagueAward(holder, Stage.COMPLETE, random(), 1000);
+            var ledger = retainLegacyAward(retainLegacyAward(attuned(holder, "plague"), partial), complete);
+            var saved = AuthorityLedgerCodec.write(ledger); var loaded = AuthorityLedgerCodec.read(saved);
+            assertTrue(MonarchAuthorityProof.qualified(loaded, holder, "plague", Stage.PARTIAL));
+            assertTrue(MonarchAuthorityProof.qualified(loaded, holder, "plague", Stage.COMPLETE));
+            assertEquals(partial.facts(), loaded.attempts().get(partial.id()).facts());
+            assertEquals(complete.facts(), loaded.attempts().get(complete.id()).facts());
+            assertEquals(saved, AuthorityLedgerCodec.write(loaded));
+            assertTrue(complete.facts().values().stream().noneMatch(f -> f.objective().endsWith("_infection_v2")));
+            assertTrue(MonarchAuthorityProof.next(loaded.attempts().get(complete.id())).isEmpty());
+            assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(complete));
+        }
+    }
+
+    @Test void retainedLegacyPartialCanPrecedeANewDistinctInfectionCompleteTrial() {
+        for (var holder : List.of(PLAYER, NPC)) {
+            var partial = legacyPlagueAward(holder, Stage.PARTIAL, random(), 100);
+            var ledger = retainLegacyAward(attuned(holder, "plague"), partial);
+            ledger = earn(ledger, terminal(objectives(holder, "plague", Stage.COMPLETE, random(), 1000), 1300));
+            assertTrue(MonarchAuthorityProof.qualified(ledger, holder, "plague", Stage.COMPLETE));
+            assertEquals(partial.facts(), ledger.attempts().get(partial.id()).facts());
+        }
+    }
+
+    @Test void unfinishedLegacyPlagueJournalsRetainEncounterHistoryWithoutResumingOrEarning() {
+        for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
+            UUID instance = random(); var old = legacyPlagueAward(holder, stage, instance, 100);
+            for (var status : List.of(AttemptStatus.ACTIVE, AttemptStatus.ABANDONED)) {
+                for (var facts : List.of(old.facts(), Map.of(old.id(), old.facts().get(old.id())))) {
+                    var unfinished = new Attempt(old.id(), holder, "plague", stage, FRAGMENT, old.startedAt(), facts,
+                            status, status == AttemptStatus.ACTIVE ? -1 : old.endedAt(), Set.of(), null);
+                    var retainedHeader = MonarchAuthorityProof.headerFact(unfinished);
+                    assertNotNull(retainedHeader, "Autonomous admission must still see the original attempted instance");
+                    assertEquals(instance, retainedHeader.encounter());
+                    assertEquals(old.facts().get(old.id()), retainedHeader);
+                    assertTrue(MonarchAuthorityProof.qualifyingFacts(unfinished).isEmpty());
+                    assertTrue(MonarchAuthorityProof.next(unfinished).isEmpty());
+                    assertFalse(MonarchAuthorityProof.readyForBoss(unfinished));
+                    assertEquals(-1, MonarchAuthorityProof.lastProvenActivity(unfinished));
+                    assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(unfinished));
+                }
+            }
+        }
+    }
+
+    @Test void mixedUnknownAndTamperedLegacyPlagueProofsAreRejected() {
+        for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
+            var old = legacyPlagueAward(holder, stage, random(), 100); var oldHeader = MonarchAuthorityProof.headerFact(old);
+            var current = terminal(objectives(holder, "plague", stage, random(), 100), 300);
+            var newHeader = MonarchAuthorityProof.headerFact(current); var newColony = goalFact(current, 0);
+            String firstName = stage == Stage.PARTIAL ? "colony_takes_hold" : "colony_origin";
+            var oldColony = old.facts().values().stream().filter(f -> f.objective().endsWith("/" + firstName)).findFirst().orElseThrow();
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(old, replace(oldHeader, newHeader.objective(),
+                    oldHeader.encounter(), oldHeader.target(), null, oldHeader.tick()))).isEmpty());
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(old, replace(oldColony, newColony.objective(),
+                    oldColony.encounter(), oldColony.target(), oldColony.nativeCast(), oldColony.tick()))).isEmpty());
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(current, replace(newColony, oldColony.objective(),
+                    newColony.encounter(), newColony.target(), newColony.nativeCast(), newColony.tick()))).isEmpty());
+            var duplicate = new Fact(random(), newHeader.objective(), oldHeader.encounter(), oldHeader.target(), null, oldHeader.tick());
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(old, duplicate)).isEmpty());
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(old, replace(oldHeader,
+                    oldHeader.objective().replace("expedition_v1", "expedition_v99"), oldHeader.encounter(), oldHeader.target(), null, oldHeader.tick()))).isEmpty());
+            var payment = old.facts().get(MonarchAuthorityProof.paymentEvent(oldColony.nativeCast()));
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(old, replace(payment, payment.objective(),
+                    payment.encounter(), random(), payment.nativeCast(), payment.tick()))).isEmpty());
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(with(old, replace(payment, payment.objective(),
+                    payment.encounter(), payment.target(), payment.nativeCast(), oldColony.tick() + 1))).isEmpty());
+        }
     }
 
     @Test void judgmentReservesItsPaidActionsUntilOriginalIncomingHarm() {

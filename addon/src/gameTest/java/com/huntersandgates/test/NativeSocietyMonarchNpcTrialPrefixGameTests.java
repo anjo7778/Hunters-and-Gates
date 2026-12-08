@@ -1548,6 +1548,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     "The saved native file independently retains the actually earned current stage");
         }
         void openSecondOriginalGate(HunterEntity returned,long now)throws Exception{
+            var originalDefinition=instance.dungeonId();
             helper.assertTrue(firstReturnObserved&&MonarchAuthorityTrials.partialQualified(returned)
                             &&nativeHelpers.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),
                     "Only an actual first return precedes the same profile's later public expedition");
@@ -1570,7 +1571,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             spawnProvenance=NpcNativeSpawnProvenanceObservation.open(dungeon,runId);
             NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(home);
             var at=civic.fixtureOrigin.offset(1,0,0);
-            helper.assertTrue(fr.saruki.slrdungeons.compat.solocraft.GateOpener.openAt(home,at,0,DUNGEON,fr.saruki.slrdungeons.api.DungeonRank.GOD),
+            helper.assertTrue(fr.saruki.slrdungeons.compat.solocraft.GateOpener.openAt(home,at,0,originalDefinition,fr.saruki.slrdungeons.api.DungeonRank.GOD),
                     "The unchanged native opener creates the actual second exceptional entrance");
             var gates=home.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,new net.minecraft.world.phys.AABB(at).inflate(8));
             helper.assertTrue(gates.size()==1,"The second original native entrance is unambiguous");gate=gates.getFirst();civic.gates.add(gate);civic.near(hunter.player,gate);

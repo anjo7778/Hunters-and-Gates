@@ -455,7 +455,7 @@ public final class MonarchAuthorityTrials {
         var instance = DungeonInstanceSavedData.get(level).getInstance(id).orElse(null);
         return instance != null && (terminal || !instance.completed()) && instance.dimension().equals(level.dimension())
                 && DUNGEON.equals(instance.dungeonId()) && instance.participants().contains(participant)
-                && instance.rooms().stream().anyMatch(room -> room.bounds().contains(actor.blockPosition())) ? instance : null;
+                && com.huntersandgates.equipment.NativeDungeonFootprint.contains(instance,actor.blockPosition()) ? instance : null;
     }
     private static boolean nativeHostile(Session session, LivingEntity target) {
         if (target == null || target == session.actor || target.level() != session.level || target.isRemoved()) return false;
@@ -466,7 +466,7 @@ public final class MonarchAuthorityTrials {
         var encounter = instance.encounter(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)).orElse(null);
         return encounter != null && encounter.activated() && !encounter.completed() && encounter.trackedMobs().contains(target.getUUID())
                 && encounter.markers().stream().anyMatch(m -> m.id().equals(tag.getString(DungeonMobLevelAdapter.MARKER_TAG)))
-                && instance.rooms().stream().anyMatch(room -> room.bounds().contains(target.blockPosition()));
+                && com.huntersandgates.equipment.NativeDungeonFootprint.contains(instance,target.blockPosition());
     }
     private static boolean patient(Session session, LivingEntity target) {
         if (target == null || !target.isAlive() || target.isRemoved() || target.level() != session.level || !PowerTargets.ally(session.actor, target)) return false;

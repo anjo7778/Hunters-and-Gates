@@ -635,7 +635,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             return source != null && source.activated() && !source.completed() && !source.boss()
                     && source.trackedMobs().contains(body.getUUID())
                     && source.markers().stream().anyMatch(m -> m.id().equals(tag.getString(DungeonMobLevelAdapter.MARKER_TAG)))
-                    && instance.rooms().stream().anyMatch(r -> r.bounds().contains(body.blockPosition()))
+                    && com.huntersandgates.equipment.NativeDungeonFootprint.contains(instance,body.blockPosition())
                     && SocietyPowerAccess.validTarget(raidBody, body);
         }
         Attempt attempt() {
@@ -686,12 +686,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     new GsonBuilder().create().toJson(observation));
         }
         boolean inRoom(BlockPos point) {
-            return instance.rooms().stream().anyMatch(room -> room.bounds().contains(point));
+            return com.huntersandgates.equipment.NativeDungeonFootprint.contains(instance,point);
         }
         boolean inRoomColumn(BlockPos point) {
-            return instance.rooms().stream().anyMatch(room -> point.getX() >= room.bounds().min().getX()
-                    && point.getX() <= room.bounds().max().getX() && point.getZ() >= room.bounds().min().getZ()
-                    && point.getZ() <= room.bounds().max().getZ());
+            return com.huntersandgates.equipment.NativeDungeonFootprint.containsColumn(instance,point);
         }
         boolean plagueEndpointReaches(Vec3 point, LivingEntity target) {
             var end = target.getEyePosition();

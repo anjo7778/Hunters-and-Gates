@@ -68,6 +68,7 @@ public final class PowerRuntime {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
         final UUID focusTarget;
+        final Map<UUID,Long> broodStrikeReady=new HashMap<>();
         final List<DebuffLease> debuffs;
         final MonarchFields monarchField;
         final MonarchFrostState frostState;
@@ -965,7 +966,12 @@ public final class PowerRuntime {
             }
             if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role)));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
-            boolean ordinaryPulse=actor.level().getGameTime()%20==0;
+            long now=actor.level().getGameTime();
+            boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
+            // A newly paid melee organism can act when it first reaches its
+            // target. Subsequent attempts retain a full twenty-tick interval;
+            // the world's arbitrary pulse phase must not delay its first bite.
+            boolean ordinaryPulse=brood?now>=state.broodStrikeReady.getOrDefault(pet.getUUID(),now):now%20==0;
             if(state.armyAuthority!=null?!state.armyAuthority.attackDue(pet,ordinaryPulse):!ordinaryPulse)continue;
             if(state.creationAuthority!=null&&!state.creationAuthority.mayAttack(pet))continue;
             if(healer){
@@ -975,6 +981,7 @@ public final class PowerRuntime {
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged")||MonarchRetainers.ranged(pet);
                 if(ranged||pet.distanceToSqr(target)<6){
+                    if(brood)state.broodStrikeReady.put(pet.getUUID(),now+20);
                     pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
                     double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;

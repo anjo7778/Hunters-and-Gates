@@ -57,6 +57,71 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyPlagueMonarchGameTests {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
+    @GameTest(template = "empty", batch = "huntersgates_monarch_brood_cadence", timeoutTicks = 100)
+    public static void paidBroodBitesOnFirstReachAndRetainsItsFullAttackInterval(GameTestHelper helper) {
+        var fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());
+        class Cadence implements AutoCloseable {
+            final List<Long> attempts = new ArrayList<>();
+            final Vec3 origin = fixture.hunter.position();
+            long castAt = -1;
+            LivingEntity body;
+            boolean closed;
+            final Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> hits = event -> {
+                if (event.getEntity() == fixture.target && event.getSource().getEntity() == fixture.hunter
+                        && StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
+                        frame.getClassName().equals(PowerRuntime.class.getName()) && frame.getMethodName().equals("tickSummons"))))
+                    attempts.add(fixture.hunter.level().getGameTime());
+            };
+            void tick() {
+                if (closed) return;
+                long now = fixture.hunter.level().getGameTime();
+                fixture.hunter.setPos(origin);
+                fixture.hunter.setDeltaMovement(Vec3.ZERO);
+                fixture.target.setPos(origin.add(0,0,4));
+                fixture.target.setDeltaMovement(Vec3.ZERO);
+                fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);
+                fixture.target.setHealth(fixture.target.getMaxHealth());
+                if (castAt < 0) {
+                    if (now % 20 != 1) return;
+                    var ability = PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+                    helper.assertTrue(fixture.prepareForAbility(ability) && PowerEngine.castNpc(fixture.hunter,ability),
+                            "The original native transaction pays for Brood away from the world pulse");
+                    var bodies = PowerRuntime.liveOwnedSummons(fixture.hunter);
+                    helper.assertTrue(!bodies.isEmpty(), "A paid original organism was admitted");
+                    body = bodies.getFirst();
+                    // Isolate one original paid body's cadence; no replacement
+                    // body, free cast, resource refill or damage is supplied.
+                    bodies.stream().skip(1).forEach(net.minecraft.world.entity.Entity::discard);
+                    castAt = now;
+                }
+                body.setPos(fixture.target.position().add(1,0,0));
+                body.setDeltaMovement(Vec3.ZERO);
+                if (now > castAt + 3) helper.assertTrue(!attempts.isEmpty() && attempts.getFirst() <= castAt + 2
+                                && attempts.getFirst() % 20 != 0,
+                        "The paid organism bites on first valid reach instead of waiting for the global pulse: " + attempts);
+                if (attempts.size() >= 3) {
+                    helper.assertTrue(attempts.get(1)-attempts.get(0)==20 && attempts.get(2)-attempts.get(1)==20,
+                            "Each subsequent native bite attempt retains the full twenty-tick interval: " + attempts);
+                    PowerRuntime.clear(fixture.hunter);
+                    helper.assertTrue(!PowerRuntime.isLiveOwnedSummon(body) && body.isRemoved(),
+                            "Retiring the original paid source still removes its organism");
+                    close(); helper.succeed();
+                }
+            }
+            public void close() { if (!closed) { closed=true; NeoForge.EVENT_BUS.unregister(hits); fixture.close(); } }
+        }
+        var cadence = new Cadence();
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,
+                net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class,cadence.hits);
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { cadence.close(); }
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { cadence.close(); }
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner) { cadence.close(); }
+        });
+        helper.onEachTick(cadence::tick);
+    }
+
     @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_focus", timeoutTicks = 120)
     public static void paidPlagueSeedsTheNativeTargetBeforeCloserEligibleEnemies(GameTestHelper helper) {
         new Plague(helper, Counter.FOCUSED_SEED).start();

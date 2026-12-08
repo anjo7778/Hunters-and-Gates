@@ -38,8 +38,18 @@ import net.solocraft.util.VesselClaimSavedData;
 public final class NativeSocietyShadowRetinueGameTests {
     @GameTest(template = "empty", batch = "monarch_shadow_retinue_movement_native", timeoutTicks = 80)
     public static void paidShadowGuardWalksFromOrdinaryNoAiSpawnAndDamagesItsHostile(GameTestHelper helper) {
+        observePaidGuard(helper,false);
+    }
+
+    @GameTest(template = "empty", batch = "monarch_shadow_retinue_contact_native", timeoutTicks = 80)
+    public static void nativeHorizontalContactCannotStrandPaidNoAiShadowGuard(GameTestHelper helper) {
+        observePaidGuard(helper,true);
+    }
+
+    private static void observePaidGuard(GameTestHelper helper,boolean contact) {
         var fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("necromancy").orElseThrow());
-        PvpBatchFixture.observe(helper, false, fixture::close);
+        var collider=new java.util.concurrent.atomic.AtomicReference<Mob>();
+        PvpBatchFixture.observe(helper, false, ()->{var body=collider.get();if(body!=null&&!body.isRemoved())body.discard();fixture.close();});
         for (int x = 0; x <= 7; x++) for (int z = 0; z <= 7; z++)
             helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         fixture.hunter.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
@@ -63,10 +73,33 @@ public final class NativeSocietyShadowRetinueGameTests {
         helper.assertTrue(guard instanceof Mob mob && mob.isNoAi() && !guard.isNoGravity() && !guard.onGround()
                         && guard.distanceToSqr(fixture.target) > 6 && PowerCombat.hasLoadedBlockSupport(helper.getLevel(), guard),
                 "The ordinary paid NoAI body starts on its real floor, without a manufactured ground flag or melee reach");
+        if(contact){
+            var pig=EntityType.PIG.create(helper.getLevel());
+            helper.assertTrue(pig!=null,"The native contact control can be constructed");
+            pig.setPos(guard.position().add(.25,0,.25));pig.setPersistenceRequired();
+            helper.assertTrue(helper.getLevel().addFreshEntity(pig),"A real independently ticking body supplies ordinary contact");
+            collider.set(pig);
+            helper.runAfterDelay(5,()->{
+                helper.assertTrue(guard.getDeltaMovement().horizontalDistanceSqr()>1.0e-8,
+                        "Actual native body contact must supply the horizontal impulse; no motion is injected");
+                pig.discard();
+            });
+        }
+        helper.runAfterDelay(20, () -> org.slf4j.LoggerFactory.getLogger(NativeSocietyShadowRetinueGameTests.class).info(
+                "HG_SHADOW_GUARD_FIXTURE guard={} motion={} ground={} target={} target_motion={} hp={} mind={}",
+                guard.position(),guard.getDeltaMovement(),guard.onGround(),fixture.target.position(),
+                fixture.target.getDeltaMovement(),fixture.target.getHealth(),
+                PowerRuntime.summonIntelligence(fixture.hunter,guard.getUUID())));
         helper.runAfterDelay(40, () -> {
             helper.assertTrue(PowerRuntime.liveOwnedSummons(fixture.hunter).contains(guard)
                             && guard.position().distanceToSqr(start) > .25 && fixture.target.getHealth() < health,
-                    "The same finite paid retainer must actually walk into range and damage its native-valid hostile");
+                    "The same finite paid retainer must actually walk into range and damage its native-valid hostile"
+                            + "; live=" + !guard.isRemoved() + "; moved2=" + guard.position().distanceToSqr(start)
+                            + "; hp=" + fixture.target.getHealth() + "; guard=" + guard.position()
+                            + "; target=" + fixture.target.position() + "; grounded=" + guard.onGround()
+                            + "; motion=" + guard.getDeltaMovement() + "; gravity=" + !guard.isNoGravity()
+                            + "; mind=" + PowerRuntime.summonIntelligence(fixture.hunter, guard.getUUID())
+                                    .map(s -> s.lastAction() + ":" + s.reason()).orElse("none"));
             helper.assertTrue(((Mob) guard).isNoAi() && !guard.isNoGravity()
                             && profile.combatSkillsUsed == skills + 1 && fixture.cooldown(ability.id()),
                     "Scripted movement preserves the original AI, gravity, paid cast count and cooldown owners");

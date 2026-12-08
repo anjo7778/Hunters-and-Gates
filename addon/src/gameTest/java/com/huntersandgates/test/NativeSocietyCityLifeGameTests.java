@@ -1120,6 +1120,59 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void retailRestockWaitsForCommissioningAndPublicRepairRelease(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;var state=fixture.state;var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();String shop=fixture.shop.id();
+            var company=state.business(shop);long cycle=CityLifeService.cycle(server);
+            var restock=CityLifeService.class.getDeclaredMethod("restockReadyBusiness",ServerLevel.class,
+                    CityLifeState.class,InfrastructurePlan.class,String.class,long.class);restock.setAccessible(true);
+            var checkpoint=InfrastructureServer.checkpointFor(level).orElseThrow();
+            var stock=company.stock();long cash=company.cash(),treasury=state.publicBalance(0),total=state.totalGold();
+            // Declare a saved registered business with the same frozen plan,
+            // but no completed infrastructure chunks. Do not destroy real chunks.
+            fixture.active.put(level,InfrastructureSavedData.create(plan));
+            try{
+                helper.assertTrue(!InfrastructureServer.isReady(level,shop)
+                        &&!(boolean)restock.invoke(null,level,state,plan,shop,cycle)
+                        &&company.stock().equals(stock)&&company.cash()==cash&&state.publicBalance(0)==treasury&&state.totalGold()==total,
+                        "Uncommissioned retail cannot buy supplier stock or spend company funds");
+            }finally{fixture.active.put(level,checkpoint);}
+            helper.assertTrue(InfrastructureServer.isReady(level,shop),"Restore the original completed infrastructure checkpoint");
+            var point=fixture.shop.entrance().relative(Direction.SOUTH,4);
+            level.setBlock(point,Blocks.BRICKS.defaultBlockState(),3);
+            CityReconstruction.observe(level,List.of(point));
+            level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(state.ordinaryRetailRepairPending(shop)
+                    &&!(boolean)restock.invoke(null,level,state,plan,shop,cycle)
+                    &&company.stock().equals(stock)&&company.cash()==cash&&state.publicBalance(0)==treasury&&state.totalGold()==total,
+                    "An observed public repair also defers the daily supplier transaction without spending funds");
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(level.getBlockState(point).is(Blocks.BRICKS)&&!state.ordinaryRetailRepairPending(shop)
+                    &&state.totalGold()==total,"The original repair owner restores the physical block and releases retail");
+            long afterRepairTreasury=state.publicBalance(0),afterRepairCash=company.cash();
+            helper.assertTrue((boolean)restock.invoke(null,level,state,plan,shop,cycle),
+                    "Both denials retained the original unused daily restock opportunity");
+            long cost=0;
+            for(var good:CityLifeState.Good.values()){
+                int added=company.stock().getOrDefault(good,0)-stock.getOrDefault(good,0);
+                helper.assertTrue(added==(good.admitted("SHOP")?8:0),"Only the original bounded admitted supplier goods replenish");
+                cost+=(long)added*good.supplierPrice();
+            }
+            helper.assertTrue(cost>0&&company.cash()==afterRepairCash-cost&&state.publicBalance(0)==afterRepairTreasury+cost
+                    &&state.totalGold()==total,"A successful funded restock conserves the original company and public accounts");
+            var finalStock=company.stock();
+            helper.assertTrue(!(boolean)restock.invoke(null,level,state,plan,shop,cycle)
+                    &&company.stock().equals(finalStock)&&company.cash()==afterRepairCash-cost&&state.totalGold()==total,
+                    "A successful same-cycle delivery cannot replay");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            var recovered=restored.hg$getServices().cityLife();
+            helper.assertTrue(recovered.business(shop).stock().equals(finalStock)&&recovered.totalGold()==total
+                    &&!recovered.restock(shop,cycle),"The original saved stock and successful daily checkpoint survive codec readback");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

@@ -197,15 +197,25 @@ public final class CityLifeService {
         for(int i=0;i<Math.min(work,shops.size())&&(i==0||System.nanoTime()<deadline);i++){
             if(state.businessCursor>=shops.size())state.businessCursor=0;
             var shop=shops.get(state.businessCursor++);
-            var property=state.property(shop.facility);
-            if(property!=null&&(!property.kind.equals("WORKSHOP")||InfrastructureServer.isReady(level,shop.facility)))
-                state.restock(shop.facility,cycle);
+            restockReadyBusiness(level,state,plan,shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
             CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
         TrainingService.tick(server, state);
         HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
+    }
+    /** Keep the existing funded daily supplier transaction behind the original
+     * commissioned site and public repair owners. A closed or uncommissioned
+     * shop must not spend its supplier budget or consume its daily receipt.
+     * Workshop procurement retains its existing readiness requirement.
+     * This is the legacy abstract supplier, not a physical food shipment. */
+    private static boolean restockReadyBusiness(ServerLevel level,CityLifeState state,InfrastructurePlan plan,String facility,long cycle){
+        var property=state.property(facility);
+        if(property==null||!plan.fingerprint().equals(state.infrastructureFingerprint())
+                ||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                ||!InfrastructureServer.isReady(level,facility)||state.ordinaryRetailRepairPending(facility))return false;
+        return state.restock(facility,cycle);
     }
     private static void staffEssential(CityLifeState state,String facility){
         Business business=state.business(facility);Property property=state.property(facility);

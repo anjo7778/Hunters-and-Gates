@@ -251,6 +251,76 @@ final class MonarchAuthorityProofTest {
         assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(full));
     }
 
+    @Test void plagueFollowUpKeepsNativeFatigueForBroodInsteadOfCheaperOptionalPoison() {
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var brood = goalFact(full, 1);
+        var afterColony = without(without(full, brood.event()), MonarchAuthorityProof.paymentEvent(brood.nativeCast()));
+        var plan = MonarchAuthorityProof.npcCastPlan(afterColony);
+        assertEquals(java.util.Optional.of(MonarchTechniques.PLAGUE_BROOD), plan.preferredAbility());
+        // The observed native failure had 84 fatigue, a 21-cost Brood and
+        // an unrelated 12-cost poison that the old ID-only filter allowed.
+        assertTrue(plan.allowsOptionalCast("poison_2", false));
+        assertFalse(plan.allowsOptionalCast("poison_2", false, 84, 12, 21));
+        assertFalse(plan.allowsOptionalCast("poison_2", false, 79, 12, 21),
+                "Recovering just enough for Brood must not reopen unrelated spending");
+        assertTrue(plan.allowsOptionalCast("poison_2", false, 67, 12, 21),
+                "A surplus may fund another action while preserving the full 21-cost reserve");
+        assertFalse(plan.allowsOptionalCast("poison_2", false, 68, 12, 21));
+        assertTrue(plan.allowsOptionalCast(MonarchTechniques.PLAGUE_BROOD, false, 84, 21, 21),
+                "Reservation never replaces the preferred action's real affordability check");
+        assertTrue(plan.allowsOptionalCast("poison_2", true, 84, 12, 21),
+                "Existing emergency recovery and charged guard priorities retain their own native gates");
+    }
+
+    @Test void fatigueReservationPreservesFirstGoalSourceCooldownAndEmergencyRules() {
+        var first = MonarchAuthorityProof.npcCastPlan(header(NPC, "plague", Stage.PARTIAL, random(), 100));
+        assertFalse(first.allowsOptionalCast("poison_1", false, 84, 12, 21),
+                "The first requested paid action also keeps its native capacity");
+        assertFalse(first.allowsOptionalCast(MonarchTechniques.PLAGUE_BROOD, false, 0, 21, 21),
+                "Spare fatigue cannot spend a later objective's reserved cooldown early");
+        assertTrue(first.allowsOptionalCast(MonarchTechniques.PLAGUE_BROOD, true, 84, 21, 21));
+
+        var shadow = objectives(NPC, "shadow", Stage.COMPLETE, random(), 100);
+        var header = MonarchAuthorityProof.headerFact(shadow); var mantle = goalFact(shadow, 0);
+        var prefix = new Attempt(shadow.id(), shadow.holder(), shadow.monarch(), shadow.stage(), shadow.fragment(),
+                shadow.startedAt(), Map.of(header.event(), header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+        prefix = with(prefix, shadow.facts().get(MonarchAuthorityProof.paymentEvent(mantle.nativeCast())), mantle);
+        var retained = MonarchAuthorityProof.npcCastPlan(prefix);
+        assertFalse(retained.allowsOptionalCast(MonarchTechniques.SHADOW_MANIFESTATION, false, 0, 21, 21),
+                "Budget availability cannot replace an original paid source still needed by the trial");
+        assertTrue(retained.allowsOptionalCast(MonarchTechniques.SHADOW_MANIFESTATION, true, 84, 21, 21));
+
+        for (int invalid : new int[]{-1, 101, Integer.MAX_VALUE})
+            assertFalse(first.allowsOptionalCast("poison_1", false, invalid, 12, 21));
+        for (int invalid : new int[]{-1, 0, 101, Integer.MAX_VALUE}) {
+            assertFalse(first.allowsOptionalCast("poison_1", false, 0, invalid, 21));
+            assertFalse(first.allowsOptionalCast("poison_1", false, 0, 12, invalid));
+        }
+    }
+
+    @Test void fatigueReservationEndsWithThePlanAndDoesNotInventANewPaymentForPassiveGoals() {
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var abandoned = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                full.startedAt(), full.facts(), AttemptStatus.ABANDONED, 300, Set.of(), null);
+        var colony = goalFact(full, 0);
+        var invalid = without(full, MonarchAuthorityProof.paymentEvent(colony.nativeCast()));
+        var destruction = objectives(NPC, "destruction", Stage.PARTIAL, random(), 100);
+        var initial = MonarchAuthorityProof.headerFact(destruction); var breath = goalFact(destruction, 0);
+        var sameSource = new Attempt(destruction.id(), destruction.holder(), destruction.monarch(), destruction.stage(),
+                destruction.fragment(), destruction.startedAt(), Map.of(initial.event(), initial), AttemptStatus.ACTIVE, -1, Set.of(), null);
+        sameSource = with(sameSource, destruction.facts().get(MonarchAuthorityProof.paymentEvent(breath.nativeCast())), breath);
+        for (var plan : List.of(MonarchAuthorityProof.NpcCastPlan.empty(),
+                MonarchAuthorityProof.npcCastPlan(header(PLAYER, "plague", Stage.PARTIAL, random(), 100)),
+                MonarchAuthorityProof.npcCastPlan(full), MonarchAuthorityProof.npcCastPlan(abandoned),
+                MonarchAuthorityProof.npcCastPlan(invalid),
+                MonarchAuthorityProof.npcCastPlan(header(NPC, "judgment", Stage.PARTIAL, random(), 100)),
+                MonarchAuthorityProof.npcCastPlan(sameSource))) {
+            assertTrue(plan.preferredAbility().isEmpty());
+            assertTrue(plan.allowsOptionalCast("unrelated_native_custom_ability", false, 84, 12, 21),
+                    "An inactive, incoming or same-source goal creates no new paid-action reserve");
+        }
+    }
+
     @Test void plagueColonyUsesOneEstablishedInfectionInsteadOfDamageMagnitudeForBothHolders() {
         for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
             var attempt = header(holder, "plague", stage, random(), 100);

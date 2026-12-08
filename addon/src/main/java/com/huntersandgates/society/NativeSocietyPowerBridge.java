@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 
+import com.huntersandgates.monarch.MonarchAuthorityProof;
 import com.huntersandgates.platform.HumanPotential;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
@@ -266,6 +267,10 @@ public final class NativeSocietyPowerBridge {
                 .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
+            // An unaffordable preferred action must not make a cheaper
+            // optional fallback consume the capacity it is waiting to regain.
+            // Re-read after each earlier failed cast and its native callbacks.
+            if (!allowsAuthorityBudget(hunter, ability, authorityPlan)) continue;
             // Apply the trial relation only to the ordinary preferred cast.
             // Emergency priorities and all other native decisions stay intact.
             if (tacticalPriority(hunter,ability)==0 && authorityPlan.targetRule().isPresent()
@@ -295,6 +300,21 @@ public final class NativeSocietyPowerBridge {
             } else if (tryCast(hunter, ability)) return true;
         }
         return false;
+    }
+
+    private static boolean allowsAuthorityBudget(HunterEntity hunter, PowerCatalog.Ability ability,
+                                                  MonarchAuthorityProof.NpcCastPlan plan) {
+        boolean emergency = tacticalPriority(hunter, ability) > 0;
+        if (!plan.allowsOptionalCast(ability.id(), emergency)) return false;
+        var preferredId = plan.preferredAbility().orElse(null);
+        if (emergency || preferredId == null || preferredId.equals(ability.id())) return true;
+        var preferred = PowerCatalog.get().abilities().get(preferredId);
+        // An unavailable next action cannot reserve this character's resources.
+        if (preferred == null || !canUseAbility(hunter, preferred)) return true;
+        var currentProfile = profile(hunter);
+        return currentProfile != null && plan.allowsOptionalCast(ability.id(), false,
+                nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),
+                fatigueCost(currentProfile, preferred.cost()));
     }
 
     private static TacticalActionPriority.Situation tacticalSituation(HunterEntity hunter,SocietyHunterProfile profile,

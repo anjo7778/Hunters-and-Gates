@@ -196,6 +196,20 @@ public final class MonarchAuthorityProof {
         public boolean allowsOptionalCast(String ability, boolean emergency) {
             return emergency || !retainedAbilities.contains(ability) && !futureAbilities.contains(ability);
         }
+        /**
+         * Preserve capacity for the next accessible paid action before an
+         * unrelated optional cast spends it. This is advisory reservation,
+         * not affordability: preferred and emergency actions still pay their
+         * entire native cost through the ordinary execution gate.
+         */
+        public boolean allowsOptionalCast(String ability, boolean emergency, int fatigue,
+                                          int candidateCost, int reservedCost) {
+            if (!allowsOptionalCast(ability, emergency)) return false;
+            if (emergency || preferredAbility.isEmpty() || preferredAbility.filter(ability::equals).isPresent()) return true;
+            return fatigue >= 0 && fatigue <= 100 && candidateCost > 0 && candidateCost <= 100
+                    && reservedCost > 0 && reservedCost <= 100
+                    && candidateCost <= 100 - fatigue - reservedCost;
+        }
     }
     public static NpcCastPlan npcCastPlan(Attempt attempt) {
         if (attempt == null || attempt.status() != AttemptStatus.ACTIVE || !attempt.holder().npc())

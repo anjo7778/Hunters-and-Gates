@@ -48,6 +48,61 @@ public final class NativeSocietyServicesGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 160)
+    public static void primaryCityCheckpointReadsOnlyCompleteSavedSocietyEnvelope(GameTestHelper helper)throws Exception{
+        var directory=java.nio.file.Files.createTempDirectory("hg-city-society-checkpoint-");
+        try{
+            var registries=helper.getLevel().registryAccess();var nativeData=new HunterSocietySavedData();
+            var owner=(SocietyServicesCarrier)(Object)nativeData;var state=new SocietyServicesState();
+            owner.hg$setServices(state);
+            var city=state.cityLife();city.bind("a".repeat(64));
+            city.registerFacility("f/0/0/shop/0","SHOP",0,0,"Original store");
+            var storage=new net.minecraft.world.level.storage.DimensionDataStorage(directory.toFile(),
+                    net.minecraft.util.datafix.DataFixers.getDataFixer(),registries);
+            storage.set("isolated_society_fixture",nativeData);
+            var primary=directory.resolve("isolated_society_fixture.dat");
+            helper.assertTrue(SocietyServicesStorage.readPrimaryCity(primary).isEmpty(),
+                    "No native primary is not an empty city checkpoint");
+            nativeData.setDirty();storage.save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            String original=com.huntersandgates.citylife.CityLifeCodec.encode(city);
+            var loaded=SocietyServicesStorage.readPrimaryCity(primary).orElseThrow();
+            helper.assertTrue(loaded!=city&&original.equals(com.huntersandgates.citylife.CityLifeCodec.encode(loaded)),
+                    "Exact city evidence is decoded independently from the original native owner");
+            city.registerFacility("f/0/0/restaurant/0","RESTAURANT",0,0,"Unsaved restaurant");
+            helper.assertTrue(SocietyServicesStorage.readPrimaryCity(primary).orElseThrow().business("f/0/0/restaurant/0")==null,
+                    "Unsaved live business data cannot alter the primary observation");
+            nativeData.setDirty();storage.save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            helper.assertTrue(SocietyServicesStorage.readPrimaryCity(primary).orElseThrow().business("f/0/0/restaurant/0")!=null,
+                    "The subsequent native save establishes the new business");
+            var root=NbtIo.readCompressed(primary,NbtAccounter.create(64L*1024*1024));
+            var corrupt=root.copy();
+            corrupt.getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY).putByteArray("life",new byte[]{(byte)0xff});
+            NbtIo.writeCompressed(corrupt,primary);
+            byte[] bad=java.nio.file.Files.readAllBytes(primary);
+            helper.assertTrue(SocietyServicesStorage.readPrimaryCity(primary).isEmpty()
+                            &&java.util.Arrays.equals(bad,java.nio.file.Files.readAllBytes(primary)),
+                    "A malformed sibling domain blocks otherwise intact city evidence without replacing bytes");
+            var legacy=root.copy();var envelope=legacy.getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
+            envelope.putInt("schema",1);envelope.remove("citylife");envelope.remove("transport");
+            NbtIo.writeCompressed(legacy,primary);
+            helper.assertTrue(SocietyServicesStorage.readPrimaryCity(primary).isEmpty(),
+                    "A legacy Society envelope with no actual city domain is unavailable, never an empty city");
+            NbtIo.writeCompressed(root,primary);
+            var recovery=directory.resolve("isolated_society_fixture.dat_old");
+            java.nio.file.Files.move(primary,recovery,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            helper.assertTrue(SocietyServicesStorage.readPrimaryCity(primary).isEmpty()
+                            &&SocietyServicesStorage.readPrimaryCity(recovery).isEmpty()
+                            &&java.nio.file.Files.isRegularFile(recovery),
+                    "The primary reader never substitutes the retained recovery copy");
+        }finally{
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            try(var files=java.nio.file.Files.walk(directory)){
+                for(var path:files.sorted(java.util.Comparator.reverseOrder()).toList())java.nio.file.Files.deleteIfExists(path);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void futureAndCorruptServiceExtensionsSurviveNativeSave(GameTestHelper helper) throws Exception {
         var owner = (SocietyServicesCarrier) (Object) new HunterSocietySavedData();

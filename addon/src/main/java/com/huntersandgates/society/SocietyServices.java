@@ -50,6 +50,23 @@ public final class SocietyServices {
         return carrier.hg$getQuarantinedServices() == null ? carrier.hg$getServices() : null;
     }
 
+    /** Read the city checkpoint from the actual already-published native
+     * Society owner. Never guess its filename, call a factory, or create a
+     * fresh service state. The returned city is detached and read-only
+     * evidence for a later coordinator, never a replacement live owner. */
+    public static java.util.Optional<com.huntersandgates.citylife.CityLifeState> publishedCityCheckpoint(MinecraftServer server){
+        CountryServer.requireThread(server);
+        var owner=PUBLISHED.get(server);
+        if(owner==null||publishedServices(server)==null)return java.util.Optional.empty();
+        try{
+            var accessor=(com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)server.overworld().getDataStorage();
+            var names=accessor.huntersgates$cachedData().entrySet().stream()
+                    .filter(entry->entry.getValue()==owner).map(java.util.Map.Entry::getKey).toList();
+            if(names.size()!=1)return java.util.Optional.empty();
+            return SocietyServicesStorage.readPrimaryCity(accessor.huntersgates$dataFile(names.getFirst()).toPath());
+        }catch(RuntimeException|LinkageError unavailable){return java.util.Optional.empty();}
+    }
+
     public static void stopPublication(MinecraftServer server) { PUBLISHED.remove(server); }
 
     /** Null means preserved, unreadable data; callers must not synthesize defaults. */

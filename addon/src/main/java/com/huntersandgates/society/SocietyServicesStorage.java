@@ -71,6 +71,29 @@ public final class SocietyServicesStorage {
         }
     }
 
+    /** Decode the exact primary native Society envelope in a detached carrier.
+     * A schema-1 owner has no city checkpoint; an invalid sibling domain
+     * must not be bypassed by decoding just the city's receipt. */
+    public static java.util.Optional<CityLifeState> readPrimaryCity(java.nio.file.Path primary){
+        var root=com.huntersandgates.integration.PrimarySavedDataCheckpoint.read(primary,768L*1024*1024);
+        if(root.isEmpty()||!root.get().contains(TAG_KEY,Tag.TAG_COMPOUND))return java.util.Optional.empty();
+        var envelope=root.get().getCompound(TAG_KEY);
+        if(!envelope.contains("schema",Tag.TAG_INT)||envelope.getInt("schema")<2)return java.util.Optional.empty();
+        var detached=new DetachedServices();
+        read(detached,root.get());
+        return detached.hg$getServices()==null||detached.hg$getQuarantinedServices()!=null
+                ?java.util.Optional.empty():java.util.Optional.of(detached.hg$getServices().cityLife());
+    }
+
+    private static final class DetachedServices implements SocietyServicesCarrier{
+        private SocietyServicesState services;
+        private Tag quarantine;
+        public SocietyServicesState hg$getServices(){return services;}
+        public void hg$setServices(SocietyServicesState state){services=state;}
+        public Tag hg$getQuarantinedServices(){return quarantine;}
+        public void hg$setQuarantinedServices(Tag original){quarantine=original;}
+    }
+
     public static void write(SocietyServicesCarrier owner, CompoundTag nativeRoot) {
         if (owner.hg$getQuarantinedServices() != null) {
             nativeRoot.put(TAG_KEY, owner.hg$getQuarantinedServices().copy());

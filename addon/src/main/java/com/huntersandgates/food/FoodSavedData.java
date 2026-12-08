@@ -77,6 +77,19 @@ public final class FoodSavedData extends SavedData {
         }
         return saved;
     }
+    /** Independent primary-file evidence for an exact source manifest.
+     * Missing, recovery-only, malformed or future data is UNAVAILABLE.
+     * This method neither obtains the live FoodRuntime owner nor saves it. */
+    public static com.huntersandgates.food.economy.CitySupplyRecovery.Source primaryCitySupplyEvidence(
+            Path dataDirectory,HolderLookup.Provider registries,FoodEconomy.CitySupplyManifest manifest){
+        var unavailable=com.huntersandgates.food.economy.CitySupplyRecovery.Source.UNAVAILABLE;
+        if(dataDirectory==null||registries==null||manifest==null)return unavailable;
+        var primary=com.huntersandgates.integration.PrimarySavedDataCheckpoint.read(
+                dataDirectory.resolve(NAME+".dat"),32L*1024*1024);
+        if(primary.isEmpty())return unavailable;
+        var saved=load(primary.get(),registries);
+        return saved.healthy()?saved.economy.citySupplyEvidence(manifest):unavailable;
+    }
     public static FoodSavedData unreadableFile(){
         var data=new FoodSavedData();data.unreadableFile=true;
         data.notice="Food economy paused: saved data could not be read; original records preserved.";

@@ -36,9 +36,10 @@ addonDependencies.mods.each { mod ->
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
 def monarchNpcVoidPursuit = providers.gradleProperty('monarchNpcVoidPursuit').map { it.toBoolean() }.getOrElse(false)
-def monarchNpcFullTrial = providers.gradleProperty('monarchNpcFullTrial').map { it.toBoolean() }.getOrElse(false)
+def monarchNpcCompleteTrial = providers.gradleProperty('monarchNpcCompleteTrial').map { it.toBoolean() }.getOrElse(false)
+def monarchNpcFullTrial = monarchNpcCompleteTrial || providers.gradleProperty('monarchNpcFullTrial').map { it.toBoolean() }.getOrElse(false)
 if (monarchNpcVoidPursuit && monarchNpcFullTrial) throw new GradleException('Select one original Monarch NPC journey at a time.')
-def monarchNpcPrefixDirectory = monarchNpcFullTrial ? 'gametest-monarch-npc-plague-authority' : monarchNpcVoidPursuit ? 'gametest-monarch-npc-void-pursuit' : 'gametest-monarch-npc-trial-prefix'
+def monarchNpcPrefixDirectory = monarchNpcCompleteTrial ? 'gametest-monarch-npc-plague-complete' : monarchNpcFullTrial ? 'gametest-monarch-npc-plague-authority' : monarchNpcVoidPursuit ? 'gametest-monarch-npc-void-pursuit' : 'gametest-monarch-npc-trial-prefix'
 // Optional local diagnosis reuses selected real gallery scenarios. Its receipt
 // is deliberately not a complete client acceptance result.
 def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
@@ -368,7 +369,9 @@ neoForge {
             systemProperty 'huntersgates.monarchNpcTrialPrefix', (!monarchNpcVoidPursuit && !monarchNpcFullTrial).toString()
             systemProperty 'huntersgates.monarchNpcVoidPursuit', monarchNpcVoidPursuit.toString()
             systemProperty 'huntersgates.monarchNpcFullTrial', monarchNpcFullTrial.toString()
-            systemProperty 'huntersgates.gameTestFilter', (monarchNpcFullTrial
+            systemProperty 'huntersgates.monarchNpcCompleteTrial', monarchNpcCompleteTrial.toString()
+            systemProperty 'huntersgates.gameTestFilter', (monarchNpcCompleteTrial
+                    ? '^huntersgates:monarch_npc_plague_native_complete_journey$' : monarchNpcFullTrial
                     ? '^huntersgates:monarch_npc_plague_native_authority$' : monarchNpcVoidPursuit
                     ? '^huntersgates:monarch_npc_void_native_pursuit_handoff$'
                     : '^huntersgates:monarch_npc_plague_native_trial_prefix$')

@@ -54,11 +54,15 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     private static final String BATCH = "huntersgates_monarch_npc_plague_trial_prefix";
     private static final String VOID_PROPERTY = "huntersgates.monarchNpcVoidPursuit";
     private static final String FULL_PROPERTY = "huntersgates.monarchNpcFullTrial";
+    private static final String COMPLETE_PROPERTY = "huntersgates.monarchNpcCompleteTrial";
+    private static final String COMPLETE_TEST = "huntersgates:monarch_npc_plague_native_complete_journey";
     private static final String FULL_TEST = "huntersgates:monarch_npc_plague_native_authority";
     private static final String VOID_TEST = "huntersgates:monarch_npc_void_native_pursuit_handoff";
     private static final Path VOID_EVIDENCE = Path.of("monarch-npc-void-pursuit-evidence.json");
     private static final Path EVIDENCE = Path.of("monarch-npc-trial-prefix-evidence.json");
     @GameTestGenerator public static Collection<TestFunction> nativeNpcTrialPrefix() {
+        if(Boolean.getBoolean(COMPLETE_PROPERTY))return List.of(new TestFunction(BATCH,COMPLETE_TEST,"huntersgates:empty",
+                48_000,0,true,helper->run(helper,false)));
         if (Boolean.getBoolean(FULL_PROPERTY))
             return List.of(new TestFunction(BATCH, FULL_TEST, "huntersgates:empty",
                     24_000, 0, true, helper -> run(helper, false)));
@@ -86,11 +90,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         helper.onEachTick(() -> {
             if (closed[0]) return;
             try {
-                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(Boolean.getBoolean(FULL_PROPERTY) ? 480 : 240),
+                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(Boolean.getBoolean(COMPLETE_PROPERTY)?960:Boolean.getBoolean(FULL_PROPERTY) ? 480 : 240),
                         "Native trial prefix stays finite: " + (current[0] == null ? "capital" : current[0].status()));
                 if (current[0] == null) {
                     if (!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel())) return;
-                    current[0] = voidPursuit ? new VoidPursuitFixture(helper) : Boolean.getBoolean(FULL_PROPERTY)
+                    current[0] = voidPursuit ? new VoidPursuitFixture(helper) : Boolean.getBoolean(COMPLETE_PROPERTY)?new PlagueCompleteFixture(helper):Boolean.getBoolean(FULL_PROPERTY)
                             ? new PlagueAuthorityFixture(helper) : new Fixture(helper);
                     current[0].prepare();
                 } else if (current[0].tick()) { close.run(); helper.succeed(); }
@@ -660,8 +664,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             var receipt=plannerReceipts.get(colony.nativeCast());
             var target=dungeon.getEntity(colony.target());
             var progress=PowerPolicyServer.authorityLedger(server).progress(holder(),"plague").orElseThrow();
-            helper.assertTrue(colony.objective().equals("authority_plague_partial/colony_takes_hold_infection_v2")
-                            &&MonarchAuthorityProof.headerFact(attempt).objective().equals("authority_plague_partial/expedition_infection_v2")
+            helper.assertTrue(colony.objective().equals(MonarchAuthorityProof.objective("plague",trialStage(),MonarchAuthorityProof.goals("plague",trialStage()).getFirst()))
+                            &&MonarchAuthorityProof.headerFact(attempt).objective().equals(MonarchAuthorityProof.header("plague",trialStage()))
                             &&target instanceof LivingEntity&&actualHostile((LivingEntity)target)
                             &&payment!=null&&payment.target().equals(raidBody.getUUID())
                             &&payment.objective().equals(MonarchAuthorityProof.paymentObjective(holder(),MonarchTechniques.PLAGUE_DOMAIN))
@@ -670,7 +674,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             &&receipt!=null&&receipt.abilityId().equals(MonarchTechniques.PLAGUE_DOMAIN)
                             &&receipt.actorId().equals(raidBody.getUUID())&&receipt.holder().equals(holder())
                             &&receipt.paidAmount()>0&&!receipt.borrowed()
-                            &&progress.stage()==Stage.ATTUNED&&!MonarchAuthorityTrials.partialQualified(raidBody),
+                            &&progress.stage()==(trialStage()==Stage.PARTIAL?Stage.ATTUNED:Stage.PARTIAL)
+                            &&MonarchAuthorityTrials.partialQualified(raidBody)==(trialStage()==Stage.COMPLETE),
                     "The original paid planner establishes a versioned infection while Authority remains unearned");
             observedColony=colony.event();
             var observation=new LinkedHashMap<String,Object>();
@@ -915,17 +920,20 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         void fightOriginalBoss(long now) throws Exception { super.fight(now); }
         void verifyPrefix(Attempt a) throws Exception {
             var ledger = PowerPolicyServer.authorityLedger(server); var progress = ledger.progress(holder(), "plague").orElseThrow();
+            var stage=trialStage();var goals=MonarchAuthorityProof.goals("plague",stage);
             var first = objective(a, 0); var second = objective(a, 1);
-            helper.assertTrue(first != null && second != null && first.target().equals(second.target())
-                            && first.nativeCast() != null && second.nativeCast() != null && !first.nativeCast().equals(second.nativeCast())
-                            && progress.stage() == Stage.ATTUNED && progress.fragment().equals(originalFragment)
-                            && !MonarchAuthorityTrials.partialQualified(raidBody) && !MonarchAuthorityTrials.completeQualified(raidBody),
+            helper.assertTrue(MonarchAuthorityProof.readyForBoss(a)&&first != null && second != null
+                            &&first.target().equals(second.target())==(stage==Stage.PARTIAL)
+                            && first.nativeCast() != null && second.nativeCast() != null
+                            &&first.nativeCast().equals(second.nativeCast())==(stage==Stage.COMPLETE)
+                            && progress.stage() == (stage==Stage.PARTIAL?Stage.ATTUNED:Stage.PARTIAL) && progress.fragment().equals(originalFragment)
+                            && MonarchAuthorityTrials.partialQualified(raidBody)==(stage==Stage.COMPLETE) && !MonarchAuthorityTrials.completeQualified(raidBody),
                     "Real ordered outcomes are retained but the boss terminal is unearned");
             helper.assertTrue(!plannerReceiptOverflow,
                     "The bounded planner receipt observation did not overflow");
             var receipts = new ArrayList<Map<String,Object>>();
-            for (int i=0; i<2; i++) {
-                var outcome=objective(a,i); var goal=MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(i);
+            for (int i=0; i<goals.size(); i++) {
+                var outcome=objective(a,i); var goal=goals.get(i);
                 var payment=a.facts().get(MonarchAuthorityProof.paymentEvent(outcome.nativeCast()));
                 helper.assertTrue(payment != null && payment.target().equals(raidBody.getUUID())
                                 && payment.objective().equals(MonarchAuthorityProof.paymentObjective(holder(), goal.ability()))
@@ -943,7 +951,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             }
             helper.assertTrue(MonarchAuthorityProof.qualifyingFacts(a).isEmpty(), "No terminal proof, no Authority award");
             var evidence=new LinkedHashMap<String,Object>();
-            evidence.put("schema",2); evidence.put("test",TEST); evidence.put("scope","native_npc_planner_partial_prefix_only");
+            evidence.put("schema",2); evidence.put("test",stage==Stage.PARTIAL?TEST:COMPLETE_TEST); evidence.put("scope",stage==Stage.PARTIAL?"native_npc_planner_partial_prefix_only":"native_npc_planner_complete_prefix_only");
             evidence.put("status","pass"); evidence.put("fresh_world_run",runId.toString());
             evidence.put("identity","plague"); evidence.put("holder",holder().key());
             evidence.put("original_body",raidBody.getUUID().toString()); evidence.put("instance",instance.id().toString());
@@ -953,7 +961,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             evidence.put("controlled_planner_calls",controlledPlannerCalls);
             evidence.put("direct_ability_calls",0);
             evidence.put("attempt_started_at",a.startedAt());
-            evidence.put("partial_earned",false); evidence.put("complete_earned",false); evidence.put("terminal_observed",false);
+            evidence.put("partial_earned",stage==Stage.COMPLETE); evidence.put("complete_earned",false); evidence.put("terminal_observed",false);
             evidence.put("ordered_paid_outcomes",receipts);
             Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
         }
@@ -1051,7 +1059,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     }
 
     /** Full original NPC Partial trial: the prefix alone never counts as its award. */
-    private static final class PlagueAuthorityFixture extends Fixture {
+    private static class PlagueAuthorityFixture extends Fixture {
         final Deque<Vec3> bossPlayerRoute=new ArrayDeque<>(), bossBodyRoute=new ArrayDeque<>();
         final Set<BlockPos> visitedBossWaypoints=new HashSet<>();
         boolean prefixProven, authorityVerified, completedSaved, layoutWritten;
@@ -1074,6 +1082,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override String runProperty() { return FULL_PROPERTY; }
         @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
         @Override Path evidenceFile() { return Path.of("monarch-npc-plague-authority-evidence.json"); }
+        String evidenceTest(){return FULL_TEST;}
         @Override void advanceControlledClientPhysics(){
             if(dungeon==null||hunter.player.level()!=dungeon||!hunter.player.isAlive()||hunter.player.isRemoved()
                     ||hunter.player.isNoGravity())return;
@@ -1351,7 +1360,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             && !MonarchAuthorityProof.qualified(saved.authority(),holder(),"plague",Stage.COMPLETE),
                     "Readback from the real compressed world save retains Partial without inventing Complete");
             var row=new LinkedHashMap<String,Object>();
-            row.put("schema",1); row.put("status","pass"); row.put("test",FULL_TEST);
+            row.put("schema",1); row.put("status","pass"); row.put("test",evidenceTest());
             row.put("scope","native_npc_planner_partial_authority_trial");
             row.put("fresh_world_run",runId.toString()); row.put("source_commit",System.getenv("GITHUB_SHA"));
             row.put("holder",holder().key()); row.put("original_body",raidBody.getStringUUID());
@@ -1400,6 +1409,175 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     +" corridor_observations="+corridorObservations
                     +" lair="+(lair==null?"pending":lair.bounds().toString());
         }
+    }
+
+    /** One live world/profile, one consumed fragment and two actual native public raids. */
+    private static final class PlagueCompleteFixture extends PlagueAuthorityFixture {
+        int expedition=1,nativeRecoveryDays;
+        boolean returning,returnRequested,firstReturnObserved,completeSaved;
+        long returnStarted;
+        UUID firstInstance,firstAttempt,firstBody,firstCore;
+        com.google.gson.JsonObject firstAward;
+        PlagueCompleteFixture(GameTestHelper helper){super(helper);}
+        @Override String runProperty(){return COMPLETE_PROPERTY;}
+        @Override String runDirectory(){return "gametest-monarch-npc-plague-complete";}
+        @Override String evidenceTest(){return COMPLETE_TEST;}
+        @Override Path evidenceFile(){return Path.of(expedition==1?"monarch-npc-plague-first-partial-evidence.json":"monarch-npc-plague-complete-evidence.json");}
+        @Override Stage trialStage(){return expedition==1?Stage.PARTIAL:Stage.COMPLETE;}
+        @Override int expectedDepositCount(){return expedition;}
+        @Override boolean expectedInstanceInventory(){return net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(server).listInstances().size()==expedition;}
+        @Override boolean firstCoreExpected(){return expedition==1;}
+        @Override void beforeEntry(){
+            super.beforeEntry();
+            var current=PowerPolicyServer.authorityLedger(server).settings();var rules=new LinkedHashMap<>(current.npcAccess());
+            var previous=rules.get("plague");rules.put("plague",new AuthoritySettings.NpcRule(previous.fragments(),previous.trading(),true,true));
+            setAuthority(new AuthoritySettings(current.npcFragmentOwnership(),current.npcTrading(),true,true,current.discoveryChancePerMillion(),rules));
+        }
+        @Override LivingEntity originalObjectiveTarget(Attempt a){
+            if(expedition==2&&a!=null){
+                var goal=MonarchAuthorityProof.next(a).orElse(null);
+                if(goal!=null&&goal.sameTarget()&&goal.targetReference()>=0){
+                    var reference=objective(a,goal.targetReference());
+                    if(reference!=null){
+                        var value=dungeon.getEntity(reference.target());
+                        helper.assertTrue(value instanceof LivingEntity&&actualHostile((LivingEntity)value),
+                                "The next Complete action keeps its actual authored original target");
+                        return (LivingEntity)value;
+                    }
+                }
+            }
+            return super.originalObjectiveTarget(a);
+        }
+        @Override void advanceControlledClientPhysics(){
+            if(returning&&hunter.player.serverLevel()==home){
+                double gravity=hunter.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+                clientFallSpeed=Math.max(-1,(clientFallSpeed-Math.clamp(gravity,0,.16))*.98);
+                if(PowerCombat.moveLoadedWithCollision(hunter.player,new Vec3(0,clientFallSpeed,0))&&hunter.player.onGround())clientFallSpeed=0;
+                return;
+            }
+            super.advanceControlledClientPhysics();
+        }
+        @Override void verifyDeathAndDrops(){
+            if(expedition==1){super.verifyDeathAndDrops();return;}
+            helper.assertTrue(nativeHits>0&&damage>0&&realDeaths==1&&realDrops==1&&observedDeath!=null&&observedDrops!=null
+                            &&!observedDeath.isCanceled()&&!observedDrops.isCanceled()&&boss.isDeadOrDying()
+                            &&originalNativeBosses.contains(boss)&&!instance.id().equals(firstInstance)
+                            &&!raidBody.getUUID().equals(firstBody),
+                    "A distinct original second boss dies to this same profile's new original raid body");
+            var unique=com.huntersandgates.equipment.UniqueAegisLedger.get(server).discovery().orElseThrow();
+            helper.assertTrue(unique.identity().equals(firstCore)&&unique.instance().equals(firstInstance)
+                            &&originalDrops.stream().noneMatch(drop->drop.getItem().is(com.huntersandgates.equipment.ArtifactContent.AEGIS_CORE.get())),
+                    "The second original victory cannot replace or duplicate the first unique core");
+            var ledger=PowerPolicyServer.authorityLedger(server);var earned=attempt();
+            helper.assertTrue(prefixProven&&earned.status()==AttemptStatus.COMPLETED&&MonarchAuthorityTrials.completeQualified(raidBody)
+                            &&MonarchAuthorityProof.qualified(ledger,holder(),"plague",Stage.COMPLETE)
+                            &&!MonarchAuthorityTrials.observing(raidBody)
+                            &&ledger.progress(holder(),"plague").orElseThrow().partial().equals(firstAttempt),
+                    "The real Complete terminal extends the actual first Partial award without replacing its proof");
+            var terminal=earned.facts().values().stream().filter(f->f.objective().equals(MonarchAuthorityProof.terminal("plague",Stage.COMPLETE))).findFirst().orElseThrow();
+            helper.assertTrue(terminal.target().equals(boss.getUUID())&&terminal.encounter().equals(instance.id()),
+                    "The Complete terminal names only its own actual original boss and native instance");
+            authorityVerified=true;
+        }
+        @Override boolean afterDrops(long now)throws Exception{
+            if(expedition==1){
+                if(!returning){
+                    if(!super.afterDrops(now))return false;
+                    firstAward=com.google.gson.JsonParser.parseString(Files.readString(evidenceFile())).getAsJsonObject();
+                    firstInstance=instance.id();firstAttempt=attempt().id();firstBody=raidBody.getUUID();
+                    firstCore=com.huntersandgates.equipment.UniqueAegisLedger.get(server).discovery().orElseThrow().identity();
+                    checkpointJourney("npc-plague-after-partial-world-policy.dat");
+                    returning=true;returnStarted=now;completedSaved=false;
+                }
+                helper.assertTrue(now-returnStarted<16_000,"Actual first return, recovery and later public eligibility remain bounded: "+status());
+                if(hunter.player.serverLevel()==dungeon){
+                    if(returnRequested)return false;
+                    var exitPosition=instance.exit().orElse(null);if(exitPosition==null)return false;
+                    var exits=dungeon.getEntitiesOfClass(net.solocraft.entity.Portal12Entity.class,new net.minecraft.world.phys.AABB(exitPosition).inflate(8),
+                            portal->portal.isAlive()&&instance.id().toString().equals(portal.getPersistentData().getString("slr_dungeon_instance")));
+                    if(exits.isEmpty())return false;
+                    helper.assertTrue(exits.size()==1&&instance.completed(),"The completed first instance supplies exactly its own native return portal");
+                    if(!moveWithinOriginalParty(exits.getFirst().position()))return false;
+                    exits.getFirst().mobInteract(hunter.player,net.minecraft.world.InteractionHand.MAIN_HAND);returnRequested=true;return false;
+                }
+                if(hunter.player.serverLevel()!=home||hunter.player.getPersistentData().hasUUID("hs_active_gate")||hunter.player.isChangingDimension())return false;
+                helper.assertTrue(raidBody.isRemoved()&&chosen.wins==1,"The native first return retires the actual raid body and records its real victory");
+                firstReturnObserved=true;
+                while(profiles.stream().anyMatch(p->p.status==com.nexshey.huntersociety.data.HunterLifeStatus.INJURED||p.injuryDaysRemaining>0)){
+                    helper.assertTrue(nativeRecoveryDays<7,"Only the pinned native maximum injury recovery is advanced");
+                    civic.data.nextSimulationCycle();
+                    com.nexshey.huntersociety.hunter.IndependentHunterPopulation.advanceDay(civic.data,home.getSeed(),civic.data.getSimulationCycle(),now);
+                    nativeRecoveryDays++;
+                }
+                if(!profiles.stream().allMatch(p->p.isAvailableForPublicContract(now)))return false;
+                HunterPresenceManager.materializeNearPlayer(hunter.player,chosen);
+                if(chosen.presenceEntityId==null||!(home.getEntity(chosen.presenceEntityId) instanceof HunterEntity body))return false;
+                helper.assertTrue(HunterPresenceManager.profileFor(civic.data,body)==chosen&&MonarchAuthorityTrials.partialQualified(body),
+                        "The actual returning canonical presence keeps its original profile and earned Partial qualification");
+                if(home.getEntity(gate.getUUID())!=null)return false;
+                openSecondOriginalGate(body,now);return false;
+            }
+            if(!authorityVerified||completeSaved)return completeSaved;
+            checkpointJourney("npc-plague-after-complete-world-policy.dat");
+            var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(holder(),"plague").orElseThrow();
+            helper.assertTrue(progress.partial().equals(firstAttempt)&&progress.complete().equals(attempt().id())
+                            &&ledger.transactions().values().stream().filter(t->t.kind()==TxKind.CONSUME&&t.fragment().equals(originalFragment)).count()==1,
+                    "Both actual native stages retain one original fragment consumption");
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("status","pass");row.put("test",COMPLETE_TEST);row.put("scope","native_npc_plague_two_original_expeditions");
+            row.put("fresh_world_run",runId.toString());row.put("source_commit",System.getenv("GITHUB_SHA"));row.put("holder",holder().key());
+            row.put("fragment",originalFragment.toString());row.put("partial_attempt",firstAttempt.toString());row.put("complete_attempt",attempt().id().toString());
+            row.put("first_instance",firstInstance.toString());row.put("second_instance",instance.id().toString());row.put("first_native_return",firstReturnObserved);
+            row.put("first_body",firstBody.toString());row.put("second_body",raidBody.getStringUUID());row.put("second_boss",boss.getStringUUID());
+            row.put("partial_earned",true);row.put("complete_earned",true);row.put("saved_world_readback",true);row.put("direct_ability_calls",0);
+            row.put("supplied_earlier_mastery_and_starting_fragment",true);row.put("supplied_partial_or_complete_facts",false);
+            row.put("controlled_survival_targeting_and_navigation",true);row.put("native_recovery_days",nativeRecoveryDays);
+            row.put("first_partial_award",firstAward);row.put("second_ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
+            row.put("second_native_deaths",realDeaths);row.put("second_native_drops",realDrops);row.put("second_native_hits",nativeHits);row.put("second_native_damage",damage);
+            row.put("second_original_boss_health",initialBossHealth);row.put("second_original_boss_max_health",initialBossMaxHealth);
+            Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
+        }
+        void checkpointJourney(String filename)throws Exception{
+            helper.assertTrue(PowerPolicyServer.checkpointAuthority(server),"The actual world Authority owner checkpoints the earned journey");
+            home.getDataStorage().save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            var file=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve(PowerPolicySavedData.NAME+".dat");
+            Files.copy(file,Path.of(filename),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            var storage=home.getDataStorage();var saved=PowerPolicySavedData.load(storage.readTagFromDisk(PowerPolicySavedData.NAME,null,
+                    net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion()).getCompound("data"),server.registryAccess());
+            helper.assertTrue(saved.healthy()&&MonarchAuthorityProof.qualified(saved.authority(),holder(),"plague",trialStage()),
+                    "The saved native file independently retains the actually earned current stage");
+        }
+        void openSecondOriginalGate(HunterEntity returned,long now)throws Exception{
+            helper.assertTrue(firstReturnObserved&&MonarchAuthorityTrials.partialQualified(returned)
+                            &&nativeHelpers.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),
+                    "Only an actual first return precedes the same profile's later public expedition");
+            if(plannerWatch!=null){plannerWatch.close();plannerWatch=null;}nextWatchRefresh=Long.MIN_VALUE;
+            if(spawnProvenance!=null){spawnProvenance.close();Files.copy(Path.of("npc-native-spawn-provenance-observation.json"),
+                    Path.of("npc-plague-first-spawn-provenance.json"),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
+            for(var ticket:tickets.entrySet())if(!ticket.getValue())dungeon.setChunkForced(ChunkPos.getX(ticket.getKey()),ChunkPos.getZ(ticket.getKey()),false);
+            tickets.clear();originalEntryChunks.clear();combatChunks.clear();nativeHelpers.clear();originalHelpers.clear();authorityControlHelpers.clear();
+            expedition=2;returning=false;returnRequested=false;completedSaved=prefixVerified=prefixProven=authorityVerified=layoutWritten=false;
+            raidBody=null;homeBody=returned;startingBody=returned;admittedParty=null;revokedHelper=null;
+            instance=null;lair=null;encounter=null;marker=null;boss=null;observedDeath=null;observedDrops=null;
+            originalDrops.clear();observedColony=null;clearPlaguePosition("actual_second_original_instance");
+            entryAcknowledged=entryTicketsReleased=originalGateUnloaded=ordinaryMeleeRefused=false;
+            nativeHits=attacks=realDeaths=realDrops=attackEvents=canceledAttacks=incomingEvents=canceledIncoming=0;
+            damage=initialBossHealth=initialBossMaxHealth=0;lastAttack=Long.MIN_VALUE;
+            bossPlayerRoute.clear();bossBodyRoute.clear();visitedBossWaypoints.clear();originalRoomBounds=null;originalLairDistance=null;originalLairRoom=-1;originalRoomGraph.clear();
+            originalNativeFollowing=false;lastNativeFollowingPosition=null;nextBossRouteSearch=nextPlagueTargetSearch=0;
+            plagueDiagnosticSamples=plaguePlannerSamples=plaguePositionSamples=plagueBroodPositionSamples=plagueIncomingSamples=plagueDamageSamples=0;
+            plaguePlannerTruncated=plagueDiagnosticOverflow=false;plagueTraceWindows.clear();plagueIncomingByPath.clear();plagueDamageByPath.clear();observedBroodBodies.clear();plagueHitBefore.clear();
+            spawnProvenance=NpcNativeSpawnProvenanceObservation.open(dungeon,runId);
+            NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(home);
+            var at=civic.fixtureOrigin.offset(1,0,0);
+            helper.assertTrue(fr.saruki.slrdungeons.compat.solocraft.GateOpener.openAt(home,at,0,DUNGEON,fr.saruki.slrdungeons.api.DungeonRank.GOD),
+                    "The unchanged native opener creates the actual second exceptional entrance");
+            var gates=home.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,new net.minecraft.world.phys.AABB(at).inflate(8));
+            helper.assertTrue(gates.size()==1,"The second original native entrance is unambiguous");gate=gates.getFirst();civic.gates.add(gate);civic.near(hunter.player,gate);
+            stage=0;stageTick=now;
+        }
+        @Override boolean tick()throws Exception{super.tick();return completeSaved;}
+        @Override String status(){return super.status()+" expedition="+expedition+" returning="+returning+" native_recovery_days="+nativeRecoveryDays;}
     }
 
     /** Controlled real native movement handoff, with explicitly supplied earlier objectives. */

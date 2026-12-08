@@ -250,7 +250,18 @@ public final class CityLifeService {
             int dayPart = (int)Math.floorMod(server.overworld().getDayTime(), 24_000) / 6_000;
             scheduleRoutine(server,state,person,cycle,dayPart);
         }
-        if(person.trip==null&&!person.destination.isEmpty())travel(server,state,person,person.destination);
+        if(person.trip==null&&!person.destination.isEmpty()){
+            // An unpaid necessities departure retained by an earlier scheduler
+            // must use current stock and fare admission once its retry is due.
+            // Paid tickets, other purposes and the original cooldown are untouched.
+            if(person.routine==Routine.SHOPPING&&person.lastRoutineSlot==slot&&person.lastNeedsCycle<cycle
+                    &&person.recoveryUntil<0&&now>=person.nextTravelTick
+                    &&plan.fingerprint().equals(state.infrastructureFingerprint())
+                    &&plan.facility(person.destination).map(f->f.kind()==FacilityKind.SHOP
+                        ||f.kind()==FacilityKind.SUPERMARKET||f.kind()==FacilityKind.RESTAURANT).orElse(false)){
+                person.destination="";state.changed();
+            }else travel(server,state,person,person.destination);
+        }
         if (person.trip != null) updateTrip(server, state, person);
         // A pending departure is not an arrival. Retain the scheduled purpose
         // while the original transport owner waits for a route or retry.

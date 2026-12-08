@@ -1370,10 +1370,22 @@ public final class NativeSocietyCityLifeGameTests {
     public static void scheduledShoppingWithoutAffordableStockDoesNotBookBlindTrip(GameTestHelper helper)throws Exception{
         alternateShopping(helper,false,true);
     }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void deferredNecessitiesRetrySkipsSoldOutStoreAndPreservesFoodBudget(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,true,false,true);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void deferredNecessitiesRetryWithoutAffordableStockRetainsFunds(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,false,false,true);
+    }
+    private static void alternateShopping(GameTestHelper helper,boolean affordable,boolean scheduled)throws Exception{
+        alternateShopping(helper,affordable,scheduled,false);
+    }
     /** Declared finite stores and registered service routes exercise the real
      * scheduler and booking owner, not a physical passenger arrival. The
-     * initial-appointment cases declare dayPart=2 without writing the clock. */
-    private static void alternateShopping(GameTestHelper helper,boolean affordable,boolean scheduled)throws Exception{
+     * initial-appointment cases declare dayPart=2 without writing the clock.
+     * Deferred controls declare before/due retry states without advancing it. */
+    private static void alternateShopping(GameTestHelper helper,boolean affordable,boolean scheduled,boolean deferred)throws Exception{
         try(var fixture=new Fixture(helper,true,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT)){
             var level=fixture.level;var server=level.getServer();var state=fixture.state;
             var plan=InfrastructureServer.planFor(level).orElseThrow();
@@ -1388,11 +1400,11 @@ public final class NativeSocietyCityLifeGameTests {
             @SuppressWarnings("unchecked") var stock=(Map<CityLifeState.Good,Integer>)stockField.get(current);
             stock.put(CityLifeState.Good.BREAD,1);stock.put(CityLifeState.Good.APPLE,1);stock.put(CityLifeState.Good.BAKED_POTATO,0);
             long now=level.getGameTime(),cycle=CityLifeService.cycle(server);
-            String origin=scheduled?fixture.hotel.id():fixture.shop.id();
+            String origin=scheduled||deferred?fixture.hotel.id():fixture.shop.id();
             setCityField(worker,"location",origin);setCityField(worker,"routine",scheduled?CityLifeState.Routine.HOME:CityLifeState.Routine.SHOPPING);
-            setCityField(worker,"destination","");setCityField(worker,"lastRoutineSlot",now/6_000);
+            setCityField(worker,"destination",deferred?fixture.shop.id():"");setCityField(worker,"lastRoutineSlot",now/6_000);
             var transport=SocietyServices.state(server).transport();
-            if(scheduled)transport.register(new TransportState.Route("shopping/sold_out",origin,fixture.shop.id(),TransportState.Mode.BUS,0,50,1,5,1,
+            if(scheduled||deferred)transport.register(new TransportState.Route("shopping/sold_out",origin,fixture.shop.id(),TransportState.Mode.BUS,0,50,1,5,1,
                     TransportState.ServiceStatus.READY,"Declared cheap service to a sold-out shop",List.of()));
             transport.register(new TransportState.Route("shopping/too_expensive",origin,supermarket,TransportState.Mode.BUS,0,300,6,30,1,
                     TransportState.ServiceStatus.READY,"Declared shopping service fixture",List.of()));
@@ -1412,7 +1424,20 @@ public final class NativeSocietyCityLifeGameTests {
             }
             var process=CityLifeService.class.getDeclaredMethod("processPerson",net.minecraft.server.MinecraftServer.class,
                     CityLifeState.class,CityLifeState.Civilian.class,long.class,long.class,InfrastructurePlan.class);
-            process.setAccessible(true);process.invoke(null,server,state,worker,cycle,now,plan);
+            process.setAccessible(true);
+            if(deferred){
+                // Explicitly declare the pending retry before its deadline.
+                // Neither route selection nor purchasing may bypass this clock.
+                setCityField(worker,"nextTravelTick",now+200);
+                process.invoke(null,server,state,worker,cycle,now,plan);
+                helper.assertTrue(worker.trip()==null&&worker.destination().equals(fixture.shop.id())
+                        &&worker.location().equals(origin)&&worker.gold()==13&&transport.trips().isEmpty()
+                        &&state.totalGold()==total&&state.externalOutflow()==outflow
+                        &&current.stock().equals(currentStock)&&first.stock().equals(firstStock)&&second.stock().equals(secondStock),
+                        "The original unpaid retail departure retains its state and wallet before its retry is due");
+                setCityField(worker,"nextTravelTick",now);
+            }
+            process.invoke(null,server,state,worker,cycle,now,plan);
             if(affordable){
                 var trip=worker.trip()==null?null:transport.trip(worker.trip());
                 helper.assertTrue(trip!=null&&trip.purpose()==TransportState.Purpose.SHOP

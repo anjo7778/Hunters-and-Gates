@@ -194,6 +194,7 @@ public final class RenderedClientSmoke {
     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
     private final Map<String, ShortBeamObservation> shortBeamObservations = new LinkedHashMap<>();
     private volatile ShortBeamObservation activeShortBeamObservation;
+    private static volatile ShortBeamObservation activeBarrageMetadataObservation;
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
     private Step current;
@@ -6134,6 +6135,7 @@ public final class RenderedClientSmoke {
         var observation=new ShortBeamObservation(skill.id(),skill.family(),mc.player.getUUID(),nodes,overlap,
                 mc.options.framerateLimit().get());
         shortBeamObservations.put(skill.id(),observation);activeShortBeamObservation=observation;
+        if(skill.id().equals("sans_blaster_barrage"))activeBarrageMetadataObservation=observation;
         // Scheduling experiment only: the original native phase, simulation,
         // renderer and same-frame node/pixel acceptance predicates stay intact.
         mc.options.framerateLimit().set(SHORT_BEAM_FRAME_CAP);
@@ -6161,9 +6163,17 @@ public final class RenderedClientSmoke {
     private void restoreShortBeamObservation(String reason){
         var observation=activeShortBeamObservation;if(observation==null)return;
         activeShortBeamObservation=null;
+        if(activeBarrageMetadataObservation==observation)activeBarrageMetadataObservation=null;
         try{mc.options.framerateLimit().set(observation.originalCap);}
         finally{observation.close(reason,mc.options.framerateLimit().get());}
         check(mc.options.framerateLimit().get()==observation.originalCap,"Short beam experiment did not restore its actual original frame cap");
+    }
+
+    /** Diagnostic only: observe the original native metadata boundary without changing its returned values. */
+    public static void observeBarrageMetadata(String boundary,PowerFormationEntity formation,
+            List<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>> values){
+        var observation=activeBarrageMetadataObservation;
+        if(observation!=null)observation.observeMetadata(boundary,formation,values);
     }
 
     /** Per-source, per-instance snapshots; no fabricated/cached frame can satisfy acceptance. */
@@ -6174,12 +6184,15 @@ public final class RenderedClientSmoke {
         private final int nodes,overlap,originalCap;
         private final long started=System.nanoTime();
         private final Map<String,PhaseSamples> layers=new LinkedHashMap<>();
+        private final Map<String,MetadataSamples> metadata=new LinkedHashMap<>();
+        private int metadataErrors;
         private int appliedCap,restoredCap;
         private long stopped;
         private String stopReason="active";
         private ShortBeamObservation(String source,String family,UUID owner,int nodes,int overlap,int originalCap){
             this.source=source;this.family=family;this.owner=owner;this.nodes=nodes;this.overlap=overlap;this.originalCap=originalCap;
             for(String layer:List.of("server","client_sync","rendered"))layers.put(layer,new PhaseSamples());
+            if(source.equals("sans_blaster_barrage"))for(String boundary:List.of("server_pack_dirty","client_assign_values"))metadata.put(boundary,new MetadataSamples());
         }
         private synchronized void observe(String layer,List<PowerFormationEntity> entities,long gameTime,boolean actualRender){
             if(stopped!=0||System.nanoTime()-started>=SHORT_BEAM_OBSERVATION_NS)return;
@@ -6206,6 +6219,45 @@ public final class RenderedClientSmoke {
                     "elapsed_ms",(System.nanoTime()-started)/1_000_000L,"entity_tick",formation.tickCount,
                     "node_ages",ages,"enabled_nodes",enabled,"firing_nodes",firing,"actual_source_drawn",drawn));
         }
+        private synchronized void observeMetadata(String boundary,PowerFormationEntity formation,
+                List<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>> values){
+            if(stopped!=0||System.nanoTime()-started>=SHORT_BEAM_OBSERVATION_NS||values==null)return;
+            var samples=metadata.get(boundary);if(samples==null)return;
+            try{
+                if(!formation.sourceAbility().equals(source)||!formation.family().equals(family)
+                        ||formation.visualOwner().filter(owner::equals).isEmpty())return;
+                for(var value:values){
+                    // The formation FRAME tag contains the native packed node vector.
+                    // Do not set data, mark it dirty, change packets or read a render cache.
+                    if(!(value.value() instanceof net.minecraft.nbt.CompoundTag tag)
+                            ||!tag.contains("nodes",net.minecraft.nbt.Tag.TAG_INT_ARRAY))continue;
+                    int[] raw=tag.getIntArray("nodes");
+                    if(raw.length!=nodes*PowerFormationEntity.STRIDE){samples.unexpectedFrames++;continue;}
+                    if(samples.rows.size()>=MAX_PHASES){samples.saturated=true;continue;}
+                    int enabled=0,firing=0;var ages=new ArrayList<Integer>();var lengths=new ArrayList<Integer>();
+                    for(int i=0;i<raw.length;i+=PowerFormationEntity.STRIDE){
+                        int age=raw[i+7],length=raw[i+6];ages.add(age);lengths.add(length);
+                        if(age>=0){enabled++;if(raw[i+8]==PowerConstructEntity.BLASTER&&length>0)firing++;}
+                    }
+                    samples.maximumFiring=Math.max(samples.maximumFiring,firing);
+                    if(enabled==nodes&&firing==nodes)samples.allFiring++;
+                    samples.rows.add(Map.of("formation_uuid",formation.getStringUUID(),"entity_id",formation.getId(),
+                            "data_id",value.id(),"level_game_time",formation.level().getGameTime(),
+                            "elapsed_ms",(System.nanoTime()-started)/1_000_000L,"node_ages",ages,
+                            "packed_lengths",lengths,"enabled_nodes",enabled,"firing_nodes",firing,
+                            "packed_vector",java.util.Arrays.stream(raw).boxed().toList()));
+                }
+            }catch(RuntimeException error){metadataErrors++;}
+        }
+        private static final class MetadataSamples{
+            private int maximumFiring,allFiring,unexpectedFrames;
+            private boolean saturated;
+            private final List<Map<String,Object>> rows=new ArrayList<>();
+            private Map<String,Object> snapshot(){
+                return Map.of("maximum_firing_nodes",maximumFiring,"all_nodes_firing_observations",allFiring,
+                        "unexpected_frames",unexpectedFrames,"saturated",saturated,"rows",List.copyOf(rows));
+            }
+        }
         private synchronized void close(String reason,int cap){stopped=System.nanoTime();stopReason=reason;restoredCap=cap;}
         private synchronized Map<String,Object> snapshot(){
             var result=new LinkedHashMap<String,Object>();
@@ -6220,7 +6272,13 @@ public final class RenderedClientSmoke {
             result.put("native_clock_phase_physics_modified",false);
             result.put("client_sampling","native synchronized state sampled after client ticks and actual entity rendering; not a packet-interception claim");
             var rows=new LinkedHashMap<String,Object>();layers.forEach((name,samples)->rows.put(name,samples.snapshot()));
-            result.put("layers",rows);return result;
+            result.put("layers",rows);
+            if(!metadata.isEmpty()){
+                var boundaries=new LinkedHashMap<String,Object>();metadata.forEach((name,samples)->boundaries.put(name,samples.snapshot()));
+                result.put("metadata_boundary_observation",Map.of("scope","original native dirty packing and client assignment; not transmission or draw proof",
+                        "row_limit_per_boundary",MAX_PHASES,"observation_errors",metadataErrors,"boundaries",boundaries));
+            }
+            return result;
         }
         private static final class PhaseSamples {
             private int observations,absent,ambiguous,maximumMatchingInstances,maximumEnabled,maximumFiring,allFiring;

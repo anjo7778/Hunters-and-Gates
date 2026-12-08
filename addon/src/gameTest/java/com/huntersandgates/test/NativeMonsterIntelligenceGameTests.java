@@ -350,42 +350,112 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.assertTrue(MonsterIntelligenceRuntime.canSee(visible, caster.player)
                         && !MonsterIntelligenceRuntime.canSee(hidden, caster.player),
                 "Only the exposed observer can actually see the native caster");
-        double manaBefore = caster.state().MP;
-        HunterAbilityRegistry.cast(caster.player, PowerAbilities.byId("gaster_blaster").name());
-        var constructs = level.getEntitiesOfClass(PowerConstructEntity.class,
-                caster.player.getBoundingBox().inflate(8), entity -> entity.ownedBy(caster.player)
-                        && entity.kind() == PowerConstructEntity.BLASTER);
-        helper.assertTrue(constructs.size() == 1 && caster.state().MP < manaBefore,
-                "The real learned native cast creates one blaster and spends native mana");
-
-        helper.runAfterDelay(22, () -> {
+        long[] nativeFacingSince = {-1};
+        var readinessObservation = new BeamReadinessObservation("monster_intelligence_paid_cue_precast");
+        cleanup(helper, readinessObservation::emit);
+        // Spawn orientation is not sustained native attention. Wait for the
+        // original look and cognition owners before spending this one
+        // finite charge, without replacing a goal or forcing a later rotation.
+        helper.startSequence().thenWaitUntil(() -> {
             long now = level.getServer().overworld().getGameTime();
-            var settings = MonsterIntelligenceRuntime.settings(level);
-            var visibleMind = MonsterIntelligenceRuntime.mind(visible).orElseThrow();
-            var knowledge = visibleMind.knowledge(caster.player.getUUID(), "gaster_blaster", now, settings);
-            helper.assertTrue(knowledge.isPresent() && knowledge.orElseThrow().directExposures() == 1,
-                    "Ordinary native ticks sense the committed charge once, not once per scanned frame; learned="
-                            + knowledge + " exposures=" + visibleMind.learnedExposures()
-                            + " decision=" + MonsterIntelligenceRuntime.lastDecision(visible)
-                            + " canSeeCaster=" + MonsterIntelligenceRuntime.canSee(visible, caster.player)
-                            + " mob=" + visible.position() + "/" + visible.getYHeadRot() + "/" + visible.getXRot()
-                            + " noAI=" + visible.isNoAi() + " controlled=" + PowerOperations.movementControlled(visible)
-                            + " beamRemoved=" + constructs.getFirst().isRemoved() + " beamAge="
-                            + constructs.getFirst().visualAge() + " caster=" + casterDetails(caster));
-            var hiddenMind = MonsterIntelligenceRuntime.mind(hidden).orElseThrow();
-            helper.assertTrue(hiddenMind.knowledge(caster.player.getUUID(), "gaster_blaster", now, settings).isEmpty(),
-                    "Opaque terrain prevents direct identification of the caster and hidden blaster");
-            helper.assertTrue(constructs.getFirst().visualAge() < constructs.getFirst().chargeTicks(),
-                    "The real charge has not reached its native firing point");
-            constructs.getFirst().discard();
-            helper.startSequence().thenExecuteAfter(12, () -> {
-                long later = level.getServer().overworld().getGameTime();
-                var retained = MonsterIntelligenceRuntime.mind(visible).orElseThrow()
-                        .knowledge(caster.player.getUUID(), "gaster_blaster", later, settings).orElseThrow();
-                helper.assertTrue(retained.directExposures() == 1 && retained.dodges() == 0 && retained.blocks() == 0
-                                && retained.hits() == 0 && retained.failedCounters() == 0,
-                        "A canceled real charge remains an observation; removal alone cannot teach a successful defense or an impact");
-            }).thenSucceed();
+            var look = visible.getLookControl();
+            double facing = Vec3.directionFromRotation(visible.getXRot(), visible.getYHeadRot())
+                    .dot(caster.player.getEyePosition().subtract(visible.getEyePosition()).normalize());
+            boolean wantsCaster = new Vec3(look.getWantedX(), look.getWantedY(), look.getWantedZ())
+                    .distanceToSqr(caster.player.getEyePosition()) < .01;
+            boolean trackingCaster = look.isLookingAtTarget() && wantsCaster;
+            boolean nativePursuit = visible.goalSelector.getAvailableGoals().stream()
+                    .anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof TargetChasingGoal);
+            // This perception fixture is enclosed; a navigable chase is not
+            // required to look at and identify a genuinely visible opponent.
+            boolean engaged = !visible.isNoAi() && visible.onGround() && visible.getTarget() == caster.player
+                    && !PowerOperations.movementControlled(visible) && facing > .98 && wantsCaster
+                    && MonsterIntelligenceRuntime.canSee(visible, caster.player)
+                    && !MonsterIntelligenceRuntime.canSee(hidden, caster.player);
+            if (!engaged) nativeFacingSince[0] = -1;
+            // Native look goals may renew their two-tick request on alternate
+            // ticks. Start only on a real request, retain actual facing between
+            // renewals, and require another live request when casting.
+            else if (trackingCaster && nativeFacingSince[0] < 0) nativeFacingSince[0] = now;
+            var decision = MonsterIntelligenceRuntime.lastDecision(visible);
+            long decisionTick = MonsterIntelligenceRuntime.lastDecisionTick(visible);
+            boolean observedWhileFacing = nativeFacingSince[0] >= 0 && now > nativeFacingSince[0]
+                    && decisionTick >= nativeFacingSince[0]
+                    && decision.filter(chosen -> caster.player.getUUID().equals(chosen.targetId())).isPresent();
+            // Reserve the unchanged 22 + 12 observation ticks inside the
+            // original eighty-tick test, including one tick for completion.
+            boolean ready = helper.getTick() <= 45 && engaged && trackingCaster && observedWhileFacing;
+            readinessObservation.sample(now, ready, () -> {
+                var facts = new java.util.LinkedHashMap<String, Object>();
+                facts.put("clock", "gameTick=" + now + " fixtureTick=" + helper.getTick()
+                        + " decisionTick=" + decisionTick + " facingSince=" + nativeFacingSince[0]
+                        + " latestCastTick=45");
+                facts.put("readiness", "engaged=" + engaged + " observedWhileFacing=" + observedWhileFacing
+                        + " facing=" + facing + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
+                facts.put("observer", "uuid=" + visible.getUUID() + " entityTick=" + visible.tickCount
+                        + " alive=" + visible.isAlive() + " removed=" + visible.isRemoved()
+                        + " noAi=" + visible.isNoAi() + " ground=" + visible.onGround()
+                        + " position=" + visible.position() + " controlled=" + PowerOperations.movementControlled(visible));
+                facts.put("look", "active=" + look.isLookingAtTarget() + " wanted=" + look.getWantedX()
+                        + "," + look.getWantedY() + "," + look.getWantedZ() + " casterEye=" + caster.player.getEyePosition()
+                        + " head=" + visible.getYHeadRot() + " body=" + visible.yBodyRot + " pitch=" + visible.getXRot());
+                facts.put("visibility", "caster=" + MonsterIntelligenceRuntime.canSee(visible, caster.player)
+                        + " hiddenCaster=" + MonsterIntelligenceRuntime.canSee(hidden, caster.player)
+                        + " targetIsCaster=" + (visible.getTarget() == caster.player));
+                facts.put("decision", decision.toString());
+                facts.put("navigation", movementSnapshot(visible));
+                facts.put("runtime", MonsterIntelligenceRuntime.diagnostics(level));
+                BeamReadinessObservation.goals(facts, "goal", visible.goalSelector);
+                BeamReadinessObservation.goals(facts, "target_goal", visible.targetSelector);
+                return facts;
+            });
+            helper.assertTrue(ready,
+                    "Native attention and a fresh visible-caster decision must precede the paid charge within the original bound"
+                            + "; fixtureTick=" + helper.getTick() + " facing=" + facing + " tracking=" + trackingCaster
+                            + " pursuit=" + nativePursuit + " decision=" + decision);
+        }).thenExecute(() -> {
+            double manaBefore = caster.state().MP;
+            HunterAbilityRegistry.cast(caster.player, PowerAbilities.byId("gaster_blaster").name());
+            var constructs = level.getEntitiesOfClass(PowerConstructEntity.class,
+                    caster.player.getBoundingBox().inflate(8), entity -> entity.ownedBy(caster.player)
+                            && entity.kind() == PowerConstructEntity.BLASTER);
+            helper.assertTrue(constructs.size() == 1 && caster.state().MP < manaBefore,
+                    "The real learned native cast creates one blaster and spends native mana");
+            helper.assertTrue(MonsterIntelligenceRuntime.canSee(visible, caster.player)
+                            && MonsterIntelligenceRuntime.canSee(visible, constructs.getFirst())
+                            && !MonsterIntelligenceRuntime.canSee(hidden, caster.player)
+                            && !MonsterIntelligenceRuntime.canSee(hidden, constructs.getFirst()),
+                    "The actual paid source begins inside native attention while opaque terrain hides it from the other observer");
+
+            helper.runAfterDelay(22, () -> {
+                long now = level.getServer().overworld().getGameTime();
+                var settings = MonsterIntelligenceRuntime.settings(level);
+                var visibleMind = MonsterIntelligenceRuntime.mind(visible).orElseThrow();
+                var knowledge = visibleMind.knowledge(caster.player.getUUID(), "gaster_blaster", now, settings);
+                helper.assertTrue(knowledge.isPresent() && knowledge.orElseThrow().directExposures() == 1,
+                        "Ordinary native ticks sense the committed charge once, not once per scanned frame; learned="
+                                + knowledge + " exposures=" + visibleMind.learnedExposures()
+                                + " decision=" + MonsterIntelligenceRuntime.lastDecision(visible)
+                                + " canSeeCaster=" + MonsterIntelligenceRuntime.canSee(visible, caster.player)
+                                + " mob=" + visible.position() + "/" + visible.getYHeadRot() + "/" + visible.getXRot()
+                                + " noAI=" + visible.isNoAi() + " controlled=" + PowerOperations.movementControlled(visible)
+                                + " beamRemoved=" + constructs.getFirst().isRemoved() + " beamAge="
+                                + constructs.getFirst().visualAge() + " caster=" + casterDetails(caster));
+                var hiddenMind = MonsterIntelligenceRuntime.mind(hidden).orElseThrow();
+                helper.assertTrue(hiddenMind.knowledge(caster.player.getUUID(), "gaster_blaster", now, settings).isEmpty(),
+                        "Opaque terrain prevents direct identification of the caster and hidden blaster");
+                helper.assertTrue(constructs.getFirst().visualAge() < constructs.getFirst().chargeTicks(),
+                        "The real charge has not reached its native firing point");
+                constructs.getFirst().discard();
+                helper.startSequence().thenExecuteAfter(12, () -> {
+                    long later = level.getServer().overworld().getGameTime();
+                    var retained = MonsterIntelligenceRuntime.mind(visible).orElseThrow()
+                            .knowledge(caster.player.getUUID(), "gaster_blaster", later, settings).orElseThrow();
+                    helper.assertTrue(retained.directExposures() == 1 && retained.dodges() == 0 && retained.blocks() == 0
+                                    && retained.hits() == 0 && retained.failedCounters() == 0,
+                            "A canceled real charge remains an observation; removal alone cannot teach a successful defense or an impact");
+                }).thenSucceed();
+            });
         });
     }
 
@@ -902,10 +972,14 @@ public final class NativeMonsterIntelligenceGameTests {
     /** Passive first/tail samples; cleanup emits only stored facts after the original test ends. */
     private static final class BeamReadinessObservation {
         private static final int FIRST = 32, TAIL = 8, TAIL_INTERVAL = 10, GOALS = 12, VALUE_CHARS = 512;
+        private final String scope;
         private final java.util.List<java.util.Map<String, ?>> first = new ArrayList<>();
         private final java.util.ArrayDeque<java.util.Map<String, ?>> tail = new java.util.ArrayDeque<>();
         private long polls, lastTick = Long.MIN_VALUE;
         private boolean readinessReached, emitted;
+
+        BeamReadinessObservation() { this("monster_intelligence_beam_precast"); }
+        BeamReadinessObservation(String scope) { this.scope = scope; }
 
         void sample(long tick, boolean ready, java.util.function.Supplier<java.util.Map<String, Object>> read) {
             polls++;
@@ -944,7 +1018,7 @@ public final class NativeMonsterIntelligenceGameTests {
         void emit() {
             if (emitted) return;
             emitted = true;
-            new NativeFailureObservation("monster_intelligence_beam_precast/summary", System.out::println).capture(() ->
+            new NativeFailureObservation(scope + "/summary", System.out::println).capture(() ->
                     java.util.Map.of("polls", polls, "readiness_reached", readinessReached,
                             "first_limit", FIRST, "tail_limit", TAIL, "tail_interval_ticks", TAIL_INTERVAL,
                             "goal_limit_per_selector", GOALS, "value_char_limit", VALUE_CHARS,
@@ -952,11 +1026,11 @@ public final class NativeMonsterIntelligenceGameTests {
                             "scope", "Stored pre-cast observations only; no cleanup world reads or acceptance"));
             int index = 0;
             for (var snapshot : first)
-                new NativeFailureObservation("monster_intelligence_beam_precast/first/" + index++, System.out::println)
+                new NativeFailureObservation(scope + "/first/" + index++, System.out::println)
                         .capture(() -> snapshot);
             index = 0;
             for (var snapshot : tail)
-                new NativeFailureObservation("monster_intelligence_beam_precast/tail/" + index++, System.out::println)
+                new NativeFailureObservation(scope + "/tail/" + index++, System.out::println)
                         .capture(() -> snapshot);
         }
     }

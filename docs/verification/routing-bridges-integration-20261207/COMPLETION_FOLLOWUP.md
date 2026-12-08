@@ -11,7 +11,7 @@ records remain historical evidence. This reconstruction requires its own source,
 compilation and execution records; the earlier 1,525 Python and filtered native
 passes are not attributed to this new source.
 
-## Current hosted failures and their source
+## Original hosted failures and their source
 
 The original parent qualification ran the synthetic merge
 `b4b185f04eebefe301874b751e466ad19f307c13`. On December 8, its original execution
@@ -126,7 +126,34 @@ goals, invulnerability, pulse timing or the finite return budget.
 The parent Destruction assertion combines several conditions without recording
 which failed. Its failure diagnostics now retain the actual values and geometry;
 no three-volley, damage, lease, source-count or timing requirement is relaxed.
-The parent modern metro-transfer failure remains a wider integration issue.
+The parent modern metro-transfer failure is tracked by the integration's own
+fixture correction described below; it still needs its original rendered gate.
+
+## Reconciliation with the advancing integration
+
+Integration head `f808520d71a78893fc4856a44909a51d1a3d573d` added three
+fixture commits after this reconstruction began. The child retains that work:
+scoped physical containment for the native Judgment and Destruction accounting
+fixtures, the expanded Wukong floor that accommodates original root motion, and
+the modern-transit waiting/air-arrival geometry checks. The child keeps its
+stricter HunterLife owner and MCA queue/replacement provenance assertions and
+combines the upstream terrain with its bounded failure diagnostics.
+
+The overlapping Sans changes share one `beforeNativeInput` extension hook. The
+real jump and server/client takeoff observations occur there after viewport
+settling; no duplicate early jump or second hook remains.
+
+The first complete local reconstruction run also exposed a separate perception
+fixture assumption: the active zombie had turned outside its legitimate field
+of view before it observed the one paid blaster charge. The fixture now waits
+for sustained actual facing/visibility, native look requests and a fresh native
+cognition decision identifying the caster. It performs one original paid cast
+only after those facts hold, and verifies the spawned source is visible to the
+exposed observer and hidden from the enclosed observer. No learning callback,
+goal replacement, forced post-setup rotation or cast retry supplies readiness.
+Readiness must occur by tick 45; the original 80-tick test and the 22-then-12-tick
+post-cast assertions remain unchanged. Actual execution must establish whether
+those native prerequisites mature within the original bound.
 
 Fresh source-bound verification belongs in this child PR. Complete same-source
 Powers, original SLR and compatibility receipts, the ten supplemental Aura cases,

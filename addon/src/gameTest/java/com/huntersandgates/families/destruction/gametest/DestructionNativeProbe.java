@@ -17,9 +17,25 @@ public final class DestructionNativeProbe implements FamilyGameTestProbe {
     public boolean supports(PowerCatalog.Ability ability) {
         return ability.id().equals("monarch_destruction_breath") || ability.id().equals("monarch_destruction_manifestation");
     }
+    private final java.util.Map<java.util.UUID, java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>> terrain = new java.util.HashMap<>();
+    public void beforeCast(Context context) {
+        if (!context.npc() || !context.ability().id().endsWith("breath")) return;
+        // Preserve the original clear firing lane and real hurt immunity. Bound
+        // incidental native approach with physical, non-occluding test terrain;
+        // do not alter AI, target intent, resources or source timing.
+        var at = context.actor().blockPosition();
+        var blocks = terrain.computeIfAbsent(context.actor().getUUID(), ignored -> new java.util.LinkedHashMap<>());
+        blocks.putIfAbsent(at, context.helper().getLevel().getBlockState(at));
+        context.helper().getLevel().setBlockAndUpdate(at, net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState());
+    }
+    public void cleanup(Context context) {
+        var blocks = terrain.remove(context.actor().getUUID());
+        if (blocks != null) blocks.forEach((at, state) -> context.helper().getLevel().setBlockAndUpdate(at, state));
+    }
     public Object capture(Context context) { return context.target().getHealth(); }
     public int maximumObservationTicks(PowerCatalog.Ability ability) { return ability.id().endsWith("breath") ? 70 : 65; }
     public void verify(Context context, Object before) {
+        cleanup(context);
         if (context.ability().id().endsWith("breath")) {
             var sources = context.helper().getLevel().getEntitiesOfClass(DestructionBreath.class, context.actor().getBoundingBox().inflate(30),
                     source -> source.ownedBy(context.actor()) && source.sourceAbility().equals(context.ability().id()));

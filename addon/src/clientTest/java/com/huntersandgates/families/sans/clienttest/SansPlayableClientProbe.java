@@ -26,7 +26,7 @@ public final class SansPlayableClientProbe implements FamilyClientProbe {
             return Map.copyOf(detail);
         });
     }
-    public void beforeInput(Host host,PowerCatalog.Ability ability){
+    public void beforeNativeInput(Host host,PowerCatalog.Ability ability){
         if(!ability.id().equals("sans_soul_levitation"))return;
         // Complete the ordinary gallery camera settling before this real jump.
         // An earlier takeoff observation can expire while the viewport is prepared.

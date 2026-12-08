@@ -44,8 +44,15 @@ public final class NativeAirArrivalPreview {
      * Read the original native route, including its real connector into service,
      * rather than steering toward an aircraft which is about to enter its depot. */
     public static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot) {
-        if(vehicle==null||depot==null||route==null||platform==0||!vehicle.isValid()||!vehicle.isMoving()
-                ||vehicle.getTransportMode()!=TransportMode.AIRPLANE||route.getRoutePlatforms().isEmpty()
+        return servesNextStop(vehicle, platform, route, depot, TransportMode.AIRPLANE);
+    }
+    public static boolean trainServesNextStop(Vehicle vehicle,long platform,Route route,Depot depot) {
+        return servesNextStop(vehicle, platform, route, depot, TransportMode.TRAIN);
+    }
+    private static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot,TransportMode mode) {
+        if(vehicle==null||depot==null||route==null||platform==0||!vehicle.isValid()
+                ||mode==TransportMode.AIRPLANE&&!vehicle.isMoving()
+                ||vehicle.getTransportMode()!=mode||route.getRoutePlatforms().isEmpty()
                 ||vehicle.vehicleExtraData.getDepotId()!=depot.getId())return false;
         double progress=Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
         if(!Double.isFinite(progress))return false;
@@ -72,11 +79,19 @@ public final class NativeAirArrivalPreview {
         }catch(Throwable changed){throw new IllegalStateException("Cannot read pinned native stop/departure identity",changed);}
     }
     public static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target) {
-        if (vehicle.getTransportMode() != TransportMode.AIRPLANE || !vehicle.isValid() || !vehicle.isMoving()) return null;
+        return read(vehicle, target, TransportMode.AIRPLANE, "a320");
+    }
+    /** Setup guidance for the exact one-car train. Actual doors and native boarding remain authoritative. */
+    public static Reading readTrain(Vehicle vehicle, org.mtr.core.data.Platform target) {
+        return read(vehicle, target, TransportMode.TRAIN, "light_rail_3r_rht");
+    }
+    private static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target, TransportMode mode, String model) {
+        if (vehicle.getTransportMode() != mode || !vehicle.isValid()
+                ||mode==TransportMode.AIRPLANE&&!vehicle.isMoving()) return null;
         var extra = vehicle.vehicleExtraData;
-        if (extra.immutableVehicleCars.size() != 1 || !extra.immutableVehicleCars.getFirst().getVehicleId().equals("a320")) return null;
+        if (extra.immutableVehicleCars.size() != 1 || !extra.immutableVehicleCars.getFirst().getVehicleId().equals(model)) return null;
         double progress = Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
-        if(target==null||target.getId()==0||target.getTransportMode()!=TransportMode.AIRPLANE)return null;
+        if(target==null||target.getId()==0||target.getTransportMode()!=mode)return null;
         // MTR's private getPathStoppingPoint can advance its stop cursor and,
         // on a depot connector, names the later operating stop rather than the
         // first pickup. Never call it for observation. Locate the requested

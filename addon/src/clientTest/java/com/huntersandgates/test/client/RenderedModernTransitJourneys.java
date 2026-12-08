@@ -148,6 +148,8 @@ public final class RenderedModernTransitJourneys {
         UUID railRecoveryPlayer;
         CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
         NativeAirArrivalPreview.Reading approachReading;
+        NativeAirArrivalPreview.Reading railSetupReading;
+        Vec3 railSetupPlatform;
         long approachRequestedAt, approachPlannedAt;
         Vec3 approachDoor;
         List<Vec3> approachPath=List.of();
@@ -306,6 +308,23 @@ public final class RenderedModernTransitJourneys {
         });
         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
+        if (ride.filter.equals("TRAIN") || ride.filter.equals("METRO")) {
+            h.serverAction("observe original planned train arrival for "+ride.name,p->{
+                var leg=ride.legs.getFirst();
+                var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
+                var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
+                leg.railSetupReading=MtrJourneyServer.fleet(simulator,plan).values().stream()
+                        .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN
+                                &&NativeAirArrivalPreview.trainServesNextStop(v,leg.originPlatform,simulator.routeIdMap.get(leg.nativeRoute),
+                                        simulator.depotIdMap.get(v.vehicleExtraData.getDepotId())))
+                        .map(v->NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform)))
+                        .filter(Objects::nonNull)
+                        .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
+                                .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);
+                require(leg.railSetupReading!=null,"No original next-stop train geometry is available for initial platform setup");
+            });
+            h.action("select existing native door-side platform for "+ride.name,()->selectRailSetupPlatform(ride));
+        }
         h.serverAction("approach the generated "+ride.name+" origin platform",p->{
             require(!inJourney,"Fixture cannot relocate a passenger during a journey");var stop=ride.legs.getFirst().origin;
             // A native parked/departing AIR body can overlap the stair-top pad.
@@ -346,6 +365,14 @@ public final class RenderedModernTransitJourneys {
                 viewpoint=Vec3.atBottomCenterOf(waiting.getFirst());
                 h.receipt(ride.name+"_air_waiting_pose",Map.of("setup_only",true,"stairs",point(viewpoint),
                         "boarding_pad",point(Vec3.atBottomCenterOf(stop.boarding())),"support","minecraft:smooth_stone"));
+            } else if (ride.legs.getFirst().railSetupPlatform!=null) {
+                viewpoint=ride.legs.getFirst().railSetupPlatform;
+                var floor=BlockPos.containing(viewpoint.add(0,-.01,0));
+                require(p.serverLevel().hasChunkAt(floor)
+                                &&p.serverLevel().getBlockState(floor).getBlock() instanceof org.mtr.block.PlatformHelper
+                                &&Math.abs(viewpoint.y-Vec3.atBottomCenterOf(stop.boarding()).y)<.02
+                                &&viewpoint.distanceToSqr(Vec3.atBottomCenterOf(stop.boarding()))<16*16,
+                        "The planned native door-side setup must remain on the original loaded platform height");
             } else viewpoint=Vec3.atBottomCenterOf(stop.boarding());
             p.setGameMode(GameType.SURVIVAL);
             require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
@@ -366,6 +393,47 @@ public final class RenderedModernTransitJourneys {
             if(boundedNativeWait(ride))h.nativeWaitEvidence(ride.name,Map.of());
         });
         h.action("restore normal camera after "+ride.name,()->{stopWalking();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});
+    }
+
+    /** Choose only an existing physical platform before the independent journey.
+     * The original fixed +3 marker can be across the tracks from a one-sided
+     * native consist. This reads its immutable native next-stop pose; it does
+     * not move a train, mount a passenger, advance a clock or request a chunk. */
+    private void selectRailSetupPlatform(Ride ride){
+        var leg=ride.legs.getFirst();var reading=leg.railSetupReading;var candidates=new ArrayList<Vec3>();
+        require(mc.player!=null&&mc.level!=null&&reading!=null,"The original train setup observation is present");
+        for(int index=0;index<reading.cars().size();index++){
+            var car=reading.cars().get(index);var positions=new ObjectArrayList<PositionAndRotation>();int sign=reading.reversed()?-1:1;
+            for(var bogie:car.bogies()){
+                var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                positions.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));
+            }
+            var pose=new PositionAndRotation(positions,car.definition(),false);final int carIndex=index;
+            CustomResourceLoader.getVehicleById(org.mtr.core.data.TransportMode.TRAIN,car.definition().getVehicleId(),resource->{
+                var model=resource.left();if(!model.getId().equals(car.definition().getVehicleId()))return;
+                var cache=model.getCachedVehicleResource(carIndex,reading.cars().size());if(cache==null)return;
+                for(var box:cache.doorways){
+                    var local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
+                    var door=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                    var at=BlockPos.containing(door).below();
+                    for(int x=at.getX()-2;x<=at.getX()+2;x++)for(int z=at.getZ()-2;z<=at.getZ()+2;z++){
+                        var floor=new BlockPos(x,at.getY(),z);if(!mc.level.hasChunkAt(floor))continue;
+                        var state=mc.level.getBlockState(floor);if(!(state.getBlock() instanceof org.mtr.block.PlatformHelper))continue;
+                        var shape=state.getCollisionShape(mc.level,floor);if(shape.isEmpty())continue;
+                        var feet=new Vec3(x+.5,floor.getY()+shape.max(net.minecraft.core.Direction.Axis.Y),z+.5);
+                        if(Math.abs(feet.y-door.y)<.65&&feet.distanceToSqr(door)<1.8*1.8
+                                &&BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,feet,mc.player.getBbWidth(),mc.player.getBbHeight()))
+                            candidates.add(feet);
+                    }
+                }
+            });
+        }
+        leg.railSetupPlatform=candidates.stream().min(Comparator.comparingDouble(v->v.distanceToSqr(Vec3.atBottomCenterOf(leg.origin.boarding())))).orElse(null);
+        require(leg.railSetupPlatform!=null,"No existing loaded platform supports the original native next-stop door side");
+        h.receipt(ride.name+"_rail_waiting_pose",Map.of("setup_only",true,"policy","original_next_stop_door_side_v1",
+                "platform",point(leg.railSetupPlatform),"native_vehicle",Long.toString(reading.vehicle()),
+                "native_model",reading.cars().getFirst().definition().getVehicleId(),"remaining_native_distance",reading.remaining(),
+                "boarding_asserted",false));
     }
 
     private void appendLeg(Ride ride,int index){

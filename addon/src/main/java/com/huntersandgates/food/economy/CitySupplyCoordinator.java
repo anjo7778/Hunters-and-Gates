@@ -51,7 +51,9 @@ public final class CitySupplyCoordinator {
                 ||authority!=FoodSupplyAuthority.FINITE_DELIVERY_ONLY||!commissioned)return blocked();
         var receipt=receipt(manifest);
         var diskCity=savedCity.orElse(null);
-        if(diskCity==null||!city.infrastructureFingerprint().equals(diskCity.infrastructureFingerprint()))return blocked();
+        if(diskCity==null||!city.infrastructureFingerprint().equals(diskCity.infrastructureFingerprint())
+                ||!city.hasFiniteFoodSupplier(manifest.destination(),manifest.source())
+                ||!diskCity.hasFiniteFoodSupplier(manifest.destination(),manifest.source()))return blocked();
         var decision=CitySupplyRecovery.next(new CitySupplyRecovery.Evidence(food.citySupplyEvidence(manifest),
                 savedSource,receiverEvidence(city,receipt),receiverEvidence(diskCity,receipt),
                 food.canAcknowledgeCitySupply(manifest),city.quoteFoodIntake(receipt,authority)==FoodIntakeResult.ACCEPTED));

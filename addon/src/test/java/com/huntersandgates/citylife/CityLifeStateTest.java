@@ -64,6 +64,46 @@ final class CityLifeStateTest {
         assertEquals(-1,state.pressSupplyQuote(shop,Good.BREAD,false,false));
         assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
     }
+    @Test void savedFiniteSupplierCannotFallBackOrRebindAfterReopen(){
+        var state=populated();String shop="f/0/0/shop/0",workshop="f/0/0/workshop/0";
+        state.registerFacility(workshop,"WORKSHOP",0,0,"Workshop");
+        var business=state.business(shop);var original=business.stock();
+        long money=state.totalGold(),cash=business.cash();
+        assertFalse(state.bindFiniteFoodSupplier(workshop,"warehouse:north"));
+        assertFalse(state.bindFiniteFoodSupplier(shop,shop));
+        assertTrue(state.bindFiniteFoodSupplier(shop,"warehouse:north"));
+        assertTrue(state.bindFiniteFoodSupplier(shop,"warehouse:north"));
+        assertFalse(state.bindFiniteFoodSupplier(shop,"warehouse:other"));
+        assertEquals(original,business.stock());assertEquals(cash,business.cash());
+        assertEquals(money,state.totalGold());
+        var saved=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(saved.hasFiniteFoodSupplier(shop,"warehouse:north"));
+        assertFalse(saved.hasFiniteFoodSupplier(shop,"warehouse:other"));
+        var before=saved.business(shop).stock();
+        // The ordinary scheduler still calls the legacy overload: the saved
+        // enrollment, not a runtime argument or supplier health, owns it.
+        assertTrue(saved.restock(shop,10));
+        for(var good:Good.values())if(good.foodSupply())
+            assertEquals(before.get(good),saved.business(shop).stock().get(good));
+        assertEquals(8,saved.business(shop).stock().get(Good.PRESS_PAPER));
+        assertEquals(money,saved.totalGold());
+        var wrong=new FoodIntakeReceipt(1,"warehouse:other",shop,Good.BREAD,5,15);
+        var right=new FoodIntakeReceipt(1,"warehouse:north",shop,Good.BREAD,5,15);
+        var unchanged=CityLifeCodec.encode(saved);
+        assertEquals(FoodIntakeResult.REJECTED,saved.settleFoodIntake(wrong,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(unchanged,CityLifeCodec.encode(saved));
+        assertEquals(FoodIntakeResult.ACCEPTED,saved.settleFoodIntake(right,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(before.get(Good.BREAD)+5,saved.business(shop).stock().get(Good.BREAD));
+        var after=CityLifeCodec.decode(CityLifeCodec.encode(saved));
+        assertTrue(after.hasFiniteFoodSupplier(shop,"warehouse:north"));
+        assertFalse(after.bindFiniteFoodSupplier(shop,"warehouse:other"));
+        assertEquals(FoodIntakeResult.ALREADY_ACCEPTED,after.settleFoodIntake(right,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        var malformed=JsonParser.parseString(CityLifeCodec.encode(after)).getAsJsonObject();
+        for(var raw:malformed.getAsJsonArray("businesses"))if(raw.getAsJsonObject().get("facility").getAsString().equals(shop))
+            raw.getAsJsonObject().addProperty("finiteFoodSupplier","warehouse:other");
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(malformed.toString()));
+    }
+
     @Test void finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt(){
         var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0",workshop="f/0/0/workshop/0";
         state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");

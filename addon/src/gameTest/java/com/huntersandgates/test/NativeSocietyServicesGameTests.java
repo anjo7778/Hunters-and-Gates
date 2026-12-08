@@ -125,6 +125,7 @@ public final class NativeSocietyServicesGameTests {
             var nativeOwner=new HunterSocietySavedData();var carrier=(SocietyServicesCarrier)(Object)nativeOwner;
             var state=new SocietyServicesState();carrier.hg$setServices(state);
             var city=state.cityLife();city.bind("a".repeat(64));city.registerFacility(store,"SHOP",0,0,"Market");
+            helper.assertTrue(city.bindFiniteFoodSupplier(store,"warehouse"),"Declared finite enrollment belongs to the actual city owner");
             var storage=new net.minecraft.world.level.storage.DimensionDataStorage(directory.toFile(),
                     net.minecraft.util.datafix.DataFixers.getDataFixer(),registries);
             storage.set(com.huntersandgates.food.FoodSavedData.NAME,foodOwner);

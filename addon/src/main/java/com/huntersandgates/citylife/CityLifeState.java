@@ -166,6 +166,7 @@ public final class CityLifeState {
         final Map<Good,Integer> stock=new LinkedHashMap<>();
         long lastRestockCycle=-1;
         FoodIntakeReceipt lastFoodIntake;
+        String finiteFoodSupplier;
         long totalSales, totalWages;
         Business(String facility, int country, Job job, long cash) {
             this.facility = key(facility); geography(country, 0); this.country = country;
@@ -180,6 +181,7 @@ public final class CityLifeState {
         public long totalWages() { return totalWages; }
         public Map<Good,Integer> stock(){return Map.copyOf(stock);}
         public FoodIntakeReceipt lastFoodIntake(){return lastFoodIntake;}
+        public String finiteFoodSupplier(){return finiteFoodSupplier;}
     }
     public static final class Incident {
         final UUID id;
@@ -487,10 +489,25 @@ public final class CityLifeState {
                 || c.job == Job.STUDENT || c.job == Job.RETIRED) return false;
         c.workplace = business; c.job = b.job; b.employees.add(id); changed(); return true;
     }
-    /** The combined-source food owner must explicitly choose finite delivery
-     * for a bound destination, including while its supplier is unavailable.
-     * It is not a saved migration flag or a player-controlled option. */
     public enum FoodSupplyAuthority { LEGACY_ABSTRACT, FINITE_DELIVERY_ONLY }
+    /** Trusted server enrollment only after physical mapping and supplier
+     * admission. Retains existing stock and accounts. Binding is deliberately
+     * one-way: an outage, absent supplier or restart must not restore abstract
+     * food generation. A separate qualified migration is needed to rebind. */
+    public boolean bindFiniteFoodSupplier(String facility,String supplier){
+        var b=businesses.get(facility);var p=properties.get(facility);
+        if(b==null||p==null||b.country!=p.country||infrastructureFingerprint.isEmpty()
+                ||supplier==null||supplier.isBlank()||supplier.length()>128||supplier.chars().anyMatch(c->c<32)
+                ||supplier.equals(facility)||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind))return false;
+        if(b.finiteFoodSupplier!=null)return b.finiteFoodSupplier.equals(supplier);
+        if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(facility)
+                ||b.lastFoodIntake!=null&&!supplier.equals(b.lastFoodIntake.source()))return false;
+        b.finiteFoodSupplier=supplier;changed();return true;
+    }
+    public boolean hasFiniteFoodSupplier(String facility,String supplier){
+        var b=businesses.get(facility);
+        return b!=null&&supplier!=null&&supplier.equals(b.finiteFoodSupplier);
+    }
     private static final int SUPPLY_TARGET=32,SUPPLY_BATCH=8;
     private static int supplyDeficit(Business business,Good good){
         return Math.min(SUPPLY_BATCH,Math.max(0,SUPPLY_TARGET-business.stock.getOrDefault(good,0)));
@@ -529,7 +546,8 @@ public final class CityLifeState {
     public FoodIntakeResult quoteFoodIntake(FoodIntakeReceipt receipt,FoodSupplyAuthority authority){
         if(receipt==null||authority!=FoodSupplyAuthority.FINITE_DELIVERY_ONLY)return FoodIntakeResult.REJECTED;
         Business b=businesses.get(receipt.destination());Property p=properties.get(receipt.destination());
-        if(b==null||p==null||b.country!=p.country||!receipt.good().admitted(p.kind))return FoodIntakeResult.REJECTED;
+        if(b==null||p==null||b.country!=p.country||!receipt.good().admitted(p.kind)
+                ||b.finiteFoodSupplier!=null&&!b.finiteFoodSupplier.equals(receipt.source()))return FoodIntakeResult.REJECTED;
         var previous=b.lastFoodIntake;
         if(previous!=null){
             if(previous.equals(receipt))return FoodIntakeResult.ALREADY_ACCEPTED;
@@ -566,7 +584,8 @@ public final class CityLifeState {
                 ||(!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
-            if(!good.admitted(p.kind)||authority==FoodSupplyAuthority.FINITE_DELIVERY_ONLY&&good.foodSupply())continue;
+            if(!good.admitted(p.kind)||good.foodSupply()
+                    &&(b.finiteFoodSupplier!=null||authority==FoodSupplyAuthority.FINITE_DELIVERY_ONLY))continue;
             int units=(int)Math.min(supplyDeficit(b,good),b.cash/good.supplierPrice());
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;
             b.cash-=price;publicFunds.put(b.country,publicBalance(b.country)+price);b.stock.put(good,b.stock.getOrDefault(good,0)+units);supplied=true;

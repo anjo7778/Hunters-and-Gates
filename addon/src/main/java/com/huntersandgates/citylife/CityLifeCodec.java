@@ -109,12 +109,13 @@ public final class CityLifeCodec {
             put(s.civilians,c.id,c);
         }
         for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
-            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
+            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake","finiteFoodSupplier"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
             Business b = new Business(text(row,"facility",128,false),integer(row,"country",0,31),enumeration(row,"job",Job.class),number(row,"cash",0,CityLifeState.MAX_MONEY));
             for (JsonElement id : array(row,"employees",8)) if (!b.employees.add(uuid(id))) throw invalid();
             JsonObject stock=object(row.get("stock"));if(stock.size()>Good.values().length)throw invalid();
             for(String key:stock.keySet())b.stock.put(Good.valueOf(key),integer(stock,key,0,64));
             b.lastRestockCycle=number(row,"lastRestockCycle",-1,Long.MAX_VALUE);
+            if(row.has("finiteFoodSupplier"))b.finiteFoodSupplier=text(row,"finiteFoodSupplier",128,false);
             if(row.has("lastFoodIntake")){
                 var receipt=object(row.get("lastFoodIntake"));fields(receipt,"shipmentSequence","source","destination","good","quantity","payment");
                 b.lastFoodIntake=new FoodIntakeReceipt(number(receipt,"shipmentSequence",1,Long.MAX_VALUE),
@@ -215,6 +216,9 @@ public final class CityLifeCodec {
             Property facility = s.properties.get(b.facility);
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
             if(b.stock.keySet().stream().anyMatch(good->!good.admitted(facility.kind)))throw invalid();
+            if(b.finiteFoodSupplier!=null&&(s.infrastructureFingerprint.isEmpty()
+                    ||b.finiteFoodSupplier.equals(b.facility)||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind)
+                    ||b.lastFoodIntake!=null&&!b.finiteFoodSupplier.equals(b.lastFoodIntake.source())))throw invalid();
             if(b.lastFoodIntake!=null){
                 var receipt=b.lastFoodIntake;
                 if(!receipt.destination().equals(b.facility)||!receipt.good().admitted(facility.kind)

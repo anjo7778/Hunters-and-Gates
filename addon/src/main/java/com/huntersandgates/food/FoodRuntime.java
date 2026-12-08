@@ -292,6 +292,7 @@ public final class FoodRuntime {
             var plan=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElse(null);
             var source=saved.economy.business(manifest.source());var sourceSite=site(saved,manifest.source());
             if(city==null||plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint())
+                    ||!city.hasFiniteFoodSupplier(manifest.destination(),manifest.source())
                     ||source==null||sourceSite==null||!source.open()||!source.position().equals(position(level,sourceSite.counter()))
                     ||!workAllowed(source))return null;
             var worker=saved.economy.citizen(shipment.courier());

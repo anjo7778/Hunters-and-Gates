@@ -21,6 +21,7 @@ final class CitySupplyCoordinatorTest {
         food.assignWorker(driver,"warehouse",FoodEconomy.WorkerRole.DRIVER,0,0);
         food.importStock("warehouse",ITEM,10);food.tick(0,128,FoodEconomy.UNLOADED);
         var city=new CityLifeState();city.bind("a".repeat(64));city.registerFacility(STORE,"SHOP",0,0,"Market");
+        assertTrue(city.bindFiniteFoodSupplier(STORE,"warehouse"));
         var manifest=food.requestCitySupply("warehouse",STORE,new FoodEconomy.Position(POS.dimension(),10,64,0),ITEM,5,100);
         assertNotNull(manifest);
         var gate=new FoodEconomy.WorkGate(){
@@ -82,6 +83,12 @@ final class CitySupplyCoordinatorTest {
                 Optional.of(copy(city)),CityLifeState.FoodSupplyAuthority.LEGACY_ABSTRACT,true).decision());
         assertEquals(BLOCKED,CitySupplyCoordinator.step(food,city,manifest,saved.citySupplyEvidence(manifest),
                 Optional.of(copy(city)),FINITE,false).decision());
+        var unbound=new CityLifeState();unbound.bind("a".repeat(64));unbound.registerFacility(STORE,"SHOP",0,0,"Unbound store");
+        assertEquals(BLOCKED,CitySupplyCoordinator.step(food,city,manifest,saved.citySupplyEvidence(manifest),
+                Optional.of(unbound),FINITE,true).decision());
+        assertTrue(unbound.bindFiniteFoodSupplier(STORE,"different-warehouse"));
+        assertEquals(BLOCKED,CitySupplyCoordinator.step(food,city,manifest,saved.citySupplyEvidence(manifest),
+                Optional.of(unbound),FINITE,true).decision());
         var wrong=new CityLifeState();wrong.bind("b".repeat(64));wrong.registerFacility(STORE,"SHOP",0,0,"Foreign city");
         assertEquals(BLOCKED,CitySupplyCoordinator.step(food,city,manifest,saved.citySupplyEvidence(manifest),
                 Optional.of(wrong),FINITE,true).decision());

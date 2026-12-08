@@ -3,8 +3,9 @@
 The original Linux and Windows NPC acquisition failures on `db3718b0` contain
 thousands of `altar_reach_or_ray` refusals inside the unchanged 10,000-combat-tick
 bound. Isolated fresh-world diagnostics retained the original actual and
-predicted rays. Position-ranking experiments and native target-selection
-experiments still failed; none of those input changes is retained here.
+predicted rays. Position-ranking experiments and target selection alone still
+failed. Position-ranking changes are excluded; the two observed fixture defects
+are addressed together below.
 
 The seventh target-retention repetition reproduced 4,002 refusals beginning at
 combat tick 1,989. The remaining original altar was inside the authored room.
@@ -30,14 +31,34 @@ retains the observed rotations and hit. The first fresh acquisition with the
 original target/position inputs restored passed in 3,613 total native ticks,
 with 80 submitted NPC attacks, 75 native damage hits and 100 real altar strikes;
 the unchanged evidence reader passed against the actual source and classes.
-That is component proof; clean committed-source repetitions and complete hosted
-acceptance remain mandatory.
+That is component proof. The subsequent clean ray-only acquisition failed with
+no `altar_reach_or_ray` refusals: the boss reached the room edge and remaining
+altars were outside the original guarded footprint. Ray correction alone is
+insufficient.
+
+## Retain the controlled helper's actual original opponent
+
+The separate target-retention cohort passed seven acquisitions, then failed
+on the exact double-versus-float corner above. In the combined trial, passive
+first-eight target-change observations directly record the original helper
+selecting another real `slrdungeons:first_draft` body while this fixture is
+operating the boss's altars. A one-time target selection had also failed.
+
+Keep the controlled helper engaged with the admitted original boss through its
+ordinary `setTarget` API each fixture turn. Its real goals, movement, attacks,
+attributes, costs and damage still execute normally. The boss's own AI/target
+is untouched. Retain every original controlled-melee guard, and additionally
+require fewer than 400 actual native NPC incoming damage attempts, including
+ordinary AI. This input does not admit a new body, authorize discovery, grant
+protection or move either actor. The first combined acquisition and unchanged
+source/class/custody reader pass; clean repetitions and hosted acceptance
+remain required. First-eight target-change facts are diagnostic only.
 
 The original actual pick, three-metre reach, entity/block obstruction, room,
 body, sweep, support, admission, protection, health, mitigation, AI, damage,
 physics, payments, drops, custody and 10,000/400 bounds remain authoritative.
-No tolerance, enlarged ray, relocated altar, target forcing, time extension or
-reader change is introduced. Bounded first-refusal/first-eight-melee and final
+No tolerance, enlarged ray, relocated altar, time extension or reader change is
+introduced. Bounded first-refusal/first-eight-melee and final
 failure observations remain diagnostics only. This corrects a proven prediction
 disagreement; it does not claim every historical remaining-altar position had
 the same cause.

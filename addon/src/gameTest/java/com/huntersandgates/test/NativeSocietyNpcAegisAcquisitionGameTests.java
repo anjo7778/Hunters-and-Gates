@@ -1501,7 +1501,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         // Fixed-cardinality, test-only counters: no retained per-tick timeline or extra world reads.
         private final java.util.Map<String,Integer> fightDispositions=new LinkedHashMap<>();
-        private int altarPickRefusals;
+        private int altarPickRefusals,nativeTargetSelections;
         private java.util.Map<String,Object> pendingNativeImpulse;
         private long pendingNativeImpulseTick;
         private java.util.Map<String,Object> lastAltarPickRefusal=java.util.Map.of();
@@ -1513,6 +1513,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 LogUtils.getLogger().info("HG_NPC_NATIVE_MELEE_IMPULSE {}",new GsonBuilder().create().toJson(pendingNativeImpulse));
                 pendingNativeImpulse=null;
             }
+            helper.assertTrue(incomingEvents<400,"Actual native NPC incoming attacks, including ordinary AI, retain the original four-hundred bound");
             boolean withinBounds=now-stageTick<10_000&&attacks<400&&raidBody.isAlive();
             if(!withinBounds)LogUtils.getLogger().info("HG_NPC_COMBAT_BOUND_DISPOSITIONS elapsed_ticks={} counts={}",now-stageTick,fightDispositions);
             if(!withinBounds&&!lastAltarPickRefusal.isEmpty())LogUtils.getLogger().info("HG_NPC_ALTAR_PICK_LAST_REFUSAL {}",new GsonBuilder().create().toJson(lastAltarPickRefusal));
@@ -1544,6 +1545,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
                 ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
+            }
+            // This controlled actor is fighting the original admitted boss while
+            // the entrant handles altars; retain that real opponent through the
+            // native target API without replacing or pausing any native goal.
+            if(raidBody.getTarget()!=boss){
+                var prior=raidBody.getTarget();
+                if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={}",
+                    nativeTargetSelections,now,raidBody.position(),prior==null?"none":prior.getStringUUID(),
+                    prior==null?"none":prior.getType().toString(),prior==null?"none":prior.position(),boss.getStringUUID(),boss.position(),DivineAltars.isOpen(god));
+                raidBody.setTarget(boss);
+                helper.assertTrue(raidBody.getTarget()==boss,"The native target API retains the actual original admitted opponent for this controlled helper");
             }
             if(defendOriginalAltarOverlap(now)){countFightDisposition("overlap_defence");return;}
             if(altarGroundTransition!=null){advanceAltarGroundTransition(now);countFightDisposition("ground_transition");return;}

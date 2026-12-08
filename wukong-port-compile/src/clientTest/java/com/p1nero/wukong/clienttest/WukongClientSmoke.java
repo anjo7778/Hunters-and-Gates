@@ -114,7 +114,10 @@ public final class WukongClientSmoke {
         await("real integrated player joined",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.getSingleplayerServer()!=null);
         action("remember actual client actor",()->owner=mc.player.getUUID());
         server("prepare survival native staff and stationary damage target",p->{
-            for(int x=-16;x<=16;x++)for(int z=-16;z<=16;z++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,80,z),Blocks.STONE.defaultBlockState());
+            // Preserve the complete original root motion: a pillar chain can leave
+            // the old 33-block floor before its final native input. No mid-combo
+            // relocation, motion override, combo reset or permission bypass.
+            for(int x=-48;x<=48;x++)for(int z=-48;z<=48;z++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,80,z),Blocks.STONE.defaultBlockState());
             p.teleportTo(.5,81,.5);p.setYRot(0);p.setXRot(0);p.setYHeadRot(0);p.getFoodData().setFoodLevel(20);
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);patch.getSkill(SkillSlots.DODGE).setSkill(EpicFightSkills.ROLL.get());
             patch.toEpicFightMode(true);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(WukongItems.JIN_GU_BANG.get()));p.containerMenu.broadcastChanges();

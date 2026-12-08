@@ -165,13 +165,19 @@ public final class NativeSocietyMonarchLineageGameTests {
             scene.setup();
             var ability = scene.ability("monarch_judgment_domain");
             scene.qualify(ability);
+            // Bound this accounting fixture with real non-occluding terrain so
+            // autonomous melee cannot keep the verdict victim in hurt immunity.
+            // AI, actual damage and the original hurt window remain enabled.
+            scene.inside = scene.fixture.hunter.position().add(0, 0, 5);
+            scene.fixture.target.teleportTo(scene.inside.x, scene.inside.y, scene.inside.z);
+            scene.judgmentTerrain();
             var ally = EntityType.WOLF.create(helper.getLevel());
             helper.assertTrue(ally != null, "A real native allied companion can be created");
             ally.setOwnerUUID(scene.fixture.hunter.getUUID());
             ally.setTame(true, false);
             ally.setNoAi(true);
             ally.setNoGravity(true);
-            ally.setPos(scene.fixture.hunter.position().add(.8, 0, 2));
+            ally.setPos(scene.fixture.hunter.position().add(.8, 0, 4));
             ally.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
             ally.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
             ally.setHealth(1024);
@@ -232,6 +238,7 @@ public final class NativeSocietyMonarchLineageGameTests {
         final PowerPolicy original;
         final Set<ChunkPos> forced = new HashSet<>();
         final java.util.List<LivingEntity> extras = new java.util.ArrayList<>();
+        final java.util.Map<BlockPos, net.minecraft.world.level.block.state.BlockState> judgmentBlocks = new java.util.LinkedHashMap<>();
         ManagedFamilyFixture fixture;
         Vec3 inside;
         MonarchJudgmentDomain judgmentSource;
@@ -271,6 +278,13 @@ public final class NativeSocietyMonarchLineageGameTests {
             for (var position : java.util.List.of(fixture.hunter.position(), inside, fixture.hunter.position().add(0, 0, 12), fixture.hunter.position().add(0, 0, -4))) {
                 var chunk = new ChunkPos(BlockPos.containing(position));
                 if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) { helper.getLevel().setChunkForced(chunk.x, chunk.z, true); forced.add(chunk); }
+            }
+        }
+        void judgmentTerrain() {
+            var feet = BlockPos.containing(fixture.hunter.position());
+            for (var at : java.util.List.of(feet, feet.above())) {
+                judgmentBlocks.put(at, helper.getLevel().getBlockState(at));
+                helper.getLevel().setBlockAndUpdate(at, net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState());
             }
         }
         void qualify(PowerCatalog.Ability ability) {
@@ -577,6 +591,8 @@ public final class NativeSocietyMonarchLineageGameTests {
             closeEvolutionObservation();
             try { if (fixture != null) fixture.close(); extras.forEach(LivingEntity::discard); }
             finally {
+                judgmentBlocks.forEach((at, state) -> helper.getLevel().setBlockAndUpdate(at, state));
+                judgmentBlocks.clear();
                 for (var chunk : forced) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
                 policy(original);
             }

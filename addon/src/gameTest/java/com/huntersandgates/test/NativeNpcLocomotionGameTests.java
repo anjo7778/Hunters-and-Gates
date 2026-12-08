@@ -71,7 +71,6 @@ public final class NativeNpcLocomotionGameTests {
     public static void npcLocomotionAdmitsRealHumansWithoutReplacingNativeOwners(GameTestHelper helper) {
         for (String id : List.of("hunter", "secretary")) {
             Mob human = createHuman(helper, id, new BlockPos(3, 2, 3));
-            var before = Owners.capture(human);
             helper.assertTrue(human.isNoAi() == id.equals("secretary"),
                     "The actual Hunter starts with AI enabled; the native service secretary is deliberately stationary");
             helper.assertTrue(helper.getLevel().addFreshEntity(human), "The actual native " + id + " joins the world");
@@ -85,7 +84,11 @@ public final class NativeNpcLocomotionGameTests {
                             && patch.getAnimator().getLivingAnimation(LivingMotions.WALK, null) == Animations.BIPED_WALK
                             && patch.getAnimator().getLivingAnimation(LivingMotions.RUN, null) == Animations.BIPED_RUN,
                     "Idle, walking and running resolve to the pinned Epic Fight animation assets");
-            before.assertRetained(helper, human);
+            // Capture the initialized native owners after world admission.
+            // Other installed native mods may legitimately add goals in their
+            // join listeners; the presentation callback below must preserve
+            // those exact objects as well as SLR's original ones.
+            var before = Owners.capture(human);
 
             // SLR's actual EntityLoadedLevelPresetProcedure legitimately assigns a
             // random native Level, scales several attributes and refills health on
@@ -245,21 +248,43 @@ public final class NativeNpcLocomotionGameTests {
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
     public static void npcLocomotionDoesNotConvertUnreviewedCreatureRigs(GameTestHelper helper) {
+        var queuedVillagers = new java.util.ArrayList<Mob>();
+        var replacements = new java.util.ArrayList<Mob>();
+        cleanup(helper, () -> replacements.forEach(Mob::discard));
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
         for (EntityType<? extends Mob> type : List.of(EntityType.COW, EntityType.VILLAGER, MonsterEntities.GUARD.get())) {
             var mob = type.create(helper.getLevel());
             helper.assertTrue(mob != null, "The native comparison body is registered");
             cleanup(helper, mob::discard);
             mob.setNoAi(true);
             mob.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3))));
-            helper.assertTrue(helper.getLevel().addFreshEntity(mob), "The native comparison body joins the world");
+            boolean admitted = helper.getLevel().addFreshEntity(mob);
+            helper.assertTrue(admitted || type == EntityType.VILLAGER
+                            && com.huntersandgates.integration.mca.McaPopulationBridge.isReady(),
+                    "The native comparison body joins, or the exact optional MCA owner queues its ordinary villager conversion");
             var patch = EpicFightCapabilities.getEntityPatch(mob, LivingEntityPatch.class);
             helper.assertTrue(!(patch instanceof NativeHumanLocomotionPatch<?>),
                     "A cow, ordinary villager and species-specific guard retain their own presentation: "
                             + BuiltInRegistries.ENTITY_TYPE.getKey(type));
             // Epic Fight may legitimately provide its unrelated global-stun fallback.
-            mob.discard();
+            if (!admitted) queuedVillagers.add(mob);
+            else mob.discard();
         }
-        helper.succeed();
+        if (queuedVillagers.isEmpty()) { helper.succeed(); return; }
+        helper.startSequence().thenWaitUntil(() -> {
+            var original = queuedVillagers.getFirst();
+            var bodies = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class,
+                    original.getBoundingBox().inflate(2), body -> !body.isRemoved()
+                            && BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).getNamespace().equals("mca"));
+            helper.assertTrue(original.isRemoved() && helper.getLevel().getEntity(original.getUUID()) == null
+                            && bodies.size() == 1 && !bodies.getFirst().getUUID().equals(original.getUUID()),
+                    "The optional owner must actually finish exactly one native villager replacement; cancellation alone is not evidence");
+            var replacement = bodies.getFirst();
+            if (!replacements.contains(replacement)) replacements.add(replacement);
+            helper.assertTrue(!(EpicFightCapabilities.getEntityPatch(replacement, LivingEntityPatch.class)
+                            instanceof NativeHumanLocomotionPatch<?>),
+                    "The real MCA replacement retains its own rig instead of receiving the HG human adapter");
+        }).thenSucceed();
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)

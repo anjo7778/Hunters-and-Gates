@@ -14,6 +14,14 @@ public final class DestructionNativeProbe implements FamilyGameTestProbe {
     public boolean supports(PowerCatalog.Ability ability) {
         return ability.id().equals("monarch_destruction_breath") || ability.id().equals("monarch_destruction_manifestation");
     }
+    public void beforeCast(Context context) {
+        if (!context.ability().id().endsWith("breath")) return;
+        // This is a charged ranged cone, not a melee-immunity test. At the old
+        // six-block spacing native AI could reach/hit the opponent before the
+        // first volley. Keep normal AI, approach movement and hurt immunity.
+        var at = context.actor().position().add(com.huntersandgates.platform.PowerTargets.aim(context.actor()).normalize().scale(12));
+        context.target().teleportTo(at.x, at.y, at.z);
+    }
     public Object capture(Context context) { return context.target().getHealth(); }
     public int maximumObservationTicks(PowerCatalog.Ability ability) { return ability.id().endsWith("breath") ? 70 : 65; }
     public void verify(Context context, Object before) {
@@ -23,7 +31,10 @@ public final class DestructionNativeProbe implements FamilyGameTestProbe {
             context.helper().assertTrue(sources.size() == 1 && sources.getFirst().leaseValid()
                             && sources.getFirst().volleys() == 3 && sources.getFirst().hits() > 0
                             && context.target().getHealth() < (Float) before,
-                    "One genuinely paid native sovereign breath releases its three finite volleys and causes real damage");
+                    "One genuinely paid native sovereign breath releases its three finite volleys and causes real damage"
+                            + " [sources=" + sources.size() + ", volleys=" + (sources.isEmpty() ? -1 : sources.getFirst().volleys())
+                            + ", hits=" + (sources.isEmpty() ? -1 : sources.getFirst().hits()) + ", health=" + before + "->" + context.target().getHealth()
+                            + ", range=" + context.actor().distanceTo(context.target()) + ", hurt=" + context.target().invulnerableTime + "]");
         } else {
             var bodies = PowerRuntime.liveOwnedSummons(context.actor());
             context.helper().assertTrue(bodies.size() == 3 && bodies.stream().allMatch(body -> body instanceof YoungDragonEntity && ((YoungDragonEntity) body).isNoAi()),

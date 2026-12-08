@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -65,13 +66,15 @@ public final class NativeBudgetIntelligenceGameTests {
         final Map<UUID,Long> serviced=new HashMap<>();
         final Consumer<ServerTickEvent.Pre> before=this::beforeTick;
         final Consumer<ServerTickEvent.Post> after=this::afterTick;
+        final Consumer<EntityJoinLevelEvent> ambientAdmission=this::ambientAdmission;
         final MonsterIntelligenceSavedData stored;
         final IntelligenceSettings original;
         TestHunters target;
         IntelligenceSettings current;
         long beganTick,tickStarted;
         int maxDecisions,maxDeferred;
-        boolean listening,sampling,closed;
+        boolean listening,admissionListening,sampling,closed;
+        int excludedAmbientHunters;
 
         Workload(GameTestHelper helper) {
             this.helper=helper;level=helper.getLevel();center=helper.absolutePos(new BlockPos(4,40,4));
@@ -86,6 +89,12 @@ public final class NativeBudgetIntelligenceGameTests {
                 }
         }
         void prepare() {
+            // This measures exactly sixteen native hostiles, not combat against
+            // Society patrols attracted by the real survival observer. Keep the
+            // observer and all original mob AI/stats; reject only unrelated
+            // Hunter admissions inside this finite disposable fixture.
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,EntityJoinLevelEvent.class,ambientAdmission);
+            admissionListening=true;
             for(int x=-18;x<=18;x++)for(int z=-18;z<=18;z++) {
                 level.setBlock(center.offset(x,-1,z),Blocks.STONE.defaultBlockState(),3);
                 for(int y=0;y<4;y++)level.setBlock(center.offset(x,y,z),Blocks.AIR.defaultBlockState(),3);
@@ -124,10 +133,23 @@ public final class NativeBudgetIntelligenceGameTests {
                 var report=new LinkedHashMap<String,Object>();report.put("schema",1);report.put("fixture","native_monster_intelligence");
                 report.put("active_bodies",ACTIVE);report.put("stored_fixture_identities",STORED);
                 report.put("target_invulnerable",true);report.put("stored_records_join_world",false);
+                report.put("excluded_ambient_hunter_admissions",excludedAmbientHunters);
+                report.put("ambient_admission_isolation_scope","native Hunters inside the observer's finite 160-block presence neighborhood only");
                 report.put("samples",List.copyOf(rows));
                 LogUtils.getLogger().info("HG_INTELLIGENCE_BENCH {}",new Gson().toJson(report));
                 close();
             }).thenSucceed();
+        }
+        void ambientAdmission(EntityJoinLevelEvent event) {
+            if(closed||event.getLevel()!=level)return;
+            var entity=event.getEntity();
+            if(!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals("sololeveling:hunter"))return;
+            // Match the donor's finite dematerialization neighborhood. A patrol
+            // admitted just outside the 48-block terrain footprint can walk in.
+            // This arithmetic never requests or loads any additional terrain.
+            if(Math.abs(entity.getX()-center.getX())>160||Math.abs(entity.getY()-center.getY())>160
+                    ||Math.abs(entity.getZ()-center.getZ())>160)return;
+            event.setCanceled(true);excludedAmbientHunters++;
         }
         void begin(IntelligenceSettings settings) {
             current=settings;MonsterIntelligenceRuntime.data(level).settings(settings);stored.settings(settings);
@@ -188,6 +210,17 @@ public final class NativeBudgetIntelligenceGameTests {
                 facts.put("alive",mob.isAlive());facts.put("no_ai",mob.isNoAi());facts.put("removed",mob.isRemoved());
                 facts.put("removal_reason",String.valueOf(mob.getRemovalReason()));
                 facts.put("health",Float.toString(mob.getHealth()));facts.put("max_health",Float.toString(mob.getMaxHealth()));
+                var damage=mob.getLastDamageSource();
+                facts.put("last_damage",damage==null?"none":damage.getMsgId());
+                facts.put("last_damage_owner",damage==null?"none":entityFact(damage.getEntity()));
+                facts.put("last_damage_direct",damage==null?"none":entityFact(damage.getDirectEntity()));
+                facts.put("last_attacker",entityFact(mob.getLastHurtByMob()));
+                facts.put("death_message",mob.getCombatTracker().getDeathMessage().getString());
+                var nearby=new TreeMap<String,Integer>();
+                for(var other:level.getEntities(mob,mob.getBoundingBox().inflate(3)))
+                    nearby.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(other.getType()).toString(),1,Integer::sum);
+                facts.put("nearby_entity_types_within_three_blocks",nearby);
+                facts.put("max_entity_cramming",level.getGameRules().getInt(net.minecraft.world.level.GameRules.RULE_MAX_ENTITY_CRAMMING));
                 facts.put("expected_speed",String.valueOf(speeds.get(mob.getUUID())));
                 facts.put("current_speed",Double.toString(mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
                 var speed=mob.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -227,6 +260,10 @@ public final class NativeBudgetIntelligenceGameTests {
                 return message+"; observation_error="+error.getClass().getName();
             }
         }
+        static String entityFact(net.minecraft.world.entity.Entity entity) {
+            return entity==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())
+                    +"/"+entity.getUUID()+"@"+entity.position();
+        }
         static Map<String,Long> summary(List<Long> samples) {
             var sorted=new ArrayList<>(samples);sorted.sort(Long::compare);
             long sum=0;for(long value:sorted)sum+=value;
@@ -235,8 +272,13 @@ public final class NativeBudgetIntelligenceGameTests {
         @Override public void close() {
             if(closed)return;closed=true;sampling=false;
             if(listening){NeoForge.EVENT_BUS.unregister(before);NeoForge.EVENT_BUS.unregister(after);}
+            if(admissionListening)NeoForge.EVENT_BUS.unregister(ambientAdmission);
             MonsterIntelligenceRuntime.data(level).settings(original);
-            mobs.forEach(Mob::discard);if(target!=null)target.close();
+            mobs.forEach(Mob::discard);
+            if(target!=null){
+                level.removePlayerImmediately(target.player,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+                target.close();
+            }
             tickets.forEach(chunk->level.getChunkSource().removeRegionTicket(TICKET,chunk,2,ticketOwner,true));
         }
     }

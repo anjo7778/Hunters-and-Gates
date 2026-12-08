@@ -2049,6 +2049,7 @@ public final class RenderedClientSmoke {
                     ("family_"+id).equals(captureName)&&id.equals(captureSource)
                             &&mc.screen==null&&mc.getOverlay()==null
                             &&worldFrames>=captureAfterFrames);
+            familyProbe.ifPresent(probe->probe.beforeNativeInput(familyProbeHost(skill),skill));
             action("gallery native input "+id,()->{galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);});
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;

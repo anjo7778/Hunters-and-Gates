@@ -4,6 +4,14 @@ package com.huntersandgates.monarch;
 public final class VoidTrialTravelRules {
     private VoidTrialTravelRules() {}
 
+    /** Candidate must be in the bounded local search and beyond native teleport's range+2 minimum. */
+    public static boolean pursuitCandidate(double distanceSquared, double range) {
+        if (!Double.isFinite(distanceSquared) || !Double.isFinite(range) || range < 4 || range > 64)
+            return false;
+        double minimum = range + 2;
+        return distanceSquared > minimum * minimum && distanceSquared <= 16 * 16;
+    }
+
     public static boolean qualifies(double movedSquared, double startDistanceSquared,
                                      double endDistanceSquared, double range) {
         if (!Double.isFinite(movedSquared) || !Double.isFinite(startDistanceSquared)

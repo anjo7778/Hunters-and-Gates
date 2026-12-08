@@ -551,6 +551,40 @@ public final class NativeSocietyPowerBridge {
         return intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
                 || intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name());
     }
+    /**
+     * Invoked before the original native movement tick reads its target.
+     * Existing offensive pursuit is required; never turn retreat, cover,
+     * support or a missing/stale intent into a trial attack. The movement
+     * manager remains the sole writer of its intent and deadline.
+     */
+    public static void offerVoidTrialPursuit(HunterEntity hunter) {
+        if (!com.huntersandgates.monarch.MonarchAuthorityTrials.observing(hunter)
+                || !eligible(hunter) || hunter.isPassenger()
+                || hunter.getHealth()<hunter.getMaxHealth()*.65
+                || PowerCombat.kineticEnergy(hunter)>=1
+                || !nativeIntentAllowsAdvance(hunter)) return;
+        var ability=PowerCatalog.get().abilities().get(
+                com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION);
+        if (!canUseAbility(hunter,ability)) return;
+        var step=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT).findFirst().orElse(null);
+        if(step==null)return;
+        var state=NativePowerStorage.state(hunter).orElse(null);
+        var owner=profile(hunter);
+        var tag=hunter.getPersistentData();
+        long now=hunter.getServer().overworld().getGameTime(), nativeNow=hunter.level().getGameTime();
+        if(state==null||owner==null||!tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)
+                ||!state.ready(ability.id(),now)||nativeNow<nativeReadyAt(tag,Long.MAX_VALUE))return;
+        if(tag.getString(HunterCombatAIManager.TAG_LAST_SKILL).startsWith(CUSTOM_SKILL_PREFIX)
+                &&now<saturatingAdd(state.globalReadyAt(),globalDelay(owner)))return;
+        int fatigue=nativeFatigue(tag,-1),cost=fatigueCost(owner,ability.cost());
+        if(fatigue<0||fatigue>100||cost<=0||cost>100-fatigue)return;
+        var candidate=com.huntersandgates.monarch.MonarchAuthorityTrials.alternativeVoidPursuitTarget(
+                hunter,step.number("range",6));
+        if(candidate!=null)hunter.setTarget(candidate);
+        // No immediate cast, path request, intent rewrite or deadline reset.
+        // The original movement manager may decline or replace this target.
+    }
+
     public static boolean mayAdvance(HunterEntity hunter){return eligible(hunter)&&nativeIntentAllowsAdvance(hunter);}
 
     /** Upkeep belongs to an existing native action's construct, not another Hunter decision scheduler. */

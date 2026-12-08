@@ -336,3 +336,23 @@ the direction. The extracted geometry helper also rejects nonfinite inputs,
 sub-four-block moves and travel exceeding the authored range. The helper has
 standalone Java 21 verification, but the native callback, target identity,
 lease, fatigue receipt and dungeon lifecycle still require full runtime tests.
+
+### Native movement-phase target offer
+
+The movement-phase hook now offers a distinct, valid, already-loaded raid enemy
+before the original movement manager's tick, only during the next independently
+paid Void evasion objective. It requires an existing native target-matching
+CHASE or ENGAGE intent, a healthy frontline body, an available owned ability,
+native readiness and sufficient fatigue capacity. It does not change recovery,
+cover, support or retreat decisions. The candidate must be outside the native
+teleport minimum distance and within the existing 16-block local search. The
+original movement manager still chooses its intent and deadline; no ability is
+cast and no movement/resource tag is written by the offer. The ordinary cast
+path continues to require the fresh intent for its actual current target.
+
+This is a candidate for controlled native acceptance, not a new independent
+scheduler or proof of autonomous completion. Verify the pinned movement hook
+loads, old-target intent cannot authorize the new-target teleport, the native
+owner creates a valid fresh intent, alternative selection is rejected during
+recovery and for invalid or too-near enemies, and the eventual paid travel
+retains its original target identity. Existing queued checkpoints are unchanged.

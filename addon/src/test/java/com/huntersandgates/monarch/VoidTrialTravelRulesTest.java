@@ -20,6 +20,26 @@ final class VoidTrialTravelRulesTest {
         assertFalse(VoidTrialTravelRules.qualifies(25,225,250,10));
         assertFalse(VoidTrialTravelRules.qualifies(0,225,25,10));
     }
+    @Test void alternatePursuitHonorsNativeMinimumAndBoundedLocalSearch() {
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(144,10));
+        assertTrue(VoidTrialTravelRules.pursuitCandidate(Math.nextUp(144.0),10));
+        assertTrue(VoidTrialTravelRules.pursuitCandidate(256,10));
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(Math.nextUp(256.0),10));
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(256,14));
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(250,64));
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(-1,10));
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(225,3.99));
+        for(double bad:new double[]{Double.NaN,Double.POSITIVE_INFINITY,Double.NEGATIVE_INFINITY}){
+            assertFalse(VoidTrialTravelRules.pursuitCandidate(bad,10));
+            assertFalse(VoidTrialTravelRules.pursuitCandidate(225,bad));
+        }
+        for(int range=4;range<14;range++){
+            double bound=(range+2)*(range+2);
+            assertFalse(VoidTrialTravelRules.pursuitCandidate(bound,range));
+            assertTrue(VoidTrialTravelRules.pursuitCandidate(Math.nextUp(bound),range));
+        }
+    }
+
     @Test void malformedGeometryAndRangeFailClosed() {
         assertFalse(VoidTrialTravelRules.qualifies(-1,225,25,10));
         assertFalse(VoidTrialTravelRules.qualifies(25,-1,25,10));

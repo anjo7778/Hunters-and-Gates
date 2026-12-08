@@ -288,6 +288,27 @@ public final class MonarchAuthorityTrials {
                 .filter(candidate -> rule.matches(candidate.getUUID()) && eligibleTrialTarget(session, hunter, candidate))
                 .findFirst().orElse(null);
     }
+    /**
+     * Offer a different original raid enemy only for the upcoming fresh Void
+     * evasion. This does not modify movement intent, consume a cast, or create
+     * combat where the native Hunter has no existing valid enemy.
+     */
+    public static LivingEntity alternativeVoidPursuitTarget(HunterEntity hunter, double range) {
+        var session = SESSIONS.get(hunter);
+        if (session == null || !session.monarch.equals("void") || !live(session, false)) return null;
+        var plan = MonarchAuthorityProof.npcCastPlan(
+                PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt));
+        var rule = plan.targetRule().orElse(null);
+        if (plan.preferredAbility().filter(MonarchAuthorityProof.VOID_EVASION::equals).isEmpty()
+                || rule == null || rule.sameTarget()) return null;
+        var current = hunter.getTarget();
+        if (!eligibleTrialTarget(session, hunter, current) || rule.matches(current.getUUID())) return null;
+        return PowerTargets.hostiles(hunter, 16, 8).stream()
+                .filter(candidate -> rule.matches(candidate.getUUID()) && eligibleTrialTarget(session, hunter, candidate))
+                .filter(candidate -> VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range))
+                .findFirst().orElse(null);
+    }
+
     private static boolean eligibleTrialTarget(Session session, HunterEntity hunter, LivingEntity target) {
         return target != null && target.isAlive() && !target.isRemoved() && target.level() == session.level
                 && session.level.getEntity(target.getUUID()) == target

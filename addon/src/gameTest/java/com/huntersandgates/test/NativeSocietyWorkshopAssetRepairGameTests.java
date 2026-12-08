@@ -1652,7 +1652,17 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,2));f.duty();
             h.assertTrue(job.repairCargo()==null&&f.destination.getItem(0).getCount()==2
                     &&count(stock,Items.OAK_SAPLING)==0&&accounts(f).equals(before),"A vanished complete iron offer supersedes seed custody; return at actual origin");
-            f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,4));f.advance();
+            f.destination.setItem(1,new ItemStack(Items.IRON_INGOT,4));f.advance();f.duty();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null
+                    &&f.worker.location().equals(f.civic.id())&&f.destination.getItem(0).getCount()==2
+                    &&f.destination.getItem(1).getCount()==4&&ItemStack.matches(f.destination.getItem(2),named)
+                    &&count(stock,Items.OAK_SAPLING)==0&&accounts(f).equals(before),
+                    "Restored stock cannot re-reserve the released engineer away from its original employer or authorize offsite pickup");
+            // Declared endpoint component: re-entry supplies original employer
+            // attendance explicitly; this does not assert a physical return journey.
+            f.at(f.source,MunicipalRepairSupply.locker(f.source));f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null&&accounts(f).equals(before),
+                    "Original employer attendance permits a new reservation without consuming stock or payment");
             f.at(f.civic,origin);f.duty();
             h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:oak_sapling"),"Restored full stock permits a new real collection");
             f.at(retail,destination);f.duty();

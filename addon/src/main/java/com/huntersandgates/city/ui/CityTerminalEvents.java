@@ -28,8 +28,10 @@ public final class CityTerminalEvents {
         if(facility==null)return;
         boolean exterior=facility.terminal().equals(event.getPos());
         boolean interior=!exterior&&CityTerminalAccess.permittedInterior(player,facility.id(),event.getPos());
-        if(!exterior&&!interior||!CityTerminalAccess.permitted(player,facility.id()))return;
+        boolean passenger=!exterior&&!interior&&CityTerminalAccess.permittedTravelInterior(player,facility.id(),event.getPos());
+        if((!exterior&&!interior&&!passenger)||!CityTerminalAccess.permitted(player,facility.id()))return;
         event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);
-        CityTerminalNetwork.open(player,facility.id(),interior?CityTerminalNetwork.Section.SERVICES:CityTerminalNetwork.Section.OVERVIEW);
+        CityTerminalNetwork.open(player,facility.id(),passenger?CityTerminalNetwork.Section.TRAVEL:
+                interior?CityTerminalNetwork.Section.SERVICES:CityTerminalNetwork.Section.OVERVIEW);
     }
 }

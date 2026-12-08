@@ -314,7 +314,9 @@ public final class TransportService {
         if (kind == ActorKind.PLAYER) {
             ServerPlayer player = server.getPlayerList().getPlayer(actorId);
             var entrance = InfrastructureServer.facility(server.overworld(), origin).orElseThrow().entrance();
-            if (player == null || player.serverLevel() != server.overworld() || !InfrastructureServer.isReady(server.overworld(), origin) || player.distanceToSqr(Vec3.atCenterOf(entrance)) > 24 * 24)
+            if (player == null || player.serverLevel() != server.overworld() || !InfrastructureServer.isReady(server.overworld(), origin)
+                    || (player.distanceToSqr(Vec3.atCenterOf(entrance)) > 24 * 24
+                        && !(purpose==Purpose.PERSONAL&&com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelCounter(player,origin))))
                 return fail("Buy the ticket at the departure facility.");
             if(purpose==Purpose.PERSONAL&&quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         }

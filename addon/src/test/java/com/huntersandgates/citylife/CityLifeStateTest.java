@@ -64,6 +64,109 @@ final class CityLifeStateTest {
         assertEquals(-1,state.pressSupplyQuote(shop,Good.BREAD,false,false));
         assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
     }
+    @Test void finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt(){
+        var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0",workshop="f/0/0/workshop/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");
+        state.registerFacility(workshop,"WORKSHOP",0,0,"Workshop");
+        var retailer=state.business(shop);var dining=state.business(restaurant);var smith=state.business(workshop);
+        var originalStock=retailer.stock();var originalDining=dining.stock();
+        long total=state.totalGold(),cash=retailer.cash(),restaurantCash=dining.cash(),treasury=state.publicBalance(0);
+        assertTrue(state.restock(shop,10,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        long printingCost=0;
+        for(var good:Good.values()){
+            if(good.foodSupply())assertEquals(originalStock.get(good),retailer.stock().get(good));
+            if(good.pressSupply()){
+                assertEquals(8,retailer.stock().get(good));
+                printingCost+=8*good.supplierPrice();
+            }
+        }
+        assertEquals(cash-printingCost,retailer.cash());
+        assertEquals(treasury+printingCost,state.publicBalance(0));
+        assertFalse(state.restock(restaurant,10,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(originalDining,dining.stock());assertEquals(restaurantCash,dining.cash());
+        assertTrue(state.restock(workshop,10,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(8,smith.stock().get(Good.IRON_INGOT));assertEquals(8,smith.stock().get(Good.STICK));
+        assertEquals(total,state.totalGold());
+        var reopened=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertFalse(reopened.restock(shop,10));assertFalse(reopened.restock(restaurant,10));
+        assertFalse(reopened.restock(workshop,10));assertEquals(total,reopened.totalGold());
+        // The existing stock and checkpoint remain unchanged across a save.
+        assertEquals(retailer.stock(),reopened.business(shop).stock());
+        assertEquals(originalDining,reopened.business(restaurant).stock());
+        assertFalse(reopened.restock(restaurant,11,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(originalDining,reopened.business(restaurant).stock());
+    }
+    @Test void finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair(){
+        var state=populated();String shop="f/0/0/shop/0",workshop="f/0/0/workshop/0";
+        state.registerFacility(workshop,"WORKSHOP",0,0,"Workshop");
+        var business=state.business(shop);
+        business.stock.put(Good.BREAD,0);business.stock.put(Good.APPLE,31);
+        business.stock.put(Good.BAKED_POTATO,32);business.stock.put(Good.COOKED_BEEF,29);
+        String before=CityLifeCodec.encode(state);
+        assertEquals(java.util.Map.of(Good.BREAD,8,Good.APPLE,1,Good.COOKED_BEEF,3),state.foodSupplyDemand(shop));
+        assertTrue(state.foodSupplyDemand(workshop).isEmpty());assertTrue(state.foodSupplyDemand("missing").isEmpty());
+        assertEquals(before,CityLifeCodec.encode(state));
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(new RepairBlock(new Position(5,80,9),"minecraft:bricks",java.util.Map.of())),1);
+        state.repairs.put(job.id,job);
+        assertTrue(state.foodSupplyDemand(shop).isEmpty());
+        job.cursor=1;
+        assertEquals(8,state.foodSupplyDemand(shop).get(Good.BREAD));
+        // Explicit fixture transfer of company funds, rather than destroying money.
+        state.publicFunds.put(0,state.publicBalance(0)+business.cash);business.cash=0;
+        assertTrue(state.foodSupplyDemand(shop).isEmpty());
+    }
+    @Test void finiteFoodIntakeSettlesStockAndPaymentOnceAcrossSave(){
+        var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");
+        var business=state.business(shop);business.stock.put(Good.BREAD,27);
+        long total=state.totalGold(),cash=business.cash(),treasury=state.publicBalance(0),outflow=state.externalOutflow();
+        var receipt=new FoodIntakeReceipt(17,"warehouse:north",shop,Good.BREAD,5,15);
+        String before=CityLifeCodec.encode(state);
+        assertEquals(FoodIntakeResult.REJECTED,state.settleFoodIntake(receipt,FoodSupplyAuthority.LEGACY_ABSTRACT));
+        assertEquals(before,CityLifeCodec.encode(state));
+        assertEquals(FoodIntakeResult.ACCEPTED,state.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(32,business.stock().get(Good.BREAD));assertEquals(cash-15,business.cash());
+        assertEquals(treasury,state.publicBalance(0));assertEquals(outflow+15,state.externalOutflow());assertEquals(total-15,state.totalGold());
+        assertEquals(receipt,business.lastFoodIntake());
+        String saved=CityLifeCodec.encode(state);
+        var reopened=CityLifeCodec.decode(saved);
+        assertEquals(saved,CityLifeCodec.encode(reopened));
+        assertEquals(FoodIntakeResult.ALREADY_ACCEPTED,reopened.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(FoodIntakeResult.REJECTED,reopened.settleFoodIntake(new FoodIntakeReceipt(17,"warehouse:north",restaurant,Good.BREAD,5,15),FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(FoodIntakeResult.REJECTED,reopened.settleFoodIntake(new FoodIntakeReceipt(17,"warehouse:other",shop,Good.BREAD,5,15),FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(saved,CityLifeCodec.encode(reopened));
+        var later=new FoodIntakeReceipt(20,"warehouse:north",shop,Good.APPLE,2,4);
+        assertEquals(FoodIntakeResult.ACCEPTED,reopened.settleFoodIntake(later,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(FoodIntakeResult.REJECTED,reopened.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(later,reopened.business(shop).lastFoodIntake());assertEquals(outflow+19,reopened.externalOutflow());
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        for(var raw:invalid.getAsJsonArray("businesses")){
+            var row=raw.getAsJsonObject();
+            if(row.has("lastFoodIntake"))row.getAsJsonObject("lastFoodIntake").addProperty("destination",restaurant);
+        }
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalid.toString()));
+    }
+    @Test void finiteFoodIntakeRejectsFullUnfundedOrRepairHeldDestinationWithoutConsumption(){
+        var state=populated();String shop="f/0/0/shop/0";var business=state.business(shop);
+        var receipt=new FoodIntakeReceipt(1,"warehouse:north",shop,Good.BREAD,8,24);
+        business.stock.put(Good.BREAD,25);String before=CityLifeCodec.encode(state);
+        assertEquals(FoodIntakeResult.REJECTED,state.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(before,CityLifeCodec.encode(state));
+        business.stock.put(Good.BREAD,24);
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(new RepairBlock(new Position(5,80,9),"minecraft:bricks",java.util.Map.of())),1);
+        state.repairs.put(job.id,job);before=CityLifeCodec.encode(state);
+        assertEquals(FoodIntakeResult.REJECTED,state.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(before,CityLifeCodec.encode(state));job.cursor=1;
+        long cash=business.cash();state.publicFunds.put(0,state.publicBalance(0)+cash);business.cash=0;
+        before=CityLifeCodec.encode(state);
+        assertEquals(FoodIntakeResult.REJECTED,state.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(before,CityLifeCodec.encode(state));assertNull(business.lastFoodIntake());
+        state.publicFunds.put(0,state.publicBalance(0)-cash);business.cash=cash;
+        assertEquals(FoodIntakeResult.ACCEPTED,state.settleFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(32,business.stock().get(Good.BREAD));assertEquals(receipt,business.lastFoodIntake());
+        assertThrows(IllegalArgumentException.class,()->new FoodIntakeReceipt(2,"warehouse:north",shop,Good.PRESS_PAPER,1,1));
+        assertThrows(IllegalArgumentException.class,()->new FoodIntakeReceipt(2,"warehouse:north",shop,Good.BREAD,9,1));
+    }
     @Test void realConsumerPurchasePaysBusinessOncePerDay(){
         var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
         var shop=state.business("f/0/0/shop/0");long business=shop.cash();
@@ -85,6 +188,7 @@ final class CityLifeStateTest {
         shop.stock.put(Good.BREAD,1);shop.stock.put(Good.APPLE,1);shop.stock.put(Good.BAKED_POTATO,0);
         var stock=shop.stock();long total=state.totalGold(),wallet=person.gold(),cash=shop.cash(),sales=shop.totalSales();
         String before=CityLifeCodec.encode(state);
+        assertFalse(state.canPurchaseNecessities(person.id(),id,10));
         assertFalse(state.purchaseNecessities(person.id(),id,10));
         assertEquals(before,CityLifeCodec.encode(state));
         assertEquals(stock,shop.stock());assertEquals(wallet,person.gold());assertEquals(cash,shop.cash());assertEquals(sales,shop.totalSales());
@@ -92,6 +196,9 @@ final class CityLifeStateTest {
         assertFalse(restored.purchaseNecessities(person.id(),id,10));
         assertTrue(restored.restock(id,10));assertFalse(restored.restock(id,10));
         var restocked=original.stock();long fundedCash=original.cash();
+        String stocked=CityLifeCodec.encode(restored);
+        assertTrue(restored.canPurchaseNecessities(person.id(),id,10));
+        assertEquals(stocked,CityLifeCodec.encode(restored),"Offer lookup cannot reserve food or settle payment");
         assertTrue(restored.purchaseNecessities(person.id(),id,10));
         assertEquals(restocked.get(Good.BREAD)-2,original.stock().get(Good.BREAD).intValue());
         assertEquals(wallet-8,restored.civilian(person.id()).gold());assertEquals(fundedCash+8,original.cash());

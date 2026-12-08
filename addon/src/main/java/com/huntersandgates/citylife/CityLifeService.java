@@ -197,15 +197,25 @@ public final class CityLifeService {
         for(int i=0;i<Math.min(work,shops.size())&&(i==0||System.nanoTime()<deadline);i++){
             if(state.businessCursor>=shops.size())state.businessCursor=0;
             var shop=shops.get(state.businessCursor++);
-            var property=state.property(shop.facility);
-            if(property!=null&&(!property.kind.equals("WORKSHOP")||InfrastructureServer.isReady(level,shop.facility)))
-                state.restock(shop.facility,cycle);
+            restockReadyBusiness(level,state,plan,shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
             CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
         TrainingService.tick(server, state);
         HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
+    }
+    /** Keep the existing funded daily supplier transaction behind the original
+     * commissioned site and public repair owners. A closed or uncommissioned
+     * shop must not spend its supplier budget or consume its daily receipt.
+     * Workshop procurement retains its existing readiness requirement.
+     * This is the legacy abstract supplier, not a physical food shipment. */
+    private static boolean restockReadyBusiness(ServerLevel level,CityLifeState state,InfrastructurePlan plan,String facility,long cycle){
+        var property=state.property(facility);
+        if(property==null||!plan.fingerprint().equals(state.infrastructureFingerprint())
+                ||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                ||!InfrastructureServer.isReady(level,facility)||state.ordinaryRetailRepairPending(facility))return false;
+        return state.restock(facility,cycle);
     }
     private static void staffEssential(CityLifeState state,String facility){
         Business business=state.business(facility);Property property=state.property(facility);
@@ -231,7 +241,7 @@ public final class CityLifeService {
                             .thenComparingInt(b->b.employees.size()).thenComparing(Business::facility))
                     .limit(8).anyMatch(b -> state.employ(person.id, b.facility));
         }
-        if(person.trip!=null)updateTrip(server,state,person);
+        settleRoutineTrip(server,state,person,plan,cycle,now/6_000);
         if(person.routine==Routine.RECOVERING&&person.trip==null&&person.recoveryUntil>=0&&person.recoveryUntil<=cycle){
             var clinic=state.business(person.location);var property=state.property(person.location);
             if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8){
@@ -248,22 +258,20 @@ public final class CityLifeService {
         if (person.trip == null && person.lastRoutineSlot != slot && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING) {
             person.lastRoutineSlot = slot;
             int dayPart = (int)Math.floorMod(server.overworld().getDayTime(), 24_000) / 6_000;
-            String destination;
-            if (person.recoveryUntil >= 0) {
-                destination = nearest(state, person.country, person.city, Set.of("HOSPITAL", "CLINIC"), person.home);
-                person.routine = Routine.RECOVERING;
-            } else if ((dayPart==0||dayPart==1)&&person.job==Job.STUDENT){
-                destination=nearest(state,person.country,person.city,Set.of("SCHOOL","UNIVERSITY"),person.home);person.routine=Routine.STUDYING;
-            } else if ((dayPart == 0 || dayPart == 1) && !person.workplace.isEmpty()) {
-                destination = person.workplace; person.routine = Routine.COMMUTING;
-            } else if (dayPart == 2) {
-                destination = nearest(state, person.country, person.city,
-                        person.lastNeedsCycle < cycle ? Set.of("SHOP", "SUPERMARKET", "RESTAURANT") : Set.of("PARK", "CINEMA"), person.home);
-                person.routine = Routine.SHOPPING;
-            } else { destination = person.home; person.routine = Routine.HOME; }
-            travel(server, state, person, destination);
+            scheduleRoutine(server,state,person,cycle,dayPart);
         }
-        if(person.trip==null&&!person.destination.isEmpty())travel(server,state,person,person.destination);
+        if(person.trip==null&&!person.destination.isEmpty()){
+            // An unpaid necessities departure retained by an earlier scheduler
+            // must use current stock and fare admission once its retry is due.
+            // Paid tickets, other purposes and the original cooldown are untouched.
+            if(person.routine==Routine.SHOPPING&&person.lastRoutineSlot==slot&&person.lastNeedsCycle<cycle
+                    &&person.recoveryUntil<0&&now>=person.nextTravelTick
+                    &&plan.fingerprint().equals(state.infrastructureFingerprint())
+                    &&plan.facility(person.destination).map(f->f.kind()==FacilityKind.SHOP
+                        ||f.kind()==FacilityKind.SUPERMARKET||f.kind()==FacilityKind.RESTAURANT).orElse(false)){
+                person.destination="";state.changed();
+            }else travel(server,state,person,person.destination);
+        }
         if (person.trip != null) updateTrip(server, state, person);
         // A pending departure is not an arrival. Retain the scheduled purpose
         // while the original transport owner waits for a route or retry.
@@ -284,31 +292,108 @@ public final class CityLifeService {
             }
         }
         if(settled&&person.routine==Routine.SHOPPING){
-            if(person.lastNeedsCycle<cycle&&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
-                    &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location))
-                state.purchaseNecessities(person.id,person.location,cycle);
+            if(person.lastNeedsCycle<cycle){
+                if(!purchaseSettledNecessities(server,state,person,plan,cycle))
+                    tryAlternateNecessities(server,state,person,plan,cycle);
+            }
             if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
         materialize(server, state, person, plan);
     }
 
+    /** Honor a completed shopping ticket before a new routine supersedes it.
+     * Only an exact arrived civilian SHOP ticket may cross the slot boundary.
+     * Same-slot purchasing, cancelled trips and all other purposes keep their
+     * existing processing. The sale reuses the original retail owner. */
+    private static void settleRoutineTrip(MinecraftServer server,CityLifeState state,Civilian person,
+                                          InfrastructurePlan plan,long cycle,long slot){
+        if(person.trip==null)return;
+        boolean lateShopping=person.routine==Routine.SHOPPING&&person.lastRoutineSlot!=slot
+                &&person.lastNeedsCycle<cycle&&person.recoveryUntil<0
+                &&plan.fingerprint().equals(state.infrastructureFingerprint());
+        var ticket=lateShopping?TransportService.trip(server,person.trip):null;
+        boolean arrived=ticket!=null&&ticket.status()==TransportState.Status.ARRIVED
+                &&ticket.purpose()==TransportState.Purpose.SHOP
+                &&ticket.actor().equals(new TransportState.Actor(TransportState.ActorKind.CIVILIAN,person.id))
+                &&ticket.destination().equals(person.destination);
+        updateTrip(server,state,person);
+        if(arrived&&person.trip==null&&person.destination.isEmpty()&&person.location.equals(ticket.destination()))
+            purchaseSettledNecessities(server,state,person,plan,cycle);
+    }
+
+    private static boolean purchaseSettledNecessities(MinecraftServer server,CityLifeState state,Civilian person,
+                                                      InfrastructurePlan plan,long cycle){
+        return InfrastructureServer.isReady(server.overworld(),person.location)
+                &&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                &&MunicipalWaterService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location)
+                &&state.purchaseNecessities(person.id,person.location,cycle);
+    }
+
+    /** Called at the original slot boundary with the native day part. A
+     * new necessities outing starts from the current settled stop, so its
+     * first booking uses the same admission and protected budget as a retry.
+     * Existing active tickets and other routine decisions are unchanged. */
+    private static void scheduleRoutine(MinecraftServer server,CityLifeState state,Civilian person,long cycle,int dayPart){
+        String destination;
+        if(person.recoveryUntil>=0){
+            destination=nearest(state,person.country,person.city,Set.of("HOSPITAL","CLINIC"),person.home);
+            person.routine=Routine.RECOVERING;
+        }else if((dayPart==0||dayPart==1)&&person.job==Job.STUDENT){
+            destination=nearest(state,person.country,person.city,Set.of("SCHOOL","UNIVERSITY"),person.home);person.routine=Routine.STUDYING;
+        }else if((dayPart==0||dayPart==1)&&!person.workplace.isEmpty()){
+            destination=person.workplace;person.routine=Routine.COMMUTING;
+        }else if(dayPart==2){
+            // No blind paid trip to a lexically selected empty shop.
+            // The settled shopping branch may buy locally or book an
+            // admitted alternative without charging away the food budget.
+            destination=person.lastNeedsCycle<cycle?person.location:
+                    nearest(state,person.country,person.city,Set.of("PARK","CINEMA"),person.home);
+            person.routine=Routine.SHOPPING;
+        }else{destination=person.home;person.routine=Routine.HOME;}
+        travel(server,state,person,destination);
+    }
+
+    /** One bounded same-site search on the existing travel retry clock.
+     * Unbookable candidates do not leave a fake pending destination behind.
+     * Only the original transport owner can debit a fare and create a ticket. */
+    private static void tryAlternateNecessities(MinecraftServer server,CityLifeState state,Civilian person,InfrastructurePlan plan,long cycle){
+        var level=server.overworld();long now=level.getGameTime();
+        if(person.trip!=null||!person.destination.isEmpty()||person.routine!=Routine.SHOPPING||person.lastNeedsCycle>=cycle
+                ||person.gold<CityLifeState.NECESSITIES_COST||person.recoveryUntil>=0||now<person.nextTravelTick
+                ||!plan.fingerprint().equals(state.infrastructureFingerprint()))return;
+        var origin=plan.facility(person.location).orElse(null);if(origin==null)return;
+        person.nextTravelTick=safeAdd(now,200);state.changed();
+        long fareBudget=Math.min(100,person.gold-CityLifeState.NECESSITIES_COST);
+        var candidates=plan.bySite(origin.site()).stream().filter(f->!f.id().equals(origin.id()))
+                .filter(f->f.kind()==FacilityKind.SHOP||f.kind()==FacilityKind.SUPERMARKET||f.kind()==FacilityKind.RESTAURANT)
+                .filter(f->state.canPurchaseNecessities(person.id,f.id(),cycle)&&InfrastructureServer.isReady(level,f.id()))
+                .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(origin.entrance()))
+                        .thenComparing(InfrastructurePlan.Facility::id)).limit(4).toList();
+        for(var facility:candidates){
+            if(!MunicipalPowerService.allowsOrdinaryRetail(level,state,plan,facility.id())
+                    ||!MunicipalWaterService.allowsOrdinaryRetail(level,state,plan,facility.id()))continue;
+            if(bookTravel(server,state,person,facility.id(),fareBudget))return;
+        }
+    }
+
     static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
         if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
         person.destination = destination;
         long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
+        bookTravel(server,state,person,destination,Math.min(person.gold,100));
+    }
+    private static boolean bookTravel(MinecraftServer server,CityLifeState state,Civilian person,String destination,long budget){
         var result = com.huntersandgates.transport.service.TransportService.requestTrip(server, person.id,
                 com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN, person.location, destination,
                 person.routine == Routine.EVACUATING||person.routine==Routine.RESPONDING ? com.huntersandgates.transport.service.TransportState.Purpose.EMERGENCY
                         : person.routine == Routine.SHOPPING ? com.huntersandgates.transport.service.TransportState.Purpose.SHOP
-                        : com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE,
-                Math.min(person.gold, 100));
-        if (result.ok()) {
-            person.trip=result.tripId();Entity view=server.overworld().getEntity(person.id);
-            if(view!=null&&view.getPersistentData().getBoolean(CIVILIAN_TAG))
-                view.getPersistentData().putUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG,person.trip);
-            state.changed();
-        }
+                        : com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE,budget);
+        if(!result.ok())return false;
+        person.destination=destination;person.trip=result.tripId();Entity view=server.overworld().getEntity(person.id);
+        if(view!=null&&view.getPersistentData().getBoolean(CIVILIAN_TAG))
+            view.getPersistentData().putUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG,person.trip);
+        state.changed();return true;
     }
     static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
         var trip = com.huntersandgates.transport.service.TransportService.trip(server, person.trip);

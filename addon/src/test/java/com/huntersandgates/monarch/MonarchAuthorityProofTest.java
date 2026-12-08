@@ -121,6 +121,21 @@ final class MonarchAuthorityProofTest {
                             "A new payment and a retained-source follow-up are mutually exclusive");
                     var plan = MonarchAuthorityProof.npcCastPlan(prefix);
                     assertEquals(expected, plan.preferredAbility());
+                    var targetRule = plan.targetRule();
+                    var offensiveKinds = Set.of(Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST,
+                            Kind.TRANSFORMATION, Kind.TELEPORT);
+                    boolean targeted = expected.isPresent() && goal.targetReference() >= 0
+                            && offensiveKinds.containsAll(goal.kinds());
+                    assertEquals(targeted, targetRule.isPresent(), identity + " " + stage + " " + goal.name());
+                    if (targeted) {
+                        UUID reference = goalFact(full, goal.targetReference()).target();
+                        var rule = targetRule.orElseThrow();
+                        assertEquals(reference, rule.reference());
+                        assertEquals(goal.sameTarget(), rule.sameTarget());
+                        assertEquals(goal.sameTarget(), rule.matches(reference));
+                        assertEquals(!goal.sameTarget(), rule.matches(id(987)));
+                        assertFalse(rule.matches(null));
+                    }
                     var needed = new java.util.HashSet<String>();
                     for (int pending = i; pending < goals.size(); pending++) {
                         var future = goals.get(pending);
@@ -173,6 +188,25 @@ final class MonarchAuthorityProofTest {
         assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(
                 header(PLAYER, "frost", Stage.PARTIAL, random(), 100)));
         assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(null));
+    }
+    @Test void plagueTargetsOriginalEnemyWhileVoidRequiresDifferentEnemyForSecondEvasion() {
+        var plague = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var plagueSecond = goalFact(plague, 1);
+        var plaguePrefix = without(without(plague, plagueSecond.event()),
+                MonarchAuthorityProof.paymentEvent(plagueSecond.nativeCast()));
+        var same = MonarchAuthorityProof.npcCastPlan(plaguePrefix).targetRule().orElseThrow();
+        assertTrue(same.matches(goalFact(plague, 0).target()));
+        assertFalse(same.matches(id(999)));
+
+        var complete = objectives(NPC, "void", Stage.COMPLETE, random(), 100);
+        var third = goalFact(complete, 2); var fourth = goalFact(complete, 3);
+        var voidPrefix = without(without(without(without(complete, third.event()),
+                MonarchAuthorityProof.paymentEvent(third.nativeCast())), fourth.event()),
+                MonarchAuthorityProof.paymentEvent(fourth.nativeCast()));
+        var distinct = MonarchAuthorityProof.npcCastPlan(voidPrefix).targetRule().orElseThrow();
+        assertFalse(distinct.matches(goalFact(complete, 0).target()));
+        assertTrue(distinct.matches(third.target()));
+        assertFalse(MonarchAuthorityProof.npcCastPlan(complete).targetRule().isPresent());
     }
     @Test void allSupportedCompleteChainsRetainOriginalConsumedFragmentAndDistinctAttempts() {
         for (String identity : MonarchAuthorityProof.IDENTITIES) {

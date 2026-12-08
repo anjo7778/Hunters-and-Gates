@@ -265,7 +265,27 @@ public final class NativeSocietyPowerBridge {
                 .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
-            if (tryCast(hunter, ability)) return true;
+            // Apply the trial relation only to the ordinary preferred cast.
+            // Emergency priorities and all other native decisions stay intact.
+            if (tacticalPriority(hunter,ability)==0 && authorityPlan.targetRule().isPresent()
+                    && authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()) {
+                var original = hunter.getTarget();
+                var selected = com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
+                        hunter, authorityPlan.targetRule().orElseThrow());
+                if (selected == null) continue;
+                if (selected != original) hunter.setTarget(selected);
+                if (hunter.getTarget() != selected) continue; // Native retarget veto.
+                boolean cast = false;
+                try {
+                    cast = tryCast(hunter, ability);
+                    if (cast) return true;
+                } finally {
+                    // Do not replace a target changed by a synchronous native
+                    // callback. A failed optional action must not steal control.
+                    if (!cast && selected != original && hunter.getTarget() == selected
+                            && validTarget(hunter, original)) hunter.setTarget(original);
+                }
+            } else if (tryCast(hunter, ability)) return true;
         }
         return false;
     }

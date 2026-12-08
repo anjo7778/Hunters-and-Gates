@@ -143,13 +143,27 @@ public final class MonarchAuthorityProof {
         return next(attempt).filter(goal -> !goal.incoming()
                 && goal.castReference() >= 0 && goal.sameCast()).map(Goal::ability);
     }
-    /** One read of the reviewed journal supplies both advisory priority and all outstanding source dependencies. */
-    public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities) {
+    /** A constraint on a new offensive cast, not permission to acquire or attack a target. */
+    public record NpcTargetRule(UUID reference, boolean sameTarget) {
+        public NpcTargetRule { java.util.Objects.requireNonNull(reference); }
+        public boolean matches(UUID candidate) {
+            return candidate != null && reference.equals(candidate) == sameTarget;
+        }
+    }
+    private static final Set<Kind> TARGETED_CAST_OUTCOMES = Set.of(
+            Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST, Kind.TRANSFORMATION, Kind.TELEPORT);
+
+    /** One read supplies priority, original-source dependencies and the next offensive target relation. */
+    public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
+                              Optional<NpcTargetRule> targetRule) {
         public NpcCastPlan {
             java.util.Objects.requireNonNull(preferredAbility);
+            java.util.Objects.requireNonNull(targetRule);
             retainedAbilities = Set.copyOf(retainedAbilities);
         }
-        public static NpcCastPlan empty() { return new NpcCastPlan(Optional.empty(), Set.of()); }
+        public static NpcCastPlan empty() {
+            return new NpcCastPlan(Optional.empty(), Set.of(), Optional.empty());
+        }
         public boolean allowsOptionalCast(String ability, boolean emergency) {
             return emergency || !retainedAbilities.contains(ability);
         }
@@ -174,7 +188,15 @@ public final class MonarchAuthorityProof {
                     && reviewed.objectives().get(reference).nativeCast() != null)
                 retained.add(goals.get(reference).ability());
         }
-        return new NpcCastPlan(preferred, retained);
+        // Reactive guards, friendly repair/heal, incoming harm and outcomes
+        // from an already-paid cast must retain their native target owners.
+        var targetRule = preferred.isPresent() && next.targetReference() >= 0
+                && next.targetReference() < observed
+                && TARGETED_CAST_OUTCOMES.containsAll(next.kinds())
+                ? Optional.of(new NpcTargetRule(
+                        reviewed.objectives().get(next.targetReference()).target(), next.sameTarget()))
+                : Optional.<NpcTargetRule>empty();
+        return new NpcCastPlan(preferred, retained, targetRule);
     }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);

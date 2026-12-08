@@ -301,7 +301,7 @@ final class MunicipalRepairProduction {
      * The bench uses its 2x2 hand recipe at the original locker; furnace
      * terminal and source reservoir require the surviving original bench. Production is not
      * a courier transaction or a completed repair. */
-    private static Item workshopHardwareRequired(ServerLevel level,CityLifeState state,RepairJob job,
+    static Item workshopHardwareRequired(ServerLevel level,CityLifeState state,RepairJob job,
                                                   InfrastructurePlan.Facility source){
         if(source==null||!source.municipalWorkshopAssetRepair()||job==null
                 ||state.repairs.get(job.id)!=job||job.complete()||job.writing||job.repairCargo!=null

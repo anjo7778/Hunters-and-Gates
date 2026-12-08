@@ -88,6 +88,10 @@ public final class MunicipalSupplyIntake {
         // no arbitrary storage, damaged-slot replacement or speculative stock.
         if(RepairMaterialPolicy.intakePrice(item)<=0&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)<=0)return null;
         if(demand(level,state,source,before,stack,item)<stack.getCount())return null;
+        return receivingSlot(barrel,before,stack);
+    }
+    /** Exact one-slot deposit for an already owned public shipment. */
+    static Donation receivingSlot(BarrelBlockEntity barrel,List<ItemStack> before,ItemStack stack){
         var after=new ArrayList<>(before);
         if(!MunicipalRawSupply.insert(after,stack.copy())||!MunicipalRawSupply.unchanged(barrel,before))return null;
         int slot=-1;

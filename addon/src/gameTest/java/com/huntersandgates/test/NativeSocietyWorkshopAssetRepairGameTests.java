@@ -86,6 +86,80 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void publicFreightFundsOneFiniteWorkshopReplacement(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var point=bench(f.source);var job=damage(f,point);var before=accounts(f);
+            var server=f.level.getServer();
+            var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+            var route=new com.huntersandgates.transport.service.TransportState.Route("fixture/public_municipal_freight",f.civic.id(),f.source.id(),
+                    com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,96,7,1,1,
+                    com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of());
+            transport.register(route);
+            var named=new ItemStack(Items.CRAFTING_TABLE);named.set(DataComponents.CUSTOM_NAME,Component.literal("Foreign reserve"));
+            f.destination.setItem(0,named);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.state.parcels().isEmpty()&&accounts(f).equals(before)&&ItemStack.matches(f.destination.getItem(0),named),
+                    "Modified public inventory does not fund a shipment");
+            f.destination.setItem(1,new ItemStack(Items.CRAFTING_TABLE,2));
+            var property=f.state.property(f.civic.id());field(property,"locked",true);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.state.parcels().isEmpty()&&accounts(f).equals(before),"Locked donor does not fund freight");
+            field(property,"locked",false);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            var parcel=f.state.parcels().stream().findFirst().orElseThrow();var trip=transport.trip(parcel.trip());
+            h.assertTrue(f.state.parcels().size()==1&&parcel.municipalPublicSupply()&&trip.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.PUBLIC
+                    &&trip.paid()==7&&f.state.publicBalance(0)==before.treasury()-7
+                    &&f.destination.getItem(1).getCount()==1&&count(f.origin,Items.CRAFTING_TABLE)==0
+                    &&com.huntersandgates.citylife.CityFreightService.carriesParcel(server,trip),
+                    "One genuine public item and original paid freight owner; no duplicate dispatch");
+            var decoded=com.huntersandgates.citylife.CityLifeCodec.decode(com.huntersandgates.citylife.CityLifeCodec.encode(f.state));
+            h.assertTrue(decoded.parcel(parcel.id()).municipalPublicSupply()&&decoded.parcel(parcel.id()).trip().equals(trip.id()),"Exact public ownership survives decoding");
+            transport.advanceOffscreen(trip.id(),com.huntersandgates.transport.service.TransportService.clock(server)+2);
+            var destination=f.state.property(f.source.id());field(destination,"locked",true);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.READY&&count(f.origin,Items.CRAFTING_TABLE)==0,"Arrived cargo waits for safe public receiving stock");
+            field(destination,"locked",false);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.CLAIMED&&transport.trip(trip.id())==null
+                    &&count(f.origin,Items.CRAFTING_TABLE)==1&&f.destination.getItem(1).getCount()==1
+                    &&ItemStack.matches(f.destination.getItem(0),named)&&job.cursor()==0,"One paid parcel becomes real repair stock once");
+            var afterFreight=accounts(f);job=f.checkpoint(job);f.at(f.source,point);f.advance();assertPaidOnce(h,f,job,afterFreight,1);
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void cancelledPublicFreightRetainsOriginalMaterialAndRefund(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var point=bench(f.source);var job=damage(f,point);var before=accounts(f);
+            var server=f.level.getServer();
+            var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+            var route=new com.huntersandgates.transport.service.TransportState.Route("fixture/public_municipal_return",f.civic.id(),f.source.id(),
+                    com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,96,7,1,1,
+                    com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of());
+            transport.register(route);f.destination.setItem(0,new ItemStack(Items.CRAFTING_TABLE,2));
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            var parcel=f.state.parcels().stream().findFirst().orElseThrow();var trip=transport.trip(parcel.trip());
+            h.assertTrue(parcel.municipalPublicSupply()&&f.destination.getItem(0).getCount()==1,"Original paid parcel exists");
+            // External repair supersedes the request; cancel only the undispatched native trip.
+            author(f,point);f.advance();
+            h.assertTrue(job.complete()&&job.restored()==0,"External native restoration earns no work");
+            h.assertTrue(com.huntersandgates.transport.service.TransportService.cancelTrip(server,trip.actor().id(),trip.id()).ok(),"Original cancellation refunds unused service");
+            var owner=f.state.property(f.civic.id());field(owner,"locked",true);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.RETURNED&&f.destination.getItem(0).getCount()==1
+                    &&f.state.publicBalance(0)==before.treasury(),"Refund returns once; locked origin retains custody");
+            field(owner,"locked",false);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.CLAIMED&&transport.trip(trip.id())==null
+                    &&f.destination.getItem(0).getCount()==2&&count(f.origin,Items.CRAFTING_TABLE)==0
+                    &&accounts(f).equals(before),"Returned material and original unused fare settle once without new demand");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void municipalFreightDonationUnloadsOnlyMatchingArrivedParcel(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY);var sender=TestHunters.unawakened(h)){
             f.original.registerPlayer(sender.player);sender.state().golds=1000;

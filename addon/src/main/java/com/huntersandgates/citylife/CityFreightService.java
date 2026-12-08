@@ -158,6 +158,60 @@ public final class CityFreightService {
         state.changed();data.setDirty();return offered;
     }
 
+    /** At most one public shipment for the frozen original workshop. A
+     * current hardware loss and finite existing public native stock authorize
+     * one item only; no depot, stock generator or material price is added. */
+    private static void dispatchMunicipalSupply(MinecraftServer server,CityLifeState state,long cycle){
+        if(!server.isSameThread()||state.reconstructionCommit||state.parcels.size()>=512)return;
+        var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan))return;
+        var to=plan.repairSupplier().orElse(null);
+        if(to==null||!to.municipalWorkshopAssetRepair()||state.publicBalance(to.countryId())<=100
+                ||MunicipalRepairSupply.storage(level,state,to)==null
+                ||state.parcels.values().stream().anyMatch(p->p.destination.equals(to.id())&&p.status!=ParcelStatus.CLAIMED
+                    &&(p.municipalPublicSupply()||p.municipalDonation())))return;
+        int inspected=0;
+        for(var job:state.repairs.values()){
+            if(++inspected>256)break;
+            var type=MunicipalRepairProduction.workshopHardwareRequired(level,state,job,to);
+            if(type!=Items.CRAFTING_TABLE&&type!=Items.FURNACE&&type!=Items.LECTERN)continue;
+            if(MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,to))continue;
+            var item=new ItemStack(type);
+            if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)==null)continue;
+            for(var from:plan.powerFacilities()){
+                if(!from.site().equals(to.site())||!RepairMaterialPolicy.reserveDonorKind(from.kind().name()))continue;
+                var barrel=MunicipalStorageRecovery.donorStock(level,state,from);
+                if(barrel==null)continue;
+                for(int slot=0;slot<barrel.getContainerSize();slot++){
+                    var held=barrel.getItem(slot);
+                    if(!MunicipalRepairSupply.matches(held,type)||held.getCount()>held.getMaxStackSize())continue;
+                    var exact=item.save(level.registryAccess()).toString();
+                    int bytes=exact.getBytes(StandardCharsets.UTF_8).length;
+                    if(bytes>65_536||state.parcels.values().stream().mapToLong(p->p.item.getBytes(StandardCharsets.UTF_8).length).sum()+bytes>8*1024*1024)return;
+                    UUID id=UUID.randomUUID(),actor=new UUID(0,to.countryId()+1L);
+                    var parcel=new Parcel(id,actor,actor,from.id(),to.id(),exact,cycle);
+                    parcel.municipalPublicSupply=true;
+                    state.reconstructionCommit=true;
+                    try{
+                        var booked=TransportService.requestMunicipalFreight(server,to.countryId(),from.id(),to.id(),id,100);
+                        if(!booked.ok())break;
+                        // The booking mutates the same server-thread Society
+                        // owner, not native blocks. Publish custody and debit
+                        // the actual slot before any native notification.
+                        parcel.trip=booked.tripId();held.shrink(1);state.parcels.put(id,parcel);
+                        state.changed();SocietyServices.changed(server);barrel.setChanged();
+                        return;
+                    }finally{state.reconstructionCommit=false;}
+                }
+            }
+        }
+    }
+
+    private static TransportState.ActorKind parcelActor(Parcel parcel){
+        return parcel.guildOwned()?TransportState.ActorKind.GUILD:
+                parcel.municipalPublicSupply()?TransportState.ActorKind.PUBLIC:TransportState.ActorKind.PLAYER;
+    }
+
     public static void advance(MinecraftServer server,CityLifeState state,long cycle,int budget){
         if(state.reconstructionCommit)return;
         List<Parcel> parcels=new ArrayList<>(state.parcels.values());
@@ -165,21 +219,24 @@ public final class CityFreightService {
             if(state.parcelCursor>=parcels.size())state.parcelCursor=0;
             var parcel=parcels.get(state.parcelCursor++);update(server,state,parcel,cycle);
             if(parcel.guildOwned())unloadGuildCrystals(server,state,parcel,cycle);
-            else if(parcel.municipalDonation())unloadMunicipalSupply(server,state,parcel,cycle);
+            else if(parcel.municipalDonation()||parcel.municipalPublicSupply())unloadMunicipalSupply(server,state,parcel,cycle);
         }
         boolean removed=state.parcels.entrySet().removeIf(e->e.getValue().status==ParcelStatus.CLAIMED&&cycle-e.getValue().completedCycle>30);if(removed)state.changed();
+        if(budget>0)dispatchMunicipalSupply(server,state,cycle);
     }
     /** A visible native carrier refers to this existing exact-item escrow;
      * creating the vehicle never copies the item into another inventory. */
     public static boolean carriesParcel(MinecraftServer server,TransportState.Trip trip){
         if(trip==null||trip.terminal()||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD))return false;
+                ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD
+                &&trip.actor().kind()!=TransportState.ActorKind.PUBLIC))return false;
         var state=CityLifeService.state(server);if(state==null)return false;
         try{
             var parcel=state.parcel(UUID.fromString(trip.cargo()));
             return parcel!=null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.recovery==null&&!parcel.item.isEmpty()
                     &&trip.id().equals(parcel.trip)&&trip.actor().id().equals(parcel.sender)
-                    &&trip.actor().kind()==(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER);
+                    &&trip.actor().kind()==parcelActor(parcel)
+                    &&(!parcel.municipalPublicSupply()||trip.origin().equals(parcel.origin)&&trip.destination().equals(parcel.destination));
         }catch(IllegalArgumentException malformed){return false;}
     }
     /** The stopped original carrier and its exact parcel are committed in one
@@ -206,7 +263,8 @@ public final class CityFreightService {
         if(parcel.status!=ParcelStatus.IN_TRANSIT)return;
         var trip=TransportService.trip(server,parcel.trip);
         if(trip==null||!trip.cargo().equals(parcel.id.toString())||!trip.actor().id().equals(parcel.sender)||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||trip.actor().kind()!=(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER))return;
+                ||trip.actor().kind()!=parcelActor(parcel)
+                ||parcel.municipalPublicSupply()&&(!trip.origin().equals(parcel.origin)||!trip.destination().equals(parcel.destination)))return;
         if(trip.status()==TransportState.Status.ARRIVED){parcel.status=ParcelStatus.READY;parcel.completedCycle=cycle;state.changed();}
         else if(trip.status()==TransportState.Status.CANCELLED){
             if(parcel.recovery!=null){
@@ -259,31 +317,52 @@ public final class CityFreightService {
      * one escrow receipt. No second sale, wallet, inventory or refund owner. */
     private static void unloadMunicipalSupply(MinecraftServer server,CityLifeState state,Parcel parcel,long cycle){
         if(!server.isSameThread()||state.reconstructionCommit||state.parcel(parcel.id)!=parcel||parcel.guildOwned()
-                ||!parcel.municipalDonation()||!parcel.sender.equals(parcel.recipient))return;
+                ||(!parcel.municipalDonation()&&!parcel.municipalPublicSupply())||!parcel.sender.equals(parcel.recipient))return;
         var trip=TransportService.trip(server,parcel.trip);
-        if(trip==null||!trip.terminal()||trip.materialized()||trip.actor().kind()!=TransportState.ActorKind.PLAYER
+        if(trip==null||!trip.terminal()||trip.materialized()||trip.actor().kind()!=parcelActor(parcel)
                 ||!trip.actor().id().equals(parcel.sender)||trip.purpose()!=TransportState.Purpose.FREIGHT
                 ||!trip.cargo().equals(parcel.id.toString())||!trip.origin().equals(parcel.origin)
                 ||!trip.destination().equals(parcel.destination))return;
         if(parcel.status==ParcelStatus.CLAIMED){
             TransportService.retireFreight(server,parcel.trip,parcel.id.toString());return;
         }
-        if(parcel.status!=ParcelStatus.READY||parcel.recovery!=null||trip.status()!=TransportState.Status.ARRIVED)return;
+        boolean returned=parcel.municipalPublicSupply()&&parcel.status==ParcelStatus.RETURNED
+                &&trip.status()==TransportState.Status.CANCELLED;
+        if(!returned&&(parcel.status!=ParcelStatus.READY||parcel.recovery!=null||trip.status()!=TransportState.Status.ARRIVED))return;
+        if(returned)TransportService.claimRefund(server,trip.actor());
         ItemStack stack;
         try{stack=ItemStack.parseOptional(server.overworld().registryAccess(),TagParser.parseTag(parcel.item));}
         catch(Exception unavailable){return;}
         var from=state.property(parcel.origin);var to=state.property(parcel.destination);
         if(from==null||to==null||from.country()!=to.country())return;
-        var plan=MunicipalSupplyIntake.donationPlan(server.overworld(),state,parcel.destination,stack);
+        MunicipalSupplyIntake.Donation plan;
+        if(parcel.municipalPublicSupply()){
+            if(stack.isEmpty()||stack.getCount()!=1||!MunicipalRepairSupply.matches(stack,stack.getItem())
+                    ||(stack.getItem()!=Items.CRAFTING_TABLE&&stack.getItem()!=Items.FURNACE&&stack.getItem()!=Items.LECTERN)
+                    ||!parcel.sender.equals(new UUID(0,from.country()+1L)))return;
+            // Already public material remains public even if the original
+            // demand was superseded in transit. A tow at any other terminal
+            // never implies that cargo returned to the original source.
+            var level=server.overworld();var infrastructure=InfrastructureServer.planFor(level).orElse(null);
+            if(!MunicipalPowerService.bound(state,infrastructure))return;
+            var source=infrastructure.repairSupplier().orElse(null);
+            if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(parcel.destination))return;
+            var target=returned?infrastructure.facility(parcel.collectionFacility()).orElse(null):source;
+            if(target==null||!target.site().equals(source.site()))return;
+            var barrel=target.equals(source)?MunicipalRepairSupply.storage(level,state,target)
+                    :RepairMaterialPolicy.reserveDonorKind(target.kind().name())?MunicipalStorageRecovery.donorStock(level,state,target):null;
+            if(barrel==null)return;
+            plan=MunicipalSupplyIntake.receivingSlot(barrel,MunicipalRawSupply.snapshot(barrel),stack);
+        }else plan=MunicipalSupplyIntake.donationPlan(server.overworld(),state,parcel.destination,stack);
         if(plan==null)return;
-        String original=parcel.item;
+        String original=parcel.item;var originalStatus=parcel.status;
         state.reconstructionCommit=true;
         try{
             try{plan.barrel().setItem(plan.slot(),plan.expected().copy());}
             finally{
                 // The native setter may notify unrelated slots after the
                 // exact receiving slot is written. Settle only its receipt.
-                if(parcel.status==ParcelStatus.READY&&parcel.item.equals(original)
+                if(parcel.status==originalStatus&&parcel.item.equals(original)
                         &&ItemStack.matches(plan.barrel().getItem(plan.slot()),plan.expected())){
                     parcel.item="";parcel.status=ParcelStatus.CLAIMED;parcel.completedCycle=cycle;
                     state.changed();SocietyServices.changed(server);
@@ -295,7 +374,7 @@ public final class CityFreightService {
 
     public static Outcome claim(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||parcel.guildOwned())return CityLifeService.fail("Parcel not found.");
+        if(parcel==null||parcel.guildOwned()||parcel.municipalPublicSupply())return CityLifeService.fail("Parcel not found.");
         if(parcel.municipalDonation()&&state.reconstructionCommit)return CityLifeService.fail("Municipal stock settlement is in progress.");
         update(actor.server,state,parcel,CityLifeService.cycle(actor.server));
         UUID recipient=parcel.status==ParcelStatus.RETURNED?parcel.sender:parcel.recipient;
@@ -313,7 +392,7 @@ public final class CityFreightService {
     }
     public static Outcome cancel(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||parcel.guildOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
+        if(parcel==null||parcel.guildOwned()||parcel.municipalPublicSupply()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
         var trip=TransportService.trip(actor.server,parcel.trip);
         if(trip==null||trip.status()!=TransportState.Status.WAITING&&trip.status()!=TransportState.Status.BOARDING||trip.elapsed()>0||trip.leg()>0)
             return CityLifeService.fail("This cargo has already departed and must reach its next safe terminal.");

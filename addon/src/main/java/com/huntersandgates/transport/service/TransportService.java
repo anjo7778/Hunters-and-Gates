@@ -273,6 +273,37 @@ public final class TransportService {
                 cargoId.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
     }
 
+    /** Internal municipal parcel owner books one exact READY road service
+     * against the existing country treasury, not an NPC or new wallet. */
+    public static TripResult requestMunicipalFreight(MinecraftServer server,int country,String origin,
+                                                      String destination,UUID cargoId,long maximumFare){
+        if(server==null||!server.isSameThread()||country<0||country>31||cargoId==null||maximumFare<=0||maximumFare>100)
+            return fail("Invalid municipal freight request.");
+        var city=CityLifeService.state(server);var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
+        var from=plan==null?null:plan.facility(origin).orElse(null);
+        var to=plan==null?null:plan.repairSupplier().orElse(null);
+        if(city==null||from==null||to==null||!to.id().equals(destination)||!to.municipalWorkshopAssetRepair()
+                ||!from.municipalMaterialRepairPilot()||!from.site().equals(to.site())||to.countryId()!=country
+                ||!java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(from.kind().name())
+                ||!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination))
+            return fail("Original public municipal freight endpoints are unavailable.");
+        var a=city.property(origin);var b=city.property(destination);
+        var owner=com.huntersandgates.citylife.CityLifeState.Owner.publicOwner(country);
+        if(a==null||b==null||!a.owner().equals(owner)||!b.owner().equals(owner)||a.locked()||b.locked()
+                ||a.renter()!=null||b.renter()!=null)return fail("Both endpoints must be surviving public stock.");
+        Actor actor=new Actor(ActorKind.PUBLIC,new UUID(0,country+1L));
+        long budget=Math.min(maximumFare,Math.max(0,balance(server,actor)-100));
+        var quote=quote(server,origin,destination,budget,EnumSet.of(Mode.FREIGHT_ROAD));
+        var state=state(server);long cycle=clock(server);
+        if(state==null||!quote.available()||quote.fare()<=0||quote.fare()>budget||quote.legs().size()!=1
+                ||quote.legs().getFirst().status()!=ServiceStatus.READY||quote.legs().getFirst().country()!=country
+                ||!state.canBook(actor,quote.legs(),cycle))return fail("No affordable ready direct municipal freight service.");
+        if(!spend(server,actor,quote.fare()))return fail("The original treasury cannot fund the fare.");
+        UUID id=UUID.randomUUID();state.book(id,actor,Purpose.FREIGHT,quote.legs(),cycle,cargoId.toString());
+        SocietyServices.changed(server);
+        return new TripResult(true,"Municipal freight reserved for "+quote.fare()+" gold.",id);
+    }
+
     public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
         if(modes==null||modes.isEmpty())return fail("Choose at least one passenger transport mode.");
         Set<Mode> accepted=EnumSet.copyOf(modes);accepted.removeAll(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));

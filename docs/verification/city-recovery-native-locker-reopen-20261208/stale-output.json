@@ -1,0 +1,11 @@
+{
+  "source": "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+  "reason": "Exact runtime isolation rejected stale generated output for a renamed holder; original source is absent and all native worlds are preserved.",
+  "files": [
+    {
+      "from": "addon/build/classes/java/gameTest-pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeRegionalLeatherCheckpointGameTests.class",
+      "to": "addon/build/recovery-preserved/stale-locker-classes-97d7305/NativeRegionalLeatherCheckpointGameTests.class",
+      "sha256": "1e69e1187e5c5a828b9e1cfaafee3849be873ce52abcc3addca7efa81abcead4"
+    }
+  ]
+}

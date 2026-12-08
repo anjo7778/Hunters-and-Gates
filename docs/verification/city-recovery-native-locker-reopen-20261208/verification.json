@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-08",
+  "timezone": "America/Toronto",
+  "status": "passed_native_clean_reopen_component",
+  "scope": "Orderly second-JVM readback of an already successful native locker marker checkpoint; no enrollment, delivery, crash or power-loss qualification",
+  "executed_source": {
+    "commit": "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+    "tree": "8a0d2fa8f43920657ea3c917f30c2b99d9d59cc8"
+  },
+  "publication_snapshot": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "branch": "review/city-recovery-native-leather-release-20261207",
+    "executed_local_commit": "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+    "prepared_remote_commit": "7df25e5964cfc8c6104a7bf6cb797e3d22c19153",
+    "identical_tree": "8a0d2fa8f43920657ea3c917f30c2b99d9d59cc8",
+    "branch_ref_at_capture": "ac3d9a9bf67cc0914fa9c6b879b9d4fac2ee0db2",
+    "branch_update_pending_at_capture": true,
+    "mapping_evidence": "Executing root independently verified the prepared remote commit root tree; native receipts retain the actual local source SHA"
+  },
+  "run": "6cfa4706-b6ad-44e2-8640-41407f0782f3",
+  "locker": "a68e9161-daa4-491b-87f6-d5df112bad78",
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "java": "21.0.13.1",
+    "os": "Linux",
+    "provider": "sun.nio.fs.LinuxFileSystemProvider",
+    "file_store": "ext4",
+    "profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "normal_dedicated_server": true,
+    "process_timeout_seconds": 240,
+    "requested_heap_mib": 2048,
+    "gametest_xml_created_by_this_component": false,
+    "prepared": {
+      "sha256": "e91da8d0332308d8222bc10382887b0e679becdf16a7609b50fed3585fc8f5c9",
+      "source_files": 3420,
+      "compiled_files": 5720,
+      "native_jars": 15
+    }
+  },
+  "preparation": {
+    "checker_tests": 5,
+    "checker_exit": 0,
+    "checker_inputs_are_synthetic": true,
+    "without_society_holders_linked": 207,
+    "without_society_exit": 0,
+    "first_full_profile_preparation_exit": 1,
+    "first_full_profile_failure": "Strict source/output isolation rejected the obsolete NativeRegionalLeatherCheckpointGameTests.class left after its Society-profile rename",
+    "only_obsolete_generated_class_archived": true,
+    "archive_record": "stale-output.json",
+    "same_source_and_unchanged_gate_rerun": true,
+    "full_profile_holders_linked": 291,
+    "full_profile_preparation_exit": 0
+  },
+  "native_pair": {
+    "host_exit_code": 0,
+    "host_exit_observer": "root exec session 52544",
+    "native_processes": [
+      {
+        "stage": "create",
+        "timed_out": false,
+        "launched_utc": "2026-12-08T17:15:50.733594+00:00",
+        "pid": 21,
+        "exit_code": 0,
+        "wall_seconds": 38.732,
+        "log_sha256": "9a0455885f49588e8113dc1ba563ee4f7ff78b7cec766013eb401018d324490a",
+        "normal_shutdown": true,
+        "report_sha256": "8e3e9ff2a69f2c6e9fae025dc9bdc7e2eaa090901562e6bcfa938843e490c288"
+      },
+      {
+        "stage": "reopen",
+        "timed_out": false,
+        "launched_utc": "2026-12-08T17:16:30.704991+00:00",
+        "pid": 107,
+        "exit_code": 0,
+        "wall_seconds": 37.044,
+        "log_sha256": "a0af9e099a82bb4689a3ba6bf0a06066630539117a050794bf72b49d0f8c2ae9",
+        "normal_shutdown": true,
+        "report_sha256": "a6604fc3b53afdb14fc9bec4d7c19f18d3229b28c82e72d2f9cdd87c554f88ad"
+      }
+    ],
+    "create_boot_time": 0,
+    "create_saved_tick": 5,
+    "create_finished_tick": 5,
+    "create_declared_save_failure_count": 1,
+    "reopen_boot_time": 5,
+    "reopen_finished_tick": 5,
+    "reopen_save_failure_count": 0,
+    "same_uuid_preserved": true,
+    "complete_typed_nbt_and_inventory_verified": true,
+    "original_inventory": {
+      "0": {
+        "item": "minecraft:stick",
+        "count": 7
+      },
+      "4": {
+        "item": "minecraft:leather",
+        "count": 2
+      }
+    },
+    "all_other_inventory_slots_empty": true,
+    "position": [
+      -1699992,
+      80,
+      -1699992
+    ],
+    "seed": 606,
+    "saved_owner_hashes": {
+      "level.dat": "01c313908556925b98e07985688ba7a69be5abafec927f8817b961b68b5beb84",
+      "region/r.-3321.-3321.mca": "081e6c2c8dc8bd0d7143afe2fb07c14ae1bd9b101479f5372c27131bdd31daa4"
+    },
+    "before_reopen_owner_hashes": {
+      "level.dat": "01c313908556925b98e07985688ba7a69be5abafec927f8817b961b68b5beb84",
+      "region/r.-3321.-3321.mca": "081e6c2c8dc8bd0d7143afe2fb07c14ae1bd9b101479f5372c27131bdd31daa4"
+    },
+    "marked_disk_live_nbt_sha256": "d28e10dc52c42ca06e950e9aa6a811e24260d042bfbcb9ca11c73b23359972f3",
+    "original_world_retained": "/workspace/scratch/9ea4160a4156/city-leather-release/addon/build/regional-locker-reopen/runs/6cfa4706-b6ad-44e2-8640-41407f0782f3/case/native-world",
+    "world_copied_in_evidence_archive": false,
+    "owner_snapshots_only": true,
+    "timing_note": "Elapsed durations are host monotonic measurements. Original ProcessHandle.startInstant values precede host launch timestamps by about 0.77 seconds; ordering relies on sequential host waits, distinct actual PIDs and native clock observations, not subsecond cross-clock comparisons."
+  },
+  "archive_validation": {
+    "all_original_member_bytes_roundtrip_verified": true,
+    "all_support_gzip_roundtrips_verified": true,
+    "root_independent_verifier_exit": 0,
+    "extracted_archive_verifier_exit": 0,
+    "extracted_archive_verifier_matches_original_result": true,
+    "archive_verification_is_not_native_rerun": true
+  },
+  "qualification_limits": [
+    "No NativeRegionalLeatherLocker.initialize invocation or full enrollment qualification",
+    "No regional facility mapping or protection qualification",
+    "No food-ledger admission, source retirement, public payment, city integration or physical delivery",
+    "No pending-insertion or callback-interrupted material-delivery qualification",
+    "No abrupt process kill after the failed checkpoint, crash recovery or power-loss durability",
+    "No production registration or activation",
+    "Observed provider is Linux/ext4 only; no Windows or other filesystem qualification",
+    "Optional-runtime holder linking is compilation/isolation evidence, not native execution of all holders",
+    "Earlier e4ca27 GameTest XML and earlier 12 JUnit results are separate; neither was rerun by this normal-server component"
+  ],
+  "source_files": {
+    "addon/build.gradle": {
+      "git_blob": "c49d5734dc0e006d53ba06565ed97f40c4702575",
+      "bytes": 135121,
+      "sha256": "698c2c1f1690b731106dd911c5ec691be01e204538a206884803c2cf8801963f"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyRegionalLockerRestartGameTests.java": {
+      "git_blob": "7e0d6a1cb49f46ad2bdf9f987db26f70bd987ead",
+      "bytes": 19298,
+      "sha256": "38ffcb6f00cb690fc98e5ff9328e08c05dd3363a0750cb95f125d7bfc19bddee"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyRegionalLeatherCheckpointGameTests.java": {
+      "git_blob": "0ddd00e2d2abaf9d3b2db19a2e41fd8606677a0c",
+      "bytes": 8638,
+      "sha256": "77e665db4c3f195afdc54e60f1449a9189ffac01986a46db7c61478fb63ed549"
+    },
+    "tools/run_regional_locker_reopen.py": {
+      "git_blob": "495363dec96d19bc67ab9c21bc0a56467d06f427",
+      "bytes": 9141,
+      "sha256": "df5190131e8be50d665800d8dd0992a10d77cc9c82e54a5cef69198900479784"
+    },
+    "tools/verify_regional_locker_reopen.py": {
+      "git_blob": "43ae8068a09cb22b5e54e6e2f9e75d0931a2ef6f",
+      "bytes": 11385,
+      "sha256": "3e4cd95db95621745afd38fa713b0fd30ebe916e0c5d752067f529949c33c1af"
+    },
+    "tests/test_regional_locker_reopen.py": {
+      "git_blob": "8c5445a757d653148454f4c140b801683c02b73c",
+      "bytes": 5445,
+      "sha256": "28323c37bd9f8f4e548e5c878802f150256489d37f8d124acdd4efcfb57a46d6"
+    }
+  },
+  "native_archive": {
+    "file": "native-run.tar.gz",
+    "tar_format": "USTAR",
+    "gzip_mtime": 0,
+    "tar_mtime_uid_gid": 0,
+    "tar_mode": "0644",
+    "tar_uname_gname": "",
+    "raw_tar_bytes": 3676160,
+    "raw_tar_sha256": "f0f7febaa3eb042c69d204cb483a1aee4870cb37230b55c9265ecd50fd57b318",
+    "gzip_bytes": 565243,
+    "gzip_sha256": "fd905c1a480fd250abb971fd906fb07f124b85ddacddfe8434ae8f9238fd22a2",
+    "original_files": 25,
+    "original_file_bytes": 3644620,
+    "root_directory": "locker-clean-reopen-97d7305",
+    "members": {
+      "locker-clean-reopen-97d7305/case/banned-ips.json": {
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "locker-clean-reopen-97d7305/case/banned-players.json": {
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "locker-clean-reopen-97d7305/case/before-reopen/level.dat": {
+        "bytes": 6211,
+        "sha256": "01c313908556925b98e07985688ba7a69be5abafec927f8817b961b68b5beb84"
+      },
+      "locker-clean-reopen-97d7305/case/before-reopen/region/r.-3321.-3321.mca": {
+        "bytes": 1814528,
+        "sha256": "081e6c2c8dc8bd0d7143afe2fb07c14ae1bd9b101479f5372c27131bdd31daa4"
+      },
+      "locker-clean-reopen-97d7305/case/create-console.log": {
+        "bytes": 79311,
+        "sha256": "9a0455885f49588e8113dc1ba563ee4f7ff78b7cec766013eb401018d324490a"
+      },
+      "locker-clean-reopen-97d7305/case/create-result.json": {
+        "bytes": 1698,
+        "sha256": "8e3e9ff2a69f2c6e9fae025dc9bdc7e2eaa090901562e6bcfa938843e490c288"
+      },
+      "locker-clean-reopen-97d7305/case/expected-barrel.nbt": {
+        "bytes": 315,
+        "sha256": "d28e10dc52c42ca06e950e9aa6a811e24260d042bfbcb9ca11c73b23359972f3"
+      },
+      "locker-clean-reopen-97d7305/case/ops.json": {
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "locker-clean-reopen-97d7305/case/regional-locker-run.marker": {
+        "bytes": 37,
+        "sha256": "a7778560e9cc9c3f2e66ad57a1a9b48386ce2256f64279d5c735bba74a0c7eb5"
+      },
+      "locker-clean-reopen-97d7305/case/reopen-console.log": {
+        "bytes": 69463,
+        "sha256": "a0af9e099a82bb4689a3ba6bf0a06066630539117a050794bf72b49d0f8c2ae9"
+      },
+      "locker-clean-reopen-97d7305/case/reopen-disk.nbt": {
+        "bytes": 315,
+        "sha256": "d28e10dc52c42ca06e950e9aa6a811e24260d042bfbcb9ca11c73b23359972f3"
+      },
+      "locker-clean-reopen-97d7305/case/reopen-input.json": {
+        "bytes": 562,
+        "sha256": "56ee331caa3e525652d5984654cd101c1b4b09bc4356296ba0ded48689fbc7e9"
+      },
+      "locker-clean-reopen-97d7305/case/reopen-live.nbt": {
+        "bytes": 315,
+        "sha256": "d28e10dc52c42ca06e950e9aa6a811e24260d042bfbcb9ca11c73b23359972f3"
+      },
+      "locker-clean-reopen-97d7305/case/reopen-result.json": {
+        "bytes": 2102,
+        "sha256": "a6604fc3b53afdb14fc9bec4d7c19f18d3229b28c82e72d2f9cdd87c554f88ad"
+      },
+      "locker-clean-reopen-97d7305/case/server.properties": {
+        "bytes": 1387,
+        "sha256": "c29d443045b874937da215f3da97874b6820e9ea51e294bfaea6b13b0ee3ac1c"
+      },
+      "locker-clean-reopen-97d7305/case/startup-level.nbt": {
+        "bytes": 6211,
+        "sha256": "e446c3fde1b6f70e106f2276ae03291a3f11cbe2e75b1c5168a839b0f01a6706"
+      },
+      "locker-clean-reopen-97d7305/case/unmarked-barrel.nbt": {
+        "bytes": 197,
+        "sha256": "25b3eee1cc80bd7854b7363cb8405d3e25771d0003301bef209c06052160d373"
+      },
+      "locker-clean-reopen-97d7305/case/usercache.json": {
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "locker-clean-reopen-97d7305/case/whitelist.json": {
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "locker-clean-reopen-97d7305/host-result.json": {
+        "bytes": 2023,
+        "sha256": "97608789a1ebce527dcb59b975aedcdff8ad454ac1ae71e6a1ce144e8125d6c6"
+      },
+      "locker-clean-reopen-97d7305/launch-classpath-args.txt": {
+        "bytes": 19925,
+        "sha256": "3d91521c2d0e5cbe5f14936200c133f3af9dfdb5a5d228f176c1fb2667511554"
+      },
+      "locker-clean-reopen-97d7305/launch-program-args.txt": {
+        "bytes": 296,
+        "sha256": "8d6bcfe87a6cef224108d78cfa181aa649d224c2b1031804ab175a7d9ec8ac0d"
+      },
+      "locker-clean-reopen-97d7305/launch-vm-args.txt": {
+        "bytes": 2208,
+        "sha256": "465424c7b6560b96a5c69c241836e32bd51450a510c66c3bcb361dff2f12e8c7"
+      },
+      "locker-clean-reopen-97d7305/prepared-source.json": {
+        "bytes": 1636953,
+        "sha256": "e91da8d0332308d8222bc10382887b0e679becdf16a7609b50fed3585fc8f5c9"
+      },
+      "locker-clean-reopen-97d7305/qualification.json": {
+        "bytes": 553,
+        "sha256": "5d7b303cc849bdec1ea1df54ff13ee1f05d173bdf9d31d72507f44f5116f1678"
+      }
+    }
+  },
+  "support_artifacts": {
+    "logs/locker-checker-97d7305.log.gz": {
+      "role": "Original Python verifier control log: five tests passed; synthetic objects are not native proof",
+      "original_name": "locker-checker-97d7305.log",
+      "raw_bytes": 1127,
+      "raw_sha256": "8f65d42b778c0d3660d398170c91de26d90ef8217258882f186b809f17e3f233",
+      "gzip_bytes": 317,
+      "gzip_sha256": "1637bf37e1f2c5226a2aa430f9de26a6c78e2c1e04ee1515cab92018f63d4460"
+    },
+    "logs/locker-without-society-97d7305.log.gz": {
+      "role": "Original absent-Society compilation and 207-holder isolation log",
+      "original_name": "locker-without-society-97d7305.log",
+      "raw_bytes": 3107,
+      "raw_sha256": "45cca0c589c2e84728b76047762b17c19ce94932f147e37e8fa549e2a93a2fca",
+      "gzip_bytes": 1298,
+      "gzip_sha256": "128cb22134ac1309fecc86c65b272445b7f2f41ad9ee65e78b7e3ef8ec51d52a"
+    },
+    "logs/locker-reopen-prepare-97d7305.log.gz": {
+      "role": "Original failed full-profile preparation log: obsolete generated holder rejected",
+      "original_name": "locker-reopen-prepare-97d7305.log",
+      "raw_bytes": 3154,
+      "raw_sha256": "912be33e1f1840f1a8c388dbcb7483d49fab0c53c3d733db2ecf64fc56f40b3e",
+      "gzip_bytes": 1342,
+      "gzip_sha256": "72ed609dd63605261eaa63e23c5d0040e2d86be20db7cb87a94bec2147b150b4"
+    },
+    "logs/locker-reopen-prepare-after-stale-97d7305.log.gz": {
+      "role": "Original unchanged full-profile gate rerun and native launcher preparation: 291 holders linked",
+      "original_name": "locker-reopen-prepare-after-stale-97d7305.log",
+      "raw_bytes": 2545,
+      "raw_sha256": "a5f5981d64c527930715f0af420ea032921b57ac1d438cc2849b1bbcf172894a",
+      "gzip_bytes": 1041,
+      "gzip_sha256": "e3fd0d23f69e6a2316a172253b5e8e54b961113f92369153c43753c1b5e31435"
+    },
+    "logs/locker-clean-reopen-host-97d7305.log.gz": {
+      "role": "Original host runner console for the two native JVMs",
+      "original_name": "locker-clean-reopen-host-97d7305.log",
+      "raw_bytes": 321,
+      "raw_sha256": "5a86381c61e6909f6c887077c45767b2813db9841ccf565b9e624e0372ffe8f8",
+      "gzip_bytes": 242,
+      "gzip_sha256": "9498714a182767aae97b40c892affafd54a69c396dec21a7b7267292c801764c"
+    },
+    "commands.json": {
+      "role": "Exact outer command, environment, exit and session records supplied by executing root",
+      "original_name": "locker-reopen-commands-97d7305.json",
+      "bytes": 5724,
+      "sha256": "68a5024f90474c4d5556611f54bc78f6cc9c1689741236153ec35303c84e2ef8"
+    },
+    "stale-output.json": {
+      "role": "Original bounded obsolete generated-class archive record",
+      "original_name": "locker-stale-output-97d7305.json",
+      "bytes": 679,
+      "sha256": "6bc9638cd4c88a9c4e62eafa3e44f6b4b352185070a007dfd569936d6ab488ef"
+    },
+    "independent-verifier.json": {
+      "role": "Original independent verifier result supplied by executing root",
+      "original_name": "locker-clean-reopen-independent-97d7305.json",
+      "bytes": 553,
+      "sha256": "5d7b303cc849bdec1ea1df54ff13ee1f05d173bdf9d31d72507f44f5116f1678"
+    },
+    "archive-verifier.json": {
+      "role": "Fresh offline verification of the extracted byte-identical archive; no Java or native rerun",
+      "bytes": 553,
+      "sha256": "5d7b303cc849bdec1ea1df54ff13ee1f05d173bdf9d31d72507f44f5116f1678",
+      "exit_code": 0
+    }
+  }
+}

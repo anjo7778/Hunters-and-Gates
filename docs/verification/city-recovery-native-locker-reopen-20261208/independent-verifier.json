@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+  "run": "6cfa4706-b6ad-44e2-8640-41407f0782f3",
+  "processes": 2,
+  "locker": "a68e9161-daa4-491b-87f6-d5df112bad78",
+  "prepared": {
+    "sha256": "e91da8d0332308d8222bc10382887b0e679becdf16a7609b50fed3585fc8f5c9",
+    "source_files": 3420,
+    "compiled_files": 5720,
+    "native_jars": 15
+  },
+  "scope": "Orderly second-JVM readback of an already successful native locker marker checkpoint; no enrollment, delivery, crash or power-loss qualification"
+}

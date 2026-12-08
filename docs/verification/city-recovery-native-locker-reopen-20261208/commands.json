@@ -1,0 +1,142 @@
+{
+  "source": "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+  "tree": "8a0d2fa8f43920657ea3c917f30c2b99d9d59cc8",
+  "cwd": "/workspace/scratch/9ea4160a4156/city-leather-release",
+  "shell": "/bin/bash",
+  "login": false,
+  "commands": {
+    "checker": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.test_regional_locker_reopen",
+        "-v"
+      ],
+      "output": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-checker-97d7305.log",
+      "exit": 0
+    },
+    "absent_society": {
+      "argv": [
+        "./addon/gradlew",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=2",
+        "--no-parallel",
+        "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+        "-p",
+        "addon",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PwithoutSociety=true",
+        "-PcityProviderPreview=false",
+        "-PwukongUpstream=/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/.wukong-upstream",
+        ":verifyGameTestRuntimeIsolation"
+      ],
+      "environment": {
+        "JAVA_HOME": "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2",
+        "GRADLE_USER_HOME": "/workspace/scratch/9ea4160a4156/gradle-recovery-acceptance",
+        "JAVA_TOOL_OPTIONS": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem"
+      },
+      "output": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-without-society-97d7305.log",
+      "exit": 0,
+      "session": 43203
+    },
+    "initial_preparation": {
+      "argv": [
+        "./addon/gradlew",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=2",
+        "--no-parallel",
+        "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+        "-p",
+        "addon",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PwithoutSociety=false",
+        "-PcityProviderPreview=false",
+        "-PwukongUpstream=/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/.wukong-upstream",
+        ":verifyGameTestRuntimeIsolation",
+        ":prepareWorkshopRestartRun",
+        ":prepareWorkshopRestartEnvironment"
+      ],
+      "environment": {
+        "JAVA_HOME": "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2",
+        "GRADLE_USER_HOME": "/workspace/scratch/9ea4160a4156/gradle-recovery-acceptance",
+        "JAVA_TOOL_OPTIONS": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem"
+      },
+      "output": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-reopen-prepare-97d7305.log",
+      "exit": 1,
+      "session": 54635,
+      "failure": "Strict isolation found the old renamed generated holder. See locker-stale-output-97d7305.json; unchanged source and gate were rerun after archiving only that obsolete generated class."
+    },
+    "corrected_preparation": {
+      "argv": [
+        "./addon/gradlew",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=2",
+        "--no-parallel",
+        "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+        "-p",
+        "addon",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PwithoutSociety=false",
+        "-PcityProviderPreview=false",
+        "-PwukongUpstream=/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/.wukong-upstream",
+        ":verifyGameTestRuntimeIsolation",
+        ":prepareWorkshopRestartRun",
+        ":prepareWorkshopRestartEnvironment"
+      ],
+      "environment": {
+        "JAVA_HOME": "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2",
+        "GRADLE_USER_HOME": "/workspace/scratch/9ea4160a4156/gradle-recovery-acceptance",
+        "JAVA_TOOL_OPTIONS": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem"
+      },
+      "output": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-reopen-prepare-after-stale-97d7305.log",
+      "exit": 0,
+      "session": 25944
+    },
+    "native_pair": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/run_regional_locker_reopen.py",
+        "--source",
+        "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+        "--java",
+        "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2/bin/java",
+        "--heap-mib",
+        "2048",
+        "--output",
+        "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-clean-reopen-97d7305"
+      ],
+      "output": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-clean-reopen-host-97d7305.log",
+      "exit": 0,
+      "session": 52544,
+      "environment_note": "No per-command environment overrides; the runner supplies the exact native arguments and pinned prepared classpath."
+    },
+    "independent_verifier": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/verify_regional_locker_reopen.py",
+        "--report",
+        "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-clean-reopen-97d7305/host-result.json",
+        "--source",
+        "97d73058867ed9b2706ad8f0a1e8cf4ad4a729ce",
+        "--require-os",
+        "Linux"
+      ],
+      "output": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/locker-clean-reopen-independent-97d7305.json",
+      "exit": 0
+    }
+  },
+  "native_command_record_note": "The outer commands and Gradle argument order match the executing root calls. Native JVM arguments follow the committed runner and retained prepared launch files; full expanded JVM argv was not separately printed."
+}

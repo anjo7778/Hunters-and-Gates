@@ -19,6 +19,8 @@ import com.huntersandgates.test.equipment.AuthorityFragmentFixture;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import fr.saruki.slrdungeons.entity.mob.DungeonMobEntity;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -105,7 +107,23 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         Consumer<EntityJoinLevelEvent> hostileObserver;
         Consumer<LivingIncomingDamageEvent> plagueIncomingObserver;
         Consumer<LivingDamageEvent.Post> plagueDamageObserver;
+        Consumer<EntityJoinLevelEvent> plagueBroodObserver;
         int plagueIncomingSamples, plagueDamageSamples, plaguePositionSamples;
+        static final int PLAGUE_DIAGNOSTIC_LIMIT = 512;
+        int plagueDiagnosticSamples, plagueSuppressedSnapshots, plagueBroodPositionSamples;
+        boolean plagueDiagnosticOverflow;
+        Method plagueFatigueCost, plagueGlobalDelay;
+        Field plagueRuntimeActive, plagueRuntimeLease, plagueRuntimeUntil, plagueRuntimeSummons;
+        final Set<String> plagueDiagnosticWarnings = new LinkedHashSet<>();
+        final Map<String, PlagueTraceWindow> plagueTraceWindows = new LinkedHashMap<>();
+        final Map<UUID, LivingEntity> observedBroodBodies = new LinkedHashMap<>();
+        final Map<UUID, PlagueHitBefore> plagueHitBefore = new LinkedHashMap<>();
+        final Map<String,Integer> plagueIncomingByPath = new LinkedHashMap<>(), plagueDamageByPath = new LinkedHashMap<>();
+        record PlagueTraceWindow(Map<String,Object> state, long firstTick, long lastTick, int observations) {}
+        record PlagueSource(PowerEngine.StepLease lease, long until, List<LivingEntity> bodies) {}
+        record PlaguePulse(String path, List<PlagueSource> sources) {}
+        record PlagueHitBefore(long tick, String path, net.minecraft.world.damagesource.DamageSource source,
+                               float health, float absorption) {}
         boolean prefixVerified, cleanupDone, plannerReceiptOverflow;
         NativeCastCommits.Subscription plannerWatch;
         long nextWatchRefresh = Long.MIN_VALUE;
@@ -199,43 +217,117 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             prepareEarlierHistory();
         }
         void observePlaguePulses() {
-            // Passive, bounded observations of this original body's actual
-            // domain pulse; never change damage, susceptibility or trial facts.
+            // Fixture-only read access to the real cost and existing leases.
+            // Never execute a power, create a lease, or alter runtime state.
+            try {
+                plagueFatigueCost = NativeSocietyPowerBridge.class.getDeclaredMethod("fatigueCost", SocietyHunterProfile.class, String.class);
+                plagueGlobalDelay = NativeSocietyPowerBridge.class.getDeclaredMethod("globalDelay", SocietyHunterProfile.class);
+                plagueFatigueCost.setAccessible(true); plagueGlobalDelay.setAccessible(true);
+                plagueRuntimeActive = PowerRuntime.class.getDeclaredField("ACTIVE"); plagueRuntimeActive.setAccessible(true);
+                var active = Arrays.stream(PowerRuntime.class.getDeclaredClasses()).filter(type -> type.getSimpleName().equals("Active")).findFirst().orElseThrow();
+                plagueRuntimeLease = active.getDeclaredField("lease"); plagueRuntimeLease.setAccessible(true);
+                plagueRuntimeUntil = active.getDeclaredField("until"); plagueRuntimeUntil.setAccessible(true);
+                plagueRuntimeSummons = active.getDeclaredField("summons"); plagueRuntimeSummons.setAccessible(true);
+            } catch (ReflectiveOperationException | RuntimeException failure) {
+                plagueDiagnosticWarning("reflection_unavailable", failure.toString());
+            }
+            // Passive, bounded observations of this original body's real
+            // field/summon hits; never change damage, susceptibility or facts.
             plagueIncomingObserver = event -> {
-                if (plagueIncomingSamples >= 32 || event.getSource().getEntity() != raidBody
-                        || !originalPlaguePulse(event.getEntity())) return;
-                var sample = plaguePulseSample("incoming", event.getEntity());
+                if (event.getSource().getEntity() != raidBody) return;
+                var pulse = originalPlaguePulse(event.getEntity()); if (pulse == null) return;
+                int pathSample = plagueIncomingByPath.getOrDefault(pulse.path(), 0);
+                if (pathSample >= 32) { plagueDiagnosticWarning("incoming_" + pulse.path() + "_limit", "32 incoming observations retained for this path"); return; }
+                plagueIncomingByPath.put(pulse.path(), pathSample + 1);
+                var target = event.getEntity();
+                plagueHitBefore.put(target.getUUID(), new PlagueHitBefore(dungeon.getGameTime(), pulse.path(),
+                        event.getSource(), target.getHealth(), target.getAbsorptionAmount()));
+                var sample = plaguePulseSample("incoming", target, pulse);
                 sample.put("sample", ++plagueIncomingSamples);
+                sample.put("path_sample", pathSample + 1);
                 sample.put("original_damage", event.getOriginalAmount());
                 sample.put("incoming_damage", event.getAmount());
                 sample.put("canceled", event.isCanceled());
-                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLAGUE_PULSE {}",
-                        new GsonBuilder().create().toJson(sample));
+                emitPlagueDiagnostic("HG_MONARCH_NPC_PLAGUE_PULSE", sample);
             };
             plagueDamageObserver = event -> {
-                if (plagueDamageSamples >= 32 || event.getSource().getEntity() != raidBody
-                        || !originalPlaguePulse(event.getEntity())) return;
+                if (event.getSource().getEntity() != raidBody) return;
+                var pulse = originalPlaguePulse(event.getEntity()); if (pulse == null) return;
+                int pathSample = plagueDamageByPath.getOrDefault(pulse.path(), 0);
+                if (pathSample >= 32) { plagueDiagnosticWarning("damage_" + pulse.path() + "_limit", "32 damage observations retained for this path"); return; }
+                plagueDamageByPath.put(pulse.path(), pathSample + 1);
                 // This native event precedes PowerTargets.hit's status grant
                 // and mastery callback; poison here is its pre-grant state.
-                var sample = plaguePulseSample("damage_post_before_status", event.getEntity());
+                var target = event.getEntity();
+                var sample = plaguePulseSample("damage_post_before_status", target, pulse);
                 sample.put("sample", ++plagueDamageSamples);
+                sample.put("path_sample", pathSample + 1);
                 sample.put("original_damage", event.getOriginalDamage());
                 sample.put("health_damage", event.getNewDamage());
                 sample.put("absorbed_damage", event.getReduction(DamageContainer.Reduction.ABSORPTION));
                 sample.put("armor_reduction", event.getReduction(DamageContainer.Reduction.ARMOR));
-                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLAGUE_PULSE {}",
-                        new GsonBuilder().create().toJson(sample));
+                var before = plagueHitBefore.remove(target.getUUID());
+                boolean paired = before != null && before.tick() == dungeon.getGameTime()
+                        && before.path().equals(pulse.path()) && before.source() == event.getSource();
+                sample.put("paired_incoming_snapshot", paired);
+                if (paired) sample.put("observed_health_absorption_delta", Math.max(0, before.health() + before.absorption() - target.getHealth() - target.getAbsorptionAmount()));
+                emitPlagueDiagnostic("HG_MONARCH_NPC_PLAGUE_PULSE", sample);
+            };
+            plagueBroodObserver = event -> {
+                if (cleanupDone || raidBody == null || event.getLevel() != dungeon
+                        || !(event.getEntity() instanceof LivingEntity body)
+                        || body.getType() != net.minecraft.world.entity.EntityType.CAVE_SPIDER
+                        || !body.getPersistentData().getBoolean("huntersgates_temporary_summon")
+                        || !raidBody.getUUID().toString().equals(body.getPersistentData().getString("huntersgates_summoner"))) return;
+                var cast = NativeCastCommits.currentInvocationIdentity(raidBody, MonarchTechniques.PLAGUE_BROOD);
+                var receipt = cast == null ? null : plannerReceipts.get(cast);
+                if (observedBroodBodies.size() >= 16) { plagueDiagnosticWarning("brood_join_limit", "16 original-owner temporary bodies retained"); return; }
+                observedBroodBodies.put(body.getUUID(), body);
+                var sample = new LinkedHashMap<String,Object>();
+                sample.put("world_tick", home.getGameTime()); sample.put("native_tick", dungeon.getGameTime());
+                sample.put("body", raidBody.getUUID().toString()); sample.put("summon", body.getUUID().toString());
+                sample.put("position", body.position().toString()); sample.put("ability", cast == null ? "unavailable" : MonarchTechniques.PLAGUE_BROOD);
+                sample.put("native_cast", cast == null ? "unavailable" : cast.toString());
+                sample.put("paid_planner_receipt_observed", receipt != null && receipt.abilityId().equals(MonarchTechniques.PLAGUE_BROOD));
+                sample.put("scope", "original_owner_tagged_join_runtime_ownership_checked_later");
+                emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_JOIN", sample);
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, plagueIncomingObserver);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.Post.class, plagueDamageObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, plagueBroodObserver);
         }
-        boolean originalPlaguePulse(LivingEntity target) {
-            return !cleanupDone && raidBody != null && target.level() == dungeon
-                    && dungeon.getEntity(raidBody.getUUID()) == raidBody
-                    && StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
-                            frame.getClassName().equals(MonarchFields.class.getName()) && frame.getMethodName().equals("plague")));
+        List<PlagueSource> plagueRuntimeSources(PowerCatalog.Operator operator) {
+            if (plagueRuntimeActive == null || plagueRuntimeLease == null || plagueRuntimeUntil == null || plagueRuntimeSummons == null) return List.of();
+            try {
+                var actorStates = ((Map<?,?>) plagueRuntimeActive.get(null)).get(raidBody);
+                if (!(actorStates instanceof List<?> states)) return List.of();
+                var result = new ArrayList<PlagueSource>();
+                for (var state : List.copyOf(states)) {
+                    var lease = (PowerEngine.StepLease) plagueRuntimeLease.get(state);
+                    long until = plagueRuntimeUntil.getLong(state);
+                    if (lease.step().type() != operator || until <= dungeon.getGameTime() || !lease.valid(raidBody)) continue;
+                    var bodies = ((List<?>) plagueRuntimeSummons.get(state)).stream().filter(LivingEntity.class::isInstance).map(LivingEntity.class::cast).toList();
+                    result.add(new PlagueSource(lease, until, bodies));
+                }
+                return List.copyOf(result);
+            } catch (ReflectiveOperationException | RuntimeException failure) {
+                plagueDiagnosticWarning("source_read_failed", failure.toString()); return List.of();
+            }
         }
-        Map<String,Object> plaguePulseSample(String phase, LivingEntity target) {
+        PlaguePulse originalPlaguePulse(LivingEntity target) {
+            if (cleanupDone || raidBody == null || target.level() != dungeon || dungeon.getEntity(raidBody.getUUID()) != raidBody) return null;
+            String path = StackWalker.getInstance().walk(frames -> frames.map(frame ->
+                    frame.getClassName().equals(MonarchFields.class.getName()) && frame.getMethodName().equals("plague") ? "domain"
+                    : frame.getClassName().equals(PowerRuntime.class.getName()) && frame.getMethodName().equals("tickSummons") ? "summon" : "")
+                    .filter(value -> !value.isEmpty()).findFirst().orElse(""));
+            if (path.equals("domain")) return new PlaguePulse(path, plagueRuntimeSources(PowerCatalog.Operator.DOMAIN).stream()
+                    .filter(source -> source.lease().abilityId().equals(MonarchTechniques.PLAGUE_DOMAIN)).toList());
+            if (!path.equals("summon")) return null;
+            var sources = plagueRuntimeSources(PowerCatalog.Operator.SUMMON);
+            return sources.stream().anyMatch(source -> source.lease().abilityId().equals(MonarchTechniques.PLAGUE_BROOD))
+                    ? new PlaguePulse(path, sources) : null;
+        }
+        Map<String,Object> plaguePulseSample(String phase, LivingEntity target, PlaguePulse pulse) {
             var tag = target.getPersistentData();
             var source = instance.encounter(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)).orElse(null);
             var sample = new LinkedHashMap<String,Object>();
@@ -243,6 +335,18 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("native_tick", dungeon.getGameTime()); sample.put("body", raidBody.getUUID().toString());
             sample.put("actor_int", SocietyPowerAccess.intelligence(raidBody));
             sample.put("nominal_domain_damage", PowerEngine.damage(raidBody, 1.5));
+            sample.put("nominal_brood_damage", PowerEngine.damage(raidBody, 2.5));
+            sample.put("pulse_path", pulse.path());
+            sample.put("source_attribution", pulse.sources().size() == 1 ? "unique_live_lease_in_filtered_stack" : "unresolved_or_multiple_live_leases");
+            sample.put("source_candidates", pulse.sources().stream().map(source -> {
+                var receipt = NativeCastCommits.paidReceipt(raidBody, source.lease()).orElse(null);
+                var value = new LinkedHashMap<String,Object>();
+                value.put("ability", source.lease().abilityId());
+                value.put("native_cast", source.lease().nativeCastIdentity() == null ? "unavailable" : source.lease().nativeCastIdentity().toString());
+                value.put("paid_receipt_present", receipt != null); value.put("until_native_tick", source.until());
+                if (receipt != null) { value.put("payment_tick", receipt.tick()); value.put("paid_fatigue", receipt.paidAmount()); }
+                return value;
+            }).toList());
             sample.put("active_domains", PowerRuntime.activeTechniques(raidBody, PowerCatalog.Operator.DOMAIN));
             sample.put("target", target.getUUID().toString());
             sample.put("target_type", BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
@@ -268,14 +372,138 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("summoner_tag", tag.contains("huntersgates_summoner"));
             sample.put("burning", target.isOnFire());
             sample.put("poisoned", target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+            var currentAttempt = attempt(); var colony = currentAttempt == null ? null : objective(currentAttempt, 0);
+            sample.put("matches_colony_target", colony != null && colony.target().equals(target.getUUID()));
+            if (colony != null) sample.put("colony_deadline", colony.tick() + MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(1).maximumGap());
             return sample;
         }
         void closePlaguePulseObservers() {
             try {
                 if (plagueIncomingObserver != null) NeoForge.EVENT_BUS.unregister(plagueIncomingObserver);
             } finally {
-                if (plagueDamageObserver != null) NeoForge.EVENT_BUS.unregister(plagueDamageObserver);
+                try { if (plagueDamageObserver != null) NeoForge.EVENT_BUS.unregister(plagueDamageObserver); }
+                finally { if (plagueBroodObserver != null) NeoForge.EVENT_BUS.unregister(plagueBroodObserver); }
             }
+        }
+        void emitPlagueDiagnostic(String marker, Map<String,Object> sample) {
+            if (!trialIdentity().equals("plague") || plagueDiagnosticOverflow) return;
+            // Reserve the final record for explicit truncation, including on failure.
+            if (plagueDiagnosticSamples >= PLAGUE_DIAGNOSTIC_LIMIT - 1) {
+                plagueDiagnosticOverflow = true; plagueDiagnosticSamples++;
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLAGUE_DIAGNOSTIC_OVERFLOW {}",
+                        new GsonBuilder().create().toJson(Map.of("limit", PLAGUE_DIAGNOSTIC_LIMIT,
+                                "world_tick", home.getGameTime(), "controlled_calls", controlledPlannerCalls,
+                                "suppressed_unchanged_snapshots", plagueSuppressedSnapshots)));
+                return;
+            }
+            sample.put("diagnostic_record", ++plagueDiagnosticSamples);
+            com.mojang.logging.LogUtils.getLogger().info("{} {}", marker, new GsonBuilder().create().toJson(sample));
+        }
+        void plagueDiagnosticWarning(String reason, String detail) {
+            if (plagueDiagnosticWarnings.size() >= 8 || !plagueDiagnosticWarnings.add(reason)) return;
+            var sample = new LinkedHashMap<String,Object>(); sample.put("reason", reason); sample.put("detail", detail);
+            sample.put("world_tick", home.getGameTime());
+            emitPlagueDiagnostic("HG_MONARCH_NPC_PLAGUE_DIAGNOSTIC_WARNING", sample);
+        }
+        void plaguePlannerSnapshot(String phase, String result) {
+            if (!trialIdentity().equals("plague") || cleanupDone || raidBody == null || stage < 3 || stage > 4) return;
+            try {
+                long now = home.getGameTime(), nativeNow = dungeon.getGameTime();
+                var tag = raidBody.getPersistentData(); var powers = NativePowerStorage.state(raidBody).orElse(null);
+                var owner = HunterPresenceManager.profileFor(civic.data, raidBody);
+                var attempt = attempt(); var goal = MonarchAuthorityProof.next(attempt).orElse(null);
+                var ability = goal == null ? null : PowerCatalog.get().abilities().get(goal.ability());
+                var plan = MonarchAuthorityProof.npcCastPlan(attempt);
+                int cost = owner == null || ability == null || plagueFatigueCost == null ? -1
+                        : (int) plagueFatigueCost.invoke(null, owner, ability.cost());
+                int delay = owner == null || plagueGlobalDelay == null ? -1 : (int) plagueGlobalDelay.invoke(null, owner);
+                int fatigue = tag.contains(HunterCombatAIManager.TAG_FATIGUE, net.minecraft.nbt.Tag.TAG_INT)
+                        ? tag.getInt(HunterCombatAIManager.TAG_FATIGUE) : -1;
+                boolean nativeReadyPresent = tag.contains(HunterCombatAIManager.TAG_GLOBAL_READY, net.minecraft.nbt.Tag.TAG_LONG);
+                long nativeReady = nativeReadyPresent ? tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY) : Long.MAX_VALUE;
+                long customReady = powers == null ? Long.MAX_VALUE : powers.globalReadyAt();
+                long yieldUntil = powers == null || delay < 0 || customReady > Long.MAX_VALUE - delay ? Long.MAX_VALUE : customReady + delay;
+                var target = raidBody.getTarget();
+                var state = new LinkedHashMap<String,Object>();
+                state.put("stage", stage); state.put("fatigue", fatigue);
+                state.put("profile_fatigue", owner == null ? -1 : owner.combatFatigue);
+                state.put("original_profile", owner == chosen); state.put("initialized", tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED));
+                state.put("native_ready_present", nativeReadyPresent); state.put("native_ready_at", nativeReady);
+                state.put("native_ready", nativeReadyPresent && nativeReady >= 0 && nativeNow >= nativeReady);
+                String lastSkill = tag.getString(HunterCombatAIManager.TAG_LAST_SKILL);
+                state.put("last_skill", lastSkill); state.put("custom_ready_at", customReady);
+                state.put("custom_global_delay", delay); state.put("custom_yield_until", yieldUntil);
+                state.put("custom_yield_ready", !lastSkill.startsWith("huntersgates:") || now >= yieldUntil);
+                state.put("attempt", attempt == null ? "none" : attempt.id().toString());
+                state.put("attempt_status", attempt == null ? "none" : attempt.status().name());
+                state.put("goal", goal == null ? "none" : goal.ability());
+                state.put("goal_name", goal == null ? "none" : goal.name());
+                state.put("goal_cost_band", ability == null ? "none" : ability.cost()); state.put("goal_native_cost", cost);
+                state.put("remaining_capacity", fatigue >= 0 && fatigue <= 100 ? 100 - fatigue : -1);
+                state.put("goal_affordable", cost > 0 && fatigue >= 0 && fatigue <= 100 - cost);
+                state.put("goal_ready", ability != null && powers != null && powers.ready(ability.id(), now));
+                state.put("goal_can_use", ability != null && NativeSocietyPowerBridge.canUseAbility(raidBody, ability));
+                state.put("preferred", plan.preferredAbility().orElse("none"));
+                state.put("retained_abilities", plan.retainedAbilities()); state.put("future_abilities", plan.futureAbilities());
+                state.put("native_target", target == null ? "none" : target.getUUID().toString());
+                state.put("target_actual_hostile", target != null && actualHostile(target));
+                state.put("target_rule_matches", target != null && plan.targetRule().map(rule -> rule.matches(target.getUUID())).orElse(true));
+                state.put("target_los", target != null && raidBody.hasLineOfSight(target));
+                if (goal != null && attempt != null) state.put("goal_deadline", objective(attempt, 0) == null
+                        ? attempt.startedAt() + MonarchAuthorityProof.MAX_IDLE_TICKS
+                        : MonarchAuthorityProof.lastProvenActivity(attempt) + goal.maximumGap());
+                if (!result.isEmpty()) state.put("controlled_result", result);
+                var previous = plagueTraceWindows.get(phase);
+                if (previous != null && previous.state().equals(state) && !result.equals("success")) {
+                    plagueTraceWindows.put(phase, new PlagueTraceWindow(previous.state(), previous.firstTick(), now, previous.observations() + 1));
+                    plagueSuppressedSnapshots++; return;
+                }
+                plagueTraceWindows.put(phase, new PlagueTraceWindow(Map.copyOf(state), now, now, 1));
+                var sample = new LinkedHashMap<>(state);
+                sample.put("phase", phase); sample.put("world_tick", now); sample.put("native_tick", nativeNow);
+                sample.put("body", raidBody.getUUID().toString()); sample.put("controlled_calls", controlledPlannerCalls);
+                sample.put("controlled_successes", controlledPlannerSuccesses); sample.put("planner_receipts", plannerReceipts.size());
+                sample.put("target_distance_squared", target == null ? -1 : raidBody.distanceToSqr(target));
+                if (previous != null) { sample.put("previous_state_first_tick", previous.firstTick());
+                    sample.put("previous_state_last_tick", previous.lastTick()); sample.put("previous_state_observations", previous.observations()); }
+                emitPlagueDiagnostic("HG_MONARCH_NPC_PLANNER_STATE", sample);
+            } catch (ReflectiveOperationException | RuntimeException failure) {
+                plagueDiagnosticWarning("planner_snapshot_failed", failure.toString());
+            }
+        }
+        void sampleBroodBodies(long now) {
+            if (!trialIdentity().equals("plague") || observedBroodBodies.isEmpty() || now % 20 != 0) return;
+            if (plagueBroodPositionSamples >= 64) { plagueDiagnosticWarning("brood_position_limit", "64 body observations retained"); return; }
+            var owned = PowerRuntime.liveOwnedSummons(raidBody);
+            var sources = plagueRuntimeSources(PowerCatalog.Operator.SUMMON);
+            var currentAttempt = attempt(); var colony = currentAttempt == null ? null : objective(currentAttempt, 0);
+            var target = colony == null ? null : dungeon.getEntity(colony.target());
+            for (var body : observedBroodBodies.values()) {
+                if (plagueBroodPositionSamples >= 64) break;
+                var source = sources.stream().filter(value -> value.bodies().contains(body)).findFirst().orElse(null);
+                var sample = new LinkedHashMap<String,Object>();
+                sample.put("sample", ++plagueBroodPositionSamples); sample.put("world_tick", now); sample.put("native_tick", dungeon.getGameTime());
+                sample.put("body", raidBody.getUUID().toString()); sample.put("summon", body.getUUID().toString());
+                sample.put("position", body.position().toString()); sample.put("alive", body.isAlive()); sample.put("removed", body.isRemoved());
+                sample.put("same_loaded_body", dungeon.getEntity(body.getUUID()) == body); sample.put("runtime_owned", owned.contains(body));
+                sample.put("ability", source == null ? "unavailable" : source.lease().abilityId());
+                sample.put("native_cast", source == null || source.lease().nativeCastIdentity() == null ? "unavailable" : source.lease().nativeCastIdentity().toString());
+                sample.put("until_native_tick", source == null ? -1 : source.until());
+                sample.put("colony_target", colony == null ? "none" : colony.target().toString());
+                sample.put("colony_distance_squared", target == null ? -1 : body.distanceToSqr(target));
+                sample.put("colony_los", target != null && !body.isRemoved() && body.hasLineOfSight(target));
+                emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_POSITION", sample);
+            }
+        }
+        void closePlagueDiagnostics() {
+            if (!trialIdentity().equals("plague")) return;
+            var sample = new LinkedHashMap<String,Object>();
+            sample.put("world_tick", home.getGameTime()); sample.put("controlled_calls", controlledPlannerCalls);
+            sample.put("controlled_successes", controlledPlannerSuccesses); sample.put("suppressed_unchanged_snapshots", plagueSuppressedSnapshots);
+            sample.put("warnings", plagueDiagnosticWarnings); sample.put("overflow", plagueDiagnosticOverflow);
+            sample.put("final_state_windows", plagueTraceWindows);
+            emitPlagueDiagnostic("HG_MONARCH_NPC_PLAGUE_DIAGNOSTIC_SUMMARY", sample);
+            plagueHitBefore.clear(); observedBroodBodies.clear();
         }
         PowerHolder holder() { return PowerHolder.nativeHunter(chosen.hunterId); }
         void setPolicy(PowerPolicy next) {
@@ -594,7 +822,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             // Never call a selected ability directly or bypass its fatigue.
             if (a == null || now > a.startedAt()) {
                 controlledPlannerCalls++;
-                if (NativeSocietyPowerBridge.tickCombat(raidBody)) controlledPlannerSuccesses++;
+                plaguePlannerSnapshot("controlled_before", "");
+                String result = "threw";
+                try {
+                    boolean cast = NativeSocietyPowerBridge.tickCombat(raidBody);
+                    if (cast) controlledPlannerSuccesses++;
+                    result = cast ? "success" : "false";
+                } finally { plaguePlannerSnapshot("controlled_after", result); }
             }
         }
         void verifyPrefix(Attempt a) throws Exception {
@@ -652,6 +886,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     hunter.player.getYRot(), hunter.player.getXRot(), hunter.player.onGround()));
             helper.assertTrue(hunter.player.getLastSectionPos().equals(net.minecraft.core.SectionPos.of(hunter.player)),
                     "The original accepted position packet updates native player chunk tracking after travel");
+            if (raidBody != null && stage >= 3 && stage <= 4 && trialIdentity().equals("plague")) {
+                plaguePlannerSnapshot("tick", "");
+                sampleBroodBodies(home.getGameTime());
+            }
             if (raidBody != null && stage >= 3) {
                 // The original helper can cross a chunk boundary under native
                 // movement between controlled player steps. Retain this small
@@ -713,6 +951,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override public void close() {
             if (cleanupDone) return; cleanupDone=true;
             try {
+                closePlagueDiagnostics();
                 if (plannerWatch != null) plannerWatch.close();
                 if (hostileObserver != null) NeoForge.EVENT_BUS.unregister(hostileObserver);
                 if (raidBody != null && MonarchAuthorityTrials.observing(raidBody)) MonarchAuthorityTrials.abandon(raidBody);

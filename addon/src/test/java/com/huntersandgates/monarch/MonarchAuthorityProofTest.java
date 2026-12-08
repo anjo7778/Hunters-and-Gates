@@ -143,10 +143,20 @@ final class MonarchAuthorityProofTest {
                             needed.add(goals.get(future.castReference()).ability());
                     }
                     assertEquals(needed, plan.retainedAbilities(), identity + " " + stage + " " + goal.name());
+                    var upcoming = new java.util.HashSet<String>();
+                    for (int j = i + 1; j < goals.size(); j++) {
+                        var later = goals.get(j);
+                        if (!later.incoming() && !(later.castReference() >= 0 && later.sameCast())
+                                && expected.filter(later.ability()::equals).isEmpty())
+                            upcoming.add(later.ability());
+                    }
+                    assertEquals(upcoming, plan.futureAbilities(), identity + " " + stage + " " + goal.name());
                     for (var authored : goals) {
-                        assertEquals(!needed.contains(authored.ability()), plan.allowsOptionalCast(authored.ability(), false));
+                        assertEquals(!needed.contains(authored.ability()) && !upcoming.contains(authored.ability()),
+                                plan.allowsOptionalCast(authored.ability(), false));
                         assertTrue(plan.allowsOptionalCast(authored.ability(), true), "Emergency native priorities are preserved");
                     }
+                    assertTrue(plan.allowsOptionalCast("unrelated_native_custom_ability", false));
                     expected.ifPresent(ability -> assertTrue(plan.allowsOptionalCast(ability, false),
                             "The authored new payment cannot conflict with a retained original source"));
                     var fact = goalFact(full, i);
@@ -189,6 +199,43 @@ final class MonarchAuthorityProofTest {
                 header(PLAYER, "frost", Stage.PARTIAL, random(), 100)));
         assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(null));
     }
+    @Test void plagueReservesBroodUntilColonyOutcomeAndReleasesAfterItsFinalGoal() {
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var header = MonarchAuthorityProof.headerFact(full);
+        var start = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                full.startedAt(), Map.of(header.event(), header), AttemptStatus.ACTIVE, -1, Set.of(), null);
+        String colony = MonarchTechniques.PLAGUE_DOMAIN, brood = MonarchTechniques.PLAGUE_BROOD;
+        var plan = MonarchAuthorityProof.npcCastPlan(start);
+        assertEquals(java.util.Optional.of(colony), plan.preferredAbility());
+        assertEquals(Set.of(brood), plan.futureAbilities());
+        assertFalse(plan.allowsOptionalCast(brood, false));
+        assertTrue(plan.allowsOptionalCast(brood, true));
+        var first = goalFact(full, 0);
+        var afterColony = with(start, full.facts().get(MonarchAuthorityProof.paymentEvent(first.nativeCast())), first);
+        plan = MonarchAuthorityProof.npcCastPlan(afterColony);
+        assertEquals(java.util.Optional.of(brood), plan.preferredAbility());
+        assertTrue(plan.futureAbilities().isEmpty());
+        assertTrue(plan.allowsOptionalCast(brood, false));
+        assertEquals(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(full));
+    }
+
+    @Test void judgmentReservesItsPaidActionsUntilOriginalIncomingHarm() {
+        var start = header(NPC, "judgment", Stage.PARTIAL, random(), 100);
+        var plan = MonarchAuthorityProof.npcCastPlan(start);
+        assertTrue(plan.preferredAbility().isEmpty());
+        assertEquals(Set.of(MonarchTechniques.JUDGMENT_DOMAIN, MonarchTechniques.JUDGMENT_MANIFESTATION),
+                plan.futureAbilities());
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN, false));
+        assertTrue(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_MANIFESTATION, true));
+        var goal = MonarchAuthorityProof.next(start).orElseThrow();
+        var harm = new Fact(random(), MonarchAuthorityProof.objective("judgment", Stage.PARTIAL, goal),
+                MonarchAuthorityProof.headerFact(start).encounter(), random(), null, 110);
+        plan = MonarchAuthorityProof.npcCastPlan(with(start, harm));
+        assertEquals(java.util.Optional.of(MonarchTechniques.JUDGMENT_DOMAIN), plan.preferredAbility());
+        assertEquals(Set.of(MonarchTechniques.JUDGMENT_MANIFESTATION), plan.futureAbilities());
+        assertTrue(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN, false));
+    }
+
     @Test void plagueTargetsOriginalEnemyWhileVoidRequiresDifferentEnemyForSecondEvasion() {
         var plague = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
         var plagueSecond = goalFact(plague, 1);

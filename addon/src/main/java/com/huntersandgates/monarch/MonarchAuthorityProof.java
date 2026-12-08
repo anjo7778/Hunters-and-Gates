@@ -153,19 +153,20 @@ public final class MonarchAuthorityProof {
     private static final Set<Kind> TARGETED_CAST_OUTCOMES = Set.of(
             Kind.BEAM, Kind.DOMAIN, Kind.SUMMON_ASSIST, Kind.TRANSFORMATION, Kind.TELEPORT);
 
-    /** One read supplies priority, original-source dependencies and the next offensive target relation. */
+    /** One read supplies priority, original-source dependencies, upcoming cooldown reservations and target relation. */
     public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
-                              Optional<NpcTargetRule> targetRule) {
+                              Set<String> futureAbilities, Optional<NpcTargetRule> targetRule) {
         public NpcCastPlan {
             java.util.Objects.requireNonNull(preferredAbility);
             java.util.Objects.requireNonNull(targetRule);
             retainedAbilities = Set.copyOf(retainedAbilities);
+            futureAbilities = Set.copyOf(futureAbilities);
         }
         public static NpcCastPlan empty() {
-            return new NpcCastPlan(Optional.empty(), Set.of(), Optional.empty());
+            return new NpcCastPlan(Optional.empty(), Set.of(), Set.of(), Optional.empty());
         }
         public boolean allowsOptionalCast(String ability, boolean emergency) {
-            return emergency || !retainedAbilities.contains(ability);
+            return emergency || !retainedAbilities.contains(ability) && !futureAbilities.contains(ability);
         }
     }
     public static NpcCastPlan npcCastPlan(Attempt attempt) {
@@ -180,6 +181,7 @@ public final class MonarchAuthorityProof {
         var preferred = next.incoming() || next.castReference() >= 0 && next.sameCast()
                 ? Optional.<String>empty() : Optional.of(next.ability());
         var retained = new HashSet<String>();
+        var future = new HashSet<String>();
         for (int i = observed; i < goals.size(); i++) {
             var pending = goals.get(i);
             int reference = pending.castReference();
@@ -187,6 +189,13 @@ public final class MonarchAuthorityProof {
             if (!pending.incoming() && pending.sameCast() && reference >= 0 && reference < observed
                     && reviewed.objectives().get(reference).nativeCast() != null)
                 retained.add(goals.get(reference).ability());
+            // A later independently paid action must not be consumed as ordinary
+            // fallback before its turn. Its native cooldown may exceed the
+            // short authored combination window. Never reserve the current
+            // requested cast, or an incoming/same-source observation.
+            if (i > observed && !pending.incoming() && !(reference >= 0 && pending.sameCast())
+                    && preferred.filter(pending.ability()::equals).isEmpty())
+                future.add(pending.ability());
         }
         // Reactive guards, friendly repair/heal, incoming harm and outcomes
         // from an already-paid cast must retain their native target owners.
@@ -196,7 +205,7 @@ public final class MonarchAuthorityProof {
                 ? Optional.of(new NpcTargetRule(
                         reviewed.objectives().get(next.targetReference()).target(), next.sameTarget()))
                 : Optional.<NpcTargetRule>empty();
-        return new NpcCastPlan(preferred, retained, targetRule);
+        return new NpcCastPlan(preferred, retained, future, targetRule);
     }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);

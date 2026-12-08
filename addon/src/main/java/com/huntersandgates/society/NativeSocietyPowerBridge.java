@@ -250,8 +250,9 @@ public final class NativeSocietyPowerBridge {
         var situation = tacticalSituation(hunter,profile,state,now);
         // Preserve native emergency recovery and confirmed guard priorities, then
         // use bounded tactical utility before the original least-recently-used tie break.
-        // Preserve paid sources referenced anywhere in the remaining ordered trial,
-        // including across intervening casts. Emergency recovery/guard still wins.
+        // Preserve paid sources across intervening casts and reserve later
+        // independently paid trial abilities until their own objective opens.
+        // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()

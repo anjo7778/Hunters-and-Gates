@@ -17,6 +17,8 @@ LEGACY = (
 )
 METADATA_CASE = 'reserverecoveryrejectsforeignnativecontainermetadata'
 WORKSHOP_METADATA_CASE = 'workshoprepairrejectsforeignnativesupplymetadata'
+SEED_DELIVERY_CASE = 'publicseeddeliveryunlocksonenativetimberplanting'
+SEED_RETURN_CASE = 'supersededtimberseedreturnstooriginalpublicstock'
 FULL_PROFILE = 'originalwaterdemandminesitsmissingironandwaitsfornativecooking'
 CASE_TIMEOUT_SECONDS = 35 * 60
 CASES_PER_SHARD = 4
@@ -33,10 +35,10 @@ def required_cases(root):
         if len(cases) != expected or len(set(cases)) != expected:
             raise ValueError(f'Expected {expected} distinct cases in {filename}')
         names.extend(cases)
-    names.extend((METADATA_CASE, WORKSHOP_METADATA_CASE))
+    names.extend((METADATA_CASE, WORKSHOP_METADATA_CASE, SEED_DELIVERY_CASE, SEED_RETURN_CASE))
     cases = list(dict.fromkeys(names))
-    if len(cases) != 31 or FULL_PROFILE not in cases:
-        raise ValueError('Expected all thirty-one distinct recovery cases and original full-pack profile')
+    if len(cases) != 33 or FULL_PROFILE not in cases:
+        raise ValueError('Expected all thirty-three distinct recovery cases and original full-pack profile')
     return cases
 
 

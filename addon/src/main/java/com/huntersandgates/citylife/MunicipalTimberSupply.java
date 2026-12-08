@@ -106,6 +106,17 @@ final class MunicipalTimberSupply {
         var task=taskWithStock(level,donor,prospective);
         return task!=null&&task.kind()==Kind.TOOL?missing:0;
     }
+    /** One real seed must enable planting; do not request speculative stock. */
+    static boolean seedNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
+        if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
+                ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return false;
+        var before=MunicipalRawSupply.snapshot(stock);
+        if(axeSlot(before)<0||ordinarySlot(before,Items.OAK_SAPLING)>=0||taskWithStock(level,donor,before)!=null)return false;
+        var prospective=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(prospective,new ItemStack(Items.OAK_SAPLING)))return false;
+        var task=taskWithStock(level,donor,prospective);
+        return task!=null&&task.kind()==Kind.PLANT;
+    }
     private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before){
         if(!missingWood(level,before))return null;
         var root=MunicipalTimberYard.root(donor);
@@ -133,8 +144,8 @@ final class MunicipalTimberSupply {
             if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished()))return null;
             effective=path.finished();
         }
-        // A missing seed can be obtained only through real native leaf loot.
-        // Existing seed wins; never harvest decorative persistent leaves.
+        // Real native leaf loot replenishes seeds locally; storage recovery
+        // handles external finite seeds. Never harvest decorative persistent leaves.
         Task next=null;
         if(leaf!=null&&ordinarySlot(effective,Items.OAK_SAPLING)<0
                 &&MunicipalRawSupply.insert(new ArrayList<>(effective),new ItemStack(Items.OAK_SAPLING)))next=leaf;

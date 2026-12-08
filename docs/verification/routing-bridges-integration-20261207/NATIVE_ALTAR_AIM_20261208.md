@@ -54,6 +54,26 @@ protection or move either actor. The first combined acquisition and unchanged
 source/class/custody reader pass; clean repetitions and hosted acceptance
 remain required. First-eight target-change facts are diagnostic only.
 
+## Check the controller's actual bounded next body
+
+The two-correction clean cohort passed five acquisitions before another
+10,000-tick failure. It had no actual-ray refusals, but 2,477 altar-approach
+returns and 2,791 stationary-defense turns. A separate attempt to retain the
+entrant's standing point during NPC melee also failed and is excluded.
+
+The altar planner checked the final candidate body and the full native block
+sweep, but omitted the controller's explicit pickable-body clearance at its
+actual next step of at most four metres. A clear final point could therefore
+be selected repeatedly while the unchanged next-body guard refused movement.
+`NativeAltarStep` shares the original step calculation between prediction and
+input. Planning now requires both the original endpoint clearance and the
+same next-body clearance. The final controller guards, original 49 positions
+per altar, 392 maximum ray pairs, step bound, swept-block query and all ground
+route caps remain unchanged. Native pickable-body box regressions cover a
+clear endpoint with a blocked next step and the original arrival/step bounds.
+The first component acquisition and original source/class/custody reader pass;
+clean-source repetitions and complete hosted acceptance remain mandatory.
+
 The original actual pick, three-metre reach, entity/block obstruction, room,
 body, sweep, support, admission, protection, health, mitigation, AI, damage,
 physics, payments, drops, custody and 10,000/400 bounds remain authoritative.

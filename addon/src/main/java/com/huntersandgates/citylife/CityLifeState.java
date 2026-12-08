@@ -495,6 +495,13 @@ public final class CityLifeState {
      * one-way: an outage, absent supplier or restart must not restore abstract
      * food generation. A separate qualified migration is needed to rebind. */
     public boolean bindFiniteFoodSupplier(String facility,String supplier){
+        if(!mayBindFiniteFoodSupplier(facility,supplier))return false;
+        var b=businesses.get(facility);
+        if(b.finiteFoodSupplier==null){b.finiteFoodSupplier=supplier;changed();}
+        return true;
+    }
+    /** Read-only enrollment preflight; uses the same one-way rules as binding. */
+    public boolean mayBindFiniteFoodSupplier(String facility,String supplier){
         var b=businesses.get(facility);var p=properties.get(facility);
         if(b==null||p==null||b.country!=p.country||infrastructureFingerprint.isEmpty()
                 ||supplier==null||supplier.isBlank()||supplier.length()>128||supplier.chars().anyMatch(c->c<32)
@@ -502,7 +509,7 @@ public final class CityLifeState {
         if(b.finiteFoodSupplier!=null)return b.finiteFoodSupplier.equals(supplier);
         if(p.locked||p.listed||p.renter!=null||ordinaryRetailRepairPending(facility)
                 ||b.lastFoodIntake!=null&&!supplier.equals(b.lastFoodIntake.source()))return false;
-        b.finiteFoodSupplier=supplier;changed();return true;
+        return true;
     }
     public boolean hasFiniteFoodSupplier(String facility,String supplier){
         var b=businesses.get(facility);

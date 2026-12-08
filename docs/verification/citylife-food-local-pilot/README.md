@@ -1,5 +1,12 @@
 # Citylife local food pilot: verification history
 
+The new [explicit supplier enrollment commands](enrollment.md) connect the
+trusted binding operation to owner-controlled production use for existing
+registered retail. Inspection is read-only; fresh enrollment validates the
+original physical mapping and native primary owners, retains stock and money,
+and saves the one-way finite supplier binding through Society. Replacement
+CityWorld storefront registration remains separate implementation work.
+
 The latest continuation, [Actual native save failures and ordinary retry](save-failures.md), qualifies all four original settlement save boundaries under real Linux directory-write denial. Four native cases produced eight captured temporary-file creation failures and recovered without duplicate cargo or payment. The independent artifact check and 15 rejection-control tests passed. The [validation record](save-failures-validation.json) preserves exact inputs, raw report links and the corrected ordinary startup-wage baseline. These local component results retain their original source attribution; their new committed-source CI remains a separate gate.
 
 The checkpoint-restart continuation is documented in [Reopening a saved receiver receipt in a second native process](checkpoint-restart.md), with its [validation record](checkpoint-restart-validation.json) and unchanged native [interruption](checkpoint-restart-fault.json) and [recovery](checkpoint-restart-resume.json) reports. Two separate dedicated JVMs qualify one commissioned full-checkpoint cut: the second reloads the saved receipt and original driver, acknowledges it once, completes both physical returns and the next delivery, and preserves total money. Final source/shop bread is 0/32. The original local results retain their exact tested source identities.

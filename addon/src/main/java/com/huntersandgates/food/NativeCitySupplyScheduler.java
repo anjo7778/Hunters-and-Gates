@@ -42,8 +42,11 @@ final class NativeCitySupplyScheduler {
     /** Shared exact endpoint mapping for the scheduler and original courier
      * gate. Identity is independent of temporary operational closures. */
     static LocalRoute localRoute(ServerLevel level,FoodSavedData saved,CityLifeState city,String destination,String supplier){
-        if(level==null||saved==null||!saved.healthy()||city==null||destination==null||supplier==null
-                ||!city.hasFiniteFoodSupplier(destination,supplier))return null;
+        return city!=null&&city.hasFiniteFoodSupplier(destination,supplier)?candidateRoute(level,saved,city,destination,supplier):null;
+    }
+    /** Exact mapping only. Prospective enrollment does not grant scheduling authority. */
+    static LocalRoute candidateRoute(ServerLevel level,FoodSavedData saved,CityLifeState city,String destination,String supplier){
+        if(level==null||saved==null||!saved.healthy()||city==null||destination==null||supplier==null)return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return null;
         var property=city.property(destination);var facility=plan.facility(destination).orElse(null);

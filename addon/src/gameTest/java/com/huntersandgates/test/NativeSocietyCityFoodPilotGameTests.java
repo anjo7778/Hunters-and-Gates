@@ -9,11 +9,13 @@ import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.food.FoodCollectionTeams;
 import com.huntersandgates.food.FoodRuntime;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.FoodSettings;
+import com.huntersandgates.food.NativeCitySupplyEnrollment;
 import com.huntersandgates.food.economy.CitySupplyCoordinator;
 import com.huntersandgates.food.economy.CitySupplyRecovery;
 import com.huntersandgates.food.economy.CitySupplySchedule;
@@ -76,6 +78,23 @@ public final class NativeSocietyCityFoodPilotGameTests {
     private static final String DISTRICT="city_cycle",STORE="f/0/0/shop/0",BREAD="minecraft:bread";
     private static final TicketType<UUID> TICKET=TicketType.create("hg_city_food_cycle_fixture",UUID::compareTo);
 
+    @GameTest(template="empty",batch="huntersgates_city_food_enrollment",timeoutTicks=3200)
+    public static void nativeCityFoodEnrollmentCommandsValidateAndPersistOriginalOwners(GameTestHelper helper)throws Exception{
+        var fixture=new Fixture(helper,helper.getLevel().getServer().getWorldPath(LevelResource.ROOT).resolve("unused-enrollment-cycle.json"),false);
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo test){}
+            @Override public void testPassed(GameTestInfo test,GameTestRunner runner){fixture.close();}
+            @Override public void testFailed(GameTestInfo test,GameTestRunner runner){fixture.close();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){fixture.close();}
+        });
+        fixture.requestChunks();
+        helper.startSequence().thenWaitUntil(()->helper.assertTrue(fixture.ready(),fixture.diagnostic()))
+                .thenExecute(fixture::begin).thenExecute(fixture::enrollmentChecks)
+                .thenExecute(()->{if(!fixture.enabled){fixture.close();helper.succeed();}})
+                .thenExecuteFor(3000,fixture::observe)
+                .thenExecute(()->helper.fail("Command-enrolled food cycle exceeded its ordinary cadence: "+fixture.diagnostic()));
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=3200)
     public static void nativeCityFoodPilotUsesAutomaticTwoDeliveryCycle(GameTestHelper helper)throws Exception{
         helper.assertTrue(ModList.get().isLoaded("hunter_society"),"The native city-supply qualification requires the original Society mod");
@@ -115,6 +134,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
         final ServerLevel level;
         final MinecraftServer server;
         final Path resultPath;
+        final boolean enrollInitially;
         final boolean enabled=Boolean.getBoolean("huntersgates.cityFoodLocalPilot");
         final UUID driver=UUID.randomUUID(),ticketOwner=UUID.randomUUID();
         final FoodSavedData.District district;
@@ -143,6 +163,10 @@ public final class NativeSocietyCityFoodPilotGameTests {
         boolean closed,cleanupVerified;
 
         Fixture(GameTestHelper helper,Path resultPath)throws Exception{
+            this(helper,resultPath,true);
+        }
+        Fixture(GameTestHelper helper,Path resultPath,boolean enrollInitially)throws Exception{
+            this.enrollInitially=enrollInitially;
             this.helper=helper;level=helper.getLevel();server=level.getServer();this.resultPath=resultPath;
             var anchor=helper.absolutePos(BlockPos.ZERO);
             // The native runner may place structures beyond the infrastructure
@@ -224,7 +248,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
                 city=carrier.hg$getServices().cityLife();city.density(0);
                 helper.assertTrue(city.bind(infrastructure.fingerprint())&&city.registerFacility(STORE,"SHOP",0,0,shop.address())
-                                &&city.bindFiniteFoodSupplier(STORE,source.id()),"The original receiver has one exact enrolled physical source");
+                                &&(!enrollInitially||city.bindFiniteFoodSupplier(STORE,source.id())),"The original receiver has its declared enrollment state");
                 foodOwner=foodFixture();
                 var checkpoint=InfrastructureSavedData.create(infrastructure);
                 for(int x=Math.floorDiv(shop.footprint().minX(),16);x<=Math.floorDiv(shop.footprint().maxX(),16);x++)
@@ -255,6 +279,68 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 try{close();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
                 throw new AssertionError("Could not prepare the native automatic food fixture",failure);
             }
+        }
+
+        void enrollmentChecks(){
+            var previousOwner=server.getSingleplayerProfile();
+            try(var owner=TestHunters.unawakened(helper);var visitor=TestHunters.unawakened(helper)){
+                // GameTestServer is non-dedicated. Exercise the real integrated
+                // owner guard synchronously, then restore before yielding.
+                server.setSingleplayerProfile(owner.player.getGameProfile());
+                var command=owner.player.createCommandSourceStack().withLevel(level).withSuppressedOutput();
+                var denied=visitor.player.createCommandSourceStack().withPermission(4);
+                var dispatcher=server.getCommands().getDispatcher();
+                String arguments=" \""+STORE+"\" \""+source.id()+"\"";
+                String before=CityLifeCodec.encode(city);var foodBefore=foodOwner.economy().toJson();
+                byte[] primary=Files.readAllBytes(cityPath);
+                helper.assertTrue(dispatcher.execute("cityfoodsupply inspect"+arguments,command)==1
+                                &&before.equals(CityLifeCodec.encode(city))&&Arrays.equals(primary,Files.readAllBytes(cityPath)),
+                        "Actual owner inspection is read-only on the original live owner and primary");
+                helper.assertTrue(!NativeCitySupplyEnrollment.enroll(denied,STORE,source.id()).ok()
+                                &&!NativeCitySupplyEnrollment.authorized(server.createCommandSourceStack().withPermission(4))
+                                &&!dispatcher.getRoot().getChild("cityfoodsupply").canUse(denied)
+                                &&!NativeCitySupplyEnrollment.enroll(command,STORE,"missing-supplier").ok()
+                                &&before.equals(CityLifeCodec.encode(city)),"Unauthorized and unmapped supplier enrollment cannot mutate the owner");
+                var initialSettings=foodOwner.settings();foodOwner.settings(new FoodSettings(false,initialSettings.hunger()));
+                try{helper.assertTrue(dispatcher.execute("cityfoodsupply enroll"+arguments,command)==0&&before.equals(CityLifeCodec.encode(city)),
+                        "A disabled food controller must not admit fresh finite-only supply authority");}
+                finally{foodOwner.settings(initialSettings);}
+                var held=cityPath.resolveSibling(cityPath.getFileName()+".enrollment-held");
+                helper.assertTrue(!Files.exists(held),"The missing-primary control must not overwrite retained evidence");
+                Files.move(cityPath,held);
+                try{helper.assertTrue(dispatcher.execute("cityfoodsupply enroll"+arguments,command)==0
+                                &&before.equals(CityLifeCodec.encode(city)),"A missing primary must not create an enrollment or new owner");}
+                finally{Files.move(held,cityPath);}
+                var door=shop.entrance();var original=level.getBlockState(door);
+                level.setBlockAndUpdate(door,Blocks.STONE.defaultBlockState());
+                try{helper.assertTrue(dispatcher.execute("cityfoodsupply enroll"+arguments,command)==0
+                                &&before.equals(CityLifeCodec.encode(city)),"An obstructed original doorway cannot admit fresh enrollment");}
+                finally{level.setBlockAndUpdate(door,original);}
+                int result=dispatcher.execute("cityfoodsupply enroll"+arguments,command);
+                if(!enabled){
+                    helper.assertTrue(result==0&&before.equals(CityLifeCodec.encode(city))&&Arrays.equals(primary,Files.readAllBytes(cityPath)),
+                            "Pilot-off enrollment must leave the original supplier authority and primary untouched");
+                }else{
+                    helper.assertTrue(result==1&&city.hasFiniteFoodSupplier(STORE,source.id())
+                                    &&SocietyServicesStorage.readPrimaryCity(cityPath).orElseThrow().hasFiniteFoodSupplier(STORE,source.id()),
+                            "The registered owner command saves and independently reads the exact original Society primary");
+                    String bound=CityLifeCodec.encode(city);
+                    var settings=foodOwner.settings();foodOwner.settings(new FoodSettings(false,settings.hunger()));
+                    level.setBlockAndUpdate(door,Blocks.STONE.defaultBlockState());
+                    try{helper.assertTrue(dispatcher.execute("cityfoodsupply enroll"+arguments,command)==1&&bound.equals(CityLifeCodec.encode(city)),
+                            "Repeating the same binding can verify its owner save with food off and doorway blocked, without changing city state");}
+                    finally{foodOwner.settings(settings);level.setBlockAndUpdate(door,original);}
+                    helper.assertTrue(!NativeCitySupplyEnrollment.enroll(command,STORE,"missing-supplier").ok()
+                                    &&bound.equals(CityLifeCodec.encode(city)),"An enrolled shop cannot switch suppliers");
+                }
+                helper.assertTrue(foodBefore.equals(foodOwner.economy().toJson())&&city.totalGold()==initialCityMoney
+                                &&city.business(STORE).stock().get(CityLifeState.Good.BREAD)==initialReceiver
+                                &&foodOwner.economy().pendingCitySupply(STORE)==null,
+                        "Commands preserve finite stock, money and the original owners and never reserve a delivery");
+                com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_ENROLLMENT_PASS source={} pilot={} same_owners=true read_only_inspection=true durable_binding={} no_shipment=true",
+                        System.getenv().getOrDefault("GITHUB_SHA","local"),enabled,enabled);
+            }catch(Exception failure){throw new AssertionError("Native enrollment command qualification failed",failure);}
+            finally{server.setSingleplayerProfile(previousOwner);}
         }
 
         private FoodSavedData foodFixture(){

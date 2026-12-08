@@ -8,6 +8,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class CityLifeStateTest {
+    @Test void supplierEnrollmentPreflightIsReadOnlyAndKeepsOneWayAuthority(){
+        var city=populated();String shop="f/0/0/shop/0",supplier="warehouse:local";
+        String before=CityLifeCodec.encode(city);long changes=city.changes();
+        assertTrue(city.mayBindFiniteFoodSupplier(shop,supplier));
+        assertFalse(city.mayBindFiniteFoodSupplier(shop,shop));
+        assertFalse(city.mayBindFiniteFoodSupplier(shop,""));
+        assertFalse(city.mayBindFiniteFoodSupplier("missing",supplier));
+        assertFalse(city.mayBindFiniteFoodSupplier("f/0/0/hospital/0",supplier));
+        assertEquals(before,CityLifeCodec.encode(city));assertEquals(changes,city.changes());
+        city.property(shop).locked=true;assertFalse(city.mayBindFiniteFoodSupplier(shop,supplier));
+        city.property(shop).locked=false;assertTrue(city.bindFiniteFoodSupplier(shop,supplier));
+        city.property(shop).locked=true;String bound=CityLifeCodec.encode(city);changes=city.changes();
+        assertTrue(city.mayBindFiniteFoodSupplier(shop,supplier),"An outage must allow the original binding's save retry");
+        assertTrue(city.bindFiniteFoodSupplier(shop,supplier));
+        assertFalse(city.mayBindFiniteFoodSupplier(shop,"warehouse:other"));
+        assertEquals(bound,CityLifeCodec.encode(city));assertEquals(changes,city.changes());
+    }
     private static CityLifeState populated(){
         var state=new CityLifeState();assertTrue(state.bind("a".repeat(64)));
         for(int n=0;n<4;n++)state.registerFacility("f/0/0/house/"+n,"HOUSE",0,0,(n+1)+" Cedar Avenue");

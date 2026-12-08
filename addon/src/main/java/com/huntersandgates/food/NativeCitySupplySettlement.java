@@ -180,6 +180,49 @@ public final class NativeCitySupplySettlement {
         }
     }
 
+    /** Enrollment uses the same original cache/path and native primary
+     * barriers as settlement. A missing checkpoint is never bootstrapped. */
+    static boolean canSaveEnrollment(ServerLevel level,FoodSavedData food,SavedData society,CityLifeState city,
+                                     String destination,String supplier){
+        try{
+            if(level==null||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()
+                    ||food==null||!food.healthy()||!(society instanceof SocietyServicesCarrier carrier)
+                    ||carrier.hg$getQuarantinedServices()!=null||carrier.hg$getServices()==null
+                    ||carrier.hg$getServices().cityLife()!=city||!city.mayBindFiniteFoodSupplier(destination,supplier))return false;
+            var access=(WorkshopDataStorageAccessor)(Object)level.getDataStorage();
+            var foodPath=ownerPath(access,food);var cityPath=ownerPath(access,society);
+            if(foodPath==null||cityPath==null||foodPath.getParent()==null||!foodPath.getParent().equals(cityPath.getParent())
+                    ||!foodPath.getFileName().toString().equals(FoodSavedData.NAME+".dat")||foodPath.equals(cityPath))return false;
+            IOUtilities.waitUntilIOWorkerComplete();
+            if(!regular(foodPath)||!regular(cityPath)||Files.isSameFile(foodPath,cityPath))return false;
+            var diskFood=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
+            var diskCity=SocietyServicesStorage.readPrimaryCity(cityPath).orElse(null);
+            return diskFood!=null&&diskCity!=null
+                    &&diskCity.infrastructureFingerprint().equals(city.infrastructureFingerprint())
+                    &&diskCity.mayBindFiniteFoodSupplier(destination,supplier)
+                    &&NativeCitySupplyScheduler.candidateRoute(level,diskFood,diskCity,destination,supplier)!=null;
+        }catch(Exception|LinkageError unavailable){
+            if(unavailable instanceof InterruptedException)Thread.currentThread().interrupt();return false;
+        }
+    }
+    static boolean saveEnrollment(ServerLevel level,FoodSavedData food,SavedData society,CityLifeState city,
+                                  String destination,String supplier){
+        boolean ok=false;
+        try{
+            if(!city.hasFiniteFoodSupplier(destination,supplier)
+                    ||!canSaveEnrollment(level,food,society,city,destination,supplier))return false;
+            var path=ownerPath((WorkshopDataStorageAccessor)(Object)level.getDataStorage(),society);
+            var expected=CityLifeCodec.encode(city);
+            if(!writeExisting(level,society,path))return false;
+            var disk=SocietyServicesStorage.readPrimaryCity(path).orElse(null);
+            ok=disk!=null&&disk.hasFiniteFoodSupplier(destination,supplier)
+                    &&expected.equals(CityLifeCodec.encode(disk))&&expected.equals(CityLifeCodec.encode(city));
+            return ok;
+        }catch(Exception|LinkageError unavailable){
+            if(unavailable instanceof InterruptedException)Thread.currentThread().interrupt();return false;
+        }finally{if(!ok)society.setDirty();}
+    }
+
     private static Path ownerPath(WorkshopDataStorageAccessor accessor,SavedData owner){
         var names=accessor.huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==owner)
                 .map(Map.Entry::getKey).toList();

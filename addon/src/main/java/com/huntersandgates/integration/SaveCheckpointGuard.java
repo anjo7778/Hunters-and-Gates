@@ -24,7 +24,16 @@ public final class SaveCheckpointGuard {
     }
 
     public static boolean mayExist(Path path) {
-        return !Files.notExists(Objects.requireNonNull(path), LinkOption.NOFOLLOW_LINKS);
+        Objects.requireNonNull(path);
+        // Windows can report a child as absent when a regular file blocks its
+        // data directory. That is an unusable owner path, not a fresh ledger.
+        // Missing directories remain valid only when their nearest existing
+        // ancestor is an actual directory; unknown access never grants a reset.
+        for (Path parent = path.getParent(); parent != null; parent = parent.getParent()) {
+            if (Files.isDirectory(parent, LinkOption.NOFOLLOW_LINKS)) break;
+            if (!Files.notExists(parent, LinkOption.NOFOLLOW_LINKS)) return true;
+        }
+        return !Files.notExists(path, LinkOption.NOFOLLOW_LINKS);
     }
 
     /** The named physical dependents are only created by the full modern-world owner. */

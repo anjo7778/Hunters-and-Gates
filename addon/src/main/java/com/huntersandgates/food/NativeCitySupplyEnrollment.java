@@ -57,28 +57,47 @@ public final class NativeCitySupplyEnrollment {
             boolean operational=c.route.operational(source.getLevel(),c.food,c.city);
             return new Result(true,"Shop "+destination+"; supplier "+supplier+"; dock "+c.route.site().loadingDock()
                     +"; doorway "+c.route.destination()+"; enrolled="+c.enrolled
-                    +"; pilot="+NativeCitySupplyScheduler.enabled()+"; food="+c.food.settings().enabled()
+                    +"; pilot="+NativeCitySupplyScheduler.enabled(c.food)+"; food="+c.food.settings().enabled()
                     +"; endpointsReady="+operational+". Enrollment preserves stock and money and permanently disables abstract food replenishment for this shop. Delivery still requires a paid available driver and a navigable loaded route.");
         }catch(IllegalArgumentException|IllegalStateException unavailable){return new Result(false,unavailable.getMessage());}
     }
     public static Result enroll(CommandSourceStack source,String destination,String supplier){
         try{
             var c=context(source,destination,supplier);
-            // Existing enrollment may retry its original owner save during an
-            // outage. A fresh binding must not strand a shop with the pilot off.
-            if(!c.enrolled&&(!NativeCitySupplyScheduler.enabled()||!c.food.settings().enabled()))
-                return new Result(false,"Enable the local city-food pilot and food controller before fresh enrollment. No binding changed.");
-            if(!c.enrolled&&!c.route.operational(source.getLevel(),c.food,c.city))
-                return new Result(false,"The exact source premises or retail doorway is unloaded, obstructed, closed or under repair. No binding changed.");
-            // Check native cache identity and both existing primaries before
-            // making the irreversible supply-authority transition.
-            if(!NativeCitySupplySettlement.canSaveEnrollment(source.getLevel(),c.food,c.society,c.city,destination,supplier))
-                return new Result(false,"The original Food/CityLife primary checkpoints do not admit this binding. No binding changed.");
-            if(!c.city.bindFiniteFoodSupplier(destination,supplier))return new Result(false,"Shop enrollment is no longer eligible.");
-            c.society.setDirty();
-            if(!NativeCitySupplySettlement.saveEnrollment(source.getLevel(),c.food,c.society,c.city,destination,supplier))
-                return new Result(false,"Enrollment is retained in memory with abstract food supply disabled, but its original owner save is unverified. Retry the same enrollment; do not rebind or replace the owners.");
-            return new Result(true,(c.enrolled?"Verified the existing":"Saved the new")+" finite supplier binding. Stock and balances are unchanged. The ordinary pilot scheduler owns delivery; this command creates no shipment.");
+            return commit(source.getLevel(),c,destination,supplier,false);
         }catch(IllegalArgumentException|IllegalStateException unavailable){return new Result(false,unavailable.getMessage());}
+    }
+
+    /** Internal policy path, never an impersonated operator command. Exact live
+     * owners and independently saved policy are checked before the transition. */
+    static Result enrollAutomatic(net.minecraft.server.level.ServerLevel level,FoodSavedData food,SavedData society,
+                                  CityLifeState city,NativeCitySupplyScheduler.LocalRoute route){
+        if(level==null||food==null||!food.automaticCitySupply()||route==null||city==null
+                ||SocietyServices.publishedNativeOwner(level.getServer()).orElse(null)!=society
+                ||SocietyServices.publishedCityState(level.getServer()).orElse(null)!=city)
+            return new Result(false,"Automatic supply policy or original owners unavailable.");
+        return commit(level,new Context(food,society,city,route,city.hasFiniteFoodSupplier(route.destinationId(),route.supplier())),
+                route.destinationId(),route.supplier(),true);
+    }
+    private static Result commit(net.minecraft.server.level.ServerLevel level,Context c,String destination,String supplier,boolean automatic){
+        if(!c.enrolled&&(!NativeCitySupplyScheduler.enabled(c.food)||!c.food.settings().enabled()))
+            return new Result(false,"Enable city food supply and the food controller before fresh enrollment. No binding changed.");
+        if(!c.enrolled&&!c.route.operational(level,c.food,c.city))
+            return new Result(false,"The exact source premises or retail doorway is unloaded, obstructed, closed or under repair. No binding changed.");
+        if(!NativeCitySupplySettlement.canSaveEnrollment(level,c.food,c.society,c.city,destination,supplier,automatic))
+            return new Result(false,"The original Food/CityLife primary checkpoints do not admit this binding. No binding changed.");
+        if(!c.city.bindFiniteFoodSupplier(destination,supplier))return new Result(false,"Shop enrollment is no longer eligible.");
+        c.society.setDirty();
+        if(!NativeCitySupplySettlement.saveEnrollment(level,c.food,c.society,c.city,destination,supplier))
+            return new Result(false,"Enrollment is retained in memory with abstract food supply disabled, but its original owner save is unverified. Retry the same enrollment; do not rebind or replace the owners.");
+        return new Result(true,(c.enrolled?"Verified the existing":"Saved the new")+" finite supplier binding. Stock and balances are unchanged. The ordinary scheduler owns delivery; enrollment creates no shipment.");
+    }
+    public static Result automatic(CommandSourceStack source,boolean enabled){
+        if(!authorized(source))return new Result(false,"Only the world owner or a dedicated permission-4 operator may change automatic supply.");
+        var food=FoodRuntime.existingData(source.getServer());
+        if(food==null||!food.healthy())return new Result(false,"An existing healthy food owner is required.");
+        food.automaticCitySupply(enabled);
+        return new Result(true,"Automatic local supplier selection "+(enabled?"enabled; new bindings wait for the original food checkpoint.":"disabled; existing finite bindings and cargo remain owned by their original suppliers.")
+                +" Existing finite deliveries continue when the food controller is enabled.");
     }
 }

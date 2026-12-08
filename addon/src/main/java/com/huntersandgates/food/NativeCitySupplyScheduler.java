@@ -16,15 +16,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
-/** Disabled-by-default development pilot. Only explicitly enrolled stores
- * participate, and at most one store is visited per 200 native ticks.
- * No automatic enrollment, synthetic supplier, path creation, chunk ticket
- * or new currency/stock owner. Long-distance freight is not qualified here. */
+/** Bounded local supply using original Food and Society owners. Saved automatic
+ * policy permits selecting an existing commissioned source for an eligible
+ * shop. Existing explicit bindings remain one-way; no route creates cargo,
+ * currency, chunks or endpoints. Regional freight has a separate lifecycle. */
 final class NativeCitySupplyScheduler {
     private static final boolean ENABLED=Boolean.getBoolean("huntersgates.cityFoodLocalPilot");
     private static final Map<MinecraftServer,CitySupplySchedule> CURSORS=new WeakHashMap<>();
     private NativeCitySupplyScheduler(){}
     static boolean enabled(){return ENABLED;}
+    static boolean enabled(FoodSavedData saved){return ENABLED||saved!=null&&saved.citySupplyActivated();}
     static void clear(MinecraftServer server){CURSORS.remove(server);}
 
     record LocalRoute(String destinationId,String supplier,FoodDistrictPlan.Site site,BlockPos destination){
@@ -71,19 +72,34 @@ final class NativeCitySupplyScheduler {
     }
 
     static void advance(MinecraftServer server,FoodSavedData saved,long now){
-        if(!ENABLED||server==null||!server.isSameThread()||saved==null||!saved.healthy()||!saved.settings().enabled())return;
+        if(!enabled(saved)||server==null||!server.isSameThread()||saved==null||!saved.healthy()||!saved.settings().enabled())return;
         var owner=SocietyServices.publishedNativeOwner(server).orElse(null);
         var city=SocietyServices.publishedCityState(server).orElse(null);
         if(owner==null||city==null)return;
         // FoodRuntime calls this every 20 ticks. Do not scan the city list
         // on all those calls; the cursor also prevents duplicated visits.
         if(now%CitySupplySchedule.INTERVAL_TICKS!=0)return;
-        var enrolled=city.businesses().stream().filter(b->b.finiteFoodSupplier()!=null).map(CityLifeState.Business::facility).toList();
+        var enrolled=city.businesses().stream().filter(b->b.finiteFoodSupplier()!=null
+                ||saved.automaticCitySupply()&&city.property(b.facility())!=null
+                    &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(city.property(b.facility()).kind()))
+                .map(CityLifeState.Business::facility).toList();
         var selected=CURSORS.computeIfAbsent(server,ignored->new CitySupplySchedule()).next(now,enrolled).orElse(null);
         if(selected==null)return;
         var business=city.business(selected);if(business==null)return;
         String supplier=business.finiteFoodSupplier();
         var level=server.overworld();
+        if(supplier==null){
+            // A single selected shop gets one bounded search; never switch an
+            // existing binding to an apparently closer or better stocked source.
+            var candidate=saved.economy().businesses().stream()
+                    .filter(b->city.mayBindFiniteFoodSupplier(selected,b.id()))
+                    .map(b->candidateRoute(level,saved,city,selected,b.id()))
+                    .filter(java.util.Objects::nonNull).filter(r->r.operational(level,saved,city))
+                    .min(java.util.Comparator.comparingDouble((LocalRoute r)->r.site().loadingDock().distSqr(r.destination()))
+                            .thenComparing(LocalRoute::supplier)).orElse(null);
+            if(candidate!=null)NativeCitySupplyEnrollment.enrollAutomatic(level,saved,owner,city,candidate);
+            return; // Enrollment never creates a shipment in the same visit.
+        }
         var route=localRoute(level,saved,city,selected,supplier);
         if(route==null)return;
         var food=saved.economy();

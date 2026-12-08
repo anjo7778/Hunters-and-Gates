@@ -98,7 +98,11 @@ public final class FoodRuntime {
         var owner=server.getSingleplayerProfile();
         if(owner!=null){
             var requested=NewWorldFoodHandoff.consume(server.getWorldPath(LevelResource.ROOT),owner.getId());
-            if(saved.healthy())requested.ifPresent(saved::settings);
+            if(saved.healthy())requested.ifPresent(settings->{
+                saved.settings(settings);
+                // The authenticated creation handoff applies only to this new world.
+                saved.automaticCitySupply(settings.enabled());
+            });
         }
         if(saved.healthy())catalog(server,saved);
     }
@@ -121,7 +125,7 @@ public final class FoodRuntime {
         if(ModList.get().isLoaded("hunter_society"))FoodSociety.after(server,saved);
         deliverPantries(server,saved);
         saved.setDirty();
-        if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled())
+        if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled(saved))
             NativeCitySupplyScheduler.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
@@ -210,7 +214,7 @@ public final class FoodRuntime {
         if(!saved.healthy())return saved.notice;
         if(saved.districts.size()>=6||saved.districts.stream().anyMatch(d->d.id.equals(district)))return "District already exists or world capacity reached.";
         BlockPos origin=player.blockPosition().offset(8,0,8);
-        var draft=new FoodSavedData.District(district,player.level().dimension().location().toString(),origin);
+        var draft=new FoodSavedData.District(district,player.level().dimension().location().toString(),origin,FoodSavedData.PERIMETER_LOGISTICS_LAYOUT);
         var approval=FoodDistrictBuilder.preflight(player.serverLevel(),draft.plan());
         if(!approval.allowed())return approval.reason()+(approval.obstruction()==null?"":" at "+approval.obstruction().toShortString());
         saved.settings(new FoodSettings(true,saved.settings.hunger()));saved.districts.add(draft);saved.setDirty();
@@ -289,7 +293,7 @@ public final class FoodRuntime {
                     ||!manifest.destination().equals(shipment.toBusiness())||!manifest.commodity().equals(shipment.commodity())
                     ||manifest.quantity()!=shipment.quantity()||shipment.escrow()!=0||!manifest.position().equals(shipment.destination())
                     ||saved.economy.shipments().stream().noneMatch(shipment::equals))return null;
-            if(!NativeCitySupplyScheduler.enabled())return null;
+            if(!NativeCitySupplyScheduler.enabled(saved))return null;
             var level=server.overworld();
             var city=com.huntersandgates.society.SocietyServices.publishedCityState(server).orElse(null);
             var route=NativeCitySupplyScheduler.localRoute(level,saved,city,manifest.destination(),manifest.source());
@@ -523,7 +527,7 @@ public final class FoodRuntime {
                                                                FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site,BlockPos target){
         // The scheduler links optional native Society owners even when only
         // reading its pilot flag. Guard class resolution before every call.
-        boolean localCityDock=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
+        boolean localCityDock=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled(saved)&&worker!=null&&worker.onDuty()
                 &&worker.role()==FoodEconomy.WorkerRole.DRIVER
                 &&(site.kind().equals("WAREHOUSE")||site.kind().equals("AGRICULTURAL_CENTER"))
                 &&target.equals(site.loadingDock())

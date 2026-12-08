@@ -28,6 +28,9 @@ public final class CityFoodSupplyCommands {
                             :NativeCitySupplyEnrollment.enroll(c.getSource(),shop,supplier);
                     return respond(c.getSource(),result);
                 }))));
+        root.then(Commands.literal("automatic").then(Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                .executes(c->respond(c.getSource(),NativeCitySupplyEnrollment.automatic(c.getSource(),
+                        com.mojang.brigadier.arguments.BoolArgumentType.getBool(c,"enabled"))))));
         event.getDispatcher().register(root);
     }
     private static int respond(CommandSourceStack source,NativeCitySupplyEnrollment.Result result){

@@ -555,8 +555,10 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     cityProvider {
-        output.resourcesDir = layout.buildDirectory.dir('resources/cityProvider-' + (cityConstructionEnabled ? 'construction' : cityCivilizationEnabled ? 'civilization' : 'metadata')).get().asFile
-        java.destinationDirectory.set(layout.buildDirectory.dir('classes/java/cityProvider-' + (cityConstructionEnabled ? 'construction' : cityCivilizationEnabled ? 'civilization' : 'metadata')))
+        if (cityCivilizationEnabled) {
+            output.resourcesDir = layout.buildDirectory.dir('resources/cityProvider-' + (cityConstructionEnabled ? 'construction' : 'civilization')).get().asFile
+            java.destinationDirectory.set(layout.buildDirectory.dir('classes/java/cityProvider-' + (cityConstructionEnabled ? 'construction' : 'civilization')))
+        }
         if (cityConstructionEnabled) { java.srcDir 'src/cityConstruction/java'; resources.srcDir 'src/cityConstruction/resources' }
         else if (cityCivilizationEnabled) java.srcDir 'src/cityCivilization/java'
         compileClasspath += sourceSets.main.output

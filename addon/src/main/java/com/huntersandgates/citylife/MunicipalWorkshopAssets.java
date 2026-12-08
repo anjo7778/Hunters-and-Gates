@@ -97,7 +97,8 @@ final class MunicipalWorkshopAssets {
                 ||state.publicBalance(source.countryId())<1)return null;
         var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
         var original=CityReconstruction.restore(record);var required=required(source,position,original);
-        return required!=null&&MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
+        return required!=null&&(MunicipalRepairSupply.prepare(level,state,source,position,original)!=null
+                ||MunicipalWorkshopProduction.available(level,state,job))
                 &&MunicipalRepairUnit.blocked(level,source,MunicipalRepairUnit.resolve(source,position,required.replacement()))==null
                 ?source:null;
     }
@@ -115,6 +116,7 @@ final class MunicipalWorkshopAssets {
         if(state==null||state.reconstructionCommit||!source.municipalWorkshopAssetRepair()
                 ||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))
                 ||MunicipalRepairSupply.storage(level,state,source)==null)return 0;
+        int raw=MunicipalWorkshopProduction.intakeDemand(level,state,source,item,false);
         for(var job:state.repairs.values()){
             if(job.complete()||job.writing||job.repairCargo!=null||job.work!=CityLifeState.RepairWork.RESTORE_BLOCK
                     ||!source.id().equals(job.facility)||job.supportState())continue;
@@ -124,6 +126,6 @@ final class MunicipalWorkshopAssets {
             var unit=MunicipalRepairUnit.resolve(source,position,required.replacement());
             if(MunicipalRepairUnit.blocked(level,source,unit)==null)return 1;
         }
-        return 0;
+        return raw;
     }
 }

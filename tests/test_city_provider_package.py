@@ -177,6 +177,10 @@ class ProviderCommittedSourceTests(unittest.TestCase):
             target = self.classes / name; target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(class_fixture(name))
         self.git("init", "--quiet")
+        # Source-byte qualification must not inherit host newline conversion or
+        # Git for Windows' legacy path limit from the user's global config.
+        self.git("config", "core.autocrlf", "false")
+        self.git("config", "core.longpaths", "true")
         self.git("add", "--", *sorted(package.SOURCE_INPUTS)); self.commit()
 
     def git(self, *args):

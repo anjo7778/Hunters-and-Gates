@@ -36,19 +36,26 @@ import net.minecraft.world.level.storage.DimensionDataStorage;
 public final class FoodSavedData extends SavedData {
     public static final String NAME="huntersgates_food_economy";
     public static final int SCHEMA=1;
+    public static final int ORIGINAL_LAYOUT=1,PERIMETER_LOGISTICS_LAYOUT=2;
     private static final int MAX_ECONOMY_BYTES=4_000_000;
     public static final class District {
         public final String id,dimension,fingerprint;
         public final BlockPos origin;
+        public final int layout;
         public int nextBlock;
         public boolean commissioned;
         private FoodDistrictPlan plan;
         public District(String id,String dimension,BlockPos origin) {
-            this.id=id;this.dimension=dimension;this.origin=origin.immutable();
-            this.plan=createPlan(id,origin);this.fingerprint=plan.fingerprint();
+            this(id,dimension,origin,ORIGINAL_LAYOUT);
         }
-        public FoodDistrictPlan plan(){if(plan==null)plan=createPlan(id,origin);return plan;}
+        public District(String id,String dimension,BlockPos origin,int layout) {
+            if(layout!=ORIGINAL_LAYOUT&&layout!=PERIMETER_LOGISTICS_LAYOUT)throw new IllegalArgumentException("Unsupported food district layout");
+            this.id=id;this.dimension=dimension;this.origin=origin.immutable();
+            this.layout=layout;this.plan=createPlan(id,origin,layout);this.fingerprint=plan.fingerprint();
+        }
+        public FoodDistrictPlan plan(){if(plan==null)plan=createPlan(id,origin,layout);return plan;}
     }
+    private boolean automaticCitySupply,citySupplyActivated;
     FoodSettings settings=FoodSettings.defaults();
     FoodEconomy economy=new FoodEconomy();
     final List<District> districts=new ArrayList<>();
@@ -63,6 +70,16 @@ public final class FoodSavedData extends SavedData {
     public FoodSavedData(){}
     public FoodSettings settings(){return settings;}
     public FoodEconomy economy(){return economy;}
+    /** Saved world policy. Older worlds retain explicit enrollment until the owner opts in. */
+    public boolean automaticCitySupply(){return healthy()&&automaticCitySupply;}
+    /** Once enabled, delivery remains available for irreversible finite bindings. */
+    public boolean citySupplyActivated(){return healthy()&&citySupplyActivated;}
+    public void automaticCitySupply(boolean enabled){
+        if(!healthy())throw new IllegalStateException("Food data quarantined");
+        if(automaticCitySupply!=enabled||enabled&&!citySupplyActivated){
+            automaticCitySupply=enabled;citySupplyActivated|=enabled;setDirty();
+        }
+    }
     /** These food identities retain native Hunter bodies and must not acquire villagers. */
     public boolean hasNativeHunter(UUID id){return nativeHunters.contains(id);}
     public List<District> districts(){return List.copyOf(districts);}
@@ -110,9 +127,20 @@ public final class FoodSavedData extends SavedData {
     public Set<String> suspendedSites(){return Set.copyOf(suspendedSites);}
     public void settings(FoodSettings value){if(!healthy())throw new IllegalStateException("Food data quarantined");settings=value;setDirty();}
     public static FoodDistrictPlan createPlan(String id,BlockPos origin){
+        return createPlan(id,origin,ORIGINAL_LAYOUT);
+    }
+    public static FoodDistrictPlan createPlan(String id,BlockPos origin,int layout){
+        if(layout!=ORIGINAL_LAYOUT&&layout!=PERIMETER_LOGISTICS_LAYOUT)throw new IllegalArgumentException("Unsupported food district layout");
         var specs=new ArrayList<FoodDistrictPlan.BusinessSpec>();
         for(var kind:FoodEconomy.BusinessKind.values())
             specs.add(new FoodDistrictPlan.BusinessSpec(FoodEconomy.businessId(id,kind),kind.name(),label(kind.name())));
+        if(layout==PERIMETER_LOGISTICS_LAYOUT){
+            // Actual source docks face the district's outer service lane.
+            // Keep all nineteen businesses and their stable identities; the
+            // historical interior-source layout remains exact for old saves.
+            var priority=List.of("WAREHOUSE","AGRICULTURAL_CENTER");
+            specs.sort(java.util.Comparator.comparingInt(s->{int index=priority.indexOf(s.kind());return index<0?priority.size():index;}));
+        }
         return FoodDistrictPlan.plan(origin,specs);
     }
     static String label(String id){String text=id.toLowerCase(java.util.Locale.ROOT).replace('_',' ');return Character.toUpperCase(text.charAt(0))+text.substring(1);}
@@ -123,6 +151,19 @@ public final class FoodSavedData extends SavedData {
                     ||!tag.contains("enabled",Tag.TAG_BYTE)||!tag.contains("hunger",Tag.TAG_STRING))
                 throw new IllegalArgumentException("Unknown or invalid food save schema");
             data.settings=new FoodSettings(tag.getBoolean("enabled"),FoodSettings.Hunger.parse(tag.getString("hunger")));
+            if(tag.contains("automatic_city_supply")){
+                if(!tag.contains("automatic_city_supply",Tag.TAG_BYTE)
+                        ||tag.getByte("automatic_city_supply")<0||tag.getByte("automatic_city_supply")>1)
+                    throw new IllegalArgumentException("Invalid automatic city supply policy");
+                data.automaticCitySupply=tag.getBoolean("automatic_city_supply");
+            }
+            if(tag.contains("city_supply_activated")){
+                if(!tag.contains("city_supply_activated",Tag.TAG_BYTE)
+                        ||tag.getByte("city_supply_activated")<0||tag.getByte("city_supply_activated")>1)
+                    throw new IllegalArgumentException("Invalid city supply delivery policy");
+                data.citySupplyActivated=tag.getBoolean("city_supply_activated");
+            }
+            if(data.automaticCitySupply&&!data.citySupplyActivated)throw new IllegalArgumentException("Automatic supply requires delivery authority");
             data.economy=FoodEconomy.fromJson(JsonParser.parseString(readEconomy(tag)).getAsJsonObject());
             requireList(tag,"districts",Tag.TAG_COMPOUND);
             ListTag districts=tag.getList("districts",Tag.TAG_COMPOUND);
@@ -131,7 +172,9 @@ public final class FoodSavedData extends SavedData {
             for(Tag raw:districts){
                 CompoundTag row=(CompoundTag)raw;
                 if(!row.getString("id").matches("[a-z0-9_]{1,32}")||!identities.add(row.getString("id")))throw new IllegalArgumentException("Invalid district id");
-                var d=new District(row.getString("id"),row.getString("dimension"),BlockPos.of(row.getLong("origin")));
+                if(row.contains("layout")&&!row.contains("layout",Tag.TAG_INT))throw new IllegalArgumentException("Invalid food layout record");
+                int layout=row.contains("layout")?row.getInt("layout"):ORIGINAL_LAYOUT;
+                var d=new District(row.getString("id"),row.getString("dimension"),BlockPos.of(row.getLong("origin")),layout);
                 if(!d.fingerprint.equals(row.getString("fingerprint")))throw new IllegalArgumentException("Food structure definition changed");
                 d.nextBlock=row.getInt("cursor");d.commissioned=row.getBoolean("commissioned");
                 if(d.nextBlock<0||d.nextBlock>d.plan().placements().size()||d.commissioned&&d.nextBlock!=d.plan().placements().size())
@@ -208,10 +251,13 @@ public final class FoodSavedData extends SavedData {
         if(quarantine!=null)return quarantine.copy();
         if(!healthy())throw new IllegalStateException("Cannot overwrite unreadable food economy");
         tag.putInt("schema",SCHEMA);tag.putBoolean("enabled",settings.enabled());tag.putString("hunger",settings.hunger().name());
+        if(automaticCitySupply)tag.putBoolean("automatic_city_supply",true);else tag.remove("automatic_city_supply");
+        if(citySupplyActivated)tag.putBoolean("city_supply_activated",true);else tag.remove("city_supply_activated");
         tag.putByteArray("economy",encodeEconomy());
         var ds=new ListTag();
         for(var d:districts){var row=new CompoundTag();row.putString("id",d.id);row.putString("dimension",d.dimension);
-            row.putLong("origin",d.origin.asLong());row.putString("fingerprint",d.fingerprint);row.putInt("cursor",d.nextBlock);row.putBoolean("commissioned",d.commissioned);ds.add(row);}
+            row.putLong("origin",d.origin.asLong());row.putString("fingerprint",d.fingerprint);row.putInt("cursor",d.nextBlock);row.putBoolean("commissioned",d.commissioned);
+            if(d.layout!=ORIGINAL_LAYOUT)row.putInt("layout",d.layout);ds.add(row);}
         tag.put("districts",ds);writeIds(tag,"materialized",materialized);writeIds(tag,"native_hunters",nativeHunters);
         var founded=new ListTag();livestockFounded.stream().sorted().forEach(id->founded.add(StringTag.valueOf(id)));tag.put("livestock_founded",founded);
         var suspended=new ListTag();suspendedSites.stream().sorted().forEach(id->suspended.add(StringTag.valueOf(id)));tag.put("suspended_sites",suspended);

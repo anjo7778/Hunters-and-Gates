@@ -353,7 +353,12 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
         void at(InfrastructurePlan.Facility facility,BlockPos point)throws Exception{
             h.assertTrue(worker.trip()==null,"Explicit endpoint setup cannot discard an original active native trip");
             field(worker,"location",facility.id());field(worker,"destination","");field(worker,"routine",CityLifeState.Routine.WORKING);
-            var stand=point.north(2);level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
+            var stand=point.north(2);
+            // Front-boundary hardware is attended from the building interior.
+            // Keep declared NoAI endpoints inside the original work bounds.
+            if(!facility.usableBounds().contains(Vec3.atBottomCenterOf(stand)))
+                stand=point.relative(facility.facing().getOpposite(),2);
+            level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
             for(int y=0;y<2;y++)for(int z=0;z<2;z++)level.setBlock(stand.offset(0,y,z),Blocks.AIR.defaultBlockState(),18);
             body.setPos(Vec3.atBottomCenterOf(stand));body.setDeltaMovement(Vec3.ZERO);
         }

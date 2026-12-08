@@ -41,13 +41,17 @@ ACCEPTED_ROOT = "addon/src/cityParkingTest/resources/data/huntersgates_city_park
 ACCEPTED_SETTINGS = ACCEPTED_ROOT + "cityworld/world_settings/native_parking.json"
 ACCEPTED_PRESET = ACCEPTED_ROOT + "worldgen/world_preset/native_parking.json"
 CLASSES = frozenset("com/huntersandgates/cityprovider/" + name + ".class"
-                    for name in ("CityWorldProvider", "CityWorldProvider$TellusOrigin"))
+                    for name in ("CityWorldProvider", "CityWorldProvider$TellusOrigin",
+                                 "CityWorldProvider$CreationAdapter", "CityWorldProvider$PlanningAdapter",
+                                 "CityWorldFacilityReservations", "CityArchitectureIdentity"))
 RESOURCES = {name: PACKAGE_ROOT + name for name in (DESCRIPTOR, NOTICE, SETTINGS, PRESET, WORLD_TAG, LANG)}
 RESOURCES[PALETTE] = PROVIDER_ROOT + PALETTE
 FILES = CLASSES | RESOURCES.keys() | {"META-INF/MANIFEST.MF", PROVENANCE}
 SOURCE_INPUTS = frozenset(RESOURCES.values()) | {
     "addon/build.gradle", "addon/gradle.properties", LOCK, "tools/city_provider_package.py",
     "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldProvider.java",
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldFacilityReservations.java",
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityArchitectureIdentity.java",
     "docs/modern-city-overhaul/OPTIONAL_PARKING_PACKAGE.md", ACCEPTED_SETTINGS, ACCEPTED_PRESET,
 }
 MAX_JAR, MAX_EXPANDED, MAX_ENTRY, MAX_ENTRIES = 256 * 1024, 512 * 1024, 128 * 1024, 64

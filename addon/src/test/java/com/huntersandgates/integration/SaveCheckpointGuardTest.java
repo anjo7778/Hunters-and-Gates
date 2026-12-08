@@ -40,6 +40,15 @@ final class SaveCheckpointGuardTest {
         assertEquals("existing path blocks checkpoint access", Files.readString(blocked));
     }
 
+    @Test void missingNestedDirectoriesRemainFreshButAnObstructedAncestorDoesNot() throws Exception {
+        var nested = directory.resolve("new-world/data");
+        assertFalse(SaveCheckpointGuard.mayHaveCheckpoint(nested, "huntersgates_food_economy"));
+        Files.writeString(directory.resolve("new-world"), "retained obstruction");
+        assertTrue(SaveCheckpointGuard.mayHaveCheckpoint(nested, "huntersgates_food_economy"));
+        assertTrue(SaveCheckpointGuard.mayExist(nested.resolve("failure.marker")));
+        assertEquals("retained obstruction", Files.readString(directory.resolve("new-world")));
+    }
+
     @Test void orphanModernConstructionCannotBeTreatedAsUninitialized() throws Exception {
         assertFalse(SaveCheckpointGuard.hasModernDependents(directory));
         Files.writeString(directory.resolve("huntersgates_road_network.dat"), "legacy graph");

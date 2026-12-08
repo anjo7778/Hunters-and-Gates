@@ -46,6 +46,109 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     private static final String BATCH="huntersgates_workshop_asset_repair";
     private NativeSocietyWorkshopAssetRepairGameTests(){}
 
+    @GameTest(template="empty",batch="huntersgates_workshop_autonomy",timeoutTicks=240)
+    public static void autonomousTerminalIntakeBuysOnlyCurrentNativeIngredientsOnce(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_AUTONOMY_TEMPLATE_POLICY);var seller=TestHunters.unawakened(h)){
+            var terminal=f.source.terminal();var job=damage(f,terminal);
+            var before=accounts(f);long wallet=PlayerGuildFunds.balance(seller.player);
+            seller.player.setShiftKeyDown(true);seller.player.setPos(Vec3.atBottomCenterOf(MunicipalRepairSupply.locker(f.source).north(2)));
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.DIAMOND));
+            h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()&&accounts(f).equals(before),
+                    "A lost terminal cannot authorize unrelated stock");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_LOG,2));
+            h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,Items.OAK_LOG)==1
+                    &&!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok(),
+                    "Exactly one actual prerequisite log is bought for the current terminal, without buying it twice");
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.BOOKSHELF,2));
+            h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,Items.BOOKSHELF)==1
+                    &&!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+                    &&PlayerGuildFunds.balance(seller.player)==wallet+8&&f.state.publicBalance(0)==before.treasury()-8,
+                    "The original treasury and native wallet settle one needed bookshelf and log, with exact live stock preventing repeat purchases");
+            var bought=accounts(f);f.at(f.source,bench(f.source));f.advance();f.advance();f.advance();
+            h.assertTrue(count(f.origin,Items.LECTERN)==1&&accounts(f).equals(bought),"Paid original ingredients craft the real replacement without another purchase or fee");
+            f.at(f.source,terminal);f.advance();assertPaidOnce(h,f,job,bought,1);
+            h.assertTrue(f.state.totalGold()+PlayerGuildFunds.balance(seller.player)==before.total()+wallet
+                    &&!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok(),
+                    "Completed terminal recovery conserves all original money and closes its emergency material intake");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_workshop_autonomy",timeoutTicks=240)
+    public static void autonomousBenchCraftsNativePrerequisiteAndKeepsRepairCustodyAcrossSave(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_AUTONOMY_TEMPLATE_POLICY)){
+            var bench=bench(f.source);var job=damage(f,bench);var before=accounts(f);
+            var modified=new ItemStack(Items.OAK_LOG);modified.set(DataComponents.CUSTOM_NAME,Component.literal("Held private timber"));
+            f.origin.setItem(0,modified);f.at(f.source,bench);f.advance();
+            h.assertTrue(!job.complete()&&ItemStack.matches(modified,f.origin.getItem(0))&&accounts(f).equals(before),
+                    "Named timber cannot satisfy the public native recipe");
+            f.origin.setItem(0,new ItemStack(Items.OAK_LOG));
+            f.at(f.source,MunicipalRepairSupply.locker(f.source));f.advance();
+            h.assertTrue(count(f.origin,Items.OAK_LOG)==1&&count(f.origin,Items.OAK_PLANKS)==0&&accounts(f).equals(before),
+                    "A saved assignment does not craft without actual attendance at its native work point");
+            f.at(f.source,bench);f.advance();
+            h.assertTrue(count(f.origin,Items.OAK_LOG)==0&&count(f.origin,Items.OAK_PLANKS)==4
+                    &&count(f.origin,Items.CRAFTING_TABLE)==0&&!job.complete()&&job.cursor()==0&&accounts(f).equals(before),
+                    "One original log becomes the full registered native plank output without a wage, fee or repair credit");
+            job=f.checkpoint(job);f.advance();
+            h.assertTrue(count(f.origin,Items.OAK_PLANKS)==0&&count(f.origin,Items.CRAFTING_TABLE)==1
+                    &&job.cursor()==0&&accounts(f).equals(before),"The saved original repair crafts one bench from four actual planks using the native 2x2 recipe");
+            f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockState(bench).is(Blocks.CRAFTING_TABLE)&&count(f.origin,Items.CRAFTING_TABLE)==0
+                    &&f.origin.getItem(4).is(Items.GOLD_INGOT)&&f.origin.getItem(4).getCount()==5,
+                    "The existing owner consumes that one crafted bench and preserves unrelated stock");
+            var paid=accounts(f);job=f.checkpoint(job);f.advance();
+            h.assertTrue(job.complete()&&accounts(f).equals(paid)&&count(f.origin,Items.OAK_PLANKS)==0,
+                    "Reopening cannot replay a prerequisite batch, repair material or payment");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_workshop_autonomy",timeoutTicks=240)
+    public static void autonomousTerminalCraftsExactNativeInputsAndReturnsNoDestroyedBook(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_AUTONOMY_TEMPLATE_POLICY)){
+            var terminal=f.source.terminal();var old=(LecternBlockEntity)f.level.getBlockEntity(terminal);
+            old.setBook(new ItemStack(Items.WRITABLE_BOOK));
+            f.level.setBlock(terminal,f.level.getBlockState(terminal).setValue(LecternBlock.HAS_BOOK,true),18);
+            var job=damage(f,terminal);var before=accounts(f);
+            f.origin.setItem(0,new ItemStack(Items.OAK_LOG));
+            var named=new ItemStack(Items.BOOKSHELF);named.set(DataComponents.CUSTOM_NAME,Component.literal("Private shelf"));
+            f.origin.setItem(1,named);f.at(f.source,bench(f.source));f.advance();
+            h.assertTrue(count(f.origin,Items.OAK_LOG)==1&&ItemStack.matches(named,f.origin.getItem(1))&&accounts(f).equals(before),
+                    "A missing plain bookshelf prevents speculative plank production for a terminal");
+            f.origin.setItem(1,new ItemStack(Items.BOOKSHELF));
+            f.advance();job=f.checkpoint(job);f.advance();f.advance();
+            h.assertTrue(!job.complete()&&job.cursor()==0&&count(f.origin,Items.LECTERN)==1
+                    &&count(f.origin,Items.OAK_LOG)==0&&count(f.origin,Items.BOOKSHELF)==0
+                    &&count(f.origin,Items.OAK_PLANKS)==1&&count(f.origin,Items.OAK_SLAB)==2&&accounts(f).equals(before),
+                    "The original bench makes complete native plank and slab batches, consumes four slabs and one bookshelf, and retains every surplus item: lectern="+count(f.origin,Items.LECTERN)+" logs="+count(f.origin,Items.OAK_LOG)+" shelves="+count(f.origin,Items.BOOKSHELF)+" planks="+count(f.origin,Items.OAK_PLANKS)+" slabs="+count(f.origin,Items.OAK_SLAB)+" job="+job.cursor()+"/"+job.complete()+" money="+accounts(f)+" expected="+before);
+            f.at(f.source,terminal);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(count(f.origin,Items.LECTERN)==0&&f.level.getBlockEntity(terminal) instanceof LecternBlockEntity restored
+                    &&restored!=old&&restored.getBook().isEmpty(),"The actual replacement terminal is empty and never replays its destroyed book");
+            var paid=accounts(f);f.advance();
+            h.assertTrue(accounts(f).equals(paid)&&count(f.origin,Items.OAK_PLANKS)==1&&count(f.origin,Items.OAK_SLAB)==2,
+                    "Completed reconstruction cannot repeat crafting or consume retained native surplus");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_workshop_autonomy",timeoutTicks=240)
+    public static void autonomousFurnaceConsumesEightRealStoneAndCannotCraftAtMissingBench(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_AUTONOMY_TEMPLATE_POLICY)){
+            var furnace=MunicipalOreYard.furnace(f.source);var job=damage(f,furnace);var before=accounts(f);
+            f.origin.setItem(0,new ItemStack(Items.COBBLESTONE,8));var bench=bench(f.source);
+            var original=f.level.getBlockState(bench);f.level.setBlock(bench,Blocks.AIR.defaultBlockState(),18);
+            f.at(f.source,bench);f.advance();
+            h.assertTrue(count(f.origin,Items.COBBLESTONE)==8&&count(f.origin,Items.FURNACE)==0&&accounts(f).equals(before),
+                    "A 3x3 native recipe cannot operate while its actual bench is missing");
+            f.level.setBlock(bench,original,18);f.advance();
+            h.assertTrue(count(f.origin,Items.COBBLESTONE)==0&&count(f.origin,Items.FURNACE)==1&&!job.complete()&&accounts(f).equals(before),
+                    "Eight original cobblestone become one registered furnace with no substitute recipe or money mutation");
+            f.at(f.source,furnace);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockEntity(furnace) instanceof FurnaceBlockEntity restored&&restored.isEmpty()
+                    &&count(f.origin,Items.FURNACE)==0,"Original reconstruction installs the crafted furnace with empty native custody");
+        }h.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void benchRepairRequiresExactStockAttendanceAndFundingAcrossOriginalSave(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
@@ -332,10 +435,11 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
                     &&accounts(f).equals(before)&&PlayerGuildFunds.balance(seller.player)==wallet,
                     "Modified replacement stock is denied without paying or consuming it");
             seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.LECTERN,2));
-            h.assertTrue(MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
+            var recovered=MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id());
+            h.assertTrue(recovered.ok()
                     &&seller.player.getMainHandItem().getCount()==1&&count(f.origin,Items.LECTERN)==1
                     &&f.state.publicBalance(0)==before.treasury()-12&&PlayerGuildFunds.balance(seller.player)==wallet+12,
-                    "The surviving original stock owner buys exactly one plain replacement at the existing development intake price");
+                    "The surviving original stock owner buys exactly one plain replacement at the existing development intake price: "+recovered+" held="+seller.player.getMainHandItem().getCount()+" stored="+count(f.origin,Items.LECTERN)+" money="+accounts(f)+" wallet="+PlayerGuildFunds.balance(seller.player)+" previous="+wallet);
             h.assertTrue(!MunicipalSupplyIntake.recoverTerminalStock(seller.player,f.source.id()).ok()
                     &&count(f.origin,Items.LECTERN)==1,"Retained stock prevents repeating the emergency purchase");
             f.at(f.source,terminal);f.advance();var after=accounts(f);
@@ -376,6 +480,10 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         return new BlockPos(source.footprint().minX()+9,source.groundY()+1,source.footprint().maxZ()-4);
     }
     private static void author(NativeSocietyMunicipalWaterReturnGameTests.Fixture f,BlockPos position){
+        // An exterior terminal also inspects native neighbor shapes. This
+        // component explicitly loads that scene; production never requests it.
+        for(int x=Math.floorDiv(position.getX()-2,16);x<=Math.floorDiv(position.getX()+2,16);x++)
+            for(int z=Math.floorDiv(position.getZ()-2,16);z<=Math.floorDiv(position.getZ()+2,16);z++)f.level.getChunk(x,z);
         f.level.setBlock(position,ModernFacilityTemplates.block(f.source,position.getX(),position.getY(),position.getZ()),18);
     }
     private static CityLifeState.RepairJob damage(NativeSocietyMunicipalWaterReturnGameTests.Fixture f,BlockPos position){

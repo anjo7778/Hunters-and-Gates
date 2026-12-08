@@ -12,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -85,7 +86,9 @@ public final class MunicipalSupplyIntake {
         var terminal=source.terminal();
         if(emergency){
             var locker=MunicipalRepairSupply.locker(source);
-            if(!player.isShiftKeyDown()||!player.getMainHandItem().is(net.minecraft.world.item.Items.LECTERN)
+            if(!player.isShiftKeyDown()||(!player.getMainHandItem().is(net.minecraft.world.item.Items.LECTERN)
+                        &&MunicipalWorkshopProduction.intakeDemand(level,state,source,
+                            BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).toString(),true)<=0)
                     ||!CityLifeService.mayUse(player,locker,false)||player.distanceToSqr(Vec3.atCenterOf(locker))>8*8
                     ||!MunicipalWorkshopAssets.terminalRecoveryDemand(level,state,source))return null;
         }else if(!level.hasChunkAt(terminal)||!level.getBlockState(terminal).is(Blocks.LECTERN)
@@ -98,9 +101,11 @@ public final class MunicipalSupplyIntake {
         if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
         if(unit<=0&&(CityDevelopment.intakeDemand(level,state,source,item)>0
                 ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
+        if(unit<=0&&source.municipalWorkshopAutonomy()&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0)
+            unit=MunicipalWorkshopProduction.intakePrice(item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
-        int needed=emergency?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem()))
+        int needed=emergency&&held.is(Items.LECTERN)?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem()))
                 :demand(level,state,source,before,held,item);
         // Preserve a small working treasury reserve and the existing external
         // outflow bound. No second city budget or alternate payment account.

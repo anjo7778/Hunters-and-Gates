@@ -33,6 +33,7 @@ public final class InfrastructurePlan {
     public static final String WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_water_supplier";
     public static final String RAIN_WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_water_supplier";
     public static final String WORKSHOP_ASSET_TEMPLATE_POLICY="modern_furnished_v5_workshop_assets";
+    public static final String WORKSHOP_AUTONOMY_TEMPLATE_POLICY="modern_furnished_v6_workshop_autonomy";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -81,7 +82,7 @@ public final class InfrastructurePlan {
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
                             ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
-                            ||WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                            ||WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId)||WORKSHOP_AUTONOMY_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth());
             if(!(nativeValid||retailValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -101,7 +102,8 @@ public final class InfrastructurePlan {
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
         public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalRainWaterSupplier();}
         public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAssetRepair();}
-        public boolean municipalWorkshopAssetRepair(){return WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalWorkshopAutonomy(){return WORKSHOP_AUTONOMY_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalWorkshopAssetRepair(){return WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAutonomy();}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public boolean nativeParking(){return nativeEndpoint!=null;}
@@ -332,6 +334,17 @@ public final class InfrastructurePlan {
         var enrolled=facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
                 f.groundY(),f.facing(),WORKSHOP_ASSET_TEMPLATE_POLICY,f.rooms())).toList();
         return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
+    }
+
+    /** Fresh construction may make original missing hardware from finite native
+     * inputs. Earlier asset policies retain their exact finished-item contract. */
+    public InfrastructurePlan withWorkshopAutonomy(){
+        var base=withWorkshopAssetRepair();
+        var supplier=base.repairSupplier().filter(f->WORKSHOP_ASSET_TEMPLATE_POLICY.equals(f.templateId())).orElse(null);
+        if(supplier==null)return base;
+        var next=base.facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),WORKSHOP_AUTONOMY_TEMPLATE_POLICY,f.rooms())).toList();
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,next,omissions,coasts,islands);
     }
 
     /** Explicit fresh-only capability selection. Legacy planner overloads

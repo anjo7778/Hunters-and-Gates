@@ -55,9 +55,16 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         var random=level.getChunkSource().randomState();var height=LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
         return Optional.of((x,z)->terrain.getBaseColumn(x,z,height,random));
     }
+    @Override public java.util.OptionalInt captureStreetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk){
+        if(!level.getServer().isSameThread())throw new IllegalStateException("Native grade capture belongs to the owning server thread");
+        var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
+        // External CitySites is the frozen policy already bound by the original
+        // country/terrain owner. This lookup never plans or requests chunks.
+        var site=context.citySites.siteAt(chunk.getMiddleBlockX(),chunk.getMiddleBlockZ());
+        return site==null?java.util.OptionalInt.empty():java.util.OptionalInt.of(site.level());
+    }
     @Override public int streetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk,int logicalNativeHeight){
-        var site=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level).citySites.siteAt(chunk.getMiddleBlockX(),chunk.getMiddleBlockZ());
-        return site==null?logicalNativeHeight:site.level();
+        return captureStreetLevel(level,chunk).orElse(logicalNativeHeight);
     }
     private void bindSites(ServerLevel level,CitySitePlan plan,CityTerrainSurvey.Result terrain,RoadConstructionPlan roads){
         if(!plan.fingerprint().equals(CitySitePlan.of(terrain.seed(),terrain.countries()).fingerprint())||terrain.seed()!=level.getSeed())

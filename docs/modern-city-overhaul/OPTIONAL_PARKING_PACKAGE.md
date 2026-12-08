@@ -10,7 +10,7 @@ qualify this packaged artifact. No release or activation is authorized here.
 
 The explicit `cityProviderJar` task produces
 `huntersgates-city-provider-0.1.0-parking-pilot.1.jar`. It contains the two existing
-authored `CityWorldProvider` classes, the existing Roads asphalt palette, package
+authored `CityWorldProvider` classes and its exact supporting inventory, the existing Roads asphalt palette, package
 metadata/notices and the following inert new-world resources:
 
 - Preset: `huntersgates_city_provider:parking_pilot`.
@@ -21,6 +21,8 @@ There are no test fixtures, controllers, mixins, commands, test startup handlers
 native dependency JARs or copied dependency assets in the package. The provider's
 existing registration remains the sole adapter implementation; packaging creates
 no new admission, country, property, clock, ticket or transport owner.
+
+The combined Citylife source requires six exact provider classes: `CityWorldProvider`, its `TellusOrigin`, `CreationAdapter` and `PlanningAdapter` nested classes, `CityWorldFacilityReservations`, and `CityArchitectureIdentity`. The two interfaces contain no civilization implementation. The reservation helper validates the original native reservation file; the architecture helper contributes only when that separately selected profile is present. Their three Java source files participate in package provenance. Civilization, construction and architecture runtime modules remain separate source sets, excluded from this stock package. The package still rejects every unknown class, resource and dependency binary.
 
 The production descriptor is restricted to stock CityWorld **7.3.1**, Roads
 **2.0.0**, Minecraft **1.21.1**, NeoForge **21.1.259** and addon

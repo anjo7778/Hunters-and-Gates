@@ -194,21 +194,27 @@ public final class CityWorldProvider implements CityGenerationProvider {
         if(planned.isEmpty())return Optional.empty();
         // lotAtIfPlanned has already obtained this per-world native context.
         var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
-        return planned.flatMap(lot->snapshot(context,snapshotPrefix(level),lot));
+        var grade=captureGrade(level,chunk);
+        return planned.flatMap(lot->lot.chunk().equals(chunk)?snapshot(context,snapshotPrefix(level),lot,grade):Optional.empty());
     }
     @Override public CompletableFuture<Optional<Lot>> planLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return CompletableFuture.completedFuture(Optional.empty());
         var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
-        String prefix=snapshotPrefix(level);
+        String prefix=snapshotPrefix(level);var grade=captureGrade(level,chunk);
         // The continuation reads only the native concurrent metadata cache and
         // captured identity; it never accesses live chunks from a planner thread.
-        return CityWorldAPI.lotAtAsync(level,chunk.getMiddleBlockPosition(64)).thenApply(lot->lot.flatMap(value->snapshot(context,prefix,value)));
+        return CityWorldAPI.lotAtAsync(level,chunk.getMiddleBlockPosition(64)).thenApply(lot->lot.flatMap(value->value.chunk().equals(chunk)?snapshot(context,prefix,value,grade):Optional.empty()));
     }
     private String snapshotPrefix(ServerLevel level){return id()+"/"+level.dimension().location()+"/"+level.getSeed();}
-    private Optional<Lot> snapshot(CityWorldGenerator context,String prefix,LotInfo nativeLot){
+    private java.util.OptionalInt captureGrade(ServerLevel level,ChunkPos chunk){
+        var adapter=planning(level).orElse(null);
+        return adapter==null?java.util.OptionalInt.empty():adapter.captureStreetLevel(level,chunk);
+    }
+    private Optional<Lot> snapshot(CityWorldGenerator context,String prefix,LotInfo nativeLot,java.util.OptionalInt plannedGrade){
         var c=nativeLot.chunk();
-        int streetLevel=nativeLot.streetLevel();
-        if(context.vanillaLand){
+        int streetLevel=plannedGrade.orElse(nativeLot.streetLevel());
+        if(plannedGrade.isPresent()&&(streetLevel< -64||streetLevel>319))return Optional.empty();
+        if(plannedGrade.isEmpty()&&context.vanillaLand){
             var sites=context.citySites;
             if(sites==null)return Optional.empty();
             int x=c.getMiddleBlockX(),z=c.getMiddleBlockZ();

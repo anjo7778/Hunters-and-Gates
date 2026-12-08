@@ -26,6 +26,11 @@ public interface CityPlanningIntegration {
     }
     /** Pure final geometry from the existing construction owners, before any native lot is planned. */
     default void bindInfrastructure(ServerLevel level){throw new IllegalStateException("Native construction integration is unsupported");}
+    /** Capture the final planned grade on the owner thread before async native
+     * planning. The immutable result never retains the live level in a callback. */
+    default java.util.OptionalInt captureStreetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk){
+        return java.util.OptionalInt.empty();
+    }
     /** Actual shifted native grade, never an unshifted logical lot height. */
     default int streetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk,int logicalNativeHeight){return logicalNativeHeight;}
     @FunctionalInterface interface HeightSource {

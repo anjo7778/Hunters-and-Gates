@@ -78,6 +78,21 @@ public final class NativeSocietyCityFoodPilotGameTests {
     private static final String DISTRICT="city_cycle",STORE="f/0/0/shop/0",BREAD="minecraft:bread";
     private static final TicketType<UUID> TICKET=TicketType.create("hg_city_food_cycle_fixture",UUID::compareTo);
 
+    @GameTest(template="empty",batch="huntersgates_city_food_automatic",timeoutTicks=6400)
+    public static void nativeCityFoodSelectsAndSavesSupplierBeforeOriginalTwoDeliveryCycle(GameTestHelper helper)throws Exception{
+        var fixture=new Fixture(helper,helper.getLevel().getServer().getWorldPath(LevelResource.ROOT).resolve("city-food-automatic-result.json"),false,true);
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo test){}
+            @Override public void testPassed(GameTestInfo test,GameTestRunner runner){fixture.close();}
+            @Override public void testFailed(GameTestInfo test,GameTestRunner runner){fixture.close();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){fixture.close();}
+        });
+        fixture.requestChunks();
+        helper.startSequence().thenWaitUntil(()->helper.assertTrue(fixture.ready(),fixture.diagnostic()))
+                .thenExecute(fixture::begin).thenExecuteFor(3000,fixture::observe)
+                .thenExecute(()->helper.fail("Automatic supplier selection and original delivery cycle exceeded its ordinary cadence: "+fixture.diagnostic()));
+    }
+
     @GameTest(template="empty",batch="huntersgates_city_food_enrollment",timeoutTicks=3200)
     public static void nativeCityFoodEnrollmentCommandsValidateAndPersistOriginalOwners(GameTestHelper helper)throws Exception{
         var fixture=new Fixture(helper,helper.getLevel().getServer().getWorldPath(LevelResource.ROOT).resolve("unused-enrollment-cycle.json"),false);
@@ -135,7 +150,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
         final MinecraftServer server;
         final Path resultPath;
         final boolean enrollInitially;
-        final boolean enabled=Boolean.getBoolean("huntersgates.cityFoodLocalPilot");
+        final boolean automatic,enabled;
         final UUID driver=UUID.randomUUID(),ticketOwner=UUID.randomUUID();
         final FoodSavedData.District district;
         final FoodDistrictPlan.Site source;
@@ -166,6 +181,10 @@ public final class NativeSocietyCityFoodPilotGameTests {
             this(helper,resultPath,true);
         }
         Fixture(GameTestHelper helper,Path resultPath,boolean enrollInitially)throws Exception{
+            this(helper,resultPath,enrollInitially,false);
+        }
+        Fixture(GameTestHelper helper,Path resultPath,boolean enrollInitially,boolean automatic)throws Exception{
+            this.automatic=automatic;this.enabled=automatic||Boolean.getBoolean("huntersgates.cityFoodLocalPilot");
             this.enrollInitially=enrollInitially;
             this.helper=helper;level=helper.getLevel();server=level.getServer();this.resultPath=resultPath;
             var anchor=helper.absolutePos(BlockPos.ZERO);
@@ -209,6 +228,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
 
         void begin(){
             try{
+                if(automatic)helper.assertTrue(helper.getTick()<=3200,"Automatic supply fixture preparation has its own finite budget before the unchanged 3000-tick gameplay check");
                 prepareScene();
                 IOUtilities.waitUntilIOWorkerComplete();
                 var cache=((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$cachedData();
@@ -249,6 +269,11 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 city=carrier.hg$getServices().cityLife();city.density(0);
                 helper.assertTrue(city.bind(infrastructure.fingerprint())&&city.registerFacility(STORE,"SHOP",0,0,shop.address())
                                 &&(!enrollInitially||city.bindFiniteFoodSupplier(STORE,source.id())),"The original receiver has its declared enrollment state");
+                // Establish the current daily checkpoint without food before
+                // observing prospective enrollment. This fixture begins with a
+                // declared finite deficit; the test must not also run a legacy
+                // startup replenishment while awaiting the bounded policy pass.
+                if(automatic)city.restock(STORE,CityLifeService.cycle(server),CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY);
                 foodOwner=foodFixture();
                 var checkpoint=InfrastructureSavedData.create(infrastructure);
                 for(int x=Math.floorDiv(shop.footprint().minX(),16);x<=Math.floorDiv(shop.footprint().maxX(),16);x++)
@@ -344,7 +369,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
         }
 
         private FoodSavedData foodFixture(){
-            var value=new FoodSavedData();value.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));
+            var value=new FoodSavedData();value.settings(new FoodSettings(true,FoodSettings.Hunger.NORMAL));value.automaticCitySupply(automatic);
             var food=value.economy();food.tick(level.getGameTime(),0,FoodEconomy.UNLOADED);
             var position=FoodRuntime.position(level,source.counter());
             food.addBusiness(source.id(),FoodEconomy.BusinessKind.WAREHOUSE,"Automatic city warehouse",position,1000,128,0);
@@ -422,6 +447,10 @@ public final class NativeSocietyCityFoodPilotGameTests {
                                     &&food.shipments().getFirst().status()==FoodEconomy.ShipmentStatus.WAITING_FOR_PICKUP
                                     &&FoodSavedData.primaryCitySupplyEvidence(dataDirectory,level.registryAccess(),pending)==CitySupplyRecovery.Source.RESERVED,
                             "Each admitted original cargo is saved before the actual pickup gate can release it");
+                    if(automatic)helper.assertTrue(city.hasFiniteFoodSupplier(STORE,source.id())
+                            &&SocietyServicesStorage.readPrimaryCity(cityPath).orElseThrow().hasFiniteFoodSupplier(STORE,source.id())
+                            &&FoodSavedData.readPrimary(dataDirectory,level.registryAccess()).orElseThrow().automaticCitySupply(),
+                            "Automatic selection must independently persist the original binding and policy before cargo exists");
                     journeys.add(new Journey(pending,now));
                     com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_CYCLE_ADMIT sequence={} tick={} commodity={} quantity={}",pending.sequence(),now,pending.commodity(),pending.quantity());
                 }
@@ -499,7 +528,10 @@ public final class NativeSocietyCityFoodPilotGameTests {
 
         private void finish(long now)throws Exception{
             var value=new JsonObject();value.addProperty("source_sha",System.getProperty("huntersgates.roadHandlingSource","local"));
-            value.addProperty("scenario","commissioned_local_automatic_cycle");value.addProperty("pilot_enabled",enabled);
+            value.addProperty("scenario","commissioned_local_automatic_cycle");value.addProperty("pilot_enabled",Boolean.getBoolean("huntersgates.cityFoodLocalPilot"));
+            value.addProperty("automatic_selection",automatic);value.addProperty("effective_delivery_enabled",enabled);
+            value.addProperty("automatic_supplier_saved",automatic&&city.hasFiniteFoodSupplier(STORE,source.id())
+                    &&SocietyServicesStorage.readPrimaryCity(cityPath).orElseThrow().hasFiniteFoodSupplier(STORE,source.id()));
             value.addProperty("completed_deliveries",foodOwner.economy().completedDeliveries());
             value.addProperty("source_initial",initialSource);value.addProperty("source_final",foodOwner.economy().business(source.id()).stock().getOrDefault(BREAD,0));
             value.addProperty("receiver_initial",initialReceiver);value.addProperty("receiver_final",city.business(STORE).stock().getOrDefault(CityLifeState.Good.BREAD,0));

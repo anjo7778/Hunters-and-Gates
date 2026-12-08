@@ -31,9 +31,15 @@ public final class InfrastructureWorkshopAssetPolicyGameTests {
         var absent=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),false,false,false);
         var finite=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),true);
         var rain=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads,List.of(),true,true,true);
-        // This is the same planner chain selected by InfrastructureServer's
-        // actual freshAuthorized branch, before its ordinary road admission.
+        // Retain the earlier explicit asset cohort and compare the new fresh
+        // autonomy policy before ordinary road admission.
         var fresh=rain.withWorkshopAssetRepair();
+        var autonomous=fresh.withWorkshopAutonomy();
+        h.assertTrue(autonomous.repairSupplier().orElseThrow().municipalWorkshopAutonomy()
+                &&autonomous.withWorkshopAutonomy().fingerprint().equals(autonomous.fingerprint())
+                &&!autonomous.fingerprint().equals(fresh.fingerprint())
+                &&!fresh.repairSupplier().orElseThrow().municipalWorkshopAutonomy(),
+                "New autonomous production has its own saved identity and cannot silently widen an older hardware policy");
         h.assertTrue(absent.withWorkshopAssetRepair().fingerprint().equals(absent.fingerprint())
                 &&finite.withWorkshopAssetRepair().fingerprint().equals(finite.fingerprint())
                 &&fresh.withWorkshopAssetRepair().fingerprint().equals(fresh.fingerprint()),
@@ -64,12 +70,12 @@ public final class InfrastructureWorkshopAssetPolicyGameTests {
                 for(int x=source.footprint().minX();x<=source.footprint().maxX();x++)
                     h.assertTrue(Objects.equals(ModernFacilityTemplates.block(before,x,y,z),ModernFacilityTemplates.block(source,x,y,z)),
                             "Every native cell retains its original layout; the new policy adds no replacement inventory or hardware");
-        for(var original:List.of(finite,rain,fresh)){
+        for(var original:List.of(finite,rain,fresh,autonomous)){
             var tag=InfrastructureSavedData.create(original).save(new CompoundTag(),h.getLevel().registryAccess());
             var saved=InfrastructureSavedData.load(tag,h.getLevel().registryAccess());
             h.assertTrue(saved.healthy()&&tag.equals(saved.save(new CompoundTag(),h.getLevel().registryAccess())),
                     "Each old and new native saved template policy round-trips exactly");
-            for(var selected:List.of(absent,finite,rain,fresh)){
+            for(var selected:List.of(absent,finite,rain,fresh,autonomous)){
                 var reopened=selected.withSavedTemplatePolicies(saved.plan());
                 h.assertTrue(reopened.fingerprint().equals(original.fingerprint())&&reopened.facilities().equals(original.facilities()),
                         "Reopening retains the saved policy and fingerprint regardless of a current fresh selection");

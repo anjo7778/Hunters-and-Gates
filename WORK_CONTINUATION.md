@@ -1,3 +1,17 @@
+# Citylife completion work — December 8, 2026
+
+The active isolated branch is `review/citylife-completion-20261208`. The user's instruction is to finish **all remaining Citylife development**, including generated businesses and complete food-district placement, automatic and regional supply, utilities, autonomous growth, reconstruction, branch integration and combined acceptance. Completing a storefront or another bounded increment does not complete this task. Main, source feature branches, player worlds and active pack remain unchanged.
+
+The branch reconciles the original Citylife (`bb89da106d4c2c8de44f3fcda0b7da16712dd38d`), shopping (`7d9d2bc61dc6aced0b65517a0aabdc6e5c1e2760`) and recovery (`f6de61bb42a16e4d277ab7b00d2c2a6faeff0c7b`) sources with storefront source `1c78c08e8ee2821278e6e0290360d181b3be8420`. Saved ownership, finite supplier authority, native clocks/budgets and original travel limits are retained.
+
+New completion work adds a versioned nineteen-premise perimeter layout, saved automatic supplier selection through original primary checkpoints, and a distinct fresh workshop autonomy policy for finite native hardware recipes and restricted actual material intake. Selection can be disabled while existing finite deliveries continue. Historical food layouts and workshop policies retain their exact contracts. Planned native lot snapshots capture the original road owner's final grade before asynchronous planning. The stock provider package binds its six actual classes and all three Java inputs. An obstructed Windows save directory cannot authorize a replacement ledger.
+
+Local checks are attributed to input manifests in this chat's `work/citylife-completion/verification`: all 1,607 JVM tests passed; 48 absent-Society food cases passed before the additional saved-policy case; three local supply cases passed, including automatic binding and two actual deliveries/returns with the development pilot off; twelve hardware and custody controls passed; all eighteen package-policy tests passed. These are scoped checks, not full gameplay acceptance. Whole native construction/reopen, current-source absence, restart chains, original whole journeys (including the AIRBORNE assertion), rendered/performance evidence and combined CI remain required. The broader Python run is still in progress.
+
+Outstanding implementation includes normal complete food-district placement, regional freight/resource replenishment, wider municipal service coverage and storage-loss recovery, population-driven expansion beyond the existing reserved pilots, and larger disaster reconstruction. Preserve original failed evidence. Do not merge, release, activate the pack, or claim Citylife finished while any accepted scope remains open.
+
+---
+
 # Unified gameplay and system integration â€” December 7, 2026
 
 The isolated `integration/system-stability-unified-20261207` candidate combines

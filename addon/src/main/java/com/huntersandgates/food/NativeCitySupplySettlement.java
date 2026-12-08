@@ -184,6 +184,10 @@ public final class NativeCitySupplySettlement {
      * barriers as settlement. A missing checkpoint is never bootstrapped. */
     static boolean canSaveEnrollment(ServerLevel level,FoodSavedData food,SavedData society,CityLifeState city,
                                      String destination,String supplier){
+        return canSaveEnrollment(level,food,society,city,destination,supplier,false);
+    }
+    static boolean canSaveEnrollment(ServerLevel level,FoodSavedData food,SavedData society,CityLifeState city,
+                                     String destination,String supplier,boolean automatic){
         try{
             if(level==null||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()
                     ||food==null||!food.healthy()||!(society instanceof SocietyServicesCarrier carrier)
@@ -198,6 +202,8 @@ public final class NativeCitySupplySettlement {
             var diskFood=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
             var diskCity=SocietyServicesStorage.readPrimaryCity(cityPath).orElse(null);
             return diskFood!=null&&diskCity!=null
+                    &&(!automatic||food.automaticCitySupply()&&diskFood.automaticCitySupply()
+                        &&food.settings().enabled()&&diskFood.settings().enabled())
                     &&diskCity.infrastructureFingerprint().equals(city.infrastructureFingerprint())
                     &&diskCity.mayBindFiniteFoodSupplier(destination,supplier)
                     &&NativeCitySupplyScheduler.candidateRoute(level,diskFood,diskCity,destination,supplier)!=null;

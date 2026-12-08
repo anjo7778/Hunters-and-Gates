@@ -35,6 +35,67 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class FoodWorldGameTests {
     private static final TicketType<UUID> CITY_FIXTURE_TICKET=TicketType.create("hg_city_food_fixture",UUID::compareTo);
 
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void automaticCitySupplyPolicyPreservesLegacyAndFiniteDeliveryAuthority(GameTestHelper helper){
+        var registries=helper.getLevel().registryAccess();
+        var fresh=new FoodSavedData();var original=fresh.save(new CompoundTag(),registries);
+        helper.assertTrue(!fresh.automaticCitySupply()&&!fresh.citySupplyActivated()
+                &&!original.contains("automatic_city_supply")&&!original.contains("city_supply_activated"),
+                "Existing worlds keep their original explicit supply policy");
+        fresh.automaticCitySupply(true);
+        var enabled=fresh.save(new CompoundTag(),registries);
+        var reopened=FoodSavedData.load(enabled,registries);
+        helper.assertTrue(reopened.healthy()&&reopened.automaticCitySupply()&&reopened.citySupplyActivated(),"Automatic and delivery authority must survive native save");
+        reopened.automaticCitySupply(false);
+        var stopped=FoodSavedData.load(reopened.save(new CompoundTag(),registries),registries);
+        helper.assertTrue(stopped.healthy()&&!stopped.automaticCitySupply()&&stopped.citySupplyActivated()
+                &&stopped.economy().toJson().equals(fresh.economy().toJson()),"Stopping selection retains finite deliveries and exact original stock and money");
+        for(String key:List.of("automatic_city_supply","city_supply_activated"))for(int value:List.of(-1,2)){
+            var invalid=enabled.copy();invalid.putByte(key,(byte)value);
+            var held=FoodSavedData.load(invalid,registries);
+            helper.assertTrue(!held.healthy()&&!held.automaticCitySupply()&&!held.citySupplyActivated()
+                    &&held.save(new CompoundTag(),registries).equals(invalid),"Invalid policy quarantines and preserves original NBT");
+        }
+        var incomplete=enabled.copy();incomplete.remove("city_supply_activated");
+        helper.assertTrue(!FoodSavedData.load(incomplete,registries).healthy(),"Selection cannot reopen without saved delivery authority");
+        helper.succeed();
+    }
+
+    @GameTest(template="food_site",timeoutTicks=40)
+    public static void foodPerimeterLogisticsLayoutKeepsCompleteDistrictAndOriginalSavedGeometry(GameTestHelper helper){
+        var origin=new BlockPos(1000,100,1000);String id="perimeter_native";
+        var old=new FoodSavedData.District(id,"minecraft:overworld",origin);
+        var current=new FoodSavedData.District(id,"minecraft:overworld",origin,FoodSavedData.PERIMETER_LOGISTICS_LAYOUT);
+        helper.assertTrue(old.plan().sites().size()==19&&current.plan().sites().size()==19,"Both layouts must retain every original food premise");
+        helper.assertTrue(old.plan().sites().stream().map(FoodDistrictPlan.Site::id).collect(java.util.stream.Collectors.toSet())
+                .equals(current.plan().sites().stream().map(FoodDistrictPlan.Site::id).collect(java.util.stream.Collectors.toSet())),"Layout cannot create new business identities");
+        helper.assertTrue(!old.fingerprint.equals(current.fingerprint),"Changed physical geometry requires a distinct exact fingerprint");
+        for(String kind:List.of("WAREHOUSE","AGRICULTURAL_CENTER")){
+            var source=current.plan().sites().stream().filter(s->s.kind().equals(kind)).findFirst().orElseThrow();
+            var door=source.loadingDock().north(6);
+            int edge=current.plan().placements().stream().mapToInt(p->p.position().getZ()).min().orElseThrow();
+            helper.assertTrue(source.floorOrigin().getZ()==origin.getZ()&&door.getZ()<edge
+                    &&source.loadingDock().distSqr(door)>9&&source.loadingDock().distSqr(door)<=FoodWorldActors.MAX_CITY_WALK*FoodWorldActors.MAX_CITY_WALK,
+                    "A whole district must expose each actual source dock to an external receiver within the unchanged local bound");
+        }
+        for(var district:List.of(old,current)){
+            var tag=new FoodSavedData().save(new CompoundTag(),helper.getLevel().registryAccess());
+            var row=new CompoundTag();row.putString("id",district.id);row.putString("dimension",district.dimension);
+            row.putLong("origin",district.origin.asLong());row.putString("fingerprint",district.fingerprint);row.putInt("cursor",0);row.putBoolean("commissioned",false);
+            if(district.layout!=FoodSavedData.ORIGINAL_LAYOUT)row.putInt("layout",district.layout);
+            tag.getList("districts",net.minecraft.nbt.Tag.TAG_COMPOUND).add(row);
+            var loaded=FoodSavedData.load(tag,helper.getLevel().registryAccess());
+            helper.assertTrue(loaded.healthy()&&loaded.districts().size()==1
+                    &&loaded.districts().getFirst().layout==district.layout&&loaded.districts().getFirst().fingerprint.equals(district.fingerprint),
+                    "Each saved layout must reopen its exact original definition without relocation or commissioning");
+            if(district.layout==FoodSavedData.ORIGINAL_LAYOUT)helper.assertTrue(!loaded.save(new CompoundTag(),helper.getLevel().registryAccess())
+                    .getList("districts",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).contains("layout"),"Historical district encoding must remain unchanged");
+            row.putInt("layout",3);var held=FoodSavedData.load(tag,helper.getLevel().registryAccess());
+            helper.assertTrue(!held.healthy()&&held.save(new CompoundTag(),helper.getLevel().registryAccess()).equals(tag),"Unknown layout must preserve the original owner without rebuilding it");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "food_site", timeoutTicks = 40)
     public static void foodPremisesContainNativeStationsAndSafeEmptyStorage(GameTestHelper helper) {
         var level = helper.getLevel(); var plan = single(helper, "KOREAN_RESTAURANT");

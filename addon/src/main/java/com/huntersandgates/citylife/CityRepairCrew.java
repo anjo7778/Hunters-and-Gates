@@ -164,7 +164,8 @@ final class CityRepairCrew {
         }
         if(!validJob||MunicipalBucketReturn.pending(job)||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
-        return navigate(level,worker,body,facility,point(job));
+        var hardware=MunicipalWorkshopProduction.approach(level,state,job);
+        return navigate(level,worker,body,facility,hardware==null?point(job):hardware);
     }
     static boolean navigate(ServerLevel level,Civilian worker,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());

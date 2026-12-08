@@ -6,7 +6,7 @@ on:
   # The combined candidate must qualify the same synthetic merge as Powers.
   # No PR path filter: large integration diffs can exceed GitHub's 300-file limit.
   pull_request:
-    branches: [main]
+    branches: [main, integration/system-stability-unified-slr-20261207]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   native:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -182,7 +182,7 @@ jobs:
           if-no-files-found: warn
 
   monarch_aura:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -255,7 +255,7 @@ jobs:
           if-no-files-found: warn
 
   routing:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -313,7 +313,7 @@ jobs:
           if-no-files-found: warn
 
   rendered:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:

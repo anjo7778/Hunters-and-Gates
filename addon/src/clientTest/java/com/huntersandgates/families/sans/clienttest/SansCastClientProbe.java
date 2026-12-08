@@ -26,6 +26,9 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     @Override public boolean runAfterOriginalGameplay(PowerCatalog.Ability ability){
         return refinements.supports(ability)&&refinements.runAfterOriginalGameplay(ability);
     }
+    @Override public void beforeNativeInput(Host host,PowerCatalog.Ability ability){
+        if(techniques.supports(ability))techniques.beforeNativeInput(host,ability);
+    }
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
         if(monarch.supports(ability)){monarch.beforeCast(host,ability);return;}
         if(refinements.supports(ability)){refinements.beforeCast(host,ability);return;}

@@ -66,7 +66,7 @@ public final class WukongClientSmoke {
     private volatile Map<String,Object> nativeDiagnostic=Map.of();
     private volatile Map<String,Object> focusComparison=Map.of();
     private record ServerComboObservation(long sampledNanos,int serverTick,int playerTick,int idleTicks,
-            int comboCounter,String animation,boolean canBasicAttack,boolean onGround){}
+            int comboCounter,String animation,boolean canBasicAttack,boolean onGround,Vec3 position,double verticalMotion){}
     private volatile ServerComboObservation serverComboObservation;
     private final List<Map<String,Object>> comboRequests=new ArrayList<>();
     private final java.util.concurrent.atomic.AtomicReference<String> comboObservationFailure=new java.util.concurrent.atomic.AtomicReference<>("");
@@ -221,7 +221,11 @@ public final class WukongClientSmoke {
             int attack=combo;String capture="combo_"+name+"_"+(combo+1);
             serverReady("server permits original next attack "+capture,p->{var patch=EpicFightCapabilities.getServerPlayerPatch(p);return p.onGround()&&patch.getEntityState().canBasicAttack();},true);
             await("client permits original next attack "+capture,()->mc.player.onGround()&&EpicFightCapabilities.getLocalPlayerPatch(mc.player).getEntityState().canBasicAttack(),true);
-            action("native client combo request "+capture,()->{
+            await("native client combo request "+capture,()->{
+                // The asynchronous readiness result can outlive a genuine landing.
+                // Reobserve both actual sides at the one-shot input boundary; waiting
+                // here retains this step's original deadline and never retries a cast.
+                if(!originalComboInputReady())return false;
                 wantedAnimation=neutral.get(attack);serverAnimation="";clientAnimation="";arm(capture,wantedAnimation);
                 var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
                 var before=observeClientCombo();boolean returned=false,executable=false;
@@ -229,6 +233,7 @@ public final class WukongClientSmoke {
                     executable=patch.getSkill(SkillSlots.COMBO_ATTACKS).sendCastRequest(patch,ControlEngine.getInstance()).isExecutable();returned=true;
                     check(executable,"Original native combo input accepted: "+capture);
                 }finally{observeComboRequest(capture,before,returned,executable);}
+                return true;
             });awaitCapture(capture);
             await("matching server/client original attack "+capture,()->{
                 if(!serverAnimation.equals(wantedAnimation)||!clientAnimation.equals(wantedAnimation))return false;
@@ -236,6 +241,19 @@ public final class WukongClientSmoke {
                         "request","native client combo skill request"));return true;
             });
         }
+    }
+    private boolean originalComboInputReady(){
+        if(mc.player==null)return false;
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        var sample=serverComboObservation;
+        if(patch==null||sample==null)return false;
+        long age=System.nanoTime()-sample.sampledNanos();
+        String animation=String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        // Two ordinary server ticks bound the immutable sample's age. The exact
+        // native fall animation was still live in the failed pillar-six request.
+        return age>=0&&age<=100_000_000L&&sample.onGround()&&sample.canBasicAttack()
+                &&mc.player.onGround()&&patch.getEntityState().canBasicAttack()
+                &&!animation.equals("wukong:biped/fall");
     }
     private static boolean nativeFocusSettled(ServerPlayer p){
         var patch=EpicFightCapabilities.getServerPlayerPatch(p);var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);
@@ -284,24 +302,32 @@ public final class WukongClientSmoke {
         // Observe on the server thread; the client receives only this immutable sample.
         try{serverComboObservation=new ServerComboObservation(System.nanoTime(),event.getServer().getTickCount(),p.tickCount,
                 patch.getTickSinceLastAction(),patch.getSkill(SkillSlots.COMBO_ATTACKS).getDataManager().getDataValue(EpicFightSkillDataKeys.COMBO_COUNTER),
-                animation,patch.getEntityState().canBasicAttack(),p.onGround());
+                animation,patch.getEntityState().canBasicAttack(),p.onGround(),p.position(),p.getDeltaMovement().y);
         }catch(Throwable failure){comboObservationFailure.compareAndSet("",failure.getClass().getName());}
     }
     private Map<String,Object> observeServerCombo(){
         var sample=serverComboObservation;
         if(sample==null)return Map.of("observed",false);
-        return Map.of("observed",true,"sample_age_nanos",System.nanoTime()-sample.sampledNanos(),
-                "server_tick",sample.serverTick(),"player_tick",sample.playerTick(),"idle_ticks",sample.idleTicks(),
-                "combo_counter",sample.comboCounter(),"animation",sample.animation(),
-                "can_basic_attack",sample.canBasicAttack(),"on_ground",sample.onGround());
+        var observation=new LinkedHashMap<String,Object>();
+        observation.put("observed",true);observation.put("sample_age_nanos",System.nanoTime()-sample.sampledNanos());
+        observation.put("server_tick",sample.serverTick());observation.put("player_tick",sample.playerTick());
+        observation.put("idle_ticks",sample.idleTicks());observation.put("combo_counter",sample.comboCounter());
+        observation.put("animation",sample.animation());observation.put("can_basic_attack",sample.canBasicAttack());
+        observation.put("on_ground",sample.onGround());
+        observation.put("position",List.of(sample.position().x,sample.position().y,sample.position().z));
+        observation.put("vertical_motion",sample.verticalMotion());return Map.copyOf(observation);
     }
     private Map<String,Object> observeClientCombo(){
         try{var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
-            return Map.of("client_tick",ticks,"player_tick",mc.player.tickCount,"idle_ticks",patch.getTickSinceLastAction(),
-                    "combo_counter",patch.getSkill(SkillSlots.COMBO_ATTACKS).getDataManager().getDataValue(EpicFightSkillDataKeys.COMBO_COUNTER),
-                    "animation",String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName()),
-                    "can_basic_attack",patch.getEntityState().canBasicAttack(),"on_ground",mc.player.onGround(),
-                    "server_sample",observeServerCombo());
+            var observation=new LinkedHashMap<String,Object>();
+            observation.put("client_tick",ticks);observation.put("player_tick",mc.player.tickCount);
+            observation.put("idle_ticks",patch.getTickSinceLastAction());
+            observation.put("combo_counter",patch.getSkill(SkillSlots.COMBO_ATTACKS).getDataManager().getDataValue(EpicFightSkillDataKeys.COMBO_COUNTER));
+            observation.put("animation",String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName()));
+            observation.put("can_basic_attack",patch.getEntityState().canBasicAttack());observation.put("on_ground",mc.player.onGround());
+            observation.put("position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));
+            observation.put("vertical_motion",mc.player.getDeltaMovement().y);observation.put("server_sample",observeServerCombo());
+            return Map.copyOf(observation);
         }catch(Throwable failure){comboObservationFailure.compareAndSet("",failure.getClass().getName());
             return Map.of("observation_failure",failure.getClass().getName());}
     }

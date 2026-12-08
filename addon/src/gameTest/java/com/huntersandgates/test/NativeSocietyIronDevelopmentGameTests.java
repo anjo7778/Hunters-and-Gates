@@ -47,6 +47,8 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -150,6 +152,11 @@ public final class NativeSocietyIronDevelopmentGameTests {
                         "The original self-hit counter scene stands above actual native template support");
             }
             ((SocietyHunterProfile) scene.fixture.profile).presenceY = scene.fixture.hunter.getY();
+            // Bound owner drift while the original hurt window elapses: leaving five blocks
+            // legitimately retires the paid aggressor receipt before the scheduled strike.
+            // Native cobweb drag keeps this positive encounter close without replacing AI,
+            // actual damage or knockback; only these two saved cells belong to the fixture.
+            scene.counterTerrain();
             scene.counterTracing = true;
             scene.paid(MonarchTechniques.IRON_REBUKE);
             long began = scene.now(); long[] funded = {-1}, discharged = {-1};
@@ -260,6 +267,7 @@ public final class NativeSocietyIronDevelopmentGameTests {
         final Map<UUID, Double> breachDamage = new LinkedHashMap<>();
         final List<Double> counterForces = new ArrayList<>();
         final List<String> counterTrace = new ArrayList<>();
+        final Map<BlockPos, BlockState> counterBlocks = new LinkedHashMap<>();
         final Set<ChunkPos> forced = new HashSet<>();
         ManagedFamilyFixture fixture;
         Wolf ally;
@@ -350,6 +358,13 @@ public final class NativeSocietyIronDevelopmentGameTests {
             move(fixture.target, fixture.hunter.position().add(0, 0, 2));
             move(ally, fixture.hunter.position().add(0, 0, -2));
             fixture.reacquireTrialTarget(fixture.target);
+        }
+        void counterTerrain() {
+            var feet = fixture.hunter.blockPosition();
+            for (var at : List.of(feet, feet.above())) {
+                counterBlocks.put(at, helper.getLevel().getBlockState(at));
+                helper.getLevel().setBlockAndUpdate(at, Blocks.COBWEB.defaultBlockState());
+            }
         }
         void move(LivingEntity body, Vec3 position) {
             var box = body.getBoundingBox().move(position.subtract(body.position())); var bounds = helper.getBounds();
@@ -487,6 +502,8 @@ public final class NativeSocietyIronDevelopmentGameTests {
             try { PvpBatchFixture.cleanupAll(() -> { if (advanced != null) advanced.close(); },
                     () -> { if (fixture != null) fixture.close(); }, () -> extras.forEach(Entity::discard)); }
             finally {
+                counterBlocks.forEach((at, state) -> helper.getLevel().setBlockAndUpdate(at, state));
+                counterBlocks.clear();
                 for (var chunk : forced) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
                 try { update(original); } finally { if (cleanup != null) cleanup.close(); }
             }

@@ -86,6 +86,7 @@ public final class FamilyKitGameTests {
         final GameTestHelper h;final String family;final boolean npc;final List<PowerCatalog.Ability> kit;
         TestHunters fixture;LivingEntity actor,target;TestHunters enemy;
         ManagedFamilyFixture managed;
+        SansReconstructionObservation reconstructionObservation;
         int preparedTeleport=-1;
         int movementRetries;
         int preparedField=-1;
@@ -345,6 +346,7 @@ public final class FamilyKitGameTests {
                 start=actor.position();targetStart=target.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
+                reconstructionObservation=SansReconstructionObservation.start(context(ability));
                 var extensionEvidence=com.huntersandgates.test.extensions.FamilyGameTestProbes.capture(
                         new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc));
                 if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))observePlague("before_cast");
@@ -366,6 +368,7 @@ public final class FamilyKitGameTests {
                 if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))observePlague("after_cast");
                 trigger(ability);
                 if(extensionEvidence!=null)extensionEvidence.afterCast();
+                if(reconstructionObservation!=null)reconstructionObservation.afterCast();
                 if(ability.id().equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)){
                     // The aimed centre is an intentional safe gap. Move the controlled
                     // opponent into a real, already marked first-wave cell; never
@@ -398,9 +401,9 @@ public final class FamilyKitGameTests {
                 }
                 int observation=ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0)?ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+10).max().orElse(30):30;
                 if(extensionEvidence!=null)observation=Math.max(observation,extensionEvidence.observationTicks());
-                // Native runAtTickTimeMap may revisit its current callback when a
-                // following ability adds scheduled work. Retain the first strict
-                // validation and advance its fixture exactly once.
+                // Advancing the next ability can add native scheduled work while
+                // this callback is being visited. Validate its original outcome
+                // once before advancing; a replay must not inspect reset state.
                 boolean[] verified={false};
                 h.runAfterDelay(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){close();throw error;}});
             }catch(Throwable error){close();throw error;}
@@ -476,6 +479,8 @@ public final class FamilyKitGameTests {
                     case EXTENSION -> familyProbeVerified;
                 };
             }
+            var reconstruction=reconstructionObservation;reconstructionObservation=null;
+            if(reconstruction!=null)reconstruction.finish(evidence);
             if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))observePlague("verify");
             h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)
                     ?"; hp="+target.getHealth()+" before="+beforeTarget+" hurt="+target.invulnerableTime+" fire="+target.isOnFire()+" poison="+target.hasEffect(MobEffects.POISON)+" distance="+actor.distanceTo(target)
@@ -483,12 +488,13 @@ public final class FamilyKitGameTests {
             if(!npc){h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(actor).equals(nativeRank)&&NativeHunterAccess.hunterClass(actor).toString().equals(nativeClass),"Power changed native progression: "+ability.id());}
         }
         void cleanupAbility(){
+            var reconstruction=reconstructionObservation;reconstructionObservation=null;
             var cleanup=abilityCleanup;abilityCleanup=()->{};
             var qualification=monarchQualification;monarchQualification=null;
             var lineage=lineageQualification;lineageQualification=null;
             var materials=materialFixture;materialFixture=null;
             var routes=routeFixture;routeFixture=null;
-            PvpBatchFixture.cleanupAll(cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
+            PvpBatchFixture.cleanupAll(()->{if(reconstruction!=null)reconstruction.close();},cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
         }
         void close(){
             if(closed)return;closed=true;

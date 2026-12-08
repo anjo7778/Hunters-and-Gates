@@ -8,13 +8,20 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[0-9a-f]{64}")
 PROFILE = "pack-cities-transport-society-legacy-city-provider-no-tacz"
+
+
+def original_native_world(value):
+    if type(value) is not str or not value or "\x00" in value:return False
+    posix=PurePosixPath(value);windows=PureWindowsPath(value)
+    return (posix.is_absolute() or windows.is_absolute()) and ".." not in posix.parts and ".." not in windows.parts \
+        and PurePosixPath(value.replace("\\","/")).name=="native-world"
 
 
 def require(condition: bool, message: str) -> None:
@@ -131,7 +138,7 @@ def verify_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
                 and any(p.startswith("region/") and p.endswith(".mca") for p in owners), "Missing native owner, player or region bytes")
     require(checkpoint["pid"] != resume["pid"] and checkpoint["process_started"] != resume["process_started"], "A same-process reload is not a restart")
     require(checkpoint.get("world") == resume.get("world") and type(checkpoint.get("world")) is str
-            and Path(checkpoint["world"]).is_absolute() and Path(checkpoint["world"]).name == "native-world", "The same original native world must reopen")
+            and original_native_world(checkpoint["world"]), "The same original native world must reopen")
     require(checkpoint.get("native_seed") == resume.get("native_seed") == 606, "Native world seed changed")
     worker = exact_uuid(checkpoint.get("worker"))
     require(resume.get("worker") == worker == str(resume.get("same_logical_worker")), "A substitute worker cannot qualify")

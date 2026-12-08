@@ -154,7 +154,7 @@ def native_fixture(case: Path, row: dict, prior: bool, change=None):
     entities = [] if prior else [{"id": "minecraft:item", "UUID": uuid_tag(ITEM), "Item": {"id": base["item"], "count": 1}, "Pos": [326.7, 81.0, 326.6]}]
     write_region(root / "entities/r.0.0.mca", 20, 20, {"Position": Ints([20, 20]), "Entities": entities})
     case.mkdir(parents=True, exist_ok=True); (case / (row["stage"] + ".nbt")).write_bytes(gzip.compress(raw_nbt(witness)))
-    row["owner_sha256"] = {str(path.relative_to(root)): digest(path) for path in root.rglob("*") if path.is_file()}
+    row["owner_sha256"] = {path.relative_to(root).as_posix(): digest(path) for path in root.rglob("*") if path.is_file()}
     return root, witness
 
 

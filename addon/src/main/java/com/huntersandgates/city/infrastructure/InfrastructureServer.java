@@ -76,6 +76,12 @@ public final class InfrastructureServer {
             var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);
             var islands=IslandSurvey.survey(level.getSeed(),countries.state().countries(),cities,terrain,roads,planned,access,sampler);
             planned=planned.withIslands(islands.sites(),islands.rejected());
+            var nativePlanning=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level));
+            if(nativePlanning.map(p->p.fullInfrastructure(level)).orElse(false)&&com.huntersandgates.food.FoodCityDistricts.requested(level)){
+                planned=FoodDistrictReservations.create(planned,countries.state().countries(),cities,terrain,roads,
+                        com.huntersandgates.worldgen.CityTerrainSampler.create(level));
+                planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
+            }
             saved=InfrastructureSavedData.create(planned);
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
@@ -84,6 +90,15 @@ public final class InfrastructureServer {
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());
+            if(!saved.plan().foodDistricts().isEmpty()){
+                expected=FoodDistrictReservations.restore(expected,saved.plan(),countries.state().countries(),cities,roads);
+                // The additional paired doorway participated in the original
+                // grade solve. Restore its frozen full assignment; the original
+                // road-construction owner independently verifies those grades.
+                var grades=new java.util.LinkedHashMap<String,Integer>();
+                for(var facility:saved.plan().facilities())grades.put(facility.id(),facility.groundY());
+                expected=expected.withGroundGrades(grades);
+            }
             expected=expected.withSavedTemplatePolicies(saved.plan());
             if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
         }

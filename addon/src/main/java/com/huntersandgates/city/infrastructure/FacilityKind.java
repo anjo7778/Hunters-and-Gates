@@ -20,7 +20,8 @@ public enum FacilityKind {
     NEWSROOM("Newsroom",16,32,2), ARENA("Tournament arena",64,64,2),
     CONTAINMENT("Gate response center",32,32,2), FREIGHT_TERMINAL("Freight terminal",48,32,1),
     // Append kinds; previous serialized enum names and ordering remain stable.
-    MILITARY_BASE("Military base",32,32,2), RESOURCE_DEPOT("Gate resource depot",32,32,1);
+    MILITARY_BASE("Military base",32,32,2), RESOURCE_DEPOT("Gate resource depot",32,32,1),
+    FOOD_DISTRICT("Food production district",92,114,1);
 
     private final String label;
     private final int width, depth, floors;

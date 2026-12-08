@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import run_city_food_restart as host_tool
 import verify_city_food_restart as gate
-from test_workshop_restart import prepared_manifest
+from tests.test_workshop_restart import prepared_manifest
 
 RUN = "00000000-0000-4000-8000-000000000001"
 DRIVER = "00000000-0000-4000-8000-000000000002"
@@ -153,7 +153,7 @@ def artifact(root):
     (root / "launch-vm-args.txt").write_bytes(vm); (root / "launch-program-args.txt").write_bytes(program)
     value["launch"]["argument_files_sha256"] = {gate.VM_RELATIVE: hashlib.sha256(vm).hexdigest(), gate.PROGRAM_RELATIVE: hashlib.sha256(program).hexdigest()}
     classpath = ":".join(value["launch"]["classpath"])
-    (root / "launch-classpath-args.txt").write_text('-cp\n"' + classpath + '"\n')
+    (root / "launch-classpath-args.txt").write_bytes(('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n').encode("utf-8"))
     (root / "prepared-source.json").write_text(json.dumps(value))
     manifest_sha = gate.digest(root / "prepared-source.json")
     for stage, report in (("fault", fault), ("resume", resume)):
@@ -178,7 +178,7 @@ def artifact(root):
     for name in ("fixture.nbt", "fault.nbt", "result.nbt"): (case / name).write_bytes(nbt({"synthetic_gate_only": (1, 1)}))
     fault["fault_nbt_sha256"] = gate.digest(case / "fault.nbt"); resume["result_nbt_sha256"] = gate.digest(case / "result.nbt")
     row["fixture_nbt_sha256"] = gate.digest(case / "fixture.nbt")
-    (case / "city-food-restart-run.marker").write_text(RUN + "\n")
+    (case / "city-food-restart-run.marker").write_bytes((RUN + "\n").encode("ascii"))
     (case / "gametest-results.xml").write_text('<testsuite tests="1" failures="0"><testcase name="huntersgates:city_food_restart_resume" classname="huntersgates:empty"/></testsuite>')
     row["xml_sha256"] = gate.verify_xml(case / "gametest-results.xml")
     for stage, report in (("fault", fault), ("resume", resume)):
@@ -347,7 +347,7 @@ class CityFoodRestartGateTests(unittest.TestCase):
 
     def test_source_and_compiled_bytes_are_rechecked_before_resume(self):
         with tempfile.TemporaryDirectory() as name:
-            repository = Path(name); value = prepared(); config = value["launch"]
+            repository = Path(name).resolve(); value = prepared(); config = value["launch"]
             for group in (value["source_files"], value["compiled_files"], config["argument_files_sha256"]):
                 for relative in group:
                     path = repository / relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b"prepared bytes")

@@ -18,7 +18,7 @@ public final class InfrastructureSavedData extends SavedData {
     private final CompoundTag preserved;
     private final boolean unreadable;
     private final UUID nativeCommissioner;
-    private boolean nativeCommitted;
+    private boolean nativeCommitted,foodOwnerBound;
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this(plan,completed,preserved,unreadable,null,false);}
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,UUID commissioner,boolean committed){
         this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.nativeCommissioner=commissioner;this.nativeCommitted=committed;
@@ -26,6 +26,11 @@ public final class InfrastructureSavedData extends SavedData {
     public static InfrastructureSavedData prepareNative(InfrastructurePlan plan,UUID commissioner){
         if(plan==null||!plan.nativePlan()||plan.nativeRoot()!=plan||commissioner==null)throw new IllegalArgumentException("Native commissioning requires its exact authorized root manifest");
         var value=new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,false);value.setDirty();return value;
+    }
+    public boolean foodOwnerBound(){return healthy()&&foodOwnerBound;}
+    public void markFoodOwnerBound(){
+        if(!healthy()||plan.nativePlan()||plan.foodDistricts().isEmpty())throw new IllegalStateException("No original food reservation");
+        if(!foodOwnerBound){foodOwnerBound=true;setDirty();}
     }
     public Optional<UUID> nativeCommissioner(){return Optional.ofNullable(nativeCommissioner);}
     public boolean nativeCommitted(){return healthy()&&plan.nativePlan()&&nativeCommitted;}
@@ -60,7 +65,7 @@ public final class InfrastructureSavedData extends SavedData {
             if(schema==3||schema==4)return loadNative(tag);
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
             else if(schema==2){
-                var keys=new HashSet<>(tag.getAllKeys());keys.remove("developments");
+                var keys=new HashSet<>(tag.getAllKeys());keys.remove("developments");keys.remove("food_owner_bound");
                 if(!keys.equals(Set.of("schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed")))throw new IllegalArgumentException("Unknown infrastructure fields");
             }
             else throw new IllegalArgumentException("Unknown infrastructure schema");
@@ -102,6 +107,11 @@ public final class InfrastructureSavedData extends SavedData {
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
             Set<Long> completed=new HashSet<>();for(long key:receipts)if(!plan.reservesChunk((int)key,(int)(key>>32))||!completed.add(key))throw new IllegalArgumentException("Invalid completion receipt");
             var saved=new InfrastructureSavedData(plan,completed,null,false);
+            if(tag.contains("food_owner_bound")){
+                if(plan.foodDistricts().isEmpty()||!tag.contains("food_owner_bound",Tag.TAG_BYTE)
+                        ||tag.getByte("food_owner_bound")!=1)throw new IllegalArgumentException("Invalid original food binding receipt");
+                saved.foodOwnerBound=true;
+            }
             if(tag.contains("developments")){
                 for(Tag value:list(tag,"developments",plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot)?2:1)){
                     var row=(CompoundTag)value;exact(row,"facility");String id=string(row,"facility",96);
@@ -133,6 +143,7 @@ public final class InfrastructureSavedData extends SavedData {
             CompoundTag c=new CompoundTag();c.putInt("country",island.city().countryId());c.putInt("city",island.city().cityId());c.putInt("min_x",island.footprint().minX());c.putInt("min_z",island.footprint().minZ());c.putInt("max_x",island.footprint().maxX());c.putInt("max_z",island.footprint().maxZ());c.putInt("water_y",island.waterY());
             ListTag samples=new ListTag();for(var sample:island.samples()){CompoundTag s=new CompoundTag();s.putInt("x",sample.x());s.putInt("z",sample.z());s.putInt("floor",sample.oceanFloorHeight());s.putInt("surface",sample.surfaceHeight());samples.add(s);}c.put("samples",samples);islands.add(c);
         }tag.put("islands",islands);
+        if(foodOwnerBound)tag.putBoolean("food_owner_bound",true);else tag.remove("food_owner_bound");
         tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());
         if(!developments.isEmpty()){ListTag rows=new ListTag();for(String id:developments){var row=new CompoundTag();row.putString("facility",id);rows.add(row);}tag.put("developments",rows);}
         return tag;

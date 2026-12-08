@@ -34,6 +34,7 @@ public final class InfrastructurePlan {
     public static final String RAIN_WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_water_supplier";
     public static final String WORKSHOP_ASSET_TEMPLATE_POLICY="modern_furnished_v5_workshop_assets";
     public static final String WORKSHOP_AUTONOMY_TEMPLATE_POLICY="modern_furnished_v6_workshop_autonomy";
+    public static final String FOOD_TEMPLATE_POLICY="modern_food_district_v2",FOOD_RETAIL_TEMPLATE_POLICY="modern_food_retail_v1";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -73,7 +74,9 @@ public final class InfrastructurePlan {
                     &&site.equals(storefront.site())&&footprint.equals(storefront.footprint())&&groundY==storefront.door().getY()-1
                     &&facing==storefront.outward()&&NativeStorefrontEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
             boolean legacyValid=storefront==null&&nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
-                    &&groundY>=0&&groundY<=255&&(TEMPLATE_POLICY.equals(templateId)
+                    &&groundY>=0&&groundY<=255&&((TEMPLATE_POLICY.equals(templateId)&&kind!=FacilityKind.FOOD_DISTRICT)
+                        ||FOOD_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.FOOD_DISTRICT&&footprint.width()==92&&footprint.depth()==114&&facing==Direction.NORTH&&rooms!=null&&rooms.isEmpty()
+                        ||FOOD_RETAIL_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP&&footprint.width()==16&&footprint.depth()==16&&facing==Direction.WEST
                         ||(POWER_TEMPLATE_POLICY.equals(templateId)||UTILITY_TEMPLATE_POLICY.equals(templateId)
                         ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
                         ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
@@ -107,6 +110,8 @@ public final class InfrastructurePlan {
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public boolean nativeParking(){return nativeEndpoint!=null;}
+        public boolean foodDistrict(){return FOOD_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.FOOD_DISTRICT;}
+        public boolean foodRetail(){return FOOD_RETAIL_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
         public boolean nativeStorefront(){return storefront!=null;}
         public Vec3 servicePosition(){return nativeParking()?new Vec3(nativeEndpoint.service().x()+.5,nativeEndpoint.service().y(),nativeEndpoint.service().z()+.5):Vec3.atBottomCenterOf(entrance());}
         public BlockPos entrance(){
@@ -196,6 +201,7 @@ public final class InfrastructurePlan {
                 list.add(facility);
             }
         }
+        FoodDistrictReservations.validate(this.facilities);
         powerFacilities=this.facilities.stream().filter(Facility::municipalPowerPilot).toList();
         if(!powerFacilities.isEmpty()){
             boolean housing=powerFacilities.stream().anyMatch(Facility::municipalHousingPilot);
@@ -297,10 +303,17 @@ public final class InfrastructurePlan {
      * own foundation. A waterfront may never be moved away from its water. */
     public InfrastructurePlan withGroundGrades(Map<String,Integer> grades){
         requireLegacy();
-        if(!grades.keySet().equals(byId.keySet()))throw new IllegalArgumentException("Facility grade assignment lost a reservation");
+        var resolved=new LinkedHashMap<>(grades);
+        for(var f:facilities)if(f.foodDistrict()){
+            var peer=FoodDistrictReservations.retailId(f.site());var grade=grades.get(peer);
+            if(grade==null||grades.containsKey(f.id())&&!grades.get(f.id()).equals(grade))
+                throw new IllegalArgumentException("Food district and retail must retain one admitted grade");
+            resolved.put(f.id(),grade);
+        }
+        if(!resolved.keySet().equals(byId.keySet()))throw new IllegalArgumentException("Facility grade assignment lost a reservation");
         boolean changed=false;var adjusted=new ArrayList<Facility>();
         for(var f:facilities){
-            int grade=grades.get(f.id());if((f.kind()==FacilityKind.PORT||f.kind()==FacilityKind.ISLAND_ESTATE)&&grade!=f.groundY())throw new IllegalArgumentException("A waterfront cannot leave its surveyed water grade");
+            int grade=resolved.get(f.id());if((f.kind()==FacilityKind.PORT||f.kind()==FacilityKind.ISLAND_ESTATE)&&grade!=f.groundY())throw new IllegalArgumentException("A waterfront cannot leave its surveyed water grade");
             if(grade==f.groundY()){adjusted.add(f);continue;}
             changed=true;adjusted.add(new Facility(f.id(),f.site(),f.kind(),f.footprint(),grade,f.facing(),f.templateId(),rooms(f.kind(),f.footprint(),grade)));
         }
@@ -324,6 +337,12 @@ public final class InfrastructurePlan {
     public Optional<Facility> at(int x,int y,int z){return atChunk(Math.floorDiv(x,16),Math.floorDiv(z,16)).stream().filter(f->f.footprint.contains(x,z)&&y>=f.minimumY()&&y<=f.maximumY()).findFirst();}
     public boolean reservesChunk(int x,int z){return !atChunk(x,z).isEmpty();}
     public static long chunkKey(int x,int z){return ((long)z<<32)|(x&0xffffffffL);}
+
+    public List<Facility> foodDistricts(){return facilities.stream().filter(Facility::foodDistrict).toList();}
+    InfrastructurePlan appendFoodReservations(List<Facility> additions){
+        requireLegacy();var all=new ArrayList<>(facilities);all.addAll(additions);
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,all,omissions,coasts,islands);
+    }
 
     /** New authorized worlds may repair the original supplier's two production
      * assets. Existing planner overloads and saved template policies retain
@@ -561,6 +580,7 @@ public final class InfrastructurePlan {
         return false;
     }
     public static List<Room> rooms(FacilityKind kind,Footprint f,int y){
+        if(kind==FacilityKind.FOOD_DISTRICT)return List.of();
         List<Room> result=new ArrayList<>();
         if(kind==FacilityKind.ISLAND_ESTATE){
             result.add(new Room("reception",f.minX+29,y+1,f.minZ+6,f.minX+35,y+4,f.minZ+7));

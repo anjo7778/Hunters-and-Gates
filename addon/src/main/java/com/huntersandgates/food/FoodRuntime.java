@@ -59,6 +59,7 @@ public final class FoodRuntime {
     private record Lease(UUID player,String business,long expires,FoodNetwork.Shop menu){}
     private static final Map<MinecraftServer,FoodSavedData> ACTIVE=new WeakHashMap<>();
     private static final Map<UUID,Lease> LEASES=new HashMap<>();
+    private static final Map<MinecraftServer,Integer> BUILD_CURSOR=new WeakHashMap<>();
     private static final Map<MinecraftServer,Integer> ACTOR_CURSOR=new WeakHashMap<>();
     private static final Map<MinecraftServer,Map<String,NativeCropCatalog.CropSource>> CROPS=new WeakHashMap<>();
     private static final TagKey<net.minecraft.world.entity.EntityType<?>> EDIBLE_MONSTERS=TagKey.create(Registries.ENTITY_TYPE,
@@ -69,7 +70,7 @@ public final class FoodRuntime {
         return ACTIVE.computeIfAbsent(server,key->{
             var storage=key.overworld().getDataStorage();
             var saved=FoodSavedData.readExisting(storage,key.getWorldPath(LevelResource.ROOT).resolve("data"));
-            if(saved==null){saved=new FoodSavedData();storage.set(FoodSavedData.NAME,saved);}
+            if(saved==null){saved=FoodCityDistricts.requiresExistingOwner(key)?FoodSavedData.unreadableFile():new FoodSavedData();storage.set(FoodSavedData.NAME,saved);}
             return saved;
         });
     }
@@ -87,7 +88,7 @@ public final class FoodRuntime {
     }
     public static boolean enabled(MinecraftServer server){
         if(server==null||!server.isSameThread())return false;
-        var saved=ACTIVE.get(server);return saved!=null&&saved.healthy()&&saved.settings.enabled();
+        var saved=ACTIVE.get(server);return saved!=null&&saved.healthy()&&saved.settings.enabled()&&FoodCityDistricts.ready(server,saved);
     }
     public static float exhaustion(ServerPlayer player,float value){
         if(!enabled(player.getServer()))return value;
@@ -104,15 +105,19 @@ public final class FoodRuntime {
                 saved.automaticCitySupply(settings.enabled());
             });
         }
-        if(saved.healthy())catalog(server,saved);
+        if(saved.healthy()){catalog(server,saved);FoodCityDistricts.initialize(server,saved);}
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
-        ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
+        FoodCityDistricts.clear(event.getServer());
+        ACTIVE.remove(event.getServer());BUILD_CURSOR.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
         if(ModList.get().isLoaded("hunter_society"))NativeCitySupplyScheduler.clear(event.getServer());
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
-        var server=event.getServer();if(!enabled(server))return;
+        var server=event.getServer();var existing=ACTIVE.get(server);
+        if(existing!=null&&existing.healthy()&&!FoodCityDistricts.ready(server,existing)
+                &&server.overworld().getGameTime()%200==0)FoodCityDistricts.initialize(server,existing);
+        if(!enabled(server))return;
         var saved=data(server);long now=server.overworld().getGameTime();
         buildPending(server,saved);
         if(now%20!=0)return;
@@ -140,8 +145,12 @@ public final class FoodRuntime {
         if(player.level().getGameTime()%20==0)FoodMeals.tick(player);
     }
     private static void buildPending(MinecraftServer server,FoodSavedData saved){
-        for(var district:saved.districts){
-            if(district.commissioned)continue;var level=level(server,district.dimension);if(level==null)return;
+        int count=saved.districts.size();
+        for(int examined=0;examined<count;examined++){
+            int index=Math.floorMod(BUILD_CURSOR.getOrDefault(server,0),count);BUILD_CURSOR.put(server,(index+1)%count);
+            var district=saved.districts.get(index);
+            if(district.commissioned)continue;var level=level(server,district.dimension);
+            if(level==null||district.plan().sites().stream().noneMatch(site->FoodDistrictBuilder.anyLoaded(level,site)))continue;
             var progress=FoodDistrictBuilder.placeStep(level,district.plan(),district.nextBlock,256);
             district.nextBlock=progress.nextBlock();saved.notice=progress.pausedReason();
             if(progress.changedBlocks()>0)saved.setDirty();

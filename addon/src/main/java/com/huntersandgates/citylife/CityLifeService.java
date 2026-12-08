@@ -184,7 +184,7 @@ public final class CityLifeService {
         for (int i = 0; slice.allows(i, facilities.size()); i++) {
             if (state.facilityCursor >= facilities.size()) state.facilityCursor = 0;
             var facility = facilities.get(state.facilityCursor++);
-            if (InfrastructureServer.isReady(level, facility.id())){
+            if (!facility.foodDistrict()&&InfrastructureServer.isReady(level, facility.id())){
                 state.registerFacility(facility.id(), facility.kind().name(),facility.countryId(), facility.cityId(), facility.address());
                 staffEssential(state,facility.id());
                 if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);

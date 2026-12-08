@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 import re
 from verify_development_restart import (ROOT, SHA, bounded, digest, exact_uuid,
-                                        hashes, integer, require,
+                                        hashes, integer, require, original_native_world,
                                         verify_manifest as development_manifest)
 
 STAGES = ("cargo", "support", "complete")
@@ -153,7 +153,7 @@ def verify_chain(cargo: dict, support: dict, complete: dict, host: dict) -> dict
     first = cargo.get("state"); require(type(first) is dict, "Missing first native custody cut")
     identity = tuple(exact_uuid(first.get(name)) for name in ("job", "worker", "ticket")); baseline = first.get("baseline")
     world = cargo.get("world")
-    require(type(world) is str and Path(world).is_absolute() and Path(world).name == "native-world", "Only the same original native world qualifies")
+    require(original_native_world(world), "Only the same original native world qualifies")
     pids, starts = set(), set(); prior = None; all_events = []
     began = integer(first, "journey_started", 1, 2**63 - 1)
     wait = integer(first, "cycle_wait_started", 0, began)

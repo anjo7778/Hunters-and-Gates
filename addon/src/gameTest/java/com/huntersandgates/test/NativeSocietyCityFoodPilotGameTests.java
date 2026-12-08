@@ -234,6 +234,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 var cache=((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$cachedData();
                 var before=new HashMap<>(cache);
                 var foodSlot=slot(FoodRuntime.class,"ACTIVE",server);
+                slot(FoodRuntime.class,"BUILD_CURSOR",server).remove();
                 slot(FoodRuntime.class,"ACTOR_CURSOR",server).remove();slot(FoodRuntime.class,"CROPS",server).remove();
                 var leaseField=FoodRuntime.class.getDeclaredField("LEASES");leaseField.setAccessible(true);
                 leases=new MapSnapshot((Map<?,?>)leaseField.get(null));leases.clear();

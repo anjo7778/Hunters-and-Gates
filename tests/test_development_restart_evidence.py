@@ -34,6 +34,13 @@ def receipts():
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_original_native_world_accepts_both_hosts_but_not_relative_or_traversal_paths(self):
+        from verify_development_restart import original_native_world
+        for value in ('/isolated/native-world', r'C:\isolated\native-world'):
+            self.assertTrue(original_native_world(value))
+        for value in ('native-world', '/isolated/../native-world', r'C:\isolated\..\native-world', r'C:relative\native-world'):
+            self.assertFalse(original_native_world(value))
+
     def test_complete_synthetic_pair_retains_narrow_scope(self):
         result = verify_pair(*receipts())
         self.assertEqual(result["paid_placements"], 17)

@@ -165,7 +165,8 @@ public final class RenderedModernTransitJourneys {
         }
     }
     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
-    private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
+    private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance,Vec3 platformPad){}
+    private record RailSetupCandidate(NativeAirArrivalPreview.Reading reading,boolean active){}
     private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
             Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
     private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
@@ -318,11 +319,14 @@ public final class RenderedModernTransitJourneys {
                 var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
                 leg.railSetupReading=MtrJourneyServer.fleet(simulator,plan).values().stream()
                         .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN)
-                        .map(v->NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform),
-                                simulator.routeIdMap.get(leg.nativeRoute),simulator.depotIdMap.get(v.vehicleExtraData.getDepotId()),leg.destinationPlatform))
+                        .map(v->{var reading=NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform),
+                                simulator.routeIdMap.get(leg.nativeRoute),simulator.depotIdMap.get(v.vehicleExtraData.getDepotId()),leg.destinationPlatform);
+                            return reading==null?null:new RailSetupCandidate(reading,v.getIsOnRoute());})
                         .filter(Objects::nonNull)
-                        .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
-                                .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);
+                        .min(Comparator.comparing((RailSetupCandidate candidate)->!candidate.active())
+                                .thenComparingDouble(candidate->candidate.reading().remaining())
+                                .thenComparingLong(candidate->candidate.reading().vehicle()))
+                        .map(RailSetupCandidate::reading).orElse(null);
                 return leg.railSetupReading!=null;
             });
             h.action("select existing native door-side platform for "+ride.name,()->selectRailSetupPlatform(ride));
@@ -809,7 +813,10 @@ public final class RenderedModernTransitJourneys {
                         }
                         if(!platform)continue;
                         counts[5]++;
-                        if(distance<=64*64&&(airMode(ride)||Math.abs(target.y-mc.player.getY())<=2))doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
+                        var platformPad=rail?reachableRailPlatformPad(leg,target):null;
+                        if(rail&&platformPad==null)continue;
+                        if(distance<=64*64&&(airMode(ride)||Math.abs(target.y-mc.player.getY())<=2))
+                            doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance,platformPad));
                     }
                 });
             }
@@ -875,7 +882,7 @@ public final class RenderedModernTransitJourneys {
         if(selected==null){
             if(rail){
                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
-                Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
+                Vec3 anchor=railWaitingAnchor(leg);
                 boolean heightLost=mc.player.getY()<anchor.y-.65;
                 if(heightLost||!leg.railWaitDriftRecorded&&mc.player.position().distanceToSqr(anchor)>.25*.25){
                     leg.railWaitDriftRecorded=true;leg.railWaitHeightLost=heightLost;
@@ -909,10 +916,34 @@ public final class RenderedModernTransitJourneys {
                 return false;
             }
         }
-        Vec3 delta=selected.target.subtract(mc.player.position());
+        // Reach the real supported platform pad before the final ordinary step into the native doorway.
+        var inputTarget=rail&&selected.platformPad!=null&&mc.player.position().distanceToSqr(selected.platformPad)>.25*.25
+                ?selected.platformPad:selected.target;
+        Vec3 delta=inputTarget.subtract(mc.player.position());
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
         return false;
+    }
+    private Vec3 railWaitingAnchor(Leg leg){
+        return leg.railSetupPlatform==null?Vec3.atBottomCenterOf(leg.origin.boarding()):leg.railSetupPlatform;
+    }
+    /** Input guidance only: never walk across a lower track bed to a different consist's door.
+     * The fixed anchor and every quarter-block approach sample use existing loaded support. */
+    private Vec3 reachableRailPlatformPad(Leg leg,Vec3 door){
+        var anchor=railWaitingAnchor(leg);if(mc.player==null||mc.level==null||anchor.distanceToSqr(door)>64*64)return null;
+        var near=BlockPos.containing(door).below();Vec3 best=null;
+        for(int x=near.getX()-2;x<=near.getX()+2;x++)for(int z=near.getZ()-2;z<=near.getZ()+2;z++){
+            var floor=new BlockPos(x,near.getY(),z);if(!mc.level.hasChunkAt(floor))continue;
+            var state=mc.level.getBlockState(floor);if(!(state.getBlock() instanceof org.mtr.block.PlatformHelper))continue;
+            var shape=state.getCollisionShape(mc.level,floor);if(shape.isEmpty())continue;
+            var pad=new Vec3(x+.5,floor.getY()+shape.max(net.minecraft.core.Direction.Axis.Y),z+.5);
+            if(Math.abs(pad.y-anchor.y)>.02||pad.distanceToSqr(door)>1.8*1.8)continue;
+            int samples=Math.max(1,(int)Math.ceil(anchor.distanceTo(pad)*4));boolean supported=true;
+            for(int i=0;i<=samples;i++)if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,
+                    anchor.lerp(pad,i/(double)samples),mc.player.getBbWidth(),mc.player.getBbHeight())){supported=false;break;}
+            if(supported&&(best==null||pad.distanceToSqr(door)<best.distanceToSqr(door)))best=pad;
+        }
+        return best;
     }
     private static boolean airMode(Ride ride){return ride.filter.equals("FLIGHT")||ride.filter.equals("CHARTER");}
     private boolean atAirDoorPad(Vec3 door){
@@ -1062,7 +1093,7 @@ public final class RenderedModernTransitJourneys {
             leg.railReturningToWaitingPad=false;
         }
         if(!railWaitingCrouch&&!leg.railReturningToWaitingPad)return false;
-        Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
+        Vec3 anchor=railWaitingAnchor(leg);
         Vec3 feet=mc.player.position();
         boolean supported=BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,feet,
                 mc.player.getBbWidth(),mc.player.getBbHeight());

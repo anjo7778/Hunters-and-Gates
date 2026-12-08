@@ -315,19 +315,34 @@ public final class CityTerminalPortal {
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         if(f.municipalPowerPilot()){
             var power=com.huntersandgates.citylife.MunicipalPowerService.reading(player.server,f.id());
-            rows.add(row(f.municipalEssentialPower()?"Municipal electricity · essential-service grid":"Municipal electricity · grid-feed pilot",List.of(power.status().message(),
+            rows.add(row(f.municipalOperatingUtilities()?"Municipal electricity · fuelled generation":f.municipalEssentialPower()?"Municipal electricity · essential-service grid":"Municipal electricity · grid-feed pilot",List.of(power.status().message(),
                     power.capacity()<0?"Capacity not yet observed":power.allocated()+" / "+power.capacity()+" observed grid units allocated",
-                    power.demand()>0?(f.municipalEssentialPower()?"Connection demand: ":"Ordinary retail connection demand: ")+power.demand()+" units":"Civic feed; physical cells and logical local connections")));
+                    power.demand()>0?(f.municipalEssentialPower()?"Connection demand: ":"Ordinary retail connection demand: ")+power.demand()+" units":
+                            f.municipalOperatingUtilities()?"Three native furnace banks; 2 units reserved for waterworks":"Civic feed; physical cells and logical local connections")));
+            if(f.municipalOperatingUtilities()&&f.kind()==FacilityKind.GOVERNMENT){
+                var plant=com.huntersandgates.citylife.MunicipalGeneration.reading(player.serverLevel(),f);
+                var first=com.huntersandgates.city.infrastructure.MunicipalPlantFixtures.furnace(f,0);
+                rows.add(row("Power plant operation",List.of(plant.activeBanks()+" / 3 generator banks supplying the substation.",
+                        "Load ordinary smelting input and fuel into each generator furnace. Native smelting consumes the fuel; exhausted banks stop supplying power.",
+                        "First furnace: "+first.getX()+", "+first.getY()+", "+first.getZ()+". Other banks are 2 and 4 blocks east.")));
+            }
         }
         if(f.municipalWaterPilot()){
             var water=com.huntersandgates.citylife.MunicipalWaterService.reading(player.server,f.id());
-            rows.add(row("Municipal water · cistern pilot",List.of(water.status().message(),
+            rows.add(row(f.municipalOperatingUtilities()?"Municipal water · supply and sewage":"Municipal water · cistern pilot",List.of(water.status().message(),
                     water.capacity()<0?"Capacity not yet observed":water.allocated()+" / "+water.capacity()+" observed water units allocated",
-                    water.demand()>0?"Ordinary retail connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
+                    water.demand()>0?"Connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
+            if(f.municipalOperatingUtilities()&&f.kind()==FacilityKind.GOVERNMENT)
+                rows.add(row("Water treatment",com.huntersandgates.citylife.MunicipalWaterWorks.status(player.serverLevel(),f)));
         }
-        if(f.municipalMaterialRepairPilot()){
+        if(f.municipalMaterialRepairPilot()||f.municipalOperatingUtilities()){
             var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
             for(int i=0;i<supply.size();i+=2)rows.add(row("Municipal reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
+            if(f.municipalOperatingUtilities()&&!f.kind().residential()){
+                var locker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(f);
+                rows.add(row("Utility maintenance",List.of("Local engineers use actual repair materials and receive payment after restoring damaged equipment.",
+                        "Repair stock: "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Destroyed furnace inventories require manual replacement.")));
+            }
         }
         if(f.municipalRepairSupplier()){
             var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);

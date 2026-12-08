@@ -46,8 +46,8 @@ public final class InfrastructureDevelopmentPolicyGameTests {
         int changed=0;
         for(var original:present.facilities()){
             var fallback=absent.facility(original.id()).orElseThrow();
-            String policy=original.templateId().equals(InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY)
-                    ?InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY:original.templateId();
+            String policy=original.templateId().equals(InfrastructurePlan.OPERATING_DEVELOPMENT_TEMPLATE_POLICY)
+                    ?InfrastructurePlan.OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY:original.templateId();
             var expected=new InfrastructurePlan.Facility(original.id(),original.site(),original.kind(),original.footprint(),
                     original.groundY(),original.facing(),policy,original.rooms());
             helper.assertTrue(expected.equals(fallback)&&original.entrance().equals(fallback.entrance())

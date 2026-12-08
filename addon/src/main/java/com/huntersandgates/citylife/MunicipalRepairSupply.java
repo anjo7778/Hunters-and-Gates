@@ -34,9 +34,16 @@ public final class MunicipalRepairSupply {
     private MunicipalRepairSupply(){}
 
     private static Block expected(InfrastructurePlan.Facility f,BlockPos pos){
-        if(!f.municipalMaterialRepairPilot())return null;
+        if(!f.municipalMaterialRepairPilot()&&!f.municipalOperatingUtilities())return null;
         for(var cell:MunicipalPowerFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
         for(var cell:MunicipalWaterFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
+        if(f.municipalOperatingUtilities()){
+            for(var cell:MunicipalWaterFixtures.pumpCells(f))if(cell.position().equals(pos))return cell.block();
+            for(var cell:MunicipalWaterFixtures.wastewaterValves(f))if(cell.position().equals(pos))return cell.block();
+            if(f.kind()==com.huntersandgates.city.infrastructure.FacilityKind.GOVERNMENT)
+                for(int i=0;i<MunicipalWaterFixtures.OPERATING_CISTERNS;i++)
+                    if(pos.equals(MunicipalWaterFixtures.wastewater(f,i))||pos.equals(MunicipalWaterFixtures.collector(f,i)))return Blocks.WATER_CAULDRON;
+        }
         return structuralCell(f,pos);
     }
     /** Only the saved new template's simple full-block structural cells.
@@ -71,13 +78,14 @@ public final class MunicipalRepairSupply {
     }
     public static BlockPos locker(InfrastructurePlan.Facility f){
         var box=f.footprint();
+        if(f.municipalOperatingUtilities())return new BlockPos(box.minX()+6,f.groundY()+1,box.maxZ()-3);
         return f.municipalRepairSupplier()?new BlockPos(box.minX()+6,f.groundY()+1,box.minZ()+12)
                 :new BlockPos(box.minX()+4,f.groundY()+1,box.maxZ()-3);
     }
     static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var property=state.property(f.id());
-        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier())
+        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier()||f.municipalOperatingUtilities())
                 ||plan.facility(f.id()).filter(f::equals).isEmpty()||!InfrastructureServer.isReady(level,f.id())
                 ||property==null||!property.owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))
                 ||property.country()!=f.countryId()||property.city()!=f.cityId()||!property.kind().equals(f.kind().name())

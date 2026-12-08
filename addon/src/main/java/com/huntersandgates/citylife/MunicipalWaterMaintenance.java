@@ -56,8 +56,9 @@ public final class MunicipalWaterMaintenance {
                 && InfrastructureServer.isReady(level, facility.id());
     }
 
-    /** At most the two original cisterns can enter this bounded queue. Earlier
-     * template policies remain unchanged. No chunk is loaded to find demand. */
+    /** Only authored clean cisterns in the original repair cohort enter this
+     * bounded queue. Earlier templates keep their two cells; operating sites
+     * have five. No chunk is loaded to find demand. */
     static void observe(ServerLevel level, CityLifeState state, InfrastructurePlan plan, long cycle) {
         if (!level.getServer().isSameThread() || !MunicipalPowerService.bound(state, plan)
                 || state.repairs.size() >= 256 || cycle < 0) return;

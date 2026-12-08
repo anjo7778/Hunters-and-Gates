@@ -24,6 +24,12 @@ final class MunicipalUtilityAllocation {
     static Result allocateExpandedPower(int capacity,List<Request> requests){
         return allocateBounded(capacity,requests,12,8);
     }
+    static Result allocateOperatingPower(int capacity,List<Request> requests){
+        return allocateBounded(capacity,requests,24,13);
+    }
+    static Result allocateOperatingWater(int capacity,List<Request> requests){
+        return allocateBounded(capacity,requests,15,13);
+    }
     private static Result allocateBounded(int capacity,List<Request> requests,int maxCapacity,int maxRequests){
         if(capacity<0||capacity>maxCapacity||requests.size()>maxRequests)throw new IllegalArgumentException("Invalid utility allocation bound");
         int remaining=capacity;Set<String> seen=new HashSet<>(),served=new HashSet<>();

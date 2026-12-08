@@ -22,6 +22,7 @@ public final class ModernFacilityTemplates {
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
         var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
         var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
+        if(f.municipalOperatingUtilities()&&x==6&&h==1&&z==d-4)return Blocks.BARREL.defaultBlockState();
         var reservoir=MunicipalWaterReservoir.block(f,x,h,z);if(reservoir!=null)return reservoir;
         var reserve=MunicipalReserveIntake.block(f,x,h,z);if(reserve!=null)return reserve;
         if(f.municipalRainSupplier()&&h==1&&MunicipalRainCollector.position(f).equals(new BlockPos(worldX,y,worldZ)))
@@ -90,7 +91,8 @@ public final class ModernFacilityTemplates {
         if(stair&&level<floors-1){int stairH=level*5+(z-4)+1;if(h==stairH)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH);if(h>stairH&&h<=stairH+3)return AIR;}
         if(h%5==0){if(f.kind()==FacilityKind.HANGAR&&h<height)return AIR;if(stair&&h<height)return AIR;return Blocks.SMOOTH_QUARTZ.defaultBlockState();}
         if(h==height+1)return AIR;
-        if(h%5==4&&x%8==4&&z%8==4)return Blocks.SEA_LANTERN.defaultBlockState();
+        if(h%5==4&&x%8==4&&z%8==4)return f.municipalOperatingUtilities()&&f.kind().residential()
+                ?Blocks.REDSTONE_LAMP.defaultBlockState():Blocks.SEA_LANTERN.defaultBlockState();
         if(f.kind().training())return training(f,worldX,y,worldZ,x,h,z,w,d);
         if(f.kind().residential())return residence(f,x,h,z,w,d);
         return institution(f,x,h,z,w,d);

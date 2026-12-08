@@ -21,6 +21,10 @@ public final class InfrastructurePlan {
     public static final String POWER_TEMPLATE_POLICY="modern_furnished_v4_power_pilot";
     public static final String DISTRICT_POWER_TEMPLATE_POLICY="modern_furnished_v4_district_power";
     public static final String DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY="modern_furnished_v4_essential_power";
+    public static final String OPERATING_UTILITY_TEMPLATE_POLICY="modern_furnished_v5_utilities";
+    public static final String OPERATING_MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v5_utilities_material_repair";
+    public static final String OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v5_utilities_structural_repair";
+    public static final String OPERATING_DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v5_utilities_development";
     public static final String UTILITY_TEMPLATE_POLICY="modern_furnished_v4_utility_pilot";
     public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
     public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
@@ -65,6 +69,11 @@ public final class InfrastructurePlan {
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY.equals(templateId)&&MunicipalPowerFixtures.expandedSupported(kind)
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||OPERATING_UTILITY_TEMPLATE_POLICY.equals(templateId)&&MunicipalPowerFixtures.operatingSupported(kind)
+                        &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||(OPERATING_MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)
+                            ||OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||OPERATING_DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
+                        &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
                             ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
                             ||RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
@@ -75,14 +84,21 @@ public final class InfrastructurePlan {
             for(Room room:rooms)if(!footprint.contains(room.minX,room.minZ)||!footprint.contains(room.maxX,room.maxZ)
                     ||room.minY<groundY-16||room.maxY>groundY+64)throw new IllegalArgumentException("Room escapes facility reservation");
         }
-        public boolean municipalEssentialPower(){return DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY.equals(templateId);}
-        public boolean municipalDistrictPower(){return DISTRICT_POWER_TEMPLATE_POLICY.equals(templateId)||municipalEssentialPower();}
+        public boolean municipalOperatingUtilities(){return OPERATING_UTILITY_TEMPLATE_POLICY.equals(templateId)
+                ||OPERATING_MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)
+                ||OPERATING_DEVELOPMENT_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalEssentialPower(){return DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY.equals(templateId)||municipalOperatingUtilities();}
+        /** District membership is separate from the original four-endpoint repair cohort. */
+        public boolean municipalDistrictPower(){return DISTRICT_POWER_TEMPLATE_POLICY.equals(templateId)
+                ||DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY.equals(templateId)||OPERATING_UTILITY_TEMPLATE_POLICY.equals(templateId);}
         public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId)||municipalDistrictPower()||municipalWaterPilot();}
-        public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
-        public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
+        public boolean municipalWaterPilot(){return municipalOperatingUtilities()||UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
+        public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)
+                ||OPERATING_MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
         public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId)||municipalStructuralRepairPilot();}
-        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId);}
-        public boolean municipalDevelopmentLot(){return DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.SHOP;}
+        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)
+                ||OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||OPERATING_DEVELOPMENT_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalDevelopmentLot(){return (DEVELOPMENT_TEMPLATE_POLICY.equals(templateId)||OPERATING_DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.SHOP;}
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
         /** Shared collection capability does not change any frozen layout. */
@@ -161,7 +177,9 @@ public final class InfrastructurePlan {
         }
         allPowerFacilities=this.facilities.stream().filter(Facility::municipalPowerPilot).toList();
         powerFacilities=allPowerFacilities.stream().filter(f->!f.municipalDistrictPower()).toList();
-        if(!allPowerFacilities.isEmpty()&&!validPowerGroup(powerFacilities))
+        if(!allPowerFacilities.isEmpty()&&(powerFacilities.isEmpty()
+                ?allPowerFacilities.stream().anyMatch(f->!f.municipalOperatingUtilities())
+                :!validPrimaryPowerGroup(powerFacilities)))
             throw new IllegalArgumentException("Invalid primary municipal power group");
         var grids=new LinkedHashMap<SiteKey,List<Facility>>();
         for(var facility:allPowerFacilities)grids.computeIfAbsent(facility.site(),ignored->new ArrayList<>()).add(facility);
@@ -182,14 +200,35 @@ public final class InfrastructurePlan {
     public String geometryFingerprint(){return geometryFingerprint;}
     public String roadFingerprint(){return roadFingerprint;}
     public List<Facility> facilities(){return facilities;}
-    /** Original single cohort: water, procurement and development still own only this group. */
+    /** Original single cohort: procurement, repair and development retain only this group. */
     public List<Facility> powerFacilities(){return powerFacilities;}
     /** All saved physical power endpoints, including independent district groups. */
     public List<Facility> allPowerFacilities(){return allPowerFacilities;}
     public List<Facility> powerGridAt(SiteKey site){return powerGrids.getOrDefault(site,List.of());}
+    private static boolean validPrimaryPowerGroup(List<Facility> group){
+        return !group.isEmpty()&&validPowerMembership(group,false)
+                &&group.stream().map(Facility::templateId).distinct().count()==1;
+    }
     private static boolean validPowerGroup(List<Facility> group){
+        if(group.stream().anyMatch(Facility::municipalOperatingUtilities)){
+            if(!validOperatingMembership(group)||group.stream().anyMatch(f->!f.municipalOperatingUtilities()))return false;
+            var source=group.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            // Only the existing first cohort can carry repair/development authority.
+            // Its additional consumers share the operating policy without gaining it.
+            return group.stream().allMatch(f->f.templateId().equals(source.templateId())
+                    ||!MunicipalPowerFixtures.supported(f.kind())&&OPERATING_UTILITY_TEMPLATE_POLICY.equals(f.templateId()));
+        }
         return !group.isEmpty()&&validPowerMembership(group,group.getFirst().municipalEssentialPower())
                 &&group.stream().map(Facility::templateId).distinct().count()==1;
+    }
+    private static boolean validOperatingMembership(List<Facility> group){
+        return group.size()>=2&&group.size()<=MunicipalPowerFixtures.OPERATING_ENDPOINTS
+                &&group.stream().allMatch(f->MunicipalPowerFixtures.operatingSupported(f.kind()))
+                &&group.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).count()==1
+                &&group.stream().anyMatch(f->f.kind()!=FacilityKind.GOVERNMENT)
+                &&group.stream().collect(java.util.stream.Collectors.groupingBy(Facility::kind,java.util.stream.Collectors.counting()))
+                    .entrySet().stream().allMatch(entry->entry.getValue()<=(entry.getKey()==FacilityKind.HOUSE?2:1))
+                &&group.stream().map(Facility::site).distinct().count()==1;
     }
     private static boolean validPowerMembership(List<Facility> group,boolean expanded){
         return group.size()>=2&&group.size()<=(expanded?MunicipalPowerFixtures.EXPANDED_ENDPOINTS:4)
@@ -200,6 +239,8 @@ public final class InfrastructurePlan {
                 &&group.stream().map(Facility::site).distinct().count()==1;
     }
     public List<Facility> waterFacilities(){return powerFacilities.stream().filter(Facility::municipalWaterPilot).toList();}
+    public List<Facility> allWaterFacilities(){return allPowerFacilities.stream().filter(Facility::municipalWaterPilot).toList();}
+    public List<Facility> waterGridAt(SiteKey site){return powerGridAt(site).stream().filter(Facility::municipalWaterPilot).toList();}
     public Optional<Facility> repairSupplier(){return Optional.ofNullable(repairSupplier);}
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
@@ -326,27 +367,30 @@ public final class InfrastructurePlan {
         for(var f:placed)if(MunicipalPowerFixtures.consumer(f.kind()))retailSites.add(f.site());
         var source=placed.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&retailSites.contains(f.site()))
                 .min(Comparator.comparingInt(Facility::countryId).thenComparingInt(Facility::cityId).thenComparing(Facility::id)).orElse(null);
-        if(source==null)return List.copyOf(placed);
-        var supplier=placed.stream().filter(f->f.site().equals(source.site())&&f.kind()==FacilityKind.WORKSHOP)
+        var sourceSite=source==null?null:source.site();
+        var supplier=placed.stream().filter(f->f.site().equals(sourceSite)&&f.kind()==FacilityKind.WORKSHOP)
                 .min(Comparator.comparing(Facility::id)).orElse(null);
-        boolean development=developmentAvailable&&supplier!=null&&placed.stream().filter(f->f.site().equals(source.site()))
+        boolean development=developmentAvailable&&supplier!=null&&placed.stream().filter(f->f.site().equals(sourceSite))
                 .map(Facility::kind).collect(java.util.stream.Collectors.toSet()).containsAll(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT));
-        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
-        // Additional cities receive versioned essential-service groups, without
-        // acquiring the original single-cohort water, repair or development authority.
+        String utilityPolicy=supplier==null?OPERATING_MATERIAL_REPAIR_TEMPLATE_POLICY
+                :development?OPERATING_DEVELOPMENT_TEMPLATE_POLICY:OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY;
+        // The original layout reserves two houses and one of each other
+        // supported kind. Stable identity selects that bounded set without
+        // moving properties or silently turning extra reservations into loads.
         var candidates=new HashMap<SiteKey,List<Facility>>();
-        for(var f:placed)if(MunicipalPowerFixtures.expandedSupported(f.kind())&&!f.site().equals(source.site()))
+        for(var f:placed)if(MunicipalPowerFixtures.operatingSupported(f.kind()))
             candidates.computeIfAbsent(f.site(),ignored->new ArrayList<>()).add(f);
-        Map<SiteKey,String> districtPolicies=new HashMap<>();
-        candidates.forEach((site,group)->{
-            boolean expanded=group.stream().anyMatch(f->!MunicipalPowerFixtures.supported(f.kind()));
-            if(validPowerMembership(group,expanded))districtPolicies.put(site,expanded
-                    ?DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY:DISTRICT_POWER_TEMPLATE_POLICY);
+        Set<String> operatingIds=new HashSet<>();
+        candidates.forEach((site,available)->{
+            var counts=new EnumMap<FacilityKind,Integer>(FacilityKind.class);
+            var group=available.stream().sorted(Comparator.comparing(Facility::id))
+                    .filter(f->counts.merge(f.kind(),1,Integer::sum)<=(f.kind()==FacilityKind.HOUSE?2:1)).toList();
+            if(validOperatingMembership(group))group.forEach(f->operatingIds.add(f.id()));
         });
         return placed.stream().map(f->{
-            String policy=f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())?utilityPolicy
+            String policy=f.site().equals(sourceSite)&&MunicipalPowerFixtures.supported(f.kind())&&operatingIds.contains(f.id())?utilityPolicy
                     :f.equals(supplier)?RESERVE_SUPPLIER_TEMPLATE_POLICY
-                    :MunicipalPowerFixtures.expandedSupported(f.kind())?districtPolicies.get(f.site()):null;
+                    :operatingIds.contains(f.id())?OPERATING_UTILITY_TEMPLATE_POLICY:null;
             return policy==null?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),policy,f.rooms());
         }).toList();
     }

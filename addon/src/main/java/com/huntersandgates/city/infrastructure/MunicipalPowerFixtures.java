@@ -14,6 +14,7 @@ public final class MunicipalPowerFixtures {
     // Expanded sources contain two native modules per bank. Both modules must
     // remain intact; the original three-bit save mask is not reinterpreted for legacy templates.
     public static final int EXPANDED_UNITS_PER_FEED=4, EXPANDED_ENDPOINTS=9;
+    public static final int OPERATING_UNITS_PER_FEED=8, OPERATING_ENDPOINTS=14;
     private MunicipalPowerFixtures(){}
     public static boolean consumer(FacilityKind kind){
         return kind==FacilityKind.SUPERMARKET||kind==FacilityKind.RESTAURANT||kind==FacilityKind.SHOP;
@@ -24,25 +25,35 @@ public final class MunicipalPowerFixtures {
         default->false;
     };}
     public static boolean expandedSupported(FacilityKind kind){return supported(kind)||essentialConsumer(kind);}
+    public static boolean operatingSupported(FacilityKind kind){return expandedSupported(kind)||switch(kind){
+        case HOUSE,HOTEL,PENTHOUSE,MANSION->true;default->false;
+    };}
     public static boolean powerConsumer(InfrastructurePlan.Facility f){
-        return consumer(f.kind())||f.municipalEssentialPower()&&essentialConsumer(f.kind());
+        return consumer(f.kind())||f.municipalEssentialPower()&&essentialConsumer(f.kind())
+                ||f.municipalOperatingUtilities()&&f.kind()!=FacilityKind.GOVERNMENT&&operatingSupported(f.kind());
     }
     public static int unitsPerFeed(InfrastructurePlan.Facility f){
-        return f.municipalEssentialPower()?EXPANDED_UNITS_PER_FEED:UNITS_PER_FEED;
+        return f.municipalOperatingUtilities()?OPERATING_UNITS_PER_FEED
+                :f.municipalEssentialPower()?EXPANDED_UNITS_PER_FEED:UNITS_PER_FEED;
     }
     public static int powerDemand(InfrastructurePlan.Facility f){
         if(!f.municipalEssentialPower())return demand(f.kind());
         return switch(f.kind()){
-            case HOSPITAL,APARTMENT->2;
-            case CLINIC,POLICE,FIRE_STATION->1;
+            case HOSPITAL,APARTMENT,HOTEL,PENTHOUSE,MANSION->2;
+            case CLINIC,POLICE,FIRE_STATION,HOUSE->1;
             default->demand(f.kind());
         };
     }
     public static int powerPriority(InfrastructurePlan.Facility f){
         if(!f.municipalEssentialPower())return priority(f.kind());
-        return switch(f.kind()){
+        if(!f.municipalOperatingUtilities())return switch(f.kind()){
             case HOSPITAL->0;case CLINIC->1;case FIRE_STATION->2;case POLICE->3;
             case SUPERMARKET->4;case APARTMENT->5;case RESTAURANT->6;case SHOP->7;default->8;
+        };
+        return switch(f.kind()){
+            case HOSPITAL->0;case CLINIC->1;case FIRE_STATION->2;case POLICE->3;
+            case SUPERMARKET->4;case APARTMENT->5;case HOUSE->6;case HOTEL->7;
+            case RESTAURANT->8;case SHOP->9;case PENTHOUSE->10;case MANSION->11;default->12;
         };
     }
     public static int demand(FacilityKind kind){return switch(kind){
@@ -67,6 +78,7 @@ public final class MunicipalPowerFixtures {
         return actual.is(original)||original==Blocks.COPPER_BLOCK&&fullCopper(actual.getBlock());
     }
     static BlockState block(InfrastructurePlan.Facility f,int x,int h,int z){
+        var plant=MunicipalPlantFixtures.block(f,x,h,z);if(plant!=null)return plant;
         if(!f.municipalPowerPilot()||h!=1)return null;
         if(f.kind()==FacilityKind.GOVERNMENT){
             if(x>=8&&x<=12&&(x-8)%2==0||f.municipalEssentialPower()&&x>=16&&x<=20&&(x-16)%2==0){
@@ -76,7 +88,7 @@ public final class MunicipalPowerFixtures {
         }else if(powerConsumer(f)&&x==f.footprint().width()-5){
             // Essential-service meters must not replace the apartment kitchen,
             // hospital beds or existing retail furniture.
-            int meter=f.footprint().depth()-(essentialConsumer(f.kind())?8:5);
+            int meter=meterZ(f);
             if(z==meter)return Blocks.COPPER_BLOCK.defaultBlockState();
             if(z==meter+1)return Blocks.IRON_BLOCK.defaultBlockState();
         }
@@ -95,10 +107,14 @@ public final class MunicipalPowerFixtures {
                 }
             }
         }else if(powerConsumer(f)){
-            int meter=box.maxZ()-(essentialConsumer(f.kind())?7:4);
+            int meter=box.minZ()+meterZ(f);
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,meter),Blocks.COPPER_BLOCK,0));
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,meter+1),Blocks.IRON_BLOCK,0));
         }
+        result.addAll(MunicipalPlantFixtures.cells(f));
         return List.copyOf(result);
+    }
+    static int meterZ(InfrastructurePlan.Facility f){
+        return f.footprint().depth()-(!consumer(f.kind())?8:5);
     }
 }

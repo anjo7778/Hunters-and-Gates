@@ -413,8 +413,9 @@ public final class CityLifeState {
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
-    // One source and at most eight distinct consumer kinds per bounded country/city.
-    static final int MAX_POWER_OBSERVATIONS=32*9*9;
+    // One source, twelve consumer kinds, and the second reserved house per city.
+    static final int MAX_POWER_OBSERVATIONS=32*9*14;
+    static final int MAX_WATER_OBSERVATIONS=32*9*14;
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     String municipalOreSource="";
@@ -424,6 +425,8 @@ public final class CityLifeState {
     // Native callbacks cannot start another repair pass or sponsor commit
     // before the current bounded pass/commit finishes. No saved clock/owner.
     transient boolean reconstructionCommit;
+    transient boolean municipalWaterCommit;
+    transient long municipalWaterLastTick=Long.MIN_VALUE;
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -453,7 +456,8 @@ public final class CityLifeState {
     public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
     static boolean validPowerObservation(Property p,int mask){
         return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOSPITAL","CLINIC","POLICE","FIRE_STATION","APARTMENT").contains(p.kind)&&mask<=1);
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOSPITAL","CLINIC","POLICE","FIRE_STATION","APARTMENT",
+                        "HOUSE","HOTEL","PENTHOUSE","MANSION").contains(p.kind)&&mask<=1);
     }
     boolean recordPowerObservation(String facility,int mask){
         if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");
@@ -461,7 +465,8 @@ public final class CityLifeState {
             if(powerObservations.size()>=MAX_POWER_OBSERVATIONS)throw new IllegalStateException("Municipal grid observation bound exceeded");
             var p=properties.get(facility);
             if(powerObservations.keySet().stream().map(properties::get)
-                    .anyMatch(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)))
+                    .filter(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)).count()
+                    >=(p.kind.equals("HOUSE")?2:1))
                 throw new IllegalArgumentException("Duplicate municipal grid endpoint kind in city");
         }
         Integer old=powerObservations.put(facility,mask);
@@ -475,12 +480,20 @@ public final class CityLifeState {
     /** -1 is unknown; a source retains observed cistern capacity, a consumer its valve integrity. */
     public int municipalWaterObservation(String facility){return waterObservations.getOrDefault(facility,-1);}
     static boolean validWaterObservation(Property p,int value){
-        return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=6:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&value<=1);
+        return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=15:
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOSPITAL","CLINIC","POLICE","FIRE_STATION","APARTMENT",
+                        "HOUSE","HOTEL","PENTHOUSE","MANSION").contains(p.kind)&&value<=1);
     }
     boolean recordWaterObservation(String facility,int value){
         if(!validWaterObservation(properties.get(facility),value))throw new IllegalArgumentException("Invalid municipal water observation");
-        if(!waterObservations.containsKey(facility)&&waterObservations.size()>=4)throw new IllegalStateException("Municipal water observation bound exceeded");
+        if(!waterObservations.containsKey(facility)){
+            if(waterObservations.size()>=MAX_WATER_OBSERVATIONS)throw new IllegalStateException("Municipal water observation bound exceeded");
+            var p=properties.get(facility);
+            if(waterObservations.keySet().stream().map(properties::get)
+                    .filter(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)).count()
+                    >=(p.kind.equals("HOUSE")?2:1))
+                throw new IllegalArgumentException("Duplicate municipal water endpoint kind in city");
+        }
         Integer old=waterObservations.put(facility,value);
         if(old!=null&&old==value)return false;
         changed();return true;

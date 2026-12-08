@@ -223,9 +223,9 @@ public final class CityLifeCodec {
             if(!CityLifeState.validPowerObservation(s.property(id),mask))throw invalid();
             put(s.powerObservations,id,mask);
         }
-        if(root.has("waterObservations"))for(JsonElement raw:array(root,"waterObservations",4)){
+        if(root.has("waterObservations"))for(JsonElement raw:array(root,"waterObservations",CityLifeState.MAX_WATER_OBSERVATIONS)){
             JsonObject row=object(raw);fields(row,"facility","value");
-            String id=text(row,"facility",128,false);int value=integer(row,"value",0,6);
+            String id=text(row,"facility",128,false);int value=integer(row,"value",0,15);
             if(!CityLifeState.validWaterObservation(s.property(id),value))throw invalid();
             put(s.waterObservations,id,value);
         }
@@ -320,13 +320,15 @@ public final class CityLifeCodec {
         }
         if(s.powerObservations.size()>CityLifeState.MAX_POWER_OBSERVATIONS
                 ||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue())))throw invalid();
-        // Water remains the original single-site pilot. Power may cover
-        // independent sites, but one physical endpoint per kind per site is
-        // still mandatory even across the two observation collections.
-        if(s.waterObservations.size()>4||s.waterObservations.entrySet().stream().anyMatch(e->!CityLifeState.validWaterObservation(s.property(e.getKey()),e.getValue()))
-                ||s.waterObservations.keySet().stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1)throw invalid();
+        // Independent sites retain one endpoint per kind, with exactly the
+        // same bounded allowance for the two originally reserved houses.
+        if(s.waterObservations.size()>CityLifeState.MAX_WATER_OBSERVATIONS
+                ||s.waterObservations.entrySet().stream().anyMatch(e->!CityLifeState.validWaterObservation(s.property(e.getKey()),e.getValue())))throw invalid();
         var utilityIds=new HashSet<>(s.powerObservations.keySet());utilityIds.addAll(s.waterObservations.keySet());
-        if(utilityIds.stream().map(s::property).map(p->p.country+":"+p.city+":"+p.kind).distinct().count()!=utilityIds.size())throw invalid();
+        var utilityKinds=new java.util.HashMap<String,Integer>();
+        for(var id:utilityIds){var p=s.property(id);
+            if(utilityKinds.merge(p.country+":"+p.city+":"+p.kind,1,Integer::sum)>(p.kind.equals("HOUSE")?2:1))throw invalid();
+        }
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
                 ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
                 ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")

@@ -21,7 +21,7 @@ final class MunicipalEssentialPowerTest {
         assertThrows(IllegalArgumentException.class,()->MunicipalUtilityAllocation.allocate(12,requests));
         assertThrows(IllegalArgumentException.class,()->MunicipalUtilityAllocation.allocateExpandedPower(12,List.of(requests.getFirst(),requests.getFirst())));
     }
-    @Test void essentialMetersRoundTripWithoutEnrollingThemInWater(){
+    @Test void essentialPowerObservationsDoNotInventWaterObservations(){
         var state=new CityLifeState();assertTrue(state.bind("c".repeat(64)));
         var kinds=List.of("GOVERNMENT","HOSPITAL","CLINIC","FIRE_STATION","POLICE","SUPERMARKET","APARTMENT","RESTAURANT","SHOP");
         for(var kind:kinds){
@@ -30,7 +30,7 @@ final class MunicipalEssentialPowerTest {
             state.recordPowerObservation(id,kind.equals("GOVERNMENT")?7:1);
         }
         String hospital="f/0/1/hospital/0",home="f/0/1/apartment/0";
-        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(hospital,1));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(hospital,2));
         assertThrows(IllegalArgumentException.class,()->state.recordPowerObservation(home,2));
         String encoded=CityLifeCodec.encode(state);
         var loaded=CityLifeCodec.decode(encoded);

@@ -33,7 +33,7 @@ final class MunicipalDistrictPowerStateTest {
         assertEquals(state.totalGold(),restored.totalGold());
     }
 
-    @Test void duplicateLocalEndpointAndSecondWaterSiteRemainInvalid(){
+    @Test void duplicateLocalEndpointsRemainInvalidWhileSeparateWaterSitesPersist(){
         var state=new CityLifeState();assertTrue(state.bind("b".repeat(64)));
         String first="f/0/0/government/0",duplicate="f/0/0/government/1",remote="f/0/1/government/0";
         state.registerFacility(first,"GOVERNMENT",0,0,"First");
@@ -47,6 +47,9 @@ final class MunicipalDistrictPowerStateTest {
         tampered.getAsJsonArray("powerObservations").add(row);
         assertThrows(RuntimeException.class,()->CityLifeCodec.decode(tampered.toString()));
         state.recordWaterObservation(remote,3);
-        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        var roundTrip=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(6,roundTrip.municipalWaterObservation(first));
+        assertEquals(3,roundTrip.municipalWaterObservation(remote));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(duplicate,3));
     }
 }

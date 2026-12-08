@@ -32,6 +32,8 @@ public interface CityGenerationProvider {
      * lot name by the infrastructure owner. Materials still need loaded shape,
      * support and pedestrian headroom checks. This grants no public property. */
     default boolean nativeParkingLot(Lot lot) { return false; }
+    /** Typed, separately admitted ground-floor retail capability. */
+    default boolean nativeStorefrontLot(Lot lot) { return false; }
     default Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot) {
         return state->false;
     }
@@ -45,12 +47,22 @@ public interface CityGenerationProvider {
     /** Plans native metadata off thread. The result does not prove generated blocks, access or occupancy. */
     CompletableFuture<Optional<Lot>> planLot(ServerLevel level, ChunkPos chunk);
 
+    record Retail(String scale,String trade) {
+        public Retail {
+            if(scale==null||!scale.matches("[A-Z_]{1,32}")||trade==null||!trade.matches("[A-Z_]{1,48}"))
+                throw new IllegalArgumentException("Invalid native retail classification");
+        }
+    }
     record Lot(String id, String district, ChunkPos chunk, String nativeType, String interior,
-               int streetLevel, boolean road, boolean subwayStation, Optional<String> schematic) {
+               int streetLevel, boolean road, boolean subwayStation, Optional<String> schematic,Optional<Retail> retail) {
+        public Lot(String id,String district,ChunkPos chunk,String nativeType,String interior,int streetLevel,
+                   boolean road,boolean subwayStation,Optional<String> schematic){
+            this(id,district,chunk,nativeType,interior,streetLevel,road,subwayStation,schematic,Optional.empty());
+        }
         public Lot {
             if(id==null||id.isBlank()||id.length()>256||district==null||district.isBlank()||district.length()>128
                     ||chunk==null||nativeType==null||nativeType.isBlank()||nativeType.length()>128
-                    ||interior==null||interior.length()>256||streetLevel< -64||streetLevel>319||schematic==null)
+                    ||interior==null||interior.length()>256||streetLevel< -64||streetLevel>319||schematic==null||retail==null)
                 throw new IllegalArgumentException("Invalid native city lot metadata");
             // Lot identities are NOT whole-building identities or property ownership grants.
             if(Math.abs((long)chunk.x)>1_875_000||Math.abs((long)chunk.z)>1_875_000)

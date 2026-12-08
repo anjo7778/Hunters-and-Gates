@@ -92,6 +92,8 @@ public final class CityProviderServer {
                         .stream().anyMatch(name->SaveCheckpointGuard.mayHaveCheckpoint(data,name))
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,com.huntersandgates.city.infrastructure.InfrastructureSavedData.NAME)
                         &&!com.huntersandgates.city.infrastructure.NativeParkingCommissioning.compatibleCheckpoint(level,binding)
+                ||SaveCheckpointGuard.mayHaveCheckpoint(data,com.huntersandgates.city.infrastructure.NativeStorefrontSavedData.NAME)
+                        &&!com.huntersandgates.city.infrastructure.NativeStorefrontRegistration.compatibleCheckpoint(level,binding)
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,RoadNetworkSavedData.NAME)
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,CityGenerationQuarantineSavedData.NAME)
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,CityStructureOracleSavedData.NAME)

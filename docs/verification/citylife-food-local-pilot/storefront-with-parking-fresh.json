@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "phase": "fresh",
+  "source": "local",
+  "session": "6486e6c1-9bb5-4316-9225-dcee4b886559",
+  "process_id": 39096,
+  "observed_utc": "2026-12-08T19:36:20.149699900Z",
+  "storefront_only": false,
+  "infrastructure": "066004db0874f27db7b30b33da945273b6b9372e2daea1c72cabdfd04bf464ee",
+  "infrastructure_primary_sha256": "296389794ace8eb51f75d7228c79074e5c4dabc6e00c3320f2b75e88c0e74af5",
+  "chunks": [
+    [
+      -40,
+      47
+    ],
+    [
+      -39,
+      47
+    ],
+    [
+      -38,
+      47
+    ],
+    [
+      -37,
+      47
+    ],
+    [
+      -36,
+      47
+    ],
+    [
+      -35,
+      47
+    ],
+    [
+      -34,
+      47
+    ],
+    [
+      -40,
+      48
+    ],
+    [
+      -39,
+      48
+    ],
+    [
+      -38,
+      48
+    ],
+    [
+      -37,
+      48
+    ],
+    [
+      -36,
+      48
+    ],
+    [
+      -35,
+      48
+    ],
+    [
+      -34,
+      48
+    ],
+    [
+      -40,
+      49
+    ],
+    [
+      -39,
+      49
+    ],
+    [
+      -38,
+      49
+    ],
+    [
+      -37,
+      49
+    ],
+    [
+      -36,
+      49
+    ],
+    [
+      -35,
+      49
+    ],
+    [
+      -34,
+      49
+    ],
+    [
+      -40,
+      50
+    ],
+    [
+      -39,
+      50
+    ],
+    [
+      -38,
+      50
+    ],
+    [
+      -37,
+      50
+    ],
+    [
+      -36,
+      50
+    ],
+    [
+      -35,
+      50
+    ],
+    [
+      -34,
+      50
+    ],
+    [
+      -40,
+      51
+    ],
+    [
+      -39,
+      51
+    ],
+    [
+      -38,
+      51
+    ],
+    [
+      -37,
+      51
+    ],
+    [
+      -36,
+      51
+    ],
+    [
+      -35,
+      51
+    ],
+    [
+      -34,
+      51
+    ],
+    [
+      -40,
+      52
+    ],
+    [
+      -39,
+      52
+    ],
+    [
+      -38,
+      52
+    ],
+    [
+      -37,
+      52
+    ],
+    [
+      -36,
+      52
+    ],
+    [
+      -35,
+      52
+    ],
+    [
+      -34,
+      52
+    ],
+    [
+      -40,
+      53
+    ],
+    [
+      -39,
+      53
+    ],
+    [
+      -38,
+      53
+    ],
+    [
+      -37,
+      53
+    ],
+    [
+      -36,
+      53
+    ],
+    [
+      -35,
+      53
+    ],
+    [
+      -34,
+      53
+    ]
+  ],
+  "store_ids": [
+    "native-storefront/ebf69b12c40dfe3f9beaca34801effc45cbd88b3a08c1ad6a387ad0858658bb1",
+    "native-storefront/4787b3a6a79b931d099bd0f8ae4215e68c5063930ab288fc50cf3fedee5adee3"
+  ],
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets",
+    "actual_dedicated_permission_four_commands",
+    "denied_permission_two",
+    "read_only_inspection",
+    "two_original_generated_storefronts_registered",
+    "replay_did_not_reseed_stock_or_money",
+    "original_native_blocks_and_container_nbt_unchanged",
+    "frozen_infrastructure_primary_unchanged",
+    "original_citylife_bootstrap_conserved",
+    "original_parking_endpoints_and_readiness_unchanged",
+    "door_open_state_did_not_change_identity",
+    "damage_held_readiness_without_reminting_or_moving",
+    "exact_facade_restore_reenabled_original_storefront",
+    "real_survival_player_bought_original_citylife_stock",
+    "native_wallet_and_city_money_conserved"
+  ],
+  "observations": {
+    "purchase": {
+      "item": "minecraft:bread",
+      "city_gold_before": 1000000,
+      "wallet_after": 96,
+      "cost": 4,
+      "stock_after": 15,
+      "stock_before": 16,
+      "wallet_before": 100,
+      "city_gold_after": 1000004,
+      "quantity": 1
+    },
+    "initial_capital": 1000000,
+    "total_gold_before_purchase": 1000000,
+    "catalogue_facilities": 4,
+    "native_storefronts": [
+      {
+        "observed": true,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dWEAPONSMITH]",
+        "chunk": [
+          -37,
+          50
+        ]
+      },
+      {
+        "observed": false,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dARMOURER]",
+        "chunk": [
+          -35,
+          50
+        ]
+      },
+      {
+        "observed": true,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dFLETCHER]",
+        "chunk": [
+          -34,
+          50
+        ]
+      },
+      {
+        "observed": false,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dARMOURER]",
+        "chunk": [
+          -37,
+          51
+        ]
+      },
+      {
+        "observed": true,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dFLETCHER]",
+        "chunk": [
+          -36,
+          51
+        ]
+      },
+      {
+        "observed": false,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dAPOTHECARY]",
+        "chunk": [
+          -35,
+          51
+        ]
+      },
+      {
+        "observed": false,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dBUILDERS_MERCHANT]",
+        "chunk": [
+          -34,
+          51
+        ]
+      },
+      {
+        "observed": false,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dFLETCHER]",
+        "chunk": [
+          -40,
+          53
+        ]
+      },
+      {
+        "observed": true,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dAPOTHECARY]",
+        "chunk": [
+          -39,
+          53
+        ]
+      },
+      {
+        "observed": false,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dBUILDERS_MERCHANT]",
+        "chunk": [
+          -38,
+          53
+        ]
+      },
+      {
+        "observed": true,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dCOBBLER]",
+        "chunk": [
+          -37,
+          53
+        ]
+      },
+      {
+        "observed": true,
+        "type": "StoreBuildingLot",
+        "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dDRAPER]",
+        "chunk": [
+          -36,
+          53
+        ]
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "observed": true,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dWEAPONSMITH]",
+      "chunk": [
+        -37,
+        50
+      ]
+    },
+    {
+      "observed": false,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dARMOURER]",
+      "chunk": [
+        -35,
+        50
+      ]
+    },
+    {
+      "observed": true,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dFLETCHER]",
+      "chunk": [
+        -34,
+        50
+      ]
+    },
+    {
+      "observed": false,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dARMOURER]",
+      "chunk": [
+        -37,
+        51
+      ]
+    },
+    {
+      "observed": true,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dFLETCHER]",
+      "chunk": [
+        -36,
+        51
+      ]
+    },
+    {
+      "observed": false,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dAPOTHECARY]",
+      "chunk": [
+        -35,
+        51
+      ]
+    },
+    {
+      "observed": false,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dBUILDERS_MERCHANT]",
+      "chunk": [
+        -34,
+        51
+      ]
+    },
+    {
+      "observed": false,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dFLETCHER]",
+      "chunk": [
+        -40,
+        53
+      ]
+    },
+    {
+      "observed": true,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dAPOTHECARY]",
+      "chunk": [
+        -39,
+        53
+      ]
+    },
+    {
+      "observed": false,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dBUILDERS_MERCHANT]",
+      "chunk": [
+        -38,
+        53
+      ]
+    },
+    {
+      "observed": true,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dCOBBLER]",
+      "chunk": [
+        -37,
+        53
+      ]
+    },
+    {
+      "observed": true,
+      "type": "StoreBuildingLot",
+      "retail": "Retail[scale\u003dHIGH_STREET, trade\u003dDRAPER]",
+      "chunk": [
+        -36,
+        53
+      ]
+    }
+  ]
+}

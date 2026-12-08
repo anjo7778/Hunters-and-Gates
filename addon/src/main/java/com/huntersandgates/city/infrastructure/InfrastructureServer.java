@@ -32,10 +32,12 @@ public final class InfrastructureServer {
     public static final Supplier<AttachmentType<String>> GENERATION_PROOF=ATTACHMENTS.register("modern_generation_proof",()->AttachmentType.builder(()->"").serialize(Codec.STRING).build());
     private static final Map<ServerLevel,InfrastructureSavedData> ACTIVE=new ConcurrentHashMap<>();
     private InfrastructureServer(){}
-    public static Optional<InfrastructurePlan> planFor(ServerLevel level){var data=ACTIVE.get(level);return data==null?Optional.empty():Optional.of(data.plan());}
+    public static Optional<InfrastructurePlan> planFor(ServerLevel level){var data=ACTIVE.get(level);return data==null?Optional.empty():Optional.of(NativeStorefrontRegistration.viewFor(level,data.plan()));}
     public static Optional<InfrastructurePlan.Facility> facility(ServerLevel level,String id){return planFor(level).flatMap(p->p.facility(id));}
     public static boolean isReady(ServerLevel level,String id){
-        var data=ACTIVE.get(level);if(data==null||!data.ready(id))return false;
+        var data=ACTIVE.get(level);if(data==null)return false;
+        if(NativeStorefrontRegistration.registered(level,id))return NativeStorefrontRegistration.ready(level,id);
+        if(!data.ready(id))return false;
         var facility=data.plan().facility(id).orElse(null);
         return facility!=null&&(!data.plan().nativePlan()||NativeParkingObservation.matches(level,facility.nativeEndpoint()));
     }

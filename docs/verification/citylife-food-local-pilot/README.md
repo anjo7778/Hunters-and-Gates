@@ -1,11 +1,20 @@
 # Citylife local food pilot: verification history
 
+[Generated CityWorld storefront registration](native-storefront-registration.md)
+adds explicit loaded-only inspection and registration of typed native shops,
+persisted physical receipts, original Citylife property/business ownership and
+live readiness. It preserves the frozen parking root and also supports a
+storefront-only root. This supplies the native retail admission contract;
+generated-shop food delivery and full-district placement still require separate
+qualification. The generic Citylife SHOP catalogue does not import native trades.
+
 The new [explicit supplier enrollment commands](enrollment.md) connect the
 trusted binding operation to owner-controlled production use for existing
 registered retail. Inspection is read-only; fresh enrollment validates the
 original physical mapping and native primary owners, retains stock and money,
-and saves the one-way finite supplier binding through Society. Replacement
-CityWorld storefront registration remains separate implementation work.
+and saves the one-way finite supplier binding through Society. Registered native
+storefront IDs can now use that same enrollment contract when its unchanged
+source, distance and readiness requirements are met.
 
 The latest continuation, [Actual native save failures and ordinary retry](save-failures.md), qualifies all four original settlement save boundaries under real Linux directory-write denial. Four native cases produced eight captured temporary-file creation failures and recovered without duplicate cargo or payment. The independent artifact check and 15 rejection-control tests passed. The [validation record](save-failures-validation.json) preserves exact inputs, raw report links and the corrected ordinary startup-wage baseline. These local component results retain their original source attribution; their new committed-source CI remains a separate gate.
 
@@ -13,7 +22,7 @@ The checkpoint-restart continuation is documented in [Reopening a saved receiver
 
 [Published checkpoint-restart CI](checkpoint-restart-ci.md) and its [exact evidence](checkpoint-restart-ci.json) now qualify the `60c6eb78` tree: the original uploaded two-process artifact passed independent verification, together with the main addon and food gates. Its city profile also passed the previously failing winter case; that observation does not establish the historical cause. Separate rendered-client and native-modern failures remain recorded.
 
-[Generated-city supply scope](generated-supply-scope.md) distinguishes the remaining generated-receiver test from separate implementation work: replacement CityWorld currently publishes only native parking facilities, and normal full-food-district placement needs its own routing analysis. Explicit enrollment and the default-off pilot remain intentional.
+[Generated-city supply scope](generated-supply-scope.md) preserves the earlier source-pinned inspection and links its subsequent enrollment and storefront implementations. Normal full-food-district placement still needs its own routing analysis. Explicit enrollment and the default-off pilot remain intentional.
 
 The automatic-cycle continuation, based on `d08119616f12d22c80054989660bdd2e7f5c7ea9`, is documented in [Automatic local food cycle and optional Society compatibility](automatic-cycle.md), with its [validation record](automatic-cycle-validation.json). It fixes the observed Society-absent runtime regression and executes two automatic deliveries and physical returns through the original native owners and scheduler.
 

@@ -43,19 +43,25 @@ public final class InfrastructurePlan {
         public BlockPos center(){return new BlockPos((minX+maxX)/2,minY,(minZ+maxZ)/2);}
     }
     public record Facility(String id,SiteKey site,FacilityKind kind,Footprint footprint,int groundY,
-                           Direction facing,String templateId,List<Room> rooms,NativeParkingEndpoint nativeEndpoint) {
+                           Direction facing,String templateId,List<Room> rooms,NativeParkingEndpoint nativeEndpoint,NativeStorefrontEndpoint storefront) {
+        public Facility(String id,SiteKey site,FacilityKind kind,Footprint footprint,int groundY,Direction facing,String templateId,List<Room> rooms,NativeParkingEndpoint nativeEndpoint){
+            this(id,site,kind,footprint,groundY,facing,templateId,rooms,nativeEndpoint,null);
+        }
         public Facility(String id,SiteKey site,FacilityKind kind,Footprint footprint,int groundY,Direction facing,String templateId,List<Room> rooms){
             this(id,site,kind,footprint,groundY,facing,templateId,rooms,null);
         }
         public Facility {
             Objects.requireNonNull(site);Objects.requireNonNull(kind);Objects.requireNonNull(footprint);Objects.requireNonNull(facing);
-            boolean nativeValid=nativeEndpoint!=null&&kind==FacilityKind.PARKING&&Objects.equals(id,nativeEndpoint.facilityId())
+            boolean nativeValid=storefront==null&&nativeEndpoint!=null&&kind==FacilityKind.PARKING&&Objects.equals(id,nativeEndpoint.facilityId())
                     &&site.equals(nativeEndpoint.site())&&footprint.equals(nativeEndpoint.footprint())
                     &&groundY==Math.floorDiv(nativeEndpoint.service().surface16(),16)-1
                     &&NativeParkingEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
-            boolean legacyValid=nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
+            boolean retailValid=nativeEndpoint==null&&storefront!=null&&kind==FacilityKind.SHOP&&Objects.equals(id,storefront.facilityId())
+                    &&site.equals(storefront.site())&&footprint.equals(storefront.footprint())&&groundY==storefront.door().getY()-1
+                    &&facing==storefront.outward()&&NativeStorefrontEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
+            boolean legacyValid=storefront==null&&nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
                     &&groundY>=0&&groundY<=255&&TEMPLATE_POLICY.equals(templateId);
-            if(!(nativeValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
+            if(!(nativeValid||retailValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
             rooms=List.copyOf(rooms);
             for(Room room:rooms)if(!footprint.contains(room.minX,room.minZ)||!footprint.contains(room.maxX,room.maxZ)
@@ -64,8 +70,10 @@ public final class InfrastructurePlan {
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public boolean nativeParking(){return nativeEndpoint!=null;}
+        public boolean nativeStorefront(){return storefront!=null;}
         public Vec3 servicePosition(){return nativeParking()?new Vec3(nativeEndpoint.service().x()+.5,nativeEndpoint.service().y(),nativeEndpoint.service().z()+.5):Vec3.atBottomCenterOf(entrance());}
         public BlockPos entrance(){
+            if(nativeStorefront())return storefront.entrance();
             if(nativeParking())return BlockPos.containing(servicePosition());
             int x=(footprint.minX+footprint.maxX)/2,z=(footprint.minZ+footprint.maxZ)/2;
             if(kind==FacilityKind.ISLAND_ESTATE)return new BlockPos(footprint.minX+(footprint.width()-1)/2,groundY+1,footprint.minZ+6);
@@ -82,6 +90,8 @@ public final class InfrastructurePlan {
          * island's east path joins its public counter to the south ferry pier;
          * neither its house nor its helicopter apron is a public shortcut. */
         public boolean publicPassage(BlockPos position){
+            if(nativeStorefront())return storefront.connector().stream().anyMatch(c->c.x()==position.getX()&&c.z()==position.getZ()
+                    &&position.getY()>=Math.floorDiv(c.surface16(),16)&&position.getY()<=Math.floorDiv(c.surface16(),16)+2);
             if(nativeParking())return nativeEndpoint.connector().stream().anyMatch(c->c.x()==position.getX()&&c.z()==position.getZ()&&position.getY()>=Math.floorDiv(c.surface16(),16)&&position.getY()<=Math.floorDiv(c.surface16(),16)+2);
             if(kind==FacilityKind.PENTHOUSE)return position.getY()<privateFloorY();
             if(kind!=FacilityKind.ISLAND_ESTATE||position.getY()<groundY-1||position.getY()>groundY+4)return false;
@@ -91,19 +101,22 @@ public final class InfrastructurePlan {
                     ||x>=29&&x<=53&&z>=56&&z<=57
                     ||x>=29&&x<=33&&z>=58&&z<=63;
         }
-        public AABB usableBounds(){if(nativeParking())return new AABB(footprint.minX,minimumY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
+        public AABB usableBounds(){if(nativeStorefront())return new AABB(footprint.minX,privateFloorY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);if(nativeParking())return new AABB(footprint.minX,minimumY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
         /** Public-facing terminal stays accessible even when a private residence is locked. */
-        public BlockPos terminal(){if(nativeParking())return entrance();return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
-        public int minimumY(){if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)-1).min().orElseThrow();return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
-        public int maximumY(){if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)+2).max().orElseThrow();return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
+        public BlockPos terminal(){if(nativeParking()||nativeStorefront())return entrance();return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
+        public int minimumY(){if(nativeStorefront())return groundY;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)-1).min().orElseThrow();return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
+        public int maximumY(){if(nativeStorefront())return groundY+4;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)+2).max().orElseThrow();return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
         public UUID identity(){return UUID.nameUUIDFromBytes(("huntersgates:"+id).getBytes(StandardCharsets.UTF_8));}
-        public String address(){if(nativeParking())return "Public native parking at "+nativeEndpoint.chunkX()+", "+nativeEndpoint.chunkZ()+", district "+cityId();return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
+        public String address(){if(nativeStorefront())return storefront.retail().trade()+" storefront at "+storefront.chunkX()+", "+storefront.chunkZ()+", district "+cityId();if(nativeParking())return "Public native parking at "+nativeEndpoint.chunkX()+", "+nativeEndpoint.chunkZ()+", district "+cityId();return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
     }
     public record Omission(SiteKey site,FacilityKind kind,String reason) {
         public Omission {Objects.requireNonNull(site);Objects.requireNonNull(kind);if(!Set.of("no_reserved_site","no_coastal_water","no_safe_access").contains(reason)||reason.equals("no_safe_access")&&kind!=FacilityKind.PORT)throw new IllegalArgumentException("Invalid omission");}
     }
     private final long seed;
     private final CityProviderBinding nativeBinding;
+    private final boolean nativeStorefrontBase;
+    private final InfrastructurePlan nativeRoot;
+    private final List<NativeStorefrontEndpoint> storefronts;
     private final String geometryFingerprint,roadFingerprint,fingerprint;
     private final List<Facility> facilities;
     private final List<Omission> omissions;
@@ -119,11 +132,15 @@ public final class InfrastructurePlan {
         this(seed,geometry,road,facilities,omissions,coasts,islands,null);
     }
     private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,CityProviderBinding nativeBinding) {
+        this(seed,geometry,road,facilities,omissions,coasts,islands,nativeBinding,false);
+    }
+    private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,CityProviderBinding nativeBinding,boolean storefrontBase) {
+        this.nativeStorefrontBase=storefrontBase;this.nativeRoot=null;this.storefronts=List.of();
         if(!digest(geometry)||(nativeBinding==null?!digest(road):!road.isEmpty())||facilities.size()>MAX_FACILITIES||omissions.size()>MAX_FACILITIES)throw new IllegalArgumentException("Invalid infrastructure plan");
         this.seed=seed;this.geometryFingerprint=geometry;this.roadFingerprint=road;this.nativeBinding=nativeBinding;
-        if(nativeBinding==null&&facilities.stream().anyMatch(Facility::nativeParking))throw new IllegalArgumentException("Native evidence cannot enter a legacy template plan");
+        if(nativeBinding==null&&facilities.stream().anyMatch(f->f.nativeParking()||f.nativeStorefront()))throw new IllegalArgumentException("Native evidence cannot enter a legacy template plan");
         if(nativeBinding!=null&&(nativeBinding.seed()!=seed||!nativeBinding.provider().equals("huntersgates:cityworld")
-                ||!nativeBinding.dimension().equals("minecraft:overworld")||facilities.size()<2||facilities.size()>NativeParkingEndpoint.MAX_ENDPOINTS
+                ||!nativeBinding.dimension().equals("minecraft:overworld")||(storefrontBase?!facilities.isEmpty():facilities.size()<2)||facilities.size()>NativeParkingEndpoint.MAX_ENDPOINTS
                 ||!omissions.isEmpty()||!coasts.isEmpty()||!islands.isEmpty()
                 ||facilities.stream().anyMatch(f->!f.nativeParking()||!f.nativeEndpoint().providerFingerprint().equals(NativeRoadNavigation.providerFingerprint(nativeBinding)))))
             throw new IllegalArgumentException("Invalid frozen native parking manifest");
@@ -142,6 +159,37 @@ public final class InfrastructurePlan {
         }
         byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
         fingerprint=hash(canonical());
+    }
+    /** Read-only catalogue view. The original infrastructure identity and frozen
+     * parking manifest never change. Storefront authorization/content is bound
+     * separately by NativeStorefrontSavedData, not smuggled into a new root. */
+    private InfrastructurePlan(InfrastructurePlan base,List<NativeStorefrontEndpoint> retail){
+        var root=base.nativeRoot();
+        if(!root.nativePlan()||retail.size()>NativeStorefrontEndpoint.MAX_STOREFRONTS)throw new IllegalArgumentException("Invalid native storefront catalogue");
+        seed=root.seed;nativeBinding=root.nativeBinding;nativeStorefrontBase=root.nativeStorefrontBase;nativeRoot=root;
+        geometryFingerprint=root.geometryFingerprint;roadFingerprint=root.roadFingerprint;fingerprint=root.fingerprint;
+        omissions=root.omissions;coasts=root.coasts;islands=root.islands;storefronts=List.copyOf(retail);
+        var all=new ArrayList<>(root.facilities);var ids=new LinkedHashMap<String,Facility>();var chunks=new HashMap<Long,List<Facility>>();
+        for(var e:retail){
+            if(!e.providerFingerprint().equals(NativeRoadNavigation.providerFingerprint(nativeBinding)))throw new IllegalArgumentException("Foreign storefront provider");
+            all.add(new Facility(e.facilityId(),e.site(),FacilityKind.SHOP,e.footprint(),e.door().getY()-1,e.outward(),NativeStorefrontEndpoint.POLICY,List.of(),null,e));
+        }
+        all.sort(Comparator.comparing(Facility::id));
+        for(var f:all){
+            if(ids.putIfAbsent(f.id(),f)!=null)throw new IllegalArgumentException("Duplicate native property");
+            for(int z=Math.floorDiv(f.footprint.minZ,16);z<=Math.floorDiv(f.footprint.maxZ,16);z++)for(int x=Math.floorDiv(f.footprint.minX,16);x<=Math.floorDiv(f.footprint.maxX,16);x++){
+                var list=chunks.computeIfAbsent(chunkKey(x,z),ignored->new ArrayList<>());
+                if(list.stream().anyMatch(other->other.footprint.intersects(f.footprint,0)))throw new IllegalArgumentException("Overlapping native properties");list.add(f);
+            }
+        }
+        facilities=List.copyOf(all);byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
+    }
+    public InfrastructurePlan nativeRoot(){return nativeRoot==null?this:nativeRoot;}
+    public boolean nativeStorefrontBase(){return nativeStorefrontBase;}
+    public List<NativeStorefrontEndpoint> storefronts(){return storefronts;}
+    public InfrastructurePlan withStorefronts(List<NativeStorefrontEndpoint> retail){return retail.isEmpty()?nativeRoot():new InfrastructurePlan(this,retail);}
+    public static InfrastructurePlan nativeStorefrontBase(long seed,String geography,CityProviderBinding binding){
+        return new InfrastructurePlan(seed,geography,"",List.of(),List.of(),List.of(),List.of(),Objects.requireNonNull(binding),true);
     }
     public long seed(){return seed;}
     public boolean nativePlan(){return nativeBinding!=null;}
@@ -392,6 +440,7 @@ public final class InfrastructurePlan {
     private static int depthHalf(Footprint f){return f.depth()/2;}
     private String canonical(){
         if(nativePlan()){
+            if(nativeStorefrontBase)return NativeStorefrontEndpoint.BASE_POLICY+"\n"+seed+"\n"+geometryFingerprint+"\n"+NativeRoadNavigation.providerFingerprint(nativeBinding)+"\n";
             var s=new StringBuilder("huntersgates:native_infrastructure:v1\n").append(seed).append('\n').append(geometryFingerprint).append('\n')
                     .append(NativeRoadNavigation.providerFingerprint(nativeBinding)).append('\n');
             for(var f:facilities)s.append(f.nativeEndpoint().canonical());return s.toString();

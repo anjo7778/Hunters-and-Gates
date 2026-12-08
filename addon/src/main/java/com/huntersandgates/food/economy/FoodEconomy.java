@@ -325,7 +325,8 @@ public final class FoodEconomy {
         return id!=null&&!id.isBlank()&&id.length()<=128&&id.chars().noneMatch(c->c<32);
     }
     private static boolean cityRetailId(String id){
-        return id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/(shop|supermarket|restaurant)/[0-9]{1,4}");
+        return id!=null&&(id.matches("f/[0-9]{1,2}/[0-9]/(shop|supermarket|restaurant)/[0-9]{1,4}")
+                ||id.matches("native-storefront/[a-f0-9]{64}"));
     }
     private static boolean citySupplier(Business b){
         return b!=null&&(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER);

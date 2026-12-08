@@ -47,9 +47,10 @@ public final class ModernWorldServer {
         Optional<Boolean> request=owner==null?Optional.empty():NewWorldInfrastructureHandoff.consume(root,owner.getId());if(owner==null)NewWorldInfrastructureHandoff.cancel();
         if(CityProviderServer.usesReplacementGenerator(level)){
             NativeParkingCommissioning.restore(level);
+            NativeStorefrontRegistration.restore(level);
             NOTICES.put(level,InfrastructureServer.planFor(level).isPresent()
-                    ?"Native public parking endpoints are commissioned. Taxi and road freight require current loaded pedestrian and vehicle clearance."
-                    :"Native replacement generator owns this world. Public parking endpoints require explicit owner commissioning.");
+                    ?"Native facilities are registered. Shops require their original loaded storefront access; taxi and freight require separately commissioned parking and current road clearance."
+                    :"Native replacement generator owns this world. Storefronts and public parking require explicit owner registration.");
             return;
         }
         var factory=new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null);

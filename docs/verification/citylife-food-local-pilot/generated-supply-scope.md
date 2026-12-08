@@ -1,5 +1,14 @@
 # Generated-city food supply: remaining implementation and qualification
 
+**Subsequent implementation:** [owner supplier enrollment](enrollment.md) now
+provides production inspect/enroll commands. [Generated native storefront
+registration](native-storefront-registration.md) now provides typed observed
+shop receipts, persisted original Citylife ownership and physical readiness,
+with normal dedicated-process reopen checks. Those additions resolve the two
+implementation gaps identified below. They do not demonstrate a food delivery
+to a generated store or ordinary full-food-district placement. The body below
+remains the historical inspection of its explicitly named source.
+
 This inspection is pinned to source `60c6eb788c10548dd23f230586fdbd39e3a3d96e` on draft PR #301. It examines production contracts and existing fixtures; **no generated placement or delivery was executed for this report**. The pilot remains disabled by default and serves only explicitly enrolled stores. Automatic enrollment, migration of existing stores, and world activation remain outside its scope.
 
 ## Three separate claims

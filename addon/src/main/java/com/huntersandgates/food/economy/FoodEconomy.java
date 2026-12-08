@@ -45,7 +45,7 @@ public final class FoodEconomy {
     public enum WorkerRole { FARMER, RANCHER, FISHER, PROCESSOR, WAREHOUSE, CLERK, CHEF, SERVER, DRIVER }
     public enum CitizenKind { CIVILIAN, HUNTER, GUILD_MEMBER, PLAYER }
     public enum Activity { IDLE, WORKING, SHOPPING, DINING, EATING, DELIVERING, UNAVAILABLE }
-    public enum ShipmentStatus { WAITING_FOR_PICKUP, IN_TRANSIT, WAITING_FOR_ARRIVAL, WAITING_FOR_SPACE }
+    public enum ShipmentStatus { WAITING_FOR_PICKUP, IN_TRANSIT, WAITING_FOR_ARRIVAL, WAITING_FOR_SPACE, WAITING_FOR_CITY_RECEIPT }
     public enum OrderStatus { PREPARING, READY }
 
     public record Position(String dimension, int x, int y, int z) {
@@ -65,6 +65,14 @@ public final class FoodEconomy {
     public record ShipmentView(String id, String fromBusiness, String toBusiness, UUID courier,
                                String commodity, int quantity, long dueAt, ShipmentStatus status,
                                long escrow, Position source, Position destination) {}
+    /** Exact external manifest. Payment is an invoice, not food-ledger escrow. */
+    public record CitySupplyManifest(long sequence,String source,String destination,String commodity,int quantity,long payment,Position position) {
+        public CitySupplyManifest {
+            if(sequence<=0||!citySourceId(source)||!cityRetailId(destination)||!cityFood(commodity)||quantity<1||quantity>8
+                    ||payment<1||payment>100_000L*quantity||position==null)throw new IllegalArgumentException("Invalid city supply manifest");
+        }
+        public String shipmentId(){return "shipment:"+sequence;}
+    }
     public record OrderView(String id, UUID customer, String businessId, String commodity, int table,
                             long readyAt, OrderStatus status, long escrow) {}
     public record Receipt(boolean success, boolean replayed, String message, long cost, String commodity,
@@ -79,6 +87,10 @@ public final class FoodEconomy {
         boolean customerPresent(UUID customer, String businessId);
         default boolean canWork(WorkerView worker) { return true; }
         default boolean pickupAllowed(ShipmentView shipment) { return true; }
+        // An ordinary or unloaded gate can never grant an external city arrival.
+        // The combined native owner must authenticate both exact endpoints.
+        default boolean cityPickupAllowed(CitySupplyManifest manifest,ShipmentView shipment) { return false; }
+        default boolean cityDeliveryArrived(CitySupplyManifest manifest,ShipmentView shipment) { return false; }
         default boolean citizenCanEat(UUID citizen) { return true; }
         /** Native harvest/removal must complete successfully before the ledger creates its reserved output. */
         default boolean commitProduction(BusinessView business, FoodCatalog.Recipe recipe) { return true; }
@@ -154,6 +166,7 @@ public final class FoodEconomy {
         int quantity;
         long dueAt, escrow, travelTicks;
         ShipmentStatus status = ShipmentStatus.WAITING_FOR_PICKUP;
+        CitySupplyManifest citySupply;
     }
     private static final class Order {
         String id, business, item;
@@ -300,6 +313,69 @@ public final class FoodEconomy {
     public List<CitizenView> citizens(){return citizens.values().stream().map(this::view).toList();}
     public List<ShipmentView> shipments(){return shipments.values().stream().map(this::view).toList();}
     public List<OrderView> orders(){return orders.values().stream().map(this::view).toList();}
+
+    private static boolean cityFood(String item){
+        return item!=null&&Set.of("minecraft:bread","minecraft:apple","minecraft:baked_potato","minecraft:cooked_beef").contains(item);
+    }
+    private static boolean citySourceId(String id){
+        return id!=null&&!id.isBlank()&&id.length()<=128&&id.chars().noneMatch(c->c<32);
+    }
+    private static boolean cityRetailId(String id){
+        return id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/(shop|supermarket|restaurant)/[0-9]{1,4}");
+    }
+    private static boolean citySupplier(Business b){
+        return b!=null&&(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER);
+    }
+
+    /** Reserve actual source stock in the original shipment registry. Trusted
+     * server integration must preflight the mapped city destination and funds.
+     * The source owns the cargo until a durably saved city receipt is confirmed.
+     * One outstanding manifest per city destination; no independent cargo or
+     * money account, and no automatically fabricated offscreen arrival. */
+    public CitySupplyManifest requestCitySupply(String sourceId,String destination,Position position,String item,int quantity,long maxPayment){
+        Business source=businesses.get(sourceId);
+        if(!citySourceId(sourceId)||!cityRetailId(destination)||!citySupplier(source)||!source.open
+                ||position==null||!position.dimension().equals(source.position.dimension())||businesses.containsKey(destination)
+                ||!cityFood(item)||!itemAvailable(item)||quantity<1||quantity>8||maxPayment<0
+                ||shipmentSequence==Long.MAX_VALUE||shipments.size()>=MAX_SHIPMENTS
+                ||now>Long.MAX_VALUE-1_000_000_000L
+                ||shipments.values().stream().anyMatch(s->s.citySupply!=null&&s.to.equals(destination)))return null;
+        if(count(source.stock,item)-reserve(source,item)<quantity)return null;
+        long payment=(long)foods.get(item).wholesalePrice()*quantity;
+        if(payment>maxPayment||source.balance>MAX_BALANCE-payment)return null;
+        long duration=Math.max(100,(long)(source.position.distance(position)*10));
+        if(duration>1_000_000_000L)return null;
+        Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
+                &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))).findFirst().orElse(null);
+        if(driver==null)return null;
+        var manifest=new CitySupplyManifest(shipmentSequence+1,sourceId,destination,item,quantity,payment,position);
+        Shipment s=new Shipment();s.id=manifest.shipmentId();s.from=sourceId;s.to=destination;s.courier=driver.id;
+        s.item=item;s.quantity=quantity;s.escrow=0;s.travelTicks=duration;s.dueAt=now;s.citySupply=manifest;
+        remove(source.stock,item,quantity);shipmentSequence=manifest.sequence();shipments.put(s.id,s);
+        Citizen courier=citizens.get(driver.id);courier.activity=Activity.DELIVERING;courier.targetBusiness=sourceId;
+        return manifest;
+    }
+
+    public CitySupplyManifest readyCitySupply(String shipmentId){
+        Shipment s=shipments.get(shipmentId);
+        return s!=null&&s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT?s.citySupply:null;
+    }
+
+    /** Source acknowledgement: caller MUST verify the exact matching city
+     * receipt was durably persisted, with the preceding source reservation
+     * durable first. This domain method cannot establish cross-file durability.
+     * A missing, premature, changed or already consumed manifest cannot pay. */
+    public boolean acknowledgeDurableCitySupply(CitySupplyManifest receipt){
+        if(receipt==null)return false;
+        Shipment s=shipments.get(receipt.shipmentId());
+        if(s==null||s.status!=ShipmentStatus.WAITING_FOR_CITY_RECEIPT||!receipt.equals(s.citySupply)||deliveryCount==Long.MAX_VALUE)return false;
+        Business source=businesses.get(s.from);
+        if(source==null||source.balance>MAX_BALANCE-receipt.payment())return false;
+        source.balance+=receipt.payment();shipments.remove(s.id);deliveryCount++;
+        Citizen courier=citizens.get(s.courier);
+        if(courier!=null&&courier.available){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
+        return true;
+    }
 
     /** Explicit one-time commissioning stock, never called by tick. Native callers must remove matching source items. */
     public boolean importStock(String businessId, String item, int quantity) {
@@ -458,7 +534,7 @@ public final class FoodEconomy {
         }
     }
     private void requestDelivery(Business destination){
-        if(shipments.size()>=MAX_SHIPMENTS||freeSpace(destination)<1)return;
+        if(shipments.size()>=MAX_SHIPMENTS||shipmentSequence==Long.MAX_VALUE||freeSpace(destination)<1)return;
         Map<String,Integer> targets=targets(destination);
         List<Map.Entry<String,Integer>> needs=targets.entrySet().stream()
                 .sorted(Comparator.<Map.Entry<String,Integer>>comparingInt(e->count(destination.stock,e.getKey())).thenComparing(Map.Entry::getKey)).toList();
@@ -489,6 +565,7 @@ public final class FoodEconomy {
     }
     private void advanceShipment(Shipment s,WorkGate gate){
         if(s==null||!itemAvailable(s.item))return;
+        if(s.citySupply!=null){advanceCitySupply(s,gate);return;}
         if(s.status==ShipmentStatus.WAITING_FOR_PICKUP){
             if(gate.requiresPhysicalDelivery(view(s))&&!gate.pickupAllowed(view(s)))return;
             s.status=ShipmentStatus.IN_TRANSIT;s.dueAt=safeTime(now,s.travelTicks);
@@ -502,6 +579,20 @@ public final class FoodEconomy {
         if(freeSpace(destination)<s.quantity||source.balance>MAX_BALANCE-s.escrow){s.status=ShipmentStatus.WAITING_FOR_SPACE;return;}
         add(destination.stock,s.item,s.quantity);source.balance+=s.escrow;shipments.remove(s.id);deliveryCount++;
         Citizen courier=citizens.get(s.courier);if(courier!=null){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
+    }
+    private void advanceCitySupply(Shipment s,WorkGate gate){
+        if(s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT)return;
+        Citizen courier=citizens.get(s.courier);
+        if(courier==null||!courier.available)return;
+        if(s.status==ShipmentStatus.WAITING_FOR_PICKUP){
+            if(now>Long.MAX_VALUE-s.travelTicks||!gate.cityPickupAllowed(s.citySupply,view(s)))return;
+            s.status=ShipmentStatus.IN_TRANSIT;s.dueAt=safeTime(now,s.travelTicks);
+            // City targets are not FoodEconomy business IDs.
+            courier.targetBusiness=null;courier.activity=Activity.DELIVERING;
+        }
+        if(now<s.dueAt)return;
+        if(!gate.cityDeliveryArrived(s.citySupply,view(s))){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;return;}
+        s.status=ShipmentStatus.WAITING_FOR_CITY_RECEIPT;
     }
     private void advanceCitizen(Citizen c,WorkGate gate){
         if(c==null||c.kind==CitizenKind.PLAYER||!c.available||now<c.nextRoutine)return;
@@ -600,7 +691,7 @@ public final class FoodEconomy {
     private BusinessView view(Business b){return new BusinessView(b.id,b.kind,b.name,b.position,b.balance,b.capacity,Map.copyOf(b.stock),
             b.workers.stream().map(e->new WorkerView(e.id,b.id,e.role,e.start,e.end,paid(e))).toList(),Map.copyOf(b.menu),b.tables,b.population,b.jobs.size(),b.open);}
     private CitizenView view(Citizen c){return new CitizenView(c.id,c.name,c.kind,c.position,c.balance,Map.copyOf(c.pantry),c.hunger,c.activity,c.targetBusiness,c.employer,c.meals,c.lastMeal,c.available,c.guildMember,c.rationUntil);}
-    private ShipmentView view(Shipment s){return new ShipmentView(s.id,s.from,s.to,s.courier,s.item,s.quantity,s.dueAt,s.status,s.escrow,requireBusiness(s.from).position,requireBusiness(s.to).position);}
+    private ShipmentView view(Shipment s){return new ShipmentView(s.id,s.from,s.to,s.courier,s.item,s.quantity,s.dueAt,s.status,s.escrow,requireBusiness(s.from).position,s.citySupply==null?requireBusiness(s.to).position:s.citySupply.position());}
     private OrderView view(Order o){return new OrderView(o.id,o.customer,o.business,o.item,o.table,o.readyAt,o.status,o.escrow);}
 
     /** Finite commissioning package, exactly once for a named district. No player owns or subsidizes it. */
@@ -756,12 +847,27 @@ public final class FoodEconomy {
             checkLabel(c.name,120);checkBalance(c.balance);validateStock(c.pantry,4096);
         }
         var drivers=new LinkedHashSet<UUID>();
+        var cityDestinations=new LinkedHashSet<String>();
         for(var entry:shipments.entrySet()){
             Shipment s=entry.getValue();
-            if(s==null||!entry.getKey().equals(s.id)||!businesses.containsKey(s.from)||!businesses.containsKey(s.to)||s.from.equals(s.to)
+            if(s==null||!entry.getKey().equals(s.id)||!businesses.containsKey(s.from)||s.from.equals(s.to)
                     ||!citizens.containsKey(s.courier)||!drivers.add(s.courier)||s.status==null||s.quantity<1||s.quantity>64||s.dueAt<0
-                    ||s.travelTicks<100||s.travelTicks>1_000_000_000L||s.escrow<1||s.escrow>MAX_BALANCE||!s.from.equals(citizens.get(s.courier).employer))throw new IllegalArgumentException("Invalid shipment");
-            requireFood(s.item);
+                    ||s.travelTicks<100||s.travelTicks>1_000_000_000L||!s.from.equals(citizens.get(s.courier).employer))throw new IllegalArgumentException("Invalid shipment");
+            var food=requireFood(s.item);
+            if(s.citySupply==null){
+                if(!businesses.containsKey(s.to)||s.escrow<1||s.escrow>MAX_BALANCE||s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT)
+                    throw new IllegalArgumentException("Invalid internal shipment");
+            }else{
+                var manifest=s.citySupply;var source=businesses.get(s.from);
+                if(!citySupplier(source)||businesses.containsKey(s.to)||!cityDestinations.add(s.to)
+                        ||!manifest.shipmentId().equals(s.id)||!manifest.source().equals(s.from)||!manifest.destination().equals(s.to)
+                        ||!manifest.commodity().equals(s.item)||manifest.quantity()!=s.quantity||s.escrow!=0
+                        ||manifest.payment()!=(long)food.wholesalePrice()*s.quantity||!source.position.dimension().equals(manifest.position().dimension())
+                        ||s.travelTicks!=Math.max(100,(long)(source.position.distance(manifest.position())*10))
+                        ||s.status==ShipmentStatus.WAITING_FOR_SPACE
+                        ||s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT&&s.dueAt>now)
+                    throw new IllegalArgumentException("Invalid external city shipment");
+            }
             if(!validGeneratedId(s.id,"shipment:",shipmentSequence))throw new IllegalArgumentException("Shipment counter would reuse an owned ID");
             if(businesses.get(s.from).workers.stream().noneMatch(e->e.id.equals(s.courier)&&e.role==WorkerRole.DRIVER))throw new IllegalArgumentException("Shipment has no driver");
         }

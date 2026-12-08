@@ -58,6 +58,36 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyPlagueMonarchGameTests {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
+    @GameTest(template = "empty", batch = "huntersgates_monarch_brood_readiness", timeoutTicks = 80)
+    public static void paidNpcBroodWaitsForTheActualNativeHurtWindow(GameTestHelper helper) {
+        var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());
+        boolean[] closed={false};
+        Runnable close=()->{if(!closed[0]){closed[0]=true;fixture.close();}};
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+        });
+        var ability=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+        helper.assertTrue(fixture.prepareForAbility(ability),"The original NPC qualifies before any hurt-window observation");
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);fixture.target.setHealth(4096);
+        helper.assertTrue(fixture.target.hurt(fixture.target.damageSources().generic(),100)
+                        &&fixture.target.invulnerableTime>10,
+                "A real native incoming hit opens the unchanged damage-immunity window");
+        int fatigue=fixture.fatigue();
+        helper.assertTrue(!PowerEngine.castNpc(fixture.hunter,ability)&&fixture.fatigue()==fatigue
+                        &&!fixture.cooldown(ability.id())&&PowerRuntime.liveOwnedSummons(fixture.hunter).isEmpty(),
+                "The premature NPC deployment spends no fatigue, cooldown or organism");
+        helper.onEachTick(()->{
+            if(closed[0]||fixture.target.invulnerableTime>10)return;
+            helper.assertTrue(fixture.prepareForAbility(ability)&&PowerEngine.castNpc(fixture.hunter,ability)
+                            &&fixture.fatigue()>fatigue&&!PowerRuntime.liveOwnedSummons(fixture.hunter).isEmpty(),
+                    "The original native window expires by ordinary ticks, then a real paid deployment succeeds");
+            close.run();helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", batch = "huntersgates_monarch_brood_cadence", timeoutTicks = 100)
     public static void paidBroodBitesOnFirstReachAndRetainsItsFullAttackInterval(GameTestHelper helper) {
         var fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());

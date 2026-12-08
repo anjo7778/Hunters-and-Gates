@@ -655,6 +655,12 @@ public final class PowerRuntime {
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||!lease.valid(actor))return false;
         if(!canStartTimed(actor,id))return false;
+        // Native melee cannot contribute while a stronger recent hit still
+        // owns the enemy's immunity window. Wait before committing the paid
+        // short-lived NPC organisms, without changing that native window.
+        if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
+                &&actor instanceof net.solocraft.entity.HunterEntity hunter
+                &&hunter.getTarget()!=null&&hunter.getTarget().invulnerableTime>10)return false;
         boolean roster=MonarchRetainers.source(lease.abilityId());
         int maximum=MonarchTechniques.SHADOW_RETINUE.equals(lease.abilityId())
                 ?MonarchRetainers.admissionCount(actor,spec):Math.min(4,spec.integer("count",1));
@@ -981,14 +987,17 @@ public final class PowerRuntime {
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged")||MonarchRetainers.ranged(pet);
                 if(ranged||pet.distanceToSqr(target)<6){
-                    if(brood)state.broodStrikeReady.put(pet.getUUID(),now+20);
                     pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
                     double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;
                     var assistance=shadow?com.huntersandgates.society.NativeSocietyShadowRetainers.captureAssistance(actor,pet,state.lease,target):null;
                     float damage=PowerEngine.damage(actor,MonarchFormationRules.damage(role,state.spec.number("damage",3)+refinement));
-                    if(state.armyAuthority==null||!state.armyAuthority.strike(pet,target,damage,candidates))
-                        PowerTargets.hit(actor,target,damage,state.spec,state.lease);
+                    boolean struck=state.armyAuthority!=null&&state.armyAuthority.strike(pet,target,damage,candidates);
+                    if(!struck)struck=PowerTargets.hit(actor,target,damage,state.spec,state.lease);
+                    // A refused native hurt never occurred. Retry contact when
+                    // its real immunity/veto permits it; successful strikes
+                    // still have their full per-organism twenty-tick interval.
+                    if(brood&&struck)state.broodStrikeReady.put(pet.getUUID(),now+20);
                     if(assistance!=null)assistance.complete();
                     float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
                     if(actual>0&&state.lease.valid(actor)&&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())

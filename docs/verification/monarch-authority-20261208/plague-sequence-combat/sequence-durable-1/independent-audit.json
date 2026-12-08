@@ -1,0 +1,35 @@
+{
+  "scope": "independent-native-prefix-journal-and-provenance-audit",
+  "source_commit": "98bedadbafcd61def03b961d9fbd1d8d23f5c67f",
+  "fresh_world_run": "4b9bab97-37ab-4acb-b0cb-1089e2381a61",
+  "ordered_paid_outcomes": [
+    {
+      "objective": "colony_takes_hold",
+      "native_cast": "a197a70f-fe29-42fe-8059-a5f0c6177d68",
+      "target": "52dabf6c-0b80-46e6-8b07-b28a1338ec57",
+      "event": "780e5f27-34b1-4cec-9875-1910bc02f767",
+      "payment_tick": 133,
+      "planner_receipt": "a197a70f-fe29-42fe-8059-a5f0c6177d68",
+      "paid_fatigue": 21,
+      "outcome_tick": 180,
+      "ability": "monarch_plague_domain"
+    },
+    {
+      "objective": "brood_converges",
+      "native_cast": "1311ee42-74f2-426f-9ec4-302e38e8044a",
+      "target": "52dabf6c-0b80-46e6-8b07-b28a1338ec57",
+      "event": "3b5ec347-c3a1-4a8e-b493-1af4cd2e4bd2",
+      "payment_tick": 210,
+      "planner_receipt": "1311ee42-74f2-426f-9ec4-302e38e8044a",
+      "paid_fatigue": 21,
+      "outcome_tick": 280,
+      "ability": "monarch_plague_brood"
+    }
+  ],
+  "source_files": 3169,
+  "compiled_files": 3612,
+  "observed_brood_damage": 1.7558594,
+  "partial_earned": false,
+  "complete_earned": false,
+  "status": "pass"
+}

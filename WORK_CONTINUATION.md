@@ -1,19 +1,17 @@
 # Monarch NPC diagnostics — current continuation
 
-Continue `diagnostic/monarch-void-pursuit-viability-20261207` from the [local scheduling and summon-alliance checkpoint](docs/verification/monarch-authority-20261208/local-plague-turn-priority/README.md).
-Final implemented and executed source: `429321441ee87f61b0452b11e65a8e87c17067cb`.
+Continue `diagnostic/monarch-void-pursuit-viability-20261207` from the [paid Plague sequence and native combat evidence](docs/verification/monarch-authority-20261208/plague-sequence-combat/README.md).
+Final executed source: `1291b500e8fd5e8cbdcb30f89164d40681f0d638`.
 
-**116 JVM cases and 16 selected native controls pass. The full Plague prefix still fails; no Partial or Complete Authority was earned.**
+**117 JVM cases and 17 selected native controls pass. One fresh two-objective prefix execution passed an independent audit, but acquisition remains inconsistent and the latest prefix fails. No Partial or Complete Authority was earned.**
 
-The next paid ability of a validated active NPC trial can use a ready native offensive slot without the extra alternation delay. Unrelated custom actions retain ordinary alternation. The one-action fatigue reserve also covers native offense using the donor's exact adjusted cost. Support/emergency behavior, movement, costs, cooldowns, targets, deadlines and proof requirements remain intact.
+The current implementation reserves consecutive paid trial actions, retains the delayed Domain seed and Brood target intent, and protects authenticated live summons from dungeon purity cleanup. Native allied protection remains covered by the actual donor damage test with enemy and copied-tag controls. Brood's authored base damage is now 12 (was 2.5) and health 64 (was 16), for normal players and NPCs. Finite count/lifetime/cooldown, native costs, ordinary enemy damage and proof rules remain active.
 
-Native targeting and skill damage now exclude an allied owner's authenticated live summon. The new native regression proves allied protection, enemy damage and rejection of copied tags through the real donor damage method. Tags alone provide no protection. An earlier native repeat recorded two paid Brood spiders being killed by another native Hunter in the spawn tick; that attacker's saved alliance was not retained.
+`sequence-durable-1` at `98bedadb` paid Domain at 133 (colony 180) and Brood at 210 (same-target hit 280, actual paired damage 1.7558594). Its native XML, manifest, fresh marker, saved journal and separate audit all pass. A fresh repeat failed before Domain while native taunt/movement consumed capacity. The controlled fixture now tries bounded supported routes to up to eight eligible original enemies before its first colony, then locks the proven target. At `26ad241`, one run paid both actions quickly but a Last Experiment's ground hazard killed the 64-health bodies by tick 170; its repeat exhausted capacity before Domain. All failures are preserved.
 
-Final prefix: Manifestation paid at 148, Domain at 175 and 537, qualifying colony at 540. The second Domain left fatigue 95, insufficient for the 21-cost Brood. The attempt expired at 757. Earlier source `b8deb364` did pay Brood at 152 after a tick-140 colony, but both summons died before contributing a hit. All original failures and differing worlds are retained in the evidence bundle.
+Next: resolve consistent acquisition under native support/resource pressure and geometry/counterplay without weakening proof or inventing payments. The full boss defeat and terminal award remain unexercised because this diagnostic deliberately ends after its two combat objectives. The old trace's nominal Brood value was hardcoded until the final diagnostic correction; use actual event damage and paired health changes in historical logs. Final nominal values read the catalogue.
 
-Next: investigate short-sequence resource lookahead and real Brood combat under unchanged earning rules. The final guard still needs full-prefix observation with newly paid Brood. Native support spending, movement, legitimate target selection and original encounter tracking remain relevant. Do not describe controlled checks as autonomous earning, or a failed prefix as acceptance.
-
-Full trials, player Authority, Complete spread, all nine identities, Void revalidation, rendered evidence and balance remain open. No main merge, release, installed-pack activation or user-save changes are authorized. The Food/Credits and Phase records below are inherited history.
+Full Partial/Complete earning, player Authority, Complete spread, all nine identities, Void revalidation, rendering and broader balance remain open. These are controlled local observations with supplied earlier prerequisites and survival/navigation assistance, not autonomous earning or installed-pack/CI acceptance. Keep PR #318 draft and unmerged. No release, installed-pack activation or user-save changes are authorized. The Food/Credits and Phase records below are inherited history.
 
 # Historical Food and Credits integration — alpha.4 candidate
 

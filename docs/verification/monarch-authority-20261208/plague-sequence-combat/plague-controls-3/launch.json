@@ -1,0 +1,22 @@
+{
+  "source": "b3c68b87352127c5499918908ab6e082680adbff",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "(?:nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce|failedFamilyRangeAndExhaustionChecksDoNotCharge|nativeNeutralityProtectsPlayersHuntersAndPassiveBystanders|inactiveStagingAndNoAiHuntersCannotCast|nativeSkillsRespectAuthenticatedAlliedSummons|ordinaryCustomActionsStillYieldToNativeSkills|selectionDoesNotStarveBeamBehindTheFirstCheapAbility|tacticalPowerSelectionConservesNativeFatigueAgainstWoundedEnemy|kineticRequiresAConfirmedNativeGuardSource|nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration|nativeTrackingCleanupCannotInvalidateANewerActorSession|paidPlagueSeedsTheNativeTargetBeforeCloserEligibleEnemies|paidPlagueNeedsAnEligibleSeedAndSpreadsThroughLaterGenerations|nativeCleanseBreaksPlagueBeforeItsNextPulse|briefHeatAndExitBreakBothCarriersBeforeTheirNextPulse|paidPlagueEarnsRecoveryEvidenceButCannotReseedBeforeLearning|learnedRecoveryReseedsOneFreshCarrierAfterExtinction)",
+  "started": "2026-12-08T18:18:08.784735+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-08T18:19:41.937550+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

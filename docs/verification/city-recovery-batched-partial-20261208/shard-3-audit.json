@@ -1,0 +1,199 @@
+{
+  "shard": 3,
+  "artifact_id": 16194754320,
+  "artifact_name": "city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470",
+  "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+  "errors": [],
+  "cases": [
+    {
+      "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:40:12.361099896Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-3/destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/result.json",
+          "bytes": 196,
+          "sha256": "370a7884fe4ca74494e64b9d30687f1da7b7b53785b77f85090e113ff5ead5a3"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-3/destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/gametest-results.xml",
+          "bytes": 285,
+          "sha256": "6e0c174629d6851d66e992173fbeda541ac9cda1a584dd8c15242c0166430132"
+        },
+        "native.log": {
+          "file": "extracted/shard-3/destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/native.log",
+          "bytes": 129838,
+          "sha256": "128af48781ec4627cf17906698b26af0cc23e758ea58d20574747a6c4a62c8ba"
+        }
+      },
+      "audit_passed": true
+    },
+    {
+      "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:40:56.020290012Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-3/civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/result.json",
+          "bytes": 191,
+          "sha256": "2ebff94020c4bcfb9248f5a9d9bfe21b58aae5bcd64564e19d81bf9a2bcfe2aa"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-3/civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/gametest-results.xml",
+          "bytes": 280,
+          "sha256": "7d19dd5d87e77ad891ab4399cc69afd01a5d367cf5d1356ea4717a719ccf132d"
+        },
+        "native.log": {
+          "file": "extracted/shard-3/civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/native.log",
+          "bytes": 64548,
+          "sha256": "ed82541cd349d905225a7881d05368f0c67526e46474f96d469268e5daedaa53"
+        }
+      },
+      "audit_passed": true
+    },
+    {
+      "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:41:36.499178369Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-3/finitepublicretailwoodproducesoneemergencyreservebarrel/result.json",
+          "bytes": 186,
+          "sha256": "194edf73b394e6a811603eaee9871f30f6a2f2919d4cd72ac77bb3e4a0128671"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-3/finitepublicretailwoodproducesoneemergencyreservebarrel/gametest-results.xml",
+          "bytes": 275,
+          "sha256": "80c8c779b8525d14161880eeccd737df1edb0ca66777e0454e3763a300fda50e"
+        },
+        "native.log": {
+          "file": "extracted/shard-3/finitepublicretailwoodproducesoneemergencyreservebarrel/native.log",
+          "bytes": 64538,
+          "sha256": "26edd79754f60e0d93a97e2fbe385cc86bd6984ae11501eb775e15e657bb43b3"
+        }
+      },
+      "audit_passed": true
+    },
+    {
+      "case": "freshtimbercourtyardpreservesoldnativepolicies",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "freshtimbercourtyardpreservesoldnativepolicies",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:42:16.767306408Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-3/freshtimbercourtyardpreservesoldnativepolicies/result.json",
+          "bytes": 177,
+          "sha256": "4dc095b3154ee1b30fc30018d54266e3d2456738725a8c6bc95d43928169d1a2"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-3/freshtimbercourtyardpreservesoldnativepolicies/gametest-results.xml",
+          "bytes": 266,
+          "sha256": "7c03d83aa0a3ec081d4b8d06950ae98ae48fcf4f0da67230be5fa0526310b426"
+        },
+        "native.log": {
+          "file": "extracted/shard-3/freshtimbercourtyardpreservesoldnativepolicies/native.log",
+          "bytes": 64626,
+          "sha256": "92ef3ce92204208fba3e8eadef9b426e14095e32e5b5160784ec595e394a6370"
+        }
+      },
+      "audit_passed": true
+    }
+  ],
+  "job_id": 147637151746,
+  "job_conclusion": "success",
+  "zip": {
+    "file": "original-zips/city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+    "bytes": 139294,
+    "sha256": "c0fd670fdf63d23863cdba09c9784c04c36f66b31bc6e749a00f278c9951936f",
+    "api_digest_verified": true
+  },
+  "summary_file": {
+    "file": "extracted/shard-3/summary.json",
+    "sha256": "cffc2907cc74a553d8a61df8221867e185b90f56afc12af1df89dbba7145cd45"
+  },
+  "audit_passed": true,
+  "fresh_world_basis": "The exact-source job runs the unchanged CI-only runner: absent original world/evidence/archive checks precede each process, and that world is renamed into the unique shard/case archive before a passing result is recorded. Every case has separate retained startup/result/XML/logs. World region files are not included in these artifacts."
+}

@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "id": 16194754320,
+    "name": "city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470",
+    "size_in_bytes": 139294,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16194754320",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16194754320/zip",
+    "expired": false,
+    "created_at": "2026-12-08T17:42:32Z",
+    "expires_at": "2026-12-22T17:42:31Z",
+    "updated_at": "2026-12-08T17:42:32Z",
+    "digest": "sha256:c0fd670fdf63d23863cdba09c9784c04c36f66b31bc6e749a00f278c9951936f",
+    "workflow_run": {
+      "id": 48111412719,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "review/city-recovery-regional-leather-20261207",
+      "head_sha": "81679334eaf1d4c98d56b022017c26df95b47470"
+    }
+  },
+  "job": {
+    "id": 147637151746,
+    "name": "recovery-batch (3)",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48111412719,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify exact source and runner contract",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare pinned full-pack dependencies once for this worker",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run exact native cases in separate disposable worlds",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Retain individual source-bound native diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "zip": "original-zips/city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+  "zip_sha256": "c0fd670fdf63d23863cdba09c9784c04c36f66b31bc6e749a00f278c9951936f",
+  "downloaded_original_path": "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/batched-ci/original-zips/city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470.zip"
+}

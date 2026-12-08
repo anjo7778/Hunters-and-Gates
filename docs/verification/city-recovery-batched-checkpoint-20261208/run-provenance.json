@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "run_id": 48111412719,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48111412719",
+  "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+  "source_tree": "7ba63e7eb2156229bab58baa10f1435527772518",
+  "event": "push",
+  "workflow": ".github/workflows/city-recovery-batched-validation.yml",
+  "scope": "Independent per-case world validation. No result is accepted until original job/artifact/XML/log checks pass.",
+  "observed_start": "2026-12-08T16:52:52Z"
+}

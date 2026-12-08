@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "run_id": 48111412719,
+  "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+  "source_tree": "7ba63e7eb2156229bab58baa10f1435527772518",
+  "required_shards": 13,
+  "required_cases": 51,
+  "audited_shards": 7,
+  "observed_cases": 28,
+  "passing_audited_cases": 28,
+  "missing_shards": [
+    4,
+    5,
+    7,
+    8,
+    12,
+    13
+  ],
+  "missing_cases": [
+    "timberreserveplantsonerealseedandwaitsfornativegrowth",
+    "timberreserverequiresactualtoolcapandelapsedattendance",
+    "timberreservemanufacturesoneactualreplacementaxe",
+    "publicirontransfersunlockonefinitetimbertool",
+    "supersededtimberironreturnstooriginalpublicstock",
+    "finishedgovernmentreservewinsoverretailrecipe",
+    "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+    "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+    "emergencyintakebuysonlyfinalmissingrecipeingredient",
+    "ordinaryintakebuysonlymissingfurnacecobblestone",
+    "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+    "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+    "reserveironreceiptsurvivesunrelatednativenotification",
+    "reserverecoveryrejectsforeignnativecontainermetadata",
+    "workshoprepairrejectsforeignnativesupplymetadata",
+    "publicseeddeliveryunlocksonenativetimberplanting",
+    "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+    "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+    "regionaloreandcoalrequirecompletenativetoolbootstrap",
+    "regionalpaperandbooksuseactualfinitelecterningredients",
+    "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+    "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+    "regionalleatherfreightprefersonlydeliverablefinishedstock"
+  ],
+  "duplicate_cases": {},
+  "errors": [],
+  "complete": false,
+  "overall_workflow": {
+    "status": "queued",
+    "conclusion": null,
+    "head_sha": "81679334eaf1d4c98d56b022017c26df95b47470",
+    "id": 48111412719,
+    "run_attempt": 1
+  },
+  "shards": [
+    {
+      "shard": 1,
+      "artifact_id": 16194067226,
+      "audit_passed": true,
+      "case_count": 4
+    },
+    {
+      "shard": 2,
+      "artifact_id": 16190079588,
+      "audit_passed": true,
+      "case_count": 4
+    },
+    {
+      "shard": 3,
+      "artifact_id": 16194754320,
+      "audit_passed": true,
+      "case_count": 4
+    },
+    {
+      "shard": 6,
+      "artifact_id": 16194483350,
+      "audit_passed": true,
+      "case_count": 4
+    },
+    {
+      "shard": 9,
+      "artifact_id": 16195798495,
+      "audit_passed": true,
+      "case_count": 4
+    },
+    {
+      "shard": 10,
+      "artifact_id": 16193178811,
+      "audit_passed": true,
+      "case_count": 4
+    },
+    {
+      "shard": 11,
+      "artifact_id": 16193243466,
+      "audit_passed": true,
+      "case_count": 4
+    }
+  ],
+  "qualification_scope": "The required component matrix only. This does not prove generated-city disaster recovery, all physical transport, sustained replenishment, independent crash/restart durability, or combined food/native-locker integration."
+}

@@ -1,0 +1,79 @@
+{
+  "1": [
+    "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+    "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+    "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+    "overlappingdamageretainsonependingclaimandallowslaterdamage"
+  ],
+  "2": [
+    "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+    "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+    "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+    "destroyedworkshopreservoircraftsitsowndryreplacement"
+  ],
+  "3": [
+    "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+    "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+    "finitepublicretailwoodproducesoneemergencyreservebarrel",
+    "freshtimbercourtyardpreservesoldnativepolicies"
+  ],
+  "4": [
+    "timberreserveplantsonerealseedandwaitsfornativegrowth",
+    "timberreserverequiresactualtoolcapandelapsedattendance",
+    "timberreservemanufacturesoneactualreplacementaxe",
+    "publicirontransfersunlockonefinitetimbertool"
+  ],
+  "5": [
+    "supersededtimberironreturnstooriginalpublicstock",
+    "finishedgovernmentreservewinsoverretailrecipe",
+    "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+    "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay"
+  ],
+  "6": [
+    "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+    "destroyedterminaliscraftedfromfinitemixednativestock",
+    "destroyedterminalcanprocessfiniteupstreamingredients",
+    "soleengineeryieldsonlyforcompletefinitefurnaceproduction"
+  ],
+  "7": [
+    "emergencyintakebuysonlyfinalmissingrecipeingredient",
+    "ordinaryintakebuysonlymissingfurnacecobblestone",
+    "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+    "originalwaterdemandminesitsmissingironandwaitsfornativecooking"
+  ],
+  "8": [
+    "reserveironreceiptsurvivesunrelatednativenotification",
+    "reserverecoveryrejectsforeignnativecontainermetadata",
+    "workshoprepairrejectsforeignnativesupplymetadata",
+    "publicseeddeliveryunlocksonenativetimberplanting"
+  ],
+  "9": [
+    "supersededtimberseedreturnstooriginalpublicstock",
+    "combinedtimbershortagerequirescompleterealseedandironsupply",
+    "seeddeliveryallowscompletelocalaxerecipe",
+    "municipalfreightdonationunloadsonlymatchingarrivedparcel"
+  ],
+  "10": [
+    "publicfreightfundsonefiniteworkshopreplacement",
+    "cancelledpublicfreightretainsoriginalmaterialandrefund",
+    "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+    "regionalreservecraftsfinitecontributedbenchwithattendedclerk"
+  ],
+  "11": [
+    "regionalfurnacereciperequiresversionedintactnativestation",
+    "regionallecternmanufacturerequirescompletefiniterecipepath",
+    "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+    "regionalforestryplantsrealseedandreusesnativetoolandattendance"
+  ],
+  "12": [
+    "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+    "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+    "regionaloreandcoalrequirecompletenativetoolbootstrap",
+    "regionalpaperandbooksuseactualfinitelecterningredients"
+  ],
+  "13": [
+    "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+    "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+    "regionalleatherfreightprefersonlydeliverablefinishedstock"
+  ]
+}

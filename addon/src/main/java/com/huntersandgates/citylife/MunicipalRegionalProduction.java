@@ -68,6 +68,31 @@ public final class MunicipalRegionalProduction {
         return expected!=null&&expected.is(Blocks.CRAFTING_TABLE)&&level.getBlockState(pos).equals(expected)?pos:null;
     }
 
+    /** A shipment needs actual source leather and an immediately feasible
+     * downstream recipient path. This is stricter than voluntary staged
+     * intake: a public freight charge cannot be justified by simulated
+     * missing leather, wood or cane without real current downstream work. */
+    static int leatherFreightNeed(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before){
+        if(!f.regionalManufacturing()||workpoint(level,f,Items.LECTERN)==null
+                ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.LECTERN,before)!=null)return 0;
+        int needed=MunicipalRepairProduction.regionalBookContributionNeed(level,before,Items.LEATHER);
+        if(needed<1||needed>3)return 0;
+        var projected=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(projected,new ItemStack(Items.LEATHER,needed)))return 0;
+        return lecternPath(level,f,projected)?needed:0;
+    }
+    /** Real finished stock or actual downstream work precedes a paid raw
+     * shipment, including an already viable native smelting plan. */
+    static boolean lecternPath(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock){
+        if(MunicipalRawSupply.count(stock,Items.LECTERN)>0)return true;
+        if(!f.regionalManufacturing()||workpoint(level,f,Items.LECTERN)==null)return false;
+        return MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.LECTERN,stock)!=null
+                ||MunicipalTimberSupply.regionalTaskWithStock(level,f,stock,Items.LECTERN)!=null
+                ||MunicipalRegionalCaneSupply.plan(level,f,stock)!=null
+                ||MunicipalRegionalIronSupply.plan(level,f,stock,Items.LECTERN)!=null
+                ||MunicipalRegionalStoneSupply.oreTask(level,f,stock,Items.LECTERN)!=null;
+    }
+
     /** Only the minimum final missing input for a complete bounded native path. */
     private static int contributionLimit(Item type,Item input){
         if(input==Items.RAW_IRON)return 3;

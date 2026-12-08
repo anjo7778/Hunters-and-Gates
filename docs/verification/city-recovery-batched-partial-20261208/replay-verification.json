@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-08T18:16:21.784098+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/batched-audit-replay-h56qf6ns/record/audit.py",
+    "--root",
+    "/workspace/scratch/9ea4160a4156/recovery-acceptance-20261208/batched-audit-replay-h56qf6ns/record"
+  ],
+  "exit_code": 0,
+  "native_or_gradle_rerun": false,
+  "passing_audited_cases": 28,
+  "complete": false,
+  "original_record_unchanged_by_replay": true,
+  "byte_identical_regenerated_reports": [
+    {
+      "file": "aggregate-audit.json",
+      "sha256": "d443674bc6069f8a54c081538c6eef2ccd2fb2dde1d6b82856efc52a08d967b1"
+    },
+    {
+      "file": "shard-1-audit.json",
+      "sha256": "592b5da9ed7124d6d3407785fb415c77c1b91e5b60d89274fec8d41b86b94cc6"
+    },
+    {
+      "file": "shard-10-audit.json",
+      "sha256": "f268f89f240daded989fc446068863cb5801769d3f4c3ac4299fd1bfa1c1919b"
+    },
+    {
+      "file": "shard-11-audit.json",
+      "sha256": "87ac11f1f89670fbb8bf060fdae2f3b013f97f987d97c8697f2b5464e284bc89"
+    },
+    {
+      "file": "shard-2-audit.json",
+      "sha256": "b5f9a4ac8f47d71834a6c876e24c65c6c524608fb55e28ca8ac65929310278b7"
+    },
+    {
+      "file": "shard-3-audit.json",
+      "sha256": "07cc6e883525c6fb431036bff1d45c0d4432f438a1ed6da9f2dc280897ffc709"
+    },
+    {
+      "file": "shard-6-audit.json",
+      "sha256": "21afc9263c3e9435d2bca4f8f5f2dad204021675ab83700e40ac9a94e28b0366"
+    },
+    {
+      "file": "shard-9-audit.json",
+      "sha256": "beb1f653230d95c6793ee6fb587ba6f864f345c2f9c2dd46483e940cb1bfeacf"
+    }
+  ],
+  "audit_source_sha256": "78e88dab74158f0879c0623644388499f72367b4eb7af65884ad64c7f6db4222"
+}

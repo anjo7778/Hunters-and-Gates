@@ -1,0 +1,199 @@
+{
+  "shard": 1,
+  "artifact_id": 16194067226,
+  "artifact_name": "city-recovery-batched-1-81679334eaf1d4c98d56b022017c26df95b47470",
+  "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+  "errors": [],
+  "cases": [
+    {
+      "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:27:59.032468189Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-1/destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/result.json",
+          "bytes": 198,
+          "sha256": "9bed7866c99f82a73fae0f5683347ee7f866997f99b6eddb5640a1439564b8c0"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-1/destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/gametest-results.xml",
+          "bytes": 287,
+          "sha256": "b3b44ef903f06c95c075866595d38cb8e11d5c2908e4bc81041b31ad52547ad3"
+        },
+        "native.log": {
+          "file": "extracted/shard-1/destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/native.log",
+          "bytes": 129339,
+          "sha256": "8deb1ec21d46c6322aff56e2f76d00fa344c54d0e74b62aabb4a8929c9e5a900"
+        }
+      },
+      "audit_passed": true
+    },
+    {
+      "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:28:44.137424529Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-1/orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/result.json",
+          "bytes": 192,
+          "sha256": "ea6843a2cae61971531c346cdddef62f6c23ab4da1c8efc536c86c21dfbf34fd"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-1/orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/gametest-results.xml",
+          "bytes": 280,
+          "sha256": "5c5829bff1a76e1492edd2d047610e00226b55d1a1045041ec28dea138b63bd9"
+        },
+        "native.log": {
+          "file": "extracted/shard-1/orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/native.log",
+          "bytes": 64959,
+          "sha256": "2881e1f82281145bb0e0bab13f96b10937e047e467fd781558cf00deac1da32e"
+        }
+      },
+      "audit_passed": true
+    },
+    {
+      "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:29:29.025264655Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-1/donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/result.json",
+          "bytes": 194,
+          "sha256": "a814e2a51abfa0147a5ca6edaf6418e8d002dd7a852c68fdee4b2e000707a356"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-1/donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/gametest-results.xml",
+          "bytes": 283,
+          "sha256": "01543ddfd4707f04442cf4165288cfaccbfb0d19b91145bb691e60079dde041f"
+        },
+        "native.log": {
+          "file": "extracted/shard-1/donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/native.log",
+          "bytes": 65024,
+          "sha256": "36687a1b02212f1f0871dd37e13b1a537e0b78f985eec3c630fd2a25269b7c11"
+        }
+      },
+      "audit_passed": true
+    },
+    {
+      "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "errors": [],
+      "result": {
+        "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+        "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+        "passed": true,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "xml_cases": 1,
+      "xml_failures": [],
+      "native_log_observations": {
+        "world_chunks_saved": true,
+        "chunk_save_precedes_shutdown": true,
+        "all_dimensions_saved": true,
+        "native_server_shutdown": true,
+        "gradle_success": true,
+        "one_required_native_test_passed": true,
+        "one_native_case_completed": true
+      },
+      "xml_timestamps": [
+        "2026-12-08T17:30:14.037225145Z"
+      ],
+      "files": {
+        "result.json": {
+          "file": "extracted/shard-1/overlappingdamageretainsonependingclaimandallowslaterdamage/result.json",
+          "bytes": 190,
+          "sha256": "4df62e095bc68e049660b6ef9b994b9a725b09b82f90b21ecce774c0438c2e58"
+        },
+        "gametest-results.xml": {
+          "file": "extracted/shard-1/overlappingdamageretainsonependingclaimandallowslaterdamage/gametest-results.xml",
+          "bytes": 278,
+          "sha256": "47bca6868d8aca8dd042d0a56e5b44dc3b8d2f459de032623c944a823ace926e"
+        },
+        "native.log": {
+          "file": "extracted/shard-1/overlappingdamageretainsonependingclaimandallowslaterdamage/native.log",
+          "bytes": 64597,
+          "sha256": "9226c20c6a20d21f5365a89be31a1d03b64e9c289035c0b1d27cfc285e66502d"
+        }
+      },
+      "audit_passed": true
+    }
+  ],
+  "job_id": 147637151656,
+  "job_conclusion": "success",
+  "zip": {
+    "file": "original-zips/city-recovery-batched-1-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+    "bytes": 140204,
+    "sha256": "f28d354dbf62d4f4ad0c70f497d7141ce6180f6015d89f73d1f1f1ed8fa40622",
+    "api_digest_verified": true
+  },
+  "summary_file": {
+    "file": "extracted/shard-1/summary.json",
+    "sha256": "28b9f815921ddd5e6e654a8e5e0dcf55bb5074d2ac37ab88dafb290e371f7a4b"
+  },
+  "audit_passed": true,
+  "fresh_world_basis": "The exact-source job runs the unchanged CI-only runner: absent original world/evidence/archive checks precede each process, and that world is renamed into the unique shard/case archive before a passing result is recorded. Every case has separate retained startup/result/XML/logs. World region files are not included in these artifacts."
+}

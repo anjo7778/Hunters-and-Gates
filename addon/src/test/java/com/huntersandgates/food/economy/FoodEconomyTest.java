@@ -134,8 +134,11 @@ class FoodEconomyTest {
         assertNull(e.requestCitySupply("warehouse",destination,position,mc("bread"),5,price-1));
         assertNull(e.requestCitySupply("warehouse",destination,position,mc("bread"),9,price));
         assertEquals(before,e.toJson());
+        var expected=new CitySupplyManifest(1,"warehouse",destination,mc("bread"),5,price,position);
+        assertEquals(CitySupplyRecovery.Source.NOT_RESERVED,e.citySupplyEvidence(expected));
         var manifest=e.requestCitySupply("warehouse",destination,position,mc("bread"),5,price);
-        assertNotNull(manifest);assertEquals(price,manifest.payment());
+        assertNotNull(manifest);assertEquals(expected,manifest);assertEquals(price,manifest.payment());
+        assertEquals(CitySupplyRecovery.Source.RESERVED,e.citySupplyEvidence(manifest));
         assertEquals(5,e.business("warehouse").stock().get(mc("bread")));
         assertEquals(10,e.totalCommodity(mc("bread")));assertEquals(money,e.totalMoney());
         assertEquals(0,e.shipments().getFirst().escrow());
@@ -162,6 +165,8 @@ class FoodEconomyTest {
         arrive.set(true);e.tick(due+1,128,cityGate);
         assertEquals(manifest,e.readyCitySupply(manifest.shipmentId()));
         e=FoodEconomy.fromJson(e.toJson());
+        assertEquals(CitySupplyRecovery.Source.READY,e.citySupplyEvidence(manifest));
+        assertTrue(e.canAcknowledgeCitySupply(manifest));
         long beforeCredit=e.business("warehouse").balance(),balance=e.totalMoney();
         var changed=new CitySupplyManifest(manifest.sequence(),manifest.source(),manifest.destination(),manifest.commodity(),manifest.quantity(),price+1,position);
         assertFalse(e.acknowledgeDurableCitySupply(changed));
@@ -170,7 +175,15 @@ class FoodEconomyTest {
         assertEquals(balance+price,e.totalMoney());assertEquals(5,e.totalCommodity(mc("bread")));
         assertTrue(e.shipments().isEmpty());assertEquals(1,e.completedDeliveries());
         e=FoodEconomy.fromJson(e.toJson());before=e.toJson();
+        assertEquals(CitySupplyRecovery.Source.RETIRED,e.citySupplyEvidence(manifest));
+        assertEquals(CitySupplyRecovery.Source.CONFLICT,e.citySupplyEvidence(changed));
         assertFalse(e.acknowledgeDurableCitySupply(manifest));assertEquals(before,e.toJson());
+        // Missing cargo without its exact paid acknowledgement is not completion.
+        var missing=before.deepCopy();missing.remove("citySupplyAcknowledgements");
+        assertEquals(CitySupplyRecovery.Source.CONFLICT,FoodEconomy.fromJson(missing).citySupplyEvidence(manifest));
+        var malformed=before.deepCopy();
+        malformed.getAsJsonObject("citySupplyAcknowledgements").getAsJsonObject(destination).addProperty("payment",price+1);
+        assertThrows(IllegalArgumentException.class,()->FoodEconomy.fromJson(malformed));
     }
     @Test void citySupplyRejectsMalformedExternalManifestAfterSave(){
         FoodEconomy e=new FoodEconomy();e.addBusiness("warehouse",BusinessKind.WAREHOUSE,"Warehouse",POS,100,128,0);

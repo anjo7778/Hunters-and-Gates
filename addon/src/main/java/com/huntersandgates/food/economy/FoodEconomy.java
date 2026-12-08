@@ -26,6 +26,7 @@ public final class FoodEconomy {
     public static final int MAX_BUSINESSES = 128;
     public static final int MAX_CITIZENS = 4096;
     public static final int MAX_SHIPMENTS = 512;
+    private static final int MAX_CITY_SUPPLY_DESTINATIONS = 1024;
     public static final int MAX_ORDERS = 512;
     public static final long MAX_BALANCE = 1_000_000_000_000_000L;
     private static final long WORK_INTERVAL = 100;
@@ -122,6 +123,9 @@ public final class FoodEconomy {
     private final Map<String, Business> businesses = new LinkedHashMap<>();
     private final Map<UUID, Citizen> citizens = new LinkedHashMap<>();
     private final Map<String, Shipment> shipments = new LinkedHashMap<>();
+    // Latest exact paid source receipt per city destination. Never evict a
+    // receipt to make room: replay protection must survive world reopening.
+    private final Map<String, CitySupplyManifest> citySupplyAcknowledgements = new LinkedHashMap<>();
     private final Map<String, Order> orders = new LinkedHashMap<>();
 
     private static final class Business {
@@ -327,6 +331,10 @@ public final class FoodEconomy {
         return b!=null&&(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER);
     }
 
+    private long citySupplyDestinations(){
+        return citySupplyAcknowledgements.size()+shipments.values().stream()
+                .filter(s->s.citySupply!=null&&!citySupplyAcknowledgements.containsKey(s.to)).count();
+    }
     /** Reserve actual source stock in the original shipment registry. Trusted
      * server integration must preflight the mapped city destination and funds.
      * The source owns the cargo until a durably saved city receipt is confirmed.
@@ -339,6 +347,7 @@ public final class FoodEconomy {
                 ||!cityFood(item)||!itemAvailable(item)||quantity<1||quantity>8||maxPayment<0
                 ||shipmentSequence==Long.MAX_VALUE||shipments.size()>=MAX_SHIPMENTS
                 ||now>Long.MAX_VALUE-1_000_000_000L
+                ||!citySupplyAcknowledgements.containsKey(destination)&&citySupplyDestinations()>=MAX_CITY_SUPPLY_DESTINATIONS
                 ||shipments.values().stream().anyMatch(s->s.citySupply!=null&&s.to.equals(destination)))return null;
         if(count(source.stock,item)-reserve(source,item)<quantity)return null;
         long payment=(long)foods.get(item).wholesalePrice()*quantity;
@@ -361,17 +370,42 @@ public final class FoodEconomy {
         return s!=null&&s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT?s.citySupply:null;
     }
 
+    /** Exact evidence from this ledger instance only. A caller may use the
+     * result as saved evidence only after independently decoding its healthy
+     * primary checkpoint. Missing older shipment IDs are NOT paid receipts. */
+    public CitySupplyRecovery.Source citySupplyEvidence(CitySupplyManifest manifest){
+        if(manifest==null)return CitySupplyRecovery.Source.CONFLICT;
+        var source=businesses.get(manifest.source());
+        var food=foods.get(manifest.commodity());
+        if(!citySupplier(source)||food==null||manifest.payment()!=(long)food.wholesalePrice()*manifest.quantity()
+                ||!source.position.dimension().equals(manifest.position().dimension()))return CitySupplyRecovery.Source.CONFLICT;
+        var acknowledged=citySupplyAcknowledgements.get(manifest.destination());
+        Shipment shipment=shipments.get(manifest.shipmentId());
+        if(shipment!=null){
+            if(!manifest.equals(shipment.citySupply)||acknowledged!=null&&acknowledged.sequence()>=manifest.sequence())
+                return CitySupplyRecovery.Source.CONFLICT;
+            return shipment.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT
+                    ?CitySupplyRecovery.Source.READY:CitySupplyRecovery.Source.RESERVED;
+        }
+        if(acknowledged!=null&&acknowledged.sequence()>=manifest.sequence())
+            return acknowledged.equals(manifest)?CitySupplyRecovery.Source.RETIRED:CitySupplyRecovery.Source.CONFLICT;
+        return manifest.sequence()>shipmentSequence?CitySupplyRecovery.Source.NOT_RESERVED:CitySupplyRecovery.Source.CONFLICT;
+    }
+    public boolean canAcknowledgeCitySupply(CitySupplyManifest receipt){
+        if(receipt==null||citySupplyEvidence(receipt)!=CitySupplyRecovery.Source.READY||deliveryCount==Long.MAX_VALUE)return false;
+        Business source=businesses.get(receipt.source());
+        return source.balance<=MAX_BALANCE-receipt.payment();
+    }
     /** Source acknowledgement: caller MUST verify the exact matching city
      * receipt was durably persisted, with the preceding source reservation
      * durable first. This domain method cannot establish cross-file durability.
      * A missing, premature, changed or already consumed manifest cannot pay. */
     public boolean acknowledgeDurableCitySupply(CitySupplyManifest receipt){
-        if(receipt==null)return false;
+        if(!canAcknowledgeCitySupply(receipt))return false;
         Shipment s=shipments.get(receipt.shipmentId());
-        if(s==null||s.status!=ShipmentStatus.WAITING_FOR_CITY_RECEIPT||!receipt.equals(s.citySupply)||deliveryCount==Long.MAX_VALUE)return false;
         Business source=businesses.get(s.from);
-        if(source==null||source.balance>MAX_BALANCE-receipt.payment())return false;
-        source.balance+=receipt.payment();shipments.remove(s.id);deliveryCount++;
+        source.balance+=receipt.payment();citySupplyAcknowledgements.put(receipt.destination(),receipt);
+        shipments.remove(s.id);deliveryCount++;
         Citizen courier=citizens.get(s.courier);
         if(courier!=null&&courier.available){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
         return true;
@@ -788,7 +822,11 @@ public final class FoodEconomy {
         for(Order o:orders.values())if(o.item.equals(item))result++;
         return result;
     }
-    public JsonObject toJson(){return GSON.toJsonTree(this).getAsJsonObject();}
+    public JsonObject toJson(){
+        var json=GSON.toJsonTree(this).getAsJsonObject();
+        if(citySupplyAcknowledgements.isEmpty())json.remove("citySupplyAcknowledgements");
+        return json;
+    }
     public static FoodEconomy fromJson(JsonObject json){
         if(json==null||!json.has("schema")||!json.get("schema").isJsonPrimitive()
                 ||!json.get("schema").getAsString().equals(Integer.toString(SCHEMA)))
@@ -797,6 +835,8 @@ public final class FoodEconomy {
                 "deliveryCount","purchaseCount","mealCount","districts","foods","recipes","menuOverrides",
                 "consumptionRemainders","unavailableNamespaces","businesses","citizens","shipments","orders"))
             if(!json.has(required)||json.get(required).isJsonNull())throw new IllegalArgumentException("Missing food save field: "+required);
+        if(json.has("citySupplyAcknowledgements")&&!json.get("citySupplyAcknowledgements").isJsonObject())
+            throw new IllegalArgumentException("Invalid city supply acknowledgement map");
         if(!json.get("citizens").isJsonObject())throw new IllegalArgumentException("Invalid citizen save map");
         for(var row:json.getAsJsonObject("citizens").entrySet()){
             if(!row.getValue().isJsonObject())throw new IllegalArgumentException("Invalid citizen save row");
@@ -812,7 +852,9 @@ public final class FoodEconomy {
                 ||productionCount<0||deliveryCount<0||purchaseCount<0||mealCount<0||districts==null||districts.size()>MAX_BUSINESSES
                 ||foods==null||foods.size()>2048||recipes==null||recipes.size()>4096||menuOverrides==null||businesses==null
                 ||businesses.size()>MAX_BUSINESSES||citizens==null||citizens.size()>MAX_CITIZENS||shipments==null||shipments.size()>MAX_SHIPMENTS
-                ||orders==null||orders.size()>MAX_ORDERS||consumptionRemainders==null||consumptionRemainders.size()>2048
+                ||orders==null||orders.size()>MAX_ORDERS||citySupplyAcknowledgements==null
+                ||citySupplyAcknowledgements.size()>MAX_CITY_SUPPLY_DESTINATIONS
+                ||consumptionRemainders==null||consumptionRemainders.size()>2048
                 ||unavailableNamespaces==null||unavailableNamespaces.size()>512)throw new IllegalArgumentException("Invalid food save bounds");
         for(String namespace:unavailableNamespaces)if(namespace==null||!namespace.matches("[a-z0-9_.-]{1,100}")
                 ||namespace.equals("minecraft")||namespace.equals("huntersgates"))throw new IllegalArgumentException("Invalid unavailable namespace");
@@ -846,6 +888,17 @@ public final class FoodEconomy {
                     ||c.employer!=null&&!assigned.contains(c.id)||c.targetBusiness!=null&&!businesses.containsKey(c.targetBusiness))throw new IllegalArgumentException("Invalid citizen");
             checkLabel(c.name,120);checkBalance(c.balance);validateStock(c.pantry,4096);
         }
+        var acknowledgedSequences=new LinkedHashSet<Long>();
+        for(var entry:citySupplyAcknowledgements.entrySet()){
+            var receipt=entry.getValue();
+            if(receipt==null||!entry.getKey().equals(receipt.destination())||businesses.containsKey(receipt.destination())
+                    ||!acknowledgedSequences.add(receipt.sequence())||receipt.sequence()>shipmentSequence
+                    ||shipments.containsKey(receipt.shipmentId())||!citySupplier(businesses.get(receipt.source()))
+                    ||!businesses.get(receipt.source()).position.dimension().equals(receipt.position().dimension())
+                    ||receipt.payment()!=(long)requireFood(receipt.commodity()).wholesalePrice()*receipt.quantity())
+                throw new IllegalArgumentException("Invalid paid city supply acknowledgement");
+        }
+        if(citySupplyAcknowledgements.size()>deliveryCount)throw new IllegalArgumentException("Missing completed delivery count");
         var drivers=new LinkedHashSet<UUID>();
         var cityDestinations=new LinkedHashSet<String>();
         for(var entry:shipments.entrySet()){
@@ -859,7 +912,9 @@ public final class FoodEconomy {
                     throw new IllegalArgumentException("Invalid internal shipment");
             }else{
                 var manifest=s.citySupply;var source=businesses.get(s.from);
+                var acknowledged=citySupplyAcknowledgements.get(s.to);
                 if(!citySupplier(source)||businesses.containsKey(s.to)||!cityDestinations.add(s.to)
+                        ||acknowledged!=null&&acknowledged.sequence()>=manifest.sequence()
                         ||!manifest.shipmentId().equals(s.id)||!manifest.source().equals(s.from)||!manifest.destination().equals(s.to)
                         ||!manifest.commodity().equals(s.item)||manifest.quantity()!=s.quantity||s.escrow!=0
                         ||manifest.payment()!=(long)food.wholesalePrice()*s.quantity||!source.position.dimension().equals(manifest.position().dimension())
@@ -871,6 +926,7 @@ public final class FoodEconomy {
             if(!validGeneratedId(s.id,"shipment:",shipmentSequence))throw new IllegalArgumentException("Shipment counter would reuse an owned ID");
             if(businesses.get(s.from).workers.stream().noneMatch(e->e.id.equals(s.courier)&&e.role==WorkerRole.DRIVER))throw new IllegalArgumentException("Shipment has no driver");
         }
+        if(citySupplyDestinations()>MAX_CITY_SUPPLY_DESTINATIONS)throw new IllegalArgumentException("Too many city supply destinations");
         var seats=new LinkedHashSet<String>();var diners=new LinkedHashSet<UUID>();
         for(var entry:orders.entrySet()){
             Order o=entry.getValue();Business b=o==null?null:businesses.get(o.business);

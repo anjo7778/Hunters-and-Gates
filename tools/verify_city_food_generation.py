@@ -6,6 +6,7 @@ regional freight, restaurant purchases, courier arrival or full Citylife.
 from pathlib import Path
 from uuid import UUID
 import argparse
+import hashlib
 import json
 import re
 from verify_city_construction_native import verify as construction
@@ -41,7 +42,8 @@ def observation(data):
             'Complete Food observation requires all nineteen distinct premises')
     workers = set()
     for p in premises:
-        require(set(p) == {'id', 'kind', 'counter', 'workers'} and p['id'] == 'food/' + row['district'] + '/' + p['kind'].lower(),
+        original_id = str(UUID(bytes=hashlib.md5((row['district'] + ':' + p['kind']).encode('utf-8')).digest(), version=3))
+        require(set(p) == {'id', 'kind', 'counter', 'workers'} and p['id'] == original_id,
                 'Food business identity differs from its original district')
         require(type(p['counter']) is list and len(p['counter']) == 3 and all(type(n) is int for n in p['counter'])
                 and abs(p['counter'][0]) <= 2_000_000 and abs(p['counter'][2]) <= 2_000_000 and -64 <= p['counter'][1] <= 319,

@@ -289,7 +289,7 @@ class CityProviderReleaseTests(unittest.TestCase):
                 path.write_bytes((packages.ROOT/name).read_bytes())
             def git(*args):
                 return subprocess.check_output(["git","-C",str(root),*args],stderr=subprocess.DEVNULL,text=True).strip()
-            git("init");git("add",".")
+            git("init");git("config","core.autocrlf","false");git("config","core.longpaths","true");git("add",".")
             git("-c","user.name=Release policy test","-c","user.email=release-test@invalid.example","commit","-m","Synthetic source fixture")
             source,tree=git("rev-parse","HEAD"),git("rev-parse","HEAD^{tree}")
             record=deepcopy(self.record);record.update(source_sha=source,source_tree=tree)

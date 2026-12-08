@@ -2,6 +2,9 @@
 
 Inspection contract copied from Hunters-and-Gates commit
 6d28423e8158e6625126a1b5f1edae7b24890316, tools/city_provider_package.py.
+The reviewed stock-provider inventory also includes its creation/planning
+adapters, immutable facility reservations and architecture identity. This
+consumer retains its own closed contract rather than importing pack code.
 Expected provenance is independently pinned in the immutable managed definition,
 not read from the candidate JAR. This module never fetches or executes pack code.
 A valid package is not a native gameplay qualification or release authorization.
@@ -40,15 +43,29 @@ ACCEPTED_ROOT = "addon/src/cityParkingTest/resources/data/huntersgates_city_park
 ACCEPTED_SETTINGS = ACCEPTED_ROOT + "cityworld/world_settings/native_parking.json"
 ACCEPTED_PRESET = ACCEPTED_ROOT + "worldgen/world_preset/native_parking.json"
 CLASSES = frozenset("com/huntersandgates/cityprovider/" + name + ".class"
-                    for name in ("CityWorldProvider", "CityWorldProvider$TellusOrigin"))
+                    for name in ("CityWorldProvider", "CityWorldProvider$TellusOrigin",
+                                 "CityWorldProvider$CreationAdapter", "CityWorldProvider$PlanningAdapter",
+                                 "CityWorldFacilityReservations", "CityArchitectureIdentity"))
 RESOURCES = {name: PACKAGE_ROOT + name for name in (DESCRIPTOR, NOTICE, SETTINGS, PRESET, WORLD_TAG, LANG)}
 RESOURCES[PALETTE] = PROVIDER_ROOT + PALETTE
 FILES = CLASSES | RESOURCES.keys() | {"META-INF/MANIFEST.MF", PROVENANCE}
 SOURCE_INPUTS = frozenset(RESOURCES.values()) | {
     "addon/build.gradle", "addon/gradle.properties", LOCK, "tools/city_provider_package.py",
     "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldProvider.java",
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldFacilityReservations.java",
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityArchitectureIdentity.java",
     "docs/modern-city-overhaul/OPTIONAL_PARKING_PACKAGE.md", ACCEPTED_SETTINGS, ACCEPTED_PRESET,
 }
+# Both shapes are closed and must be selected by the independently pinned
+# definition receipt, never by the candidate archive. The earlier published
+# two-class parking contract remains exact; mixed/partial shapes are rejected.
+LEGACY_CLASSES = frozenset("com/huntersandgates/cityprovider/" + name + ".class"
+                           for name in ("CityWorldProvider", "CityWorldProvider$TellusOrigin"))
+LEGACY_SOURCE_INPUTS = SOURCE_INPUTS - {
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldFacilityReservations.java",
+    "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityArchitectureIdentity.java",
+}
+REVIEWED_INVENTORIES = frozenset(((SOURCE_INPUTS, CLASSES), (LEGACY_SOURCE_INPUTS, LEGACY_CLASSES)))
 MAX_JAR, MAX_EXPANDED, MAX_ENTRY, MAX_ENTRIES = 256 * 1024, 512 * 1024, 128 * 1024, 64
 FIXED_TIME = (1980, 2, 1, 0, 0, 0)  # Gradle's preserveFileTimestamps=false value.
 SHA = re.compile(r"[0-9a-f]{64}\Z")
@@ -162,8 +179,8 @@ def _provenance_contract(value: dict) -> None:
             or source["repository"] != "https://github.com/anjo7778/Hunters-and-Gates"
             or not isinstance(source["revision"], str) or not REVISION.fullmatch(source["revision"])
             or not isinstance(source["tree"], str) or not REVISION.fullmatch(source["tree"])
-            or not isinstance(source["inputs_sha256"], dict) or set(source["inputs_sha256"]) != SOURCE_INPUTS
-            or not isinstance(value["classes_sha256"], dict) or set(value["classes_sha256"]) != CLASSES
+            or not isinstance(source["inputs_sha256"], dict) or not isinstance(value["classes_sha256"], dict)
+            or (frozenset(source["inputs_sha256"]), frozenset(value["classes_sha256"])) not in REVIEWED_INVENTORIES
             or any(not isinstance(v, str) or not SHA.fullmatch(v)
                    for v in [*source["inputs_sha256"].values(), *value["classes_sha256"].values()])):
         raise ValueError("Incomplete provider source/class provenance")
@@ -176,6 +193,8 @@ def _provenance_contract(value: dict) -> None:
 def inspect_provider(data: bytes, expected: dict) -> dict:
     """Inspect bytes against independent clean-source/compiled-output provenance."""
     _provenance_contract(expected)
+    classes = frozenset(expected["classes_sha256"])
+    files = classes | RESOURCES.keys() | {"META-INF/MANIFEST.MF", PROVENANCE}
     if not isinstance(data, bytes) or not 0 < len(data) <= MAX_JAR:
         raise ValueError("Provider archive exceeds its independent 256-KiB bound")
     try:
@@ -188,12 +207,12 @@ def inspect_provider(data: bytes, expected: dict) -> dict:
             entries = jar.infolist(); seen = set(); resources = {}; expanded = 0
             if len(entries) != count or not 0 < count <= MAX_ENTRIES:
                 raise ValueError("Provider ZIP inventory exceeds its bound")
-            parents = {p[:i] for p in FILES for i, c in enumerate(p) if c == "/"}
+            parents = {p[:i] for p in files for i, c in enumerate(p) if c == "/"}
             for entry in entries:
                 directory = entry.is_dir(); name = entry.filename[:-1] if directory else entry.filename
                 mode = stat.S_IFMT(entry.external_attr >> 16)
                 if (entry.orig_filename != entry.filename or name.casefold() in seen
-                        or name not in (parents if directory else FILES)
+                        or name not in (parents if directory else files)
                         or mode not in {0, stat.S_IFDIR if directory else stat.S_IFREG}
                         or entry.flag_bits & ~0x808 or entry.comment or entry.extra or entry.date_time != FIXED_TIME
                         or entry.compress_type not in {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
@@ -206,13 +225,13 @@ def inspect_provider(data: bytes, expected: dict) -> dict:
                     with jar.open(entry) as stream: raw = stream.read(MAX_ENTRY + 1)
                     if len(raw) != entry.file_size: raise ValueError("Provider ZIP entry size mismatch")
                     resources[name] = raw
-            if resources.keys() != FILES: raise ValueError("Provider package has missing files")
+            if resources.keys() != files: raise ValueError("Provider package has missing files")
             if resources["META-INF/MANIFEST.MF"] != b"Manifest-Version: 1.0\r\n\r\n":
                 raise ValueError("Unreviewed provider JAR manifest")
             actual = _json(resources[PROVENANCE]); _provenance_contract(actual)
             if canonical(actual) != canonical(expected): raise ValueError("Provider source, runtime or compiled bytes changed")
             validate_resources(resources)
-            for name in CLASSES:
+            for name in classes:
                 _class_identity(resources[name], name)
                 if digest(resources[name]) != expected["classes_sha256"][name]:
                     raise ValueError("Provider class differs from independently compiled output")
@@ -223,6 +242,6 @@ def inspect_provider(data: bytes, expected: dict) -> dict:
             RuntimeError, NotImplementedError, zlib.error) as error:
         raise ValueError("Invalid provider package") from error
     return {"schema": 1, "status": "package_verified", "scope": SCOPE, "sha256": digest(data), "size": len(data),
-            "source": expected["source"]["revision"], "tree": expected["source"]["tree"], "files": sorted(FILES),
+            "source": expected["source"]["revision"], "tree": expected["source"]["tree"], "files": sorted(files),
             "native_qualified": False, "release_authorized": False}
 

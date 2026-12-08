@@ -48,6 +48,8 @@ class SourceFixture:
         for name in names:
             pack.atomic(root/name, (ROOT/name).read_bytes())
         self.command("init", "-q")
+        self.command("config", "core.autocrlf", "false")
+        self.command("config", "core.longpaths", "true")
         self.command("config", "user.name", "Definition fixture")
         self.command("config", "user.email", "fixture@example.invalid")
         self.commit()

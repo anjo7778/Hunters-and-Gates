@@ -1,6 +1,7 @@
 """Negative evidence-reader controls; synthetic files never qualify native gameplay."""
 from copy import deepcopy
 import json
+import hashlib
 from pathlib import Path
 import sys
 import tempfile
@@ -17,7 +18,8 @@ def observed():
                geometry='a'*64, infrastructure='b'*64, original_owner_bound=True, commissioned=True,
                native_chunks=[[0, 0]], premises=[])
     for index, kind in enumerate(sorted(gate.KINDS)):
-        row['premises'].append(dict(id='food/city_food_0_1/'+kind.lower(), kind=kind, counter=[index, 80, 0],
+        original_id=str(UUID(bytes=hashlib.md5(('city_food_0_1:'+kind).encode()).digest(),version=3))
+        row['premises'].append(dict(id=original_id, kind=kind, counter=[index, 80, 0],
                                     workers=[str(UUID(int=index+1))]))
     return dict(food_district=row, checks=[dict(name='existing_owners_and_final_native_grades_active', infrastructure='b'*64)])
 
@@ -36,6 +38,11 @@ def write_owners(world, row, change=None):
 
 
 class FoodGenerationEvidenceTests(unittest.TestCase):
+    def test_original_java_name_uuid_is_used_instead_of_local_pilot_labels(self):
+        actual=str(UUID(bytes=hashlib.md5(b'city_food_0_0:WAREHOUSE').digest(),version=3))
+        self.assertEqual('f3ac28c6-fc1d-3698-902f-2bd4a1a0aede',actual)
+        data=observed();data['food_district']['premises'][0]['id']='food/city_food_0_1/agricultural_center'
+        with self.assertRaisesRegex(ValueError,'original district'):gate.observation(data)
     def test_all_original_premises_and_owner_bytes_are_required(self):
         data=observed();row=gate.observation(data)
         with tempfile.TemporaryDirectory() as name:

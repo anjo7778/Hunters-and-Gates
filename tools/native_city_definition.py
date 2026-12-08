@@ -27,12 +27,12 @@ import publish_city_provider_release as publication
 REPOSITORY = native.REPOSITORY
 VERSION = native.CORE_VERSION + "-native-city-parking.1"
 STUDIO = {"repository":"anjo7778/Minecraft-Test-Studio", "version":"0.5.5",
-          "revision":"6bb0c14c1042334989d1d7e2de4f4ed07fcc4a55",
-          "tree":"1736a8b5dc2db17dc30b601e405deeafd288718d"}
+          "revision":"f5ba0d115e5a9aa41b4c22b9b17ca6a988ce9eac",
+          "tree":"b6c2c105357f7e550877133872b380f9225e34fc"}
 MIRRORS = {
     "tools/packlib.py":"c763a50d68b1a2dd71f1218f5426f3ef626b86ad2504a14fcf5047866598da43",
     "tools/native_city_profile.py":"c2209ac988e62d327d3f49ed303de9961c92803cc1f1a3812fd68c7f9604b8ad",
-    "tools/city_provider_inspector.py":"83a1696dcfee3e6f97f5410435b68c47e667d9f8f120a80b32d52f8df8ace288",
+    "tools/city_provider_inspector.py":"afd1d64feb1020cf60e2f884d6ae1f5bc325fc66d0e799bd8e9ead65638005b5",
     "tools/patch_automobility.py":"0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
 }
 SOURCE_FILES = ("manifest.json", "pack.lock.json", "addon/dependencies.lock.json", inspector.LOCK)

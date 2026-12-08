@@ -3,8 +3,8 @@
   "upstream": {
     "repository": "anjo7778/Minecraft-Test-Studio",
     "version": "0.5.5",
-    "revision": "6bb0c14c1042334989d1d7e2de4f4ed07fcc4a55",
-    "tree": "1736a8b5dc2db17dc30b601e405deeafd288718d"
+    "revision": "f5ba0d115e5a9aa41b4c22b9b17ca6a988ce9eac",
+    "tree": "b6c2c105357f7e550877133872b380f9225e34fc"
   },
   "files": {
     "tools/packlib.py": {
@@ -21,9 +21,9 @@
     },
     "tools/city_provider_inspector.py": {
       "upstream_path": "city_provider_inspector.py",
-      "sha256": "83a1696dcfee3e6f97f5410435b68c47e667d9f8f120a80b32d52f8df8ace288",
-      "git_blob": "c2437bfb6df744b2b503cd0a65240fa26d4e98b0",
-      "size": 13927
+      "sha256": "afd1d64feb1020cf60e2f884d6ae1f5bc325fc66d0e799bd8e9ead65638005b5",
+      "git_blob": "fed75781e8d1adb78f95621fb41b8703c2036a4f",
+      "size": 15444
     },
     "tools/patch_automobility.py": {
       "upstream_path": "patch_automobility.py",

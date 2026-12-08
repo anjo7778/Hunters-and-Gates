@@ -11,11 +11,13 @@ reports published-byte Windows qualification as **unexecuted**.
 
 `tools/packlib.py`, `native_city_profile.py` and `city_provider_inspector.py` are
 byte-for-byte copies of the tested Minecraft Test Studio 0.5.5 backend at
-`6bb0c14c1042334989d1d7e2de4f4ed07fcc4a55`, tree
-`1736a8b5dc2db17dc30b601e405deeafd288718d`. The unchanged Automobility patch helper
+`f5ba0d115e5a9aa41b4c22b9b17ca6a988ce9eac`, tree
+`b6c2c105357f7e550877133872b380f9225e34fc`. The unchanged Automobility patch helper
 is also bound by `tools/studio-delivery-source.json`. The new definition helper
 checks those exact SHA-256 and Git blob identities before staging or actual
-delivery. It adapts Studio's bounded Git tree/blob definition reader without
+delivery. The consumer accepts either the exact historical two-class contract or
+the reviewed six-class contract through its independently pinned source/class
+receipt; mixed or partial lineages are rejected. It adapts Studio's bounded Git tree/blob definition reader without
 duplicating the install, ownership, backup, repair or recovery transaction code.
 
 Legacy remains the default profile, with its original instance, cache and

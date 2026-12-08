@@ -309,7 +309,10 @@ public final class RenderedModernTransitJourneys {
         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
         if (ride.filter.equals("TRAIN") || ride.filter.equals("METRO")) {
-            h.serverAction("observe original planned train arrival for "+ride.name,p->{
+            // A paid ticket does not synchronize the scheduled native fleet.
+            // Observe ordinary server turns within the existing step/total bounds;
+            // keep the exact next-stop service and planned geometry mandatory.
+            h.serverAwait("observe original planned train arrival for "+ride.name,p->{
                 var leg=ride.legs.getFirst();
                 var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
                 var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
@@ -321,7 +324,7 @@ public final class RenderedModernTransitJourneys {
                         .filter(Objects::nonNull)
                         .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
                                 .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);
-                require(leg.railSetupReading!=null,"No original next-stop train geometry is available for initial platform setup");
+                return leg.railSetupReading!=null;
             });
             h.action("select existing native door-side platform for "+ride.name,()->selectRailSetupPlatform(ride));
         }

@@ -146,8 +146,10 @@ settling; no duplicate early jump or second hook remains.
 The first complete local reconstruction run also exposed a separate perception
 fixture assumption: the active zombie had turned outside its legitimate field
 of view before it observed the one paid blaster charge. The fixture now waits
-for sustained actual facing/visibility, native look requests and a fresh native
-cognition decision identifying the caster. It performs one original paid cast
+for sustained actual native visibility and a fresh native cognition decision
+identifying the caster. Tight head alignment, LookControl requests and pursuit
+remain diagnostic; production cue perception does not require those navigation
+conditions. It performs one original paid cast
 only after those facts hold, and verifies the spawned source is visible to the
 exposed observer and hidden from the enclosed observer. No learning callback,
 goal replacement, forced post-setup rotation or cast retry supplies readiness.
@@ -163,6 +165,76 @@ positive counter fixture now applies ordinary cobweb drag at the grounded
 owner's feet/head and restores exactly those two saved cells on cleanup. Native
 AI, damage and knockback remain active; the range, receipt lifetime, 22-tick
 handoff, finite accounting and original 155/175-tick bounds are unchanged.
+
+## Hosted c579 qualification and subsequent fixture corrections
+
+The published candidate `c579656b0341bdb0322f46d6859be5cfed96ef89` and its
+executed PR merge `56b59ffa70f5d103ac04b3ec9fc8e17b6b4ac636` share tree
+`2cfddca898c0758c6cf69fa0a94e969139fbd9d0`. Its complete local baseline passed
+all 1,176 original records, its three optional original 17-case selections
+passed, and its Python suite passed all 1,525 tests. These results belong to
+that source and do not qualify subsequent changes.
+
+The [supplemental Aura matrix](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48081063045)
+passed all five identities in both provider graphs. Independent re-verification
+of the original artifacts produced the identical aggregate, including ten
+distinct original receipts, forty distinct PNG captures, ten process exits of
+zero, the expected AUTO palettes, manual RED/WHITE precedence, saved-world
+rejoin and fixture restoration. This is the supplemental scope described above.
+
+The original [SLR run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48081062174)
+finished with six successful and five failed execution leaves. The
+[Powers run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48081062384)
+finished with nineteen successful and five failed execution leaves; its
+integration-only collectors and three parent-only workflows were skipped by
+their existing branch guards. Compatibility and packaged parking qualification
+passed. These results do not establish full integration acceptance.
+
+The original failure evidence supports three narrow follow-ups:
+
+- All five full rendered routes reached a paid levitation cast and production
+  draw, but the registered `SansCastClientProbe` wrapper inherited the default
+  no-op `beforeNativeInput`. It now forwards that hook to its supported technique
+  probe, so the already authored jump and real server/client takeoff checks run.
+  Actual native flight, paid input, production geometry and specialized capture
+  remain required. Independent Wukong re-verification passed all four stances,
+  twenty-one combos and twenty-nine captures in the four SLR artifacts; the
+  skipped hosted verifier steps are not reported as successful jobs.
+- The SLR Auras baseline, Powers without-Society profile, and modern
+  without-Society profile failed the new perception readiness gate before any
+  paid cast. Tight `.98` alignment and current LookControl tracking are not part
+  of production `canSee`, which already checks the actual field of view, range,
+  light and loaded line of sight. Readiness now uses sustained actual visibility,
+  native AI, grounding, original targeting, no movement control and a fresh
+  decision naming the caster. The one paid cast, immediate caster/source
+  visibility, exact exposure/occlusion checks, tick-45 latest cast and original
+  22+12/80 timing remain unchanged. Bounded observations now use the native
+  logger so hosted artifacts retain them. The failed archives did not retain
+  the earlier pre-cast timeline; their terminal values cannot identify which
+  predicate blocked readiness before tick 45.
+- The modern Metro fixture aborted about 26 ms after its single observation of
+  next-stop geometry. A real paid ticket establishes boarding eligibility but
+  does not synchronize the scheduled native fleet. This existing setup now
+  polls its unchanged exact route/platform/model query on ordinary server turns
+  within the original 240-second step and 4,500-second total bounds. A non-null
+  original pose remains mandatory, followed by the unchanged real door,
+  supported walking, boarding, movement and arrival assertions. No clock,
+  vehicle, path cursor or chunk is advanced by the observation. The inherited
+  guard checks `TRAIN`/`METRO`, while the completed international and return
+  fixtures use `RAIL`; this narrow correction does not add new setup behavior
+  to those two previously completed itineraries.
+
+The legacy-wallet profile passed its original wallet/fraction/bank invariants
+but failed the general Sans reconstruction outcome (1,295 of 1,296 cases).
+Its two dedicated reconstruction cases passed. The available artifact does not
+record the channel interruption timeline, so it does not establish a currency
+defect or a causal diagnosis for that remaining failure. A scoped, passive test
+observer now retains the original health, motion, action, paid-session, source
+visual and incoming-damage timeline through the existing outcome check. The
+currency workflow retains these bounded original log rows using the existing
+diagnostic collector. The paid-cast checks, 30-tick matrix outcome, 24-tick
+interruptible production channel and health assertion are unchanged; this adds
+evidence and is not a claimed behavioral repair.
 
 Fresh source-bound verification belongs in this child PR. Complete same-source
 Powers, original SLR and compatibility receipts, the ten supplemental Aura cases,

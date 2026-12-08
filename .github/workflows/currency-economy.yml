@@ -207,6 +207,13 @@ jobs:
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': {'preserved-legacy': retention}}, indent=2) + '\n')
           PY
+      - name: Retain bounded original native observations
+        if: always()
+        run: >-
+          python tools/retain_native_observations.py
+          --source addon/build/gametest-food-world/logs/latest.log
+          --output test-results/currency/legacy-native-observations
+          --profile preserved-legacy
       - name: Upload original-wallet compatibility evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -215,6 +222,7 @@ jobs:
           path: |
             test-results/currency/preserved-legacy.json
             test-results/currency/legacy-weapon-funds/
+            test-results/currency/legacy-native-observations/
             addon/build/gametest-food-world/gametest-results.xml
             addon/build/gametest-food-world/legacy-currency-runtime.json
             addon/build/modern-native-evidence/full-treasury-npc-failure.json

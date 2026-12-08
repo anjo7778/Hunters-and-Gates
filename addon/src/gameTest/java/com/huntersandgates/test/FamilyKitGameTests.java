@@ -86,6 +86,7 @@ public final class FamilyKitGameTests {
         final GameTestHelper h;final String family;final boolean npc;final List<PowerCatalog.Ability> kit;
         TestHunters fixture;LivingEntity actor,target;TestHunters enemy;
         ManagedFamilyFixture managed;
+        SansReconstructionObservation reconstructionObservation;
         int preparedTeleport=-1;
         int movementRetries;
         int preparedField=-1;
@@ -328,6 +329,7 @@ public final class FamilyKitGameTests {
                 start=actor.position();targetStart=target.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
+                reconstructionObservation=SansReconstructionObservation.start(context(ability));
                 var extensionEvidence=com.huntersandgates.test.extensions.FamilyGameTestProbes.capture(
                         new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc));
                 boolean performed;
@@ -347,6 +349,7 @@ public final class FamilyKitGameTests {
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
                 if(extensionEvidence!=null)extensionEvidence.afterCast();
+                if(reconstructionObservation!=null)reconstructionObservation.afterCast();
                 if(ability.id().equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)){
                     // The aimed centre is an intentional safe gap. Move the controlled
                     // opponent into a real, already marked first-wave cell; never
@@ -449,16 +452,19 @@ public final class FamilyKitGameTests {
                     case EXTENSION -> familyProbeVerified;
                 };
             }
+            var reconstruction=reconstructionObservation;reconstructionObservation=null;
+            if(reconstruction!=null)reconstruction.finish(evidence);
             h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
             if(!npc){h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(actor).equals(nativeRank)&&NativeHunterAccess.hunterClass(actor).toString().equals(nativeClass),"Power changed native progression: "+ability.id());}
         }
         void cleanupAbility(){
+            var reconstruction=reconstructionObservation;reconstructionObservation=null;
             var cleanup=abilityCleanup;abilityCleanup=()->{};
             var qualification=monarchQualification;monarchQualification=null;
             var lineage=lineageQualification;lineageQualification=null;
             var materials=materialFixture;materialFixture=null;
             var routes=routeFixture;routeFixture=null;
-            PvpBatchFixture.cleanupAll(cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
+            PvpBatchFixture.cleanupAll(()->{if(reconstruction!=null)reconstruction.close();},cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
         }
         void close(){
             if(closed)return;closed=true;

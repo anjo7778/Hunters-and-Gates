@@ -57,6 +57,7 @@ import yesman.epicfight.world.entity.ai.goal.TargetChasingGoal;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeMonsterIntelligenceGameTests {
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     private static final String BATCH = "monster_intelligence_native";
     private static final TicketType<UUID> FIXTURE_TICKET =
             TicketType.create("hg_monster_intelligence_fixture", UUID::compareTo);
@@ -350,12 +351,11 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.assertTrue(MonsterIntelligenceRuntime.canSee(visible, caster.player)
                         && !MonsterIntelligenceRuntime.canSee(hidden, caster.player),
                 "Only the exposed observer can actually see the native caster");
-        long[] nativeFacingSince = {-1};
+        long[] nativeVisibleSince = {-1};
         var readinessObservation = new BeamReadinessObservation("monster_intelligence_paid_cue_precast");
         cleanup(helper, readinessObservation::emit);
-        // Spawn orientation is not sustained native attention. Wait for the
-        // original look and cognition owners before spending this one
-        // finite charge, without replacing a goal or forcing a later rotation.
+        // Wait for sustained native perception and a fresh decision before
+        // spending this one finite charge; existing goals keep owning attention.
         helper.startSequence().thenWaitUntil(() -> {
             long now = level.getServer().overworld().getGameTime();
             var look = visible.getLookControl();
@@ -366,32 +366,30 @@ public final class NativeMonsterIntelligenceGameTests {
             boolean trackingCaster = look.isLookingAtTarget() && wantsCaster;
             boolean nativePursuit = visible.goalSelector.getAvailableGoals().stream()
                     .anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof TargetChasingGoal);
-            // This perception fixture is enclosed; a navigable chase is not
-            // required to look at and identify a genuinely visible opponent.
+            // Cue sensing uses canSee's actual FOV, range and loaded terrain ray.
+            // Tight alignment and LookControl's request cadence remain diagnostic.
             boolean engaged = !visible.isNoAi() && visible.onGround() && visible.getTarget() == caster.player
-                    && !PowerOperations.movementControlled(visible) && facing > .98 && wantsCaster
+                    && !PowerOperations.movementControlled(visible)
                     && MonsterIntelligenceRuntime.canSee(visible, caster.player)
                     && !MonsterIntelligenceRuntime.canSee(hidden, caster.player);
-            if (!engaged) nativeFacingSince[0] = -1;
-            // Native look goals may renew their two-tick request on alternate
-            // ticks. Start only on a real request, retain actual facing between
-            // renewals, and require another live request when casting.
-            else if (trackingCaster && nativeFacingSince[0] < 0) nativeFacingSince[0] = now;
+            if (!engaged) nativeVisibleSince[0] = -1;
+            else if (nativeVisibleSince[0] < 0) nativeVisibleSince[0] = now;
             var decision = MonsterIntelligenceRuntime.lastDecision(visible);
             long decisionTick = MonsterIntelligenceRuntime.lastDecisionTick(visible);
-            boolean observedWhileFacing = nativeFacingSince[0] >= 0 && now > nativeFacingSince[0]
-                    && decisionTick >= nativeFacingSince[0]
+            boolean observedWhileVisible = nativeVisibleSince[0] >= 0 && now > nativeVisibleSince[0]
+                    && decisionTick >= nativeVisibleSince[0]
                     && decision.filter(chosen -> caster.player.getUUID().equals(chosen.targetId())).isPresent();
             // Reserve the unchanged 22 + 12 observation ticks inside the
             // original eighty-tick test, including one tick for completion.
-            boolean ready = helper.getTick() <= 45 && engaged && trackingCaster && observedWhileFacing;
+            boolean ready = helper.getTick() <= 45 && engaged && observedWhileVisible;
             readinessObservation.sample(now, ready, () -> {
                 var facts = new java.util.LinkedHashMap<String, Object>();
                 facts.put("clock", "gameTick=" + now + " fixtureTick=" + helper.getTick()
-                        + " decisionTick=" + decisionTick + " facingSince=" + nativeFacingSince[0]
+                        + " decisionTick=" + decisionTick + " visibleSince=" + nativeVisibleSince[0]
                         + " latestCastTick=45");
-                facts.put("readiness", "engaged=" + engaged + " observedWhileFacing=" + observedWhileFacing
-                        + " facing=" + facing + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
+                facts.put("readiness", "engaged=" + engaged + " observedWhileVisible=" + observedWhileVisible
+                        + " facing=" + facing + " wantsCaster=" + wantsCaster
+                        + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
                 facts.put("observer", "uuid=" + visible.getUUID() + " entityTick=" + visible.tickCount
                         + " alive=" + visible.isAlive() + " removed=" + visible.isRemoved()
                         + " noAi=" + visible.isNoAi() + " ground=" + visible.onGround()
@@ -1018,7 +1016,7 @@ public final class NativeMonsterIntelligenceGameTests {
         void emit() {
             if (emitted) return;
             emitted = true;
-            new NativeFailureObservation(scope + "/summary", System.out::println).capture(() ->
+            new NativeFailureObservation(scope + "/summary", LOGGER::info).capture(() ->
                     java.util.Map.of("polls", polls, "readiness_reached", readinessReached,
                             "first_limit", FIRST, "tail_limit", TAIL, "tail_interval_ticks", TAIL_INTERVAL,
                             "goal_limit_per_selector", GOALS, "value_char_limit", VALUE_CHARS,
@@ -1026,11 +1024,11 @@ public final class NativeMonsterIntelligenceGameTests {
                             "scope", "Stored pre-cast observations only; no cleanup world reads or acceptance"));
             int index = 0;
             for (var snapshot : first)
-                new NativeFailureObservation(scope + "/first/" + index++, System.out::println)
+                new NativeFailureObservation(scope + "/first/" + index++, LOGGER::info)
                         .capture(() -> snapshot);
             index = 0;
             for (var snapshot : tail)
-                new NativeFailureObservation(scope + "/tail/" + index++, System.out::println)
+                new NativeFailureObservation(scope + "/tail/" + index++, LOGGER::info)
                         .capture(() -> snapshot);
         }
     }

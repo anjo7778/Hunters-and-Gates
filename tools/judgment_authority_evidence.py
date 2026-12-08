@@ -100,7 +100,18 @@ def verify_judgment_authority(result):
                 or not _int(frame.get("world_frame"), previous + 1, total)):
             _fail("capture is missing, source-mismatched or out of native frame order: " + name)
         previous = frame["world_frame"]
-        details = _mapping(frame.get("family_phase"), "frame phase")
+        # The real captureScreen host emits family_screen; armed world frames
+        # emit family_phase. Do not let either receipt substitute for the other.
+        if index == 0:
+            if ("family_phase" in frame
+                    or frame.get("screen_class") != "com.huntersandgates.families.sans.client.SansControlScreen"
+                    or frame.get("viewpoint") != "actual production family management screen"):
+                _fail("controls lack their original production screen capture.")
+            details = _mapping(frame.get("family_screen"), "control screen")
+        else:
+            if "family_screen" in frame:
+                _fail("paid world frame cannot substitute a control screen receipt.")
+            details = _mapping(frame.get("family_phase"), "frame phase")
         actual = _qualification(details.get("qualification_fixture"))
         if qualification is not None and qualification != actual:
             _fail("frames do not retain the same qualified native owner history.")

@@ -440,6 +440,59 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
         }h.succeed();
     }
 
+    /** Declared endpoint stock and registered routes exercise demand arbitration.
+     * No physical movement, arrival or elapsed production is asserted here. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalLeatherFreightPrefersOnlyDeliverableFinishedStock(GameTestHelper h)throws Exception{
+        for(boolean directFinishedRoute:List.of(true,false)){
+            try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true)){
+                author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+                var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+                var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+                prepareTerminalBoundary(h,f);var job=damage(f,f.source.terminal());var before=accounts(f);
+                for(var pos:List.of(locker,station))
+                    f.level.setBlock(pos,ModernFacilityTemplates.block(remote,pos.getX(),pos.getY(),pos.getZ()),18);
+                var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+                stock.setItem(0,new ItemStack(Items.OAK_PLANKS,9));stock.setItem(1,new ItemStack(Items.SUGAR_CANE,9));
+                f.destination.setItem(0,new ItemStack(Items.LEATHER,5));f.destination.setItem(1,new ItemStack(Items.LECTERN));
+                var server=f.level.getServer();var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+                transport.register(new com.huntersandgates.transport.service.TransportState.Route("fixture/municipal_finished_return",remote.id(),f.source.id(),
+                        com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,512,13,1,1,
+                        com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of()));
+                com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+                h.assertTrue(f.state.parcels().isEmpty()&&count(f.destination,Items.LEATHER)==5
+                        &&count(f.destination,Items.LECTERN)==1&&count(stock,Items.LEATHER)==0&&accounts(f).equals(before),
+                        "Missing incoming route cannot consume public stock or charge a speculative fare");
+                transport.register(new com.huntersandgates.transport.service.TransportState.Route("fixture/municipal_leather_fallback",f.civic.id(),remote.id(),
+                        com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,512,9,1,1,
+                        com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of()));
+                if(directFinishedRoute)
+                    transport.register(new com.huntersandgates.transport.service.TransportState.Route("fixture/municipal_finished_priority",f.civic.id(),f.source.id(),
+                            com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,512,7,1,1,
+                            com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of()));
+                var quote=com.huntersandgates.transport.service.TransportService.quote(server,f.civic.id(),f.source.id(),100,
+                        java.util.EnumSet.of(com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD));
+                h.assertTrue(quote.available()&&quote.legs().size()==(directFinishedRoute?1:2),
+                        "Declared finished-stock service is direct only in the priority control; the fallback has two legs");
+                com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+                com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+                h.assertTrue(f.state.parcels().size()==1,
+                        directFinishedRoute?"Ready direct finished stock retains priority":"An unavailable direct finished-stock route must not suppress feasible leather freight");
+                var parcel=f.state.parcels().iterator().next();var trip=transport.trip(parcel.trip());
+                int fare=directFinishedRoute?7:9;
+                h.assertTrue(parcel.municipalPublicSupply()&&parcel.municipalRegionalLeather()!=directFinishedRoute
+                        &&parcel.origin().equals(f.civic.id())&&parcel.destination().equals(directFinishedRoute?f.source.id():remote.id())
+                        &&trip!=null&&trip.paid()==fare&&f.state.publicBalance(0)==before.treasury()-fare
+                        &&count(f.destination,Items.LEATHER)==(directFinishedRoute?5:2)
+                        &&count(f.destination,Items.LECTERN)==(directFinishedRoute?0:1)
+                        &&count(stock,Items.LEATHER)==0&&count(stock,Items.OAK_PLANKS)==9&&count(stock,Items.SUGAR_CANE)==9
+                        &&job.cursor()==0&&!job.complete(),
+                        "One original paid public parcel debits only its exact native stock; the unrelated lectern and unfinished repair remain intact");
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalLeatherFreightMovesOnlyExactRealPublicBookInputs(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true)){

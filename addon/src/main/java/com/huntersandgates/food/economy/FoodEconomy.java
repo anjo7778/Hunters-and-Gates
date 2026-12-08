@@ -602,7 +602,14 @@ public final class FoodEconomy {
         }
     }
     private void requestDelivery(Business destination){
-        if(shipments.size()>=MAX_SHIPMENTS||shipmentSequence==Long.MAX_VALUE||freeSpace(destination)<1)return;
+        if(shipments.size()>=MAX_SHIPMENTS||shipmentSequence==Long.MAX_VALUE)return;
+        // A destination's physical capacity is shared by every outstanding internal parcel,
+        // not just the commodity currently being requested. Existing cargo keeps its original
+        // custody and arrival rules; this only prevents new automatic orders from overbooking it.
+        long inbound=shipments.values().stream().filter(s->s.citySupply==null&&s.to.equals(destination.id))
+                .mapToLong(s->s.quantity).sum();
+        int intakeSpace=(int)Math.max(0L,(long)freeSpace(destination)-inbound);
+        if(intakeSpace<1)return;
         Map<String,Integer> targets=targets(destination);
         List<Map.Entry<String,Integer>> needs=targets.entrySet().stream()
                 .sorted(Comparator.<Map.Entry<String,Integer>>comparingInt(e->count(destination.stock,e.getKey())).thenComparing(Map.Entry::getKey)).toList();
@@ -619,7 +626,7 @@ public final class FoodEconomy {
                         &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))).findFirst().orElse(null);
                 if(driver==null)continue;
                 int unit=foods.get(item).wholesalePrice();
-                int qty=Math.min(Math.min(16,available),Math.min(need.getValue()-have-incoming,freeSpace(destination)));
+                int qty=Math.min(Math.min(16,available),Math.min(need.getValue()-have-incoming,intakeSpace));
                 qty=(int)Math.min(qty,destination.balance/unit);
                 long cost=(long)qty*unit;
                 if(qty<1||source.balance>MAX_BALANCE-cost)continue;

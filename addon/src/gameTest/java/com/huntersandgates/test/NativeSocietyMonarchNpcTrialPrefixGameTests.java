@@ -551,6 +551,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             var target = colony == null ? null : dungeon.getEntity(colony.target());
             for (var body : observedBroodBodies.values()) {
                 if (plagueBroodPositionSamples >= 64) break;
+                // Departures have their own receipts. Do not spend the bounded
+                // position inventory repeatedly observing an old removed body.
+                if (!body.isAlive() || body.isRemoved()) continue;
                 var source = sources.stream().filter(value -> value.bodies().contains(body)).findFirst().orElse(null);
                 var sample = new LinkedHashMap<String,Object>();
                 sample.put("sample", ++plagueBroodPositionSamples); sample.put("world_tick", now); sample.put("native_tick", dungeon.getGameTime());
@@ -563,6 +566,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 sample.put("colony_target", colony == null ? "none" : colony.target().toString());
                 sample.put("colony_distance_squared", target == null ? -1 : body.distanceToSqr(target));
                 sample.put("colony_los", target != null && !body.isRemoved() && body.hasLineOfSight(target));
+                var nativeTarget=raidBody.getTarget();
+                sample.put("current_target",nativeTarget==null?"none":nativeTarget.getStringUUID());
+                sample.put("current_target_position",nativeTarget==null?"none":nativeTarget.position().toString());
+                sample.put("current_target_distance_squared",nativeTarget==null?-1:body.distanceToSqr(nativeTarget));
+                sample.put("current_target_los",nativeTarget!=null&&body.hasLineOfSight(nativeTarget));
                 emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_POSITION", sample);
             }
         }
@@ -1126,7 +1134,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             }
             helper.assertTrue(a.status()==AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
                             && NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
-                    "The original paid sequence remains live through the same native boss expedition: "+status());
+                    "The original paid sequence remains live through the same native boss expedition: "+status().substring(0,Math.min(700,status().length())));
             nextAction="original boss and native altar window";
             if (!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition())) {
                 // Target selection is an explicit fixture control. The paid
@@ -1145,6 +1153,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 var row=new LinkedHashMap<String,Object>();
                 row.put("world_tick",now);row.put("fatigue",tag.getInt(HunterCombatAIManager.TAG_FATIGUE));
                 row.put("profile_fatigue",finderProfile.combatFatigue);row.put("native_ready",tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
+                row.put("native_intent",tag.getString("hs_move_intent"));row.put("last_skill",tag.getString(HunterCombatAIManager.TAG_LAST_SKILL));
+                row.put("health",raidBody.getHealth());row.put("maximum_health",raidBody.getMaxHealth());row.put("sprinting",raidBody.isSprinting());
+                row.put("movement_fatigue_tick",tag.getLong("hs_move_last_fatigue"));
+                row.put("protected",raidBody.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE));
+                row.put("boss_protected",fr.saruki.slrdungeons.progress.GodDominion.refuses((DungeonMobEntity)boss,raidBody.damageSources().mobAttack(raidBody)));
+                try{row.put("reserve_walk",NativeSocietyPowerBridge.prefersAuthorityWalk(raidBody,HunterCombatMovementManager.Intent.valueOf(tag.getString("hs_move_intent"))));}
+                catch(IllegalArgumentException unknown){row.put("reserve_walk",false);}
                 row.put("global_ready",state.globalReadyAt());row.put("brood_ready",state.ready(brood.id(),now));
                 row.put("eligible",NativeSocietyPowerBridge.eligible(raidBody));row.put("can_use",NativeSocietyPowerBridge.canUseAbility(raidBody,brood));
                 row.put("valid_boss",NativeSocietyPowerBridge.validTarget(raidBody,boss));

@@ -839,3 +839,55 @@ tests on the final combined source. No further gameplay expansion
 during this review. Local native execution is unavailable and new
 results remain pending. Main, prior branches, active Test Studio and
 existing player saves remain untouched.
+
+## Native reserve-container metadata admission — validation successor
+
+Stacked on exact PR #293 head `50f571e3da5099c642c4a9d04c856634ca40ceb5`.
+At review, #278 passed all ten focused cases and #280 passed seven of
+fourteen, including the missing-bench and independent-fixture cases.
+The #291 twenty-eight-case run is still queued. The #293 settlement
+diagnostic is pending without published jobs. These are source-specific
+receipts, not combined acceptance.
+
+Source audit found a remaining reserve-admission gap. A block entity
+can occupy the canonical public barrel position and still carry foreign
+native inventory metadata. Slot access to a randomizable barrel can
+realize its pending loot. Public facility ownership and block identity
+alone therefore do not establish an ordinary finite reserve container.
+
+The reserve path now checks exact native barrel type, 27-slot capacity,
+and serialized metadata before any slot inspection. Loot-table data,
+loot-table seed data, custom names, and nonempty native locks reject
+the donor or destination. The same ordinary-container predicate is
+shared with the existing pristine replacement check, which separately
+requires an empty inventory. Normal unnamed unlocked genuine stock
+continues through the existing finite pickup, recipe, deposit and
+return logic. This is a narrow reserve-path correction; unrelated
+municipal inventory admission and arbitrary callback/crash behavior
+are not requalified.
+
+One additive native regression uses separate actual barrel block
+entities with declared lock, name and unrealized loot-table metadata.
+It verifies the loot table remains unrealized without reading its
+slots, then exercises the existing plain-stock collection and paid
+empty replacement control. All previous cases and mandatory gates
+remain unchanged. The new test is registered in the original
+GameTest class; to qualify it on this exact successor, use the
+existing pinned dependency preparation and native profile:
+
+```sh
+python tools/fetch_addon_dependencies.py --full-pack
+cd addon
+./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=false -PcityProviderPreview=false '-PgameTestFilter=reserverecoveryrejectsforeignnativecontainermetadata$' :verifyGameTestRuntimeIsolation :runGameTestServer
+```
+
+Require exactly that one passing testcase in
+`addon/build/gametest-world/gametest-results.xml`. No additional
+automatic workflow was started on this successor; the existing
+branch-specific workflows and in-flight jobs are preserved to avoid
+adding to the substantial queue. Include this regression with every
+original required gate on the eventual combined source. The local
+environment has Java but no checked-out Minecraft runtime or build
+dependencies. No local native test or combined acceptance is claimed.
+Main, predecessor branches, Test Studio and existing player saves
+remain untouched.

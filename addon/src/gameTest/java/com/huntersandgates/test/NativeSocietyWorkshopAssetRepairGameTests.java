@@ -840,6 +840,68 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void reserveRecoveryRejectsForeignNativeContainerMetadata(GameTestHelper h)throws Exception{
+        try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
+            var locker=MunicipalRepairSupply.locker(f.source);var donor=MunicipalRepairSupply.locker(f.civic);
+            var job=damage(f,locker);var before=accounts(f);
+            f.destination.setItem(0,new ItemStack(Items.BARREL,2));
+            var registries=f.level.registryAccess();
+            var ordinary=f.destination.saveWithFullMetadata(registries);
+            // Preserve actual native metadata, rather than fabricating a
+            // second inventory or checking only the logical property lock.
+            var locked=ordinary.copy();locked.putString("Lock","Declared foreign lock");
+            var lockedStock=new BarrelBlockEntity(donor,f.level.getBlockState(donor));
+            lockedStock.loadWithComponents(locked,registries);f.level.setBlockEntity(lockedStock);
+            h.assertTrue(f.level.getBlockEntity(donor)==lockedStock
+                    &&!lockedStock.saveWithoutMetadata(registries).getString("Lock").isEmpty(),
+                    "The native barrel really carries a foreign inventory lock");
+            f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null
+                    &&count(lockedStock,Items.BARREL)==2&&accounts(f).equals(before),
+                    "Even an otherwise public original cell cannot admit locked native reserve stock");
+            var named=ordinary.copy();named.putString("CustomName","{\"text\":\"Declared foreign reserve\"}");
+            var namedStock=new BarrelBlockEntity(donor,f.level.getBlockState(donor));
+            namedStock.loadWithComponents(named,registries);f.level.setBlockEntity(namedStock);
+            h.assertTrue(f.level.getBlockEntity(donor)==namedStock
+                    &&namedStock.saveWithoutMetadata(registries).contains("CustomName"),
+                    "The original cell really carries a named foreign native inventory");
+            f.advance();
+            h.assertTrue(job.repairWorker()==null&&job.repairCargo()==null
+                    &&count(namedStock,Items.BARREL)==2&&accounts(f).equals(before),
+                    "Named native reserve stock is not an eligible ordinary municipal owner");
+            var loot=ordinary.copy();loot.remove("Items");
+            loot.putString("LootTable","minecraft:chests/simple_dungeon");loot.putLong("LootTableSeed",937L);
+            var lootStock=new BarrelBlockEntity(donor,f.level.getBlockState(donor));
+            lootStock.loadWithComponents(loot,registries);f.level.setBlockEntity(lootStock);
+            var pending=lootStock.saveWithoutMetadata(registries);
+            h.assertTrue(pending.contains("LootTable")&&pending.getLong("LootTableSeed")==937L,
+                    "The declared native barrel genuinely holds an unrealized loot table");
+            f.advance();
+            var stillPending=lootStock.saveWithoutMetadata(registries);
+            // No native slot inspection in this assertion: a slot read
+            // would itself realize the loot table we are testing.
+            h.assertTrue(stillPending.equals(pending)&&job.repairWorker()==null&&job.repairCargo()==null
+                    &&f.level.getBlockState(locker).isAir()&&accounts(f).equals(before),
+                    "Reserve search never realizes native loot or claims a free replacement");
+            // Restore the declared genuine plain stock, not loot output.
+            var plainStock=new BarrelBlockEntity(donor,f.level.getBlockState(donor));
+            plainStock.loadWithComponents(ordinary,registries);f.level.setBlockEntity(plainStock);
+            f.advance();
+            h.assertTrue(f.worker.id().equals(job.repairWorker())&&job.repairCargo()==null
+                    &&count(plainStock,Items.BARREL)==2,
+                    "Removing foreign metadata restores the ordinary finite reserve path");
+            f.at(f.civic,donor);f.duty();
+            h.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:barrel")
+                    &&count(plainStock,Items.BARREL)==1&&accounts(f).equals(before),
+                    "Actual plain public stock and attended collection retain their original behavior");
+            f.at(f.source,locker);f.advance();assertPaidOnce(h,f,job,before,1);
+            h.assertTrue(f.level.getBlockEntity(locker) instanceof BarrelBlockEntity restored&&restored.isEmpty()
+                    &&count(plainStock,Items.BARREL)==1,
+                    "One actual reserve is consumed only at the original empty replacement");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void unusedCivicReserveReturnsToOriginalDonorAfterExternalRestoration(GameTestHelper h)throws Exception{
         try(var f=fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY)){
             var locker=MunicipalRepairSupply.locker(f.source);var donor=MunicipalRepairSupply.locker(f.civic);

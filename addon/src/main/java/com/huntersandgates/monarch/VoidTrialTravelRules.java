@@ -12,6 +12,11 @@ public final class VoidTrialTravelRules {
         return distanceSquared > minimum * minimum && distanceSquared <= 16 * 16;
     }
 
+    /** A different enemy is not useful merely because its identity satisfies the trial. */
+    public static boolean keepPursuitTarget(boolean matchesRelation, double distanceSquared, double range) {
+        return matchesRelation && pursuitCandidate(distanceSquared, range);
+    }
+
     public static boolean qualifies(double movedSquared, double startDistanceSquared,
                                      double endDistanceSquared, double range) {
         if (!Double.isFinite(movedSquared) || !Double.isFinite(startDistanceSquared)

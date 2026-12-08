@@ -302,9 +302,12 @@ public final class MonarchAuthorityTrials {
         if (plan.preferredAbility().filter(MonarchAuthorityProof.VOID_EVASION::equals).isEmpty()
                 || rule == null || rule.sameTarget()) return null;
         var current = hunter.getTarget();
-        if (!eligibleTrialTarget(session, hunter, current) || rule.matches(current.getUUID())) return null;
+        if (!eligibleTrialTarget(session, hunter, current)) return null;
+        if (VoidTrialTravelRules.keepPursuitTarget(rule.matches(current.getUUID()),
+                hunter.distanceToSqr(current), range)) return null;
         return PowerTargets.hostiles(hunter, 16, 8).stream()
-                .filter(candidate -> rule.matches(candidate.getUUID()) && eligibleTrialTarget(session, hunter, candidate))
+                .filter(candidate -> candidate != current && rule.matches(candidate.getUUID())
+                        && eligibleTrialTarget(session, hunter, candidate))
                 .filter(candidate -> VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range))
                 .findFirst().orElse(null);
     }

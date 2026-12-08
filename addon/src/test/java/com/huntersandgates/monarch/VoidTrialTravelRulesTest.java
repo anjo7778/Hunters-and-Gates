@@ -40,6 +40,29 @@ final class VoidTrialTravelRulesTest {
         }
     }
 
+    @Test void retainOnlyACompatibleEnemyAtViablePursuitDistance() {
+        assertTrue(VoidTrialTravelRules.keepPursuitTarget(true,225,10));
+        assertFalse(VoidTrialTravelRules.keepPursuitTarget(false,225,10));
+        assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,4,10));
+        assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,144,10));
+        assertTrue(VoidTrialTravelRules.keepPursuitTarget(true,Math.nextUp(144.0),10));
+        assertTrue(VoidTrialTravelRules.keepPursuitTarget(true,256,10));
+        assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,Math.nextUp(256.0),10));
+        for(int range=4;range<14;range++){
+            double edge=(range+2)*(range+2);
+            assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,edge,range));
+            assertTrue(VoidTrialTravelRules.keepPursuitTarget(true,Math.nextUp(edge),range));
+            assertFalse(VoidTrialTravelRules.keepPursuitTarget(false,Math.nextUp(edge),range));
+            assertTrue(VoidTrialTravelRules.keepPursuitTarget(true,256,range));
+        }
+        for(double bad:new double[]{Double.NaN,Double.POSITIVE_INFINITY,Double.NEGATIVE_INFINITY,-1}){
+            assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,bad,10));
+            assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,225,bad));
+        }
+        for(double range:new double[]{3.99,14,64,64.01})
+            assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,256,range));
+    }
+
     @Test void malformedGeometryAndRangeFailClosed() {
         assertFalse(VoidTrialTravelRules.qualifies(-1,225,25,10));
         assertFalse(VoidTrialTravelRules.qualifies(25,-1,25,10));

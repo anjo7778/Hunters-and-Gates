@@ -388,3 +388,23 @@ Python tests passed against synthetic evidence (including invalid, stale and
 tampered receipts); these are verifier tests, not Minecraft execution.
 The dedicated branch-only workflow runs this probe and preserves bounded
 diagnostic evidence without opening the full pull-request integration matrix.
+
+### Staged alternate-target viability correction
+
+The live Void pursuit offer must not retain an enemy merely because its
+UUID satisfies the distinct-target objective. A compatible enemy that is too
+close (or outside the bounded local pursuit range) cannot authorize the
+existing directional teleport. The offer now retains a compatible target
+only when its distance also satisfies the existing pursuit window, and may
+otherwise consider another distinct original raid enemy within the unchanged
+16-block/eight-candidate search. A valid current native opponent, genuine
+session, fresh pursuit, native resource/cooldown checks and visibility remain
+required. No new pathfinding, intent rewrite or payment bypass is introduced.
+If no viable alternate exists, native combat keeps its current target.
+
+The isolated geometry/retention helper was compiled with Java 21 and passed
+64 standalone assertions, including boundary, malformed-input and identity
+relation controls. This is not execution of the actual native movement
+manager or live candidate scan. The earlier focused workflow remains
+attached to its original checkpoint; the staged correction has not been
+compiled with the full addon or accepted in Minecraft.

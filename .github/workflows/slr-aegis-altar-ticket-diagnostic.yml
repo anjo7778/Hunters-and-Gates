@@ -1,0 +1,212 @@
+name: Isolated SLR Aegis altar ticket diagnostic
+
+on:
+  push:
+    branches: ['checkpoint/slr-aegis-altar-ticket-20261207']
+    paths:
+      - '.github/workflows/slr-aegis-altar-ticket-diagnostic.yml'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original-npc-acquisition:
+    if: github.ref == 'refs/heads/checkpoint/slr-aegis-altar-ticket-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.EXACT_SOURCE }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact checkout and diagnostic test gate
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXACT_SOURCE"
+          python -m unittest discover -s tests -p test_phase6_workshop_preflight.py -v
+          python -m unittest discover -s tests -p test_god_acquisition.py -v
+          python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+          python -m unittest discover -s tests -p test_npc_altar_defense.py -v
+      - name: Verify supported NPC ground-route evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v
+      - name: Verify original NPC entrant-approach evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v
+      - name: Verify supported NPC entrant-detour evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v
+      - name: Verify actual native entrant-cadence evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v
+      - name: Verify actual centered-column helper geometry controls
+        run: python -B -m unittest discover -s tests -p test_npc_ground_columns.py -v
+      - name: Prepare verified native dependencies
+        id: deps
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile exact combined source, unit and native fixture classes
+        id: compile
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :assemble :compileTestJava :compileGameTestJava :compileClientTestJava
+      - name: Acquire the NPC-first Aegis in its own fresh native world
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest
+      - name: Independently require the single NPC acquisition and original custody receipts
+        if: always()
+        run: python tools/verify_npc_aegis_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/npc-aegis-acquisition
+      - name: Require complete original-world NPC ground-route evidence
+        if: always()
+        run: >-
+          python -B tools/verify_npc_altar_ground_route.py
+          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json
+          --source-sha "$EXACT_SOURCE" --require-complete
+      - name: Require original-world NPC entrant approach diagnostics
+        if: always()
+        run: >-
+          python -B tools/verify_npc_entrant_approach.py
+          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json
+          --source-sha "$EXACT_SOURCE"
+      - name: Require complete original-world NPC entrant detour diagnostics
+        if: always()
+        run: >-
+          python -B tools/verify_npc_entrant_detour.py
+          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json
+          --expected-source "$EXACT_SOURCE" --require-complete
+      - name: Require actual native charged entrant cadence
+        if: always()
+        shell: python {0}
+        run: |
+          import hashlib, json, os, re, subprocess, sys, uuid
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from verify_npc_entrant_cadence import verify_cadence
+          from verify_npc_aegis_acquisition import verify_entrant_target_scope
+
+          expected = os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA']
+          assert re.fullmatch(r'[0-9a-f]{40}', expected)
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          path = run / 'npc-entrant-combat-observation.json'
+          assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'
+          with path.open('rb') as stream:
+              raw = stream.read(32769)
+          assert 0 < len(raw) <= 32768, 'Original entrant observation exceeds its32KiB bound'
+          marker_path = run / 'fresh-world.marker'
+          assert marker_path.is_file() and not marker_path.is_symlink(), 'Original fresh-world marker is missing or linked'
+          with marker_path.open('rb') as stream:
+              marker_raw = stream.read(129)
+          assert 0 < len(marker_raw) <= 128, 'Original fresh-world marker exceeds its bound'
+          marker = marker_raw.decode('utf-8').strip()
+          assert str(uuid.UUID(marker)) == marker
+          data = json.loads(raw)
+          assert data['schema'] == 1 and data['scope'] == 'original_native_entrant_post_boss_assistance'
+          assert data['source_commit'] == expected and data['fresh_world_run'] == marker
+          assert data['full_acceptance'] is False and data['autonomous_npc_raid_claim'] is False
+          assert data['byte_limit'] == 32768 and data['row_limit'] == 16 and data['observation_errors'] == 0
+          assert data['stage'] == 5 and data['original_deaths'] == 1 and data['original_drops'] == 1
+          result = verify_cadence(data)
+          for row in data['rows']:
+              verify_entrant_target_scope(row['native_target_guard'], instance=data['instance'], target=row['target'])
+          result.update(source_commit=expected, fresh_world_run=marker, bytes=len(raw),
+                        sha256=hashlib.sha256(raw).hexdigest(), full_acceptance=False,
+                        original_acquisition_verifier_remains_authoritative=True)
+          print(json.dumps(result, sort_keys=True))
+      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          NPC_EVIDENCE_OUTPUT: test-results/phase6-preflight/npc-aegis-acquisition
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+          from retain_native_observations import retain as retain_native_observations
+
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'npc-companion-restoration.json': 'npc-companion-restoration.json',
+              'npc-entrant-combat-observation.json': 'npc-entrant-combat-observation.json',
+              'npc-native-spawn-provenance-observation.json': 'npc-native-spawn-provenance-observation.json',
+              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',
+              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',
+              'npc-entrant-detour-observation.json': 'npc-entrant-detour-observation.json',
+              'npc-core-collection-observation.json': 'npc-core-collection-observation.json',
+              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
+              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
+              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
+              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              limit = {'npc-core-collection-observation.json': 64 * 1024,
+                       'npc-companion-restoration.json': 8 * 1024,
+                       'npc-entrant-combat-observation.json': 32 * 1024,
+                       'npc-native-spawn-provenance-observation.json': 64 * 1024,
+                       'npc-altar-ground-route-observation.json': 32 * 1024,
+                       'npc-entrant-approach-observation.json': 16 * 1024,
+                       'npc-entrant-detour-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)
+              with path.open('rb') as stream:
+                  data = stream.read(limit + 1)
+              if len(data) > limit:
+                  unavailable[name] = f'exceeds_{limit}_byte_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          retain_native_observations(log, output, 'npc-aegis', root=Path.cwd())
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-workshop-diagnostic-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-preflight/
+          if-no-files-found: warn
+          retention-days: 7
+

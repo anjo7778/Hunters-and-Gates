@@ -78,7 +78,7 @@ def verify_receipt(row: dict, marker: str, source: str) -> list[dict]:
     return outcomes
 
 
-def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> None:
+def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> int:
     authority=field(field(read_nbt(raw),'data',10),'authority_v1',10)
     require(field(authority,'schema',3)==1 and field(authority,'revision',4)>0, 'Unsupported native Authority save')
     attempts={uid(a,'id'):a for a in rows(authority,'attempts')}
@@ -119,12 +119,14 @@ def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> None:
             and attuned_facts[0]['encounter']==derived('authority_attunement:'+uid(attuned,'id'))
             and field(attuned,'ended_at',4)<field(earned,'started_at',4), 'Attunement is not earlier original custody')
     facts=[fact(f) for f in rows(earned,'facts')]
+    used=set()
     header=[f for f in facts if f['event']==row['attempt']]
     require(len(header)==1 and header[0]['objective']=='authority_plague_partial/expedition_infection_v2'
             and header[0]['target']==row['original_body'] and header[0]['encounter']==row['instance']
             and header[0]['native_cast'] is None
             and header[0]['tick']==field(earned,'started_at',4)==row['ordered_prefix']['attempt_started_at'],
             'Wrong original NPC admission header')
+    used.add(header[0]['event'])
     for index,outcome in enumerate(outcomes):
         observed=[f for f in facts if f['event']==outcome['event']]
         objective='authority_plague_partial/'+('colony_takes_hold_infection_v2' if index==0 else 'brood_converges')
@@ -138,11 +140,35 @@ def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> None:
                 and payment[0]['target']==row['original_body']
                 and payment[0]['tick']==outcome['payment_tick'] and payment[0]['encounter']==row['instance'],
                 'Saved outcome lacks its independent original payment')
+        used.update((observed[0]['event'],payment[0]['event']))
+    last=outcomes[-1]['outcome_tick'];continuations=0
+    for index in range(1,31):
+        names={'authority_plague_partial/continuation_'+str(index)+'/'+ability:ability
+               for ability in ('monarch_plague_domain','monarch_plague_brood')}
+        activity=[f for f in facts if f['objective'] in names]
+        if not activity:break
+        require(len(activity)==1,'Duplicate paid continuation index')
+        activity=activity[0];cast=activity['native_cast'];ability=names[activity['objective']]
+        require(cast is not None and activity['target'] not in (None,row['original_body'])
+                and activity['encounter']==row['instance'] and 600<=activity['tick']-last<=2400
+                and activity['tick']-header[0]['tick']<=18000,'Expired or foreign paid hostile continuation')
+        payment=[f for f in facts if f['event']==derived('authority_payment:'+cast)]
+        require(len(payment)==1 and payment[0]['objective']=='authority_paid_fatigue/'+ability
+                and payment[0]['native_cast']==cast and payment[0]['target']==row['original_body']
+                and payment[0]['encounter']==row['instance']
+                and header[0]['tick']<payment[0]['tick']<=activity['tick'],
+                'Paid continuation lacks its exact original native payment')
+        used.update((activity['event'],payment[0]['event']));last=activity['tick'];continuations+=1
     terminal=[f for f in facts if f['objective']=='authority_plague_partial/exceptional_defeat_v1']
     require(len(terminal)==1 and terminal[0]['target']==row['boss'] and terminal[0]['encounter']==row['instance']
             and terminal[0]['event']==derived('authority_terminal:'+row['holder']+':'+row['instance'])
             and terminal[0]['native_cast'] is None and terminal[0]['tick']==field(earned,'ended_at',4)
             and terminal[0]['tick']>=outcomes[-1]['outcome_tick'], 'Missing actual original boss terminal witness')
+    require(0<=terminal[0]['tick']-last<=2400 and terminal[0]['tick']-header[0]['tick']<=18000,
+            'The terminal cannot revive an idle or expired trial')
+    used.add(terminal[0]['event'])
+    require(used=={f['event'] for f in facts},'Unreviewed, skipped or unsupported saved trial fact')
+    return continuations
 
 
 def verify(directory: Path, repository: Path, source: str) -> dict:
@@ -160,7 +186,7 @@ def verify(directory: Path, repository: Path, source: str) -> dict:
     outcomes=verify_receipt(row,marker,source)
     saved=directory/'world/data/huntersgates_world_powers.dat'
     if not saved.is_file():saved=directory/'huntersgates_world_powers.dat'
-    verify_save(row,bounded(saved,8*1024*1024),outcomes)
+    continuations=verify_save(row,bounded(saved,8*1024*1024),outcomes)
     hits=[]
     for line in bounded(directory/'logs/latest.log',32*1024*1024).decode('utf-8',errors='replace').splitlines():
         if 'HG_MONARCH_NPC_PLAGUE_PULSE ' not in line:continue
@@ -177,6 +203,7 @@ def verify(directory: Path, repository: Path, source: str) -> dict:
             additional_test_classes=('NativeSocietyMonarchNpcTrialPrefixGameTests$PlagueAuthorityFixture.class',))
     result=dict(status='pass',scope='native_npc_partial_authority_with_saved_proof',source_commit=source,
             fresh_world_run=marker,attempt=row['attempt'],partial_earned=True,complete_earned=False,
+            verified_paid_hostile_continuations=continuations,
             ordered_paid_outcomes=outcomes,actual_brood_damage=hits[0]['observed_health_absorption_delta'],source_manifest=provenance)
     return result
 

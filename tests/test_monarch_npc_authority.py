@@ -128,7 +128,7 @@ class NativeSavedAwardTests(unittest.TestCase):
     def verify(self,row,authority):
         root={'data':Nbt(10,{'authority_v1':Nbt(10,authority)})}
         with patch('verify_monarch_npc_authority.read_nbt',return_value=root):
-            verify_save(row,b'synthetic-validator-input',row['ordered_prefix']['ordered_paid_outcomes'])
+            return verify_save(row,b'synthetic-validator-input',row['ordered_prefix']['ordered_paid_outcomes'])
     def test_accepts_consistent_synthetic_native_model(self):self.verify(*native_model())
     def test_rejects_missing_or_invented_stage(self):
         for key,value in (('partial',uuid_tag(ident(99))),('complete',uuid_tag(ident(99)))):
@@ -150,6 +150,47 @@ class NativeSavedAwardTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.verify(row,a)
     def test_rejects_replayed_payment_identity(self):
         row,a=native_model();a['attempts'].value[1].value['facts'].value[2].value['event']=uuid_tag(ident(99))
+        with self.assertRaises(ValueError):self.verify(row,a)
+
+    def continuation_model(self):
+        row,a=native_model();earned=a['attempts'].value[1].value
+        cast=ident(30);event=ident(31)
+        def proof(identity,objective,target,tick):
+            return dict(event=uuid_tag(identity),objective=Nbt(8,objective),target=uuid_tag(target),
+                        tick=Nbt(4,tick),encounter=uuid_tag(row['instance']),native_cast=uuid_tag(cast))
+        payment=proof(derived('authority_payment:'+cast),'authority_paid_fatigue/monarch_plague_brood',row['original_body'],799)
+        activity=proof(event,'authority_plague_partial/continuation_1/monarch_plague_brood',row['boss'],800)
+        facts=[v.value for v in earned['facts'].value]+[payment,activity]
+        facts[5]['tick']=Nbt(4,2600);earned['ended_at']=Nbt(4,2600)
+        self.freeze(earned,facts)
+        return row,a
+    @staticmethod
+    def freeze(earned,facts):
+        earned['facts']=compound_list(facts)
+        earned['qualifying']=compound_list([dict(event=f['event']) for f in facts])
+    def test_accepts_exact_paid_hostile_continuation(self):self.assertEqual(self.verify(*self.continuation_model()),1)
+    def test_rejects_terminal_that_revives_an_idle_opening_sequence(self):
+        row,a=native_model();earned=a['attempts'].value[1].value
+        earned['facts'].value[5].value['tick']=Nbt(4,2600);earned['ended_at']=Nbt(4,2600)
+        with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_continuation_without_its_payment_even_when_all_remaining_facts_are_frozen(self):
+        row,a=self.continuation_model();earned=a['attempts'].value[1].value
+        facts=[v.value for v in earned['facts'].value];del facts[6];self.freeze(earned,facts)
+        with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_expired_or_foreign_continuation(self):
+        for change in ('tick','encounter','native_cast','target'):
+            row,a=self.continuation_model();earned=a['attempts'].value[1].value
+            earned['facts'].value[7].value[change]=Nbt(4,3000) if change=='tick' else uuid_tag(row['original_body'] if change=='target' else ident(99))
+            with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_skipped_or_unauthored_continuation(self):
+        for objective in ('authority_plague_partial/continuation_2/monarch_plague_brood',
+                          'authority_plague_partial/continuation_1/bone_barrage'):
+            row,a=self.continuation_model();a['attempts'].value[1].value['facts'].value[7].value['objective']=Nbt(8,objective)
+            with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_unreviewed_extra_fact_even_if_in_qualifying_set(self):
+        row,a=native_model();earned=a['attempts'].value[1].value
+        fake=dict(earned['facts'].value[5].value);fake['event']=uuid_tag(ident(99));fake['objective']=Nbt(8,'fabricated_boss_pressure')
+        self.freeze(earned,[v.value for v in earned['facts'].value]+[fake])
         with self.assertRaises(ValueError):self.verify(row,a)
 
 

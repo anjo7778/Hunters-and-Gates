@@ -660,7 +660,8 @@ public final class PowerRuntime {
         // short-lived NPC organisms, without changing that native window.
         if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
                 &&actor instanceof net.solocraft.entity.HunterEntity hunter
-                &&hunter.getTarget()!=null&&hunter.getTarget().invulnerableTime>10)return false;
+                &&hunter.getTarget()!=null&&(hunter.getTarget().invulnerableTime>10
+                    ||NativeHunterAccess.knownNativeDamageRefusal(hunter,hunter.getTarget())))return false;
         boolean roster=MonarchRetainers.source(lease.abilityId());
         int maximum=MonarchTechniques.SHADOW_RETINUE.equals(lease.abilityId())
                 ?MonarchRetainers.admissionCount(actor,spec):Math.min(4,spec.integer("count",1));

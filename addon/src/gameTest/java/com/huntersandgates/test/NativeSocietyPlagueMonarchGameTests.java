@@ -60,6 +60,15 @@ public final class NativeSocietyPlagueMonarchGameTests {
 
     @GameTest(template="empty",batch="huntersgates_monarch_brood_step",timeoutTicks=140)
     public static void paidBroodCrossesASupportedCarpetStepToItsActualTarget(GameTestHelper helper) {
+        broodCrossesSupportedObstacle(helper,false);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_monarch_brood_block_step",timeoutTicks=140)
+    public static void paidBroodJumpsAnOrdinaryBlockButRefusesATallWall(GameTestHelper helper) {
+        broodCrossesSupportedObstacle(helper,true);
+    }
+
+    private static void broodCrossesSupportedObstacle(GameTestHelper helper,boolean fullBlock) {
         var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());
         var blocks=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
         var origin=fixture.hunter.position();
@@ -95,7 +104,8 @@ public final class NativeSocietyPlagueMonarchGameTests {
         }
         for(int x=-2;x<=7;x++){
             var pos=helper.absolutePos(new BlockPos(x,2,4));blocks.putIfAbsent(pos,helper.getLevel().getBlockState(pos));
-            helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.WHITE_CARPET.defaultBlockState());
+            helper.getLevel().setBlockAndUpdate(pos,(fullBlock?net.minecraft.world.level.block.Blocks.STONE:
+                    net.minecraft.world.level.block.Blocks.WHITE_CARPET).defaultBlockState());
         }
         fixture.target.setPos(origin.add(0,0,8));
         fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);fixture.target.setHealth(4096);

@@ -143,6 +143,39 @@ public final class MonarchAuthorityProof {
         return next(attempt).filter(goal -> !goal.incoming()
                 && goal.castReference() >= 0 && goal.sameCast()).map(Goal::ability);
     }
+    /** One read of the reviewed journal supplies both advisory priority and all outstanding source dependencies. */
+    public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities) {
+        public NpcCastPlan {
+            java.util.Objects.requireNonNull(preferredAbility);
+            retainedAbilities = Set.copyOf(retainedAbilities);
+        }
+        public static NpcCastPlan empty() { return new NpcCastPlan(Optional.empty(), Set.of()); }
+        public boolean allowsOptionalCast(String ability, boolean emergency) {
+            return emergency || !retainedAbilities.contains(ability);
+        }
+    }
+    public static NpcCastPlan npcCastPlan(Attempt attempt) {
+        if (attempt == null || attempt.status() != AttemptStatus.ACTIVE || !attempt.holder().npc())
+            return NpcCastPlan.empty();
+        var reviewed = reviewedPrefix(attempt, false);
+        if (reviewed == null || reviewed.terminal() != null) return NpcCastPlan.empty();
+        var goals = goals(attempt.monarch(), attempt.stage());
+        int observed = reviewed.objectives().size();
+        if (observed >= goals.size()) return NpcCastPlan.empty();
+        var next = goals.get(observed);
+        var preferred = next.incoming() || next.castReference() >= 0 && next.sameCast()
+                ? Optional.<String>empty() : Optional.of(next.ability());
+        var retained = new HashSet<String>();
+        for (int i = observed; i < goals.size(); i++) {
+            var pending = goals.get(i);
+            int reference = pending.castReference();
+            // The original paid source can be required again after several different objectives.
+            if (!pending.incoming() && pending.sameCast() && reference >= 0 && reference < observed
+                    && reviewed.objectives().get(reference).nativeCast() != null)
+                retained.add(goals.get(reference).ability());
+        }
+        return new NpcCastPlan(preferred, retained);
+    }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);
         return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt.monarch(), attempt.stage()).size();

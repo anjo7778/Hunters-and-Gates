@@ -16,6 +16,8 @@ public final class MonsterIntelligenceAdapters {
     public static Optional<Profile> profile(Mob mob) {
         // Temporary power bodies have a paid lease and their own transient coordinator.
         if(mob.getPersistentData().getBoolean("huntersgates_temporary_summon"))return Optional.empty();
+        // Sanctuary practice has exact transient custody and keeps its own native melee AI.
+        if(com.huntersandgates.endgame.SanctuaryCombatPractice.ownsPracticeBody(mob))return Optional.empty();
         if(mob instanceof MonsterGuardEntity guard)
             return Optional.of(new Profile(guard.species().name().toLowerCase(Locale.ROOT),guard.role()==MonsterPresences.Role.EXCEPTIONAL,
                     Set.of("UNDEAD","INSECTOID","FUNGAL","DEMON").contains(guard.species().name()),

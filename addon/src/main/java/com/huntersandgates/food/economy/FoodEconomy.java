@@ -69,10 +69,11 @@ public final class FoodEconomy {
     /** Exact external manifest. Payment is an invoice, not food-ledger escrow. */
     public record CitySupplyManifest(long sequence,String source,String destination,String commodity,int quantity,long payment,Position position) {
         public CitySupplyManifest {
-            if(sequence<=0||!citySourceId(source)||!cityRetailId(destination)||!cityFood(commodity)||quantity<1||quantity>8
+            if(sequence<=0||!citySourceId(source)||!citySupplyTarget(destination,commodity,quantity)
                     ||payment<1||payment>100_000L*quantity||position==null)throw new IllegalArgumentException("Invalid city supply manifest");
         }
         public String shipmentId(){return "shipment:"+sequence;}
+        public boolean regionalLeather(){return "minecraft:leather".equals(commodity);}
     }
     public record OrderView(String id, UUID customer, String businessId, String commodity, int table,
                             long readyAt, OrderStatus status, long escrow) {}
@@ -327,6 +328,14 @@ public final class FoodEconomy {
     private static boolean cityRetailId(String id){
         return id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/(shop|supermarket|restaurant)/[0-9]{1,4}");
     }
+    private static boolean regionalLeatherId(String id){
+        return id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/government/0");
+    }
+    private static boolean citySupplyTarget(String destination,String item,int quantity){
+        return quantity>=1&&("minecraft:leather".equals(item)
+                ?regionalLeatherId(destination)&&quantity<=3
+                :cityRetailId(destination)&&cityFood(item)&&quantity<=8);
+    }
     private static boolean citySupplier(Business b){
         return b!=null&&(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER);
     }
@@ -353,11 +362,21 @@ public final class FoodEconomy {
      * No sequence, cargo, account or employee state changes here. */
     public CitySupplyOffer quoteCitySupply(String sourceId,String destination,Position position,String item,int quantity,long maxPayment,
                                          java.util.function.Predicate<UUID> driverAllowed){
+        if(!cityFood(item)||!cityRetailId(destination))return null;
+        return quoteSupply(sourceId,destination,position,item,quantity,maxPayment,driverAllowed);
+    }
+    /** Read-only explicit material quote; never a general retail-food offer. */
+    public CitySupplyOffer quoteRegionalLeatherSupply(String sourceId,String destination,Position position,int quantity,long maxPayment,
+                                                       java.util.function.Predicate<UUID> driverAllowed){
+        return quoteSupply(sourceId,destination,position,"minecraft:leather",quantity,maxPayment,driverAllowed);
+    }
+    private CitySupplyOffer quoteSupply(String sourceId,String destination,Position position,String item,int quantity,long maxPayment,
+                                        java.util.function.Predicate<UUID> driverAllowed){
         if(driverAllowed==null)return null;
         Business source=businesses.get(sourceId);
-        if(!citySourceId(sourceId)||!cityRetailId(destination)||!citySupplier(source)||!source.open
+        if(!citySourceId(sourceId)||!citySupplyTarget(destination,item,quantity)||!citySupplier(source)||!source.open
                 ||position==null||!position.dimension().equals(source.position.dimension())||businesses.containsKey(destination)
-                ||!cityFood(item)||!itemAvailable(item)||quantity<1||quantity>8||maxPayment<0
+                ||!itemAvailable(item)||maxPayment<0
                 ||shipmentSequence==Long.MAX_VALUE||shipments.size()>=MAX_SHIPMENTS
                 ||now>Long.MAX_VALUE-1_000_000_000L
                 ||!citySupplyAcknowledgements.containsKey(destination)&&citySupplyDestinations()>=MAX_CITY_SUPPLY_DESTINATIONS
@@ -380,7 +399,7 @@ public final class FoodEconomy {
     public CitySupplyManifest reserveCitySupply(CitySupplyOffer offer,java.util.function.Predicate<UUID> driverAllowed){
         if(offer==null||driverAllowed==null)return null;
         var manifest=offer.manifest();
-        var current=quoteCitySupply(manifest.source(),manifest.destination(),manifest.position(),manifest.commodity(),
+        var current=quoteSupply(manifest.source(),manifest.destination(),manifest.position(),manifest.commodity(),
                 manifest.quantity(),manifest.payment(),id->id.equals(offer.driver())&&driverAllowed.test(id));
         if(!offer.equals(current))return null;
         Business source=businesses.get(manifest.source());
@@ -410,7 +429,8 @@ public final class FoodEconomy {
         if(manifest==null)return CitySupplyRecovery.Source.CONFLICT;
         var source=businesses.get(manifest.source());
         var food=foods.get(manifest.commodity());
-        if(!citySupplier(source)||food==null||manifest.payment()!=(long)food.wholesalePrice()*manifest.quantity()
+        if(!citySupplyTarget(manifest.destination(),manifest.commodity(),manifest.quantity())
+                ||!citySupplier(source)||food==null||manifest.payment()!=(long)food.wholesalePrice()*manifest.quantity()
                 ||!source.position.dimension().equals(manifest.position().dimension()))return CitySupplyRecovery.Source.CONFLICT;
         var acknowledged=citySupplyAcknowledgements.get(manifest.destination());
         Shipment shipment=shipments.get(manifest.shipmentId());
@@ -928,7 +948,8 @@ public final class FoodEconomy {
         var acknowledgedSequences=new LinkedHashSet<Long>();
         for(var entry:citySupplyAcknowledgements.entrySet()){
             var receipt=entry.getValue();
-            if(receipt==null||!entry.getKey().equals(receipt.destination())||businesses.containsKey(receipt.destination())
+            if(receipt==null||!citySupplyTarget(receipt.destination(),receipt.commodity(),receipt.quantity())
+                    ||!entry.getKey().equals(receipt.destination())||businesses.containsKey(receipt.destination())
                     ||!acknowledgedSequences.add(receipt.sequence())||receipt.sequence()>shipmentSequence
                     ||shipments.containsKey(receipt.shipmentId())||!citySupplier(businesses.get(receipt.source()))
                     ||!businesses.get(receipt.source()).position.dimension().equals(receipt.position().dimension())
@@ -950,7 +971,8 @@ public final class FoodEconomy {
             }else{
                 var manifest=s.citySupply;var source=businesses.get(s.from);
                 var acknowledged=citySupplyAcknowledgements.get(s.to);
-                if(!citySupplier(source)||businesses.containsKey(s.to)||!cityDestinations.add(s.to)
+                if(!citySupplyTarget(manifest.destination(),manifest.commodity(),manifest.quantity())
+                        ||!citySupplier(source)||businesses.containsKey(s.to)||!cityDestinations.add(s.to)
                         ||acknowledged!=null&&acknowledged.sequence()>=manifest.sequence()
                         ||!manifest.shipmentId().equals(s.id)||!manifest.source().equals(s.from)||!manifest.destination().equals(s.to)
                         ||!manifest.commodity().equals(s.item)||manifest.quantity()!=s.quantity||s.escrow!=0

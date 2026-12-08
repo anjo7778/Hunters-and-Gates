@@ -63,4 +63,27 @@ public final class CitySupplyAdmission {
         }
         return null;
     }
+
+    /** Domain-only regional leather admission. The trusted caller supplies
+     * exact currently required quantity and commissioned route evidence.
+     * Both primary owners must agree on previous completed receipts. The
+     * native adapter deliberately does not call this material admission yet. */
+    public static FoodEconomy.CitySupplyManifest reserveRegionalLeather(FoodEconomy liveFood,FoodEconomy savedFood,
+            CityLifeState liveCity,CityLifeState savedCity,String destination,String supplier,FoodEconomy.Position position,
+            int quantity,boolean commissionedLocalRoute,Predicate<UUID> driverAllowed){
+        if(!commissionedLocalRoute||position==null||driverAllowed==null||quantity<1||quantity>3
+                ||!previousComplete(liveFood,savedFood,liveCity,savedCity,destination,supplier))return null;
+        var property=liveCity.property(destination);var savedProperty=savedCity.property(destination);
+        if(property==null||savedProperty==null||!property.kind().equals("GOVERNMENT")
+                ||!savedProperty.kind().equals("GOVERNMENT")||property.country()!=savedProperty.country()
+                ||property.city()!=savedProperty.city())return null;
+        long budget=Math.max(0,Math.min(liveCity.publicBalance(property.country()),
+                savedCity.publicBalance(property.country()))-100);
+        var offer=liveFood.quoteRegionalLeatherSupply(supplier,destination,position,quantity,budget,driverAllowed);
+        if(offer==null||savedFood.citySupplyEvidence(offer.manifest())!=CitySupplyRecovery.Source.NOT_RESERVED)return null;
+        var receipt=CitySupplyCoordinator.receipt(offer.manifest());
+        if(liveCity.quoteFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY)!=FoodIntakeResult.ACCEPTED
+                ||savedCity.quoteFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY)!=FoodIntakeResult.ACCEPTED)return null;
+        return liveFood.reserveCitySupply(offer,driverAllowed);
+    }
 }

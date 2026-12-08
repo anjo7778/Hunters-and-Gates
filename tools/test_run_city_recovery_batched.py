@@ -30,7 +30,7 @@ class RecoveryBatchTests(unittest.TestCase):
                           runner.SEED_DELIVERY_CASE, runner.SEED_RETURN_CASE,
                           runner.COMBINED_TIMBER_CASE, runner.LOCAL_AXE_CASE, runner.MUNICIPAL_FREIGHT_CASE,
                           runner.PUBLIC_FREIGHT_CASE, runner.PUBLIC_FREIGHT_RETURN_CASE, runner.REGIONAL_FREIGHT_CASE, runner.REGIONAL_CRAFT_CASE,
-                          runner.REGIONAL_FURNACE_CASE, runner.REGIONAL_LECTERN_CASE, runner.REGIONAL_STONE_CASE]
+                          runner.REGIONAL_FURNACE_CASE, runner.REGIONAL_LECTERN_CASE, runner.REGIONAL_STONE_CASE, runner.REGIONAL_FORESTRY_CASE]
 
     def fake(self, xml, exit_code=0, sleep=0):
         program = ('from pathlib import Path\nimport time\n'
@@ -48,7 +48,7 @@ class RecoveryBatchTests(unittest.TestCase):
         expected = self.manifests()
         plan = runner.shards(runner.required_cases(self.root))
         self.assertEqual(len(plan), 11)
-        self.assertEqual(sum(map(len, plan)), 43)
+        self.assertEqual(sum(map(len, plan)), 44)
         self.assertEqual([case for group in plan for case in group], expected)
         self.assertTrue(all(len(group) <= 4 for group in plan))
 

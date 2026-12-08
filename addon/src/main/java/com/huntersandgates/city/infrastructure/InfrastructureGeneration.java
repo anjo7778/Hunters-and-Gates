@@ -74,6 +74,10 @@ public final class InfrastructureGeneration {
                             reserve.setItem(1,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FURNACE));
                             reserve.setItem(2,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LECTERN));
                             if(f.regionalExtraction())reserve.setItem(3,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+                            if(f.regionalForestry()){
+                                reserve.setItem(4,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE));
+                                reserve.setItem(5,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_SAPLING));
+                            }
                         }
                         chunk.setBlockEntity(blockEntity);
                     }

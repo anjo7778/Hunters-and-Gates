@@ -1,6 +1,7 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.MunicipalTimberYard;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
@@ -31,9 +32,11 @@ import net.minecraft.world.phys.AABB;
 final class MunicipalTimberSupply {
     enum Kind { LOG, LEAF, PLANT, TOOL }
     record Task(Kind kind,BlockPos position){}
-    private record Work(CityLifeState state,UUID job,UUID worker,String donor,Task task,BlockState block,
+    private record Work(CityLifeState state,Object demand,UUID worker,String donor,Task task,BlockState block,
                         ItemStack axe,MunicipalOrePolicy.Work progress){}
     private static final WeakHashMap<ServerLevel,Work> WORK=new WeakHashMap<>();
+    private static final WeakHashMap<ServerLevel,Work> REGIONAL_WORK=new WeakHashMap<>();
+    private record RegionalDemand(UUID job,int cursor,Item product){}
     private MunicipalTimberSupply(){}
 
     private static int ordinarySlot(List<ItemStack> stock,Item type){
@@ -59,7 +62,7 @@ final class MunicipalTimberSupply {
                 &&level.getBlockEntity(p)==null;
     }
     private static boolean plotReady(ServerLevel level,InfrastructurePlan.Facility donor){
-        if(!level.getServer().isSameThread()||!donor.municipalTimberSupplier()
+        if(!level.getServer().isSameThread()||!MunicipalTimberYard.supports(donor)
                 ||!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING))return false;
         var b=donor.footprint();int y=donor.groundY()+MunicipalTimberYard.CAP;
         // A damaged cap or unloaded plot is not permission to harvest an
@@ -76,13 +79,17 @@ final class MunicipalTimberSupply {
     }
     /** Only missing timber for a feasible single current barrel can initiate
      * this work. If even three extra logs cannot finish, don't cut a tree. */
-    private static boolean missingWood(ServerLevel level,List<ItemStack> stock){
-        if(MunicipalRawSupply.count(stock,Items.BARREL)>0
-                ||MunicipalRepairProduction.reserveBarrelFirstBatch(level,stock)!=null)return false;
+    private static boolean missingWood(ServerLevel level,List<ItemStack> stock){return missingWood(level,stock,Items.BARREL);}
+    private static List<ItemStack> firstBatch(ServerLevel level,Item product,List<ItemStack> stock){
+        return product==Items.BARREL?MunicipalRepairProduction.reserveBarrelFirstBatch(level,stock):
+                MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,stock);
+    }
+    private static boolean missingWood(ServerLevel level,List<ItemStack> stock,Item product){
+        if(MunicipalRawSupply.count(stock,product)>0||firstBatch(level,product,stock)!=null)return false;
         for(int n=1;n<=3;n++){
             var prospective=new ArrayList<>(stock);
             if(MunicipalRawSupply.insert(prospective,new ItemStack(Items.OAK_LOG,n))
-                    &&MunicipalRepairProduction.reserveBarrelFirstBatch(level,prospective)!=null)return true;
+                    &&firstBatch(level,product,prospective)!=null)return true;
         }
         return false;
     }
@@ -131,8 +138,23 @@ final class MunicipalTimberSupply {
         task=taskWithStock(level,donor,withSeed);
         return task!=null&&task.kind()==Kind.TOOL?missing:-1;
     }
+    private static boolean station(ServerLevel level,InfrastructurePlan.Facility donor){
+        return donor.regionalForestry()?MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)!=null:
+                MunicipalStorageRecovery.reserveStation(level,donor);
+    }
+    static Task regionalTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,
+                             BarrelBlockEntity stock,Item product){
+        if(!donor.regionalForestry()||(product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN)
+                ||stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
+                ||MunicipalRegionalProduction.workpoint(level,donor,product)==null
+                ||MunicipalStorageRecovery.donorStock(level,state,donor)!=stock)return null;
+        return taskWithStock(level,donor,MunicipalRawSupply.snapshot(stock),product);
+    }
     private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before){
-        if(!missingWood(level,before))return null;
+        return taskWithStock(level,donor,before,Items.BARREL);
+    }
+    private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before,Item product){
+        if(!missingWood(level,before,product))return null;
         var root=MunicipalTimberYard.root(donor);
         if(!cellSafe(level,donor,root)||!level.getBlockState(root.below()).is(Blocks.DIRT))return null;
         var b=donor.footprint();Task log=null,leaf=null;boolean tree=false;
@@ -153,9 +175,9 @@ final class MunicipalTimberSupply {
         boolean needsTool=axeSlot(before)<0;
         List<ItemStack> effective=before;
         if(needsTool){
-            if(!MunicipalStorageRecovery.reserveStation(level,donor))return null;
+            if(!station(level,donor))return null;
             var path=MunicipalRepairProduction.timberToolPath(level,before);
-            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished()))return null;
+            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished(),product))return null;
             effective=path.finished();
         }
         // Real native leaf loot replenishes seeds locally; storage recovery
@@ -179,25 +201,41 @@ final class MunicipalTimberSupply {
                 ||worker.job!=Job.ENGINEER||worker.health<16||worker.recoveryUntil>=0||worker.trip!=null
                 ||!worker.destination.isEmpty()||worker.routine!=Routine.WORKING||!donor.id().equals(worker.location)
                 ||!CityRepairCrew.incidentFree(state,worker)||CityRepairProcurement.carriedJob(state,worker)!=null)return false;
-        var task=task(level,state,donor,stock);
+        return perform(level,state,job.id,donor,worker,stock,task(level,state,donor,stock),Items.BARREL,WORK);
+    }
+
+    /** Regional clerks use the very same native work path, but never borrow
+     * the original engineer's transient attendance or barrel repair claim. */
+    static boolean regionalWork(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility donor,
+                                Civilian worker,BarrelBlockEntity stock,Item product){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(state.reconstructionCommit||plan==null||job==null||worker==null
+                ||MunicipalRegionalProduction.currentDemand(level,state,plan,product)!=job
+                ||!donor.equals(MunicipalRegionalProduction.donor(level,state,plan,worker)))return false;
+        return perform(level,state,new RegionalDemand(job.id,job.cursor,product),donor,worker,stock,
+                regionalTask(level,state,donor,stock,product),product,REGIONAL_WORK);
+    }
+    private static boolean perform(ServerLevel level,CityLifeState state,Object demand,InfrastructurePlan.Facility donor,
+                                   Civilian worker,BarrelBlockEntity stock,Task task,Item product,
+                                   WeakHashMap<ServerLevel,Work> attendance){
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,donor,task.position())||body.isOnFire()||body.isInWater()){
-            var old=WORK.get(level);if(old!=null&&old.state()==state&&old.worker().equals(worker.id))WORK.remove(level);
+            var old=attendance.get(level);if(old!=null&&old.state()==state&&old.worker().equals(worker.id))attendance.remove(level);
             return false;
         }
         var before=MunicipalRawSupply.snapshot(stock);
         if(task.kind()==Kind.TOOL){
-            if(axeSlot(before)>=0||!MunicipalStorageRecovery.reserveStation(level,donor))return false;
+            if(axeSlot(before)>=0||!station(level,donor))return false;
             var path=MunicipalRepairProduction.timberToolPath(level,before);
-            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished())
+            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished(),product)
                     ||MunicipalRepairSupply.storage(level,state,donor)!=stock||!MunicipalRawSupply.unchanged(stock,before))return false;
-            WORK.remove(level);state.reconstructionCommit=true;
+            attendance.remove(level);state.reconstructionCommit=true;
             try{MunicipalRawSupply.commit(stock,before,path.first());return true;}
             finally{try{changed(level,state);}finally{state.reconstructionCommit=false;}}
         }
         if(task.kind()==Kind.PLANT){
             int slot=ordinarySlot(before,Items.OAK_SAPLING);if(slot<0)return false;
-            WORK.remove(level);state.reconstructionCommit=true;
+            attendance.remove(level);state.reconstructionCommit=true;
             try{
                 var required=new MunicipalRepairSupply.Required(Items.OAK_SAPLING,Blocks.OAK_SAPLING.defaultBlockState());
                 var unit=MunicipalRepairUnit.resolve(donor,task.position(),required.replacement());
@@ -206,17 +244,17 @@ final class MunicipalTimberSupply {
             }finally{try{changed(level,state);}finally{state.reconstructionCommit=false;}}
         }
         int slot=axeSlot(before);if(slot<0)return false;
-        var axe=before.get(slot);var block=level.getBlockState(task.position());var old=WORK.get(level);long now=level.getGameTime();
+        var axe=before.get(slot);var block=level.getBlockState(task.position());var old=attendance.get(level);long now=level.getGameTime();
         if(old!=null&&old.state()==state&&!old.worker().equals(worker.id)&&now>=old.progress().last()
                 &&now-old.progress().last()<=MunicipalOrePolicy.MAX_GAP)return false;
-        var progress=MunicipalOrePolicy.observe(old!=null&&old.state()==state&&old.job().equals(job.id)
+        var progress=MunicipalOrePolicy.observe(old!=null&&old.state()==state&&old.demand().equals(demand)
                 &&old.worker().equals(worker.id)&&old.donor().equals(donor.id())&&old.task().equals(task)
                 &&old.block().equals(block)&&ItemStack.matches(old.axe(),axe)?old.progress():null,now);
         if(old==null||old.progress().last()!=now)body.swing(InteractionHand.MAIN_HAND);
         if(!progress.complete()){
-            WORK.put(level,new Work(state,job.id,worker.id,donor.id(),task,block,axe.copy(),progress));return false;
+            attendance.put(level,new Work(state,demand,worker.id,donor.id(),task,block,axe.copy(),progress));return false;
         }
-        WORK.remove(level);var pos=task.position();
+        attendance.remove(level);var pos=task.position();
         if(!cellSafe(level,donor,pos)||!level.getEntities((Entity)null,new AABB(pos),
                 e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty())return false;
         var drops=Block.getDrops(block,level,pos,null,body,axe);
@@ -248,5 +286,6 @@ final class MunicipalTimberSupply {
         }finally{state.reconstructionCommit=false;}
     }
     private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
-    static void stopped(ServerLevel level){WORK.remove(level);}
+    static void stopRegional(ServerLevel level){REGIONAL_WORK.remove(level);}
+    static void stopped(ServerLevel level){WORK.remove(level);stopRegional(level);}
 }

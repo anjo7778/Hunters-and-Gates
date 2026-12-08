@@ -105,7 +105,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         Consumer<EntityJoinLevelEvent> hostileObserver;
         Consumer<LivingIncomingDamageEvent> plagueIncomingObserver;
         Consumer<LivingDamageEvent.Post> plagueDamageObserver;
-        int plagueIncomingSamples, plagueDamageSamples;
+        int plagueIncomingSamples, plagueDamageSamples, plaguePositionSamples;
         boolean prefixVerified, cleanupDone, plannerReceiptOverflow;
         NativeCastCommits.Subscription plannerWatch;
         long nextWatchRefresh = Long.MIN_VALUE;
@@ -417,6 +417,58 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             raidBody.getNavigation().stop(); raidBody.teleportTo(point.x,point.y,point.z);
             raidBody.setDeltaMovement(Vec3.ZERO); return true;
         }
+        LivingEntity originalObjectiveTarget(Attempt a) {
+            var first = a == null ? null : objective(a, 0);
+            if (first != null) {
+                var body = dungeon.getEntity(first.target());
+                helper.assertTrue(body instanceof LivingEntity && actualHostile((LivingEntity)body),
+                        "Brood must reach the same surviving native enemy as the paid colony");
+                return (LivingEntity)body;
+            }
+            return originalHostiles.stream().filter(this::actualHostile)
+                    .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
+        }
+        boolean approachOriginalTarget(LivingEntity target) {
+            var point = approach(target);
+            diagnosticApproach = point != null;
+            if (point == null || !moveOriginalNpc(point)) return false;
+            if (raidBody.distanceToSqr(target) > 36 || !raidBody.hasLineOfSight(target)) return false;
+            raidBody.setTarget(target);
+            return true;
+        }
+        void plagueTargetSample(Map<String,Object> sample, LivingEntity target) {
+            var infectable = PowerTargets.hostiles(raidBody,7,8).stream().filter(MonarchFields::infectable).toList();
+            var nearest = infectable.isEmpty() ? null : infectable.getFirst();
+            var nativeTarget = raidBody.getTarget();
+            sample.put("body_position",raidBody.position().toString());
+            sample.put("chosen_target",target == null ? "none" : target.getUUID().toString());
+            sample.put("chosen_actual_hostile",target != null && actualHostile(target));
+            sample.put("native_target",nativeTarget == null ? "none" : nativeTarget.getUUID().toString());
+            sample.put("native_target_actual_hostile",nativeTarget != null && actualHostile(nativeTarget));
+            sample.put("nearby_infectable",infectable.size());
+            sample.put("nearest_infectable",nearest == null ? "none" : nearest.getUUID().toString());
+            sample.put("nearest_infectable_actual_hostile",nearest != null && actualHostile(nearest));
+            sample.put("chosen_infectable",target != null && MonarchFields.infectable(target));
+            sample.put("chosen_burning",target != null && target.isOnFire());
+            sample.put("chosen_poisoned",target != null && target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+        }
+        void positionPlagueWhileBossSpawns(long now) {
+            // The chosen body's native AI can pay for its first field while
+            // the parent still waits for the untouched boss. Start the same
+            // bounded local approach here; planner calls remain in fight().
+            diagnosticTarget = originalObjectiveTarget(attempt());
+            diagnosticApproach = false;
+            if (diagnosticTarget != null) approachOriginalTarget(diagnosticTarget);
+            if (now % 20 == 0 && plaguePositionSamples < 20) {
+                var sample = new LinkedHashMap<String,Object>();
+                sample.put("sample",++plaguePositionSamples);
+                sample.put("world_tick",now); sample.put("native_tick",dungeon.getGameTime());
+                sample.put("stage",stage); sample.put("approach",diagnosticApproach);
+                plagueTargetSample(sample,diagnosticTarget);
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLAGUE_POSITION {}",
+                        new GsonBuilder().create().toJson(sample));
+            }
+        }
         @Override void fight(long now) throws Exception {
             helper.assertTrue(now - stageTick < 8_000 && raidBody.isAlive()
                             && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null,
@@ -435,18 +487,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 }
                 nextAction = MonarchAuthorityProof.next(a).orElseThrow().name();
             }
-            var first = a == null ? null : objective(a, 0);
-            LivingEntity target;
-            if (first != null) {
-                var body = dungeon.getEntity(first.target());
-                helper.assertTrue(body instanceof LivingEntity && actualHostile((LivingEntity)body),
-                        "Brood must reach the same surviving native enemy as the paid colony");
-                target = (LivingEntity)body;
-            } else {
-                target = originalHostiles.stream().filter(this::actualHostile)
-                        .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
-                if (target == null) return;
-            }
+            LivingEntity target = originalObjectiveTarget(a);
+            if (target == null) return;
             diagnosticTarget=target;
             var goal=a==null ? null : MonarchAuthorityProof.next(a).orElse(null);
             diagnosticAbilityAccess=goal!=null && NativeSocietyPowerBridge.canUseAbility(raidBody,
@@ -466,18 +508,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 sample.put("goal",goal==null ? "none" : goal.ability());
                 sample.put("goal_ready",goal!=null && powers.ready(goal.ability(),now));
                 sample.put("preferred",MonarchAuthorityTrials.preferredAbility(raidBody).orElse("none"));
-                sample.put("nearby_infectable",PowerTargets.hostiles(raidBody,7,8).stream().filter(MonarchFields::infectable).count());
-                sample.put("chosen_infectable",MonarchFields.infectable(target));
-                sample.put("chosen_burning",target.isOnFire());
-                sample.put("chosen_poisoned",target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+                plagueTargetSample(sample,target);
                 com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLANNER_READINESS {}",
                         new GsonBuilder().create().toJson(sample));
             }
-            var point = approach(target);
-            diagnosticApproach=point!=null;
-            if (point == null || !moveOriginalNpc(point)) return;
-            if (raidBody.distanceToSqr(target) > 36 || !raidBody.hasLineOfSight(target)) return;
-            raidBody.setTarget(target);
+            if (!approachOriginalTarget(target)) return;
             // Controlled timing and target, but the production planner decides
             // admission, priority, ability, native readiness and resource payment.
             // Never call a selected ability directly or bypass its fatigue.
@@ -559,6 +594,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 for (long key : combatChunks) {
                     var chunk = new ChunkPos(key); force(chunk.x, chunk.z);
                 }
+                if (stage == 3 && trialIdentity().equals("plague"))
+                    positionPlagueWhileBossSpawns(home.getGameTime());
             }
             super.tick(); return prefixVerified;
         }

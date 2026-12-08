@@ -144,6 +144,7 @@ public final class RenderedModernTransitJourneys {
         final Map<String,Map<String,Object>> railWaitingEvidence=new LinkedHashMap<>();
         boolean railWaitPostureRecorded,railWaitDriftRecorded,railWaitHeightLost;
         boolean railReturningToWaitingPad;
+        final com.huntersandgates.test.BoardingPadProgress<RailDoorKey> railPadProgress=new com.huntersandgates.test.BoardingPadProgress<>();
         net.minecraft.client.multiplayer.ClientLevel railRecoveryLevel;
         UUID railRecoveryPlayer;
         CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
@@ -166,6 +167,7 @@ public final class RenderedModernTransitJourneys {
     }
     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
     private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance,Vec3 platformPad){}
+    private record RailDoorKey(long vehicle,String model,int car,AABB box){}
     private record RailSetupCandidate(NativeAirArrivalPreview.Reading reading,boolean active){}
     private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
             Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
@@ -878,6 +880,7 @@ public final class RenderedModernTransitJourneys {
         }
         if(selected==null){
             if(rail){
+                leg.railPadProgress.clear();
                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
                 Vec3 anchor=railWaitingAnchor(leg);
                 boolean heightLost=mc.player.getY()<anchor.y-.65;
@@ -914,8 +917,10 @@ public final class RenderedModernTransitJourneys {
             }
         }
         // Reach the real supported platform pad before the final ordinary step into the native doorway.
-        var inputTarget=rail&&selected.platformPad!=null&&mc.player.position().distanceToSqr(selected.platformPad)>.25*.25
-                ?selected.platformPad:selected.target;
+        var inputTarget=selected.target;
+        if(rail&&selected.platformPad!=null&&!leg.railPadProgress.towardDoor(
+                new RailDoorKey(selected.vehicle,selected.model,selected.car,selected.box),
+                mc.player.position().distanceToSqr(selected.platformPad)))inputTarget=selected.platformPad;
         Vec3 delta=inputTarget.subtract(mc.player.position());
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);

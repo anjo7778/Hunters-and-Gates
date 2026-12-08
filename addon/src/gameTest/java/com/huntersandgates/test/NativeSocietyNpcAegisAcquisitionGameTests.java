@@ -728,7 +728,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 var local=perAltar[candidate.target().index()];
                 var eyes=position.add(0,hunter.player.getEyeHeight(),0);var moved=hunter.player.getBoundingBox().move(delta);
                 if(altar.getBoundingBox().distanceToSqr(eyes)>=range*range){counts[1]++;local[1]++;continue;}
-                if(!clearAltarPlayerPoint(moved,altar)){counts[2]++;local[2]++;continue;}
+                // The controller advances at most four metres. Its actual next
+                // body must clear pickable entities too, not just the final aim point.
+                if(!NativeAltarStep.clearEndpoints(hunter.player.position(),position,point->
+                        clearAltarPlayerPoint(altarGroundBox(point),altar))){counts[2]++;local[2]++;continue;}
                 if(!clearAltarVolume(hunter.player,hunter.player.getBoundingBox().expandTowards(delta))){counts[3]++;local[3]++;continue;}
                 for(boolean center:new boolean[]{false,true}){
                     var ray=originalAltarRay(altar,position,center,false);counts[4]++;local[4]++;
@@ -789,8 +792,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             return null;
         }
         boolean moveToOriginalAltar(AltarChoice choice)throws Exception{
-            var before=hunter.player.position();var delta=choice.position().subtract(before);double distance=delta.length();
-            var next=distance<.001?before:before.add(delta.scale(Math.min(4,distance)/distance));var step=next.subtract(before);
+            var before=hunter.player.position();
+            var next=NativeAltarStep.next(before,choice.position());var step=next.subtract(before);
             if(!clearAltarPlayerPoint(hunter.player.getBoundingBox().move(step),choice.target().body())
                     ||!clearAltarVolume(hunter.player,hunter.player.getBoundingBox().expandTowards(step)))return false;
             var bodyBefore=raidBody.position();var targetBefore=raidBody.getTarget();boolean aiBefore=raidBody.isNoAi();

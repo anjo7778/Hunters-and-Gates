@@ -139,7 +139,7 @@ final class MunicipalStorageRecovery {
                 &&level.getWorldBorder().isWithinBounds(p)&&!level.isOutsideBuildHeight(p)
                 &&!TrainingService.blocksAt(level,p)&&!TournamentService.protectedBlock(level,p);
     }
-    private static BarrelBlockEntity donorStock(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
+    static BarrelBlockEntity donorStock(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
         if(!originalCell(level,donor,MunicipalRepairSupply.locker(donor)))return null;
         return MunicipalRepairSupply.storage(level,state,donor);
     }

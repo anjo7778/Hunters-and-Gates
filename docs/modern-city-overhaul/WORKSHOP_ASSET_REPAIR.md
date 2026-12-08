@@ -1068,3 +1068,35 @@ Native compile, execution and updated Python contract tests remain pending.
 Autonomous municipal sourcing, a public freight budget and a multi-city
 recovery cohort are not implemented. No main merge, release, activation,
 existing save or existing automatic matrix change.
+
+## Government-funded original workshop freight pilot
+
+Stacked on exact #302 head `9b0a1ea5444e4030f2abec5957063cad98187ede`. The existing country treasury's
+PUBLIC transport actor books one READY direct road freight route, maximum
+fare 100 and treasury reserve 100, for a real missing current workshop
+bench, furnace or lectern. Local feasible native manufacture has priority.
+Only surviving ordinary public stock within the frozen original cohort can
+supply the one exact plain item. One public shipment per workshop; pending
+player donations take priority. Source debit and existing parcel custody
+precede native notification. No new economy, stock generator, municipal
+cohort, worker or currency. The original transport fare/refund ledger and
+road freight physical interruption path remain owners. Saved public parcel
+marker is disjoint from player donations and guild shipments and bound to
+the same country and city. Older binaries cannot decode the new marker.
+
+After actual matching terminal arrival, already public material remains
+public even if the original demand disappeared. Safe native receiving
+space is mandatory. Cancelled cargo waits for the actual original or
+recorded tow terminal's eligible public native locker; a foreign terminal
+without such stock space retains custody, not remote return. No player
+claim/cancel of public cargo. Two additive endpoint regressions declare
+same-city native service, source denial, public fare, one material debit,
+codec, scheduled arrival, locked receiving stock, original paid repair,
+and undispatched cancellation, refund and one-time return. No actual
+vehicle travel, arbitrary native callbacks or cross-file crash atomicity
+is certified. The optional batch plan retains all 36 prior cases and adds
+two (38 in ten shards); no previous automatic matrix or job is changed.
+Native compile, execution and updated Python contract tests are pending.
+Multi-city cohorts, regional donor enrollment, cross-city journeys and
+stranded recovery at nonmunicipal tow terminals remain incomplete. Main,
+previous branches, Test Studio, active pack and existing saves unchanged.

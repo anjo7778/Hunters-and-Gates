@@ -1,6 +1,10 @@
-# Citylife local food pilot: docking and checkpoint recovery
+# Citylife local food pilot: verification history
 
-The latest continuation, based on `d08119616f12d22c80054989660bdd2e7f5c7ea9`, is documented in [Automatic local food cycle and optional Society compatibility](automatic-cycle.md), with its [validation record](automatic-cycle-validation.json). It fixes the observed Society-absent runtime regression and executes two automatic deliveries and physical returns through the original native owners and scheduler.
+The latest continuation is documented in [Reopening a saved receiver receipt in a second native process](checkpoint-restart.md), with its [validation record](checkpoint-restart-validation.json) and unchanged native [interruption](checkpoint-restart-fault.json) and [recovery](checkpoint-restart-resume.json) reports. Two separate dedicated JVMs qualify one commissioned full-checkpoint cut: the second reloads the saved receipt and original driver, acknowledges it once, completes both physical returns and the next delivery, and preserves total money. Final source/shop bread is 0/32. These local results retain their exact tested source identities; fresh committed-head CI is a separate gate.
+
+The automatic-cycle continuation, based on `d08119616f12d22c80054989660bdd2e7f5c7ea9`, is documented in [Automatic local food cycle and optional Society compatibility](automatic-cycle.md), with its [validation record](automatic-cycle-validation.json). It fixes the observed Society-absent runtime regression and executes two automatic deliveries and physical returns through the original native owners and scheduler.
+
+[Published-source CI results](automatic-cycle-ci.md) and their [machine-readable evidence](automatic-cycle-ci.json) qualify the subsequent `2cfb8d8a` tree: its food jobs and main addon build, native tests, benchmark retention and packaging passed. Separate winter-combat and rendered-client failures remain recorded; the complete workflow is not reported as passed.
 
 The sections below preserve the earlier docking and checkpoint increment and its original validation snapshot.
 

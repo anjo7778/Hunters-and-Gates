@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "scope": {
+    "qualification": "Published source: commissioned local automatic food cycle, optional-Society compatibility, and complete benchmark evidence collection/revalidation.",
+    "published_head_only": true,
+    "pending_restart_code_qualified": false,
+    "not_qualified": [
+      "Generated-city admission",
+      "Independent-process restart additions pending at this observation",
+      "Interrupted-write or hardware power-loss recovery",
+      "Overall release readiness"
+    ],
+    "pilot_default_enabled": false
+  },
+  "source": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "pull_request": 301,
+    "pull_request_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/301",
+    "published_head": "2cfb8d8a1a8f291a7e7c4fa227edf2446b386cdf",
+    "published_head_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/2cfb8d8a1a8f291a7e7c4fa227edf2446b386cdf",
+    "tested_merge": "262cbab413e29f5dbd4a8d02927a0a69bf787158",
+    "tested_merge_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/262cbab413e29f5dbd4a8d02927a0a69bf787158",
+    "published_head_tree": "ac8b43a322c9d50a4a69c5827b6db68c06ff6b1a",
+    "tested_merge_tree": "ac8b43a322c9d50a4a69c5827b6db68c06ff6b1a",
+    "trees_identical": true
+  },
+  "observation": {
+    "utc": "2026-12-08T14:18:50Z",
+    "america_toronto": "2026-12-08T09:18:50-05:00",
+    "addon_run_id": 48074766741,
+    "addon_run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741",
+    "overall_run_completed": false,
+    "active_jobs_at_snapshot": 3,
+    "completed_failed_job_ids": [
+      147506704210,
+      147506704359
+    ]
+  },
+  "other_completed_workflows": [
+    {
+      "id": 48074766767,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766767"
+    },
+    {
+      "id": 48074766748,
+      "name": "Packaged native city parking qualification",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766748"
+    }
+  ],
+  "completed_food_and_optional_society_jobs": [
+    {
+      "id": 147506704976,
+      "name": "food-economy / native-local-city-supply (pilot=true)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704976"
+    },
+    {
+      "id": 147506705503,
+      "name": "food-economy / native-local-city-supply (pilot=false)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506705503"
+    },
+    {
+      "id": 147506704339,
+      "name": "food-economy / native-food (food-without-society-pilot-requested)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704339"
+    },
+    {
+      "id": 147506704407,
+      "name": "food-economy / native-food (food-without-society)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704407"
+    },
+    {
+      "id": 147506704214,
+      "name": "food-economy / native-food (all-food-mods)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704214"
+    },
+    {
+      "id": 147506704259,
+      "name": "food-economy / native-food (no-food-mods)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704259"
+    },
+    {
+      "id": 147506705250,
+      "name": "food-economy / rendered-food",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506705250"
+    },
+    {
+      "id": 147506704464,
+      "name": "currency-economy / native-credits (lightman-without-society)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704464"
+    }
+  ],
+  "automatic_cycle": [
+    {
+      "pilot_enabled": true,
+      "job": {
+        "id": 147506704976,
+        "name": "food-economy / native-local-city-supply (pilot=true)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704976"
+      },
+      "artifact": {
+        "id": 16174413653,
+        "name": "city-food-local-pilot-true-262cbab413e29f5dbd4a8d02927a0a69bf787158",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/artifacts/16174413653",
+        "archive_bytes": 12946,
+        "archive_sha256": "fc5b491cfc9dede0373a1eb41d203098861d094d5143975053daeff66e5148d4",
+        "members": [
+          {
+            "path": "gametest-results.xml",
+            "bytes": 269,
+            "sha256": "c269c092987865cfaac49c766f69af7b6334b9c89c210be645fd371d8e02053b"
+          },
+          {
+            "path": "logs/latest.log",
+            "bytes": 88419,
+            "sha256": "64ab023a8d5ef1cbb4cca8664f0f14d7dd174412aa6c889ff0e411279562a377"
+          },
+          {
+            "path": "world/city-food-pilot-result.json",
+            "bytes": 1303,
+            "sha256": "0e185d09523e54e3e2f86133d88951e1f07c892ae4e8b73db757e38383754344"
+          }
+        ]
+      },
+      "native_case": "nativecityfoodpilotusesautomatictwodeliverycycle",
+      "native_xml_counts": {
+        "cases": 1,
+        "failed_cases": 0,
+        "error_cases": 0,
+        "skipped_cases": 0
+      },
+      "native_report": {
+        "source_sha": "262cbab413e29f5dbd4a8d02927a0a69bf787158",
+        "scenario": "commissioned_local_automatic_cycle",
+        "pilot_enabled": true,
+        "completed_deliveries": 2,
+        "source_initial": 16,
+        "source_final": 0,
+        "receiver_initial": 16,
+        "receiver_final": 32,
+        "money_initial": 1001100,
+        "money_final": 1001100,
+        "original_driver_uuid": "c552abc7-0757-4ab8-83ac-68b99b6909e8",
+        "original_driver_preserved": true,
+        "actual_return_observed": true,
+        "walked_distance": 92.80437881825942,
+        "began_world_tick": 194,
+        "finished_world_tick": 2421,
+        "elapsed_world_ticks": 2227,
+        "scheduler_interval_ticks": 200,
+        "checkpoint_tick_semantics": "first_observed_world_ticks_not_write_timestamps",
+        "journeys": [
+          {
+            "sequence": 1,
+            "quantity": 8,
+            "payment": 32,
+            "admitted_tick": 201,
+            "arrival_tick": 269,
+            "source_ready_saved_tick": 601,
+            "receiver_saved_tick": 801,
+            "source_paid_saved_tick": 1001,
+            "return_to_dock_tick": 1216
+          },
+          {
+            "sequence": 2,
+            "quantity": 8,
+            "payment": 32,
+            "admitted_tick": 1401,
+            "arrival_tick": 1464,
+            "source_ready_saved_tick": 1801,
+            "receiver_saved_tick": 2001,
+            "source_paid_saved_tick": 2201,
+            "return_to_dock_tick": 2418
+          }
+        ],
+        "cleanup_verified": true
+      }
+    },
+    {
+      "pilot_enabled": false,
+      "job": {
+        "id": 147506705503,
+        "name": "food-economy / native-local-city-supply (pilot=false)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506705503"
+      },
+      "artifact": {
+        "id": 16175040694,
+        "name": "city-food-local-pilot-false-262cbab413e29f5dbd4a8d02927a0a69bf787158",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/artifacts/16175040694",
+        "archive_bytes": 11259,
+        "archive_sha256": "027588f2489b96b1493a6013c74761d43af6428dbb5634b8628f771d30136aff",
+        "members": [
+          {
+            "path": "gametest-results.xml",
+            "bytes": 268,
+            "sha256": "cf9929ada29c45ec966b4661d7f1f34a9852e0908982c0c4f1d054ecd083f29d"
+          },
+          {
+            "path": "logs/latest.log",
+            "bytes": 67276,
+            "sha256": "7ba1b8789f0d16fa1a00446616c92fc6734664f1004d896186c392f3fe67eb86"
+          },
+          {
+            "path": "world/city-food-pilot-result.json",
+            "bytes": 734,
+            "sha256": "06f1bd23627382fa12982a330d27fe861ea439250cd4f2401b8cfcbbba86999c"
+          }
+        ]
+      },
+      "native_case": "nativecityfoodpilotusesautomatictwodeliverycycle",
+      "native_xml_counts": {
+        "cases": 1,
+        "failed_cases": 0,
+        "error_cases": 0,
+        "skipped_cases": 0
+      },
+      "native_report": {
+        "source_sha": "262cbab413e29f5dbd4a8d02927a0a69bf787158",
+        "scenario": "commissioned_local_automatic_cycle",
+        "pilot_enabled": false,
+        "completed_deliveries": 0,
+        "source_initial": 16,
+        "source_final": 16,
+        "receiver_initial": 16,
+        "receiver_final": 16,
+        "money_initial": 1001100,
+        "money_final": 1001100,
+        "original_driver_uuid": "afdae777-0456-44e1-bc27-74a1902753f5",
+        "original_driver_preserved": true,
+        "actual_return_observed": false,
+        "walked_distance": 0.0,
+        "began_world_tick": 179,
+        "finished_world_tick": 619,
+        "elapsed_world_ticks": 440,
+        "scheduler_interval_ticks": 200,
+        "checkpoint_tick_semantics": "first_observed_world_ticks_not_write_timestamps",
+        "journeys": [],
+        "cleanup_verified": true
+      }
+    }
+  ],
+  "main_build": {
+    "job": {
+      "id": 147506703826,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506703826"
+    },
+    "passed_final_steps": [
+      "Verify player powers with optional Hunter Society absent",
+      "Collect scrubbed test evidence",
+      "Retain bounded native observations from completed profiles",
+      "Package verified first-party addon and checksums",
+      "Retain bounded native Treasury receipts",
+      "Upload addon",
+      "Upload test results"
+    ],
+    "unit_tests": {
+      "status": "pass",
+      "tests": 1500,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_integration": {
+      "status": "pass",
+      "tests": 1180,
+      "failed": 0,
+      "skipped": 0
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "tests": 699,
+      "failed": 0,
+      "skipped": 0
+    },
+    "exact_society_cases": {
+      "expected": 193,
+      "passed": 193,
+      "status": "pass"
+    },
+    "independently_parsed_native_xml": {
+      "gametest-world/gametest-results.xml": {
+        "cases": 1180,
+        "failed": 0,
+        "skipped": 0
+      },
+      "gametest-without-society/gametest-results.xml": {
+        "cases": 699,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "benchmark_profiles": {
+      "full": {
+        "status": "pass",
+        "errors": []
+      },
+      "without_optional_society": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "artifact": {
+      "id": 16176216803,
+      "name": "huntersgates-test-results-262cbab413e29f5dbd4a8d02927a0a69bf787158",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/artifacts/16176216803",
+      "archive_bytes": 3641697,
+      "archive_sha256": "ab3a760252e771826221ff5ce029c0d209747e39fd243c7e1dbd1f648c2a6c8c",
+      "members": [
+        {
+          "path": "result.json",
+          "bytes": 55544,
+          "sha256": "469d741210a81e40cc28da4e5ba337f0fee1a6eaa0784a25ee6abde1bdd6634c"
+        },
+        {
+          "path": "gametest-world/gametest-results.xml",
+          "bytes": 141275,
+          "sha256": "44774a5ec7b97ef83d58305bf8e6ea9c83639b99e2ead1d84417d8ca9862987c"
+        },
+        {
+          "path": "gametest-without-society/gametest-results.xml",
+          "bytes": 84639,
+          "sha256": "383dfd01414d360ad99124b111797232a56f57bcd2bd054247bcfc1be5983164"
+        },
+        {
+          "path": "gametest-world/logs/latest.log",
+          "bytes": 21072022,
+          "sha256": "8930fefda0494fad8ffa782b03a29c8ea25d67875a354f2dbde7062b7e72dd60"
+        },
+        {
+          "path": "gametest-without-society/logs/latest.log",
+          "bytes": 11568085,
+          "sha256": "faf37a117ccda565f2d36f219bdf774c3ef0099d6c2633f63a1fbf0f96297900"
+        },
+        {
+          "path": "intelligence-benchmark-full.json",
+          "bytes": 10781,
+          "sha256": "354664f76f98ee6cd21e50819ae4374607da5aa6dc947be415adc45faca16586"
+        },
+        {
+          "path": "intelligence-benchmark-without_optional_society.json",
+          "bytes": 10773,
+          "sha256": "e94acfb81c2fbe6cd8274cccd5ffea83f40b2dd7926754a32c734366d901384a"
+        }
+      ]
+    },
+    "complete_benchmark_recheck": {
+      "source_artifact_id": 16176216803,
+      "member": "gametest-world/logs/latest.log",
+      "source_bytes": 21072022,
+      "source_sha256": "8930fefda0494fad8ffa782b03a29c8ea25d67875a354f2dbde7062b7e72dd60",
+      "exceeds_previous_16_mib_bound": true,
+      "full_source_read": "pass",
+      "complete_copy_and_reparse": "pass",
+      "copied_bytes_identical": true,
+      "independent_packaging_society_recheck": "pass",
+      "required_case_source_commit": "2cfb8d8a1a8f291a7e7c4fa227edf2446b386cdf",
+      "executed_reader_files_match_published_source": true,
+      "reader_source_blobs": {
+        "tools/collect_addon_results.py": "8a9a981489b7afab76eeee054f3a63767443080a",
+        "tools/publish_power_release.py": "6f6bd8fee568d31f1e0e72d678d74a13a384f2b1"
+      },
+      "bounds": {
+        "benchmark_source_bytes": 134217728,
+        "xml_bytes": 16777216,
+        "incidental_log_bytes": 16777216,
+        "benchmark_payload_bytes": 65536
+      },
+      "preserved_validation": [
+        "Exactly one benchmark per profile",
+        "Schema, workload and source/profile checks",
+        "Complete retained source re-read by packaging"
+      ]
+    }
+  },
+  "other_observed_failures": [
+    {
+      "job": {
+        "id": 147506704210,
+        "name": "city-smoke / rendered-cities",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704210"
+      },
+      "failed_step": "Verify optional city runtime and existing-world isolation",
+      "artifact": {
+        "id": 16175540397,
+        "name": "huntersgates-rendered-cities-262cbab413e29f5dbd4a8d02927a0a69bf787158",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/artifacts/16175540397",
+        "archive_bytes": 52426,
+        "archive_sha256": "7ef38288569b822b6fb745e52df9e6081bf1f178946377f49a316756bac51c95",
+        "native_xml": {
+          "path": "native-city-tests.xml",
+          "bytes": 147172,
+          "sha256": "39c1b1be4aed19b1402278a9fba2145fbcaa9b1407fa66c9ff3df2ab52bb9db3",
+          "test_counts": {
+            "cases": 1221,
+            "failed_cases": 1,
+            "error_cases": 0,
+            "skipped_cases": 0
+          }
+        }
+      },
+      "holder": "NativeSocietyMonarchCombatGameTests",
+      "case": "briefheatandexitbetweenwinterpulsesresetshatterbuildup",
+      "assertion": "Every real winter pulse still lands: interruption cannot pass merely by making an expected hit miss",
+      "damage_receipts": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        9.5
+      ],
+      "receipt_ticks": [
+        43560,
+        43580,
+        43600,
+        43620,
+        43640,
+        43680
+      ],
+      "expected_gap_ticks": 20,
+      "observed_last_gap_ticks": 40,
+      "city_food_case_in_same_profile": "passed",
+      "diagnosis_limit": "The reported cadence assertion is definite; the physical cause of the missing receipt is unproven.",
+      "unchanged_since_previous_head": [
+        "addon/build.gradle",
+        ".github/workflows/city-client.yml",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchCombatGameTests.java"
+      ],
+      "direct_job_log_available": false
+    },
+    {
+      "job": {
+        "id": 147506704359,
+        "name": "client-smoke / rendered-client",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704359"
+      },
+      "failed_step": "Require current successful client evidence",
+      "execution_step_conclusion": "success",
+      "observed_failure": "HUNTERS_GATES_CLIENT_SMOKE_FAILED at actual native NPC caster gesture screenshot",
+      "exception": "java.lang.IllegalStateException: Timed out: actual native NPC caster gesture screenshot; screen=none",
+      "source_location": "RenderedClientSmoke.java:4802",
+      "verifier_exception": "ValueError: Rendered client did not pass for the current source commit.",
+      "verifier_location": "tools/verify_client_smoke.py:1150",
+      "retrieved_job_log": {
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/job/147506704359",
+        "decoded_bytes": 1571582,
+        "decoded_sha256": "7fc2a9c588160080388eff04c9bab29031b17fa5612157b3aba63ee04aa91f6d"
+      },
+      "artifact": {
+        "id": 16174289125,
+        "name": "huntersgates-rendered-client-262cbab413e29f5dbd4a8d02927a0a69bf787158",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48074766741/artifacts/16174289125",
+        "archive_bytes": 102961877,
+        "downloaded": false
+      },
+      "diagnosis_limit": "The native screenshot timeout and subsequent evidence-gate rejection are definite. The physical cause of the timeout is unproven.",
+      "same_observed_boundary_as_previous_head": true,
+      "unchanged_since_previous_head": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+        "tools/verify_client_smoke.py",
+        ".github/workflows/client.yml"
+      ]
+    }
+  ],
+  "failure_relation_limit": {
+    "previous_head": "d08119616f12d22c80054989660bdd2e7f5c7ea9",
+    "claim": "The listed winter/client paths are unchanged between the previous head and the published head. This does not establish complete causal independence from every change in the increment.",
+    "cross_lane_changes_made_for_these_failures": false
+  }
+}

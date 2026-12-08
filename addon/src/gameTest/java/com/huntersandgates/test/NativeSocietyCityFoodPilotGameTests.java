@@ -94,7 +94,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 .thenExecute(()->helper.fail("Automatic local food cycle exceeded its original native cadence budget: "+fixture.diagnostic()));
     }
 
-    private static final class Journey {
+    static final class Journey {
         final FoodEconomy.CitySupplyManifest manifest;
         final long admitted;
         // First observer ticks, not filesystem-write timestamps. A normal
@@ -110,7 +110,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
         }
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final ServerLevel level;
         final MinecraftServer server;

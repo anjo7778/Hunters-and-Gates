@@ -1281,6 +1281,8 @@ tasks.register('prepareWorkshopRestartEnvironment') {
         sources.addAll(sourceSets.gameTest.allSource.files)
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
                        file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py'),
+                       file('../tools/run_city_food_restart.py'), file('../tools/verify_city_food_restart.py'),
+                       file('../tests/test_city_food_restart.py'), file('../.github/workflows/food-economy.yml'),
                        file('../tools/run_monster_save_migration.py'), file('../tools/verify_monster_save_migration.py'),
                        file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
                        file('../tools/world_backup.py'), file('../tests/test_monster_save_migration.py'),

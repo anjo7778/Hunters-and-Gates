@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "scope": "Commissioned city-food scene; one receiver receipt saved before source ACK; explicit full native checkpoint followed by abrupt exit and a separate normal-server JVM; same original world and driver, two paid deliveries and a 220-tick replay observation; preserve-baseline runtime, not world-generation, interrupted-save or power-loss qualification",
+  "base_commit": "2cfb8d8a1a8f291a7e7c4fa227edf2446b386cdf",
+  "source_attribution": {
+    "mode": "working_tree_diagnostic",
+    "native_marker": "local",
+    "note": "Executed before publication; exact changed source blobs and prepared hashes are retained. The base commit is context, not a claim that it contains these additions."
+  },
+  "tested_source_changes": {
+    ".github/workflows/food-economy.yml": {
+      "git_blob_sha": "4756d7b5011403a74e20e8a693dd8c9a4d54fd58",
+      "sha256": "7fabfe75575c7c526633754c7f42b41d3c6cf95fff2c880bf72f630d06f80117"
+    },
+    "addon/build.gradle": {
+      "git_blob_sha": "53539c7a51bb6086b7a9a863534ab81805c37d63",
+      "sha256": "5b204499814365da4062aaca6416feb9a7b582e749a56fc38b435a3d9a748088"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/CityFoodRestartServer.java": {
+      "git_blob_sha": "2fefc49bf9c3a13ed1ce260fa7575644533f4376",
+      "sha256": "5c228be424b541c1e07d7e7e571a1114633cfe026b235122ab3109bbf31efc5e"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodPilotGameTests.java": {
+      "git_blob_sha": "ab433d7d3d2dc4ac636ec5da6dceb4a3e9008244",
+      "sha256": "869bb2bc68e2913c308196515f4109353f0518324903a400be7aeed2d39236d4"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodRestartGameTests.java": {
+      "git_blob_sha": "10c4c9b680a2ab38a7190b57c236270151ecd5bc",
+      "sha256": "4d23359de843e4d1a9b159efba4cd80355c952b8c36c825d89a2339efdadbd2d"
+    },
+    "tests/test_city_food_restart.py": {
+      "git_blob_sha": "984a51aeaa496bb6f227f52d07b65f7d40f65b6d",
+      "sha256": "f1672f29985bf6deb84a99a4822afddb9b80ad71cdb7d2944e4c7c53fd87d976"
+    },
+    "tools/run_city_food_restart.py": {
+      "git_blob_sha": "8e1b8d1afda4d5c5466c04e40e75f125d7557e3c",
+      "sha256": "29138de1f72587d40b4a726cc944b791ab7b3632663b12c22195da90d0fd0d49"
+    },
+    "tools/verify_city_food_restart.py": {
+      "git_blob_sha": "665336c7703ea967466f2693e285c498b03f4a4c",
+      "sha256": "b1f956b714ca50673683673a4ec1dff8e81355e2b2feb0b2b1165c9a9678c63e"
+    }
+  },
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "java": "21.0.13.1",
+    "os": "Linux",
+    "filesystem": "ext4",
+    "profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "native_jars": [
+      {
+        "name": "geckolib-neoforge-1.21.1-4.9.5.jar",
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca"
+      },
+      {
+        "name": "SLR1.3.3.jar",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+      },
+      {
+        "name": "sls-1.2.2.jar",
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+      },
+      {
+        "name": "slrforge-1.0.0.jar",
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79"
+      },
+      {
+        "name": "slrdungeons-0.34.1-beta.jar",
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+      },
+      {
+        "name": "SLHS-1.0.11.jar",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+      },
+      {
+        "name": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526"
+      },
+      {
+        "name": "WeaponsOfMiracles-2.0.178.jar",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc"
+      },
+      {
+        "name": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db"
+      },
+      {
+        "name": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d"
+      },
+      {
+        "name": "lostcities-1.21-8.4.8.jar",
+        "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b"
+      },
+      {
+        "name": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+        "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+      },
+      {
+        "name": "curios-neoforge-9.5.1+1.21.1.jar",
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
+      },
+      {
+        "name": "automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+        "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e"
+      },
+      {
+        "name": "simpleplanes-1.21.1-5.3.9.jar",
+        "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1"
+      }
+    ],
+    "heap_mib": 1536,
+    "per_process_timeout_seconds": 240
+  },
+  "prepared_manifest": {
+    "sha256": "d59e9a732279dd4d9df0228c457f0ce39eb3789667efce5900e6cd77ce64d160",
+    "source_files": 3422,
+    "compiled_files": 5727
+  },
+  "commands": {
+    "prepare_from_addon": "./gradlew -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true prepareWorkshopRestartRun prepareWorkshopRestartEnvironment --no-daemon --max-workers=2 --console=plain",
+    "local_pair": "python tools/run_city_food_restart.py --java <Temurin-21.0.13.1-java> --heap-mib 1536 --output <new-evidence-directory>",
+    "independent_verification": "python tools/verify_city_food_restart.py --require-os Linux --report <evidence>/host-result.json --output <evidence>/independently-verified.json"
+  },
+  "native_reports": {
+    "fault": {
+      "file": "checkpoint-restart-fault.json",
+      "sha256": "7353639a3b1dbcdbbd693b1f679197224110b7001162d5b3f921a5f9f92b45f5"
+    },
+    "resume": {
+      "file": "checkpoint-restart-resume.json",
+      "sha256": "023e4bb4d5cb16e5f862e84809eea4f87227dc4f9fbceb8bd8d79b16c6d2a5b1"
+    }
+  },
+  "processes": {
+    "fault_pid": 148,
+    "fault_exit": 73,
+    "fault_timed_out": false,
+    "fault_wall_seconds": 47.224,
+    "fault_host_started": "2026-12-08T14:40:17.971112+00:00",
+    "fault_host_finished": "2026-12-08T14:41:05.195032+00:00",
+    "resume_pid": 205,
+    "resume_exit": 0,
+    "resume_timed_out": false,
+    "resume_wall_seconds": 54.973,
+    "resume_host_started": "2026-12-08T14:41:06.212497+00:00",
+    "resume_host_finished": "2026-12-08T14:42:01.185983+00:00"
+  },
+  "qualification": {
+    "schema": 1,
+    "status": "passed",
+    "source": "2cfb8d8a1a8f291a7e7c4fa227edf2446b386cdf",
+    "source_mode": "working_tree_diagnostic",
+    "native_source_marker": "local",
+    "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "scope": "Commissioned city-food scene; one receiver receipt saved before source ACK; explicit full native checkpoint followed by abrupt exit and a separate normal-server JVM; same original world and driver, two paid deliveries and a 220-tick replay observation; preserve-baseline runtime, not world-generation, interrupted-save or power-loss qualification",
+    "prepared_manifest_sha256": "d59e9a732279dd4d9df0228c457f0ce39eb3789667efce5900e6cd77ce64d160",
+    "cut": "receipt_saved_before_ack",
+    "run": "4792e5a3-489d-4f2c-a6e9-0e7d75b43145",
+    "provider": "sun.nio.fs.LinuxFileSystemProvider",
+    "file_store": "ext4",
+    "os": "Linux",
+    "native_processes": 2,
+    "completed_deliveries": 2,
+    "original_driver_uuid": "31fbc24d-62c8-4f52-9aba-ea440c5472cc",
+    "original_manifest": {
+      "shipment_id": "shipment:1",
+      "sequence": 1,
+      "source": "e04e7f8e-4c59-38f8-ac90-fdfb642ae8aa",
+      "destination": "f/0/0/shop/0",
+      "commodity": "minecraft:bread",
+      "quantity": 8,
+      "payment": 32
+    },
+    "second_manifest": {
+      "shipment_id": "shipment:2",
+      "sequence": 2,
+      "source": "e04e7f8e-4c59-38f8-ac90-fdfb642ae8aa",
+      "destination": "f/0/0/shop/0",
+      "commodity": "minecraft:bread",
+      "quantity": 8,
+      "payment": 32
+    },
+    "no_replay_ticks": 220,
+    "forced_chunk_cleanup_policy": "native_gametest_batch_completion_clears_vanilla_forced_only"
+  },
+  "original_evidence_files": {
+    "host-result.json": {
+      "bytes": 9597,
+      "sha256": "e76cf52f4b36576b7a15d254eb6884481b437d4ddead6f58169e5764a6bf0087"
+    },
+    "prepared-source.json": {
+      "bytes": 1639591,
+      "sha256": "d59e9a732279dd4d9df0228c457f0ce39eb3789667efce5900e6cd77ce64d160"
+    },
+    "qualification.json": {
+      "bytes": 1671,
+      "sha256": "3a4a75cc71c44a7f13529595a0ae3f2a85bc7150ce5bb50bb2f32e80db1d92f2"
+    },
+    "independently-verified.json": {
+      "bytes": 1671,
+      "sha256": "3a4a75cc71c44a7f13529595a0ae3f2a85bc7150ce5bb50bb2f32e80db1d92f2"
+    },
+    "receipt_saved_before_ack/fixture.nbt": {
+      "bytes": 1082,
+      "sha256": "1cc30589eb23a25b25c8230e2f5ed3c90f1f2b779c402f2ed0e2b6946583be81"
+    },
+    "receipt_saved_before_ack/fault.nbt": {
+      "bytes": 4854,
+      "sha256": "f76dcf21a5952800236ee47937f6af102e8d93016ccab3be923ab76089061b61"
+    },
+    "receipt_saved_before_ack/result.nbt": {
+      "bytes": 836001,
+      "sha256": "c2853a222f9ee6065454f3fb1e3c84dbe4ec155be62d2c9fd2416f5cc6170938"
+    },
+    "receipt_saved_before_ack/gametest-results.xml": {
+      "bytes": 258,
+      "sha256": "9e62eae7d1541ab8ebd275e886832fe7c536df3394780ef66f21282751f1a151"
+    },
+    "receipt_saved_before_ack/fault-console.log": {
+      "bytes": 74736,
+      "sha256": "954cb6073230d3525a76c5332948347b4b3948eb7d84bb13c027d0c17f42a5fd"
+    },
+    "receipt_saved_before_ack/resume-console.log": {
+      "bytes": 78316,
+      "sha256": "839e89211654a4d550382749cad51ae836ec02eb9db02c39148ff914b3662c0b"
+    }
+  },
+  "retained_original_native_files": {
+    "interrupted-native-files/data/chunks.dat": {
+      "bytes": 242,
+      "sha256": "4d634bffb4c5bca8c555d201562e620d54546e3cfe59b978815061eebe5c385e"
+    },
+    "interrupted-native-files/data/hunter_society.dat": {
+      "bytes": 721395,
+      "sha256": "b6c5fe9922d6ab41c6730f838d0a96d9ab0cf26fd3347d031064a30952a378a2"
+    },
+    "interrupted-native-files/data/huntersgates_food_economy.dat": {
+      "bytes": 3274,
+      "sha256": "a0eb3e2da5a660755bde784ffc8df36ef11164da1a13f6965b1e1bd57bfa67ad"
+    },
+    "interrupted-native-files/data/huntersgates_infrastructure.dat": {
+      "bytes": 381,
+      "sha256": "15760f2abfff4ce00643cf44fffde9971343ad98eb529b6c8acfcf4f0a6d370f"
+    },
+    "interrupted-native-files/data/huntersgates_modern_world.dat": {
+      "bytes": 149,
+      "sha256": "605e75ce06170580dc8257b8c8197e9466e20fda09190b56fb1d758b304e2957"
+    },
+    "interrupted-native-files/entities/r.1953.1953.mca": {
+      "bytes": 13241,
+      "sha256": "464d507e86e1a77ede167b4671f50946a54522da2a123fda06ffe5bbe9a17cf2"
+    },
+    "interrupted-native-files/level.dat": {
+      "bytes": 6214,
+      "sha256": "49c2ef3db056df74346e85afdc1b12235be5bd4f94e95eda16e7ac17271c86aa"
+    },
+    "interrupted-native-files/region/r.1953.1952.mca": {
+      "bytes": 139855,
+      "sha256": "37cd2d04806dcaaa45c1fde24a691a8cb581a29435b9b0f30d06041e857ff8b2"
+    },
+    "interrupted-native-files/region/r.1953.1953.mca": {
+      "bytes": 500302,
+      "sha256": "59d5f623ade83dc4c58855af3bdb38676f3caaaacdeac128651ac7ff4b0c2b9e"
+    },
+    "final-native-files/data/chunks.dat": {
+      "bytes": 59,
+      "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+    },
+    "final-native-files/data/hunter_society.dat": {
+      "bytes": 829232,
+      "sha256": "6b186db41ef0b5ce0cc422c18b7ff7cb1663ed9ee24a7a06cf6cbc89cb5fd987"
+    },
+    "final-native-files/data/huntersgates_food_economy.dat": {
+      "bytes": 5275,
+      "sha256": "051345f5ce11d45ccef86677f4596cdd6b5ee01cddb6615b0fd75f4887f7156d"
+    },
+    "final-native-files/data/huntersgates_infrastructure.dat": {
+      "bytes": 381,
+      "sha256": "15760f2abfff4ce00643cf44fffde9971343ad98eb529b6c8acfcf4f0a6d370f"
+    },
+    "final-native-files/data/huntersgates_modern_world.dat": {
+      "bytes": 149,
+      "sha256": "605e75ce06170580dc8257b8c8197e9466e20fda09190b56fb1d758b304e2957"
+    },
+    "final-native-files/entities/r.1953.1953.mca": {
+      "bytes": 16384,
+      "sha256": "8b1714d16c7a1eb9e04b5570b16788428f49fdbbaec1884fac78a676add11631"
+    },
+    "final-native-files/level.dat": {
+      "bytes": 6214,
+      "sha256": "152f5d9025335259dba2290eb3a21102e65a21a5a127c87c44427755ffa65e6b"
+    },
+    "final-native-files/region/r.1953.1952.mca": {
+      "bytes": 1269760,
+      "sha256": "c6e25bc7703280248c48e45475750492e81680caa8ad9c76262b976042792aac"
+    },
+    "final-native-files/region/r.1953.1953.mca": {
+      "bytes": 1990656,
+      "sha256": "7433d3e294f5f7f04357aecee8d5cd90b4a5cd71387bc3bce2bb2e0d8931e625"
+    }
+  },
+  "verification_outputs": {
+    "city-food-restart-attempt-3-prepare.log": {
+      "bytes": 2167,
+      "sha256": "b1e18a39f62a98a5ddc422371e623302e6b245ce49f2a3e7e4b10b63ee1513a9"
+    },
+    "restart-python-negative-tests-attempt-3.log": {
+      "bytes": 3520,
+      "sha256": "64eca5193284798874e471ecc21fe95e0a4afd2b4ea07190a4ada6dd8b36753f"
+    },
+    "restart-absent-entrypoint-pass.log": {
+      "bytes": 60658,
+      "sha256": "1d6a0b8101873fa7e502298b1addfbde2f2883c2338f1de1a90a7899dff0d932"
+    },
+    "restart-absent-entrypoint-pass.xml": {
+      "bytes": 267,
+      "sha256": "2af409524b680b9391cab280db7e7924226d4cf535765307855d06fdec88f60b"
+    }
+  },
+  "python_tests": {
+    "passed": 17,
+    "log": "restart-python-negative-tests-attempt-3.log"
+  },
+  "optional_society_absence": {
+    "scope": "Selected native optional-owner activation case and normal server startup with new test bridge present; not full699-case rerun",
+    "base_commit": "2cfb8d8a1a8f291a7e7c4fa227edf2446b386cdf",
+    "gradle_args": [
+      ":runGameTestServer",
+      "-PfullPackRuntime=true",
+      "-PwithoutSociety=true",
+      "-PcurrencyBackend=builtin",
+      "-PgameTestFilter=nativeWorkshopActivationHonorsDefaultsAndOptOut$",
+      "--no-daemon",
+      "--max-workers=2",
+      "--console=plain"
+    ],
+    "java_tool_options": "-Dhuntersgates.cityFoodLocalPilot=true -Xmx1536m -XX:ActiveProcessorCount=2",
+    "source_blobs_before": {
+      ".github/workflows/food-economy.yml": "4756d7b5011403a74e20e8a693dd8c9a4d54fd58",
+      "addon/build.gradle": "53539c7a51bb6086b7a9a863534ab81805c37d63",
+      "addon/src/gameTest/java/com/huntersandgates/test/CityFoodRestartServer.java": "2fefc49bf9c3a13ed1ce260fa7575644533f4376",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodPilotGameTests.java": "ab433d7d3d2dc4ac636ec5da6dceb4a3e9008244",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodRestartGameTests.java": "10c4c9b680a2ab38a7190b57c236270151ecd5bc",
+      "tests/test_city_food_restart.py": "984a51aeaa496bb6f227f52d07b65f7d40f65b6d",
+      "tools/run_city_food_restart.py": "8e1b8d1afda4d5c5466c04e40e75f125d7557e3c",
+      "tools/verify_city_food_restart.py": "665336c7703ea967466f2693e285c498b03f4a4c"
+    },
+    "started_unix": 1796741099.127448,
+    "exit_code": 0,
+    "finished_unix": 1796741136.4658713,
+    "source_blobs_after": {
+      ".github/workflows/food-economy.yml": "4756d7b5011403a74e20e8a693dd8c9a4d54fd58",
+      "addon/build.gradle": "53539c7a51bb6086b7a9a863534ab81805c37d63",
+      "addon/src/gameTest/java/com/huntersandgates/test/CityFoodRestartServer.java": "2fefc49bf9c3a13ed1ce260fa7575644533f4376",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodPilotGameTests.java": "ab433d7d3d2dc4ac636ec5da6dceb4a3e9008244",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityFoodRestartGameTests.java": "10c4c9b680a2ab38a7190b57c236270151ecd5bc",
+      "tests/test_city_food_restart.py": "984a51aeaa496bb6f227f52d07b65f7d40f65b6d",
+      "tools/run_city_food_restart.py": "8e1b8d1afda4d5c5466c04e40e75f125d7557e3c",
+      "tools/verify_city_food_restart.py": "665336c7703ea967466f2693e285c498b03f4a4c"
+    },
+    "sources_unchanged": true,
+    "cases": [
+      {
+        "name": "nativeworkshopactivationhonorsdefaultsandoptout",
+        "class": "huntersgates:empty"
+      }
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_sha256": "2af409524b680b9391cab280db7e7924226d4cf535765307855d06fdec88f60b",
+    "entrypoint_compiled_files": {
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-no-society-legacy-city-provider-no-food-mods-no-currency-mod-builtin-baseline-no-tacz/com/huntersandgates/test/CityFoodRestartServer.class": "3919c595d316c0914958c69ac2fb63959704865312358cc6647c7ec8f5b4fe7a"
+    },
+    "log_sha256": "1d6a0b8101873fa7e502298b1addfbde2f2883c2338f1de1a90a7899dff0d932",
+    "passed": true
+  },
+  "earlier_failed_attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "host_failure": "Native fault did not reach the exact verified checkpoint",
+      "host_report_sha256": "7a3bdfcd1b19bec5a1db29c61c7644cf18605ffba9006ed7d2030fc31649c243",
+      "inputs_sha256": "b26a355b4b4604c9ddda9203a80e7777f9520ed73ef423772f56b80235fb0cd2",
+      "explanation": "Setup rejected the normal GameTest runner-owned forced chunk; corrected by preserving the exact baseline and scene union, with separately verified native completion cleanup.",
+      "native_reports": {
+        "fault-result.json": {
+          "sha256": "fc8105d842558dfda56836030ed36142f210d32bb52dfb22e4a2dafbaf3d28c2",
+          "failure": "java.lang.AssertionError: The disposable baseline must not contain another owner's forced chunks"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "host_failure": "Native resume did not complete its required case",
+      "host_report_sha256": "aca5d5b45d6ea0bf4d50f747b38481bd4311b9719864c782591be56a8f9213d2",
+      "inputs_sha256": "7eb890ce23a1fc5402a2f502d250e17cdcefdf832778643554fa822c75c12c6f",
+      "explanation": "Exact checkpoint and reopen succeeded, but a delayed helper-position assertion failed at tick 822. The old failure did not record the live position. The corrected observer captures the actual disk join and all intervening native movement.",
+      "native_reports": {
+        "resume-result.json": {
+          "sha256": "0896634123ea17372f948f59af3b3caa4903d7d0d71bd90d439c69280f7ad7a9",
+          "failure": "java.lang.AssertionError: The unchanged original entity checkpoint reopens at the actual receiver, before any return"
+        },
+        "fault-result.json": {
+          "sha256": "56cb686a4bb0a81e0c9b6a45d037e26c2e62c87bbdbea2ded5ec50e1bb31b7e3",
+          "failure": null
+        }
+      }
+    }
+  ],
+  "earlier_absence_selection_error": {
+    "source_record_sha256": "a1ed53224f1aaa2adea8783e9ef29d6519aadce55883c92abc7d6fe81e62ce8c",
+    "log_sha256": "02001753a5c9401d0bd195c852ab99b018244443e0ddbf14732695513b332ca1",
+    "result": "Rejected: the requested Food test is excluded from the baseline profile, so the diagnostic filter selected no native cases. Gradle exit zero was not accepted as a test pass."
+  },
+  "qualification_limits": [
+    "One commissioned local scene and one explicit complete-checkpoint cut only.",
+    "Actual Linux/ext4 process interruption; no interrupted write, disk failure or power-loss injection.",
+    "The normal runner releases vanilla forced chunks only after success; every other typed chunks.dat field remains unchanged.",
+    "No naturally generated city admission/placement, regional freight or throughput/save-latency qualification.",
+    "No Windows native pair or Lightman bank restart claim.",
+    "Prior published-head CI is recorded separately; fresh CI for the next commit remains a separate gate."
+  ]
+}

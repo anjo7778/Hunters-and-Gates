@@ -115,6 +115,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int controlledPlannerSuccesses;
         LivingEntity diagnosticTarget;
         boolean diagnosticApproach, diagnosticAbilityAccess;
+        LivingEntity plaguePositionTarget;
+        Vec3 plaguePositionEndpoint;
+        final Deque<Vec3> plaguePlayerRoute = new ArrayDeque<>(), plagueBodyRoute = new ArrayDeque<>();
+        int plaguePositionPlans, plagueBodySteps;
+        String plaguePositionWait = "unplanned";
         final Set<Long> combatChunks = new LinkedHashSet<>();
         String nextAction = "prepare original NPC";
 
@@ -297,7 +302,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             return true;
         }
         @Override boolean moveToEncounter(Vec3 ignoredBossRoom) throws Exception {
-            // This prefix ends before boss combat. Keep the original party at
+            // This prefix ends before boss combat. Start the original party at
             // its authenticated entrance instead of the parent boss-kill
             // fixture's straight-line transfer across unrelated room bounds.
             // Native generation still activates the original untouched boss;
@@ -393,26 +398,52 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     && point.getX() <= room.bounds().max().getX() && point.getZ() >= room.bounds().min().getZ()
                     && point.getZ() <= room.bounds().max().getZ());
         }
-        Vec3 approach(LivingEntity target) {
-            if (raidBody.distanceToSqr(target)<=36 && raidBody.hasLineOfSight(target)) return raidBody.position();
+        boolean plagueEndpointReaches(Vec3 point, LivingEntity target) {
+            var end = target.getEyePosition();
+            return actualHostile(target) && target.distanceToSqr(point)<=36
+                    && PowerCombat.blockedEnd(dungeon,raidBody,point.add(0,raidBody.getEyeHeight(),0),end)
+                            .distanceToSqr(end)<.00001;
+        }
+        boolean planPlaguePosition(LivingEntity target) {
+            var points = new ArrayList<Vec3>();
+            if (raidBody.distanceToSqr(target)<=36 && raidBody.hasLineOfSight(target)) points.add(raidBody.position());
             for (int dy : new int[]{0,-1,1,-2,2}) for (int angle = 0; angle < 8; angle++) {
                 double a = angle * Math.PI / 4;
-                Vec3 point = new Vec3(target.getX()+3*Math.cos(a), target.blockPosition().getY()+dy, target.getZ()+3*Math.sin(a));
-                if (!inRoom(BlockPos.containing(point)) || !PowerTargets.standable(raidBody,point)) continue;
-                var path=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,point,this::inRoom,this::inRoomColumn);
-                if (path.isPresent()) return path.get().getFirst();
+                points.add(new Vec3(target.getX()+3*Math.cos(a), target.blockPosition().getY()+dy, target.getZ()+3*Math.sin(a)));
             }
-            return null;
+            for (var point : points) {
+                if (!inRoom(BlockPos.containing(point)) || !PowerTargets.standable(raidBody,point)
+                        || !PowerTargets.standable(hunter.player,point)) continue;
+                var playerPath=MonarchTrialPositioning.route(dungeon,hunter.player,raidBody,point,this::inRoom,this::inRoomColumn);
+                var bodyPath=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,point,this::inRoom,this::inRoomColumn);
+                if (playerPath.isEmpty() || bodyPath.isEmpty()) continue;
+                // The bounded pathfinder can stop near its requested goal.
+                // Validate its actual endpoint before retaining either route.
+                var end=bodyPath.get().getLast();
+                if (!plagueEndpointReaches(end,target)) continue;
+                plaguePositionTarget=target; plaguePositionEndpoint=end;
+                plaguePlayerRoute.addAll(playerPath.get()); plagueBodyRoute.addAll(bodyPath.get());
+                plaguePositionPlans++; plaguePositionWait="routes_retained";
+                return true;
+            }
+            plaguePositionWait="no_supported_route";
+            return false;
+        }
+        void clearPlaguePosition(String reason) {
+            plaguePositionTarget=null; plaguePositionEndpoint=null;
+            plaguePlayerRoute.clear(); plagueBodyRoute.clear(); plaguePositionWait=reason;
         }
         boolean moveOriginalNpc(Vec3 point) {
             if (raidBody.position().distanceToSqr(point)<.001) return true;
             if (!MonarchTrialPositioning.safeStep(dungeon,raidBody,raidBody.position(),point,this::inRoom)) return false;
-            var chunk=new ChunkPos(BlockPos.containing(point)); combatChunks.add(chunk.toLong()); force(chunk.x,chunk.z);
+            var chunk=new ChunkPos(BlockPos.containing(point)); combatChunks.add(chunk.toLong());
+            if (trialIdentity().equals("plague")) releaseOldNavigationTickets(chunk.toLong());
+            force(chunk.x,chunk.z);
             if (!dungeon.isPositionEntityTicking(BlockPos.containing(point))) return false;
             helper.assertTrue(dungeon.getEntity(raidBody.getUUID())==raidBody && raidBody.isAlive(),
                     "Controlled local navigation retains the original living body");
-            // The real participant remains at its admitted location. Moving
-            // both actors along an unvalidated chord can leave every native
+            // The real participant follows its separately validated route.
+            // Moving both actors along an unvalidated chord can leave every native
             // room even when a proposed endpoint itself is inside one.
             raidBody.getNavigation().stop(); raidBody.teleportTo(point.x,point.y,point.z);
             raidBody.setDeltaMovement(Vec3.ZERO); return true;
@@ -425,14 +456,53 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         "Brood must reach the same surviving native enemy as the paid colony");
                 return (LivingEntity)body;
             }
+            if (plaguePositionTarget != null) {
+                if (actualHostile(plaguePositionTarget)) return plaguePositionTarget;
+                clearPlaguePosition("target_invalid");
+            }
             return originalHostiles.stream().filter(this::actualHostile)
                     .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
         }
-        boolean approachOriginalTarget(LivingEntity target) {
-            var point = approach(target);
-            diagnosticApproach = point != null;
-            if (point == null || !moveOriginalNpc(point)) return false;
-            if (raidBody.distanceToSqr(target) > 36 || !raidBody.hasLineOfSight(target)) return false;
+        boolean approachOriginalTarget(LivingEntity target) throws Exception {
+            diagnosticApproach=false;
+            if (plaguePositionTarget != null && plaguePositionTarget != target) clearPlaguePosition("target_changed");
+            if (plaguePositionEndpoint != null && !plagueEndpointReaches(plaguePositionEndpoint,target))
+                clearPlaguePosition("endpoint_no_longer_reaches_target");
+            if (plaguePositionTarget == null && !planPlaguePosition(target)) return false;
+            diagnosticApproach=true;
+            while (!plaguePlayerRoute.isEmpty() && hunter.player.position().distanceToSqr(plaguePlayerRoute.peekFirst())<.001)
+                plaguePlayerRoute.removeFirst();
+            while (!plagueBodyRoute.isEmpty() && raidBody.position().distanceToSqr(plagueBodyRoute.peekFirst())<.001)
+                plagueBodyRoute.removeFirst();
+            // Keep separate routes for the participant and original NPC. A
+            // successful point stays consumed even if native AI drifts later.
+            if (!plaguePlayerRoute.isEmpty()) {
+                var point=plaguePlayerRoute.peekFirst();
+                if (!MonarchTrialPositioning.safeStep(dungeon,hunter.player,hunter.player.position(),point,this::inRoom)) {
+                    clearPlaguePosition("participant_next_step_unsafe"); return false;
+                }
+                if (!moveWithinOriginalParty(point,false) || hunter.player.position().distanceToSqr(point)>=.001) {
+                    plaguePositionWait="participant_step_wait"; return false;
+                }
+                plaguePlayerRoute.removeFirst();
+            }
+            if (!plagueBodyRoute.isEmpty()) {
+                var point=plagueBodyRoute.peekFirst();
+                if (!MonarchTrialPositioning.safeStep(dungeon,raidBody,raidBody.position(),point,this::inRoom)) {
+                    clearPlaguePosition("npc_next_step_unsafe"); return false;
+                }
+                if (!moveOriginalNpc(point) || raidBody.position().distanceToSqr(point)>=.001) {
+                    plaguePositionWait="npc_step_wait"; return false;
+                }
+                plagueBodyRoute.removeFirst(); plagueBodySteps++;
+            }
+            if (!plaguePlayerRoute.isEmpty() || !plagueBodyRoute.isEmpty()) {
+                plaguePositionWait="advancing_routes"; return false;
+            }
+            if (raidBody.distanceToSqr(target)>36 || !raidBody.hasLineOfSight(target)) {
+                clearPlaguePosition("actual_reach_or_los_changed"); return false;
+            }
+            plaguePositionWait="combat_reach";
             raidBody.setTarget(target);
             return true;
         }
@@ -441,6 +511,12 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             var nearest = infectable.isEmpty() ? null : infectable.getFirst();
             var nativeTarget = raidBody.getTarget();
             sample.put("body_position",raidBody.position().toString());
+            sample.put("player_position",hunter.player.position().toString());
+            sample.put("position_plans",plaguePositionPlans); sample.put("body_position_steps",plagueBodySteps);
+            sample.put("player_position_steps",navigationSteps); sample.put("position_wait",plaguePositionWait);
+            sample.put("player_waypoints",plaguePlayerRoute.size()); sample.put("body_waypoints",plagueBodyRoute.size());
+            sample.put("player_next",plaguePlayerRoute.isEmpty() ? "none" : plaguePlayerRoute.peekFirst().toString());
+            sample.put("body_next",plagueBodyRoute.isEmpty() ? "none" : plagueBodyRoute.peekFirst().toString());
             sample.put("chosen_target",target == null ? "none" : target.getUUID().toString());
             sample.put("chosen_actual_hostile",target != null && actualHostile(target));
             sample.put("native_target",nativeTarget == null ? "none" : nativeTarget.getUUID().toString());
@@ -452,7 +528,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("chosen_burning",target != null && target.isOnFire());
             sample.put("chosen_poisoned",target != null && target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
         }
-        void positionPlagueWhileBossSpawns(long now) {
+        void positionPlagueWhileBossSpawns(long now) throws Exception {
             // The chosen body's native AI can pay for its first field while
             // the parent still waits for the untouched boss. Start the same
             // bounded local approach here; planner calls remain in fight().

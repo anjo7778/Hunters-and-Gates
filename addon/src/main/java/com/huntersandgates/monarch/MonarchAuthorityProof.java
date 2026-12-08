@@ -206,6 +206,13 @@ public final class MonarchAuthorityProof {
                                           int candidateCost, int reservedCost) {
             if (!allowsOptionalCast(ability, emergency)) return false;
             if (emergency || preferredAbility.isEmpty() || preferredAbility.filter(ability::equals).isPresent()) return true;
+            return leavesCapacity(fatigue, candidateCost, reservedCost);
+        }
+        /** Native offensive skills share the same resource; support selection remains outside this predicate. */
+        public boolean allowsNativeOffense(int fatigue, int candidateCost, int reservedCost) {
+            return preferredAbility.isEmpty() || candidateCost == 0 || leavesCapacity(fatigue, candidateCost, reservedCost);
+        }
+        private static boolean leavesCapacity(int fatigue, int candidateCost, int reservedCost) {
             return fatigue >= 0 && fatigue <= 100 && candidateCost > 0 && candidateCost <= 100
                     && reservedCost > 0 && reservedCost <= 100
                     && candidateCost <= 100 - fatigue - reservedCost;

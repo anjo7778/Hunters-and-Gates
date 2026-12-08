@@ -12,6 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.solocraft.entity.HunterEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,6 +22,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.combat.HunterCombatAIManager", remap = false)
 public abstract class HunterCombatAIManagerMixin {
+    @Shadow
+    private static int finalFatigueCost(SocietyHunterProfile profile, HunterSkillLibrary.Skill skill) {
+        throw new AssertionError();
+    }
     @Inject(method = "tickEntity(Lnet/solocraft/entity/HunterEntity;)V",
             at = @At(value = "INVOKE", target =
                     "Lcom/nexshey/huntersociety/combat/HunterSkillLibrary;skillsFor("
@@ -47,6 +52,10 @@ public abstract class HunterCombatAIManagerMixin {
         // A custom cast pays its own native resource cost. Returning false prevents the
         // replaced skill from charging again or running its unrelated movement aftermath.
         if (NativeSocietyPowerBridge.replaceNativeOffense(hunter, skill)) return false;
+        // Use the donor's actual profile/rank/injury-adjusted cost. No copied
+        // formula, resource debit, cooldown rewrite or successful native action
+        // is manufactured when an optional offensive skill would break reserve.
+        if (!NativeSocietyPowerBridge.allowsNativeSkill(hunter, skill, finalFatigueCost(profile, skill))) return false;
         return original.call(level, hunter, target, profile, team, skill, accuracy);
     }
 

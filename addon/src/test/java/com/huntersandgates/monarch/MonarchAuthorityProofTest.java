@@ -321,6 +321,40 @@ final class MonarchAuthorityProofTest {
         }
     }
 
+    @Test void nativeOffensiveSpendingPreservesTheNextPaidTrialActionAtExactBoundaries() {
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var brood = goalFact(full, 1);
+        var plan = MonarchAuthorityProof.npcCastPlan(without(without(full, brood.event()),
+                MonarchAuthorityProof.paymentEvent(brood.nativeCast())));
+        assertFalse(plan.allowsNativeOffense(73, 16, 21), "The observed Slash Fury debit would consume Brood capacity");
+        assertTrue(plan.allowsNativeOffense(63, 16, 21));
+        assertFalse(plan.allowsNativeOffense(64, 16, 21));
+        assertFalse(plan.allowsNativeOffense(84, 12, 21));
+        assertTrue(plan.allowsNativeOffense(100, 0, 21), "A genuinely free action consumes no reserved capacity");
+        var first = MonarchAuthorityProof.npcCastPlan(header(NPC, "plague", Stage.PARTIAL, random(), 100));
+        assertFalse(first.allowsNativeOffense(84, 12, 21), "The first paid objective receives the same reservation");
+        for (int invalid : new int[]{-1, 101, Integer.MAX_VALUE})
+            assertFalse(plan.allowsNativeOffense(invalid, 12, 21));
+        for (int invalid : new int[]{-1, 101, Integer.MAX_VALUE})
+            assertFalse(plan.allowsNativeOffense(0, invalid, 21));
+        for (int invalid : new int[]{-1, 0, 101, Integer.MAX_VALUE})
+            assertFalse(plan.allowsNativeOffense(0, 12, invalid));
+    }
+
+    @Test void nativeOffensiveReservationDoesNotExtendToPlayersOrPassiveAndRetiredPlans() {
+        var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
+        var abandoned = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
+                full.startedAt(), full.facts(), AttemptStatus.ABANDONED, 300, Set.of(), null);
+        for (var plan : List.of(MonarchAuthorityProof.NpcCastPlan.empty(), MonarchAuthorityProof.npcCastPlan(full),
+                MonarchAuthorityProof.npcCastPlan(abandoned),
+                MonarchAuthorityProof.npcCastPlan(header(PLAYER, "plague", Stage.PARTIAL, random(), 100)),
+                MonarchAuthorityProof.npcCastPlan(header(NPC, "judgment", Stage.PARTIAL, random(), 100)))) {
+            assertTrue(plan.preferredAbility().isEmpty());
+            assertTrue(plan.allowsNativeOffense(84, 12, 21));
+            assertTrue(plan.allowsNativeOffense(-1, -1, -1), "An absent reservation cannot replace ordinary native validation");
+        }
+    }
+
     @Test void plagueColonyUsesOneEstablishedInfectionInsteadOfDamageMagnitudeForBothHolders() {
         for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
             var attempt = header(holder, "plague", stage, random(), 100);

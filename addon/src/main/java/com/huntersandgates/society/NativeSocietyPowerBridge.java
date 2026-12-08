@@ -229,6 +229,22 @@ public final class NativeSocietyPowerBridge {
         };
     }
 
+    /** Reserve only a live trial's next accessible paid action against unrelated native offense. */
+    public static boolean allowsNativeSkill(HunterEntity hunter, HunterSkillLibrary.Skill skill, int nativeCost) {
+        if (skill == null || !eligible(hunter)) return true;
+        switch (skill.kind()) {
+            case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE -> { return true; }
+            default -> { }
+        }
+        var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        var preferred = plan.preferredAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        if (preferred == null || !canUseAbility(hunter, preferred)) return true;
+        var currentProfile = profile(hunter);
+        return currentProfile != null && plan.allowsNativeOffense(
+                nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
+                fatigueCost(currentProfile, preferred.cost()));
+    }
+
     /**
      * Called for a native offensive slot or an unused native decision window,
      * after canonical-vessel and native support priorities.

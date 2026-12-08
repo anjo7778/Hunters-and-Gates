@@ -113,6 +113,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int plagueIncomingSamples, plagueDamageSamples, plaguePositionSamples;
         static final int PLAGUE_DIAGNOSTIC_LIMIT = 512;
         int plagueDiagnosticSamples, plagueSuppressedSnapshots, plagueBroodPositionSamples;
+        int plaguePlannerSamples;
+        boolean plaguePlannerTruncated;
         boolean plagueDiagnosticOverflow;
         Method plagueFatigueCost, plagueGlobalDelay;
         Field plagueRuntimeActive, plagueRuntimeLease, plagueRuntimeUntil, plagueRuntimeSummons;
@@ -455,6 +457,16 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         }
         void plaguePlannerSnapshot(String phase, String result) {
             if (!trialIdentity().equals("plague") || cleanupDone || raidBody == null || stage < 3 || stage > 4) return;
+            // Keep room inside the existing global ceiling for payment, death,
+            // removal and final-summary events during long failed attempts.
+            if (plaguePlannerSamples >= 320) {
+                if (!plaguePlannerTruncated) {
+                    plaguePlannerTruncated = true;
+                    emitPlagueDiagnostic("HG_MONARCH_NPC_PLANNER_STATE_TRUNCATED", new LinkedHashMap<>(Map.of(
+                            "world_tick", home.getGameTime(), "snapshot_limit", 320, "scope", "planner_snapshots_only")));
+                }
+                return;
+            }
             try {
                 long now = home.getGameTime(), nativeNow = dungeon.getGameTime();
                 var tag = raidBody.getPersistentData(); var powers = NativePowerStorage.state(raidBody).orElse(null);
@@ -514,6 +526,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 sample.put("target_distance_squared", target == null ? -1 : raidBody.distanceToSqr(target));
                 if (previous != null) { sample.put("previous_state_first_tick", previous.firstTick());
                     sample.put("previous_state_last_tick", previous.lastTick()); sample.put("previous_state_observations", previous.observations()); }
+                plaguePlannerSamples++;
                 emitPlagueDiagnostic("HG_MONARCH_NPC_PLANNER_STATE", sample);
             } catch (ReflectiveOperationException | RuntimeException failure) {
                 plagueDiagnosticWarning("planner_snapshot_failed", failure.toString());

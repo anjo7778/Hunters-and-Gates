@@ -1,0 +1,22 @@
+{
+  "scope": "diagnostic_only",
+  "source_commit": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+  "retained": {
+    "gametest-results.xml": {
+      "bytes": 388,
+      "sha256": "59ff9129a05921cd0b24022fcb285778e19a5b1b2fe84ea76cb33e1e9db14760"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "2d9e0938788c0e02a7f39d4b59cfa7c586c047d51aba2ee7734ec34b3af66d95"
+    },
+    "monarch-npc-trial-prefix-source.json": {
+      "bytes": 1185583,
+      "sha256": "510f233d2b97c2ae88d777ad34774128a93f320fa8587f54123f72275079479e"
+    },
+    "logs/latest.log": {
+      "bytes": 95191,
+      "sha256": "ffd3215937bf66a392e13824fff908d8551048ec00a1ff4b65a145fb03e5aee5"
+    }
+  }
+}

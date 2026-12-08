@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "scope": "unchanged_local_execution_outputs",
+  "source_commit": "f9c9af271ceb448df492a98eacaa985795364e3e",
+  "source_tree": "55ba6855bd6c1663ead7184ccf8af67af8755e61",
+  "stage": "native-plague-brood-trace-fixed",
+  "files": {
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "610199d97224c6b45783c7fd011a04e1ed0e770602f9b376de5e183d7c2227c1"
+    },
+    "gametest-results.xml": {
+      "bytes": 389,
+      "sha256": "b8c016fe3654520a4d5a6c30702357de941d0be32f5ee90e93cdf247a17a4052"
+    },
+    "gametest-results.partial.xml": {
+      "bytes": 375,
+      "sha256": "ad22c24fef0a7ecbe2448d72b4efbf5d86a8c953bfba0d82c48ae91b1e07293d"
+    },
+    "server.properties": {
+      "bytes": 1386,
+      "sha256": "17d6ad77430f60b1a56112ea64afffaaa17b17ec195bec0171325ec3b3555932"
+    },
+    "world/data/huntersgates_world_powers.dat": {
+      "bytes": 2476,
+      "sha256": "84c80c4ef0062126850099d4f7a13cc5bccb421a65d0c1bc86a270972b5a0512"
+    },
+    "monarch-npc-trial-prefix-source.json": {
+      "bytes": 1186790,
+      "sha256": "c0cfc6b83fdc34448ce8294a0f0a6f8b60144f40cebe2dcc3df504c4b0a1aeca"
+    },
+    "npc-altar-defense-observation.json": {
+      "bytes": 609,
+      "sha256": "1dc9d454f3a862eb389b3861f3ce31573f671e5cc45713c5eb6ce5dd0624e882"
+    },
+    "npc-altar-ground-route-observation.json": {
+      "bytes": 2570,
+      "sha256": "00a39b3861146deb9102296ad6cefa38264d703432468bdb847353a6ee8cb9bc"
+    },
+    "npc-entrant-approach-observation.json": {
+      "bytes": 1173,
+      "sha256": "6bc569b3ea5a99e7ebe5bfa4b890a4ad4de5c3de3836ed8bd17aea62aa083dcb"
+    },
+    "npc-entrant-detour-observation.json": {
+      "bytes": 1278,
+      "sha256": "13e6d5d83d43f971505e801f07c9942ba83cc035920df12ed501508a5b8a3692"
+    },
+    "npc-native-spawn-provenance-observation.json": {
+      "bytes": 3395,
+      "sha256": "56ba0bddcc915897e79fa5677c17f6a5d9b1748f2d555eb9a4bff0343bcb5aca"
+    },
+    "logs/debug.log": {
+      "bytes": 205621,
+      "sha256": "59f3f6b33d9515f58c50a2875b2e14b33fe7bbabfcf776310d2546069c9cb690"
+    },
+    "logs/latest.log": {
+      "bytes": 205621,
+      "sha256": "59f3f6b33d9515f58c50a2875b2e14b33fe7bbabfcf776310d2546069c9cb690"
+    }
+  },
+  "collection_errors": []
+}

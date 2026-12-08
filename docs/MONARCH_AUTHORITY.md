@@ -1,7 +1,7 @@
 # Earned Monarch Authority
 
 The latest native NPC development status is recorded in
-[the December 8 Plague infection checkpoint](#plague-infection-protocol--december-8-2026).
+[the December 8 Plague Brood reservation checkpoint](#plague-brood-reservation--december-8-2026).
 Earlier pending-compilation statements describe their original publication
 checkpoints; the current source-specific result table supersedes those statuses.
 
@@ -665,3 +665,145 @@ crowded-query pass remain tied to their earlier source. Full earning across all
 nine Monarchs, autonomous progression, rendering and balance remain open. This
 checkpoint authorizes no merge, release, installed-pack activation or user-save
 changes.
+
+## Plague Brood reservation — December 8, 2026
+
+**The next-action resource reservation is implemented and its JVM tests pass.
+The native colony → Brood prefix still fails, and no Partial or Complete
+Authority was earned.** The final executed source is
+`88df2fd0dd924f47843d4cf68d815dba28bd9403`, tree
+`f20a951b064ef48eeef48f2ff2d5db1a4782a3d0`, on the isolated
+`diagnostic/monarch-void-pursuit-viability-20261207` development line.
+The [Brood reservation evidence bundle](verification/monarch-authority-20261208/plague-brood-reservation/README.md)
+retains original launches, logs, reports, saved journals and source manifests.
+
+### Reserve the next paid action's actual native cost
+
+Previously the native planner sorted the preferred Authority ability first but
+could fall through to cheaper unrelated optional custom casts when that action
+could not execute. Its existing reservation protected particular future or
+retained ability IDs, but not shared fatigue. In the earlier `54d63174` run,
+Brood cost 21 while fatigue was 84; an unrelated poison cost 12 and remained
+affordable. Spending that 12 consumed the capacity Brood needed to regain.
+
+`NpcCastPlan` now has a resource-aware optional-cast predicate without changing
+its record constructor or saved data. For a live NPC trial with an accessible
+preferred paid ability, an unrelated optional custom action must leave that
+preferred action's full native cost available. `NativeSocietyPowerBridge`
+re-reads the current profile, native fatigue and profile-derived costs before
+each candidate attempt, including after earlier failed casts and synchronous
+callbacks. Invalid fatigue or cost observations reject unrelated optional
+spending; a missing or inaccessible preferred ability creates no reservation.
+
+This rule also applies to the first requested action. Existing future-cooldown
+and original-source reservations still apply. Preferred actions and emergency
+recovery/charged guard priorities bypass only the advisory reserve; their real
+execution still checks and pays the complete native cost. Native support/class
+skills, the existing custom/native turn alternation, actual affordability,
+cooldowns, target relations and every trial deadline remain unchanged.
+
+The reserve protects one next paid action, not all future expenditure. Incoming
+harm and same-paid-source objectives have no new preferred payment, so they
+create no additional fatigue reserve for a later goal. Ordinary native class
+skills can still consume the available capacity. These limits matter for both
+the current Brood failure and the unverified Complete-stage sequence.
+
+### Passive diagnostics and exact source boundaries
+
+The controlled fixture now records bounded changes in native/profile fatigue,
+actual goal cost, native cooldown, custom alternation threshold, preferred goal,
+target relation and line of sight. It samples before and after controlled planner
+calls and at ordinary fixture ticks. Tick counters, call counts and continuous
+position changes do not make otherwise unchanged states distinct.
+
+Damage observations retain incoming and post-damage values and pair health/
+absorption snapshots only when the target, tick, path and exact `DamageSource`
+identity match. Runtime lease reads report candidate sources and original paid
+receipts; tagged summon joins alone do not establish ownership. Optional Brood
+body observations use the existing live owned summon view. Reflection reads
+private costs and existing state only. These observers do not modify damage,
+resources, effects, actors, targets, cooldowns or progression.
+
+The new diagnostic stream has a 512-record ceiling with an explicit overflow
+record, plus smaller hit/body limits. The baseline emitted 85 new diagnostic
+records and the final candidate 98; neither overflowed or reported a diagnostic
+warning. Original logs and the actual failed XML remain authoritative. Derived
+summaries are read-only interpretations, not acceptance receipts.
+
+| Execution | Observed result | Scope |
+| --- | --- | --- |
+| Initial diagnostic source `667ce381` | GameTest compilation failed because a lambda parameter shadowed an existing local | No native case executed; original failure retained |
+| Corrected trace baseline `f9c9af271ceb448df492a98eacaa985795364e3e`, tree `55ba6855bd6c1663ead7184ccf8af67af8755e61` | Compilation passed; one native prefix case executed and failed | Production behavior unchanged from the infection checkpoint; first colony recorded, no Brood |
+| Reservation candidate `88df2fd0` | Main, JVM-test and GameTest compilation passed; 104 JVM cases in 19 suites passed, with zero failures, errors or skips | Three new reservation tests; Authority proof suite now has 32 cases |
+| Reservation candidate `88df2fd0` native prefix | One case executed and failed, with zero errors or skips | First colony recorded and persisted; no Brood payment, join, hit or earned Authority |
+
+The new unit cases exercise the earlier 84/21/12 resource conflict, exact surplus
+boundaries, first-goal behavior, retained-source and future-cooldown constraints,
+preferred/emergency handling, malformed observations and inactive/player/
+incoming/same-source controls. The earlier five passing native Plague mechanics
+cases remain evidence for `ea6373bd`; they were not rerun for this checkpoint.
+These local runs do not establish GitHub Actions or installed-pack acceptance.
+
+### Baseline observations and the reservation's boundary
+
+The trace baseline admitted its original NPC at tick 118, paid 21 for Domain at
+143, recorded the colony at 200 and independently verified it at 201. It also
+paid 21 for unrelated Manifestation at 195. Native fatigue immediately before
+that payment was 58, leaving 42 capacity; afterward it was 79, leaving exactly
+21. That particular cast **would pass** the new 21-cost reserve. It must not be
+reported as a cast the new predicate would prevent.
+
+At tick 217, baseline fatigue was 79 and Brood was affordable, but the native
+cooldown was 222 and custom yield threshold 249. Native Blade of Light at 222
+raised fatigue to 99. No Brood followed. The attempt ended abandoned at 417
+with its header, Domain payment and colony fact. Baseline and candidate use
+different original actors and fresh worlds. Their outcomes are source-specific
+observations, not a paired causal measurement of the reservation's effect.
+
+### Final native sequence and remaining gate
+
+The final original body `d315917d-f20a-4f2f-aee5-7c44581fa099` entered attempt
+`8d4e37b8-f53f-44cd-90c0-11bb10fd3162` in instance
+`454c50e8-9d56-4407-9733-5dbb692e4fa7`. The retained sequence is:
+
+| Tick | Actual observation |
+| --- | --- |
+| 116 | Original Partial attempt admitted |
+| 163 | `poison_1` paid 12 managed fatigue through the native planner |
+| 190 / 215 | Native Meteor Fist / Provoking Quake observed |
+| 240 | Domain cast `1a98204c-dc4c-405b-8e94-3da9c566305c` paid 21 and established the first v2 colony |
+| 241 | Independent first-colony check confirmed original paid cast and target, with Authority still Attuned |
+| 241–264 | Brood cost 21; snapshots show fatigue 77–79 and affordability, while native readiness remained 267 and custom yield threshold 294 |
+| 267 | Native Breaker Combo observed; fatigue 92 |
+| 292 | Native Slash Dash observed; fatigue 98 |
+| 317 / 342 | Native Ground Slam / Iron Knuckle observed; fatigue 100 |
+| 451 | Attempt abandoned with exactly three facts: admission header, Domain payment and colony outcome |
+
+The original colony target was `69cea85d-4e22-4f22-8e87-c5627e6bcd0d`.
+The Domain post-damage event reported 0.29282254 health damage, and the separately
+observed health/absorption delta was 0.2927246; these are distinct native event
+and float-state measurements. The established infection satisfied the existing
+v2 objective without changing its actual damage or the Brood damage floor.
+
+No optional custom payment followed Domain in this run. The preserved native
+turn at 267 nevertheless spent capacity before Brood could execute. Subsequent
+native skills kept Brood unaffordable through its original 200-tick window,
+which ended at 440. The journal has no qualifying facts and no Partial or
+Complete progress ID. The failed assertion reports that the live trial no
+longer retains the admitted session after retirement. It is not a passing prefix
+or a Brood-hit assertion failure. The fixture made 249 controlled planner calls
+with zero controlled successes; the retained custom receipts came from the
+production planner's native decision path.
+
+The remaining blocker is native/custom offensive scheduling and expenditure
+within the existing resource and timing contract. Brood summon reach, target
+selection and its minimum-damage objective remain unverified because this run
+never paid for or spawned Brood. Continue from the actual trace; preserving an
+optional custom reserve alone does not resolve native class contention.
+
+Full Partial/Complete earning, player Authority, Complete Plague spread,
+autonomous acquisition across all nine Monarchs, rendering and balance remain
+open. The earlier failed Void handoff has not been revalidated here. The fixture
+still supplies disclosed mastery/fragment prerequisites, controlled survival and
+bounded navigation. No main merge, release, installed-pack activation or user-save
+change is authorized by this checkpoint.

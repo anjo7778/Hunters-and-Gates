@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "immutable_source_checkpoints_and_tree_equivalence",
+  "prior_branch_head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+  "checkpoints": [
+    {
+      "source_commit": "667ce381b2985a9e4e8ede78851f62514f63edc4",
+      "source_tree": "83ff0711c8c11db6d68e8ff906cc1c1220ea8a7a",
+      "parent": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "local_equivalent": "1a429ef84ccecda636d19c023d08560d65db61d9",
+      "scope": "fixture_only_compile_failure_before_native"
+    },
+    {
+      "source_commit": "f9c9af271ceb448df492a98eacaa985795364e3e",
+      "source_tree": "55ba6855bd6c1663ead7184ccf8af67af8755e61",
+      "parent": "667ce381b2985a9e4e8ede78851f62514f63edc4",
+      "local_equivalent": "fb555474ae7242376958f6b5d766924512d91a6e",
+      "scope": "fixture_only_compiled_native_prefix_failed"
+    },
+    {
+      "source_commit": "88df2fd0dd924f47843d4cf68d815dba28bd9403",
+      "source_tree": "f20a951b064ef48eeef48f2ff2d5db1a4782a3d0",
+      "parent": "f9c9af271ceb448df492a98eacaa985795364e3e",
+      "local_equivalent": "83cd34d7610ea3f3adee9a64a209d3d8488d6b2f",
+      "scope": "production_reservation_104_jvm_pass_native_prefix_failed"
+    }
+  ],
+  "publication_note": "The later documentation/evidence commit descends from the final executed source; it is not another native execution."
+}

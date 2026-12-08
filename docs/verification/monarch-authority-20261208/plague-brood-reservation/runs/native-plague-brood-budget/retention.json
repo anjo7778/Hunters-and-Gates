@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "scope": "unchanged_local_execution_outputs",
+  "source_commit": "88df2fd0dd924f47843d4cf68d815dba28bd9403",
+  "source_tree": "f20a951b064ef48eeef48f2ff2d5db1a4782a3d0",
+  "stage": "native-plague-brood-budget",
+  "files": {
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "4a4b7a3e1956b7c7900f222b08a58d73c4053afdbc8f5c75143a767ed18dd702"
+    },
+    "gametest-results.xml": {
+      "bytes": 388,
+      "sha256": "fc03f91cfad4caec909e7c34d6a111788998efc88fb5791c6e17b7b67d3583b9"
+    },
+    "gametest-results.partial.xml": {
+      "bytes": 374,
+      "sha256": "f7355aaf4d7ccde728831059ca4316205bf25addd80c2d0656895d605e5026ea"
+    },
+    "server.properties": {
+      "bytes": 1386,
+      "sha256": "2443ca9938762d3e7007dc472efb2603e07cc1c6926f75858ab6b49d9e87a74a"
+    },
+    "world/data/huntersgates_world_powers.dat": {
+      "bytes": 2481,
+      "sha256": "dd68d8f742e8d7668900ab2ba57bfc05eee16e63fe3e3345a939d04d99e15605"
+    },
+    "monarch-npc-trial-prefix-source.json": {
+      "bytes": 1186790,
+      "sha256": "795931b6b93d56028c57a160b238fb154e07fb9bed7bf23935e5a45381875ca3"
+    },
+    "npc-altar-defense-observation.json": {
+      "bytes": 609,
+      "sha256": "e7242c61d49497ddd43d0aa16fab1d126a5b2fa4f49c67b7bf8945029574fa33"
+    },
+    "npc-altar-ground-route-observation.json": {
+      "bytes": 2570,
+      "sha256": "a6a0df531ff6e9f6d3df48027d8041abaf92f9fadf42c821c59708cec6deeefb"
+    },
+    "npc-entrant-approach-observation.json": {
+      "bytes": 1173,
+      "sha256": "e288487347d31dc43482d50c7439f9077fd267bf44294ab3dbb40cb4a335b84b"
+    },
+    "npc-entrant-detour-observation.json": {
+      "bytes": 1278,
+      "sha256": "f0aa6321f344d17b17498e41ae552cbb72388b81203fe413f399bfb6f220ab96"
+    },
+    "npc-native-spawn-provenance-observation.json": {
+      "bytes": 978,
+      "sha256": "ebf0a2e5e7a6b97aa664b3d00760524cd30b9961d04f2bb2c7caa2366e582b4b"
+    },
+    "logs/debug.log": {
+      "bytes": 219415,
+      "sha256": "8a4bcbae5725d0f1df02c01c2ef7384609902c0959390c997b47982f4e9e3feb"
+    },
+    "logs/latest.log": {
+      "bytes": 219415,
+      "sha256": "8a4bcbae5725d0f1df02c01c2ef7384609902c0959390c997b47982f4e9e3feb"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "bytes": 660,
+      "sha256": "74d8c95af337f1aece4e1fa074058f313146f4b5a2a3a774576470fce8879b16"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "bytes": 1267,
+      "sha256": "200a4f1131fb562579ed24d345c55a82055fea5669dab6cb3fb71afb3bba71db"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "bytes": 1000,
+      "sha256": "c90e11cbd5d2cbd8477f5c98cdd388d7c8e30390be9727ac184d8627bf950392"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "bytes": 769,
+      "sha256": "b7dd17de39b40fae0cbbb8a0e0935c6bdecceb93063c21d2c4005e03c5068cc8"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "bytes": 5690,
+      "sha256": "9bfff585765fdaac88e232688cb9eee714137b1aaa5f9a8f42c247054c4b2b5e"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "bytes": 800,
+      "sha256": "5158fded7ebd6961f0a9aed835c8effd9b7f9b50c10f1bce8ba4813c7379ca9b"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "bytes": 662,
+      "sha256": "c12027f7d6c624827728ed6b2c2c2d040732e72adf74bb0ac48093bf6f19fea8"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "bytes": 835,
+      "sha256": "962264fbf29a6ed27ed1c9f0a912709544c56b6e6c16343f4ac3b43662976ae1"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "bytes": 964,
+      "sha256": "e0ce1e8d3b90c44293984cc1fe8ac8f8f7aa23c113f8d402801d61dcf8541a9b"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "bytes": 986,
+      "sha256": "052708a1325136e2fdcd88eecc25d36769124df7d8feabd4aa1e040c993a5011"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "bytes": 810,
+      "sha256": "7b112e1fc4c9645dda50dd82e9cb9f04e6a9dab772a32220b76472a3574d5ed0"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "bytes": 1274,
+      "sha256": "2e63cced996fcc0daf9adb09f8b966d180b1d212c92109f00c0c18ea1da87c53"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "bytes": 795,
+      "sha256": "0ee4f1b20c14615d392fb1cb91d8d23a3ce50831ca394e4b77fddfc9a98e9659"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "bytes": 1479,
+      "sha256": "4fad5de22493f0c22768c6496ef606105161c13a90c8d8f421b817be49087f4f"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "bytes": 1118,
+      "sha256": "79e4dc9d050fdc428ddcc8786ad95ef84c8a7fa780c14e6f6edd3fdfa535e37c"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "bytes": 1513,
+      "sha256": "616469fc8ec6e3c57a62f819161332d620263069efcd9972b8f431ca42194b18"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "bytes": 1051,
+      "sha256": "6bfade08fa80fa1237de8706b2093d026589ba55ae62003c991551ab99eb5fc8"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "bytes": 657,
+      "sha256": "33fa4834acbe4dcfcbf7d0aab2c7f217fff457933a703862ecbd3e31ee532169"
+    },
+    "jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "bytes": 1070,
+      "sha256": "9e4e37bb76c46d163ae948304d49d9ee791deef4c82da0acca0d689322c1228c"
+    }
+  },
+  "collection_errors": []
+}

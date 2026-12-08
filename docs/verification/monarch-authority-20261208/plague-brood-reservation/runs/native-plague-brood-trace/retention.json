@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "scope": "unchanged_local_execution_outputs",
+  "source_commit": "667ce381b2985a9e4e8ede78851f62514f63edc4",
+  "source_tree": "83ff0711c8c11db6d68e8ff906cc1c1220ea8a7a",
+  "stage": "native-plague-brood-trace",
+  "files": {},
+  "collection_errors": []
+}

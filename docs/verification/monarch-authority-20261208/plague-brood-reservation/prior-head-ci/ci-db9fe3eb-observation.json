@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "prior_published_head_ci_observation_not_successor_validation",
+  "source_commit": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+  "runs": [
+    {
+      "id": 48078473408,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48078473408"
+    },
+    {
+      "id": 48078473654,
+      "name": "Phase 6 workshop diagnostic preflight",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48078473654"
+    },
+    {
+      "id": 48078473349,
+      "name": "Phase 6 native workshop process restart",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48078473349"
+    },
+    {
+      "id": 48078473330,
+      "name": "Hunter powers addon",
+      "status": "in_progress",
+      "conclusion": null,
+      "head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48078473330"
+    },
+    {
+      "id": 48078458833,
+      "name": "Isolated NPC Authority planner prefix diagnostic",
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48078458833"
+    },
+    {
+      "id": 48078458788,
+      "name": "Isolated native Void pursuit handoff diagnostic",
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48078458788"
+    }
+  ],
+  "prefix_job": {
+    "run_id": 48078458833,
+    "job_id": 147519665726,
+    "excerpt_source": "connector_decoded_original_job_log",
+    "excerpt_not_complete_log": true,
+    "lines": [
+      "2026-12-08T14:31:36.3614320Z [14:31:36] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_PLANNER_READINESS {\"world_tick\":100,\"native_tick\":100,\"fatigue\":4,\"actor_int\":24.0,\"nominal_domain_damage\":4.6843367,\"active_domains\":[],\"initialized\":true,\"native_ready_at\":0,\"last_skill\":\"\",\"custom_ready_at\":0,\"goal\":\"monarch_plague_domain\",\"goal_ready\":true,\"preferred\":\"monarch_plague_domain\",\"body_position\":\"(4100.89749917624, 98.24918707874468, 4099.422175819817)\",\"player_position\":\"(4104.5, 97.0, 4109.5)\",\"position_plans\":0,\"body_position_steps\":0,\"player_position_steps\":0,\"position_wait\":\"no_supported_route\",\"player_waypoints\":0,\"body_waypoints\":0,\"player_next\":\"none\",\"body_next\":\"none\",\"chosen_target\":\"f1ef3d96-bda8-45d0-bb48-52cb1291d892\",\"chosen_actual_hostile\":true,\"native_target\":\"220b3aed-6639-4327-99c6-7e9fbcce005a\",\"native_target_actual_hostile\":false,\"nearby_infectable\":0,\"nearest_infectable\":\"none\",\"nearest_infectable_actual_hostile\":false,\"chosen_infectable\":true,\"chosen_burning\":false,\"chosen_poisoned\":false}",
+      "2026-12-08T14:31:37.3614348Z [14:31:37] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_PLANNER_READINESS {\"world_tick\":200,\"native_tick\":200,\"fatigue\":25,\"actor_int\":24.0,\"nominal_domain_damage\":4.6843367,\"active_domains\":[],\"initialized\":true,\"native_ready_at\":131,\"last_skill\":\"Sword Beam\",\"custom_ready_at\":0,\"goal\":\"monarch_plague_domain\",\"goal_ready\":true,\"preferred\":\"monarch_plague_domain\",\"body_position\":\"(4101.5795373376295, 97.4375, 4097.343217019389)\",\"player_position\":\"(4104.5, 97.0, 4109.5)\",\"position_plans\":0,\"body_position_steps\":0,\"player_position_steps\":0,\"position_wait\":\"no_supported_route\",\"player_waypoints\":0,\"body_waypoints\":0,\"player_next\":\"none\",\"body_next\":\"none\",\"chosen_target\":\"3fa7fd6d-2902-440d-9c58-62be75fc1880\",\"chosen_actual_hostile\":true,\"native_target\":\"220b3aed-6639-4327-99c6-7e9fbcce005a\",\"native_target_actual_hostile\":false,\"nearby_infectable\":0,\"nearest_infectable\":\"none\",\"nearest_infectable_actual_hostile\":false,\"chosen_infectable\":true,\"chosen_burning\":false,\"chosen_poisoned\":false}",
+      "2026-12-08T14:31:37.9602326Z [14:31:37] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_PLANNER_PAYMENT ability=monarch_plague_domain event=f40f8082-fcf2-4e07-ac59-b0b8af260e04 paid_fatigue=21 native_tick=276 world_tick=276 body=dd590ec0-2ea7-49fc-9eaf-8c70440b3d17",
+      "2026-12-08T14:31:38.2608022Z [14:31:38] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_PLANNER_READINESS {\"world_tick\":300,\"native_tick\":300,\"fatigue\":82,\"actor_int\":24.0,\"nominal_domain_damage\":4.6843367,\"active_domains\":[\"monarch_plague_domain\"],\"initialized\":true,\"native_ready_at\":303,\"last_skill\":\"huntersgates:monarch_plague_domain\",\"custom_ready_at\":303,\"goal\":\"monarch_plague_domain\",\"goal_ready\":false,\"preferred\":\"monarch_plague_domain\",\"body_position\":\"(4105.633398200837, 97.0, 4083.2523868622493)\",\"player_position\":\"(4103.988069486548, 97.0, 4085.7822798705706)\",\"position_plans\":2,\"body_position_steps\":2,\"player_position_steps\":19,\"position_wait\":\"combat_reach\",\"player_waypoints\":0,\"body_waypoints\":0,\"player_next\":\"none\",\"body_next\":\"none\",\"chosen_target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"chosen_actual_hostile\":true,\"native_target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"native_target_actual_hostile\":true,\"nearby_infectable\":1,\"nearest_infectable\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"nearest_infectable_actual_hostile\":true,\"chosen_infectable\":true,\"chosen_burning\":false,\"chosen_poisoned\":false}",
+      "2026-12-08T14:31:42.6622829Z [14:31:42] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_COLONY_PROVEN {\"scope\":\"first_native_colony_only\",\"world_tick\":301,\"attempt\":\"8261a5a7-f6d4-4505-9ece-a8259867c20f\",\"body\":\"dd590ec0-2ea7-49fc-9eaf-8c70440b3d17\",\"target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"objective\":\"authority_plague_partial/colony_takes_hold_infection_v2\",\"event\":\"486bec32-0d2c-43a9-b96d-a1209b9366a5\",\"native_cast\":\"f40f8082-fcf2-4e07-ac59-b0b8af260e04\",\"paid_fatigue\":21,\"payment_tick\":276,\"outcome_tick\":300,\"poison_present_when_observed\":true,\"partial_earned\":false,\"complete_earned\":false}",
+      "2026-12-08T14:31:43.2599896Z [14:31:43] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_PLANNER_READINESS {\"world_tick\":400,\"native_tick\":400,\"fatigue\":94,\"actor_int\":24.0,\"nominal_domain_damage\":4.6843367,\"active_domains\":[\"monarch_plague_domain\"],\"initialized\":true,\"native_ready_at\":328,\"last_skill\":\"Breaker Combo\",\"custom_ready_at\":303,\"goal\":\"monarch_plague_brood\",\"goal_ready\":true,\"preferred\":\"monarch_plague_brood\",\"body_position\":\"(4106.5, 97.0, 4084.5)\",\"player_position\":\"(4110.934633792724, 97.0, 4083.336013799133)\",\"position_plans\":5,\"body_position_steps\":17,\"player_position_steps\":29,\"position_wait\":\"advancing_routes\",\"player_waypoints\":0,\"body_waypoints\":4,\"player_next\":\"none\",\"body_next\":\"(4106.5, 97.0, 4083.5)\",\"chosen_target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"chosen_actual_hostile\":true,\"native_target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"native_target_actual_hostile\":true,\"nearby_infectable\":1,\"nearest_infectable\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"nearest_infectable_actual_hostile\":true,\"chosen_infectable\":true,\"chosen_burning\":false,\"chosen_poisoned\":false}",
+      "2026-12-08T14:31:43.7600419Z [14:31:43] [Server thread/INFO] [co.hu.te.NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture/]: HG_MONARCH_NPC_PLANNER_READINESS {\"world_tick\":500,\"native_tick\":500,\"fatigue\":91,\"actor_int\":24.0,\"nominal_domain_damage\":4.6843367,\"active_domains\":[],\"initialized\":true,\"native_ready_at\":328,\"last_skill\":\"Breaker Combo\",\"custom_ready_at\":303,\"goal\":\"monarch_plague_brood\",\"goal_ready\":true,\"preferred\":\"monarch_plague_brood\",\"body_position\":\"(4105.553369826361, 97.0, 4086.5754910390597)\",\"player_position\":\"(4110.934633792724, 97.0, 4083.336013799133)\",\"position_plans\":5,\"body_position_steps\":21,\"player_position_steps\":29,\"position_wait\":\"combat_reach\",\"player_waypoints\":0,\"body_waypoints\":0,\"player_next\":\"none\",\"body_next\":\"none\",\"chosen_target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"chosen_actual_hostile\":true,\"native_target\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"native_target_actual_hostile\":true,\"nearby_infectable\":2,\"nearest_infectable\":\"4a9844fa-1a35-4e75-9791-bf399f22b94a\",\"nearest_infectable_actual_hostile\":true,\"chosen_infectable\":true,\"chosen_burning\":false,\"chosen_poisoned\":false}",
+      "2026-12-08T14:31:45.0594597Z net.minecraft.gametest.framework.GameTestAssertException: The live trial retains the same admitted original raid body",
+      "2026-12-08T14:31:45.4615158Z [14:31:45] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(",
+      "2026-12-08T14:31:49.2629435Z BUILD FAILED in 2m 22s"
+    ]
+  },
+  "observed_at": "2026-12-08T16:22:00.908957+00:00"
+}

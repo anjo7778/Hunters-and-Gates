@@ -1,46 +1,58 @@
 # Monarch NPC diagnostics — current continuation
 
 Continue `diagnostic/monarch-void-pursuit-viability-20261207` from the
-[December 8 Plague infection checkpoint](docs/MONARCH_AUTHORITY.md#plague-infection-protocol--december-8-2026)
-and its [retained evidence](docs/verification/monarch-authority-20261208/plague-infection-protocol/README.md).
-The final native execution used clean commit `54d63174003123a5415dac7aa9a2a351fc2accda`,
-tree `2bb8604f2b02d0c13b3e7abc3570a7142be0f2b5`.
+[December 8 Plague Brood reservation checkpoint](docs/MONARCH_AUTHORITY.md#plague-brood-reservation--december-8-2026)
+and its [retained evidence](docs/verification/monarch-authority-20261208/plague-brood-reservation/README.md).
+The final compilation, JVM tests and native execution used clean commit
+`88df2fd0dd924f47843d4cf68d815dba28bd9403`, tree
+`f20a951b064ef48eeef48f2ff2d5db1a4782a3d0`.
 
-**The original NPC earned its first versioned colony objective. The full
-two-objective prefix failed, and no Partial or Complete Authority was earned.**
-After admission at tick 81, the original domain paid 21 fatigue at 172. Its
-tick-180 hit on an active, tracked original `slrdungeons:unnamed_thing` reported
-0.3723959 health damage and established source-owned poison. The independent
-tick-181 colony observation retained the exact paid cast in the v2 journal.
+**The original NPC again proved its first versioned colony objective. The full
+two-objective prefix failed; no Brood payment, join or hit was observed, and no
+Partial or Complete Authority was earned.**
 
-The three colony goals now use genuine infection observations for both holder
-types; seed or recovery establishment cannot impersonate actual spread.
-Explicit v2 header/objective identifiers preserve that meaning in saved facts.
-Completed legacy awards validate under their original protocol; unfinished old
-attempts retain encounter history but cannot resume or earn. Brood and
-manifestation floors, payments, cooldowns, target/cast relations and deadlines
-remain unchanged.
+The planner now preserves enough native fatigue capacity for the next accessible
+paid trial action before an unrelated optional custom cast can spend it. It
+re-reads the current profile, native fatigue and actual costs for each candidate.
+Preferred actions and existing emergency recovery/charged guard priorities still
+use their unchanged payment gates. Native class/support decisions, custom/native
+turn alternation, costs, cooldowns, target rules and deadlines remain unchanged.
+The reserve covers one next paid action; it does not reserve later actions during
+incoming or same-source objectives, or prevent native class skills from spending.
+The earlier infection protocol, save compatibility and retained routes remain.
 
-Full pinned-runtime compilation and 101 selected Monarch JVM tests in 19 suites
-passed at `5b84a0c136e80e139336bdeebc5f73e7db31cc34`, whose tree is identical to
-`ea6373bd39dd388e3dc44591e52e1c0d859c84be`. Five native Plague mechanics cases
-passed at `ea6373bd`. Subsequent revisions changed only the controlled fixture;
-the final fixture compiled and executed. Its retained participant/NPC routes
-advance safely instead of repeatedly selecting a centered first waypoint.
-Both earlier failed prefix runs remain historical evidence.
+Pinned-runtime main, JVM-test and GameTest compilation passed. All 104 selected
+Monarch JVM cases across 19 suites passed with no failures, errors or skips;
+three new cases cover the resource boundary and scope controls. The final native
+prefix executed one case and failed. A passive trace baseline at `f9c9af27` also
+failed after proving its first colony. An earlier diagnostic-only compilation
+at `667ce381` failed before native execution and is retained separately. These
+local results do not establish GitHub Actions or installed-pack acceptance.
 
-The remaining prefix failure concerns Brood resources and planner sequencing.
-Brood was preferred, but fatigue was 84 at tick 200 with native readiness at
-224; an unrelated `poison_2` cast paid 12 at 224, and fatigue was 94 at 300.
-No Brood payment or objective followed. The attempt ended abandoned at 399
-with only its header, domain payment and colony fact. Continue that native
-sequencing investigation under the unchanged costs and deadlines, then verify
-the full trials. This NPC result does not verify player Authority or the
-Complete trial's spread objective.
+The final original attempt began at tick 116. `poison_1` paid 12 at 163; native
+Meteor Fist and Provoking Quake were observed at 190 and 215. Domain paid 21 at
+240 and established the colony at 240, independently verified at 241. Brood's
+actual cost was 21. The snapshots at 241–264 show fatigue 77–79, but the existing
+native cooldown was 267 and custom yield threshold 294. Native Breaker Combo at
+267 raised fatigue to 92; Slash Dash at 292 reached 98, Ground Slam at 317 reached
+100 and Iron Knuckle at 342 retained 100. No optional custom payment followed
+Domain, but the original 200-tick Brood window still expired. The saved attempt
+ended abandoned at 451 with exactly its header, Domain payment and colony fact.
 
-The earlier Void handoff remains failed and has not been revalidated here; its
-prior Partial history was supplied diagnostic setup. Full earning across all
-nine Monarchs, autonomous acquisition, rendering and balance remain open.
+The next blocker is native/custom offensive scheduling and expenditure within
+the unchanged trial rules. The new reserve does not solve native class contention.
+The baseline and candidate used distinct fresh actors/worlds, so their differences
+are not a paired causal experiment. In particular, the baseline's 21-cost
+Manifestation at tick 195 left exactly 21 capacity and would pass the new reserve;
+do not claim that cast was prevented. The new JVM regression covers the earlier poison cast costing 12 when fatigue
+was 84 and Brood cost 21.
+
+The passive diagnostics retain bounded changed-state snapshots, paid sources and
+native hits; both executed runs stayed below the 512-record limit without overflow.
+No Brood summon reach, damage floor or ordered assistance was validated. Player
+Authority, Complete spread and full earning across all nine Monarchs remain open,
+as do autonomous acquisition, rendering and balance. The earlier failed Void
+handoff has not been revalidated; its prior Partial history was supplied setup.
 
 This checkpoint authorizes no merge, release, installed-pack activation or user
 save changes. The Food/Credits and Phase records below are inherited history.

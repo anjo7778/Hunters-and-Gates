@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "scope": "derived_read_only_native_resource_inspection",
+  "runtime": "pinned SLHS-1.0.11.jar",
+  "intermediate_disassemblies_retained_locally_only": [
+    {
+      "class": "HunterCombatAIManager",
+      "inspection_sha256": "6791a084eab79f27052e86dd68903c624e8203f3d1d69a2cc12d4ba92ac00118",
+      "inspection_bytes": 186063
+    },
+    {
+      "class": "HunterCombatMovementManager",
+      "inspection_sha256": "dabdcb579f619094bc2177b6b340cbaac2886adb05be43c26f16fdec3bab31b9",
+      "inspection_bytes": 356570
+    }
+  ],
+  "observations": [
+    "In-combat native fatigue recovery occurs before the native cooldown and decision gates. At S rank and level 100, the inspected rule recovers one point every 31 native ticks.",
+    "Native skill utility can choose a cheaper affordable class action while the next custom trial action remains unaffordable. Critical native conditions may permit spending capped at the native limit.",
+    "Native movement and burst logic also spend fatigue without changing the last skill field. A fatigue increase alone is not evidence of a completed cast.",
+    "These observations do not modify native implementation or establish net recovery while combat and movement continue."
+  ]
+}

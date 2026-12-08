@@ -267,7 +267,10 @@ sourceSets {
         // sources yet; combined trees must compile and execute the fixture.
         if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
-        if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
+        if (!transportRuntime) {
+            java.exclude '**/NativeTransport*GameTests.java'
+            java.exclude '**/NativeSocietyRegionalFreightJourneyGameTests.java'
+        }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'

@@ -1061,6 +1061,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         String bossRouteProbe="unplanned";
         double clientFallSpeed;
         int clientGravitySteps,clientGroundContacts;
+        boolean originalNativeFollowing;
+        int playerOnlyRouteSteps,nativeBodyMovementObservations;
+        Vec3 lastNativeFollowingPosition;
         List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
         int[] originalLairDistance;
         int originalLairRoom=-1;
@@ -1147,6 +1150,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             layoutWritten=true;
         }
         void approachOriginalLair(long now) throws Exception {
+            if(originalNativeFollowing){
+                var actual=raidBody.position();
+                if(lastNativeFollowingPosition!=null&&actual.distanceToSqr(lastNativeFollowingPosition)>.01){
+                    nativeBodyMovementObservations++;lastBossRouteProgress=now;
+                }
+                lastNativeFollowingPosition=actual;
+            }
             if (bossPlayerRoute.isEmpty() && bossBodyRoute.isEmpty()) {
                 if (now<nextBossRouteSearch) return;
                 nextBossRouteSearch=now+20;
@@ -1185,7 +1195,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             || !inRoom(BlockPos.containing(goal))
                             || !PowerTargets.standable(raidBody,goal) || !PowerTargets.standable(hunter.player,goal)) continue;
                     inspected++;
-                    var player=MonarchTrialPositioning.route(dungeon,hunter.player,raidBody,goal,this::inRoom,this::inRoomColumn);
+                    var player=MonarchTrialPositioning.route(dungeon,hunter.player,hunter.player,goal,this::inRoom,this::inRoomColumn);
                     var body=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,goal,this::inRoom,this::inRoomColumn);
                     if(inspected==1){
                         var raw=BoardingApproachPath.findFlat(dungeon,p->dungeon.hasChunkAt(p)&&inRoomColumn(p),
@@ -1202,8 +1212,14 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             }
                         }
                     }
-                    if (player.isEmpty() || body.isEmpty()) continue;
-                    bossPlayerRoute.addAll(player.get()); bossBodyRoute.addAll(body.get());
+                    if (player.isEmpty()) continue;
+                    originalNativeFollowing=body.isEmpty();
+                    lastNativeFollowingPosition=originalNativeFollowing?raidBody.position():null;
+                    // When this actual native Hunter cannot step over the
+                    // generated terrain, do not grant the player's physique
+                    // or a fixture teleport to it. Its original native owner-
+                    // following/teleport behavior remains the movement owner.
+                    bossPlayerRoute.addAll(player.get());body.ifPresent(bossBodyRoute::addAll);
                     currentBossGoal=goal; bossRoutePlans++; break;
                 }
             }
@@ -1216,6 +1232,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 }
                 if (!moveWithinOriginalParty(next,false)) return;
                 bossPlayerRoute.removeFirst();
+                lastBossRouteProgress=now;
+                if(originalNativeFollowing)playerOnlyRouteSteps++;
             }
             if (!bossBodyRoute.isEmpty()) {
                 var next=bossBodyRoute.peekFirst();
@@ -1325,6 +1343,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("authenticated_corridor_observations",corridorObservations);
             row.put("controlled_client_collision_gravity",true);
             row.put("client_gravity_steps",clientGravitySteps);row.put("client_native_ground_contacts",clientGroundContacts);
+            row.put("player_only_route_steps",playerOnlyRouteSteps);
+            row.put("original_body_movement_during_player_only_routes",nativeBodyMovementObservations);
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1348,6 +1368,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     +" route_probe="+bossRouteProbe
                     +" client_gravity="+clientGravitySteps+"/"+clientGroundContacts
                     +" native_step="+hunter.player.maxUpStep()+"/"+(raidBody==null?-1:raidBody.maxUpStep())
+                    +" native_follow="+originalNativeFollowing+"/"+playerOnlyRouteSteps+"/"+nativeBodyMovementObservations
                     +" boss_combat="+nativeHits+"/"+damage+" altars="+altarStrikes+" boss_health="+(boss==null?-1:boss.getHealth())
                     +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
                     +" corridor_observations="+corridorObservations

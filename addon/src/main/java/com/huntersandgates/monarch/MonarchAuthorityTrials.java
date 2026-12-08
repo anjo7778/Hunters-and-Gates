@@ -258,6 +258,13 @@ public final class MonarchAuthorityTrials {
         return MonarchAuthorityProof.retainedCastAbility(
                 PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
     }
+    /** Only a currently admitted original NPC body receives the bounded advisory plan. */
+    public static MonarchAuthorityProof.NpcCastPlan npcCastPlan(HunterEntity hunter) {
+        var session = SESSIONS.get(hunter);
+        if (session == null || !live(session, false)) return MonarchAuthorityProof.NpcCastPlan.empty();
+        return MonarchAuthorityProof.npcCastPlan(
+                PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt));
+    }
     public static boolean observing(LivingEntity actor) {
         return actor != null && actor.getServer() != null && actor.getServer().isSameThread() && SESSIONS.containsKey(actor);
     }

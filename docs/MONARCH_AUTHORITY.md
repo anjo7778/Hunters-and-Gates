@@ -430,3 +430,13 @@ FNV-1a 8a8389f5 (903 characters); geometry blob
 034434290b59a7d0679ccc856ce559c64cf9745f. This is source-slice verification,
 not full addon compilation or native dungeon execution. Existing queued
 checkpoints remain unchanged.
+
+A native regression case, `eligibleHostileSelectionSurvivesCrowdedNearestLimit`,
+is now registered in the existing `NativeSocietyPowerRuntimeGameTests` suite.
+It uses a real managed Hunter, nine closer hostile bodies, two farther valid
+hostiles, and a neutral bystander in the existing disposable test structure.
+It checks the ordinary nearest-eight exclusion, filtered nearest order and
+limits, neutral rejection, and absence of target, movement or resource
+mutations. This checks the shared query rather than authenticated Authority
+admission or a native Void cast. It has not yet been compiled or executed
+with the pinned Minecraft runtime.

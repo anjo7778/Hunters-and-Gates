@@ -117,6 +117,56 @@ public final class NativeSocietyPowerRuntimeGameTests {
         helper.succeed();
     }
 
+    /** Native query regression only: the additional predicate cannot replace native hostility or visibility. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void eligibleHostileSelectionSurvivesCrowdedNearestLimit(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.LIGHTNING)) {
+            var crowd = new ArrayList<LivingEntity>();
+            for (int x = 3; x <= 5; x++) for (int z = 1; z <= 3; z++) {
+                crowd.add(fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(x, 2, z))));
+            }
+            LivingEntity first = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2)));
+            LivingEntity second = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 3)));
+            LivingEntity neutral = fixture.track(helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(5, 2, 4)));
+            fixture.hunter.setTarget(crowd.getFirst());
+            helper.assertTrue(crowd.stream().allMatch(enemy -> NativeHunterAccess.isValidTarget(fixture.hunter, enemy)
+                            && PowerCombat.hasLoadedLineOfSight(fixture.hunter, enemy)
+                            && fixture.hunter.distanceToSqr(enemy) < fixture.hunter.distanceToSqr(first)),
+                    "Nine closer genuine native hostiles satisfy the unfiltered search");
+            helper.assertTrue(NativeHunterAccess.isValidTarget(fixture.hunter, first)
+                            && NativeHunterAccess.isValidTarget(fixture.hunter, second)
+                            && PowerCombat.hasLoadedLineOfSight(fixture.hunter, first)
+                            && PowerCombat.hasLoadedLineOfSight(fixture.hunter, second)
+                            && fixture.hunter.distanceToSqr(first) < fixture.hunter.distanceToSqr(second)
+                            && fixture.hunter.distanceToSqr(second) <= 16 * 16,
+                    "Both farther candidates are ordered, loaded and natively eligible");
+            var ordinary = PowerTargets.hostiles(fixture.hunter, 16, 8);
+            helper.assertTrue(ordinary.size() == 8 && !ordinary.contains(first) && !ordinary.contains(second),
+                    "The existing nearest-eight limit excludes the farther eligible pair");
+            helper.assertTrue(ordinary.equals(PowerTargets.hostiles(fixture.hunter, 16, 8, enemy -> true)),
+                    "An accept-all additional predicate preserves the ordinary native query");
+            java.util.function.Predicate<LivingEntity> relation = enemy -> enemy == first || enemy == second;
+            var before = NativePowerStorage.state(fixture.hunter).orElseThrow();
+            var position = fixture.hunter.position();
+            var originalTarget = fixture.hunter.getTarget();
+            int fatigue = fixture.profile.combatFatigue;
+            helper.assertTrue(PowerTargets.hostiles(fixture.hunter, 16, 8, relation).equals(List.of(first, second))
+                            && PowerTargets.hostiles(fixture.hunter, 16, 1, relation).equals(List.of(first))
+                            && PowerTargets.hostiles(fixture.hunter, 16, 0, relation).isEmpty()
+                            && PowerTargets.hostiles(fixture.hunter, 16, 8, enemy -> false).isEmpty(),
+                    "Additional eligibility precedes nearest-target truncation, preserving ordering and limits");
+            helper.assertTrue(!NativeHunterAccess.isValidTarget(fixture.hunter, neutral)
+                            && PowerTargets.hostiles(fixture.hunter, 16, 8, enemy -> enemy == neutral).isEmpty(),
+                    "A caller predicate cannot make a native-invalid neutral entity hostile");
+            helper.assertTrue(fixture.hunter.getTarget() == originalTarget
+                            && fixture.hunter.position().equals(position)
+                            && NativePowerStorage.state(fixture.hunter).orElseThrow().equals(before)
+                            && fixture.profile.combatFatigue == fatigue,
+                    "The read-only target query does not switch targets, move or spend native resources");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void formationReleasesTowardValidatedTargetInsteadOfBodyGaze(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.SPIRIT_ARSENAL)) {

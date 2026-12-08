@@ -53,7 +53,8 @@ public final class CityReconstruction {
             BlockState previous=level.getBlockState(pos);
             // Native timber is a renewable resource, not original paid
             // building material. A disaster must never regenerate its loot.
-            if(com.huntersandgates.city.infrastructure.MunicipalTimberYard.resource(facility,pos,previous))continue;
+            if(com.huntersandgates.city.infrastructure.MunicipalTimberYard.resource(facility,pos,previous)
+                    ||com.huntersandgates.city.infrastructure.MunicipalRegionalCaneYard.resource(facility,pos,previous))continue;
             if(previous.isAir()||!previous.getFluidState().isEmpty()
                     ||previous.hasBlockEntity()&&!MunicipalWorkshopAssets.recordable(level,state,facility,pos,previous))continue;
             if(MunicipalWorkshopAssets.cell(facility,pos)&&!MunicipalWorkshopAssets.recordable(level,state,facility,pos,previous))continue;

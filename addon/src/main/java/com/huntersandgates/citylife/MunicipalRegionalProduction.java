@@ -167,8 +167,10 @@ public final class MunicipalRegionalProduction {
             var iron=after==null&&mining==null&&timber==null?MunicipalRegionalIronSupply.plan(level,f,before,type):null;
             var ore=after==null&&mining==null&&timber==null&&iron==null
                     ?MunicipalRegionalStoneSupply.oreTask(level,f,before,type):null;
-            if(after==null&&mining==null&&timber==null&&ore==null&&(iron==null||!iron.actionable()))continue;
-            var target=ore!=null?ore:iron!=null?iron.position():timber!=null?timber.position():mining==null?point:mining;
+            var cane=after==null&&mining==null&&timber==null&&iron==null&&ore==null&&type==Items.LECTERN
+                    ?MunicipalRegionalCaneSupply.plan(level,f,before):null;
+            if(after==null&&mining==null&&timber==null&&ore==null&&cane==null&&(iron==null||!iron.actionable()))continue;
+            var target=cane!=null?cane.position():ore!=null?ore:iron!=null?iron.position():timber!=null?timber.position():mining==null?point:mining;
             var company=state.business(f.id());
             if(company==null)continue;
             for(var id:company.employees){
@@ -179,6 +181,11 @@ public final class MunicipalRegionalProduction {
                         ||body.isOnFire()||body.isInWater())continue;
                 if(MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
                         ||!point.equals(workpoint(level,f,type))||!MunicipalRawSupply.unchanged(barrel,before))continue;
+                if(cane!=null){
+                    MunicipalRegionalStoneSupply.stopped(level);MunicipalTimberSupply.stopRegional(level);
+                    MunicipalRegionalCaneSupply.work(level,state,currentDemand(level,state,plan,type),f,person,body,barrel,cane);
+                    return;
+                }
                 if(ore!=null){
                     MunicipalTimberSupply.stopRegional(level);
                     MunicipalRegionalStoneSupply.workOre(level,state,currentDemand(level,state,plan,type),f,person,body,barrel,before,ore,type);
@@ -240,6 +247,8 @@ public final class MunicipalRegionalProduction {
             if(iron==null){
                 var ore=MunicipalRegionalStoneSupply.oreTask(level,f,before,type);
                 if(ore!=null)return CityRepairCrew.navigate(level,person,body,f,ore);
+                var cane=type==Items.LECTERN?MunicipalRegionalCaneSupply.plan(level,f,before):null;
+                if(cane!=null)return CityRepairCrew.navigate(level,person,body,f,cane.position());
             }
         }
         return false;

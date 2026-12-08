@@ -382,8 +382,11 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
             this(helper,supplierPolicy,publishBody,timber,regional,manufacturing,extraction,forestry,smelting,false);
         }
         Fixture(GameTestHelper helper,String supplierPolicy,boolean publishBody,boolean timber,boolean regional,boolean manufacturing,boolean extraction,boolean forestry,boolean smelting,boolean ore)throws Exception{
+            this(helper,supplierPolicy,publishBody,timber,regional,manufacturing,extraction,forestry,smelting,ore,false);
+        }
+        Fixture(GameTestHelper helper,String supplierPolicy,boolean publishBody,boolean timber,boolean regional,boolean manufacturing,boolean extraction,boolean forestry,boolean smelting,boolean ore,boolean cane)throws Exception{
             h=helper;original=new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,
-                    supplierPolicy,nextLane(),timber,regional,manufacturing,extraction,forestry,smelting,ore,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                    supplierPolicy,nextLane(),timber,regional,manufacturing,extraction,forestry,smelting,ore,cane,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
             level=original.level;state=original.state;
             try{
             state.density(0);plan=InfrastructureServer.planFor(level).orElseThrow();

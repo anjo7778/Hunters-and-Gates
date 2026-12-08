@@ -441,6 +441,77 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalCaneUsesNativeRootsAndHarvestsOnlyGrownUpperStalks(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true,true,true,true)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var roots=com.huntersandgates.city.infrastructure.MunicipalRegionalCaneYard.roots(remote);
+            h.assertTrue(remote.regionalCane()&&remote.regionalOre()&&roots.size()==3&&f.plan.withRegionalRecoveryCane()==f.plan,
+                    "Fresh bounded regional cultivation policy");
+            for(var pos:List.of(locker,station))
+                f.level.setBlock(pos,ModernFacilityTemplates.block(remote,pos.getX(),pos.getY(),pos.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            for(var root:roots){
+                var water=com.huntersandgates.city.infrastructure.MunicipalRegionalCaneYard.water(root);
+                h.assertTrue(ModernFacilityTemplates.block(remote,root.getX(),root.getY(),root.getZ()).is(Blocks.SUGAR_CANE)
+                        &&ModernFacilityTemplates.block(remote,root.getX(),root.getY()+1,root.getZ()).isAir()
+                        &&ModernFacilityTemplates.block(remote,water.getX(),water.getY(),water.getZ()).is(Blocks.WATER),
+                        "Only one original stem is authored; upper stalks must grow");
+                f.level.setBlock(root.below(),Blocks.DIRT.defaultBlockState(),18);
+                f.level.setBlock(water,Blocks.AIR.defaultBlockState(),18);
+                for(int y=0;y<=3;y++)f.level.setBlock(root.above(y),Blocks.AIR.defaultBlockState(),18);
+            }
+            var root=roots.getFirst();var water=com.huntersandgates.city.infrastructure.MunicipalRegionalCaneYard.water(root);
+            stock.setItem(0,new ItemStack(Items.SUGAR_CANE,8));stock.setItem(1,new ItemStack(Items.LEATHER,3));
+            stock.setItem(2,new ItemStack(Items.OAK_PLANKS,9));
+            var point=f.source.terminal();prepareTerminalBoundary(h,f);
+            var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional worker");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);attendRegionalPoint(f,body,root);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.level.getBlockState(root).isAir()&&count(stock,Items.SUGAR_CANE)==8,
+                    "Dry original plot cannot consume a seed");
+            f.level.setBlock(water,Blocks.WATER.defaultBlockState(),18);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(f.level.getBlockState(root).is(Blocks.SUGAR_CANE)&&count(stock,Items.SUGAR_CANE)==7,
+                    "One actual held cane restores a lost irrigated base");
+            long now=f.level.getGameTime();
+            for(int n=0;n<20;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(f.level.getGameTime()==now&&f.level.getBlockState(root.above()).isAir()
+                    &&count(stock,Items.SUGAR_CANE)==7&&count(stock,Items.PAPER)==0,"Repeated work cannot create upper growth");
+            // Declared native mature stalks isolate the harvest endpoint;
+            // this fixture does not claim that random growth elapsed.
+            f.level.setBlock(root.above(),Blocks.SUGAR_CANE.defaultBlockState(),18);
+            f.level.setBlock(root.above(2),Blocks.SUGAR_CANE.defaultBlockState(),18);
+            CityReconstruction.observe(f.level,List.of(root,root.above(),root.above(2)));
+            h.assertTrue(f.state.repairs().size()==1,"Cane is native resource stock, never a paid building repair");
+            field(clerk,"routine",CityLifeState.Routine.HOME);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4,8);
+            h.assertTrue(count(stock,Items.SUGAR_CANE)==7&&f.level.getBlockState(root.above(2)).is(Blocks.SUGAR_CANE),
+                    "Off-duty staff cannot harvest");
+            field(clerk,"routine",CityLifeState.Routine.WORKING);
+            attendRegionalPoint(f,body,root);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+5,8);
+            h.assertTrue(count(stock,Items.SUGAR_CANE)==8&&f.level.getBlockState(root.above(2)).isAir()
+                    &&f.level.getBlockState(root.above()).is(Blocks.SUGAR_CANE)&&f.level.getBlockState(root).is(Blocks.SUGAR_CANE),
+                    "Only the real top stalk is harvested");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+6,8);
+            h.assertTrue(count(stock,Items.SUGAR_CANE)==9&&f.level.getBlockState(root.above()).isAir()
+                    &&f.level.getBlockState(root).is(Blocks.SUGAR_CANE),"Second real harvest preserves renewable root");
+            attendRegionalPoint(f,body,station);
+            for(int n=0;n<12;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+7+n,8);
+            h.assertTrue(count(stock,Items.LECTERN)==1&&count(stock,Items.SUGAR_CANE)==0&&count(stock,Items.LEATHER)==0
+                    &&count(stock,Items.OAK_SLAB)==2&&f.level.getBlockState(root).is(Blocks.SUGAR_CANE)
+                    &&job.cursor()==0&&f.state.parcels().isEmpty()&&accounts(f).equals(before),
+                    "Only the native harvested cane and actual remaining ingredients become one lectern");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalPaperAndBooksUseActualFiniteLecternIngredients(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true);
                 var seller=TestHunters.unawakened(h)){

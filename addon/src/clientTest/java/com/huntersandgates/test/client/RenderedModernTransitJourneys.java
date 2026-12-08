@@ -308,7 +308,7 @@ public final class RenderedModernTransitJourneys {
         });
         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
-        if (ride.filter.equals("TRAIN") || ride.filter.equals("METRO")) {
+        if (ride.filter.equals("RAIL") || ride.filter.equals("METRO")) {
             h.serverAction("observe original planned train arrival for "+ride.name,p->{
                 var leg=ride.legs.getFirst();
                 var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
@@ -396,7 +396,7 @@ public final class RenderedModernTransitJourneys {
 
     /** Choose only an existing physical platform before the independent journey.
      * The original fixed +3 marker can be across the tracks from a one-sided
-     * native consist. This reads its immutable native next-stop pose; it does
+     * native consist. This reads its immutable future native departure pose; it does
      * not move a train, mount a passenger, advance a clock or request a chunk. */
     private void selectRailSetupPlatform(Ride ride){
         var leg=ride.legs.getFirst();var reading=leg.railSetupReading;var candidates=new ArrayList<Vec3>();

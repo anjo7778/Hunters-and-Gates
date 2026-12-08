@@ -64,6 +64,57 @@ final class CityLifeStateTest {
         assertEquals(-1,state.pressSupplyQuote(shop,Good.BREAD,false,false));
         assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
     }
+    @Test void finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt(){
+        var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0",workshop="f/0/0/workshop/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");
+        state.registerFacility(workshop,"WORKSHOP",0,0,"Workshop");
+        var retailer=state.business(shop);var dining=state.business(restaurant);var smith=state.business(workshop);
+        var originalStock=retailer.stock();var originalDining=dining.stock();
+        long total=state.totalGold(),cash=retailer.cash(),restaurantCash=dining.cash(),treasury=state.publicBalance(0);
+        assertTrue(state.restock(shop,10,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        long printingCost=0;
+        for(var good:Good.values()){
+            if(good.foodSupply())assertEquals(originalStock.get(good),retailer.stock().get(good));
+            if(good.pressSupply()){
+                assertEquals(8,retailer.stock().get(good));
+                printingCost+=8*good.supplierPrice();
+            }
+        }
+        assertEquals(cash-printingCost,retailer.cash());
+        assertEquals(treasury+printingCost,state.publicBalance(0));
+        assertFalse(state.restock(restaurant,10,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(originalDining,dining.stock());assertEquals(restaurantCash,dining.cash());
+        assertTrue(state.restock(workshop,10,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(8,smith.stock().get(Good.IRON_INGOT));assertEquals(8,smith.stock().get(Good.STICK));
+        assertEquals(total,state.totalGold());
+        var reopened=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertFalse(reopened.restock(shop,10));assertFalse(reopened.restock(restaurant,10));
+        assertFalse(reopened.restock(workshop,10));assertEquals(total,reopened.totalGold());
+        // The existing stock and checkpoint remain unchanged across a save.
+        assertEquals(retailer.stock(),reopened.business(shop).stock());
+        assertEquals(originalDining,reopened.business(restaurant).stock());
+        assertFalse(reopened.restock(restaurant,11,FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        assertEquals(originalDining,reopened.business(restaurant).stock());
+    }
+    @Test void finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair(){
+        var state=populated();String shop="f/0/0/shop/0",workshop="f/0/0/workshop/0";
+        state.registerFacility(workshop,"WORKSHOP",0,0,"Workshop");
+        var business=state.business(shop);
+        business.stock.put(Good.BREAD,0);business.stock.put(Good.APPLE,31);
+        business.stock.put(Good.BAKED_POTATO,32);business.stock.put(Good.COOKED_BEEF,29);
+        String before=CityLifeCodec.encode(state);
+        assertEquals(java.util.Map.of(Good.BREAD,8,Good.APPLE,1,Good.COOKED_BEEF,3),state.foodSupplyDemand(shop));
+        assertTrue(state.foodSupplyDemand(workshop).isEmpty());assertTrue(state.foodSupplyDemand("missing").isEmpty());
+        assertEquals(before,CityLifeCodec.encode(state));
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(new RepairBlock(new Position(5,80,9),"minecraft:bricks",java.util.Map.of())),1);
+        state.repairs.put(job.id,job);
+        assertTrue(state.foodSupplyDemand(shop).isEmpty());
+        job.cursor=1;
+        assertEquals(8,state.foodSupplyDemand(shop).get(Good.BREAD));
+        // Explicit fixture transfer of company funds, rather than destroying money.
+        state.publicFunds.put(0,state.publicBalance(0)+business.cash);business.cash=0;
+        assertTrue(state.foodSupplyDemand(shop).isEmpty());
+    }
     @Test void realConsumerPurchasePaysBusinessOncePerDay(){
         var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
         var shop=state.business("f/0/0/shop/0");long business=shop.cash();

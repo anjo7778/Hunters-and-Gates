@@ -49,7 +49,8 @@ public final class CityLifeState {
         public String item(){return item;}public String label(){return label;}public long price(){return price;}
         public long supplierPrice(){return Math.max(1,price/2);}
         public boolean workshopSupply(){return this==IRON_INGOT||this==STICK;}
-        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
+        public boolean foodSupply(){return this==BREAD||this==APPLE||this==BAKED_POTATO||this==COOKED_BEEF;}
+        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):foodSupply()&&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
     }
     public record Owner(OwnerKind kind, UUID id) {
         public Owner { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
@@ -771,15 +772,42 @@ public final class CityLifeState {
                 || c.job == Job.STUDENT || c.job == Job.RETIRED) return false;
         c.workplace = business; c.job = b.job; b.employees.add(id); changed(); return true;
     }
-    /** Bounded supplier deliveries create ordinary retail stock once per native day, using the store's existing funds. */
+    /** The combined-source food owner must explicitly choose finite delivery
+     * for a bound destination, including while its supplier is unavailable.
+     * It is not a saved migration flag or a player-controlled option. */
+    public enum FoodSupplyAuthority { LEGACY_ABSTRACT, FINITE_DELIVERY_ONLY }
+    private static final int SUPPLY_TARGET=32,SUPPLY_BATCH=8;
+    private static int supplyDeficit(Business business,Good good){
+        return Math.min(SUPPLY_BATCH,Math.max(0,SUPPLY_TARGET-business.stock.getOrDefault(good,0)));
+    }
+    /** Read-only maximum intake per eligible food item. This is a deficit,
+     * not an order or reservation: the future delivery owner must account for
+     * incoming shipments, current stock, price, funding, and site readiness. */
+    public Map<Good,Integer> foodSupplyDemand(String facility){
+        Business b=businesses.get(facility);Property p=properties.get(facility);
+        if(b==null||p==null||b.cash<=0||ordinaryRetailRepairPending(facility))return Map.of();
+        Map<Good,Integer> demand=new LinkedHashMap<>();
+        for(Good good:Good.values())if(good.foodSupply()&&good.admitted(p.kind)){
+            int needed=supplyDeficit(b,good);if(needed>0)demand.put(good,needed);
+        }
+        return Map.copyOf(demand);
+    }
+    /** Existing worlds on the isolated Citylife lane retain legacy replenishment. */
     public boolean restock(String facility,long cycle){
+        return restock(facility,cycle,FoodSupplyAuthority.LEGACY_ABSTRACT);
+    }
+    /** The existing daily supplier/dividend checkpoint remains the only
+     * clock. Finite-delivery mode must never create or charge for food;
+     * normal non-food replenishment and dividends remain independent. */
+    public boolean restock(String facility,long cycle,FoodSupplyAuthority authority){
+        Objects.requireNonNull(authority);
         Business b=businesses.get(facility);Property p=properties.get(facility);
         if(b==null||p==null||cycle<=b.lastRestockCycle||cycle<0
                 ||(!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
-            if(!good.admitted(p.kind))continue;
-            int missing=32-b.stock.getOrDefault(good,0);int units=(int)Math.min(8,Math.min(Math.max(0,missing),b.cash/good.supplierPrice()));
+            if(!good.admitted(p.kind)||authority==FoodSupplyAuthority.FINITE_DELIVERY_ONLY&&good.foodSupply())continue;
+            int units=(int)Math.min(supplyDeficit(b,good),b.cash/good.supplierPrice());
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;
             b.cash-=price;publicFunds.put(b.country,publicBalance(b.country)+price);b.stock.put(good,b.stock.getOrDefault(good,0)+units);supplied=true;
         }

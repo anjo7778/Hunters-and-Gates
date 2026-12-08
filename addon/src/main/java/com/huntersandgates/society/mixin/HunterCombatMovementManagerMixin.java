@@ -30,11 +30,16 @@ public abstract class HunterCombatMovementManagerMixin {
     /** The pinned pace enum is private. Pass its actual WALK constant to both
      * original native consumers, preserving its native speed and fatigue rules. */
     @Unique
-    private static Object huntersgates$paidPace(HunterEntity hunter, Object pace) {
+    private static boolean huntersgates$walking(HunterEntity hunter) {
         Intent intent;
         try { intent = Intent.valueOf(hunter.getPersistentData().getString("hs_move_intent")); }
-        catch (IllegalArgumentException unknown) { return pace; }
-        if (!NativeSocietyPowerBridge.prefersAuthorityWalk(hunter, intent) || !(pace instanceof Enum<?> value)) return pace;
+        catch (IllegalArgumentException unknown) { return false; }
+        return NativeSocietyPowerBridge.prefersAuthorityWalk(hunter, intent);
+    }
+
+    @Unique
+    private static Object huntersgates$paidPace(HunterEntity hunter, Object pace) {
+        if (!huntersgates$walking(hunter) || !(pace instanceof Enum<?> value)) return pace;
         for (Object candidate : value.getDeclaringClass().getEnumConstants())
             if (((Enum<?>) candidate).name().equals("WALK")) return candidate;
         return pace;
@@ -62,7 +67,9 @@ public abstract class HunterCombatMovementManagerMixin {
     private static void huntersgates$walkFlag(HunterEntity hunter, SocietyHunterProfile profile, Intent intent,
             Operation<Void> original) {
         original.call(hunter, profile, intent);
-        if (NativeSocietyPowerBridge.prefersAuthorityWalk(hunter, intent)) hunter.setSprinting(false);
+        // Native passes CHASE here for every sprint pace, including a dodge.
+        // Use its original stored intent so defensive sprinting stays intact.
+        if (huntersgates$walking(hunter)) hunter.setSprinting(false);
     }
 
     @Inject(method = "maybeStartBurst", at = @At("HEAD"), cancellable = true, require = 1)

@@ -639,6 +639,7 @@ public final class NativeSocietyPowerBridge {
                 case BEAM -> step.number("range", 24);
                 case CHAIN -> step.number("range", 18);
                 case KINETIC_RELEASE -> step.number("range", 5.5);
+                case SUMMON -> 12; // The existing finite summon controller's acquisition radius.
                 case DEBUFF -> step.number("range", 12);
                 case CONTROL -> step.text("mode","").equals("sense")?step.number("radius",16):step.number("range",14);
                 case AREA_ATTACK, DOMAIN -> step.number("radius", 5);

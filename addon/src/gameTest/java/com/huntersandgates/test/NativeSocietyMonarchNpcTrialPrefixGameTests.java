@@ -1080,6 +1080,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         boolean originalNativeFollowing;
         int playerOnlyRouteSteps,nativeBodyMovementObservations;
         int bossPlannerCalls,bossPlannerSuccesses;
+        int transitPlannerCalls,transitPlannerSuccesses;
         Vec3 lastNativeFollowingPosition;
         List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
         int[] originalLairDistance;
@@ -1142,7 +1143,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 // carrier in the opposite direction during the boss transfer.
                 raidBody.setTarget(null);
                 helper.assertTrue(now-lastBossRouteProgress<400,"Original lair navigation must advance: "+status());
-                approachOriginalLair(now); return;
+                approachOriginalLair(now);
+                offerOriginalTransitCombat();
+                return;
             }
             lastBossRouteProgress=now;
             raidBody.setTarget(boss);
@@ -1173,6 +1176,20 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if(NativeSocietyPowerBridge.tickCombat(raidBody))bossPlannerSuccesses++;
             }
             fightOriginalBoss(now);
+        }
+        void offerOriginalTransitCombat(){
+            // Route guidance must not silence the original party's entire
+            // corridor combat. Only a real due paid action and an original,
+            // loaded, visible enemy on the onward native route are offered.
+            if(MonarchAuthorityTrials.preferredAbility(raidBody).isEmpty()||originalLairDistance==null)return;
+            int room=originalRouteRoom(raidBody.position());if(room<0)return;
+            var target=originalHostiles.stream().filter(this::actualHostile)
+                    .filter(enemy->raidBody.distanceToSqr(enemy)<=144&&PowerCombat.hasLoadedLineOfSight(raidBody,enemy))
+                    .filter(enemy->{int next=originalRouteRoom(enemy.position());return next>=0&&originalLairDistance[next]<=originalLairDistance[room];})
+                    .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
+            if(target==null)return;
+            raidBody.setTarget(target);refreshPlannerWatch();transitPlannerCalls++;
+            if(NativeSocietyPowerBridge.tickCombat(raidBody))transitPlannerSuccesses++;
         }
         static List<Integer> bounds(net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds value) {
             return List.of(value.min().getX(),value.min().getY(),value.min().getZ(),
@@ -1394,6 +1411,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("player_only_route_steps",playerOnlyRouteSteps);
             row.put("original_body_movement_during_player_only_routes",nativeBodyMovementObservations);
             row.put("boss_phase_planner_calls",bossPlannerCalls);row.put("boss_phase_planner_successes",bossPlannerSuccesses);
+            row.put("transit_planner_calls",transitPlannerCalls);row.put("transit_planner_successes",transitPlannerSuccesses);
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1549,6 +1567,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("controlled_survival_targeting_and_navigation",true);row.put("native_recovery_days",nativeRecoveryDays);
             row.put("first_partial_award",firstAward);row.put("second_ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             row.put("second_native_deaths",realDeaths);row.put("second_native_drops",realDrops);row.put("second_native_hits",nativeHits);row.put("second_native_damage",damage);
+            row.put("second_transit_planner_calls",transitPlannerCalls);row.put("second_transit_planner_successes",transitPlannerSuccesses);
             row.put("second_original_boss_health",initialBossHealth);row.put("second_original_boss_max_health",initialBossMaxHealth);
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
         }
@@ -1580,6 +1599,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             nativeHits=attacks=realDeaths=realDrops=attackEvents=canceledAttacks=incomingEvents=canceledIncoming=0;
             damage=initialBossHealth=initialBossMaxHealth=0;lastAttack=Long.MIN_VALUE;
             bossPlayerRoute.clear();bossBodyRoute.clear();visitedBossWaypoints.clear();originalRoomBounds=null;originalLairDistance=null;originalLairRoom=-1;originalRoomGraph.clear();
+            transitPlannerCalls=transitPlannerSuccesses=0;
             originalNativeFollowing=false;lastNativeFollowingPosition=null;nextBossRouteSearch=nextPlagueTargetSearch=0;
             plagueDiagnosticSamples=plaguePlannerSamples=plaguePositionSamples=plagueBroodPositionSamples=plagueIncomingSamples=plagueDamageSamples=0;
             plaguePlannerTruncated=plagueDiagnosticOverflow=false;plagueTraceWindows.clear();plagueIncomingByPath.clear();plagueDamageByPath.clear();observedBroodBodies.clear();plagueHitBefore.clear();

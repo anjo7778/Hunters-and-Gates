@@ -81,7 +81,9 @@ public final class ColossusMasteryNativeGameTests {
                 h.assertTrue(branch!=null&&branch.outcomes()>=1&&branch.targets().size()>=3&&!branch.encounters().isEmpty(),
                         "Actual paid native Colossus hits also reach the independent SUMMON_ASSIST branch certificate");
                 h.assertTrue(ColossusSessions.earnedLimit(f.player)==2,
-                        "Real hits against separate hostiles plus sixty paid combat seconds must earn slot two: "+scenario.status());
+                        "Real hits against separate hostiles plus sixty paid combat seconds must earn slot two: "+scenario.status()
+                                +"; target="+scenario.target.position()+"; velocity="+scenario.target.getDeltaMovement()
+                                +"; hp="+scenario.target.getHealth()+"; body="+scenario.body().position());
                 double spent=scenario.maximum-HunterMana.current(f.player);
                 h.assertTrue(HunterMana.current(f.player)>0&&spent>=ColossusSkillRules.summonCost(scenario.maximum)
                                 +60L*ColossusCombatController.cost(scenario.maximum,1),
@@ -126,7 +128,9 @@ public final class ColossusMasteryNativeGameTests {
             if(facing.lengthSqr()<.1)facing=new Vec3(0,0,1);
             Vec3 position=body.position().add(facing.scale(3.7)).add(0,.2,0);
             target=h.spawnWithNoFreeWill(EntityType.HUSK,h.relativePos(BlockPos.containing(position)));
-            target.setPos(position);target.setNoGravity(true);target.setPersistenceRequired();
+            // Keep the ordinary native hostile grounded after real Colossus knockback.
+            // A gravity-disabled target can float out of melee reach for the entire encounter.
+            target.setPos(position);target.setNoGravity(false);target.setPersistenceRequired();
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);target.setHealth(1024);
             target.setTarget(fixture.player);
             if(farm)target.getPersistentData().putBoolean("huntersgates_mastery_farm",true);

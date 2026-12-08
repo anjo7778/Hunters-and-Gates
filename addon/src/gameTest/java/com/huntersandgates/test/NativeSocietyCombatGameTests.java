@@ -42,6 +42,10 @@ public final class NativeSocietyCombatGameTests {
         try(var fixture=fixture(helper,PowerFamily.SANS)){
             var hunter=fixture.hunter();var enemy=fixture.target();hunter.setHealth(hunter.getMaxHealth());
             enemy.setTarget(hunter);
+            hunter.removeEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A tank without the native protective effect keeps its taunt support priority");
+            hunter.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,200,0));
             helper.assertTrue(!NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
                     "A healthy tank already holding its only active threat may reserve its next paid action");
             enemy.setTarget(fixture.observer().player);

@@ -263,11 +263,11 @@ public final class NativeSocietyPowerBridge {
     }
 
     /** Repeating a taunt against an already self-focused enemy is optional only
-     * while a healthy tank has no other loaded party threat to pull. Unknown or
+     * while a healthy, already protected tank has no other loaded party threat to pull. Unknown or
      * crowded situations retain native support priority. This observes threat,
      * never changes targets or authorizes an attack. */
     public static boolean nativeTauntProtectsParty(HunterEntity hunter){
-        if(!eligible(hunter)||healthPercent(hunter)<=50
+        if(!eligible(hunter)||healthPercent(hunter)<=50||!hunter.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
                 ||!(hunter.getTarget() instanceof net.minecraft.world.entity.Mob target)||target.getTarget()!=hunter)return true;
         var threats=com.huntersandgates.platform.PowerTargets.hostiles(hunter,16,17);
         if(threats.size()>=17)return true;

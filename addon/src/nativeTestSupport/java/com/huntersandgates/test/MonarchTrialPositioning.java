@@ -53,7 +53,7 @@ public final class MonarchTrialPositioning {
                 && inRoomColumn.test(position);
         double width = Math.max(width(participant), width(npc));
         double height = Math.max(height(participant), height(npc));
-        var planned = BoardingApproachPath.find(level, loadedColumns, start, goal, width, height,
+        var planned = BoardingApproachPath.findFlat(level, loadedColumns, start, goal, width, height,
                 state -> true);
         if (planned.isEmpty() || planned.get().isEmpty()
                 || planned.get().size() > MAX_WAYPOINTS) return Optional.empty();

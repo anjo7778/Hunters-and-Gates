@@ -1230,6 +1230,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         }
         @Override String status() {
             return super.status()+" boss_routes="+bossRoutePlans+" boss_steps="+bossRouteSteps
+                    +" precise_party="+(hunter==null?"pending":hunter.player.position())+"/"+(raidBody==null?"pending":raidBody.position())
                     +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
                     +" corridor_observations="+corridorObservations
                     +" lair="+(lair==null?"pending":lair.bounds().toString());

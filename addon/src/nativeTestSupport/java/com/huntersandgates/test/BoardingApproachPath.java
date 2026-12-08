@@ -23,6 +23,16 @@ public final class BoardingApproachPath {
     private BoardingApproachPath() {}
     public static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
             double width,double height,Predicate<BlockState> platform) {
+        return find(world,loaded,from,door,width,height,platform,false);
+    }
+    /** Flat controlled routes must search around decorations rather than choose
+     * a shorter raised path that their caller cannot execute. */
+    public static Optional<List<Vec3>> findFlat(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform) {
+        return find(world,loaded,from,door,width,height,platform,true);
+    }
+    private static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat) {
         if (!finite(from)||!finite(door)||!Double.isFinite(width)||!Double.isFinite(height)
                 ||width<=0||width>2||height<=0||height>4||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();
         int sx=(int)Math.floor(from.x),sz=(int)Math.floor(from.z),low=(int)Math.floor(Math.min(from.y,door.y))-6;
@@ -37,6 +47,7 @@ public final class BoardingApproachPath {
                 if(!state.getFluidState().isEmpty()||state.is(Blocks.MAGMA_BLOCK)||state.is(Blocks.CACTUS)||state.is(Blocks.POWDER_SNOW))continue;
                 var shape=state.getCollisionShape(world,floor);if(shape.isEmpty())continue;
                 double at=y+shape.max(Direction.Axis.Y);var feet=new Vec3(x+.5,at,z+.5);
+                if(flat&&Math.abs(at-from.y)>1e-6)continue;
                 if(clear(world,loaded,feet,width,height)) result.add(new Node(new Key(x,z,Math.round(at*4096)),feet));
             }
             return List.copyOf(result);

@@ -34,6 +34,23 @@ import org.mtr.core.tool.Vector;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportRailInfrastructureGameTests {
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void flatTrialGuidanceDetoursAroundRaisedDecorations(GameTestHelper helper){
+        var world=new World();var terrain=chunk(helper,new ChunkPos(0,0),60);
+        world.chunks.put(terrain.getPos().toLong(),terrain);
+        for(int z=4;z<=11;z++)terrain.setBlockState(new BlockPos(7,61,z),Blocks.STONE_SLAB.defaultBlockState(),false);
+        var start=new Vec3(3.5,61,8.5);var goal=new Vec3(12.5,61,8.5);
+        java.util.function.Predicate<BlockPos> loaded=p->p.getX()>=0&&p.getX()<16&&p.getZ()>=0&&p.getZ()<16;
+        var ordinary=BoardingApproachPath.find(world,loaded,start,goal,.6,1.8,state->true).orElseThrow();
+        helper.assertTrue(ordinary.stream().anyMatch(p->p.y>61),"The ordinary shortest path exercises a real raised surface");
+        var flat=BoardingApproachPath.findFlat(world,loaded,start,goal,.6,1.8,state->true).orElseThrow();
+        helper.assertTrue(flat.stream().allMatch(p->p.y==61&&BoardingApproachPath.supported(world,loaded,p,.6,1.8)),
+                "The flat caller receives an executable supported detour");
+        for(int z=0;z<16;z++)terrain.setBlockState(new BlockPos(7,61,z),Blocks.STONE_SLAB.defaultBlockState(),false);
+        helper.assertTrue(BoardingApproachPath.findFlat(world,loaded,start,goal,.6,1.8,state->true).isEmpty(),
+                "Flat guidance cannot cross a raised barrier or leave loaded terrain");
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=400)
     public static void nativeRailCurvesFollowRoadCrestsBeforeAnyChunkIsPublished(GameTestHelper helper)throws Exception {
         var vertices=List.of(new RoadConstructionPlan.Vertex(new Point(0,0),144),

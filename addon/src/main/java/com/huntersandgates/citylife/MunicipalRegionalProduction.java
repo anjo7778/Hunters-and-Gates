@@ -43,9 +43,21 @@ public final class MunicipalRegionalProduction {
         return List.copyOf(demanded);
     }
 
-    /** v7 may hand-craft a table at its locker, but only v8 owns a
+    static RepairJob currentDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Item product){
+        if(!demands(level,state,plan).contains(product))return null;
+        var source=plan.repairSupplier().orElseThrow();
+        int inspected=0;
+        for(var job:state.repairs.values()){
+            if(++inspected>256)break;
+            if(MunicipalRepairProduction.workshopHardwareRequired(level,state,job,source)==product
+                    &&!MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,source))return job;
+        }
+        return null;
+    }
+
+    /** v7 may hand-craft a table at its locker, but only v8 or later owns a
      * commissioned and surviving original 3x3 workbench. */
-    private static BlockPos workpoint(ServerLevel level,InfrastructurePlan.Facility f,Item type){
+    static BlockPos workpoint(ServerLevel level,InfrastructurePlan.Facility f,Item type){
         if(type==Items.CRAFTING_TABLE)return MunicipalRepairSupply.locker(f);
         if(!f.regionalManufacturing()||type!=Items.FURNACE&&type!=Items.LECTERN)return null;
         var pos=MunicipalStorageRecovery.reserveBench(f);
@@ -64,7 +76,7 @@ public final class MunicipalRegionalProduction {
                 input==Items.OAK_SLAB?4:input==Items.BOOK?3:input==Items.BOOKSHELF?1:0;
         return 0;
     }
-    private static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian person){
+    static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian person){
         if(person==null||state.civilian(person.id)!=person||person.job!=Job.CLERK||person.health<16||person.recoveryUntil>=0
                 ||person.routine!=Routine.WORKING||person.trip!=null||!person.destination.isEmpty()
                 ||!person.location.equals(person.workplace)||!CityRepairCrew.incidentFree(state,person)
@@ -128,7 +140,7 @@ public final class MunicipalRegionalProduction {
     static void advance(ServerLevel level,CityLifeState state){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var required=demands(level,state,plan);
-        if(required.isEmpty()){MunicipalRegionalStoneSupply.stopped(level);return;}
+        if(required.isEmpty()){MunicipalRegionalStoneSupply.stopped(level);MunicipalTimberSupply.stopRegional(level);return;}
         for(var type:required)for(var f:plan.regionalRecoveryDonors()){
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
             var point=workpoint(level,f,type);
@@ -136,8 +148,9 @@ public final class MunicipalRegionalProduction {
             var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
             var after=MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before);
             var mining=after==null&&type==Items.FURNACE?MunicipalRegionalStoneSupply.task(level,f,before):null;
-            if(after==null&&mining==null)continue;
-            var target=mining==null?point:mining;
+            var timber=after==null&&mining==null?MunicipalTimberSupply.regionalTask(level,state,f,barrel,type):null;
+            if(after==null&&mining==null&&timber==null)continue;
+            var target=timber!=null?timber.position():mining==null?point:mining;
             var company=state.business(f.id());
             if(company==null)continue;
             for(var id:company.employees){
@@ -148,6 +161,12 @@ public final class MunicipalRegionalProduction {
                         ||body.isOnFire()||body.isInWater())continue;
                 if(MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
                         ||!point.equals(workpoint(level,f,type))||!MunicipalRawSupply.unchanged(barrel,before))continue;
+                if(timber!=null){
+                    MunicipalRegionalStoneSupply.stopped(level);
+                    MunicipalTimberSupply.regionalWork(level,state,currentDemand(level,state,plan,type),f,person,barrel,type);
+                    return;
+                }
+                MunicipalTimberSupply.stopRegional(level);
                 if(mining!=null){
                     MunicipalRegionalStoneSupply.work(level,state,f,person,body,barrel,before,mining);
                     return;
@@ -162,6 +181,7 @@ public final class MunicipalRegionalProduction {
             }
         }
         MunicipalRegionalStoneSupply.stopped(level);
+        MunicipalTimberSupply.stopRegional(level);
     }
     /** Existing native worksite navigation, no teleport or forced loading. */
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian person,Villager body){
@@ -183,6 +203,8 @@ public final class MunicipalRegionalProduction {
                 return CityRepairCrew.navigate(level,person,body,f,point);
             var mining=type==Items.FURNACE?MunicipalRegionalStoneSupply.task(level,f,before):null;
             if(mining!=null)return CityRepairCrew.navigate(level,person,body,f,mining);
+            var timber=MunicipalTimberSupply.regionalTask(level,state,f,barrel,type);
+            if(timber!=null)return CityRepairCrew.navigate(level,person,body,f,timber.position());
         }
         return false;
     }

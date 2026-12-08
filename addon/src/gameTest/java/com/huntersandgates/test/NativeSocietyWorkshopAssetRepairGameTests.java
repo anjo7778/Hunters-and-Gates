@@ -86,6 +86,57 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalForestryPlantsRealSeedAndReusesNativeToolAndAttendance(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();
+            var root=MunicipalTimberYard.root(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var cap=root.above(MunicipalTimberYard.CAP-1);
+            h.assertTrue(remote.regionalForestry()&&remote.regionalExtraction()&&remote.regionalManufacturing()
+                    &&!remote.municipalPowerPilot()&&f.plan.withRegionalRecoveryForestry()==f.plan
+                    &&ModernFacilityTemplates.block(remote,cap.getX(),cap.getY()+2,cap.getZ()).isAir(),
+                    "Fresh-only regional greenhouse has daylight access above its cap");
+            var stock=prepareTimberPlot(h,f,remote);var job=damage(f,bench(f.source));var before=accounts(f);
+            f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.OAK_SAPLING));stock.setItem(1,new ItemStack(Items.IRON_INGOT,3));
+            stock.setItem(2,new ItemStack(Items.STICK,2));
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional employee");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);var server=f.level.getServer();
+            attendRegionalPoint(f,body,station);
+            f.level.setBlock(cap,Blocks.AIR.defaultBlockState(),18);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.IRON_AXE)==0&&count(stock,Items.IRON_INGOT)==3
+                    &&count(stock,Items.OAK_SAPLING)==1&&f.level.getBlockState(root).isAir(),
+                    "A damaged cap refuses even a feasible replacement tool");
+            f.level.setBlock(cap,ModernFacilityTemplates.block(remote,cap.getX(),cap.getY(),cap.getZ()),18);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.IRON_AXE)==1&&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==0
+                    &&count(stock,Items.OAK_SAPLING)==1&&f.level.getBlockState(root).isAir(),
+                    "The attending clerk consumes the native axe recipe without planting remotely");
+            attendRegionalPoint(f,body,root);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(f.level.getBlockState(root).is(Blocks.OAK_SAPLING)&&count(stock,Items.OAK_SAPLING)==0
+                    &&count(stock,Items.OAK_LOG)==0&&count(stock,Items.CRAFTING_TABLE)==0,
+                    "Native planting consumes exactly one held seed; no instant tree or output");
+            CityReconstruction.observe(f.level,List.of(root,root));
+            h.assertTrue(f.state.repairs().size()==1&&!job.complete(),"Regional saplings are resources, not reconstructable building cells");
+            // Declare a real grown log for the negative attendance component;
+            // this does not claim that native growth elapsed in this fixture.
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            long now=f.level.getGameTime();
+            for(int n=0;n<80;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4,8);
+            h.assertTrue(f.level.getGameTime()==now&&f.level.getBlockState(root).is(Blocks.OAK_LOG)
+                    &&count(stock,Items.OAK_LOG)==0&&count(stock,Items.CRAFTING_TABLE)==0
+                    &&accounts(f).equals(before)&&f.state.parcels().isEmpty()&&job.cursor()==0,
+                    "Repeated same-tick work cannot mint wood, finish hardware, advance repairs or pay freight");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalStoneStockpileRequiresFiniteSupplyAndElapsedAttendance(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true)){
             author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
@@ -93,7 +144,7 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
             var cells=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
             h.assertTrue(remote.regionalExtraction()&&remote.regionalManufacturing()&&cells.size()==16
-                    &&f.plan.withRegionalRecoveryExtraction()==f.plan&&!remote.municipalPowerPilot(),"Exact bounded fresh regional stockpile");
+                    &&f.plan.withRegionalRecoveryExtraction()==f.plan&&!remote.regionalForestry()&&!remote.municipalPowerPilot(),"Exact bounded fresh regional stockpile; old v9 does not receive a greenhouse");
             f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
             f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
             for(var cell:cells){h.assertTrue(ModernFacilityTemplates.block(remote,cell.getX(),cell.getY(),cell.getZ()).is(Blocks.STONE),"Original finite stone cell");f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);}

@@ -29,6 +29,7 @@ REGIONAL_CRAFT_CASE = 'regionalreservecraftsfinitecontributedbenchwithattendedcl
 REGIONAL_FURNACE_CASE = 'regionalfurnacereciperequiresversionedintactnativestation'
 REGIONAL_LECTERN_CASE = 'regionallecternmanufacturerequirescompletefiniterecipepath'
 REGIONAL_STONE_CASE = 'regionalstonestockpilerequiresfinitesupplyandelapsedattendance'
+REGIONAL_FORESTRY_CASE = 'regionalforestryplantsrealseedandreusesnativetoolandattendance'
 FULL_PROFILE = 'originalwaterdemandminesitsmissingironandwaitsfornativecooking'
 CASE_TIMEOUT_SECONDS = 35 * 60
 CASES_PER_SHARD = 4
@@ -48,10 +49,10 @@ def required_cases(root):
     names.extend((METADATA_CASE, WORKSHOP_METADATA_CASE, SEED_DELIVERY_CASE, SEED_RETURN_CASE,
                   COMBINED_TIMBER_CASE, LOCAL_AXE_CASE, MUNICIPAL_FREIGHT_CASE,
                   PUBLIC_FREIGHT_CASE, PUBLIC_FREIGHT_RETURN_CASE, REGIONAL_FREIGHT_CASE, REGIONAL_CRAFT_CASE,
-                  REGIONAL_FURNACE_CASE, REGIONAL_LECTERN_CASE, REGIONAL_STONE_CASE))
+                  REGIONAL_FURNACE_CASE, REGIONAL_LECTERN_CASE, REGIONAL_STONE_CASE, REGIONAL_FORESTRY_CASE))
     cases = list(dict.fromkeys(names))
-    if len(cases) != 43 or FULL_PROFILE not in cases:
-        raise ValueError('Expected all forty-three distinct recovery cases and original full-pack profile')
+    if len(cases) != 44 or FULL_PROFILE not in cases:
+        raise ValueError('Expected all forty-four distinct recovery cases and original full-pack profile')
     return cases
 
 

@@ -1226,3 +1226,31 @@ freight journey. Updated optional case plan retains all 42 previous cases,
 Python tests and combined runtime remain pending; renewable forestry,
 books, sustained raw production and multi-city recovery remain incomplete.
 Main, earlier branches, active pack, Studio and existing saves unchanged.
+
+## Regional renewable timber pilot
+
+Stacked on exact #308 head `24d9ce48d9ca235d0fa7b8b8e5f367f193efd5fd`.
+Fresh v10 regional government reserves reuse the bounded native oak
+courtyard with an open daylight shaft above its transparent cap. Earlier
+v7–v9 layouts are unchanged. One plain iron axe and one spare oak sapling
+are commissioned once, alongside the existing initial stock. No logs are
+authored, no forced growth or recurring free stock is introduced.
+The existing timber work owner now shares native seed planting, leaf loot,
+log drops, axe wear, complete replacement-axe recipes and sixty-tick
+attendance with regional staff. Regional transient progress is separate
+from the local engineer and tied to the current original repair record,
+cursor, product, donor, worker, block and actual tool. Only a pending
+crafting-table or lectern shortage for which up to three native logs can
+complete a recipe admits timber work. Other lectern ingredients must
+already be present. Finished stock and feasible crafting take precedence.
+Resource cells are excluded by the existing timber reconstruction guard.
+A damaged cap, lost seed supply, unavailable tool recipe or unsafe/unloaded
+site holds work. Tools require existing real recipe ingredients; no
+upstream regional iron or book producer is added. The new endpoint test
+covers v10 geometry, cap denial, actual axe recipe, seed placement, resource
+exclusion and no same-tick harvesting. It declares a log for the negative
+attendance check, not actual elapsed native tree growth or positive harvest.
+All previous 43 cases are retained; 44 in eleven optional shards. Java build,
+native execution, natural growth, positive elapsed harvesting, regional
+source replenishment, and full gameplay/physical transport remain unverified.
+The active pack, earlier branches and existing saves are unchanged.

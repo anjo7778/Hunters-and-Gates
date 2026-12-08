@@ -113,6 +113,12 @@ final class MonarchAuthorityProofTest {
                     var expected = goal.incoming() || goal.castReference() >= 0 && goal.sameCast()
                             ? java.util.Optional.<String>empty() : java.util.Optional.of(goal.ability());
                     assertEquals(expected, MonarchAuthorityProof.nextPaidCastAbility(prefix), identity + " " + goal.name());
+                    var retained = !goal.incoming() && goal.castReference() >= 0 && goal.sameCast()
+                            ? java.util.Optional.of(goal.ability()) : java.util.Optional.<String>empty();
+                    assertEquals(retained, MonarchAuthorityProof.retainedCastAbility(prefix),
+                            identity + " " + stage + " " + goal.name());
+                    assertFalse(expected.isPresent() && retained.isPresent(),
+                            "A new payment and a retained-source follow-up are mutually exclusive");
                     var fact = goalFact(full, i);
                     if (fact.nativeCast() != null) {
                         var paid = full.facts().get(MonarchAuthorityProof.paymentEvent(fact.nativeCast()));
@@ -122,6 +128,7 @@ final class MonarchAuthorityProofTest {
                 }
                 assertTrue(MonarchAuthorityProof.readyForBoss(prefix));
                 assertTrue(MonarchAuthorityProof.nextPaidCastAbility(prefix).isEmpty());
+                assertTrue(MonarchAuthorityProof.retainedCastAbility(prefix).isEmpty());
             }
         }
     }

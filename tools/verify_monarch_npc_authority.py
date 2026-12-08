@@ -17,10 +17,10 @@ EVIDENCE = 'monarch-npc-plague-authority-evidence.json'
 MANIFEST = 'monarch-npc-trial-prefix-source.json'
 
 
-def verify_receipt(row: dict, marker: str, source: str) -> list[dict]:
+def verify_receipt(row: dict, marker: str, source: str, *, expected_test: str = TEST) -> list[dict]:
     require(type(row.get('schema')) is int and row['schema'] == 1
             and (row.get('status'),row.get('scope'),row.get('test')) ==
-            ('pass','native_npc_planner_partial_authority_trial',TEST), 'Wrong NPC Authority receipt')
+            ('pass','native_npc_planner_partial_authority_trial',expected_test), 'Wrong NPC Authority receipt')
     require(re.fullmatch(r'[0-9a-f]{40}',source) is not None and row.get('source_commit') == source,
             'Wrong executed source commit')
     require(row.get('fresh_world_run') == identity(marker), 'Stale native world receipt')

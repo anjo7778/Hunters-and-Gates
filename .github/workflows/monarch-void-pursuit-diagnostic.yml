@@ -1,7 +1,9 @@
 name: Isolated native Void pursuit handoff diagnostic
 on:
   push:
-    branches: ['diagnostic/monarch-void-native-target-attribution-20261207']
+    branches:
+      - 'diagnostic/monarch-void-native-target-attribution-20261207'
+      - 'diagnostic/monarch-void-pursuit-viability-20261207'
     paths:
       - 'addon/**'
       - 'tools/verify_monarch_void_pursuit.py'
@@ -11,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: monarch-void-pursuit-diagnostic
+  group: monarch-void-pursuit-diagnostic-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   void-pursuit:
@@ -32,12 +34,41 @@ jobs:
         run: python -m unittest discover -s tests -p test_verify_monarch_void_pursuit.py -v
       - name: Prepare exact pinned full runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise controlled native Void pursuit handoff
+      - name: Exercise native crowded-hostile query and controlled Void pursuit handoff
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon -PfullPackRuntime=true -PmonarchNpcVoidPursuit=true :runMonarchNpcTrialPrefixGameTest
-      - name: Require exact checkout, fresh native report and bounded handoff receipt
+        run: >-
+          timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon
+          -PfullPackRuntime=true -PmonarchNpcVoidPursuit=true
+          '-PgameTestFilter=^eligibleHostileSelectionSurvivesCrowdedNearestLimit$'
+          :runGameTestServer :runMonarchNpcTrialPrefixGameTest
+      - name: Require exact checkout, both one-case native reports and bounded handoff receipt
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path = Path('addon/build/gametest-world/gametest-results.xml')
+          if not path.is_file() or path.is_symlink() or not 0 < path.stat().st_size <= 2*1024*1024:
+              raise SystemExit('Missing or oversized crowded-hostile native report')
+          raw = path.read_bytes()
+          if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
+              raise SystemExit('Unexpected XML declaration in crowded-hostile native report')
+          report = ET.fromstring(raw)
+          cases = list(report.iter('testcase'))
+          expected = 'eligiblehostileselectionsurvivescrowdednearestlimit'
+          if len(cases) != 1 or cases[0].get('name') != expected \
+                  or cases[0].get('classname') != 'huntersgates:empty' \
+                  or cases[0].get('status', 'run') not in {'run', 'pass', 'passed'}:
+              raise SystemExit('Expected exactly the executed crowded-hostile native query case')
+          rejected = ('failure', 'error', 'skipped', 'disabled')
+          if any(list(report.iter(tag)) for tag in rejected):
+              raise SystemExit('Crowded-hostile native report contains a failure or skip')
+          suites = list(report.iter('testsuite'))
+          if not suites or any(suite.get(key, '0') != '0' for suite in suites
+                               for key in ('failures', 'errors', 'skipped', 'disabled')):
+              raise SystemExit('Crowded-hostile native suite failed or did not execute')
+          print('Verified one native crowded-hostile query case; no Authority earning accepted.')
+          PY
           python tools/verify_monarch_void_pursuit.py addon/build/gametest-monarch-npc-void-pursuit
       - name: Retain bounded diagnostic evidence
         if: always()
@@ -47,7 +78,6 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, 'tools')
           from compatibility import scrub
-          source = Path('addon/build/gametest-monarch-npc-void-pursuit')
           output = Path('test-results/monarch-void-pursuit-diagnostic')
           output.mkdir(parents=True, exist_ok=True)
           limits = {'gametest-results.xml': 2*1024*1024, 'fresh-world.marker': 128,
@@ -55,21 +85,25 @@ jobs:
                     'monarch-npc-trial-prefix-source.json': 32*1024*1024,
                     'logs/latest.log': 2*1024*1024}
           retained = {}
-          for name, limit in limits.items():
-              path = source / name
-              if not path.is_file() or path.is_symlink() or not 0 < path.stat().st_size <= limit:
-                  continue
-              data = path.read_bytes()
-              if name.endswith('.log'):
-                  data = scrub(data.decode('utf-8', errors='replace')).encode()
-              if len(data) > limit:
-                  continue
-              target = output / name
-              target.parent.mkdir(parents=True, exist_ok=True)
-              target.write_bytes(data)
-              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          sources = [(Path('addon/build/gametest-monarch-npc-void-pursuit'), '', limits),
+                     (Path('addon/build/gametest-world'), 'crowded-query/',
+                      {'gametest-results.xml': 2*1024*1024, 'logs/latest.log': 2*1024*1024})]
+          for source, prefix, names in sources:
+              for name, limit in names.items():
+                  path = source / name
+                  if not path.is_file() or path.is_symlink() or not 0 < path.stat().st_size <= limit:
+                      continue
+                  data = path.read_bytes()
+                  if name.endswith('.log'):
+                      data = scrub(data.decode('utf-8', errors='replace')).encode()
+                  if len(data) > limit:
+                      continue
+                  target = output / (prefix + name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  retained[prefix + name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
           (output / 'retention.json').write_text(json.dumps({
-              'scope': 'controlled_void_handoff_diagnostic_only',
+              'scope': 'controlled_void_handoff_and_crowded_query_diagnostics_only',
               'source_commit': os.environ['GITHUB_SHA'],
               'retained': retained}, indent=2))
           PY

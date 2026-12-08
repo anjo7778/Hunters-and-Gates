@@ -4,6 +4,10 @@ import com.google.gson.GsonBuilder;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
 import com.huntersandgates.monarch.*;
 import com.huntersandgates.power.NativeCastCommits;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.test.equipment.MonarchAuthorityRuntimeFixture;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
@@ -21,13 +25,18 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
@@ -94,11 +103,18 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         HunterEntity startingBody;
         UUID originalFragment;
         Consumer<EntityJoinLevelEvent> hostileObserver;
+        Consumer<LivingIncomingDamageEvent> plagueIncomingObserver;
+        Consumer<LivingDamageEvent.Post> plagueDamageObserver;
+        int plagueIncomingSamples, plagueDamageSamples;
         boolean prefixVerified, cleanupDone, plannerReceiptOverflow;
         NativeCastCommits.Subscription plannerWatch;
         long nextWatchRefresh = Long.MIN_VALUE;
         final Map<UUID, NativeCastCommits.Receipt> plannerReceipts = new LinkedHashMap<>();
         int controlledPlannerCalls;
+        int controlledPlannerSuccesses;
+        LivingEntity diagnosticTarget;
+        boolean diagnosticApproach, diagnosticAbilityAccess;
+        final Set<Long> combatChunks = new LinkedHashSet<>();
         String nextAction = "prepare original NPC";
 
         Fixture(GameTestHelper helper) {
@@ -173,7 +189,87 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 }
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, hostileObserver);
+            if (trialIdentity().equals("plague")) observePlaguePulses();
             prepareEarlierHistory();
+        }
+        void observePlaguePulses() {
+            // Passive, bounded observations of this original body's actual
+            // domain pulse; never change damage, susceptibility or trial facts.
+            plagueIncomingObserver = event -> {
+                if (plagueIncomingSamples >= 32 || event.getSource().getEntity() != raidBody
+                        || !originalPlaguePulse(event.getEntity())) return;
+                var sample = plaguePulseSample("incoming", event.getEntity());
+                sample.put("sample", ++plagueIncomingSamples);
+                sample.put("original_damage", event.getOriginalAmount());
+                sample.put("incoming_damage", event.getAmount());
+                sample.put("canceled", event.isCanceled());
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLAGUE_PULSE {}",
+                        new GsonBuilder().create().toJson(sample));
+            };
+            plagueDamageObserver = event -> {
+                if (plagueDamageSamples >= 32 || event.getSource().getEntity() != raidBody
+                        || !originalPlaguePulse(event.getEntity())) return;
+                // This native event precedes PowerTargets.hit's status grant
+                // and mastery callback; poison here is its pre-grant state.
+                var sample = plaguePulseSample("damage_post_before_status", event.getEntity());
+                sample.put("sample", ++plagueDamageSamples);
+                sample.put("original_damage", event.getOriginalDamage());
+                sample.put("health_damage", event.getNewDamage());
+                sample.put("absorbed_damage", event.getReduction(DamageContainer.Reduction.ABSORPTION));
+                sample.put("armor_reduction", event.getReduction(DamageContainer.Reduction.ARMOR));
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLAGUE_PULSE {}",
+                        new GsonBuilder().create().toJson(sample));
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, plagueIncomingObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.Post.class, plagueDamageObserver);
+        }
+        boolean originalPlaguePulse(LivingEntity target) {
+            return !cleanupDone && raidBody != null && target.level() == dungeon
+                    && dungeon.getEntity(raidBody.getUUID()) == raidBody
+                    && StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
+                            frame.getClassName().equals(MonarchFields.class.getName()) && frame.getMethodName().equals("plague")));
+        }
+        Map<String,Object> plaguePulseSample(String phase, LivingEntity target) {
+            var tag = target.getPersistentData();
+            var source = instance.encounter(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)).orElse(null);
+            var sample = new LinkedHashMap<String,Object>();
+            sample.put("phase", phase); sample.put("world_tick", home.getGameTime());
+            sample.put("native_tick", dungeon.getGameTime()); sample.put("body", raidBody.getUUID().toString());
+            sample.put("actor_int", SocietyPowerAccess.intelligence(raidBody));
+            sample.put("nominal_domain_damage", PowerEngine.damage(raidBody, 1.5));
+            sample.put("active_domains", PowerRuntime.activeTechniques(raidBody, PowerCatalog.Operator.DOMAIN));
+            sample.put("target", target.getUUID().toString());
+            sample.put("target_type", BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+            sample.put("target_position", target.position().toString());
+            sample.put("target_health", target.getHealth()); sample.put("target_absorption", target.getAbsorptionAmount());
+            sample.put("actual_hostile", actualHostile(target));
+            sample.put("original_join_observed", originalHostiles.contains(target));
+            sample.put("same_loaded_body", dungeon.getEntity(target.getUUID()) == target && !target.isRemoved());
+            sample.put("runtime_spawn", tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG));
+            sample.put("instance", tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG));
+            sample.put("instance_matches", instance.id().toString().equals(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG)));
+            sample.put("encounter", tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG));
+            sample.put("marker", tag.getString(DungeonMobLevelAdapter.MARKER_TAG));
+            sample.put("encounter_known", source != null);
+            sample.put("encounter_activated", source != null && source.activated());
+            sample.put("encounter_completed", source != null && source.completed());
+            sample.put("encounter_boss", source != null && source.boss());
+            sample.put("tracked", source != null && source.trackedMobs().contains(target.getUUID()));
+            sample.put("marker_known", source != null && source.markers().stream()
+                    .anyMatch(marker -> marker.id().equals(tag.getString(DungeonMobLevelAdapter.MARKER_TAG))));
+            sample.put("in_room", inRoom(target.blockPosition()));
+            sample.put("mastery_farm", tag.getBoolean("huntersgates_mastery_farm"));
+            sample.put("summoner_tag", tag.contains("huntersgates_summoner"));
+            sample.put("burning", target.isOnFire());
+            sample.put("poisoned", target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+            return sample;
+        }
+        void closePlaguePulseObservers() {
+            try {
+                if (plagueIncomingObserver != null) NeoForge.EVENT_BUS.unregister(plagueIncomingObserver);
+            } finally {
+                if (plagueDamageObserver != null) NeoForge.EVENT_BUS.unregister(plagueDamageObserver);
+            }
         }
         PowerHolder holder() { return PowerHolder.nativeHunter(chosen.hunterId); }
         void setPolicy(PowerPolicy next) {
@@ -187,12 +283,25 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         }
         @Override boolean readyForBoss() {
             if (!super.readyForBoss()) return false;
-            helper.assertTrue(raidBody != startingBody && finderProfile == chosen
-                            && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null
-                            && holder().equals(AuthorityFragmentCustody.holder(raidBody)),
+            helper.assertTrue(raidBody != startingBody && finderProfile == chosen,
                     "Actual donor-spawned native raid body belongs to the same attuned profile");
+            helper.assertTrue(NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null,
+                    "The original attuned raid body retains its authenticated native party: " + status());
+            helper.assertTrue(holder().equals(AuthorityFragmentCustody.holder(raidBody)),
+                    "The original attuned raid body retains eligible custody: " + status()
+                            + " noAi=" + raidBody.isNoAi() + " eligible=" + SocietyPowerAccess.eligible(raidBody)
+                            + " life=" + chosen.status + " operation=" + chosen.operationalState
+                            + " injury=" + chosen.injuryDaysRemaining + " retirement=" + chosen.retirementRequested);
             refreshPlannerWatch();
             return true;
+        }
+        @Override boolean moveToEncounter(Vec3 ignoredBossRoom) throws Exception {
+            // This prefix ends before boss combat. Keep the original party at
+            // its authenticated entrance instead of the parent boss-kill
+            // fixture's straight-line transfer across unrelated room bounds.
+            // Native generation still activates the original untouched boss;
+            // the parent's actual gate-unload/admission controls still run.
+            return super.moveToEncounter(hunter.player.position());
         }
         void refreshPlannerWatch() {
             long now = dungeon.getGameTime();
@@ -209,6 +318,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         || !receipt.holder().equals(holder()) || !receipt.actorId().equals(raidBody.getUUID())) return;
                 if (plannerReceipts.size() >= 128) { plannerReceiptOverflow = true; return; }
                 plannerReceipts.putIfAbsent(receipt.eventId(), receipt);
+                com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_MONARCH_NPC_PLANNER_PAYMENT ability={} event={} paid_fatigue={} native_tick={} world_tick={} body={}",
+                        receipt.abilityId(),receipt.eventId(),receipt.paidAmount(),receipt.tick(),home.getGameTime(),raidBody.getUUID());
             }).orElseThrow(() -> new IllegalStateException("Original native planner payment observer unavailable"));
             nextWatchRefresh = now + 100;
         }
@@ -235,14 +347,37 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             String key = MonarchAuthorityProof.objective("plague", Stage.PARTIAL, MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(index));
             return attempt.facts().values().stream().filter(f -> f.objective().equals(key)).findFirst().orElse(null);
         }
+        boolean inRoom(BlockPos point) {
+            return instance.rooms().stream().anyMatch(room -> room.bounds().contains(point));
+        }
+        boolean inRoomColumn(BlockPos point) {
+            return instance.rooms().stream().anyMatch(room -> point.getX() >= room.bounds().min().getX()
+                    && point.getX() <= room.bounds().max().getX() && point.getZ() >= room.bounds().min().getZ()
+                    && point.getZ() <= room.bounds().max().getZ());
+        }
         Vec3 approach(LivingEntity target) {
+            if (raidBody.distanceToSqr(target)<=36 && raidBody.hasLineOfSight(target)) return raidBody.position();
             for (int dy : new int[]{0,-1,1,-2,2}) for (int angle = 0; angle < 8; angle++) {
                 double a = angle * Math.PI / 4;
                 Vec3 point = new Vec3(target.getX()+3*Math.cos(a), target.blockPosition().getY()+dy, target.getZ()+3*Math.sin(a));
-                if (instance.rooms().stream().anyMatch(room -> room.bounds().contains(BlockPos.containing(point)))
-                        && PowerTargets.standable(raidBody, point) && PowerTargets.standable(hunter.player, point)) return point;
+                if (!inRoom(BlockPos.containing(point)) || !PowerTargets.standable(raidBody,point)) continue;
+                var path=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,point,this::inRoom,this::inRoomColumn);
+                if (path.isPresent()) return path.get().getFirst();
             }
             return null;
+        }
+        boolean moveOriginalNpc(Vec3 point) {
+            if (raidBody.position().distanceToSqr(point)<.001) return true;
+            if (!MonarchTrialPositioning.safeStep(dungeon,raidBody,raidBody.position(),point,this::inRoom)) return false;
+            var chunk=new ChunkPos(BlockPos.containing(point)); combatChunks.add(chunk.toLong()); force(chunk.x,chunk.z);
+            if (!dungeon.isPositionEntityTicking(BlockPos.containing(point))) return false;
+            helper.assertTrue(dungeon.getEntity(raidBody.getUUID())==raidBody && raidBody.isAlive(),
+                    "Controlled local navigation retains the original living body");
+            // The real participant remains at its admitted location. Moving
+            // both actors along an unvalidated chord can leave every native
+            // room even when a proposed endpoint itself is inside one.
+            raidBody.getNavigation().stop(); raidBody.teleportTo(point.x,point.y,point.z);
+            raidBody.setDeltaMovement(Vec3.ZERO); return true;
         }
         @Override void fight(long now) throws Exception {
             helper.assertTrue(now - stageTick < 8_000 && raidBody.isAlive()
@@ -273,8 +408,35 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
                 if (target == null) return;
             }
+            diagnosticTarget=target;
+            var goal=a==null ? null : MonarchAuthorityProof.next(a).orElse(null);
+            diagnosticAbilityAccess=goal!=null && NativeSocietyPowerBridge.canUseAbility(raidBody,
+                    PowerCatalog.get().abilities().get(goal.ability()));
+            if (now%100==0) {
+                var tag=raidBody.getPersistentData(); var powers=NativePowerStorage.state(raidBody).orElseThrow();
+                var sample=new LinkedHashMap<String,Object>();
+                sample.put("world_tick",now); sample.put("native_tick",dungeon.getGameTime());
+                sample.put("fatigue",tag.getInt(HunterCombatAIManager.TAG_FATIGUE));
+                sample.put("actor_int",SocietyPowerAccess.intelligence(raidBody));
+                sample.put("nominal_domain_damage",PowerEngine.damage(raidBody,1.5));
+                sample.put("active_domains",PowerRuntime.activeTechniques(raidBody,PowerCatalog.Operator.DOMAIN));
+                sample.put("initialized",tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED));
+                sample.put("native_ready_at",tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
+                sample.put("last_skill",tag.getString(HunterCombatAIManager.TAG_LAST_SKILL));
+                sample.put("custom_ready_at",powers.globalReadyAt());
+                sample.put("goal",goal==null ? "none" : goal.ability());
+                sample.put("goal_ready",goal!=null && powers.ready(goal.ability(),now));
+                sample.put("preferred",MonarchAuthorityTrials.preferredAbility(raidBody).orElse("none"));
+                sample.put("nearby_infectable",PowerTargets.hostiles(raidBody,7,8).stream().filter(MonarchFields::infectable).count());
+                sample.put("chosen_infectable",MonarchFields.infectable(target));
+                sample.put("chosen_burning",target.isOnFire());
+                sample.put("chosen_poisoned",target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_PLANNER_READINESS {}",
+                        new GsonBuilder().create().toJson(sample));
+            }
             var point = approach(target);
-            if (point == null || !moveWithinOriginalParty(point)) return;
+            diagnosticApproach=point!=null;
+            if (point == null || !moveOriginalNpc(point)) return;
             if (raidBody.distanceToSqr(target) > 36 || !raidBody.hasLineOfSight(target)) return;
             raidBody.setTarget(target);
             // Controlled timing and target, but the production planner decides
@@ -282,7 +444,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             // Never call a selected ability directly or bypass its fatigue.
             if (a == null || now > a.startedAt()) {
                 controlledPlannerCalls++;
-                NativeSocietyPowerBridge.tickCombat(raidBody);
+                if (NativeSocietyPowerBridge.tickCombat(raidBody)) controlledPlannerSuccesses++;
             }
         }
         void verifyPrefix(Attempt a) throws Exception {
@@ -329,8 +491,73 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             evidence.put("ordered_paid_outcomes",receipts);
             Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
         }
-        @Override boolean tick() throws Exception { super.tick(); return prefixVerified; }
-        @Override String status() { return super.status()+" npc_authority_next="+nextAction; }
+        @Override boolean tick() throws Exception {
+            hunter.acknowledgeNativeKeepAlives();
+            hunter.acknowledgeNativeTeleports();
+            // A normal client's accepted position response, after its teleport
+            // ACK, updates ChunkMap's player-distance owner. Loaded bodies alone
+            // do not prove that their native movement/AI is actually ticking.
+            hunter.player.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                    hunter.player.getX(), hunter.player.getY(), hunter.player.getZ(),
+                    hunter.player.getYRot(), hunter.player.getXRot(), hunter.player.onGround()));
+            helper.assertTrue(hunter.player.getLastSectionPos().equals(net.minecraft.core.SectionPos.of(hunter.player)),
+                    "The original accepted position packet updates native player chunk tracking after travel");
+            if (raidBody != null && stage >= 3) {
+                // The original helper can cross a chunk boundary under native
+                // movement between controlled player steps. Retain this small
+                // live combat footprint as well as the parent's entry/boss
+                // footprint; loaded-but-unticked actors are not valid evidence.
+                combatChunks.clear();
+                combatChunks.add(raidBody.chunkPosition().toLong());
+                combatChunks.add(hunter.player.chunkPosition().toLong());
+                if (raidBody.getTarget() != null && actualHostile(raidBody.getTarget()))
+                    combatChunks.add(raidBody.getTarget().chunkPosition().toLong());
+                originalHostiles.stream().filter(this::actualHostile)
+                        .filter(body -> raidBody.distanceToSqr(body) <= 24*24)
+                        .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(2)
+                        .forEach(body -> combatChunks.add(body.chunkPosition().toLong()));
+                releaseOldNavigationTickets(hunter.player.chunkPosition().toLong());
+                for (long key : combatChunks) {
+                    var chunk = new ChunkPos(key); force(chunk.x, chunk.z);
+                }
+            }
+            super.tick(); return prefixVerified;
+        }
+        @Override void releaseOldNavigationTickets(long destination) {
+            var retained = new HashSet<Long>(originalEntryChunks);
+            retained.addAll(combatChunks); retained.add(destination);
+            retained.add(hunter.player.chunkPosition().toLong()); retained.add(raidBody.chunkPosition().toLong());
+            if (lair != null) for (int x=lair.bounds().min().getX()>>4; x<=lair.bounds().max().getX()>>4; x++)
+                for (int z=lair.bounds().min().getZ()>>4; z<=lair.bounds().max().getZ()>>4; z++)
+                    retained.add(ChunkPos.asLong(x,z));
+            helper.assertTrue(retained.size() <= 16, "Original entry, boss and live combat stay within sixteen fixture chunks");
+            for (long key : List.copyOf(tickets.keySet())) if (!retained.contains(key) && !tickets.get(key)) {
+                var old = new ChunkPos(key); dungeon.setChunkForced(old.x,old.z,false);
+                tickets.remove(key); navigationTicketsReleased++;
+            }
+        }
+        @Override void acknowledgeTravel() {
+            hunter.acknowledgeNativeTeleports();
+            helper.assertTrue(!hunter.player.isChangingDimension(),
+                    "Actual issued teleport packets release native travel protection exactly once");
+        }
+        @Override String status() {
+            return "stage="+stage+" instance="+(instance == null ? "pending" : instance.id())
+                    +" npc_authority_next="+nextAction
+                    +" player_position="+hunter.player.blockPosition().toShortString()
+                    +" player_in_room="+(instance != null && instance.rooms().stream()
+                            .anyMatch(room -> room.bounds().contains(hunter.player.blockPosition())))
+                    +" body_position="+(raidBody == null ? "unbound" : raidBody.blockPosition().toShortString())
+                    +" body_in_room="+(instance != null && raidBody != null && instance.rooms().stream()
+                            .anyMatch(room -> room.bounds().contains(raidBody.blockPosition())))
+                    +" navigation_steps="+navigationSteps
+                    +" body_tick="+(raidBody == null ? -1 : raidBody.tickCount)
+                    +" body_alive="+(raidBody != null && raidBody.isAlive() && !raidBody.isRemoved())
+                    +" body_entity_ticking="+(raidBody != null && dungeon.isPositionEntityTicking(raidBody.blockPosition()))
+                    +" planner="+controlledPlannerSuccesses+"/"+controlledPlannerCalls+" receipts="+plannerReceipts.size()
+                    +" goal_access="+diagnosticAbilityAccess+" approach="+diagnosticApproach
+                    +" target_distance="+(raidBody==null || diagnosticTarget==null ? -1 : (int)raidBody.distanceTo(diagnosticTarget));
+        }
         @Override public void close() {
             if (cleanupDone) return; cleanupDone=true;
             try {
@@ -339,8 +566,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if (raidBody != null && MonarchAuthorityTrials.observing(raidBody)) MonarchAuthorityTrials.abandon(raidBody);
                 if (chosen != null) VesselClaimSavedData.get(server.overworld()).release(chosen.hunterId);
             } finally {
-                try { super.close(); }
-                finally { setAuthority(originalAuthority); setPolicy(originalPolicy); }
+                try { closePlaguePulseObservers(); }
+                finally {
+                    try { super.close(); }
+                    finally { setAuthority(originalAuthority); setPolicy(originalPolicy); }
+                }
             }
         }
     }
@@ -353,6 +583,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         String oldIntent;
         long oldDeadline;
         UUID syntheticAttempt;
+        record PairPose(Vec3 point, LivingEntity first, LivingEntity alternative) {}
+        PairPose positioning;
+        final Deque<Vec3> playerRoute = new ArrayDeque<>(), bodyRoute = new ArrayDeque<>();
+        long nextPositioningPlan;
+        int positioningPlans, positioningBodySteps;
         VoidPursuitFixture(GameTestHelper helper) { super(helper); }
         @Override String trialIdentity() { return "void"; }
         @Override String trialFamily() { return "dimensional_manipulation"; }
@@ -366,16 +601,127 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         }
         @Override void confirmEntry() { earlier.finish(helper); super.confirmEntry(); }
 
+        Attempt originalActiveAttempt(UUID expected) {
+            var current = attempt();
+            var header = current == null ? null : MonarchAuthorityProof.headerFact(current);
+            helper.assertTrue(current != null && current.id().equals(expected)
+                            && current.status() == AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
+                            && !MonarchAuthorityTrials.npcCastPlan(raidBody).equals(MonarchAuthorityProof.NpcCastPlan.empty())
+                            && header != null && instance.id().equals(header.encounter())
+                            && raidBody.getUUID().equals(header.target()),
+                    "The same original admitted Complete attempt remains active throughout the handoff: " + status());
+            return current;
+        }
+
+        boolean pursuitPairTarget(Vec3 point, LivingEntity body) {
+            double distance = body.distanceToSqr(point);
+            Vec3 eye = point.add(0,raidBody.getEyeHeight(),0), end = body.getEyePosition();
+            // The native Fighter chooses CHASE beyond thirteen blocks. Keep
+            // both original targets in that window, including after handoff.
+            return actualHostile(body) && distance > 13*13 && distance <= 16*16
+                    && PowerCombat.blockedEnd(dungeon,raidBody,eye,end).distanceToSqr(end) < .00001;
+        }
+        void positionPair(long now) throws Exception {
+            nextAction = "supported route to a visible original pursuit pair";
+            if (positioning == null) {
+                if (now < nextPositioningPlan) return;
+                nextPositioningPlan = now+10;
+                var bodies = originalHostiles.stream().filter(this::actualHostile)
+                        .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(8).toList();
+                var poses = new ArrayList<PairPose>();
+                for (var alternative : bodies) for (int angle=0;angle<16;angle++) {
+                    double theta=angle*Math.PI/8;
+                    Vec3 point = new Vec3(alternative.getX()+14.5*Math.cos(theta),
+                            raidBody.position().y,alternative.getZ()+14.5*Math.sin(theta));
+                    if (!inRoom(BlockPos.containing(point)) || !PowerTargets.standable(raidBody,point)
+                            || !PowerTargets.standable(hunter.player,point) || !pursuitPairTarget(point,alternative)) continue;
+                    var first=bodies.stream().filter(body -> body!=alternative && pursuitPairTarget(point,body))
+                            .findFirst().orElse(null);
+                    if (first != null) poses.add(new PairPose(point,first,alternative));
+                }
+                for (var pose : poses.stream().sorted(Comparator.comparingDouble(value ->
+                        hunter.player.distanceToSqr(value.point())+raidBody.distanceToSqr(value.point()))).limit(16).toList()) {
+                    positioningPlans++;
+                    var playerPath=MonarchTrialPositioning.route(dungeon,hunter.player,raidBody,pose.point(),this::inRoom,this::inRoomColumn);
+                    var npcPath=MonarchTrialPositioning.route(dungeon,raidBody,hunter.player,pose.point(),this::inRoom,this::inRoomColumn);
+                    if (playerPath.isEmpty() || npcPath.isEmpty() || playerPath.get().size()>64 || npcPath.get().size()>64) continue;
+                    var end=npcPath.get().getLast();
+                    if (!pursuitPairTarget(end,pose.first()) || !pursuitPairTarget(end,pose.alternative())) continue;
+                    positioning=pose; playerRoute.addAll(playerPath.get()); bodyRoute.addAll(npcPath.get()); break;
+                }
+                if (positioning == null) return;
+            }
+            if (!actualHostile(positioning.first()) || !actualHostile(positioning.alternative())) {
+                clearPositioning(); return;
+            }
+            while (!playerRoute.isEmpty() && hunter.player.position().distanceToSqr(playerRoute.peekFirst())<.001)
+                playerRoute.removeFirst();
+            while (!bodyRoute.isEmpty() && raidBody.position().distanceToSqr(bodyRoute.peekFirst())<.001)
+                bodyRoute.removeFirst();
+            if (playerRoute.isEmpty() && bodyRoute.isEmpty()) { clearPositioning(); return; }
+            if (!playerRoute.isEmpty()) {
+                var point=playerRoute.peekFirst();
+                if (!MonarchTrialPositioning.safeStep(dungeon,hunter.player,hunter.player.position(),point,this::inRoom)) {
+                    clearPositioning(); return;
+                }
+                if (!moveWithinOriginalParty(point,false)) return;
+                playerRoute.removeFirst();
+            }
+            if (!bodyRoute.isEmpty()) {
+                var point=bodyRoute.peekFirst();
+                // Native AI may have moved the original body since planning.
+                // Replan from its actual position instead of snapping it back.
+                if (!MonarchTrialPositioning.safeStep(dungeon,raidBody,raidBody.position(),point,this::inRoom)) {
+                    clearPositioning(); return;
+                }
+                var chunk=new ChunkPos(BlockPos.containing(point)); combatChunks.add(chunk.toLong());
+                force(chunk.x,chunk.z);
+                if (!dungeon.isPositionEntityTicking(BlockPos.containing(point))) return;
+                helper.assertTrue(dungeon.getEntity(raidBody.getUUID())==raidBody && raidBody.isAlive(),
+                        "Controlled local navigation retains the original living body");
+                raidBody.getNavigation().stop(); raidBody.teleportTo(point.x,point.y,point.z);
+                raidBody.setDeltaMovement(Vec3.ZERO); positioningBodySteps++; bodyRoute.removeFirst();
+            }
+        }
+        void clearPositioning() { positioning=null; playerRoute.clear(); bodyRoute.clear(); }
+
+        boolean offerReady(long now) {
+            var tag=raidBody.getPersistentData(); var state=NativePowerStorage.state(raidBody).orElseThrow();
+            var ability=PowerCatalog.get().abilities().get(MonarchAuthorityProof.VOID_EVASION);
+            if (!NativeSocietyPowerBridge.eligible(raidBody) || raidBody.isPassenger()
+                    || raidBody.getHealth()<raidBody.getMaxHealth()*.65 || PowerCombat.kineticEnergy(raidBody)>=1
+                    || !SocietyPowerAccess.mayAdvance(raidBody) || !NativeSocietyPowerBridge.canUseAbility(raidBody,ability)
+                    || !tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)
+                    || !state.ready(ability.id(),now) || !tag.contains(HunterCombatAIManager.TAG_GLOBAL_READY,net.minecraft.nbt.Tag.TAG_LONG)
+                    || tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)<0
+                    || dungeon.getGameTime()<tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)
+                    || !tag.contains(HunterCombatAIManager.TAG_FATIGUE,net.minecraft.nbt.Tag.TAG_INT)) return false;
+            // Read-only fixture preflight for this original S Fighter. The
+            // actual production offer repeats every authoritative native guard.
+            int level=Math.max(1,Math.min(100,chosen.level));
+            int delay=Math.max(20,(int)Math.ceil(30*(1-(level-1)/800.0)));
+            int cost=Math.max(2,(int)Math.ceil(16*(1.20-.08*5)*(1-.001*(level-1))));
+            int fatigue=tag.getInt(HunterCombatAIManager.TAG_FATIGUE);
+            helper.assertTrue(chosen.rank.equals("S") && ability.cost().equals("MEDIUM"),
+                    "The read-only readiness preflight still describes the original native S Fighter and authored evasion");
+            return fatigue>=0 && fatigue<=100-cost
+                    && (!tag.getString(HunterCombatAIManager.TAG_LAST_SKILL).startsWith("huntersgates:")
+                    || now>=state.globalReadyAt()+delay);
+        }
+
         @Override void fight(long now) throws Exception {
             helper.assertTrue(now - stageTick < 8_000 && raidBody.isAlive()
                     && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null,
                     "Original native party and finite movement diagnostic: " + status());
+            refreshPlannerWatch();
             var tag = raidBody.getPersistentData();
             if (offeredAt >= 0) {
                 nextAction = "native owner renews pursuit";
+                originalActiveAttempt(syntheticAttempt);
                 helper.assertTrue(now - offeredAt < 160 && actualHostile(selected),
                         "Fresh native pursuit must follow the same live selected enemy");
                 HunterCombatMovementManager.tick(raidBody);
+                originalActiveAttempt(syntheticAttempt);
                 if (raidBody.getTarget() != selected || !SocietyPowerAccess.mayAdvance(raidBody)) return;
                 String intent = tag.getString(HunterCombatMovementManager.TAG_INTENT);
                 helper.assertTrue(tag.getString(HunterCombatMovementManager.TAG_TARGET_ID).equals(selected.getUUID().toString())
@@ -414,49 +760,51 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     "An actual admitted Complete session owns the controlled diagnostic");
             if (now <= a.startedAt()) return;
             if (syntheticAttempt == null) {
-                var nearby = PowerTargets.hostiles(raidBody,16,8).stream().filter(this::actualHostile).toList();
-                var alternative = nearby.stream().filter(body -> VoidTrialTravelRules.pursuitCandidate(
-                        raidBody.distanceToSqr(body),10)).findFirst().orElse(null);
+                var nearby = PowerTargets.hostiles(raidBody,16,8,body -> pursuitPairTarget(raidBody.position(),body));
+                var alternative = nearby.isEmpty() ? null : nearby.getFirst();
                 var first = alternative == null ? null : nearby.stream().filter(body -> body != alternative).findFirst().orElse(null);
                 if (first == null) {
-                    var bodies = originalHostiles.stream().filter(this::actualHostile)
-                            .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(8).toList();
-                    for (var candidate : bodies) for (int angle=0;angle<8;angle++) {
-                        double theta=angle*Math.PI/4;
-                        Vec3 point=candidate.position().add(14*Math.cos(theta),0,14*Math.sin(theta));
-                        if (bodies.stream().noneMatch(body -> body!=candidate && body.distanceToSqr(point)<=16*16)) continue;
-                        if (instance.rooms().stream().noneMatch(room -> room.bounds().contains(BlockPos.containing(point)))
-                                || !PowerTargets.standable(raidBody,point) || !PowerTargets.standable(hunter.player,point)) continue;
-                        moveWithinOriginalParty(point); return;
-                    }
-                    return;
+                    positionPair(now); return;
                 }
+                clearPositioning();
                 helper.assertTrue(a.facts().size()==1,
                         "Do not replace any organically observed current objective in this isolated handoff test");
-                if (raidBody.getTarget()!=first) { raidBody.setTarget(first); HunterCombatMovementManager.begin(raidBody); }
+                nextAction = "await original native offense before supplied prefix";
+                if (raidBody.getTarget()!=first) raidBody.setTarget(first);
                 HunterCombatMovementManager.tick(raidBody);
-                if (raidBody.getTarget()!=first || !SocietyPowerAccess.mayAdvance(raidBody)
-                        || !NativePowerStorage.state(raidBody).orElseThrow().ready(MonarchAuthorityProof.VOID_EVASION,now)) return;
+                if (raidBody.getTarget()!=first || !offerReady(now)) return;
                 // Explicit supplied prefix, not production-native payment evidence.
                 var goals = MonarchAuthorityProof.goals("void",Stage.COMPLETE);
-                var records = new ArrayList<Fact>();
                 for(int i=0;i<2;i++){
                     UUID cast=UUID.randomUUID();
-                    records.add(new Fact(MonarchAuthorityProof.paymentEvent(cast),
+                    // Each supplied earlier observation retains the ledger's
+                    // bounded payment/outcome pair, just like a native callback.
+                    var ledger=PowerPolicyServer.authorityLedger(server);
+                    var supplied=ledger.recordFacts(a.id(),List.of(
+                            new Fact(MonarchAuthorityProof.paymentEvent(cast),
                             MonarchAuthorityProof.paymentObjective(holder(),goals.get(i).ability()),
-                            instance.id(),raidBody.getUUID(),cast,now));
-                    records.add(new Fact(UUID.randomUUID(),MonarchAuthorityProof.objective("void",Stage.COMPLETE,goals.get(i)),
-                            instance.id(),first.getUUID(),cast,now));
+                            instance.id(),raidBody.getUUID(),cast,now),
+                            new Fact(UUID.randomUUID(),MonarchAuthorityProof.objective("void",Stage.COMPLETE,goals.get(i)),
+                            instance.id(),first.getUUID(),cast,now)));
+                    helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),
+                            ledger,supplied),
+                            "Each explicit diagnostic observation advances and checkpoints the original journal once");
                 }
-                var ledger=PowerPolicyServer.authorityLedger(server);
-                helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),
-                        ledger,ledger.recordFacts(a.id(),records)),
-                        "Explicit diagnostic prefix reaches the original active journal");
                 oldTarget=first; syntheticAttempt=a.id();
                 helper.assertTrue(MonarchAuthorityProof.next(attempt()).orElseThrow().name().equals("second_spatial_evasion"),
                         "The distinct-target objective is now active");
             }
-            if (raidBody.getTarget()!=oldTarget || !SocietyPowerAccess.mayAdvance(raidBody)) return;
+            nextAction = "await original target intent for explicit offer";
+            helper.assertTrue(actualHostile(oldTarget), "The controlled original target remains an actual live native enemy");
+            if (raidBody.getTarget()!=oldTarget) {
+                // Autonomous native movement may offer another enemy between
+                // callbacks. Recreate only this diagnostic's controlled starting
+                // target; the native owner alone chooses its intent and deadline.
+                raidBody.setTarget(oldTarget);
+                HunterCombatMovementManager.tick(raidBody);
+            }
+            if (!SocietyPowerAccess.mayAdvance(raidBody)) return;
+            nextAction = "await distinct eligible native alternate";
             var expected=MonarchAuthorityTrials.alternativeVoidPursuitTarget(raidBody,10);
             if (expected==null || expected==oldTarget) return;
             var before=NativePowerStorage.state(raidBody).orElseThrow();
@@ -466,6 +814,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             oldIntent=tag.getString(HunterCombatMovementManager.TAG_INTENT);
             oldDeadline=tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL);
             var position=raidBody.position();
+            nextAction = "await genuine native offer readiness";
             NativeSocietyPowerBridge.offerVoidTrialPursuit(raidBody);
             if (raidBody.getTarget()==oldTarget) return;
             selected=raidBody.getTarget();
@@ -484,6 +833,21 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     && beforeFacts.equals(attempt().facts()),
                     "The offer changes only the target, not movement, payment or trial evidence");
             offeredAt=now;
+        }
+        @Override String status() {
+            if (raidBody == null) return super.status();
+            var tag = raidBody.getPersistentData();
+            return super.status()+" supplied_attempt="+syntheticAttempt
+                    +" native_target="+(raidBody.getTarget() == null ? "none" : raidBody.getTarget().getUUID())
+                    +" old_target="+(oldTarget == null ? "none" : oldTarget.getUUID())
+                    +" native_intent="+tag.getString(HunterCombatMovementManager.TAG_INTENT)
+                    +" intent_target="+tag.getString(HunterCombatMovementManager.TAG_TARGET_ID)
+                    +" intent_until="+tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL)
+                    +" native_time="+dungeon.getGameTime()+" may_advance="+SocietyPowerAccess.mayAdvance(raidBody)
+                    +" native_fatigue="+tag.getInt(HunterCombatAIManager.TAG_FATIGUE)
+                    +" native_ready_at="+tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)
+                    +" observing="+MonarchAuthorityTrials.observing(raidBody)
+                    +" pose_plans="+positioningPlans+" body_setup_steps="+positioningBodySteps;
         }
     }
 }

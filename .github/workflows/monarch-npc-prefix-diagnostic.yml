@@ -1,13 +1,16 @@
 name: Isolated NPC Authority planner prefix diagnostic
 on:
   push:
-    branches: ['diagnostic/monarch-preserve-paid-trial-source-20261207']
+    branches: ['diagnostic/monarch-preserve-paid-trial-source-20261207', 'diagnostic/monarch-void-pursuit-viability-20261207']
     paths:
       - 'addon/**'
       - '.github/workflows/monarch-npc-prefix-diagnostic.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   plague-prefix:
     runs-on: ubuntu-latest

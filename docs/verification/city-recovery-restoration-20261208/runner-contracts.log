@@ -1,0 +1,30 @@
+test_all_required_cases_partition_without_duplicates (test_run_city_recovery_batched.RecoveryBatchTests.test_all_required_cases_partition_without_duplicates) ... ok
+test_bad_xml_or_nonzero_exit_cannot_pass (test_run_city_recovery_batched.RecoveryBatchTests.test_bad_xml_or_nonzero_exit_cannot_pass) ... Running exact native case wrong on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "wrong", "passed": false, "timed_out": false, "exit_code": 0, "error": "Unexpected or nonpassing native case: other"}
+Running exact native case double on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "double", "passed": false, "timed_out": false, "exit_code": 0, "error": "Expected exactly one testcase, got 2"}
+Running exact native case skipped on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "skipped", "passed": false, "timed_out": false, "exit_code": 0, "error": "Unexpected or nonpassing native case: skipped"}
+Running exact native case failure on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "failure", "passed": false, "timed_out": false, "exit_code": 0, "error": "Unexpected or nonpassing native case: failure"}
+Running exact native case malformed on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "malformed", "passed": false, "timed_out": false, "exit_code": 0, "error": "no element found: line 1, column 11"}
+Running exact native case nonzero on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "nonzero", "passed": false, "timed_out": false, "exit_code": 1, "error": "Native process timed out or returned nonzero"}
+ok
+test_existing_world_never_moved_or_overwritten (test_run_city_recovery_batched.RecoveryBatchTests.test_existing_world_never_moved_or_overwritten) ... ok
+test_fresh_exact_world_per_case_and_evidence (test_run_city_recovery_batched.RecoveryBatchTests.test_fresh_exact_world_per_case_and_evidence) ... Running exact native case alpha on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "alpha", "passed": true, "timed_out": false, "exit_code": 0}
+Running exact native case beta on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "beta", "passed": true, "timed_out": false, "exit_code": 0}
+ok
+test_malformed_or_duplicate_manifest_fails_closed (test_run_city_recovery_batched.RecoveryBatchTests.test_malformed_or_duplicate_manifest_fails_closed) ... ok
+test_runtime_profiles_and_exact_filter_preserved (test_run_city_recovery_batched.RecoveryBatchTests.test_runtime_profiles_and_exact_filter_preserved) ... ok
+test_timeout_even_with_passing_xml_is_failure (test_run_city_recovery_batched.RecoveryBatchTests.test_timeout_even_with_passing_xml_is_failure) ... Running exact native case slow on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "case": "slow", "passed": false, "timed_out": true, "exit_code": -9, "error": "Native process timed out or returned nonzero"}
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.774s
+
+OK

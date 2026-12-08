@@ -217,7 +217,7 @@ public final class CityLifeCodec {
             if(journey.stage==JourneyStage.TRAVELLING&&journey.trip==null)throw invalid();
             put(s.hunterJourneys,journey.hunter,journey);
         }
-        if(root.has("powerObservations"))for(JsonElement raw:array(root,"powerObservations",4)){
+        if(root.has("powerObservations"))for(JsonElement raw:array(root,"powerObservations",CityLifeState.MAX_POWER_OBSERVATIONS)){
             JsonObject row=object(raw);fields(row,"facility","mask");
             String id=text(row,"facility",128,false);int mask=integer(row,"mask",0,7);
             if(!CityLifeState.validPowerObservation(s.property(id),mask))throw invalid();
@@ -318,13 +318,15 @@ public final class CityLifeCodec {
                     ||s.property(project.facility)==null||s.business(project.facility)==null))throw invalid();
             if(!project.commissioned&&s.property(project.facility)!=null)throw invalid();
         }
-        if(s.powerObservations.size()>4||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue()))
-                ||s.powerObservations.keySet().stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1
-                ||s.powerObservations.keySet().stream().map(s::property).map(p->p.kind).distinct().count()!=s.powerObservations.size())throw invalid();
-        if(s.waterObservations.size()>4||s.waterObservations.entrySet().stream().anyMatch(e->!CityLifeState.validWaterObservation(s.property(e.getKey()),e.getValue())))throw invalid();
+        if(s.powerObservations.size()>CityLifeState.MAX_POWER_OBSERVATIONS
+                ||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue())))throw invalid();
+        // Water remains the original single-site pilot. Power may cover
+        // independent sites, but one physical endpoint per kind per site is
+        // still mandatory even across the two observation collections.
+        if(s.waterObservations.size()>4||s.waterObservations.entrySet().stream().anyMatch(e->!CityLifeState.validWaterObservation(s.property(e.getKey()),e.getValue()))
+                ||s.waterObservations.keySet().stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1)throw invalid();
         var utilityIds=new HashSet<>(s.powerObservations.keySet());utilityIds.addAll(s.waterObservations.keySet());
-        if(utilityIds.size()>4||utilityIds.stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1
-                ||utilityIds.stream().map(s::property).map(p->p.kind).distinct().count()!=utilityIds.size())throw invalid();
+        if(utilityIds.stream().map(s::property).map(p->p.country+":"+p.city+":"+p.kind).distinct().count()!=utilityIds.size())throw invalid();
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
                 ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
                 ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")

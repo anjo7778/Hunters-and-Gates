@@ -13,7 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
-/** A bounded municipal grid-feed pilot. Native blocks establish the physical
+/** Independent bounded city grid feeds. Native blocks establish the physical
  * ends; the immutable same-site plan owns logical links and the existing
  * Society save retains the last loaded observations. No forced chunks,
  * new clock, currency, synthetic generation receipt or new repair authority. */
@@ -56,8 +56,11 @@ public final class MunicipalPowerService {
      * observation; unknown is not automatically commissioned or powered. */
     static void refresh(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(!bound(state,plan)||!level.getServer().isSameThread())return;
+        refreshEndpoints(level,state,plan.allPowerFacilities());
+    }
+    private static void refreshEndpoints(ServerLevel level,CityLifeState state,List<InfrastructurePlan.Facility> endpoints){
         boolean changed=false;
-        for(var f:plan.powerFacilities()){
+        for(var f:endpoints){
             if(!commissioned(level,state,f))continue;
             var cells=MunicipalPowerFixtures.cells(f);
             if(cells.isEmpty()||cells.stream().anyMatch(c->!level.hasChunkAt(c.position())))continue;
@@ -71,10 +74,10 @@ public final class MunicipalPowerService {
      * affected endpoints (or all four for an oversized event), then observe
      * the real blocks again when loaded. No damage is fabricated. */
     static void invalidateThreatened(ServerLevel level,CityLifeState state,InfrastructurePlan plan,List<BlockPos> threatened){
-        if(!bound(state,plan)||plan.powerFacilities().isEmpty()||threatened.isEmpty())return;
+        if(!bound(state,plan)||plan.allPowerFacilities().isEmpty()||threatened.isEmpty())return;
         Set<BlockPos> positions=threatened.size()<=512?new HashSet<>(threatened):Set.of();
         boolean changed=false;
-        for(var f:plan.powerFacilities())
+        for(var f:plan.allPowerFacilities())
             if(threatened.size()>512||MunicipalPowerFixtures.cells(f).stream().anyMatch(c->positions.contains(c.position())))
                 changed|=state.forgetPowerObservation(f.id());
         if(changed)SocietyServices.changed(level.getServer());
@@ -94,12 +97,15 @@ public final class MunicipalPowerService {
         if(facility==null||!facility.municipalPowerPilot())return new Reading(Status.NOT_ENROLLED,-1,0,0);
         int demand=MunicipalPowerFixtures.demand(facility.kind());
         if(!bound(state,plan)||!level.getServer().isSameThread())return new Reading(Status.SOURCE_PENDING,-1,0,demand);
-        refresh(level,state,plan);
-        var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
+        var grid=plan.powerGridAt(facility.site());
+        // Per-request observation is bounded to this city's four endpoints.
+        // A distant city's capacity or missing source must not affect this reading.
+        refreshEndpoints(level,state,grid);
+        var source=grid.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!commissioned(level,state,source))return new Reading(Status.SOURCE_PENDING,-1,0,demand);
         int capacity=capacity(state.municipalPowerObservation(source.id()));
         if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
-        var ordered=plan.powerFacilities().stream().filter(f->MunicipalPowerFixtures.consumer(f.kind()))
+        var ordered=grid.stream().filter(f->MunicipalPowerFixtures.consumer(f.kind()))
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList();
         var requests=ordered.stream().filter(consumer->commissioned(level,state,consumer)
                 &&state.municipalPowerObservation(consumer.id())==1)

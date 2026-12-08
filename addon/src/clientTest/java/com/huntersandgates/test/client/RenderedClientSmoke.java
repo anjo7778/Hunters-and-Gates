@@ -191,6 +191,7 @@ public final class RenderedClientSmoke {
         ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false);}
     }
     private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
+    private final NativeNpcCasterClientProbe npcCasterProbe=new NativeNpcCasterClientProbe();
     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
     private final Map<String, ShortBeamObservation> shortBeamObservations = new LinkedHashMap<>();
     private volatile ShortBeamObservation activeShortBeamObservation;
@@ -280,6 +281,10 @@ public final class RenderedClientSmoke {
     private String familyCaptureAbility;
     private final Set<String> galleryCasts=new HashSet<>();
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
+    private static final Set<String> ORDINARY_SANS_UNAVAILABLE_MONARCH=Set.of(
+            "monarch_judgment_domain","monarch_judgment_manifestation");
+    // One bounded server/latest-client inventory per prepared family.
+    private final Map<String,Object> familySkillSyncDiagnostics=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Map<String,Object>> galleryNativeDenied=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryQualificationFixtures=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryLineageFixtures=new LinkedHashMap<>();
@@ -344,6 +349,7 @@ public final class RenderedClientSmoke {
         }
         output = mc.gameDirectory.toPath().resolve("client-evidence");
         NativeIntelligenceClientProbe.installRenderAudit();
+        npcCasterProbe.install();
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){
             // Normal desktop mouse movement must not steer an unattended fixture.
@@ -359,7 +365,7 @@ public final class RenderedClientSmoke {
             MonarchAuraClientProbe.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
-            NativeIntelligenceClientProbe.beginFrame();
+            NativeIntelligenceClientProbe.beginFrame();npcCasterProbe.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
@@ -977,12 +983,13 @@ public final class RenderedClientSmoke {
             serverAwait("national rankings observe registered native identities", NativePresentationClientProbe::observeCountryRankings);
             registeredCountryPlan();
             serverFixture("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
-            action("arm actual native hunter caster motion",()->armedFamilyFrames.put("probe_gaster_blaster_native_hunter_cast",new ArmedFamilyFrame("gaster_blaster",()->{
-                var id=NativeSocietyClientProbe.casterEntityId();var draw=id==null?null:com.huntersandgates.families.sans.client.SansCastClient.lastDraw(id).orElse(null);
-                return draw!=null&&draw.source().equals("gaster_blaster")&&draw.renderer().equals("native_humanoid")
-                        &&draw.frame()==com.huntersandgates.families.sans.client.SansCastClient.frame()&&Math.abs(draw.armX())>.1&&draw.otherPartsUntouched();
-            },()->com.huntersandgates.families.sans.clienttest.SansCastClientProbe.details(com.huntersandgates.families.sans.client.SansCastClient.lastDraw(NativeSocietyClientProbe.casterEntityId()).orElseThrow(),"managed_native_hunter"))));
+            action("arm actual native hunter caster motion",()->{
+                npcCasterProbe.arm(NativeSocietyClientProbe.casterEntityId());
+                armedFamilyFrames.put("probe_gaster_blaster_native_hunter_cast",new ArmedFamilyFrame(
+                        "gaster_blaster",npcCasterProbe::gestureReady,npcCasterProbe::details));
+            });
             action("arm native NPC blaster framebuffer capture", () -> beginCapture("npc_gaster_blaster", PowerConstructEntity.BLASTER));
+            waitFor("exact native Hunter is tracked and drawn by its installed renderer",npcCasterProbe::clientReady);
             serverAction("give native NPC its hostile target", NativeSocietyClientProbe::startCombat);
             serverAwait("native NPC casts through existing combat AI", NativeSocietyClientProbe::observeCast);
             waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
@@ -4042,6 +4049,8 @@ public final class RenderedClientSmoke {
         // or a client-side guess. The ordinary family coverage remains mandatory.
         var expectedNativeSkills = new java.util.concurrent.atomic.AtomicReference<Map<String,Boolean>>(Map.of());
         var lastDifference = new java.util.concurrent.atomic.AtomicReference<List<String>>();
+        var requiredNativeSkills = new java.util.concurrent.atomic.AtomicReference<Set<String>>(Set.of());
+        var serverSnapshot = new java.util.concurrent.atomic.AtomicReference<Map<String,Object>>(Map.of());
         int[] diagnosticChanges = {0};
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
@@ -4057,32 +4066,77 @@ public final class RenderedClientSmoke {
             refill(p);
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
             var learned = new LinkedHashMap<String,Boolean>();
+            var required = new HashSet<String>();
+            var roots = PowerAbilities.forFamily(family).stream()
+                    .filter(a->!PowerCatalog.get().abilities().get(a.id()).tier().equals("authority")).toList();
             var protectedMissing = new ArrayList<String>();
             var requiredMissing = new ArrayList<String>();
-            for (var definition : PowerAbilities.forFamily(family)) {
+            for (var definition : roots) {
                 var ability = PowerCatalog.get().abilities().get(definition.id());
-                if (ability.tier().equals("authority")) continue; // original Authority fixtures remain separate
                 boolean present = NativeHunterAccess.hasLearned(p, definition.name());
+                // All ordinary non-Authority roots and every eligible Monarch
+                // root remain required; denied contributed roots retain their
+                // actual observed native state for exact client parity.
+                boolean protectedMonarch = com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(definition.id()).isPresent()
+                        && !PowerEvolution.canUse(p, ability);
+                if (!protectedMonarch) required.add(definition.id());
                 if (!present) {
-                    // Only exact contributed Monarch identity-gated signatures can
-                    // be absent here when their original admission is denied. All
-                    // ordinary non-Authority requirements remain unchanged.
-                    boolean protectedMonarch = com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(definition.id()).isPresent()
-                            && !PowerEvolution.canUse(p, ability);
                     if (protectedMonarch) protectedMissing.add(definition.id());
                     else requiredMissing.add(definition.id());
                 }
                 learned.put(definition.name(), present);
             }
+            var inventory=roots.stream().limit(128).map(a->Map.<String,Object>of("id",a.id(),
+                    "name",a.name().substring(0,Math.min(256,a.name().length())),
+                    "required_learned",required.contains(a.id()),"learned",learned.get(a.name()),
+                    "eligible",PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(a.id())))).toList();
+            var server=Map.<String,Object>of("inventory",inventory,"inventory_truncated",roots.size()>128,
+                    "missing_required",requiredMissing.stream().limit(128).toList(),"missing_required_count",requiredMissing.size(),
+                    "system_player",NativeHunterAccess.isSystemPlayer(p),"native_level",NativeHunterAccess.level(p),
+                    "monarch_identity",com.huntersandgates.monarch.MonarchNativeAccess.identity(p).orElse("none"),
+                    "combat_mode",vars(p).combatmode,"skill_page",vars(p).PskillPage);
+            serverSnapshot.set(server);
+            familySkillSyncDiagnostics.put(family.id(),Map.of("server",server));
+            if(family==PowerFamily.SANS){
+                // Preserve the newer Alpha.5 exact ordinary-Sans negative controls.
+                check(roots.stream().filter(a->a.id().startsWith("monarch_")).map(PowerAbilities.Definition::id)
+                                .collect(java.util.stream.Collectors.toSet()).equals(ORDINARY_SANS_UNAVAILABLE_MONARCH),
+                        "Ordinary Sans fixture must account for exactly the two native Judgment signatures");
+                check(!NativeHunterAccess.isSystemPlayer(p)&&NativeHunterAccess.level(p)==1
+                                &&com.huntersandgates.monarch.MonarchNativeAccess.identity(p).isEmpty(),
+                        "Restored Sans fixture must retain its ordinary native identity and level");
+                for(var id:ORDINARY_SANS_UNAVAILABLE_MONARCH){
+                    var ability=PowerCatalog.get().abilities().get(id);
+                    check(ability!=null&&ability.family().equals("sans")&&ability.tier().equals("signature")
+                                    &&com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(id).filter("judgment"::equals).isPresent(),
+                            "Ordinary Sans exception must remain an authenticated Judgment signature: "+id);
+                    check(!PowerEvolution.canUse(p,ability)&&!NativeHunterAccess.hasLearned(p,ability.name()),
+                            "Restored ordinary Sans cannot retain or qualify the temporary Judgment signature: "+id);
+                }
+            }
             LOG.info("HG_FAMILY_SKILL_SYNC_SERVER family={} observed={} denied_monarch_unlearned={} required_unlearned={}",
                     family.id(), learned.size(), protectedMissing, requiredMissing);
             check(!learned.isEmpty() && requiredMissing.isEmpty(),
                     "Required ordinary or eligible Monarch native skills are not learned on the actual server: " + requiredMissing);
+            requiredNativeSkills.set(Set.copyOf(required));
             expectedNativeSkills.set(Map.copyOf(learned));
         });
         waitFor(family.id() + " native skills synchronized", () -> {
             var expected = expectedNativeSkills.get();
             if (mc.player == null || clientVars() == null || expected.isEmpty()) return false;
+            var roots=PowerAbilities.forFamily(family).stream()
+                    .filter(a->!PowerCatalog.get().abilities().get(a.id()).tier().equals("authority")).toList();
+            var required=requiredNativeSkills.get();
+            var inventory=roots.stream().limit(128).map(a->Map.<String,Object>of("id",a.id(),
+                    "name",a.name().substring(0,Math.min(256,a.name().length())),
+                    "required_learned",required.contains(a.id()),"expected_learned",expected.get(a.name()),
+                    "learned",NativeHunterAccess.hasLearned(mc.player,a.name()))).toList();
+            var mismatches=roots.stream().filter(a->expected.get(a.name())!=NativeHunterAccess.hasLearned(mc.player,a.name()))
+                    .map(PowerAbilities.Definition::id).toList();
+            var client=Map.<String,Object>of("capability_present",true,"combat_mode",clientVars().combatmode,
+                    "skill_page",clientVars().PskillPage,"inventory",inventory,"inventory_truncated",roots.size()>128,
+                    "mismatches",mismatches.stream().limit(128).toList(),"mismatch_count",mismatches.size());
+            familySkillSyncDiagnostics.put(family.id(),Map.of("server",serverSnapshot.get(),"client",client));
             var differences = new ArrayList<String>();
             if (!clientVars().combatmode) differences.add("combatmode");
             if (clientVars().PskillPage != 1) differences.add("PskillPage=" + clientVars().PskillPage);
@@ -4817,7 +4871,7 @@ public final class RenderedClientSmoke {
         MonsterClientProbe.frame(event.getFrustum());
         SanctuaryClientProbe.frame(event.getFrustum());
         if(ModList.get().isLoaded("hunter_society"))NativeSocietyMonarchClientProbe.frame(event.getFrustum());
-        NativeIntelligenceClientProbe.frame(event.getFrustum());
+        NativeIntelligenceClientProbe.frame(event.getFrustum());npcCasterProbe.rendered(event);
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -6406,6 +6460,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_render_audit",FamilyRenderAudit.snapshot());
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
             evidence.put("family_gameplay",galleryGameplay);
+            evidence.put("family_skill_synchronization",familySkillSyncDiagnostics);
             evidence.put("family_native_qualification_denied",galleryNativeDenied);
             evidence.put("family_qualification_fixtures",galleryQualificationFixtures);
             evidence.put("family_lineage_fixtures",galleryLineageFixtures);
@@ -6467,6 +6522,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
+                if(npcCasterProbe.armed())evidence.put("npc_caster_gesture_diagnostic",npcCasterProbe.evidence());
                 evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());
                 evidence.put("npc_squad", NativeSquadClientProbe.evidence());
                 evidence.put("native_presentation", NativePresentationClientProbe.evidence());

@@ -91,6 +91,14 @@ public final class NativeRailObserverTrace {
         } catch (RuntimeException failure) { value.readFailure(value.client, failure); }
     }
 
+    /** Called only by the existing ordinary client diagnostic poll; no native reads or callbacks. */
+    public Map<String,Object> cachedSnapshot(Object leg, long clientTick, long observedAtNanos) {
+        if (!mc.isSameThread()) return Map.of();
+        Active value = current;
+        if (value == null || value.leg != leg || value.closed) return Map.of();
+        return value.history.snapshot(clientTick, observedAtNanos);
+    }
+
     public void failure(String reason) {
         Active value = current;
         if (value != null) {

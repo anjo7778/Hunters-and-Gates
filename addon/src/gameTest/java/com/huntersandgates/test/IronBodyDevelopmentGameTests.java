@@ -190,7 +190,21 @@ public final class IronBodyDevelopmentGameTests {
                         "A real hit from an unpaid form neither manufactures native payment nor earns Rampart");
                 scene.finish();
             });
-            scene.timeline(timeline);
+            scene.began = helper.getLevel().getGameTime();
+            helper.onEachTick(() -> { if (!scene.closed) scene.guard(() -> {
+                scene.maintainNativePlayer();
+                long elapsed = helper.getLevel().getGameTime() - scene.began;
+                while (!timeline.isEmpty() && elapsed >= timeline.firstKey()) {
+                    if (timeline.firstKey() == 35) {
+                        // Tick 35 is the original earliest opportunity, not a native recharge guarantee.
+                        // Observe real ticks within the unchanged 65-tick case; never reset charge or retry a hit.
+                        if (elapsed >= 65) return;
+                        scene.observeUnpaidReadiness(hostile, elapsed);
+                        if (!(scene.fixture.player.getAttackStrengthScale(.5f) >= .95f && hostile.invulnerableTime <= 0)) return;
+                    }
+                    timeline.pollFirstEntry().getValue().run();
+                }
+            }); });
         });
     }
 
@@ -208,6 +222,8 @@ public final class IronBodyDevelopmentGameTests {
         long began;
         long lastNativeTick = -1;
         double nativeWeaponDamage;
+        int unpaidReadinessPolls;
+        String firstUnpaidReadiness = "", lastUnpaidReadiness = "";
         boolean closed;
         LivingEntity observedTarget;
         boolean weaponListening;
@@ -323,6 +339,20 @@ public final class IronBodyDevelopmentGameTests {
                     + ",los=" + PowerCombat.hasLoadedLineOfSight(player, target) + ",distance=" + player.distanceTo(target)
                     + ",evidence=" + evidence(MonarchIronDevelopment.LIVING_RAMPART);
         }
+        void observeUnpaidReadiness(LivingEntity target, long elapsed) {
+            var player = fixture.player;
+            String value = formSnapshot(target) + ",elapsed=" + elapsed
+                    + ",playerTicks=" + player.tickCount + ",targetTicks=" + target.tickCount
+                    + ",attackDelay=" + player.getCurrentItemAttackStrengthDelay()
+                    + ",attackSpeed=" + player.getAttributeValue(Attributes.ATTACK_SPEED)
+                    + ",mainHand=" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem())
+                    + ",targetEntityTicking=" + helper.getLevel().isPositionEntityTicking(target.blockPosition())
+                    + ",targetEntitiesLoaded=" + helper.getLevel().areEntitiesLoaded(new ChunkPos(target.blockPosition()).toLong());
+            // First/latest scalar snapshots only; observing charge does not modify native state.
+            value = value.substring(0, Math.min(2048, value.length()));
+            if (unpaidReadinessPolls++ == 0) firstUnpaidReadiness = value;
+            lastUnpaidReadiness = value;
+        }
         int evidence(String id) { return progress().evidence().getOrDefault(id, ChallengeProgress.EMPTY).outcomes(); }
         void saved() {
             var portfolio = PowerProgression.get(fixture.player).orElseThrow();
@@ -352,6 +382,8 @@ public final class IronBodyDevelopmentGameTests {
         void finish() { close(); helper.succeed(); }
         @Override public void close() {
             if (closed) return; closed = true;
+            if (unpaidReadinessPolls > 0) LOGGER.info("HG_IRON_UNPAID_READINESS polls={} first={} last={}",
+                    unpaidReadinessPolls, firstUnpaidReadiness, lastUnpaidReadiness);
             if (paymentObserver != null) paymentObserver.close();
             if (weaponListening) { NeoForge.EVENT_BUS.unregister(attacks); NeoForge.EVENT_BUS.unregister(incoming); NeoForge.EVENT_BUS.unregister(damage); }
             try { PvpBatchFixture.cleanupAll(() -> { if (qualification != null) qualification.close(); },

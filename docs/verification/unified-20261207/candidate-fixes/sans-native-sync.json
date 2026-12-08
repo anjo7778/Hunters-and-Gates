@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "scope": "Authenticated failure diagnosis and narrowly scoped client-test correction; no corrected-source runtime acceptance yet.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "failed_source": {
+    "head": "e9c0964878d72c8fad230b2065c1ad5cb33cdf19",
+    "base": "2c716afdf7c887dd8d38ea3ef60827b4fd94d7eb",
+    "tested_merge": "2875f70b81a2755bb80ac08e8d612023bd66555d",
+    "tree": "4fe37160f6bd2250f19917ee2787481deffd4369",
+    "equivalent_local_parent": "8f79590db1b17d413a552ec1181dd01ea4a58857"
+  },
+  "workflow": {
+    "run_id": 47898123935,
+    "attempt": 1,
+    "job_id": 146906124540,
+    "name": "client-smoke / rendered-client",
+    "conclusion": "failure",
+    "started_at": "2026-12-07T19:13:42Z",
+    "completed_at": "2026-12-07T19:31:02Z",
+    "failed_step": "Require current successful client evidence"
+  },
+  "artifact": {
+    "id": 16096511351,
+    "name": "huntersgates-rendered-client-2875f70b81a2755bb80ac08e8d612023bd66555d",
+    "created_at": "2026-12-07T19:30:59Z",
+    "size_bytes": 102268795,
+    "sha256": "7953777d832fb6d48f9c0d518952731e146c755945564e40e735d31239f9575f",
+    "download_size_and_sha256_verified": true,
+    "members": {
+      "result.json": {
+        "size_bytes": 1675398,
+        "sha256": "a4ff4f58b856e203880091499020969fb59e0c089f128915e331f48b0ebdf83f"
+      },
+      "diagnostic-latest.log.txt": {
+        "size_bytes": 261934,
+        "sha256": "01d87079767eead60189d84b6b095b0719a78a1174f3a9cc51bb25318fcf5a5e"
+      },
+      "family_monarch_iron_rebuke.png": {
+        "size_bytes": 251110,
+        "sha256": "f8b3080e0f2f08091dde301099cdfab9168b5d9649b62ba34bd90972d7efb7e2"
+      },
+      "probe_monarch_iron_rebuke_counter.png": {
+        "size_bytes": 251182,
+        "sha256": "9eeb74b9a64d33127fa5b5be599790f043c60a20f169b94f0b5239f315d77266"
+      },
+      "failure-frame.png": {
+        "size_bytes": 108288,
+        "sha256": "ab4c33ba127c9f673a1529024529bf9e9a19fa86e9a4dac16117c1b0bffbf5da"
+      }
+    }
+  },
+  "actual_failure": {
+    "status": "failed",
+    "current_step": "sans native skills synchronized",
+    "error": "java.lang.IllegalStateException: Timed out: sans native skills synchronized; screen=none",
+    "recorded_at": "2026-12-07T19:30:53.294139529Z",
+    "step_started_at": "2026-12-07T19:28:53.247Z",
+    "timeout_logged_at": "2026-12-07T19:30:53.291Z",
+    "unchanged_step_timeout_seconds": 120,
+    "completed_check_count": 4583,
+    "screenshot_record_count": 506,
+    "last_completed_check": "prepare sans fixture",
+    "final_native_skill_inventory_retained": false,
+    "saved_player_state_retained": false,
+    "limitation": "The artifact does not identify the final missing skill names. The two Judgment signatures are a proven source-contract mismatch, not a retained observation that they were the sole missing client names."
+  },
+  "completed_iron_probe": {
+    "all_original_probe_checks": [
+      "The rendered Iron effect uses explicit learned certificates after native qualification",
+      "The original gallery supplies one actual hostile aggressor",
+      "The controlled pre-cast scene keeps the native hostile and loaded line of sight",
+      "Too many simultaneous family frame captures",
+      "The guarded hostile hit uses current native immunity and counter range",
+      "The original native damage event records actual Iron prevention without an immunity or resource reset",
+      "The real native attack becomes ready within the original finite counter memory",
+      "The native counter strikes the same living visible aggressor inside its original range",
+      "Positive direct native melee spends earned counter charge and produces a real shove and one production burst",
+      "The actual same-aggressor Iron counter burst was drawn by the production renderer"
+    ],
+    "base_capture": {
+      "construct_kind": -1,
+      "source_ability": "monarch_iron_rebuke",
+      "frames_considered": 3,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "WORLD_SETTLING": 2
+      },
+      "last_rejection": "WORLD_SETTLING",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 1,
+      "source_visible_frames": 0
+    },
+    "counter_frame": {
+      "close_caster_view": true,
+      "sha256": "9eeb74b9a64d33127fa5b5be599790f043c60a20f169b94f0b5239f315d77266",
+      "filename": "probe_monarch_iron_rebuke_counter.png",
+      "sampled_colors": 637,
+      "viewpoint": "test-only THIRD_PERSON_BACK viewport; actual production world render",
+      "family_phase": {
+        "render_marker": "super_strength:effect_5",
+        "native_prevented_damage": 0.8125,
+        "actor_scope": "player",
+        "certificate_setup": "synthetic_earned_certificates",
+        "caster_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "velocity_change_squared": 0.10100004805907638,
+        "aggressor_uuid": "17cafcc2-7962-4dee-a9da-d6a08918e8ef",
+        "server_counter_uuid": "4a548fff-18fa-46a1-9710-84bf56554f7c",
+        "demonstrated_specialization": "monarch_iron_tempered_counter",
+        "monarch_id": "iron_body",
+        "gui_hidden": false,
+        "render_marker_in_frame": true,
+        "native_melee_damage": 8.856,
+        "ticks_after_guard": 22,
+        "synced_counter_uuid": "4a548fff-18fa-46a1-9710-84bf56554f7c"
+      },
+      "height": 540,
+      "width": 960,
+      "construct_kind": -1,
+      "world_frame": 12624,
+      "construct_age": 0,
+      "source_ability": "monarch_iron_rebuke"
+    },
+    "visual_review": "The verified counter PNG shows the original player and red damage-marked hostile in the actual world with the production gold counter effect. The terminal PNG shows the native P1 hotbar and no menu; it does not expose the full learned-skill list."
+  },
+  "completed_state_restorations": [
+    {
+      "check_index": 3828,
+      "check": "restore original native Monarch qualification fixture monarch_judgment_domain"
+    },
+    {
+      "check_index": 3841,
+      "check": "restore original native Monarch qualification fixture monarch_judgment_manifestation"
+    },
+    {
+      "check_index": 4452,
+      "check": "restore native test progression after Authority gallery"
+    },
+    {
+      "check_index": 4580,
+      "check": "benchmark restores ordinary server gravity and grounding"
+    },
+    {
+      "check_index": 4581,
+      "check": "benchmark restores ordinary client gravity and grounding"
+    }
+  ],
+  "source_diagnosis": {
+    "native_jar": "addon/.runtime-libs/SLR1.3.3.jar",
+    "native_jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "native_api_verified_by_pinned_javap": "HunterSkills.learned/hasLearned read PlayerVariables.Plist. learn writes that field and synchronizes it. The native capability serializes and deserializes Plist verbatim.",
+    "restoration": "MonarchQualificationFixture snapshots the native capability before selecting Judgment and restores that exact capability on close; both actual restore actions completed. The later gallery cleanup sets System=false and native Level=1. Formation performance does not recreate a Monarch identity.",
+    "learning": "PowerProfiles.ensureAwakening learns only roots accepted by PowerEvolution.canUse. Monarch signatures require the exact authenticated native identity, sufficient earned mastery, and native player qualification. grantFixtureMastery does not supply the identity.",
+    "mismatch": "The later prepareFamily(SANS) wait required all non-authority Sans roots, including both signature-tier Judgment roots, after restoring the ordinary fighter.",
+    "exact_unavailable_roots": [
+      "monarch_judgment_domain",
+      "monarch_judgment_manifestation"
+    ]
+  },
+  "candidate_correction": {
+    "scope": "RenderedClientSmoke test fixture only; no production eligibility, capability restoration, paid action, physics, frame verifier, or native deadline change.",
+    "ordinary_inventory": "Every original non-authority family root remains required, except exactly the two declared Judgment IDs in the final ordinary Sans setup. Server learning is asserted before the wait and client learning is required during it.",
+    "negative_contract": "The two exceptions must remain Sans signature roots requiring the Judgment identity. Restored server must remain non-System at native level 1 without any Monarch identity; both roots must remain ineligible and unlearned. Client must also retain both as unlearned.",
+    "diagnostics": "One immutable server and latest client inventory per prepared family; at most 128 rows or mismatch IDs and 256 characters per name; overflow counts/flags remain visible. The full predicate is not truncated. No poll history or native writes are introduced by observation.",
+    "unchanged": [
+      "120-second waitFor deadline",
+      "native combatmode and page-1 readiness",
+      "all downstream paid inputs and outcome assertions",
+      "gallery actual Monarch qualification and exact restoration",
+      "complete client verifier acceptance"
+    ],
+    "validation": "git diff --check passed. Root and city_release_readiness independently reviewed the frozen +61/-4 source diff without a blocking issue. Downstream source remains byte-identical apart from one additive evidence field. No local build/native/client run for this correction; complete corrected-source qualification remains pending.",
+    "catalog_counts": {
+      "sans_total": 71,
+      "authority_roots_already_excluded_by_original_wait": 5,
+      "non_authority_roots": 66,
+      "ordinary_non_authority_roots_still_required": 64,
+      "judgment_signatures_now_required_unlearned": 2
+    },
+    "validation_scope": "Historical source review before compilation. The original validation statement is preserved verbatim; its no-build status is superseded only by the later compile-only observation below. No native or rendered acceptance is implied."
+  },
+  "compile_only_qualification": {
+    "scope": "Corrected ordinary Sans client fixture compilation only; no native/rendered execution",
+    "status": "passed",
+    "source_commit": "8b257cdcc5a2b458204cd435995963413fc882ba",
+    "source_tree": "764b4703ffd9be07270529d1955e75b75843e27a",
+    "source_after": "8b257cdcc5a2b458204cd435995963413fc882ba",
+    "source_dirty_after": false,
+    "command": [
+      "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+      "-p",
+      "addon",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx512m",
+      "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+      "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+      "-PfullPackRuntime=true",
+      ":compileClientTestJava"
+    ],
+    "started_at": "2026-12-07T19:48:36.656220+00:00",
+    "finished_at": "2026-12-07T19:49:11.527035+00:00",
+    "process_elapsed_seconds": 34.870815,
+    "exit_code": 0,
+    "execution_record": {
+      "file": "sans-native-sync-compile-8b257.json",
+      "size_bytes": 925,
+      "sha256": "3c248502bd66bd7967f72f358e7e3d18508428df325324ecf800fe12633b3811"
+    },
+    "compile_log": {
+      "file": "sans-native-sync-compile-8b257.log",
+      "size_bytes": 1682,
+      "sha256": "b202d2efa1d7dcf3bf60cb1f85377f88a2901f9d3d7872f404198a7a7dcf0577"
+    },
+    "conclusion": "The corrected client-test source compiled successfully at the recorded clean source. This command did not execute a native or rendered client scenario.",
+    "corrected_rendered_gate": {
+      "status": "pending",
+      "requirement": "The complete rendered-client gate and all original evidence verifiers must pass in one complete fresh Powers attempt on the continuation PR exact source. The earlier failed source and this compile-only observation cannot substitute for that gate."
+    }
+  }
+}

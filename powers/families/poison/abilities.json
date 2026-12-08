@@ -120,7 +120,6 @@
         {
           "type": "summon",
           "mode": "monarch_brood",
-          "step_height": 1,
           "entity": "minecraft:cave_spider",
           "count": 2,
           "health": 64,

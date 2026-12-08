@@ -688,8 +688,10 @@ public final class PowerRuntime {
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
             living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
+            // Authored Brood footing is one block. Native collision still
+            // resolves the complete body and cannot step over a taller wall.
             if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())&&living.getAttribute(Attributes.STEP_HEIGHT)!=null)
-                living.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(Math.clamp(spec.number("step_height",1),0,1));
+                living.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1);
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
             if(MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent()&&living.getAttribute(Attributes.MAX_HEALTH)!=null){

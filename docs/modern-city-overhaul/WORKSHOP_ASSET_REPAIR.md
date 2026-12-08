@@ -1406,3 +1406,45 @@ Java compilation, native execution and updated runner contracts pending.
 Leather supply and sustainable depleted-resource procurement remain incomplete.
 Main, previous branches, existing saves, active pack, Studio and original
 automatic CI unchanged.
+
+## Finite public leather freight for regional book manufacturing
+
+Stacked on exact #314 head `0e724720e6b778c27178185f0f55a52c3eac472c`. Existing municipal native reserve
+lockers can supply an exact one-to-three leather shortage from one ordinary
+source slot to a regional manufacturing reserve, on the existing direct
+READY paid public road route. The original country treasury fare cap and
+reserve, parcel escrow, actor, route interruption and refund remain the only
+owners. Actual downstream lectern production or currently actionable cane,
+timber or tool work must be feasible with the received leather. Existing
+finished or feasible regional lectern paths win; at most one pending raw
+leather parcel. The new optional marker belongs only to an existing public
+parcel and permits same-country enrolled government destinations; live
+plan validation, ordinary native source/destination ownership and exact
+one-slot receipt still apply. Older codecs do not recognize the marker.
+Already public arrived material remains public if demand is superseded;
+returned cargo uses its actual eligible terminal or retains custody. No
+new stock generator, leather price, economy, worker, world template or
+new inventory/transport owner. The native source must already possess
+actual leather; this does NOT turn livestock ledger counts into items.
+
+The separately developed FoodEconomy (inspected #301 head
+`741f009bcb2a847f30e535c80a0c784b8b45f04d`) has leather byproduct in its
+herd-harvest recipe and existing shipment/durable receiver protocol, but
+is absent on this recovery stack. Its receiver maps only supported food
+goods into CityLife business stock. Do not copy the food ledger or mint
+leather out of it. A shared integration candidate needs a qualified
+ledger-to-native-inventory settlement, exact source/destination mapping,
+real freight evidence and interruption/reopen handling before automated
+livestock acquisition is enabled. This increment prepares the native
+redistribution path only; cattle raising and food-source transfer are
+not implemented here.
+
+One additive endpoint case declares actual public leather and regional
+recipe inputs, rejects incomplete downstream/source, modified/locked stock,
+checks exact treasury fare, codec, matching scheduled arrival, locked
+receiver, one receiving receipt and actual native lectern recipe. All 49
+prior cases retained; 50 in thirteen optional shards. Java compilation,
+native tests, cancellation/physical intercity route and cross-file crash
+atomicity remain unqualified, updated Python runner tests pending. Main,
+previous branches, active pack, Studio, existing saves and original
+automatic CI remain unchanged.

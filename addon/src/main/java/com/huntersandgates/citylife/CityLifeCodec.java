@@ -204,7 +204,7 @@ public final class CityLifeCodec {
         }
         int parcelBytes=0;
         for(JsonElement raw:array(root,"parcels",512)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank","municipalDonation","municipalPublicSupply"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
+            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank","municipalDonation","municipalPublicSupply","municipalRegionalLeather"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
             String item=primitiveString(row.get("item"));if(item.length()>65_536)throw invalid();parcelBytes=Math.addExact(parcelBytes,item.getBytes(StandardCharsets.UTF_8).length);
             if(parcelBytes>8*1024*1024)throw invalid();
             Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
@@ -229,6 +229,12 @@ public final class CityLifeCodec {
                 if(!supply.isJsonPrimitive()||!supply.getAsJsonPrimitive().isBoolean()||!supply.getAsBoolean()
                         ||parcel.guildOwned()||parcel.municipalDonation()||!parcel.sender.equals(parcel.recipient))throw invalid();
                 parcel.municipalPublicSupply=true;
+            }
+            if(row.has("municipalRegionalLeather")){
+                var leather=row.get("municipalRegionalLeather");
+                if(!leather.isJsonPrimitive()||!leather.getAsJsonPrimitive().isBoolean()||!leather.getAsBoolean()
+                        ||!parcel.municipalPublicSupply()||parcel.guildOwned()||parcel.municipalDonation())throw invalid();
+                parcel.municipalRegionalLeather=true;
             }
             if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT)
                     ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle
@@ -400,9 +406,10 @@ public final class CityLifeCodec {
                 ||parcel.municipalDonation()&&(!s.properties.get(parcel.destination).kind.equals("WORKSHOP")
                 ||s.properties.get(parcel.origin).country!=s.properties.get(parcel.destination).country)
                 ||parcel.municipalPublicSupply()&&(!RepairMaterialPolicy.reserveDonorKind(s.property(parcel.origin).kind)
-                ||!s.property(parcel.destination).kind.equals("WORKSHOP")
+                ||!(parcel.municipalRegionalLeather()?s.property(parcel.destination).kind.equals("GOVERNMENT"):
+                        s.property(parcel.destination).kind.equals("WORKSHOP"))
                 ||s.property(parcel.origin).country!=s.property(parcel.destination).country
-                ||s.property(parcel.origin).city!=s.property(parcel.destination).city&&!s.property(parcel.origin).kind.equals("GOVERNMENT")
+                ||!parcel.municipalRegionalLeather()&&s.property(parcel.origin).city!=s.property(parcel.destination).city&&!s.property(parcel.origin).kind.equals("GOVERNMENT")
                 ||!parcel.sender.equals(new UUID(0,s.property(parcel.origin).country+1L))))throw invalid();
         Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
         for(HunterJourney journey:s.hunterJourneys.values()){

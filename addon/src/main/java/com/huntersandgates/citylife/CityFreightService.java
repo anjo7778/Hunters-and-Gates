@@ -187,23 +187,78 @@ public final class CityFreightService {
                 for(int slot=0;slot<barrel.getContainerSize();slot++){
                     var held=barrel.getItem(slot);
                     if(!MunicipalRepairSupply.matches(held,type)||held.getCount()>held.getMaxStackSize())continue;
-                    var exact=item.save(level.registryAccess()).toString();
-                    int bytes=exact.getBytes(StandardCharsets.UTF_8).length;
-                    if(bytes>65_536||state.parcels.values().stream().mapToLong(p->p.item.getBytes(StandardCharsets.UTF_8).length).sum()+bytes>8*1024*1024)return;
-                    UUID id=UUID.randomUUID(),actor=new UUID(0,to.countryId()+1L);
-                    var parcel=new Parcel(id,actor,actor,from.id(),to.id(),exact,cycle);
-                    parcel.municipalPublicSupply=true;
-                    state.reconstructionCommit=true;
-                    try{
-                        var booked=TransportService.requestMunicipalFreight(server,to.countryId(),from.id(),to.id(),id,100);
-                        if(!booked.ok())break;
-                        // The booking mutates the same server-thread Society
-                        // owner, not native blocks. Publish custody and debit
-                        // the actual slot before any native notification.
-                        parcel.trip=booked.tripId();held.shrink(1);state.parcels.put(id,parcel);
-                        state.changed();SocietyServices.changed(server);barrel.setChanged();
-                        return;
-                    }finally{state.reconstructionCommit=false;}
+                    if(bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return;
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Reuse the one original parcel, public treasury and actual native
+     * source debit for both finished hardware and bounded raw leather. */
+    private static boolean bookPublicSupply(MinecraftServer server,CityLifeState state,long cycle,
+                                            InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,
+                                            net.minecraft.world.level.block.entity.BarrelBlockEntity barrel,int slot,ItemStack item,boolean leather){
+        var level=server.overworld();
+        if(state.reconstructionCommit||state.parcels.size()>=512||from.equals(to)||item.isEmpty()
+                ||MunicipalStorageRecovery.donorStock(level,state,from)!=barrel)return false;
+        var held=barrel.getItem(slot);
+        if(!MunicipalRepairSupply.matches(held,item.getItem())||held.getCount()<item.getCount()
+                ||held.getCount()>held.getMaxStackSize())return false;
+        var exact=item.save(level.registryAccess()).toString();
+        int bytes=exact.getBytes(StandardCharsets.UTF_8).length;
+        if(bytes>65_536||state.parcels.values().stream().mapToLong(p->p.item.getBytes(StandardCharsets.UTF_8).length).sum()+bytes>8*1024*1024)return false;
+        UUID id=UUID.randomUUID(),actor=new UUID(0,to.countryId()+1L);
+        var parcel=new Parcel(id,actor,actor,from.id(),to.id(),exact,cycle);
+        parcel.municipalPublicSupply=true;
+        if(leather)parcel.municipalRegionalLeather=true;
+        state.reconstructionCommit=true;
+        try{
+            var booked=leather?TransportService.requestMunicipalRegionalLeatherFreight(server,to.countryId(),from.id(),to.id(),id,100):
+                    TransportService.requestMunicipalFreight(server,to.countryId(),from.id(),to.id(),id,100);
+            if(!booked.ok())return false;
+            // Native notification is after the exact same-thread custody
+            // and source debit. No new payment owner or inventory.
+            parcel.trip=booked.tripId();held.shrink(item.getCount());state.parcels.put(id,parcel);
+            state.changed();SocietyServices.changed(server);barrel.setChanged();return true;
+        }finally{state.reconstructionCommit=false;}
+    }
+
+    /** Existing finite native public reserves only. The separate food
+     * economy's leather ledger is not a native barrel, and is not read or
+     * materialized here. At most one raw municipal shipment is outstanding. */
+    private static void dispatchRegionalLeather(MinecraftServer server,CityLifeState state,long cycle){
+        if(!server.isSameThread()||state.reconstructionCommit||state.parcels.size()>=512)return;
+        var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan)||MunicipalRegionalProduction.currentDemand(level,state,plan,Items.LECTERN)==null
+                ||state.parcels.values().stream().anyMatch(p->p.municipalRegionalLeather()&&p.status!=ParcelStatus.CLAIMED))return;
+        var origins=new ArrayList<>(plan.powerFacilities());origins.addAll(plan.regionalRecoveryDonors());
+        // Avoid paying for raw inputs when an existing reserve already
+        // has a finished lectern or an actually feasible native work path.
+        for(var f:origins){
+            if(!plan.municipalFreightOrigin(f))continue;
+            var stock=MunicipalStorageRecovery.donorStock(level,state,f);if(stock==null)continue;
+            var held=MunicipalRawSupply.snapshot(stock);
+            if(MunicipalRawSupply.count(held,Items.LECTERN)>0
+                    ||f.regionalManufacturing()&&MunicipalRegionalProduction.lecternPath(level,f,held))return;
+        }
+        for(var to:plan.regionalRecoveryDonors()){
+            if(!to.regionalManufacturing()||!plan.municipalFreightOrigin(to))continue;
+            var receiving=MunicipalStorageRecovery.donorStock(level,state,to);if(receiving==null)continue;
+            var before=MunicipalRawSupply.snapshot(receiving);
+            int needed=MunicipalRegionalProduction.leatherFreightNeed(level,to,before);
+            if(needed<1||needed>3)continue;
+            var item=new ItemStack(Items.LEATHER,needed);
+            if(MunicipalSupplyIntake.receivingSlot(receiving,before,item)==null)continue;
+            for(var from:origins){
+                if(from.equals(to)||!plan.municipalFreightOrigin(from))continue;
+                var barrel=MunicipalStorageRecovery.donorStock(level,state,from);if(barrel==null)continue;
+                for(int slot=0;slot<barrel.getContainerSize();slot++){
+                    var held=barrel.getItem(slot);
+                    if(!MunicipalRepairSupply.matches(held,Items.LEATHER)||held.getCount()<needed
+                            ||held.getCount()>held.getMaxStackSize())continue;
+                    if(bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,true))return;
+                    break;
                 }
             }
         }
@@ -226,6 +281,7 @@ public final class CityFreightService {
         boolean removed=state.parcels.entrySet().removeIf(e->e.getValue().status==ParcelStatus.CLAIMED&&cycle-e.getValue().completedCycle>30);if(removed)state.changed();
         if(budget>0){
             dispatchMunicipalSupply(server,state,cycle);
+            dispatchRegionalLeather(server,state,cycle);
             MunicipalRegionalProduction.advance(server.overworld(),state);
         }
     }
@@ -342,18 +398,22 @@ public final class CityFreightService {
         if(from==null||to==null||from.country()!=to.country())return;
         MunicipalSupplyIntake.Donation plan;
         if(parcel.municipalPublicSupply()){
-            if(stack.isEmpty()||stack.getCount()!=1||!MunicipalRepairSupply.matches(stack,stack.getItem())
-                    ||(stack.getItem()!=Items.CRAFTING_TABLE&&stack.getItem()!=Items.FURNACE&&stack.getItem()!=Items.LECTERN)
+            if(stack.isEmpty()||!MunicipalRepairSupply.matches(stack,stack.getItem())
+                    ||(parcel.municipalRegionalLeather()?stack.getItem()!=Items.LEATHER||stack.getCount()<1||stack.getCount()>3:
+                        stack.getCount()!=1||stack.getItem()!=Items.CRAFTING_TABLE&&stack.getItem()!=Items.FURNACE&&stack.getItem()!=Items.LECTERN)
                     ||!parcel.sender.equals(new UUID(0,from.country()+1L)))return;
             // Already public material remains public even if the original
             // demand was superseded in transit. A tow at any other terminal
             // never implies that cargo returned to the original source.
             var level=server.overworld();var infrastructure=InfrastructureServer.planFor(level).orElse(null);
             if(!MunicipalPowerService.bound(state,infrastructure))return;
-            var source=infrastructure.repairSupplier().orElse(null);
-            if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(parcel.destination))return;
+            var workshop=infrastructure.repairSupplier().orElse(null);
+            if(workshop==null||!workshop.municipalWorkshopAssetRepair())return;
+            var source=parcel.municipalRegionalLeather()?infrastructure.facility(parcel.destination).orElse(null):workshop;
+            if(source==null||!source.id().equals(parcel.destination)
+                    ||parcel.municipalRegionalLeather()&&(!source.regionalManufacturing()||!infrastructure.municipalFreightOrigin(source)))return;
             var originalDonor=infrastructure.facility(parcel.origin).orElse(null);
-            if(!infrastructure.municipalFreightOrigin(originalDonor))return;
+            if(!infrastructure.municipalFreightOrigin(originalDonor)||originalDonor.equals(source))return;
             var target=returned?infrastructure.facility(parcel.collectionFacility()).orElse(null):source;
             if(target==null||target.countryId()!=source.countryId())return;
             var barrel=target.equals(source)?MunicipalRepairSupply.storage(level,state,target)

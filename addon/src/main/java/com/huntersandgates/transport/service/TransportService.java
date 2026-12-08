@@ -277,12 +277,23 @@ public final class TransportService {
      * against the existing country treasury, not an NPC or new wallet. */
     public static TripResult requestMunicipalFreight(MinecraftServer server,int country,String origin,
                                                       String destination,UUID cargoId,long maximumFare){
+        return requestMunicipalFreight(server,country,origin,destination,cargoId,maximumFare,false);
+    }
+    /** Trusted internal call for existing native public leather custody.
+     * The same fare ledger, direct READY route and reserve remain authoritative. */
+    public static TripResult requestMunicipalRegionalLeatherFreight(MinecraftServer server,int country,String origin,
+                                                                     String destination,UUID cargoId,long maximumFare){
+        return requestMunicipalFreight(server,country,origin,destination,cargoId,maximumFare,true);
+    }
+    private static TripResult requestMunicipalFreight(MinecraftServer server,int country,String origin,
+                                                       String destination,UUID cargoId,long maximumFare,boolean leather){
         if(server==null||!server.isSameThread()||country<0||country>31||cargoId==null||maximumFare<=0||maximumFare>100)
             return fail("Invalid municipal freight request.");
         var city=CityLifeService.state(server);var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
         var from=plan==null?null:plan.facility(origin).orElse(null);
-        var to=plan==null?null:plan.repairSupplier().orElse(null);
-        if(city==null||from==null||to==null||!to.id().equals(destination)||!to.municipalWorkshopAssetRepair()
+        var to=plan==null?null:leather?plan.facility(destination).orElse(null):plan.repairSupplier().orElse(null);
+        if(city==null||from==null||to==null||from.equals(to)||!to.id().equals(destination)
+                ||!(leather?to.regionalManufacturing()&&plan.municipalFreightOrigin(to):to.municipalWorkshopAssetRepair())
                 ||!plan.municipalFreightOrigin(from)||to.countryId()!=country
                 ||!java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(from.kind().name())
                 ||!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination))

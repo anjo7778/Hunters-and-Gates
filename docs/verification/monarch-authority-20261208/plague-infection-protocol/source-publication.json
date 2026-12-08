@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "scope": "source_identity_not_runtime_acceptance",
+  "prior_published_head": "83bd1d47370a1ef57b91e6880094107790455ae3",
+  "final_executed_code_commit": "54d63174003123a5415dac7aa9a2a351fc2accda",
+  "final_executed_code_tree": "2bb8604f2b02d0c13b3e7abc3570a7142be0f2b5",
+  "production_and_unit_test_source_changed_after_ea6373bd": false,
+  "changed_paths_after_ea6373bd": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests.java"
+  ],
+  "native_revision_manifests": {
+    "native-plague-infection-routes": {
+      "source_files": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests.java"
+      ],
+      "compiled_files": [
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture.class",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests$VoidPursuitFixture$PairPose.class",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests$VoidPursuitFixture.class"
+      ],
+      "production_source_and_classes_unchanged": true
+    },
+    "native-plague-infection-stage3": {
+      "source_files": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests.java"
+      ],
+      "compiled_files": [
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests$Fixture.class",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests$VoidPursuitFixture$PairPose.class",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests$VoidPursuitFixture.class"
+      ],
+      "production_source_and_classes_unchanged": true
+    }
+  },
+  "publication_successor_rule": "Documentation and retained evidence only; original execution records remain unchanged."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "full_git_tree_identity_only",
+  "local_compile_commit": "5b84a0c136e80e139336bdeebc5f73e7db31cc34",
+  "native_candidate_commit": "ea6373bd39dd388e3dc44591e52e1c0d859c84be",
+  "local_compile_tree": "1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327",
+  "native_candidate_tree": "1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327",
+  "complete_tree_equality_verified_from_local_git_objects": true,
+  "original_launch_records_unchanged": true,
+  "remote_ref_checked": false,
+  "ci_receipt": false,
+  "native_gameplay_acceptance_inferred": false,
+  "earlier_environmental_failure_has_separate_source_identity": true
+}

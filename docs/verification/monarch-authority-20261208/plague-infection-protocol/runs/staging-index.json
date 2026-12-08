@@ -1,0 +1,299 @@
+{
+  "ci_receipt": false,
+  "files": {
+    "README.md": {
+      "bytes": 1271,
+      "compression": "none",
+      "sha256": "93909f2bd5a6a1f842efd15788d4721ed4810bd72d3cb2463fa059689a45e6d4"
+    },
+    "compile-unit-complete-jdk/gradle.log.gz": {
+      "bytes": 2420,
+      "compression": "gzip",
+      "original_bytes": 27077,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/validation-infection-20261208/compile-unit-complete-jdk/gradle.log",
+      "original_sha256": "41c19640cdfe5de2e531abc3c7116eea5ab35fbf069832cbf8edb08a73e293ac",
+      "sha256": "1c8dcae8893ff9e299a85981e4bc7a265b1e773622b220a14f997279dc8e2e94"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "bytes": 657,
+      "compression": "none",
+      "original_bytes": 657,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml",
+      "original_sha256": "bfd4143e61d6392791e56a836c6095a1a4e99094c14971ffbc213ff49defe7bf",
+      "sha256": "bfd4143e61d6392791e56a836c6095a1a4e99094c14971ffbc213ff49defe7bf"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "bytes": 1265,
+      "compression": "none",
+      "original_bytes": 1265,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml",
+      "original_sha256": "6a7c72afe82e7abf6520f93ad4b7e111dc4d51497c09a7440f2c39c32920439b",
+      "sha256": "6a7c72afe82e7abf6520f93ad4b7e111dc4d51497c09a7440f2c39c32920439b"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "bytes": 1000,
+      "compression": "none",
+      "original_bytes": 1000,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml",
+      "original_sha256": "b22d2c7a7bc76046716509c598b1105f06f70eb5fa030a6bf45dd964690dbcea",
+      "sha256": "b22d2c7a7bc76046716509c598b1105f06f70eb5fa030a6bf45dd964690dbcea"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "bytes": 769,
+      "compression": "none",
+      "original_bytes": 769,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml",
+      "original_sha256": "d2beecfabbb4bfb3b92d39d81214982e06f69c12da2bf05f44f0eb767b1cb26a",
+      "sha256": "d2beecfabbb4bfb3b92d39d81214982e06f69c12da2bf05f44f0eb767b1cb26a"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "bytes": 5169,
+      "compression": "none",
+      "original_bytes": 5169,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml",
+      "original_sha256": "bac670cdd6a41109c609eeb8c9b9f4a3abba277f22c5b07a9de298b555a321de",
+      "sha256": "bac670cdd6a41109c609eeb8c9b9f4a3abba277f22c5b07a9de298b555a321de"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "bytes": 800,
+      "compression": "none",
+      "original_bytes": 800,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml",
+      "original_sha256": "d6605b76a0b54321f7c8d55978217270629c69098440b35def105da439131eab",
+      "sha256": "d6605b76a0b54321f7c8d55978217270629c69098440b35def105da439131eab"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "bytes": 662,
+      "compression": "none",
+      "original_bytes": 662,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml",
+      "original_sha256": "8d0327f15a0b3076c9320a1c6637ab08d45b2571ea5da9a5778df78c55aa8b10",
+      "sha256": "8d0327f15a0b3076c9320a1c6637ab08d45b2571ea5da9a5778df78c55aa8b10"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "bytes": 835,
+      "compression": "none",
+      "original_bytes": 835,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml",
+      "original_sha256": "c65165215427e6adbd05897744dc94684d383332c63d1dbc8c54a3e2c9a548a8",
+      "sha256": "c65165215427e6adbd05897744dc94684d383332c63d1dbc8c54a3e2c9a548a8"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "bytes": 962,
+      "compression": "none",
+      "original_bytes": 962,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml",
+      "original_sha256": "3e5404e42e8bfb4735bbf67ac9568698d42400322e099571d8281269d6ce4ad1",
+      "sha256": "3e5404e42e8bfb4735bbf67ac9568698d42400322e099571d8281269d6ce4ad1"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "bytes": 988,
+      "compression": "none",
+      "original_bytes": 988,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml",
+      "original_sha256": "22f8d1b541478fbf196c6f4b21c7c29092f1813d9096bac9322af9b3f26713d9",
+      "sha256": "22f8d1b541478fbf196c6f4b21c7c29092f1813d9096bac9322af9b3f26713d9"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "bytes": 812,
+      "compression": "none",
+      "original_bytes": 812,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml",
+      "original_sha256": "1ac4b1e454c3e865087306cd5dcc4d56d678640cfb673575676db8ab8eb26735",
+      "sha256": "1ac4b1e454c3e865087306cd5dcc4d56d678640cfb673575676db8ab8eb26735"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "bytes": 1274,
+      "compression": "none",
+      "original_bytes": 1274,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml",
+      "original_sha256": "01f18907927caf4f9423eb3af6d673ea4ff28978f2f683eca0227dcd8ca7f446",
+      "sha256": "01f18907927caf4f9423eb3af6d673ea4ff28978f2f683eca0227dcd8ca7f446"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "bytes": 795,
+      "compression": "none",
+      "original_bytes": 795,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml",
+      "original_sha256": "896af54c824d92e72f35c8739f0a75f6a35d2f8adf3116737094f9c9384f8379",
+      "sha256": "896af54c824d92e72f35c8739f0a75f6a35d2f8adf3116737094f9c9384f8379"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "bytes": 1479,
+      "compression": "none",
+      "original_bytes": 1479,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml",
+      "original_sha256": "d58abe56863ffc7e426414c7d8cb9f9966a7a62871298e25ac6e4356cbc7e81d",
+      "sha256": "d58abe56863ffc7e426414c7d8cb9f9966a7a62871298e25ac6e4356cbc7e81d"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "bytes": 1122,
+      "compression": "none",
+      "original_bytes": 1122,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml",
+      "original_sha256": "ce8758342d6389ad634595239dfeb4ddb5b11366e78c73dfb7ccfd12862f1457",
+      "sha256": "ce8758342d6389ad634595239dfeb4ddb5b11366e78c73dfb7ccfd12862f1457"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "bytes": 1513,
+      "compression": "none",
+      "original_bytes": 1513,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml",
+      "original_sha256": "df6d1f5f30f122abaeaf5c7eeda75d8fd16da80211a2a663713deaf9daa07389",
+      "sha256": "df6d1f5f30f122abaeaf5c7eeda75d8fd16da80211a2a663713deaf9daa07389"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "bytes": 1051,
+      "compression": "none",
+      "original_bytes": 1051,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml",
+      "original_sha256": "0438602583a66789e4b2fad29bb58095b43e5ea4ac4aa348d020629a0d37c321",
+      "sha256": "0438602583a66789e4b2fad29bb58095b43e5ea4ac4aa348d020629a0d37c321"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "bytes": 659,
+      "compression": "none",
+      "original_bytes": 659,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml",
+      "original_sha256": "a626f1a9b6e0e50a0364d98a99509b2290149227499b82785382a2428a3da8cd",
+      "sha256": "a626f1a9b6e0e50a0364d98a99509b2290149227499b82785382a2428a3da8cd"
+    },
+    "compile-unit-complete-jdk/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "bytes": 1074,
+      "compression": "none",
+      "original_bytes": 1074,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/test-results/test/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml",
+      "original_sha256": "9a32122effe5b0b237e16ba19707271fd7ad94176fcb0b6b7b639a17d54ef9e7",
+      "sha256": "9a32122effe5b0b237e16ba19707271fd7ad94176fcb0b6b7b639a17d54ef9e7"
+    },
+    "compile-unit-complete-jdk/launch.json": {
+      "bytes": 972,
+      "compression": "none",
+      "original_bytes": 972,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/validation-infection-20261208/compile-unit-complete-jdk/launch.json",
+      "original_sha256": "7c625ebc8a5cef5309009dfd9184871a693f5dde222a8df3eb8ab52de4f12ed0",
+      "sha256": "7c625ebc8a5cef5309009dfd9184871a693f5dde222a8df3eb8ab52de4f12ed0"
+    },
+    "compile-unit-current/gradle.log.gz": {
+      "bytes": 1689,
+      "compression": "gzip",
+      "original_bytes": 4749,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/validation-infection-20261208/compile-unit-current/gradle.log",
+      "original_sha256": "f96d793bf295b99c265576792800dce6ebe4601e8d81d3edb23674d09459e8dc",
+      "sha256": "d00cbb2f2ea221291f18279a4654471c06f48692fe597b31b8d3d0b1c70020ec"
+    },
+    "compile-unit-current/launch.json": {
+      "bytes": 947,
+      "compression": "none",
+      "original_bytes": 947,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/validation-infection-20261208/compile-unit-current/launch.json",
+      "original_sha256": "90d7b5ed5faadd22c2565845c31db74678939d599ed1468b8ae04586cbd20848",
+      "sha256": "90d7b5ed5faadd22c2565845c31db74678939d599ed1468b8ae04586cbd20848"
+    },
+    "runtime-preparation/complete-jdk-verification.json": {
+      "bytes": 1388,
+      "compression": "none",
+      "original_bytes": 1388,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/runtime-restore/complete-jdk-verification.json",
+      "original_sha256": "c5ebf9a2c6f0d3bcf44eeab67b896cfbc4b41cd01e7fa72b392e0b4e1ff67f48",
+      "sha256": "c5ebf9a2c6f0d3bcf44eeab67b896cfbc4b41cd01e7fa72b392e0b4e1ff67f48"
+    },
+    "runtime-preparation/runtime-inventory.json": {
+      "bytes": 6723,
+      "compression": "none",
+      "original_bytes": 6723,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/runtime-restore/runtime-inventory.json",
+      "original_sha256": "2b271f9317d6fd450db2030c8d1a9af6595e367a9abb917566716b621ba1d926",
+      "sha256": "2b271f9317d6fd450db2030c8d1a9af6595e367a9abb917566716b621ba1d926"
+    },
+    "runtime-preparation/system-jre-release21-reproduction.json": {
+      "bytes": 665,
+      "compression": "none",
+      "original_bytes": 665,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/runtime-restore/system-jre-release21-reproduction.json",
+      "original_sha256": "d9a31b0877612b5a7bca366795182c9eea53c548629a2cea00c038ed0b20bf99",
+      "sha256": "d9a31b0877612b5a7bca366795182c9eea53c548629a2cea00c038ed0b20bf99"
+    },
+    "runtime-preparation/system-jre-release21-reproduction.log.gz": {
+      "bytes": 117,
+      "compression": "gzip",
+      "original_bytes": 120,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/runtime-restore/system-jre-release21-reproduction.log",
+      "original_sha256": "1a30dadb56ec5bca3717686f48f7439698ec2157d0f7af5a8ddb2c30dbad592e",
+      "sha256": "91175b57084a1329e6cb4176065069e165f3a43eb7f94911e8dd3d8d68601797"
+    },
+    "runtime-preparation/temurin21-source.json": {
+      "bytes": 1911,
+      "compression": "none",
+      "original_bytes": 1911,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/runtime-restore/temurin21-source.json",
+      "original_sha256": "1406cf918f368201f8d20759c51191a82d70473f51b648791b61c3f39ad6226f",
+      "sha256": "1406cf918f368201f8d20759c51191a82d70473f51b648791b61c3f39ad6226f"
+    },
+    "source-tree-equivalence.json": {
+      "bytes": 625,
+      "compression": "none",
+      "sha256": "66d5be8ae594876ae5100177e6e7753c73f63109a4043e4acb533329e0de4744"
+    }
+  },
+  "jvm_xml_summary": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 19,
+    "testcase_count": 101,
+    "tests": 101
+  },
+  "native_gameplay_acceptance_claimed": false,
+  "running_native_stage_copied": false,
+  "schema": 1,
+  "scope": "intermediate_preservation_of_completed_local_evidence",
+  "stages": [
+    {
+      "ci_receipt": false,
+      "classification": "environmental_failure_before_addon_compilation_in_neoform_recompile",
+      "dirty_source": "",
+      "exit_code": 1,
+      "source_commit": "7583a86536ab4cebf98311ed0aec38dc982fe310",
+      "source_tree": "6bb1cadbe263d60aa82aea58804a995802e76cc4",
+      "stage": "compile-unit-current"
+    },
+    {
+      "ci_receipt": false,
+      "classification": "local_pinned_runtime_compilation_and_selected_jvm_tests_passed",
+      "dirty_source": "",
+      "exit_code": 0,
+      "source_commit": "5b84a0c136e80e139336bdeebc5f73e7db31cc34",
+      "source_tree": "1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327",
+      "stage": "compile-unit-complete-jdk"
+    }
+  ]
+}

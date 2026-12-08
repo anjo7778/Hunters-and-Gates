@@ -1,7 +1,7 @@
 # Earned Monarch Authority
 
 The latest native NPC development status is recorded in
-[the December 7 continuation](#native-npc-continuation--december-7-2026).
+[the December 8 Plague infection checkpoint](#plague-infection-protocol--december-8-2026).
 Earlier pending-compilation statements describe their original publication
 checkpoints; the current source-specific result table supersedes those statuses.
 
@@ -537,3 +537,131 @@ yet establish viable native pursuit before expiry. The separate crowded-query
 pass verifies the eligibility/nearest-limit correction, not a paid Void evasion.
 Continue from the retained geometry, intent, readiness and journal observations
 without replacing the original session or extending its deadlines.
+
+## Plague infection protocol — December 8, 2026
+
+**The final native NPC run proves the first versioned colony objective inside
+a failed two-objective prefix. It earns no Partial or Complete Authority.**
+The isolated `diagnostic/monarch-void-pursuit-viability-20261207` branch's final
+execution used clean commit `54d63174003123a5415dac7aa9a2a351fc2accda`, tree
+`2bb8604f2b02d0c13b3e7abc3570a7142be0f2b5`. Original reports and source identities
+are retained in the [December 8 evidence](verification/monarch-authority-20261208/plague-infection-protocol/README.md).
+
+### Colony observations and retained journals
+
+`colony_takes_hold` and `colony_origin` accept one actual established-infection
+observation. The original paid field emits it only after positive actual native
+damage, successful source-owned poison and admission of the surviving original
+target to that field's carrier set. Its synchronous, single-use observation
+rechecks the original actor and target bodies, loaded/ticking state, exact field
+and lease, poison ownership and original nonborrowed payment. Generic damage
+callbacks cannot manufacture this observation. Existing native encounter and
+hostile eligibility remain required for Authority credit.
+
+`colony_spreads` requires actual transmission from a surviving carrier owned by
+that same field, within the existing three-block reach and line of sight. A seed
+or learned recovery can establish a carrier but cannot count as spread. Complete
+still requires a different target, the original paid cast and the existing
+120-tick spread window. Both player and NPC holders use these rules. Brood and
+manifestation damage floors, other target/cast relations, payments, fatigue,
+cooldowns and trial deadlines remain unchanged.
+
+Saved facts retain their objective identifier but do not store the observation
+kind or magnitude. New Plague trials therefore use `expedition_infection_v2`,
+and the three colony objective identifiers gain `_infection_v2`. The codec and
+save schema remain unchanged. Completed v1 awards validate read-only against
+their original damage-based protocol; their facts are neither rewritten nor
+treated as proof of the new infection semantics. A completed old Partial can
+precede a new Complete trial in a distinct instance.
+
+Active and abandoned v1 journals retain their original header and encounter
+metadata, preserving the rule of one autonomous attempt per instance and stage.
+They cannot resume, become ready for the boss or qualify for an award. Mixed or
+unknown protocols, duplicate headers and invalid payment relationships reject.
+No award migration or journal rewrite is performed.
+
+### Observed validation and source boundaries
+
+The production infection change is at `ea6373bd39dd388e3dc44591e52e1c0d859c84be`,
+tree `1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327`. Compilation and selected JVM
+tests ran from local commit `5b84a0c136e80e139336bdeebc5f73e7db31cc34`, which has
+that same complete tree. The five native mechanics cases ran at `ea6373bd`.
+Later source revisions changed only the controlled prefix fixture; production
+and JVM-test source remained unchanged. Each execution retains its own source
+identity rather than inheriting another run's result.
+
+| Check | Actual result | Scope |
+| --- | --- | --- |
+| Pinned-runtime production, unit-test and GameTest compilation | Passed at `5b84a0c1` | Pinned runtime and complete JDK; tree identical to `ea6373bd` |
+| Selected Monarch JVM tests | 101 passed; 19 suites; no failures, errors or skips | Includes seven new infection and retained-journal compatibility tests; Authority proof suite has 29 cases |
+| Native Plague mechanics | 5 executed cases passed at `ea6373bd` | Eligible seeds and later generations, native cleansing, heat/exit, recovery learning and learned reseeding |
+| Initial native Authority prefix | Failed, 1 executed case at `ea6373bd` | Header only; observed target lacked active/tracked encounter eligibility |
+| Prefix with earlier stage-3 positioning | Failed, 1 executed case at `72be3b21` | No first-colony observation; repeated route recentering and native fatigue recorded |
+| Prefix with retained waypoint queues | Fixture compilation passed; 1 executed case failed at `54d63174` | First paid v2 colony verified; no Brood payment/fact and no Authority award |
+
+The added JVM cases cover both holder types, the infection/spread distinction,
+cast/target/deadline relations, unchanged-schema round trips, completed legacy
+awards, old Partial/new Complete compatibility, unfinished encounter history and
+mixed/tampered proof rejection. The five native mechanics cases do not establish
+Authority earning. The final NPC case does not verify player Authority or the
+Complete trial's spread objective. These are local results, not GitHub Actions
+or release acceptance.
+
+### Retained failed attempts and route correction
+
+The initial native Partial attempt at `ea6373bd` began at tick 106 and ended
+abandoned at 2525 with its header only. The original NPC paid 21 fatigue for
+its domain at tick 141 and another 21 for manifestation at 193. Its tick-200
+hit on an original `slrdungeons:first_draft` matched the loaded body and instance,
+but the gallery encounter was unactivated, the UUID untracked and native hostile
+eligibility false. The log also recorded a partial gallery spawn failure.
+That hit could not qualify for Authority.
+
+The next fixture began bounded positioning during stage 3 while waiting for the
+untouched original boss. At `72be3b21ff8e570239f5607b15b41d977e0ee9b6` it still
+failed without a first colony. Replanning every tick could repeatedly return
+the centered starting node after small native movement. The retained logs show
+the NPC lingering near the entrance with a distant eligible target, a stationary
+participant and high native fatigue. No domain payment was observed in that run.
+
+The final correction retains separate participant and NPC waypoint queues,
+consumes successful steps and revalidates actual steps and endpoint reach/LOS.
+It preserves the original target and party, four-block steps, 64-block routes,
+256-waypoint limit and sixteen-chunk footprint. Stage-3 positioning adds no
+early planner calls. Production AI, resources, timers and proof rules remain
+unchanged. In the final run the participant/NPC step counts advanced through
+13/13 at tick 100, 20/29 at 200 and 31/40 at 300.
+
+### First native colony and remaining Brood failure
+
+The final original attempt `ad720d59-523d-437c-9394-9af7776871e3` began at tick 81.
+At 172, the original NPC paid 21 managed fatigue for domain cast
+`6445dcb9-4673-40f9-8b95-a1097cea3269`. At 180, that field hit an original
+`slrdungeons:unnamed_thing` in an active, tracked, unfinished causeway encounter.
+The native post-damage observation reported 0.3723959 health damage and zero
+absorption; the original paid field then established its owned poison carrier.
+
+At tick 181, `HG_MONARCH_NPC_COLONY_PROVEN` verified
+`authority_plague_partial/colony_takes_hold_infection_v2`, outcome tick 180,
+the exact original paid cast, actor and target, and poison still present.
+Authority remained Attuned. This is the observed positive result within the
+failed prefix: a genuine small native hit established an infection under the
+new semantics without rounding damage or changing the actor's native INT.
+
+Brood was then the preferred objective, but no Brood payment or fact followed.
+At tick 200 native fatigue was 84 and the native ready tick was 224. At 224,
+an unrelated `poison_2` cast paid 12 fatigue; at 300 fatigue was 94 while Brood
+remained preferred. The original attempt ended abandoned at 399 with exactly
+three retained facts: its header, domain payment and colony outcome. No Partial or Complete progress ID
+was present. The actual prefix XML therefore remains a
+failed one-case report.
+
+Continue with the native Brood resource and planner sequence within the existing
+200-tick follow-up window, preserving costs, cooldowns, the original colony
+target and damage requirements. Then verify the remaining full trials. The
+fixture still supplies earlier mastery/discovery and controlled survival and
+navigation; this is not autonomous acquisition. The December 7 Void failure and
+crowded-query pass remain tied to their earlier source. Full earning across all
+nine Monarchs, autonomous progression, rendering and balance remain open. This
+checkpoint authorizes no merge, release, installed-pack activation or user-save
+changes.

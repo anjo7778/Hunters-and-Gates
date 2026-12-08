@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "scope": "verified_complete_jdk_and_release21_compiler_smoke_only",
+  "completed_at": "2026-12-08T13:25:37.430602+00:00",
+  "jdk_home": "/workspace/scratch/79c6b79b329a/java21/jdk-21.0.13.1+2",
+  "archive": "/workspace/scratch/79c6b79b329a/java21/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+  "archive_sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+  "archive_bytes": 207869899,
+  "vendor_checksum_matches_metadata_and_download": true,
+  "java_version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)\n",
+  "javac_version": "javac 21.0.13.1\n",
+  "release21_compiler_smoke": "release21-ok",
+  "required_jdk_files": {
+    "bin/java": {
+      "bytes": 12328,
+      "sha256": "75fc4bd3b528a2058a94fa2249a620c73c0717d652e9a072be1e13ba2fcc10dc"
+    },
+    "bin/javac": {
+      "bytes": 12424,
+      "sha256": "93209d5202c87e902050ea54618985a006ba0d0e48695a9c8cf8a08a50510e02"
+    },
+    "lib/ct.sym": {
+      "bytes": 10715134,
+      "sha256": "33057b9f8075cf1da1b18e8dd1647dac80274758826f417546b69189a35a51ff"
+    },
+    "jmods/jdk.compiler.jmod": {
+      "bytes": 10902425,
+      "sha256": "50f81fab4eef4e602ed2bd580f7a40f228e42573e425e0c4d21e9b74ebed3834"
+    }
+  }
+}

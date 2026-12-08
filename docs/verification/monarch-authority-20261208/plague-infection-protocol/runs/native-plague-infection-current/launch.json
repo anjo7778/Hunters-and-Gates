@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "local-monarch-infection-validation",
+  "stage": "native-plague-infection-current",
+  "source_commit": "ea6373bd39dd388e3dc44591e52e1c0d859c84be",
+  "source_tree": "1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327",
+  "dirty_source": "",
+  "command": [
+    "./gradlew",
+    "--gradle-user-home",
+    "/workspace/scratch/79c6b79b329a/monarch-gradle-cache",
+    "--no-daemon",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G -XX:ActiveProcessorCount=2",
+    "-PfullPackRuntime=true",
+    ":runMonarchNpcTrialPrefixGameTest"
+  ],
+  "java_home": "/workspace/scratch/79c6b79b329a/java21/jdk-21.0.13.1+2",
+  "ci_receipt": false,
+  "started_at": "2026-12-08T13:32:22.881212+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-08T13:34:06.479709+00:00",
+  "log_sha256": "2194d6eff43bb83a7c74e8c71abebfe7940ba89bf1436c834dad12c107620235"
+}

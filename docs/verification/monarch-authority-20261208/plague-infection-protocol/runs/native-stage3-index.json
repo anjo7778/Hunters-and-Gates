@@ -1,0 +1,156 @@
+{
+  "ci_receipt": false,
+  "dirty_source": "",
+  "exit_code": 1,
+  "files": {
+    "native-plague-infection-stage3/gradle.log.gz": {
+      "bytes": 16058,
+      "compression": "gzip",
+      "original_bytes": 121657,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/validation-infection-20261208/native-plague-infection-stage3/gradle.log",
+      "original_sha256": "b6cc356ff98830a0f4f54096b439bd9f0d9d34da76ffca864d291f562f835af4",
+      "sha256": "da12a4b54482deff62e9ba9a7e50c47619a929668bdee78fbccdf704b8f77577"
+    },
+    "native-plague-infection-stage3/launch.json": {
+      "bytes": 909,
+      "compression": "none",
+      "original_bytes": 909,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/validation-infection-20261208/native-plague-infection-stage3/launch.json",
+      "original_sha256": "c12e7844dc4bf00ee82827e866ab6a66c93704d84108accc963f85899f19db4a",
+      "sha256": "c12e7844dc4bf00ee82827e866ab6a66c93704d84108accc963f85899f19db4a"
+    },
+    "native-plague-infection-stage3/originals/fresh-world.marker": {
+      "bytes": 37,
+      "compression": "none",
+      "original_bytes": 37,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/fresh-world.marker",
+      "original_sha256": "aee89250ec040726ed17da6f309cf400d397cab898e8ec22de951768417cd668",
+      "sha256": "aee89250ec040726ed17da6f309cf400d397cab898e8ec22de951768417cd668"
+    },
+    "native-plague-infection-stage3/originals/gametest-results.partial.xml": {
+      "bytes": 372,
+      "compression": "none",
+      "original_bytes": 372,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/gametest-results.partial.xml",
+      "original_sha256": "fd30a2d70a0f6d667152fad425c19179f6b5311cef25b8443cc00cb4ebe4f9d0",
+      "sha256": "fd30a2d70a0f6d667152fad425c19179f6b5311cef25b8443cc00cb4ebe4f9d0"
+    },
+    "native-plague-infection-stage3/originals/gametest-results.xml": {
+      "bytes": 386,
+      "compression": "none",
+      "original_bytes": 386,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/gametest-results.xml",
+      "original_sha256": "a71f7237c87604daee2642c53c758905743c8993801934b1e864ec2164d0f2f4",
+      "sha256": "a71f7237c87604daee2642c53c758905743c8993801934b1e864ec2164d0f2f4"
+    },
+    "native-plague-infection-stage3/originals/logs/latest.log.gz": {
+      "bytes": 15987,
+      "compression": "gzip",
+      "original_bytes": 130723,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/logs/latest.log",
+      "original_sha256": "ac1ce599d421a7dc2ee545c648f6b756742d223df6acbfa99258b6074233ddf5",
+      "sha256": "ffaa8cfcd52ebd36f99e102e9366c01fe070a7fcd49592c5d0f7265f569d3026"
+    },
+    "native-plague-infection-stage3/originals/monarch-npc-trial-prefix-source.json.gz": {
+      "bytes": 315366,
+      "compression": "gzip",
+      "original_bytes": 1185583,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/monarch-npc-trial-prefix-source.json",
+      "original_sha256": "67ae67c861e01468bfd851fa8e915d8292461293c8c434d342f95092a72d2686",
+      "sha256": "70dc287a9b9f12da854b3f05c1b99ff4725ff6e0d300664703bb782e96622560"
+    },
+    "native-plague-infection-stage3/originals/npc-altar-defense-observation.json": {
+      "bytes": 609,
+      "compression": "none",
+      "original_bytes": 609,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/npc-altar-defense-observation.json",
+      "original_sha256": "ccd55d6087d7e0285002dfbc67863833900e7c31106e5c5f08370af51916ab7e",
+      "sha256": "ccd55d6087d7e0285002dfbc67863833900e7c31106e5c5f08370af51916ab7e"
+    },
+    "native-plague-infection-stage3/originals/npc-altar-ground-route-observation.json": {
+      "bytes": 2570,
+      "compression": "none",
+      "original_bytes": 2570,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/npc-altar-ground-route-observation.json",
+      "original_sha256": "c1c39e6ab0f2e1fc7739c7a73c8d37ed3c369a0d5651575624c6de2aa4276ea5",
+      "sha256": "c1c39e6ab0f2e1fc7739c7a73c8d37ed3c369a0d5651575624c6de2aa4276ea5"
+    },
+    "native-plague-infection-stage3/originals/npc-entrant-approach-observation.json": {
+      "bytes": 1173,
+      "compression": "none",
+      "original_bytes": 1173,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/npc-entrant-approach-observation.json",
+      "original_sha256": "fcdefdb73f59fec960a6e3af72efe8984ce42e2a8e0971ed9ab47d2d742d9689",
+      "sha256": "fcdefdb73f59fec960a6e3af72efe8984ce42e2a8e0971ed9ab47d2d742d9689"
+    },
+    "native-plague-infection-stage3/originals/npc-entrant-detour-observation.json": {
+      "bytes": 1278,
+      "compression": "none",
+      "original_bytes": 1278,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/npc-entrant-detour-observation.json",
+      "original_sha256": "ba05570f674b0a22b72a17f259792f22bf2ae7cb41724e9aee389157970eae44",
+      "sha256": "ba05570f674b0a22b72a17f259792f22bf2ae7cb41724e9aee389157970eae44"
+    },
+    "native-plague-infection-stage3/originals/npc-native-spawn-provenance-observation.json": {
+      "bytes": 978,
+      "compression": "none",
+      "original_bytes": 978,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/npc-native-spawn-provenance-observation.json",
+      "original_sha256": "b188a7da5a39fcc8b6f59ab0d9cdd825f6429348eb137256986416b28b6b697d",
+      "sha256": "b188a7da5a39fcc8b6f59ab0d9cdd825f6429348eb137256986416b28b6b697d"
+    },
+    "native-plague-infection-stage3/originals/server.properties": {
+      "bytes": 1386,
+      "compression": "none",
+      "original_bytes": 1386,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/server.properties",
+      "original_sha256": "88869b9b223359352692df179748934545b0bd5ca7746fecbe7b3440bd4c0cc0",
+      "sha256": "88869b9b223359352692df179748934545b0bd5ca7746fecbe7b3440bd4c0cc0"
+    },
+    "native-plague-infection-stage3/originals/world/data/huntersgates_world_powers.dat": {
+      "bytes": 2328,
+      "compression": "none",
+      "original_bytes": 2328,
+      "original_bytes_preserved": true,
+      "original_path": "/workspace/scratch/79c6b79b329a/monarch-development/addon/build/gametest-monarch-npc-trial-prefix/world/data/huntersgates_world_powers.dat",
+      "original_sha256": "4efc131cd468518a4d390559e12386efae32392f98764dbec6e3569a249bb8be",
+      "sha256": "4efc131cd468518a4d390559e12386efae32392f98764dbec6e3569a249bb8be"
+    }
+  },
+  "finished_at": "2026-12-08T13:45:33.285257+00:00",
+  "npc_trial_acceptance_claimed": false,
+  "original_launch_record_unchanged": true,
+  "schema": 1,
+  "scope": "completed_native_plague_stage3_originals_only",
+  "source_commit": "72be3b21ff8e570239f5607b15b41d977e0ee9b6",
+  "source_tree": "c54c74ca26032b402681e75b2cc5e07252a6025c",
+  "stage": "native-plague-infection-stage3",
+  "xml": {
+    "cases": [
+      {
+        "classname": "huntersgates:empty",
+        "failure_messages": [
+          "(4818097, -60, 3229547) The live trial retains the same admitted original raid body"
+        ],
+        "name": "huntersgates:monarch_npc_plague_native_trial_prefix"
+      }
+    ],
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "testcases": 1
+  }
+}

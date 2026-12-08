@@ -195,6 +195,7 @@ public final class RenderedClientSmoke {
     private final Map<String, CaptureDiagnostics> captureDiagnostics = new LinkedHashMap<>();
     private final Map<String, ShortBeamObservation> shortBeamObservations = new LinkedHashMap<>();
     private volatile ShortBeamObservation activeShortBeamObservation;
+    private boolean shortBeamProgressReportDeferred;
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
     private Step current;
@@ -4777,6 +4778,10 @@ public final class RenderedClientSmoke {
         try {
             tick++;
             expireShortBeamObservation();
+            if(shortBeamProgressReportDeferred&&activeShortBeamObservation==null){
+                shortBeamProgressReportDeferred=false;
+                report("running",null);
+            }
             observeShortBeamClient("client_sync");
             if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
             if (creating && mc.screen instanceof ConfirmScreen screen
@@ -4834,8 +4839,15 @@ public final class RenderedClientSmoke {
                 }
                 LOG.info("Client verification: {}", current.name());
                 stepStart = System.nanoTime();
-                // Retain progress even if a synchronous upstream operation stalls.
-                report("running", null);
+                // The ordinary step log above still retains progress. During the existing
+                // bounded short-beam window, defer the large running JSON snapshot so its
+                // serialization/IO does not compete with the two-tick native phase.
+                // Flush after restoration; terminal reports always take the original path.
+                var shortBeam=activeShortBeamObservation;
+                if(shortBeam!=null){
+                    shortBeamProgressReportDeferred=true;
+                    shortBeam.deferProgressReport();
+                }else report("running", null);
                 current.begin().run();
             }
             if (current.done().getAsBoolean()) {
@@ -5264,8 +5276,10 @@ public final class RenderedClientSmoke {
                     if(frameFormationNodes!=((Number)autonomy.get("expected_nodes")).intValue()
                             ||frameFormationBones!=((Number)autonomy.get("expected_bones")).intValue()
                             ||captureName.startsWith("firing_")&&frameFormationFiring!=((Number)autonomy.get("expected_firing")).intValue())return;
-                }else if(frameFormationNodes!=formation.get().integer("node_count",0)
-                        ||captureName.startsWith("firing_")&&frameFormationFiring!=frameFormationNodes)return;
+                }else{
+                    if(frameFormationNodes!=formation.get().integer("node_count",0)){captureRejected(CaptureBlocker.FORMATION_NODE_COUNT);return;}
+                    if(captureName.startsWith("firing_")&&frameFormationFiring!=frameFormationNodes){captureRejected(CaptureBlocker.FORMATION_FIRING_COUNT);return;}
+                }
             }
         }
         if(captureSource!=null){
@@ -6163,7 +6177,8 @@ public final class RenderedClientSmoke {
         KIND_NOT_VISIBLE,CAMERA_NOT_APPLIED,SOURCE_NOT_DRAWN,
         TRANSFORMATION_NOT_SYNCED,SUMMON_NOT_VISIBLE,CONSTRUCT_TOO_YOUNG,
         NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY,
-        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY,MONSTER_NOT_READY,FAMILY_CONDITION
+        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY,MONSTER_NOT_READY,FAMILY_CONDITION,
+        FORMATION_NODE_COUNT,FORMATION_FIRING_COUNT
     }
 
     private void beginShortBeamObservation(PowerCatalog.Ability skill){
@@ -6218,7 +6233,7 @@ public final class RenderedClientSmoke {
         private final int nodes,overlap,originalCap;
         private final long started=System.nanoTime();
         private final Map<String,PhaseSamples> layers=new LinkedHashMap<>();
-        private int appliedCap,restoredCap;
+        private int appliedCap,restoredCap,deferredProgressReports;
         private long stopped;
         private String stopReason="active";
         private ShortBeamObservation(String source,String family,UUID owner,int nodes,int overlap,int originalCap){
@@ -6250,10 +6265,11 @@ public final class RenderedClientSmoke {
                     "elapsed_ms",(System.nanoTime()-started)/1_000_000L,"entity_tick",formation.tickCount,
                     "node_ages",ages,"enabled_nodes",enabled,"firing_nodes",firing,"actual_source_drawn",drawn));
         }
+        private synchronized void deferProgressReport(){deferredProgressReports++;}
         private synchronized void close(String reason,int cap){stopped=System.nanoTime();stopReason=reason;restoredCap=cap;}
         private synchronized Map<String,Object> snapshot(){
             var result=new LinkedHashMap<String,Object>();
-            result.put("scope","bounded 60 FPS scheduling experiment; no cure or acceptance inferred from diagnostics");
+            result.put("scope","bounded 60 FPS and running-report deferral scheduling experiment; no cure or acceptance inferred from diagnostics");
             result.put("source_ability",source);result.put("owner_uuid",owner.toString());
             result.put("required_simultaneous_nodes",nodes);result.put("native_overlap_ticks",overlap);
             result.put("original_frame_cap",originalCap);result.put("applied_frame_cap",appliedCap);
@@ -6262,6 +6278,7 @@ public final class RenderedClientSmoke {
             result.put("elapsed_ms",((stopped==0?System.nanoTime():stopped)-started)/1_000_000L);
             result.put("restored_frame_cap",restoredCap);result.put("original_cap_restored",stopped!=0&&restoredCap==originalCap);
             result.put("native_clock_phase_physics_modified",false);
+            result.put("deferred_running_progress_reports",deferredProgressReports);
             result.put("client_sampling","native synchronized state sampled after client ticks and actual entity rendering; not a packet-interception claim");
             var rows=new LinkedHashMap<String,Object>();layers.forEach((name,samples)->rows.put(name,samples.snapshot()));
             result.put("layers",rows);return result;

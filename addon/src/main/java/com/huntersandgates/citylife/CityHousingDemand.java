@@ -19,7 +19,7 @@ public final class CityHousingDemand {
         if(state.reconstructionCommit||!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan)
                 ||!target.municipalHousingLot()||state.development==null||!state.development.commissioned)return;
         long before=state.changes();
-        if(state.housing==null){
+        if(state.housing==null&&CityDevelopment.registrationAvailable(state,target.id(),true)){
             // One original apartment exists in the admitted cohort. Bound
             // malformed/unusual larger owner sets without a demand timer.
             for(var family:state.households.values().stream().filter(h->{var home=state.property(h.home());return home!=null

@@ -602,6 +602,7 @@ public final class RenderedModernTransitJourneys {
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
         if(rail)railTrace.arm(leg,ride.name+"/leg_"+(ride.legs.indexOf(leg)+1));
         boolean ferryPose=ride.filter.equals("FERRY");
+        boolean renderedBoardingPose=ferryPose||rail;
         if(ferryPose)NativeFerryBoardingPoseObservation.begin();
         else if(rail)NativeFerryBoardingPoseObservation.begin(org.mtr.core.data.TransportMode.TRAIN);
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
@@ -670,16 +671,18 @@ public final class RenderedModernTransitJourneys {
             if(!origin||!destination||!route||!open||ride.charter&&vehicle.getId()!=ride.charterAircraft)continue;
             counts[3]++;
             var cars=vehicle.getVehicleCarsAndPositions();
-            // A fresh sample from the original native render call is required for ferry walking.
+            // BOAT and TRAIN walking use the same current pose as the original
+            // native doorway/mount predicate. Raw bogies can be nearly a metre
+            // from the rendered doorway after a stop, enough to miss its box.
             // Calling getSmoothedVehicleCarsAndPositions here would advance its mutable smoothing twice.
-            if(ferryPose&&(renderSample==null||!renderSample.fresh()||renderSample.cars().size()!=cars.size()))continue;
+            if(renderedBoardingPose&&(renderSample==null||!renderSample.fresh()||renderSample.cars().size()!=cars.size()))continue;
             for(int index=0;index<cars.size();index++){
                 var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
                 for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
                     poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
                 var rawPose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);
-                if(ferryPose&&!renderSample.cars().get(index).model().equals(pair.left().getVehicleId()))continue;
-                var pose=ferryPose?renderSample.cars().get(index).pose():rawPose;
+                if(renderedBoardingPose&&!renderSample.cars().get(index).model().equals(pair.left().getVehicleId()))continue;
+                var pose=renderedBoardingPose?renderSample.cars().get(index).pose():rawPose;
                 final int car=index;
                 CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{
                     var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;
@@ -705,22 +708,25 @@ public final class RenderedModernTransitJourneys {
                                 detail.put("render_box_contains_player",RenderVehicleHelper.boxContains(box,riderLocal.x,riderLocal.y,riderLocal.z));
                             }
                             if(rail){
-                                // Compare the original render sample without changing raw-pose guidance.
+                                // Preserve the original raw/render comparison alongside
+                                // the actual rendered guidance; neither observation mounts.
                                 boolean captured=renderSample!=null&&renderSample.fresh()
                                         &&renderSample.cars().size()==cars.size()
                                         &&renderSample.cars().get(car).model().equals(pair.left().getVehicleId());
                                 detail.put("car",car);
-                                detail.put("guidance_pose_source","raw_native_car_sample");
+                                detail.put("guidance_pose_source","original_native_render_smoothed_call");
                                 detail.put("original_render_pose_available",captured);
                                 if(captured)try{
                                     var actualPose=renderSample.cars().get(car).pose();
+                                    Vec3 rawTarget=rawPose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
                                     Vec3 actualTarget=actualPose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
                                     Vec3 actualLocal=actualPose.transformBackwards(mc.player.position(),Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
-                                    double difference=target.distanceToSqr(actualTarget);
+                                    double difference=rawTarget.distanceToSqr(actualTarget);
                                     if(Double.isFinite(actualTarget.x)&&Double.isFinite(actualTarget.y)&&Double.isFinite(actualTarget.z)
                                             &&Double.isFinite(actualLocal.x)&&Double.isFinite(actualLocal.y)&&Double.isFinite(actualLocal.z)
                                             &&Double.isFinite(difference)){
                                         detail.put("original_render_world_target",point(actualTarget));
+                                        detail.put("raw_target",point(rawTarget));
                                         detail.put("raw_to_render_distance_squared",difference);
                                         detail.put("original_render_local_player",point(actualLocal));
                                         detail.put("original_render_box_contains_player",RenderVehicleHelper.boxContains(box,actualLocal.x,actualLocal.y,actualLocal.z));
@@ -765,7 +771,7 @@ public final class RenderedModernTransitJourneys {
             if(rail){
                 // Keep new pose detail once per leg, not in all sixteen history samples.
                 // The complete current facts are still logged below on every diagnostic poll.
-                latestRailPose=Map.of("scope","Latest-only original TRAIN render observation; no admission or guidance change",
+                latestRailPose=Map.of("scope","Latest-only original TRAIN render guidance; ordinary native boarding remains authoritative",
                         "journey",ride.name,"leg",ride.legs.indexOf(leg)+1,"sample",leg.diagnosticSamples,
                         "client_tick",facts.get("client_tick"),"player_uuid",mc.player.getUUID().toString(),
                         "dimension",mc.level.dimension().location().toString(),
@@ -774,7 +780,7 @@ public final class RenderedModernTransitJourneys {
                 history.put("doors",doorFacts.stream().map(detail->{
                     var original=new LinkedHashMap<String,Object>(detail);
                     for(String added:List.of("car","guidance_pose_source","original_render_pose_available",
-                            "original_render_world_target","raw_to_render_distance_squared","original_render_local_player",
+                            "original_render_world_target","raw_target","raw_to_render_distance_squared","original_render_local_player",
                             "original_render_box_contains_player","original_render_pose_error"))original.remove(added);
                     return Map.copyOf(original);
                 }).toList());

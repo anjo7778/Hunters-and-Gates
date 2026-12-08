@@ -565,14 +565,47 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
         }
         void releaseOldNavigationTickets(long destination){
+            releaseOldNavigationTickets(destination,originalAltarTicketChunks());
+        }
+        void releaseOldNavigationTickets(long destination,java.util.Set<Long> altarChunks){
             var retained=new java.util.HashSet<Long>(originalEntryChunks);
             retained.add(destination);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
-            helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");
+            retained.addAll(altarChunks);
+            helper.assertTrue(retained.size()<=16,"The complete original entry, boss, live altar and next-move footprints fit the unchanged sixteen-ticket bound");
             for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
             }
+        }
+        java.util.Set<Long> originalAltarTicketChunks(){
+            // Native altars can straddle the authored room's chunk boundary.
+            // Only the current live original boss's already-loaded exact bodies
+            // may extend this fixture's existing bounded ticket footprint.
+            if(stage!=4||!(boss instanceof DungeonMobEntity god)||!god.isAlive()
+                    ||god.level()!=dungeon||dungeon.getEntity(god.getUUID())!=god)return java.util.Set.of();
+            var chunks=new java.util.HashSet<Long>();
+            for(var target:originalLiveAltars(god)){
+                var altar=target.body();
+                if(altar.level()==dungeon&&dungeon.getEntity(altar.getUUID())==altar
+                        &&DivineAltars.interaction(god,target.index())==altar
+                        &&dungeon.areEntitiesLoaded(altar.chunkPosition().toLong()))
+                    chunks.add(altar.chunkPosition().toLong());
+            }
+            return java.util.Set.copyOf(chunks);
+        }
+        void prepareOriginalAltarTickets(){
+            var chunks=originalAltarTicketChunks();
+            // Recompute from live originals so removed/replaced altars do not
+            // retain stale owned tickets. Normal movement retains the same set.
+            releaseOldNavigationTickets(hunter.player.chunkPosition().toLong(),chunks);
+            for(long key:chunks)if(!tickets.containsKey(key)){
+                LogUtils.getLogger().info("HG_NPC_ORIGINAL_ALTAR_CHUNK_PREPARATION game_time={} chunk={} fixture_tickets_before={}",
+                    home.getGameTime(),key,tickets.size());
+                force(ChunkPos.getX(key),ChunkPos.getZ(key));
+            }
+            // A ticket request is not readiness. originalAltarReady still waits
+            // for the actual native entity-ticking predicate on later ticks.
         }
         record AltarTarget(Entity body,int index){}
         record AltarChoice(AltarTarget target,Vec3 position,boolean centerAim){}
@@ -1375,7 +1408,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     candidates.add(new MeleeApproach(npc,player));
                 }
             }
-            var selected=candidates.stream().min(java.util.Comparator.comparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
+            // Native altar sets are raised around the boss's current position.
+            // Prefer an inward ordinary melee stance from the already guarded
+            // pairs, rather than following the last altar toward the room edge.
+            // Rank only X/Z so this tactic does not favor higher standing points.
+            double centerX=(lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5;
+            double centerZ=(lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5;
+            var selected=candidates.stream().min(java.util.Comparator.<MeleeApproach>comparingDouble(candidate->
+                    candidate.npc().distanceToSqr(centerX,candidate.npc().y,centerZ)
+                    +candidate.player().distanceToSqr(centerX,candidate.player().y,centerZ))
+                .thenComparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
                 .orElse(null);
             if(selected==null){
                 unavailableMeleeObservations++;waitingForMeleeGeometry=true;
@@ -1465,6 +1507,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
             if(discoveryEncounterControls.isEmpty())verifyOriginalDiscoveryEncounters();
             var god=(DungeonMobEntity)boss;
+            prepareOriginalAltarTickets();
             // BossArrival owns its temporary native NoAI hold. Let its ordinary
             // release tick run; neither alter the hold nor reset the combat clock.
             if(god.isNoAi()){nativeCinematicWaits++;countFightDisposition("cinematic_hold");return;}

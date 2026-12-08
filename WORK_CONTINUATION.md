@@ -1,3 +1,31 @@
+# Current combined Alpha.5 / SLR integration — December 7, 2026
+
+Continue [PR #305](https://github.com/anjo7778/Hunters-and-Gates/pull/305) on
+`integration/system-stability-unified-slr-20261207`. It reconciles the Alpha.5
+gameplay/system candidate with the qualified isolated SLR routing source.
+The source-specific histories of PRs #247, #273 and #275 remain evidence for
+their own checkouts, not acceptance of this combined candidate.
+
+The latest scoped follow-up corrects two observed fixture defects: the original
+NPC boss altar can occupy an adjacent chunk outside the room ticket footprint,
+and raw TRAIN doorway guidance can miss the actual native rendered doorway.
+Read the [altar evidence and correction](docs/verification/integration-npc-altar-readiness-20261207.md)
+and [train guidance evidence and correction](docs/verification/unified-20261207/candidate-fixes/train-render-guidance-20261207.md).
+Both preserve original ownership, physical admission, limits and strict readers.
+The original acquisition and complete rendered journey must pass on the new
+source; reader tests and earlier-source passes do not establish those outcomes.
+
+Require all 35 Powers execution leaves, all 11 independent SLR leaves and the
+independent compatibility workflow on the exact candidate. Authenticate all
+three original same-source receipts and use `tools/integration_receipts.py`
+with `--slr`; the older two-receipt mode is insufficient here. See the
+[combined acceptance contract](docs/verification/routing-bridges-integration-20261207/COMBINED_SLR_ACCEPTANCE.md).
+Current packaged native qualification, Windows delivery, publication and separate
+activation remain required. Alpha.4 stays active until those gates pass; preserve
+player saves, Dev006 and the separate city, recovery, Monarch and economy lanes.
+
+## Preserved unified gameplay handoff
+
 # Unified gameplay and system integration — December 7, 2026
 
 The isolated `integration/system-stability-unified-20261207` candidate combines

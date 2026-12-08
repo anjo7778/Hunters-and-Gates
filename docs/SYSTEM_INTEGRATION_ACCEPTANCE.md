@@ -1,9 +1,12 @@
 # Exact-source system integration acceptance
 
-The current system integration PR requires thirty-five execution leaves in the
-powers workflow and an independent compatibility receipt. This is the current
-gate inventory; the twelve-leaf descriptions in the historical sections of
-`SYSTEM_INTEGRATION_STABILITY.md` describe earlier development stages.
+The current unified Alpha.5 / SLR integration PR requires thirty-five execution
+leaves in the powers workflow, all eleven independent SLR execution leaves and
+an independent compatibility receipt. All three authenticated receipts must match
+the exact candidate; use the matcher with `--slr` as required by the
+[combined SLR contract](verification/routing-bridges-integration-20261207/COMBINED_SLR_ACCEPTANCE.md).
+The Powers inventory below remains unchanged. The twelve-leaf descriptions in
+historical sections of `SYSTEM_INTEGRATION_STABILITY.md` describe earlier stages.
 
 ## One candidate and one complete attempt
 
@@ -129,12 +132,18 @@ not claim that migration has passed or authorize modifying player worlds.
 
 ## Receipt reconciliation and remaining release work
 
-`tools/integration_receipts.py` requires successful powers and compatibility
+For integration candidates without SLR, `tools/integration_receipts.py` requires successful powers and compatibility
 receipts for the same PR number, base, head, checkout and tree. The two receipts
 must come from distinct original workflow runs. It rejects previous nineteen-, twenty-three-, thirty-two- or thirty-three-leaf powers inventories or a head-only checkout offered for the required
 merge. Download the artifacts from their original Actions runs and independently
 verify those runs and the current PR identity; the local receipt matcher checks
 contents, not artifact provenance.
+
+For the combined Alpha.5 / SLR candidate, also supply `--slr` with the successful
+independent SLR receipt. Its eleven leaves, four groups and 77 critical steps
+must pass in one original attempt, and its PR/base/head/checkout/tree must match
+the other receipts. The three workflow run IDs must be distinct. A successful
+two-receipt match does not qualify this combined source.
 
 These gates add Windows and real native restart execution to the combined
 candidate. They do not publish a release, change pack pins, install into a user

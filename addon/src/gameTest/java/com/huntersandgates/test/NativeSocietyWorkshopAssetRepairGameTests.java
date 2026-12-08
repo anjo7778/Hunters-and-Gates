@@ -86,6 +86,47 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalStoneStockpileRequiresFiniteSupplyAndElapsedAttendance(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var cells=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
+            h.assertTrue(remote.regionalExtraction()&&remote.regionalManufacturing()&&cells.size()==16
+                    &&f.plan.withRegionalRecoveryExtraction()==f.plan&&!remote.municipalPowerPilot(),"Exact bounded fresh regional stockpile");
+            author(f,locker);author(f,station);
+            for(var cell:cells){h.assertTrue(ModernFacilityTemplates.block(remote,cell.getX(),cell.getY(),cell.getZ()).is(Blocks.STONE),"Original finite stone cell");f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);}
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);var point=MunicipalOreYard.furnace(f.source);
+            var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing employee");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);var cell=cells.getFirst();
+            f.level.setBlock(cell,Blocks.STONE.defaultBlockState(),18);attendRegionalPoint(f,body,cell);
+            stock.setItem(0,new ItemStack(Items.IRON_PICKAXE));
+            var supply=Class.forName("com.huntersandgates.citylife.MunicipalRegionalStoneSupply");
+            var task=supply.getDeclaredMethod("task",net.minecraft.server.level.ServerLevel.class,InfrastructurePlan.Facility.class,List.class);task.setAccessible(true);
+            var raw=Class.forName("com.huntersandgates.citylife.MunicipalRawSupply");
+            var snapshot=raw.getDeclaredMethod("snapshot",BarrelBlockEntity.class);snapshot.setAccessible(true);
+            h.assertTrue(task.invoke(null,f.level,remote,snapshot.invoke(null,stock))==null,"One stone cannot authorize speculative incomplete furnace mining");
+            stock.setItem(1,new ItemStack(Items.COBBLESTONE,7));
+            var named=new ItemStack(Items.IRON_PICKAXE);named.set(DataComponents.CUSTOM_NAME,Component.literal("Foreign tool"));stock.setItem(0,named);
+            h.assertTrue(task.invoke(null,f.level,remote,snapshot.invoke(null,stock))==null,"Modified tool is refused");
+            stock.setItem(0,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(cell.equals(task.invoke(null,f.level,remote,snapshot.invoke(null,stock))),"Complete remaining native shortage admits exactly one original stone");
+            CityReconstruction.observe(f.level,List.of(cell,cell));
+            h.assertTrue(f.state.repairs().size()==1&&!job.complete(),"Stockpile stone is never reconstructable building material");
+            long now=f.level.getGameTime();
+            for(int n=0;n<80;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(f.level.getGameTime()==now&&f.level.getBlockState(cell).is(Blocks.STONE)
+                    &&stock.getItem(0).getDamageValue()==0&&count(stock,Items.COBBLESTONE)==7
+                    &&count(stock,Items.FURNACE)==0&&accounts(f).equals(before)&&f.state.parcels().isEmpty(),
+                    "Same-tick calls cannot extract stone, wear tools, make hardware or pay freight");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalFurnaceRecipeRequiresVersionedIntactNativeStation(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true);
                 var seller=TestHunters.unawakened(h)){

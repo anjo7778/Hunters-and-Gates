@@ -45,7 +45,8 @@ public final class CityReconstruction {
             if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);if(facility==null)continue;
             // Finite public ore is stock, never a repairable construction asset.
-            if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)continue;
+            if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null
+                    ||com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cell(facility,pos))continue;
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
             BlockState previous=level.getBlockState(pos);

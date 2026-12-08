@@ -1164,7 +1164,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld());MunicipalTimberSupply.stopped(server.overworld()); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld());MunicipalTimberSupply.stopped(server.overworld());MunicipalRegionalStoneSupply.stopped(server.overworld()); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

@@ -84,7 +84,7 @@ final class MunicipalRawSupply {
             barrel.setItem(i,after.get(i).copy());
         barrel.setChanged();
     }
-    private static int toolSlot(List<ItemStack> stock){
+    static int toolSlot(List<ItemStack> stock){
         for(int i=0;i<stock.size();i++){
             var tool=stock.get(i);
             if(!tool.is(Items.IRON_PICKAXE)||tool.getCount()!=1||tool.getDamageValue()<0||tool.getDamageValue()>=tool.getMaxDamage())continue;

@@ -115,7 +115,17 @@ public final class CityLifeEvents {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var city=CityLifeService.state(level.getServer());
         if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
-            event.setCanceled(true);player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);return;
+            event.setCanceled(true);
+            var source=plan.repairSupplier().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
+            if(source!=null&&source.municipalWorkshopAssetRepair()&&city!=null
+                    &&MunicipalWorkshopAssets.terminalRecoveryDemand(level,city,source)){
+                if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()
+                        &&player.getMainHandItem().is(net.minecraft.world.item.Items.LECTERN)){
+                    var result=MunicipalSupplyIntake.recoverTerminalStock(player,source.id());
+                    player.displayClientMessage(Component.literal(result.message()),true);
+                }else player.displayClientMessage(Component.literal("Terminal damaged: crouch-use this stock barrel with one plain lectern to sell a needed replacement for 12 gold."),true);
+            }else player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);
+            return;
         }
         if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
                 &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))

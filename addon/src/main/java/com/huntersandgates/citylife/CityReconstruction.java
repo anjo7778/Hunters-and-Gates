@@ -28,6 +28,17 @@ public final class CityReconstruction {
         MunicipalPowerService.invalidateThreatened(level,state,plan,threatened);
         MunicipalWaterService.invalidateThreatened(level,state,plan,threatened);
         if(state.repairs.size()>=256)return;
+        // Repeated or overlapping native incident observations share the original
+        // unpaid repair claim. A completed prefix or paid-ahead physical support
+        // may be damaged again and must remain eligible for a distinct new job.
+        Map<String,java.util.Set<Position>> outstanding=new LinkedHashMap<>();
+        for(RepairJob existing:state.repairs.values()){
+            if(existing.work!=RepairWork.RESTORE_BLOCK||existing.complete())continue;
+            var claims=outstanding.computeIfAbsent(existing.facility,ignored->new java.util.HashSet<>());
+            for(int index=existing.cursor;index<existing.blocks.size();index++){
+                if(!existing.paidAhead.contains(index))claims.add(existing.blocks.get(index).position());
+            }
+        }
         Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0;
         for(BlockPos pos:threatened){
             if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;
@@ -42,8 +53,10 @@ public final class CityReconstruction {
             var structural=MunicipalRepairSupply.structuralCell(facility,pos);
             // Do not turn an unrelated replacement into a template repair order.
             if(structural!=null&&!previous.is(structural))continue;
+            Position position=new Position(pos.getX(),pos.getY(),pos.getZ());
+            if(outstanding.getOrDefault(facility.id(),java.util.Set.of()).contains(position))continue;
             var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());if(blocks.size()>=128)continue;
-            Position position=new Position(pos.getX(),pos.getY(),pos.getZ());if(blocks.stream().anyMatch(b->b.position().equals(position)))continue;
+            if(blocks.stream().anyMatch(b->b.position().equals(position)))continue;
             Map<String,String> properties=new java.util.TreeMap<>();previous.getValues().forEach((key,value)->properties.put(key.getName(),propertyValue(key,value)));
             blocks.add(new RepairBlock(position,BuiltInRegistries.BLOCK.getKey(previous.getBlock()).toString(),properties));
         }

@@ -378,3 +378,13 @@ The fixture calls the production offer directly to isolate its state effects;
 the native movement tick subsequently exercises the original movement owner.
 Actual geometry availability, compilation and runtime verification remain
 pending.
+
+The independent receipt verifier is available at
+`python tools/verify_monarch_void_pursuit.py addon/build/gametest-monarch-npc-void-pursuit`
+from the repository root. It requires the exact single native GameTest,
+canonical distinct native identities, the current fresh-world marker, scope
+limitations, and matching source/class inventory hashes. Seven standalone
+Python tests passed against synthetic evidence (including invalid, stale and
+tampered receipts); these are verifier tests, not Minecraft execution.
+The dedicated branch-only workflow runs this probe and preserves bounded
+diagnostic evidence without opening the full pull-request integration matrix.

@@ -175,6 +175,8 @@ final class MunicipalRepairProduction {
         PLANKS("oak_planks",Items.OAK_PLANKS,4,1,1,Items.OAK_LOG,null,"#"),
         SLABS("oak_slab",Items.OAK_SLAB,6,3,1,Items.OAK_PLANKS,null,"###"),
         SHELF("bookshelf",Items.BOOKSHELF,1,3,3,Items.OAK_PLANKS,Items.BOOK,"###+++###"),
+        PAPER("paper",Items.PAPER,3,3,1,Items.SUGAR_CANE,null,"###"),
+        BOOK("book",Items.BOOK,1,2,2,Items.PAPER,Items.LEATHER,"###+"),
         LECTERN("lectern",Items.LECTERN,1,3,3,Items.OAK_SLAB,Items.BOOKSHELF,"###.+..#."),
         BARREL("barrel",Items.BARREL,1,3,3,Items.OAK_PLANKS,Items.OAK_SLAB,"#+##.##+#"),
         STICKS("stick",Items.STICK,4,1,2,Items.OAK_PLANKS,null,"##"),
@@ -223,15 +225,24 @@ final class MunicipalRepairProduction {
         return after==null?null:new Batch(barrel,before,after);
     }
     private static List<ItemStack> terminalFirstBatch(ServerLevel level,List<ItemStack> before){
+        return terminalFirstBatch(level,before,false);
+    }
+    /** Regional work alone can extend the original lectern plan through
+     * native paper and book recipes. The local workshop stays unchanged. */
+    private static List<ItemStack> terminalFirstBatch(ServerLevel level,List<ItemStack> before,boolean books){
         if(MunicipalRawSupply.count(before,Items.LECTERN)>0)return null;
         List<ItemStack> current=before,first=null;
-        for(int step=0;step<6;step++){
+        // Three log batches, a slab batch, three paper and three book
+        // batches, one bookshelf and one lectern: at most twelve batches.
+        for(int step=0;step<(books?12:6);step++){
             HardwareRecipe next;
             if(MunicipalRawSupply.count(current,Items.OAK_SLAB)<4)
                 next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=3?HardwareRecipe.SLABS:HardwareRecipe.PLANKS;
             else if(MunicipalRawSupply.count(current,Items.BOOKSHELF)<1){
-                if(MunicipalRawSupply.count(current,Items.BOOK)<3)return null;
-                next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=6?HardwareRecipe.SHELF:HardwareRecipe.PLANKS;
+                if(MunicipalRawSupply.count(current,Items.BOOK)<3){
+                    if(!books||MunicipalRawSupply.count(current,Items.LEATHER)<1)return null;
+                    next=MunicipalRawSupply.count(current,Items.PAPER)>=3?HardwareRecipe.BOOK:HardwareRecipe.PAPER;
+                }else next=MunicipalRawSupply.count(current,Items.OAK_PLANKS)>=6?HardwareRecipe.SHELF:HardwareRecipe.PLANKS;
             }else next=HardwareRecipe.LECTERN;
             var after=mixedBatch(level,current,next);
             if(after==null)return null;
@@ -316,8 +327,43 @@ final class MunicipalRepairProduction {
         if(!level.getServer().isSameThread()||before.size()!=27||MunicipalRawSupply.count(before,type)>0)return null;
         if(type==Items.CRAFTING_TABLE)return handBenchFirstBatch(level,before);
         if(type==Items.FURNACE)return singleRecipeBatch(level,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,before,false);
-        if(type==Items.LECTERN)return terminalFirstBatch(level,before);
+        if(type==Items.LECTERN)return terminalFirstBatch(level,before,true);
         return null;
+    }
+
+    /** Staged voluntary book ingredients solve a bootstrap deadlock when
+     * a real regional locker starts empty. Only the exact shortfall for
+     * ONE current lectern is eligible. A detached proof may simulate other
+     * missing paper, leather and up to three logs; it is not live supply.
+     * Manufacturing itself still requires all actual ingredients. */
+    static int regionalBookContributionNeed(ServerLevel level,List<ItemStack> before,Item offered){
+        if(!level.getServer().isSameThread()||before.size()!=27
+                ||offered!=Items.SUGAR_CANE&&offered!=Items.PAPER&&offered!=Items.LEATHER
+                ||MunicipalRawSupply.count(before,Items.LECTERN)>0
+                ||MunicipalRawSupply.count(before,Items.BOOKSHELF)>0
+                ||terminalFirstBatch(level,before,true)!=null)return 0;
+        int books=Math.max(0,3-MunicipalRawSupply.count(before,Items.BOOK));
+        if(books==0)return 0;
+        int paperGap=Math.max(0,3*books-MunicipalRawSupply.count(before,Items.PAPER));
+        int cane=MunicipalRawSupply.count(before,Items.SUGAR_CANE);
+        int needed=offered==Items.LEATHER?Math.max(0,books-MunicipalRawSupply.count(before,Items.LEATHER)):
+                offered==Items.PAPER?Math.max(0,paperGap-3*(cane/3)):
+                        Math.max(0,3*((paperGap+2)/3)-cane);
+        if(needed<=0||needed>(offered==Items.LEATHER?3:9))return 0;
+        var projected=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(projected,new ItemStack(offered,needed)))return 0;
+        // Only feasibility: no hypothetical material is ever committed.
+        int missingLeather=Math.max(0,books-MunicipalRawSupply.count(projected,Items.LEATHER));
+        int missingPaper=Math.max(0,3*books-MunicipalRawSupply.count(projected,Items.PAPER)
+                -3*(MunicipalRawSupply.count(projected,Items.SUGAR_CANE)/3));
+        if(missingLeather>0&&!MunicipalRawSupply.insert(projected,new ItemStack(Items.LEATHER,missingLeather))
+                ||missingPaper>0&&!MunicipalRawSupply.insert(projected,new ItemStack(Items.PAPER,missingPaper)))return 0;
+        for(int logs=0;logs<=3;logs++){
+            var complete=new ArrayList<>(projected);
+            if(logs>0&&!MunicipalRawSupply.insert(complete,new ItemStack(Items.OAK_LOG,logs)))continue;
+            if(terminalFirstBatch(level,complete,true)!=null)return needed;
+        }
+        return 0;
     }
 
     /** Only current missing original workshop hardware may be produced.

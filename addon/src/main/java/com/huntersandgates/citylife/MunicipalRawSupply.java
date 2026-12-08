@@ -120,15 +120,18 @@ final class MunicipalRawSupply {
         return level.getBlockEntity(pos) instanceof FurnaceBlockEntity f&&!f.isRemoved()?f:null;
     }
     private static Item ingot(Item raw){return raw==Items.RAW_IRON?Items.IRON_INGOT:raw==Items.RAW_COPPER?Items.COPPER_INGOT:Items.AIR;}
-    private static boolean recipe(ServerLevel level,Item raw){
+    private static boolean recipe(ServerLevel level,Item raw){return recipeTicks(level,raw)>0;}
+    /** Shared exact native smelting recipe admission. No cook time is set
+     * by this helper; the original furnace alone advances its own process. */
+    static int recipeTicks(ServerLevel level,Item raw){
         Item result=ingot(raw);
-        if(result==Items.AIR)return false;
+        if(result==Items.AIR)return 0;
         var input=new SingleRecipeInput(new ItemStack(raw));
         var holder=level.getServer().getRecipeManager().getRecipeFor(RecipeType.SMELTING,input,level).orElse(null);
-        if(holder==null)return false;
+        if(holder==null)return 0;
         var r=holder.value();var output=r.assemble(input,level.registryAccess());
         return r.matches(input,level)&&ItemStack.matches(output,new ItemStack(result))
-                &&r.getCookingTime()>0&&r.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty);
+                &&r.getCookingTime()>0&&r.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty)?r.getCookingTime():0;
     }
     private static boolean safeMachine(ServerLevel level,FurnaceBlockEntity f){
         var input=f.getItem(0);var fuel=f.getItem(1);var output=f.getItem(2);

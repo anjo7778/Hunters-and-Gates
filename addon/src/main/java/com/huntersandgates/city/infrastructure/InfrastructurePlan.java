@@ -37,6 +37,7 @@ public final class InfrastructurePlan {
     public static final String REGIONAL_MANUFACTURING_TEMPLATE_POLICY="modern_furnished_v8_regional_manufacturing";
     public static final String REGIONAL_EXTRACTION_TEMPLATE_POLICY="modern_furnished_v9_regional_extraction";
     public static final String REGIONAL_FORESTRY_TEMPLATE_POLICY="modern_furnished_v10_regional_forestry";
+    public static final String REGIONAL_SMELTING_TEMPLATE_POLICY="modern_furnished_v11_regional_smelting";
     public static final int MAX_REGIONAL_RECOVERY_DONORS=3;
     private static String utilityLineage(String policy){
         return switch(policy){
@@ -82,7 +83,8 @@ public final class InfrastructurePlan {
                         ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REGIONAL_RECOVERY_TEMPLATE_POLICY.equals(templateId)||REGIONAL_MANUFACTURING_TEMPLATE_POLICY.equals(templateId)
-                        ||REGIONAL_EXTRACTION_TEMPLATE_POLICY.equals(templateId)||REGIONAL_FORESTRY_TEMPLATE_POLICY.equals(templateId))
+                        ||REGIONAL_EXTRACTION_TEMPLATE_POLICY.equals(templateId)||REGIONAL_FORESTRY_TEMPLATE_POLICY.equals(templateId)
+                        ||REGIONAL_SMELTING_TEMPLATE_POLICY.equals(templateId))
                         &&kind==FacilityKind.GOVERNMENT&&id.endsWith("/0")
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||timberPolicy(templateId)&&kind==FacilityKind.SUPERMARKET
@@ -117,7 +119,8 @@ public final class InfrastructurePlan {
         public boolean regionalRecoveryDonor(){return REGIONAL_RECOVERY_TEMPLATE_POLICY.equals(templateId)||regionalManufacturing();}
         public boolean regionalManufacturing(){return REGIONAL_MANUFACTURING_TEMPLATE_POLICY.equals(templateId)||regionalExtraction();}
         public boolean regionalExtraction(){return REGIONAL_EXTRACTION_TEMPLATE_POLICY.equals(templateId)||regionalForestry();}
-        public boolean regionalForestry(){return REGIONAL_FORESTRY_TEMPLATE_POLICY.equals(templateId);}
+        public boolean regionalForestry(){return REGIONAL_FORESTRY_TEMPLATE_POLICY.equals(templateId)||regionalSmelting();}
+        public boolean regionalSmelting(){return REGIONAL_SMELTING_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -321,6 +324,7 @@ public final class InfrastructurePlan {
     public InfrastructurePlan withRegionalRecoveryManufacturing(){return withRegionalRecoveryDonors(REGIONAL_MANUFACTURING_TEMPLATE_POLICY);}
     public InfrastructurePlan withRegionalRecoveryExtraction(){return withRegionalRecoveryDonors(REGIONAL_EXTRACTION_TEMPLATE_POLICY);}
     public InfrastructurePlan withRegionalRecoveryForestry(){return withRegionalRecoveryDonors(REGIONAL_FORESTRY_TEMPLATE_POLICY);}
+    public InfrastructurePlan withRegionalRecoverySmelting(){return withRegionalRecoveryDonors(REGIONAL_SMELTING_TEMPLATE_POLICY);}
     private InfrastructurePlan withRegionalRecoveryDonors(String policy){
         if(repairSupplier==null||!repairSupplier.municipalWorkshopAssetRepair()||!regionalRecoveryDonors.isEmpty())return this;
         var selected=facilities.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&f.id().endsWith("/0")

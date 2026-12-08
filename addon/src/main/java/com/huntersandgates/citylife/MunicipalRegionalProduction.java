@@ -70,6 +70,8 @@ public final class MunicipalRegionalProduction {
 
     /** Only the minimum final missing input for a complete bounded native path. */
     private static int contributionLimit(Item type,Item input){
+        if(input==Items.RAW_IRON)return 3;
+        if(input==Items.COAL)return 1;
         if(type==Items.CRAFTING_TABLE)return input==Items.OAK_LOG?1:input==Items.OAK_PLANKS?4:0;
         if(type==Items.FURNACE)return input==Items.COBBLESTONE?8:input==Items.IRON_INGOT?3:
                 input==Items.STICK||input==Items.OAK_PLANKS?2:input==Items.OAK_LOG?1:0;
@@ -122,6 +124,9 @@ public final class MunicipalRegionalProduction {
                         &&MunicipalRegionalStoneSupply.task(level,f,before)==null
                         &&MunicipalRegionalStoneSupply.replacementBatch(level,f,before)==null)
                     finishes=MunicipalRegionalStoneSupply.replacementBatch(level,f,prospective)!=null;
+                if(!finishes&&(held.getItem()==Items.RAW_IRON||held.getItem()==Items.COAL)
+                        &&MunicipalRegionalIronSupply.plan(level,f,before,type)==null)
+                    finishes=MunicipalRegionalIronSupply.plan(level,f,prospective,type)!=null;
                 if(!finishes)continue;
                 var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
                 if(receiving==null)continue;
@@ -157,8 +162,9 @@ public final class MunicipalRegionalProduction {
             if(after==null&&mining==null&&type==Items.FURNACE)
                 after=MunicipalRegionalStoneSupply.replacementBatch(level,f,before);
             var timber=after==null&&mining==null?MunicipalTimberSupply.regionalTask(level,state,f,barrel,type):null;
-            if(after==null&&mining==null&&timber==null)continue;
-            var target=timber!=null?timber.position():mining==null?point:mining;
+            var iron=after==null&&mining==null&&timber==null?MunicipalRegionalIronSupply.plan(level,f,before,type):null;
+            if(after==null&&mining==null&&timber==null&&(iron==null||!iron.actionable()))continue;
+            var target=iron!=null?iron.position():timber!=null?timber.position():mining==null?point:mining;
             var company=state.business(f.id());
             if(company==null)continue;
             for(var id:company.employees){
@@ -169,6 +175,11 @@ public final class MunicipalRegionalProduction {
                         ||body.isOnFire()||body.isInWater())continue;
                 if(MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
                         ||!point.equals(workpoint(level,f,type))||!MunicipalRawSupply.unchanged(barrel,before))continue;
+                if(iron!=null){
+                    MunicipalRegionalStoneSupply.stopped(level);MunicipalTimberSupply.stopRegional(level);
+                    MunicipalRegionalIronSupply.work(level,state,currentDemand(level,state,plan,type),f,person,body,barrel,type,iron);
+                    return;
+                }
                 if(timber!=null){
                     MunicipalRegionalStoneSupply.stopped(level);
                     MunicipalTimberSupply.regionalWork(level,state,currentDemand(level,state,plan,type),f,person,barrel,type);
@@ -215,6 +226,8 @@ public final class MunicipalRegionalProduction {
                 return CityRepairCrew.navigate(level,person,body,f,point);
             var timber=MunicipalTimberSupply.regionalTask(level,state,f,barrel,type);
             if(timber!=null)return CityRepairCrew.navigate(level,person,body,f,timber.position());
+            var iron=MunicipalRegionalIronSupply.plan(level,f,before,type);
+            if(iron!=null&&iron.actionable())return CityRepairCrew.navigate(level,person,body,f,iron.position());
         }
         return false;
     }

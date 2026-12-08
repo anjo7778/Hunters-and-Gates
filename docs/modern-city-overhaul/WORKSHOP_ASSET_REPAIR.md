@@ -1281,3 +1281,39 @@ Native compilation, execution, positive elapsed work and actual intercity
 freight remain pending. Regional iron production and sustained raw supply
 remain incomplete. Main, old branches, active pack, existing saves, Studio
 and previous automatic jobs remain unchanged.
+
+## Regional finite native iron smelting
+
+Stacked on exact #310 head `4c63e74ab345b18f2f05a6133f33b041c678eddd`. Fresh v11 regional government
+reserves add one original native furnace in the existing footprint. Older
+v7–v10 plans are not upgraded. The original fresh locker writer commissions
+three raw iron and one coal once, enough for the initial native tool recipe
+under ordinary Minecraft fuel rules. This is finite initial raw stock, not
+an ore mine, recurring replenishment, or a generated iron ingot.
+Only current missing supported hardware with a complete downstream mining
+pickaxe or forestry axe path may request the exact missing ingots. Existing
+finished hardware, complete recipes and feasible tools/work win. The
+shared native recipe admission checks the actual smelting result; a bound
+of 400 native cook ticks per raw iron keeps the single ordinary coal charge
+scoped. The runtime furnace, not the planner, owns burn and cook progression.
+Actual eligible regional clerk attendance transfers real raw iron/fuel into
+the original intact plain furnace one item at a time and collects actual
+output only after it exists. No injected cook progress, new worker, wallet,
+fee, forced chunk or hidden inventory. Foreign furnace metadata/contents
+are refused, and ordinary public UI access is blocked at its exact cell.
+Voluntary raw iron/coal contributions are only accepted as the minimum
+last input completing the finite downstream path. A vanished demand leaves
+already loaded material/output in native custody for later eligible work.
+The receiving-slot transaction can refund only an unchanged original owner
+and destination; arbitrary callbacks and cross-file crashes remain
+unqualified. Hoppers and external automation are not a new security proof.
+One additive endpoint case checks incomplete downstream stock, destroyed
+station, exact fuel contribution, remote worker, foreign recipe refusal,
+real furnace custody and same-tick no-ingot control. It does not assert
+positive elapsed smelting or physical intercity travel. The 45 prior cases
+are retained; 46 cases in twelve optional shards. Java compile, native
+execution and updated Python tests remain pending. Ore extraction, tool
+bootstrap after all initial materials are exhausted, positive elapsed
+smelting, sustained iron/fuel production and full integration are incomplete.
+No main, earlier branch, active pack, Test Studio, existing world or original
+automatic workflow change.

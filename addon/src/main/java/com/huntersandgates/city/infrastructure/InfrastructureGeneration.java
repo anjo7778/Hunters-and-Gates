@@ -78,6 +78,12 @@ public final class InfrastructureGeneration {
                                 reserve.setItem(4,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE));
                                 reserve.setItem(5,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_SAPLING));
                             }
+                            // One finite commissioning charge for one replacement
+                            // tool. Native furnace processing still owns all ingots.
+                            if(f.regionalSmelting()){
+                                reserve.setItem(6,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON,3));
+                                reserve.setItem(7,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL));
+                            }
                         }
                         chunk.setBlockEntity(blockEntity);
                     }

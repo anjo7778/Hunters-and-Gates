@@ -1,12 +1,14 @@
 """Synthetic validator inputs only; these tests never supply native earning evidence."""
 from pathlib import Path
 import sys
+import json
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from uuid import UUID
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_monarch_npc_authority import TEST,verify_receipt,verify_save
+from verify_monarch_npc_authority import TEST,verify_receipt,verify_save,verify_brood_damage
 from verify_monarch_authority_expedition import Nbt,derived
 
 
@@ -122,6 +124,31 @@ def native_model():
                    transactions=compound_list([consumed]),progress=compound_list([progress]),
                    fragments=compound_list([dict(id=uuid_tag(row['fragment']),consumed=Nbt(1,1))]))
     return row,authority
+
+
+class PairedBroodObservationTests(unittest.TestCase):
+    def observation(self):
+        outcome=model()['ordered_prefix']['ordered_paid_outcomes'][1]
+        return outcome,dict(pulse_path='summon',phase='damage_post_before_status',world_tick=outcome['outcome_tick'],
+            target=outcome['target'],actual_hostile=True,matches_colony_target=True,paired_incoming_snapshot=True,
+            observed_health_absorption_delta=2.5,source_candidates=[dict(native_cast=outcome['native_cast'],paid_receipt_present=True)])
+    def check(self,outcome,observation):
+        with TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'logs').mkdir()
+            (root/'logs/latest.log').write_text('HG_MONARCH_NPC_PLAGUE_PULSE '+json.dumps(observation)+'\n',encoding='utf-8')
+            return verify_brood_damage(root,outcome)
+    def test_accepts_matching_synthetic_paired_delta(self):self.assertEqual(self.check(*self.observation()),2.5)
+    def test_rejects_nominal_damage_without_a_paired_actual_delta(self):
+        for key,value in (('observed_health_absorption_delta',0),('observed_health_absorption_delta',float('nan')),
+                          ('paired_incoming_snapshot',False),('actual_hostile',False),('matches_colony_target',False),
+                          ('target',ident(99)),('world_tick',999),('phase','incoming')):
+            with self.subTest(key=key,value=value):
+                outcome,row=self.observation();row[key]=value;row['original_damage']=999
+                with self.assertRaises(ValueError):self.check(outcome,row)
+    def test_rejects_another_cast_or_unpaid_source(self):
+        for key,value in (('native_cast',ident(99)),('paid_receipt_present',False)):
+            outcome,row=self.observation();row['source_candidates'][0][key]=value
+            with self.assertRaises(ValueError):self.check(outcome,row)
 
 
 class NativeSavedAwardTests(unittest.TestCase):

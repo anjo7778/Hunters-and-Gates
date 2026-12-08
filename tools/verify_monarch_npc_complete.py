@@ -5,7 +5,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 from verify_monarch_void_pursuit import bounded,document,identity,require
 from verify_monarch_authority_expedition import read_nbt,field,rows,uid,fact,derived,verify_manifest
-from verify_monarch_npc_authority import verify_receipt,verify_save
+from verify_monarch_npc_authority import verify_receipt,verify_save,verify_brood_damage
 
 TEST='huntersgates:monarch_npc_plague_native_complete_journey'
 WORLD='gametest-monarch-npc-plague-complete'
@@ -142,18 +142,24 @@ def saved_journey(row,first_raw,final_raw,outcomes):
 def verify(directory,repository,source):
     marker=identity(bounded(directory/'fresh-world.marker',128).decode().strip())
     report=ET.fromstring(bounded(directory/'gametest-results.xml',2*1024*1024));cases=list(report.iter('testcase'))
-    require(len(cases)==1 and cases[0].get('name')==TEST and not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled')),
+    require(len(cases)==1 and cases[0].get('name')==TEST and cases[0].get('status','run') in ('run','pass','passed')
+            and not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled')),
             'The exact native Complete journey did not pass')
+    for suite in report.iter('testsuite'):
+        require(all(suite.get(k,'0')=='0' for k in ('failures','errors','skipped','disabled')),'Native journey suite reports failure or skip')
     row=document(directory/EVIDENCE,2*1024*1024);outcomes=receipt(row,marker,source)
     continuations=saved_journey(row,bounded(directory/'npc-plague-after-partial-world-policy.dat',8*1024*1024),
                                bounded(directory/'npc-plague-after-complete-world-policy.dat',8*1024*1024),outcomes)
+    first_damage=verify_brood_damage(directory,row['first_partial_award']['ordered_prefix']['ordered_paid_outcomes'][1])
+    second_damage=verify_brood_damage(directory,outcomes[2])
     provenance=verify_manifest(directory,marker,repository,manifest_name=MANIFEST,
         additional_sources=('addon/src/main/java/com/huntersandgates/equipment/NativeDungeonFootprint.java',),
         additional_test_classes=('NativeSocietyMonarchNpcTrialPrefixGameTests$PlagueAuthorityFixture.class',
                                  'NativeSocietyMonarchNpcTrialPrefixGameTests$PlagueCompleteFixture.class'))
     return dict(status='pass',scope='native_npc_plague_two_earned_stages',source_commit=source,fresh_world_run=marker,
                 partial_earned=True,complete_earned=True,actual_original_instances=2,original_fragment_consumptions=1,
-                second_paid_continuations=continuations,source_manifest=provenance,difficulty_acceptance=False,autonomous_navigation=False)
+                second_paid_continuations=continuations,actual_partial_brood_damage=first_damage,actual_complete_brood_damage=second_damage,
+                source_manifest=provenance,difficulty_acceptance=False,autonomous_navigation=False)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('directory',type=Path);p.add_argument('--source',required=True)

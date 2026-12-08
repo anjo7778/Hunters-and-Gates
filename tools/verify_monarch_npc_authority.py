@@ -171,6 +171,22 @@ def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> int:
     return continuations
 
 
+def verify_brood_damage(directory: Path, outcome: dict) -> float:
+    hits=[]
+    for line in bounded(directory/'logs/latest.log',32*1024*1024).decode('utf-8',errors='replace').splitlines():
+        if 'HG_MONARCH_NPC_PLAGUE_PULSE ' not in line:continue
+        hit=json.loads(line.split('HG_MONARCH_NPC_PLAGUE_PULSE ',1)[1])
+        delta=hit.get('observed_health_absorption_delta')
+        if (hit.get('pulse_path')=='summon' and hit.get('phase')=='damage_post_before_status'
+                and hit.get('world_tick')==outcome['outcome_tick'] and hit.get('target')==outcome['target']
+                and hit.get('actual_hostile') is True and hit.get('matches_colony_target') is True
+                and hit.get('paired_incoming_snapshot') is True and type(delta) in (int,float) and math.isfinite(delta) and delta>=1
+                and any(s.get('native_cast')==outcome['native_cast'] and s.get('paid_receipt_present') is True
+                        for s in hit.get('source_candidates',[]))):hits.append(hit)
+    require(bool(hits),'Missing independently paired actual Brood damage from its original paid source')
+    return hits[0]['observed_health_absorption_delta']
+
+
 def verify(directory: Path, repository: Path, source: str) -> dict:
     marker=identity(bounded(directory/'fresh-world.marker',128).decode().strip())
     report=ET.fromstring(bounded(directory/'gametest-results.xml',2*1024*1024))
@@ -187,24 +203,14 @@ def verify(directory: Path, repository: Path, source: str) -> dict:
     saved=directory/'world/data/huntersgates_world_powers.dat'
     if not saved.is_file():saved=directory/'huntersgates_world_powers.dat'
     continuations=verify_save(row,bounded(saved,8*1024*1024),outcomes)
-    hits=[]
-    for line in bounded(directory/'logs/latest.log',32*1024*1024).decode('utf-8',errors='replace').splitlines():
-        if 'HG_MONARCH_NPC_PLAGUE_PULSE ' not in line:continue
-        hit=json.loads(line.split('HG_MONARCH_NPC_PLAGUE_PULSE ',1)[1])
-        if (hit.get('pulse_path')=='summon' and hit.get('phase')=='damage_post_before_status'
-                and hit.get('world_tick')==outcomes[1]['outcome_tick'] and hit.get('target')==outcomes[1]['target']
-                and hit.get('actual_hostile') is True and hit.get('matches_colony_target') is True
-                and hit.get('paired_incoming_snapshot') is True and hit.get('observed_health_absorption_delta',0)>=1
-                and any(s.get('native_cast')==outcomes[1]['native_cast'] and s.get('paid_receipt_present') is True
-                        for s in hit.get('source_candidates',[]))):hits.append(hit)
-    require(bool(hits),'Missing independently paired actual Brood damage from its original paid source')
+    actual_brood_damage=verify_brood_damage(directory,outcomes[1])
     provenance=verify_manifest(directory,marker,repository,manifest_name=MANIFEST,
             additional_sources=('addon/src/main/java/com/huntersandgates/equipment/NativeDungeonFootprint.java',),
             additional_test_classes=('NativeSocietyMonarchNpcTrialPrefixGameTests$PlagueAuthorityFixture.class',))
     result=dict(status='pass',scope='native_npc_partial_authority_with_saved_proof',source_commit=source,
             fresh_world_run=marker,attempt=row['attempt'],partial_earned=True,complete_earned=False,
             verified_paid_hostile_continuations=continuations,
-            ordered_paid_outcomes=outcomes,actual_brood_damage=hits[0]['observed_health_absorption_delta'],source_manifest=provenance)
+            ordered_paid_outcomes=outcomes,actual_brood_damage=actual_brood_damage,source_manifest=provenance)
     return result
 
 

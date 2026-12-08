@@ -1100,3 +1100,38 @@ Native compile, execution and updated Python contract tests are pending.
 Multi-city cohorts, regional donor enrollment, cross-city journeys and
 stranded recovery at nonmunicipal tow terminals remain incomplete. Main,
 previous branches, Test Studio, active pack and existing saves unchanged.
+
+## Fresh-only regional public reserve enrollment
+
+Stacked on exact #303 head `cfba35a55d58faedddd8e47156e4b3bfa8bd6afc`. The original utility and workshop
+cohort stays single-city; a new independent government reserve template
+may enroll at most three existing government buildings in distinct other
+cities of the same country. Deterministic selection, exact saved template,
+geometry and fingerprint own enrollment. No new land, utility cohort,
+repair supplier, worker or inventory retrofit. Earlier plans retain their
+original template policies on reopen. Each enrolled native locker receives
+one ordinary crafting table, furnace and lectern only in the original
+guarded fresh chunk writer; the finite commissioning stock is a new design
+choice, not autonomous material manufacture or a recurring refill. The
+locker is managed with the original public property and metadata checks.
+
+The existing public freight owner searches original local stock first,
+then the bounded regional sites. Only enrolled same-country origins and
+actual ordinary loaded stock can dispatch a current workshop hardware need
+on a READY direct route. The original treasury, fare cap and reserve,
+parcel custody, native unloading and cancellation remain in charge. Returned
+regional cargo can settle at its actual eligible enrolled terminal, not a
+remote arbitrary locker. The codec permits cross-city public cargo only
+from government properties; exact regional enrollment is validated live
+against the frozen plan. Older binaries do not recognize the new template
+or cross-city cargo policy. Nonmunicipal tow terminals still hold cargo.
+
+One new native endpoint fixture declares a distinct regional city and
+actual ordinary stock, checks independent utility policy, locked-source
+refusal, real fare and exact item custody, codec, scheduler arrival and
+original paid reconstruction after reload. It does not verify the actual
+fresh-chunk commissioning writer, actual intercity drive, natural sourcing,
+restart, or full-pack integration. All 38 prior cases retained, now 39 in
+ten shards. Java compile, native execution and updated Python tests remain
+pending. No existing automatic workflow, main, active pack, Test Studio or
+existing player save changes.

@@ -283,7 +283,7 @@ public final class TransportService {
         var from=plan==null?null:plan.facility(origin).orElse(null);
         var to=plan==null?null:plan.repairSupplier().orElse(null);
         if(city==null||from==null||to==null||!to.id().equals(destination)||!to.municipalWorkshopAssetRepair()
-                ||!from.municipalMaterialRepairPilot()||!from.site().equals(to.site())||to.countryId()!=country
+                ||!plan.municipalFreightOrigin(from)||to.countryId()!=country
                 ||!java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(from.kind().name())
                 ||!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination))
             return fail("Original public municipal freight endpoints are unavailable.");

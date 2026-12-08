@@ -98,7 +98,7 @@ public final class MunicipalRepairSupply {
     static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var property=state.property(f.id());
-        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier())
+        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier()||plan.municipalFreightOrigin(f)&&f.regionalRecoveryDonor())
                 ||plan.facility(f.id()).filter(f::equals).isEmpty()||!InfrastructureServer.isReady(level,f.id())
                 ||property==null||!property.owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))
                 ||property.country()!=f.countryId()||property.city()!=f.cityId()||!property.kind().equals(f.kind().name())

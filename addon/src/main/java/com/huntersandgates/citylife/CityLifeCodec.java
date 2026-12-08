@@ -402,7 +402,7 @@ public final class CityLifeCodec {
                 ||parcel.municipalPublicSupply()&&(!RepairMaterialPolicy.reserveDonorKind(s.property(parcel.origin).kind)
                 ||!s.property(parcel.destination).kind.equals("WORKSHOP")
                 ||s.property(parcel.origin).country!=s.property(parcel.destination).country
-                ||s.property(parcel.origin).city!=s.property(parcel.destination).city
+                ||s.property(parcel.origin).city!=s.property(parcel.destination).city&&!s.property(parcel.origin).kind.equals("GOVERNMENT")
                 ||!parcel.sender.equals(new UUID(0,s.property(parcel.origin).country+1L))))throw invalid();
         Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
         for(HunterJourney journey:s.hunterJourneys.values()){

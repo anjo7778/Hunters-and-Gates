@@ -33,6 +33,8 @@ public final class InfrastructurePlan {
     public static final String TIMBER_STRUCTURAL_TEMPLATE_POLICY="modern_furnished_v6_structural_timber";
     public static final String TIMBER_DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v6_development_timber";
     public static final String TIMBER_HOUSING_TEMPLATE_POLICY="modern_furnished_v6_housing_timber";
+    public static final String REGIONAL_RECOVERY_TEMPLATE_POLICY="modern_furnished_v7_regional_reserve";
+    public static final int MAX_REGIONAL_RECOVERY_DONORS=3;
     private static String utilityLineage(String policy){
         return switch(policy){
             case TIMBER_STRUCTURAL_TEMPLATE_POLICY->STRUCTURAL_REPAIR_TEMPLATE_POLICY;
@@ -76,6 +78,8 @@ public final class InfrastructurePlan {
                         ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
                         ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||DEVELOPMENT_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||REGIONAL_RECOVERY_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.GOVERNMENT&&id.endsWith("/0")
+                        &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||timberPolicy(templateId)&&kind==FacilityKind.SUPERMARKET
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||HOUSING_TEMPLATE_POLICY.equals(templateId)&&(MunicipalPowerFixtures.supported(kind)||kind==FacilityKind.HOUSE&&id.endsWith("/0"))
@@ -105,6 +109,7 @@ public final class InfrastructurePlan {
         public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalRainWaterSupplier();}
         public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAssetRepair();}
         public boolean municipalWorkshopAssetRepair(){return WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId);}
+        public boolean regionalRecoveryDonor(){return REGIONAL_RECOVERY_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -147,6 +152,7 @@ public final class InfrastructurePlan {
     private final List<Facility> facilities;
     private final List<Facility> powerFacilities;
     private final Facility repairSupplier;
+    private final List<Facility> regionalRecoveryDonors;
     private final List<Omission> omissions;
     private final List<CoastalSurvey.Site> coasts;
     private final List<IslandSurvey.Site> islands;
@@ -192,6 +198,13 @@ public final class InfrastructurePlan {
         if(powerFacilities.stream().anyMatch(Facility::municipalTimberSupplier)
                 &&(repairSupplier==null||!repairSupplier.municipalWorkshopAssetRepair()))
             throw new IllegalArgumentException("Timber courtyard requires the original workshop asset cohort");
+        regionalRecoveryDonors=this.facilities.stream().filter(Facility::regionalRecoveryDonor).toList();
+        if(!regionalRecoveryDonors.isEmpty()&&(repairSupplier==null||!repairSupplier.municipalWorkshopAssetRepair()
+                ||regionalRecoveryDonors.size()>MAX_REGIONAL_RECOVERY_DONORS
+                ||regionalRecoveryDonors.stream().map(Facility::site).distinct().count()!=regionalRecoveryDonors.size()
+                ||regionalRecoveryDonors.stream().anyMatch(f->f.countryId()!=repairSupplier.countryId()
+                    ||f.site().equals(repairSupplier.site()))))
+            throw new IllegalArgumentException("Invalid regional recovery reserve group");
         byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
         fingerprint=hash(canonical());
     }
@@ -204,6 +217,14 @@ public final class InfrastructurePlan {
     public List<Facility> powerFacilities(){return powerFacilities;}
     public List<Facility> waterFacilities(){return powerFacilities.stream().filter(Facility::municipalWaterPilot).toList();}
     public Optional<Facility> repairSupplier(){return Optional.ofNullable(repairSupplier);}
+    public List<Facility> regionalRecoveryDonors(){return regionalRecoveryDonors;}
+    /** Original local cohort first; only separately versioned regional public
+     * government sites can extend the existing freight source boundary. */
+    public boolean municipalFreightOrigin(Facility f){
+        return f!=null&&repairSupplier!=null&&f.countryId()==repairSupplier.countryId()
+                &&(regionalRecoveryDonors.contains(f)||powerFacilities.contains(f)&&f.site().equals(repairSupplier.site())
+                    &&Set.of(FacilityKind.GOVERNMENT,FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind()));
+    }
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
     public List<IslandSurvey.Site> islands(){return islands;}
@@ -281,6 +302,22 @@ public final class InfrastructurePlan {
         if(policy==null)return this;
         var enrolled=facilities.stream().map(f->!f.equals(retail)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
                 f.groundY(),f.facing(),policy,f.rooms())).toList();
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
+    }
+
+    /** Fresh-only bounded regional reserve enrollment. No new facility,
+     * utility pilot, worker, building footprint or saved-policy retrofit. */
+    public InfrastructurePlan withRegionalRecoveryDonors(){
+        if(repairSupplier==null||!repairSupplier.municipalWorkshopAssetRepair()||!regionalRecoveryDonors.isEmpty())return this;
+        var selected=facilities.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&f.id().endsWith("/0")
+                &&f.countryId()==repairSupplier.countryId()&&!f.site().equals(repairSupplier.site())
+                &&TEMPLATE_POLICY.equals(f.templateId())&&f.footprint().width()==f.kind().width()
+                &&f.footprint().depth()==f.kind().depth())
+                .sorted(Comparator.comparingInt(Facility::cityId).thenComparing(Facility::id))
+                .limit(MAX_REGIONAL_RECOVERY_DONORS).toList();
+        if(selected.isEmpty())return this;
+        var enrolled=facilities.stream().map(f->!selected.contains(f)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),REGIONAL_RECOVERY_TEMPLATE_POLICY,f.rooms())).toList();
         return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
     }
 

@@ -36,7 +36,7 @@ public final class MunicipalSupplyIntake {
     static boolean managedLocker(ServerLevel level,CityLifeState state,InfrastructurePlan plan,BlockPos pos){
         if(!enabled(plan))return false;
         var f=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);
-        if(f==null||!(f.municipalStructuralRepairPilot()||f.municipalRepairSupplier())
+        if(f==null||!(f.municipalStructuralRepairPilot()||f.municipalRepairSupplier()||f.regionalRecoveryDonor())
                 ||!MunicipalRepairSupply.locker(f).equals(pos))return false;
         // Preserve the reservation even before Society registration completes.
         var p=state==null?null:state.property(f.id());

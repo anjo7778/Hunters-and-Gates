@@ -1455,51 +1455,57 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Actual original native helper admission remains valid immediately before melee: "+positions);
             return true;
         }
+        // Fixed-cardinality, test-only counters: no retained per-tick timeline or extra world reads.
+        private final java.util.Map<String,Integer> fightDispositions=new LinkedHashMap<>();
+        private void countFightDisposition(String reason){fightDispositions.merge(reason,1,Integer::sum);}
         @Override void fight(long now)throws Exception{
-            helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
+            boolean withinBounds=now-stageTick<10_000&&attacks<400&&raidBody.isAlive();
+            if(!withinBounds)LogUtils.getLogger().info("HG_NPC_COMBAT_BOUND_DISPOSITIONS elapsed_ticks={} counts={}",now-stageTick,fightDispositions);
+            helper.assertTrue(withinBounds,"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
             if(discoveryEncounterControls.isEmpty())verifyOriginalDiscoveryEncounters();
             var god=(DungeonMobEntity)boss;
             // BossArrival owns its temporary native NoAI hold. Let its ordinary
             // release tick run; neither alter the hold nor reset the combat clock.
-            if(god.isNoAi()){nativeCinematicWaits++;return;}
+            if(god.isNoAi()){nativeCinematicWaits++;countFightDisposition("cinematic_hold");return;}
             if(!ordinaryMeleeRefused){
-                if(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)))return;
-                if(!approachForNpcMelee(true))return;
+                if(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody))){countFightDisposition("initial_protection_open");return;}
+                if(!approachForNpcMelee(true)){countFightDisposition("initial_melee_approach");return;}
                 helper.assertTrue(GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                     "The actual native God protection is still closed at the original refused NPC attack");
                 raidBody.doHurtTarget(boss);npcRefusals++;
                 helper.assertTrue(boss.getHealth()==initialBossHealth&&nativeHits==0
                     &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
-                ordinaryMeleeRefused=true;return;
+                ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
             }
-            if(defendOriginalAltarOverlap(now))return;
-            if(altarGroundTransition!=null){advanceAltarGroundTransition(now);return;}
+            if(defendOriginalAltarOverlap(now)){countFightDisposition("overlap_defence");return;}
+            if(altarGroundTransition!=null){advanceAltarGroundTransition(now);countFightDisposition("ground_transition");return;}
             if(altarFallRecovery!=null||groundRecoveryRequired){
-                if(altarFallRecovery==null&&!continueNativeRecoveryInput(now))return;
-                recoverAltarGroundStart(now,"recovery_projection");return;
+                if(altarFallRecovery==null&&!continueNativeRecoveryInput(now)){countFightDisposition("native_recovery_input");return;}
+                recoverAltarGroundStart(now,"recovery_projection");countFightDisposition("ground_recovery_projection");return;
             }
             if(!DivineAltars.isOpen(god)){
-                if(now%2!=0)return;
+                if(now%2!=0){countFightDisposition("altar_scan_cadence");return;}
                 var altars=originalLiveAltars(god);var choice=altarApproach(god,altars);
-                if(choice==null){ordinaryAltarGroundRoute(god,altars,now);return;}
+                if(choice==null){ordinaryAltarGroundRoute(god,altars,now);countFightDisposition("altar_route_search");return;}
                 altarGroundPath.clear(); // Native scan recovery supersedes a plan, never an unfinished step.
-                if(!moveToOriginalAltar(choice)||!originalAltarReady(god,choice.target()))return;
+                if(!moveToOriginalAltar(choice)){countFightDisposition("altar_approach");return;}
+                if(!originalAltarReady(god,choice.target())){countFightDisposition("altar_not_ready");return;}
                 var altar=choice.target().body();
-                if(!clearAltarPlayerPoint(hunter.player.getBoundingBox(),altar))return;
+                if(!clearAltarPlayerPoint(hunter.player.getBoundingBox(),altar)){countFightDisposition("altar_body_clearance");return;}
                 var selected=originalAltarRay(altar,hunter.player.position(),choice.centerAim(),true);
                 boolean reachable=hunter.player.canInteractWithEntity(altar,0);
-                if(!reachable||!selected.selectable())return;
+                if(!reachable||!selected.selectable()){countFightDisposition("altar_reach_or_ray");return;}
                 helper.assertTrue(reachable&&selected.selectable()&&DivineAltars.interaction(god,choice.target().index())==altar,
                     "Every native altar strike comes from a real player in unchanged reach and selects the exact original interaction body before any native block or entity obstruction");
-                hunter.player.attack(altar);altarStrikes++;return;
+                hunter.player.attack(altar);altarStrikes++;countFightDisposition("altar_strike");return;
             }
-            if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;
-            if(!approachForNpcMelee(false))return;
+            if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20){countFightDisposition("npc_melee_cadence");return;}
+            if(!approachForNpcMelee(false)){countFightDisposition("npc_melee_approach");return;}
             helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
-            lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
+            lastAttack=now;attacks++;raidBody.doHurtTarget(boss);countFightDisposition("npc_melee_submitted");
         }
         List<CompoundTag> nativeRewardState(){
             return List.of(UniqueAegisLedger.get(server).save(new CompoundTag(),server.registryAccess()),

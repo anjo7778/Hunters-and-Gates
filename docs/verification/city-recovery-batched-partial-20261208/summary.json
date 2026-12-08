@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "record_kind": "PARTIAL",
+  "complete": false,
+  "observed_at_utc": "2026-12-08T18:12:21.071Z",
+  "run_id": 48111412719,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48111412719",
+  "tested_source": "81679334eaf1d4c98d56b022017c26df95b47470",
+  "tested_source_tree": "7ba63e7eb2156229bab58baa10f1435527772518",
+  "evidence_parent_commit": "4cfd7cee595191d87fed57ce3135016078effa53",
+  "event": "push",
+  "run_attempt": 1,
+  "overall_workflow_status": "queued",
+  "overall_workflow_conclusion": null,
+  "shards": {
+    "required": 13,
+    "successful": 7,
+    "running": 0,
+    "queued": 6,
+    "failed": 0,
+    "audited": 7,
+    "missing_audit_shards": [
+      4,
+      5,
+      7,
+      8,
+      12,
+      13
+    ]
+  },
+  "cases": {
+    "required": 51,
+    "passing_audited": 28,
+    "remaining_unverified": 23,
+    "unique_audited_cases": 28,
+    "native_xml_testcases_audited": 28,
+    "native_xml_failures_audited": 0,
+    "native_xml_errors_audited": 0,
+    "native_xml_skipped_audited": 0,
+    "process_exit_zero_audited": 28,
+    "timed_out_audited": 0,
+    "missing_case_names": [
+      "timberreserveplantsonerealseedandwaitsfornativegrowth",
+      "timberreserverequiresactualtoolcapandelapsedattendance",
+      "timberreservemanufacturesoneactualreplacementaxe",
+      "publicirontransfersunlockonefinitetimbertool",
+      "supersededtimberironreturnstooriginalpublicstock",
+      "finishedgovernmentreservewinsoverretailrecipe",
+      "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+      "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+      "emergencyintakebuysonlyfinalmissingrecipeingredient",
+      "ordinaryintakebuysonlymissingfurnacecobblestone",
+      "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+      "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+      "reserveironreceiptsurvivesunrelatednativenotification",
+      "reserverecoveryrejectsforeignnativecontainermetadata",
+      "workshoprepairrejectsforeignnativesupplymetadata",
+      "publicseeddeliveryunlocksonenativetimberplanting",
+      "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+      "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+      "regionaloreandcoalrequirecompletenativetoolbootstrap",
+      "regionalpaperandbooksuseactualfinitelecterningredients",
+      "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+      "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+      "regionalleatherfreightprefersonlydeliverablefinishedstock"
+    ]
+  },
+  "artifacts": [
+    {
+      "shard": 1,
+      "artifact_id": 16194067226,
+      "name": "city-recovery-batched-1-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-1-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 140204,
+      "sha256": "f28d354dbf62d4f4ad0c70f497d7141ce6180f6015d89f73d1f1f1ed8fa40622",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    },
+    {
+      "shard": 2,
+      "artifact_id": 16190079588,
+      "name": "city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 139883,
+      "sha256": "217eb9180ba5ca3e34ee87c25a95114dbd95224037559d42672a11dc7a97fa53",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    },
+    {
+      "shard": 3,
+      "artifact_id": 16194754320,
+      "name": "city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 139294,
+      "sha256": "c0fd670fdf63d23863cdba09c9784c04c36f66b31bc6e749a00f278c9951936f",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    },
+    {
+      "shard": 6,
+      "artifact_id": 16194483350,
+      "name": "city-recovery-batched-6-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-6-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 139884,
+      "sha256": "bb253f49c026defc5e59d1d1c41efec259663344425ef0fa929b011b950a6cf9",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    },
+    {
+      "shard": 9,
+      "artifact_id": 16195798495,
+      "name": "city-recovery-batched-9-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-9-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 138631,
+      "sha256": "90f8eccb9364a736435d4f8f86f74183cf682b185b4af4109ce6f4bb60c603a9",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    },
+    {
+      "shard": 10,
+      "artifact_id": 16193178811,
+      "name": "city-recovery-batched-10-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-10-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 139525,
+      "sha256": "93fd4cf24f4f966ca6bc5aee9baa996283186fff60e66427023c4e47581ae023",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    },
+    {
+      "shard": 11,
+      "artifact_id": 16193243466,
+      "name": "city-recovery-batched-11-81679334eaf1d4c98d56b022017c26df95b47470",
+      "file": "original-zips/city-recovery-batched-11-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "bytes": 138849,
+      "sha256": "ff51e406c32fb2b901143b6fba0bca0ca2934e50deaa608a42ca0166a2b3a24f",
+      "api_digest_verified": true,
+      "cases": 4,
+      "original_files": 21
+    }
+  ],
+  "case_results": [
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "freshtimbercourtyardpreservesoldnativepolicies",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "supersededtimberseedreturnstooriginalpublicstock",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "seeddeliveryallowscompletelocalaxerecipe",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "publicfreightfundsonefiniteworkshopreplacement",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "regionalfurnacereciperequiresversionedintactnativestation",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "source": "81679334eaf1d4c98d56b022017c26df95b47470",
+      "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+      "passed": true,
+      "timed_out": false,
+      "exit_code": 0
+    }
+  ],
+  "key_cases": {
+    "combinedtimbershortagerequirescompleterealseedandironsupply": "audited pass",
+    "regionalleatherfreightprefersonlydeliverablefinishedstock": "unverified"
+  },
+  "fresh_world_evidence_basis": "The exact-source job runs the unchanged CI-only runner: absent original world/evidence/archive checks precede each process, and that world is renamed into the unique shard/case archive before a passing result is recorded. Every case has separate retained startup/result/XML/logs. World region files are not included in these artifacts.",
+  "qualification_scope": "The required component matrix only. This does not prove generated-city disaster recovery, all physical transport, sustained replenishment, independent crash/restart durability, or combined food/native-locker integration.",
+  "limitations": [
+    "The full 51-case matrix and overall workflow have not completed successfully at this capture.",
+    "Queued jobs are unverified, not recorded as test failures. No queue cause or ETA is established.",
+    "Only the named retained cases are accepted; missing cases remain unverified.",
+    "Fresh-world evidence comes from exact-source runner controls and logs, not uploaded region-file inspection.",
+    "This record does not qualify generated-city disaster recovery, all physical transport, sustained replenishment, crash durability, or combined food/native-locker integration.",
+    "This documentation commit is not an additional native run."
+  ]
+}

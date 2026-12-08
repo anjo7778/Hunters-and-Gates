@@ -1,0 +1,781 @@
+{
+  "archives": [
+    {
+      "shard": 1,
+      "file": "original-zips/city-recovery-batched-1-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/gametest-results.xml",
+          "bytes": 287,
+          "sha256": "b3b44ef903f06c95c075866595d38cb8e11d5c2908e4bc81041b31ad52547ad3"
+        },
+        {
+          "name": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/logs/debug.log",
+          "bytes": 67851,
+          "sha256": "29244a6edaafcf35f832bfabc5dd0b64903d621d4d49bd903bc914ab41c7fa3a"
+        },
+        {
+          "name": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/logs/latest.log",
+          "bytes": 67851,
+          "sha256": "29244a6edaafcf35f832bfabc5dd0b64903d621d4d49bd903bc914ab41c7fa3a"
+        },
+        {
+          "name": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/native.log",
+          "bytes": 129339,
+          "sha256": "8deb1ec21d46c6322aff56e2f76d00fa344c54d0e74b62aabb4a8929c9e5a900"
+        },
+        {
+          "name": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale/result.json",
+          "bytes": 198,
+          "sha256": "9bed7866c99f82a73fae0f5683347ee7f866997f99b6eddb5640a1439564b8c0"
+        },
+        {
+          "name": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/gametest-results.xml",
+          "bytes": 283,
+          "sha256": "01543ddfd4707f04442cf4165288cfaccbfb0d19b91145bb691e60079dde041f"
+        },
+        {
+          "name": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/logs/debug.log",
+          "bytes": 68493,
+          "sha256": "158ecd2078bfe7ca8eb42b76fde439311a8a4a27dafb1e50aa4110fb8a017305"
+        },
+        {
+          "name": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/logs/latest.log",
+          "bytes": 68493,
+          "sha256": "158ecd2078bfe7ca8eb42b76fde439311a8a4a27dafb1e50aa4110fb8a017305"
+        },
+        {
+          "name": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/native.log",
+          "bytes": 65024,
+          "sha256": "36687a1b02212f1f0871dd37e13b1a537e0b78f985eec3c630fd2a25269b7c11"
+        },
+        {
+          "name": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock/result.json",
+          "bytes": 194,
+          "sha256": "a814e2a51abfa0147a5ca6edaf6418e8d002dd7a852c68fdee4b2e000707a356"
+        },
+        {
+          "name": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/gametest-results.xml",
+          "bytes": 280,
+          "sha256": "5c5829bff1a76e1492edd2d047610e00226b55d1a1045041ec28dea138b63bd9"
+        },
+        {
+          "name": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/logs/debug.log",
+          "bytes": 68235,
+          "sha256": "183b5b4692a83a41a955da23194263469b7de375cf94fb4601d9ded3305414fb"
+        },
+        {
+          "name": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/logs/latest.log",
+          "bytes": 68235,
+          "sha256": "183b5b4692a83a41a955da23194263469b7de375cf94fb4601d9ded3305414fb"
+        },
+        {
+          "name": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/native.log",
+          "bytes": 64959,
+          "sha256": "2881e1f82281145bb0e0bab13f96b10937e047e467fd781558cf00deac1da32e"
+        },
+        {
+          "name": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair/result.json",
+          "bytes": 192,
+          "sha256": "ea6843a2cae61971531c346cdddef62f6c23ab4da1c8efc536c86c21dfbf34fd"
+        },
+        {
+          "name": "overlappingdamageretainsonependingclaimandallowslaterdamage/gametest-results.xml",
+          "bytes": 278,
+          "sha256": "47bca6868d8aca8dd042d0a56e5b44dc3b8d2f459de032623c944a823ace926e"
+        },
+        {
+          "name": "overlappingdamageretainsonependingclaimandallowslaterdamage/logs/debug.log",
+          "bytes": 67925,
+          "sha256": "666105e46088bfe85f12952c7e86e74b259e42cf07242bb259980ecacbca385a"
+        },
+        {
+          "name": "overlappingdamageretainsonependingclaimandallowslaterdamage/logs/latest.log",
+          "bytes": 67925,
+          "sha256": "666105e46088bfe85f12952c7e86e74b259e42cf07242bb259980ecacbca385a"
+        },
+        {
+          "name": "overlappingdamageretainsonependingclaimandallowslaterdamage/native.log",
+          "bytes": 64597,
+          "sha256": "9226c20c6a20d21f5365a89be31a1d03b64e9c289035c0b1d27cfc285e66502d"
+        },
+        {
+          "name": "overlappingdamageretainsonependingclaimandallowslaterdamage/result.json",
+          "bytes": 190,
+          "sha256": "4df62e095bc68e049660b6ef9b994b9a725b09b82f90b21ecce774c0438c2e58"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1284,
+          "sha256": "28b9f815921ddd5e6e654a8e5e0dcf55bb5074d2ac37ab88dafb290e371f7a4b"
+        }
+      ]
+    },
+    {
+      "shard": 2,
+      "file": "original-zips/city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/gametest-results.xml",
+          "bytes": 286,
+          "sha256": "0a7cbcfece3138f294f96cf337251e89538f46c44252d2feaace9c613f13abe9"
+        },
+        {
+          "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/logs/debug.log",
+          "bytes": 68349,
+          "sha256": "9e51174000dc7919e726c00828d32e26da113cfd03df6184144f85186706a2a1"
+        },
+        {
+          "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/logs/latest.log",
+          "bytes": 68349,
+          "sha256": "9e51174000dc7919e726c00828d32e26da113cfd03df6184144f85186706a2a1"
+        },
+        {
+          "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/native.log",
+          "bytes": 65035,
+          "sha256": "56a260309389547e37cdebf0b1b8f34325f21a857cef390fe5a570dced70ed24"
+        },
+        {
+          "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/result.json",
+          "bytes": 198,
+          "sha256": "aa3322ae7878cfc624e665465485c6f8be04a647f6c824b65f73b03de2a35191"
+        },
+        {
+          "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/gametest-results.xml",
+          "bytes": 272,
+          "sha256": "31c55fa65e0b84749e7e67fb8534e4a0e4d1e0ac3c0317260ebac2b7405dc376"
+        },
+        {
+          "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/logs/debug.log",
+          "bytes": 68218,
+          "sha256": "d4e5329a961c69f50e0b4056f0f6a3d529eba3f20fcb788a3e971cf05c77c325"
+        },
+        {
+          "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/logs/latest.log",
+          "bytes": 68218,
+          "sha256": "d4e5329a961c69f50e0b4056f0f6a3d529eba3f20fcb788a3e971cf05c77c325"
+        },
+        {
+          "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/native.log",
+          "bytes": 64942,
+          "sha256": "2177ac389b3544ae2c4ecda5d111eb3aba04357636f0cf8a54c5dbf347890c85"
+        },
+        {
+          "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/result.json",
+          "bytes": 183,
+          "sha256": "93f21bcb4b952016bba4c9b579d8e7de27c48c19b2d7f08861e273f3093092bc"
+        },
+        {
+          "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/gametest-results.xml",
+          "bytes": 274,
+          "sha256": "a1e8c09dd7fdf09af15331808625f90659c665dbcbf4ad24bb09c27430bf0cbb"
+        },
+        {
+          "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/logs/debug.log",
+          "bytes": 68223,
+          "sha256": "81837f2dccbf308a1e0c66d60a16b4e3682fbd5cdbcd3e43b1c09bb352cec91a"
+        },
+        {
+          "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/logs/latest.log",
+          "bytes": 68223,
+          "sha256": "81837f2dccbf308a1e0c66d60a16b4e3682fbd5cdbcd3e43b1c09bb352cec91a"
+        },
+        {
+          "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/native.log",
+          "bytes": 129740,
+          "sha256": "9b4828eb1eb2cf74bdd46ee62884c706f5d6a31ff1ad33b42a744ab00879bf7e"
+        },
+        {
+          "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/result.json",
+          "bytes": 185,
+          "sha256": "8c797e78fbc1943488becdb3ae49cdc52bfddf74d9b1c6b2c5d9a18884eedf8e"
+        },
+        {
+          "name": "destroyedworkshopreservoircraftsitsowndryreplacement/gametest-results.xml",
+          "bytes": 272,
+          "sha256": "cd6802fe5d4dc183977e4e8e8773a83fd67a5331ccfcbf9104e31c682e3f894a"
+        },
+        {
+          "name": "destroyedworkshopreservoircraftsitsowndryreplacement/logs/debug.log",
+          "bytes": 67822,
+          "sha256": "a5d554cb6e6d1bbe3775d664166771d1f70722c0905d96529d32502a34269b50"
+        },
+        {
+          "name": "destroyedworkshopreservoircraftsitsowndryreplacement/logs/latest.log",
+          "bytes": 67822,
+          "sha256": "a5d554cb6e6d1bbe3775d664166771d1f70722c0905d96529d32502a34269b50"
+        },
+        {
+          "name": "destroyedworkshopreservoircraftsitsowndryreplacement/native.log",
+          "bytes": 64532,
+          "sha256": "10587a6d8d7b96be665e606838e5e19113cdcefb42d2207ef83994fc85655e06"
+        },
+        {
+          "name": "destroyedworkshopreservoircraftsitsowndryreplacement/result.json",
+          "bytes": 183,
+          "sha256": "1587bc6e2b6c951481571984cf04c2f7db7d5a475fa4caed5c5c6df725ab36e4"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1234,
+          "sha256": "22be99dc88426c9afa668fe3dd417b57c40d31d6ce84ea46373a165c290cc6f0"
+        }
+      ]
+    },
+    {
+      "shard": 3,
+      "file": "original-zips/city-recovery-batched-3-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/gametest-results.xml",
+          "bytes": 280,
+          "sha256": "7d19dd5d87e77ad891ab4399cc69afd01a5d367cf5d1356ea4717a719ccf132d"
+        },
+        {
+          "name": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/logs/latest.log",
+          "bytes": 67838,
+          "sha256": "092767c7694238677e8924020297b4c43fd16b12540a470b4fad5160debb8936"
+        },
+        {
+          "name": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/logs/debug.log",
+          "bytes": 67838,
+          "sha256": "092767c7694238677e8924020297b4c43fd16b12540a470b4fad5160debb8936"
+        },
+        {
+          "name": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/native.log",
+          "bytes": 64548,
+          "sha256": "ed82541cd349d905225a7881d05368f0c67526e46474f96d469268e5daedaa53"
+        },
+        {
+          "name": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay/result.json",
+          "bytes": 191,
+          "sha256": "2ebff94020c4bcfb9248f5a9d9bfe21b58aae5bcd64564e19d81bf9a2bcfe2aa"
+        },
+        {
+          "name": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/gametest-results.xml",
+          "bytes": 285,
+          "sha256": "6e0c174629d6851d66e992173fbeda541ac9cda1a584dd8c15242c0166430132"
+        },
+        {
+          "name": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/logs/debug.log",
+          "bytes": 68347,
+          "sha256": "cad47c2fb198659f6bbbfde5a27c02e3f358cc2b24220e8f38dbd27a6a16406c"
+        },
+        {
+          "name": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/logs/latest.log",
+          "bytes": 68347,
+          "sha256": "cad47c2fb198659f6bbbfde5a27c02e3f358cc2b24220e8f38dbd27a6a16406c"
+        },
+        {
+          "name": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/native.log",
+          "bytes": 129838,
+          "sha256": "128af48781ec4627cf17906698b26af0cc23e758ea58d20574747a6c4a62c8ba"
+        },
+        {
+          "name": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron/result.json",
+          "bytes": 196,
+          "sha256": "370a7884fe4ca74494e64b9d30687f1da7b7b53785b77f85090e113ff5ead5a3"
+        },
+        {
+          "name": "finitepublicretailwoodproducesoneemergencyreservebarrel/gametest-results.xml",
+          "bytes": 275,
+          "sha256": "80c8c779b8525d14161880eeccd737df1edb0ca66777e0454e3763a300fda50e"
+        },
+        {
+          "name": "finitepublicretailwoodproducesoneemergencyreservebarrel/logs/debug.log",
+          "bytes": 67828,
+          "sha256": "ed3260dd0743e7b6d13ee8a72eed3612a3391ab6aa46fd7bbe8ca5e5c2ed695b"
+        },
+        {
+          "name": "finitepublicretailwoodproducesoneemergencyreservebarrel/logs/latest.log",
+          "bytes": 67828,
+          "sha256": "ed3260dd0743e7b6d13ee8a72eed3612a3391ab6aa46fd7bbe8ca5e5c2ed695b"
+        },
+        {
+          "name": "finitepublicretailwoodproducesoneemergencyreservebarrel/native.log",
+          "bytes": 64538,
+          "sha256": "26edd79754f60e0d93a97e2fbe385cc86bd6984ae11501eb775e15e657bb43b3"
+        },
+        {
+          "name": "finitepublicretailwoodproducesoneemergencyreservebarrel/result.json",
+          "bytes": 186,
+          "sha256": "194edf73b394e6a811603eaee9871f30f6a2f2919d4cd72ac77bb3e4a0128671"
+        },
+        {
+          "name": "freshtimbercourtyardpreservesoldnativepolicies/gametest-results.xml",
+          "bytes": 266,
+          "sha256": "7c03d83aa0a3ec081d4b8d06950ae98ae48fcf4f0da67230be5fa0526310b426"
+        },
+        {
+          "name": "freshtimbercourtyardpreservesoldnativepolicies/logs/debug.log",
+          "bytes": 67992,
+          "sha256": "99550cd5683454d80ae3f984bb33d9b40df87d407047fea21fe2d29d28a8fb50"
+        },
+        {
+          "name": "freshtimbercourtyardpreservesoldnativepolicies/logs/latest.log",
+          "bytes": 67992,
+          "sha256": "99550cd5683454d80ae3f984bb33d9b40df87d407047fea21fe2d29d28a8fb50"
+        },
+        {
+          "name": "freshtimbercourtyardpreservesoldnativepolicies/native.log",
+          "bytes": 64626,
+          "sha256": "92ef3ce92204208fba3e8eadef9b426e14095e32e5b5160784ec595e394a6370"
+        },
+        {
+          "name": "freshtimbercourtyardpreservesoldnativepolicies/result.json",
+          "bytes": 177,
+          "sha256": "4dc095b3154ee1b30fc30018d54266e3d2456738725a8c6bc95d43928169d1a2"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1236,
+          "sha256": "cffc2907cc74a553d8a61df8221867e185b90f56afc12af1df89dbba7145cd45"
+        }
+      ]
+    },
+    {
+      "shard": 6,
+      "file": "original-zips/city-recovery-batched-6-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "destroyedterminalcanprocessfiniteupstreamingredients/gametest-results.xml",
+          "bytes": 271,
+          "sha256": "e608992a479f92a7d52b4e38f2b743fb4e85577bb49da37e8db12ec1d103d366"
+        },
+        {
+          "name": "destroyedterminalcanprocessfiniteupstreamingredients/logs/latest.log",
+          "bytes": 68216,
+          "sha256": "4c91273c821a85ef06f261f3c9038eb0858bcf1f8dbeef1e2ef2abfa3f952f3d"
+        },
+        {
+          "name": "destroyedterminalcanprocessfiniteupstreamingredients/logs/debug.log",
+          "bytes": 68216,
+          "sha256": "4c91273c821a85ef06f261f3c9038eb0858bcf1f8dbeef1e2ef2abfa3f952f3d"
+        },
+        {
+          "name": "destroyedterminalcanprocessfiniteupstreamingredients/native.log",
+          "bytes": 64940,
+          "sha256": "ac0b939d346dddc8815f0509d70ae0a21469df4559b4e162c8b8370b886aa39d"
+        },
+        {
+          "name": "destroyedterminalcanprocessfiniteupstreamingredients/result.json",
+          "bytes": 183,
+          "sha256": "ace22fe19dfc5ffb229782118363c15b6259773b3e78230eb48016abcd47d770"
+        },
+        {
+          "name": "destroyedterminaliscraftedfromfinitemixednativestock/logs/debug.log",
+          "bytes": 67821,
+          "sha256": "1dbb2af948774e2c7f57496b01e34fdcc2098ce5983c98d406fbc100be55e22a"
+        },
+        {
+          "name": "destroyedterminaliscraftedfromfinitemixednativestock/gametest-results.xml",
+          "bytes": 272,
+          "sha256": "4ec0e534e57f16bb088bdb9dcef99347feb8c288c743b88d37bcc72ce7c7bfb7"
+        },
+        {
+          "name": "destroyedterminaliscraftedfromfinitemixednativestock/logs/latest.log",
+          "bytes": 67821,
+          "sha256": "1dbb2af948774e2c7f57496b01e34fdcc2098ce5983c98d406fbc100be55e22a"
+        },
+        {
+          "name": "destroyedterminaliscraftedfromfinitemixednativestock/native.log",
+          "bytes": 64531,
+          "sha256": "412e2792a77a058bc14c7f7c3a05cd1aaf6761974804bf52edb47674e4a876b3"
+        },
+        {
+          "name": "destroyedterminaliscraftedfromfinitemixednativestock/result.json",
+          "bytes": 183,
+          "sha256": "594e3164fae79954c47d3aa253b89749059fb0237e6831fd81b2eadbae050ad0"
+        },
+        {
+          "name": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy/gametest-results.xml",
+          "bytes": 275,
+          "sha256": "dad01fc506b7c7aafb9882d0e75b2141bbc5eabe0a463ad2ad548cda7e221cf5"
+        },
+        {
+          "name": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy/logs/debug.log",
+          "bytes": 67929,
+          "sha256": "557382ddbf785fff2f7136b740f11f1c4ec5f2991984e4feb53680322206601f"
+        },
+        {
+          "name": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy/logs/latest.log",
+          "bytes": 67929,
+          "sha256": "557382ddbf785fff2f7136b740f11f1c4ec5f2991984e4feb53680322206601f"
+        },
+        {
+          "name": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy/native.log",
+          "bytes": 129429,
+          "sha256": "df1afb01cd08b0ebb65f233f41f7d834ac4e2c8b2e983428977b0a3b7fed6847"
+        },
+        {
+          "name": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy/result.json",
+          "bytes": 186,
+          "sha256": "dd5476cd3f0e64d14e160db4c86da47dbf838a495492005f7df5b51bce526944"
+        },
+        {
+          "name": "soleengineeryieldsonlyforcompletefinitefurnaceproduction/gametest-results.xml",
+          "bytes": 276,
+          "sha256": "fbb748632c2d21830e8d88903b9544e4b0a0549941766ace1ec48e4be0909ee4"
+        },
+        {
+          "name": "soleengineeryieldsonlyforcompletefinitefurnaceproduction/logs/debug.log",
+          "bytes": 67827,
+          "sha256": "8da00dd4e6605836e80067a5dbaff4cfe4d0860845a164bcb1587410f63b94fe"
+        },
+        {
+          "name": "soleengineeryieldsonlyforcompletefinitefurnaceproduction/logs/latest.log",
+          "bytes": 67827,
+          "sha256": "8da00dd4e6605836e80067a5dbaff4cfe4d0860845a164bcb1587410f63b94fe"
+        },
+        {
+          "name": "soleengineeryieldsonlyforcompletefinitefurnaceproduction/native.log",
+          "bytes": 64537,
+          "sha256": "d15b7f00944d9b0987707bb0f683fdb8df41176809349c51f327c8f3a47465e2"
+        },
+        {
+          "name": "soleengineeryieldsonlyforcompletefinitefurnaceproduction/result.json",
+          "bytes": 187,
+          "sha256": "c768d79b8333e4273c181c81373d09be04f592684ad3af31f236cce505788be6"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1214,
+          "sha256": "f1eede3d932c3e71dbe41314d9f8953a471f581d23f19c3d69d615a532b25758"
+        }
+      ]
+    },
+    {
+      "shard": 9,
+      "file": "original-zips/city-recovery-batched-9-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply/gametest-results.xml",
+          "bytes": 279,
+          "sha256": "9d9205ac70ba4004a9bb1c06e504713964675d4071a968e4eb55a2211dfaeb2f"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply/logs/latest.log",
+          "bytes": 68231,
+          "sha256": "55639cdd0f2b1b9fa2c6e68ce11083244a3755095215b65fda57ef870f62ae31"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply/logs/debug.log",
+          "bytes": 68231,
+          "sha256": "55639cdd0f2b1b9fa2c6e68ce11083244a3755095215b65fda57ef870f62ae31"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply/native.log",
+          "bytes": 64955,
+          "sha256": "91e47c7e51438463a495bfeb57cbe9bdbd19c1a6a4207549d5f32b1eac8587ff"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply/result.json",
+          "bytes": 190,
+          "sha256": "23ab4043cf6f70d8943ee815f5d214e5fb896b7926f08c2de9811e5f22896e2d"
+        },
+        {
+          "name": "municipalfreightdonationunloadsonlymatchingarrivedparcel/gametest-results.xml",
+          "bytes": 276,
+          "sha256": "ea33450b0465ce6c07817283f328fb732fb5c0b1d0543815b1a1f9d0b2ca73f7"
+        },
+        {
+          "name": "municipalfreightdonationunloadsonlymatchingarrivedparcel/logs/debug.log",
+          "bytes": 67933,
+          "sha256": "ae964a233f35c39741ec7b7449fb93bde3e8cae56f6fcee6b56f06eda13d7cc6"
+        },
+        {
+          "name": "municipalfreightdonationunloadsonlymatchingarrivedparcel/logs/latest.log",
+          "bytes": 67933,
+          "sha256": "ae964a233f35c39741ec7b7449fb93bde3e8cae56f6fcee6b56f06eda13d7cc6"
+        },
+        {
+          "name": "municipalfreightdonationunloadsonlymatchingarrivedparcel/native.log",
+          "bytes": 64605,
+          "sha256": "0eec8ae1c1b734908c981987a5eca66abd879549f64c9db3ef996ff8804edd6e"
+        },
+        {
+          "name": "municipalfreightdonationunloadsonlymatchingarrivedparcel/result.json",
+          "bytes": 187,
+          "sha256": "6ead793b98e0059a0c0c9579e7b2bb879238add2aae324e79631fa2e98512f9c"
+        },
+        {
+          "name": "seeddeliveryallowscompletelocalaxerecipe/gametest-results.xml",
+          "bytes": 258,
+          "sha256": "5a2459badfb277756c570bb1d80a803e17232c6a1747704de18f35c2e3be464c"
+        },
+        {
+          "name": "seeddeliveryallowscompletelocalaxerecipe/logs/debug.log",
+          "bytes": 68192,
+          "sha256": "612828db213d1c5154ca77896de921411ba71f97569ead312fab0b06e00936ab"
+        },
+        {
+          "name": "seeddeliveryallowscompletelocalaxerecipe/logs/latest.log",
+          "bytes": 68192,
+          "sha256": "612828db213d1c5154ca77896de921411ba71f97569ead312fab0b06e00936ab"
+        },
+        {
+          "name": "seeddeliveryallowscompletelocalaxerecipe/native.log",
+          "bytes": 64916,
+          "sha256": "950c94dd43076cb41a8bf0c6eda334ef1ba525410c3d5b416eddf2fc85b9a739"
+        },
+        {
+          "name": "seeddeliveryallowscompletelocalaxerecipe/result.json",
+          "bytes": 171,
+          "sha256": "4f798f381d4a62e0f4db5152fafbd8bb30b3e6a5fe94cd292dfa3b7265718109"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1190,
+          "sha256": "499c66c5a36bb63bb39b5c448d7700ebbc6a226e1a3315562aeef80c374c8790"
+        },
+        {
+          "name": "supersededtimberseedreturnstooriginalpublicstock/gametest-results.xml",
+          "bytes": 267,
+          "sha256": "327cbcbb5a9fea88a00ad6a5431e73df182f8889c38d99fd3ab5a87faf2897b5"
+        },
+        {
+          "name": "supersededtimberseedreturnstooriginalpublicstock/logs/debug.log",
+          "bytes": 67812,
+          "sha256": "1509e3bc17df8170e64d663546ac4961f715b36b9c64b48bb2d93ba56200615c"
+        },
+        {
+          "name": "supersededtimberseedreturnstooriginalpublicstock/logs/latest.log",
+          "bytes": 67812,
+          "sha256": "1509e3bc17df8170e64d663546ac4961f715b36b9c64b48bb2d93ba56200615c"
+        },
+        {
+          "name": "supersededtimberseedreturnstooriginalpublicstock/native.log",
+          "bytes": 129182,
+          "sha256": "cbd83f87f4689370f2ad9373627237a5a78f910e724c6b8fdaf64bf27b13ab04"
+        },
+        {
+          "name": "supersededtimberseedreturnstooriginalpublicstock/result.json",
+          "bytes": 179,
+          "sha256": "082075fc9f85bebd9ac70c1f757bfb4a38c140fe508585531aa833b0b6b1202c"
+        }
+      ]
+    },
+    {
+      "shard": 10,
+      "file": "original-zips/city-recovery-batched-10-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "cancelledpublicfreightretainsoriginalmaterialandrefund/logs/latest.log",
+          "bytes": 68222,
+          "sha256": "298b10132acd72dd3a26df2b4f1b78d502e873fb149dc19924ec61d88fb806cf"
+        },
+        {
+          "name": "cancelledpublicfreightretainsoriginalmaterialandrefund/gametest-results.xml",
+          "bytes": 274,
+          "sha256": "ee811c0e8774d9f87db26d2b44bc37bea741348ed9c2e85a331d1143d79156a6"
+        },
+        {
+          "name": "cancelledpublicfreightretainsoriginalmaterialandrefund/native.log",
+          "bytes": 64946,
+          "sha256": "47ed2e17ce8339e7f35d94d1619121f35ea1a5e2f952ad122e2e80653f0c6066"
+        },
+        {
+          "name": "cancelledpublicfreightretainsoriginalmaterialandrefund/logs/debug.log",
+          "bytes": 68222,
+          "sha256": "298b10132acd72dd3a26df2b4f1b78d502e873fb149dc19924ec61d88fb806cf"
+        },
+        {
+          "name": "cancelledpublicfreightretainsoriginalmaterialandrefund/result.json",
+          "bytes": 185,
+          "sha256": "3f1238dcb6694a82c22b4c2d0dd79b6ee5ee5eafabc36bd1fa94d25eb3e92067"
+        },
+        {
+          "name": "publicfreightfundsonefiniteworkshopreplacement/gametest-results.xml",
+          "bytes": 265,
+          "sha256": "5abc0e5101d670422a55dc40c845fb54e3687c527fa833467b6c4ca7939bc80f"
+        },
+        {
+          "name": "publicfreightfundsonefiniteworkshopreplacement/logs/debug.log",
+          "bytes": 68205,
+          "sha256": "9fbc090774249779ac5fb1e622535bcc61f3087982e85a64552988608360a304"
+        },
+        {
+          "name": "publicfreightfundsonefiniteworkshopreplacement/logs/latest.log",
+          "bytes": 68205,
+          "sha256": "9fbc090774249779ac5fb1e622535bcc61f3087982e85a64552988608360a304"
+        },
+        {
+          "name": "publicfreightfundsonefiniteworkshopreplacement/native.log",
+          "bytes": 129733,
+          "sha256": "508d7cc40f14f82d7ff3bf90cf179a11e04c08f421bbb99b67a80bdaf0313986"
+        },
+        {
+          "name": "publicfreightfundsonefiniteworkshopreplacement/result.json",
+          "bytes": 177,
+          "sha256": "04ef65ca44887b5a371d256ff13dee4a2c8c48a937e40953a6d9e5a8d5854acb"
+        },
+        {
+          "name": "regionalpublicreservesuppliesonlyenrollednativeintercitystock/gametest-results.xml",
+          "bytes": 280,
+          "sha256": "3b982afbcc3efdd22a955c638d345f643a3d2d7a6ad735eac8672c9db07ed796"
+        },
+        {
+          "name": "regionalpublicreservesuppliesonlyenrollednativeintercitystock/logs/debug.log",
+          "bytes": 68235,
+          "sha256": "7f89c73e2326c3b1aa00b9e21298678646bf8f3218cd9169331a463b49547940"
+        },
+        {
+          "name": "regionalpublicreservesuppliesonlyenrollednativeintercitystock/logs/latest.log",
+          "bytes": 68235,
+          "sha256": "7f89c73e2326c3b1aa00b9e21298678646bf8f3218cd9169331a463b49547940"
+        },
+        {
+          "name": "regionalpublicreservesuppliesonlyenrollednativeintercitystock/native.log",
+          "bytes": 64959,
+          "sha256": "ad7ce5bc634bb46ebd3cca5d11d56eae87ed7f66c445e7676a72edea2529a531"
+        },
+        {
+          "name": "regionalpublicreservesuppliesonlyenrollednativeintercitystock/result.json",
+          "bytes": 192,
+          "sha256": "edfcf0f8a30f67afe72e800fc32218cc35c6f5bfa49c7ff901d4de519e798fe7"
+        },
+        {
+          "name": "regionalreservecraftsfinitecontributedbenchwithattendedclerk/gametest-results.xml",
+          "bytes": 280,
+          "sha256": "83804c85c90554327bcc3cfd7881095202203969abd03978105d8ad3d8c5699b"
+        },
+        {
+          "name": "regionalreservecraftsfinitecontributedbenchwithattendedclerk/logs/debug.log",
+          "bytes": 68235,
+          "sha256": "22b5007e77e9ea2074f724e6f4cdf36f0c09415bea514b267ae213408c52752f"
+        },
+        {
+          "name": "regionalreservecraftsfinitecontributedbenchwithattendedclerk/logs/latest.log",
+          "bytes": 68235,
+          "sha256": "22b5007e77e9ea2074f724e6f4cdf36f0c09415bea514b267ae213408c52752f"
+        },
+        {
+          "name": "regionalreservecraftsfinitecontributedbenchwithattendedclerk/native.log",
+          "bytes": 64959,
+          "sha256": "d22065bf2053f9fcf189611d9b8b4f410b610a0a8528eb556db6251ca5e0ed19"
+        },
+        {
+          "name": "regionalreservecraftsfinitecontributedbenchwithattendedclerk/result.json",
+          "bytes": 191,
+          "sha256": "3beab015d36b8be7ddf058828ecf08708437040bd98231106a96add716fdf41f"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1227,
+          "sha256": "19b962ae8f13a97f70eb8b448f85fd9d64bc0e54c7f950ba0ad53a26631787cf"
+        }
+      ]
+    },
+    {
+      "shard": 11,
+      "file": "original-zips/city-recovery-batched-11-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+      "members": [
+        {
+          "name": "regionalforestryplantsrealseedandreusesnativetoolandattendance/gametest-results.xml",
+          "bytes": 281,
+          "sha256": "65c34fb4e95902bfe26f84fc0919bfd0071d12d7ee0c39a811970075de89846d"
+        },
+        {
+          "name": "regionalforestryplantsrealseedandreusesnativetoolandattendance/logs/latest.log",
+          "bytes": 67841,
+          "sha256": "c8adf7010caba3e14306c54d9a3da3b59695378596717ce82fbefe7e8eb2d881"
+        },
+        {
+          "name": "regionalforestryplantsrealseedandreusesnativetoolandattendance/logs/debug.log",
+          "bytes": 67841,
+          "sha256": "c8adf7010caba3e14306c54d9a3da3b59695378596717ce82fbefe7e8eb2d881"
+        },
+        {
+          "name": "regionalforestryplantsrealseedandreusesnativetoolandattendance/native.log",
+          "bytes": 64551,
+          "sha256": "64fcde131494d1c8c65e5bdacc3892ce27bec14f1e81d1bb2ffdc8b06bcf63d9"
+        },
+        {
+          "name": "regionalforestryplantsrealseedandreusesnativetoolandattendance/result.json",
+          "bytes": 193,
+          "sha256": "23bb95974bd721a44219b293aa2c94e6cbbdcdb0014debfd7f929184cd91ead3"
+        },
+        {
+          "name": "regionalfurnacereciperequiresversionedintactnativestation/gametest-results.xml",
+          "bytes": 277,
+          "sha256": "744921912ec8e074b0ba9f5da9b015488e03d5dbba91f6314b69e69af60b97d3"
+        },
+        {
+          "name": "regionalfurnacereciperequiresversionedintactnativestation/logs/debug.log",
+          "bytes": 68227,
+          "sha256": "c8c1427ce88a63d98c4674795809c8f1b249c5e957a2a39f0205651353a11d8f"
+        },
+        {
+          "name": "regionalfurnacereciperequiresversionedintactnativestation/logs/latest.log",
+          "bytes": 68227,
+          "sha256": "c8c1427ce88a63d98c4674795809c8f1b249c5e957a2a39f0205651353a11d8f"
+        },
+        {
+          "name": "regionalfurnacereciperequiresversionedintactnativestation/native.log",
+          "bytes": 129685,
+          "sha256": "5dbca0fe08346b78dc64f555ebce33c08da73327363645ed30d944bd78a7754b"
+        },
+        {
+          "name": "regionalfurnacereciperequiresversionedintactnativestation/result.json",
+          "bytes": 188,
+          "sha256": "7e0a2d2a768a83c4e626732344ab2549a8b8ec6cfef0fa9bddf20898b4ff23c4"
+        },
+        {
+          "name": "regionallecternmanufacturerequirescompletefiniterecipepath/gametest-results.xml",
+          "bytes": 276,
+          "sha256": "446f5bc0be6c798c6bcc6bab7ab75adf6e364e1cdd247b7116ae9f2df0e6a7c4"
+        },
+        {
+          "name": "regionallecternmanufacturerequirescompletefiniterecipepath/logs/debug.log",
+          "bytes": 67833,
+          "sha256": "44b22676cb7718cab1fe635593420fa033089d5eea3dd5a3aae33f6c1a247c40"
+        },
+        {
+          "name": "regionallecternmanufacturerequirescompletefiniterecipepath/logs/latest.log",
+          "bytes": 67833,
+          "sha256": "44b22676cb7718cab1fe635593420fa033089d5eea3dd5a3aae33f6c1a247c40"
+        },
+        {
+          "name": "regionallecternmanufacturerequirescompletefiniterecipepath/native.log",
+          "bytes": 64543,
+          "sha256": "e738f3ba38d2fd7b37e36d4866177fa436ec0935278e992719c6fe1ee365758d"
+        },
+        {
+          "name": "regionallecternmanufacturerequirescompletefiniterecipepath/result.json",
+          "bytes": 189,
+          "sha256": "cc8faff75ce0ae33fe30204ccf04184699f61270e4e14e34c68b1b9eb037a996"
+        },
+        {
+          "name": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance/gametest-results.xml",
+          "bytes": 282,
+          "sha256": "0f3ebc2d2c27ca3b0c47b95b4c97f399b621311dc40a12cacacbe78b5c8ff064"
+        },
+        {
+          "name": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance/logs/debug.log",
+          "bytes": 67841,
+          "sha256": "b5f509b8bf82d86af4831d5e7ac07106073cb76c83a00a06e7ec0800f94099cf"
+        },
+        {
+          "name": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance/logs/latest.log",
+          "bytes": 67841,
+          "sha256": "b5f509b8bf82d86af4831d5e7ac07106073cb76c83a00a06e7ec0800f94099cf"
+        },
+        {
+          "name": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance/native.log",
+          "bytes": 64551,
+          "sha256": "52b7c1f17d6cefef19fa1d16c57e3eeacb16491d12430f0ea5c89c767479e841"
+        },
+        {
+          "name": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance/result.json",
+          "bytes": 193,
+          "sha256": "d9fb21218eeaf9f56fb87131fbbd74171d17d89cafee94a2b54739935b6fc73f"
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1263,
+          "sha256": "19898705e9dc4ff192a839134582f55d8e754047c441497c660173b3a949aefa"
+        }
+      ]
+    }
+  ]
+}

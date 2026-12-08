@@ -8751,7 +8751,7 @@
           "entity": "minecraft:cave_spider",
           "count": 2,
           "health": 64,
-          "damage": 12,
+          "damage": 24,
           "duration_ticks": 220,
           "effect": "minecraft:poison",
           "amplifier": 0

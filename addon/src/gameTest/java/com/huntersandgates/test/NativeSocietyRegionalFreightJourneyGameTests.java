@@ -484,7 +484,10 @@ public final class NativeSocietyRegionalFreightJourneyGameTests {
                     + " inflow_delta=" + (city.externalInflow() - inflow) + " outflow_delta=" + (city.externalOutflow() - outflow)
                     + " source_leather=2 destination_leather=3 cancellation_refunds=1 earned_fares=1 replay_ticks=" + postArrivalTicks
                     + " game_ticks=" + (level.getGameTime() - started));
-            close(); helper.succeed();
+            close();
+            // Native pass/fail listeners run only when GameTestInfo's own tick
+            // transitions to done. This level event precedes that normal tick.
+            helper.runAfterDelay(1, helper::succeed);
         }
 
         private void assertMoney(long held) {
@@ -561,7 +564,7 @@ public final class NativeSocietyRegionalFreightJourneyGameTests {
         }
         private void fail(Throwable failure) {
             try { close(); } catch (RuntimeException | Error cleanupFailure) { failure.addSuppressed(cleanupFailure); }
-            helper.testInfo.fail(failure);
+            helper.runAfterDelay(1, () -> helper.testInfo.fail(failure));
         }
 
         /** First-frame assertions can fail after native publication but before

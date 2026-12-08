@@ -1,0 +1,59 @@
+{
+  "source": "29f4893ad7cd952a71a855a522f3d0be6432e7c8",
+  "exit_code": 0,
+  "scope": "derived-local-observations-not-acceptance",
+  "jvm": {
+    "suites": 0,
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native": {
+    "cases": 15,
+    "failures": [],
+    "errors": 0,
+    "skips": 0
+  },
+  "payments": [],
+  "observation_counts": {},
+  "observations": {},
+  "files": {
+    "gradle.log": {
+      "bytes": 89248,
+      "sha256": "2a8c393c4fd4e3fe71a17e49d265104795afda4860f58dde151b9c93cffeb66c"
+    },
+    "launch.json": {
+      "bytes": 1522,
+      "sha256": "8fee9eec5042e2e602b26d755eb0850f0a117992c3058145ce29c098a14665c2"
+    },
+    "native/gametest-results.xml": {
+      "bytes": 1939,
+      "sha256": "6730641aeddc593ed4df11051a50c29942daf7ae0165540fc075b8fb8543ecb8"
+    },
+    "native/huntersgates_world_powers.dat": {
+      "bytes": 1540,
+      "sha256": "61f02852c9c5e00964cc13935191f46b0bc274edacab9cfa2ea843b0448aa66e"
+    },
+    "native/usernamecache.json": {
+      "bytes": 1062,
+      "sha256": "6b0fb9f0c77b2fed2eedc1544db75bcfe46b75881865850d47ddc33e0b2588dc"
+    },
+    "native/logs/2026-12-08-1.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug-1.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug.log": {
+      "bytes": 79971,
+      "sha256": "23ae4e1756f51193a2efb50dc75da442a5b3d9e588fc065901d9ca867b9a2280"
+    },
+    "native/logs/latest.log": {
+      "bytes": 79971,
+      "sha256": "23ae4e1756f51193a2efb50dc75da442a5b3d9e588fc065901d9ca867b9a2280"
+    }
+  }
+}

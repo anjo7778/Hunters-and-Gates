@@ -1,61 +1,19 @@
 # Monarch NPC diagnostics — current continuation
 
-Continue `diagnostic/monarch-void-pursuit-viability-20261207` from the
-[December 8 Plague Brood reservation checkpoint](docs/MONARCH_AUTHORITY.md#plague-brood-reservation--december-8-2026)
-and its [retained evidence](docs/verification/monarch-authority-20261208/plague-brood-reservation/README.md).
-The final compilation, JVM tests and native execution used clean commit
-`88df2fd0dd924f47843d4cf68d815dba28bd9403`, tree
-`f20a951b064ef48eeef48f2ff2d5db1a4782a3d0`.
+Continue `diagnostic/monarch-void-pursuit-viability-20261207` from the [local scheduling and summon-alliance checkpoint](docs/verification/monarch-authority-20261208/local-plague-turn-priority/README.md).
+Final implemented and executed source: `429321441ee87f61b0452b11e65a8e87c17067cb`.
 
-**The original NPC again proved its first versioned colony objective. The full
-two-objective prefix failed; no Brood payment, join or hit was observed, and no
-Partial or Complete Authority was earned.**
+**116 JVM cases and 16 selected native controls pass. The full Plague prefix still fails; no Partial or Complete Authority was earned.**
 
-The planner now preserves enough native fatigue capacity for the next accessible
-paid trial action before an unrelated optional custom cast can spend it. It
-re-reads the current profile, native fatigue and actual costs for each candidate.
-Preferred actions and existing emergency recovery/charged guard priorities still
-use their unchanged payment gates. Native class/support decisions, custom/native
-turn alternation, costs, cooldowns, target rules and deadlines remain unchanged.
-The reserve covers one next paid action; it does not reserve later actions during
-incoming or same-source objectives, or prevent native class skills from spending.
-The earlier infection protocol, save compatibility and retained routes remain.
+The next paid ability of a validated active NPC trial can use a ready native offensive slot without the extra alternation delay. Unrelated custom actions retain ordinary alternation. The one-action fatigue reserve also covers native offense using the donor's exact adjusted cost. Support/emergency behavior, movement, costs, cooldowns, targets, deadlines and proof requirements remain intact.
 
-Pinned-runtime main, JVM-test and GameTest compilation passed. All 104 selected
-Monarch JVM cases across 19 suites passed with no failures, errors or skips;
-three new cases cover the resource boundary and scope controls. The final native
-prefix executed one case and failed. A passive trace baseline at `f9c9af27` also
-failed after proving its first colony. An earlier diagnostic-only compilation
-at `667ce381` failed before native execution and is retained separately. These
-local results do not establish GitHub Actions or installed-pack acceptance.
+Native targeting and skill damage now exclude an allied owner's authenticated live summon. The new native regression proves allied protection, enemy damage and rejection of copied tags through the real donor damage method. Tags alone provide no protection. An earlier native repeat recorded two paid Brood spiders being killed by another native Hunter in the spawn tick; that attacker's saved alliance was not retained.
 
-The final original attempt began at tick 116. `poison_1` paid 12 at 163; native
-Meteor Fist and Provoking Quake were observed at 190 and 215. Domain paid 21 at
-240 and established the colony at 240, independently verified at 241. Brood's
-actual cost was 21. The snapshots at 241–264 show fatigue 77–79, but the existing
-native cooldown was 267 and custom yield threshold 294. Native Breaker Combo at
-267 raised fatigue to 92; Slash Dash at 292 reached 98, Ground Slam at 317 reached
-100 and Iron Knuckle at 342 retained 100. No optional custom payment followed
-Domain, but the original 200-tick Brood window still expired. The saved attempt
-ended abandoned at 451 with exactly its header, Domain payment and colony fact.
+Final prefix: Manifestation paid at 148, Domain at 175 and 537, qualifying colony at 540. The second Domain left fatigue 95, insufficient for the 21-cost Brood. The attempt expired at 757. Earlier source `b8deb364` did pay Brood at 152 after a tick-140 colony, but both summons died before contributing a hit. All original failures and differing worlds are retained in the evidence bundle.
 
-The next blocker is native/custom offensive scheduling and expenditure within
-the unchanged trial rules. The new reserve does not solve native class contention.
-The baseline and candidate used distinct fresh actors/worlds, so their differences
-are not a paired causal experiment. In particular, the baseline's 21-cost
-Manifestation at tick 195 left exactly 21 capacity and would pass the new reserve;
-do not claim that cast was prevented. The new JVM regression covers the earlier poison cast costing 12 when fatigue
-was 84 and Brood cost 21.
+Next: investigate short-sequence resource lookahead and real Brood combat under unchanged earning rules. The final guard still needs full-prefix observation with newly paid Brood. Native support spending, movement, legitimate target selection and original encounter tracking remain relevant. Do not describe controlled checks as autonomous earning, or a failed prefix as acceptance.
 
-The passive diagnostics retain bounded changed-state snapshots, paid sources and
-native hits; both executed runs stayed below the 512-record limit without overflow.
-No Brood summon reach, damage floor or ordered assistance was validated. Player
-Authority, Complete spread and full earning across all nine Monarchs remain open,
-as do autonomous acquisition, rendering and balance. The earlier failed Void
-handoff has not been revalidated; its prior Partial history was supplied setup.
-
-This checkpoint authorizes no merge, release, installed-pack activation or user
-save changes. The Food/Credits and Phase records below are inherited history.
+Full trials, player Authority, Complete spread, all nine identities, Void revalidation, rendered evidence and balance remain open. No main merge, release, installed-pack activation or user-save changes are authorized. The Food/Credits and Phase records below are inherited history.
 
 # Historical Food and Credits integration — alpha.4 candidate
 

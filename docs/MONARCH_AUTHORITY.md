@@ -1,7 +1,7 @@
 # Earned Monarch Authority
 
 The latest native NPC development status is recorded in
-[the December 8 Plague Brood reservation checkpoint](#plague-brood-reservation--december-8-2026).
+[the December 8 local NPC scheduling checkpoint](#local-npc-scheduling-and-summon-alliances--december-8-2026).
 Earlier pending-compilation statements describe their original publication
 checkpoints; the current source-specific result table supersedes those statuses.
 
@@ -807,3 +807,13 @@ open. The earlier failed Void handoff has not been revalidated here. The fixture
 still supplies disclosed mastery/fragment prerequisites, controlled survival and
 bounded navigation. No main merge, release, installed-pack activation or user-save
 change is authorized by this checkpoint.
+
+## Local NPC scheduling and summon alliances — December 8, 2026
+
+The local continuation implements ready-slot priority for the live paid NPC trial action, extends its actual-cost fatigue reserve to native offensive skills, and authenticates native summon alliances. Final executed production source: `429321441ee87f61b0452b11e65a8e87c17067cb`.
+
+All 116 selected JVM cases and 16 selected native combat controls pass. The controls include real allied summon protection, enemy damage, forged-tag rejection, ordinary custom/native alternation and the five Plague mechanics scenarios. The separate crowded-query case passed at `0ff80c5d`. The full Plague prefix remains failed; no Partial or Complete Authority was earned.
+
+An earlier native repeat paid Domain and Brood 27 ticks apart and retained the first colony, then observed both spiders dying from another native Hunter in their spawn tick. The final prefix paid for a later colony with fatigue 95 and never afforded Brood before its deadline. Actor/encounter differences, untracked-target observations and every original failure remain disclosed in the [source-specific evidence bundle](verification/monarch-authority-20261208/local-plague-turn-priority/README.md).
+
+One-action reservation and an alliance guard do not establish reliable two-action earning. Sequence resource planning, original target/encounter eligibility, actual Brood combat, full trials, Void revalidation, all-nine autonomous earning, rendering and balance remain open. These local pinned-baseline results do not establish full installed-pack or successor CI acceptance. No merge, release or user-world changes were performed.

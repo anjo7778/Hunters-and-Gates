@@ -4,10 +4,16 @@ import com.google.gson.JsonParser;
 import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.food.economy.CitySupplyRecovery;
+import com.huntersandgates.food.economy.CitySupplyCoordinator;
+import com.huntersandgates.food.economy.FoodCatalog;
 import com.huntersandgates.food.economy.FoodEconomy;
+import com.huntersandgates.food.economy.FoodFiniteGoodsSource;
+import com.huntersandgates.food.economy.RegionalShipment;
+import com.huntersandgates.food.economy.RegionalSupplyRoute;
 import com.huntersandgates.transport.service.TransportState.*;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.nio.file.Path;
 import net.minecraft.nbt.NbtAccounter;
@@ -18,7 +24,9 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class FoodFreightBookingTest {
-    private static final String STORE = "f/0/0/shop/0", SOURCE = "warehouse", ORIGIN = "parking/source", TERMINAL = "parking/store";
+    private static final String STORE = "f/0/0/shop/0", SOURCE = "warehouse";
+    private static final String ORIGIN="native-parking/"+"a".repeat(64),TERMINAL="native-parking/"+"b".repeat(64);
+    private static final String RECOVERY="native-parking/"+"c".repeat(64);
     private static final UUID DRIVER = new UUID(0, 41);
     private static final FoodEconomy.Position DOCK = new FoodEconomy.Position("minecraft:overworld", 0, 64, 0);
     private static final FoodEconomy.Position DOOR = new FoodEconomy.Position("minecraft:overworld", 300, 64, 0);
@@ -29,15 +37,17 @@ final class FoodFreightBookingTest {
                 source, ORIGIN, TERMINAL, List.of(transport.route("native-service/freight/one")), 10, 25); }
     }
     private static Fixture fixture() { return fixture(Mode.FREIGHT_ROAD); }
-    private static Fixture fixture(Mode mode) {
+    private static Fixture fixture(Mode mode) {return fixture(mode,"minecraft:bread");}
+    private static Fixture fixture(Mode mode,String item) {
         var food = new FoodEconomy(); food.addBusiness(SOURCE, FoodEconomy.BusinessKind.WAREHOUSE, "Warehouse", DOCK, 100, 128, 0);
+        if(item.equals("minecraft:paper"))food.registerFood(new FoodCatalog.Food(item,"Printing paper",0,2,false,false));
         food.addCitizen(DRIVER, "Driver", FoodEconomy.CitizenKind.CIVILIAN, DOCK, 30);
         food.assignWorker(DRIVER, SOURCE, FoodEconomy.WorkerRole.DRIVER, 0, 0);
-        food.importStock(SOURCE, "minecraft:bread", 8); food.tick(0, 128, FoodEconomy.UNLOADED);
+        food.importStock(SOURCE, item, 8); food.tick(0, 128, FoodEconomy.UNLOADED);
         var city = new CityLifeState(); assertTrue(city.bind("a".repeat(64)));
         assertTrue(city.registerFacility(STORE, "SHOP", 0, 0, "Market"));
-        assertTrue(city.bindFiniteFoodSupplier(STORE, SOURCE));
-        var source = food.requestCitySupply(SOURCE, STORE, DOOR, "minecraft:bread", 8, 100);
+        if(FoodEconomy.cityFood(item))assertTrue(city.bindFiniteFoodSupplier(STORE, SOURCE));
+        var source = food.requestCitySupply(SOURCE, STORE, DOOR, item, 8, 100);
         assertNotNull(source);
         var transport = new TransportState(); transport.register(route(mode, ServiceStatus.READY));
         return new Fixture(food, FoodEconomy.fromJson(food.toJson()), city, copy(city), transport, source);
@@ -46,6 +56,8 @@ final class FoodFreightBookingTest {
         return new Route("native-service/freight/one", ORIGIN, TERMINAL, mode, 0, 300, 25, 30, 1, status, "original-road", List.of("cell/0/0"));
     }
     private static CityLifeState copy(CityLifeState city) { return CityLifeCodec.decode(CityLifeCodec.encode(city)); }
+    private static FoodEconomy copy(FoodEconomy food){return FoodEconomy.fromJson(food.toJson());}
+    private static TransportState copy(TransportState transport){return TransportCodec.decode(TransportCodec.encode(transport));}
     private static void rejectedUnchanged(Fixture f, java.util.function.Supplier<FoodFreightBooking.Result> action) {
         var food = f.food.toJson(); String city = CityLifeCodec.encode(f.city);
         var trips = f.transport.trips(); long revision = f.transport.changes();
@@ -265,5 +277,190 @@ final class FoodFreightBookingTest {
         encoded.getList("trips", Tag.TAG_COMPOUND).add(copy);
         var failure = assertThrows(IllegalArgumentException.class, () -> TransportCodec.decode(encoded));
         assertEquals("Duplicated original Food freight identity", failure.getMessage());
+    }
+    @Test void originalBusinessCarrierInterruptionPreservesCargoBodyAndExactRefund(){
+        var f=fixture();var booked=f.book().trip();UUID vehicle=UUID.randomUUID(),body=UUID.randomUUID();
+        f.transport.registerVehicle(new Vehicle(vehicle,new Actor(ActorKind.PUBLIC,UUID.randomUUID()),"huntersgates:delivery_van",
+                ORIGIN,VehicleStatus.STORED,body,null,null,-1,0,true,Set.of(),19,80,""));
+        assertTrue(f.transport.materialize(booked.id(),vehicle,10));var food=f.food.toJson();var city=CityLifeCodec.encode(f.city);
+        assertFalse(f.transport.interruptPhysicalPublicService(vehicle,11,"{original:1}"));
+        assertTrue(f.transport.interruptPhysicalPublicFreight(vehicle,11,"{original:1}"));
+        var stopped=f.transport.trip(booked.id());assertEquals(Status.CANCELLED,stopped.status());
+        assertEquals(booked.cargo(),stopped.cargo());assertEquals(25,f.transport.refund(stopped.actor()));
+        assertEquals(0,f.transport.revenue(0));assertEquals(body,f.transport.vehicle(vehicle).entityId());
+        assertEquals(VehicleStatus.PARKED,f.transport.vehicle(vehicle).status());assertEquals("{original:1}",f.transport.vehicle(vehicle).nativeData());
+        assertFalse(f.transport.interruptPhysicalPublicFreight(vehicle,12,"{duplicate:1}"));f.transport.advanceOffscreen(stopped.id(),10_000);
+        assertEquals(stopped,f.transport.trip(stopped.id()));assertEquals(food,f.food.toJson());assertEquals(city,CityLifeCodec.encode(f.city));
+        assertEquals(stopped,TransportCodec.decode(TransportCodec.encode(f.transport)).trip(stopped.id()));
+        assertEquals(CitySupplyRecovery.Source.RESERVED,f.food.citySupplyEvidence(f.source));
+    }
+    @Test void recoveryIdentityBindsExactCancelledPredecessorIncidentAndActualTowTerminal(){
+        var f=fixture();var original=f.book().trip();UUID vehicle=UUID.randomUUID(),incident=UUID.randomUUID();
+        assertThrows(IllegalArgumentException.class,()->BusinessFreightManifest.fromRecovery(f.source,original,vehicle,incident,1,"parking/recovery",TERMINAL));
+        assertTrue(f.transport.cancel(original.actor(),original.id(),11));var cancelled=f.transport.trip(original.id());
+        var recovered=BusinessFreightManifest.fromRecovery(f.source,cancelled,vehicle,incident,1,"parking/recovery",TERMINAL);
+        assertNotEquals(original.id(),recovered.tripId());assertEquals(f.source.sequence(),recovered.sequence());assertEquals(original.actor(),recovered.actor());
+        var ids=new HashSet<UUID>();assertTrue(ids.add(recovered.tripId()));
+        assertTrue(ids.add(BusinessFreightManifest.fromRecovery(f.source,cancelled,UUID.randomUUID(),incident,1,"parking/recovery",TERMINAL).tripId()));
+        assertTrue(ids.add(BusinessFreightManifest.fromRecovery(f.source,cancelled,vehicle,UUID.randomUUID(),1,"parking/recovery",TERMINAL).tripId()));
+        assertTrue(ids.add(BusinessFreightManifest.fromRecovery(f.source,cancelled,vehicle,incident,2,"parking/recovery",TERMINAL).tripId()));
+        assertTrue(ids.add(BusinessFreightManifest.fromRecovery(f.source,cancelled,vehicle,incident,1,"parking/other",TERMINAL).tripId()));
+        assertThrows(IllegalArgumentException.class,()->BusinessFreightManifest.fromRecovery(f.source,cancelled,vehicle,incident,0,"parking/recovery",TERMINAL));
+        assertThrows(IllegalArgumentException.class,()->BusinessFreightManifest.fromRecovery(f.source,cancelled,vehicle,incident,1,"parking/recovery","parking/changed"));
+        assertEquals(recovered,BusinessFreightManifest.parse(recovered.cargo()));
+    }
+    @Test void paperBooksFromOriginalCargoWithoutCreatingFoodEnrollmentOrASecondAccount(){
+        var f=fixture(Mode.FREIGHT_ROAD,"minecraft:paper");var source=f.food.toJson();long cash=f.city.business(STORE).cash();
+        assertNull(f.city.business(STORE).finiteFoodSupplier());assertFalse(f.city.hasFiniteGoodsSupplier(STORE,CityLifeState.Good.PRESS_PAPER,FoodFiniteGoodsSource.supplier(SOURCE)));
+        var booked=f.book();assertEquals(FoodFreightBooking.Decision.CREATED,booked.decision());
+        assertEquals(cash-25,f.city.business(STORE).cash());assertEquals(source,f.food.toJson());
+        assertEquals(8,f.food.totalCommodity("minecraft:paper"));assertNull(f.city.business(STORE).finiteFoodSupplier());
+        assertFalse(f.city.hasFiniteGoodsSupplier(STORE,CityLifeState.Good.PRESS_PAPER,FoodFiniteGoodsSource.supplier(SOURCE)));
+        assertEquals(FoodFreightBooking.Decision.EXISTING,f.book().decision());assertEquals(1,f.transport.trips().size());
+    }
+    /** Explicit domain observations only. Native berth/body/tow motion is
+     * covered separately; these fixtures exercise the actual saved owners and
+     * typed compare-and-set transitions, not an elapsed arrival substitute. */
+    private static RegionalShipment regional(Fixture f){return f.food.regionalShipment(f.source.sequence()).orElseThrow();}
+    private static void observe(Fixture f,RegionalShipment.CargoPhase phase,RegionalShipment.DriverLeg leg,
+            RegionalShipment.Recovery recovery,RegionalShipment.Carrier carrier){
+        var original=regional(f);assertTrue(f.food.advanceRegionalShipment(original,original.with(phase,leg,recovery,carrier)));
+    }
+    private static UUID loadRegional(Fixture f){
+        var route=new RegionalSupplyRoute("a".repeat(64),"declared-test-district","d".repeat(64),SOURCE,STORE,
+                FoodEconomy.cityFood(f.source.commodity())?"food":f.source.commodity(),ORIGIN,TERMINAL,DOCK,DOCK,DOCK,DOOR,DOOR,25);
+        assertTrue(f.food.enrollRegionalRoute(route));assertTrue(f.food.attachRegionalShipment(f.source,route,new UUID(0,611)));
+        observe(f,RegionalShipment.CargoPhase.TO_ORIGIN,RegionalShipment.DriverLeg.TO_TERMINAL,null,null);
+        observe(f,RegionalShipment.CargoPhase.AT_ORIGIN,RegionalShipment.DriverLeg.AT_TERMINAL,null,null);
+        var trip=FoodFreightBooking.book(f.food,copy(f.food),f.city,copy(f.city),f.transport,f.source,ORIGIN,TERMINAL,
+                List.of(f.transport.route("native-service/freight/one")),10,25).trip();assertNotNull(trip);
+        var carrier=new RegionalShipment.Carrier(trip.id(),trip.cargo(),trip.origin(),trip.destination());
+        observe(f,RegionalShipment.CargoPhase.LOADING,RegionalShipment.DriverLeg.AT_TERMINAL,null,carrier);
+        UUID vehicle=UUID.randomUUID();f.transport.registerVehicle(new Vehicle(vehicle,new Actor(ActorKind.PUBLIC,UUID.randomUUID()),
+                "huntersgates:delivery_van",ORIGIN,VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(f.transport.materialize(trip.id(),vehicle,10));
+        observe(f,RegionalShipment.CargoPhase.CARRIER,RegionalShipment.DriverLeg.RETURN_TRANSFER,null,carrier);
+        observe(f,RegionalShipment.CargoPhase.CARRIER,RegionalShipment.DriverLeg.RETURN_DOCK,null,carrier);
+        observe(f,RegionalShipment.CargoPhase.CARRIER,RegionalShipment.DriverLeg.HOME,null,carrier);
+        return vehicle;
+    }
+    private record RecoveryFixture(Fixture f,TransportState.Trip previous,UUID vehicle,UUID incident,FoodEconomy beforeTow,TransportState beforeCancel){
+        FoodFreightBooking.Result rebook(){return rebook(f.savedFood,f.savedCity,copy(f.transport),vehicle,incident,1,RECOVERY);}
+        FoodFreightBooking.Result rebook(FoodEconomy savedFood,CityLifeState savedCity,TransportState savedTransport,
+                UUID vehicle,UUID incident,long generation,String parking){
+            return FoodFreightBooking.rebookRecovered(f.food,savedFood,f.city,savedCity,f.transport,savedTransport,f.source,
+                    previous,vehicle,incident,generation,parking,TERMINAL,List.of(f.transport.route("native-service/freight/recovery")),12,17);
+        }
+    }
+    private static RecoveryFixture recoveryFixture(){return recoveryFixture(RECOVERY);}
+    private static RecoveryFixture recoveryFixture(String terminal){
+        var initial=fixture();UUID vehicle=loadRegional(initial),incident=UUID.randomUUID();var carrier=regional(initial).carrier();
+        var attachment=new RegionalShipment.Recovery(carrier.trip(),carrier.cargo(),carrier.origin(),carrier.destination(),vehicle,incident,1,"");
+        observe(initial,RegionalShipment.CargoPhase.RECOVERY,RegionalShipment.DriverLeg.HOME,attachment,carrier);
+        var beforeCancel=copy(initial.transport);assertTrue(initial.transport.interruptPhysicalPublicFreight(vehicle,11,"{original:1}"));
+        var previous=initial.transport.trip(carrier.trip());var beforeTow=copy(initial.food);
+        observe(initial,RegionalShipment.CargoPhase.RECOVERY,RegionalShipment.DriverLeg.HOME,attachment.at(terminal),carrier);
+        if(!terminal.equals(TERMINAL))initial.transport.register(new Route("native-service/freight/recovery",terminal,TERMINAL,Mode.FREIGHT_ROAD,0,100,17,10,1,
+                ServiceStatus.READY,"original-recovery-road",List.of("cell/0/1")));
+        var f=new Fixture(initial.food,copy(initial.food),initial.city,copy(initial.city),initial.transport,initial.source);
+        return new RecoveryFixture(f,previous,vehicle,incident,beforeTow,beforeCancel);
+    }
+    @Test void recoveryRebookingWaitsForBothOriginalCustodyAndCancelledTicketPrimaries(){
+        var r=recoveryFixture();var f=r.f;
+        rejectedUnchanged(f,()->r.rebook(r.beforeTow,f.savedCity,copy(f.transport),r.vehicle,r.incident,1,RECOVERY));
+        rejectedUnchanged(f,()->r.rebook(f.savedFood,f.savedCity,r.beforeCancel,r.vehicle,r.incident,1,RECOVERY));
+        rejectedUnchanged(f,()->r.rebook(f.savedFood,f.savedCity,copy(f.transport),UUID.randomUUID(),r.incident,1,RECOVERY));
+        rejectedUnchanged(f,()->r.rebook(f.savedFood,f.savedCity,copy(f.transport),r.vehicle,UUID.randomUUID(),1,RECOVERY));
+        rejectedUnchanged(f,()->r.rebook(f.savedFood,f.savedCity,copy(f.transport),r.vehicle,r.incident,2,RECOVERY));
+        assertEquals(25,f.transport.refund(r.previous.actor()));assertEquals(1,f.transport.trips().size());
+    }
+    @Test void recoveredRunReplacesOnlyCancelledTicketAndPaysOneNewFareAcrossTheSocietySaveCut(){
+        var r=recoveryFixture();var f=r.f;var savedCancelled=copy(f.transport);var food=f.food.toJson();long cash=f.city.business(STORE).cash();
+        var result=r.rebook();assertEquals(FoodFreightBooking.Decision.CREATED,result.decision());var replacement=result.trip();
+        assertNull(f.transport.trip(r.previous.id()));assertEquals(1,f.transport.trips().size());assertEquals(cash-17,f.city.business(STORE).cash());
+        assertEquals(25,f.transport.refund(replacement.actor()));assertEquals(food,f.food.toJson());assertEquals(8,f.food.totalCommodity("minecraft:bread"));
+        var expected=BusinessFreightManifest.fromRecovery(f.source,r.previous,r.vehicle,r.incident,1,RECOVERY,TERMINAL);
+        assertTrue(expected.matches(replacement));
+        long revision=f.transport.changes();String city=CityLifeCodec.encode(f.city);
+        assertEquals(FoodFreightBooking.Decision.EXISTING,r.rebook(f.savedFood,f.savedCity,savedCancelled,r.vehicle,r.incident,1,RECOVERY).decision());
+        assertEquals(FoodFreightBooking.Decision.EXISTING,r.rebook().decision());
+        assertEquals(revision,f.transport.changes());assertEquals(city,CityLifeCodec.encode(f.city));
+        assertEquals(replacement,copy(f.transport).trip(replacement.id()));
+        var replacementCarrier=new RegionalShipment.Carrier(replacement.id(),replacement.cargo(),replacement.origin(),replacement.destination());
+        observe(f,RegionalShipment.CargoPhase.RELOADING,RegionalShipment.DriverLeg.HOME,regional(f).recovery(),replacementCarrier);
+        observe(f,RegionalShipment.CargoPhase.CARRIER,RegionalShipment.DriverLeg.HOME,regional(f).recovery(),replacementCarrier);
+        assertEquals(regional(f),copy(f.food).regionalShipment(f.source.sequence()).orElseThrow());
+        assertEquals(FoodFreightBooking.Decision.REJECTED,f.book().decision(),"The original manifest cannot create another paid run after recovery");
+    }
+    @Test void recoveryNeverSpendsAnUnclaimedRefundOrDebitsWhenInvoiceAndNewFareDoNotFit(){
+        var r=recoveryFixture();var f=r.f;var payer=r.previous.actor().id();
+        assertTrue(f.city.spendBusiness(payer,f.city.balanceBusiness(payer)-f.source.payment()-16));
+        rejectedUnchanged(f,r::rebook);assertEquals(25,f.transport.refund(r.previous.actor()));
+        assertTrue(FoodFreightBooking.claimRefund(f.city,f.transport,r.previous.actor()));
+        assertEquals(FoodFreightBooking.Decision.CREATED,r.rebook().decision());assertEquals(0,f.transport.refund(r.previous.actor()));
+    }
+    private static void deliverRegional(Fixture f,UUID vehicle){
+        var carrier=regional(f).carrier();observe(f,RegionalShipment.CargoPhase.AT_DESTINATION,RegionalShipment.DriverLeg.HOME,null,carrier);
+        assertTrue(f.transport.arrivePhysical(carrier.trip(),vehicle,40));
+        observe(f,RegionalShipment.CargoPhase.WITH_RECEIVER,RegionalShipment.DriverLeg.HOME,null,carrier);
+        observe(f,RegionalShipment.CargoPhase.DELIVERED,RegionalShipment.DriverLeg.HOME,null,carrier);
+        assertEquals(CitySupplyRecovery.Source.READY,f.food.citySupplyEvidence(f.source));
+    }
+    @Test void deliveredTicketRetirementRequiresExactFoodCityAndTransportPrimaries(){
+        var f=fixture();UUID vehicle=loadRegional(f);var travelling=copy(f.transport);deliverRegional(f,vehicle);
+        var ready=copy(f.food);var beforeCity=copy(f.city);var receipt=CitySupplyCoordinator.receipt(f.source);
+        assertEquals(CityLifeState.FoodIntakeResult.ACCEPTED,f.city.settleFoodIntake(receipt,CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY));
+        var applied=copy(f.city);assertTrue(f.food.acknowledgeDurableCitySupply(f.source));var paid=copy(f.food);var arrived=copy(f.transport);
+        assertFalse(FoodFreightBooking.retireDelivered(f.food,ready,f.city,applied,f.transport,arrived,f.source,ORIGIN,TERMINAL));
+        assertFalse(FoodFreightBooking.retireDelivered(f.food,paid,f.city,beforeCity,f.transport,arrived,f.source,ORIGIN,TERMINAL));
+        assertFalse(FoodFreightBooking.retireDelivered(f.food,paid,f.city,applied,f.transport,travelling,f.source,ORIGIN,TERMINAL));
+        assertEquals(1,f.transport.trips().size());var food=f.food.toJson();String city=CityLifeCodec.encode(f.city);
+        long revision=f.transport.changes;f.transport.changes=Long.MAX_VALUE;
+        assertFalse(FoodFreightBooking.retireDelivered(f.food,paid,f.city,applied,f.transport,arrived,f.source,ORIGIN,TERMINAL));
+        assertEquals(1,f.transport.trips().size());f.transport.changes=revision;
+        assertTrue(FoodFreightBooking.retireDelivered(f.food,paid,f.city,applied,f.transport,arrived,f.source,ORIGIN,TERMINAL));
+        assertTrue(f.transport.trips().isEmpty());assertEquals(food,f.food.toJson());assertEquals(city,CityLifeCodec.encode(f.city));
+        assertFalse(FoodFreightBooking.retireDelivered(f.food,paid,f.city,applied,f.transport,arrived,f.source,ORIGIN,TERMINAL));
+        assertTrue(copy(f.transport).trips().isEmpty());assertEquals(1,f.food.completedDeliveries());
+    }
+    @Test void cancelledReturnRetiresWithoutForgingInvoiceAndPreservesRefundAfterTicketRemoval(){
+        var r=recoveryFixture();var f=r.f;var prior=copy(f.food);var carrier=regional(f).carrier();var recovery=regional(f).recovery();
+        observe(f,RegionalShipment.CargoPhase.AT_RETURN_TERMINAL,RegionalShipment.DriverLeg.HOME,recovery,carrier);
+        observe(f,RegionalShipment.CargoPhase.WITH_RETURN_DRIVER,RegionalShipment.DriverLeg.HOME,recovery,carrier);
+        observe(f,RegionalShipment.CargoPhase.RETURNED,RegionalShipment.DriverLeg.HOME,recovery,carrier);
+        assertTrue(f.food.returnRegionalSupply(regional(f)));assertEquals(8,f.food.business(SOURCE).stock().get("minecraft:bread"));
+        assertNull(f.city.business(STORE).lastFoodIntake());assertEquals(0,f.food.completedDeliveries());
+        var cancelled=copy(f.transport);assertFalse(FoodFreightBooking.retireReturned(f.food,prior,f.city,f.savedCity,f.transport,cancelled,f.source,ORIGIN,TERMINAL));
+        var returned=copy(f.food);assertTrue(f.food.citySupplyReturnEvidence(f.source));assertTrue(returned.citySupplyReturnEvidence(f.source));
+        assertFalse(FoodFreightBooking.retireDelivered(f.food,returned,f.city,f.savedCity,f.transport,cancelled,f.source,ORIGIN,TERMINAL));
+        assertTrue(FoodFreightBooking.retireReturned(f.food,returned,f.city,f.savedCity,f.transport,cancelled,f.source,ORIGIN,TERMINAL));
+        assertTrue(f.transport.trips().isEmpty());assertEquals(25,f.transport.refund(r.previous.actor()));
+        assertTrue(FoodFreightBooking.claimRefund(f.city,f.transport,r.previous.actor()));assertFalse(FoodFreightBooking.claimRefund(f.city,f.transport,r.previous.actor()));
+        assertEquals(8,f.food.totalCommodity("minecraft:bread"));assertNull(f.city.business(STORE).lastFoodIntake());
+    }
+    @Test void paperTicketRetiresAgainstItsTypedGoodsReceiptWithoutFoodEnrollment(){
+        var f=fixture(Mode.FREIGHT_ROAD,"minecraft:paper");UUID vehicle=loadRegional(f);deliverRegional(f,vehicle);
+        var goods=FoodFiniteGoodsSource.receipt(f.source);assertNotNull(goods);
+        var admission=new CityLifeState.FiniteGoodsAdmission(f.city.infrastructureFingerprint(),STORE,goods.good(),goods.supplier());
+        assertEquals(CityLifeState.FiniteGoodsIntakeResult.ACCEPTED,f.city.settleFiniteGoodsIntake(goods,admission));
+        assertTrue(f.food.acknowledgeDurableCitySupply(f.source));assertNull(f.city.business(STORE).finiteFoodSupplier());
+        assertTrue(FoodFreightBooking.retireDelivered(f.food,copy(f.food),f.city,copy(f.city),f.transport,copy(f.transport),f.source,ORIGIN,TERMINAL));
+        assertEquals(8,f.city.business(STORE).stock().get(CityLifeState.Good.PRESS_PAPER));assertTrue(f.transport.trips().isEmpty());
+    }
+    @Test void completedDestinationTowCanDeliverAndRetireCancelledTicketWithoutEarningItsFare(){
+        var wrong=recoveryFixture();var invalid=regional(wrong.f);
+        assertThrows(IllegalArgumentException.class,()->invalid.with(RegionalShipment.CargoPhase.AT_DESTINATION,
+                invalid.driverLeg(),invalid.recovery(),invalid.carrier()),"A different recovered parking cannot authorize destination intake");
+        var r=recoveryFixture(TERMINAL);var f=r.f;var carrier=regional(f).carrier();var recovery=regional(f).recovery();
+        observe(f,RegionalShipment.CargoPhase.AT_DESTINATION,RegionalShipment.DriverLeg.HOME,recovery,carrier);
+        observe(f,RegionalShipment.CargoPhase.WITH_RECEIVER,RegionalShipment.DriverLeg.HOME,recovery,carrier);
+        observe(f,RegionalShipment.CargoPhase.DELIVERED,RegionalShipment.DriverLeg.HOME,recovery,carrier);
+        assertEquals(Status.CANCELLED,f.transport.trip(carrier.trip()).status());assertEquals(0,f.transport.revenue(0));
+        assertEquals(CityLifeState.FoodIntakeResult.ACCEPTED,f.city.settleFoodIntake(CitySupplyCoordinator.receipt(f.source),
+                CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY));assertTrue(f.food.acknowledgeDurableCitySupply(f.source));
+        assertTrue(FoodFreightBooking.retireDelivered(f.food,copy(f.food),f.city,copy(f.city),f.transport,copy(f.transport),f.source,ORIGIN,TERMINAL));
+        assertTrue(f.transport.trips().isEmpty());assertEquals(25,f.transport.refund(r.previous.actor()));
+        assertEquals(0,f.transport.revenue(0));assertEquals(1,f.food.completedDeliveries());
+        assertTrue(FoodFreightBooking.claimRefund(f.city,f.transport,r.previous.actor()));assertFalse(FoodFreightBooking.claimRefund(f.city,f.transport,r.previous.actor()));
     }
 }

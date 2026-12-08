@@ -1,5 +1,8 @@
 # Regional food freight contract
 
+**Native continuation:** [implemented handoffs, recovery, operations and qualification](REGIONAL_ECONOMY_NATIVE.md).
+The foundation verification below describes the earlier isolated contract slice.
+
 The original `FoodEconomy.Shipment` remains the sole cargo owner from source
 reservation to the existing durable CityLife receipt. Transport carries an
 immutable reference to that shipment; it does not create a CityLife item parcel.
@@ -20,7 +23,7 @@ retry can recover that exact original ticket without another debit. A conflictin
 identity, exhausted ledger, unavailable route or insufficient invoice-plus-fare
 funding rejects the booking before mutation. A cancelled ticket cannot be
 replaced by retrying the same manifest. Generic terminal retirement and pruning
-retain business tickets. A future qualified retirement must prove the durable
+retain business tickets. Qualified retirement proves the durable
 source acknowledgement and original receiver receipt before deleting this
 replay guard.
 
@@ -41,7 +44,7 @@ unproved arrivals leave the one cargo reservation pending. Final receipt require
 actual final-mile arrival at the mapped store before the existing two-save
 settlement protocol runs.
 
-The intended physical connection uses terminal handoffs. The original Food
+The implemented physical connection uses terminal handoffs. The original Food
 driver takes the shipment to origin parking and returns locally to the source.
 The original road carrier transports the manifest without a second passenger
 ticket or an item parcel. An identified employee of the receiving store walks
@@ -67,9 +70,10 @@ first/last-mile movement, physical dispatch and process-restart evidence are
 separate required parts of the vertical and must be verified before claiming a
 complete regional delivery path.
 
-This slice does not enable business admission through generic native trip
-requests or the road-dispatch adapter. Native integration remains closed until
-the attachment, mapping, primary readback, handoffs and recovery are connected.
+The initial slice did not enable native dispatch. The continuation now connects
+explicitly enrolled original attachments to the native road adapter; generic
+business trip requests remain closed. See the native continuation for the
+physical and primary-save order and its separate execution evidence.
 The existing transport schema is unchanged and existing actor kinds retain their
 format. Older readers reject a saved `BUSINESS` actor under their existing strict
 enum validation; they cannot safely resume these new tickets.

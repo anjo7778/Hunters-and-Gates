@@ -97,9 +97,12 @@ The ordinary Gradle and native acceptance gates remain required.
 The continuation also implements [original-business freight booking](REGIONAL_FOOD_FREIGHT.md)
 and the [finite nonfood intake contract](REGIONAL_FINITE_GOODS_INTAKE.md).
 The combined source passed [198 domain and original NBT codec tests](verification/regional-economy-integration-20261208/README.md).
-These contracts retain original stock and cash owners; their native source and
-terminal adapters are not yet registered. The work below still includes real
-implementation as well as acceptance testing.
+These contracts retain original stock and cash owners. The [native continuation](REGIONAL_ECONOMY_NATIVE.md)
+now registers explicit regional mappings, original employee and vehicle handoffs,
+ordered primary checkpoints, safe returns and ticket retirement, plus original
+paper/book production adapters. The remaining qualification is tracked against
+that integrated implementation rather than treating the earlier contracts as
+finished native gameplay.
 
 - Connect regional freight to the original physical transport and facility
   contracts; proximity alone does not admit a regional journey.

@@ -75,6 +75,12 @@ public final class SocietyServicesStorage {
      * A schema-1 owner has no city checkpoint; an invalid sibling domain
      * must not be bypassed by decoding just the city's receipt. */
     public static java.util.Optional<CityLifeState> readPrimaryCity(java.nio.file.Path primary){
+        return readPrimaryServices(primary).map(SocietyServicesState::cityLife);
+    }
+
+    /** City receipts and original Transport tickets are decoded from the same
+     * completed native checkpoint. Neither sibling may be bypassed. */
+    public static java.util.Optional<SocietyServicesState> readPrimaryServices(java.nio.file.Path primary){
         var root=com.huntersandgates.integration.PrimarySavedDataCheckpoint.read(primary,768L*1024*1024);
         if(root.isEmpty()||!root.get().contains(TAG_KEY,Tag.TAG_COMPOUND))return java.util.Optional.empty();
         var envelope=root.get().getCompound(TAG_KEY);
@@ -82,7 +88,7 @@ public final class SocietyServicesStorage {
         var detached=new DetachedServices();
         read(detached,root.get());
         return detached.hg$getServices()==null||detached.hg$getQuarantinedServices()!=null
-                ?java.util.Optional.empty():java.util.Optional.of(detached.hg$getServices().cityLife());
+                ?java.util.Optional.empty():java.util.Optional.of(detached.hg$getServices());
     }
 
     private static final class DetachedServices implements SocietyServicesCarrier{

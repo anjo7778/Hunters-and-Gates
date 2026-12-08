@@ -86,13 +86,23 @@ public final class FiniteGoodsSupplyCoordinator {
      * receiver's restock policy or creates an enrollment, item or payment. */
     public static FiniteGoodsIntakeReceipt reserveNext(OriginalSource source,SourceView savedSource,CityLifeState city,
             CityLifeState savedCity,FiniteGoodsAdmission admission,boolean commissionedRoute){
-        if(!commissionedRoute||!previousComplete(source,savedSource,city,savedCity,admission))return null;
+        return reserveNext(source,savedSource,city,savedCity,admission,commissionedRoute,CityLifeState.MAX_MONEY);
+    }
+
+    /** The native caller leaves room for the quoted transport fare before
+     * reserving real goods. An unaffordable full lot can become a smaller
+     * funded shipment; no money is minted, moved or separately escrowed here. */
+    public static FiniteGoodsIntakeReceipt reserveNext(OriginalSource source,SourceView savedSource,CityLifeState city,
+            CityLifeState savedCity,FiniteGoodsAdmission admission,boolean commissionedRoute,long maximumPayment){
+        if(maximumPayment<0||maximumPayment>CityLifeState.MAX_MONEY||!commissionedRoute
+                ||!previousComplete(source,savedSource,city,savedCity,admission))return null;
         var business=city.business(admission.destination());
         if(business==null)return null;
+        long budget=Math.min(business.cash(),maximumPayment);
         int demand=Math.min(city.finiteGoodsSupplyDemand(admission),savedCity.finiteGoodsSupplyDemand(admission));
         for(int quantity=demand;quantity>0;quantity--){
-            var receipt=source.quote(admission,quantity,business.cash());
-            if(!admission.matches(receipt)||receipt.quantity()!=quantity||receipt.payment()>business.cash()
+            var receipt=source.quote(admission,quantity,budget);
+            if(!admission.matches(receipt)||receipt.quantity()!=quantity||receipt.payment()>budget
                     ||source.evidence(receipt)!=CitySupplyRecovery.Source.NOT_RESERVED
                     ||savedSource.evidence(receipt)!=CitySupplyRecovery.Source.NOT_RESERVED
                     ||city.quoteFiniteGoodsIntake(receipt,admission)!=FiniteGoodsIntakeResult.ACCEPTED

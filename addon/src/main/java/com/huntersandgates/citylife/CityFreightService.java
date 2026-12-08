@@ -151,8 +151,13 @@ public final class CityFreightService {
     /** A visible native carrier refers to this existing exact-item escrow;
      * creating the vehicle never copies the item into another inventory. */
     public static boolean carriesParcel(MinecraftServer server,TransportState.Trip trip){
-        if(trip==null||trip.terminal()||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD))return false;
+        if(trip==null||trip.terminal()||trip.purpose()!=TransportState.Purpose.FREIGHT)return false;
+        // Business cargo remains in the original Food shipment. Its saved
+        // attachment and both primary checkpoints authorize the native body;
+        // no City parcel or copied ItemStack is created for this service.
+        if(trip.actor().kind()==TransportState.ActorKind.BUSINESS)
+            return com.huntersandgates.food.NativeRegionalFoodFreight.carriesShipment(server,trip);
+        if(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD)return false;
         var state=CityLifeService.state(server);if(state==null)return false;
         try{
             var parcel=state.parcel(UUID.fromString(trip.cargo()));
@@ -175,7 +180,14 @@ public final class CityFreightService {
                 ||body.getPersistentData().getLong("huntersgates_generation")!=generation
                 ||!body.getPersistentData().hasUUID(CityDisasterService.ACCIDENT)
                 ||!incidentId.equals(body.getPersistentData().getUUID(CityDisasterService.ACCIDENT)))return false;
-        var tickets=transport.passengers(vehicleId);if(tickets.size()!=1||!carriesParcel(level.getServer(),tickets.getFirst()))return false;
+        var tickets=transport.passengers(vehicleId);if(tickets.size()!=1)return false;
+        // Food is a different native save owner: attach and save its exact
+        // recovery custody before cancelling this original Transport ticket.
+        // The bridge also handles a retry after that first save completed.
+        if(tickets.getFirst().actor().kind()==TransportState.ActorKind.BUSINESS)
+            return com.huntersandgates.food.NativeRegionalFoodFreight.interruptRoadFreight(
+                    level,vehicleId,incidentId,generation,nativeData);
+        if(!carriesParcel(level.getServer(),tickets.getFirst()))return false;
         var parcel=state.parcel(UUID.fromString(tickets.getFirst().cargo()));
         var attachment=new ParcelRecovery(vehicleId,incidentId,generation);
         if(!transport.interruptPhysicalPublicFreight(vehicleId,TransportService.clock(level.getServer()),nativeData))return false;

@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
@@ -76,6 +77,34 @@ public final class FoodDistrictBuilder {
         boolean complete = end == plan.placements().size();
         if (complete) labelSigns(level, plan);
         return new Progress(end, changed, complete, "");
+    }
+
+    /** A completed placement cursor is not proof that earlier blocks still
+     * exist. Check the entire original district before issuing founding stock,
+     * employees or producer enrollment. This observer never repairs an edited
+     * block, requests a chunk, resets growth or empties a container. */
+    public static Approval commissioningReady(ServerLevel level, FoodDistrictPlan plan) {
+        requireThread(level);
+        for (var placement : plan.placements()) {
+            BlockPos pos = placement.position();
+            if (!level.hasChunkAt(pos))
+                return new Approval(false, "Complete district must remain loaded before commissioning", pos, plan.placements().size());
+            if (!level.getWorldBorder().isWithinBounds(pos))
+                return new Approval(false, "District is outside the world border", pos, plan.placements().size());
+            BlockState expected = placement.state(), actual = level.getBlockState(pos);
+            // Native age, moisture, open-door and leaf state may change during
+            // bounded construction. These particular block transitions are
+            // also normal growth and do not replace the commissioned layout.
+            boolean same = actual.is(expected.getBlock())
+                    || expected.is(Blocks.DIRT) && actual.is(Blocks.GRASS_BLOCK)
+                    || expected.is(Blocks.PUMPKIN_STEM) && actual.is(Blocks.ATTACHED_PUMPKIN_STEM)
+                    || expected.is(Blocks.KELP) && actual.is(Blocks.KELP_PLANT);
+            if (!same || expected.is(Blocks.WATER) && !level.getFluidState(pos).isSource())
+                return new Approval(false, "District changed before commissioning at " + pos.toShortString(), pos, plan.placements().size());
+        }
+        for (var site : plan.sites()) if (!FoodProductionSites.ready(level, site))
+            return new Approval(false, "Production site is not ready: " + site.id(), site.floorOrigin(), plan.placements().size());
+        return new Approval(true, "Complete original district is ready", null, plan.placements().size());
     }
 
     /** Stations are real native containers; their inventory is never populated by district construction. */

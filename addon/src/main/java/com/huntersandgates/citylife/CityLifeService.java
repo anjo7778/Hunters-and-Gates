@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.food.NativeRegionalFoodFreight;
 import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.integration.SimulationWorkBudget;
 import com.huntersandgates.society.SocietyServices;
@@ -27,6 +28,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
@@ -40,6 +44,9 @@ import net.minecraft.world.phys.Vec3;
 public final class CityLifeService {
     public record ShopOffer(String id,String label,String item,long price,int available){}
     public static final String CIVILIAN_TAG = "huntersgates:civilian";
+    public enum RegionalFreightMove { ARRIVED, MOVING, BLOCKED, UNAVAILABLE }
+    private static final int REGIONAL_FREIGHT_WALK=24;
+    private static final double REGIONAL_FREIGHT_ARRIVAL=1.4;
     private static final Map<MinecraftServer, Long> LAST_TICK = new WeakHashMap<>();
     private static final Map<MinecraftServer, Set<UUID>> MATERIALIZED = new WeakHashMap<>();
     private CityLifeService() {}
@@ -58,6 +65,7 @@ public final class CityLifeService {
     }
     /** Native transit asks for the existing person, then supplies its own real seat and boarding check. */
     public static Villager prepareTransitPassenger(ServerLevel level,UUID civilianId,UUID tripId,BlockPos boarding){
+        if(NativeRegionalFoodFreight.receiverReserved(level.getServer(),civilianId))return null;
         var city=state(level.getServer());var person=city==null?null:city.civilian(civilianId);
         var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
         var ticket=transport==null?null:transport.trip(tripId);
@@ -90,6 +98,93 @@ public final class CityLifeService {
         Entity body=level.getEntity(civilianId);
         return body instanceof Villager villager&&body.isAlive()&&body.getPersistentData().getBoolean(CIVILIAN_TAG)?villager:null;
     }
+    /** Select an existing paid store employee at the original premises. This
+     * read never publishes a missing body or changes an ordinary assignment. */
+    public static boolean regionalFreightReceiverAvailable(ServerLevel level,UUID id,String facility){
+        if(level==null||id==null||facility==null||!level.getServer().isSameThread()
+                ||!level.dimension().equals(Level.OVERWORLD))return false;
+        var city=state(level.getServer());var site=InfrastructureServer.facility(level,facility).orElse(null);
+        var body=transitBody(level,id);
+        return city!=null&&city.regionalFreightEmployee(id,facility)&&site!=null
+                &&regionalFreightUnassigned(level,id)
+                &&InfrastructureServer.isReady(level,facility)
+                &&!NativeRegionalFoodFreight.receiverReserved(level.getServer(),id)
+                &&regionalFreightBody(level,body)&&!body.getBrain().isActive(Activity.PANIC)
+                &&body.distanceToSqr(Vec3.atBottomCenterOf(site.entrance()))<=REGIONAL_FREIGHT_WALK*REGIONAL_FREIGHT_WALK
+                &&(site.footprint().contains(body.getBlockX(),body.getBlockZ())
+                    &&body.getY()>=site.minimumY()&&body.getY()<=site.maximumY()
+                    ||body.distanceToSqr(Vec3.atBottomCenterOf(site.entrance()))<=REGIONAL_FREIGHT_ARRIVAL*REGIONAL_FREIGHT_ARRIVAL);
+    }
+    /** Move only the exact reserved original employee along the bounded
+     * terminal/store walk. Actual native navigation and body distance own
+     * progress; absent chunks, panic and failed paths never credit arrival. */
+    public static RegionalFreightMove moveRegionalFreightReceiver(ServerLevel level,UUID id,String facility,
+            BlockPos storeEntrance,BlockPos parkingService,BlockPos target){
+        if(level==null||id==null||facility==null||storeEntrance==null||parkingService==null||target==null
+                ||!level.getServer().isSameThread()||!level.dimension().equals(Level.OVERWORLD))return RegionalFreightMove.UNAVAILABLE;
+        var city=state(level.getServer());var site=InfrastructureServer.facility(level,facility).orElse(null);
+        var body=transitBody(level,id);
+        if(!NativeRegionalFoodFreight.receiverReserved(level.getServer(),id,facility))return RegionalFreightMove.UNAVAILABLE;
+        if(city==null||!city.regionalFreightEmployee(id,facility)||site==null||!storeEntrance.equals(site.entrance())
+                ||!regionalFreightUnassigned(level,id)
+                ||!InfrastructureServer.isReady(level,facility)||!regionalFreightBody(level,body)
+                ||!target.equals(storeEntrance)&&!target.equals(parkingService)
+                ||storeEntrance.distSqr(parkingService)>REGIONAL_FREIGHT_WALK*REGIONAL_FREIGHT_WALK)
+            return holdRegionalFreight(body,RegionalFreightMove.UNAVAILABLE);
+        retainRegionalFreightBody(level.getServer(),city,city.civilian(id));
+        if(body.getBrain().isActive(Activity.PANIC))return RegionalFreightMove.BLOCKED;
+        Vec3 point=Vec3.atBottomCenterOf(target);
+        if(body.distanceToSqr(point)>REGIONAL_FREIGHT_WALK*REGIONAL_FREIGHT_WALK)
+            return holdRegionalFreight(body,RegionalFreightMove.BLOCKED);
+        if(!regionalFreightSearchLoaded(level,body,target))return holdRegionalFreight(body,RegionalFreightMove.UNAVAILABLE);
+        if(!safeSpawn(level,storeEntrance,body)||!safeSpawn(level,parkingService,body)
+                ||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),point))
+            return holdRegionalFreight(body,RegionalFreightMove.BLOCKED);
+        if(body.distanceToSqr(point)<=REGIONAL_FREIGHT_ARRIVAL*REGIONAL_FREIGHT_ARRIVAL)
+            return holdRegionalFreight(body,RegionalFreightMove.ARRIVED);
+        body.getBrain().setActiveActivityIfPossible(Activity.IDLE);
+        body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(target,.65f,0));
+        if((body.getNavigation().isDone()||body.tickCount%10==0)
+                &&!body.getNavigation().moveTo(point.x,point.y,point.z,.65))
+            return holdRegionalFreight(body,RegionalFreightMove.BLOCKED);
+        return RegionalFreightMove.MOVING;
+    }
+    private static boolean regionalFreightBody(ServerLevel level,Villager body){
+        return body!=null&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&!body.isNoAi()
+                &&body.getHealth()>=16&&level.hasChunkAt(body.blockPosition())&&level.isPositionEntityTicking(body.blockPosition())
+                &&!body.getPersistentData().hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG);
+    }
+    private static boolean regionalFreightUnassigned(ServerLevel level,UUID id){
+        var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
+        return transport!=null&&transport.activeMedicalCrew(id)==null&&transport.trips().stream().noneMatch(t->!t.terminal()
+                &&t.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&t.actor().id().equals(id));
+    }
+    private static boolean regionalFreightSearchLoaded(ServerLevel level,Villager body,BlockPos target){
+        int minX=Math.min(body.getBlockX()-40,target.getX()-8),maxX=Math.max(body.getBlockX()+40,target.getX()+8);
+        int minZ=Math.min(body.getBlockZ()-40,target.getZ()-8),maxZ=Math.max(body.getBlockZ()+40,target.getZ()+8);
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)
+            for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)if(level.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
+    }
+    private static RegionalFreightMove holdRegionalFreight(Villager body,RegionalFreightMove outcome){
+        if(body!=null&&!body.getBrain().isActive(Activity.PANIC)){
+            body.getNavigation().stop();body.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);body.getBrain().eraseMemory(MemoryModuleType.PATH);
+        }
+        return outcome;
+    }
+    /** Retain, but never create or relocate, the body owned by a saved Food reservation. */
+    private static void retainRegionalFreightBody(MinecraftServer server,CityLifeState city,Civilian person){
+        var body=transitBody(server.overworld(),person.id);
+        if(body!=null){
+            var position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+            int health=Math.clamp((int)Math.ceil(body.getHealth()),1,20);
+            if(!position.equals(person.position)||health!=person.health){
+                person.position=position;person.health=health;city.changed();SocietyServices.changed(server);
+            }
+            MATERIALIZED.computeIfAbsent(server,ignored->new java.util.LinkedHashSet<>()).add(person.id);
+        }else if(knownView(server.overworld(),person.id))
+            MATERIALIZED.computeIfAbsent(server,ignored->new java.util.LinkedHashSet<>()).add(person.id);
+    }
     /** A failed physical service leaves the original person at its safe local
      * exit. A later ticket starts from that scene, with no completed arrival. */
     public static void interruptedTransit(ServerLevel level,UUID civilianId,UUID tripId,Vec3 position){
@@ -120,6 +215,7 @@ public final class CityLifeService {
     /** The native transit registry supplies its actual car pose. Only the view
      * is retired at distance; the civilian, wallet and native rider survive. */
     public static Villager nativeTransitPosition(ServerLevel level,UUID civilianId,UUID tripId,Vec3 position,boolean observed,boolean arrived){
+        if(NativeRegionalFoodFreight.receiverReserved(level.getServer(),civilianId))return null;
         var city=state(level.getServer());var person=city==null?null:city.civilian(civilianId);
         var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
         var ticket=transport==null?null:transport.trip(tripId);
@@ -174,7 +270,7 @@ public final class CityLifeService {
             var facility = facilities.get(state.facilityCursor++);
             if (InfrastructureServer.isReady(level, facility.id())){
                 state.registerFacility(facility.id(), facility.kind().name(),facility.countryId(), facility.cityId(), facility.address());
-                staffEssential(state,facility.id());
+                staffEssential(server,state,facility.id());
                 if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
@@ -197,11 +293,12 @@ public final class CityLifeService {
         HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
     }
-    private static void staffEssential(CityLifeState state,String facility){
+    private static void staffEssential(MinecraftServer server,CityLifeState state,String facility){
         Business business=state.business(facility);Property property=state.property(facility);
         if(business==null||property==null||!business.employees.isEmpty()||!Set.of(Job.DOCTOR,Job.POLICE,Job.FIREFIGHTER).contains(business.job))return;
         Civilian recruit=state.civilians.values().stream().filter(c->c.country==property.country&&c.city==property.city&&c.health>0
-                &&c.job==Job.CLERK&&c.routine!=Routine.RESPONDING&&c.routine!=Routine.EVACUATING&&c.routine!=Routine.SHELTERED)
+                &&c.job==Job.CLERK&&c.routine!=Routine.RESPONDING&&c.routine!=Routine.EVACUATING&&c.routine!=Routine.SHELTERED
+                &&!NativeRegionalFoodFreight.receiverReserved(server,c.id))
                 .min(Comparator.comparingInt((Civilian c)->c.workplace.isEmpty()?0:1).thenComparing(Civilian::id)).orElse(null);
         if(recruit==null)return;Business old=state.business(recruit.workplace);if(old!=null)old.employees.remove(recruit.id);
         recruit.workplace="";state.employ(recruit.id,facility);recruit.lastRoutineSlot=-1;
@@ -210,6 +307,7 @@ public final class CityLifeService {
     private static void processPerson(MinecraftServer server, CityLifeState state, Civilian person, long cycle,
                                       long now, InfrastructurePlan plan) {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
+        if(NativeRegionalFoodFreight.receiverReserved(server,person.id)){retainRegionalFreightBody(server,state,person);return;}
         if(CityMedicalResponse.reserved(server,state,person))return;
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
@@ -275,6 +373,7 @@ public final class CityLifeService {
     }
 
     private static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
+        if(NativeRegionalFoodFreight.receiverReserved(server,person.id))return;
         if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
         person.destination = destination;
         long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
@@ -306,6 +405,7 @@ public final class CityLifeService {
 
     /** An identity has one view UUID. No view creates another biography, wallet, or native Hunter profile. */
     private static void materialize(MinecraftServer server, CityLifeState state, Civilian person, InfrastructurePlan plan) {
+        if(NativeRegionalFoodFreight.receiverReserved(server,person.id)){retainRegionalFreightBody(server,state,person);return;}
         ServerLevel level = server.overworld();
         Set<UUID> active = MATERIALIZED.computeIfAbsent(server, ignored -> new java.util.LinkedHashSet<>());
         Entity existing = level.getEntity(person.id);
@@ -403,6 +503,9 @@ public final class CityLifeService {
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        if(person!=null&&NativeRegionalFoodFreight.receiverReserved(level.getServer(),person.id)){
+            retainRegionalFreightBody(level.getServer(),state,person);return;
+        }
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&CityDisasterService.physicalResponse(level,state,person,villager)){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
@@ -457,6 +560,7 @@ public final class CityLifeService {
         case POLICE, FIREFIGHTER, SOLDIER -> VillagerProfession.ARMORER; case RESOURCE_CLERK -> VillagerProfession.TOOLSMITH; default -> VillagerProfession.NONE;
     }; }
     static void discardView(MinecraftServer server, Civilian person) {
+        if(person.health>0&&NativeRegionalFoodFreight.receiverReserved(server,person.id))return;
         Entity view = server.overworld().getEntity(person.id);
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
@@ -920,17 +1024,18 @@ public final class CityLifeService {
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>=16
                         &&(Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)
                                 ||c.job==Job.SOLDIER&&(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER))
-                        &&c.routine!=Routine.RESPONDING)
+                        &&c.routine!=Routine.RESPONDING&&!NativeRegionalFoodFreight.receiverReserved(server,c.id))
                         .sorted(Comparator.comparingInt(c->incident.kind==IncidentKind.FIRE&&c.job==Job.FIREFIGHTER
                                 ||incident.kind==IncidentKind.ROAD_ACCIDENT&&c.job==Job.POLICE
                                 ||(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER)
                                   &&(c.job==Job.POLICE||c.job==Job.SOLDIER)?0:1))
                         .limit(8).forEach(c->incident.workers.add(c.id));
-                state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>0&&!incident.workers.contains(c.id))
+                state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>0&&!incident.workers.contains(c.id)
+                        &&!NativeRegionalFoodFreight.receiverReserved(server,c.id))
                         .limit(64).forEach(c->incident.affected.add(c.id));
                 incident.status=IncidentStatus.EVACUATING; incident.changedCycle=cycle;
             }
-            for(UUID id:incident.workers){Civilian worker=state.civilian(id);if(worker==null||worker.health<=0)continue;
+            for(UUID id:incident.workers){Civilian worker=state.civilian(id);if(worker==null||worker.health<=0||NativeRegionalFoodFreight.receiverReserved(server,id))continue;
                 if(worker.trip!=null){updateTrip(server,state,worker);if(worker.trip!=null)continue;}
                 worker.routine=Routine.RESPONDING;travel(server,state,worker,Set.of(Job.DOCTOR,Job.NURSE).contains(worker.job)?incident.hospital
                         :incident.kind==IncidentKind.FIRE&&worker.job==Job.FIREFIGHTER
@@ -942,7 +1047,7 @@ public final class CityLifeService {
             if (incident.status==IncidentStatus.EVACUATING) {
                 int dispatched=0;
                 for (UUID id:incident.affected) {
-                    Civilian civilian=state.civilian(id); if (civilian==null||civilian.health<=0)continue;
+                    Civilian civilian=state.civilian(id); if (civilian==null||civilian.health<=0||NativeRegionalFoodFreight.receiverReserved(server,id))continue;
                     if(civilian.trip!=null){updateTrip(server,state,civilian);if(civilian.trip!=null)continue;}
                     if(civilian.routine==Routine.SHELTERED)continue;
                     civilian.routine=Routine.EVACUATING; travel(server,state,civilian,civilian.health<16?incident.hospital:incident.shelter);

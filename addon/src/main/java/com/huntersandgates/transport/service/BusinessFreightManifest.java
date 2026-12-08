@@ -60,6 +60,45 @@ public record BusinessFreightManifest(long sequence, UUID payer, String digest) 
         } catch (IOException | NoSuchAlgorithmException impossible) { throw new IllegalStateException("Cannot bind original Food freight", impossible); }
     }
 
+    /** A new paid native run of the same finite cargo after the exact stopped
+     * carrier completed original incident recovery. This binds the cancelled
+     * predecessor, not an arbitrary replacement trip or a fresh source debit.
+     * The caller must independently prove the native tow and saved custody. */
+    public static BusinessFreightManifest fromRecovery(FoodEconomy.CitySupplyManifest source,TransportState.Trip previous,
+            UUID vehicle,UUID incident,long generation,String recoveryParking,String destinationParking){
+        if(previous==null||previous.status()!=TransportState.Status.CANCELLED||previous.materialized()
+                ||previous.vehicle()!=null||previous.refundable()!=0)
+            throw new IllegalArgumentException("Invalid original freight recovery predecessor");
+        return fromRecovery(source,previous.id(),previous.cargo(),previous.origin(),previous.destination(),
+                vehicle,incident,generation,recoveryParking,destinationParking);
+    }
+    /** Reconstruct from the retained original Food recovery receipt after the
+     * Society save has atomically replaced the predecessor ticket. */
+    public static BusinessFreightManifest fromRecovery(FoodEconomy.CitySupplyManifest source,UUID previousTrip,String previousCargo,
+            String previousOrigin,String previousDestination,UUID vehicle,UUID incident,long generation,
+            String recoveryParking,String destinationParking){
+        Objects.requireNonNull(source);Objects.requireNonNull(vehicle);Objects.requireNonNull(incident);
+        TransportState.identifier(previousOrigin);TransportState.identifier(previousDestination);
+        TransportState.identifier(recoveryParking);TransportState.identifier(destinationParking);
+        var prior=parse(previousCargo);
+        if(prior==null||!prior.tripId().equals(previousTrip)||generation<1||prior.sequence()!=source.sequence()
+                ||!prior.payer().equals(CityLifeState.businessAccount(source.destination()))
+                ||previousOrigin.equals(previousDestination)||!destinationParking.equals(previousDestination)
+                ||recoveryParking.equals(destinationParking))throw new IllegalArgumentException("Invalid original freight recovery receipt");
+        try{
+            var bytes=new ByteArrayOutputStream();
+            try(var out=new DataOutputStream(bytes)){
+                out.writeUTF("food_freight_recovery_v1/");
+                out.writeUTF(from(source,recoveryParking,destinationParking).cargo());
+                out.writeUTF(previousTrip.toString());out.writeUTF(previousCargo);
+                out.writeUTF(previousOrigin);out.writeUTF(previousDestination);
+                out.writeUTF(vehicle.toString());out.writeUTF(incident.toString());out.writeLong(generation);
+            }
+            return new BusinessFreightManifest(source.sequence(),prior.payer(),
+                    HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes.toByteArray())));
+        }catch(IOException|NoSuchAlgorithmException impossible){throw new IllegalStateException("Cannot bind original freight recovery",impossible);}
+    }
+
     public boolean matches(TransportState.Trip trip) {
         return trip != null && tripId().equals(trip.id()) && actor().equals(trip.actor())
                 && trip.purpose() == TransportState.Purpose.FREIGHT && trip.routes().size() == 1

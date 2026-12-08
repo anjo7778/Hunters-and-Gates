@@ -299,8 +299,68 @@ public final class TransportService {
         state.trips.remove(tripId); state.cursor = 0; state.changed(); SocietyServices.changed(server); return true;
     }
 
+    /** Only the trusted native bridge supplies independently decoded primary
+     * views and the identity reconstructed from original Food custody. The
+     * live inventory, business cash and ticket are always their native owners. */
+    public static boolean retireDeliveredFoodFreight(MinecraftServer server,
+            com.huntersandgates.food.economy.FoodEconomy liveFood,com.huntersandgates.food.economy.FoodEconomy savedFood,
+            com.huntersandgates.citylife.CityLifeState savedCity,TransportState savedTransport,
+            com.huntersandgates.food.economy.FoodEconomy.CitySupplyManifest source,BusinessFreightManifest manifest,
+            String originParking,String destinationParking){
+        if(source==null||manifest==null||originParking==null||destinationParking==null||!originalFoodOwner(server,liveFood))return false;
+        var original=state(server);var trip=original==null||manifest==null?null:original.trip(manifest.tripId());
+        if(trip!=null&&trip.status()==Status.CANCELLED){
+            var terminal=source==null?null:liveFood.regionalShipment(source.sequence()).orElse(null);
+            var recovery=terminal==null?null:terminal.recovery();
+            if(recovery==null||!VehicleRecoveryService.completedIncidentDestination(server.overworld(),recovery.vehicle(),recovery.incident(),recovery.generation())
+                    .filter(destinationParking::equals).isPresent())return false;
+        }
+        boolean changed=FoodFreightBooking.retireDelivered(liveFood,savedFood,CityLifeService.state(server),savedCity,
+                state(server),savedTransport,source,manifest,originParking,destinationParking);
+        if(changed)SocietyServices.changed(server);return changed;
+    }
+    public static boolean retireReturnedFoodFreight(MinecraftServer server,
+            com.huntersandgates.food.economy.FoodEconomy liveFood,com.huntersandgates.food.economy.FoodEconomy savedFood,
+            com.huntersandgates.citylife.CityLifeState savedCity,TransportState savedTransport,
+            com.huntersandgates.food.economy.FoodEconomy.CitySupplyManifest source,BusinessFreightManifest manifest,
+            String originParking,String destinationParking){
+        if(source==null||manifest==null||originParking==null||destinationParking==null||!originalFoodOwner(server,liveFood))return false;
+        boolean changed=FoodFreightBooking.retireReturned(liveFood,savedFood,CityLifeService.state(server),savedCity,
+                state(server),savedTransport,source,manifest,originParking,destinationParking);
+        if(changed)SocietyServices.changed(server);return changed;
+    }
+    private static boolean originalFoodOwner(MinecraftServer server,com.huntersandgates.food.economy.FoodEconomy liveFood){
+        if(server==null||!server.isSameThread()||liveFood==null)return false;
+        var original=com.huntersandgates.food.FoodRuntime.existingData(server);
+        return original!=null&&original.healthy()&&original.economy()==liveFood;
+    }
+
+    public static FoodFreightBooking.Result rebookRecoveredFoodFreight(MinecraftServer server,
+            com.huntersandgates.food.economy.FoodEconomy liveFood,com.huntersandgates.food.economy.FoodEconomy savedFood,
+            com.huntersandgates.citylife.CityLifeState savedCity,TransportState savedTransport,
+            com.huntersandgates.food.economy.FoodEconomy.CitySupplyManifest source,Trip previous,
+            UUID vehicle,UUID incident,long generation,String recoveryParking,String destinationParking,
+            List<Route> itinerary,long maximumFare){
+        var rejected=new FoodFreightBooking.Result(FoodFreightBooking.Decision.REJECTED,null);
+        if(!originalFoodOwner(server,liveFood)||vehicle==null||incident==null||generation<1
+                ||recoveryParking==null||destinationParking==null||itinerary==null||itinerary.size()!=1
+                ||!VehicleRecoveryService.completedIncidentDestination(server.overworld(),vehicle,incident,generation)
+                    .filter(recoveryParking::equals).isPresent())return rejected;
+        var origin=InfrastructureServer.facility(server.overworld(),recoveryParking).orElse(null);
+        var destination=InfrastructureServer.facility(server.overworld(),destinationParking).orElse(null);
+        var route=itinerary.getFirst();
+        if(origin==null||destination==null||!origin.nativeParking()||!destination.nativeParking()
+                ||!NativeParkingAccess.ready(server.overworld(),origin)||!NativeParkingAccess.ready(server.overworld(),destination)
+                ||route==null||!nativeRoadService(route)||!TransportReadiness.roadCommissioned(server.overworld(),route))return rejected;
+        var result=FoodFreightBooking.rebookRecovered(liveFood,savedFood,CityLifeService.state(server),savedCity,state(server),savedTransport,
+                source,previous,vehicle,incident,generation,recoveryParking,destinationParking,itinerary,clock(server),maximumFare);
+        if(result.decision()==FoodFreightBooking.Decision.CREATED)SocietyServices.changed(server);return result;
+    }
+
     private static TripResult request(MinecraftServer server, UUID actorId, ActorKind kind, String origin, String destination, Purpose purpose, long budget, String cargo, Set<Mode> requestedModes) {
         if (kind == ActorKind.BUSINESS) return fail("Business freight requires the original reserved Food manifest and authenticated terminal handoff.");
+        if(kind==ActorKind.CIVILIAN&&com.huntersandgates.food.NativeRegionalFoodFreight.receiverReserved(server,actorId))
+            return fail("This original employee is reserved for a physical freight handoff.");
         var state = state(server); if (state == null) return fail("Transport records are unavailable.");
         var infrastructure=InfrastructureServer.planFor(server.overworld()).orElse(null);
         if(infrastructure!=null&&infrastructure.nativePlan()&&(kind!=ActorKind.PLAYER

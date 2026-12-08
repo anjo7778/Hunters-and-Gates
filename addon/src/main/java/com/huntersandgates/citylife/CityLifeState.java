@@ -531,6 +531,23 @@ public final class CityLifeState {
                 || c.job == Job.STUDENT || c.job == Job.RETIRED) return false;
         c.workplace = business; c.job = b.job; b.employees.add(id); changed(); return true;
     }
+    /** Read-only original employee eligibility. The Food shipment owns the
+     * exclusive reservation; this predicate creates no assignment or worker. */
+    public boolean regionalFreightEmployee(UUID id,String facility){
+        Civilian person=civilians.get(id);Business business=businesses.get(facility);Property property=properties.get(facility);
+        if(person==null||business==null||property==null||infrastructureFingerprint.isEmpty()
+                ||!business.employees.contains(id)||!facility.equals(person.workplace)||!facility.equals(person.location)
+                ||person.country!=property.country||person.city!=property.city||business.country!=property.country
+                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                ||!Set.of(Job.CLERK,Job.COOK).contains(person.job)||person.job!=business.job
+                ||person.health<16||person.recoveryUntil>=0||person.trip!=null||!person.destination.isEmpty()
+                ||person.routine!=Routine.WORKING||person.lastPaidCycle<0||person.position==null
+                ||property.locked||property.listed||property.renter!=null
+                ||repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete()))return false;
+        return incidents.values().stream().noneMatch(incident->incident.status!=IncidentStatus.CLOSED
+                    &&(incident.workers.contains(id)||incident.affected.contains(id)))
+                &&trainingSessions.values().stream().noneMatch(session->session.actor().equals(id));
+    }
     public enum FoodSupplyAuthority { LEGACY_ABSTRACT, FINITE_DELIVERY_ONLY }
     /** Trusted server enrollment only after physical mapping and supplier
      * admission. Retains existing stock and accounts. Binding is deliberately

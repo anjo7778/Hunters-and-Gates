@@ -23,6 +23,7 @@ import java.util.function.LongPredicate;
  */
 public final class FoodEconomy {
     public static final int SCHEMA = 1;
+    public static final int REGIONAL_SCHEMA = 2;
     public static final int MAX_BUSINESSES = 128;
     public static final int MAX_CITIZENS = 4096;
     public static final int MAX_SHIPMENTS = 512;
@@ -69,7 +70,7 @@ public final class FoodEconomy {
     /** Exact external manifest. Payment is an invoice, not food-ledger escrow. */
     public record CitySupplyManifest(long sequence,String source,String destination,String commodity,int quantity,long payment,Position position) {
         public CitySupplyManifest {
-            if(sequence<=0||!citySourceId(source)||!cityRetailId(destination)||!cityFood(commodity)||quantity<1||quantity>8
+            if(sequence<=0||!citySourceId(source)||!cityRetailId(destination)||!cityGood(commodity)||quantity<1||quantity>8
                     ||payment<1||payment>100_000L*quantity||position==null)throw new IllegalArgumentException("Invalid city supply manifest");
         }
         public String shipmentId(){return "shipment:"+sequence;}
@@ -126,6 +127,10 @@ public final class FoodEconomy {
     // Latest exact paid source receipt per city destination. Never evict a
     // receipt to make room: replay protection must survive world reopening.
     private final Map<String, CitySupplyManifest> citySupplyAcknowledgements = new LinkedHashMap<>();
+    private final Map<String, CitySupplyManifest> cityGoodsAcknowledgements = new LinkedHashMap<>();
+    private final Map<String, CitySupplyManifest> citySupplyReturns = new LinkedHashMap<>();
+    private final Map<String, RegionalSupplyRoute> regionalRoutes = new LinkedHashMap<>();
+    private final Map<Long, RegionalShipment> regionalTerminals = new LinkedHashMap<>();
     private final Map<String, Order> orders = new LinkedHashMap<>();
 
     private static final class Business {
@@ -171,6 +176,7 @@ public final class FoodEconomy {
         long dueAt, escrow, travelTicks;
         ShipmentStatus status = ShipmentStatus.WAITING_FOR_PICKUP;
         CitySupplyManifest citySupply;
+        RegionalShipment regional;
     }
     private static final class Order {
         String id, business, item;
@@ -318,14 +324,18 @@ public final class FoodEconomy {
     public List<ShipmentView> shipments(){return shipments.values().stream().map(this::view).toList();}
     public List<OrderView> orders(){return orders.values().stream().map(this::view).toList();}
 
-    private static boolean cityFood(String item){
+    public static boolean cityFood(String item){
         return item!=null&&Set.of("minecraft:bread","minecraft:apple","minecraft:baked_potato","minecraft:cooked_beef").contains(item);
+    }
+    public static boolean cityGood(String item){
+        return cityFood(item)||item!=null&&Set.of("minecraft:paper","minecraft:book","minecraft:ink_sac",
+                "minecraft:map","minecraft:item_frame","minecraft:iron_ingot","minecraft:stick").contains(item);
     }
     private static boolean citySourceId(String id){
         return id!=null&&!id.isBlank()&&id.length()<=128&&id.chars().noneMatch(c->c<32);
     }
     private static boolean cityRetailId(String id){
-        return id!=null&&(id.matches("f/[0-9]{1,2}/[0-9]/(shop|supermarket|restaurant)/[0-9]{1,4}")
+        return id!=null&&(id.matches("f/[0-9]{1,2}/[0-9]/(shop|supermarket|restaurant|workshop)/[0-9]{1,4}")
                 ||id.matches("native-storefront/[a-f0-9]{64}"));
     }
     private static boolean citySupplier(Business b){
@@ -333,8 +343,11 @@ public final class FoodEconomy {
     }
 
     private long citySupplyDestinations(){
-        return citySupplyAcknowledgements.size()+shipments.values().stream()
-                .filter(s->s.citySupply!=null&&!citySupplyAcknowledgements.containsKey(s.to)).count();
+        var destinations=new LinkedHashSet<>(citySupplyAcknowledgements.keySet());
+        destinations.addAll(citySupplyReturns.keySet());
+        cityGoodsAcknowledgements.values().forEach(m->destinations.add(m.destination()));
+        shipments.values().stream().filter(s->s.citySupply!=null).forEach(s->destinations.add(s.to));
+        return destinations.size();
     }
     public record CitySupplyOffer(CitySupplyManifest manifest,UUID driver){
         public CitySupplyOffer{Objects.requireNonNull(manifest);Objects.requireNonNull(driver);}
@@ -342,11 +355,124 @@ public final class FoodEconomy {
     /** Only the existing active shipment registry and latest paid receipt
      * are consulted. These read-only views never reserve an actor or food. */
     public CitySupplyManifest pendingCitySupply(String destination){
-        return shipments.values().stream().filter(s->s.citySupply!=null&&s.to.equals(destination))
+        return shipments.values().stream().filter(s->s.citySupply!=null&&cityFood(s.item)&&s.to.equals(destination))
                 .map(s->s.citySupply).findFirst().orElse(null);
     }
     public CitySupplyManifest latestCitySupplyAcknowledgement(String destination){
         return citySupplyAcknowledgements.get(destination);
+    }
+
+    public CitySupplyManifest pendingExternalSupply(String destination){
+        return shipments.values().stream().filter(s->s.citySupply!=null&&s.to.equals(destination)).map(s->s.citySupply).findFirst().orElse(null);
+    }
+    public List<CitySupplyManifest> externalSupplies(){return shipments.values().stream().filter(s->s.citySupply!=null).map(s->s.citySupply).toList();}
+    public CitySupplyManifest pendingCityGoodsFrom(String source){
+        return shipments.values().stream().filter(s->s.citySupply!=null&&!cityFood(s.item)&&s.from.equals(source)).map(s->s.citySupply).findFirst().orElse(null);
+    }
+    public CitySupplyManifest latestCityGoodsAcknowledgement(String source){return cityGoodsAcknowledgements.get(source);}
+    private CitySupplyManifest acknowledgement(CitySupplyManifest manifest){
+        return cityFood(manifest.commodity())?citySupplyAcknowledgements.get(manifest.destination()):cityGoodsAcknowledgements.get(manifest.source());
+    }
+    public boolean citySupplyReturnEvidence(CitySupplyManifest manifest){
+        return manifest!=null&&manifest.equals(citySupplyReturns.get(manifest.destination()))&&!shipments.containsKey(manifest.shipmentId());
+    }
+    public List<RegionalSupplyRoute> regionalRoutes(){return List.copyOf(regionalRoutes.values());}
+    public List<RegionalShipment> regionalShipments(){
+        var result=new ArrayList<RegionalShipment>();
+        shipments.values().stream().filter(s->s.regional!=null).forEach(s->result.add(s.regional));
+        result.addAll(regionalTerminals.values());return List.copyOf(result);
+    }
+    public java.util.Optional<RegionalShipment> regionalShipment(long sequence){
+        var s=shipments.get("shipment:"+sequence);
+        return java.util.Optional.ofNullable(s!=null?s.regional:regionalTerminals.get(sequence));
+    }
+    /** Exact one-way mapping; the native caller verifies endpoints and saves
+     * this original owner before enrolling or dispatching any cargo. */
+    public boolean enrollRegionalRoute(RegionalSupplyRoute route){
+        if(route==null||!citySupplier(businesses.get(route.supplier()))||!cityRetailId(route.destination()))return false;
+        var old=regionalRoutes.get(route.key());
+        if(old!=null)return old.equals(route);
+        if(regionalRoutes.size()>=MAX_CITY_SUPPLY_DESTINATIONS)return false;
+        regionalRoutes.put(route.key(),route);schema=REGIONAL_SCHEMA;return true;
+    }
+    /** Reserve the destination's original employee and attach the original
+     * source courier. No body, item, payment or trip is created here. */
+    public boolean attachRegionalShipment(CitySupplyManifest manifest,RegionalSupplyRoute route,UUID receiver){
+        if(manifest==null||route==null||receiver==null||!route.equals(regionalRoutes.get(route.key()))||!route.accepts(manifest))return false;
+        var s=shipments.get(manifest.shipmentId());
+        if(s==null||!manifest.equals(s.citySupply)||s.status!=ShipmentStatus.WAITING_FOR_PICKUP)return false;
+        if(s.regional!=null)return s.regional.route().equals(route)&&s.regional.receiver().equals(receiver);
+        if(regionalShipments().stream().anyMatch(r->r.receiver().equals(receiver)||r.manifest().destination().equals(manifest.destination())))return false;
+        s.regional=new RegionalShipment(manifest,route,s.courier,receiver,RegionalShipment.CargoPhase.TO_ORIGIN,
+                RegionalShipment.DriverLeg.TO_TRANSFER,null,null);schema=REGIONAL_SCHEMA;return true;
+    }
+    /** Compare-and-set of one native-observed handoff. A clock or ordinary
+     * WorkGate cannot advance regional custody. Cross-owner saved evidence is
+     * still mandatory in the native adapter before it invokes this method. */
+    public boolean advanceRegionalShipment(RegionalShipment expected,RegionalShipment next){
+        if(expected==null||next==null||!expected.manifest().equals(next.manifest())||!expected.route().equals(next.route())
+                ||!expected.driver().equals(next.driver())||!expected.receiver().equals(next.receiver()))return false;
+        var s=shipments.get(expected.manifest().shipmentId());
+        if(s==null||!expected.equals(s.regional)||!regionalTransition(expected,next))return false;
+        s.regional=next;
+        if(next.ready()){s.status=ShipmentStatus.WAITING_FOR_CITY_RECEIPT;s.dueAt=now;}
+        else if(next.phase()!=RegionalShipment.CargoPhase.TO_ORIGIN){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;s.dueAt=now;}
+        return true;
+    }
+    private static boolean regionalTransition(RegionalShipment before,RegionalShipment after){
+        if(before.equals(after))return true;
+        var phase=before.phase();var next=after.phase();
+        boolean cargo=phase==next||switch(phase){
+            case TO_ORIGIN -> next==RegionalShipment.CargoPhase.AT_ORIGIN||next==RegionalShipment.CargoPhase.WITH_RETURN_DRIVER;
+            case AT_ORIGIN -> next==RegionalShipment.CargoPhase.LOADING||next==RegionalShipment.CargoPhase.WITH_RETURN_DRIVER;
+            case LOADING -> next==RegionalShipment.CargoPhase.CARRIER||next==RegionalShipment.CargoPhase.WITH_RETURN_DRIVER;
+            case RELOADING -> next==RegionalShipment.CargoPhase.CARRIER;
+            case CARRIER -> next==RegionalShipment.CargoPhase.AT_DESTINATION||next==RegionalShipment.CargoPhase.RECOVERY;
+            case AT_DESTINATION -> next==RegionalShipment.CargoPhase.WITH_RECEIVER||next==RegionalShipment.CargoPhase.RECOVERY;
+            case WITH_RECEIVER -> next==RegionalShipment.CargoPhase.DELIVERED;
+            case RECOVERY -> next==RegionalShipment.CargoPhase.RELOADING||next==RegionalShipment.CargoPhase.AT_RETURN_TERMINAL
+                    ||next==RegionalShipment.CargoPhase.AT_DESTINATION&&before.recovery().terminal().equals(before.route().destinationParking());
+            case AT_RETURN_TERMINAL -> next==RegionalShipment.CargoPhase.WITH_RETURN_DRIVER;
+            case WITH_RETURN_DRIVER -> next==RegionalShipment.CargoPhase.RETURNED;
+            default -> false;
+        };
+        int leg=after.driverLeg().ordinal()-before.driverLeg().ordinal();
+        boolean returning=next==RegionalShipment.CargoPhase.WITH_RETURN_DRIVER;
+        if(!cargo||leg<0||leg>1&&!returning)return false;
+        if(!Objects.equals(before.carrier(),after.carrier())
+                &&!(phase==RegionalShipment.CargoPhase.AT_ORIGIN&&next==RegionalShipment.CargoPhase.LOADING)
+                &&!(phase==RegionalShipment.CargoPhase.RECOVERY&&next==RegionalShipment.CargoPhase.RELOADING
+                    &&before.recovery()!=null&&!before.recovery().terminal().isEmpty()
+                    &&after.carrier().origin().equals(before.recovery().terminal())))return false;
+        if(!Objects.equals(before.recovery(),after.recovery())){
+            boolean capture=next==RegionalShipment.CargoPhase.RECOVERY&&phase!=next&&after.recovery()!=null
+                    &&after.recovery().predecessor().equals(before.carrier())&&after.recovery().terminal().isEmpty();
+            boolean terminal=phase==RegionalShipment.CargoPhase.RECOVERY&&next==phase&&before.recovery()!=null
+                    &&before.recovery().terminal().isEmpty()&&after.recovery()!=null&&!after.recovery().terminal().isEmpty()
+                    &&before.recovery().at(after.recovery().terminal()).equals(after.recovery());
+            if(!capture&&!terminal)return false;
+        }
+        return true;
+    }
+    /** Only an observed return to the original source dock can restore the
+     * original reserved stock. It never manufactures a paid receipt. */
+    public boolean returnRegionalSupply(RegionalShipment returned){
+        if(returned==null||returned.phase()!=RegionalShipment.CargoPhase.RETURNED||returned.driverLeg()!=RegionalShipment.DriverLeg.HOME)return false;
+        var s=shipments.get(returned.manifest().shipmentId());var source=businesses.get(returned.manifest().source());
+        if(s==null||!returned.equals(s.regional)||source==null||freeSpace(source)<s.quantity
+                ||!citySupplyReturns.containsKey(s.to)&&citySupplyReturns.size()>=MAX_CITY_SUPPLY_DESTINATIONS)return false;
+        add(source.stock,s.item,s.quantity);citySupplyReturns.put(s.to,s.citySupply);regionalTerminals.put(s.citySupply.sequence(),s.regional);
+        shipments.remove(s.id);releaseCourier(s,source);return true;
+    }
+    /** Caller has independently verified original Society ticket retirement.
+     * Retained source/receiver receipts continue to protect invoice replay. */
+    public boolean forgetRegionalTerminal(RegionalShipment terminal){
+        return terminal!=null&&!shipments.containsKey(terminal.manifest().shipmentId())
+                &&regionalTerminals.remove(terminal.manifest().sequence(),terminal);
+    }
+    private void releaseCourier(Shipment s,Business source){
+        Citizen courier=citizens.get(s.courier);
+        if(courier!=null&&courier.available){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
     }
 
     /** Read-only exact offer; driverAllowed must be a side-effect-free
@@ -358,11 +484,14 @@ public final class FoodEconomy {
         Business source=businesses.get(sourceId);
         if(!citySourceId(sourceId)||!cityRetailId(destination)||!citySupplier(source)||!source.open
                 ||position==null||!position.dimension().equals(source.position.dimension())||businesses.containsKey(destination)
-                ||!cityFood(item)||!itemAvailable(item)||quantity<1||quantity>8||maxPayment<0
+                ||!cityGood(item)||!itemAvailable(item)||quantity<1||quantity>8||maxPayment<0
                 ||shipmentSequence==Long.MAX_VALUE||shipments.size()>=MAX_SHIPMENTS
                 ||now>Long.MAX_VALUE-1_000_000_000L
                 ||!citySupplyAcknowledgements.containsKey(destination)&&citySupplyDestinations()>=MAX_CITY_SUPPLY_DESTINATIONS
-                ||shipments.values().stream().anyMatch(s->s.citySupply!=null&&s.to.equals(destination)))return null;
+                ||shipments.values().stream().anyMatch(s->s.citySupply!=null&&s.to.equals(destination))
+                ||!cityFood(item)&&pendingCityGoodsFrom(sourceId)!=null
+                ||regionalTerminals.values().stream().anyMatch(r->r.manifest().destination().equals(destination)
+                    ||!cityFood(item)&&!cityFood(r.manifest().commodity())&&r.manifest().source().equals(sourceId)))return null;
         if(count(source.stock,item)-reserve(source,item)<quantity)return null;
         long payment=(long)foods.get(item).wholesalePrice()*quantity;
         if(payment>maxPayment||source.balance>MAX_BALANCE-payment)return null;
@@ -389,6 +518,7 @@ public final class FoodEconomy {
         Shipment s=new Shipment();s.id=manifest.shipmentId();s.from=manifest.source();s.to=manifest.destination();s.courier=offer.driver();
         s.item=manifest.commodity();s.quantity=manifest.quantity();s.escrow=0;s.travelTicks=duration;s.dueAt=now;s.citySupply=manifest;
         remove(source.stock,s.item,s.quantity);shipmentSequence=manifest.sequence();shipments.put(s.id,s);
+        if(!cityFood(s.item))schema=REGIONAL_SCHEMA;
         Citizen courier=citizens.get(s.courier);courier.activity=Activity.DELIVERING;courier.targetBusiness=s.from;
         return manifest;
     }
@@ -413,7 +543,7 @@ public final class FoodEconomy {
         var food=foods.get(manifest.commodity());
         if(!citySupplier(source)||food==null||manifest.payment()!=(long)food.wholesalePrice()*manifest.quantity()
                 ||!source.position.dimension().equals(manifest.position().dimension()))return CitySupplyRecovery.Source.CONFLICT;
-        var acknowledged=citySupplyAcknowledgements.get(manifest.destination());
+        var acknowledged=acknowledgement(manifest);
         Shipment shipment=shipments.get(manifest.shipmentId());
         if(shipment!=null){
             if(!manifest.equals(shipment.citySupply)||acknowledged!=null&&acknowledged.sequence()>=manifest.sequence())
@@ -438,10 +568,11 @@ public final class FoodEconomy {
         if(!canAcknowledgeCitySupply(receipt))return false;
         Shipment s=shipments.get(receipt.shipmentId());
         Business source=businesses.get(s.from);
-        source.balance+=receipt.payment();citySupplyAcknowledgements.put(receipt.destination(),receipt);
-        shipments.remove(s.id);deliveryCount++;
-        Citizen courier=citizens.get(s.courier);
-        if(courier!=null&&courier.available){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
+        source.balance+=receipt.payment();
+        if(cityFood(receipt.commodity()))citySupplyAcknowledgements.put(receipt.destination(),receipt);
+        else cityGoodsAcknowledgements.put(receipt.source(),receipt);
+        if(s.regional!=null)regionalTerminals.put(receipt.sequence(),s.regional);
+        shipments.remove(s.id);deliveryCount++;releaseCourier(s,source);
         return true;
     }
 
@@ -674,6 +805,7 @@ public final class FoodEconomy {
         Citizen courier=citizens.get(s.courier);if(courier!=null){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
     }
     private void advanceCitySupply(Shipment s,WorkGate gate){
+        if(s.regional!=null)return;
         if(s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT)return;
         Citizen courier=citizens.get(s.courier);
         if(courier==null||!courier.available)return;
@@ -758,6 +890,15 @@ public final class FoodEconomy {
         if(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER)
             rotatedTargets(result,foods.values().stream().filter(f->f.edible()&&!f.safeMonsterIngredient())
                     .map(FoodCatalog.Food::id).sorted().toList(),24,16);
+        for(String item:List.of("minecraft:paper","minecraft:book")){
+            boolean supplied=itemAvailable(item)&&recipes.values().stream().anyMatch(r->recipeAvailable(r)
+                    &&r.outputs().getOrDefault(item,0)>r.inputs().getOrDefault(item,0));
+            if(supplied&&(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER))result.put(item,16);
+            if(supplied&&b.kind==BusinessKind.FOOD_FACTORY)recipes.values().stream()
+                    .filter(r->r.businesses().contains(BusinessKind.FOOD_FACTORY)&&recipeAvailable(r)
+                        &&r.outputs().getOrDefault(item,0)>r.inputs().getOrDefault(item,0))
+                    .forEach(r->r.inputs().keySet().forEach(input->result.put(input,12)));
+        }
         return result;
     }
     private void rotatedTargets(Map<String,Integer> targets,List<String> choices,int count,int quantity){
@@ -909,16 +1050,26 @@ public final class FoodEconomy {
     public JsonObject toJson(){
         var json=GSON.toJsonTree(this).getAsJsonObject();
         if(citySupplyAcknowledgements.isEmpty())json.remove("citySupplyAcknowledgements");
+        if(schema==SCHEMA)for(String field:List.of("cityGoodsAcknowledgements","citySupplyReturns","regionalRoutes","regionalTerminals"))json.remove(field);
         return json;
     }
     public static FoodEconomy fromJson(JsonObject json){
         if(json==null||!json.has("schema")||!json.get("schema").isJsonPrimitive()
-                ||!json.get("schema").getAsString().equals(Integer.toString(SCHEMA)))
+                ||!Set.of(Integer.toString(SCHEMA),Integer.toString(REGIONAL_SCHEMA)).contains(json.get("schema").getAsString()))
             throw new IllegalArgumentException("Unsupported or incomplete food save");
         for(String required:List.of("now","mealInterval","cursor","shipmentSequence","orderSequence","productionCount",
                 "deliveryCount","purchaseCount","mealCount","districts","foods","recipes","menuOverrides",
                 "consumptionRemainders","unavailableNamespaces","businesses","citizens","shipments","orders"))
             if(!json.has(required)||json.get(required).isJsonNull())throw new IllegalArgumentException("Missing food save field: "+required);
+        for(String field:List.of("cityGoodsAcknowledgements","citySupplyReturns","regionalRoutes","regionalTerminals")){
+            if(json.get("schema").getAsInt()==SCHEMA&&json.has(field)
+                    ||json.get("schema").getAsInt()==REGIONAL_SCHEMA&&(!json.has(field)||!json.get(field).isJsonObject()))
+                throw new IllegalArgumentException("Missing or ambiguous regional custody: "+field);
+        }
+        if(json.get("schema").getAsInt()==SCHEMA&&json.get("shipments").isJsonObject())
+            for(var row:json.getAsJsonObject("shipments").entrySet())
+                if(row.getValue().isJsonObject()&&row.getValue().getAsJsonObject().has("regional"))
+                    throw new IllegalArgumentException("Regional custody in legacy food schema");
         if(json.has("citySupplyAcknowledgements")&&!json.get("citySupplyAcknowledgements").isJsonObject())
             throw new IllegalArgumentException("Invalid city supply acknowledgement map");
         if(!json.get("citizens").isJsonObject())throw new IllegalArgumentException("Invalid citizen save map");
@@ -932,12 +1083,16 @@ public final class FoodEconomy {
         catch(RuntimeException invalid){throw new IllegalArgumentException("Invalid food save; original state must be retained",invalid);}
     }
     public void validate(){
-        if(schema!=SCHEMA||now<0||mealInterval<200||mealInterval>240_000||cursor<0||shipmentSequence<0||orderSequence<0
+        if(schema!=SCHEMA&&schema!=REGIONAL_SCHEMA||now<0||mealInterval<200||mealInterval>240_000||cursor<0||shipmentSequence<0||orderSequence<0
                 ||productionCount<0||deliveryCount<0||purchaseCount<0||mealCount<0||districts==null||districts.size()>MAX_BUSINESSES
                 ||foods==null||foods.size()>2048||recipes==null||recipes.size()>4096||menuOverrides==null||businesses==null
                 ||businesses.size()>MAX_BUSINESSES||citizens==null||citizens.size()>MAX_CITIZENS||shipments==null||shipments.size()>MAX_SHIPMENTS
                 ||orders==null||orders.size()>MAX_ORDERS||citySupplyAcknowledgements==null
                 ||citySupplyAcknowledgements.size()>MAX_CITY_SUPPLY_DESTINATIONS
+                ||cityGoodsAcknowledgements==null||cityGoodsAcknowledgements.size()>MAX_BUSINESSES
+                ||citySupplyReturns==null||citySupplyReturns.size()>MAX_CITY_SUPPLY_DESTINATIONS
+                ||regionalRoutes==null||regionalRoutes.size()>MAX_CITY_SUPPLY_DESTINATIONS
+                ||regionalTerminals==null||regionalTerminals.size()>MAX_CITY_SUPPLY_DESTINATIONS
                 ||consumptionRemainders==null||consumptionRemainders.size()>2048
                 ||unavailableNamespaces==null||unavailableNamespaces.size()>512)throw new IllegalArgumentException("Invalid food save bounds");
         for(String namespace:unavailableNamespaces)if(namespace==null||!namespace.matches("[a-z0-9_.-]{1,100}")
@@ -975,16 +1130,44 @@ public final class FoodEconomy {
         var acknowledgedSequences=new LinkedHashSet<Long>();
         for(var entry:citySupplyAcknowledgements.entrySet()){
             var receipt=entry.getValue();
-            if(receipt==null||!entry.getKey().equals(receipt.destination())||businesses.containsKey(receipt.destination())
+            if(receipt==null||!cityFood(receipt.commodity())||!entry.getKey().equals(receipt.destination())||businesses.containsKey(receipt.destination())
                     ||!acknowledgedSequences.add(receipt.sequence())||receipt.sequence()>shipmentSequence
                     ||shipments.containsKey(receipt.shipmentId())||!citySupplier(businesses.get(receipt.source()))
                     ||!businesses.get(receipt.source()).position.dimension().equals(receipt.position().dimension())
                     ||receipt.payment()!=(long)requireFood(receipt.commodity()).wholesalePrice()*receipt.quantity())
                 throw new IllegalArgumentException("Invalid paid city supply acknowledgement");
         }
-        if(citySupplyAcknowledgements.size()>deliveryCount)throw new IllegalArgumentException("Missing completed delivery count");
+        for(var entry:cityGoodsAcknowledgements.entrySet()){
+            var receipt=entry.getValue();
+            if(receipt==null||cityFood(receipt.commodity())||!entry.getKey().equals(receipt.source())
+                    ||!acknowledgedSequences.add(receipt.sequence())||!validExternalReceipt(receipt))
+                throw new IllegalArgumentException("Invalid paid finite-goods acknowledgement");
+        }
+        if((long)citySupplyAcknowledgements.size()+cityGoodsAcknowledgements.size()>deliveryCount)
+            throw new IllegalArgumentException("Missing completed delivery count");
+        for(var entry:citySupplyReturns.entrySet()){
+            var receipt=entry.getValue();
+            if(receipt==null||!entry.getKey().equals(receipt.destination())||!validExternalReceipt(receipt)
+                    ||!acknowledgedSequences.add(receipt.sequence()))throw new IllegalArgumentException("Invalid original cargo return");
+        }
+        for(var entry:regionalRoutes.entrySet()){
+            var route=entry.getValue();
+            if(route==null||!entry.getKey().equals(route.key())||!citySupplier(businesses.get(route.supplier()))||!cityRetailId(route.destination()))
+                throw new IllegalArgumentException("Invalid regional route binding");
+        }
+        var regionalReceivers=new LinkedHashSet<UUID>();
+        for(var entry:regionalTerminals.entrySet()){
+            var terminal=entry.getValue();
+            if(terminal==null||entry.getKey()!=terminal.manifest().sequence()||!validExternalReceipt(terminal.manifest())
+                    ||!terminal.ready()&&!citySupplyReturnEvidence(terminal.manifest())
+                    ||terminal.ready()&&!terminal.manifest().equals(acknowledgement(terminal.manifest())))
+                throw new IllegalArgumentException("Invalid original terminal custody");
+            validateRegional(terminal,regionalReceivers);
+        }
+        if(schema==SCHEMA&&(!cityGoodsAcknowledgements.isEmpty()||!citySupplyReturns.isEmpty()||!regionalRoutes.isEmpty()||!regionalTerminals.isEmpty()))
+            throw new IllegalArgumentException("Regional custody requires current schema");
         var drivers=new LinkedHashSet<UUID>();
-        var cityDestinations=new LinkedHashSet<String>();
+        var cityDestinations=new LinkedHashSet<String>();var goodsSources=new LinkedHashSet<String>();
         for(var entry:shipments.entrySet()){
             Shipment s=entry.getValue();
             if(s==null||!entry.getKey().equals(s.id)||!businesses.containsKey(s.from)||s.from.equals(s.to)
@@ -996,8 +1179,9 @@ public final class FoodEconomy {
                     throw new IllegalArgumentException("Invalid internal shipment");
             }else{
                 var manifest=s.citySupply;var source=businesses.get(s.from);
-                var acknowledged=citySupplyAcknowledgements.get(s.to);
+                var acknowledged=acknowledgement(manifest);
                 if(!citySupplier(source)||businesses.containsKey(s.to)||!cityDestinations.add(s.to)
+                        ||!cityFood(s.item)&&(!goodsSources.add(s.from)||schema==SCHEMA)
                         ||acknowledged!=null&&acknowledged.sequence()>=manifest.sequence()
                         ||!manifest.shipmentId().equals(s.id)||!manifest.source().equals(s.from)||!manifest.destination().equals(s.to)
                         ||!manifest.commodity().equals(s.item)||manifest.quantity()!=s.quantity||s.escrow!=0
@@ -1006,6 +1190,12 @@ public final class FoodEconomy {
                         ||s.status==ShipmentStatus.WAITING_FOR_SPACE
                         ||s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT&&s.dueAt>now)
                     throw new IllegalArgumentException("Invalid external city shipment");
+            }
+            if(s.regional!=null){
+                if(schema==SCHEMA||!s.regional.manifest().equals(s.citySupply)||!s.regional.driver().equals(s.courier)
+                        ||s.regional.ready()!=(s.status==ShipmentStatus.WAITING_FOR_CITY_RECEIPT))
+                    throw new IllegalArgumentException("Invalid attached regional shipment");
+                validateRegional(s.regional,regionalReceivers);
             }
             if(!validGeneratedId(s.id,"shipment:",shipmentSequence))throw new IllegalArgumentException("Shipment counter would reuse an owned ID");
             if(businesses.get(s.from).workers.stream().noneMatch(e->e.id.equals(s.courier)&&e.role==WorkerRole.DRIVER))throw new IllegalArgumentException("Shipment has no driver");
@@ -1020,6 +1210,18 @@ public final class FoodEconomy {
             if(!validGeneratedId(o.id,"order:",orderSequence))throw new IllegalArgumentException("Order counter would reuse an owned ID");
         }
         totalMoney();
+    }
+    private boolean validExternalReceipt(CitySupplyManifest receipt){
+        return receipt.sequence()<=shipmentSequence&&!shipments.containsKey(receipt.shipmentId())
+                &&!businesses.containsKey(receipt.destination())&&citySupplier(businesses.get(receipt.source()))
+                &&businesses.get(receipt.source()).position.dimension().equals(receipt.position().dimension())
+                &&receipt.payment()==(long)requireFood(receipt.commodity()).wholesalePrice()*receipt.quantity();
+    }
+    private void validateRegional(RegionalShipment shipment,Set<UUID> receivers){
+        if(!shipment.route().equals(regionalRoutes.get(shipment.route().key()))||!receivers.add(shipment.receiver())
+                ||!citizens.containsKey(shipment.driver())||businesses.get(shipment.manifest().source()).workers.stream()
+                    .noneMatch(e->e.id.equals(shipment.driver())&&e.role==WorkerRole.DRIVER))
+            throw new IllegalArgumentException("Invalid regional employee or route custody");
     }
     private void validateStock(Map<String,Integer> stock,int capacity){
         if(stock==null||stock.size()>2048)throw new IllegalArgumentException("Invalid stock");

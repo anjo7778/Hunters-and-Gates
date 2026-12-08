@@ -84,6 +84,26 @@ public final class FoodWorldGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "food_site", timeoutTicks = 40)
+    public static void completedFoodCursorCannotCommissionAnEarlierDamagedStructure(GameTestHelper helper) {
+        var level = helper.getLevel(); var plan = single(helper, "WAREHOUSE"); place(helper, plan);
+        helper.assertTrue(FoodDistrictBuilder.commissioningReady(level, plan).allowed(),
+                "The complete original structure qualifies before any founding inventory is issued");
+        var site = plan.sites().getFirst();
+        var container = (Container) level.getBlockEntity(site.floorOrigin().offset(3, 1, 15));
+        container.setItem(0, new ItemStack(Items.BREAD, 7));
+        var earlier = plan.placements().getFirst();
+        level.setBlock(earlier.position(), Blocks.AIR.defaultBlockState(), 2);
+        helper.assertTrue(FoodDistrictBuilder.placeStep(level, plan, plan.placements().size(), 256).complete(),
+                "The saved placement cursor alone still reports its original end");
+        var observed = FoodDistrictBuilder.commissioningReady(level, plan);
+        helper.assertTrue(!observed.allowed() && earlier.position().equals(observed.obstruction()),
+                "Whole-district readback detects the removed earlier block before producer commissioning");
+        helper.assertTrue(level.getBlockState(earlier.position()).isAir() && container.getItem(0).getCount() == 7,
+                "Qualification never repairs the player edit or changes physical container custody");
+        helper.succeed();
+    }
+
     @GameTest(template = "food_site", timeoutTicks = 60)
     public static void foodActorsKeepIdentityAndNeverTeleportForDelivery(GameTestHelper helper) {
         var level = helper.getLevel(); BlockPos floor = helper.absolutePos(new BlockPos(1, 4, 1));
@@ -327,6 +347,8 @@ public final class FoodWorldGameTests {
         helper.assertTrue(!FoodProductionSites.commitProduction(level, site, recipe), "Young plants cannot satisfy a ready production job");
         var wheat = site.cropPlots().stream().filter(p -> level.getBlockState(p).is(Blocks.WHEAT)).limit(4).toList();
         for (BlockPos p : wheat) level.setBlock(p, Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7), 2);
+        helper.assertTrue(FoodDistrictBuilder.commissioningReady(level, plan).allowed(),
+                "Native crop growth during bounded construction does not invalidate the original district layout");
         helper.assertTrue(FoodProductionSites.commitProduction(level, site, recipe), "Four actual mature wheat plants must satisfy the four-unit harvest");
         helper.assertTrue(wheat.stream().allMatch(p -> level.getBlockState(p).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0), "Consumed plots must visibly return to seedlings");
         helper.assertTrue(!FoodProductionSites.commitProduction(level, site, recipe), "The same plants cannot be harvested a second time before growth");

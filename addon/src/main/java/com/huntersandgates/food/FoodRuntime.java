@@ -105,7 +105,9 @@ public final class FoodRuntime {
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
-        if(ModList.get().isLoaded("hunter_society"))NativeCitySupplyScheduler.clear(event.getServer());
+        if(ModList.get().isLoaded("hunter_society")){
+            NativeCitySupplyScheduler.clear(event.getServer());NativeRegionalFoodFreight.clear(event.getServer());
+        }
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();if(!enabled(server))return;
@@ -123,6 +125,7 @@ public final class FoodRuntime {
         saved.setDirty();
         if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled())
             NativeCitySupplyScheduler.advance(server,saved,now);
+        if(ModList.get().isLoaded("hunter_society"))NativeRegionalFoodFreight.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
     @SubscribeEvent public static void hunger(PlayerTickEvent.Pre event){
@@ -138,10 +141,13 @@ public final class FoodRuntime {
     private static void buildPending(MinecraftServer server,FoodSavedData saved){
         for(var district:saved.districts){
             if(district.commissioned)continue;var level=level(server,district.dimension);if(level==null)return;
+            if(district.nextBlock==district.plan().placements().size()&&level.getGameTime()%20!=0)return;
             var progress=FoodDistrictBuilder.placeStep(level,district.plan(),district.nextBlock,256);
             district.nextBlock=progress.nextBlock();saved.notice=progress.pausedReason();
             if(progress.changedBlocks()>0)saved.setDirty();
             if(progress.complete()){
+                var approval=FoodDistrictBuilder.commissioningReady(level,district.plan());
+                if(!approval.allowed()){saved.notice=approval.reason();saved.setDirty();return;}
                 saved.economy.bootstrap(district.id,position(level,district.origin.above()));
                 for(var site:district.plan().sites()){
                     saved.economy.relocateBusiness(site.id(),position(level,site.counter()));
@@ -523,7 +529,9 @@ public final class FoodRuntime {
                                                                FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site,BlockPos target){
         // The scheduler links optional native Society owners even when only
         // reading its pilot flag. Guard class resolution before every call.
-        boolean localCityDock=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
+        boolean localCityDock=ModList.get().isLoaded("hunter_society")
+                &&(NativeCitySupplyScheduler.enabled()||saved.economy.regionalRoutes().stream().anyMatch(r->r.supplier().equals(site.id())))
+                &&worker!=null&&worker.onDuty()
                 &&worker.role()==FoodEconomy.WorkerRole.DRIVER
                 &&(site.kind().equals("WAREHOUSE")||site.kind().equals("AGRICULTURAL_CENTER"))
                 &&target.equals(site.loadingDock())

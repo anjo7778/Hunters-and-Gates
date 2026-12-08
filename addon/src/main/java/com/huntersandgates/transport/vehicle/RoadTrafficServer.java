@@ -185,6 +185,14 @@ public final class RoadTrafficServer {
                     preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
                 continue;
             }
+            // A business ticket references finite cargo held by another save
+            // owner. Missing or changed original custody freezes this same
+            // body; it never becomes elapsed travel or an empty delivery.
+            if(trip.actor().kind()==ActorKind.BUSINESS&&(!auto.getPassengers().isEmpty()
+                    ||!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)
+                    ||!com.huntersandgates.food.NativeRegionalFoodFreight.acceptLoadingHandoff(level,trip,drive.vehicleId))){
+                AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;
+            }
             if (drive.path == null) {
                 // A saved authoritative body may join before its remote road
                 // chunks. Keep that same body halted in the existing view owner.
@@ -523,9 +531,15 @@ public final class RoadTrafficServer {
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
         if (path == null || !state.available(route) || path.nativeObserved()
                 && (path.nativeHalfWidth() < 3 || path.distance() < 8)) return null;
-        if(TransportService.nativeRoadService(route)&&(trip.actor().kind()!=ActorKind.PLAYER
-                ||trip.purpose()!=Purpose.PERSONAL&&trip.purpose()!=Purpose.FREIGHT
-                ||trip.purpose()==Purpose.FREIGHT&&!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)))return null;
+        boolean nativeService=TransportService.nativeRoadService(route);
+        if(trip.actor().kind()==ActorKind.BUSINESS&&!nativeService)return null;
+        if(nativeService){
+            boolean personal=trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.PERSONAL;
+            boolean freight=(trip.actor().kind()==ActorKind.PLAYER||trip.actor().kind()==ActorKind.BUSINESS)
+                    &&trip.purpose()==Purpose.FREIGHT
+                    &&com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip);
+            if(!personal&&!freight)return null;
+        }
         double startProgress = Math.min(path.distance() - 1,
                 trip.elapsed() * (double) path.distance() / Math.max(1, route.duration()));
         // A snapshot ends at the measured entrance cross-section. Keep the
@@ -589,7 +603,14 @@ public final class RoadTrafficServer {
         Drive admitted=new Drive(trip.id(),vehicleId,path,auto);
         admitted.nativeBody.observeRegistration(level);
         ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(),admitted);
-        SocietyServices.changed(level.getServer()); return auto;
+        SocietyServices.changed(level.getServer());
+        // A booked ticket may publish its empty original carrier, but cargo
+        // leaves the employee only after the native bridge proves this real
+        // berth/body and saves the handoff. A failed barrier keeps it halted.
+        if(trip.actor().kind()==ActorKind.BUSINESS
+                &&!com.huntersandgates.food.NativeRegionalFoodFreight.acceptLoadingHandoff(level,state.trip(trip.id()),vehicleId))
+            AutomobilityAdapter.halt(auto);
+        return auto;
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
@@ -625,10 +646,16 @@ public final class RoadTrafficServer {
                 &&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()
                 &&!p.isSpectator()&&trip.actor().id().equals(p.getUUID())))return;
         boolean nativeService=TransportService.nativeRoadService(route);
+        if(trip.actor().kind()==ActorKind.BUSINESS&&(!nativeService||!auto.getPassengers().isEmpty()
+                ||!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)))return;
         if(nativeService&&(!NativeParkingAccess.ready(level,facility)
                 ||trip.purpose()==Purpose.PERSONAL&&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()&&trip.actor().id().equals(p.getUUID()))))return;
         var actualPassenger=auto.getPassengers().stream().filter(e->e.getUUID().equals(trip.actor().id())).findFirst().orElse(null);
-        Vec3 exit=nativeService?NativeParkingAccess.localExit(level,facility,auto,actualPassenger,new java.util.ArrayList<>()):Vec3.atBottomCenterOf(facility.entrance());
+        // Cargo-only business service has no passenger to dismount. Its
+        // already present receiving employee may occupy the service connector;
+        // the exact physical handoff below replaces an unused free-seat exit.
+        Vec3 exit=nativeService?(trip.actor().kind()==ActorKind.BUSINESS?facility.servicePosition():
+                NativeParkingAccess.localExit(level,facility,auto,actualPassenger,new java.util.ArrayList<>())):Vec3.atBottomCenterOf(facility.entrance());
         if(exit==null||!level.hasChunkAt(BlockPos.containing(exit))||!nativeService&&!level.noCollision(new net.minecraft.world.phys.AABB(exit,exit.add(.6,1.8,.6)))||!state.canArriveTogether(vehicleId,cycle))return;
         Villager crew=null;Vec3 crewExit=null;
         if(trip.clinician()!=null){
@@ -641,6 +668,11 @@ public final class RoadTrafficServer {
         }
         List<Trip> tickets=state.passengers(vehicleId);Vehicle arriving=state.vehicle(vehicleId);
         boolean owned=NpcVehicleTrips.isReserved(state,trip,arriving);
+        // Preserve the actual loaded carrier at the reached berth until the
+        // original reserved receiver is physically present and Food has saved
+        // that exact handoff. Transport arrival/body retirement follows it.
+        if(trip.actor().kind()==ActorKind.BUSINESS
+                &&!com.huntersandgates.food.NativeRegionalFoodFreight.acceptArrivalHandoff(level,trip,vehicleId))return;
         if(owned)state.captureVehicle(vehicleId,AutomobilityAdapter.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
         for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
         if(crew!=null){

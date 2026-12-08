@@ -1,13 +1,16 @@
 # Finite regional goods intake contract
 
+**Native continuation:** [original Food paper/book sources and physical regional delivery](REGIONAL_ECONOMY_NATIVE.md).
+The historical contract verification below remains separate from native execution.
+
 ## Implemented boundary
 
 The original CityLife business owner now supports explicitly admitted finite
 deliveries of its existing non-food goods: workshop iron/sticks and printing
-supplies. This is a receiver/source-adapter contract, not a registered native
-regional production network. No Food or municipal recovery adapter is activated
-by this change, and no source inventory, cash account, production clock or
-shipment ledger is introduced.
+supplies. This section describes the receiver/source-adapter contract. The native
+continuation adds `FoodFiniteGoodsSource` and explicit regional routes for real
+paper/book production. No separate source inventory, cash account, production
+clock or shipment ledger is introduced.
 
 `CityLifeState` keeps the existing business stock and cash. Its new optional
 `finiteGoodsIntakes` map retains one latest exact receipt per supplied good. The
@@ -90,9 +93,10 @@ A production adapter still has to connect these calls to the **existing** Food
 or municipal recovery manifest, stock, physical route, commissioned facility,
 native inventory and save/readback owners. It must not manufacture a receipt
 from an item name, use a new stock generator, or treat a Boolean test gate as
-physical proof. The current Food manifest rejects these non-food commodities;
-the current municipal recovery infrastructure/locker integration remains a
-separate prerequisite. Their admission restrictions are unchanged here.
+physical proof. The extended original Food manifest admits these existing commodity identities,
+and the native adapter qualifies actual paper/book supply. Municipal recovery
+infrastructure, lockers and recurring construction sources remain separate
+producer prerequisites; the common intake contract does not manufacture them.
 
 ## Verification boundary
 

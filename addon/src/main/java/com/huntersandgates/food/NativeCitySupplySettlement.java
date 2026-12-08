@@ -223,12 +223,12 @@ public final class NativeCitySupplySettlement {
         }finally{if(!ok)society.setDirty();}
     }
 
-    private static Path ownerPath(WorkshopDataStorageAccessor accessor,SavedData owner){
+    static Path ownerPath(WorkshopDataStorageAccessor accessor,SavedData owner){
         var names=accessor.huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==owner)
                 .map(Map.Entry::getKey).toList();
         return names.size()==1?accessor.huntersgates$dataFile(names.getFirst()).toPath().toAbsolutePath().normalize():null;
     }
-    private static boolean regular(Path path){
+    static boolean regular(Path path){
         return Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS);
     }
     private static void force(Path path)throws java.io.IOException{
@@ -236,7 +236,7 @@ public final class NativeCitySupplySettlement {
             channel.force(true);
         }
     }
-    private static boolean writeExisting(ServerLevel level,SavedData owner,Path path)throws Exception{
+    static boolean writeExisting(ServerLevel level,SavedData owner,Path path)throws Exception{
         if(!regular(path))return false;
         owner.setDirty();
         owner.save(path.toFile(),level.registryAccess());

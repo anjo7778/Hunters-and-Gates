@@ -138,6 +138,11 @@ public final class MonarchAuthorityProof {
         return next(attempt).filter(goal -> !goal.incoming()
                 && !(goal.castReference() >= 0 && goal.sameCast())).map(Goal::ability);
     }
+    /** A same-cast follow-up can only use the already paid source, not a replacement cast. */
+    public static Optional<String> retainedCastAbility(Attempt attempt) {
+        return next(attempt).filter(goal -> !goal.incoming()
+                && goal.castReference() >= 0 && goal.sameCast()).map(Goal::ability);
+    }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);
         return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt.monarch(), attempt.stage()).size();

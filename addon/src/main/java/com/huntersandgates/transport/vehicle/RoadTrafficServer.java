@@ -714,6 +714,19 @@ public final class RoadTrafficServer {
         destroyManaged(auto); SocietyServices.changed(player.server); return ok("Vehicle, installed parts and native inventory stored together.", id);
     }
 
+    /** Native hostile pickup obeys the existing locked-vehicle owner/key ledger. */
+    public static boolean mayMount(Entity passenger, Entity entity) {
+        if (!(passenger instanceof net.minecraft.world.entity.monster.Enemy)) return true;
+        AutomobileEntity auto = entity instanceof AutomobileEntity a ? a : entity instanceof HitboxEntity h ? h.automobile() : null;
+        if (auto == null || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                || !(auto.level() instanceof ServerLevel level)) return true;
+        var state = TransportService.state(level.getServer());
+        Vehicle vehicle = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
+        return vehicle != null && vehicle.entityId().equals(auto.getUUID())
+                && (!vehicle.locked() || vehicle.canUse(passenger.getUUID(),
+                        Math.max(0, SocietyServices.nativeData(level.getServer()).getSimulationCycle())));
+    }
+
     public static boolean mayInteract(ServerPlayer player, Entity entity) {
         AutomobileEntity auto = entity instanceof AutomobileEntity a ? a : entity instanceof HitboxEntity h ? h.automobile() : null;
         if (auto == null || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return true;

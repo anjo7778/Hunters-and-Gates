@@ -13,6 +13,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -45,6 +46,10 @@ public final class TransportEvents {
     }
     @SubscribeEvent public static void leave(EntityLeaveLevelEvent event) {
         if (enabled() && event.getLevel() instanceof ServerLevel level) RoadTrafficServer.left(level, event.getEntity());
+    }
+    @SubscribeEvent public static void mount(EntityMountEvent event) {
+        if (enabled() && event.isMounting() && event.getEntityBeingMounted().level() instanceof ServerLevel
+                && !RoadTrafficServer.mayMount(event.getEntityMounting(), event.getEntityBeingMounted())) event.setCanceled(true);
     }
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract event) {
         if (enabled() && event.getEntity() instanceof ServerPlayer player && !RoadTrafficServer.mayInteract(player, event.getTarget())) {

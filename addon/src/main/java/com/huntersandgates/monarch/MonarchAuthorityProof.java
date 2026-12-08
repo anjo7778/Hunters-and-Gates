@@ -200,6 +200,15 @@ public final class MonarchAuthorityProof {
         public boolean allowsPreferredCast(int fatigue, int currentCost, int followUpCost) {
             return followUpAbility.isEmpty() || followUpCost == 0 || leavesCapacity(fatigue, currentCost, followUpCost);
         }
+        /** Advisory headroom only. Pinned ordinary movement costs at most two
+         * fatigue per sixteen ticks; reactive bursts/support remain independent.
+         * This never debits resources or changes native movement/cooldowns. */
+        public static int movementAllowance(int currentCost,int followUpCost,int ticks) {
+            if(currentCost<=0||currentCost>100||followUpCost<0||followUpCost>100
+                    ||currentCost+followUpCost>100||ticks<=0)return 0;
+            int intervals=(Math.min(ticks,240)+15)/16;
+            return Math.min(100-currentCost-followUpCost,2*intervals);
+        }
         public static NpcCastPlan empty() {
             return new NpcCastPlan(Optional.empty(), Set.of(), Set.of(), Optional.empty());
         }

@@ -17,6 +17,31 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Synthetic proof fixtures test journal validation; they do not claim to earn a native trial. */
 final class MonarchAuthorityProofTest {
+    @org.junit.jupiter.api.Test void movementHeadroomPreservesAReadyPairAfterItsNativeWait() {
+        var plan=new MonarchAuthorityProof.NpcCastPlan(java.util.Optional.of("domain"),java.util.Set.of(),
+                java.util.Set.of("brood"),java.util.Optional.empty(),java.util.Optional.of("brood"));
+        int movement=MonarchAuthorityProof.NpcCastPlan.movementAllowance(21,21,27);
+        assertEquals(4,movement);
+        assertFalse(plan.allowsPreferredCast(58,21,21+movement));
+        assertTrue(plan.allowsPreferredCast(54,21,21+movement));
+        // Two ordinary native movement charges can occur before Brood is
+        // ready; the original full-cost follow-up remains affordable.
+        assertEquals(100,54+21+movement+21);
+        int approach=MonarchAuthorityProof.NpcCastPlan.movementAllowance(21,21,240);
+        assertFalse(plan.allowsNativeOffense(30,12,42+approach));
+        assertTrue(plan.allowsNativeOffense(0,12,42+approach));
+    }
+    @org.junit.jupiter.api.Test void movementHeadroomCannotCreateAnImpossibleOrUnboundedReserve() {
+        for(int current=1;current<=100;current++)for(int follow=0;follow<=100-current;follow++){
+            int allowance=MonarchAuthorityProof.NpcCastPlan.movementAllowance(current,follow,Integer.MAX_VALUE);
+            assertTrue(allowance>=0&&allowance<=30&&current+follow+allowance<=100);
+        }
+        assertEquals(0,MonarchAuthorityProof.NpcCastPlan.movementAllowance(100,0,27));
+        assertEquals(0,MonarchAuthorityProof.NpcCastPlan.movementAllowance(60,50,27));
+        assertEquals(0,MonarchAuthorityProof.NpcCastPlan.movementAllowance(0,21,27));
+        assertEquals(0,MonarchAuthorityProof.NpcCastPlan.movementAllowance(21,-1,27));
+        assertEquals(0,MonarchAuthorityProof.NpcCastPlan.movementAllowance(21,21,0));
+    }
     private static final PowerHolder PLAYER = PowerHolder.player(id(1)), NPC = PowerHolder.nativeHunter(id(2));
     private static final UUID FRAGMENT = id(3), BODY = id(4), CONSUME = id(8);
     private static UUID id(long value) { return new UUID(0x415554484f524954L, value); }

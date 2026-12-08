@@ -254,9 +254,11 @@ public final class NativeSocietyPowerBridge {
         var preferred = plan.preferredAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
         var currentProfile = profile(hunter);
+        int currentCost=currentProfile==null?0:fatigueCost(currentProfile,preferred.cost());
+        int followUpCost=currentProfile==null?0:authorityFollowUpCost(hunter,plan,currentProfile,preferred);
         return currentProfile != null && plan.allowsNativeOffense(
                 nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
-                fatigueCost(currentProfile, preferred.cost()) + authorityFollowUpCost(hunter, plan, currentProfile, preferred));
+                currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost));
     }
 
     /**
@@ -359,10 +361,20 @@ public final class NativeSocietyPowerBridge {
         int preferredCost = fatigueCost(currentProfile, preferred.cost());
         int followUpCost = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
         if (preferredId.equals(ability.id())) return plan.allowsPreferredCast(
-                nativeFatigue(hunter.getPersistentData(), -1), preferredCost, followUpCost);
+                nativeFatigue(hunter.getPersistentData(), -1), preferredCost, followUpCost+(followUpCost>0
+                        ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0));
         return plan.allowsOptionalCast(ability.id(), false,
                 nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),
-                preferredCost + followUpCost);
+                preferredCost+followUpCost+authorityMovementAllowance(plan,currentProfile,preferredCost,followUpCost));
+    }
+
+    private static int authorityMovementAllowance(MonarchAuthorityProof.NpcCastPlan plan,
+                                                 SocietyHunterProfile profile,int currentCost,int followUpCost) {
+        // While approaching a short consecutive sequence, optional offense
+        // leaves an allowance for its full bounded movement window. The
+        // preferred current cast itself only reserves the real global wait.
+        return MonarchAuthorityProof.NpcCastPlan.movementAllowance(currentCost,followUpCost,
+                plan.followUpAbility().isPresent()&&followUpCost>0?240:globalDelay(profile));
     }
 
     private static int authorityFollowUpCost(HunterEntity hunter, MonarchAuthorityProof.NpcCastPlan plan,

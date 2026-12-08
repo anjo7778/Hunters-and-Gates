@@ -663,11 +663,13 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         AltarRay originalAltarRay(Entity altar,Vec3 position,boolean center,boolean actualPlayerAim){
             double range=originalAltarReach();var eyes=position.add(0,hunter.player.getEyeHeight(),0);
-            var aim=altarAim(altar,eyes,center);var direction=aim.subtract(eyes).normalize();
+            var aim=altarAim(altar,eyes,center);var direction=NativeAltarAim.direction(hunter.player,eyes,aim);
             net.minecraft.world.phys.BlockHitResult block;Vec3 end;
             if(actualPlayerAim){
                 hunter.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,aim);
+                var predicted=direction;
                 eyes=hunter.player.getEyePosition();direction=hunter.player.getViewVector(1);
+                helper.assertTrue(direction.equals(predicted),"The fixture predicts the exact real native float view direction before the unchanged player pick");
                 end=eyes.add(direction.scale(range));
                 block=(net.minecraft.world.phys.BlockHitResult)hunter.player.pick(range,1,false);
             }else{
@@ -1499,10 +1501,32 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         // Fixed-cardinality, test-only counters: no retained per-tick timeline or extra world reads.
         private final java.util.Map<String,Integer> fightDispositions=new LinkedHashMap<>();
+        private int altarPickRefusals,nativeTargetSelections;
+        private java.util.Map<String,Object> pendingNativeImpulse;
+        private long pendingNativeImpulseTick;
+        private java.util.Map<String,Object> lastAltarPickRefusal=java.util.Map.of();
         private void countFightDisposition(String reason){fightDispositions.merge(reason,1,Integer::sum);}
         @Override void fight(long now)throws Exception{
+            if(pendingNativeImpulse!=null&&now>pendingNativeImpulseTick){
+                pendingNativeImpulse.put("next_tick",now);pendingNativeImpulse.put("boss_position_next",coordinates(boss.position()));
+                pendingNativeImpulse.put("boss_delta_next",coordinates(boss.getDeltaMovement()));
+                LogUtils.getLogger().info("HG_NPC_NATIVE_MELEE_IMPULSE {}",new GsonBuilder().create().toJson(pendingNativeImpulse));
+                pendingNativeImpulse=null;
+            }
+            helper.assertTrue(incomingEvents<400,"Actual native NPC incoming attacks, including ordinary AI, retain the original four-hundred bound");
             boolean withinBounds=now-stageTick<10_000&&attacks<400&&raidBody.isAlive();
             if(!withinBounds)LogUtils.getLogger().info("HG_NPC_COMBAT_BOUND_DISPOSITIONS elapsed_ticks={} counts={}",now-stageTick,fightDispositions);
+            if(!withinBounds&&!lastAltarPickRefusal.isEmpty())LogUtils.getLogger().info("HG_NPC_ALTAR_PICK_LAST_REFUSAL {}",new GsonBuilder().create().toJson(lastAltarPickRefusal));
+            if(!withinBounds){
+                var facts=new LinkedHashMap<String,Object>();facts.put("player",coordinates(hunter.player.position()));
+                facts.put("finder",coordinates(raidBody.position()));facts.put("boss",coordinates(boss.position()));
+                facts.put("room_min",lair.bounds().min().toShortString());facts.put("room_max",lair.bounds().max().toShortString());
+                facts.put("live_altars",originalLiveAltars((DungeonMobEntity)boss).stream().map(a->java.util.Map.of(
+                    "index",a.index(),"position",coordinates(a.body().position()),"bounds",boxCoordinates(a.body().getBoundingBox()),
+                    "ready",originalAltarReady((DungeonMobEntity)boss,a))).toList());
+                facts.put("last_route",lastGroundPlan);facts.put("player_delta",coordinates(hunter.player.getDeltaMovement()));
+                LogUtils.getLogger().info("HG_NPC_COMBAT_BOUND_GEOMETRY {}",new GsonBuilder().create().toJson(facts));
+            }
             helper.assertTrue(withinBounds,"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
             if(discoveryEncounterControls.isEmpty())verifyOriginalDiscoveryEncounters();
@@ -1522,6 +1546,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
                 ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
             }
+            // This controlled actor is fighting the original admitted boss while
+            // the entrant handles altars; retain that real opponent through the
+            // native target API without replacing or pausing any native goal.
+            if(raidBody.getTarget()!=boss){
+                var prior=raidBody.getTarget();
+                if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={}",
+                    nativeTargetSelections,now,raidBody.position(),prior==null?"none":prior.getStringUUID(),
+                    prior==null?"none":prior.getType().toString(),prior==null?"none":prior.position(),boss.getStringUUID(),boss.position(),DivineAltars.isOpen(god));
+                raidBody.setTarget(boss);
+                helper.assertTrue(raidBody.getTarget()==boss,"The native target API retains the actual original admitted opponent for this controlled helper");
+            }
             if(defendOriginalAltarOverlap(now)){countFightDisposition("overlap_defence");return;}
             if(altarGroundTransition!=null){advanceAltarGroundTransition(now);countFightDisposition("ground_transition");return;}
             if(altarFallRecovery!=null||groundRecoveryRequired){
@@ -1539,7 +1574,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(!clearAltarPlayerPoint(hunter.player.getBoundingBox(),altar)){countFightDisposition("altar_body_clearance");return;}
                 var selected=originalAltarRay(altar,hunter.player.position(),choice.centerAim(),true);
                 boolean reachable=hunter.player.canInteractWithEntity(altar,0);
-                if(!reachable||!selected.selectable()){countFightDisposition("altar_reach_or_ray");return;}
+                if(!reachable||!selected.selectable()){
+                    var facts=new LinkedHashMap<String,Object>();facts.put("refusal",++altarPickRefusals);
+                    facts.put("combat_elapsed_ticks",now-stageTick);facts.put("reachable",reachable);
+                    facts.put("player",coordinates(hunter.player.position()));facts.put("candidate",coordinates(choice.position()));
+                    facts.put("native_yaw",hunter.player.getYRot());facts.put("native_pitch",hunter.player.getXRot());
+                    facts.put("native_direction",coordinates(hunter.player.getViewVector(1)));
+                    facts.put("predicted",altarRayFacts(choice.target(),hunter.player.position(),choice.centerAim(),
+                        originalAltarRay(altar,hunter.player.position(),choice.centerAim(),false)));
+                    facts.put("actual",altarRayFacts(choice.target(),hunter.player.position(),choice.centerAim(),selected));
+                    lastAltarPickRefusal=java.util.Map.copyOf(facts);
+                    if(altarPickRefusals<=4)LogUtils.getLogger().info("HG_NPC_ALTAR_PICK_REFUSAL {}",new GsonBuilder().create().toJson(facts));
+                    countFightDisposition("altar_reach_or_ray");return;
+                }
                 helper.assertTrue(reachable&&selected.selectable()&&DivineAltars.interaction(god,choice.target().index())==altar,
                     "Every native altar strike comes from a real player in unchanged reach and selects the exact original interaction body before any native block or entity obstruction");
                 hunter.player.attack(altar);altarStrikes++;countFightDisposition("altar_strike");return;
@@ -1548,7 +1595,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(!approachForNpcMelee(false)){countFightDisposition("npc_melee_approach");return;}
             helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
+            java.util.Map<String,Object> impulse=null;
+            if(attacks<8){
+                impulse=new LinkedHashMap<>();impulse.put("attack",attacks+1);impulse.put("game_tick",now);
+                impulse.put("boss_position_before",coordinates(boss.position()));impulse.put("boss_delta_before",coordinates(boss.getDeltaMovement()));
+                impulse.put("finder_position",coordinates(raidBody.position()));impulse.put("player_position",coordinates(hunter.player.position()));
+                var nativeTarget=((Mob)boss).getTarget();impulse.put("boss_target",nativeTarget==null?"none":nativeTarget.getStringUUID());
+                impulse.put("boss_targets_player",nativeTarget==hunter.player);impulse.put("boss_targets_finder",nativeTarget==raidBody);
+                impulse.put("room_center",List.of((lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5,
+                    (lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5));
+                impulse.put("native_knockback_resistance",boss.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
+            }
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);countFightDisposition("npc_melee_submitted");
+            if(impulse!=null){impulse.put("boss_delta_after",coordinates(boss.getDeltaMovement()));pendingNativeImpulse=impulse;pendingNativeImpulseTick=now;}
         }
         List<CompoundTag> nativeRewardState(){
             return List.of(UniqueAegisLedger.get(server).save(new CompoundTag(),server.registryAccess()),

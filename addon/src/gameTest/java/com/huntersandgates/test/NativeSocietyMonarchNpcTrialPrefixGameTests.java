@@ -3,8 +3,7 @@ package com.huntersandgates.test;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
 import com.huntersandgates.monarch.*;
-import com.huntersandgates.platform.PowerCatalog;
-import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.policy.*;
 import com.huntersandgates.progression.PowerProgression;
@@ -33,7 +32,7 @@ import net.solocraft.entity.HunterEntity;
 import net.solocraft.util.VesselClaimSavedData;
 import static com.huntersandgates.policy.AuthorityLedger.*;
 
-/** Controlled native raid prefix, explicitly not a full earned Authority or natural fragment discovery. */
+/** Controlled native raid and real NPC planner prefix; not autonomous navigation, full Authority earning or natural fragment discovery. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     public static final String PROPERTY = "huntersgates.monarchNpcTrialPrefix";
@@ -85,7 +84,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         HunterEntity startingBody;
         UUID originalFragment;
         Consumer<EntityJoinLevelEvent> hostileObserver;
-        boolean prefixVerified, cleanupDone;
+        boolean prefixVerified, cleanupDone, plannerReceiptOverflow;
+        NativeCastCommits.Subscription plannerWatch;
+        long nextWatchRefresh = Long.MIN_VALUE;
+        final Map<UUID, NativeCastCommits.Receipt> plannerReceipts = new LinkedHashMap<>();
+        int controlledPlannerCalls;
         String nextAction = "prepare original NPC";
 
         Fixture(GameTestHelper helper) {
@@ -171,7 +174,26 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null
                             && holder().equals(AuthorityFragmentCustody.holder(raidBody)),
                     "Actual donor-spawned native raid body belongs to the same attuned profile");
+            refreshPlannerWatch();
             return true;
+        }
+        void refreshPlannerWatch() {
+            long now = dungeon.getGameTime();
+            if (plannerWatch != null && now < nextWatchRefresh) return;
+            if (plannerWatch != null) plannerWatch.close();
+            plannerWatch = NativeCastCommits.observe(raidBody, 200, receipt -> {
+                // This is an observer of the completed native payment, not a way
+                // to fabricate a cast or its later Authority outcome.
+                boolean planner = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
+                        frame.getClassName().equals(NativeSocietyPowerBridge.class.getName())
+                                && frame.getMethodName().equals("tickCombat")));
+                if (!planner || receipt.paymentKind() != NativeCastCommits.PaymentKind.MANAGED_FATIGUE
+                        || receipt.paidAmount() <= 0 || receipt.borrowed() || receipt.level() != dungeon
+                        || !receipt.holder().equals(holder()) || !receipt.actorId().equals(raidBody.getUUID())) return;
+                if (plannerReceipts.size() >= 128) { plannerReceiptOverflow = true; return; }
+                plannerReceipts.putIfAbsent(receipt.eventId(), receipt);
+            }).orElseThrow(() -> new IllegalStateException("Original native planner payment observer unavailable"));
+            nextWatchRefresh = now + 100;
         }
         boolean actualHostile(LivingEntity body) {
             if (body == boss || !originalHostiles.contains(body) || !body.isAlive() || body.isRemoved()
@@ -209,21 +231,20 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             helper.assertTrue(now - stageTick < 8_000 && raidBody.isAlive()
                             && NativeAegisDiscovery.npcParty(raidBody, instance.id()) != null,
                     "The original continuous native party remains admitted: " + status());
-            if (attempt() == null) {
-                nextAction = "native offensive admission";
-                MonarchAuthorityTrials.deferNpcCastForAdmission(raidBody);
-                return;
-            }
+            refreshPlannerWatch();
             var a = attempt();
-            helper.assertTrue(a.status() == AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
-                            && instance.id().equals(MonarchAuthorityProof.headerFact(a).encounter())
-                            && raidBody.getUUID().equals(MonarchAuthorityProof.headerFact(a).target()),
-                    "The live trial retains the same admitted original raid body");
-            if (MonarchAuthorityProof.readyForBoss(a)) {
-                verifyPrefix(a); prefixVerified = true; return;
+            if (a == null) nextAction = "native offensive admission";
+            else {
+                helper.assertTrue(a.status() == AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)
+                                && instance.id().equals(MonarchAuthorityProof.headerFact(a).encounter())
+                                && raidBody.getUUID().equals(MonarchAuthorityProof.headerFact(a).target()),
+                        "The live trial retains the same admitted original raid body");
+                if (MonarchAuthorityProof.readyForBoss(a)) {
+                    verifyPrefix(a); prefixVerified = true; return;
+                }
+                nextAction = MonarchAuthorityProof.next(a).orElseThrow().name();
             }
-            var goal = MonarchAuthorityProof.next(a).orElseThrow(); nextAction = goal.name();
-            var first = objective(a, 0);
+            var first = a == null ? null : objective(a, 0);
             LivingEntity target;
             if (first != null) {
                 var body = dungeon.getEntity(first.target());
@@ -239,9 +260,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if (point == null || !moveWithinOriginalParty(point)) return;
             if (raidBody.distanceToSqr(target) > 36 || !raidBody.hasLineOfSight(target)) return;
             raidBody.setTarget(target);
-            // Real managed fatigue path; no timer resets, fake facts, or free casts.
-            if (now > a.startedAt() && NativePowerStorage.state(raidBody).orElseThrow().ready(goal.ability(), now))
-                PowerEngine.castNpc(raidBody, PowerCatalog.get().abilities().get(goal.ability()));
+            // Controlled timing and target, but the production planner decides
+            // admission, priority, ability, native readiness and resource payment.
+            // Never call a selected ability directly or bypass its fatigue.
+            if (a == null || now > a.startedAt()) {
+                controlledPlannerCalls++;
+                NativeSocietyPowerBridge.tickCombat(raidBody);
+            }
         }
         void verifyPrefix(Attempt a) throws Exception {
             var ledger = PowerPolicyServer.authorityLedger(server); var progress = ledger.progress(holder(), "plague").orElseThrow();
@@ -251,6 +276,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             && progress.stage() == Stage.ATTUNED && progress.fragment().equals(originalFragment)
                             && !MonarchAuthorityTrials.partialQualified(raidBody) && !MonarchAuthorityTrials.completeQualified(raidBody),
                     "Real ordered outcomes are retained but the boss terminal is unearned");
+            helper.assertTrue(!plannerReceiptOverflow,
+                    "The bounded planner receipt observation did not overflow");
             var receipts = new ArrayList<Map<String,Object>>();
             for (int i=0; i<2; i++) {
                 var outcome=objective(a,i); var goal=MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(i);
@@ -259,18 +286,28 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                                 && payment.objective().equals(MonarchAuthorityProof.paymentObjective(holder(), goal.ability()))
                                 && payment.tick() > a.startedAt() && payment.tick() <= outcome.tick(),
                         "Original post-admission managed-fatigue receipt for " + goal.name());
+                var observed = plannerReceipts.get(outcome.nativeCast());
+                helper.assertTrue(observed != null && observed.abilityId().equals(goal.ability())
+                                && observed.actorId().equals(raidBody.getUUID()) && observed.holder().equals(holder())
+                                && observed.paidAmount() > 0 && !observed.borrowed(),
+                        "Each ordered outcome must match a completed payment from the actual NPC planner: " + goal.name());
                 receipts.add(Map.of("objective",goal.name(),"ability",goal.ability(),"event",outcome.event().toString(),
                         "target",outcome.target().toString(),"native_cast",outcome.nativeCast().toString(),
-                        "payment_tick",payment.tick(),"outcome_tick",outcome.tick()));
+                        "payment_tick",payment.tick(),"outcome_tick",outcome.tick(),
+                        "planner_receipt",observed.eventId().toString(),"paid_fatigue",observed.paidAmount()));
             }
             helper.assertTrue(MonarchAuthorityProof.qualifyingFacts(a).isEmpty(), "No terminal proof, no Authority award");
             var evidence=new LinkedHashMap<String,Object>();
-            evidence.put("schema",1); evidence.put("test",TEST); evidence.put("scope","native_npc_partial_prefix_only");
+            evidence.put("schema",2); evidence.put("test",TEST); evidence.put("scope","native_npc_planner_partial_prefix_only");
             evidence.put("status","pass"); evidence.put("fresh_world_run",runId.toString());
             evidence.put("identity","plague"); evidence.put("holder",holder().key());
             evidence.put("original_body",raidBody.getUUID().toString()); evidence.put("instance",instance.id().toString());
             evidence.put("attempt",a.id().toString()); evidence.put("original_consumed_fragment",originalFragment.toString());
             evidence.put("supplied_earlier_mastery_and_discovery",true); evidence.put("native_party_admission",true);
+            evidence.put("controlled_target_and_navigation",true);
+            evidence.put("controlled_planner_calls",controlledPlannerCalls);
+            evidence.put("direct_ability_calls",0);
+            evidence.put("attempt_started_at",a.startedAt());
             evidence.put("partial_earned",false); evidence.put("complete_earned",false); evidence.put("terminal_observed",false);
             evidence.put("ordered_paid_outcomes",receipts);
             Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
@@ -280,6 +317,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override public void close() {
             if (cleanupDone) return; cleanupDone=true;
             try {
+                if (plannerWatch != null) plannerWatch.close();
                 if (hostileObserver != null) NeoForge.EVENT_BUS.unregister(hostileObserver);
                 if (raidBody != null && MonarchAuthorityTrials.observing(raidBody)) MonarchAuthorityTrials.abandon(raidBody);
                 if (chosen != null) VesselClaimSavedData.get(server.overworld()).release(chosen.hunterId);

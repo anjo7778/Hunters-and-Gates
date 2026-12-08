@@ -1,0 +1,17 @@
+name: Isolated SLR Barrage metadata diagnostic
+
+on:
+  push:
+    branches: ['checkpoint/slr-barrage-metadata-observation-20261207']
+    paths:
+      - '.github/workflows/slr-barrage-metadata-diagnostic.yml'
+      - 'addon/src/clientTest/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original-rendered-client:
+    if: github.ref == 'refs/heads/checkpoint/slr-barrage-metadata-observation-20261207'
+    uses: ./.github/workflows/client.yml

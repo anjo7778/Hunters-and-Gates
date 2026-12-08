@@ -248,8 +248,9 @@ public final class MonarchAuthorityTrials {
     public static Optional<String> preferredAbility(LivingEntity actor) {
         var session = SESSIONS.get(actor);
         if (session == null || !live(session, false)) return Optional.empty();
-        return MonarchAuthorityProof.nextPaidCastAbility(
-                PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        return actor instanceof HunterEntity?MonarchAuthorityProof.npcCastPlan(attempt,clock(actor)).preferredAbility()
+                :MonarchAuthorityProof.nextPaidCastAbility(attempt);
     }
     /** Hold only the optional recast of a source needed by the next live trial objective. */
     public static Optional<String> retainedCastAbility(LivingEntity actor) {
@@ -263,7 +264,7 @@ public final class MonarchAuthorityTrials {
         var session = SESSIONS.get(hunter);
         if (session == null || !live(session, false)) return MonarchAuthorityProof.NpcCastPlan.empty();
         return MonarchAuthorityProof.npcCastPlan(
-                PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt));
+                PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt),clock(hunter));
     }
     /**
      * Resolve only the next preferred offensive cast's target. Ordinary native

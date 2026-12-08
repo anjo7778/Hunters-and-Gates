@@ -679,6 +679,43 @@ final class MonarchAuthorityProofTest {
         var skipped = replace(activity, MonarchAuthorityProof.continuation("frost", Stage.PARTIAL, 2, ability), activity.encounter(), activity.target(), cast, activity.tick());
         assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, payment, skipped)));
     }
+    @Test void npcBossPhaseReservesAnExistingHostileContinuationOnlyWhenDue(){
+        var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);
+        long last=MonarchAuthorityProof.lastProvenActivity(attempt);int facts=attempt.facts().size();
+        assertTrue(MonarchAuthorityProof.npcCastPlan(attempt,last+599).preferredAbility().isEmpty());
+        var plan=MonarchAuthorityProof.npcCastPlan(attempt,last+600);
+        assertEquals(MonarchTechniques.PLAGUE_BROOD,plan.preferredAbility().orElseThrow());
+        assertTrue(plan.targetRule().isEmpty());assertTrue(plan.followUpAbility().isEmpty());
+        assertFalse(plan.allowsNativeOffense(80,5,21));
+        assertTrue(plan.allowsOptionalCast("emergency_heal",true));
+        assertEquals(facts,attempt.facts().size());assertEquals(last,MonarchAuthorityProof.lastProvenActivity(attempt));
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(attempt).isEmpty());
+    }
+    @Test void npcBossContinuationPreferenceNeverRevivesExpiredFinishedOrInvalidProof(){
+        var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);
+        long last=MonarchAuthorityProof.lastProvenActivity(attempt);
+        assertTrue(MonarchAuthorityProof.npcCastPlan(attempt,last+2401).preferredAbility().isEmpty());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(terminal(attempt,last+601),last+602).preferredAbility().isEmpty());
+        var missing=without(attempt,MonarchAuthorityProof.paymentEvent(goalFact(attempt,1).nativeCast()));
+        assertTrue(MonarchAuthorityProof.npcCastPlan(missing,last+600).preferredAbility().isEmpty());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(objectives(PLAYER,"frost",Stage.PARTIAL,random(),100),last+600).preferredAbility().isEmpty());
+    }
+    @Test void npcHostileContinuationDoesNotSelectAFriendlyRepairGoal(){
+        var attempt=objectives(NPC,"creation",Stage.PARTIAL,random(),100);
+        var plan=MonarchAuthorityProof.npcCastPlan(attempt,MonarchAuthorityProof.lastProvenActivity(attempt)+600);
+        assertEquals(MonarchTechniques.CREATION_CONSTRUCT,plan.preferredAbility().orElseThrow());
+    }
+    @Test void onlyTheActualPaidContinuationRestartsItsNextPlanningInterval(){
+        var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);
+        long last=MonarchAuthorityProof.lastProvenActivity(attempt);var header=MonarchAuthorityProof.headerFact(attempt);
+        UUID cast=random();String ability=MonarchTechniques.PLAGUE_BROOD;
+        var payment=new Fact(MonarchAuthorityProof.paymentEvent(cast),MonarchAuthorityProof.paymentObjective(NPC,ability),header.encounter(),BODY,cast,last+600);
+        var outcome=new Fact(random(),MonarchAuthorityProof.continuation("plague",Stage.PARTIAL,1,ability),header.encounter(),random(),cast,last+601);
+        var continued=with(attempt,payment,outcome);
+        assertEquals(last+601,MonarchAuthorityProof.lastProvenActivity(continued));
+        assertTrue(MonarchAuthorityProof.npcCastPlan(continued,last+1200).preferredAbility().isEmpty());
+        assertEquals(ability,MonarchAuthorityProof.npcCastPlan(continued,last+1201).preferredAbility().orElseThrow());
+    }
     @Test void completeCannotReusePartialInstanceEvenWithDifferentAttemptAndBossEvent() {
         UUID instance = random();
         var ledger = earn(attuned(PLAYER, "frost"), terminal(objectives(PLAYER, "frost", Stage.PARTIAL, instance, 100), 300));

@@ -1105,11 +1105,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         raidBody.setTarget(null);approachOriginalLair(now);
                     }else if(plaguePositionTarget!=null){
                         bossPlayerRoute.clear();bossBodyRoute.clear();currentBossGoal=null;
+                        originalNativeFollowing=false;lastNativeFollowingPosition=null;
                     }
                     return;
                 }
                 verifyPrefix(a); prefixProven=true;
                 lastBossRouteProgress=now;
+                originalNativeFollowing=false;lastNativeFollowingPosition=null;
                 clearPlaguePosition("full_trial_original_boss");
             }
             helper.assertTrue(a.status()==AttemptStatus.ACTIVE && MonarchAuthorityTrials.observing(raidBody)

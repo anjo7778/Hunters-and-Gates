@@ -238,13 +238,31 @@ public final class MonarchAuthorityProof {
         }
     }
     public static NpcCastPlan npcCastPlan(Attempt attempt) {
+        return npcCastPlan(attempt,-1);
+    }
+    /** After the ordered sequence, continue through the existing real paid
+     * hostile-outcome protocol. A preference is never activity or proof itself. */
+    public static NpcCastPlan npcCastPlan(Attempt attempt,long now) {
         if (attempt == null || attempt.status() != AttemptStatus.ACTIVE || !attempt.holder().npc())
             return NpcCastPlan.empty();
         var reviewed = reviewedPrefix(attempt, false);
         if (reviewed == null || reviewed.terminal() != null) return NpcCastPlan.empty();
         var goals = goals(attempt.monarch(), attempt.stage());
         int observed = reviewed.objectives().size();
-        if (observed >= goals.size()) return NpcCastPlan.empty();
+        if (observed >= goals.size()) {
+            if(reviewed.continuations()>=30||now<attempt.startedAt()||now<reviewed.lastActivity()
+                    ||now-reviewed.lastActivity()<600||now-reviewed.lastActivity()>MAX_IDLE_TICKS
+                    ||now-attempt.startedAt()>MAX_TRIAL_TICKS)return NpcCastPlan.empty();
+            // Prefer the latest authored hostile source. In Plague Partial
+            // this is the paid Brood, which can actually contribute to the
+            // original boss even when that boss cannot carry an infection.
+            for(int i=goals.size()-1;i>=0;i--){
+                var goal=goals.get(i);
+                if(!goal.incoming()&&goal.kinds().stream().anyMatch(kind->kind!=Kind.HEAL&&kind!=Kind.REPAIR))
+                    return new NpcCastPlan(Optional.of(goal.ability()),Set.of(),Set.of(),Optional.empty());
+            }
+            return NpcCastPlan.empty();
+        }
         var next = goals.get(observed);
         var preferred = next.incoming() || next.castReference() >= 0 && next.sameCast()
                 ? Optional.<String>empty() : Optional.of(next.ability());

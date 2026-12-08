@@ -663,11 +663,13 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         AltarRay originalAltarRay(Entity altar,Vec3 position,boolean center,boolean actualPlayerAim){
             double range=originalAltarReach();var eyes=position.add(0,hunter.player.getEyeHeight(),0);
-            var aim=altarAim(altar,eyes,center);var direction=aim.subtract(eyes).normalize();
+            var aim=altarAim(altar,eyes,center);var direction=NativeAltarAim.direction(hunter.player,eyes,aim);
             net.minecraft.world.phys.BlockHitResult block;Vec3 end;
             if(actualPlayerAim){
                 hunter.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,aim);
+                var predicted=direction;
                 eyes=hunter.player.getEyePosition();direction=hunter.player.getViewVector(1);
+                helper.assertTrue(direction.equals(predicted),"The fixture predicts the exact real native float view direction before the unchanged player pick");
                 end=eyes.add(direction.scale(range));
                 block=(net.minecraft.world.phys.BlockHitResult)hunter.player.pick(range,1,false);
             }else{
@@ -1378,21 +1380,6 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         MeleeApproach npcMeleeApproach(){
             var candidates=new ArrayList<MeleeApproach>();
             int[] counts=new int[8];
-            double centerX=(lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5;
-            double centerZ=(lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5;
-            // The entrant operates altars, not the helper's melee. Keep their eight
-            // guarded standing choices on the actual central floor instead of
-            // pulling both native targets toward each successive outer altar.
-            var playerPositions=new ArrayList<Vec3>();
-            for(var offset:List.of(new Vec3(4,0,0),new Vec3(-4,0,0),new Vec3(0,0,4),new Vec3(0,0,-4),
-                    new Vec3(2.8,0,2.8),new Vec3(-2.8,0,2.8),new Vec3(2.8,0,-2.8),new Vec3(-2.8,0,-2.8))){
-                Vec3 position=null;
-                for(var support:altarGroundSupports(centerX+offset.x,centerZ+offset.z,
-                        lair.bounds().min().getY()+1,lair.bounds().min().getY()+4,null)){
-                    if(clearAltarPlayerPoint(altarGroundBox(support.point()),null)){position=support.point();break;}
-                }
-                playerPositions.add(position);
-            }
             for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
                     new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
                     new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
@@ -1404,8 +1391,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,raidBody));
                 if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS){counts[3]++;continue;}
                 counts[4]++;
-                for(var player:playerPositions){
-                    if(player==null){counts[6]++;continue;}
+                for(var playerOffset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
+                        new Vec3(.71,0,.71),new Vec3(-.71,0,.71),new Vec3(.71,0,-.71),new Vec3(-.71,0,-.71))){
+                    var player=npc.add(playerOffset);
                     if(!lair.bounds().contains(BlockPos.containing(player))){counts[5]++;continue;}
                     if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position())))){counts[6]++;continue;}
                     // The native block collision query alone can admit a point inside
@@ -1423,14 +1411,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 }
             }
             // Native altar sets are raised around the boss's current position.
-            // Avoid a stance whose native hit knockback points outward. Among
-            // those same guarded pairs keep the entrant as central as possible,
-            // so native pursuit is not lured outward while the hit impulse goes inward
-            // or tangentially. Retain the actual native impulse and AI.
+            // Prefer an inward ordinary melee stance from the already guarded
+            // pairs, rather than following the last altar toward the room edge.
             // Rank only X/Z so this tactic does not favor higher standing points.
+            double centerX=(lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5;
+            double centerZ=(lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5;
             var selected=candidates.stream().min(java.util.Comparator.<MeleeApproach>comparingDouble(candidate->
-                    -candidate.npc().distanceToSqr(centerX,candidate.npc().y,centerZ))
-                .thenComparingDouble(candidate->candidate.player().distanceToSqr(centerX,candidate.player().y,centerZ))
+                    candidate.npc().distanceToSqr(centerX,candidate.npc().y,centerZ)
+                    +candidate.player().distanceToSqr(centerX,candidate.player().y,centerZ))
                 .thenComparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
                 .orElse(null);
             if(selected==null){

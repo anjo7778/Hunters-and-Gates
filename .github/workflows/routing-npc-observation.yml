@@ -1,4 +1,4 @@
-name: Isolated original NPC acquisition observations
+name: Isolated NPC acquisition input qualification
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
       - name: Fetch original pinned modern runtime
         if: matrix.profile == 'modern'
         run: python tools/fetch_city_provider_dependencies.py
-      - name: Observe up to four unchanged original fresh-world acquisitions
+      - name: Exercise four original-contract fresh-world acquisitions
         shell: python {0}
         run: |
           import json, os, subprocess, sys

@@ -1169,3 +1169,32 @@ updated Python runner contract and integration remain pending. Furnace and
 lectern manufacture, recurring raw supply and multi-city repair cohorts
 remain incomplete. No main, active pack, existing saves, previous branches
 or original automatic workflow changes.
+
+## Fresh regional furnace and lectern manufacturing
+
+Stacked on exact #306 head `2b17c215c996a0e12d0cd00155f6c944dbf4375c`. Fresh-world regional enrollment
+may select v8 native manufacturing, authoring one original 3x3 workbench
+inside the existing regional government reservation. No footprint change,
+additional regional cohort, worker, recurring seed or new wallet. The v7
+policy remains valid with hand-crafting only. Saved template and fingerprint
+are preserved; the fresh enrollment method does not upgrade an already
+enrolled plan. The shared native catalogue supports a replacement furnace
+from eight cobblestone and a lectern from four slabs and one bookshelf,
+including the bounded existing slab/bookshelf intermediate recipes. Actual
+plain stock, complete detached recipe path, live original need and actual
+working local clerk attendance at the intact versioned station are required.
+At most one batch in the existing freight pass. Hand-crafting tables keeps
+its original locker path. Voluntary player raw input is the minimum final
+missing amount completing one path; no payment or general warehouse intake.
+Finished stock uses the original public freight owner. Missing station,
+modified inputs or insufficient mixed ingredients leave stock unconsumed.
+
+Two additive endpoint tests declare v8 original station, denied intake and
+production when damaged, actual finite cobblestone contribution, attendance,
+real furnace recipe, scheduled public shipment and original repair; and
+three mixed lectern batches with exact finite ingredient and surplus counts.
+These are not physical journeys or actual fresh-world generation evidence.
+The 40 earlier cases are retained; 42 in eleven shards. Native compilation,
+execution and updated Python contract tests remain unverified. Autonomous
+raw extraction and sustained supply remain incomplete. No main merge,
+activation, prior branch, existing save or original automatic workflow change.

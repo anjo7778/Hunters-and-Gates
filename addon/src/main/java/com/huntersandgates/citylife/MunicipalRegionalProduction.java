@@ -2,6 +2,11 @@ package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
+import com.huntersandgates.tournament.TournamentService;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.Item;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
@@ -13,27 +18,51 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 
-/** Demand-driven regional hand crafting. No new station, worker, stock
- * generator, wage or persistent production owner. Existing public employees
- * must actually attend the original regional locker. */
+/** Demand-driven regional native crafting. Existing public employees
+ * must attend the original locker or separately versioned native station.
+ * No new worker, stock generator, wage or persistent production owner. */
 public final class MunicipalRegionalProduction {
     private MunicipalRegionalProduction(){}
 
-    private static boolean needed(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
+    private static List<Item> demands(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()
-                ||level!=level.getServer().overworld()||!MunicipalPowerService.bound(state,plan))return false;
+                ||level!=level.getServer().overworld()||!MunicipalPowerService.bound(state,plan))return List.of();
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.municipalWorkshopAssetRepair()||state.publicBalance(source.countryId())<=100
                 ||state.parcels.values().stream().anyMatch(p->p.destination.equals(source.id())&&p.status!=ParcelStatus.CLAIMED
-                    &&(p.municipalDonation()||p.municipalPublicSupply()))
-                ||MunicipalSupplyIntake.donationPlan(level,state,source.id(),new ItemStack(Items.CRAFTING_TABLE))==null)return false;
+                    &&(p.municipalDonation()||p.municipalPublicSupply())))return List.of();
+        var demanded=new java.util.LinkedHashSet<Item>();
         int inspected=0;
         for(var job:state.repairs.values()){
             if(++inspected>256)break;
-            if(MunicipalRepairProduction.workshopHardwareRequired(level,state,job,source)==Items.CRAFTING_TABLE
-                    &&!MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,source))return true;
+            var type=MunicipalRepairProduction.workshopHardwareRequired(level,state,job,source);
+            if((type==Items.CRAFTING_TABLE||type==Items.FURNACE||type==Items.LECTERN)
+                    &&!MunicipalRepairProduction.workshopHardwareAvailable(level,state,job,source)
+                    &&MunicipalSupplyIntake.donationPlan(level,state,source.id(),new ItemStack(type))!=null)demanded.add(type);
         }
-        return false;
+        return List.copyOf(demanded);
+    }
+
+    /** v7 may hand-craft a table at its locker, but only v8 owns a
+     * commissioned and surviving original 3x3 workbench. */
+    private static BlockPos workpoint(ServerLevel level,InfrastructurePlan.Facility f,Item type){
+        if(type==Items.CRAFTING_TABLE)return MunicipalRepairSupply.locker(f);
+        if(!f.regionalManufacturing()||type!=Items.FURNACE&&type!=Items.LECTERN)return null;
+        var pos=MunicipalStorageRecovery.reserveBench(f);
+        if(!level.hasChunkAt(pos)||level.isOutsideBuildHeight(pos)||!level.getWorldBorder().isWithinBounds(pos)
+                ||TrainingService.blocksAt(level,pos)||TournamentService.protectedBlock(level,pos)
+                ||level.getBlockEntity(pos)!=null)return null;
+        var expected=ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+        return expected!=null&&expected.is(Blocks.CRAFTING_TABLE)&&level.getBlockState(pos).equals(expected)?pos:null;
+    }
+
+    /** Only the minimum final missing input for a complete bounded native path. */
+    private static int contributionLimit(Item type,Item input){
+        if(type==Items.CRAFTING_TABLE)return input==Items.OAK_LOG?1:input==Items.OAK_PLANKS?4:0;
+        if(type==Items.FURNACE)return input==Items.COBBLESTONE?8:0;
+        if(type==Items.LECTERN)return input==Items.OAK_LOG?3:input==Items.OAK_PLANKS?9:
+                input==Items.OAK_SLAB?4:input==Items.BOOK?3:input==Items.BOOKSHELF?1:0;
+        return 0;
     }
     private static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian person){
         if(person==null||state.civilian(person.id)!=person||person.job!=Job.CLERK||person.health<16||person.recoveryUntil>=0
@@ -53,9 +82,10 @@ public final class MunicipalRegionalProduction {
     public static Outcome contribute(ServerPlayer player,String facility){
         var level=player.serverLevel();var state=CityLifeService.state(level.getServer());
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(!needed(level,state,plan)||!player.isAlive()||player.isRemoved()||player.isCreative()
+        var required=demands(level,state,plan);
+        if(required.isEmpty()||!player.isAlive()||player.isRemoved()||player.isCreative()
                 ||player.isSpectator()||!player.isShiftKeyDown()||TrainingService.active(player))
-            return CityLifeService.fail("No eligible current regional replacement bench demand.");
+            return CityLifeService.fail("No eligible current regional replacement hardware demand.");
         var f=plan.facility(facility).orElse(null);
         if(f==null||!f.regionalRecoveryDonor()||!plan.municipalFreightOrigin(f))
             return CityLifeService.fail("Use an enrolled regional government reserve.");
@@ -65,43 +95,46 @@ public final class MunicipalRegionalProduction {
         var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
         if(barrel==null)return CityLifeService.fail("The original public stock is unavailable.");
         var held=player.getMainHandItem();
-        if(!(held.is(Items.OAK_LOG)||held.is(Items.OAK_PLANKS))||!MunicipalRepairSupply.matches(held,held.getItem())
-                ||held.getCount()>held.getMaxStackSize())return CityLifeService.fail("Hold ordinary oak logs or planks.");
+        if(held.isEmpty()||!MunicipalRepairSupply.matches(held,held.getItem())
+                ||held.getCount()>held.getMaxStackSize())return CityLifeService.fail("Hold an ordinary supported recipe input.");
         var before=MunicipalRawSupply.snapshot(barrel);
-        if(MunicipalRawSupply.count(before,Items.CRAFTING_TABLE)>0
-                ||MunicipalRepairProduction.handBenchFirstBatch(level,before)!=null)
-            return CityLifeService.fail("Existing stock already supports one replacement.");
-        for(int count=1;count<=Math.min(held.getCount(),held.is(Items.OAK_LOG)?1:4);count++){
-            var prospective=new ArrayList<>(before);var offered=held.copyWithCount(count);
-            if(!MunicipalRawSupply.insert(prospective,offered)
-                    ||MunicipalRepairProduction.handBenchFirstBatch(level,prospective)==null)continue;
-            var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
-            if(receiving==null)continue;
-            int quantity=count;boolean accepted=false;state.reconstructionCommit=true;
-            try{
-                try{barrel.setItem(receiving.slot(),receiving.expected().copy());}
-                finally{
-                    if(ItemStack.matches(barrel.getItem(receiving.slot()),receiving.expected())){
-                        held.shrink(quantity);accepted=true;
-                        state.changed();SocietyServices.changed(level.getServer());
+        for(var type:required){
+            if(workpoint(level,f,type)==null||MunicipalRawSupply.count(before,type)>0
+                    ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before)!=null)continue;
+            for(int count=1;count<=Math.min(held.getCount(),contributionLimit(type,held.getItem()));count++){
+                var prospective=new ArrayList<>(before);var offered=held.copyWithCount(count);
+                if(!MunicipalRawSupply.insert(prospective,offered)
+                        ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,prospective)==null)continue;
+                var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
+                if(receiving==null)continue;
+                int quantity=count;boolean accepted=false;state.reconstructionCommit=true;
+                try{
+                    try{barrel.setItem(receiving.slot(),receiving.expected().copy());}
+                    finally{
+                        if(ItemStack.matches(barrel.getItem(receiving.slot()),receiving.expected())){
+                            held.shrink(quantity);accepted=true;
+                            state.changed();SocietyServices.changed(level.getServer());
+                        }
                     }
-                }
-            }finally{state.reconstructionCommit=false;}
-            return accepted?CityLifeService.ok("Contributed "+quantity+" actual material(s); local staff must craft the replacement.",facility)
-                    :CityLifeService.fail("The native reserve did not accept the contribution.");
+                }finally{state.reconstructionCommit=false;}
+                return accepted?CityLifeService.ok("Contributed "+quantity+" actual material(s); local staff must craft the replacement.",facility)
+                        :CityLifeService.fail("The native reserve did not accept the contribution.");
+            }
         }
-        return CityLifeService.fail("The offered material cannot finish the current native recipe.");
+        return CityLifeService.fail("The offered material cannot finish an eligible current native recipe.");
     }
     /** The existing once-per-second freight pass tries at most one recipe
      * batch. Actual finished reserves are dispatched before this method. */
     static void advance(ServerLevel level,CityLifeState state){
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(!needed(level,state,plan))return;
-        for(var f:plan.regionalRecoveryDonors()){
+        var required=demands(level,state,plan);
+        if(required.isEmpty())return;
+        for(var type:required)for(var f:plan.regionalRecoveryDonors()){
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
-            if(barrel==null)continue;
+            var point=workpoint(level,f,type);
+            if(barrel==null||point==null)continue;
             var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
-            var after=MunicipalRepairProduction.handBenchFirstBatch(level,before);
+            var after=MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before);
             if(after==null)continue;
             var company=state.business(f.id());
             if(company==null)continue;
@@ -109,10 +142,10 @@ public final class MunicipalRegionalProduction {
                 var person=state.civilian(id);
                 if(!f.equals(donor(level,state,plan,person)))continue;
                 var body=CityLifeService.transitBody(level,id);
-                if(!CityRepairCrew.present(level,body,f,MunicipalRepairSupply.locker(f))
+                if(!CityRepairCrew.present(level,body,f,point)
                         ||body.isOnFire()||body.isInWater())continue;
                 if(MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
-                        ||!MunicipalRawSupply.unchanged(barrel,before))continue;
+                        ||!point.equals(workpoint(level,f,type))||!MunicipalRawSupply.unchanged(barrel,before))continue;
                 state.reconstructionCommit=true;
                 try{
                     MunicipalRawSupply.commit(barrel,before,after);
@@ -129,9 +162,17 @@ public final class MunicipalRegionalProduction {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||plan.regionalRecoveryDonors().isEmpty())return false;
         var f=donor(level,state,plan,person);
-        if(f==null||!needed(level,state,plan))return false;
+        if(f==null)return false;
+        var required=demands(level,state,plan);
+        if(required.isEmpty())return false;
         var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
-        if(barrel==null||MunicipalRepairProduction.handBenchFirstBatch(level,MunicipalRawSupply.snapshot(barrel))==null)return false;
-        return CityRepairCrew.navigate(level,person,body,f,MunicipalRepairSupply.locker(f));
+        if(barrel==null)return false;
+        var before=MunicipalRawSupply.snapshot(barrel);
+        for(var type:required){
+            var point=workpoint(level,f,type);
+            if(point!=null&&MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before)!=null)
+                return CityRepairCrew.navigate(level,person,body,f,point);
+        }
+        return false;
     }
 }

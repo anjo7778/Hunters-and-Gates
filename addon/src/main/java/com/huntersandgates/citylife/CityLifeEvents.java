@@ -123,7 +123,7 @@ public final class CityLifeEvents {
                 if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
                     var result=MunicipalRegionalProduction.contribute(player,regional.id());
                     player.displayClientMessage(Component.literal(result.message()),true);
-                }else player.displayClientMessage(Component.literal("Regional reserve: crouch-use with ordinary oak logs or planks to contribute the exact missing input for current replacement bench demand."),true);
+                }else player.displayClientMessage(Component.literal("Regional reserve: crouch-use with ordinary recipe inputs to contribute the exact missing material for current replacement hardware. Furnaces and lecterns require the original regional manufacturing station."),true);
                 return;
             }
             var source=plan.repairSupplier().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);

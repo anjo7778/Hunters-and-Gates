@@ -109,7 +109,7 @@ public final class CityLifeCodec {
             put(s.civilians,c.id,c);
         }
         for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
-            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake","finiteFoodSupplier"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
+            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake","finiteFoodSupplier","nativeLeatherRelease"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
             Business b = new Business(text(row,"facility",128,false),integer(row,"country",0,31),enumeration(row,"job",Job.class),number(row,"cash",0,CityLifeState.MAX_MONEY));
             for (JsonElement id : array(row,"employees",8)) if (!b.employees.add(uuid(id))) throw invalid();
             JsonObject stock=object(row.get("stock"));if(stock.size()>Good.values().length)throw invalid();
@@ -117,10 +117,14 @@ public final class CityLifeCodec {
             b.lastRestockCycle=number(row,"lastRestockCycle",-1,Long.MAX_VALUE);
             if(row.has("finiteFoodSupplier"))b.finiteFoodSupplier=text(row,"finiteFoodSupplier",128,false);
             if(row.has("lastFoodIntake")){
-                var receipt=object(row.get("lastFoodIntake"));fields(receipt,"shipmentSequence","source","destination","good","quantity","payment");
-                b.lastFoodIntake=new FoodIntakeReceipt(number(receipt,"shipmentSequence",1,Long.MAX_VALUE),
-                        text(receipt,"source",128,false),text(receipt,"destination",128,false),enumeration(receipt,"good",Good.class),
-                        integer(receipt,"quantity",1,8),number(receipt,"payment",1,CityLifeState.MAX_MONEY));
+                b.lastFoodIntake=foodReceipt(object(row.get("lastFoodIntake")));
+            }
+            if(row.has("nativeLeatherRelease")){
+                var release=object(row.get("nativeLeatherRelease"));
+                optionalFields(release,Set.of("previous"),"receipt","position","locker","completed");
+                b.nativeLeatherRelease=new NativeLeatherRelease(foodReceipt(object(release.get("receipt"))),
+                        position(object(release.get("position"))),uuid(release,"locker"),
+                        release.has("previous")?foodReceipt(object(release.get("previous"))):null,flag(release,"completed"));
             }
             b.totalSales = number(row,"totalSales",0,Long.MAX_VALUE); b.totalWages = number(row,"totalWages",0,Long.MAX_VALUE); put(s.businesses,b.facility,b);
         }
@@ -212,6 +216,8 @@ public final class CityLifeCodec {
         }
         long latestIntakePayments=0;
         Set<Long> latestFoodShipments=new HashSet<>();
+        Set<UUID> nativeLeatherLockers=new HashSet<>();
+        Set<Position> nativeLeatherPositions=new HashSet<>();
         for (Business b : s.businesses.values()) {
             Property facility = s.properties.get(b.facility);
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
@@ -221,15 +227,26 @@ public final class CityLifeCodec {
                         ||CityLifeState.regionalLeatherReceiver(facility))
                     ||b.lastFoodIntake!=null&&!b.finiteFoodSupplier.equals(b.lastFoodIntake.source())))throw invalid();
             int regionalLeather=b.stock.getOrDefault(Good.REGIONAL_LEATHER,0);
-            if(b.stock.containsKey(Good.REGIONAL_LEATHER)&&(regionalLeather<1||regionalLeather>3
-                    ||!CityLifeState.regionalLeatherReceiver(facility)||b.finiteFoodSupplier==null
-                    ||b.lastFoodIntake==null||b.lastFoodIntake.good()!=Good.REGIONAL_LEATHER
-                    ||regionalLeather<b.lastFoodIntake.quantity()))throw invalid();
+            var release=b.nativeLeatherRelease;
+            if(b.stock.containsKey(Good.REGIONAL_LEATHER)||release!=null
+                    ||b.lastFoodIntake!=null&&b.lastFoodIntake.good().regionalMaterial()){
+                var receipt=b.lastFoodIntake;
+                if(!CityLifeState.regionalLeatherReceiver(facility)||b.finiteFoodSupplier==null
+                        ||receipt==null||!receipt.good().regionalMaterial())throw invalid();
+                if(release!=null&&(!nativeLeatherLockers.add(release.locker())||!nativeLeatherPositions.add(release.position())
+                        ||!release.receipt().destination().equals(b.facility)
+                        ||!release.receipt().source().equals(b.finiteFoodSupplier)
+                        ||release.receipt().shipmentSequence()>receipt.shipmentSequence()
+                        ||release.receipt().shipmentSequence()==receipt.shipmentSequence()&&!release.receipt().equals(receipt)
+                        ||release.receipt().shipmentSequence()<receipt.shipmentSequence()&&!release.completed()))throw invalid();
+                boolean released=release!=null&&release.completed()&&release.receipt().equals(receipt);
+                if(released?b.stock.containsKey(Good.REGIONAL_LEATHER):regionalLeather!=receipt.quantity())throw invalid();
+            }
             if(b.lastFoodIntake!=null){
                 var receipt=b.lastFoodIntake;
                 if(!receipt.destination().equals(b.facility)||!receipt.good().admitted(facility.kind)
                         ||receipt.good().regionalMaterial()&&(!CityLifeState.regionalLeatherReceiver(facility)
-                            ||b.finiteFoodSupplier==null||regionalLeather<receipt.quantity())
+                            ||b.finiteFoodSupplier==null)
                         ||!latestFoodShipments.add(receipt.shipmentSequence())
                         ||latestIntakePayments>s.externalOutflow-receipt.payment())throw invalid();
                 latestIntakePayments+=receipt.payment();
@@ -256,6 +273,12 @@ public final class CityLifeCodec {
         for(HunterJourney journey:s.hunterJourneys.values()){
             if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();
         }
+    }
+    private static FoodIntakeReceipt foodReceipt(JsonObject receipt){
+        fields(receipt,"shipmentSequence","source","destination","good","quantity","payment");
+        return new FoodIntakeReceipt(number(receipt,"shipmentSequence",1,Long.MAX_VALUE),
+                text(receipt,"source",128,false),text(receipt,"destination",128,false),enumeration(receipt,"good",Good.class),
+                integer(receipt,"quantity",1,8),number(receipt,"payment",1,CityLifeState.MAX_MONEY));
     }
     private static Position position(JsonObject row) { fields(row,"x","y","z"); return new Position(integer(row,"x",-2_000_000,2_000_000),integer(row,"y",-64,4095),integer(row,"z",-2_000_000,2_000_000)); }
     private static void fields(JsonObject row,String... names) { if (!row.keySet().equals(Set.of(names))) throw invalid(); }

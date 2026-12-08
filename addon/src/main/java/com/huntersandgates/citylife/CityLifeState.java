@@ -170,6 +170,7 @@ public final class CityLifeState {
         final Map<Good,Integer> stock=new LinkedHashMap<>();
         long lastRestockCycle=-1;
         FoodIntakeReceipt lastFoodIntake;
+        NativeLeatherRelease nativeLeatherRelease;
         String finiteFoodSupplier;
         long totalSales, totalWages;
         Business(String facility, int country, Job job, long cash) {
@@ -185,6 +186,7 @@ public final class CityLifeState {
         public long totalWages() { return totalWages; }
         public Map<Good,Integer> stock(){return Map.copyOf(stock);}
         public FoodIntakeReceipt lastFoodIntake(){return lastFoodIntake;}
+        public NativeLeatherRelease nativeLeatherRelease(){return nativeLeatherRelease;}
         public String finiteFoodSupplier(){return finiteFoodSupplier;}
     }
     public static final class Incident {
@@ -528,7 +530,7 @@ public final class CityLifeState {
     }
     private static final int SUPPLY_TARGET=32,SUPPLY_BATCH=8;
     private static int supplyDeficit(Business business,Good good){
-        if(good.regionalMaterial())return Math.max(0,3-business.stock.getOrDefault(good,0));
+        if(good.regionalMaterial())return regionalLeatherCleared(business)?3:0;
         return Math.min(SUPPLY_BATCH,Math.max(0,SUPPLY_TARGET-business.stock.getOrDefault(good,0)));
     }
     /** Read-only maximum intake per eligible food item. This is a deficit,
@@ -553,6 +555,56 @@ public final class CityLifeState {
             if(shipmentSequence<=0||!good.finiteSupply()||quantity<1||quantity>(good.regionalMaterial()?3:SUPPLY_BATCH)
                     ||payment<=0||payment>100_000L*quantity)throw new IllegalArgumentException("Invalid finite food intake");
         }
+    }
+    /** The latest paid staging receipt and original native locker identity
+     * are retained in the same Society save. A prior completed receipt
+     * remains the expected native marker for the next shipment. */
+    public record NativeLeatherRelease(FoodIntakeReceipt receipt,Position position,UUID locker,
+                                       FoodIntakeReceipt previous,boolean completed){
+        public NativeLeatherRelease {
+            Objects.requireNonNull(receipt);Objects.requireNonNull(position);Objects.requireNonNull(locker);
+            if(!receipt.good().regionalMaterial()||previous!=null&&(!previous.good().regionalMaterial()
+                    ||previous.shipmentSequence()>=receipt.shipmentSequence()
+                    ||!previous.destination().equals(receipt.destination())||!previous.source().equals(receipt.source())))
+                throw new IllegalArgumentException("Invalid native leather release");
+        }
+        public NativeLeatherRelease finish(){return completed?this:new NativeLeatherRelease(receipt,position,locker,previous,true);}
+    }
+    private static boolean regionalLeatherCleared(Business b){
+        if(b.stock.containsKey(Good.REGIONAL_LEATHER))return false;
+        if(b.lastFoodIntake==null)return b.nativeLeatherRelease==null;
+        return b.lastFoodIntake.good().regionalMaterial()&&b.nativeLeatherRelease!=null
+                &&b.nativeLeatherRelease.completed()&&b.nativeLeatherRelease.receipt().equals(b.lastFoodIntake);
+    }
+    /** Read-only admission; actual native release requires independent source,
+     * Society and chunk evidence from the trusted handoff coordinator. */
+    public boolean regionalLeatherCleared(String facility){
+        var b=businesses.get(facility);return b!=null&&regionalLeatherCleared(b);
+    }
+    public boolean beginNativeLeatherRelease(FoodIntakeReceipt receipt,Position position,UUID locker){
+        if(receipt==null||position==null||locker==null)return false;
+        var b=businesses.get(receipt.destination());var p=properties.get(receipt.destination());
+        if(b==null||!regionalLeatherReceiver(p)||p.locked||p.listed||p.renter!=null
+                ||!receipt.good().regionalMaterial()||!receipt.equals(b.lastFoodIntake)
+                ||!receipt.source().equals(b.finiteFoodSupplier)
+                ||b.stock.getOrDefault(Good.REGIONAL_LEATHER,0)!=receipt.quantity())return false;
+        var old=b.nativeLeatherRelease;
+        if(old!=null&&(!old.completed()||!old.position().equals(position)||!old.locker().equals(locker)
+                ||old.receipt().shipmentSequence()>=receipt.shipmentSequence()))return false;
+        if(businesses.values().stream().anyMatch(other->other!=b&&other.nativeLeatherRelease!=null
+                &&(other.nativeLeatherRelease.locker().equals(locker)||other.nativeLeatherRelease.position().equals(position))))return false;
+        b.nativeLeatherRelease=new NativeLeatherRelease(receipt,position,locker,old==null?null:old.receipt(),false);
+        changed();return true;
+    }
+    /** Trusted finalization only after the exact original native receipt
+     * has been independently read from its saved chunk. No item grant here. */
+    public boolean finishNativeLeatherRelease(NativeLeatherRelease intent){
+        if(intent==null||intent.completed())return false;
+        var receipt=intent.receipt();var b=businesses.get(receipt.destination());
+        if(b==null||!regionalLeatherReceiver(properties.get(receipt.destination()))
+                ||!intent.equals(b.nativeLeatherRelease)||!receipt.equals(b.lastFoodIntake)
+                ||b.stock.getOrDefault(Good.REGIONAL_LEATHER,0)!=receipt.quantity())return false;
+        b.stock.remove(Good.REGIONAL_LEATHER);b.nativeLeatherRelease=intent.finish();changed();return true;
     }
     public enum FoodIntakeResult { ACCEPTED, ALREADY_ACCEPTED, REJECTED }
     /** Receiver-side settlement for the future combined-source shipment owner.

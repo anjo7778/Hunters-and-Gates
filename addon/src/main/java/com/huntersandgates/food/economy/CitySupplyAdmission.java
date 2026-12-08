@@ -73,6 +73,7 @@ public final class CitySupplyAdmission {
             int quantity,boolean commissionedLocalRoute,Predicate<UUID> driverAllowed){
         if(!commissionedLocalRoute||position==null||driverAllowed==null||quantity<1||quantity>3
                 ||!previousComplete(liveFood,savedFood,liveCity,savedCity,destination,supplier))return null;
+        if(!liveCity.regionalLeatherCleared(destination)||!savedCity.regionalLeatherCleared(destination))return null;
         var property=liveCity.property(destination);var savedProperty=savedCity.property(destination);
         if(property==null||savedProperty==null||!property.kind().equals("GOVERNMENT")
                 ||!savedProperty.kind().equals("GOVERNMENT")||property.country()!=savedProperty.country()

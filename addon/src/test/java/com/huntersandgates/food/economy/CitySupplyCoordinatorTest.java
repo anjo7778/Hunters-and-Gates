@@ -176,5 +176,46 @@ final class CitySupplyCoordinatorTest {
         assertEquals(3,complete.city.business(government).stock().get(good));
         assertEquals(1,complete.food.completedDeliveries());
         assertEquals(total,complete.city.totalGold()+complete.food.totalMoney());
+
+        // Domain-only release controls: native observations are declared,
+        // not evidence that a Minecraft chunk was actually saved.
+        var receipt=CitySupplyCoordinator.receipt(manifest);
+        var location=new CityLifeState.Position(10,64,3);
+        var locker=new UUID(0,123);
+        var nativeBefore=new RegionalLeatherHandoff.Locker(locker,location,"a".repeat(64),government,null);
+        var nativeAfter=new RegionalLeatherHandoff.Locker(locker,location,"a".repeat(64),government,receipt);
+        var foreign=new RegionalLeatherHandoff.Locker(new UUID(0,124),location,"a".repeat(64),government,receipt);
+        var oldCity=copy(complete.city);
+        assertEquals(RegionalLeatherHandoff.Decision.BLOCKED,RegionalLeatherHandoff.step(complete.food,paid,complete.city,oldCity,
+                manifest,nativeBefore,null,true).decision());
+        assertEquals(RegionalLeatherHandoff.Decision.PREPARE_INTENT,RegionalLeatherHandoff.step(complete.food,paid,complete.city,oldCity,
+                manifest,nativeBefore,nativeBefore,true).decision());
+        assertEquals(RegionalLeatherHandoff.Decision.WAIT_INTENT_SAVE,RegionalLeatherHandoff.step(complete.food,paid,complete.city,oldCity,
+                manifest,nativeBefore,nativeBefore,true).decision());
+        var intentSaved=copy(complete.city);
+        assertEquals(RegionalLeatherHandoff.Decision.APPLY_NATIVE,RegionalLeatherHandoff.step(complete.food,paid,complete.city,intentSaved,
+                manifest,nativeBefore,nativeBefore,true).decision());
+        assertEquals(RegionalLeatherHandoff.Decision.BLOCKED,RegionalLeatherHandoff.step(complete.food,paid,complete.city,intentSaved,
+                manifest,nativeBefore,nativeAfter,true).decision());
+        assertEquals(RegionalLeatherHandoff.Decision.BLOCKED,RegionalLeatherHandoff.step(complete.food,paid,complete.city,intentSaved,
+                manifest,foreign,nativeAfter,true).decision());
+        assertEquals(RegionalLeatherHandoff.Decision.WAIT_NATIVE_SAVE,RegionalLeatherHandoff.step(complete.food,paid,complete.city,intentSaved,
+                manifest,nativeAfter,nativeBefore,true).decision());
+        assertEquals(3,complete.city.business(government).stock().get(good));
+        var reopenedCity=copy(intentSaved);
+        assertEquals(RegionalLeatherHandoff.Decision.CLEAR_STAGED,RegionalLeatherHandoff.step(complete.food,paid,reopenedCity,intentSaved,
+                manifest,nativeAfter,nativeAfter,true).decision());
+        assertFalse(reopenedCity.business(government).stock().containsKey(good));
+        assertEquals(RegionalLeatherHandoff.Decision.WAIT_CITY_SAVE,RegionalLeatherHandoff.step(complete.food,paid,reopenedCity,intentSaved,
+                manifest,nativeAfter,nativeAfter,true).decision());
+        assertNull(CitySupplyAdmission.reserveRegionalLeather(complete.food,paid,reopenedCity,intentSaved,government,"warehouse",target,1,true,driver::equals));
+        var finalized=copy(reopenedCity);
+        assertEquals(RegionalLeatherHandoff.Decision.COMPLETE,RegionalLeatherHandoff.step(complete.food,paid,reopenedCity,finalized,
+                manifest,nativeAfter,nativeAfter,true).decision());
+        assertEquals(RegionalLeatherHandoff.Decision.BLOCKED,RegionalLeatherHandoff.step(complete.food,paid,reopenedCity,finalized,
+                manifest,nativeBefore,nativeBefore,true).decision());
+        assertEquals(total,reopenedCity.totalGold()+complete.food.totalMoney());
+        var next=CitySupplyAdmission.reserveRegionalLeather(complete.food,paid,reopenedCity,finalized,government,"warehouse",target,1,true,driver::equals);
+        assertNotNull(next);assertTrue(next.sequence()>manifest.sequence());
     }
 }

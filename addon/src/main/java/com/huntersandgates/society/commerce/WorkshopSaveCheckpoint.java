@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * a return from save() is insufficient: compare the exact persisted NBT.
  * This is not yet qualified for frequent production scheduling.
  */
-final class WorkshopSaveCheckpoint {
+public final class WorkshopSaveCheckpoint {
     private static final long READ_BUDGET=768L*1024*1024;
     static boolean society(ServerLevel level,CommerceState state){
         if(!valid(level)||state==null)return false;
@@ -66,7 +66,39 @@ final class WorkshopSaveCheckpoint {
         return services.contains("commerce",Tag.TAG_COMPOUND)&&expected.equals(services.getCompound("commerce"));
     }
     static boolean machines(ServerLevel level,BlockEntity... controllers){
-        if(!valid(level)||controllers==null||controllers.length!=2)return false;
+        return controllers!=null&&controllers.length==2&&checkpoint(level,controllers);
+    }
+    /** The regional receiver has exactly one existing native locker.
+     * This uses the same native chunk save/readback, not a second writer.
+     * Not a filesystem power-loss guarantee. */
+    public static boolean regionalLocker(ServerLevel level,net.minecraft.world.level.block.entity.BarrelBlockEntity locker){
+        return checkpoint(level,locker);
+    }
+    public static Optional<CompoundTag> readRegionalLocker(ServerLevel level,net.minecraft.world.level.block.entity.BarrelBlockEntity locker){
+        if(!valid(level)||locker==null||locker.isRemoved()||locker.getLevel()!=level)return Optional.empty();
+        try{
+            var pos=locker.getBlockPos();var cache=level.getChunkSource();var chunk=new ChunkPos(pos);
+            if(cache.getChunkNow(chunk.x,chunk.z)==null||level.getBlockEntity(pos)!=locker)return Optional.empty();
+            cache.chunkMap.flushWorker();
+            var stored=cache.chunkMap.read(chunk).get(10,TimeUnit.SECONDS);
+            if(stored.isEmpty()||!stored.get().contains("block_entities",Tag.TAG_LIST))return Optional.empty();
+            CompoundTag found=null;
+            for(var value:stored.get().getList("block_entities",Tag.TAG_COMPOUND)){
+                var row=(CompoundTag)value;
+                if(row.contains("x",Tag.TAG_INT)&&row.contains("y",Tag.TAG_INT)&&row.contains("z",Tag.TAG_INT)
+                        &&row.getInt("x")==pos.getX()&&row.getInt("y")==pos.getY()&&row.getInt("z")==pos.getZ()){
+                    if(found!=null)return Optional.empty();
+                    found=row.copy();found.remove("keepPacked");
+                }
+            }
+            return Optional.ofNullable(found);
+        }catch(Exception|LinkageError unavailable){
+            if(unavailable instanceof InterruptedException)Thread.currentThread().interrupt();
+            return Optional.empty();
+        }
+    }
+    private static boolean checkpoint(ServerLevel level,BlockEntity... controllers){
+        if(!valid(level)||controllers==null||controllers.length<1||controllers.length>2)return false;
         try{
             var expected=new LinkedHashMap<BlockPos,CompoundTag>();
             for(var entity:controllers){

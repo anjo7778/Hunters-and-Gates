@@ -1198,3 +1198,31 @@ The 40 earlier cases are retained; 42 in eleven shards. Native compilation,
 execution and updated Python contract tests remain unverified. Autonomous
 raw extraction and sustained supply remain incomplete. No main merge,
 activation, prior branch, existing save or original automatic workflow change.
+
+## Finite regional stone extraction pilot
+
+Stacked on exact #307 head `c0eb0effa9a9887788a794f119cbced10589c1d9`. Fresh v9 regional enrollment adds
+sixteen ordinary stone blocks in a bounded original reserve stockpile and
+one plain iron pickaxe at fresh locker commissioning. This is a finite
+material stockpile, not geological mining or replenishment. v7/v8 layouts
+remain unchanged. Original chunk proof prevents re-commissioning on reload;
+stockpile cells are explicitly excluded from damage reconstruction. Real
+player-placed replacement stone is a material input, not a saved ore claim.
+No new worker, wallet or persistent production timer. Current missing
+furnace demand, intact station, safe loaded original cells, usable tool and
+a detached complete shortage proof are required. Actual employee attendance
+is tracked using the existing sixty-tick cadence and twenty-tick gap rule;
+same-tick repeats cannot mine. One ordinary native cobblestone loot result
+and actual pickaxe wear settle only after removal of the original block.
+Finished stock and feasible native crafting remain ahead of extraction.
+Native navigation remains responsible for movement. Lost tool, incomplete
+remaining stock, disabled mob griefing, unsafe cells or missing station hold
+work. No forced chunks, terrain-wide search, auto-respawn or free payment.
+The added endpoint case checks finite recipe feasibility, modified-tool
+rejection, stockpile damage exclusion and same-tick denial. It is not a
+positive elapsed extraction test, fresh generation proof or physical
+freight journey. Updated optional case plan retains all 42 previous cases,
+43 in eleven shards. Compilation, actual positive mining, restart, updated
+Python tests and combined runtime remain pending; renewable forestry,
+books, sustained raw production and multi-city recovery remain incomplete.
+Main, earlier branches, active pack, Studio and existing saves unchanged.

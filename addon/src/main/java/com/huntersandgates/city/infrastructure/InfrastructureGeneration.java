@@ -73,6 +73,7 @@ public final class InfrastructureGeneration {
                             reserve.setItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CRAFTING_TABLE));
                             reserve.setItem(1,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FURNACE));
                             reserve.setItem(2,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LECTERN));
+                            if(f.regionalExtraction())reserve.setItem(3,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
                         }
                         chunk.setBlockEntity(blockEntity);
                     }

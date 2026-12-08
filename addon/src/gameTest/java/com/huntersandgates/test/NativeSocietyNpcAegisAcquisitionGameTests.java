@@ -1378,6 +1378,21 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         MeleeApproach npcMeleeApproach(){
             var candidates=new ArrayList<MeleeApproach>();
             int[] counts=new int[8];
+            double centerX=(lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5;
+            double centerZ=(lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5;
+            // The entrant operates altars, not the helper's melee. Keep their eight
+            // guarded standing choices on the actual central floor instead of
+            // pulling both native targets toward each successive outer altar.
+            var playerPositions=new ArrayList<Vec3>();
+            for(var offset:List.of(new Vec3(4,0,0),new Vec3(-4,0,0),new Vec3(0,0,4),new Vec3(0,0,-4),
+                    new Vec3(2.8,0,2.8),new Vec3(-2.8,0,2.8),new Vec3(2.8,0,-2.8),new Vec3(-2.8,0,-2.8))){
+                Vec3 position=null;
+                for(var support:altarGroundSupports(centerX+offset.x,centerZ+offset.z,
+                        lair.bounds().min().getY()+1,lair.bounds().min().getY()+4,null)){
+                    if(clearAltarPlayerPoint(altarGroundBox(support.point()),null)){position=support.point();break;}
+                }
+                playerPositions.add(position);
+            }
             for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
                     new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
                     new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
@@ -1389,9 +1404,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,raidBody));
                 if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS){counts[3]++;continue;}
                 counts[4]++;
-                for(var playerOffset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
-                        new Vec3(.71,0,.71),new Vec3(-.71,0,.71),new Vec3(.71,0,-.71),new Vec3(-.71,0,-.71))){
-                    var player=npc.add(playerOffset);
+                for(var player:playerPositions){
+                    if(player==null){counts[6]++;continue;}
                     if(!lair.bounds().contains(BlockPos.containing(player))){counts[5]++;continue;}
                     if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position())))){counts[6]++;continue;}
                     // The native block collision query alone can admit a point inside
@@ -1409,14 +1423,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 }
             }
             // Native altar sets are raised around the boss's current position.
-            // Prefer an inward ordinary melee stance from the already guarded
-            // pairs, rather than following the last altar toward the room edge.
+            // Avoid a stance whose native hit knockback points outward. Among
+            // those same guarded pairs keep the entrant as central as possible,
+            // so native pursuit is not lured outward while the hit impulse goes inward
+            // or tangentially. Retain the actual native impulse and AI.
             // Rank only X/Z so this tactic does not favor higher standing points.
-            double centerX=(lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5;
-            double centerZ=(lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5;
             var selected=candidates.stream().min(java.util.Comparator.<MeleeApproach>comparingDouble(candidate->
-                    candidate.npc().distanceToSqr(centerX,candidate.npc().y,centerZ)
-                    +candidate.player().distanceToSqr(centerX,candidate.player().y,centerZ))
+                    -candidate.npc().distanceToSqr(centerX,candidate.npc().y,centerZ))
+                .thenComparingDouble(candidate->candidate.player().distanceToSqr(centerX,candidate.player().y,centerZ))
                 .thenComparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
                 .orElse(null);
             if(selected==null){
@@ -1500,9 +1514,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         // Fixed-cardinality, test-only counters: no retained per-tick timeline or extra world reads.
         private final java.util.Map<String,Integer> fightDispositions=new LinkedHashMap<>();
         private int altarPickRefusals;
+        private java.util.Map<String,Object> pendingNativeImpulse;
+        private long pendingNativeImpulseTick;
         private java.util.Map<String,Object> lastAltarPickRefusal=java.util.Map.of();
         private void countFightDisposition(String reason){fightDispositions.merge(reason,1,Integer::sum);}
         @Override void fight(long now)throws Exception{
+            if(pendingNativeImpulse!=null&&now>pendingNativeImpulseTick){
+                pendingNativeImpulse.put("next_tick",now);pendingNativeImpulse.put("boss_position_next",coordinates(boss.position()));
+                pendingNativeImpulse.put("boss_delta_next",coordinates(boss.getDeltaMovement()));
+                LogUtils.getLogger().info("HG_NPC_NATIVE_MELEE_IMPULSE {}",new GsonBuilder().create().toJson(pendingNativeImpulse));
+                pendingNativeImpulse=null;
+            }
             boolean withinBounds=now-stageTick<10_000&&attacks<400&&raidBody.isAlive();
             if(!withinBounds)LogUtils.getLogger().info("HG_NPC_COMBAT_BOUND_DISPOSITIONS elapsed_ticks={} counts={}",now-stageTick,fightDispositions);
             if(!withinBounds&&!lastAltarPickRefusal.isEmpty())LogUtils.getLogger().info("HG_NPC_ALTAR_PICK_LAST_REFUSAL {}",new GsonBuilder().create().toJson(lastAltarPickRefusal));
@@ -1573,7 +1595,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(!approachForNpcMelee(false)){countFightDisposition("npc_melee_approach");return;}
             helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
+            java.util.Map<String,Object> impulse=null;
+            if(attacks<8){
+                impulse=new LinkedHashMap<>();impulse.put("attack",attacks+1);impulse.put("game_tick",now);
+                impulse.put("boss_position_before",coordinates(boss.position()));impulse.put("boss_delta_before",coordinates(boss.getDeltaMovement()));
+                impulse.put("finder_position",coordinates(raidBody.position()));impulse.put("player_position",coordinates(hunter.player.position()));
+                var nativeTarget=((Mob)boss).getTarget();impulse.put("boss_target",nativeTarget==null?"none":nativeTarget.getStringUUID());
+                impulse.put("boss_targets_player",nativeTarget==hunter.player);impulse.put("boss_targets_finder",nativeTarget==raidBody);
+                impulse.put("room_center",List.of((lair.bounds().min().getX()+lair.bounds().max().getX()+1)*.5,
+                    (lair.bounds().min().getZ()+lair.bounds().max().getZ()+1)*.5));
+                impulse.put("native_knockback_resistance",boss.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
+            }
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);countFightDisposition("npc_melee_submitted");
+            if(impulse!=null){impulse.put("boss_delta_after",coordinates(boss.getDeltaMovement()));pendingNativeImpulse=impulse;pendingNativeImpulseTick=now;}
         }
         List<CompoundTag> nativeRewardState(){
             return List.of(UniqueAegisLedger.get(server).save(new CompoundTag(),server.registryAccess()),

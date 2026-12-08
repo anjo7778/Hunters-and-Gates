@@ -73,6 +73,45 @@ public final class NativeTransportOwnershipGameTests {
         try{transactionsActive(h,f);}
         finally{if(previous==null)modern.remove(f.city.level);else modern.put(f.city.level,previous);}
     }
+    private static void hostilePickupControls(GameTestHelper h,Fixture f,UUID id,AutomobileEntity body){
+        var level=f.city.level;var server=level.getServer();var state=TransportService.state(server);
+        var before=state.vehicle(id);double gold=f.owner.state().golds;
+        var hostile=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .get(net.minecraft.resources.ResourceLocation.parse("slrdungeons:kobold_shaman")).create(level);
+        h.assertTrue(hostile instanceof net.minecraft.world.entity.monster.Enemy,
+                "The regression uses the exact pinned hostile Kobold Shaman observed aboard the hosted city bus");
+        AutomobileEntity unmanaged=null;
+        try{
+            hostile.setPos(body.position().add(1,0,0));
+            h.assertTrue(level.addFreshEntity(hostile)&&before.locked(),"The original paid registration is locked and the real native hostile is loaded");
+            h.assertTrue(!hostile.startRiding(body,true)&&!hostile.isPassenger()&&body.getPassengers().isEmpty(),
+                    "An unkeyed native hostile cannot enter the locked original owned vehicle through the native mount boundary");
+            h.assertTrue(f.owner.player.startRiding(body,true),"The actual registered owner can still enter the same locked native body");
+            h.assertTrue(!RoadTrafficServer.store(f.owner.player,id).ok()&&state.vehicle(id).equals(before),
+                    "Original storage still refuses any actual occupant without changing the registration or native components");
+            f.owner.player.stopRiding();
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,true,hostile.getUUID(),true).ok()
+                            &&hostile.startRiding(body,true),"An explicitly granted original named key authorizes that exact body");
+            h.assertTrue(!RoadTrafficServer.store(f.owner.player,id).ok(),"A keyed occupant must also leave before original native storage");
+            hostile.stopRiding();
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,true,hostile.getUUID(),false).ok(),"The actual owner revokes the same named key");
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,false,null,false).ok()
+                            &&hostile.startRiding(body,true),"An explicitly unlocked vehicle keeps ordinary native pickup behavior");
+            hostile.stopRiding();
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,true,null,false).ok(),"The owner restores the original locked state");
+            unmanaged=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_car",body.position().add(6,0,0),0,false);
+            h.assertTrue(level.addFreshEntity(unmanaged)&&hostile.startRiding(unmanaged,true),
+                    "An ordinary unregistered native automobile keeps its original mounting behavior");
+            hostile.stopRiding();
+            h.assertTrue(state.vehicle(id).equals(before)&&f.owner.state().golds==gold
+                            &&level.getEntity(body.getUUID())==body&&body.getPassengers().isEmpty(),
+                    "The same original paid owner/body, stored native components, wear, odometer and finite wallet survive every boarding control");
+        }finally{
+            f.owner.player.stopRiding();
+            if(hostile!=null){hostile.stopRiding();hostile.discard();}
+            if(unmanaged!=null){unmanaged.hitboxes.forEach(Entity::discard);unmanaged.discard();}
+        }
+    }
     private static void transactionsActive(GameTestHelper h,Fixture f)throws Exception{
         var server=f.city.level.getServer();var state=TransportService.state(server);
         f.owner.state().golds=100_000;f.buyer.state().golds=100_000;
@@ -104,6 +143,7 @@ public final class NativeTransportOwnershipGameTests {
         var itemData=new CompoundTag();itemData.putUUID("serial",serial);item.set(DataComponents.CUSTOM_DATA,CustomData.of(itemData));
         ((Container)body.getRearAttachment()).setItem(0,item.copy());
         state.captureVehicle(id,AutomobilityAdapter.capture(body).toString(),777,83,VehicleStatus.PARKED);
+        hostilePickupControls(h,f,id,body);
         h.assertTrue(RoadTrafficServer.store(f.owner.player,id).ok(),"Storage captures the real installed chest and exact item stack");
         var storedWithCargo=state.vehicle(id);double sellerMoney=f.owner.state().golds;long publicMoney=f.city.state.publicBalance(0);
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));

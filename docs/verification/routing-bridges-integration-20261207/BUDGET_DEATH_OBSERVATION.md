@@ -60,7 +60,13 @@ it changes no original bound and is not shipped in this source. This is a
 controlled component before/after result on the diagnostic patch, not complete
 profile or hosted acceptance and not a general performance claim.
 
-The original complete city profile and exact-source hosted graph must still
-pass. All original Powers/SLR/compatibility collectors, the three-way matcher,
+Clean committed source `30249189191e21dd841dff79027009c9b1cb31d2` subsequently
+passed all 1,487 fresh JVM tests and the complete original 1,261/1,261 native
+city profile, with no failures, errors or skips. The unchanged independent
+native provider reader passed its three checks, and the original Roads reader
+passed all seven cases and five physical motion reports. These local results
+qualify their own source and scope, not the final hosted integration graph.
+
+All original Powers/SLR/compatibility collectors, the three-way matcher,
 ten-case Aura qualification and packaged proof remain required for the eventual
 integration source. Earlier-source successful leaves do not qualify it.

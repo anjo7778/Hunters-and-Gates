@@ -126,6 +126,64 @@ public final class NativeCitySupplySettlement {
         }
     }
 
+    public record LeatherReleaseStep(String decision,boolean checkpointVerified){}
+    /** Unregistered endpoint. Requires an already-paid exact manifest and
+     * the real combined recovery template. Neither this call nor an
+     * in-memory receipt can bypass independent native primary readback. */
+    public static LeatherReleaseStep advanceRegionalLeatherRelease(ServerLevel level,DimensionDataStorage storage,
+            FoodSavedData foodOwner,SavedData societyOwner,FoodEconomy.CitySupplyManifest manifest){
+        if(level==null||level!=level.getServer().overworld()||!level.getServer().isSameThread()
+                ||storage==null||foodOwner==null||!foodOwner.healthy()||!foodOwner.settings().enabled()
+                ||!(societyOwner instanceof SocietyServicesCarrier carrier)||carrier.hg$getQuarantinedServices()!=null
+                ||carrier.hg$getServices()==null||manifest==null||!manifest.regionalLeather())
+            return new LeatherReleaseStep("BLOCKED",false);
+        try{
+            var city=carrier.hg$getServices().cityLife();var receipt=CitySupplyCoordinator.receipt(manifest);
+            var accessor=(WorkshopDataStorageAccessor)(Object)storage;
+            var foodPath=ownerPath(accessor,foodOwner);var cityPath=ownerPath(accessor,societyOwner);
+            if(foodPath==null||cityPath==null||foodPath.getParent()==null
+                    ||!foodPath.getFileName().toString().equals(FoodSavedData.NAME+".dat")
+                    ||!foodPath.getParent().equals(cityPath.getParent())||foodPath.equals(cityPath))
+                return new LeatherReleaseStep("BLOCKED",false);
+            IOUtilities.waitUntilIOWorkerComplete();
+            if(!regular(foodPath)||!regular(cityPath)||Files.isSameFile(foodPath,cityPath))return new LeatherReleaseStep("BLOCKED",false);
+            force(foodPath);force(cityPath);
+            var savedFood=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
+            var savedCity=SocietyServicesStorage.readPrimaryCity(cityPath).orElse(null);
+            if(savedFood==null||!savedFood.settings().enabled()||savedCity==null
+                    ||!com.huntersandgates.food.economy.CitySupplyAdmission.previousComplete(foodOwner.economy(),savedFood.economy(),
+                        city,savedCity,manifest.destination(),manifest.source())
+                    ||foodOwner.economy().citySupplyEvidence(manifest)!=CitySupplyRecovery.Source.RETIRED
+                    ||savedFood.economy().citySupplyEvidence(manifest)!=CitySupplyRecovery.Source.RETIRED)
+                return new LeatherReleaseStep("BLOCKED",false);
+            var barrel=NativeRegionalLeatherLocker.locker(level,city,manifest.destination());
+            if(barrel==null)return new LeatherReleaseStep("BLOCKED",false);
+            var live=NativeRegionalLeatherLocker.live(barrel);var disk=NativeRegionalLeatherLocker.saved(level,barrel);
+            if(live==null&&disk==null&&city.business(manifest.destination()).nativeLeatherRelease()==null
+                    &&savedCity.business(manifest.destination()).nativeLeatherRelease()==null)
+                return new LeatherReleaseStep("ENROLL_ORIGINAL_LOCKER",NativeRegionalLeatherLocker.initialize(level,city,receipt,barrel));
+            var result=com.huntersandgates.food.economy.RegionalLeatherHandoff.step(foodOwner.economy(),savedFood.economy(),city,
+                    savedCity,manifest,live,disk,true);
+            boolean verified=false;
+            if(result.cityChanged())societyOwner.setDirty();
+            switch(result.decision()){
+                case PREPARE_INTENT,WAIT_INTENT_SAVE,CLEAR_STAGED,WAIT_CITY_SAVE ->
+                    verified=saveCity(level,societyOwner,city,cityPath,manifest);
+                case APPLY_NATIVE -> {
+                    if(NativeRegionalLeatherLocker.apply(level,city,city.business(manifest.destination()).nativeLeatherRelease(),barrel))
+                        verified=com.huntersandgates.society.commerce.WorkshopSaveCheckpoint.regionalLocker(level,barrel);
+                }
+                case WAIT_NATIVE_SAVE -> verified=com.huntersandgates.society.commerce.WorkshopSaveCheckpoint.regionalLocker(level,barrel);
+                case COMPLETE -> verified=true;
+                default -> {}
+            }
+            return new LeatherReleaseStep(result.decision().name(),verified);
+        }catch(Exception|LinkageError unavailable){
+            if(unavailable instanceof InterruptedException)Thread.currentThread().interrupt();
+            return new LeatherReleaseStep("BLOCKED",false);
+        }
+    }
+
     private static Path ownerPath(WorkshopDataStorageAccessor accessor,SavedData owner){
         var names=accessor.huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==owner)
                 .map(Map.Entry::getKey).toList();

@@ -347,3 +347,39 @@ arrival gates, not actual elapsed livestock production or physical freight.
 Native mapping, positive live delivery, cross-save restart and actual test
 execution remain pending. No main merge, predecessor branch, recovery
 branch, active pack, Test Studio, existing save or runtime activation.
+
+### Native regional leather release: isolated ordered endpoint
+
+Stacked on #316 `e27205f3df66dc0bf09b08e734f71b9435f9e01a`. The one existing staged CityLife receipt now
+owns a native locker intent and retains the exact previous completed
+receipt. A new order is held until the previous staging stock has been
+cleared and both independent city checkpoints agree. A staged receipt is
+exactly one shipment, not an accumulated series of partially released
+receipts. No new money, source stock or shipment owner.
+
+The unregistered native endpoint checks the exact frozen regional
+manufacturing policy, facility identity and commissioned native public
+barrel. Those policies do not exist on this food branch: it cannot activate
+before recovery #315 and its infrastructure/CityLife codec are reconciled.
+The original workshop chunk save/readback owner is reused for one locker.
+An original empty receipt marker is enrolled only against an identical
+existing saved barrel. An independently saved intent is required before
+insertion. The native pending marker is saved before the single receiving
+slot setter; only an exact native applied receipt and independent saved
+readback can clear the staged city stock. A pending marker after interruption
+is deliberately blocked rather than retried, even if manual recovery is
+needed. A destroyed/replaced original locker, unreadable or conflicting
+receipt, rollback, or unknown metadata cannot be treated as no delivery.
+An exact marker persists even when the delivered leather is later consumed.
+No raw region-file writer, background schedule, forced chunk, automatic
+activation or assertion of power-loss atomicity. Native food delivery
+settlement still blocks leather; exact shared source mapping, authenticated
+route evidence and coordinated runtime integration are required before use.
+The endpoint must be qualified for protected native locker access, reentrant
+callbacks, actual chunk save/reopen and bounded save cost before registration.
+The existing domain regression is extended with staged intent, saved barrier,
+foreign/missing marker denial, actual-receipt save, one-time finalization and
+no new order until final save. It declares native observations; it does not
+prove actual Minecraft chunk persistence. Compilation and test execution
+remain pending. Main, predecessor branches, active pack and existing saves
+unchanged.

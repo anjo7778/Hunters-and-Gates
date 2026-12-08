@@ -104,6 +104,7 @@ final class NativeRegionalLeatherLocker {
      * saved native locker exactly equals its unmarked live owner. Never
      * re-enroll a replaced/lost locker for an existing release intent. */
     static boolean initialize(ServerLevel level,CityLifeState city,FoodIntakeReceipt receipt,BarrelBlockEntity barrel){
+        if(receipt==null||!receipt.good().regionalMaterial())return false;
         var business=city.business(receipt.destination());
         if(business==null||business.nativeLeatherRelease()!=null||!receipt.equals(business.lastFoodIntake())
                 ||business.stock().getOrDefault(receipt.good(),0)!=receipt.quantity()
@@ -136,13 +137,15 @@ final class NativeRegionalLeatherLocker {
             slot=i;expected=new ItemStack(Items.LEATHER,r.quantity());break;
         }
         if(slot<0)return false;
+        var before=barrel.getItem(slot).copy();
         var data=barrel.getPersistentData();
         data.put(KEY,marker(identity,true));barrel.setChanged();
         // Persist the non-replayable pending state before any item write.
         // An interrupted/ambiguous setter may require operator recovery;
         // it cannot be interpreted as an untouched original destination.
         if(!WorkshopSaveCheckpoint.regionalLocker(level,barrel))return false;
-        if(locker(level,city,r.destination())!=barrel||!marker(identity,true).equals(data.getCompound(KEY)))return false;
+        if(locker(level,city,r.destination())!=barrel||!marker(identity,true).equals(data.getCompound(KEY))
+                ||!ItemStack.matches(barrel.getItem(slot),before))return false;
         barrel.setItem(slot,expected.copy());
         if(locker(level,city,r.destination())!=barrel||!marker(identity,true).equals(data.getCompound(KEY))
                 ||!ItemStack.matches(barrel.getItem(slot),expected))return false;

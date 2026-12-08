@@ -592,7 +592,7 @@ public final class CityLifeState {
         if(old!=null&&(!old.completed()||!old.position().equals(position)||!old.locker().equals(locker)
                 ||old.receipt().shipmentSequence()>=receipt.shipmentSequence()))return false;
         if(businesses.values().stream().anyMatch(other->other!=b&&other.nativeLeatherRelease!=null
-                &&other.nativeLeatherRelease.locker().equals(locker)))return false;
+                &&(other.nativeLeatherRelease.locker().equals(locker)||other.nativeLeatherRelease.position().equals(position))))return false;
         b.nativeLeatherRelease=new NativeLeatherRelease(receipt,position,locker,old==null?null:old.receipt(),false);
         changed();return true;
     }

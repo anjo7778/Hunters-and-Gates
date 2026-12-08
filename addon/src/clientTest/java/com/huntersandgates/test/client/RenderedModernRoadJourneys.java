@@ -117,6 +117,7 @@ public final class RenderedModernRoadJourneys {
         final Set<Integer> countries=new LinkedHashSet<>();
         Vec3 previousPosition;
         long paid,goldBefore,goldAfter,startTick,lastTick,arrivalTick,lastDiagnostic;
+        boolean firstRouteUnavailableRetained;
         int explorationBefore;
         double progress,travelled,maxObservedStep;
         Ride(String name,TransportState.Mode mode){this.name=name;this.mode=mode;}
@@ -347,7 +348,13 @@ public final class RenderedModernRoadJourneys {
             observation.put("position",point(auto.position()));observation.put("passenger_position",point(p.position()));
             observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
             observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
-            observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
+            observation.put("diagnostics",diagnostics);var sampledObservation=Map.copyOf(observation);
+            if(!ride.firstRouteUnavailableRetained&&"false".equals(diagnostics.get("routeAvailable"))){
+                // First sampled unavailability at the original cadence, not the exact transition tick.
+                h.nativeJourneyEvidence(ride.name+"_road_first_route_unavailable",sampledObservation);
+                ride.firstRouteUnavailableRetained=true;
+            }
+            h.nativeJourneyEvidence(ride.name+"_road",sampledObservation);
             if(Boolean.getBoolean("huntersgates.modernTaxiDiagnostic")&&"false".equals(diagnostics.get("pavementAhead"))
                     &&Integer.parseInt(diagnostics.getOrDefault("stuckTicks","0"))>=200)
                 throw new IllegalStateException("TAXI_DIAGNOSTIC actual loaded road support refused: "+diagnostics.get("pavementFailureSamples"));

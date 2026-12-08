@@ -1029,11 +1029,28 @@ public final class RoadTrafficServer {
     }
     /** Bounded read-only inspection of the same physical gates used by the chauffeur. */
     public static Map<String,String> diagnostics(ServerLevel level,UUID vehicleId){
-        var state=TransportService.state(level.getServer());var vehicle=state==null?null:state.vehicle(vehicleId);
-        if(vehicle==null)return Map.of("state","unknown_registration");
+        var published=com.huntersandgates.society.SocietyServices.publishedRoadRegistrationDiagnostics(level.getServer(),vehicleId).orElse(null);
+        if(published==null)return Map.of("state","unobserved_owner","ownerObserved","false","observedTick",Long.toString(level.getGameTime()));
+        var vehicle=published.registration();
+        if(vehicle==null){
+            var missing=new java.util.LinkedHashMap<>(published.facts());missing.put("state","unknown_registration");
+            missing.put("ownerObserved","true");missing.put("observedTick",Long.toString(level.getGameTime()));return Map.copyOf(missing);
+        }
         Entity raw=level.getEntity(vehicle.entityId());
-        if(!(raw instanceof AutomobileEntity auto))return Map.of("state","no_loaded_native_vehicle","status",vehicle.status().name());
-        Map<String,String> result=new java.util.LinkedHashMap<>();
+        if(!(raw instanceof AutomobileEntity auto)){
+            var absent=new java.util.LinkedHashMap<>(published.facts());absent.put("state","no_loaded_native_vehicle");
+            absent.put("status",vehicle.status().name());absent.put("ownerObserved","true");
+            absent.put("observedTick",Long.toString(level.getGameTime()));return Map.copyOf(absent);
+        }
+        Drive drive=ACTIVE.getOrDefault(level,Map.of()).get(auto.getUUID());
+        var nativeData=auto.getPersistentData();
+        UUID incident=nativeData.hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                ?nativeData.getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT):null;
+        var context=com.huntersandgates.society.SocietyServices.publishedRoadDiagnostics(level.getServer(),vehicleId,
+                drive==null?null:drive.tripId(),incident,true).orElseThrow();
+        Map<String,String> result=new java.util.LinkedHashMap<>(context.facts());
+        result.put("ownerObserved","true");result.put("observedTick",Long.toString(level.getGameTime()));
+        addNativeDriverFacts(result,"",auto,drive,context.registration());
         result.put("position",auto.position().toString());result.put("speed",Float.toString(auto.getHSpeed()));
         result.put("yaw",Float.toString(auto.getYRot()));result.put("nativeTicks",Integer.toString(auto.tickCount));
         result.put("nativeEntityTicking",Boolean.toString(level.isPositionEntityTicking(auto.blockPosition())));
@@ -1053,6 +1070,7 @@ public final class RoadTrafficServer {
             if(driver.blockingVehicle()!=null){
                 result.put("blockingVehicle",driver.blockingVehicle().toString());
                 Entity obstacle=level.getEntity(driver.blockingVehicle());
+                result.put("blockingLoadedNativeVehicle",Boolean.toString(obstacle instanceof AutomobileEntity));
                 if(obstacle instanceof AutomobileEntity other){
                     result.put("blockingPosition",other.position().toString());result.put("blockingYaw",Float.toString(other.getYRot()));
                     result.put("blockingSpeed",Float.toString(other.getHSpeed()));result.put("blockingNativeTicks",Integer.toString(other.tickCount));
@@ -1063,8 +1081,15 @@ public final class RoadTrafficServer {
                         result.put("blockingDriverStop",otherDriver.stopReason());result.put("blockingDriverCommand",otherDriver.commandDescription());
                     }
                     Drive otherDrive=ACTIVE.getOrDefault(level,Map.of()).get(other.getUUID());
-                    Trip otherTrip=otherDrive==null?null:state.trip(otherDrive.tripId());
-                    result.put("blockingTrip",otherTrip==null?"none":otherTrip.id()+"/"+otherTrip.actor()+"/"+otherTrip.status()+"/route="+otherTrip.currentRoute());
+                    var otherData=other.getPersistentData();
+                    UUID otherRegistration=otherData.hasUUID(AutomobilityAdapter.VEHICLE_TAG)?otherData.getUUID(AutomobilityAdapter.VEHICLE_TAG):null;
+                    UUID otherIncident=otherData.hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                            ?otherData.getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT):null;
+                    var otherContext=com.huntersandgates.society.SocietyServices.publishedRoadDiagnostics(level.getServer(),otherRegistration,
+                            otherDrive==null?null:otherDrive.tripId(),otherIncident,false).orElseThrow();
+                    addDiagnosticFacts(result,"blocking",otherContext.facts());
+                    result.put("blockingOwnerObserved","true");
+                    addNativeDriverFacts(result,"blocking",other,otherDrive,otherContext.registration());
                 }
             }
         }
@@ -1072,14 +1097,11 @@ public final class RoadTrafficServer {
         result.put("passengers",auto.getPassengers().stream().map(e->e.getUUID().toString()).toList().toString());
         result.put("boardingTicks",Long.toString(Math.max(0,auto.getPersistentData().getLong(BOARD_UNTIL)-level.getGameTime())));
         result.put("stuckTicks",Integer.toString(auto.getPersistentData().getInt(STUCK)));
-        Drive drive=ACTIVE.getOrDefault(level,Map.of()).get(auto.getUUID());
         if(drive==null){result.put("state","not_in_active_driver_registry");return Map.copyOf(result);}
         if(drive.path==null){result.put("state","waiting_for_native_road_evidence");return Map.copyOf(result);}
-        Trip trip=state.trip(drive.tripId());Route route=trip==null?null:state.route(trip.currentRoute());
         double progress=drive.path.project(auto.getX(),auto.getZ(),Math.max(0,auto.getPersistentData().getDouble(PROGRESS)));
         var target=lookAhead(drive.path,progress,auto);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());
         result.put("progress",progress+"/"+drive.path.distance());result.put("target",targetPos.toString());
-        result.put("routeAvailable",Boolean.toString(state.available(route)));
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
         if("false".equals(result.get("pavementAhead")))result.put("pavementFailureSamples",pavementFailureSamples(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0)));
@@ -1092,6 +1114,32 @@ public final class RoadTrafficServer {
         result.put("clearanceEntityShapes",Integer.toString(level.getEntityCollisions(null,clearance).size()));
         result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle(),auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList()));
         result.put("state","active");return Map.copyOf(result);
+    }
+    private static void addDiagnosticFacts(Map<String,String> target,String prefix,Map<String,String> facts){
+        facts.forEach((key,value)->target.put(prefix.isEmpty()?key:prefix+Character.toUpperCase(key.charAt(0))+key.substring(1),value));
+    }
+    private static void addNativeDriverFacts(Map<String,String> target,String prefix,AutomobileEntity auto,Drive drive,
+            com.huntersandgates.transport.service.TransportDiagnostics.RegistrationView registration){
+        var facts=new java.util.LinkedHashMap<String,String>();var data=auto.getPersistentData();
+        facts.put("nativeRegistrationTag",diagnosticUuid(data,AutomobilityAdapter.VEHICLE_TAG));
+        facts.put("nativeTripTag",diagnosticUuid(data,AutomobilityAdapter.TRIP_TAG));
+        facts.put("nativeIncidentTag",diagnosticUuid(data,com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
+        facts.put("nativeIncidentTick",data.contains(com.huntersandgates.citylife.CityDisasterService.ACCIDENT_TICK,net.minecraft.nbt.Tag.TAG_LONG)
+                ?Long.toString(data.getLong(com.huntersandgates.citylife.CityDisasterService.ACCIDENT_TICK)):"unobserved");
+        facts.put("nativeGeneration",data.contains(GENERATION,net.minecraft.nbt.Tag.TAG_LONG)?Long.toString(data.getLong(GENERATION)):"unobserved");
+        facts.put("registrationEntityMatches",registration==null?"unobserved":Boolean.toString(registration.entityId().equals(auto.getUUID())));
+        facts.put("registrationTagMatches",registration==null||!data.hasUUID(AutomobilityAdapter.VEHICLE_TAG)?"unobserved"
+                :Boolean.toString(registration.id().equals(data.getUUID(AutomobilityAdapter.VEHICLE_TAG))));
+        facts.put("activeDriverPresent",Boolean.toString(drive!=null));
+        if(drive!=null){
+            facts.put("activeDriverVehicle",drive.vehicleId().toString());facts.put("activeDriverTrip",drive.tripId().toString());
+            facts.put("activeDriverBodyMatches",Boolean.toString(drive.nativeBody.body==auto));
+            facts.put("activeDriverGeneration",Long.toString(drive.nativeBody.generation));
+        }
+        addDiagnosticFacts(target,prefix,facts);
+    }
+    private static String diagnosticUuid(net.minecraft.nbt.CompoundTag data,String key){
+        return data.hasUUID(key)?data.getUUID(key).toString():data.contains(key)?"malformed":"absent";
     }
     /** Loaded-only collision observations; the typed entry point also works without optional Society classes. */
     public static Map<String,String> blockDiagnostics(ServerLevel level,net.minecraft.world.phys.AABB clearance){

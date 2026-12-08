@@ -16,6 +16,8 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+from native_benchmark_log import read_markers
+
 
 CASE = "sustainednativecohortkeepsidentityresourcesworkandcleanupbounded"
 FIXTURE = "native_phase3_population"
@@ -206,13 +208,14 @@ def validate(log: str, xml: bytes, expected_source: str, *, xml_modified_ms: int
 
 
 def from_files(log_path: Path, xml_path: Path, expected_source: str) -> dict:
-    for path in (log_path, xml_path):
-        require(path.is_file() and path.stat().st_size <= MAX_BYTES, "Missing or oversized " + path.name)
-    log = log_path.read_bytes()
+    require(xml_path.is_file() and xml_path.stat().st_size <= MAX_BYTES, "Missing or oversized " + xml_path.name)
+    # Validate the original start/measurement ordering from a complete bounded
+    # scan, not an arbitrary tail or an independently reconstructed benchmark.
+    captured = read_markers(log_path, (BEGIN, MEASUREMENT))
     xml = xml_path.read_bytes()
-    result = validate(log.decode("utf-8"), xml, expected_source,
+    result = validate(captured.text, xml, expected_source,
                       xml_modified_ms=xml_path.stat().st_mtime_ns // 1_000_000)
-    result["original_log_sha256"] = hashlib.sha256(log).hexdigest()
+    result["original_log_sha256"] = captured.source_sha256
     result["original_xml_sha256"] = hashlib.sha256(xml).hexdigest()
     return result
 

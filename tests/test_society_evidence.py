@@ -423,6 +423,50 @@ class SocietyEvidenceTests(unittest.TestCase):
 
 
 
+    def test_oversized_original_benchmark_is_retained_and_revalidated_without_full_log(self):
+        for source, directory in ((self.native, "gametest-world"), (self.absent, "gametest-without-society")):
+            target = self.root / "addon/build" / directory / "gametest-results.xml"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            shutil.copytree(source.parent / "logs", target.parent / "logs")
+        original = self.root / "addon/build/gametest-world/logs/latest.log"
+        marker = original.read_bytes()
+        with original.open("ab") as stream:
+            for _ in range(17000):
+                stream.write(b"x" * 1023 + b"\n")
+        self.assertGreater(original.stat().st_size, evidence.WHOLE_LOG_BYTES)
+        with contextlib.redirect_stdout(io.StringIO()):
+            collected = evidence.collect(self.root)
+        self.assertEqual(collected["society_coverage"]["status"], "pass")
+        copied = self.native.parent / "logs/latest.log"
+        extract = copied.with_name(evidence.BENCHMARK_EXTRACT)
+        self.assertFalse(copied.exists())
+        self.assertTrue(extract.is_file())
+        saved = extract.read_bytes()
+        receipt = json.loads(saved)
+        self.assertEqual(receipt["original_log_bytes"], original.stat().st_size)
+        self.assertEqual(receipt["marker_text"], marker.decode().split("[native] ", 1)[1])
+        self.assertEqual(release.verified_society_results(self.root)["civic"], 2)
+        extract.write_text(json.dumps({**receipt, "original_log_sha256": "0" * 64}))
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        extract.write_bytes(saved)
+        extract.unlink()
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        extract.write_bytes(saved)
+        with original.open("ab") as stream:
+            stream.write(marker)
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        original.unlink()
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        with contextlib.redirect_stdout(io.StringIO()):
+            failed = evidence.collect(self.root)
+        self.assertEqual(failed["society_coverage"]["status"], "fail")
+        self.assertFalse(extract.exists())
+
     def test_failure_summary_retains_scrubbed_bounded_assertions_without_changing_counts(self):
         root = ET.Element("testsuite")
         for index in range(18):

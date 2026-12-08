@@ -1358,8 +1358,14 @@ public final class RenderedClientSmoke {
         // chat over the lower trail. Give every renderer mode the same explicit
         // neutral fixture; require the actual effect pixels without HUD/body
         // occlusion or blue-sky tint determining the material color predicate.
+        // The ore-trial sequence has already recorded its complete native evidence.
+        // Its transient status particles can remain directly in front of the
+        // first-person camera, covering both beams and contaminating the reference.
         serverAction("prepare neutral gallery backdrop",p->{
             resetPosition(p);
+            var visibleEffects=p.getActiveEffects().stream().filter(effect->effect.isVisible()).toList();
+            LOG.info("Neutral gallery native visible effects before cleanup: {}",visibleEffects);
+            for(var effect:visibleEffects)p.removeEffect(effect.getEffect());
             for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
                 p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
         });
@@ -1373,6 +1379,11 @@ public final class RenderedClientSmoke {
                 &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
                 &&mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.options.hideGui
                 &&galleryBasis().forward().z>.99);
+        waitFor("native visible status effects removed on gallery client",()->mc.player!=null
+                &&mc.player.getActiveEffects().stream().noneMatch(effect->effect.isVisible()));
+        // Allow already-spawned vanilla status-effect particles to expire on
+        // ordinary client ticks. Do not clear the renderer or disable particles.
+        waitTicks("allow residual status particles to expire in neutral gallery",80);
         screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
@@ -5161,6 +5172,13 @@ public final class RenderedClientSmoke {
                         passed.add("actual Crimson beam framebuffer contains red pixels");
                     }
                     passed.add("actual "+name+" synchronized Crimson palette");
+                }
+                if(name.equals("fx_color_reference")||name.startsWith("fx_gallery_")||name.startsWith("fx_animation_")){
+                    var visibleEffects=mc.player.getActiveEffects().stream().filter(effect->effect.isVisible()).toList();
+                    if(!visibleEffects.isEmpty()){
+                        image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                        throw new IllegalStateException("Visible native status effects reappeared in isolated gallery "+name+": "+visibleEffects);
+                    }
                 }
                 if(name.equals("fx_color_reference"))galleryColorProbe.reference(image);
                 if (name.startsWith("fx_gallery_")) {

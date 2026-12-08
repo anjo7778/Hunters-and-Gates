@@ -87,4 +87,73 @@ final class TransportDiagnosticsTest {
         state.register(route("taxi/road", Mode.TAXI)); assertEquals(Map.of(Mode.FREIGHT_ROAD, 1), summary.routeModes());
         assertTrue(TransportDiagnostics.summarize(new TransportState()).routeModes().isEmpty());
     }
+
+    @Test void availabilityReportsTheFirstOriginalGuardAndEveryIndependentCondition() {
+        var state = new TransportState();
+        var absent = TransportDiagnostics.availability(state, "missing");
+        assertEquals("missing_route", absent.get("routeFirstFailedGuard"));
+        assertEquals("unobserved", absent.get("routeClosuresClear"));
+        assertEquals("false", absent.get("routeAvailable"));
+        state.register(route("taxi", Mode.TAXI).withStatus(ServiceStatus.CLOSED, "closed-original"));
+        state.destructionProjectionReady(false);
+        state.closeRoad("manual/cell/0/0", true);
+        state.configure(new Options(12, false, false, false, false, false, false));
+        var closed = TransportDiagnostics.availability(state, "taxi");
+        assertEquals("service_status", closed.get("routeFirstFailedGuard"));
+        assertEquals("false", closed.get("routeDestructionAllowed"));
+        assertEquals("false", closed.get("routeClosuresClear"));
+        assertEquals("true", closed.get("routeInternationalAllowed"));
+        state.register(state.route("taxi").withStatus(ServiceStatus.READY, "original-ready"));
+        assertEquals("destruction_projection", TransportDiagnostics.availability(state, "taxi").get("routeFirstFailedGuard"));
+        state.destructionProjectionReady(true);
+        assertEquals("closed_road", TransportDiagnostics.availability(state, "taxi").get("routeFirstFailedGuard"));
+        state.closeRoad("manual/cell/0/0", false);
+        assertEquals("true", TransportDiagnostics.availability(state, "taxi").get("routeAvailable"));
+        state.register(route("international", Mode.INTERNATIONAL_RAIL));
+        state.destructionProjectionReady(false);
+        state.closeRoad("manual/cell/0/0", true);
+        assertEquals("closed_road", TransportDiagnostics.availability(state, "international").get("routeFirstFailedGuard"));
+        state.closeRoad("manual/cell/0/0", false);
+        assertEquals("international_travel", TransportDiagnostics.availability(state, "international").get("routeFirstFailedGuard"));
+        for (Mode mode : Mode.values()) for (ServiceStatus status : ServiceStatus.values()) {
+            var original = route("mode/" + mode, mode).withStatus(status, "original-proof");
+            state.register(original);
+            var observed = TransportDiagnostics.availability(state, original.id());
+            assertEquals(state.available(original), Boolean.parseBoolean(observed.get("routeAvailable")), mode + "/" + status);
+        }
+    }
+
+    @Test void closureSamplesRetainRawIndependentOwnersAndExactOmissionsWithoutFillingCache() throws Exception {
+        var state = new TransportState(); state.register(route("taxi", Mode.TAXI));
+        String incident = "incident/00000000-0000-0000-0000-000000000001/cell/0/0";
+        String destruction = "destruction/00000000-0000-0000-0000-000000000002/cell/0/0";
+        state.closeRoad(incident, true); state.closeRoad(destruction, true);
+        for (int i = 0; i < 10; i++) state.closeRoad("manual" + i + "/cell/0/0", true);
+        state.closeRoad("unrelated/cell/8/8", true);
+        var original = vehicle(PUBLIC, "huntersgates:city_car"); state.registerVehicle(original);
+        var bytes = TransportCodec.encode(state); long revision = state.changes();
+        var cache = TransportState.class.getDeclaredField("effectiveClosures"); cache.setAccessible(true);
+        assertNull(cache.get(state));
+        var facts = TransportDiagnostics.availability(state, "taxi");
+        assertEquals("13", facts.get("routeClosureRecordCount"));
+        assertEquals("12", facts.get("routeMatchingClosureRecords"));
+        assertEquals("8", facts.get("routeClosureSamples"));
+        assertEquals("4", facts.get("routeClosureSamplesDropped"));
+        assertEquals(incident, facts.get("routeClosure0Raw"));
+        assertEquals(destruction, facts.get("routeClosure1Raw"));
+        for (int i = 0; i < 8; i++) assertEquals("cell/0/0", facts.get("routeClosure" + i + "Edge"));
+        assertFalse(facts.containsKey("routeClosure8Raw"));
+        assertFalse(facts.containsValue("unrelated/cell/8/8"));
+        assertThrows(UnsupportedOperationException.class, () -> facts.put("routeAvailable", "true"));
+        var registration = TransportDiagnostics.registration(state, original.id()).orElseThrow();
+        assertEquals(original.entityId(), registration.entityId()); assertEquals(original.owner(), registration.owner());
+        assertTrue(TransportDiagnostics.registration(state, UUID.randomUUID()).isEmpty());
+        assertFalse(registration.toString().contains("original_cargo"));
+        assertNull(cache.get(state)); assertEquals(bytes, TransportCodec.encode(state));
+        assertEquals(revision, state.changes()); assertSame(original, state.vehicle(original.id()));
+        assertEquals("{original_cargo:1b}", state.vehicle(original.id()).nativeData());
+        state.closeRoad(incident, false);
+        assertEquals(incident, facts.get("routeClosure0Raw"));
+        assertEquals("12", facts.get("routeMatchingClosureRecords"));
+    }
 }

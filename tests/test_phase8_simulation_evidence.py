@@ -203,6 +203,23 @@ class Phase8SimulationEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "predates"):
                 evidence.from_files(log, xml, SOURCE)
 
+    def test_large_original_log_keeps_marker_order_and_hash_without_whole_log_read(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); log = root / "latest.log"; xml = root / "gametest-results.xml"
+            lines = render(self.begin, self.benchmark).encode("utf-8").splitlines(keepends=True)
+            raw = lines[0] + (b"x" * 1023 + b"\n") * 17000 + b"".join(lines[1:])
+            self.assertGreater(len(raw), evidence.MAX_BYTES)
+            log.write_bytes(raw)
+            xml.write_bytes(ET.tostring(self.xml))
+            os.utime(xml, ns=(3_000_000_000, 3_000_000_000))
+            result = evidence.from_files(log, xml, SOURCE)
+            self.assertEqual(result["original_log_sha256"], hashlib.sha256(raw).hexdigest())
+            with log.open("ab") as stream:
+                stream.write(raw[:len(lines[0])])
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                evidence.from_files(log, xml, SOURCE)
+
     def test_collector_replaces_stale_measurement_when_benchmark_json_is_malformed_or_not_an_object(self):
         for payload in ("[]", "null", "true", '"not an object"', "{broken"):
             with self.subTest(payload=payload), tempfile.TemporaryDirectory() as directory:

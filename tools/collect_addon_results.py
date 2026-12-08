@@ -11,6 +11,7 @@ from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
 from phase8_simulation_evidence import from_files as phase8_baseline
 from retain_native_observations import retain as retain_native_observations
+from native_benchmark_log import NativeMarkers, WHOLE_LOG_BYTES, read_markers
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -149,20 +150,17 @@ def validate_intelligence_benchmark(benchmark: object) -> list[str]:
     return errors
 
 
-def _intelligence_benchmark(files: list[Path]) -> dict:
+def _intelligence_benchmark(files: list[Path], *, captures: dict[Path, NativeMarkers] | None = None) -> dict:
     measurements = []
     errors = []
-    for path in sorted({report.parent / "logs/latest.log" for report in files}):
+    captures = captures or {}
+    for report in sorted(set(files)):
         try:
-            if path.stat().st_size > 16 * 1024 * 1024:
-                raise ValueError("oversized native log")
-            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-                if INTELLIGENCE_BENCHMARK_MARKER not in line:
-                    continue
-                payload = line.split(INTELLIGENCE_BENCHMARK_MARKER, 1)[1]
-                if len(payload) > 64 * 1024:
-                    raise ValueError("oversized intelligence benchmark")
-                measurements.append(json.loads(payload))
+            captured = captures.get(report)
+            if captured is None:
+                captured = read_markers(report.parent / "logs/latest.log", (INTELLIGENCE_BENCHMARK_MARKER,))
+            for line in captured.text.splitlines():
+                measurements.append(json.loads(line.split(INTELLIGENCE_BENCHMARK_MARKER, 1)[1]))
         except (OSError, ValueError) as error:
             errors.append("Cannot read native intelligence benchmark: " + type(error).__name__)
     if len(measurements) != 1:
@@ -173,14 +171,60 @@ def _intelligence_benchmark(files: list[Path]) -> dict:
             "measurement": measurements[0] if len(measurements) == 1 and not errors else None}
 
 
-def intelligence_benchmarks(native: list[Path], without_society: list[Path]) -> dict:
-    profiles = {"full": _intelligence_benchmark(native),
-                "without_optional_society": _intelligence_benchmark(without_society)}
+def intelligence_benchmarks(native: list[Path], without_society: list[Path], *,
+                            captures: dict[Path, NativeMarkers] | None = None) -> dict:
+    profiles = {"full": _intelligence_benchmark(native, captures=captures),
+                "without_optional_society": _intelligence_benchmark(without_society, captures=captures)}
     return {"schema": 1, "status": "pass" if all(value["status"] == "pass" for value in profiles.values()) else "fail",
             "profiles": profiles}
 
 
-def society_coverage(root: Path, native: list[Path], without_society: list[Path]) -> dict:
+BENCHMARK_EXTRACT = "intelligence-benchmark-extract.json"
+BENCHMARK_PROFILES = (("full", "gametest-world"), ("without_optional_society", "gametest-without-society"))
+
+
+def _benchmark_extract(captured: NativeMarkers, commit: str | None) -> dict:
+    # The native benchmark is a bounded measurement, not arbitrary native log
+    # text. Fail closed if the original payload would need privacy scrubbing.
+    if scrub(captured.text) != captured.text:
+        raise ValueError("Native benchmark extraction would change scrubbed evidence")
+    return {"schema": 1, "kind": "complete_original_native_benchmark_scan",
+            "source_commit": commit, "original_log_bytes": captured.source_bytes,
+            "original_log_sha256": captured.source_sha256, "marker_text": captured.text}
+
+
+def benchmark_log_captures(root: Path, commit: str | None) -> dict[Path, NativeMarkers]:
+    """Re-read originals for oversized logs; retained snippets alone never qualify.
+
+    Small logs keep the existing independent copied-log reader. For a large
+    original, the full archive remains omitted, and packaging must independently
+    scan the still-present original and verify its exact retained extract.
+    """
+    build = root / "addon/build"
+    evidence = root / "test-results/powers"
+    captures = {}
+    for _, folder in BENCHMARK_PROFILES:
+        original = build / folder / "logs/latest.log"
+        copied = evidence / folder / "logs/latest.log"
+        extract = copied.with_name(BENCHMARK_EXTRACT)
+        if any(path.is_symlink() for path in (original, copied, extract)):
+            raise ValueError("Linked native benchmark evidence")
+        if original.is_file() and original.stat().st_size > WHOLE_LOG_BYTES:
+            if copied.exists() or not extract.is_file() or extract.stat().st_size > 512 * 1024:
+                raise ValueError("Missing, stale or oversized native benchmark extract")
+            captured = read_markers(original, (INTELLIGENCE_BENCHMARK_MARKER,))
+            if json.loads(extract.read_text(encoding="utf-8")) != _benchmark_extract(captured, commit):
+                raise ValueError("Native benchmark extract disagrees with the original full scan")
+            captures[copied.parent.parent / "gametest-results.xml"] = captured
+        elif extract.exists():
+            raise ValueError("Native benchmark extract requires its oversized original")
+        elif copied.is_file() and copied.stat().st_size > WHOLE_LOG_BYTES:
+            raise ValueError("Copied native log exceeds the unchanged archive bound")
+    return captures
+
+
+def society_coverage(root: Path, native: list[Path], without_society: list[Path], *,
+                     captures: dict[Path, NativeMarkers] | None = None) -> dict:
     if not (root / SOCIETY_SOURCE).is_file():
         return {"schema": 1, "status": "not_applicable"}
     try:
@@ -194,7 +238,7 @@ def society_coverage(root: Path, native: list[Path], without_society: list[Path]
     suppression = _society_domain(expected["tournament_suppression"], absent, absent_invalid)
     intelligence = _society_domain(
         [method for domain in INTELLIGENCE_DOMAINS for method in expected[domain]], absent, absent_invalid)
-    benchmarks = intelligence_benchmarks(native, without_society)
+    benchmarks = intelligence_benchmarks(native, without_society, captures=captures)
     return {"schema": 1, "status": "pass" if all(d["status"] == "pass" for d in [*domains.values(), common, suppression, intelligence, benchmarks]) else "fail",
             "native_expected": sum(len(methods) for methods in expected.values()),
             "native_passed": sum(domain["passed"] for domain in domains.values()),
@@ -279,11 +323,31 @@ def collect(root: Path) -> dict:
         files.extend((build / "gametest-world" / directory).glob(pattern))
         files.extend((build / "gametest-without-society" / directory).glob(pattern))
     for source in files:
-        if source.stat().st_size <= 16 * 1024 * 1024:
+        if source.stat().st_size <= WHOLE_LOG_BYTES:
             relative = source.relative_to(build)
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    # Do not substitute a shortened file for latest.log. Retain a separate
+    # source-bound extract only for a successfully scanned oversized original.
+    # Clear stale copied logs/extracts before any later packaging verification.
+    benchmark_profiles = result["society_coverage"].get("monster_intelligence_benchmarks", {}).get("profiles", {})
+    for profile, folder in BENCHMARK_PROFILES:
+        original = build / folder / "logs/latest.log"
+        copied = output / folder / "logs/latest.log"
+        extract = copied.with_name(BENCHMARK_EXTRACT)
+        extract.unlink(missing_ok=True)
+        oversized = original.is_file() and original.stat().st_size > WHOLE_LOG_BYTES
+        if not original.is_file() or oversized:
+            copied.unlink(missing_ok=True)
+        if oversized and benchmark_profiles.get(profile, {}).get("status") == "pass":
+            captured = read_markers(original, (INTELLIGENCE_BENCHMARK_MARKER,))
+            record = _benchmark_extract(captured, result["commit"])
+            measurement = json.loads(captured.text.split(INTELLIGENCE_BENCHMARK_MARKER, 1)[1])
+            if measurement != benchmark_profiles[profile]["measurement"]:
+                raise ValueError("Native benchmark changed after collection")
+            extract.parent.mkdir(parents=True, exist_ok=True)
+            extract.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     # Keep compact original failure observations even when the complete native
     # log exceeds the unchanged whole-log bound. This separate transcript never
     # supplies or replaces XML, custody receipts, or any acceptance result.
@@ -291,7 +355,8 @@ def collect(root: Path) -> dict:
                             ("npc-aegis", "gametest-npc-aegis-acquisition")):
         retain_native_observations(build / folder / "logs/latest.log", output / "native-observations", profile, root=root)
     # Keep measurements from the two native profiles distinct. Packaging re-reads
-    # their copied logs through society_coverage; counts alone cannot certify them.
+    # the copied logs or independently scans oversized originals and checks their
+    # separate extracts through society_coverage; counts alone cannot certify them.
     benchmarks = result["society_coverage"].get("monster_intelligence_benchmarks", {})
     for profile, report in benchmarks.get("profiles", {}).items():
         target = output / ("intelligence-benchmark-" + profile + ".json")
@@ -303,8 +368,12 @@ def collect(root: Path) -> dict:
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"
-    if native_log.is_file() and native_log.stat().st_size <= 16 * 1024 * 1024:
-        for line in native_log.read_text(encoding="utf-8", errors="replace").splitlines():
+    try:
+        population_lines = read_markers(native_log, ("HG_POPULATION_BENCH ",)).text.splitlines()
+    except (OSError, ValueError):
+        population_lines = []
+    if population_lines:
+        for line in population_lines:
             if "HG_POPULATION_BENCH " not in line:
                 continue
             try:

@@ -320,6 +320,11 @@ public final class VehicleRecoveryService {
 
     public static Status status(ServerLevel level, UUID id) {
         CountryServer.requireThread(level.getServer()); var state = TransportService.state(level.getServer()); var vehicle = state == null ? null : state.vehicle(id);
+        return status(vehicle);
+    }
+
+    /** Decodes only this immutable original registration; no service lookup or recovery advancement. */
+    public static Status status(Vehicle vehicle) {
         if (vehicle == null) return new Status(false, "Vehicle registration is unavailable.", "", 0, 0);
         try {
             var data = TagParser.parseTag(vehicle.nativeData());

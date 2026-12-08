@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.level.ChunkEvent;
@@ -39,7 +40,7 @@ public final class InfrastructureServer {
         if(NativeStorefrontRegistration.registered(level,id))return NativeStorefrontRegistration.ready(level,id);
         if(!data.ready(id))return false;
         var facility=data.plan().facility(id).orElse(null);
-        return facility!=null&&(!data.plan().nativePlan()||NativeParkingObservation.matches(level,facility.nativeEndpoint()));
+        return facility!=null&&(data.plan().nativePlan()?NativeParkingObservation.matches(level,facility.nativeEndpoint()):com.huntersandgates.citylife.CityDevelopment.serviceReady(level,id));
     }
     static void publishNative(ServerLevel level,InfrastructureSavedData saved){
         CountryServer.requireThread(level.getServer());
@@ -57,7 +58,7 @@ public final class InfrastructureServer {
         var terrain=WorldCityServer.terrainFor(level).orElseThrow(()->new IllegalStateException("Saved city admission is unavailable"));
         var roads=RoadNetworkServer.planFor(level).orElseThrow(()->new IllegalStateException("Road plan is unavailable"));
         var countries=CountryServer.data(level.getServer());if(!countries.healthy())throw new IllegalStateException("Country records are unavailable");
-        var streets=CityStreetProviders.owned(level).localStreets(level.getSeed(),cities,terrain,roads);
+        var streets=com.huntersandgates.transport.roads.CityStreetReservations.create(level,cities,terrain,roads);
         var factory=new SavedData.Factory<InfrastructureSavedData>(InfrastructureSavedData::unreadableFile,InfrastructureSavedData::load,null);
         InfrastructureSavedData saved=level.getDataStorage().get(factory,InfrastructureSavedData.NAME);
         boolean exists=SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"),InfrastructureSavedData.NAME);
@@ -67,7 +68,9 @@ public final class InfrastructureServer {
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler);
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
-            var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted())
+            var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted(),
+                            ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"))
+                    .withWorkshopAssetRepair()
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
             var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);
@@ -81,6 +84,7 @@ public final class InfrastructureServer {
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());
+            expected=expected.withSavedTemplatePolicies(saved.plan());
             if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
         }
         ACTIVE.put(level,saved);

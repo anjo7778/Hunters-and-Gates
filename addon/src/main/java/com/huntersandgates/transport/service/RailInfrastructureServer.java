@@ -38,6 +38,8 @@ public final class RailInfrastructureServer {
     private static final class Active {
         final RailInfrastructurePlan plan; final List<RailInfrastructurePlan.Track> tracks; final Checkpoint checkpoint; final NativeTrainDispatch trainDispatch;
         final Map<String, NativePassengerLink> passengerLinks;
+        final Map<String,List<RailInfrastructurePlan.Link>> dispatchServices;
+        final Set<String> servedLinks;
         int cursor; boolean pending, configured, deployed, ready; String failure=""; long sentAt;
         Active(RailInfrastructurePlan plan,Checkpoint checkpoint){this.plan=plan;this.checkpoint=checkpoint;tracks=plan.tracks().stream().sorted(Comparator.comparing(t->t.rail().getHexId())).toList();trainDispatch=new NativeTrainDispatch(plan);
             var links=new HashMap<String,NativePassengerLink>();
@@ -48,6 +50,19 @@ public final class RailInfrastructureServer {
                         from.facility().countryId(),to.facility().countryId(),link.distance());
                 if(links.putIfAbsent(link.id(),identity)!=null)throw new IllegalStateException("Duplicate native public link");
             }
+            Map<String,List<RailInfrastructurePlan.Link>> groups=new HashMap<>();
+            for(var link:plan.links()){
+                var from=plan.stop(link.from()).orElseThrow();var to=plan.stop(link.to()).orElseThrow();if(from.depot()||to.depot())continue;
+                groups.computeIfAbsent(group(from),k->new ArrayList<>()).add(link);
+                if(!group(from).equals(group(to)))groups.computeIfAbsent(group(to),k->new ArrayList<>()).add(link);
+            }
+            Map<String,List<RailInfrastructurePlan.Link>> assignments=new TreeMap<>();Set<String> operated=new HashSet<>();
+            for(var stop:plan.stops())if(stop.depot()){
+                var own=NativeServiceSequencer.reachableServices(plan,stop,groups.getOrDefault(group(stop),List.of()));
+                if(!own.isEmpty()){assignments.put(stop.id(),own);own.forEach(link->operated.add(link.id()));}
+            }
+            dispatchServices=Map.copyOf(assignments);servedLinks=Set.copyOf(operated);
+            links.entrySet().removeIf(e->!servedLinks.contains(e.getKey()));
             passengerLinks=Map.copyOf(links);
         }
     }
@@ -70,7 +85,15 @@ public final class RailInfrastructureServer {
     public static Optional<RailInfrastructurePlan> planFor(ServerLevel level){return Optional.ofNullable(ACTIVE.get(level)).map(a->a.plan);}
     public static boolean reserved(ServerLevel level,int x,int y,int z){return planFor(level).map(p->p.reserved(x,y,z)).orElse(false);}
     public static boolean reservesChunk(ServerLevel level,int x,int z){return planFor(level).map(p->p.reservesChunk(x,z)).orElse(false);}
-    public static String status(ServerLevel level){Active a=ACTIVE.get(level);return a==null?"No modern rail network":!a.failure.isBlank()?a.failure:a.ready?"Native routes and depots generated":a.pending?"Native registration in progress":"Preparing automatic rail service";}
+    public static String status(ServerLevel level){
+        Active a=ACTIVE.get(level);String result=a==null?"No modern rail network":!a.failure.isBlank()?a.failure:a.ready?"Native routes and depots generated":a.pending?"Native registration in progress":"Preparing automatic rail service";
+        int unavailable=routesWithoutConnectedDepot(level);
+        return unavailable==0?result:result+"; "+unavailable+" planned routes have no connected fleet depot and remain unavailable.";
+    }
+    public static int routesWithoutConnectedDepot(ServerLevel level){
+        var active=ACTIVE.get(level);if(active==null)return 0;
+        return (int)active.plan.links().stream().filter(link->!active.plan.stop(link.from()).orElseThrow().depot()&&!active.plan.stop(link.to()).orElseThrow().depot()&&!active.servedLinks.contains(link.id())).count();
+    }
     public static boolean nativeReady(ServerLevel level){Active a=ACTIVE.get(level);return a!=null&&a.ready&&a.failure.isEmpty();}
     /** Structured observation from this owner, without string parsing or native registration. */
     public static com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork networkState(ServerLevel level){
@@ -110,16 +133,15 @@ public final class RailInfrastructureServer {
             else{configure(level,active,simulator);return;}
         }
         boolean all=true; int expectedRoutes=0, expectedDepots=0, vehicleCount=0;
-        Set<String> servedGroups=new HashSet<>();
         for(var link:active.plan.links()){
             var from=active.plan.stop(link.from()).orElseThrow();var to=active.plan.stop(link.to()).orElseThrow();
-            if(from.depot()||to.depot())continue;expectedRoutes++;servedGroups.add(group(from));servedGroups.add(group(to));
+            if(from.depot()||to.depot()||!active.servedLinks.contains(link.id()))continue;expectedRoutes++;
             var nativeRoute=simulator.routeIdMap.get(MtrNativeAdapter.stableId("route/"+link.id()));
             if(nativeRoute==null||nativeRoute.getRoutePlatforms().size()!=3){all=false;continue;}
             for(var p:nativeRoute.getRoutePlatforms())if(p.getPlatform()==null||p.getPlatform().rail==null)all=false;
         }
         DepotOperationByIds deploy=new DepotOperationByIds();boolean instantDeploy=false;
-        for(var stop:active.plan.stops())if(stop.depot()&&servedGroups.contains(group(stop))){
+        for(var stop:active.plan.stops())if(stop.depot()&&active.dispatchServices.containsKey(stop.id())){
             expectedDepots++;Depot depot=simulator.depotIdMap.get(MtrNativeAdapter.stableId("depot/"+stop.id()));
             if(depot==null||depot.getRouteIds().isEmpty()||depot.savedRails.isEmpty()){all=false;continue;}
             String generation=depot.getLastGeneratedStatus().toString();
@@ -185,19 +207,17 @@ public final class RailInfrastructureServer {
                 station.setCorners(Position.getMin(a,b).offset(-5,-3,-5),Position.getMax(a,b).offset(5,7,5));request.addStation(station);
             }
         }
-        Map<String,List<RailInfrastructurePlan.Link>> routes=new TreeMap<>();
         for(var link:active.plan.links()){
-            Platform a=platforms.get(link.from()),b=platforms.get(link.to());if(a==null||b==null)continue;
+            Platform a=platforms.get(link.from()),b=platforms.get(link.to());if(a==null||b==null||!active.servedLinks.contains(link.id()))continue;
             var from=active.plan.stop(link.from()).orElseThrow();var to=active.plan.stop(link.to()).orElseThrow();
             Route route=new Route(MtrNativeAdapter.identity("route/"+link.id(),from.track().getTransportMode()),data);
             route.setName(from.facility().countryId()+"-"+from.facility().cityId()+" / "+to.facility().countryId()+"-"+to.facility().cityId());route.setColor(0x2A9FCA);route.setRouteNumber("H"+Math.floorMod(link.id().hashCode(),999));
             route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));
-            request.addRoute(route);routes.computeIfAbsent(group(from),k->new ArrayList<>()).add(link);
-            if(!group(to).equals(group(from)))routes.computeIfAbsent(group(to),k->new ArrayList<>()).add(link);
+            request.addRoute(route);
         }
         DepotOperationByIds generate=new DepotOperationByIds();
         for(var stop:active.plan.stops())if(stop.depot()){
-            List<RailInfrastructurePlan.Link> own=routes.getOrDefault(group(stop),List.of());if(own.isEmpty())continue;
+            List<RailInfrastructurePlan.Link> own=active.dispatchServices.getOrDefault(stop.id(),List.of());if(own.isEmpty())continue;
             Depot depot=new Depot(MtrNativeAdapter.identity("depot/"+stop.id(),stop.track().getTransportMode()),data);depot.setName("City depot "+stop.facility().countryId()+"-"+stop.facility().cityId());
             depot.setCorners(Position.getMin(stop.inside(),stop.entrance()).offset(-3,-2,-3),Position.getMax(stop.inside(),stop.entrance()).offset(3,5,3));
             depot.getRouteIds().addAll(NativeServiceSequencer.order(active.plan,stop,own,platforms,data,request::addRoute));
@@ -218,7 +238,7 @@ public final class RailInfrastructureServer {
     private static void registerServices(ServerLevel level,Active active,Simulator simulator){
         var state=TransportService.state(level.getServer());if(state==null)return;
         for(var link:active.plan.links()){
-            var a=active.plan.stop(link.from()).orElseThrow();var b=active.plan.stop(link.to()).orElseThrow();if(a.depot()||b.depot())continue;
+            var a=active.plan.stop(link.from()).orElseThrow();var b=active.plan.stop(link.to()).orElseThrow();if(a.depot()||b.depot()||!active.servedLinks.contains(link.id()))continue;
             TransportState.Mode mode=passengerMode(a,b);
             for(int direction=0;direction<2;direction++){
                 var from=direction==0?a:b;var to=direction==0?b:a;String id=link.id()+"/"+direction;

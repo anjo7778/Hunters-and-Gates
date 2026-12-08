@@ -46,12 +46,33 @@ public final class CityProviderServer {
     }
     /** Only a bound native provider can supply a new country origin. */
     public static Optional<CityGenerationProvider> admittedProvider(ServerLevel level){
+        // A typed country-planning codec must install geography before its
+        // final provider fingerprint can include that geometry. The existing
+        // WorldCity owner validates its saved policy; binding follows at LOW.
+        var planned=CityGenerationProviders.forWorld(level).filter(p->p.planning(level).isPresent());
+        if(planned.isPresent()){
+            CountryServer.requireThread(level.getServer());
+            var saved=level.getDataStorage().get(new SavedData.Factory<CityProviderSavedData>(CityProviderSavedData::unreadable,CityProviderSavedData::load,null),CityProviderSavedData.NAME);
+            boolean exists=SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"),CityProviderSavedData.NAME);
+            CityProviderAdmission.decide(true,saved!=null,exists,saved!=null&&saved.binding!=null,false,false,
+                    ((ServerLevelData)level.getLevelData()).isInitialized());
+            if(saved!=null){
+                var binding=saved.binding;var selected=planned.orElseThrow();
+                if(!binding.provider().equals(selected.id().toString())||!binding.version().equals(selected.version())
+                        ||binding.seed()!=level.getSeed()||!binding.dimension().equals(level.dimension().location().toString()))
+                    throw new IllegalStateException("Saved native planning provider identity changed; preserve the world");
+            }
+            return planned;
+        }
         var result=admit(level);
         return result.binding()==null?Optional.empty():Optional.of(result.provider());
     }
     /** Includes an existing unadopted third-party world. Never run legacy
      * construction there, even while the replacement services are incomplete. */
     public static boolean usesReplacementGenerator(ServerLevel level){
+        // Explicit HG-native planning owns the full city transaction. The
+        // unmanaged replacement path only commissions observed endpoints.
+        if(CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level)).isPresent())return false;
         return admit(level).provider()!=null;
     }
 
@@ -66,6 +87,21 @@ public final class CityProviderServer {
         var provider=CityGenerationProviders.forWorld(level).orElse(null);
         boolean initialized=((ServerLevelData)level.getLevelData()).isInitialized();
         var legacy=provider==null?new LegacyState(false,false):legacyState(level,data,saved==null?null:saved.binding);
+        var planning=provider==null?Optional.<CityPlanningIntegration>empty():provider.planning(level);
+        if(planning.isPresent()){
+            var city=level.getDataStorage().get(new SavedData.Factory<WorldCitySavedData>(WorldCitySavedData::unreadableFile,WorldCitySavedData::load,null),WorldCitySavedData.NAME);
+            var geometry=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElseThrow(()->new IllegalStateException("Native planning must install its original saved geometry before provider binding"));
+            if(city==null||!city.healthy()||!city.usesNativeProvider()||!city.matches(geometry)
+                    ||!city.providerPolicy().equals(planning.orElseThrow().policy())
+                    ||initialized&&saved==null
+                    ||SaveCheckpointGuard.mayHaveCheckpoint(data,com.huntersandgates.city.infrastructure.NativeStorefrontSavedData.NAME)
+                    ||SaveCheckpointGuard.mayExist(data.resolve(ModernGenerationQuarantine.FAILURE_MARKER)))
+                throw new IllegalStateException("Native planning records do not authorize this provider binding; preserve the world");
+            var activation=level.getDataStorage().get(new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null),ModernWorldSavedData.NAME);
+            if(activation==null&&SaveCheckpointGuard.mayHaveCheckpoint(data,ModernWorldSavedData.NAME)
+                    ||activation!=null&&!activation.healthy())throw new IllegalStateException("Native activation is unreadable; preserve the original records");
+            legacy=new LegacyState(false,false);
+        }
         boolean marker=legacy.marker()||(!initialized&&SaveCheckpointGuard.mayHaveCheckpoint(data,CountrySavedData.NAME));
         var mode=CityProviderAdmission.decide(provider!=null,saved!=null,exists,saved!=null&&saved.binding!=null,
                 legacy.conflict(),marker,initialized);
@@ -103,7 +139,7 @@ public final class CityProviderServer {
         return new LegacyState(cityFile||modernFile||city!=null||modern!=null,conflict);
     }
 
-    @SubscribeEvent(priority=EventPriority.LOWEST)
+    @SubscribeEvent(priority=EventPriority.LOW)
     public static void loaded(LevelEvent.Load event){
         if(event.getLevel() instanceof ServerLevel level&&Level.OVERWORLD.equals(level.dimension()))admit(level);
     }

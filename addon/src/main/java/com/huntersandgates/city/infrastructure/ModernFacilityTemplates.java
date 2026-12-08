@@ -21,6 +21,16 @@ public final class ModernFacilityTemplates {
         if(f.nativeParking()||f.nativeStorefront())throw new IllegalArgumentException("Observed native facilities have no generated template");
         var box=f.footprint();int x=worldX-box.minX(),z=worldZ-box.minZ(),w=box.width(),d=box.depth(),h=y-f.groundY();
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
+        var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
+        var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
+        var reservoir=MunicipalWaterReservoir.block(f,x,h,z);if(reservoir!=null)return reservoir;
+        // A separate, explicitly authored and initially empty construction stock locker.
+        if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
+        if(f.municipalOreSupplier()&&h==1){
+            if(x==10&&z==12)return Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.NORTH);
+            var ore=MunicipalOreYard.cell(f,new BlockPos(worldX,y,worldZ));
+            if(ore!=null)return ore.resource().block.defaultBlockState();
+        }
         if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);
         if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14){
             int stairH=4-z;
@@ -133,7 +143,7 @@ public final class ModernFacilityTemplates {
         if(ly==0&&x==5&&z==10)return Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING,Direction.UP);
         if(x==w-5&&z==d-5&&ly==0)return Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.NORTH);
         if(x==w-6&&z==d-5&&ly==0)return Blocks.CRAFTING_TABLE.defaultBlockState();
-        if(x==w-7&&z==d-5&&ly==0)return Blocks.WATER_CAULDRON.defaultBlockState();
+        if(x==w-7&&z==d-5&&ly==0)return (f.municipalHousingLot()?Blocks.CAULDRON:Blocks.WATER_CAULDRON).defaultBlockState();
         if(ly==0&&z==d-6&&x>=5&&x<=8)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
         if(ly==0&&x==w/2+2&&z==d/2+3)return Blocks.OAK_FENCE.defaultBlockState();
         if(ly==1&&x==w/2+2&&z==d/2+3)return Blocks.OAK_PRESSURE_PLATE.defaultBlockState();

@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkResult;
@@ -58,6 +59,9 @@ public final class CityGenerationCoordinator {
     // Shutdown fairness for a recorded native provider; no city batches or
     // replacement generation/session owner are created for these levels.
     private static final Set<ServerLevel> PROVIDER_DRAINING = ConcurrentHashMap.newKeySet();
+    // A witnessed native shutdown retry is not a generation session or provider binding.
+    private static final Set<ServerLevel> NATIVE_SHUTDOWN_RETRIES = ConcurrentHashMap.newKeySet();
+    private static final Set<MinecraftServer> NATIVE_SHUTDOWN_POLLING = ConcurrentHashMap.newKeySet();
 
     /** Implemented by the optional, version-gated ServerChunkCache mixin. */
     public interface ChunkSourceAccess {
@@ -137,8 +141,10 @@ public final class CityGenerationCoordinator {
      */
     public static void retainDrainingTickets(ServerLevel level) {
         com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.retainDrainingTickets(level);
-        if(com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(level)
-                .filter(binding->"huntersgates:cityworld".equals(binding.provider())).isPresent())
+        // Closing fairness follows the actual recognized generator, including secondary
+        // dimensions. This does not adopt a world, alter a binding or activate services.
+        if(com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level)
+                .filter(provider->CityGenerationHookPolicy.providerShutdown(provider.id().toString(),provider.version())).isPresent())
             PROVIDER_DRAINING.add(level);
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
         if (coordinator == null || coordinator.stopped) return;
@@ -164,6 +170,66 @@ public final class CityGenerationCoordinator {
         if(!managed&&!PROVIDER_DRAINING.contains(level))return nativeBudget;
         com.huntersandgates.country.CountryServer.requireThread(level.getServer());
         return CityGenerationNativeBudget.limit(remainingBudget,SHUTDOWN_UNLOAD_PASS_BUDGET);
+    }
+
+    /** Records only the actual native retry; the caller returns native readiness unchanged. */
+    public static void observedNativeShutdownRetry(ServerLevel level, ChunkHolder holder, long key,
+            CompletableFuture<?> saveFutureBefore) {
+        MinecraftServer server = level.getServer();
+        if (!server.isStopped() || !server.isSameThread() || ownsShutdownDrain(level)
+                || holder.getPos().toLong() != key || holder.getGenerationRefCount() <= 0
+                || saveFutureBefore != holder.getSaveSyncFuture() || !saveFutureBefore.isDone()
+                || saveFutureBefore.isCompletedExceptionally() || saveFutureBefore.isCancelled()) return;
+        // Native scheduleUnload checks readiness before pending-map membership. A
+        // retry can therefore be real even after that map no longer owns the holder.
+        NATIVE_SHUTDOWN_RETRIES.add(level);
+    }
+
+    /**
+     * Keep ordinary and owned budgets unchanged. During actual unowned shutdown,
+     * consult the retry witness on every budget read so the first retry can end
+     * its own pass. The counter includes earlier reads but is enforced only after
+     * that witness; without one, every original budget result is preserved.
+     */
+    public static BooleanSupplier limitObservedNativeShutdownPass(ServerLevel level, BooleanSupplier nativeBudget) {
+        if (!level.getServer().isStopped() || ownsShutdownDrain(level)) return nativeBudget;
+        return new BooleanSupplier() {
+            private int remaining = SHUTDOWN_UNLOAD_PASS_BUDGET;
+            @Override public boolean getAsBoolean() {
+                if (remaining == 0 && NATIVE_SHUTDOWN_RETRIES.contains(level)) return false;
+                if (remaining > 0) remaining--;
+                return nativeBudget.getAsBoolean();
+            }
+        };
+    }
+
+    private static boolean ownsShutdownDrain(ServerLevel level) {
+        CityGenerationCoordinator coordinator = SESSIONS.get(level);
+        return (coordinator != null && coordinator.draining && !coordinator.stopped)
+                || PROVIDER_DRAINING.contains(level)
+                || com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.ownsShutdownDrain(level);
+    }
+
+    /**
+     * Called by stopServer itself, outside every unload iterator. GameTestServer
+     * overrides the ordinary wait method, whose runAllTasks can skip chunk tasks
+     * after shutdown's one-millisecond deadline. Only witnessed unowned levels
+     * need this fallback; existing session/provider polling keeps its own budget.
+     */
+    public static void pollObservedNativeShutdownTasks(MinecraftServer server) {
+        if (!server.isStopped() || !server.isSameThread() || !NATIVE_SHUTDOWN_POLLING.add(server)) return;
+        try {
+            for (ServerLevel level : server.getAllLevels()) {
+                if (!NATIVE_SHUTDOWN_RETRIES.contains(level) || ownsShutdownDrain(level)) continue;
+                for (int i = 0; i < SHUTDOWN_MAIN_TASK_BUDGET; i++) {
+                    // Keep native task execution and any nested native managedBlock
+                    // intact; only recursive entry into this fallback is suppressed.
+                    if (ownsShutdownDrain(level) || !level.getChunkSource().pollTask()) break;
+                }
+            }
+        } finally {
+            NATIVE_SHUTDOWN_POLLING.remove(server);
+        }
     }
 
     /**
@@ -194,6 +260,7 @@ public final class CityGenerationCoordinator {
     /** Emergency unload cancellation; ordinary server stop drains batches first. */
     public static void unload(ServerLevel level) {
         PROVIDER_DRAINING.remove(level);
+        NATIVE_SHUTDOWN_RETRIES.remove(level);
         // Keep the stopped session until ServerStopped. Concurrent native callbacks
         // must not create a new coordinator between level-unload event subscribers.
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
@@ -209,6 +276,8 @@ public final class CityGenerationCoordinator {
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
         PROVIDER_DRAINING.removeIf(level->level.getServer()==event.getServer());
+        NATIVE_SHUTDOWN_RETRIES.removeIf(level->level.getServer()==event.getServer());
+        NATIVE_SHUTDOWN_POLLING.remove(event.getServer());
         for (ServerLevel level : List.copyOf(SESSIONS.keySet())) {
             if (level.getServer() == event.getServer()) {
                 unload(level);

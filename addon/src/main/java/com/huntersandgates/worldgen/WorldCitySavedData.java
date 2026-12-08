@@ -20,6 +20,7 @@ public final class WorldCitySavedData extends SavedData {
     private final List<CityTerrainSurvey.Decision> decisions;
     private final String terrainFingerprint;
     private final String generationFingerprint;
+    private String providerPolicy = "";
     private CompoundTag quarantined;
     private boolean unreadableFile;
 
@@ -47,13 +48,22 @@ public final class WorldCitySavedData extends SavedData {
                 CityGenerationDomains.fingerprint(domains));
         value.setDirty(); return value;
     }
+    /** Explicit native provider policy; legacy coordinated worlds are never upgraded or rebound. */
+    public static WorldCitySavedData createProviderSurvey(CitySitePlan plan,CityTerrainSurvey.Result result,String policy){
+        if(policy==null || !policy.matches("[a-zA-Z0-9_:/+.-]{1,240}"))throw new IllegalArgumentException("Invalid native provider policy");
+        var validated=createSurvey(plan,result);
+        var value=new WorldCitySavedData(4,true,validated.fingerprint,result.seed(),result.decisions(),result.fingerprint(),"");
+        value.providerPolicy=policy;value.setDirty();return value;
+    }
+    public boolean usesNativeProvider(){return enabled() && schema==4;}
+    public String providerPolicy(){return providerPolicy;}
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean enabled() { return healthy() && enabled; }
     public boolean matches(CitySitePlan plan) { return enabled() && fingerprint.equals(plan.fingerprint()); }
     public String fingerprint() { return fingerprint; }
     public int schema() { return schema; }
     public String terrainFingerprint() { return terrainFingerprint; }
-    public boolean hasTerrainSurvey() { return healthy() && (schema == 2 || schema == 3); }
+    public boolean hasTerrainSurvey() { return healthy() && (schema == 2 || schema == 3 || schema == 4); }
     public boolean usesCoordinatedGeneration() { return enabled() && schema == 3; }
     public String generationFingerprint() { return generationFingerprint; }
     public List<CityGenerationDomains.Domain> restoreGenerationDomains(CitySitePlan plan, CityTerrainSurvey.Result terrain) {
@@ -85,7 +95,7 @@ public final class WorldCitySavedData extends SavedData {
                 exactKeys(tag, "schema", "enabled", "geometry");
                 return new WorldCitySavedData(1, enabled, geometry, 0, List.of(), "", "");
             }
-            if ((schema != 2 && schema != 3) || !enabled || requiredInt(tag, "terrain_policy") != CityTerrainSurvey.POLICY_VERSION
+            if ((schema != 2 && schema != 3 && schema != 4) || !enabled || requiredInt(tag, "terrain_policy") != CityTerrainSurvey.POLICY_VERSION
                     || !tag.contains("terrain_seed", Tag.TAG_LONG)) throw new IllegalArgumentException("Unknown terrain checkpoint");
             String generationHash = "";
             if (schema == 3) {
@@ -95,6 +105,10 @@ public final class WorldCitySavedData extends SavedData {
                     throw new IllegalArgumentException("Unknown city generation policy");
                 generationHash = requiredString(tag, "generation_fingerprint");
                 if (!digest(generationHash)) throw new IllegalArgumentException("Invalid city generation identity");
+            } else if(schema==4){
+                exactKeys(tag,"schema","enabled","geometry","terrain_policy","terrain_seed","terrain_fingerprint","terrain_decisions","provider_policy");
+                if(!requiredString(tag,"provider_policy").matches("[a-zA-Z0-9_:/+.-]{1,240}"))
+                    throw new IllegalArgumentException("Invalid native provider policy");
             } else {
                 exactKeys(tag, "schema", "enabled", "geometry", "terrain_policy", "terrain_seed", "terrain_fingerprint", "terrain_decisions");
             }
@@ -126,7 +140,9 @@ public final class WorldCitySavedData extends SavedData {
             List<CityTerrainSurvey.Decision> checked = CityTerrainSurvey.validateDecisions(decisions);
             if (!surveyHash.equals(CityTerrainSurvey.fingerprint(seed, checked)))
                 throw new IllegalArgumentException("Terrain decision fingerprint mismatch");
-            return new WorldCitySavedData(schema, true, geometry, seed, checked, surveyHash, generationHash);
+            var value=new WorldCitySavedData(schema, true, geometry, seed, checked, surveyHash, generationHash);
+            if(schema==4)value.providerPolicy=requiredString(tag,"provider_policy");
+            return value;
         } catch (IllegalArgumentException | IllegalStateException invalid) {
             var value = new WorldCitySavedData(1, false, "", 0, List.of(), "", "");
             value.quarantined = tag.copy(); return value;
@@ -142,7 +158,7 @@ public final class WorldCitySavedData extends SavedData {
     private static String requiredString(CompoundTag tag, String name) {
         if (!tag.contains(name, Tag.TAG_STRING)) throw new IllegalArgumentException("Missing string " + name);
         String value = tag.getString(name);
-        if (value.length() > 64) throw new IllegalArgumentException("Oversized string " + name);
+        if (value.length() > (name.equals("provider_policy") ? 240 : 64)) throw new IllegalArgumentException("Oversized string " + name);
         return value;
     }
     private static boolean digest(String value) { return value.matches("[0-9a-f]{64}"); }
@@ -159,7 +175,7 @@ public final class WorldCitySavedData extends SavedData {
         if (quarantined != null) return quarantined.copy();
         if (unreadableFile) throw new IllegalStateException("Cannot overwrite an unreadable physical-city checkpoint");
         tag.putInt("schema", schema); tag.putBoolean("enabled", enabled); tag.putString("geometry", fingerprint);
-        if (schema == 2 || schema == 3) {
+        if (schema == 2 || schema == 3 || schema == 4) {
             tag.putInt("terrain_policy", CityTerrainSurvey.POLICY_VERSION); tag.putLong("terrain_seed", terrainSeed);
             tag.putString("terrain_fingerprint", terrainFingerprint);
             ListTag entries = new ListTag();
@@ -179,6 +195,7 @@ public final class WorldCitySavedData extends SavedData {
                 entry.put("samples", samples); entries.add(entry);
             }
             tag.put("terrain_decisions", entries);
+            if(schema==4)tag.putString("provider_policy",providerPolicy);
             if (schema == 3) {
                 tag.putString("generation_policy", CityGenerationDomains.POLICY);
                 tag.putString("generation_fingerprint", generationFingerprint);

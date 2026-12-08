@@ -1,0 +1,768 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.society.SocietyServices;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** The original shop and one explicitly admitted household-funded home use
+ * existing reserved land. Society owns demand, funding, workforce and custody;
+ * InfrastructureGeneration owns every block write and final readiness. */
+public final class CityDevelopment {
+    private static final double WORK_ARRIVAL_RADIUS=.25;
+    private CityDevelopment(){}
+    public static boolean serviceReady(ServerLevel level,String id){
+        var f=InfrastructureServer.facility(level,id).orElse(null);
+        if(f==null||!f.municipalDevelopmentLot())return true;
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))return false;
+        var state=CityLifeService.state(level.getServer());var p=state==null?null:state.development(id);
+        return p!=null&&MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))&&p.facility.equals(id)&&p.commissioned&&p.cursor==p.steps&&p.repairIndex<0&&!p.cargoReturn&&p.cargoCount==0
+                &&(f.municipalHousingLot()||state.business(id)!=null)&&state.property(id)!=null;
+    }
+    static boolean assigned(CityLifeState state,Civilian worker){
+        return assignedProject(state,worker)!=null;
+    }
+    private static DevelopmentProject assignedProject(CityLifeState state,Civilian worker){
+        return worker==null?null:state.developments().stream().filter(p->!p.commissioned&&worker.id.equals(p.worker)).findFirst().orElse(null);
+    }
+    private static boolean eligible(CityLifeState state,Civilian worker,Business company){
+        return worker!=null&&company!=null&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
+                &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
+                &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)
+                &&CityRepairCrew.incidentFree(state,worker)&&CityRepairProcurement.carriedJob(state,worker)==null
+                &&state.repairs.values().stream().noneMatch(r->worker.id.equals(r.repairWorker));
+    }
+    private static boolean sourceReady(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        if(source==null||!source.municipalRepairSupplier()||!InfrastructureServer.isReady(level,source.id()))return false;
+        var p=state.property(source.id());return p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null&&state.business(p.id)!=null;
+    }
+    private static boolean loaded(ServerLevel level,InfrastructurePlan.Facility f){
+        var b=f.footprint();
+        for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)
+            for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)if(!level.hasChunk(x,z))return false;
+        return true;
+    }
+    /** Include the prospective consumer in the same bounded allocation order.
+     * Both existing consumers must have real commissioned intact observations. */
+    private static boolean spareUtilities(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target){
+        MunicipalPowerService.refresh(level,state,plan);MunicipalWaterService.refresh(level,state,plan);
+        var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
+        if(source==null||!MunicipalPowerService.commissioned(level,state,source))return false;
+        int power=MunicipalPowerService.capacity(state.municipalPowerObservation(source.id()));
+        int water=state.municipalWaterObservation(source.id());if(power<0||water<0)return false;
+        var powerRequests=new ArrayList<MunicipalUtilityAllocation.Request>();var waterRequests=new ArrayList<MunicipalUtilityAllocation.Request>();
+        for(var f:plan.powerFacilities().stream().filter(x->MunicipalPowerFixtures.consumer(x))
+                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList()){
+            if(!f.id().equals(target.id())&&f.municipalHousingLot()
+                    &&(state.development(f.id())==null||!state.development(f.id()).commissioned))continue;
+            if(!f.id().equals(target.id())&&(!MunicipalPowerService.commissioned(level,state,f)
+                    ||state.municipalPowerObservation(f.id())!=1||state.municipalWaterObservation(f.id())!=1))return false;
+            powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f.kind())));
+            waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind())));
+        }
+        return MunicipalUtilityAllocation.allocate(power,powerRequests,target.municipalHousingPilot()).served().contains(target.id())
+                &&MunicipalUtilityAllocation.allocate(water,waterRequests,target.municipalHousingPilot()).served().contains(target.id());
+    }
+    private static long realizedSales(CityLifeState state,InfrastructurePlan.Facility target){
+        long total=0;for(var p:state.properties.values())if(p.country==target.countryId()&&p.city==target.cityId()
+                &&Set.of("SUPERMARKET","RESTAURANT").contains(p.kind)){
+            var b=state.business(p.id);if(b!=null)total=Math.min(CityLifeState.MAX_MONEY,total+Math.min(CityLifeState.MAX_MONEY-total,b.totalSales));
+        }
+        return total;
+    }
+    public static void advance(ServerLevel level,CityLifeState state,long cycle){
+        if(state.reconstructionCommit)return;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan))return;
+        var shop=plan.powerFacilities().stream().filter(f->f.municipalDevelopmentLot()&&f.kind()==FacilityKind.SHOP).findFirst().orElse(null);
+        if(shop==null)return;
+        advanceProject(level,state,cycle,plan,shop,state.development);
+        if(state.development==null||!state.development.commissioned)return;
+        var house=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
+        if(house==null)return;
+        CityHousingDemand.advance(level,state,plan,house,cycle);
+        advanceProject(level,state,cycle,plan,house,state.housingDevelopment);
+    }
+    private static void advanceProject(ServerLevel level,CityLifeState state,long cycle,InfrastructurePlan plan,
+                                       InfrastructurePlan.Facility target,DevelopmentProject project){
+        var infrastructure=InfrastructureServer.checkpointFor(level).orElse(null);
+        if(infrastructure==null||!infrastructure.landReady(target.id()))return;
+        var source=plan.repairSupplier().orElse(null);
+        if(!sourceReady(level,state,source))return;
+        boolean housing=target.municipalHousingLot();var steps=DevelopmentBlueprint.steps(target);
+        if(project==null){
+            long sales=housing?0:realizedSales(state,target),cost=DevelopmentPolicy.commitment(steps.size(),housing);
+            if((housing?!state.canCommissionHousing(target.id(),target.countryId(),target.cityId()):sales<DevelopmentPolicy.SALES_THRESHOLD)
+                    ||state.publicBalance(source.countryId())<cost+100||!loaded(level,target)||!spareUtilities(level,state,plan,target))return;
+            var anchor=plan.bySite(target.site()).stream().filter(f->!f.id().equals(target.id())&&InfrastructureServer.isReady(level,f.id())
+                    &&state.property(f.id())!=null&&!state.property(f.id()).locked&&state.property(f.id()).renter==null
+                    &&f.entrance().distSqr(target.entrance())<=96*96)
+                    .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(target.entrance())).thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
+            if(anchor==null||!InfrastructureGeneration.developmentClear(level,target,steps,0))return;
+            project=new DevelopmentProject(target.id(),source.id(),anchor.id(),sales,cycle,steps.size(),housing?state.housing.household:null);
+            state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-cost);
+            if(housing)state.housingDevelopment=project;else state.development=project;changed(level,state);
+        }
+        if(!project.facility.equals(target.id())||!project.supplier.equals(source.id())||project.steps!=steps.size()||project.housing()!=housing)return;
+        if(!project.commissioned)refreshDamage(level,state,project,steps);
+        if(project.commissioned){
+            // Recreate only a missing infrastructure receipt after the real
+            // completed blueprint is observed; never regenerate paid cells.
+            if(InfrastructureGeneration.developmentClear(level,target,steps,steps.size()))infrastructure.markDevelopmentComplete(target.id());
+            return;
+        }
+        if(project.cursor==project.steps&&project.repairIndex<0&&project.cargoCount==0){
+            if(!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,steps.size())
+                    ||state.property(target.id())!=null||state.properties.size()>=CityLifeState.MAX_PROPERTIES
+                    ||!housing&&state.businesses.size()>=CityLifeState.MAX_BUSINESSES
+                    ||housing&&!state.canCommissionHousing(target.id(),target.countryId(),target.cityId())
+                    ||state.publicBalance(source.countryId())>CityLifeState.MAX_MONEY-project.escrow)return;
+            long capital=project.escrow;
+            state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())+capital);project.escrow=0;
+            if(!state.registerFacility(target.id(),target.kind().name(),target.countryId(),target.cityId(),target.address()))
+                throw new IllegalStateException("Development registration rejected after admitted funding");
+            if(housing){
+                if(!state.settleHousingDeed())throw new IllegalStateException("Housing deed rejected after admitted reservation");
+            }else state.business(target.id()).stock.clear();
+            release(state,project);project.commissioned=true;
+            infrastructure.markDevelopmentComplete(target.id());changed(level,state);return;
+        }
+        var company=state.business(source.id());
+        if(project.worker!=null&&!eligible(state,state.civilian(project.worker),company)&&project.cargoCount==0)release(state,project);
+        if(project.worker==null){
+            var worker=company.employees.stream().map(state::civilian).filter(c->eligible(state,c,company)&&!assigned(state,c)&&c.trip==null&&c.destination.isEmpty()
+                    &&c.routine==Routine.WORKING&&c.location.equals(source.id())).min(Comparator.comparing(Civilian::id)).orElse(null);
+            if(worker!=null){project.worker=worker.id;changed(level,state);}
+        }
+    }
+    private static void release(CityLifeState state,DevelopmentProject project){
+        if(project.worker!=null){var worker=state.civilian(project.worker);if(worker!=null){worker.lastRoutineSlot=-1;if(worker.trip==null)worker.destination="";}}
+        project.worker=null;state.changed();
+    }
+    /** Yield only idle-handed source attendance to a fully supplied original
+     * hardware repair. Both existing assignment owners change together; the
+     * repair reservation prevents ordinary development from reacquiring this
+     * engineer until repair releases it. Project and material custody stay put. */
+    static Civilian yieldForWorkshopAssetRepair(ServerLevel level,CityLifeState state,RepairJob job,Business company){
+        var source=MunicipalWorkshopAssets.readyWork(level,state,job,company);
+        if(source==null)return null;
+        for(var project:state.developments()){
+            if(project.commissioned||project.worker==null||!source.id().equals(project.supplier)
+                    ||project.cargoCount!=0||!project.cargoItem.isEmpty()||project.cargoReturn)continue;
+            var target=InfrastructureServer.facility(level,project.facility).orElse(null);
+            if(target==null||!target.municipalDevelopmentLot())continue;
+            var steps=DevelopmentBlueprint.steps(target);int index=workIndex(project);
+            if(project.steps!=steps.size()||index<0||index>=steps.size())continue;
+            var worker=state.civilian(project.worker);
+            if(!eligible(state,worker,company)||worker.trip!=null||!worker.destination.isEmpty()
+                    ||worker.routine!=Routine.WORKING||!source.id().equals(worker.location)
+                    ||state.developments().stream().anyMatch(other->other!=project&&worker.id.equals(other.worker)))continue;
+            var body=CityLifeService.transitBody(level,worker.id);
+            if(body==null||level.getEntity(worker.id)!=body
+                    ||!CityRepairCrew.present(level,body,source,MunicipalRepairSupply.locker(source))
+                        &&!CityRepairCrew.present(level,body,source,MunicipalRepairProduction.bench(source))
+                        &&!CityRepairCrew.present(level,body,source,MunicipalOreYard.furnace(source)))continue;
+            project.worker=null;
+            job.repairWorker=worker.id;
+            worker.lastRoutineSlot=-1;changed(level,state);
+            DevelopmentFloorApproach.clear(body);body.getNavigation().stop();
+            return worker;
+        }
+        return null;
+    }
+    static boolean duty(ServerLevel level,CityLifeState state,Civilian worker){
+        if(state.reconstructionCommit)return assigned(state,worker);
+        if(!assigned(state,worker))return false;
+        var p=assignedProject(state,worker);var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||!eligible(state,worker,state.business(p.supplier)))return false;
+        if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
+        if(worker.trip==null){
+            var target=plan.facility(p.facility).orElse(null);
+            if(target==null)return false;
+            var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
+            String destination=p.cargoCount>0&&!returnCargo(p,steps)?p.anchor:p.supplier;
+            if(worker.location.equals(destination)&&worker.destination.isEmpty())worker.routine=Routine.WORKING;
+            else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,destination);}
+        }
+        state.changed();return true;
+    }
+    static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
+        if(state.reconstructionCommit)return assigned(state,worker);
+        if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body){DevelopmentFloorApproach.clear(body);return false;}
+        var p=assignedProject(state,worker);var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||!eligible(state,worker,state.business(p.supplier))){DevelopmentFloorApproach.clear(body);return false;}
+        if(!worker.destination.isEmpty()){DevelopmentFloorApproach.clear(body);body.getNavigation().stop();return true;}
+        var target=plan.facility(p.facility).orElse(null);var source=plan.facility(p.supplier).orElse(null);
+        if(target==null||!sourceReady(level,state,source)){DevelopmentFloorApproach.clear(body);return true;}
+        var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
+        if(returnCargo(p,steps)){
+            if(!worker.location.equals(source.id())){DevelopmentFloorApproach.clear(body);return true;}
+            var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
+            if(stock!=null&&CityRepairCrew.present(level,body,source,pos))returnToSource(level,state,p,source,stock);
+            return navigateSupply(level,worker,body,p,target,source,pos);
+        }
+        if(p.cargoCount==0){
+            if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0){DevelopmentFloorApproach.clear(body);return true;}
+            // No new cargo is acquired while retained fragments or changed
+            // paid cells hold the original whole-lot inspection.
+            if(!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex)){DevelopmentFloorApproach.clear(body);return true;}
+            var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
+            var wanted=steps.get(workIndex(p)).item();
+            String product=BuiltInRegistries.ITEM.getKey(wanted).toString();
+            if(stock!=null&&MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),wanted)==0){
+                if(MunicipalRepairProduction.available(level,state,source,product)){
+                    MunicipalRepairProduction.produceDevelopment(level,state,p,source,worker,product);
+                    return navigateSupply(level,worker,body,p,target,source,MunicipalRepairProduction.bench(source));
+                }
+                var raw=MunicipalRawSupply.developmentTask(level,state,p,source,worker);
+                if(raw!=null){
+                    MunicipalRawSupply.workDevelopment(level,state,p,source,worker);
+                    return navigateSupply(level,worker,body,p,target,source,raw.position());
+                }
+            }
+            if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
+                int desired=p.repairIndex>=0?1:0;
+                if(p.repairIndex<0)for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;
+                collectFromSource(level,state,p,source,stock,wanted,desired);
+            }
+            return navigateSupply(level,worker,body,p,target,source,pos);
+        }
+        if(!worker.location.equals(p.anchor)||p.cursor>=steps.size()&&p.repairIndex<0){DevelopmentFloorApproach.clear(body);return true;}
+        var step=steps.get(workIndex(p));
+        if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString())){DevelopmentFloorApproach.clear(body);return true;}
+        worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        if(present(level,body,step.position())&&clearsWork(body.getBoundingBox(),step)){
+            // Native onGround can still describe the preceding vertical
+            // collision after horizontal movement has cleared a ledge. Paid
+            // work requires a real current footprint contact as well. Keep
+            // the stationary supported pre-physics component allowance.
+            if(!actualFootContact(level,body)||!body.onGround()&&(Math.abs(body.getY()-body.getBlockY())>=.01
+                    ||body.getDeltaMovement().lengthSqr()!=0||!CityLifeService.safeSpawn(level,body.blockPosition(),body)))return true;
+            DevelopmentFloorApproach.clear(body);
+            body.getNavigation().stop();body.getLookControl().setLookAt(step.position().getX()+.5,step.position().getY()+.5,step.position().getZ()+.5);
+            long tick=level.getGameTime();var company=state.business(source.id());
+            if(tick<=p.lastBuildTick||p.lastBuildTick>=0&&tick-p.lastBuildTick<20||company.cash>=CityLifeState.MAX_MONEY
+                    ||p.repairIndex>=0&&state.publicBalance(source.countryId())<1
+                    ||!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex))return true;
+            var attempt=InfrastructureGeneration.developmentAttempt(level,target,step);
+            // Share the existing reconstruction commit guard: a native
+            // callback cannot enter another automatic/sponsored repair or
+            // development work pass and consume the same treasury/provider.
+            state.reconstructionCommit=true;
+            String reservedItem=p.cargoItem;
+            p.cargoCount--;if(p.cargoCount==0)p.cargoItem="";
+            try{
+                if(attempt.write()==InfrastructureGeneration.DevelopmentWriteOutcome.COMPLETED){
+                    if(p.repairIndex>=0){
+                        state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-1);p.repairIndex=-1;
+                    }else{p.cursor++;p.escrow--;}
+                    p.lastBuildTick=tick;company.cash++;
+                    state.payWork(worker.id,CityLifeService.cycle(level.getServer()));
+                }
+            }finally{
+                try{
+                    if(attempt.outcome()==InfrastructureGeneration.DevelopmentWriteOutcome.ROLLED_BACK){
+                        p.cargoCount++;p.cargoItem=reservedItem;
+                    }
+                    changed(level,state);
+                }finally{state.reconstructionCommit=false;}
+            }
+            return true;
+        }
+        navigate(level,body,target,step.position(),p,step);return true;
+    }
+    private static void collectFromSource(ServerLevel level,CityLifeState state,DevelopmentProject project,
+                                          InfrastructurePlan.Facility source,BarrelBlockEntity stock,Item wanted,int desired){
+        if(state.reconstructionCommit||project.cargoCount!=0||desired<=0)return;
+        for(int slot=0;slot<stock.getContainerSize();slot++){
+            var actual=stock.getItem(slot);if(!MunicipalRepairSupply.matches(actual,wanted))continue;
+            var before=actual.copy();int amount=Math.min(desired,before.getCount());
+            state.reconstructionCommit=true;boolean transferred=false;
+            try{
+                if(MunicipalRepairSupply.storage(level,state,source)!=stock||stock.getItem(slot)!=actual
+                        ||!ItemStack.matches(actual,before))return;
+                // Native removeItem notifies before returning its result. Move
+                // the actual plain stack and settle original cargo first, so
+                // even a throwing/reentrant notification sees one custody.
+                actual.shrink(amount);project.cargoItem=BuiltInRegistries.ITEM.getKey(wanted).toString();project.cargoCount=amount;
+                transferred=true;stock.setChanged();
+            }finally{
+                try{if(transferred)changed(level,state);}finally{state.reconstructionCommit=false;}
+            }
+            return;
+        }
+    }
+    private static void returnToSource(ServerLevel level,CityLifeState state,DevelopmentProject project,
+                                       InfrastructurePlan.Facility source,BarrelBlockEntity stock){
+        if(state.reconstructionCommit||project.cargoCount<=0)return;
+        String itemId=project.cargoItem;var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+        var before=MunicipalRawSupply.snapshot(stock);var after=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(after,new ItemStack(item,project.cargoCount))||!MunicipalRawSupply.unchanged(stock,before))return;
+        state.reconstructionCommit=true;boolean transferred=false;
+        try{
+            for(int slot=0;slot<before.size();slot++){
+                if(ItemStack.matches(before.get(slot),after.get(slot)))continue;
+                if(MunicipalRepairSupply.storage(level,state,source)!=stock||!project.cargoItem.equals(itemId))return;
+                var actual=stock.getItem(slot);if(!ItemStack.matches(actual,before.get(slot)))return;
+                int amount=after.get(slot).getCount()-before.get(slot).getCount();
+                if(amount<=0||amount>project.cargoCount)return;
+                // Capacity is preflighted for the entire lot. Each actual
+                // native handoff has its own cargo settlement before its
+                // notification; a later failure retains only the remainder.
+                project.cargoCount-=amount;
+                if(project.cargoCount==0){
+                    project.cargoItem="";
+                    if(project.cargoReturn){project.cargoReturn=false;project.repairIndex=-1;}
+                }
+                transferred=true;
+                if(actual.isEmpty()){
+                    // The original native setter installs this plain stack
+                    // before setChanged can call another owner or throw.
+                    stock.setItem(slot,after.get(slot).copy());
+                }else{actual.grow(amount);stock.setChanged();}
+            }
+        }finally{
+            try{if(transferred)changed(level,state);}finally{state.reconstructionCommit=false;}
+        }
+    }
+    private static int workIndex(DevelopmentProject project){return project.repairIndex>=0?project.repairIndex:project.cursor;}
+    private static boolean returnCargo(DevelopmentProject project,List<DevelopmentBlueprint.Step> steps){
+        if(project.cargoCount==0)return false;if(project.cargoReturn)return true;int index=workIndex(project);
+        return index>=steps.size()||!project.cargoItem.equals(BuiltInRegistries.ITEM.getKey(steps.get(index).item()).toString());
+    }
+    /** A missing original installed step creates new material demand without
+     * undoing its already settled cursor or creating fresh escrow. Partial
+     * two-cell doors and foreign replacements hold the project for inspection. */
+    private static void refreshDamage(ServerLevel level,CityLifeState state,DevelopmentProject project,List<DevelopmentBlueprint.Step> steps){
+        if(state.reconstructionCommit||project.commissioned||project.cargoReturn&&project.cargoCount>0)return;
+        int missing=-1;
+        for(int i=0;i<project.cursor;i++){
+            var step=steps.get(i);
+            if(step.cells().stream().anyMatch(c->!level.hasChunkAt(c.position())))return;
+            if(step.cells().stream().allMatch(c->DevelopmentBlueprint.matchesInstalled(level.getBlockState(c.position()),c.state())
+                    &&(!c.state().hasBlockEntity()||level.getBlockEntity(c.position())!=null)))continue;
+            if(step.cells().stream().allMatch(c->level.getBlockState(c.position()).isAir()&&level.getBlockEntity(c.position())==null)){missing=i;break;}
+            return;
+        }
+        if(project.repairIndex!=missing){
+            // External restoration can retire a requested repair while its
+            // real item is still carried, including after the final build
+            // cursor. Retain that exact repair receipt until physical return.
+            if(project.repairIndex>=0&&project.cargoCount>0){project.cargoReturn=true;changed(level,state);return;}
+            project.repairIndex=missing;
+            if(missing>=0&&project.cargoCount>0&&!project.cargoItem.equals(BuiltInRegistries.ITEM.getKey(steps.get(missing).item()).toString()))
+                project.cargoReturn=true;
+            changed(level,state);
+        }
+    }
+    private static boolean present(ServerLevel level,Villager body,BlockPos target){
+        if(!level.hasChunkAt(target)||body.distanceToSqr(Vec3.atCenterOf(target))>36)return false;
+        for(int x=Math.floorDiv(Math.min(body.getBlockX(),target.getX()),16);x<=Math.floorDiv(Math.max(body.getBlockX(),target.getX()),16);x++)
+            for(int z=Math.floorDiv(Math.min(body.getBlockZ(),target.getZ()),16);z<=Math.floorDiv(Math.max(body.getBlockZ(),target.getZ()),16);z++)if(!level.hasChunk(x,z))return false;
+        var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+        return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        navigate(level,body,target,block,null);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project){
+        navigate(level,body,target,block,project,null);
+    }
+    private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,Object project,DevelopmentBlueprint.Step step){
+        // Native ground navigation cannot update a path during a jump. A
+        // temporary null query must not retire an already committed route.
+        if(!body.onGround())return;
+        if(!loaded(level,target)){DevelopmentFloorApproach.clear(body);body.getNavigation().stop();return;}
+        var approach=DevelopmentFloorApproach.current(body,project,target,block);
+        boolean reconsider=approach==null||approach.destination()==null;
+        if(approach!=null&&approach.destination()!=null){
+            if(approach.arrived(body))reconsider=true;
+            else if(!clearsWork(bodyBoxAt(body,approach.destination()),step)){approach.invalidate();reconsider=true;}
+            else if(travelToWork(level,body,approach.destination()))return;
+            else{approach.invalidate();reconsider=true;}
+        }
+        // Keep an admitted intermediate endpoint through ordinary updates.
+        // Final-stance searches resume at actual intermediate arrival, while
+        // an invalid native route causes only a bounded floor-route replan.
+        if(reconsider){
+            BlockPos best=workStance(level,body,target,block,step);
+            if(best!=null){
+                // Direct admission must belong to the same transient intent
+                // as intermediate approaches. Otherwise the next update
+                // searches again even while its valid native route is active.
+                if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
+                approach.finishAt(best);
+                if(travelToWork(level,body,best))return;
+                approach.invalidate();
+            }
+        }
+        if(approach==null)approach=DevelopmentFloorApproach.create(body,project,target,block,WORK_ARRIVAL_RADIUS);
+        // A supplier can lie outside the bounded worksite floor graph. When
+        // no supported final route exists, approach the original entrance
+        // first. This is only an endpoint: native navigation still has to
+        // find and install its exact supported path, and the body must arrive.
+        if(!target.footprint().contains(body.getBlockX(),body.getBlockZ())){
+            var entrance=target.entrance();
+            if(loadedApproach(level,body,entrance)&&CityLifeService.safeSpawn(level,entrance,body)){
+                var path=body.getNavigation().createPath(entrance,0);
+                if(path!=null&&exactPath(path,entrance)&&supportedPath(level,body,path)){
+                    approach.finishAt(entrance);
+                    if(travelToWork(level,body,entrance))return;
+                    approach.invalidate();
+                }
+            }
+            body.getNavigation().stop();return;
+        }
+        BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false,step),path->supportedPath(level,body,path));
+        if(best==null){body.getNavigation().stop();return;}
+        if(!travelToWork(level,body,best))approach.invalidate();
+    }
+    /** Empty or invalidated cargo still needs a real return to its public
+     * supplier. A distant locker can exceed native exact-path reach while
+     * the unfinished interior also contains unsafe shortcut supports. Reuse
+     * the existing bounded floor intent to leave this reserved building, then
+     * its supplier's original entrance; every segment is an actual native path. */
+    private static boolean navigateSupply(ServerLevel level,Civilian worker,Villager body,DevelopmentProject project,
+                                          InfrastructurePlan.Facility site,InfrastructurePlan.Facility source,BlockPos point){
+        worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        if(!body.onGround())return true;
+        if(CityRepairCrew.present(level,body,source,point)){
+            DevelopmentFloorApproach.clear(body);return CityRepairCrew.navigate(level,worker,body,source,point);
+        }
+        if(!loadedApproach(level,body,point)){body.getNavigation().stop();return true;}
+        var approach=DevelopmentFloorApproach.current(body,project,site,point);
+        if(approach!=null&&approach.destination()!=null){
+            if(!approach.arrived(body)){
+                if(travelToWork(level,body,approach.destination()))return true;
+                approach.invalidate();
+            }
+        }
+        // The Crew boolean is ownership, not a successful path receipt. Check
+        // its actual installed route before retaining a final supply stance.
+        CityRepairCrew.navigate(level,worker,body,source,point);
+        var installed=body.getNavigation().getPath();
+        if(installed!=null&&exactPath(installed,installed.getTarget())&&supportedPath(level,body,installed)){
+            if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
+            approach.finishAt(installed.getTarget());return true;
+        }
+        body.getNavigation().stop();
+        if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
+        if(site.footprint().contains(body.getBlockX(),body.getBlockZ())
+                &&body.distanceToSqr(Vec3.atBottomCenterOf(site.entrance()))>WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS){
+            if(!loaded(level,site))return true;
+            // A grounded body may be on original furniture above the bounded
+            // floor graph. Try the actual entrance path before asking that
+            // graph for intermediate floor endpoints; every native node still
+            // has to satisfy the same support and collision admission.
+            var exit=site.entrance();
+            if(CityLifeService.safeSpawn(level,exit,body)){
+                var direct=body.getNavigation().createPath(exit,0);
+                if(direct!=null&&exactPath(direct,exit)&&supportedPath(level,body,direct)){
+                    approach.finishAt(exit);
+                    if(travelToWork(level,body,exit))return true;
+                    approach.invalidate();
+                }
+            }
+            // A rejected long shortcut cannot strand an already supported
+            // body one block above this floor. Select only an adjacent clear
+            // landing connected to the same original exit, then let native
+            // navigation perform the actual descent before floor routing.
+            double drop=body.getY()-(site.groundY()+1);
+            if(drop>.01&&drop<=1&&actualFootContact(level,body)){
+                var landing=approach.landing(level,body,List.of(exit),path->supportedPath(level,body,path));
+                if(landing!=null){
+                    approach.finishAt(landing);
+                    if(travelToWork(level,body,landing))return true;
+                    approach.invalidate();
+                }
+            }
+            var endpoint=approach.select(level,body,List.of(site.entrance()),path->supportedPath(level,body,path));
+            if(endpoint!=null&&!travelToWork(level,body,endpoint))approach.invalidate();
+            return true;
+        }
+        var entrance=source.entrance();
+        if(body.distanceToSqr(Vec3.atBottomCenterOf(entrance))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS
+                ||!loadedApproach(level,body,entrance)||!CityLifeService.safeSpawn(level,entrance,body))return true;
+        var path=body.getNavigation().createPath(entrance,0);
+        if(path!=null&&exactPath(path,entrance)&&supportedPath(level,body,path)){
+            approach.finishAt(entrance);
+            if(!travelToWork(level,body,entrance))approach.invalidate();
+        }
+        return true;
+    }
+    private static boolean loadedApproach(ServerLevel level,Villager body,BlockPos destination){
+        int minX=Math.min(body.getBlockX(),destination.getX())-8,maxX=Math.max(body.getBlockX(),destination.getX())+8;
+        int minZ=Math.min(body.getBlockZ(),destination.getZ())-8,maxZ=Math.max(body.getBlockZ(),destination.getZ())+8;
+        if(maxX-minX>256||maxZ-minZ>256)return false;
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
+            if(!level.hasChunk(x,z))return false;
+        return true;
+    }
+    private static boolean travelToWork(ServerLevel level,Villager body,BlockPos destination){
+        // A reachability query updates native target caching without replacing
+        // the active route. Installation still belongs to the travel owner.
+        if(!CityLifeService.safeSpawn(level,destination,body)){body.getNavigation().stop();return false;}
+        var path=body.getNavigation().getPath();
+        if(path!=null&&(!exactPath(path,destination)||!supportedPath(level,body,path)))body.getNavigation().stop();
+        HunterCityTravel.navigateTransit(level,body,destination,WORK_ARRIVAL_RADIUS);
+        var installed=body.getNavigation().getPath();
+        if(installed!=null){
+            if(exactPath(installed,destination)&&supportedPath(level,body,installed))return true;
+            body.getNavigation().stop();return false;
+        }
+        if(body.distanceToSqr(Vec3.atBottomCenterOf(destination))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)return true;
+        // Classify the existing travel owner's traffic/chunk holds without
+        // selecting another path or retiring a still legitimate endpoint.
+        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),Vec3.atBottomCenterOf(destination)))return true;
+        int minX=Math.min(body.getBlockX(),destination.getX())-8,maxX=Math.max(body.getBlockX(),destination.getX())+8;
+        int minZ=Math.min(body.getBlockZ(),destination.getZ())-8,maxZ=Math.max(body.getBlockZ(),destination.getZ())+8;
+        if(maxX-minX>256||maxZ-minZ>256)return true;
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
+            if(!level.hasChunk(x,z))return true;
+        return false;
+    }
+    private static boolean exactPath(net.minecraft.world.level.pathfinder.Path path,BlockPos destination){
+        return path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null
+                &&path.getEndNode().asBlockPos().equals(destination);
+    }
+    private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
+        return workStance(level,body,target,block,null);
+    }
+    private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,DevelopmentBlueprint.Step step){
+        if(!loaded(level,target))return null;
+        var feet=body.blockPosition();
+        // Reach and sight alone cannot authorize a worker to occupy the cell
+        // it is about to build. Keep the writer's native collision rejection;
+        // the ordinary path owner must first move this same body clear.
+        boolean attended=present(level,body,block)&&clearsWork(body.getBoundingBox(),step);
+        // Already attended work needs no travel, including a native body
+        // positioned on supported ground before its first physics tick.
+        if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
+                &&attended)return feet;
+        if(!body.onGround())return null;
+        for(var pos:workCandidates(level,body,target,block,attended,step)){
+            // A wall top can support a body and see the work yet have no
+            // stairs. Partial native paths cannot authorize that work stance.
+            var path=body.getNavigation().createPath(pos,0);
+            if(path!=null&&exactPath(path,pos)&&supportedPath(level,body,path))return pos;
+        }
+        return null;
+    }
+    private static List<BlockPos> workCandidates(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,boolean attended){
+        return workCandidates(level,body,target,block,attended,null);
+    }
+    private static List<BlockPos> workCandidates(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block,boolean attended,DevelopmentBlueprint.Step step){
+        var candidates=new ArrayList<BlockPos>();
+        // Corner work can be attended from an interior diagonal floor even
+        // when the cardinal lines contain walls or exterior forecourts.
+        for(int rise=0;rise>=-5;rise--)for(int dz=-4;dz<=4;dz++)for(int dx=-4;dx<=4;dx++){
+            if(dx==0&&dz==0)continue;
+            var pos=block.offset(dx,rise,dz);
+            if(!target.footprint().contains(pos.getX(),pos.getZ())||!CityLifeService.safeSpawn(level,pos,body)
+                    ||!clearsWork(bodyBoxAt(body,pos),step)
+                    ||Vec3.atBottomCenterOf(pos).distanceToSqr(Vec3.atCenterOf(block))>36)continue;
+            // An ideal center can see past a glass corner while the actual
+            // eye is still blocked inside native arrival tolerance. That
+            // already-arrived stance cannot move this body into attendance.
+            if(!attended&&body.distanceToSqr(Vec3.atBottomCenterOf(pos))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)continue;
+            var eye=Vec3.atBottomCenterOf(pos).add(0,body.getEyeHeight(),0);
+            var hit=level.clip(new ClipContext(eye,Vec3.atCenterOf(block),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+            if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(block))continue;
+            candidates.add(pos);
+        }
+        candidates.sort(Comparator.comparingDouble(pos->body.distanceToSqr(Vec3.atBottomCenterOf(pos))));
+        return candidates;
+    }
+    private static AABB bodyBoxAt(Villager body,BlockPos feet){
+        return body.getBoundingBox().move(Vec3.atBottomCenterOf(feet).subtract(body.position()));
+    }
+    private static boolean clearsWork(AABB bodyBox,DevelopmentBlueprint.Step step){
+        if(step!=null)for(var cell:step.cells())if(bodyBox.intersects(new AABB(cell.position())))return false;
+        return true;
+    }
+    private static boolean supportedPath(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        // Native pathfinding permits a jump onto a narrow iron-bar post.
+        // Work travel requires the same supported, clear body at each active node
+        // that its destination requires; no substitute terrain is created.
+        // Keep the current transition's predecessor, but do not let retired
+        // nodes behind the body hold a route after later construction there.
+        boolean occupiedStart=false;
+        for(int i=Math.max(0,path.getNextNodeIndex()-1);i<path.getNodeCount();i++){
+            if(!CityLifeService.safeSpawn(level,path.getNode(i).asBlockPos(),body)){
+                if(i!=0||!occupiedPathStart(level,body,path))return false;
+                occupiedStart=true;
+            }
+        }
+        // Two clear native door nodes can still be separated by an open
+        // panel. Reject that blocked cardinal translation so the existing
+        // stance owner can reconsider its retained endpoint. Diagonal native
+        // sliding and height changes keep their original admission rules.
+        for(int i=Math.max(1,path.getNextNodeIndex());i<path.getNodeCount();i++){
+            var from=path.getNode(i-1).asBlockPos();var to=path.getNode(i).asBlockPos();
+            int dx=to.getX()-from.getX(),dz=to.getZ()-from.getZ();
+            if(from.getY()!=to.getY()||Math.abs(dx)+Math.abs(dz)!=1)continue;
+            // The actual first departure may be above its nominal node,
+            // including an already admitted bed or stair contact. Do not
+            // project that body down into its supporting native collision.
+            if(i==1&&(occupiedStart||Math.abs(body.getY()-from.getY())>=.01))continue;
+            var swept=bodyBoxAt(body,from).expandTowards(dx,0,dz);
+            for(int x=Math.floorDiv((int)Math.floor(swept.minX),16);x<=Math.floorDiv((int)Math.floor(swept.maxX),16);x++)
+                for(int z=Math.floorDiv((int)Math.floor(swept.minZ),16);z<=Math.floorDiv((int)Math.floor(swept.maxZ),16);z++)
+                    if(!level.hasChunk(x,z))return false;
+            if(!level.noCollision(body,swept))return false;
+        }
+        return true;
+    }
+    /** Native navigation may choose a stair corner already supporting this
+     * grounded body as its first node. That observed contact may depart to
+     * an adjacent full-support node, without admitting any later narrow top.
+     * The path, movement and descent still belong to native navigation. */
+    private static boolean occupiedPathStart(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        if(!body.onGround()||path.getNodeCount()<2||path.getNextNodeIndex()>1)return false;
+        var first=path.getNode(0).asBlockPos();var next=path.getNode(1).asBlockPos();
+        if(Math.abs(body.getY()-first.getY())>=.01)return fractionalPathStart(level,body,first,next);
+        if(next.getY()>first.getY()||first.getY()-next.getY()>1
+                ||Math.abs(first.getX()-next.getX())>1||Math.abs(first.getZ()-next.getZ())>1
+                ||!CityLifeService.safeSpawn(level,next,body))return false;
+        var actual=body.getBoundingBox();var support=first.below();
+        if(actual.maxX<=first.getX()||actual.minX>=first.getX()+1||actual.maxZ<=first.getZ()||actual.minZ>=first.getZ()+1
+                ||!level.hasChunkAt(first)||!level.hasChunkAt(first.above())||!level.hasChunkAt(support))return false;
+        for(int x=Math.floorDiv((int)Math.floor(actual.minX),16);x<=Math.floorDiv((int)Math.floor(actual.maxX),16);x++)
+            for(int z=Math.floorDiv((int)Math.floor(actual.minZ),16);z<=Math.floorDiv((int)Math.floor(actual.maxZ),16);z++)
+                if(!level.hasChunk(x,z))return false;
+        var centered=new AABB(first.getX()+.2,first.getY(),first.getZ()+.2,first.getX()+.8,first.getY()+1.95,first.getZ()+.8);
+        if(!level.noCollision(body,actual)||!level.noCollision(body,centered)
+                ||level.containsAnyLiquid(actual)||level.containsAnyLiquid(centered)
+                ||!level.getEntities(body,actual,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty()
+                ||!level.getEntities(body,centered,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        var nominal=level.getBlockState(support).getCollisionShape(level,support,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+        for(var local:nominal.toAabbs()){
+            var contact=local.move(support);
+            if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                    &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
+        }
+        // The nominal feet cell can be beside the full block actually
+        // supporting the native body. Preserve its existing nominal contact
+        // exception and inspect only adjacent loaded full-sturdy tops across
+        // this same small footprint, never a later narrow path node.
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return false;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            var at=new BlockPos(x,support.getY(),z);
+            if(!level.hasChunkAt(at))return false;
+            var block=level.getBlockState(at);
+            if(at.equals(support)||!block.isFaceSturdy(level,at,net.minecraft.core.Direction.UP))continue;
+            var shape=block.getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+            for(var local:shape.toAabbs()){
+                var contact=local.move(at);
+                if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                        &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
+            }
+        }
+        return false;
+    }
+    /** A native path stores integer node heights, while a bed can support the
+     * original body at a fractional height beside that node. Admit only that
+     * already occupied contact and a clear downward departure to a fully safe
+     * next node. All later nodes retain supportedPath's ordinary admission. */
+    private static boolean fractionalPathStart(ServerLevel level,Villager body,BlockPos first,BlockPos next){
+        double feet=body.getY(),drop=feet-next.getY();
+        int floor=(int)Math.floor(feet);
+        if(feet-floor<.01||feet-floor>.99||(first.getY()!=floor&&first.getY()!=floor+1)
+                ||drop<=0||drop>1||next.getY()>first.getY()||first.getY()-next.getY()>1
+                ||Math.abs(first.getX()-next.getX())>1||Math.abs(first.getZ()-next.getZ())>1
+                ||!CityLifeService.safeSpawn(level,next,body))return false;
+        var actual=body.getBoundingBox();
+        if(actual.maxX<=first.getX()||actual.minX>=first.getX()+1
+                ||actual.maxZ<=first.getZ()||actual.minZ>=first.getZ()+1)return false;
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return false;
+        var destination=Vec3.atBottomCenterOf(next);var delta=destination.subtract(body.position());
+        var centered=actual.move(first.getX()+.5-body.getX(),0,first.getZ()+.5-body.getZ());
+        var horizontal=actual.expandTowards(delta.x,0,delta.z);
+        var descent=actual.move(delta.x,0,delta.z).expandTowards(0,delta.y,0);
+        var area=horizontal.minmax(descent).minmax(centered);
+        for(int x=Math.floorDiv((int)Math.floor(area.minX),16);x<=Math.floorDiv((int)Math.floor(area.maxX),16);x++)
+            for(int z=Math.floorDiv((int)Math.floor(area.minZ),16);z<=Math.floorDiv((int)Math.floor(area.maxZ),16);z++)
+                if(!level.hasChunk(x,z))return false;
+        for(var space:List.of(actual,centered,horizontal,descent))
+            if(!level.noCollision(body,space)||level.containsAnyLiquid(space)
+                    ||!level.getEntities(body,space,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        return actualFootContact(level,body);
+    }
+    /** Read only the loaded collision tops beneath this actual small body.
+     * A stale native grounding flag cannot replace the missing surface. */
+    private static boolean actualFootContact(ServerLevel level,Villager body){
+        var actual=body.getBoundingBox();double feet=body.getY();
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return false;
+        int supportY=(int)Math.floor(feet-1.0e-7);
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)
+            if(!level.hasChunkAt(new BlockPos(x,supportY,z)))return false;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            var at=new BlockPos(x,supportY,z);
+            var shape=level.getBlockState(at).getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+            for(var local:shape.toAabbs()){
+                var contact=local.move(at);
+                if(Math.abs(contact.maxY-feet)<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                        &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ)return true;
+            }
+        }
+        return false;
+    }
+    static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
+        if(state==null||state.reconstructionCommit)return 0;int count=0;
+        for(var p:state.developments()){
+            if(p.commissioned||!p.supplier.equals(source.id()))continue;
+            var f=InfrastructureServer.facility(level,p.facility).orElse(null);if(f==null)continue;
+            var steps=DevelopmentBlueprint.steps(f);
+            if(!InfrastructureGeneration.developmentClear(level,f,steps,p.cursor,p.repairIndex))continue;
+            for(int i=p.cursor;i<steps.size();i++)if(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString().equals(item))count++;
+            if(p.repairIndex>=0&&!p.cargoReturn&&BuiltInRegistries.ITEM.getKey(steps.get(p.repairIndex).item()).toString().equals(item))count++;
+            if(p.cargoItem.equals(item))count-=p.cargoCount;
+        }
+        return Math.max(0,Math.min(64,count));
+    }
+    static long intakePrice(String item){return DevelopmentPolicy.price(item);}
+    public static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
+        var rows=new ArrayList<>(shopStatus(level,state,viewed));rows.addAll(CityHousingDemand.status(level,state,viewed));return List.copyOf(rows);
+    }
+    private static List<String> shopStatus(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
+        var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();
+        var target=plan.powerFacilities().stream().filter(f->f.municipalDevelopmentLot()&&f.kind()==FacilityKind.SHOP).findFirst().orElse(null);
+        if(target==null||!viewed.site().equals(target.site()))return List.of();
+        var p=state.development;
+        if(p==null)return List.of("Reserved shop expansion: "+realizedSales(state,target)+"/"+DevelopmentPolicy.SALES_THRESHOLD+" gold of completed local retail sales.",
+                "Funding, loaded clear land, an admitted nearby stop and spare electricity/water are required before construction.");
+        if(p.commissioned)return List.of("New shop commissioned after "+p.steps+" funded material placements: "+target.address()+".");
+        var rows=new ArrayList<String>();rows.add("Shop construction: "+p.cursor+"/"+p.steps+" placements; "+p.escrow+" gold committed.");
+        var current=DevelopmentBlueprint.steps(target);
+        boolean held=loaded(level,target)&&!InfrastructureGeneration.developmentClear(level,target,current,p.cursor,p.repairIndex);
+        if(p.cursor<p.steps||p.repairIndex>=0){var step=current.get(workIndex(p));rows.add((p.repairIndex>=0?"Repair of installed work: ":"Next material: ")+BuiltInRegistries.ITEM.getKey(step.item())+(held?"; inspection required before further supply.":"; funded intake at the public workshop."));}
+        if(held)
+            rows.add("Construction held: changed or partially destroyed cells require inspection; no replacement block is overwritten.");
+        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+(held?"; awaiting site inspection.":" via the existing route."):held?"Engineer awaiting site inspection before collecting more stock.":"Engineer collecting actual workshop stock.");
+        if(!spareUtilities(level,state,plan,target))rows.add("Construction paused: existing utilities cannot admit the new shop.");
+        return List.copyOf(rows);
+    }
+    private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
+}

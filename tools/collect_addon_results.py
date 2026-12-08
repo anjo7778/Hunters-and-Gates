@@ -335,7 +335,23 @@ def collect(root: Path) -> dict:
     except (OSError,ValueError,KeyError,TypeError) as error:
         result["family_coverage_without_society"]={"status":"fail","error":str(error)}
     files = unit + native + without_society
-    for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
+    for directory, pattern in [
+        ("logs", "*.log"), ("crash-reports", "*.txt"),
+        ("development-journey-evidence", "*.json"),
+        ("world/development-journey-evidence", "*.json"),
+        ("work-cargo-recovery-evidence", "*/*.json"),
+        ("work-cargo-retry-evidence", "*/*.json"),
+        ("water-container-readiness-evidence", "*.json"),
+        ("water-container-finance-evidence", "*.json"),
+        ("native-arrival-evidence", "*.json"),
+        ("municipal-journey-evidence", "*.json"),
+        ("housing-journey-evidence", "*.json"),
+        ("world/development-write-evidence", "*.json"),
+        ("world/development-custody-evidence", "*.json"),
+        ("world/development-inventory-evidence", "*.json"),
+        ("world/development-entry-delay-evidence", "*.json"),
+        ("world/copper-development-evidence", "*.json"),
+    ]:
         files.extend((build / "gametest-world" / directory).glob(pattern))
         files.extend((build / "gametest-without-society" / directory).glob(pattern))
     benchmarks = result["society_coverage"].get("monster_intelligence_benchmarks", {})

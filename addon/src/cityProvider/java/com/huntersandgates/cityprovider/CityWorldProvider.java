@@ -29,9 +29,29 @@ import net.neoforged.fml.common.Mod;
 /** Interoperability via the pinned public native API; no copied generator or competing ownership. */
 @Mod("huntersgates_city_provider")
 public final class CityWorldProvider implements CityGenerationProvider {
+    public interface PlanningAdapter {
+        Optional<com.huntersandgates.worldgen.provider.CityPlanningIntegration> forWorld(ServerLevel level);
+    }
+    public interface CreationAdapter{Optional<CityGenerationProvider.CreationSelection> forGenerator(ChunkGenerator generator);}
+    private static volatile CreationAdapter creationAdapter;
+    public static synchronized void installCreationAdapter(CreationAdapter adapter){
+        if(adapter==null||creationAdapter!=null)throw new IllegalStateException("Native city creation adapter cannot be replaced");
+        creationAdapter=adapter;
+    }
+    @Override public Optional<CityGenerationProvider.CreationSelection> creation(ChunkGenerator generator){
+        var adapter=creationAdapter;return adapter==null?Optional.empty():adapter.forGenerator(generator);
+    }
+    private static volatile PlanningAdapter planningAdapter;
+    public static synchronized void installPlanningAdapter(PlanningAdapter adapter){
+        if(adapter==null || planningAdapter!=null)throw new IllegalStateException("Native city planning adapter cannot be replaced");
+        planningAdapter=adapter;
+    }
+    @Override public Optional<com.huntersandgates.worldgen.provider.CityPlanningIntegration> planning(ServerLevel level){
+        var adapter=planningAdapter;return adapter==null?Optional.empty():adapter.forWorld(level);
+    }
     public CityWorldProvider(){CityGenerationProviders.register(this);}
     @Override public ResourceLocation id(){return ResourceLocation.fromNamespaceAndPath("huntersgates","cityworld");}
-    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+"/adapter-2-roads-2.0.0";}
+    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-5-architecture-3-roads-2.0.0":"/adapter-2-roads-2.0.0");}
     @Override public boolean supports(ServerLevel level){return level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator;}
     @Override public String configurationHash(ServerLevel level){
         if(!supports(level))throw new IllegalArgumentException("Not a CityWorld level");
@@ -50,7 +70,15 @@ public final class CityWorldProvider implements CityGenerationProvider {
         }
         encoded+="\nRoads=2.0.0; surface="+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY;
 
+        if(architectureEnabled())encoded+="\nArchitecture="+CityArchitectureIdentity.capture(level);
+        var facilities=CityWorldFacilityReservations.fingerprint(level);
+        if(facilities.isPresent())encoded+="\nNative facility sites="+facilities.orElseThrow();
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
+        if(planning(level).isPresent()){
+            var geometry=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElseThrow(()->new IllegalStateException("Native city policy was not installed"));
+            var terrain=com.huntersandgates.worldgen.WorldCityServer.terrainFor(level).orElseThrow();
+            encoded+="\nHG city policy="+planning(level).orElseThrow().policy()+"\nGeometry="+geometry.fingerprint()+"\nTerrain="+terrain.fingerprint();
+        }
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
@@ -129,6 +157,7 @@ public final class CityWorldProvider implements CityGenerationProvider {
         var frozen=Set.copyOf(extra);
         return state->state!=null&&((!parkingLot&&street.test(state))||frozen.contains(state.getBlock()));
     }
+    private static boolean architectureEnabled(){return net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");}
     @Override public Optional<Origin> countryOrigin(ServerLevel level){
         if(!supports(level))return Optional.empty();
         var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
@@ -139,7 +168,7 @@ public final class CityWorldProvider implements CityGenerationProvider {
         if(!generator.has("terrain_delegate"))return Optional.empty();
         var delegate=generator.getAsJsonObject("terrain_delegate");
         if(!delegate.has("type")||!delegate.get("type").getAsString().equals("tellus:earth"))return Optional.empty();
-        if(!generator.get("type").getAsString().equals("cityworld:hg_terrain"))
+        if(!java.util.Set.of("cityworld:hg_terrain","cityworld:hg_civilization").contains(generator.get("type").getAsString()))
             throw new IllegalArgumentException("Tellus city terrain requires the reviewed explicit terrain codec; no vanilla fallback is accepted");
         return Optional.of(delegate.getAsJsonObject("settings"));
     }
@@ -155,6 +184,9 @@ public final class CityWorldProvider implements CityGenerationProvider {
             int z=net.minecraft.util.Mth.floor(com.yucareux.tellus.worldgen.EarthProjection.latToBlockZ(lat,scale));
             return new Origin(x,z);
         }
+    }
+    @Override public FacilityAdmission reserveFacility(ServerLevel level,com.huntersandgates.worldgen.provider.CityFacilityReservation reservation){
+        return CityWorldFacilityReservations.reserve(level,reservation);
     }
     @Override public Optional<Lot> peekLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return Optional.empty();

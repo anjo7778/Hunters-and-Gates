@@ -18,6 +18,13 @@ public abstract class MinecraftServerCityCleanupMixin {
         CityGenerationCoordinator.pollDrainingTasks((MinecraftServer) (Object) this);
     }
 
+    @Inject(method = "stopServer", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/server/MinecraftServer;waitUntilNextTick()V"), require = 1, allow = 1)
+    private void huntersgates$pollObservedNativeShutdownTasks(CallbackInfo callback) {
+        // This call site also covers native overrides of waitUntilNextTick.
+        CityGenerationCoordinator.pollObservedNativeShutdownTasks((MinecraftServer) (Object) this);
+    }
+
     @Inject(method = "stopServer", at = @At("RETURN"), require = 1, allow = 1)
     private void huntersgates$afterSuccessfulDrain(CallbackInfo callback) {
         CityGenerationShutdown.afterSuccessfulStop((MinecraftServer) (Object) this);

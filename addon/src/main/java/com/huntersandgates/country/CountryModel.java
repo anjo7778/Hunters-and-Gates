@@ -99,7 +99,7 @@ public final class CountryModel {
                 int cx = x + size / 2 + CITY_OFFSETS[c][0] * (size / 3) + random.nextInt(jitter * 2 + 1) - jitter;
                 int cz = z + size / 2 + CITY_OFFSETS[c][1] * (size / 3) + random.nextInt(jitter * 2 + 1) - jitter;
                 cities.add(new City(c, c == 0 ? name + " City" : name + " " + List.of("Northport", "Eastmere", "Stoneford", "Westhaven", "Greenbank", "Southgate", "Highfield", "Riverfall").get(c - 1),
-                        cx, cz, c == 0 ? 96 : 64, c == 0));
+                        cx, cz, config.cityRadius(c==0), c == 0));
             }
             String government = List.of("Civic Assembly", "Federal Council", "Parliamentary Council").get(random.nextInt(3));
             countries.add(new Country(i, name, government, name + " Hunter Association", bounds, cities, Policy.defaults()));

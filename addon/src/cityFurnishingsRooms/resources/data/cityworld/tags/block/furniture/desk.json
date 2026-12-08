@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfurnitures:oak_desk",
+    "mcwfurnitures:dark_oak_desk",
+    "mcwfurnitures:oak_modern_desk",
+    "mcwfurnitures:dark_oak_modern_desk"
+  ]
+}

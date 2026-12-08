@@ -35,6 +35,7 @@ public final class CountryScreen extends Screen {
     private final Screen parent;
     private final Consumer<CountryConfig> creationCommit;
     private final Consumer<Boolean> creationCitiesCommit;
+    private final String selectedCityGenerator;
     private CountryConfig baselineConfig;
     private CountryConfig draftConfig;
     private boolean baselinePhysicalCities;
@@ -82,12 +83,17 @@ public final class CountryScreen extends Screen {
 
     private CountryScreen(Screen parent, CountryConfig config, Consumer<CountryConfig> commit,
                           boolean physicalCities, Consumer<Boolean> citiesCommit) {
+        this(parent,config,commit,physicalCities,citiesCommit,null);
+    }
+    private CountryScreen(Screen parent,CountryConfig config,Consumer<CountryConfig> commit,
+                          boolean physicalCities,Consumer<Boolean> citiesCommit,String generator) {
         super(Component.literal("Countries"));
         this.parent = parent;
         this.creationCommit = commit;
+        this.selectedCityGenerator=generator;
         this.creationCitiesCommit = commit != null && citiesCommit != null && LostCitiesIntegration.available() ? citiesCommit : null;
         this.baselineConfig = this.draftConfig = config;
-        this.baselinePhysicalCities = this.draftPhysicalCities = creationCitiesCommit != null && physicalCities;
+        this.baselinePhysicalCities = this.draftPhysicalCities = selectedCityGenerator!=null || creationCitiesCommit != null && physicalCities;
         if (commit != null) {
             resetCreationInputs();
             resultStatus = "draft";
@@ -104,11 +110,16 @@ public final class CountryScreen extends Screen {
         return new CountryScreen(parent, config, commit, physicalCities, citiesCommit);
     }
 
+    public static CountryScreen forSelectedGenerator(Screen parent,CountryConfig config,Consumer<CountryConfig> commit,String description){
+        return new CountryScreen(parent,config,commit,true,null,description);
+    }
+
     // Read-only observations for the rendered native-widget fixture.
     public boolean isCreationDraft() { return creationCommit != null; }
     public CountryConfig configDraft() { return draftConfig; }
     public boolean physicalCitiesDraft() { return draftPhysicalCities; }
-    public boolean physicalCitiesAvailable() { return creationCitiesCommit != null; }
+    public boolean physicalCitiesAvailable() { return selectedCityGenerator!=null || creationCitiesCommit != null; }
+    public boolean physicalCitiesEditable(){return creationCitiesCommit!=null;}
     public Snapshot snapshot() { return snapshot; }
     public boolean pending() { return pending; }
     public String resultStatus() { return resultStatus; }
@@ -552,6 +563,7 @@ public final class CountryScreen extends Screen {
         list.row(new NumberRow("Regional city sites per country", "cities", 0, 8,
                 "Each country also has one capital. Choose 0–8 additional planned sites."));
         list.row(new PhysicalCitiesRow());
+        if(draftConfig.settlementLayout().modern())list.row(new SettlementSizeRow());
         list.row(new InfoRow("City sites and buildings", physicalCitiesAvailable()
                 ? "New cities use nearby suitable land. Sites without a suitable location keep their country records but remain unbuilt."
                 : "Country boundaries and city sites remain available. This setup does not include physical city generation."));
@@ -629,7 +641,7 @@ public final class CountryScreen extends Screen {
         creationInputs.put(key, value);
         try {
             draftConfig = new CountryConfig(Integer.parseInt(creationInputs.get("count")),
-                    Integer.parseInt(creationInputs.get("size")), Integer.parseInt(creationInputs.get("cities")), draftConfig.originX(), draftConfig.originZ());
+                    Integer.parseInt(creationInputs.get("size")), Integer.parseInt(creationInputs.get("cities")), draftConfig.originX(), draftConfig.originZ(),draftConfig.settlementLayout());
             creationValid = true;
         } catch (IllegalArgumentException invalid) { creationValid = false; }
         updateButtons();
@@ -745,19 +757,32 @@ public final class CountryScreen extends Screen {
         @Override String detail() { return information; }
     }
 
+    private final class SettlementSizeRow extends Row {
+        SettlementSizeRow(){
+            super("Settlement size");
+            button("City size: "+draftConfig.settlementLayout().label(),"Choose the physical footprint of new native cities and towns.",()->{
+                draftConfig=draftConfig.withLayout(draftConfig.settlementLayout().nextModern());
+                resultStatus="draft";message="Use for this world applies the chosen settlement sizes.";rebuildPreservingScroll();
+            },true);
+        }
+        @Override String detail(){return "Capital radius: "+draftConfig.cityRadius(true)+" blocks; other cities: "+draftConfig.cityRadius(false)+". Sizes fit country dimensions and site count.";}
+    }
     private final class PhysicalCitiesRow extends Row {
         PhysicalCitiesRow() {
             super("Physical cities");
-            button("Physical cities: " + (draftPhysicalCities ? "On" : "Off"), physicalCitiesAvailable()
+            button("Physical cities: " + (draftPhysicalCities ? "On" : "Off"), selectedCityGenerator!=null
+                    ? "Supplied by the selected world type. Change the world type to choose a different generator."
+                    : physicalCitiesAvailable()
                     ? "Build modern cities at the planned sites in this new world. Apply your choices with Use for this world."
                     : "Physical city generation is unavailable in this setup.", () -> {
                 draftPhysicalCities = !draftPhysicalCities;
                 resultStatus = "draft";
                 message = "Use for this world applies your country and city choices.";
                 rebuildPreservingScroll();
-            }, physicalCitiesAvailable());
+            }, physicalCitiesEditable());
         }
         @Override String detail() {
+            if(selectedCityGenerator!=null)return "Selected world type: "+selectedCityGenerator;
             return physicalCitiesAvailable() ? "Build modern cities at the planned sites. New worlds only."
                     : "Physical city generation is unavailable in this setup.";
         }

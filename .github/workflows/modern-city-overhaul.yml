@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   workflow_call:
   push:
-    branches: [feature/modern-city-overhaul]
+    branches: [feature/modern-city-overhaul, feature/modern-city-gameplay-completion-20261206, checkpoint/citylife-direct-work-intent-20261207]
 
 permissions:
   contents: read
@@ -89,6 +89,8 @@ jobs:
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
           python tools/fetch_city_provider_dependencies.py
+      - name: Verify original architecture is reproducible
+        run: python tools/build_city_architecture.py --check
       - name: Run Python regressions
         if: matrix.society == 'present'
         run: python -m unittest discover -s tests
@@ -107,6 +109,32 @@ jobs:
           WORLD=addon/build/gametest-world
           if [ "${{ matrix.society }}" = absent ]; then WORLD=addon/build/gametest-without-society; fi
           python tools/verify_roads_native.py "$WORLD" --source "$GITHUB_SHA"
+      - name: Verify actual original buildings and native upstairs navigation
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture
+      - name: Walk from actual native asphalt through original doors to upper homes
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityArchitectureStreetProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture-street :runCityProviderNative
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access
+      - name: Reserve native facility space and reopen its real saved world
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFacilityProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=facilities :runCityProviderNative
+          python ../tools/verify_city_facility_native.py build/city-provider-native-facilities/city-facility-native-result.json --source "$GITHUB_SHA" --native-sites build/city-provider-native-facilities/world/data/cityworld_sites.json
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFacilityProof=true -PcityFacilityReopen=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=facilities :runCityProviderNative
+          python ../tools/verify_city_facility_native.py build/city-provider-native-facilities/city-facility-reopen-result.json --source "$GITHUB_SHA" --native-sites build/city-provider-native-facilities/world/data/cityworld_sites.json --reopen
       - name: Preserve exact native reports, including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -116,18 +144,57 @@ jobs:
             addon/build/test-results/
             addon/build/city-provider-native/city-provider-native-result.json
             addon/build/city-provider-native/logs/
+            addon/build/city-provider-native-architecture/city-provider-native-result.json
+            addon/build/city-provider-native-architecture/logs/
+            addon/build/city-provider-native-architecture-street/city-provider-native-result.json
+            addon/build/city-provider-native-architecture-street/logs/
+            addon/build/city-provider-native-facilities/city-facility-native-result.json
+            addon/build/city-provider-native-facilities/city-facility-reopen-result.json
+            addon/build/city-provider-native-facilities/world/data/cityworld_sites.json
+            addon/build/city-provider-native-facilities/logs/
             addon/build/gametest-world/logs/
             addon/build/gametest-world/*results*.xml
             addon/build/gametest-world/road-evidence/
+            addon/build/gametest-world/municipal-journey-evidence/
+            addon/build/gametest-world/development-journey-evidence/
+            addon/build/gametest-world/world/development-journey-evidence/
+            addon/build/gametest-world/work-cargo-recovery-evidence/
+            addon/build/gametest-world/work-cargo-retry-evidence/
+            addon/build/gametest-world/water-container-readiness-evidence/
+            addon/build/gametest-world/water-container-finance-evidence/
+            addon/build/gametest-world/native-arrival-evidence/
+            addon/build/gametest-world/housing-journey-evidence/
+            addon/build/gametest-world/world/housing-journey-evidence/
+            addon/build/gametest-world/world/development-write-evidence/
+            addon/build/gametest-world/world/development-custody-evidence/
+            addon/build/gametest-world/world/development-inventory-evidence/
+            addon/build/gametest-world/world/development-entry-delay-evidence/
+            addon/build/gametest-world/world/copper-development-evidence/
             addon/build/gametest-without-society/logs/
             addon/build/gametest-without-society/*results*.xml
             addon/build/gametest-without-society/road-evidence/
           retention-days: 14
   rendered-preview:
+    name: rendered-preview (${{ matrix.variant == 'baseline' && matrix.seed || format('{0}-market', matrix.seed) }})
     strategy:
       fail-fast: false
       matrix:
-        seed: [9, 24]
+        include:
+          - seed: 9
+            variant: baseline
+            architecture: false
+            schematic: ''
+            artifact_suffix: ''
+          - seed: 24
+            variant: baseline
+            architecture: false
+            schematic: ''
+            artifact_suffix: ''
+          - seed: 9
+            variant: market-close-views
+            architecture: true
+            schematic: hg_market_lane_homes_01
+            artifact_suffix: -market-close-views
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -147,14 +214,21 @@ jobs:
           python tools/fetch_city_provider_dependencies.py
       - name: Generate actual finite cities and capture native interiors
         working-directory: addon
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
+        env:
+          JAVA_TOOL_OPTIONS: -Dhuntersgates.cityPreviewSchematic=${{ matrix.schematic }}
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=${{ matrix.architecture }} -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
       - name: Independently reject missing, failed or stale preview evidence
-        run: python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla
+        env:
+          EXPECT_ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          EXTRA=()
+          if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture); fi
+          python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla "${EXTRA[@]}"
       - name: Preserve native screenshots and failure diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: city-provider-preview-${{ matrix.seed }}-${{ github.sha }}
+          name: city-provider-preview-${{ matrix.seed }}${{ matrix.artifact_suffix }}-${{ github.sha }}
           path: |
             addon/build/city-provider-preview/provider-evidence/
             addon/build/city-provider-preview/logs/
@@ -210,12 +284,16 @@ jobs:
           path: |
             docs/modern-city-overhaul/vendor/cityworld/
             work/vendor-build/cityworld-ci/hg-terrain-build.json
-            work/vendor-build/cityworld-ci/hg-terrain-build.log
+            work/vendor-build/cityworld-ci/hg-terrain-build*.log
             addon/build/city-terrain-native/city-terrain-native-result.json
             addon/build/city-terrain-native/logs/
             addon/build/city-terrain-native/crash-reports/
           retention-days: 14
   combined-terrain-rendered:
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [false, true]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -254,22 +332,367 @@ jobs:
           PY
       - name: Capture actual combined cities, geographic terrain and native rejoin
         working-directory: addon
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true "-PcityTerrainJar=${{ steps.terrain.outputs.jar }}" "-PcityTerrainSha256=${{ steps.terrain.outputs.sha256 }}" -PcityPreviewTerrain=true :runCityProviderPreview
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true "-PcityTerrainJar=${{ steps.terrain.outputs.jar }}" "-PcityTerrainSha256=${{ steps.terrain.outputs.sha256 }}" -PcityPreviewTerrain=true -PcityArchitecture=${{ matrix.architecture }} :runCityProviderPreview
       - name: Verify all four actual frames and saved-world geography
         run: |
-          python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus
+          ARCHITECTURE=
+          if [ "${{ matrix.architecture }}" = true ]; then ARCHITECTURE=--architecture; fi
+          python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus $ARCHITECTURE
           python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-tellus-dev-export --source "$GITHUB_SHA" --seed 9
       - name: Preserve original source identities and native evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: combined-terrain-rendered-${{ github.sha }}
+          name: combined-terrain-rendered-${{ matrix.architecture }}-${{ github.sha }}
           path: |
             docs/modern-city-overhaul/vendor/cityworld/
             work/vendor-build/cityworld-ci/hg-terrain-build.json
-            work/vendor-build/cityworld-ci/hg-terrain-build.log
+            work/vendor-build/cityworld-ci/hg-terrain-build*.log
             addon/build/city-provider-preview/provider-evidence/
             addon/build/city-provider-preview/logs/
             addon/build/city-provider-preview/crash-reports/
             addon/build/city-tellus-dev-export/
+          retention-days: 14
+
+  native-country-sites:
+    strategy:
+      fail-fast: false
+      matrix:
+        society: [present, absent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Sablednah/CityWorld-ReForged
+          ref: 96353dc12247ed15cefcc4385f59e9b03e29149c
+          path: work/vendor-research/cityworld
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify original pack and terrain dependency inputs
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Reconstruct complete separately licensed native source and build
+        shell: bash
+        run: |
+          python tools/build_cityworld_terrain.py --profile civilization --checkout work/vendor-research/cityworld --output work/vendor-build/native-country-sites --tellus addon/.runtime-libs/Tellus-neoforge-1.21.1-0.8.4.jar --build
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path('work/vendor-build/native-country-sites/hg-terrain-build.json').read_text())
+          assert data['status']=='BUILT_NOT_GAMEPLAY_VERIFIED'
+          with open(os.environ['GITHUB_ENV'],'a') as env:
+              env.write('CITY_NATIVE_JAR='+data['jar']+'\nCITY_NATIVE_SHA='+data['jar_sha256']+'\n')
+          PY
+      - name: Generate actual country-aligned native city and reopen its saved world
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :test :runCityProviderNative
+          python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-native-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityCivilizationReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :runCityProviderNative
+          python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-reopen-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA" --reopen
+      - name: Preserve original source, saved-owner and native failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-country-sites-${{ matrix.society }}-${{ github.sha }}
+          path: |
+            docs/modern-city-overhaul/vendor/cityworld-civilization/
+            work/vendor-build/native-country-sites/hg-terrain-build.json
+            work/vendor-build/native-country-sites/hg-terrain-build*.log
+            addon/build/test-results/
+            addon/build/city-provider-native-country-sites/*result.json
+            addon/build/city-provider-native-country-sites/logs/
+            addon/build/city-provider-native-country-sites/crash-reports/
+            addon/build/city-provider-native-country-sites/world/level.dat
+            addon/build/city-provider-native-country-sites/world/data/huntersgates_physical_cities.dat
+            addon/build/city-provider-native-country-sites/world/data/huntersgates_city_provider.dat
+            addon/build/city-provider-native-country-sites/world/data/huntersgates_countries.dat
+          retention-days: 14
+
+  native-construction:
+    needs: native-country-sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Sablednah/CityWorld-ReForged
+          ref: 96353dc12247ed15cefcc4385f59e9b03e29149c
+          path: work/vendor-research/cityworld
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch exact original dependency inputs
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Reconstruct complete native construction source
+        shell: bash
+        run: |
+          python tools/build_cityworld_terrain.py --profile construction --checkout work/vendor-research/cityworld --output work/vendor-build/native-construction --tellus addon/.runtime-libs/Tellus-neoforge-1.21.1-0.8.4.jar --build
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads(Path('work/vendor-build/native-construction/hg-terrain-build.json').read_text())
+          assert d['status']=='BUILT_NOT_GAMEPLAY_VERIFIED'
+          with open(os.environ['GITHUB_ENV'],'a') as env:env.write('CITY_NATIVE_JAR='+d['jar']+'\nCITY_NATIVE_SHA='+d['jar_sha256']+'\n')
+          PY
+      - name: Compile optional absence without creating a substitute native world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true :compileCityProviderJava :compileGameTestJava :compileClientTestJava :verifyGameTestRuntimeIsolation
+      - name: Build a real native facility and independently verify final saved owners
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :test :compileClientTestJava :runCityProviderNative
+          python ../tools/verify_city_construction_native.py build/city-provider-native-construction/city-construction-native-result.json --world build/city-provider-native-construction/world --source "$GITHUB_SHA"
+          python ../tools/verify_city_development_reservation.py build/city-provider-native-construction/city-construction-native-result.json --source "$GITHUB_SHA"
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path('build/city-provider-native-construction');out=Path('../work/evidence/native-construction-fresh');(out/'world/data').mkdir(parents=True)
+          shutil.copy2(source/'city-construction-native-result.json',out/'city-construction-native-result.json');shutil.copy2(source/'world/level.dat',out/'world/level.dat')
+          for p in (source/'world/data').glob('huntersgates_*.dat'):shutil.copy2(p,out/'world/data'/p.name)
+          (out/'EVIDENCE_ONLY.txt').write_text('Saved-byte evidence export only; never used as a native fixture world.\n')
+          PY
+      - name: Reopen the exact same saved construction world in a new server process
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :runCityProviderNative
+          python ../tools/verify_city_construction_native.py build/city-provider-native-construction/city-construction-reopen-result.json --world build/city-provider-native-construction/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-construction-fresh/city-construction-native-result.json
+          python ../tools/verify_city_development_reservation.py build/city-provider-native-construction/city-construction-reopen-result.json --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-construction-fresh/city-construction-native-result.json
+      - name: Drive a real bus and the same NPC over normally generated roads
+        working-directory: addon
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,os
+          root=Path.cwd().resolve();source=(root/'build/city-provider-native-construction/tellus/cache').resolve()
+          target=root/'build/city-provider-native-construction-traffic/tellus/cache'
+          assert source.is_dir() and source.is_relative_to(root/'build') and not target.exists()
+          target.parent.mkdir(parents=True);os.symlink(source,target,target_is_directory=True)
+          Path('../work/evidence/native-traffic-public-cache.json').write_text(json.dumps({'native_public_cache':str(source),'fresh_independent_world':True,'world_or_saved_owner_data_copied':False,'cold_performance_claim':False},indent=2)+'\n')
+          PY
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
+          python ../tools/verify_city_construction_native.py build/city-provider-native-construction-traffic/city-construction-native-result.json --world build/city-provider-native-construction-traffic/world --source "$GITHUB_SHA" --traffic
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path('build/city-provider-native-construction-traffic');out=Path('../work/evidence/native-traffic-fresh');(out/'world/data').mkdir(parents=True)
+          shutil.copy2(source/'city-construction-native-result.json',out/'city-construction-native-result.json');shutil.copy2(source/'world/level.dat',out/'world/level.dat')
+          for p in (source/'world/data').glob('huntersgates_*.dat'):shutil.copy2(p,out/'world/data'/p.name)
+          for p in Path('build/moddev').glob('cityProviderNative*.txt'):shutil.copy2(p,out/p.name)
+          (out/'EVIDENCE_ONLY.txt').write_text('Original saved-byte and runtime-input evidence; never used as a replacement native world.\n')
+          PY
+      - name: Repeat the native drive after real save and new-server reopen
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
+          python ../tools/verify_city_construction_native.py build/city-provider-native-construction-traffic/city-construction-reopen-result.json --world build/city-provider-native-construction-traffic/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-traffic-fresh/city-construction-native-result.json --traffic
+          mkdir -p ../work/evidence/native-traffic-reopen-runtime-inputs
+          cp build/moddev/cityProviderNative*.txt ../work/evidence/native-traffic-reopen-runtime-inputs/
+      - name: Exercise actual creation Apply and capture native construction cities
+        working-directory: addon
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityPreviewTerrain=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-rendered :runCityProviderPreview
+      - name: Independently verify all five native creation and city frames
+        run: python tools/verify_city_provider_preview.py addon/build/city-provider-preview-construction-rendered/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus --civilization
+      - name: Preserve native construction source and actual successful or failed evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-construction-${{ github.sha }}
+          path: |
+            docs/modern-city-overhaul/vendor/cityworld-construction/
+            work/vendor-build/native-construction/hg-terrain-build.json
+            work/vendor-build/native-construction/hg-terrain-build*.log
+            work/evidence/native-construction-fresh/
+            work/evidence/native-traffic-fresh/
+            work/evidence/native-traffic-reopen-runtime-inputs/
+            work/evidence/native-traffic-public-cache.json
+            addon/build/city-provider-native-construction-traffic/*result.json
+            addon/build/city-provider-native-construction-traffic/logs/
+            addon/build/city-provider-native-construction-traffic/crash-reports/
+            addon/build/city-provider-native-construction-traffic/world/level.dat
+            addon/build/city-provider-native-construction-traffic/world/data/huntersgates_*.dat
+            addon/build/city-provider-native-construction-traffic/world/entities/
+            addon/build/moddev/cityProviderNative*Args.txt
+            addon/build/moddev/cityProviderNative*Classpath.txt
+            addon/build/test-results/
+            addon/build/city-provider-native-construction/*result.json
+            addon/build/city-provider-native-construction/logs/
+            addon/build/city-provider-native-construction/crash-reports/
+            addon/build/city-provider-native-construction/world/level.dat
+            addon/build/city-provider-native-construction/world/data/huntersgates_*.dat
+            addon/build/city-provider-preview-construction-rendered/provider-evidence/
+            addon/build/city-provider-preview-construction-rendered/logs/
+            addon/build/city-provider-preview-construction-rendered/crash-reports/
+          retention-days: 14
+
+
+  native-furnishings:
+    strategy:
+      fail-fast: false
+      matrix:
+        society: [present, absent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify the original optional furniture and pack bytes
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py --furnishings
+          python tools/build_city_architecture.py --check
+      - name: Use actual native storage and seating, then reopen the same world
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          for PALETTE in original neutral_1 neutral_2; do
+            MANIFEST=src/cityFurnishingsNeutral/resources/data/huntersgates_city_architecture/furniture-palette.json
+            if [ "$PALETTE" = neutral_2 ]; then MANIFEST=src/cityFurnishingsRooms/resources/data/huntersgates_city_architecture/furniture-palette.json; fi
+            RUN=furniture-$PALETTE
+            BASE=build/city-provider-native-$RUN
+            ARGS=(--no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFurnishings=true -PcityFurnishingsPalette=$PALETTE -PcityFurnishingsProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=$RUN)
+            ./gradlew "${ARGS[@]}" :runCityProviderNative
+            python ../tools/verify_city_furniture_native.py "$BASE/city-furniture-native-result.json" --source "$GITHUB_SHA"
+            ./gradlew "${ARGS[@]}" -PcityFurnishingsReopen=true :runCityProviderNative
+            python ../tools/verify_city_furniture_native.py "$BASE/city-furniture-reopen-result.json" --source "$GITHUB_SHA" --reopen --original "$BASE/city-furniture-native-result.json"
+            for MODE in native reopen; do
+              python ../tools/verify_city_furniture_palette.py "$BASE/city-furniture-$MODE-result.json" --source "$GITHUB_SHA" --palette "$PALETTE" --manifest "$MANIFEST"
+            done
+          done
+          # Real reopen of the original world after building/loading the neutral profile.
+          # Resource selection must not leak across the three explicit profiles.
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFurnishings=true -PcityFurnishingsPalette=original -PcityFurnishingsProof=true -PcityFurnishingsReopen=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=furniture-original :runCityProviderNative
+          python ../tools/verify_city_furniture_native.py build/city-provider-native-furniture-original/city-furniture-reopen-result.json --source "$GITHUB_SHA" --reopen --original build/city-provider-native-furniture-original/city-furniture-native-result.json
+          python ../tools/verify_city_furniture_palette.py build/city-provider-native-furniture-original/city-furniture-reopen-result.json --source "$GITHUB_SHA" --palette original --manifest src/cityFurnishingsNeutral/resources/data/huntersgates_city_architecture/furniture-palette.json
+      # No new world, runtime-file or dependency artifact upload is selected.
+      # Local source-bound evidence remains separate from these CI checks.
+
+  native-development-absence:
+    needs: native-country-sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Sablednah/CityWorld-ReForged
+          ref: 96353dc12247ed15cefcc4385f59e9b03e29149c
+          path: work/vendor-research/cityworld
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch unchanged original provider dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Build the exact reviewed construction source
+        shell: bash
+        run: |
+          python tools/build_cityworld_terrain.py --profile construction --checkout work/vendor-research/cityworld --output work/vendor-build/development-absence --tellus addon/.runtime-libs/Tellus-neoforge-1.21.1-0.8.4.jar --build
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          data=json.loads(Path('work/vendor-build/development-absence/hg-terrain-build.json').read_text())
+          assert data['status']=='BUILT_NOT_GAMEPLAY_VERIFIED'
+          with open(os.environ['GITHUB_ENV'],'a') as env:
+              env.write('CITY_NATIVE_JAR='+data['jar']+'\nCITY_NATIVE_SHA='+data['jar_sha256']+'\n')
+          PY
+      - name: Execute the two unchanged detached development capability GameTests
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityDevelopmentCompatibilityProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-compatibility -PgameTestFilter='(freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations|dependencyChangesPreserveSavedDevelopmentAndStructuralPolicies)$' :test :compileCityProviderJava :compileGameTestJava :verifyGameTestRuntimeIsolation :runGameTestServer
+          python ../tools/verify_city_development_compatibility.py components build/gametest-development-compatibility/gametest-results.xml --source "$GITHUB_SHA" --receipt build/gametest-development-compatibility/component-proof.json
+      - name: Generate real nonphysical native cities with Society absent
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityDevelopmentCompatibilityProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-compatibility :runCityProviderNative
+          python ../tools/verify_city_development_compatibility.py native build/city-provider-native-development-compatibility/city-development-compatibility-native-result.json --world build/city-provider-native-development-compatibility/world --source "$GITHUB_SHA" --native-sha "$CITY_NATIVE_SHA" --components-xml build/gametest-development-compatibility/gametest-results.xml --receipt build/city-provider-native-development-compatibility/city-development-compatibility-native-proof.json
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path('build/city-provider-native-development-compatibility')
+          out=Path('../work/evidence/development-absence-fresh');(out/'world/data').mkdir(parents=True)
+          shutil.copy2(source/'city-development-compatibility-native-result.json',out/'city-development-compatibility-native-result.json')
+          shutil.copy2(source/'city-development-compatibility-native-proof.json',out/'city-development-compatibility-native-proof.json')
+          shutil.copy2(source/'world/level.dat',out/'world/level.dat')
+          for path in (source/'world/data').glob('huntersgates_*.dat'):shutil.copy2(path,out/'world/data'/path.name)
+          (out/'EVIDENCE_ONLY.txt').write_text('Saved-byte evidence export only; never used as a native fixture world.\n')
+          PY
+      - name: Reopen the same nonphysical city world in a new native server JVM
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityDevelopmentCompatibilityProof=true -PcityDevelopmentCompatibilityReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=development-compatibility :runCityProviderNative
+          python ../tools/verify_city_development_compatibility.py native build/city-provider-native-development-compatibility/city-development-compatibility-reopen-result.json --world build/city-provider-native-development-compatibility/world --source "$GITHUB_SHA" --native-sha "$CITY_NATIVE_SHA" --components-xml build/gametest-development-compatibility/gametest-results.xml --reopen --original ../work/evidence/development-absence-fresh/city-development-compatibility-native-result.json --receipt build/city-provider-native-development-compatibility/city-development-compatibility-reopen-proof.json
+      - name: Preserve original optional-absence results and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-development-absence-${{ github.sha }}
+          path: |
+            work/vendor-build/development-absence/hg-terrain-build*.json
+            work/vendor-build/development-absence/hg-terrain-build*.log
+            work/vendor-build/development-absence/build/libs/*.jar
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/terrain.patch
+            addon/modern-city-dependencies.lock.json
+            work/evidence/development-absence-fresh/
+            addon/build/test-results/
+            addon/build/gametest-development-compatibility/gametest-results*.xml
+            addon/build/gametest-development-compatibility/component-proof.json
+            addon/build/gametest-development-compatibility/logs/
+            addon/build/gametest-development-compatibility/crash-reports/
+            addon/build/city-provider-native-development-compatibility/*result.json
+            addon/build/city-provider-native-development-compatibility/*proof.json
+            addon/build/city-provider-native-development-compatibility/logs/
+            addon/build/city-provider-native-development-compatibility/crash-reports/
+            addon/build/city-provider-native-development-compatibility/world/level.dat
+            addon/build/city-provider-native-development-compatibility/world/data/huntersgates_*.dat*
           retention-days: 14

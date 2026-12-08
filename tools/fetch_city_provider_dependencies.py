@@ -41,9 +41,15 @@ def fetch(pin: dict, target: Path) -> None:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--furnishings", action="store_true", help="Also fetch the explicitly selected experimental native furniture dependency")
     args = parser.parse_args()
     lock = json.loads((ROOT/"addon/modern-city-dependencies.lock.json").read_text())
-    for pin in lock["mods"]:
+    pins=list(lock["mods"])
+    if args.furnishings:
+        extra=json.loads((ROOT/"addon/modern-city-furnishings.lock.json").read_text())
+        if extra.get("schema")!=1 or extra.get("minecraft")!=lock["minecraft"] or extra.get("neoforge")!=lock["neoforge"]:raise ValueError("Incompatible experimental furniture lock")
+        pins+=extra["mods"]
+    for pin in pins:
         path = ROOT/"addon/.runtime-libs"/pin["filename"]
         if not args.verify_only:
             fetch(pin, path)

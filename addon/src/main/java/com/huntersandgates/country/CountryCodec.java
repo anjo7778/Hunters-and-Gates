@@ -26,6 +26,9 @@ public final class CountryCodec {
                 config.addProperty("originX",0);config.addProperty("originZ",0);
             }
             ints(config,"originX","originZ");
+            // Schema-one saves predate native settlement sizes. Explicit malformed choices never become legacy.
+            if(!config.has("settlementLayout"))config.addProperty("settlementLayout","LEGACY");
+            strings(config,"settlementLayout");
             for (var raw : array(root, "countries", 32)) {
                 var country = raw.getAsJsonObject(); ints(country, "id"); strings(country, "name", "government", "association");
                 ints(object(country, "bounds"), "minX", "minZ", "maxX", "maxZ");

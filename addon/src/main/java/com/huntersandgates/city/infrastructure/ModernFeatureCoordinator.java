@@ -84,7 +84,7 @@ public final class ModernFeatureCoordinator {
             ProcessorHandle<ChunkTaskPriorityQueueSorter.Message<Runnable>> worldgen){
         this.level=level;this.main=main;this.worldgen=worldgen;
         source=(CityGenerationCoordinator.ChunkSourceAccess)level.getChunkSource();
-        cities=WorldCityServer.coordinatedDomainsFor(level).orElseThrow();
+        cities=WorldCityServer.featureDomainsFor(level).orElseThrow();
     }
 
     /** Runs before the original CARVERS future is published to any native writer,
@@ -125,7 +125,7 @@ public final class ModernFeatureCoordinator {
         var prior=SESSIONS.get(level);
         if(prior!=null&&prior.stopped)return CompletableFuture.failedFuture(new ShutdownCancellation());
         if(prior==null&&!ModernWorldServer.usesCanonicalFeatures(level))return original.get();
-        var domains=prior==null?WorldCityServer.coordinatedDomainsFor(level).orElseThrow():prior.cities;
+        var domains=prior==null?WorldCityServer.featureDomainsFor(level).orElseThrow():prior.cities;
         var p=holder.getPos();
         if(domains.stream().anyMatch(d->d.writes(p.x,p.z)))return original.get();
         // Existing FEATURES are native loading work. Rejoining does not execute
@@ -290,6 +290,10 @@ public final class ModernFeatureCoordinator {
     public static void retainDrainingTickets(ServerLevel level){
         var c=SESSIONS.get(level);if(c==null||c.stopped)return;c.requireMain();c.draining=true;
         for(var t:c.tickets.values())c.add(t);c.publish();
+    }
+    /** Read-only ownership query for the separate native shutdown retry fallback. */
+    public static boolean ownsShutdownDrain(ServerLevel level){
+        var c=SESSIONS.get(level);return c!=null&&c.draining&&!c.stopped;
     }
     public static BooleanSupplier limitUnloadPass(ServerLevel level,BooleanSupplier nativeBudget){
         var c=SESSIONS.get(level);if(c==null||!c.draining||c.stopped)return nativeBudget;c.requireMain();

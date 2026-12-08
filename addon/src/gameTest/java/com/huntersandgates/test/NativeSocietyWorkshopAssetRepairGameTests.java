@@ -113,7 +113,7 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             var stones=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
             for(var cell:stones)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
             for(var cell:stones.subList(0,3))f.level.setBlock(cell,Blocks.STONE.defaultBlockState(),18);
-            f.level.setBlock(iron.getFirst(),Blocks.IRON_ORE.defaultBlockState(),18);
+            f.level.setBlock(iron.get(1),Blocks.IRON_ORE.defaultBlockState(),18);
             stock.setItem(0,new ItemStack(Items.COBBLESTONE,5));stock.setItem(1,new ItemStack(Items.IRON_INGOT,2));
             stock.setItem(2,new ItemStack(Items.STICK,2));
             var worn=new ItemStack(Items.IRON_PICKAXE);worn.setDamageValue(worn.getMaxDamage()-2);stock.setItem(3,worn.copy());
@@ -141,13 +141,13 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             h.assertTrue(task.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.FURNACE)==null,
                     "An adequate existing later-slot tool makes upstream extraction unnecessary");
             stock.setItem(4,ItemStack.EMPTY);
-            CityReconstruction.observe(f.level,List.of(iron.getFirst(),coal.getFirst()));
+            CityReconstruction.observe(f.level,List.of(iron.get(1),coal.getFirst()));
             h.assertTrue(f.state.repairs().size()==1&&!job.complete(),"Finite ore cells cannot become free repair stock");
             attendRegionalPoint(f,body,coal.getFirst());
             long now=f.level.getGameTime();var server=f.level.getServer();
             for(int n=0;n<80;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
             h.assertTrue(f.level.getGameTime()==now&&f.level.getBlockState(coal.getFirst()).is(Blocks.COAL_ORE)
-                    &&f.level.getBlockState(iron.getFirst()).is(Blocks.IRON_ORE)&&ItemStack.matches(stock.getItem(3),worn)
+                    &&f.level.getBlockState(iron.get(1)).is(Blocks.IRON_ORE)&&ItemStack.matches(stock.getItem(3),worn)
                     &&count(stock,Items.IRON_INGOT)==2&&count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0
                     &&furnace.isEmpty()&&job.cursor()==0&&f.state.parcels().isEmpty()&&accounts(f).equals(before),
                     "Same-tick work cannot mine, smelt, manufacture a tool or pay freight");

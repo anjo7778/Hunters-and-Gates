@@ -244,6 +244,7 @@ public final class NativeSocietyMonarchLineageGameTests {
         MonarchJudgmentDomain judgmentSource;
         MonarchJudgmentRules judgmentReceipts;
         LivingEntity judgmentAlly;
+        JudgmentDamageObservation judgmentDamageObservation;
         final java.util.ArrayDeque<String> judgmentTrace = new java.util.ArrayDeque<>();
         int judgmentObservedAge = -1;
         float lastJudgmentHarm;
@@ -500,6 +501,8 @@ public final class NativeSocietyMonarchLineageGameTests {
             } catch (ReflectiveOperationException failure) {
                 throw new AssertionError("Cannot observe the real Judgment receipt owner", failure);
             }
+            judgmentDamageObservation = JudgmentDamageObservation.start(helper, fixture.hunter, fixture.target,
+                    judgmentSource, judgmentReceipts);
             captureJudgment("initial");
         }
         void judgmentHarm(float amount, boolean expectReceipt, String message) {
@@ -546,6 +549,8 @@ public final class NativeSocietyMonarchLineageGameTests {
                     if (source.controllerAge() != judgmentObservedAge) {
                         judgmentObservedAge = source.controllerAge();
                         captureJudgment("observed");
+                        if (judgmentDamageObservation != null && source.controllerAge() > 0 && source.controllerAge() % 20 == 0)
+                            judgmentDamageObservation.observePulseAge();
                     }
                     var next = timeline.firstEntry();
                     String phase = "expected=" + (next == null ? "expiry" : next.getKey()) + ", age=" + source.controllerAge()
@@ -581,6 +586,10 @@ public final class NativeSocietyMonarchLineageGameTests {
         void later(int ticks, Runnable work) { helper.runAfterDelay(ticks, () -> { if (!closed) guard(work); }); }
         void guard(Runnable work) { try { work.run(); } catch (RuntimeException | Error failure) {
             if (!judgmentTrace.isEmpty()) LOGGER.error("HG_JUDGMENT_CAUSAL_TRACE {}", judgmentTrace);
+            if (judgmentDamageObservation != null) {
+                LOGGER.error("HG_JUDGMENT_DAMAGE_TRACE {}", judgmentDamageObservation.failureReport());
+                judgmentDamageObservation.retainFailureFields();
+            }
             if (!breathTrace.isEmpty()) LOGGER.error("HG_DESTRUCTION_CAUSAL_TRACE {}", breathTrace);
             close(); throw failure;
         } }
@@ -588,6 +597,7 @@ public final class NativeSocietyMonarchLineageGameTests {
         @Override public void close() {
             if (closed) return;
             closed = true;
+            if (judgmentDamageObservation != null) judgmentDamageObservation.close();
             closeEvolutionObservation();
             try { if (fixture != null) fixture.close(); extras.forEach(LivingEntity::discard); }
             finally {

@@ -1,5 +1,6 @@
 """Offline corruption controls; synthetic receipts never execute or qualify Minecraft."""
 import copy
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -12,12 +13,14 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import verify_slr_monarch_auras as monarch
+import verify_slr_monarch_matrix as matrix
 
 SOURCE = "a" * 40
 PLAYER = "12345678-1234-5678-9123-123456789abc"
 CONFIG = '[dungeons]\nreplaceTheirSystem = true\nenableCustomDungeons = true\n[balance]\njejuEnabled = true\n'
 
 
+@lru_cache(maxsize=64)
 def png(phase):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
@@ -140,6 +143,42 @@ class MonarchAuraEvidenceTests(unittest.TestCase):
 
     def verify_runtime(self, profile="auras"):
         return monarch.verify(SOURCE, profile, self.evidence, self.root)
+
+    def select_monarch(self, identity, phase=0):
+        """Authored corruption-control input, never native or rendered proof."""
+        selected = monarch.scenario(identity)
+        proof = self.receipt["native_monarch_aura"]
+        proof.update(fixture_scope=monarch.fixture_scope(identity), target_native_vessels=["huntersgates:" + identity],
+                     automatic_refresh_scope=monarch.automatic_refresh_scope(identity), prepared_family=selected["family"],
+                     prepared_level=selected["minimum_level"], synthetic_mastery_setup=True,
+                     canonical_native_claim_owner_verified=True, selection_policy_values_restored=True,
+                     selection_policy_revision_rewound=False)
+        self.receipt["checks"] = list(monarch.execution_order(identity))
+        for index, stage in enumerate(monarch.STAGES):
+            palette, smoke = ("RED", "WHITE") if stage == "manual_red" else (selected["palette"], selected["palette"])
+            proof[stage].update(native_vessel_id="huntersgates:" + identity, palette=palette,
+                                smoke_palette=smoke, server_palette=palette)
+            name = "slr_monarch_" + stage
+            capture = self.receipt["screenshots"][name]
+            capture["native_monarch_aura"] = copy.deepcopy(proof[stage])
+            data = png(phase + index)
+            (self.evidence / capture["filename"]).write_bytes(data)
+            capture["sha256"] = hashlib.sha256(data).hexdigest()
+
+    def matrix_inputs(self):
+        receipt, evidence = self.receipt, self.evidence
+        specifications = []
+        try:
+            for index, (identity, profile) in enumerate(matrix.EXPECTED):
+                self.receipt = copy.deepcopy(receipt)
+                self.evidence = self.root / (identity + "-" + profile) / "client-evidence"
+                self.evidence.mkdir(parents=True)
+                self.select_monarch(identity, index * len(monarch.STAGES))
+                self.runtime(profile)
+                specifications.append(identity + ":" + profile + "=" + str(self.evidence))
+        finally:
+            self.receipt, self.evidence = receipt, evidence
+        return specifications
 
     def test_complete_focused_receipt_does_not_promote_other_qualifications(self):
         result = self.verify()
@@ -322,6 +361,118 @@ class MonarchAuraEvidenceTests(unittest.TestCase):
             self.verify_runtime()
         with self.assertRaises(ValueError):
             self.verify_runtime("hunterlife")
+
+    def test_contributed_identity_requires_explicit_selection_and_its_own_palette(self):
+        for identity in ("iron_body", "plague", "creation", "void"):
+            with self.subTest(identity=identity):
+                self.select_monarch(identity)
+                result = monarch.verify_result(self.receipt, self.evidence, SOURCE, identity)
+                self.assertEqual(result["qualified_native_vessels"], ["huntersgates:" + identity])
+                self.assertFalse(result["all_five_monarchs_runtime_qualified"])
+                with self.assertRaises(ValueError):
+                    self.verify()  # A contributed case cannot satisfy the original default Soul Warden gate.
+                wrong = copy.deepcopy(self.receipt)
+                wrong["native_monarch_aura"]["auto_before"]["palette"] = "BLUE"
+                with self.assertRaises(ValueError):
+                    monarch.verify_result(wrong, self.evidence, SOURCE, identity)
+        for invalid in ("", "unknown", "SOUL_WARDEN", "huntersgates:plague", None):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                monarch.verify_result(self.receipt, self.evidence, SOURCE, invalid)
+
+    def test_contributed_cases_require_disclosed_mastery_canonical_claim_and_policy_restoration(self):
+        self.select_monarch("iron_body")
+        for key, value in (("prepared_level", 99), ("prepared_family", "sans"), ("synthetic_mastery_setup", False),
+                           ("canonical_native_claim_owner_verified", False), ("selection_policy_values_restored", False),
+                           ("selection_policy_values_restored", 1), ("selection_policy_revision_rewound", True),
+                           ("selection_policy_revision_rewound", 0), ("fixture_scope", monarch.FIXTURE_SCOPE)):
+            with self.subTest(key=key, value=value):
+                wrong = copy.deepcopy(self.receipt)
+                wrong["native_monarch_aura"][key] = value
+                with self.assertRaises(ValueError):
+                    monarch.verify_result(wrong, self.evidence, SOURCE, "iron_body")
+
+    def test_nondefault_combined_evidence_directory_is_separate_from_original_soul_warden(self):
+        self.select_monarch("creation")
+        self.runtime("both")
+        audit = json.loads((self.root / "addon/slr-addon-trial.audit.json").read_bytes())
+        lock = json.loads((self.root / "addon/hunterlife-dependency-trial.audit.json").read_bytes())
+        _, ordinary = monarch.directories(monarch.select(lock, "both", audit), "both", "pinned")
+        expected = self.root / "addon/build" / (ordinary.replace("slr-addon-client-", "slr-monarch-client-", 1)
+                   + "-creation" + monarch.mca_config.directory_suffix(monarch.mca_config.OWNED_POPULATION_POLICY))
+        self.assertEqual(monarch.runtime_directory("both", "creation", self.root), expected)
+        original = self.root / "addon/build" / (ordinary.replace("slr-addon-client-", "slr-monarch-client-", 1)
+                   + monarch.mca_config.directory_suffix(monarch.mca_config.OWNED_POPULATION_POLICY))
+        self.assertEqual(monarch.runtime_directory("both", root=self.root), original)
+        expected.parent.mkdir(parents=True)
+        self.evidence.parent.rename(expected)
+        result = monarch.verify(SOURCE, "both", root=self.root, monarch="creation")
+        self.assertEqual(result["monarch"], "creation")
+        with self.assertRaises(ValueError):
+            monarch.verify(SOURCE, "both", root=self.root)
+
+    def test_matrix_rechecks_all_ten_raw_cases_without_promoting_complete_acceptance(self):
+        specifications = self.matrix_inputs()
+        result = matrix.verify(SOURCE, specifications, self.root)
+        self.assertEqual(result["case_count"], 10)
+        self.assertEqual(set(result["cases"]), {identity + ":" + profile for identity, profile in matrix.EXPECTED})
+        self.assertTrue(result["all_five_monarchs_runtime_qualified"])
+        self.assertEqual(len({digest for case in result["cases"].values()
+                             for digest in case["screenshot_sha256"].values()}), 40)
+        for key in ("original_eleven_slr_gates_satisfied", "full_client_acceptance_passed", "earned_unlock_playthrough_passed",
+                    "automatic_identity_death_or_respawn_refresh_qualified", "approved_for_activation"):
+            self.assertIs(result[key], False)
+
+    def test_matrix_rejects_missing_duplicate_unknown_reused_or_wrong_source_cases(self):
+        specifications = self.matrix_inputs()
+        invalid = [specifications[:-1], specifications + [specifications[0]],
+                   specifications[:-1] + [specifications[0]],
+                   specifications[:-1] + [specifications[-1].replace("void:both=", "shadow:both=")],
+                   specifications[:-1] + ["void:both=" + specifications[0].partition("=")[2]]]
+        for values in invalid:
+            with self.subTest(values=values[-1]), self.assertRaises(ValueError):
+                matrix.verify(SOURCE, values, self.root)
+        with self.assertRaises(ValueError):
+            matrix.verify("b" * 40, specifications, self.root)
+        with self.assertRaises(ValueError):
+            matrix.verify("local", specifications, self.root)
+
+    def test_matrix_reopens_original_runtime_config_and_receipts_instead_of_trusting_summaries(self):
+        specifications = self.matrix_inputs()
+        evidence = Path(specifications[-1].partition("=")[2])
+        log = evidence.parent / "logs/latest.log"
+        config = evidence.parent / monarch.mca_config.CONFIG_PATH
+        receipt_path = evidence / "result.json"
+        receipt = json.loads(receipt_path.read_bytes())
+        changed = copy.deepcopy(receipt)
+        changed["slr_addon_runtime"]["slr_aura"]["sha256"] = "b" * 64
+        corruptions = [(log, log.read_bytes().replace(b"stage=client-completed", b"stage=missing")),
+                       (config, config.read_bytes().replace(b'"overwriteOriginalVillagers": true', b'"overwriteOriginalVillagers": false')),
+                       (receipt_path, json.dumps(changed).encode()),
+                       (receipt_path, json.dumps(monarch.verify(SOURCE, "both", evidence, self.root, "void")).encode())]
+        for path, altered in corruptions:
+            with self.subTest(path=path):
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(altered)
+                    with self.assertRaises(ValueError):
+                        matrix.verify(SOURCE, specifications, self.root)
+                finally:
+                    path.write_bytes(original)
+
+    def test_matrix_rejects_framebuffer_reused_between_otherwise_valid_cases(self):
+        specifications = self.matrix_inputs()
+        original = Path(specifications[0].partition("=")[2]) / "slr_monarch_auto_before.png"
+        evidence = Path(specifications[-1].partition("=")[2])
+        duplicate = evidence / original.name
+        duplicate.write_bytes(original.read_bytes())
+        path = evidence / "result.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["screenshots"]["slr_monarch_auto_before"]["sha256"] = hashlib.sha256(duplicate.read_bytes()).hexdigest()
+        path.write_text(json.dumps(receipt))
+        # All per-case guards still pass; only the cross-case original-image check detects this reuse.
+        self.assertTrue(monarch.verify(SOURCE, "both", evidence, self.root, "void")["actual_native_claim_and_render_passed"])
+        with self.assertRaises(ValueError):
+            matrix.verify(SOURCE, specifications, self.root)
 
 
 if __name__ == "__main__":

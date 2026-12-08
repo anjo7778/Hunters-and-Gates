@@ -53,24 +53,55 @@ def validate_pair(powers, compatibility, expected):
     return errors
 
 
+def validate_combined(powers, compatibility, slr, expected):
+    """All three independent CI receipts, not packaged-byte acceptance."""
+    errors = validate_pair(powers, compatibility, expected)
+    if errors:
+        return errors
+    _, scope, _, jobs, _ = SCOPES["slr"]
+    if not isinstance(slr, dict):
+        return ["slr: receipt must be an object"]
+    if type(slr.get("schema")) is not int or slr["schema"] != 1 or slr.get("scope") != scope:
+        errors.append("slr: invalid receipt schema or scope")
+    if slr.get("status") != "passed" or slr.get("errors") != []:
+        errors.append("slr: receipt did not pass")
+    if slr.get("required_jobs") != sorted(jobs):
+        errors.append("slr: incomplete or changed required-job inventory")
+    for field in IDENTITY_FIELDS:
+        value = slr.get(field)
+        if type(value) is not type(expected[field]) or value != expected[field]:
+            errors.append(f"slr: wrong candidate {field}")
+    if not positive_int(slr.get("run_id")) or not positive_int(slr.get("attempt")):
+        errors.append("slr: invalid run identity")
+    elif slr["run_id"] in {powers["run_id"], compatibility["run_id"]}:
+        errors.append("SLR must come from a third distinct workflow run")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--powers", type=Path, required=True)
     parser.add_argument("--compatibility", type=Path, required=True)
+    parser.add_argument("--slr", type=Path, help="require the independent combined SLR qualification receipt")
     for key in IDENTITY_FIELDS[:-1]:
         parser.add_argument("--" + key, required=True)
     parser.add_argument("--pull-request", type=int, required=True)
     args = parser.parse_args()
     expected = {key: getattr(args, key) for key in IDENTITY_FIELDS}
-    report = {"schema": 1, "scope": "integration-receipt-pair-content-only",
+    report = {"schema": 1, "scope": ("integration-receipt-triple-content-only" if args.slr
+                        else "integration-receipt-pair-content-only"),
               "candidate": expected, "status": "blocked", "errors": []}
     try:
         powers = json.loads(args.powers.read_text(encoding="utf-8"))
         compatibility = json.loads(args.compatibility.read_text(encoding="utf-8"))
-        report["errors"] = validate_pair(powers, compatibility, expected)
+        slr = json.loads(args.slr.read_text(encoding="utf-8")) if args.slr else None
+        report["errors"] = (validate_combined(powers, compatibility, slr, expected) if args.slr
+                            else validate_pair(powers, compatibility, expected))
         if not report["errors"]:
             report["status"] = "matched"
             report["runs"] = {"powers": powers["run_id"], "compatibility": compatibility["run_id"]}
+            if args.slr:
+                report["runs"]["slr"] = slr["run_id"]
     except (OSError, ValueError, TypeError) as exc:
         report["errors"].append(str(exc))
     print(json.dumps(report, indent=2))

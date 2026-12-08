@@ -29,7 +29,7 @@ class CombinedQualificationWorkflowTests(unittest.TestCase):
         self.workflow = WORKFLOW.read_text(encoding="utf-8")
         self.header, self.jobs = self.workflow.split("\njobs:\n", 1)
         self.bodies = dict(re.findall(
-            r"^  ([a-z_]+):\n(.*?)(?=^  [a-z_]+:\n|\Z)",
+            r"^  ([a-z_-]+):\n(.*?)(?=^  [a-z_-]+:\n|\Z)",
             self.jobs, flags=re.M | re.S,
         ))
 
@@ -47,7 +47,7 @@ class CombinedQualificationWorkflowTests(unittest.TestCase):
         self.assertNotIn(COMBINED, self.header)
 
     def test_all_eleven_execution_leaves_use_the_exact_same_repo_pr_guard(self):
-        self.assertEqual(set(self.bodies), set(PROFILES))
+        self.assertEqual(set(self.bodies), set(PROFILES) | {"integration-slr-acceptance"})
         self.assertEqual(sum(map(len, PROFILES.values())), 11)
         expected = "    if: " + "${{ " + ORIGINAL + " || " + COMBINED_PR + " }}"
         for job, profiles in PROFILES.items():
@@ -58,12 +58,23 @@ class CombinedQualificationWorkflowTests(unittest.TestCase):
                 self.assertIn("      fail-fast: false", body)
 
     def test_every_job_explicitly_checks_out_the_event_commit(self):
-        for job, body in self.bodies.items():
+        for job in PROFILES:
+            body = self.bodies[job]
             with self.subTest(job=job):
                 self.assertEqual(len(re.findall(r"^      - uses: actions/checkout@", body, re.M)), 1)
                 self.assertIn("          persist-credentials: false\n          ref: ${{ github.sha }}", body)
                 self.assertEqual(re.findall(r"^          ref:.*$", body, re.M),
                                  ["          ref: ${{ github.sha }}"])
+
+    def test_collector_runs_only_for_combined_pr_and_requires_all_groups(self):
+        body = self.bodies["integration-slr-acceptance"]
+        expected = "    if: ${{ !cancelled() && " + COMBINED_PR[1:-1] + " }}"
+        self.assertEqual(re.findall(r"^    if:.*$", body, re.M), [expected])
+        self.assertIn("    needs: [native, monarch_aura, routing, rendered]", body)
+        self.assertIn("          ref: ${{ github.sha }}", body)
+        self.assertIn("          fetch-depth: 0", body)
+        self.assertIn("--scope slr", body)
+        self.assertIn("          if-no-files-found: error", body)
 
 
 if __name__ == "__main__":

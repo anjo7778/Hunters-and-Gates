@@ -409,3 +409,36 @@ jobs:
             wukong-port-compile/build/client-test-world/client-evidence/
             wukong-port-compile/build/client-test-world/logs/latest.log
           if-no-files-found: warn
+
+  integration-slr-acceptance:
+    needs: [native, monarch_aura, routing, rendered]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Collect same-attempt SLR evidence and verify exact checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-slr"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-slr/jobs.json"
+          python tools/integration_acceptance.py --scope slr --jobs "$RUNNER_TEMP/hg-slr/jobs.json" --output "$RUNNER_TEMP/hg-slr/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: integration-slr-acceptance-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-slr/receipt.json
+          if-no-files-found: error
+          retention-days: 7

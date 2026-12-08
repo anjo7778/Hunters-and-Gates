@@ -630,7 +630,84 @@ public final class NativeSocietyMonarchVoidExpeditionGameTests {
             discoveries.add(Map.of("instance", instance.id().toString(), "fragment", fragment.id().toString(), "monarch", fragment.monarch(),
                     "native_transaction", transaction.id().toString(), "native_receipt", transaction.nativeReceipt().toString(),
                     "configured_chance_per_million", 1_000_000, "default_rarity_test", false));
+            verifyDiscoveryResearch(event, fragment);
             checkpointPlayer(authorityStage == Stage.PARTIAL ? "partial-player.dat" : "complete-player.dat");
+        }
+
+        /** Qualify the real command and civic save boundary using the original
+         * boss-issued item above, not the synthetic starting Fragment. */
+        private void verifyDiscoveryResearch(UUID event, AuthorityLedger.Fragment fragment) {
+            var state = civic.state;
+            var player = hunter.player;
+            var subject = player.getUUID();
+            var original = state.registration(subject);
+            helper.assertTrue(original != null && original.player() && !original.concealed()
+                            && original.status() == com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,
+                    "The controlled entrant retains its original public Association registration");
+            var ledger = PowerPolicyServer.authorityLedger(server);
+            helper.assertTrue(ledger.knownDiscoveries(holder()).stream().anyMatch(known ->
+                            known.event().equals(event) && known.monarch().equals(fragment.monarch())
+                                    && known.discoveredAt() == fragment.provenance().tick()),
+                    "The actual committed original boss discovery appears in the private research projection");
+            long discoveriesBefore = original.discoveries();
+            int newsBefore = state.news().size();
+            long powerRevision = PowerPolicyServer.revision(server);
+            var dispatcher = server.getCommands().getDispatcher();
+            var source = player.createCommandSourceStack();
+            String command = "huntermonarch authority research disclose ";
+            try {
+                helper.assertTrue(dispatcher.execute("huntermonarch authority research", source) == 1
+                                && state.registration(subject).discoveries() == discoveriesBefore
+                                && state.news().size() == newsBefore,
+                        "Reading the original private research command does not publish or award a discovery");
+                UUID unknown = UUID.randomUUID();
+                helper.assertTrue(!ledger.discoveries().containsKey(unknown)
+                                && dispatcher.execute(command + unknown, source) == 0,
+                        "A supplied unknown discovery UUID cannot create a public report");
+                helper.assertTrue(state.conceal(subject, true), "Explicit fixture privacy control is enabled");
+                try {
+                    helper.assertTrue(dispatcher.execute(command + event, source) == 0
+                                    && state.registration(subject).discoveries() == discoveriesBefore
+                                    && state.news().size() == newsBefore,
+                            "Even a real original discovery is not publishable under the concealed civic policy");
+                } finally {
+                    state.conceal(subject, false);
+                }
+                helper.assertTrue(dispatcher.execute(command + event, source) == 1
+                                && state.registration(subject).discoveries() == discoveriesBefore + 1
+                                && state.news().size() == newsBefore + 1,
+                        "Explicit opt-in through the actual player command publishes exactly one civic discovery");
+                var news = state.news().getLast();
+                helper.assertTrue(news.topic() == com.huntersandgates.society.civic.CivicState.Topic.DISCOVERY
+                                && news.subject().equals(subject) && news.verified() && !news.anonymous()
+                                && news.detail().equals("Disclosed a verified Authority Fragment discovery.")
+                                && !news.id().equals(event) && !news.id().equals(fragment.id()),
+                        "The actual public headline carries the verified generic discovery, not private fragment identity or power");
+                helper.assertTrue(dispatcher.execute(command + event, source) == 0
+                                && state.registration(subject).discoveries() == discoveriesBefore + 1
+                                && state.news().size() == newsBefore + 1
+                                && PowerPolicyServer.revision(server) == powerRevision
+                                && copies(fragment.id()) == 1 && AuthorityFragmentCustody.authentic(server, fragment, true),
+                        "Repeated reporting cannot grant extra research, change Authority ownership or debit the physical item");
+                // Round-trip the original native Society serialization through
+                // its actual loader without replacing the live owner or advancing clocks.
+                var saved = civic.data.save(new CompoundTag(), server.registryAccess());
+                var load = civic.data.getClass().getDeclaredMethod("load", CompoundTag.class,
+                        net.minecraft.core.HolderLookup.Provider.class);
+                load.setAccessible(true);
+                var restored = (com.huntersandgates.society.SocietyServicesCarrier) load.invoke(null, saved, server.registryAccess());
+                helper.assertTrue(restored.hg$getQuarantinedServices() == null && restored.hg$getServices() != null,
+                        "The native Society loader accepts the original schema-4 discovery extension");
+                var recovered = restored.hg$getServices().civic();
+                helper.assertTrue(recovered.registration(subject).discoveries() == discoveriesBefore + 1
+                                && recovered.news().getLast().equals(news)
+                                && recovered.toJson().equals(state.toJson()),
+                        "Public news, discovery count and permanent disclosure receipt survive the actual native save/load codec");
+                LogUtils.getLogger().info("HG_AUTHORITY_DISCOVERY_RESEARCH stage={} instance={} event={} publicEvent={} nativeSaveRoundTrip=true optIn=true replayRefused=true",
+                        authorityStage, instance.id(), event, news.id());
+            } catch (ReflectiveOperationException | com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
+                throw new IllegalStateException("Native discovery command or Society save/load verification failed", failure);
+            }
         }
 
         void checkpointPlayer(String name) {

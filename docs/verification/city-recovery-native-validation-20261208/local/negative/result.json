@@ -1,0 +1,15 @@
+{
+  "source": "0ebeb7107eb847877701a44ad481d1dec83e4d51",
+  "tree": "fba88c589de08773e4b2711527342e37305f8b91",
+  "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+  "exit_code": 1,
+  "native_case_count": 1,
+  "expected_failure": "(6068504, -60, 14398773) Restored full stock permits a new real collection",
+  "passed": false,
+  "expected_failure_observed": true,
+  "fresh_world": true,
+  "normal_save_and_shutdown": true,
+  "native_timeout_ticks": 240,
+  "log_sha256": "fa8e0b51c3b3c1190e1bb2a0aec6b09c665ea08ee42f10a429f6401487463e3a",
+  "xml_sha256": "b74d25a2558632cab37dead55b53e84d2d4dca01e2895ca10d18a3dd6921dac7"
+}

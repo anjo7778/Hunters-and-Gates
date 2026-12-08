@@ -270,7 +270,9 @@ final class GateRightsStateTest {
         assertTrue(encodedSize(guild) <= GateRightsState.GRANT_RECORD_BYTES);
         assertTrue(encodedSize(authority) <= GateRightsState.GRANT_RECORD_BYTES);
         assertEquals(9_437_312L, GateRightsState.maximumValidJsonBytes());
-        assertEquals(50_510_528L, CivicState.maximumValidJsonBytes());
+        // The shared bound also includes the existing bounded original
+        // Authority disclosures (4,096 records at 144 bytes each).
+        assertEquals(51_100_352L, CivicState.maximumValidJsonBytes());
         assertTrue(CivicState.maximumValidJsonBytes() < CivicState.MAX_BYTES);
         var civic = new CivicState(); civic.gateRights().configure(key, 31, Restriction.ASSOCIATION, Long.MAX_VALUE - 30);
         assertTrue(civic.gateRights().grant(guild, Long.MAX_VALUE - 1));

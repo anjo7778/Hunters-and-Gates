@@ -3,6 +3,10 @@ name: SLR gameplay compatibility
 on:
   push:
     branches: ['checkpoint/slr-gameplay-compatibility-20261206', 'integration/system-stability-routing-bridges-20261207']
+  # The combined candidate must qualify the same synthetic merge as Powers.
+  # No PR path filter: large integration diffs can exceed GitHub's 300-file limit.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +14,7 @@ permissions:
 
 jobs:
   native:
-    if: (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207')
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,6 +27,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -177,7 +182,7 @@ jobs:
           if-no-files-found: warn
 
   monarch_aura:
-    if: (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207')
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -195,6 +200,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -249,7 +255,7 @@ jobs:
           if-no-files-found: warn
 
   routing:
-    if: (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207')
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -267,6 +273,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -306,7 +313,7 @@ jobs:
           if-no-files-found: warn
 
   rendered:
-    if: (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207')
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
     strategy:
       fail-fast: false
       matrix:
@@ -324,6 +331,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'

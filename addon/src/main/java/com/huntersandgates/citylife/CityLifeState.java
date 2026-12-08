@@ -413,8 +413,8 @@ public final class CityLifeState {
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
-    // One source and at most three distinct retail kinds per bounded country/city.
-    static final int MAX_POWER_OBSERVATIONS=32*9*4;
+    // One source and at most eight distinct consumer kinds per bounded country/city.
+    static final int MAX_POWER_OBSERVATIONS=32*9*9;
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     String municipalOreSource="";
@@ -453,7 +453,7 @@ public final class CityLifeState {
     public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
     static boolean validPowerObservation(Property p,int mask){
         return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&mask<=1);
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOSPITAL","CLINIC","POLICE","FIRE_STATION","APARTMENT").contains(p.kind)&&mask<=1);
     }
     boolean recordPowerObservation(String facility,int mask){
         if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");

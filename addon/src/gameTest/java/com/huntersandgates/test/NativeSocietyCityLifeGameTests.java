@@ -548,6 +548,83 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=300)
+    public static void essentialPowerDistrictOutageKeepsRemoteGridAndRoutineMedicalPaymentSafe(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,false);var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();
+            var all=new ArrayList<InfrastructurePlan.Facility>();
+            int x=700_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),700)*1024;
+            int z=700_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),700)*1024;
+            var primary=List.of(FacilityKind.GOVERNMENT,FacilityKind.SHOP);
+            var expanded=List.of(FacilityKind.GOVERNMENT,FacilityKind.HOSPITAL,FacilityKind.CLINIC,FacilityKind.FIRE_STATION,
+                    FacilityKind.POLICE,FacilityKind.SUPERMARKET,FacilityKind.APARTMENT,FacilityKind.RESTAURANT,FacilityKind.SHOP);
+            for(int city=0;city<2;city++){
+                var kinds=city==0?primary:expanded;
+                for(int i=0;i<kinds.size();i++){
+                    var kind=kinds.get(i);int fx=x+64*i,fz=z+128*city;
+                    var box=new InfrastructurePlan.Footprint(fx,fz,fx+kind.width()-1,fz+kind.depth()-1);
+                    String policy=city==0?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY;
+                    all.add(new InfrastructurePlan.Facility("f/0/"+city+"/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",
+                            new SiteKey(0,city),kind,box,80,Direction.NORTH,policy,InfrastructurePlan.rooms(kind,box,80)));
+                }
+            }
+            var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+            constructor.setAccessible(true);
+            var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
+            var saved=InfrastructureSavedData.create(plan);fixture.state.bind(plan.fingerprint());
+            for(var f:all){
+                for(int cx=Math.floorDiv(f.footprint().minX(),16);cx<=Math.floorDiv(f.footprint().maxX(),16);cx++)
+                    for(int cz=Math.floorDiv(f.footprint().minZ(),16);cz<=Math.floorDiv(f.footprint().maxZ(),16);cz++){
+                        level.getChunk(cx,cz);saved.markComplete(cx,cz);
+                    }
+                fixture.state.registerFacility(f.id(),f.kind().name(),f.countryId(),f.cityId(),f.address());
+                var entry=f.entrance();level.setBlock(entry.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                level.setBlock(entry,Blocks.AIR.defaultBlockState(),3);level.setBlock(entry.above(),Blocks.AIR.defaultBlockState(),3);
+                for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f)){
+                    var pos=cell.position();var block=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                    helper.assertTrue(block!=null&&block.is(cell.block()),"Native template authors the original physical endpoint");
+                    level.setBlock(pos,block,3);
+                }
+            }
+            fixture.active.put(level,saved);
+            String remoteShop="f/0/0/shop/0",hospital="f/0/1/hospital/0",clinic="f/0/1/clinic/0",shop="f/0/1/shop/0";
+            var source=plan.facility("f/0/1/government/0").orElseThrow();
+            var full=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(full.available()&&full.capacity()==12&&full.allocated()==12
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,"f/0/1/apartment/0").available(),
+                    "All eight actual commissioned district meters fit six physical modules");
+            var sourceCells=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source);
+            // Remove only the added physical module in banks 1 and 2. The
+            // corresponding original module alone cannot certify an intact bank.
+            for(var cell:sourceCells)if(cell.bit()>0&&cell.position().getX()>=source.footprint().minX()+16)
+                level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            var reduced=com.huntersandgates.citylife.MunicipalPowerService.reading(server,hospital);
+            helper.assertTrue(reduced.available()&&reduced.capacity()==4&&reduced.allocated()==4
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,clinic).available()
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,"f/0/1/fire_station/0").available()
+                    &&!com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,remoteShop).available(),
+                    "Medical and fire load survive bounded shortage without borrowing the other city's capacity");
+            var persisted=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(persisted.hg$getServices().cityLife().municipalPowerObservation(source.id())==1,
+                    "Original three-bit native save retains only the fully intact bank");
+            for(var cell:sourceCells)level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            var care=plan.facility(clinic).orElseThrow();customer.player.setPos(Vec3.atCenterOf(care.entrance()));
+            customer.state().golds=1_000;customer.player.setHealth(5);
+            long wallet=PlayerGuildFunds.balance(customer.player),treasury=fixture.state.publicBalance(0);
+            helper.assertTrue(!CityLifeService.medicalCare(customer.player,clinic).ok()&&customer.player.getHealth()==5
+                    &&PlayerGuildFunds.balance(customer.player)==wallet&&fixture.state.publicBalance(0)==treasury
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,remoteShop).available(),
+                    "Routine medical outage neither heals nor spends; remote primary remains supplied");
+            for(var cell:sourceCells){
+                var pos=cell.position();level.setBlock(pos,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(source,pos.getX(),pos.getY(),pos.getZ()),3);
+            }
+            helper.assertTrue(CityLifeService.medicalCare(customer.player,clinic).ok()&&customer.player.getHealth()==13
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-40&&fixture.state.publicBalance(0)==treasury+40,
+                    "Restored native grid permits exactly the original paid treatment");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
     public static void intactCopperAgingAndWaxingPreserveRealPowerButNotDamagedConnections(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);

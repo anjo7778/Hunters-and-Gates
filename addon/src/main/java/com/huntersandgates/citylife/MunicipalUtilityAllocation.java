@@ -17,7 +17,15 @@ final class MunicipalUtilityAllocation {
     record Result(int allocated,Set<String> served){}
     private MunicipalUtilityAllocation(){}
     static Result allocate(int capacity,List<Request> requests){
-        if(capacity<0||capacity>6||requests.size()>3)throw new IllegalArgumentException("Invalid utility allocation bound");
+        return allocateBounded(capacity,requests,6,3);
+    }
+    /** Separate versioned power rating. Water and the original pilot keep
+     * their strict six-unit / three-connection limit. */
+    static Result allocateExpandedPower(int capacity,List<Request> requests){
+        return allocateBounded(capacity,requests,12,8);
+    }
+    private static Result allocateBounded(int capacity,List<Request> requests,int maxCapacity,int maxRequests){
+        if(capacity<0||capacity>maxCapacity||requests.size()>maxRequests)throw new IllegalArgumentException("Invalid utility allocation bound");
         int remaining=capacity;Set<String> seen=new HashSet<>(),served=new HashSet<>();
         for(var request:requests){
             if(!seen.add(request.facility()))throw new IllegalArgumentException("Duplicate utility connection");

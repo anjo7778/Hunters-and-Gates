@@ -315,9 +315,9 @@ public final class CityTerminalPortal {
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         if(f.municipalPowerPilot()){
             var power=com.huntersandgates.citylife.MunicipalPowerService.reading(player.server,f.id());
-            rows.add(row("Municipal electricity · grid-feed pilot",List.of(power.status().message(),
+            rows.add(row(f.municipalEssentialPower()?"Municipal electricity · essential-service grid":"Municipal electricity · grid-feed pilot",List.of(power.status().message(),
                     power.capacity()<0?"Capacity not yet observed":power.allocated()+" / "+power.capacity()+" observed grid units allocated",
-                    power.demand()>0?"Ordinary retail connection demand: "+power.demand()+" units":"Civic feed; physical cells and logical local connections")));
+                    power.demand()>0?(f.municipalEssentialPower()?"Connection demand: ":"Ordinary retail connection demand: ")+power.demand()+" units":"Civic feed; physical cells and logical local connections")));
         }
         if(f.municipalWaterPilot()){
             var water=com.huntersandgates.citylife.MunicipalWaterService.reading(player.server,f.id());

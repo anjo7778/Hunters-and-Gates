@@ -24,10 +24,10 @@ public final class MunicipalPowerService {
         SOURCE_UNOBSERVED("The civic feed has no current or retained physical observation.",false),
         SOURCE_ONLINE("The civic feed has observed usable capacity.",true),
         SOURCE_OFFLINE("The civic feed has no intact observed modules.",false),
-        CONNECTION_PENDING("The retail property or meter has not been commissioned or observed.",false),
-        DISCONNECTED("The observed retail meter is damaged or disconnected.",false),
+        CONNECTION_PENDING("The property or meter has not been commissioned or observed.",false),
+        DISCONNECTED("The observed connection meter is damaged or disconnected.",false),
         CAPACITY_LIMIT("The observed civic feed cannot supply this connection at its current capacity.",false),
-        SUPPLIED("The retail connection has an allocation from the observed civic feed.",true);
+        SUPPLIED("The connection has an allocation from the observed civic feed.",true);
         private final String message;private final boolean available;
         Status(String message,boolean available){this.message=message;this.available=available;}
         public String message(){return message;}
@@ -47,7 +47,10 @@ public final class MunicipalPowerService {
         var property=state.property(f.id());
         if(f.kind()==FacilityKind.GOVERNMENT)
             return property.owner().equals(CityLifeState.Owner.publicOwner(property.country()))&&!property.locked()&&property.renter()==null;
-        return MunicipalPowerFixtures.consumer(f.kind())&&state.business(f.id())!=null;
+        if(!MunicipalPowerFixtures.powerConsumer(f))return false;
+        // Residential connection follows its existing commissioned property;
+        // civilian ownership/rental is not a competing business requirement.
+        return f.kind()==FacilityKind.APARTMENT||state.business(f.id())!=null;
     }
     static boolean bound(CityLifeState state,InfrastructurePlan plan){
         return state!=null&&plan!=null&&plan.fingerprint().equals(state.infrastructureFingerprint());
@@ -71,7 +74,7 @@ public final class MunicipalPowerService {
         if(changed)SocietyServices.changed(level.getServer());
     }
     /** Explosion observation precedes native destruction. Forget only the
-     * affected endpoints (or all four for an oversized event), then observe
+     * affected endpoints (or all enrolled endpoints for an oversized event), then observe
      * the real blocks again when loaded. No damage is fabricated. */
     static void invalidateThreatened(ServerLevel level,CityLifeState state,InfrastructurePlan plan,List<BlockPos> threatened){
         if(!bound(state,plan)||plan.allPowerFacilities().isEmpty()||threatened.isEmpty())return;
@@ -95,22 +98,24 @@ public final class MunicipalPowerService {
     private static Reading reading(ServerLevel level,CityLifeState state,InfrastructurePlan plan,String id){
         var facility=plan==null?null:plan.facility(id).orElse(null);
         if(facility==null||!facility.municipalPowerPilot())return new Reading(Status.NOT_ENROLLED,-1,0,0);
-        int demand=MunicipalPowerFixtures.demand(facility.kind());
+        int demand=MunicipalPowerFixtures.powerDemand(facility);
         if(!bound(state,plan)||!level.getServer().isSameThread())return new Reading(Status.SOURCE_PENDING,-1,0,demand);
         var grid=plan.powerGridAt(facility.site());
-        // Per-request observation is bounded to this city's four endpoints.
+        // Per-request observation is bounded to this city's admitted endpoints.
         // A distant city's capacity or missing source must not affect this reading.
         refreshEndpoints(level,state,grid);
         var source=grid.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!commissioned(level,state,source))return new Reading(Status.SOURCE_PENDING,-1,0,demand);
-        int capacity=capacity(state.municipalPowerObservation(source.id()));
+        int mask=state.municipalPowerObservation(source.id());
+        int capacity=mask<0?-1:Integer.bitCount(mask)*MunicipalPowerFixtures.unitsPerFeed(source);
         if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
-        var ordered=grid.stream().filter(f->MunicipalPowerFixtures.consumer(f.kind()))
-                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList();
+        var ordered=grid.stream().filter(MunicipalPowerFixtures::powerConsumer)
+                .sorted(Comparator.comparingInt(MunicipalPowerFixtures::powerPriority).thenComparing(InfrastructurePlan.Facility::id)).toList();
         var requests=ordered.stream().filter(consumer->commissioned(level,state,consumer)
                 &&state.municipalPowerObservation(consumer.id())==1)
-                .map(consumer->new MunicipalUtilityAllocation.Request(consumer.id(),MunicipalPowerFixtures.demand(consumer.kind()))).toList();
-        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests);
+                .map(consumer->new MunicipalUtilityAllocation.Request(consumer.id(),MunicipalPowerFixtures.powerDemand(consumer))).toList();
+        var allocation=source.municipalEssentialPower()?MunicipalUtilityAllocation.allocateExpandedPower(capacity,requests)
+                :MunicipalUtilityAllocation.allocate(capacity,requests);
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!commissioned(level,state,facility)||state.municipalPowerObservation(id)<0)status=Status.CONNECTION_PENDING;

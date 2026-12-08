@@ -227,7 +227,8 @@ public final class CityLifeService {
         if(person.trip!=null)updateTrip(server,state,person);
         if(person.routine==Routine.RECOVERING&&person.trip==null&&person.recoveryUntil>=0&&person.recoveryUntil<=cycle){
             var clinic=state.business(person.location);var property=state.property(person.location);
-            if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8){
+            if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8
+                    &&MunicipalPowerService.reading(server,property.id).available()){
                 boolean paid=person.gold>=8;
                 if(paid)person.gold-=8;
                 else if(state.publicBalance(person.country)>=8){state.publicFunds.put(person.country,state.publicBalance(person.country)-8);paid=true;}
@@ -679,6 +680,12 @@ public final class CityLifeService {
         if(state!=state(player.server)||state.property(property.id)!=property
                 ||!Set.of("HOSPITAL","CLINIC").contains(property.kind))
             return fail("Medical account unavailable.");
+        // Only routine facility treatment requires the enrolled grid. Actual
+        // on-scene emergency care retains its original independent settlement.
+        if(!field){
+            var power=MunicipalPowerService.reading(player.server,property.id);
+            if(!power.available())return fail("Routine medical care temporarily unavailable: "+power.status().message());
+        }
         if(player.getHealth()>=player.getMaxHealth()||!player.isAlive()||player.isRemoved()||player.isSpectator()
                 ||TrainingService.active(player)||com.huntersandgates.tournament.TournamentSuppression.limited(player)
                 ||state.recoveryUsedCycle.getOrDefault(player.getUUID(),-1L)>=cycle)

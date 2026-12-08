@@ -19,8 +19,19 @@ public final class SaveCheckpointGuard {
         Objects.requireNonNull(dataDirectory);
         if (name == null || !name.matches("[a-z0-9_]{1,128}"))
             throw new IllegalArgumentException("Invalid saved checkpoint name");
+        if (blockedDirectory(dataDirectory)) return true;
         return mayExist(dataDirectory.resolve(name + ".dat"))
                 || mayExist(dataDirectory.resolve(name + ".dat_old"));
+    }
+
+    // Windows reports children of a regular file as absent, whereas other
+    // providers can report indeterminate. Neither authorizes a replacement save.
+    private static boolean blockedDirectory(Path directory) {
+        for (Path owner = directory.toAbsolutePath(); owner != null; owner = owner.getParent()) {
+            if (Files.notExists(owner, LinkOption.NOFOLLOW_LINKS)) continue;
+            return !Files.isDirectory(owner);
+        }
+        return true;
     }
 
     public static boolean mayExist(Path path) {

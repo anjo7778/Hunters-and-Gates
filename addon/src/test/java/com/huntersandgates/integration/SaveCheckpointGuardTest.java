@@ -36,6 +36,7 @@ final class SaveCheckpointGuardTest {
             assertFalse(Files.exists(blocked.resolve(name + ".dat")));
             assertFalse(Files.exists(blocked.resolve(name + ".dat_old")));
             assertTrue(SaveCheckpointGuard.mayHaveCheckpoint(blocked, name));
+            assertTrue(SaveCheckpointGuard.mayHaveCheckpoint(blocked.resolve("nested"), name));
         }
         assertEquals("existing path blocks checkpoint access", Files.readString(blocked));
     }

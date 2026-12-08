@@ -51,10 +51,16 @@ its own later launcher qualification.
 
 Complete the following steps for the final exact source:
 
-1. Obtain the complete same-attempt Powers acceptance and independent matching
-   compatibility receipt, including the added native migration leaves. Preserve
-   all original native, rendered, payment, optional-mod, Windows and restart
-   requirements and the separate packaged-provider qualification.
+1. Obtain complete same-attempt Powers and independent SLR gameplay acceptance
+   receipts, plus the matching compatibility receipt. Require all 35 original
+   Powers execution leaves and all 11 original SLR leaves, including the added
+   native migration checks. Authenticate the three original receipt archives
+   against the reviewed base, head, checkout, tree and PR, then run
+   `tools/integration_receipts.py` with `--powers`, `--slr` and `--compatibility`.
+   Preserve every native, rendered, payment, optional-mod, Windows and restart
+   requirement. Require the separate packaged-provider qualification and the
+   supplemental ten-case five-Monarch/two-provider Aura matrix; neither replaces
+   the original SLR gates.
 2. Review live main and release refs, preserve any running publisher's source
    equality guard, and merge only the accepted source. Publish the new immutable
    `huntersgates-v0.6.0-alpha.5` release from that main tree.

@@ -86,6 +86,80 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalReplacementPickaxeRequiresCompleteFiniteFurnacePath(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true);
+                var contributor=TestHunters.unawakened(h)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var cells=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
+            f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            for(var cell:cells)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            var point=MunicipalOreYard.furnace(f.source);var job=damage(f,point);var before=accounts(f);
+            var worn=new ItemStack(Items.IRON_PICKAXE);worn.setDamageValue(worn.getMaxDamage()-1);
+            stock.setItem(0,worn.copy());stock.setItem(1,new ItemStack(Items.COBBLESTONE,6));
+            stock.setItem(2,new ItemStack(Items.IRON_INGOT,2));stock.setItem(3,new ItemStack(Items.OAK_LOG));
+            f.level.setBlock(cells.get(0),Blocks.STONE.defaultBlockState(),18);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional employee");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);var server=f.level.getServer();
+            contributor.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));contributor.player.setShiftKeyDown(true);
+            contributor.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_INGOT,2));
+            long wallet=PlayerGuildFunds.balance(contributor.player);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok()
+                    &&contributor.player.getMainHandItem().getCount()==2&&count(stock,Items.IRON_INGOT)==2,
+                    "An incomplete original stone stockpile cannot authorize speculative tool inputs");
+            f.level.setBlock(cells.get(1),Blocks.STONE.defaultBlockState(),18);
+            stock.setItem(4,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok()
+                    &&contributor.player.getMainHandItem().getCount()==2,
+                    "The suitable later-slot pickaxe takes precedence over a needless replacement");
+            stock.setItem(4,ItemStack.EMPTY);
+            f.level.setBlock(station,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok()
+                    &&contributor.player.getMainHandItem().getCount()==2,"Missing original station denies tool inputs");
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok()
+                    &&contributor.player.getMainHandItem().getCount()==1&&count(stock,Items.IRON_INGOT)==3
+                    &&PlayerGuildFunds.balance(contributor.player)==wallet&&accounts(f).equals(before),
+                    "Only one actual missing iron ingot completes the entire tool and furnace path");
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(contributor.player,remote.id()).ok(),
+                    "A complete existing plan refuses another tool contribution");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.OAK_LOG)==1&&count(stock,Items.OAK_PLANKS)==0,
+                    "A remote clerk cannot manufacture a replacement tool");
+            attendRegionalPoint(f,body,station);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.OAK_LOG)==0&&count(stock,Items.OAK_PLANKS)==4
+                    &&count(stock,Items.IRON_INGOT)==3&&count(stock,Items.IRON_PICKAXE)==1,"First finite native plank batch");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(count(stock,Items.OAK_PLANKS)==2&&count(stock,Items.STICK)==4
+                    &&count(stock,Items.IRON_INGOT)==3&&count(stock,Items.IRON_PICKAXE)==1,"Second finite native stick batch");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4,8);
+            h.assertTrue(ItemStack.matches(stock.getItem(0),worn)&&count(stock,Items.IRON_PICKAXE)==2
+                    &&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==2&&count(stock,Items.OAK_PLANKS)==2,
+                    "Three iron and two sticks make one actual replacement; earlier worn tool remains intact");
+            var supply=Class.forName("com.huntersandgates.citylife.MunicipalRegionalStoneSupply");
+            var task=supply.getDeclaredMethod("task",net.minecraft.server.level.ServerLevel.class,InfrastructurePlan.Facility.class,List.class);task.setAccessible(true);
+            var raw=Class.forName("com.huntersandgates.citylife.MunicipalRawSupply");
+            var snapshot=raw.getDeclaredMethod("snapshot",BarrelBlockEntity.class);snapshot.setAccessible(true);
+            h.assertTrue(cells.getFirst().equals(task.invoke(null,f.level,remote,snapshot.invoke(null,stock))),
+                    "The newly available adequate later pickaxe unlocks actual stone work");
+            attendRegionalPoint(f,body,cells.getFirst());
+            long now=f.level.getGameTime();
+            for(int n=0;n<20;n++)com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+5,8);
+            h.assertTrue(f.level.getGameTime()==now&&cells.subList(0,2).stream().allMatch(cell->f.level.getBlockState(cell).is(Blocks.STONE))
+                    &&count(stock,Items.COBBLESTONE)==6&&count(stock,Items.FURNACE)==0&&count(stock,Items.IRON_PICKAXE)==2
+                    &&ItemStack.matches(stock.getItem(0),worn)&&job.cursor()==0&&f.state.parcels().isEmpty()&&accounts(f).equals(before),
+                    "No accelerated mining, extra tools, material replay, freight or payment");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalForestryPlantsRealSeedAndReusesNativeToolAndAttendance(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true)){
             author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());

@@ -1254,3 +1254,30 @@ All previous 43 cases are retained; 44 in eleven optional shards. Java build,
 native execution, natural growth, positive elapsed harvesting, regional
 source replenishment, and full gameplay/physical transport remain unverified.
 The active pack, earlier branches and existing saves are unchanged.
+
+## Finite regional replacement pickaxe
+
+Stacked on exact #309 head `e2c5b08f8ed611e528b97b467679f46afa7238cd`. No new template or saved
+field: v9/v10 regional extraction already owns the original native station,
+finite stone cells and actual stock. Existing sufficient ordinary pickaxes
+win, including a suitable later slot after an insufficiently worn earlier
+one. Only when a complete replacement tool recipe plus all remaining safe
+stone, durability, inventory space and the final native furnace recipe are
+feasible may the regional clerk craft a replacement. Three iron ingots and
+two sticks are consumed; native planks and sticks may be manufactured one
+batch at a time from existing wood. Earlier worn tools remain untouched.
+The same voluntary intake now accepts the minimum missing ordinary tool
+ingredient only when it unlocks the complete path; no automatic iron
+supply, new wage, currency, timer or synthetic stock. The original worker
+must physically attend the existing intact station. Subsequent mining
+selects the exact sufficient tool and binds observed attendance to the
+current repair ID/cursor as well as donor, worker, cell and tool.
+The additive endpoint test checks incomplete stone, existing tool priority,
+missing station, exact contributed iron, actual log/plank/stick/tool
+recipes, preservation of a worn tool and same-tick extraction denial.
+It does not prove positive elapsed mining or native movement. The optional
+batch plan retains 44 earlier cases and adds one, 45 across 12 shards.
+Native compilation, execution, positive elapsed work and actual intercity
+freight remain pending. Regional iron production and sustained raw supply
+remain incomplete. Main, old branches, active pack, existing saves, Studio
+and previous automatic jobs remain unchanged.

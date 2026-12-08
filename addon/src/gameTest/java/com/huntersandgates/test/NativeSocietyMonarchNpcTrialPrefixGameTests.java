@@ -957,9 +957,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             evidence.put("ordered_paid_outcomes",receipts);
             Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
         }
+        void advanceControlledClientPhysics() {}
         @Override boolean tick() throws Exception {
             hunter.acknowledgeNativeKeepAlives();
             hunter.acknowledgeNativeTeleports();
+            advanceControlledClientPhysics();
             // A normal client's accepted position response, after its teleport
             // ACK, updates ChunkMap's player-distance owner. Loaded bodies alone
             // do not prove that their native movement/AI is actually ticking.
@@ -1057,11 +1059,29 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int bossRoutePlans, bossRouteSteps;
         int corridorObservations;
         String bossRouteProbe="unplanned";
+        double clientFallSpeed;
+        int clientGravitySteps,clientGroundContacts;
         Vec3 currentBossGoal;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
         @Override String runProperty() { return FULL_PROPERTY; }
         @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
         @Override Path evidenceFile() { return Path.of("monarch-npc-plague-authority-evidence.json"); }
+        @Override void advanceControlledClientPhysics(){
+            if(dungeon==null||hunter.player.level()!=dungeon||!hunter.player.isAlive()||hunter.player.isRemoved()
+                    ||hunter.player.isNoGravity())return;
+            // ServerPlayer receives gravity from a real client. This embedded
+            // connection has no client physics loop: settle through actual
+            // loaded native collision rather than repeatedly report a hovering
+            // teleport pose. A validated, multi-tick altar step/fall already
+            // owns its short in-flight segments and must finish those itself.
+            if(altarGroundTransition!=null||altarFallRecovery!=null){clientFallSpeed=0;return;}
+            double gravity=hunter.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+            clientFallSpeed=Math.max(-1,(clientFallSpeed-Math.clamp(gravity,0,.16))*.98);
+            if(PowerCombat.moveLoadedWithCollision(hunter.player,new Vec3(0,clientFallSpeed,0))){
+                clientGravitySteps++;
+                if(hunter.player.onGround()){clientGroundContacts++;clientFallSpeed=0;}
+            }
+        }
         @Override void fight(long now) throws Exception {
             if(!layoutWritten)writeOriginalLayout(now);
             var a=attempt();
@@ -1231,6 +1251,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("supplied_earlier_mastery_and_fragment",true); row.put("controlled_survival_and_navigation",true);
             row.put("boss_route_plans",bossRoutePlans); row.put("boss_route_steps",bossRouteSteps);
             row.put("authenticated_corridor_observations",corridorObservations);
+            row.put("controlled_client_collision_gravity",true);
+            row.put("client_gravity_steps",clientGravitySteps);row.put("client_native_ground_contacts",clientGroundContacts);
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1252,6 +1274,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             return super.status()+" boss_routes="+bossRoutePlans+" boss_steps="+bossRouteSteps
                     +" precise_party="+(hunter==null?"pending":hunter.player.position())+"/"+(raidBody==null?"pending":raidBody.position())
                     +" route_probe="+bossRouteProbe
+                    +" client_gravity="+clientGravitySteps+"/"+clientGroundContacts
+                    +" boss_combat="+nativeHits+"/"+damage+" altars="+altarStrikes+" boss_health="+(boss==null?-1:boss.getHealth())
                     +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
                     +" corridor_observations="+corridorObservations
                     +" lair="+(lair==null?"pending":lair.bounds().toString());

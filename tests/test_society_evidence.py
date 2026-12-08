@@ -1,5 +1,6 @@
 from copy import deepcopy
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -97,6 +98,21 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence.SOCIETY_TESTS["tournament"], "NativeSocietyTournamentGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_sponsorship"], "NativeSocietyTournamentSponsorshipGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_suppression"], "TournamentSuppressionGameTests")
+
+    def test_city_food_cycle_requires_exact_full_native_cases_without_loading_absent_society(self):
+        self.assertEqual(evidence.SOCIETY_TESTS["city_food_supply"], "NativeSocietyCityFoodPilotGameTests")
+        required = self.methods["city_food_supply"]
+        self.assertTrue(set(required).isdisjoint(self.absent_names))
+        for names, problem in (([name for name in self.native_names if name != required[0]], "missing"),
+                               (self.native_names + [required[0]], "duplicate")):
+            with self.subTest(problem=problem):
+                self.report(self.native, names)
+                result = self.coverage()
+                self.assertEqual(result["domains"]["city_food_supply"][problem], [required[0]])
+                self.assertEqual(result["status"], "fail")
+                self.assertEqual(result["without_optional_society"]["status"], "pass")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
 
     def test_intelligence_scope_requires_each_actual_native_holder(self):
         self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence"], "NativeMonsterIntelligenceGameTests")
@@ -379,6 +395,112 @@ class SocietyEvidenceTests(unittest.TestCase):
             row["cognition_tick_nanos"] = {"mean": 10**11, "p95": 10**12, "max": 10**13}
             row["serialization_nanos"] = 10**14
         self.assertEqual(evidence.validate_intelligence_benchmark(benchmark), [])
+
+    @staticmethod
+    def large_unrelated_log(stream):
+        block = b"Native unrelated progress record\n" * 1024
+        for _ in range(evidence.MAX_REPORT_BYTES // len(block) + 1):
+            stream.write(block)
+
+    def test_large_complete_benchmark_log_is_retained_and_independently_rechecked(self):
+        for source, directory in ((self.native, "gametest-world"), (self.absent, "gametest-without-society")):
+            target = self.root / "addon/build" / directory / "gametest-results.xml"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            shutil.copytree(source.parent / "logs", target.parent / "logs")
+        source = self.root / "addon/build/gametest-world/logs/latest.log"
+        measurement = source.read_bytes()
+        with source.open("wb") as stream:
+            self.large_unrelated_log(stream)
+            stream.write(measurement)
+        self.assertGreater(source.stat().st_size, 16 * 1024 * 1024)
+        with contextlib.redirect_stdout(io.StringIO()):
+            collected = evidence.collect(self.root)
+        self.assertEqual(collected["society_coverage"]["status"], "pass")
+        retained = self.native.parent / "logs/latest.log"
+        self.assertEqual(retained.stat().st_size, source.stat().st_size)
+        with source.open("rb") as original, retained.open("rb") as copied:
+            self.assertEqual(hashlib.file_digest(original, "sha256").digest(),
+                             hashlib.file_digest(copied, "sha256").digest())
+        self.assertEqual(release.verified_society_results(self.root)["services"], 2)
+        # The artifact's JSON stays unchanged. Packaging must still observe a
+        # second marker appended to the actual retained log beyond 16 MiB.
+        with retained.open("ab") as stream:
+            stream.write(measurement)
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+
+    def test_large_log_cannot_hide_late_duplicate_malformed_or_oversized_benchmark(self):
+        log = self.native.parent / "logs/latest.log"
+        valid = log.read_bytes()
+        too_large = self.measurement()
+        too_large["padding"] = "x" * evidence.MAX_BENCHMARK_PAYLOAD_BYTES
+        oversized = (evidence.INTELLIGENCE_BENCHMARK_MARKER + json.dumps(too_large) + "\n").encode()
+        malformed = (evidence.INTELLIGENCE_BENCHMARK_MARKER + "{invalid\n").encode()
+        for suffix in (valid, malformed, oversized):
+            with self.subTest(suffix_bytes=len(suffix)):
+                with log.open("wb") as stream:
+                    stream.write(valid)
+                    self.large_unrelated_log(stream)
+                    stream.write(suffix)
+                self.assertEqual(self.coverage()["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+        # A sole syntactically valid oversized payload also fails; the payload
+        # limit must not depend on duplicate-count or JSON parser rejection.
+        log.write_bytes(oversized)
+        self.assertEqual(self.coverage()["status"], "fail")
+
+    def test_benchmark_log_over_128_mib_is_rejected_and_cannot_leave_stale_copy(self):
+        self.assertEqual(evidence.MAX_BENCHMARK_LOG_BYTES, 128 * 1024 * 1024)
+        source = self.native.parent / "logs/latest.log"
+        with source.open("r+b") as stream:
+            stream.truncate(evidence.MAX_BENCHMARK_LOG_BYTES + 1)
+        self.assertEqual(self.coverage()["status"], "fail")
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        target = self.root / "stale/logs/latest.log"
+        target.parent.mkdir(parents=True)
+        target.write_text("old successful evidence\n")
+        with self.assertRaises(ValueError):
+            evidence._retain_benchmark_log(source, target)
+        self.assertFalse(target.exists())
+        self.assertFalse(target.with_suffix(".log.tmp").exists())
+
+    def test_native_xml_bound_remains_16_mib(self):
+        self.assertEqual(evidence.MAX_REPORT_BYTES, 16 * 1024 * 1024)
+        # A trailing XML comment preserves the complete valid native case list.
+        # Without the size bound this report would parse and satisfy coverage.
+        with self.native.open("ab") as stream:
+            stream.write(b"<!--")
+            for _ in range(evidence.MAX_REPORT_BYTES // 65536 + 1):
+                stream.write(b" " * 65536)
+            stream.write(b"-->")
+        self.assertEqual(len(list(ET.parse(self.native).getroot().iter("testcase"))), len(self.native_names))
+        result = self.coverage()
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(result["domains"]["services"]["invalid_reports"], [self.native.name])
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+
+    def test_complete_log_retention_preserves_cross_line_secret_scrubbing(self):
+        source = self.native.parent / "logs/latest.log"
+        with source.open("a") as stream:
+            stream.write("password\n  =\n  do-not-retain\napi_key: \nsecond-secret\nfinal secret =")
+        target = self.root / "retained/latest.log"
+        evidence._retain_benchmark_log(source, target)
+        self.assertEqual(target.read_text(), evidence.scrub(source.read_text()))
+        self.assertNotIn("do-not-retain", target.read_text())
+        self.assertNotIn("second-secret", target.read_text())
+
+    def test_benchmark_scan_rejects_a_source_changed_between_lines(self):
+        source = self.native.parent / "logs/latest.log"
+        lines = evidence._benchmark_log_lines(source)
+        next(lines)
+        with source.open("a") as stream:
+            stream.write("source changed\n")
+        with self.assertRaisesRegex(ValueError, "changed during read"):
+            list(lines)
 
     def test_collector_records_domain_counts_from_the_actual_native_reports(self):
         for source, directory in ((self.native, "gametest-world"), (self.absent, "gametest-without-society")):

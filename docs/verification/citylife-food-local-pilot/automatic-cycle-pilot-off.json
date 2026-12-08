@@ -1,0 +1,23 @@
+{
+  "source_sha": "local",
+  "scenario": "commissioned_local_automatic_cycle",
+  "pilot_enabled": false,
+  "completed_deliveries": 0,
+  "source_initial": 16,
+  "source_final": 16,
+  "receiver_initial": 16,
+  "receiver_final": 16,
+  "money_initial": 1001100,
+  "money_final": 1001100,
+  "original_driver_uuid": "a7d06866-f323-4658-b27e-7391cda72cfa",
+  "original_driver_preserved": true,
+  "actual_return_observed": false,
+  "walked_distance": 0.0,
+  "began_world_tick": 713,
+  "finished_world_tick": 1153,
+  "elapsed_world_ticks": 440,
+  "scheduler_interval_ticks": 200,
+  "checkpoint_tick_semantics": "first_observed_world_ticks_not_write_timestamps",
+  "journeys": [],
+  "cleanup_verified": true
+}

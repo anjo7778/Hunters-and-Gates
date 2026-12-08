@@ -1,5 +1,9 @@
 # Citylife local food pilot: docking and checkpoint recovery
 
+The latest continuation, based on `d08119616f12d22c80054989660bdd2e7f5c7ea9`, is documented in [Automatic local food cycle and optional Society compatibility](automatic-cycle.md), with its [validation record](automatic-cycle-validation.json). It fixes the observed Society-absent runtime regression and executes two automatic deliveries and physical returns through the original native owners and scheduler.
+
+The sections below preserve the earlier docking and checkpoint increment and its original validation snapshot.
+
 This increment belongs to draft PR #301, on parent `755fa85aae8fb25e499ce0f9d2dd39de46521315`. The production pilot remains disabled unless the JVM explicitly selects `huntersgates.cityFoodLocalPilot=true`. Existing stores are not automatically enrolled.
 
 ## Corrected behavior

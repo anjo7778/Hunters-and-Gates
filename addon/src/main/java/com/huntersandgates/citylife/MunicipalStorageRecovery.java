@@ -79,19 +79,8 @@ final class MunicipalStorageRecovery {
         if(!pristine(level,barrel))return false;
         return level.getEntities((Entity)null,new AABB(pos),e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty();
     }
-    /** Inspect serialized native metadata before any slot access. Reading
-     * a randomizable container's slots can realize pending loot. A foreign
-     * named, locked or loot-backed barrel is not managed reserve stock,
-     * even when it happens to occupy the original public locker cell. */
-    private static boolean ordinaryContainer(ServerLevel level,BarrelBlockEntity barrel){
-        if(barrel==null||barrel.isRemoved()||barrel.getType()!=BlockEntityType.BARREL
-                ||barrel.getContainerSize()!=27)return false;
-        var tag=barrel.saveWithoutMetadata(level.registryAccess());
-        return !tag.contains("LootTable")&&!tag.contains("LootTableSeed")&&!tag.contains("CustomName")
-                &&tag.getString("Lock").isEmpty();
-    }
     static boolean pristine(ServerLevel level,BarrelBlockEntity barrel){
-        return ordinaryContainer(level,barrel)&&barrel.isEmpty();
+        return MunicipalRepairSupply.ordinaryContainer(level,barrel)&&barrel.isEmpty();
     }
 
     /** One independent original locker record, never a generic material order. */
@@ -148,8 +137,7 @@ final class MunicipalStorageRecovery {
     }
     private static BarrelBlockEntity donorStock(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
         if(!originalCell(level,donor,MunicipalRepairSupply.locker(donor)))return null;
-        var barrel=MunicipalRepairSupply.storage(level,state,donor);
-        return ordinaryContainer(level,barrel)?barrel:null;
+        return MunicipalRepairSupply.storage(level,state,donor);
     }
     private static MunicipalRepairProduction.Batch reserveBatch(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
         if(!reserveStation(level,donor))return null;

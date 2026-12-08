@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
@@ -83,6 +84,17 @@ public final class MunicipalRepairSupply {
         return f.municipalRepairSupplier()?new BlockPos(box.minX()+6,f.groundY()+1,box.minZ()+12)
                 :new BlockPos(box.minX()+4,f.groundY()+1,box.maxZ()-3);
     }
+    /** Inspect serialized native metadata before any slot access. Reading
+     * a randomizable container's slots can realize pending loot. A foreign
+     * named, locked or loot-backed barrel is not managed reserve stock,
+     * even when it happens to occupy the original public locker cell. */
+    static boolean ordinaryContainer(ServerLevel level,BarrelBlockEntity barrel){
+        if(barrel==null||barrel.isRemoved()||barrel.getType()!=BlockEntityType.BARREL
+                ||barrel.getContainerSize()!=27)return false;
+        var tag=barrel.saveWithoutMetadata(level.registryAccess());
+        return !tag.contains("LootTable")&&!tag.contains("LootTableSeed")&&!tag.contains("CustomName")
+                &&tag.getString("Lock").isEmpty();
+    }
     static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var property=state.property(f.id());
@@ -94,7 +106,7 @@ public final class MunicipalRepairSupply {
         BlockPos pos=locker(f);
         var expected=ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
         if(expected==null||!expected.is(Blocks.BARREL)||!level.hasChunkAt(pos)||!level.getBlockState(pos).is(Blocks.BARREL))return null;
-        return level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel&&!barrel.isRemoved()?barrel:null;
+        return level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel&&ordinaryContainer(level,barrel)?barrel:null;
     }
     static boolean matches(ItemStack stack,Item item){
         return !stack.isEmpty()&&ItemStack.isSameItemSameComponents(stack,new ItemStack(item));

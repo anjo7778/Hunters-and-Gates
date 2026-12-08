@@ -26,7 +26,7 @@ class RecoveryBatchTests(unittest.TestCase):
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text('        case:\n' + ''.join(f'          - {case}\n' for case in cases))
-        return primary + ['settlementcase', runner.METADATA_CASE]
+        return primary + ['settlementcase', runner.METADATA_CASE, runner.WORKSHOP_METADATA_CASE]
 
     def fake(self, xml, exit_code=0, sleep=0):
         program = ('from pathlib import Path\nimport time\n'
@@ -44,6 +44,7 @@ class RecoveryBatchTests(unittest.TestCase):
         expected = self.manifests()
         plan = runner.shards(runner.required_cases(self.root))
         self.assertEqual(len(plan), 8)
+        self.assertEqual(sum(map(len, plan)), 31)
         self.assertEqual([case for group in plan for case in group], expected)
         self.assertTrue(all(len(group) <= 4 for group in plan))
 

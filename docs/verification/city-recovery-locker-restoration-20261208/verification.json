@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-08",
+  "timezone": "America/Toronto",
+  "status": "draft_component_restored_unregistered",
+  "base_commit": "3cbaefdbaf2f4fb727e5192062afa440ebdd90be",
+  "implementation_commit": "f0df9417289606075ba031e1eee43d6b2e962a8d",
+  "implementation_tree": "bba22c28ee3f19030299467dc5366402a76504fa",
+  "prior_implementation_commit": "891974f0d4922016f72942f8b60a054e946a12d2",
+  "prior_implementation_tree": "5e214a3de058fc638d2c1be265b83adfde1b02a1",
+  "exact_root_tree_match": false,
+  "restoration_basis": "Three Java files checked against retained code record; explanatory document written anew",
+  "lost_evidence_commit": "89a10f7d37f5f2dcd4f2b1c3abb1f4f4bcb1adc2",
+  "lost_evidence_recreated": false,
+  "fresh_checks": [
+    "Independent review of adapter, coordinator, native reader, strict NBT retry, five test cases and absent runtime registration",
+    "git diff --check"
+  ],
+  "fresh_java_or_native_execution": false,
+  "historical_execution": {
+    "source": "891974f0d4922016f72942f8b60a054e946a12d2",
+    "basis": "retained prior work record; original raw artifacts unavailable",
+    "raw_artifacts_available": false,
+    "compilation": "production and GameTest completed",
+    "game_test_holders_linked": 290,
+    "junit": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": {
+        "NativeRegionalLeatherLockerTest": 5,
+        "CitySupplyAdmissionTest": 2,
+        "CitySupplyCoordinatorTest": 3,
+        "CitySupplyRecoveryTest": 2
+      }
+    },
+    "native_world_executed": false
+  },
+  "runtime_registered": false,
+  "remaining_acceptance": [
+    "combined food/recovery source and template integration",
+    "actual native identity checkpoint failure/retry",
+    "native save/reopen",
+    "callback interruption",
+    "restart/crash durability",
+    "full gameplay"
+  ],
+  "changed_source_files": {
+    "addon/src/main/java/com/huntersandgates/food/NativeCitySupplySettlement.java": {
+      "git_blob": "36fa85a93d82bfadd50cef20fc16de9e02a90996",
+      "sha256": "50e15b147829e80b93c6e6ea030c5fef1cf95605c966e4ac7cade4297f58a00b",
+      "bytes": 16817
+    },
+    "addon/src/main/java/com/huntersandgates/food/NativeRegionalLeatherLocker.java": {
+      "git_blob": "18ab5a0cac9218181b712b1312c52bf19306d3ac",
+      "sha256": "d3132d3455d5671714b93862b1a76c9aa25c2fc4277417c2969e89b8e7156e7c",
+      "bytes": 12387
+    },
+    "addon/src/test/java/com/huntersandgates/food/NativeRegionalLeatherLockerTest.java": {
+      "git_blob": "83ea7a639aa25d1a9f9bc75fa02dba61455bd8fa",
+      "sha256": "bfe4b4dc3ff760e8e4aa57938e606286b41bb9524d725e3646bf780b72744e45",
+      "bytes": 5190
+    },
+    "docs/PHASE419_FOOD_ECONOMY.md": {
+      "git_blob": "7f089c835d158a86c09e1ca10a6ba779c3b8418c",
+      "sha256": "72fef546657c1ec014d7e2ed2950d0ac48d2678b5bb046549f68f0abbc1c94a5",
+      "bytes": 25239
+    }
+  }
+}

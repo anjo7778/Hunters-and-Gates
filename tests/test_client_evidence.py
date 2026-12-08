@@ -2148,6 +2148,27 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "completed frame accounting"):
             client.verify_capture_diagnostics(result, screenshots)
 
+    def test_formation_capture_diagnostics_preserve_bounded_frame_accounting(self):
+        name = "firing_sans_blaster_barrage"
+        record = {"construct_kind": 2, "source_ability": "sans_blaster_barrage",
+                  "frames_considered": 3, "frame_limit": 20_000, "saturated": False,
+                  "captured": True, "first_rejection_counts": {
+                      "FORMATION_NODE_COUNT": 1, "FORMATION_FIRING_COUNT": 1},
+                  "last_rejection": "FORMATION_FIRING_COUNT", "minimum_construct_age": 24,
+                  "max_construct_age": 38, "max_source_client_age": -1,
+                  "max_source_server_age": -1, "max_visible_source_client_age": -1,
+                  "source_draw_frames": 3, "source_visible_frames": 0}
+        result = {"capture_diagnostics": {name: record}}
+        screenshots = {name: {"construct_kind": 2}}
+        self.assertEqual(client.verify_capture_diagnostics(result, screenshots)[name], record)
+        record["first_rejection_counts"]["FORMATION_FIRING_COUNT"] = 3
+        with self.assertRaisesRegex(ValueError, "bounded frame observations"):
+            client.verify_capture_diagnostics(result, screenshots)
+        record["first_rejection_counts"]["FORMATION_FIRING_COUNT"] = 1
+        record["first_rejection_counts"].pop("FORMATION_NODE_COUNT")
+        with self.assertRaisesRegex(ValueError, "completed frame accounting"):
+            client.verify_capture_diagnostics(result, screenshots)
+
     def test_projectile_diagnostics_still_require_consistent_client_age(self):
         self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({
             "max_source_client_age": 4, "max_visible_source_client_age": 4}), "bounded frame observations")

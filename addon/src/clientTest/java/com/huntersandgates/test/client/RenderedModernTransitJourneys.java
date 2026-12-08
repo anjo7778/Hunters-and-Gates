@@ -308,19 +308,18 @@ public final class RenderedModernTransitJourneys {
         });
         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
-        if (ride.filter.equals("TRAIN") || ride.filter.equals("METRO")) {
+        if (ride.filter.equals("RAIL") || ride.filter.equals("METRO")) {
             // A paid ticket does not synchronize the scheduled native fleet.
             // Observe ordinary server turns within the existing step/total bounds;
-            // keep the exact next-stop service and planned geometry mandatory.
+            // keep the exact future departure and planned geometry mandatory.
             h.serverAwait("observe original planned train arrival for "+ride.name,p->{
                 var leg=ride.legs.getFirst();
                 var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
                 var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
                 leg.railSetupReading=MtrJourneyServer.fleet(simulator,plan).values().stream()
-                        .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN
-                                &&NativeAirArrivalPreview.trainServesNextStop(v,leg.originPlatform,simulator.routeIdMap.get(leg.nativeRoute),
-                                        simulator.depotIdMap.get(v.vehicleExtraData.getDepotId())))
-                        .map(v->NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform)))
+                        .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN)
+                        .map(v->NativeAirArrivalPreview.readTrain(v,simulator.platformIdMap.get(leg.originPlatform),
+                                simulator.routeIdMap.get(leg.nativeRoute),simulator.depotIdMap.get(v.vehicleExtraData.getDepotId()),leg.destinationPlatform))
                         .filter(Objects::nonNull)
                         .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
                                 .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);
@@ -400,7 +399,7 @@ public final class RenderedModernTransitJourneys {
 
     /** Choose only an existing physical platform before the independent journey.
      * The original fixed +3 marker can be across the tracks from a one-sided
-     * native consist. This reads its immutable native next-stop pose; it does
+     * native consist. This reads its immutable future native departure pose; it does
      * not move a train, mount a passenger, advance a clock or request a chunk. */
     private void selectRailSetupPlatform(Ride ride){
         var leg=ride.legs.getFirst();var reading=leg.railSetupReading;var candidates=new ArrayList<Vec3>();
@@ -433,7 +432,7 @@ public final class RenderedModernTransitJourneys {
         }
         leg.railSetupPlatform=candidates.stream().min(Comparator.comparingDouble(v->v.distanceToSqr(Vec3.atBottomCenterOf(leg.origin.boarding())))).orElse(null);
         require(leg.railSetupPlatform!=null,"No existing loaded platform supports the original native next-stop door side");
-        h.receipt(ride.name+"_rail_waiting_pose",Map.of("setup_only",true,"policy","original_next_stop_door_side_v1",
+        h.receipt(ride.name+"_rail_waiting_pose",Map.of("setup_only",true,"policy","original_future_departure_door_side_v2",
                 "platform",point(leg.railSetupPlatform),"native_vehicle",Long.toString(reading.vehicle()),
                 "native_model",reading.cars().getFirst().definition().getVehicleId(),"remaining_native_distance",reading.remaining(),
                 "boarding_asserted",false));

@@ -46,9 +46,6 @@ public final class NativeAirArrivalPreview {
     public static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot) {
         return servesNextStop(vehicle, platform, route, depot, TransportMode.AIRPLANE);
     }
-    public static boolean trainServesNextStop(Vehicle vehicle,long platform,Route route,Depot depot) {
-        return servesNextStop(vehicle, platform, route, depot, TransportMode.TRAIN);
-    }
     private static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot,TransportMode mode) {
         if(vehicle==null||depot==null||route==null||platform==0||!vehicle.isValid()
                 ||mode==TransportMode.AIRPLANE&&!vehicle.isMoving()
@@ -79,13 +76,35 @@ public final class NativeAirArrivalPreview {
         }catch(Throwable changed){throw new IllegalStateException("Cannot read pinned native stop/departure identity",changed);}
     }
     public static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target) {
-        return read(vehicle, target, TransportMode.AIRPLANE, "a320");
+        return read(vehicle, target, TransportMode.AIRPLANE, "a320", null);
     }
-    /** Setup guidance for the exact one-car train. Actual doors and native boarding remain authoritative. */
-    public static Reading readTrain(Vehicle vehicle, org.mtr.core.data.Platform target) {
-        return read(vehicle, target, TransportMode.TRAIN, "light_rail_3r_rht");
+    /** Initial platform guidance for the exact future native departure. The
+     * booked pickup may follow intermediate stops while the consist is still
+     * parked in its original depot. Never advance a stop cursor to find it. */
+    public static Reading readTrain(Vehicle vehicle, Platform target, Route route, Depot depot, long destination) {
+        if(vehicle==null||target==null||route==null||depot==null||!vehicle.isValid()
+                ||vehicle.getTransportMode()!=TransportMode.TRAIN||target.getTransportMode()!=TransportMode.TRAIN
+                ||vehicle.vehicleExtraData.getDepotId()!=depot.getId())return null;
+        double progress=Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
+        if(!Double.isFinite(progress))return null;
+        PathData pickup=null;
+        for(var entry:vehicle.vehicleExtraData.immutablePath){
+            if(entry.getDwellTime()<=0||entry.getSavedRailBaseId()!=target.getId()||entry.getStopIndex()<0
+                    ||!Double.isFinite(entry.getEndDistance())||entry.getEndDistance()<=progress+.01)continue;
+            var info=depot.getVehiclePlatformRouteInfo(entry.getStopIndex());
+            try{
+                var at=(Platform)STOP_PLATFORM.invokeExact(info);
+                var after=(Platform)NEXT_PLATFORM.invokeExact(info);
+                var outgoing=(Route)OUTGOING_ROUTE.invokeExact(info);
+                if(at!=null&&at.getId()==target.getId()&&after!=null&&after.getId()==destination
+                        &&outgoing!=null&&outgoing.getId()==route.getId()
+                        &&at.containsPos(entry.getOrderedPosition1())&&at.containsPos(entry.getOrderedPosition2())
+                        &&(pickup==null||entry.getEndDistance()<pickup.getEndDistance()))pickup=entry;
+            }catch(Throwable changed){throw new IllegalStateException("Cannot read pinned native train departure identity",changed);}
+        }
+        return pickup==null?null:read(vehicle,target,TransportMode.TRAIN,"light_rail_3r_rht",pickup);
     }
-    private static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target, TransportMode mode, String model) {
+    private static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target, TransportMode mode, String model, PathData pickup) {
         if (vehicle.getTransportMode() != mode || !vehicle.isValid()
                 ||mode==TransportMode.AIRPLANE&&!vehicle.isMoving()) return null;
         var extra = vehicle.vehicleExtraData;
@@ -100,6 +119,7 @@ public final class NativeAirArrivalPreview {
         int stopIndex = -1;
         for(int index=0;index<extra.immutablePath.size();index++){
             var entry=extra.immutablePath.get(index);
+            if(pickup!=null&&entry!=pickup)continue;
             if(entry.getEndDistance()<=progress+.01||!Double.isFinite(entry.getEndDistance()))continue;
             if(entry.getSavedRailBaseId()!=0&&entry.getSavedRailBaseId()!=target.getId())continue;
             if(target.containsPos(entry.getOrderedPosition1())&&target.containsPos(entry.getOrderedPosition2())

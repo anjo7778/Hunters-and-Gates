@@ -131,13 +131,27 @@ fixture correction described below; it still needs its original rendered gate.
 
 ## Reconciliation with the advancing integration
 
-Integration head `f808520d71a78893fc4856a44909a51d1a3d573d` added three
-fixture commits after this reconstruction began. The child retains that work:
+The initial reconciliation included integration head
+`f808520d71a78893fc4856a44909a51d1a3d573d`, which added three fixture
+commits after this reconstruction began. The child retains that work:
 scoped physical containment for the native Judgment and Destruction accounting
 fixtures, the expanded Wukong floor that accommodates original root motion, and
 the modern-transit waiting/air-arrival geometry checks. The child keeps its
 stricter HunterLife owner and MCA queue/replacement provenance assertions and
 combines the upstream terrain with its bounded failure diagnostics.
+
+The live integration branch subsequently advanced through `ddbb3aa0` to
+`58cb23551e87d2631c297334877ec88671829f90`. Its two further transit
+fixture commits bind the initial platform guidance to the exact future native
+departure: the original vehicle and depot, pickup platform, outgoing route and
+destination must match the immutable native path. They also correct the setup
+selector from `TRAIN` to the actual `RAIL` itinerary filter, so the international
+and return train fixtures now receive that guidance as well as Metro. This
+reconciliation preserves both upstream changes and the child's bounded
+`serverAwait` observation. A non-null original departure pose remains required;
+the original step and total deadlines, supported walking, actual open doors,
+native boarding, movement and arrival assertions are unchanged. The query does
+not advance a vehicle, stop cursor or clock, or request a world chunk.
 
 The overlapping Sans changes share one `beforeNativeInput` extension hook. The
 real jump and server/client takeoff observations occur there after viewport
@@ -214,15 +228,18 @@ The original failure evidence supports three narrow follow-ups:
   predicate blocked readiness before tick 45.
 - The modern Metro fixture aborted about 26 ms after its single observation of
   next-stop geometry. A real paid ticket establishes boarding eligibility but
-  does not synchronize the scheduled native fleet. This existing setup now
-  polls its unchanged exact route/platform/model query on ordinary server turns
-  within the original 240-second step and 4,500-second total bounds. A non-null
+  does not synchronize the scheduled native fleet. The child's `2ae9501d`
+  correction polls for the exact route/platform/model pose on ordinary server
+  turns within the original 240-second step and 4,500-second total bounds.
+  Historically, the inherited `c579` and `2ae` guard checked `TRAIN`/`METRO`
+  while the international and return fixtures used `RAIL`, so those two
+  completed itineraries did not execute this setup. The subsequent upstream
+  `58cb2355` correction intentionally enables it for `RAIL`; the reconciled
+  query now uses the exact future-departure contract described above. A non-null
   original pose remains mandatory, followed by the unchanged real door,
   supported walking, boarding, movement and arrival assertions. No clock,
-  vehicle, path cursor or chunk is advanced by the observation. The inherited
-  guard checks `TRAIN`/`METRO`, while the completed international and return
-  fixtures use `RAIL`; this narrow correction does not add new setup behavior
-  to those two previously completed itineraries.
+  vehicle, path cursor or chunk is advanced by the observation. The newly
+  enabled setup still requires its original complete rendered qualification.
 
 The legacy-wallet profile passed its original wallet/fraction/bank invariants
 but failed the general Sans reconstruction outcome (1,295 of 1,296 cases).
@@ -235,6 +252,13 @@ currency workflow retains these bounded original log rows using the existing
 diagnostic collector. The paid-cast checks, 30-tick matrix outcome, 24-tick
 interruptible production channel and health assertion are unchanged; this adds
 evidence and is not a claimed behavioral repair.
+
+Before reconciliation with `58cb2355`, published head
+`2ae9501d60405738846a56429f0d113f7cd39b07` compiled successfully and
+passed all 1,525 Python tests and all 699 native cases without Society. Its
+1,296-case legacy profile was still running at this reconciliation checkpoint;
+no result is credited here. Those completed checks belong to `2ae9501d`, not
+the reconciled source, which requires fresh source-bound verification.
 
 Fresh source-bound verification belongs in this child PR. Complete same-source
 Powers, original SLR and compatibility receipts, the ten supplemental Aura cases,

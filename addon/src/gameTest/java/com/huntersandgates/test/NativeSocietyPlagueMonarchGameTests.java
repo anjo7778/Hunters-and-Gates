@@ -85,9 +85,16 @@ public final class NativeSocietyPlagueMonarchGameTests {
         for(int x=-2;x<=7;x++)for(int z=0;z<=12;z++){
             var pos=helper.absolutePos(new BlockPos(x,1,z));blocks.put(pos,helper.getLevel().getBlockState(pos));
             helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            // The one-cell empty template does not clear this longer chase
+            // footprint. Retain and restore its real headroom as part of this
+            // bounded controlled scene, so an unrelated wall is not the test.
+            for(int y=2;y<=6;y++){
+                var air=helper.absolutePos(new BlockPos(x,y,z));blocks.put(air,helper.getLevel().getBlockState(air));
+                helper.getLevel().setBlockAndUpdate(air,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
         }
         for(int x=-2;x<=7;x++){
-            var pos=helper.absolutePos(new BlockPos(x,2,4));blocks.put(pos,helper.getLevel().getBlockState(pos));
+            var pos=helper.absolutePos(new BlockPos(x,2,4));blocks.putIfAbsent(pos,helper.getLevel().getBlockState(pos));
             helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.WHITE_CARPET.defaultBlockState());
         }
         fixture.target.setPos(origin.add(0,0,8));

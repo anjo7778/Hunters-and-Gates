@@ -80,6 +80,7 @@ def verify_receipt(row: dict, marker: str, source: str) -> list[dict]:
 
 def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> None:
     authority=field(field(read_nbt(raw),'data',10),'authority_v1',10)
+    require(field(authority,'schema',3)==1 and field(authority,'revision',4)>0, 'Unsupported native Authority save')
     attempts={uid(a,'id'):a for a in rows(authority,'attempts')}
     progress=[p for p in rows(authority,'progress') if field(p,'holder',8)==row['holder']
               and field(p,'monarch',8)=='plague']
@@ -114,6 +115,8 @@ def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> None:
     attuned_facts=[fact(f) for f in rows(attuned,'facts')]
     require(len(attuned_facts)==1 and attuned_facts[0]['objective']=='authority_plague_attuned_original_v1'
             and attuned_facts[0]['target']==row['fragment']
+            and attuned_facts[0]['native_cast'] is None
+            and attuned_facts[0]['encounter']==derived('authority_attunement:'+uid(attuned,'id'))
             and field(attuned,'ended_at',4)<field(earned,'started_at',4), 'Attunement is not earlier original custody')
     facts=[fact(f) for f in rows(earned,'facts')]
     header=[f for f in facts if f['event']==row['attempt']]

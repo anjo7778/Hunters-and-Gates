@@ -1072,6 +1072,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     "The original paid sequence remains live through the same native boss expedition: "+status());
             nextAction="original boss and native altar window";
             if (!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition())) {
+                // Target selection is an explicit fixture control. The paid
+                // sequence is already earned; do not keep pursuing its old
+                // carrier in the opposite direction during the boss transfer.
+                raidBody.setTarget(null);
                 approachOriginalLair(now); return;
             }
             fightOriginalBoss(now);
@@ -1089,11 +1093,17 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     for (int dx:new int[]{0,-3,3}) for (int dz:new int[]{0,-3,3})
                         goals.add(new Vec3(x+dx,hunter.player.getY(),z+dz));
                 }
+                for (var connection:instance.carvedConnections()) {
+                    double x=(connection.min().getX()+connection.max().getX())*.5;
+                    double z=(connection.min().getZ()+connection.max().getZ())*.5;
+                    goals.add(new Vec3(x,hunter.player.getY(),z));
+                }
                 goals.sort(Comparator.comparingDouble(center::distanceToSqr));
                 int inspected=0;
                 for (var goal:goals) {
                     if (inspected>=32) break;
                     if (goal.distanceToSqr(hunter.player.position())>64*64 || goal.distanceToSqr(hunter.player.position())<4
+                            || goal.distanceToSqr(raidBody.position())>64*64
                             || visitedBossWaypoints.contains(BlockPos.containing(goal)) || !inRoom(BlockPos.containing(goal))
                             || !PowerTargets.standable(raidBody,goal) || !PowerTargets.standable(hunter.player,goal)) continue;
                     inspected++;

@@ -2,10 +2,12 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 from uuid import UUID
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_monarch_npc_authority import TEST,verify_receipt
+from verify_monarch_npc_authority import TEST,verify_receipt,verify_save
+from verify_monarch_authority_expedition import Nbt,derived
 
 
 def ident(n):return str(UUID(int=n))
@@ -73,6 +75,82 @@ class NativeAuthorityReceiptTests(unittest.TestCase):
         for key,value in (('payment_tick',100),('payment_tick',119),('outcome_tick',321),('outcome_tick',True)):
             row=model();row['ordered_prefix']['ordered_paid_outcomes'][1][key]=value
             with self.assertRaises(ValueError):self.check(row)
+
+
+def uuid_tag(value):
+    n=UUID(value).int
+    parts=[(n>>shift)&0xffffffff for shift in (96,64,32,0)]
+    return Nbt(11,tuple(p if p<2**31 else p-2**32 for p in parts))
+
+
+def compound_list(values):return Nbt(9,tuple(Nbt(10,v) for v in values))
+
+
+def native_model():
+    row=model();holder=row['holder'];prefix=row['ordered_prefix']
+    def proof(event,objective,target,tick,cast=None,encounter=None):
+        v=dict(event=uuid_tag(event),objective=Nbt(8,objective),target=uuid_tag(target),tick=Nbt(4,tick),
+               encounter=uuid_tag(encounter or row['instance']))
+        if cast:v['native_cast']=uuid_tag(cast)
+        return v
+    attuned_id=ident(13);consume_id=ident(14)
+    before=[proof(ident(15),'authority_plague_attuned_original_v1',row['fragment'],10,
+                  encounter=derived('authority_attunement:'+attuned_id))]
+    facts=[proof(row['attempt'],'authority_plague_partial/expedition_infection_v2',row['original_body'],100)]
+    for i,outcome in enumerate(prefix['ordered_paid_outcomes']):
+        facts.append(proof(outcome['event'],'authority_plague_partial/'+
+                           ('colony_takes_hold_infection_v2' if i==0 else 'brood_converges'),
+                           outcome['target'],outcome['outcome_tick'],outcome['native_cast']))
+        facts.append(proof(derived('authority_payment:'+outcome['native_cast']),
+                           'authority_paid_fatigue/'+outcome['ability'],row['original_body'],
+                           outcome['payment_tick'],outcome['native_cast']))
+    facts.append(proof(derived('authority_terminal:'+holder+':'+row['instance']),
+                       'authority_plague_partial/exceptional_defeat_v1',row['boss'],200))
+    def attempt(value,stage,items,start,end):
+        return dict(id=uuid_tag(value),holder=Nbt(8,holder),monarch=Nbt(8,'plague'),stage=Nbt(8,stage),
+                    fragment=uuid_tag(row['fragment']),status=Nbt(8,'COMPLETED'),started_at=Nbt(4,start),
+                    ended_at=Nbt(4,end),facts=compound_list(items),
+                    qualifying=compound_list([dict(event=f['event']) for f in items]))
+    attuned=attempt(attuned_id,'ATTUNED',before,9,11);attuned['consumed_by']=uuid_tag(consume_id)
+    earned=attempt(row['attempt'],'PARTIAL',facts,100,200)
+    consumed=dict(id=uuid_tag(consume_id),kind=Nbt(8,'CONSUME'),status=Nbt(8,'COMMITTED'),
+                  attempt=uuid_tag(attuned_id),fragment=uuid_tag(row['fragment']),native_receipt=uuid_tag(ident(17)))
+    consumed['from']=Nbt(10,dict(kind=Nbt(8,'HUNTER_LOT'),owner=uuid_tag(ident(7)),container=uuid_tag(ident(18))))
+    progress=dict(holder=Nbt(8,holder),monarch=Nbt(8,'plague'),partial=uuid_tag(row['attempt']),
+                  fragment=uuid_tag(row['fragment']),attunement=uuid_tag(attuned_id))
+    authority=dict(schema=Nbt(3,1),revision=Nbt(4,10),attempts=compound_list([attuned,earned]),
+                   transactions=compound_list([consumed]),progress=compound_list([progress]),
+                   fragments=compound_list([dict(id=uuid_tag(row['fragment']),consumed=Nbt(1,1))]))
+    return row,authority
+
+
+class NativeSavedAwardTests(unittest.TestCase):
+    def verify(self,row,authority):
+        root={'data':Nbt(10,{'authority_v1':Nbt(10,authority)})}
+        with patch('verify_monarch_npc_authority.read_nbt',return_value=root):
+            verify_save(row,b'synthetic-validator-input',row['ordered_prefix']['ordered_paid_outcomes'])
+    def test_accepts_consistent_synthetic_native_model(self):self.verify(*native_model())
+    def test_rejects_missing_or_invented_stage(self):
+        for key,value in (('partial',uuid_tag(ident(99))),('complete',uuid_tag(ident(99)))):
+            row,a=native_model();a['progress'].value[0].value[key]=value
+            with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_abandoned_or_unqualified_original_attempt(self):
+        for change in ('status','qualifying'):
+            row,a=native_model();attempt=a['attempts'].value[1].value
+            attempt[change]=Nbt(8,'ABANDONED') if change=='status' else compound_list([])
+            with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_uncommitted_consumption_or_foreign_original_lot(self):
+        row,a=native_model();a['transactions'].value[0].value['status']=Nbt(8,'PREPARED')
+        with self.assertRaises(ValueError):self.verify(row,a)
+        row,a=native_model();a['transactions'].value[0].value['from'].value['owner']=uuid_tag(ident(99))
+        with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_a_different_saved_boss_or_payment(self):
+        for index in (2,5):
+            row,a=native_model();a['attempts'].value[1].value['facts'].value[index].value['target']=uuid_tag(ident(99))
+            with self.assertRaises(ValueError):self.verify(row,a)
+    def test_rejects_replayed_payment_identity(self):
+        row,a=native_model();a['attempts'].value[1].value['facts'].value[2].value['event']=uuid_tag(ident(99))
+        with self.assertRaises(ValueError):self.verify(row,a)
 
 
 if __name__=='__main__':unittest.main()

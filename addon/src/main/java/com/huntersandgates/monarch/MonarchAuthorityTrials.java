@@ -280,6 +280,18 @@ public final class MonarchAuthorityTrials {
                 candidate -> eligibleTrialTarget(session, hunter, candidate) && MonarchFields.infectable(candidate))
                 .stream().findFirst().orElse(null);
     }
+    /** Keep an unseeded trial field available for an actual original raid carrier. */
+    public static boolean permitsInitialPlagueCarrier(LivingEntity actor,LivingEntity candidate) {
+        if (!(actor instanceof HunterEntity hunter)) return true;
+        var session=SESSIONS.get(actor);
+        if (session==null || !session.monarch.equals("plague") || !live(session,false)
+                || nextPaidCastAbilityFor(session).filter(MonarchTechniques.PLAGUE_DOMAIN::equals).isEmpty()) return true;
+        return eligibleTrialTarget(session,hunter,candidate);
+    }
+    private static Optional<String> nextPaidCastAbilityFor(Session session) {
+        return MonarchAuthorityProof.nextPaidCastAbility(
+                PowerPolicyServer.authorityLedger(session.actor.getServer()).attempts().get(session.attempt));
+    }
 
     public static LivingEntity targetForPreferredCast(HunterEntity hunter, MonarchAuthorityProof.NpcTargetRule rule) {
         var session = SESSIONS.get(hunter);

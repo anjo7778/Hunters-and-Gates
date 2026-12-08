@@ -103,9 +103,12 @@ def verify_save(row: dict, raw: bytes, outcomes: list[dict]) -> None:
     consumed_id=uid(attuned,'consumed_by')
     consumed=[t for t in rows(authority,'transactions') if uid(t,'id')==consumed_id]
     require(len(consumed)==1 and field(consumed[0],'kind',8)=='CONSUME'
-            and field(consumed[0],'state',8)=='COMMITTED' and uid(consumed[0],'attempt')==uid(attuned,'id')
+            and field(consumed[0],'status',8)=='COMMITTED' and uid(consumed[0],'attempt')==uid(attuned,'id')
             and uid(consumed[0],'fragment')==row['fragment'] and 'native_receipt' in consumed[0],
             'Missing committed original physical fragment consumption')
+    require(field(field(consumed[0],'from',10),'kind',8)=='HUNTER_LOT'
+            and uid(field(consumed[0],'from',10),'owner')==row['holder'].split(':',1)[1],
+            'Original consumed lot belonged to another native Hunter')
     fragment=[f for f in rows(authority,'fragments') if uid(f,'id')==row['fragment']]
     require(len(fragment)==1 and field(fragment[0],'consumed',1)==1, 'Original fragment was not consumed')
     attuned_facts=[fact(f) for f in rows(attuned,'facts')]

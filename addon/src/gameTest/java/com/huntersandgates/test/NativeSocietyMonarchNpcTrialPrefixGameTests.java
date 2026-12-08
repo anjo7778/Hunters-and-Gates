@@ -1055,6 +1055,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         boolean prefixProven, authorityVerified, completedSaved;
         long nextBossRouteSearch;
         int bossRoutePlans, bossRouteSteps;
+        int corridorObservations;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
         @Override String runProperty() { return FULL_PROPERTY; }
         @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
@@ -1160,6 +1161,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("boss_state_unmodified",true); row.put("direct_ability_calls",0);
             row.put("supplied_earlier_mastery_and_fragment",true); row.put("controlled_survival_and_navigation",true);
             row.put("boss_route_plans",bossRoutePlans); row.put("boss_route_steps",bossRouteSteps);
+            row.put("authenticated_corridor_observations",corridorObservations);
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1167,7 +1169,21 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             return true;
         }
         @Override boolean tick() throws Exception {
+            if (instance!=null && raidBody!=null && prefixProven && stage==4
+                    && !instance.rooms().stream().anyMatch(room->room.bounds().contains(raidBody.blockPosition()))
+                    && com.huntersandgates.equipment.NativeDungeonFootprint.contains(instance,raidBody.blockPosition())) {
+                helper.assertTrue(NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null
+                                && MonarchAuthorityTrials.observing(raidBody),
+                        "The actual original carved corridor retains the same authenticated party and live Authority session");
+                corridorObservations++;
+            }
             super.tick(); return completedSaved;
+        }
+        @Override String status() {
+            return super.status()+" boss_routes="+bossRoutePlans+" boss_steps="+bossRouteSteps
+                    +" boss_waypoints="+bossPlayerRoute.size()+"/"+bossBodyRoute.size()
+                    +" corridor_observations="+corridorObservations
+                    +" lair="+(lair==null?"pending":lair.bounds().toString());
         }
     }
 

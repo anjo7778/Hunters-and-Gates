@@ -178,7 +178,8 @@ public final class MonarchFields {
     private void plague(){
         double radius=lease.step().number("radius",7);
         java.util.function.Predicate<LivingEntity> eligible=t->!carriers.containsKey(t.getUUID())
-                &&!cleansedUntil.containsKey(t.getUUID())&&infectable(t);
+                &&!cleansedUntil.containsKey(t.getUUID())&&infectable(t)
+                &&(seeded||MonarchAuthorityTrials.permitsInitialPlagueCarrier(actor,t));
         var nearby=new ArrayList<>(PowerTargets.hostiles(actor,radius,8,eligible));
         // Respect the native Hunter's selected enemy when seeding. A nearer
         // incidental enemy must not consume the sole initial carrier slot.

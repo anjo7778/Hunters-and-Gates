@@ -378,8 +378,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("phase", phase); sample.put("world_tick", home.getGameTime());
             sample.put("native_tick", dungeon.getGameTime()); sample.put("body", raidBody.getUUID().toString());
             sample.put("actor_int", SocietyPowerAccess.intelligence(raidBody));
-            sample.put("nominal_domain_damage", PowerEngine.damage(raidBody, 1.5));
-            sample.put("nominal_brood_damage", PowerEngine.damage(raidBody, 2.5));
+            sample.put("nominal_domain_damage", nominalDamage(MonarchTechniques.PLAGUE_DOMAIN, PowerCatalog.Operator.DOMAIN));
+            sample.put("nominal_brood_damage", nominalDamage(MonarchTechniques.PLAGUE_BROOD, PowerCatalog.Operator.SUMMON));
             sample.put("pulse_path", pulse.path());
             sample.put("source_attribution", pulse.sources().size() == 1 ? "unique_live_lease_in_filtered_stack" : "unresolved_or_multiple_live_leases");
             sample.put("source_candidates", pulse.sources().stream().map(activeSource -> {
@@ -829,6 +829,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("chosen_burning",target != null && target.isOnFire());
             sample.put("chosen_poisoned",target != null && target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
         }
+        float nominalDamage(String ability, PowerCatalog.Operator operator) {
+            return PowerEngine.damage(raidBody, PowerCatalog.get().abilities().get(ability).steps().stream()
+                    .filter(step -> step.type() == operator).findFirst().orElseThrow().number("damage",0));
+        }
         void positionPlagueWhileBossSpawns(long now) throws Exception {
             // The chosen body's native AI can pay for its first field while
             // the parent still waits for the untouched boss. Start the same
@@ -876,7 +880,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 sample.put("world_tick",now); sample.put("native_tick",dungeon.getGameTime());
                 sample.put("fatigue",tag.getInt(HunterCombatAIManager.TAG_FATIGUE));
                 sample.put("actor_int",SocietyPowerAccess.intelligence(raidBody));
-                sample.put("nominal_domain_damage",PowerEngine.damage(raidBody,1.5));
+                sample.put("nominal_domain_damage",nominalDamage(MonarchTechniques.PLAGUE_DOMAIN, PowerCatalog.Operator.DOMAIN));
                 sample.put("active_domains",PowerRuntime.activeTechniques(raidBody,PowerCatalog.Operator.DOMAIN));
                 sample.put("initialized",tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED));
                 sample.put("native_ready_at",tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));

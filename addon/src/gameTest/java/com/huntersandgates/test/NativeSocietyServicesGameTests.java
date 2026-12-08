@@ -103,6 +103,116 @@ public final class NativeSocietyServicesGameTests {
         helper.succeed();
     }
 
+    /** Original native save owners, with independently reopened caches.
+     * Declared arrival and finite authority; no live-world activation or
+     * physical routing evidence is claimed by this component test. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void cityFoodSettlementUsesOrderedNativeOwnerCheckpoints(GameTestHelper helper)throws Exception{
+        var directory=java.nio.file.Files.createTempDirectory("hg-city-food-settlement-");
+        try{
+            var level=helper.getLevel();var registries=level.registryAccess();
+            var foodOwner=new com.huntersandgates.food.FoodSavedData();
+            foodOwner.settings(new com.huntersandgates.food.FoodSettings(true,com.huntersandgates.food.FoodSettings.Hunger.NORMAL));
+            var food=foodOwner.economy();
+            var pos=new com.huntersandgates.food.economy.FoodEconomy.Position("minecraft:overworld",0,64,0);
+            String store="f/0/0/shop/0",item="minecraft:bread";
+            food.addBusiness("warehouse",com.huntersandgates.food.economy.FoodEconomy.BusinessKind.WAREHOUSE,"Warehouse",pos,100,128,0);
+            UUID driver=UUID.randomUUID();
+            food.addCitizen(driver,"Driver",com.huntersandgates.food.economy.FoodEconomy.CitizenKind.CIVILIAN,pos,30);
+            food.assignWorker(driver,"warehouse",com.huntersandgates.food.economy.FoodEconomy.WorkerRole.DRIVER,0,0);
+            food.importStock("warehouse",item,10);
+            food.tick(0,128,com.huntersandgates.food.economy.FoodEconomy.UNLOADED);
+            var nativeOwner=new HunterSocietySavedData();var carrier=(SocietyServicesCarrier)(Object)nativeOwner;
+            var state=new SocietyServicesState();carrier.hg$setServices(state);
+            var city=state.cityLife();city.bind("a".repeat(64));city.registerFacility(store,"SHOP",0,0,"Market");
+            var storage=new net.minecraft.world.level.storage.DimensionDataStorage(directory.toFile(),
+                    net.minecraft.util.datafix.DataFixers.getDataFixer(),registries);
+            storage.set(com.huntersandgates.food.FoodSavedData.NAME,foodOwner);
+            storage.set("isolated_society_fixture",nativeOwner);
+            foodOwner.setDirty();nativeOwner.setDirty();storage.save();
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            var manifest=food.requestCitySupply("warehouse",store,
+                    new com.huntersandgates.food.economy.FoodEconomy.Position(pos.dimension(),10,64,0),item,5,100);
+            helper.assertTrue(manifest!=null,"Actual warehouse cargo is reserved");
+            var gate=new com.huntersandgates.food.economy.FoodEconomy.WorkGate(){
+                public boolean workAllowed(com.huntersandgates.food.economy.FoodEconomy.BusinessView b){return true;}
+                public boolean requiresPhysicalDelivery(com.huntersandgates.food.economy.FoodEconomy.ShipmentView s){return true;}
+                public boolean deliveryArrived(com.huntersandgates.food.economy.FoodEconomy.ShipmentView s){return false;}
+                public boolean customerPresent(UUID who,String b){return false;}
+                public boolean cityPickupAllowed(com.huntersandgates.food.economy.FoodEconomy.CitySupplyManifest m,com.huntersandgates.food.economy.FoodEconomy.ShipmentView s){return manifest.equals(m);}
+                public boolean cityDeliveryArrived(com.huntersandgates.food.economy.FoodEconomy.CitySupplyManifest m,com.huntersandgates.food.economy.FoodEconomy.ShipmentView s){return manifest.equals(m);}
+            };
+            food.tick(1,128,gate);food.tick(food.shipments().getFirst().dueAt(),128,gate);
+            long price=manifest.payment(),money=city.totalGold()+food.totalMoney();
+            long supplier=food.business("warehouse").balance(),cash=city.business(store).cash(),goods=food.totalCommodity(item);
+            var bread=com.huntersandgates.citylife.CityLifeState.Good.BREAD;
+            int stock=city.business(store).stock().get(bread);
+            var finite=com.huntersandgates.citylife.CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY;
+            var sourcePath=directory.resolve(com.huntersandgates.food.FoodSavedData.NAME+".dat");
+            var cityPath=directory.resolve("isolated_society_fixture.dat");
+            var receipt=com.huntersandgates.food.economy.CitySupplyCoordinator.receipt(manifest);
+            var unavailable=com.huntersandgates.food.economy.CitySupplyRecovery.Decision.BLOCKED;
+            var ready=com.huntersandgates.food.economy.CitySupplyRecovery.Source.READY;
+            var retired=com.huntersandgates.food.economy.CitySupplyRecovery.Source.RETIRED;
+            var first=com.huntersandgates.food.NativeCitySupplySettlement.advance(level,storage,foodOwner,nativeOwner,manifest,finite,true);
+            helper.assertTrue(first.decision()==com.huntersandgates.food.economy.CitySupplyRecovery.Decision.WAIT_FOR_SOURCE_READY_SAVE
+                    &&first.checkpointVerified()&&!first.cityChanged()&&!first.foodChanged()
+                    &&com.huntersandgates.food.FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==ready
+                    &&city.business(store).lastFoodIntake()==null,
+                    "The ready source is written and verified before the receiver changes");
+            byte[] originalCity=java.nio.file.Files.readAllBytes(cityPath);
+            var backup=directory.resolve("isolated_society_fixture.dat_old");
+            java.nio.file.Files.move(cityPath,backup,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            var blocked=com.huntersandgates.food.NativeCitySupplySettlement.advance(level,storage,foodOwner,nativeOwner,manifest,finite,true);
+            helper.assertTrue(blocked.decision()==unavailable&&!blocked.checkpointVerified()
+                    &&city.business(store).stock().get(bread)==stock&&city.business(store).cash()==cash
+                    &&food.business("warehouse").balance()==supplier&&!java.nio.file.Files.exists(cityPath)
+                    &&java.util.Arrays.equals(originalCity,java.nio.file.Files.readAllBytes(backup)),
+                    "Recovery-only receiver blocks both ledgers and preserves its bytes");
+            java.nio.file.Files.move(backup,cityPath);
+            var second=com.huntersandgates.food.NativeCitySupplySettlement.advance(level,storage,foodOwner,nativeOwner,manifest,finite,true);
+            helper.assertTrue(second.decision()==com.huntersandgates.food.economy.CitySupplyRecovery.Decision.APPLY_RECEIVER
+                    &&second.checkpointVerified()&&second.cityChanged()&&!second.foodChanged()
+                    &&city.business(store).stock().get(bread)==stock+5&&city.business(store).cash()==cash-price
+                    &&receipt.equals(SocietyServicesStorage.readPrimaryCity(cityPath).orElseThrow().business(store).lastFoodIntake())
+                    &&com.huntersandgates.food.FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==ready,
+                    "The native city receipt and debit are saved without premature supplier payment");
+            // Independent cache reopening, not just an in-memory codec copy.
+            var reopenedStorage=new net.minecraft.world.level.storage.DimensionDataStorage(directory.toFile(),
+                    net.minecraft.util.datafix.DataFixers.getDataFixer(),registries);
+            var reopenedFood=com.huntersandgates.food.FoodSavedData.readExisting(reopenedStorage,directory);
+            var factory=new net.minecraft.world.level.saveddata.SavedData.Factory<HunterSocietySavedData>(HunterSocietySavedData::new,
+                    (tag,lookup)->{
+                        try{return load(tag,lookup);}catch(Exception failure){throw new IllegalStateException(failure);}
+                    },null);
+            var reopenedOwner=reopenedStorage.get(factory,"isolated_society_fixture");
+            helper.assertTrue(reopenedOwner!=null&&reopenedFood!=null&&reopenedFood.healthy(),"Both original primaries reopen independently");
+            var reopenedCity=((SocietyServicesCarrier)(Object)reopenedOwner).hg$getServices().cityLife();
+            var third=com.huntersandgates.food.NativeCitySupplySettlement.advance(level,reopenedStorage,reopenedFood,reopenedOwner,manifest,finite,true);
+            helper.assertTrue(third.decision()==com.huntersandgates.food.economy.CitySupplyRecovery.Decision.ACKNOWLEDGE_SOURCE
+                    &&third.checkpointVerified()&&!third.cityChanged()&&third.foodChanged()
+                    &&reopenedFood.economy().business("warehouse").balance()==supplier+price
+                    &&reopenedFood.economy().totalCommodity(item)==goods-5
+                    &&reopenedCity.totalGold()+reopenedFood.economy().totalMoney()==money
+                    &&com.huntersandgates.food.FoodSavedData.primaryCitySupplyEvidence(directory,registries,manifest)==retired,
+                    "One exact supplier credit retires the original cargo after saved receiver acknowledgement");
+            byte[] paidSource=java.nio.file.Files.readAllBytes(sourcePath),paidCity=java.nio.file.Files.readAllBytes(cityPath);
+            var fourth=com.huntersandgates.food.NativeCitySupplySettlement.advance(level,reopenedStorage,reopenedFood,reopenedOwner,manifest,finite,true);
+            helper.assertTrue(fourth.decision()==com.huntersandgates.food.economy.CitySupplyRecovery.Decision.COMPLETE
+                    &&fourth.checkpointVerified()&&!fourth.cityChanged()&&!fourth.foodChanged()
+                    &&reopenedFood.economy().completedDeliveries()==1
+                    &&java.util.Arrays.equals(paidSource,java.nio.file.Files.readAllBytes(sourcePath))
+                    &&java.util.Arrays.equals(paidCity,java.nio.file.Files.readAllBytes(cityPath)),
+                    "A repeated complete settlement changes neither native owner file");
+        }finally{
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            try(var files=java.nio.file.Files.walk(directory)){
+                for(var path:files.sorted(java.util.Comparator.reverseOrder()).toList())java.nio.file.Files.deleteIfExists(path);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void futureAndCorruptServiceExtensionsSurviveNativeSave(GameTestHelper helper) throws Exception {
         var owner = (SocietyServicesCarrier) (Object) new HunterSocietySavedData();

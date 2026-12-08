@@ -213,6 +213,65 @@ class FoodEconomyTest {
         assertEquals(money,e.totalMoney());e.exportStock("target",mc("carrot"),10);e.tick(301,128,UNLOADED);
         assertTrue(e.shipments().isEmpty());assertEquals(10,e.business("target").stock().get(mc("bread")));
     }
+    @Test void incomingRegionalGoodsShareOneDestinationCapacityAcrossReload(){
+        FoodEconomy e=new FoodEconomy();
+        e.addBusiness("bread-source",BusinessKind.BAKERY,"Bakery",POS,1000,128,0);
+        e.addBusiness("carrot-source",BusinessKind.FARM,"Farm",POS,1000,128,0);
+        e.addBusiness("target",BusinessKind.SUPERMARKET,"Small shop",new Position(POS.dimension(),10,64,0),1000,10,0);
+        staff(e,"bread-source",WorkerRole.DRIVER,1);
+        staff(e,"carrot-source",WorkerRole.DRIVER,2);
+        assertTrue(e.importStock("bread-source",mc("bread"),10));
+        assertTrue(e.importStock("carrot-source",mc("carrot"),10));
+        long money=e.totalMoney();
+        WorkGate blocked=gate(true,true,false,true);
+        e.tick(0,128,blocked);
+        assertEquals(1,e.shipments().size());
+        assertEquals(mc("bread"),e.shipments().getFirst().commodity());
+        assertEquals(6,e.shipments().getFirst().quantity());
+        e.tick(100,128,blocked);
+        assertEquals(2,e.shipments().size());
+        assertEquals(4,e.shipments().stream().filter(s->s.commodity().equals(mc("carrot")))
+                .findFirst().orElseThrow().quantity());
+        assertEquals(10,e.shipments().stream().mapToInt(ShipmentView::quantity).sum());
+        assertTrue(e.business("target").stock().isEmpty());
+        assertEquals(4,e.business("bread-source").stock().get(mc("bread")));
+        assertEquals(6,e.business("carrot-source").stock().get(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+        e=FoodEconomy.fromJson(e.toJson());
+        e.tick(200,128,blocked);
+        assertEquals(2,e.shipments().size());
+        assertEquals(0,e.completedDeliveries());
+        assertEquals(10,e.totalCommodity(mc("bread")));
+        assertEquals(10,e.totalCommodity(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+
+        // Stop new bakery orders, without cancelling its already owned cargo.
+        e.setBusinessOpen("bread-source",false);
+        WorkGate arrived=gate(true,true,true,true);
+        e.tick(300,128,arrived);
+        assertTrue(e.shipments().isEmpty());
+        assertEquals(2,e.completedDeliveries());
+        assertEquals(6,e.business("target").stock().get(mc("bread")));
+        assertEquals(4,e.business("target").stock().get(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+
+        // Legitimate outgoing stock opens only its exact capacity for another order.
+        assertTrue(e.exportStock("target",mc("bread"),2));
+        e.tick(400,128,arrived);
+        assertEquals(1,e.shipments().size());
+        assertEquals(mc("carrot"),e.shipments().getFirst().commodity());
+        assertEquals(2,e.shipments().getFirst().quantity());
+        e.tick(500,128,arrived);
+        e.tick(600,128,arrived);
+        assertTrue(e.shipments().isEmpty());
+        assertEquals(3,e.completedDeliveries());
+        assertEquals(4,e.business("target").stock().get(mc("bread")));
+        assertEquals(6,e.business("target").stock().get(mc("carrot")));
+        assertEquals(8,e.totalCommodity(mc("bread")));
+        assertEquals(10,e.totalCommodity(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+        e.validate();
+    }
     @Test void unloadedDeliveryStillTakesTravelTime(){
         FoodEconomy e=shipping();e.tick(0,128,UNLOADED);e.tick(0,128,UNLOADED);long due=e.shipments().getFirst().dueAt();
         e.tick(due-1,128,UNLOADED);assertEquals(0,e.completedDeliveries());e.tick(due,128,UNLOADED);assertEquals(1,e.completedDeliveries());

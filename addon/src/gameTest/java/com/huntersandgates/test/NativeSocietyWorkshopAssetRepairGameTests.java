@@ -94,7 +94,8 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             var cells=com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cells(remote);
             h.assertTrue(remote.regionalExtraction()&&remote.regionalManufacturing()&&cells.size()==16
                     &&f.plan.withRegionalRecoveryExtraction()==f.plan&&!remote.municipalPowerPilot(),"Exact bounded fresh regional stockpile");
-            author(f,locker);author(f,station);
+            f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
             for(var cell:cells){h.assertTrue(ModernFacilityTemplates.block(remote,cell.getX(),cell.getY(),cell.getZ()).is(Blocks.STONE),"Original finite stone cell");f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);}
             var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);var point=MunicipalOreYard.furnace(f.source);
             var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();

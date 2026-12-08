@@ -794,6 +794,8 @@ public final class NativeMonsterIntelligenceGameTests {
         long[] nativeFacingSince = {-1};
         var readinessObservation = new BeamReadinessObservation();
         cleanup(helper, readinessObservation::emit);
+        var flightObservation = new BeamFlightObservation(helper, caster.player, observer);
+        cleanup(helper, flightObservation::emit);
         var observations = new ArrayList<String>();
         var navigationSnapshots = new ArrayList<String>();
         // Sequence polling does not add thousands of scheduled tasks while the
@@ -881,7 +883,9 @@ public final class NativeMonsterIntelligenceGameTests {
                     "The paid ranged observation starts with ordinary AI, its real target and an uncommitted native body"
                             + "; distance=" + distanceAtCast[0] + " native=" + nativeActionSnapshot(nativePatch)
                             + " movement=" + movementSnapshot(observer));
-            Vec3 aim = observer.getBoundingBox().getCenter().subtract(caster.player.getEyePosition()).normalize();
+            // The native BEAM muzzle is sideways and above the eye. Aim that
+            // actual ray at the body, not only its wider warning envelope.
+            Vec3 aim = aimFromNativeBeamMuzzle(caster.player, observer.getBoundingBox().getCenter());
             caster.player.setYRot((float) Math.toDegrees(Math.atan2(-aim.x, aim.z)));
             caster.player.setYHeadRot(caster.player.getYRot());
             caster.player.setXRot((float) -Math.toDegrees(Math.atan2(aim.y, Math.hypot(aim.x, aim.z))));
@@ -902,17 +906,20 @@ public final class NativeMonsterIntelligenceGameTests {
                             + " afterCost=" + HunterMana.cost(caster.player, PowerAbilities.byId("gaster_blaster").cost())
                             + " caster=" + casterDetails(caster));
             var beam = beams.getFirst();
-            Vec3 beamEnd = PowerCombat.blockedEnd(level, beam, beam.position(),
-                    beam.position().add(beam.visualDirection().scale(24)));
+            flightObservation.arm(beam);
+            Vec3 muzzle = beam.muzzlePosition();
+            Vec3 beamEnd = PowerCombat.blockedEnd(level, beam, muzzle,
+                    muzzle.add(beam.visualDirection().scale(24)));
             helper.assertTrue(MonsterIntelligenceRuntime.canSee(observer, beam)
-                            && observer.getBoundingBox().inflate(.7).clip(beam.position(), beamEnd).isPresent(),
-                    "The actual paid construct is visible and its original warning lane threatens the moving observer"
+                            && observer.getBoundingBox().clip(muzzle, beamEnd).isPresent(),
+                    "The visible paid construct crosses the actual uninflated body, inside its native 0.45 hit radius"
                             + "; distance=" + distanceAtCast[0] + " observer=" + observer.position()
-                            + " origin=" + beam.position() + " end=" + beamEnd
+                            + " origin=" + muzzle + " end=" + beamEnd
                             + " native=" + nativeActionSnapshot(nativePatch));
             start[0] = observer.position();
             side[0] = new Vec3(-beam.visualDirection().z, 0, beam.visualDirection().x).normalize();
         }).thenExecuteFor(45, () -> {
+                flightObservation.sample();
                 var decision = MonsterIntelligenceRuntime.lastDecision(observer);
                 if (decision.isPresent()) {
                     var chosen = decision.orElseThrow();
@@ -967,17 +974,113 @@ public final class NativeMonsterIntelligenceGameTests {
         }).thenSucceed();
     }
 
+    /** Test input only: invert the existing PowerEngine BEAM muzzle placement. */
+    private static Vec3 aimFromNativeBeamMuzzle(net.minecraft.server.level.ServerPlayer caster, Vec3 target) {
+        Vec3 eye = caster.getEyePosition(), aim = target.subtract(eye).normalize();
+        for (int iteration = 0; iteration < 6; iteration++) {
+            Vec3 side = new Vec3(-aim.z, 0, aim.x).normalize().scale(.7);
+            Vec3 muzzle = eye.add(side).add(0, .35, 0);
+            if (PowerCombat.blockedEnd(caster.serverLevel(), caster, eye, muzzle).distanceToSqr(muzzle) > .001)
+                muzzle = eye;
+            aim = target.subtract(muzzle).normalize();
+        }
+        return aim;
+    }
+
+    /** Retains ordinary-tick source geometry; never calls a combat or learning callback. */
+    private static final class BeamFlightObservation {
+        private final GameTestHelper helper;
+        private final net.minecraft.server.level.ServerPlayer caster;
+        private final Mob observer;
+        private final BeamReadinessObservation samples = new BeamReadinessObservation(
+                "monster_intelligence_beam_flight", "firing_phase_observed",
+                "Stored ordinary-tick synchronized geometry only; no cleanup world reads or acceptance");
+        private PowerConstructEntity beam;
+        private MonsterIntelligenceSavedData saved;
+        private net.minecraft.world.phys.AABB castBody, firstKnowledgeBody;
+        private long castTick, firstKnowledgeReadTick = -1;
+        private int readErrors;
+        private boolean emitted;
+
+        BeamFlightObservation(GameTestHelper helper, net.minecraft.server.level.ServerPlayer caster, Mob observer) {
+            this.helper = helper; this.caster = caster; this.observer = observer;
+        }
+
+        void arm(PowerConstructEntity source) {
+            try {
+                beam = source; castBody = observer.getBoundingBox(); castTick = helper.getLevel().getGameTime();
+                // Readiness already required a real cognition decision. Find its
+                // existing mind below; diagnostics never admit or create one.
+                saved = MonsterIntelligenceRuntime.data(helper.getLevel());
+                sample();
+            } catch (RuntimeException | LinkageError failure) { readErrors++; }
+        }
+
+        void sample() {
+            if (beam == null || saved == null) return;
+            try {
+                long now = helper.getLevel().getGameTime();
+                boolean firing = !beam.isRemoved() && beam.visualAge() >= beam.chargeTicks() && beam.beamLength() > 0;
+                samples.sample(now, firing, () -> {
+                    var knowledge = saved.find(MonsterIntelligenceRuntime.identity(observer))
+                            .flatMap(mind -> mind.knowledge(caster.getUUID(), "gaster_blaster", now, saved.settings()));
+                    if (firstKnowledgeBody == null && knowledge.isPresent()) {
+                        firstKnowledgeBody = observer.getBoundingBox(); firstKnowledgeReadTick = now;
+                    }
+                    Vec3 muzzle = beam.muzzlePosition(), direction = beam.visualDirection();
+                    Vec3 previewEnd = PowerCombat.blockedEnd(helper.getLevel(), beam, muzzle, muzzle.add(direction.scale(24)));
+                    Vec3 synchronizedEnd = muzzle.add(direction.scale(beam.beamLength()));
+                    double radius = .45 * beam.blasterWidth();
+                    var facts = new java.util.LinkedHashMap<String, Object>();
+                    facts.put("clock", "gameTick=" + now + " sinceCast=" + (now - castTick) + " fixtureTick=" + helper.getTick());
+                    facts.put("source", "uuid=" + beam.getUUID() + " ability=" + beam.sourceAbility()
+                            + " age=" + beam.visualAge() + " charge=" + beam.chargeTicks()
+                            + " alive=" + beam.isAlive() + " removed=" + beam.isRemoved() + " firing=" + firing);
+                    facts.put("geometry", "muzzle=" + muzzle + " direction=" + direction + " previewEnd=" + previewEnd
+                            + " synchronizedEnd=" + synchronizedEnd + " length=" + beam.beamLength() + " hitRadius=" + radius);
+                    facts.put("bodies", "atCast=" + castBody + " current=" + observer.getBoundingBox());
+                    facts.put("first_knowledge_sample", "readTick=" + firstKnowledgeReadTick + " body=" + firstKnowledgeBody
+                            + "; ordinary fixture sample, not the private native outcome watch");
+                    facts.put("preview_intersections", "cast=" + castBody.inflate(radius).clip(muzzle, previewEnd).isPresent()
+                            + " current=" + observer.getBoundingBox().inflate(radius).clip(muzzle, previewEnd).isPresent()
+                            + " firstKnowledge=" + (firstKnowledgeBody != null && firstKnowledgeBody.inflate(radius).clip(muzzle, previewEnd).isPresent()));
+                    facts.put("observer", "health=" + observer.getHealth() + " alive=" + observer.isAlive()
+                            + " removed=" + observer.isRemoved() + " position=" + observer.position()
+                            + " velocity=" + observer.getDeltaMovement() + " controlled=" + PowerOperations.movementControlled(observer));
+                    facts.put("navigation", MonsterIntelligenceRuntime.movementDiagnostics(observer));
+                    facts.put("decision", "tick=" + MonsterIntelligenceRuntime.lastDecisionTick(observer)
+                            + " value=" + MonsterIntelligenceRuntime.lastDecision(observer));
+                    facts.put("knowledge", knowledge.toString());
+                    return facts;
+                });
+            } catch (RuntimeException | LinkageError failure) { readErrors++; }
+        }
+
+        void emit() {
+            if (emitted) return;
+            emitted = true;
+            samples.emit();
+            new NativeFailureObservation("monster_intelligence_beam_flight/read_errors", LOGGER::info)
+                    .capture(() -> java.util.Map.of("count", readErrors));
+        }
+    }
+
     /** Passive first/tail samples; cleanup emits only stored facts after the original test ends. */
     private static final class BeamReadinessObservation {
         private static final int FIRST = 32, TAIL = 8, TAIL_INTERVAL = 10, GOALS = 12, VALUE_CHARS = 512;
-        private final String scope;
+        private final String scope, milestoneField, description;
         private final java.util.List<java.util.Map<String, ?>> first = new ArrayList<>();
         private final java.util.ArrayDeque<java.util.Map<String, ?>> tail = new java.util.ArrayDeque<>();
         private long polls, lastTick = Long.MIN_VALUE;
         private boolean readinessReached, emitted;
 
         BeamReadinessObservation() { this("monster_intelligence_beam_precast"); }
-        BeamReadinessObservation(String scope) { this.scope = scope; }
+        BeamReadinessObservation(String scope) {
+            this(scope, "readiness_reached", "Stored pre-cast observations only; no cleanup world reads or acceptance");
+        }
+        BeamReadinessObservation(String scope, String milestoneField, String description) {
+            this.scope = scope; this.milestoneField = milestoneField; this.description = description;
+        }
 
         void sample(long tick, boolean ready, java.util.function.Supplier<java.util.Map<String, Object>> read) {
             polls++;
@@ -1017,11 +1120,11 @@ public final class NativeMonsterIntelligenceGameTests {
             if (emitted) return;
             emitted = true;
             new NativeFailureObservation(scope + "/summary", LOGGER::info).capture(() ->
-                    java.util.Map.of("polls", polls, "readiness_reached", readinessReached,
+                    java.util.Map.of("polls", polls, milestoneField, readinessReached,
                             "first_limit", FIRST, "tail_limit", TAIL, "tail_interval_ticks", TAIL_INTERVAL,
                             "goal_limit_per_selector", GOALS, "value_char_limit", VALUE_CHARS,
                             "retained_samples", first.size() + tail.size(),
-                            "scope", "Stored pre-cast observations only; no cleanup world reads or acceptance"));
+                            "scope", description));
             int index = 0;
             for (var snapshot : first)
                 new NativeFailureObservation(scope + "/first/" + index++, LOGGER::info)

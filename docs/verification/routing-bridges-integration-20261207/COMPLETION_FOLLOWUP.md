@@ -265,3 +265,42 @@ Powers, original SLR and compatibility receipts, the ten supplemental Aura cases
 and the existing packaged/native and installed-pack gates are required before
 integration or activation. Historical passes and incomplete attempts cannot fill
 pending acceptance rows. This change does not authorize main merge or release.
+
+
+## Native beam fixture follow-up on the reconciled source
+
+The later published integration reconciliation `1ce70972fcfb2861e86faaf118105bdbe0389b89`,
+tree `65853e931818ccee31fdb0fff533ac66e9221fe1`, retained the Routing Bridges
+changes and incorporated integration head `6b2755f2`. Its added native body-contact
+case extends the original full inventory from 1,176 to 1,177 records; no original
+identity is removed. Fresh compilation, all 1,525 Python tests and all 1,484 addon
+JUnit tests passed. The local full native run then passed 1,176 of 1,177 cases,
+including the added contact case. Only
+`monsterintelligencedodgespaidbeamthroughordinarynavigation` failed. The failed
+invocation did not execute Wukong, and the following three provider selections
+were not run. Its original XML, full logs, pre-cast observations and exact-source
+receipts remain a failed checkpoint; no retry replaces them.
+
+The failed case observed the real paid cue and installed native navigation, but
+its final knowledge recorded neither damage nor an evasion outcome. The fixture
+had aimed from the caster eye and checked only the 0.7-radius warning envelope.
+The actual native BEAM muzzle is 0.7 blocks sideways and 0.35 above that eye, and
+its damage/passage radius is 0.45. A warning intersection therefore does not
+establish that a damaging ray would cross the creature's body. The original log
+did not retain the private watched body or the actual first-fire state, so the
+specific rejected outcome predicate is not established by that evidence.
+
+The fixture now computes ordinary pre-cast aim from the existing native muzzle
+placement and requires the actual constructed ray to cross the uninflated body.
+Bounded passive observations retain the source age, synchronized firing geometry,
+body positions, existing knowledge and navigation state on ordinary test ticks.
+They do not call combat or learning callbacks, admit a new mind, or supply an
+acceptance result. Original readiness and decision cadence, the single paid
+cast, 45-tick observation, native navigation, physical lateral movement, exact
+recorded outcome, unchanged attributes and 12,000-tick outer bound remain.
+
+This is a fixture correction requiring its own compilation and execution. The
+separate hosted Auras baseline and candidate passed on the preceding 1ce source;
+those results neither erase its local failure nor qualify this change. The
+original eleven SLR leaves, supplemental ten-case Aura matrix and complete
+parent/release gates retain their existing acceptance boundaries.

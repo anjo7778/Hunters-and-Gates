@@ -184,19 +184,26 @@ final class MunicipalStorageRecovery {
         return timber!=null&&reserveStation(level,timber)
                 ?MunicipalTimberSupply.ironNeed(level,state,timber,donorStock(level,state,timber)):0;
     }
-    private static boolean seedNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility timber){
-        return timber!=null&&reserveStation(level,timber)
-                &&MunicipalTimberSupply.seedNeed(level,state,timber,donorStock(level,state,timber));
+    private static boolean seedNeed(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility timber){
+        if(timber==null||!reserveStation(level,timber))return false;
+        int missing=MunicipalTimberSupply.seedIronNeed(level,state,timber,donorStock(level,state,timber));
+        return missing==0||missing>0&&ironOrigin(level,state,job,timber,missing)!=null;
     }
     private record IronOffer(InfrastructurePlan.Facility origin,InfrastructurePlan.Facility timber,int missing){}
     /** No purchase or stock generator. The whole current shortage must
      * already exist in one surviving original public locker before pickup.
      * The existing cargo owner carries one exact ingot per ordinary journey. */
     private static IronOffer ironOffer(ServerLevel level,CityLifeState state,RepairJob job){
-        var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(plan==null||target(level,state,job)==null||job.repairCargo!=null)return null;
+        if(target(level,state,job)==null||job.repairCargo!=null)return null;
         var timber=timberSite(level,state,job);int missing=ironNeed(level,state,timber);
-        if(missing<=0)return null;
+        var origin=ironOrigin(level,state,job,timber,missing);
+        return origin==null?null:new IronOffer(origin,timber,missing);
+    }
+    /** Read-only stock proof, also usable while the original seed is in custody. */
+    private static InfrastructurePlan.Facility ironOrigin(ServerLevel level,CityLifeState state,RepairJob job,
+                                                          InfrastructurePlan.Facility timber,int missing){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||timber==null||missing<=0||missing>3)return null;
         var donors=plan.powerFacilities().stream().filter(f->!f.equals(timber)
                 &&!f.kind().name().equals("SUPERMARKET")&&donorIdentity(level,state,job,f.id())!=null)
                 .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
@@ -208,7 +215,7 @@ final class MunicipalStorageRecovery {
             for(var item:MunicipalRawSupply.snapshot(stock))
                 if(MunicipalRepairSupply.matches(item,Items.IRON_INGOT)&&item.getCount()<=item.getMaxStackSize())
                     available+=item.getCount();
-            if(available>=missing)return new IronOffer(f,timber,missing);
+            if(available>=missing)return f;
         }
         return null;
     }
@@ -217,7 +224,7 @@ final class MunicipalStorageRecovery {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||target(level,state,job)==null||job.repairCargo!=null)return null;
         var timber=timberSite(level,state,job);
-        if(!seedNeed(level,state,timber))return null;
+        if(!seedNeed(level,state,job,timber))return null;
         return plan.powerFacilities().stream().filter(f->!f.equals(timber)
                 &&!f.kind().name().equals("SUPERMARKET")&&donorIdentity(level,state,job,f.id())!=null)
                 .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
@@ -239,7 +246,7 @@ final class MunicipalStorageRecovery {
         var timber=timberSite(level,state,job);
         var origin=donorIdentity(level,state,job,job.repairCargo.supplier());
         if(origin==null||origin.equals(timber)||origin.kind().name().equals("SUPERMARKET"))return null;
-        return (ironCargo(job)?ironNeed(level,state,timber)>0:seedNeed(level,state,timber))?timber:null;
+        return (ironCargo(job)?ironNeed(level,state,timber)>0:seedNeed(level,state,job,timber))?timber:null;
     }
     private static MunicipalTimberSupply.Task timberTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor){
         return donor.municipalTimberSupplier()&&reserveStation(level,donor)

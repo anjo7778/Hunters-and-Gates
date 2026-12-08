@@ -106,16 +106,30 @@ final class MunicipalTimberSupply {
         var task=taskWithStock(level,donor,prospective);
         return task!=null&&task.kind()==Kind.TOOL?missing:0;
     }
-    /** One real seed must enable planting; do not request speculative stock. */
-    static boolean seedNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
+    /** Read-only combined seed/tool dependency. -1 means no feasible seed
+     * request; zero means local tool/recipe suffices; 1..3 means the seed
+     * additionally requires that complete ordinary iron shortfall from a
+     * real eligible public donor before custody can be admitted.
+     * Simulated items never enter live inventory. */
+    static int seedIronNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,BarrelBlockEntity stock){
         if(stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
-                ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return false;
+                ||MunicipalRepairSupply.storage(level,state,donor)!=stock)return -1;
         var before=MunicipalRawSupply.snapshot(stock);
-        if(axeSlot(before)<0||ordinarySlot(before,Items.OAK_SAPLING)>=0||taskWithStock(level,donor,before)!=null)return false;
-        var prospective=new ArrayList<>(before);
-        if(!MunicipalRawSupply.insert(prospective,new ItemStack(Items.OAK_SAPLING)))return false;
-        var task=taskWithStock(level,donor,prospective);
-        return task!=null&&task.kind()==Kind.PLANT;
+        if(ordinarySlot(before,Items.OAK_SAPLING)>=0||taskWithStock(level,donor,before)!=null)return -1;
+        var withSeed=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(withSeed,new ItemStack(Items.OAK_SAPLING)))return -1;
+        var task=taskWithStock(level,donor,withSeed);
+        if(task!=null&&(task.kind()==Kind.PLANT||task.kind()==Kind.TOOL))return 0;
+        if(axeSlot(before)>=0)return -1;
+        int missing=3-MunicipalRawSupply.count(before,Items.IRON_INGOT);
+        if(missing<=0||missing>3)return -1;
+        var ironOnly=new ArrayList<>(before);
+        if(!MunicipalRawSupply.insert(ironOnly,new ItemStack(Items.IRON_INGOT,missing))
+                ||taskWithStock(level,donor,ironOnly)!=null)return -1;
+        // Prove the combined path in actual delivery order: seed then iron.
+        if(!MunicipalRawSupply.insert(withSeed,new ItemStack(Items.IRON_INGOT,missing)))return -1;
+        task=taskWithStock(level,donor,withSeed);
+        return task!=null&&task.kind()==Kind.TOOL?missing:-1;
     }
     private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before){
         if(!missingWood(level,before))return null;

@@ -568,7 +568,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             retained.add(destination);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
-            helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");
+            if(stage==4&&boss instanceof DungeonMobEntity god)retained.addAll(originalAltarTicketChunks(god,originalLiveAltars(god)));
+            helper.assertTrue(retained.size()<=16,"The complete original entry, boss, live altar and next-move footprints fit the unchanged sixteen-ticket bound");
             for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
             }
@@ -587,6 +588,35 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(body!=null&&!body.isRemoved())values.add(new AltarTarget(body,i));
             }
             return values;
+        }
+        Set<Long> originalAltarTicketChunks(DungeonMobEntity god,List<AltarTarget> altars){
+            var min=lair.bounds().min();var max=lair.bounds().max();
+            var room=new net.minecraft.world.phys.AABB(min.getX(),min.getY(),min.getZ(),
+                    max.getX()+1.0,max.getY()+1.0,max.getZ()+1.0);
+            var reachable=room.inflate(originalAltarReach());
+            var keys=new java.util.LinkedHashSet<Long>();
+            for(var target:altars){
+                var altar=target.body();
+                // Only an already loaded original native interaction can extend
+                // the disposable fixture footprint. No remote search or new body.
+                if(altar.isRemoved()||altar.level()!=dungeon||dungeon.getEntity(altar.getUUID())!=altar
+                        ||DivineAltars.interaction(god,target.index())!=altar
+                        ||!reachable.intersects(altar.getBoundingBox()))continue;
+                keys.add(altar.chunkPosition().toLong());
+            }
+            return keys;
+        }
+        void prepareOriginalAltarTickets(DungeonMobEntity god,List<AltarTarget> altars){
+            var keys=originalAltarTicketChunks(god,altars);
+            if(keys.stream().allMatch(tickets::containsKey))return;
+            // Refresh the existing bounded ownership footprint only when a
+            // newly observed original altar actually needs a ticket.
+            releaseOldNavigationTickets(hunter.player.chunkPosition().toLong());
+            for(long key:keys)if(!tickets.containsKey(key)){
+                var chunk=new ChunkPos(key);force(chunk.x,chunk.z);
+            }
+            // The original native entity-ticking and ray predicates still gate
+            // every subsequent action; forcing a chunk is not readiness proof.
         }
         boolean originalAltarReady(DungeonMobEntity god,AltarTarget target){
             var altar=target.body();
@@ -1406,7 +1436,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(altarFallRecovery!=null||groundRecoveryRequired){recoverAltarGroundStart(now,"recovery_projection");return;}
             if(!DivineAltars.isOpen(god)){
                 if(now%2!=0)return;
-                var altars=originalLiveAltars(god);var choice=altarApproach(god,altars);
+                var altars=originalLiveAltars(god);prepareOriginalAltarTickets(god,altars);
+                var choice=altarApproach(god,altars);
                 if(choice==null){ordinaryAltarGroundRoute(god,altars,now);return;}
                 altarGroundPath.clear(); // Native scan recovery supersedes a plan, never an unfinished step.
                 if(!moveToOriginalAltar(choice)||!originalAltarReady(god,choice.target()))return;

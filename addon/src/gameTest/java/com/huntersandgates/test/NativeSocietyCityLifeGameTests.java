@@ -1174,6 +1174,59 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void retailRestockWaitsForCommissioningAndPublicRepairRelease(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;var state=fixture.state;var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();String shop=fixture.shop.id();
+            var company=state.business(shop);long cycle=CityLifeService.cycle(server);
+            var restock=CityLifeService.class.getDeclaredMethod("restockReadyBusiness",ServerLevel.class,
+                    CityLifeState.class,InfrastructurePlan.class,String.class,long.class);restock.setAccessible(true);
+            var checkpoint=InfrastructureServer.checkpointFor(level).orElseThrow();
+            var stock=company.stock();long cash=company.cash(),treasury=state.publicBalance(0),total=state.totalGold();
+            // Declare a saved registered business with the same frozen plan,
+            // but no completed infrastructure chunks. Do not destroy real chunks.
+            fixture.active.put(level,InfrastructureSavedData.create(plan));
+            try{
+                helper.assertTrue(!InfrastructureServer.isReady(level,shop)
+                        &&!(boolean)restock.invoke(null,level,state,plan,shop,cycle)
+                        &&company.stock().equals(stock)&&company.cash()==cash&&state.publicBalance(0)==treasury&&state.totalGold()==total,
+                        "Uncommissioned retail cannot buy supplier stock or spend company funds");
+            }finally{fixture.active.put(level,checkpoint);}
+            helper.assertTrue(InfrastructureServer.isReady(level,shop),"Restore the original completed infrastructure checkpoint");
+            var point=fixture.shop.entrance().relative(Direction.SOUTH,4);
+            level.setBlock(point,Blocks.BRICKS.defaultBlockState(),3);
+            CityReconstruction.observe(level,List.of(point));
+            level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(state.ordinaryRetailRepairPending(shop)
+                    &&!(boolean)restock.invoke(null,level,state,plan,shop,cycle)
+                    &&company.stock().equals(stock)&&company.cash()==cash&&state.publicBalance(0)==treasury&&state.totalGold()==total,
+                    "An observed public repair also defers the daily supplier transaction without spending funds");
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(level.getBlockState(point).is(Blocks.BRICKS)&&!state.ordinaryRetailRepairPending(shop)
+                    &&state.totalGold()==total,"The original repair owner restores the physical block and releases retail");
+            long afterRepairTreasury=state.publicBalance(0),afterRepairCash=company.cash();
+            helper.assertTrue((boolean)restock.invoke(null,level,state,plan,shop,cycle),
+                    "Both denials retained the original unused daily restock opportunity");
+            long cost=0;
+            for(var good:CityLifeState.Good.values()){
+                int added=company.stock().getOrDefault(good,0)-stock.getOrDefault(good,0);
+                helper.assertTrue(added==(good.admitted("SHOP")?8:0),"Only the original bounded admitted supplier goods replenish");
+                cost+=(long)added*good.supplierPrice();
+            }
+            helper.assertTrue(cost>0&&company.cash()==afterRepairCash-cost&&state.publicBalance(0)==afterRepairTreasury+cost
+                    &&state.totalGold()==total,"A successful funded restock conserves the original company and public accounts");
+            var finalStock=company.stock();
+            helper.assertTrue(!(boolean)restock.invoke(null,level,state,plan,shop,cycle)
+                    &&company.stock().equals(finalStock)&&company.cash()==afterRepairCash-cost&&state.totalGold()==total,
+                    "A successful same-cycle delivery cannot replay");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            var recovered=restored.hg$getServices().cityLife();
+            helper.assertTrue(recovered.business(shop).stock().equals(finalStock)&&recovered.totalGold()==total
+                    &&!recovered.restock(shop,cycle),"The original saved stock and successful daily checkpoint survive codec readback");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
@@ -1392,13 +1445,194 @@ public final class NativeSocietyCityLifeGameTests {
                     "The same work cycle cannot pay twice");
 
             setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            var foodBefore=shop.stock();
+            helper.assertTrue(foodBefore.getOrDefault(CityLifeState.Good.BREAD,0)>=2,"The commissioned shop offers the original finite bread basket");
             process.invoke(null,server,state,worker,cycle,now,plan);
             helper.assertTrue(worker.routine()==CityLifeState.Routine.SHOPPING&&worker.gold()==paidGold-8
                     &&shop.totalSales()==sales+8&&shop.totalWages()==paidWages,
                     "A settled shopping routine at its own workplace uses the existing purchase rather than becoming work again");
+            helper.assertTrue(shop.stock().get(CityLifeState.Good.BREAD)==foodBefore.get(CityLifeState.Good.BREAD)-2,
+                    "The same settled civilian purchase consumes exactly two advertised bread from the shared shop ledger");
+            var foodAfter=shop.stock();
             process.invoke(null,server,state,worker,cycle,now,plan);
             helper.assertTrue(worker.gold()==paidGold-8&&shop.totalSales()==sales+8,
                     "Repeated processing in one cycle cannot charge twice");
+            helper.assertTrue(shop.stock().equals(foodAfter),"The original daily receipt also prevents stock replay");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void soldOutCivilianBooksAffordableAlternateAndPreservesFoodBudget(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,true,false);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void soldOutCivilianWithoutAffordableAlternateRetainsWalletAndLocation(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,false,false);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void scheduledShoppingSkipsSoldOutStoreAndPreservesFoodBudget(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,true,true);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void scheduledShoppingWithoutAffordableStockDoesNotBookBlindTrip(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,false,true);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void deferredNecessitiesRetrySkipsSoldOutStoreAndPreservesFoodBudget(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,true,false,true);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void deferredNecessitiesRetryWithoutAffordableStockRetainsFunds(GameTestHelper helper)throws Exception{
+        alternateShopping(helper,false,false,true);
+    }
+    private static void alternateShopping(GameTestHelper helper,boolean affordable,boolean scheduled)throws Exception{
+        alternateShopping(helper,affordable,scheduled,false);
+    }
+    /** Declared finite stores and registered service routes exercise the real
+     * scheduler and booking owner, not a physical passenger arrival. The
+     * initial-appointment cases declare dayPart=2 without writing the clock.
+     * Deferred controls declare before/due retry states without advancing it. */
+    private static void alternateShopping(GameTestHelper helper,boolean affordable,boolean scheduled,boolean deferred)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT)){
+            var level=fixture.level;var server=level.getServer();var state=fixture.state;
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var current=state.business(fixture.shop.id());
+            String supermarket="f/0/0/supermarket/0",restaurant="f/0/0/restaurant/0";
+            var first=state.business(supermarket);var second=state.business(restaurant);
+            var worker=state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.gold()>=13).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(worker.id(),fixture.shop.id()),"The original resident has an existing employer");
+            helper.assertTrue(state.spendCivilian(worker.id(),worker.gold()-13),"Declare an exact funded thirteen-gold wallet through its owner");
+            var stockField=current.getClass().getDeclaredField("stock");stockField.setAccessible(true);
+            @SuppressWarnings("unchecked") var stock=(Map<CityLifeState.Good,Integer>)stockField.get(current);
+            stock.put(CityLifeState.Good.BREAD,1);stock.put(CityLifeState.Good.APPLE,1);stock.put(CityLifeState.Good.BAKED_POTATO,0);
+            long now=level.getGameTime(),cycle=CityLifeService.cycle(server);
+            String origin=scheduled||deferred?fixture.hotel.id():fixture.shop.id();
+            setCityField(worker,"location",origin);setCityField(worker,"routine",scheduled?CityLifeState.Routine.HOME:CityLifeState.Routine.SHOPPING);
+            setCityField(worker,"destination",deferred?fixture.shop.id():"");setCityField(worker,"lastRoutineSlot",now/6_000);
+            var transport=SocietyServices.state(server).transport();
+            if(scheduled||deferred)transport.register(new TransportState.Route("shopping/sold_out",origin,fixture.shop.id(),TransportState.Mode.BUS,0,50,1,5,1,
+                    TransportState.ServiceStatus.READY,"Declared cheap service to a sold-out shop",List.of()));
+            transport.register(new TransportState.Route("shopping/too_expensive",origin,supermarket,TransportState.Mode.BUS,0,300,6,30,1,
+                    TransportState.ServiceStatus.READY,"Declared shopping service fixture",List.of()));
+            if(affordable)transport.register(new TransportState.Route("shopping/affordable",origin,restaurant,TransportState.Mode.BUS,0,450,5,45,1,
+                    TransportState.ServiceStatus.READY,"Declared shopping service fixture",List.of()));
+            long total=state.totalGold(),outflow=state.externalOutflow();
+            var currentStock=current.stock();var firstStock=first.stock();var secondStock=second.stock();
+            long currentSales=current.totalSales(),firstSales=first.totalSales(),secondSales=second.totalSales();
+            if(scheduled){
+                var schedule=CityLifeService.class.getDeclaredMethod("scheduleRoutine",net.minecraft.server.MinecraftServer.class,
+                        CityLifeState.class,CityLifeState.Civilian.class,long.class,int.class);
+                schedule.setAccessible(true);schedule.invoke(null,server,state,worker,cycle,2);
+                helper.assertTrue(worker.routine()==CityLifeState.Routine.SHOPPING&&worker.location().equals(origin)
+                        &&worker.trip()==null&&worker.destination().isEmpty()&&worker.gold()==13&&transport.trips().isEmpty()
+                        &&state.totalGold()==total&&state.externalOutflow()==outflow,
+                        "The actual appointment decision declares shopping at the current stop without booking the cheap sold-out destination");
+            }
+            var process=CityLifeService.class.getDeclaredMethod("processPerson",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class,long.class,long.class,InfrastructurePlan.class);
+            process.setAccessible(true);
+            if(deferred){
+                // Explicitly declare the pending retry before its deadline.
+                // Neither route selection nor purchasing may bypass this clock.
+                setCityField(worker,"nextTravelTick",now+200);
+                process.invoke(null,server,state,worker,cycle,now,plan);
+                helper.assertTrue(worker.trip()==null&&worker.destination().equals(fixture.shop.id())
+                        &&worker.location().equals(origin)&&worker.gold()==13&&transport.trips().isEmpty()
+                        &&state.totalGold()==total&&state.externalOutflow()==outflow
+                        &&current.stock().equals(currentStock)&&first.stock().equals(firstStock)&&second.stock().equals(secondStock),
+                        "The original unpaid retail departure retains its state and wallet before its retry is due");
+                setCityField(worker,"nextTravelTick",now);
+            }
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            if(affordable){
+                var trip=worker.trip()==null?null:transport.trip(worker.trip());
+                helper.assertTrue(trip!=null&&trip.purpose()==TransportState.Purpose.SHOP
+                        &&trip.actor().equals(new TransportState.Actor(TransportState.ActorKind.CIVILIAN,worker.id()))
+                        &&trip.origin().equals(origin)&&trip.destination().equals(restaurant)&&trip.paid()==5
+                        &&worker.destination().equals(restaurant)&&worker.gold()==8&&transport.trips().size()==1
+                        &&state.totalGold()==total-5&&state.externalOutflow()==outflow+5,
+                        "The original ticket owner rejects the six-gold route, books only the five-gold alternate and retains the food budget");
+            }else helper.assertTrue(worker.trip()==null&&worker.destination().isEmpty()&&worker.gold()==13
+                        &&transport.trips().isEmpty()&&state.totalGold()==total&&state.externalOutflow()==outflow,
+                        "No affordable alternate creates a ticket, destination, debit or fake food receipt");
+            var tripId=worker.trip();long wallet=worker.gold(),money=state.totalGold();
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(java.util.Objects.equals(tripId,worker.trip())&&wallet==worker.gold()&&money==state.totalGold()
+                    &&worker.location().equals(origin)&&worker.routine()==CityLifeState.Routine.SHOPPING
+                    &&current.stock().equals(currentStock)&&first.stock().equals(firstStock)&&second.stock().equals(secondStock)
+                    &&current.totalSales()==currentSales&&first.totalSales()==firstSales&&second.totalSales()==secondSales,
+                    "Repeated same-tick scheduling cannot book twice, fabricate arrival, or consume stock before arrival");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void lateShoppingArrivalPurchasesBeforeRoutineChange(GameTestHelper helper)throws Exception{
+        lateShoppingArrival(helper,false);
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void lateShoppingArrivalRechecksStockAndDoesNotReplay(GameTestHelper helper)throws Exception{
+        lateShoppingArrival(helper,true);
+    }
+    /** Actual ticket booking and ordinary offscreen transport owner settlement.
+     * Declared slot and transport clock inputs; not a physical passenger receipt. */
+    private static void lateShoppingArrival(GameTestHelper helper,boolean soldOut)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;var server=level.getServer();var state=fixture.state;
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var transport=SocietyServices.state(server).transport();
+            var shop=state.business(fixture.shop.id());
+            var worker=state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.gold()>=13).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(worker.id(),fixture.shop.id()),"The original worker has an employer");
+            helper.assertTrue(state.spendCivilian(worker.id(),worker.gold()-13),"Declare a funded thirteen-gold wallet");
+            long now=level.getGameTime(),cycle=CityLifeService.cycle(server),slot=now/6_000;
+            setCityField(worker,"location",fixture.hotel.id());setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            setCityField(worker,"lastRoutineSlot",slot-1);setCityField(worker,"nextTravelTick",0L);
+            var route=new TransportState.Route("shopping/late_arrival",fixture.hotel.id(),fixture.shop.id(),
+                    TransportState.Mode.BUS,0,300,5,30,1,TransportState.ServiceStatus.READY,"Declared late shopping route",List.of());
+            transport.register(route);
+            var travel=CityLifeService.class.getDeclaredMethod("travel",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class,String.class);travel.setAccessible(true);
+            var settle=CityLifeService.class.getDeclaredMethod("settleRoutineTrip",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class,long.class,long.class);settle.setAccessible(true);
+            long total=state.totalGold(),outflow=state.externalOutflow(),sales=shop.totalSales(),cash=shop.cash();
+            travel.invoke(null,server,state,worker,fixture.shop.id());
+            var ticket=worker.trip()==null?null:transport.trip(worker.trip());
+            helper.assertTrue(ticket!=null&&ticket.purpose()==TransportState.Purpose.SHOP&&ticket.paid()==5
+                    &&worker.gold()==8&&!ticket.terminal()&&state.totalGold()==total-5&&state.externalOutflow()==outflow+5,
+                    "The original booking owner collects only the declared five-gold fare");
+            var before=shop.stock();
+            helper.assertTrue(before.getOrDefault(CityLifeState.Good.BREAD,0)>=2,"Finite bread is initially available");
+            settle.invoke(null,server,state,worker,plan,cycle,slot);
+            helper.assertTrue(ticket.id().equals(worker.trip())&&worker.location().equals(fixture.hotel.id())
+                    &&shop.stock().equals(before)&&shop.totalSales()==sales&&worker.gold()==8,
+                    "A stale routine alone cannot purchase while the exact ticket remains active");
+            if(soldOut){
+                var field=shop.getClass().getDeclaredField("stock");field.setAccessible(true);
+                @SuppressWarnings("unchecked") var stock=(Map<CityLifeState.Good,Integer>)field.get(shop);
+                stock.put(CityLifeState.Good.BREAD,1);stock.put(CityLifeState.Good.APPLE,1);stock.put(CityLifeState.Good.BAKED_POTATO,0);
+            }
+            var arrivalStock=shop.stock();
+            transport.advanceOffscreen(ticket.id(),Math.max(ticket.departureCycle(),ticket.lastCycle())+route.duration());
+            helper.assertTrue(transport.trip(ticket.id()).status()==TransportState.Status.ARRIVED,"The original offscreen transport owner settles the declared route");
+            settle.invoke(null,server,state,worker,plan,cycle,slot);
+            helper.assertTrue(worker.trip()==null&&worker.destination().isEmpty()&&worker.location().equals(fixture.shop.id())
+                    &&worker.routine()==CityLifeState.Routine.SHOPPING&&state.totalGold()==total-5&&state.externalOutflow()==outflow+5,
+                    "Arrival settles the actual location before a new routine and conserves funds");
+            if(soldOut)helper.assertTrue(worker.gold()==8&&shop.stock().equals(arrivalStock)&&shop.totalSales()==sales&&shop.cash()==cash,
+                    "A shortage arising during the paid trip denies the basket without a second debit");
+            else helper.assertTrue(worker.gold()==0&&shop.stock().get(CityLifeState.Good.BREAD)==arrivalStock.get(CityLifeState.Good.BREAD)-2
+                    &&shop.totalSales()==sales+8&&shop.cash()==cash+8,"Late arrival purchases exactly one available finite basket");
+            long afterGold=worker.gold(),afterCash=shop.cash(),afterSales=shop.totalSales();var afterStock=shop.stock();
+            settle.invoke(null,server,state,worker,plan,cycle,slot);
+            helper.assertTrue(worker.gold()==afterGold&&shop.cash()==afterCash&&shop.totalSales()==afterSales&&shop.stock().equals(afterStock),
+                    "Repeating arrival handling without an active ticket cannot replay the sale");
+            var schedule=CityLifeService.class.getDeclaredMethod("scheduleRoutine",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class,long.class,int.class);schedule.setAccessible(true);
+            schedule.invoke(null,server,state,worker,cycle,3);
+            helper.assertTrue(worker.routine()==CityLifeState.Routine.HOME&&shop.stock().equals(afterStock)&&shop.totalSales()==afterSales,
+                    "The original next home routine can proceed without undoing or replaying the arrival purchase");
         }helper.succeed();
     }
 

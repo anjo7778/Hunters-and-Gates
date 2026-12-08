@@ -20,9 +20,10 @@ import net.minecraft.world.entity.npc.Villager;
  * never manufactures residents, construction materials, routes or arrivals. */
 public final class CityHousingDemand {
     private CityHousingDemand(){}
-    /** A settled move still awaits actual all-member entry. Its former native
-     * bed must not steer that same arrived resident back to the old apartment;
-     * saved home and property migration remain completeHousingOccupancy's. */
+    /** A settled mover must not be steered back to the old apartment by a
+     * stale native HOME. Before occupancy the existing deed guards apply;
+     * after occupancy the exact migrated household and former access are checked.
+     * Saved home and property migration remain completeHousingOccupancy's. */
     static void beforeNativeTick(Entity entity){
         if(!(entity instanceof Villager body)||!(body.level() instanceof ServerLevel level))return;
         var brain=body.getBrain();var home=brain.getMemory(MemoryModuleType.HOME).orElse(null);
@@ -39,7 +40,7 @@ public final class CityHousingDemand {
         // path. No other target, activity, navigation or body position is set.
     }
     /** AcquirePoi may run later in the same native tick. Keep actual native
-     * sleep admission from aligning the pending mover with its former bed. */
+     * sleep admission from aligning the settled mover with its former bed. */
     public static boolean mayStartNativeSleep(ServerLevel level,LivingEntity entity){
         if(!(entity instanceof Villager body))return true;
         return !formerHomeOfArrivedMover(level,body,body.getBrain().getMemory(MemoryModuleType.HOME).orElse(null));
@@ -52,14 +53,24 @@ public final class CityHousingDemand {
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan)||state.reconstructionCommit)return false;
         var demand=state.housing;var person=state.civilian(body.getUUID());
-        if(demand==null||!demand.purchased||demand.occupied||person==null||!demand.members.contains(person.id)
-                ||!demand.household.equals(person.household)||!demand.origin.equals(person.home)
+        if(demand==null||!demand.purchased||person==null||!demand.members.contains(person.id)
+                ||!demand.household.equals(person.household)
+                ||!(demand.occupied?demand.facility:demand.origin).equals(person.home)
                 ||!demand.facility.equals(person.location)||person.trip!=null||!person.destination.isEmpty()
                 ||person.health<16||person.recoveryUntil>=0
                 ||person.routine!=Routine.HOME&&person.routine!=Routine.COMMUTING
-                ||!state.housingApplicantIntact()||!CityRepairCrew.incidentFree(state,person)
+                ||(!demand.occupied&&!state.housingApplicantIntact())||!CityRepairCrew.incidentFree(state,person)
                 ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
                 ||state.repairs.values().stream().anyMatch(job->person.id.equals(job.repairWorker)))return false;
+        if(demand.occupied){
+            var family=state.households.get(demand.household);var former=state.property(demand.origin);
+            // A completed migration releases the old guest permissions. Do not
+            // take a native HOME ticket away if the former residence permits
+            // this member again, or if the saved household has since changed.
+            if(family==null||!family.home().equals(demand.facility)||!family.members().equals(demand.members)
+                    ||former==null||!former.kind.equals("APARTMENT")
+                    ||former.mayEnter(person.id,CityLifeService.cycle(level.getServer())))return false;
+        }
         var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
         if(transport!=null&&transport.activeMedicalCrew(person.id)!=null)return false;
         var project=state.housingDevelopment;var target=plan.facility(demand.facility).orElse(null);

@@ -102,24 +102,24 @@ public final class MunicipalRegionalProduction {
             if(workpoint(level,f,type)==null||MunicipalRawSupply.count(before,type)>0
                     ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before)!=null)continue;
             for(int count=1;count<=Math.min(held.getCount(),contributionLimit(type,held.getItem()));count++){
-            var prospective=new ArrayList<>(before);var offered=held.copyWithCount(count);
-            if(!MunicipalRawSupply.insert(prospective,offered)
-                    ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,prospective)==null)continue;
-            var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
-            if(receiving==null)continue;
-            int quantity=count;boolean accepted=false;state.reconstructionCommit=true;
-            try{
-                try{barrel.setItem(receiving.slot(),receiving.expected().copy());}
-                finally{
-                    if(ItemStack.matches(barrel.getItem(receiving.slot()),receiving.expected())){
-                        held.shrink(quantity);accepted=true;
-                        state.changed();SocietyServices.changed(level.getServer());
+                var prospective=new ArrayList<>(before);var offered=held.copyWithCount(count);
+                if(!MunicipalRawSupply.insert(prospective,offered)
+                        ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,prospective)==null)continue;
+                var receiving=MunicipalSupplyIntake.receivingSlot(barrel,before,offered);
+                if(receiving==null)continue;
+                int quantity=count;boolean accepted=false;state.reconstructionCommit=true;
+                try{
+                    try{barrel.setItem(receiving.slot(),receiving.expected().copy());}
+                    finally{
+                        if(ItemStack.matches(barrel.getItem(receiving.slot()),receiving.expected())){
+                            held.shrink(quantity);accepted=true;
+                            state.changed();SocietyServices.changed(level.getServer());
+                        }
                     }
-                }
-            }finally{state.reconstructionCommit=false;}
-            return accepted?CityLifeService.ok("Contributed "+quantity+" actual material(s); local staff must craft the replacement.",facility)
-                    :CityLifeService.fail("The native reserve did not accept the contribution.");
-        }
+                }finally{state.reconstructionCommit=false;}
+                return accepted?CityLifeService.ok("Contributed "+quantity+" actual material(s); local staff must craft the replacement.",facility)
+                        :CityLifeService.fail("The native reserve did not accept the contribution.");
+            }
         }
         return CityLifeService.fail("The offered material cannot finish an eligible current native recipe.");
     }

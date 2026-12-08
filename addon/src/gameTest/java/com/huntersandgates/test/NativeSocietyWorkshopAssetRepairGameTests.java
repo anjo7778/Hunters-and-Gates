@@ -146,7 +146,8 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
             var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
             var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
-            var point=f.source.terminal();var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            var point=f.source.terminal();prepareTerminalBoundary(h,f);
+            var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
             f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
             f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
             var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
@@ -267,7 +268,8 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             var point=bench(f.source);var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
             h.assertTrue(remote.cityId()!=f.source.cityId()&&remote.countryId()==f.source.countryId()
                     &&!remote.municipalPowerPilot()&&!remote.municipalMaterialRepairPilot()
-                    &&f.plan.municipalFreightOrigin(remote)&&f.plan.withRegionalRecoveryDonors()==f.plan,
+                    &&f.plan.municipalFreightOrigin(remote)&&f.plan.withRegionalRecoveryDonors()==f.plan
+                    &&!remote.regionalManufacturing()&&f.plan.withRegionalRecoveryManufacturing()==f.plan,
                     "Regional stock is separately enrolled without a second utility cohort");
             h.assertTrue(ModernFacilityTemplates.block(remote,position.getX(),position.getY(),position.getZ()).is(Blocks.BARREL),
                     "The saved regional template owns a distinct native reserve cell");

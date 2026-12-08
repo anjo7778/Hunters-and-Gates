@@ -1,0 +1,89 @@
+{
+  "base": "703fc7a",
+  "phase": "after",
+  "sources": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeCodec.java",
+      "sha256": "6941654af2904f94e8da7c731aa910a3a42d4adf2f55a5637e16f5dabaf9aaa5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeState.java",
+      "sha256": "ac7df5fa864ebda206d3717b83b25e11a5324930c0682a13a97b33b072b3a3ad"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyAdmission.java",
+      "sha256": "da6c9f864644ab93c7a2a4bbec51a62fcb8924be7e4bae313c0394853c4228ae"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyCoordinator.java",
+      "sha256": "13c8a48f06adb01d87fbb8a3e327a1cca48c2e4bb2cbc957d9c54f77aa5cebbf"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyRecovery.java",
+      "sha256": "310ee90ee91a9cb81a056c0ad506f3c8a6d508fc43981d98a76aa699fe0ead89"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplySchedule.java",
+      "sha256": "61befbfd638d6310e17415c9a4a1a42271677093bbe64ea3d8992e7a6cf30585"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/FoodCatalog.java",
+      "sha256": "02694861bc20c0051c8c5c52163f54fc37e2ddf61d453775d6dcac5335f25239"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/FoodEconomy.java",
+      "sha256": "87c81b8b9429eaf8292322794f8b615de4b1daf948302ee9bc899b6e523a0cda"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyAdmissionTest.java",
+      "sha256": "ff02c5eead0e9fb83c865dc411bb774c9d467e6c06fd2ee32b57f709bb21f955"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyCoordinatorTest.java",
+      "sha256": "88f60b46f944702dba0715667a3469a7edab178c9fd33540ee6d2e013d5e3f7a"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyRecoveryTest.java",
+      "sha256": "d84f947d80c3646b5824393a0f6852604bd66617340063fa3ce4b5599cbad996"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyScheduleTest.java",
+      "sha256": "27ecb450bacaa6f7530c38c4bd81b6e41d64a66c41bffaefd741e6df65b9e899"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodEconomyTest.java",
+      "sha256": "cfde13ff2cd9aeff5df45753e79b609811bc53add76f1e249550e211e1107276"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodReplenishmentTest.java",
+      "sha256": "f47e212afb692741f7444538de9b021f6800b22beecc2738bf54b58dee26e25c"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodSupplierSelectionTest.java",
+      "sha256": "b845172216a0a402ee459a641dfcdcb51742bfd029db9d6e55f0a57b7d87417a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/FiniteGoodsSupplyCoordinator.java",
+      "sha256": "47d44b3dfd3960cf437a753660843d176a85f7e62eb2e708a3ca32c480386541"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/citylife/CityLifeStateTest.java",
+      "sha256": "5dd6bca397353a350bccbef2b0951fc9243473fe4e031d12923a5c1bf2c7ce52"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/citylife/FiniteGoodsSupplyTest.java",
+      "sha256": "47fd3b90bc26e8fe465fa2991224c98aa24f3653c84c064a6dd786dac26756cf"
+    }
+  ],
+  "results": {
+    "compile": 0,
+    "test": 0,
+    "totals": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "Focused legacy serialized field compatibility regression; standalone real Java/Gson/JUnit only"
+}

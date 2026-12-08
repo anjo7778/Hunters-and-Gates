@@ -1,0 +1,1245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JUnit Jupiter" tests="198" skipped="0" failures="0" errors="0" time="4.292" hostname="0b90cb3e02d9" timestamp="2026-12-08T17:55:53">
+<properties>
+<property name="file.encoding" value="UTF-8"/>
+<property name="file.separator" value="/"/>
+<property name="java.class.path" value="/workspace/scratch/9d34ff152c3f/validation-runtime/libs/junit-platform-console-standalone-1.11.4.jar"/>
+<property name="java.class.version" value="65.0"/>
+<property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
+<property name="java.io.tmpdir" value="/tmp"/>
+<property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+<property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+<property name="java.runtime.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+<property name="java.specification.name" value="Java Platform API Specification"/>
+<property name="java.specification.vendor" value="Oracle Corporation"/>
+<property name="java.specification.version" value="21"/>
+<property name="java.vendor" value="Debian"/>
+<property name="java.vendor.url" value="https://tracker.debian.org/openjdk-21"/>
+<property name="java.vendor.url.bug" value="https://bugs.debian.org/openjdk-21"/>
+<property name="java.version" value="21.0.13.1"/>
+<property name="java.version.date" value="2026-11-17"/>
+<property name="java.vm.compressedOopsMode" value="32-bit"/>
+<property name="java.vm.info" value="mixed mode, sharing"/>
+<property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+<property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+<property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+<property name="java.vm.specification.version" value="21"/>
+<property name="java.vm.vendor" value="Debian"/>
+<property name="java.vm.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+<property name="jdk.debug" value="release"/>
+<property name="junit.docs.version" value="1.11.4"/>
+<property name="line.separator" value="&#10;"/>
+<property name="native.encoding" value="UTF-8"/>
+<property name="os.arch" value="amd64"/>
+<property name="os.name" value="Linux"/>
+<property name="os.version" value="6.18.64"/>
+<property name="path.separator" value=":"/>
+<property name="stderr.encoding" value="UTF-8"/>
+<property name="stdout.encoding" value="UTF-8"/>
+<property name="sun.arch.data.model" value="64"/>
+<property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+<property name="sun.cpu.endian" value="little"/>
+<property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+<property name="sun.java.command" value="/workspace/scratch/9d34ff152c3f/validation-runtime/libs/junit-platform-console-standalone-1.11.4.jar execute --class-path /workspace/scratch/9d34ff152c3f/validation-runtime/committed-regional-integration-7b2c436/classes:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/neoformruntime/intermediate_results/rename_07ad7369474177a0ebce35ed6fc45147848ed748_output.jar:/workspace/scratch/9d34ff152c3f/validation-runtime/libs/junit-platform-console-standalone-1.11.4.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/ca.weblite/java-objc-bridge/1.1/1227f9e0666314f9de41477e3ec277e542ed7f7b/java-objc-bridge-1.1.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.3/1275202cbbb248f49345cf6787ce299afd9a02fb/mergetool-2.0.3-api.jar:/workspace/scratch/9d34ff152c3f/native-runtime/gradle-home/caches/modules-2/files-2.1/org.jetbrains/annotations/24.1.0/7af6a669488450c4a07c2c3254e2151df42d7d04/annotations-24.1.0.jar --scan-class-path --include-package com.huntersandgates --fail-if-no-tests --reports-dir /workspace/scratch/9d34ff152c3f/validation-runtime/committed-regional-integration-7b2c436/reports --details summary --disable-ansi-colors"/>
+<property name="sun.java.launcher" value="SUN_STANDARD"/>
+<property name="sun.jnu.encoding" value="UTF-8"/>
+<property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+<property name="user.dir" value="/workspace/scratch/9d34ff152c3f/hunters-and-gates"/>
+<property name="user.home" value="/home/agent"/>
+<property name="user.language" value="en"/>
+<property name="user.name" value="agent"/>
+<property name="user.timezone" value="America/Toronto"/>
+</properties>
+<testcase name="anActualRecipeReturnContainerCanSupplyItsNextProducer()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[method:anActualRecipeReturnContainerCanSupplyItsNextProducer()]
+display-name: anActualRecipeReturnContainerCanSupplyItsNextProducer()
+]]></system-out>
+</testcase>
+<testcase name="absentOrUnavailableSupplyCannotEnrollOrDisableLegacyReplenishment()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:absentOrUnavailableSupplyCannotEnrollOrDisableLegacyReplenishment()]
+display-name: absentOrUnavailableSupplyCannotEnrollOrDisableLegacyReplenishment()
+]]></system-out>
+</testcase>
+<testcase name="aNativeTrainHasOneFleetIdentityAndMultipleIndependentTickets()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:aNativeTrainHasOneFleetIdentityAndMultipleIndependentTickets()]
+display-name: aNativeTrainHasOneFleetIdentityAndMultipleIndependentTickets()
+]]></system-out>
+</testcase>
+<testcase name="fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity()]
+display-name: fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity()
+]]></system-out>
+</testcase>
+<testcase name="oneAuthoritativeTravelerCannotBookTwoActiveTickets()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:oneAuthoritativeTravelerCannotBookTwoActiveTickets()]
+display-name: oneAuthoritativeTravelerCannotBookTwoActiveTickets()
+]]></system-out>
+</testcase>
+<testcase name="successfulTransferHasNoRefundAndDoesNotMintMoney()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:successfulTransferHasNoRefundAndDoesNotMintMoney()]
+display-name: successfulTransferHasNoRefundAndDoesNotMintMoney()
+]]></system-out>
+</testcase>
+<testcase name="explicitTransferLimitRetainsSlowerPathWithEnoughRemainingLegs()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:explicitTransferLimitRetainsSlowerPathWithEnoughRemainingLegs()]
+display-name: explicitTransferLimitRetainsSlowerPathWithEnoughRemainingLegs()
+]]></system-out>
+</testcase>
+<testcase name="everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[1]" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.012">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[test-template:everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(com.huntersandgates.citylife.CityLifeState$Good)]/[test-template-invocation:#1]
+display-name: [1] BREAD
+]]></system-out>
+</testcase>
+<testcase name="recipientRefusalRetainsFundedRefundAndMarksItsOriginalOwnerBeforeRetry()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:recipientRefusalRetainsFundedRefundAndMarksItsOriginalOwnerBeforeRetry()]
+display-name: recipientRefusalRetainsFundedRefundAndMarksItsOriginalOwnerBeforeRetry()
+]]></system-out>
+</testcase>
+<testcase name="publicPassengerIdentityNeverSubstitutesForServiceReadiness()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:publicPassengerIdentityNeverSubstitutesForServiceReadiness()]
+display-name: publicPassengerIdentityNeverSubstitutesForServiceReadiness()
+]]></system-out>
+</testcase>
+<testcase name="everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[4]" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[test-template:everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(com.huntersandgates.citylife.CityLifeState$Good)]/[test-template-invocation:#4]
+display-name: [4] COOKED_BEEF
+]]></system-out>
+</testcase>
+<testcase name="everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[3]" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[test-template:everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(com.huntersandgates.citylife.CityLifeState$Good)]/[test-template-invocation:#3]
+display-name: [3] BAKED_POTATO
+]]></system-out>
+</testcase>
+<testcase name="everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(Good)[2]" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.01">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[test-template:everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(com.huntersandgates.citylife.CityLifeState$Good)]/[test-template-invocation:#2]
+display-name: [2] APPLE
+]]></system-out>
+</testcase>
+<testcase name="exactRetryReusesOriginalTicketWithoutAnotherCashMutation()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.013">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:exactRetryReusesOriginalTicketWithoutAnotherCashMutation()]
+display-name: exactRetryReusesOriginalTicketWithoutAnotherCashMutation()
+]]></system-out>
+</testcase>
+<testcase name="noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean)[1]" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[test-template:noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean)]/[test-template-invocation:#1]
+display-name: [1] false
+]]></system-out>
+</testcase>
+<testcase name="missingPrimaryReservationOrDurableEnrollmentCannotDebit()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.022">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:missingPrimaryReservationOrDurableEnrollmentCannotDebit()]
+display-name: missingPrimaryReservationOrDurableEnrollmentCannotDebit()
+]]></system-out>
+</testcase>
+<testcase name="noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean)[2]" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.031">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[test-template:noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean)]/[test-template-invocation:#2]
+display-name: [2] true
+]]></system-out>
+</testcase>
+<testcase name="optionalDishContainersSurviveEatingAndSaveReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:optionalDishContainersSurviveEatingAndSaveReload()]
+display-name: optionalDishContainersSurviveEatingAndSaveReload()
+]]></system-out>
+</testcase>
+<testcase name="routeClosureProvisioningWrongModeBudgetAndRevisionRejectBeforeDebit()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.187">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:routeClosureProvisioningWrongModeBudgetAndRevisionRejectBeforeDebit()]
+display-name: routeClosureProvisioningWrongModeBudgetAndRevisionRejectBeforeDebit()
+]]></system-out>
+</testcase>
+<testcase name="rejectedDebitNeverCreatesUnfundedRefundOrCallsRecipient()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:rejectedDebitNeverCreatesUnfundedRefundOrCallsRecipient()]
+display-name: rejectedDebitNeverCreatesUnfundedRefundOrCallsRecipient()
+]]></system-out>
+</testcase>
+<testcase name="realHarvestAndBakingReplenishAConsumerAcrossReloadWithoutNewFoundingStock()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.124">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[method:realHarvestAndBakingReplenishAConsumerAcrossReloadWithoutNewFoundingStock()]
+display-name: realHarvestAndBakingReplenishAConsumerAcrossReloadWithoutNewFoundingStock()
+]]></system-out>
+</testcase>
+<testcase name="districtRunsWithoutPlayerAcrossSaveReloadWithFiniteStocksAndConservedMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="1.4">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:districtRunsWithoutPlayerAcrossSaveReloadWithFiniteStocksAndConservedMoney()]
+display-name: districtRunsWithoutPlayerAcrossSaveReloadWithFiniteStocksAndConservedMoney()
+]]></system-out>
+</testcase>
+<testcase name="neitherUnsavedEnrollmentNorUnsavedFinalAcknowledgementAdmitsNextShipment()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.008">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[method:neitherUnsavedEnrollmentNorUnsavedFinalAcknowledgementAdmitsNextShipment()]
+display-name: neitherUnsavedEnrollmentNorUnsavedFinalAcknowledgementAdmitsNextShipment()
+]]></system-out>
+</testcase>
+<testcase name="wrongAuthorityMissingOrConflictingSavedCityCannotMutateEitherLedger()" classname="com.huntersandgates.food.economy.CitySupplyCoordinatorTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyCoordinatorTest]/[method:wrongAuthorityMissingOrConflictingSavedCityCannotMutateEitherLedger()]
+display-name: wrongAuthorityMissingOrConflictingSavedCityCannotMutateEitherLedger()
+]]></system-out>
+</testcase>
+<testcase name="menuReconciliationPreservesStockMoneyAndPreviouslyPaidOrdersAcrossReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:menuReconciliationPreservesStockMoneyAndPreviouslyPaidOrdersAcrossReload()]
+display-name: menuReconciliationPreservesStockMoneyAndPreviouslyPaidOrdersAcrossReload()
+]]></system-out>
+</testcase>
+<testcase name="medicalDispatchHasTwoPhysicalLegsAndOnlyCompletedFareIsEarned()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:medicalDispatchHasTwoPhysicalLegsAndOnlyCompletedFareIsEarned()]
+display-name: medicalDispatchHasTwoPhysicalLegsAndOnlyCompletedFareIsEarned()
+]]></system-out>
+</testcase>
+<testcase name="orderedSettlementAndInterruptedCheckpoints()" classname="com.huntersandgates.food.economy.CitySupplyRecoveryTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyRecoveryTest]/[method:orderedSettlementAndInterruptedCheckpoints()]
+display-name: orderedSettlementAndInterruptedCheckpoints()
+]]></system-out>
+</testcase>
+<testcase name="finiteFoodIntakeSettlesStockAndPaymentOnceAcrossSave()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.137">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:finiteFoodIntakeSettlesStockAndPaymentOnceAcrossSave()]
+display-name: finiteFoodIntakeSettlesStockAndPaymentOnceAcrossSave()
+]]></system-out>
+</testcase>
+<testcase name="unloadedDeliveryStillTakesTravelTime()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:unloadedDeliveryStillTakesTravelTime()]
+display-name: unloadedDeliveryStillTakesTravelTime()
+]]></system-out>
+</testcase>
+<testcase name="forgedMoneyAndBrokenHouseholdReferencesAreRejected()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:forgedMoneyAndBrokenHouseholdReferencesAreRejected()]
+display-name: forgedMoneyAndBrokenHouseholdReferencesAreRejected()
+]]></system-out>
+</testcase>
+<testcase name="originalBusinessFundsOneTicketWithoutCopyingOrRetiringCargo()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:originalBusinessFundsOneTicketWithoutCopyingOrRetiringCargo()]
+display-name: originalBusinessFundsOneTicketWithoutCopyingOrRetiringCargo()
+]]></system-out>
+</testcase>
+<testcase name="exhaustedTransportRefundRevisionKeepsOriginalCreditUnchanged()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:exhaustedTransportRefundRevisionKeepsOriginalCreditUnchanged()]
+display-name: exhaustedTransportRefundRevisionKeepsOriginalCreditUnchanged()
+]]></system-out>
+</testcase>
+<testcase name="coffeeAndFriesUseFiniteInputsAndCoffeeReturnsItsOneOwnedBottleOnlyAfterDrinking()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.05">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:coffeeAndFriesUseFiniteInputsAndCoffeeReturnsItsOneOwnedBottleOnlyAfterDrinking()]
+display-name: coffeeAndFriesUseFiniteInputsAndCoffeeReturnsItsOneOwnedBottleOnlyAfterDrinking()
+]]></system-out>
+</testcase>
+<testcase name="stockExportsAndPantryDrainsRejectUnderflow()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:stockExportsAndPantryDrainsRejectUnderflow()]
+display-name: stockExportsAndPantryDrainsRejectUnderflow()
+]]></system-out>
+</testcase>
+<testcase name="closureHoldsFreshIntakeButCannotUndoOrReplayAcceptedReceipt()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:closureHoldsFreshIntakeButCannotUndoOrReplayAcceptedReceipt()]
+display-name: closureHoldsFreshIntakeButCannotUndoOrReplayAcceptedReceipt()
+]]></system-out>
+</testcase>
+<testcase name="privateRoadsidePickupNeverAppearsInOrdinaryItineraries()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:privateRoadsidePickupNeverAppearsInOrdinaryItineraries()]
+display-name: privateRoadsidePickupNeverAppearsInOrdinaryItineraries()
+]]></system-out>
+</testcase>
+<testcase name="unloadedBusinessFreightNeverMovesOrEarnsFareFromElapsedTime()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:unloadedBusinessFreightNeverMovesOrEarnsFareFromElapsedTime()]
+display-name: unloadedBusinessFreightNeverMovesOrEarnsFareFromElapsedTime()
+]]></system-out>
+</testcase>
+<testcase name="cancellationWithFullRefundAccountPreservesOriginalTicketAndFare()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:cancellationWithFullRefundAccountPreservesOriginalTicketAndFare()]
+display-name: cancellationWithFullRefundAccountPreservesOriginalTicketAndFare()
+]]></system-out>
+</testcase>
+<testcase name="farePlannerFindsAffordableTransfersAndRejectsClosedCorridors()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:farePlannerFindsAffordableTransfersAndRejectsClosedCorridors()]
+display-name: farePlannerFindsAffordableTransfersAndRejectsClosedCorridors()
+]]></system-out>
+</testcase>
+<testcase name="physicallyAbsentCustomersCannotBuyAndAbsentStaffCannotServe()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:physicallyAbsentCustomersCannotBuyAndAbsentStaffCannotServe()]
+display-name: physicallyAbsentCustomersCannotBuyAndAbsentStaffCannotServe()
+]]></system-out>
+</testcase>
+<testcase name="guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.013">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership()]
+display-name: guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership()
+]]></system-out>
+</testcase>
+<testcase name="exactRetriesAreIdempotentAndNewerGoodsCannotReuseOrRollBackSupplierSequence()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:exactRetriesAreIdempotentAndNewerGoodsCannotReuseOrRollBackSupplierSequence()]
+display-name: exactRetriesAreIdempotentAndNewerGoodsCannotReuseOrRollBackSupplierSequence()
+]]></system-out>
+</testcase>
+<testcase name="oldSchemaWithoutOptionalGoodsFieldRetainsDefaultBehavior()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:oldSchemaWithoutOptionalGoodsFieldRetainsDefaultBehavior()]
+display-name: oldSchemaWithoutOptionalGoodsFieldRetainsDefaultBehavior()
+]]></system-out>
+</testcase>
+<testcase name="scheduledWorkCannotSpendOnlyHalfItsRequiredRevisions()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:scheduledWorkCannotSpendOnlyHalfItsRequiredRevisions()]
+display-name: scheduledWorkCannotSpendOnlyHalfItsRequiredRevisions()
+]]></system-out>
+</testcase>
+<testcase name="cancellationRefundReturnsOnceToOriginalBusinessAndKeepsCargoReserved()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:cancellationRefundReturnsOnceToOriginalBusinessAndKeepsCargoReserved()]
+display-name: cancellationRefundReturnsOnceToOriginalBusinessAndKeepsCargoReserved()
+]]></system-out>
+</testcase>
+<testcase name="pendingRefundSurvivesOriginalNativeCodecAndDiskReopen(Path)" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:pendingRefundSurvivesOriginalNativeCodecAndDiskReopen(java.nio.file.Path)]
+display-name: pendingRefundSurvivesOriginalNativeCodecAndDiskReopen(Path)
+]]></system-out>
+</testcase>
+<testcase name="revisionCeilingRejectsNewSettlementWithoutMutationButAllowsExactRetry()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:revisionCeilingRejectsNewSettlementWithoutMutationButAllowsExactRetry()]
+display-name: revisionCeilingRejectsNewSettlementWithoutMutationButAllowsExactRetry()
+]]></system-out>
+</testcase>
+<testcase name="medicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:medicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration()]
+display-name: medicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration()
+]]></system-out>
+</testcase>
+<testcase name="originalTicketAndRefundSurviveNbtDiskReopen(Path)" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.039">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:originalTicketAndRefundSurviveNbtDiskReopen(java.nio.file.Path)]
+display-name: originalTicketAndRefundSurviveNbtDiskReopen(Path)
+]]></system-out>
+</testcase>
+<testcase name="fixedCadenceRotatesPastBlockedStoresWithoutCatchup()" classname="com.huntersandgates.food.economy.CitySupplyScheduleTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyScheduleTest]/[method:fixedCadenceRotatesPastBlockedStoresWithoutCatchup()]
+display-name: fixedCadenceRotatesPastBlockedStoresWithoutCatchup()
+]]></system-out>
+</testcase>
+<testcase name="guildCafeteriaServesOnlyCurrentMembersAndPersistsRevocation()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:guildCafeteriaServesOnlyCurrentMembersAndPersistsRevocation()]
+display-name: guildCafeteriaServesOnlyCurrentMembersAndPersistsRevocation()
+]]></system-out>
+</testcase>
+<testcase name="cancelledFreightIdentitySurvivesPruningAndCodecReopen()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:cancelledFreightIdentitySurvivesPruningAndCodecReopen()]
+display-name: cancelledFreightIdentitySurvivesPruningAndCodecReopen()
+]]></system-out>
+</testcase>
+<testcase name="lastTwoRevisionsCanRetainAndClaimWithoutCreditingTwice()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:lastTwoRevisionsCanRetainAndClaimWithoutCreditingTwice()]
+display-name: lastTwoRevisionsCanRetainAndClaimWithoutCreditingTwice()
+]]></system-out>
+</testcase>
+<testcase name="everyEvidenceCombinationEnforcesBothDurableBarriers()" classname="com.huntersandgates.food.economy.CitySupplyRecoveryTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyRecoveryTest]/[method:everyEvidenceCombinationEnforcesBothDurableBarriers()]
+display-name: everyEvidenceCombinationEnforcesBothDurableBarriers()
+]]></system-out>
+</testcase>
+<testcase name="exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock()]
+display-name: exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock()
+]]></system-out>
+</testcase>
+<testcase name="refundBoundsAndRevisionHeadroomAreRequiredBeforeDebit()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:refundBoundsAndRevisionHeadroomAreRequiredBeforeDebit()]
+display-name: refundBoundsAndRevisionHeadroomAreRequiredBeforeDebit()
+]]></system-out>
+</testcase>
+<testcase name="exhaustedRevisionCannotMutateClosuresTicketsOrFundedRefunds()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:exhaustedRevisionCannotMutateClosuresTicketsOrFundedRefunds()]
+display-name: exhaustedRevisionCannotMutateClosuresTicketsOrFundedRefunds()
+]]></system-out>
+</testcase>
+<testcase name="starvationDoesNotFabricateFoodOrMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:starvationDoesNotFabricateFoodOrMoney()]
+display-name: starvationDoesNotFabricateFoodOrMoney()
+]]></system-out>
+</testcase>
+<testcase name="practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.019">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward()]
+display-name: practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward()
+]]></system-out>
+</testcase>
+<testcase name="equallyDepletedDistributorsDoNotExchangeTheSameGoodsAfterReload(BusinessKind)[2]" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[test-template:equallyDepletedDistributorsDoNotExchangeTheSameGoodsAfterReload(com.huntersandgates.food.economy.FoodEconomy$BusinessKind)]/[test-template-invocation:#2]
+display-name: [2] AGRICULTURAL_CENTER
+]]></system-out>
+</testcase>
+<testcase name="trustedFundedRefundRetentionUsesExistingBoundedClaimLedger()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:trustedFundedRefundRetentionUsesExistingBoundedClaimLedger()]
+display-name: trustedFundedRefundRetentionUsesExistingBoundedClaimLedger()
+]]></system-out>
+</testcase>
+<testcase name="exactPaidBookingPreflightRejectsInvalidManifestAndIdentityWithoutChangingLedger()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:exactPaidBookingPreflightRejectsInvalidManifestAndIdentityWithoutChangingLedger()]
+display-name: exactPaidBookingPreflightRejectsInvalidManifestAndIdentityWithoutChangingLedger()
+]]></system-out>
+</testcase>
+<testcase name="equallyDepletedDistributorsDoNotExchangeTheSameGoodsAfterReload(BusinessKind)[1]" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[test-template:equallyDepletedDistributorsDoNotExchangeTheSameGoodsAfterReload(com.huntersandgates.food.economy.FoodEconomy$BusinessKind)]/[test-template-invocation:#1]
+display-name: [1] WAREHOUSE
+]]></system-out>
+</testcase>
+<testcase name="nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.01">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint()]
+display-name: nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint()
+]]></system-out>
+</testcase>
+<testcase name="everyEnrolledStoreGetsOneVisitBeforeWrap()" classname="com.huntersandgates.food.economy.CitySupplyScheduleTest" time="0.613">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyScheduleTest]/[method:everyEnrolledStoreGetsOneVisitBeforeWrap()]
+display-name: everyEnrolledStoreGetsOneVisitBeforeWrap()
+]]></system-out>
+</testcase>
+<testcase name="malformedBusinessTicketsCannotBypassManifestAndOriginalRoadShape()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.013">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:malformedBusinessTicketsCannotBypassManifestAndOriginalRoadShape()]
+display-name: malformedBusinessTicketsCannotBypassManifestAndOriginalRoadShape()
+]]></system-out>
+</testcase>
+<testcase name="closedOriginalBusinessCanReceiveItsOwnRefund()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeBusinessAccountTest]/[method:closedOriginalBusinessCanReceiveItsOwnRefund()]
+display-name: closedOriginalBusinessCanReceiveItsOwnRefund()
+]]></system-out>
+</testcase>
+<testcase name="patientAmbulanceTicketCannotCompleteAbstractlyOrRefundTwice()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:patientAmbulanceTicketCannotCompleteAbstractlyOrRefundTwice()]
+display-name: patientAmbulanceTicketCannotCompleteAbstractlyOrRefundTwice()
+]]></system-out>
+</testcase>
+<testcase name="closedShopDoesNotSell()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:closedShopDoesNotSell()]
+display-name: closedShopDoesNotSell()
+]]></system-out>
+</testcase>
+<testcase name="agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest()]
+display-name: agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest()
+]]></system-out>
+</testcase>
+<testcase name="vehicleKeysOwnershipAndNativeIdentityCannotBeForged()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:vehicleKeysOwnershipAndNativeIdentityCannotBeForged()]
+display-name: vehicleKeysOwnershipAndNativeIdentityCannotBeForged()
+]]></system-out>
+</testcase>
+<testcase name="newerReservationWaitsForOriginalSourceAcknowledgementReadback()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:newerReservationWaitsForOriginalSourceAcknowledgementReadback()]
+display-name: newerReservationWaitsForOriginalSourceAcknowledgementReadback()
+]]></system-out>
+</testcase>
+<testcase name="refundCapacityAndRevisionBudgetAreCheckedBeforeDebiting()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:refundCapacityAndRevisionBudgetAreCheckedBeforeDebiting()]
+display-name: refundCapacityAndRevisionBudgetAreCheckedBeforeDebiting()
+]]></system-out>
+</testcase>
+<testcase name="realConsumerPurchasePaysBusinessOncePerDay()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:realConsumerPurchasePaysBusinessOncePerDay()]
+display-name: realConsumerPurchasePaysBusinessOncePerDay()
+]]></system-out>
+</testcase>
+<testcase name="crashedPublicBusRefundsAllUnfinishedFaresAndPreservesTheSameNativeVehicleExactlyOnce()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:crashedPublicBusRefundsAllUnfinishedFaresAndPreservesTheSameNativeVehicleExactlyOnce()]
+display-name: crashedPublicBusRefundsAllUnfinishedFaresAndPreservesTheSameNativeVehicleExactlyOnce()
+]]></system-out>
+</testcase>
+<testcase name="fullBusinessWalletRejectsCreditBeforeMutation()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeBusinessAccountTest]/[method:fullBusinessWalletRejectsCreditBeforeMutation()]
+display-name: fullBusinessWalletRejectsCreditBeforeMutation()
+]]></system-out>
+</testcase>
+<testcase name="stableAccountUsesOnlyOriginalBusinessCashAndSurvivesOriginalCodec()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeBusinessAccountTest]/[method:stableAccountUsesOnlyOriginalBusinessCashAndSurvivesOriginalCodec()]
+display-name: stableAccountUsesOnlyOriginalBusinessCashAndSurvivesOriginalCodec()
+]]></system-out>
+</testcase>
+<testcase name="exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists()]
+display-name: exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists()
+]]></system-out>
+</testcase>
+<testcase name="fullRefundAccountInventoryRejectsNewPayerBeforeDebit()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:fullRefundAccountInventoryRejectsNewPayerBeforeDebit()]
+display-name: fullRefundAccountInventoryRejectsNewPayerBeforeDebit()
+]]></system-out>
+</testcase>
+<testcase name="successfulFirstDeliverySuppressesOnlyThatGoodAndKeepsFoodBindingsIndependent()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:successfulFirstDeliverySuppressesOnlyThatGoodAndKeepsFoodBindingsIndependent()]
+display-name: successfulFirstDeliverySuppressesOnlyThatGoodAndKeepsFoodBindingsIndependent()
+]]></system-out>
+</testcase>
+<testcase name="unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet()]
+display-name: unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet()
+]]></system-out>
+</testcase>
+<testcase name="districtCollisionFailsBeforeCreatingAnyPartialBusinessesOrMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:districtCollisionFailsBeforeCreatingAnyPartialBusinessesOrMoney()]
+display-name: districtCollisionFailsBeforeCreatingAnyPartialBusinessesOrMoney()
+]]></system-out>
+</testcase>
+<testcase name="workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock()]
+display-name: workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock()
+]]></system-out>
+</testcase>
+<testcase name="sharedCityBusHasFiniteNativeSeatsAndAtomicConservedArrival()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:sharedCityBusHasFiniteNativeSeatsAndAtomicConservedArrival()]
+display-name: sharedCityBusHasFiniteNativeSeatsAndAtomicConservedArrival()
+]]></system-out>
+</testcase>
+<testcase name="unavailableExternalCreditsLeavePurchaseStockCashAndSequenceUnchanged()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:unavailableExternalCreditsLeavePurchaseStockCashAndSequenceUnchanged()]
+display-name: unavailableExternalCreditsLeavePurchaseStockCashAndSequenceUnchanged()
+]]></system-out>
+</testcase>
+<testcase name="ownedCarWaitsForActualApproachAndKeepsOneRegistrationAcrossNativeAndDistantHandoff()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:ownedCarWaitsForActualApproachAndKeepsOneRegistrationAcrossNativeAndDistantHandoff()]
+display-name: ownedCarWaitsForActualApproachAndKeepsOneRegistrationAcrossNativeAndDistantHandoff()
+]]></system-out>
+</testcase>
+<testcase name="privatelyOwnedNpcCrashStopsAtTheSceneWithoutMovingRegistrationOrAwardingArrival()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:privatelyOwnedNpcCrashStopsAtTheSceneWithoutMovingRegistrationOrAwardingArrival()]
+display-name: privatelyOwnedNpcCrashStopsAtTheSceneWithoutMovingRegistrationOrAwardingArrival()
+]]></system-out>
+</testcase>
+<testcase name="interruptedPublicFreightKeepsExactTicketCargoAndBodyWithoutAnArrival()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:interruptedPublicFreightKeepsExactTicketCargoAndBodyWithoutAnArrival()]
+display-name: interruptedPublicFreightKeepsExactTicketCargoAndBodyWithoutAnArrival()
+]]></system-out>
+</testcase>
+<testcase name="finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.021">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair()]
+display-name: finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair()
+]]></system-out>
+</testcase>
+<testcase name="unknownIngredientsAndOverridingRegisteredRecipeIdentitiesAreRejected()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:unknownIngredientsAndOverridingRegisteredRecipeIdentitiesAreRejected()]
+display-name: unknownIngredientsAndOverridingRegisteredRecipeIdentitiesAreRejected()
+]]></system-out>
+</testcase>
+<testcase name="incidentsCannotReopenEachOthersOrManualClosure()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:incidentsCannotReopenEachOthersOrManualClosure()]
+display-name: incidentsCannotReopenEachOthersOrManualClosure()
+]]></system-out>
+</testcase>
+<testcase name="originalCodecRejectsSecondTicketForSameFoodSequenceEvenWithAnotherPayer()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:originalCodecRejectsSecondTicketForSameFoodSequenceEvenWithAnotherPayer()]
+display-name: originalCodecRejectsSecondTicketForSameFoodSequenceEvenWithAnotherPayer()
+]]></system-out>
+</testcase>
+<testcase name="unavailableExternalCreditsPreserveSaleIngredientsAndBuyerCash()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:unavailableExternalCreditsPreserveSaleIngredientsAndBuyerCash()]
+display-name: unavailableExternalCreditsPreserveSaleIngredientsAndBuyerCash()
+]]></system-out>
+</testcase>
+<testcase name="readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.009">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[method:readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver()]
+display-name: readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver()
+]]></system-out>
+</testcase>
+<testcase name="insufficientMoneyAndInvalidAmountsAreReadOnly()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeBusinessAccountTest]/[method:insufficientMoneyAndInvalidAmountsAreReadOnly()]
+display-name: insufficientMoneyAndInvalidAmountsAreReadOnly()
+]]></system-out>
+</testcase>
+<testcase name="savedFiniteSupplierCannotFallBackOrRebindAfterReopen()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.009">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:savedFiniteSupplierCannotFallBackOrRebindAfterReopen()]
+display-name: savedFiniteSupplierCannotFallBackOrRebindAfterReopen()
+]]></system-out>
+</testcase>
+<testcase name="stationaryClockAndRepeatedCyclesCannotAdvanceTripsOrDuplicateRevenue()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:stationaryClockAndRepeatedCyclesCannotAdvanceTripsOrDuplicateRevenue()]
+display-name: stationaryClockAndRepeatedCyclesCannotAdvanceTripsOrDuplicateRevenue()
+]]></system-out>
+</testcase>
+<testcase name="productionReservationPreventsIncomingStockFromOverfillingCommittedOutputs()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:productionReservationPreventsIncomingStockFromOverfillingCommittedOutputs()]
+display-name: productionReservationPreventsIncomingStockFromOverfillingCommittedOutputs()
+]]></system-out>
+</testcase>
+<testcase name="pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected()]
+display-name: pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected()
+]]></system-out>
+</testcase>
+<testcase name="ownerNotificationFailureLeavesFundedClaimAndPropagates()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:ownerNotificationFailureLeavesFundedClaimAndPropagates()]
+display-name: ownerNotificationFailureLeavesFundedClaimAndPropagates()
+]]></system-out>
+</testcase>
+<testcase name="provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning()]
+display-name: provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning()
+]]></system-out>
+</testcase>
+<testcase name="printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths()]
+display-name: printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths()
+]]></system-out>
+</testcase>
+<testcase name="consumedNpcRationSlowsHungerForOneBoundedSavedWindow()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:consumedNpcRationSlowsHungerForOneBoundedSavedWindow()]
+display-name: consumedNpcRationSlowsHungerForOneBoundedSavedWindow()
+]]></system-out>
+</testcase>
+<testcase name="wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle()]
+display-name: wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle()
+]]></system-out>
+</testcase>
+<testcase name="incidentClosuresRetainFundedJourneyAndDoNotDuplicateRefunds()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:incidentClosuresRetainFundedJourneyAndDoNotDuplicateRefunds()]
+display-name: incidentClosuresRetainFundedJourneyAndDoNotDuplicateRefunds()
+]]></system-out>
+</testcase>
+<testcase name="exhaustedFlowCountersAndRevisionDoNotLoseMoney()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeBusinessAccountTest]/[method:exhaustedFlowCountersAndRevisionDoNotLoseMoney()]
+display-name: exhaustedFlowCountersAndRevisionDoNotLoseMoney()
+]]></system-out>
+</testcase>
+<testcase name="cancelledManifestCannotBookASecondTicketByChangingTerminals()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.019">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:cancelledManifestCannotBookASecondTicketByChangingTerminals()]
+display-name: cancelledManifestCannotBookASecondTicketByChangingTerminals()
+]]></system-out>
+</testcase>
+<testcase name="actualReceiverDeficitAndFundingBoundPartialOffers()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:actualReceiverDeficitAndFundingBoundPartialOffers()]
+display-name: actualReceiverDeficitAndFundingBoundPartialOffers()
+]]></system-out>
+</testcase>
+<testcase name="interruptedDiningRefundsFromEscrowAndRestoresMeal()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:interruptedDiningRefundsFromEscrowAndRestoresMeal()]
+display-name: interruptedDiningRefundsFromEscrowAndRestoresMeal()
+]]></system-out>
+</testcase>
+<testcase name="replacedOldReceiptCannotReplayEvenAfterCodecReload()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:replacedOldReceiptCannotReplayEvenAfterCodecReload()]
+display-name: replacedOldReceiptCannotReplayEvenAfterCodecReload()
+]]></system-out>
+</testcase>
+<testcase name="identicalInvoiceWithDifferentPrimaryCourierCannotDebit()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.011">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:identicalInvoiceWithDifferentPrimaryCourierCannotDebit()]
+display-name: identicalInvoiceWithDifferentPrimaryCourierCannotDebit()
+]]></system-out>
+</testcase>
+<testcase name="recipientRejectionRetainsEveryDebitedUnitUntilOneExactRefundClaim()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:recipientRejectionRetainsEveryDebitedUnitUntilOneExactRefundClaim()]
+display-name: recipientRejectionRetainsEveryDebitedUnitUntilOneExactRefundClaim()
+]]></system-out>
+</testcase>
+<testcase name="citySupplyReservesOriginalWarehouseStockAndWaitsForDurableReceipt()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.01">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:citySupplyReservesOriginalWarehouseStockAndWaitsForDurableReceipt()]
+display-name: citySupplyReservesOriginalWarehouseStockAndWaitsForDurableReceipt()
+]]></system-out>
+</testcase>
+<testcase name="courierMustCollectReservedCargoBeforeTravelClockStarts()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:courierMustCollectReservedCargoBeforeTravelClockStarts()]
+display-name: courierMustCollectReservedCargoBeforeTravelClockStarts()
+]]></system-out>
+</testcase>
+<testcase name="exhaustedRevisionCannotBookOrCancelMoneyBeforePersistence()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:exhaustedRevisionCannotBookOrCancelMoneyBeforePersistence()]
+display-name: exhaustedRevisionCannotBookOrCancelMoneyBeforePersistence()
+]]></system-out>
+</testcase>
+<testcase name="exhaustedRevisionLeavesRouteOptionsAndNativeVehicleCustodyUntouched()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:exhaustedRevisionLeavesRouteOptionsAndNativeVehicleCustodyUntouched()]
+display-name: exhaustedRevisionLeavesRouteOptionsAndNativeVehicleCustodyUntouched()
+]]></system-out>
+</testcase>
+<testcase name="equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(boolean)[2]" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.009">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[test-template:equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(boolean)]/[test-template-invocation:#2]
+display-name: [2] true
+]]></system-out>
+</testcase>
+<testcase name="equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(boolean)[1]" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.025">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[test-template:equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(boolean)]/[test-template-invocation:#1]
+display-name: [1] false
+]]></system-out>
+</testcase>
+<testcase name="codecRejectsUnknownVersionsMismatchedCommodityAndMissingPaymentBacking()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.012">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:codecRejectsUnknownVersionsMismatchedCommodityAndMissingPaymentBacking()]
+display-name: codecRejectsUnknownVersionsMismatchedCommodityAndMissingPaymentBacking()
+]]></system-out>
+</testcase>
+<testcase name="domesticAndInternationalPassportPolicyAreIndependent()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:domesticAndInternationalPassportPolicyAreIndependent()]
+display-name: domesticAndInternationalPassportPolicyAreIndependent()
+]]></system-out>
+</testcase>
+<testcase name="actualLedgerSettlementSurvivesBothIndependentCodecBoundaries()" classname="com.huntersandgates.food.economy.CitySupplyCoordinatorTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyCoordinatorTest]/[method:actualLedgerSettlementSurvivesBothIndependentCodecBoundaries()]
+display-name: actualLedgerSettlementSurvivesBothIndependentCodecBoundaries()
+]]></system-out>
+</testcase>
+<testcase name="defaultAppleMetadataDoesNotNormalizeAnExistingSavedCatalog()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.CitySupplyAdmissionTest]/[method:defaultAppleMetadataDoesNotNormalizeAnExistingSavedCatalog()]
+display-name: defaultAppleMetadataDoesNotNormalizeAnExistingSavedCatalog()
+]]></system-out>
+</testcase>
+<testcase name="visibleWaitingTimeCannotBecomeTravelWhenTheObserverLeaves()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:visibleWaitingTimeCannotBecomeTravelWhenTheObserverLeaves()]
+display-name: visibleWaitingTimeCannotBecomeTravelWhenTheObserverLeaves()
+]]></system-out>
+</testcase>
+<testcase name="staffedDispatchReservesExactlyOneClinicianAndKeepsLegacyTicketsReadable()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:staffedDispatchReservesExactlyOneClinicianAndKeepsLegacyTicketsReadable()]
+display-name: staffedDispatchReservesExactlyOneClinicianAndKeepsLegacyTicketsReadable()
+]]></system-out>
+</testcase>
+<testcase name="interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.009">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint()]
+display-name: interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint()
+]]></system-out>
+</testcase>
+<testcase name="paidWorkerMustBePhysicallyAtTheirOwnRoleStation()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:paidWorkerMustBePhysicallyAtTheirOwnRoleStation()]
+display-name: paidWorkerMustBePhysicallyAtTheirOwnRoleStation()
+]]></system-out>
+</testcase>
+<testcase name="finiteFoodIntakeRejectsFullUnfundedOrRepairHeldDestinationWithoutConsumption()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.015">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:finiteFoodIntakeRejectsFullUnfundedOrRepairHeldDestinationWithoutConsumption()]
+display-name: finiteFoodIntakeRejectsFullUnfundedOrRepairHeldDestinationWithoutConsumption()
+]]></system-out>
+</testcase>
+<testcase name="savedRouteIdentityCannotChangeAnAlreadyPaidFareOrSchedule()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:savedRouteIdentityCannotChangeAnAlreadyPaidFareOrSchedule()]
+display-name: savedRouteIdentityCannotChangeAnAlreadyPaidFareOrSchedule()
+]]></system-out>
+</testcase>
+<testcase name="playerTravelNeverAdvancesOffscreenButEscrowedFreightDoes()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:playerTravelNeverAdvancesOffscreenButEscrowedFreightDoes()]
+display-name: playerTravelNeverAdvancesOffscreenButEscrowedFreightDoes()
+]]></system-out>
+</testcase>
+<testcase name="escrowCapacityCannotDetachAPassengerBeforeArrivalCommit()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:escrowCapacityCannotDetachAPassengerBeforeArrivalCommit()]
+display-name: escrowCapacityCannotDetachAPassengerBeforeArrivalCommit()
+]]></system-out>
+</testcase>
+<testcase name="debitExceptionNeverTriggersRecipientOrAutomaticCompensation()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:debitExceptionNeverTriggersRecipientOrAutomaticCompensation()]
+display-name: debitExceptionNeverTriggersRecipientOrAutomaticCompensation()
+]]></system-out>
+</testcase>
+<testcase name="newSupplierOutageDoesNotCancelOrReselectAlreadyOwnedCargo()" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.018">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[method:newSupplierOutageDoesNotCancelOrReselectAlreadyOwnedCargo()]
+display-name: newSupplierOutageDoesNotCancelOrReselectAlreadyOwnedCargo()
+]]></system-out>
+</testcase>
+<testcase name="groceryPurchaseTransfersExactlyOneStockOwnerAndConservesMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.009">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:groceryPurchaseTransfersExactlyOneStockOwnerAndConservesMoney()]
+display-name: groceryPurchaseTransfersExactlyOneStockOwnerAndConservesMoney()
+]]></system-out>
+</testcase>
+<testcase name="canonicalManifestBindsEverySourceFieldAndBothOriginalTerminals()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:canonicalManifestBindsEverySourceFieldAndBothOriginalTerminals()]
+display-name: canonicalManifestBindsEverySourceFieldAndBothOriginalTerminals()
+]]></system-out>
+</testcase>
+<testcase name="nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.027">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity()]
+display-name: nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity()
+]]></system-out>
+</testcase>
+<testcase name="playerDiningReturnsRealMealToPantryWithoutSyntheticEatingOrBenefits()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:playerDiningReturnsRealMealToPantryWithoutSyntheticEatingOrBenefits()]
+display-name: playerDiningReturnsRealMealToPantryWithoutSyntheticEatingOrBenefits()
+]]></system-out>
+</testcase>
+<testcase name="repeatedCommissioningCannotMintCapitalOrRerollPeople()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:repeatedCommissioningCannotMintCapitalOrRerollPeople()]
+display-name: repeatedCommissioningCannotMintCapitalOrRerollPeople()
+]]></system-out>
+</testcase>
+<testcase name="multiLegFareEscrowIsConservedAcrossArrivalAndCancellation()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:multiLegFareEscrowIsConservedAcrossArrivalAndCancellation()]
+display-name: multiLegFareEscrowIsConservedAcrossArrivalAndCancellation()
+]]></system-out>
+</testcase>
+<testcase name="physicalAndOffscreenRepresentationsCannotBothAdvance()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:physicalAndOffscreenRepresentationsCannotBothAdvance()]
+display-name: physicalAndOffscreenRepresentationsCannotBothAdvance()
+]]></system-out>
+</testcase>
+<testcase name="physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver()" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.01">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[method:physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver()]
+display-name: physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver()
+]]></system-out>
+</testcase>
+<testcase name="failedPurchasesDoNotDebitReserveOrAdvanceSequence()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:failedPurchasesDoNotDebitReserveOrAdvanceSequence()]
+display-name: failedPurchasesDoNotDebitReserveOrAdvanceSequence()
+]]></system-out>
+</testcase>
+<testcase name="nearestSupplierWinsRegardlessOfRegistrationOrder(boolean)[1]" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[test-template:nearestSupplierWinsRegardlessOfRegistrationOrder(boolean)]/[test-template-invocation:#1]
+display-name: [1] false
+]]></system-out>
+</testcase>
+<testcase name="nearestSupplierWinsRegardlessOfRegistrationOrder(boolean)[2]" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[test-template:nearestSupplierWinsRegardlessOfRegistrationOrder(boolean)]/[test-template-invocation:#2]
+display-name: [2] true
+]]></system-out>
+</testcase>
+<testcase name="missingConflictingOrUncommissionedEvidenceCannotSettleEitherOwner()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:missingConflictingOrUncommissionedEvidenceCannotSettleEitherOwner()]
+display-name: missingConflictingOrUncommissionedEvidenceCannotSettleEitherOwner()
+]]></system-out>
+</testcase>
+<testcase name="fullDestinationRetainsCargoAndEscrowWithoutLosingOrCloningItems()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:fullDestinationRetainsCargoAndEscrowWithoutLosingOrCloningItems()]
+display-name: fullDestinationRetainsCargoAndEscrowWithoutLosingOrCloningItems()
+]]></system-out>
+</testcase>
+<testcase name="invoiceAndFareMustBothFitOriginalExternalOutflowCapacity()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.012">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:invoiceAndFareMustBothFitOriginalExternalOutflowCapacity()]
+display-name: invoiceAndFareMustBothFitOriginalExternalOutflowCapacity()
+]]></system-out>
+</testcase>
+<testcase name="sharedArrivalRequiresRevisionHeadroomForEveryPassenger()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:sharedArrivalRequiresRevisionHeadroomForEveryPassenger()]
+display-name: sharedArrivalRequiresRevisionHeadroomForEveryPassenger()
+]]></system-out>
+</testcase>
+<testcase name="finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt()]
+display-name: finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt()
+]]></system-out>
+</testcase>
+<testcase name="partialFiniteStockIsReservedThenSettledAcrossOriginalCityCodecBarriers()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:partialFiniteStockIsReservedThenSettledAcrossOriginalCityCodecBarriers()]
+display-name: partialFiniteStockIsReservedThenSettledAcrossOriginalCityCodecBarriers()
+]]></system-out>
+</testcase>
+<testcase name="failedDebitCannotCreateUnfundedClaimOrContactRecipient()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:failedDebitCannotCreateUnfundedClaimOrContactRecipient()]
+display-name: failedDebitCannotCreateUnfundedClaimOrContactRecipient()
+]]></system-out>
+</testcase>
+<testcase name="oldPurchaseRemainsRejectedAfterLaterTransactionsAndSave()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:oldPurchaseRemainsRejectedAfterLaterTransactionsAndSave()]
+display-name: oldPurchaseRemainsRejectedAfterLaterTransactionsAndSave()
+]]></system-out>
+</testcase>
+<testcase name="upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[method:upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock()]
+display-name: upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock()
+]]></system-out>
+</testcase>
+<testcase name="codecRejectsSameSourceSequenceReusedAcrossDifferentGoods()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:codecRejectsSameSourceSequenceReusedAcrossDifferentGoods()]
+display-name: codecRejectsSameSourceSequenceReusedAcrossDifferentGoods()
+]]></system-out>
+</testcase>
+<testcase name="absentAndWrongIdentityCannotCreateAccountsOrAcceptEvenZeroMoney()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeBusinessAccountTest]/[method:absentAndWrongIdentityCannotCreateAccountsOrAcceptEvenZeroMoney()]
+display-name: absentAndWrongIdentityCannotCreateAccountsOrAcceptEvenZeroMoney()
+]]></system-out>
+</testcase>
+<testcase name="modRecipesAreRegisteredWithExactInputsOutputsAndRemainders()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:modRecipesAreRegisteredWithExactInputsOutputsAndRemainders()]
+display-name: modRecipesAreRegisteredWithExactInputsOutputsAndRemainders()
+]]></system-out>
+</testcase>
+<testcase name="registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds()]
+display-name: registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds()
+]]></system-out>
+</testcase>
+<testcase name="walkingArrivalCannotCompleteAnotherActorOrAnotherMode()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:walkingArrivalCannotCompleteAnotherActorOrAnotherMode()]
+display-name: walkingArrivalCannotCompleteAnotherActorOrAnotherMode()
+]]></system-out>
+</testcase>
+<testcase name="successfulWholePriceTransferConservesFundsForEveryActorKind()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:successfulWholePriceTransferConservesFundsForEveryActorKind()]
+display-name: successfulWholePriceTransferConservesFundsForEveryActorKind()
+]]></system-out>
+</testcase>
+<testcase name="incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents()]
+display-name: incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents()
+]]></system-out>
+</testcase>
+<testcase name="saveRejectsUnknownVersionMissingStateNegativeBalancesAndDanglingCargo()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:saveRejectsUnknownVersionMissingStateNegativeBalancesAndDanglingCargo()]
+display-name: saveRejectsUnknownVersionMissingStateNegativeBalancesAndDanglingCargo()
+]]></system-out>
+</testcase>
+<testcase name="playerAccountsNeverAutomaticallyShopEatOrEarnEmployeeWages()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.013">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:playerAccountsNeverAutomaticallyShopEatOrEarnEmployeeWages()]
+display-name: playerAccountsNeverAutomaticallyShopEatOrEarnEmployeeWages()
+]]></system-out>
+</testcase>
+<testcase name="supplierEnrollmentPreflightIsReadOnlyAndKeepsOneWayAuthority()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:supplierEnrollmentPreflightIsReadOnlyAndKeepsOneWayAuthority()]
+display-name: supplierEnrollmentPreflightIsReadOnlyAndKeepsOneWayAuthority()
+]]></system-out>
+</testcase>
+<testcase name="transactionReplayAndSkippedSequenceCannotDuplicatePurchaseAcrossReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:transactionReplayAndSkippedSequenceCannotDuplicatePurchaseAcrossReload()]
+display-name: transactionReplayAndSkippedSequenceCannotDuplicatePurchaseAcrossReload()
+]]></system-out>
+</testcase>
+<testcase name="sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers()]
+display-name: sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers()
+]]></system-out>
+</testcase>
+<testcase name="restaurantReservesTableMealAndPaymentThenServesExactlyOnce()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.014">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:restaurantReservesTableMealAndPaymentThenServesExactlyOnce()]
+display-name: restaurantReservesTableMealAndPaymentThenServesExactlyOnce()
+]]></system-out>
+</testcase>
+<testcase name="blockedNearerPremisesFallsBackWithoutReservingItsStock()" classname="com.huntersandgates.food.economy.FoodSupplierSelectionTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodSupplierSelectionTest]/[method:blockedNearerPremisesFallsBackWithoutReservingItsStock()]
+display-name: blockedNearerPremisesFallsBackWithoutReservingItsStock()
+]]></system-out>
+</testcase>
+<testcase name="optionalMenusDoNotCreateTheirFoodDuringCommissioning()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.017">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:optionalMenusDoNotCreateTheirFoodDuringCommissioning()]
+display-name: optionalMenusDoNotCreateTheirFoodDuringCommissioning()
+]]></system-out>
+</testcase>
+<testcase name="incomingRegionalGoodsShareOneDestinationCapacityAcrossReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:incomingRegionalGoodsShareOneDestinationCapacityAcrossReload()]
+display-name: incomingRegionalGoodsShareOneDestinationCapacityAcrossReload()
+]]></system-out>
+</testcase>
+<testcase name="sourceTypeNamespacesAreDistinctButExistingGoodCannotRebind()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:sourceTypeNamespacesAreDistinctButExistingGoodCannotRebind()]
+display-name: sourceTypeNamespacesAreDistinctButExistingGoodCannotRebind()
+]]></system-out>
+</testcase>
+<testcase name="employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus()]
+display-name: employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus()
+]]></system-out>
+</testcase>
+<testcase name="lastTwoRevisionsCanRetainThenClaimOneExactRefund()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:lastTwoRevisionsCanRetainThenClaimOneExactRefund()]
+display-name: lastTwoRevisionsCanRetainThenClaimOneExactRefund()
+]]></system-out>
+</testcase>
+<testcase name="repeatedClockAndClockRewindNeverDoubleHarvest()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:repeatedClockAndClockRewindNeverDoubleHarvest()]
+display-name: repeatedClockAndClockRewindNeverDoubleHarvest()
+]]></system-out>
+</testcase>
+<testcase name="invoiceAndFareMustBothFitOriginalCashBeforeBooking()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.008">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:invoiceAndFareMustBothFitOriginalCashBeforeBooking()]
+display-name: invoiceAndFareMustBothFitOriginalCashBeforeBooking()
+]]></system-out>
+</testcase>
+<testcase name="originalCodecRejectsTamperedBusinessIdentityManifestAndPhysicalMode()" classname="com.huntersandgates.transport.service.FoodFreightBookingTest" time="0.703">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.FoodFreightBookingTest]/[method:originalCodecRejectsTamperedBusinessIdentityManifestAndPhysicalMode()]
+display-name: originalCodecRejectsTamperedBusinessIdentityManifestAndPhysicalMode()
+]]></system-out>
+</testcase>
+<testcase name="cancellingTheWalkingApproachReleasesOnlyItsOwnedCar()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:cancellingTheWalkingApproachReleasesOnlyItsOwnedCar()]
+display-name: cancellingTheWalkingApproachReleasesOnlyItsOwnedCar()
+]]></system-out>
+</testcase>
+<testcase name="workBudgetIsBoundedAndDoesNotReplayWithinSameCycle()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:workBudgetIsBoundedAndDoesNotReplayWithinSameCycle()]
+display-name: workBudgetIsBoundedAndDoesNotReplayWithinSameCycle()
+]]></system-out>
+</testcase>
+<testcase name="existingRefundIsPreservedWhenASecondKnownRefusalAddsFundedValue()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:existingRefundIsPreservedWhenASecondKnownRefusalAddsFundedValue()]
+display-name: existingRefundIsPreservedWhenASecondKnownRefusalAddsFundedValue()
+]]></system-out>
+</testcase>
+<testcase name="civilianBasketUsesExactAlternativeAndPreservesOtherGoods()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:civilianBasketUsesExactAlternativeAndPreservesOtherGoods()]
+display-name: civilianBasketUsesExactAlternativeAndPreservesOtherGoods()
+]]></system-out>
+</testcase>
+<testcase name="unpaidWorkersCannotManufactureGoodsAndWagesConserveMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.012">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:unpaidWorkersCannotManufactureGoodsAndWagesConserveMoney()]
+display-name: unpaidWorkersCannotManufactureGoodsAndWagesConserveMoney()
+]]></system-out>
+</testcase>
+<testcase name="emptyLegacyMigrationIsAnExactStableEmptyState()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:emptyLegacyMigrationIsAnExactStableEmptyState()]
+display-name: emptyLegacyMigrationIsAnExactStableEmptyState()
+]]></system-out>
+</testcase>
+<testcase name="firstReservedDeliveryCanFinishAfterLegacyRestockReachesOrderTarget()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:firstReservedDeliveryCanFinishAfterLegacyRestockReachesOrderTarget()]
+display-name: firstReservedDeliveryCanFinishAfterLegacyRestockReachesOrderTarget()
+]]></system-out>
+</testcase>
+<testcase name="recipientExceptionAfterMutationIsNeverTreatedAsAnUnchangedRefusal()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportPaymentSettlementTest]/[method:recipientExceptionAfterMutationIsNeverTreatedAsAnUnchangedRefusal()]
+display-name: recipientExceptionAfterMutationIsNeverTreatedAsAnUnchangedRefusal()
+]]></system-out>
+</testcase>
+<testcase name="commissioningIsFiniteIdempotentAndContainsEveryRequestedBusiness()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.036">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:commissioningIsFiniteIdempotentAndContainsEveryRequestedBusiness()]
+display-name: commissioningIsFiniteIdempotentAndContainsEveryRequestedBusiness()
+]]></system-out>
+</testcase>
+<testcase name="noWorkerNoSeedNoHarvestAndClosedWorldElapsedTimeCannotMassProduce()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:noWorkerNoSeedNoHarvestAndClosedWorldElapsedTimeCannotMassProduce()]
+display-name: noWorkerNoSeedNoHarvestAndClosedWorldElapsedTimeCannotMassProduce()
+]]></system-out>
+</testcase>
+<testcase name="generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures()]
+display-name: generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures()
+]]></system-out>
+</testcase>
+<testcase name="civilianBasketShortageDoesNotConsumePartialStockOrDailyReceipt()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:civilianBasketShortageDoesNotConsumePartialStockOrDailyReceipt()]
+display-name: civilianBasketShortageDoesNotConsumePartialStockOrDailyReceipt()
+]]></system-out>
+</testcase>
+<testcase name="monsterIngredientSaleRequiresRegisteredInspectedMaterialAndActualPantryStock()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:monsterIngredientSaleRequiresRegisteredInspectedMaterialAndActualPantryStock()]
+display-name: monsterIngredientSaleRequiresRegisteredInspectedMaterialAndActualPantryStock()
+]]></system-out>
+</testcase>
+<testcase name="inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[method:inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock()]
+display-name: inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock()
+]]></system-out>
+</testcase>
+<testcase name="lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests()]
+display-name: lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests()
+]]></system-out>
+</testcase>
+<testcase name="automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital()]
+display-name: automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital()
+]]></system-out>
+</testcase>
+<testcase name="originalManifestCannotPartiallyReleaseIntoInsufficientCapacity()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.FiniteGoodsSupplyTest]/[method:originalManifestCannotPartiallyReleaseIntoInsufficientCapacity()]
+display-name: originalManifestCannotPartiallyReleaseIntoInsufficientCapacity()
+]]></system-out>
+</testcase>
+<testcase name="installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.012">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.citylife.CityLifeStateTest]/[method:installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership()]
+display-name: installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership()
+]]></system-out>
+</testcase>
+<testcase name="removedFoodModFreezesOwnedStockAndRecipeReservationUntilDependencyReturns()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:removedFoodModFreezesOwnedStockAndRecipeReservationUntilDependencyReturns()]
+display-name: removedFoodModFreezesOwnedStockAndRecipeReservationUntilDependencyReturns()
+]]></system-out>
+</testcase>
+<testcase name="stockAndPhysicalChecksRunBeforeTouchingExternalCredits()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:stockAndPhysicalChecksRunBeforeTouchingExternalCredits()]
+display-name: stockAndPhysicalChecksRunBeforeTouchingExternalCredits()
+]]></system-out>
+</testcase>
+<testcase name="citySupplyRejectsMalformedExternalManifestAfterSave()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:citySupplyRejectsMalformedExternalManifestAfterSave()]
+display-name: citySupplyRejectsMalformedExternalManifestAfterSave()
+]]></system-out>
+</testcase>
+<testcase name="warehouseNormalStockStillFlowsForwardToAnEmptyRetailer()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodReplenishmentTest]/[method:warehouseNormalStockStillFlowsForwardToAnEmptyRetailer()]
+display-name: warehouseNormalStockStillFlowsForwardToAnEmptyRetailer()
+]]></system-out>
+</testcase>
+<testcase name="shortTransportClockCannotStarveTravelersBeyondTheFirstBudget()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.008">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.transport.service.TransportStateTest]/[method:shortTransportClockCannotStarveTravelersBeyondTheFirstBudget()]
+display-name: shortTransportClockCannotStarveTravelersBeyondTheFirstBudget()
+]]></system-out>
+</testcase>
+<testcase name="dispatchedCargoLeavesSourceImmediatelyAndPersistsUntilActualArrival()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.huntersandgates.food.economy.FoodEconomyTest]/[method:dispatchedCargoLeavesSourceImmediatelyAndPersistsUntilActualArrival()]
+display-name: dispatchedCargoLeavesSourceImmediatelyAndPersistsUntilActualArrival()
+]]></system-out>
+</testcase>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]
+display-name: JUnit Jupiter
+]]></system-out>
+</testsuite>

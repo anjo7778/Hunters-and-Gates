@@ -1,0 +1,25 @@
+{
+  "tested_local_commit": "7b2c436cc13fdf779abba0d093b6de9fa6482cce",
+  "published_code_commit": "94eb399e3137981241b8953dbead1799cff236b6",
+  "identical_tree": "b6244132a184f0398b0af1c3a8cbdf0d8afb0806",
+  "published_parent": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+  "reason": "Authenticated GitHub commit API supplies commit metadata; exact tree identity and original per-file hashes preserve content attribution.",
+  "evidence_policy": "Original reports keep their actual execution SHA. Subsequent publication commits contain documentation and evidence only.",
+  "compiled_original_files": 28,
+  "native_adapters_not_compiled_here": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "sha256": "e35e15fd3b95385a250db27705697c02051d9980638d41d86dc88e3d64500296"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeService.java",
+      "sha256": "0736572fa2cc4715095ad2a6df8f9db361902563893bd72138a8236748362c17"
+    }
+  ],
+  "test_totals": {
+    "tests": 198,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

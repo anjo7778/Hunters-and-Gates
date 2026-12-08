@@ -1,0 +1,83 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35657 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35657
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35657 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35657
+Loaded 131 artifacts from /workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/addon/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+  ↓ https://piston-meta.mojang.com/v1/packages/4ff15ed09cdf54e6fc68fed9f24ac0b6a5cad437/1.21.1.json
+ ✓ Completed downloadJson in 6.22s
+*** Started working on downloadClientMappings
+*** Started working on downloadServer
+*** Started working on downloadClient
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+ ✓ Completed downloadClientMappings in 4.64s
+*** Started working on mergeMappings
+ ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+ ✓ Completed downloadClient in 5.60s
+*** Started working on stripClient
+ ✓ Completed downloadServer in 6.58s
+*** Started working on extractServer
+ ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+ ✓ Completed extractServer in 0.71s
+*** Started working on stripServer
+ ✓ Completed stripClient in 2.93s
+ ✓ Completed stripServer in 1.50s
+*** Started working on merge
+ ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
+ ✓ Completed mergeMappings in 4.43s
+ ✓ Completed merge in 3.21s
+*** Started working on rename
+ ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
+ ✓ Completed rename in 6.28s
+*** Started working on decompile
+ ↳ Running external tool org.vineflower:vineflower:1.10.1
+Last lines of /workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/addon/build/tmp/neoformruntime/20261208-173701_decompile/console_output.txt:
+------------------------------------------------------------
+s$PosAndContainerConsumer!
+WARN:    net/minecraft/world/ticks/LevelTicks$PosAndContainerConsumer: PosAndContainerConsumer abstract static MEMBER of net/minecraft/world/ticks/LevelTicks
+WARN:    net/minecraft/world/ticks/LevelTicks: PosAndContainerConsumer private abstract static MEMBER of net/minecraft/world/ticks/LevelTicks
+WARN:  net/minecraft/client/resources/model/BlockStateModelLoader.{net/minecraft/client/resources/model/BlockStateModelLoader: lambda$loadBlockStateDefinitions$10} processed twice
+WARN:  net/minecraft/client/resources/model/BlockStateModelLoader.{net/minecraft/client/resources/model/BlockStateModelLoader: lambda$loadBlockStateDefinitions$11} processed twice
+WARN:  net/minecraft/client/resources/model/BlockStateModelLoader.{net/minecraft/client/resources/model/BlockStateModelLoader: lambda$loadBlockStateDefinitions$10} processed twice
+WARN:  net/minecraft/client/resources/model/BlockStateModelLoader.{net/minecraft/client/resources/model/BlockStateModelLoader: lambda$loadBlockStateDefinitions$11} processed twice
+WARN:  net/minecraft/client/resources/model/BlockStateModelLoader.{net/minecraft/client/resources/model/BlockStateModelLoader: lambda$loadBlockStateDefinitions$10} processed twice
+WARN:  net/minecraft/client/resources/model/BlockStateModelLoader.{net/minecraft/client/resources/model/BlockStateModelLoader: lambda$loadBlockStateDefinitions$11} processed twice
+WARN:  net/minecraft/world/level/chunk/CarvingMask.{net/minecraft/world/level/chunk/CarvingMask: lambda$new$0} processed twice
+WARN:  net/minecraft/world/level/chunk/PalettedContainer.{net/minecraft/world/level/chunk/PalettedContainer: lambda$new$0} processed twice
+WARN:  net/minecraft/world/level/chunk/PalettedContainer.{net/minecraft/world/level/chunk/PalettedContainer: lambda$new$0} processed twice
+WARN:  Inconsistent generic signature in method <init> (Lcom/mojang/realmsclient/gui/screens/RealmsSelectWorldTemplateScreen;Ljava/lang/Iterable;)V in com/mojang/realmsclient/gui/screens/RealmsSelectWorldTemplateScreen$WorldTemplateList
+
+------------------------------------------------------------
+Total runtime: 83.39s
+
+net.neoforged.neoform.runtime.graph.NodeExecutionException: Node action for decompile failed
+	at net.neoforged.neoform.runtime.engine.NeoFormEngine.runNode(NeoFormEngine.java:613)
+	at net.neoforged.neoform.runtime.engine.NeoFormEngine.lambda$getWaitCondition$5(NeoFormEngine.java:559)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804)
+	at java.base/java.util.concurrent.ThreadPerTaskExecutor$TaskRunner.run(ThreadPerTaskExecutor.java:314)
+	at java.base/java.lang.VirtualThread.run(VirtualThread.java:329)
+Caused by: java.lang.RuntimeException: Failed to execute tool
+	at net.neoforged.neoform.runtime.actions.ExternalJavaToolAction.run(ExternalJavaToolAction.java:202)
+	at net.neoforged.neoform.runtime.engine.NeoFormEngine.runNode(NeoFormEngine.java:602)
+	... 4 more
+
+> Task :createMinecraftArtifacts FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':createMinecraftArtifacts'.
+> Process 'command '/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 2s
+1 actionable task: 1 executed

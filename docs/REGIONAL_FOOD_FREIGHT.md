@@ -73,3 +73,15 @@ the attachment, mapping, primary readback, handoffs and recovery are connected.
 The existing transport schema is unchanged and existing actor kinds retain their
 format. Older readers reject a saved `BUSINESS` actor under their existing strict
 enum validation; they cannot safely resume these new tickets.
+
+The committed implementation `ba594514f0e706e79f6707d692be2a43d67f3cae`
+passed 181 domain and codec tests, including 24 new freight/account tests. The
+original Food, CityLife, TransportState and payment regressions are included.
+The codec tests used actual mapped vanilla Minecraft 1.21.1 classes from the
+original NeoForm pipeline, including `NbtIo` compressed disk reopen; they did
+not substitute NBT stubs. Full addon compilation and NeoForge runtime behavior
+are outside this result. The combined invoice/fare outflow test also failed
+against the retained earlier booking implementation before passing with the
+aggregate account preflight. Exact commands, source/dependency hashes, test
+reports and this boundary are retained in
+[the verification record](verification/regional-freight-foundation-20261208/verification.json).

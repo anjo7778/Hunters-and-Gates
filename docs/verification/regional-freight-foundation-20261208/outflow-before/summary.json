@@ -1,0 +1,10 @@
+{
+  "compile": {
+    "exit_code": 0,
+    "seconds": 2.545
+  },
+  "test": {
+    "exit_code": 1,
+    "seconds": 0.923
+  }
+}

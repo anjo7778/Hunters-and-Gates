@@ -1,0 +1,16 @@
+--- before/addon/src/main/java/com/huntersandgates/transport/service/FoodFreightBooking.java
++++ candidate/addon/src/main/java/com/huntersandgates/transport/service/FoodFreightBooking.java
+@@ -60,12 +60,11 @@
+         if (liveEvidence != CitySupplyRecovery.Source.RESERVED || savedEvidence != CitySupplyRecovery.Source.RESERVED
+                 || route.status() != TransportState.ServiceStatus.READY || route.fare() > maximumFare
+                 || source.payment() > TransportState.MAX_MONEY - route.fare()
+-                || business.cash() < source.payment() + route.fare()
+                 || CitySupplyCoordinator.receiverEvidence(city, receipt) != CitySupplyRecovery.Receiver.NOT_APPLIED
+                 || CitySupplyCoordinator.receiverEvidence(savedCity, receipt) != CitySupplyRecovery.Receiver.NOT_APPLIED
+                 || city.quoteFoodIntake(receipt, CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY)
+                     != CityLifeState.FoodIntakeResult.ACCEPTED
+-                || !city.canSpendBusiness(manifest.payer(), route.fare())
++                || !city.canSpendBusiness(manifest.payer(), source.payment() + route.fare())
+                 || !transport.canBook(manifest.tripId(), manifest.actor(), TransportState.Purpose.FREIGHT,
+                     itinerary, cycle, manifest.cargo())) return rejected();
+         // Both owners are in the same authoritative native save and this

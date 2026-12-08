@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "status": "blocked-before-addon-compilation",
+  "origin": "local executor",
+  "recorded_utc": "2026-12-08T22:47:23.952629+00:00",
+  "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "source_tree": "f7f5de1e06033abcad59fd8eadafcfe1aa8c8fa7",
+  "source_clean": true,
+  "source_files": {
+    "pack.lock.json": "dee9ad971dd00fb92860058abd0d51d8cbe20fb1369766f0197e4040082bb4f4",
+    "addon/food-test.lock.json": "c15f4f62d659d22a061e7ddb4fdc8a8fc3ec4a5b043bd4bcd4a9e1b830a3c8c7",
+    "addon/build.gradle": "5ad4d65466621879a2f6d0a120ff1450c00e9552c878231577b91a4cb97c2785",
+    "addon/settings.gradle": "62b63804572ee936328cdd8e7a911292a9fd9903d8c5af47cd4663e6b47bc80e",
+    "addon/gradle.properties": "ac03e597be4c8ecd22e464be39414b8c54124b70552eafb15628ca562df63e1e",
+    "addon/gradle/wrapper/gradle-wrapper.properties": "61f69a60b804d70a6bc27b454d28cd5248b00f3be2e3dd7355cd10df5a884329",
+    ".github/workflows/food-economy.yml": "a89e7252b3dd0dbefa8e72c8b76bfb51576e9c40fc7fa0601b4e91a6ab802223",
+    "tools/fetch_addon_dependencies.py": "fb270bebebe002a6dcc27a0b48bbffac0b00aef79a3e2f94c7158252a1212dbd",
+    "tools/prepare_food_test.py": "10128f8985f3aad4b2e37a6b0bab72d2f73c8ce7d0e4f7b1769963cbd926dfc0",
+    "tools/verify_food_results.py": "2ebdd8d1490030855499a88b0266760399b9a35d93027833fb9d62928c0dfcf9"
+  },
+  "scope": {
+    "addon_java_compiled": false,
+    "gradle_food_unit_tests_executed": 0,
+    "native_cases_executed": 0,
+    "native_food_cases_discovered": 47,
+    "python_food_tooling_tests_passed": 50,
+    "not_a_release_or_native_acceptance_pass": true
+  },
+  "setup": {
+    "java_release": "Temurin 21.0.13.1+2",
+    "gradle": "9.2.1 exact wrapper-pinned distribution",
+    "neoforge": "21.1.259",
+    "neoform_runtime": "2.0.31",
+    "vineflower": "1.10.1",
+    "managed_artifact_count": 25,
+    "managed_artifact_total_bytes": 305707489,
+    "managed_artifacts": [
+      {
+        "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+        "size": 3160490,
+        "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c"
+      },
+      {
+        "filename": "KRdelight-neoforge-2.0.0-b1.jar",
+        "size": 601255,
+        "sha256": "a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633"
+      },
+      {
+        "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+        "size": 110673298,
+        "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+      },
+      {
+        "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "size": 1146864,
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db"
+      },
+      {
+        "filename": "SLHS-1.0.11.jar",
+        "size": 2664252,
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+      },
+      {
+        "filename": "SLR1.3.3.jar",
+        "size": 42573194,
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+      },
+      {
+        "filename": "WeaponsOfMiracles-2.0.178.jar",
+        "size": 20941584,
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc"
+      },
+      {
+        "filename": "[1.21.1] Roll Delight-1.3.0-neoforge.jar",
+        "size": 143358,
+        "sha256": "ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a"
+      },
+      {
+        "filename": "architectury-13.0.12-neoforge.jar",
+        "size": 584731,
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      },
+      {
+        "filename": "automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+        "size": 1238327,
+        "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e"
+      },
+      {
+        "filename": "culturaldelights-1.21.1-0.19.8.jar",
+        "size": 1004043,
+        "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc"
+      },
+      {
+        "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+        "size": 410690,
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
+      },
+      {
+        "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "size": 387088,
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d"
+      },
+      {
+        "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+        "size": 8578288,
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526"
+      },
+      {
+        "filename": "geckolib-neoforge-1.21.1-4.9.5.jar",
+        "size": 638963,
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca"
+      },
+      {
+        "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+        "size": 1087926,
+        "sha256": "d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231"
+      },
+      {
+        "filename": "letsdo-farm_and_charm-neoforge-1.1.30.jar",
+        "size": 2875644,
+        "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd"
+      },
+      {
+        "filename": "letsdo-foundation-neoforge-1.1.0.jar",
+        "size": 784047,
+        "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1"
+      },
+      {
+        "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+        "size": 8073221,
+        "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4"
+      },
+      {
+        "filename": "lostcities-1.21-8.4.8.jar",
+        "size": 1433676,
+        "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b"
+      },
+      {
+        "filename": "simpleplanes-1.21.1-5.3.9.jar",
+        "size": 904148,
+        "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1"
+      },
+      {
+        "filename": "slrdungeons-0.34.1-beta.jar",
+        "size": 89310737,
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+      },
+      {
+        "filename": "slrforge-1.0.0.jar",
+        "size": 2177802,
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79"
+      },
+      {
+        "filename": "sls-1.2.2.jar",
+        "size": 349626,
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+      },
+      {
+        "filename": "youkaisfeasts-1.1.3.jar",
+        "size": 3964237,
+        "sha256": "c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747"
+      }
+    ],
+    "food_fixture_artifact_count": 9,
+    "no_source_build_test_pin_or_deadline_changes": true
+  },
+  "interpretation": {
+    "confirmed": "Vineflower exhausted Java heap at 1536 MiB and 2048 MiB while preparing Minecraft sources, before addon compile tasks.",
+    "original_4096_mib_attempt": "Child exited nonzero with empty output and no reported Java exception; its precise cause is unknown and is not claimed as proven OOM.",
+    "wrapper_network": "Original wrapper downloads failed; exact wrapper-pinned Gradle archive was verified and used directly. Java networking to NeoForge and Mojang worked once explicit environment proxy settings were applied.",
+    "source_attribution": "This local evidence is only for the exact detached source above, not later pushed or modified commits."
+  },
+  "attempts": [
+    {
+      "stage": "wrapper-version",
+      "manifest": "attempts/wrapper-version/manifest.json",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 0.266,
+        "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+        "origin": "local executor",
+        "final_git_status": "",
+        "memory_after": "               total        used        free      shared  buff/cache   available\nMem:            9967         889        6724           0        2678        9077\nSwap:              0           0           0\n"
+      },
+      "log": "attempts/wrapper-version/gradle.log"
+    },
+    {
+      "stage": "wrapper-ipv4",
+      "manifest": "attempts/wrapper-ipv4/manifest.json",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 0.215,
+        "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+        "origin": "local executor",
+        "final_git_status": "",
+        "memory_after": "               total        used        free      shared  buff/cache   available\nMem:            9967        1607        5812           1        2875        8360\nSwap:              0           0           0\n"
+      },
+      "log": "attempts/wrapper-ipv4/gradle.log"
+    },
+    {
+      "stage": "full-source-compile",
+      "manifest": "attempts/full-source-compile/manifest.json",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 183.772,
+        "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+        "origin": "local executor",
+        "final_git_status": "",
+        "memory_after": "               total        used        free      shared  buff/cache   available\nMem:            9967        3903        6053         626         938        6064\nSwap:              0           0           0\n"
+      },
+      "log": "attempts/full-source-compile/gradle.log",
+      "original_vineflower_log": {
+        "file": "attempts/full-source-compile/vineflower-console.log.gz",
+        "format": "gzip-compressed unmodified original text",
+        "uncompressed_sha256": "09c3cfe1ca2e3a9ca214316166ac0d66ba43d2211ec0cc6356254726c93e8168",
+        "uncompressed_size": 580484,
+        "java_heap_oom_occurrences": 0
+      }
+    },
+    {
+      "stage": "full-source-compile-bounded",
+      "manifest": "attempts/full-source-compile-bounded/manifest.json",
+      "result": {
+        "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+        "origin": "local executor",
+        "exit_code": 130,
+        "timed_out": false,
+        "interrupted": true,
+        "interruption_reason": "Stopped after actual Vineflower Java heap space OutOfMemoryError; no addon Java compilation reached. Session reported exit 130.",
+        "last_sample_elapsed_seconds": 136.415,
+        "oom_occurrences": 21,
+        "final_git_status": ""
+      },
+      "log": "attempts/full-source-compile-bounded/gradle.log",
+      "resource_samples": {
+        "interval_seconds": 2,
+        "count": 69,
+        "last_elapsed_seconds": 136.415,
+        "maximum_sampled_combined_java_rss_kib": 2321280,
+        "minimum_sampled_host_mem_available_kib": 622668
+      },
+      "original_vineflower_log": {
+        "file": "attempts/full-source-compile-bounded/vineflower-console.log.gz",
+        "format": "gzip-compressed unmodified original text",
+        "uncompressed_sha256": "2e14e0384676b2fd67f489260e3a32d501bf47fa0a5dd5d0116708b3bd17a68d",
+        "uncompressed_size": 592852,
+        "java_heap_oom_occurrences": 21
+      }
+    },
+    {
+      "stage": "full-source-compile-2g",
+      "manifest": "attempts/full-source-compile-2g/manifest.json",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 135.684,
+        "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+        "origin": "local executor",
+        "final_git_status": "",
+        "memory_after": "               total        used        free      shared  buff/cache   available\nMem:            9967        5467        4114         728        1433        4499\nSwap:              0           0           0\n"
+      },
+      "log": "attempts/full-source-compile-2g/gradle.log",
+      "resource_samples": {
+        "interval_seconds": 2,
+        "count": 60,
+        "last_elapsed_seconds": 134.045,
+        "maximum_sampled_combined_java_rss_kib": 2870860,
+        "minimum_sampled_host_mem_available_kib": 934964
+      },
+      "original_vineflower_log": {
+        "file": "attempts/full-source-compile-2g/vineflower-console.log.gz",
+        "format": "gzip-compressed unmodified original text",
+        "uncompressed_sha256": "625681f4afbf5bef78d98ee93e4ad323e77361d77896d4438a1b60332e6301b0",
+        "uncompressed_size": 582863,
+        "java_heap_oom_occurrences": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "source_tree": "f7f5de1e06033abcad59fd8eadafcfe1aa8c8fa7",
+  "checkout": "/workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa",
+  "validation_scope": "Full original Gradle compile followed by focused native food tests if setup succeeds",
+  "host_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "disk": {
+    "total": 20957446144,
+    "used": 3243225088,
+    "free": 16623702016
+  },
+  "memory_observation": "               total        used        free      shared  buff/cache   available\nMem:            9967         802        7549           0        1923        9164\nSwap:              0           0           0\n",
+  "original_java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)\n",
+  "setup_errors": [
+    {
+      "stage": "Adoptium API discovery",
+      "url": "https://api.adoptium.net/v3/assets/latest/21/hotspot",
+      "error": "HTTP 403 Forbidden; official GitHub release metadata used instead"
+    }
+  ]
+}

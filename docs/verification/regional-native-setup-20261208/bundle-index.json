@@ -1,0 +1,133 @@
+{
+  "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "files": {
+    "README.md": {
+      "sha256": "b26197b9229451251d6c37e31c892305048de4320881ed6a90cd5236fbedcb92",
+      "size": 3138
+    },
+    "attempts/full-source-compile/gradle.log": {
+      "sha256": "e3d8e80eda893d398e4d685b1e358361c5a466926f004132eca2d9195a97de6e",
+      "size": 6301
+    },
+    "attempts/full-source-compile/manifest.json": {
+      "sha256": "41c4bcfb64091c5e384ebe108e5d3745e201b26d7bf4ac3f70a0bbcfb24b9d47",
+      "size": 1667
+    },
+    "attempts/full-source-compile/result.json": {
+      "sha256": "7253b2325dd2af933e39a19d4202b16fe9873436e6aab6a21435de5376d40836",
+      "size": 421
+    },
+    "attempts/full-source-compile/vineflower-console.log.gz": {
+      "sha256": "c13ea16fbb14fd384720ae1078ebcf1754e510dcf2e26eb9e337a10ae4a814f2",
+      "size": 31970
+    },
+    "attempts/full-source-compile-2g/gradle.log": {
+      "sha256": "420d0d355bbaeeb9eea4baa84a52f3b72bdd695aa21d99d6b64a268d88e7c36f",
+      "size": 5665
+    },
+    "attempts/full-source-compile-2g/manifest.json": {
+      "sha256": "05f99932f933af56194d9e4d8f73e634dfa198bfa8c27a88dc7417872911ec11",
+      "size": 1698
+    },
+    "attempts/full-source-compile-2g/result.json": {
+      "sha256": "5a8cd58f6ea0d8be2b292b2c983d6cc73c9a74299bc7a2dae1a680f7eaa08f66",
+      "size": 421
+    },
+    "attempts/full-source-compile-2g/vineflower-console.log.gz": {
+      "sha256": "513dd00d06fae4f5c6d479df1b99b9617f06afd2dd5b18a26bbcdb15f71ecc23",
+      "size": 32594
+    },
+    "attempts/full-source-compile-bounded/gradle.log": {
+      "sha256": "26401be27cac4354c2cdd81d565e8e4156c5d60520db176cd714ec43a3230db7",
+      "size": 1887
+    },
+    "attempts/full-source-compile-bounded/manifest.json": {
+      "sha256": "687b495522e4f552cb96ee0cc782916a6fa7b54b23fc0ce7bf89e47f0f2b31da",
+      "size": 1698
+    },
+    "attempts/full-source-compile-bounded/result.json": {
+      "sha256": "8a59a6316424e2d0e1edc86d8d3742c5c90e3f045e4ebc7bc8331469548963dd",
+      "size": 407
+    },
+    "attempts/full-source-compile-bounded/vineflower-console.log.gz": {
+      "sha256": "86469b2d1cb3962e97ca91a49270b10d7b918e7de0f93dd21b9c1f4f4fcf8ffc",
+      "size": 33383
+    },
+    "attempts/wrapper-ipv4/gradle.log": {
+      "sha256": "3c228fd08a9929bce5f5c665ea62184ac0af92f83067408d3db33d4fad2281af",
+      "size": 2499
+    },
+    "attempts/wrapper-ipv4/manifest.json": {
+      "sha256": "bdc35a5a2e121630258857ca20b91ae5b4ee7ce302921b7ff048f55e080ea22c",
+      "size": 1028
+    },
+    "attempts/wrapper-ipv4/result.json": {
+      "sha256": "b9c93aa43a31e0a006a64a84ee5eb7ebeebab9324122e02215cb8ef335301e24",
+      "size": 419
+    },
+    "attempts/wrapper-version/gradle.log": {
+      "sha256": "1612114f711a4846033159a48a444ce846d43356f030e5663d4545359f83a977",
+      "size": 2467
+    },
+    "attempts/wrapper-version/manifest.json": {
+      "sha256": "650ee1d550049931a1328e688e993b06d6c1a11432b1e8f5216e509bcc20e2ec",
+      "size": 989
+    },
+    "attempts/wrapper-version/result.json": {
+      "sha256": "3fe4267733f5dfd3a285e6a6a9ad71879a0e9f3521b83aa443b494982491e218",
+      "size": 419
+    },
+    "fetch-managed.log": {
+      "sha256": "9bf23a27f92aab08d3f47481c845f6864ebea3b0beceff3ab5fb6d07ce1c5615",
+      "size": 2687
+    },
+    "food-evidence-tooling-result.json": {
+      "sha256": "98c1bcf96eba586c70a47314189a9d7ad875e0f2b9d60e1b736f658b18cb4513",
+      "size": 278
+    },
+    "food-evidence-tooling.log": {
+      "sha256": "3d25f230aba312c4813e247ccfe827b220513d2be8d5bf1132f437477ec5d8a0",
+      "size": 9051
+    },
+    "food-fixture-metadata-report.json": {
+      "sha256": "3a017e52c830121c3cf8e8b375338c9ae5567afcc626c96498d0fc169afa4115",
+      "size": 75110
+    },
+    "food-native-source-discovery.json": {
+      "sha256": "165e15ec4c97be2de47530f3c41d00bb56dc57480bf78071771af78f43e1faa8",
+      "size": 3997
+    },
+    "gradle-local-version.log": {
+      "sha256": "d8ba206b9c5d889da5d330733d108a11a58de988c007835424d79c2744267535",
+      "size": 815
+    },
+    "gradle-provenance.json": {
+      "sha256": "357f767f0fabdfdac2e97796199e459cb84a11297f23b8a82f693fa1286e999d",
+      "size": 269
+    },
+    "gradle-version.log": {
+      "sha256": "f5f1090b962d3ecbcad2f237b0779457049e5f744d2e66c20125e86d383f5c56",
+      "size": 2254
+    },
+    "jdk-provenance.json": {
+      "sha256": "da7930cf5d2abce3e5947e8b5b8f176788e9dfd61070a1daeb0174d22f55fff9",
+      "size": 446
+    },
+    "prepare-food-verified.log": {
+      "sha256": "cac39d01f9f9e8df05e05aa36542773fe9b0a844ae607f44de43cdb52fcbad8e",
+      "size": 225
+    },
+    "prepare-food.log": {
+      "sha256": "3b41eab79d645fb0b74151caa7b588ce5c775b860d8399605126da80e179af91",
+      "size": 494
+    },
+    "summary.json": {
+      "sha256": "afa33bad5d33f4a5a9f9365e053e46eb6eeaa82d726f726eadd27358cff58344",
+      "size": 12116
+    },
+    "validation-plan.json": {
+      "sha256": "b73c7dc7e99dc10108d7ca6f175ce7d41c267cd085ecb897d38e164ed03ef407",
+      "size": 1145
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Original Java domain and original TransportCodec/NbtIo with real vanilla mapped Minecraft 1.21.1 bytecode; not full NeoForge addon/native gameplay proof",
+  "runs": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 3.655
+    },
+    "test": {
+      "exit_code": 0,
+      "seconds": 6.001
+    }
+  },
+  "totals": {
+    "tests": 198,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

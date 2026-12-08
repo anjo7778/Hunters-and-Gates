@@ -1,0 +1,17 @@
+[
+  "java",
+  "-Xmx512m",
+  "-jar",
+  "/workspace/scratch/9d34ff152c3f/validation-runtime/libs/junit-platform-console-standalone-1.11.4.jar",
+  "execute",
+  "--class-path",
+  "/workspace/scratch/9d34ff152c3f/validation-runtime/finite-legacy-shape-before/classes:/workspace/scratch/9d34ff152c3f/validation-runtime/libs/gson-2.10.1.jar",
+  "--select-method",
+  "com.huntersandgates.citylife.FiniteGoodsSupplyTest#unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet",
+  "--fail-if-no-tests",
+  "--reports-dir",
+  "/workspace/scratch/9d34ff152c3f/validation-runtime/finite-legacy-shape-before/reports",
+  "--details",
+  "summary",
+  "--disable-ansi-colors"
+]

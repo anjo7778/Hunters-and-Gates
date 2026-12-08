@@ -1,0 +1,84 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37813 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=37813
+Picked up _JAVA_OPTIONS: -Xmx2048m
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :createMinecraftArtifacts
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37813 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=37813
+Picked up _JAVA_OPTIONS: -Xmx2048m
+Loaded 131 artifacts from /workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/addon/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ ✓ Completed downloadJson in 0.02s
+*** Started working on downloadClientMappings
+*** Started working on downloadServer
+*** Started working on downloadClient
+ ✓ Completed downloadServer in 0.06s
+ ✓ Completed downloadClientMappings in 0.06s
+ ✓ Completed downloadClient in 0.05s
+*** Started working on stripClient
+ ♻ Used cache of stripClient in 0.00s
+*** Started working on mergeMappings
+ ♻ Used cache of mergeMappings in 0.00s
+*** Started working on extractServer
+ ♻ Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ ♻ Used cache of stripServer in 0.00s
+*** Started working on merge
+ ♻ Used cache of merge in 0.00s
+*** Started working on rename
+ ♻ Used cache of rename in 0.00s
+*** Started working on decompile
+ ↳ Running external tool org.vineflower:vineflower:1.10.1
+Last lines of /workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/addon/build/tmp/neoformruntime/20261208-174243_decompile/console_output.txt:
+------------------------------------------------------------
+AUConstructorSparseEx.splitVariables(SSAUConstructorSparseEx.java:45)
+	at org.jetbrains.java.decompiler.modules.decompiler.StackVarsProcessor.simplifyStackVars(StackVarsProcessor.java:65)
+	at org.jetbrains.java.decompiler.modules.decompiler.StackVarsProcessor.simplifyStackVars(StackVarsProcessor.java:40)
+	at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:224)
+	at org.jetbrains.java.decompiler.main.rels.ClassWrapper.init(ClassWrapper.java:77)
+	at org.jetbrains.java.decompiler.main.ClassesProcessor.initWrappers(ClassesProcessor.java:532)
+	at org.jetbrains.java.decompiler.main.ClassesProcessor.processClass(ClassesProcessor.java:427)
+	at org.jetbrains.java.decompiler.main.Fernflower.processClass(Fernflower.java:183)
+	at org.jetbrains.java.decompiler.struct.ContextUnit.lambda$save$2(ContextUnit.java:164)
+	at org.jetbrains.java.decompiler.struct.ContextUnit$$Lambda/0x00007f5a0c093220.run(Unknown Source)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+WARN:  net/minecraft/world/level/chunk/CarvingMask.{net/minecraft/world/level/chunk/CarvingMask: lambda$new$0} processed twice
+WARN:  net/minecraft/world/level/chunk/PalettedContainer.{net/minecraft/world/level/chunk/PalettedContainer: lambda$new$0} processed twice
+WARN:  net/minecraft/world/level/chunk/PalettedContainer.{net/minecraft/world/level/chunk/PalettedContainer: lambda$new$0} processed twice
+WARN:  Inconsistent generic signature in method <init> (Lcom/mojang/realmsclient/gui/screens/RealmsSelectWorldTemplateScreen;Ljava/lang/Iterable;)V in com/mojang/realmsclient/gui/screens/RealmsSelectWorldTemplateScreen$WorldTemplateList
+
+------------------------------------------------------------
+Total runtime: 126.83s
+
+net.neoforged.neoform.runtime.graph.NodeExecutionException: Node action for decompile failed
+	at net.neoforged.neoform.runtime.engine.NeoFormEngine.runNode(NeoFormEngine.java:613)
+	at net.neoforged.neoform.runtime.engine.NeoFormEngine.lambda$getWaitCondition$5(NeoFormEngine.java:559)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804)
+	at java.base/java.util.concurrent.ThreadPerTaskExecutor$TaskRunner.run(ThreadPerTaskExecutor.java:314)
+	at java.base/java.lang.VirtualThread.run(VirtualThread.java:329)
+Caused by: java.lang.RuntimeException: Vineflower ran out of memory during decompilation. Try again.
+	at net.neoforged.neoform.runtime.actions.ExternalJavaToolAction.run(ExternalJavaToolAction.java:212)
+	at net.neoforged.neoform.runtime.engine.NeoFormEngine.runNode(NeoFormEngine.java:602)
+	... 4 more
+
+> Task :createMinecraftArtifacts FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':createMinecraftArtifacts'.
+> Process 'command '/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 15s
+1 actionable task: 1 executed

@@ -1,0 +1,35 @@
+{
+  "source_commit": "ba594514f0e706e79f6707d692be2a43d67f3cae",
+  "candidate": {
+    "tests": 181,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "compile_exit": 0,
+    "test_exit": 0,
+    "new_tests": 24
+  },
+  "regression_before": {
+    "test": "FoodFreightBookingTest.invoiceAndFareMustBothFitOriginalExternalOutflowCapacity",
+    "expected_test_exit": 1,
+    "observed_test_exit": 1,
+    "failure": "expected REJECTED but was CREATED",
+    "production_source_sha256": "39faad33d4a7a0518ea527750c92451403cf4eb5ed1eece329b318b4e9c85274"
+  },
+  "scope": "Original Java domain sources, original TransportCodec and real Minecraft 1.21.1 NbtIo from original mapped vanilla bytecode; no stubs",
+  "not_proved": [
+    "Full addon Gradle compile",
+    "NeoForge-patched runtime",
+    "native freight dispatch",
+    "first/last-mile movement",
+    "process restart of a Minecraft server"
+  ],
+  "native_classpath_provenance": "Original NeoForm download/strip/merge/rename output plus original resolved library list; the native build stopped before successful decompile/compile",
+  "mapped_minecraft_sha256": "bc811b3368ca4e056672ab7425682247a68ab72210f14b0ba68b91eeae040ce3",
+  "production_adapters_not_compiled": [
+    "CityLifeService.java",
+    "TransportService.java"
+  ],
+  "reproduce": "python docs/verification/regional-freight-foundation-20261208/run_business_freight_tests.py --runtime <validation-runtime> --repo <repo> --revision ba594514f0e706e79f6707d692be2a43d67f3cae --name <unique-run>"
+}

@@ -1,0 +1,69 @@
+{
+  "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "expected": 47,
+  "methods": {
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodCollectionGameTests.java": [
+      "actualcollectionteampicksupfinitecutsandsellsatstaffedkitchen",
+      "collectionrefusesreserveddropsuninspectedmeatandinjuredworkers",
+      "deadcollectionworkerreleasessavedcargoonceforrealrecovery"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodCommerceGameTests.java": [
+      "nativefoodpurchaseusescreditswithoutsocietyandpreservesprivategold"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodCompatibilityGameTests.java": [
+      "discoverydoesnotstockbusinessesoroverwriteexistingprices",
+      "eachloadedcuisinehasasustainableboundedmenuwithnativesourcewitness",
+      "koreanpresserreadsnativetableandkeepsexactricecakecontract",
+      "koreanpresserrebuildpublishesonestablenativegeneration",
+      "nativeediblediscoveryrejectsharmfulandmissingitems",
+      "optionalcropcommissioningusesrealseedsandpreservesoccupiedplots",
+      "optionalcuisinesfailclosedoruseregisteredfoodandpaidcontainers",
+      "registerednativebreadrecipekeepsexactinputandoutputcounts",
+      "watercommoditypreservescomponentsandunlocksnativebakeryinputs"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodRiceGameTests.java": [
+      "maturetwoblockriceharvesthasonenativeandledgerowner",
+      "nativericeisoptionalandregistrationnevercreatesseeds",
+      "riceplantingdebitsarealseedandcannotreplaceoccupiedordrybeds"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodRuntimeGameTests.java": [
+      "corruptbinaryfoodledgerkeepseveryoriginalbyteforrecovery",
+      "disabledhungermakesrealmealsoptionalandrationshalveactivitycost",
+      "everyhuntermealconsumesonerealstackwithcorrectnativenutrition",
+      "foodcontrollercantickandstopwithoutsociety",
+      "fullfooddistrictsurvivesactualcompressednbtbeyondthestringlimit",
+      "futurenativesaveispreservedinsteadofresetorreseed",
+      "huntermealbenefitscannotstackbeyondnativeresourcecaps",
+      "malformednativeeconomykeepsoriginalcustodyforrecovery",
+      "nativefoodworldownerisuniqueandrestoressettings",
+      "nativenbtroundtripretainspurchasenoncestockandcustomerownership",
+      "primaryfoodshipmentevidencefollowssavednotlivestate",
+      "realplayerexhaustionrespectsallworldmodesandinertdefault",
+      "shortlegacyfoodstringsmigratewithoutacceptingoversizedmodifiedutf"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodStapleGameTests.java": [
+      "coffeeandfrieshaveongoingsourceproofandrealbusinessmenus",
+      "coffeecommissioningandharvesthavefiniteseedsandoneowner",
+      "originalcoffeerequiresactualwaterandfriesusethenativepotatorecipe"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodSuspensionGameTests.java": [
+      "destroyedkitchencannotresumeoffscreenorafterreloaduntilactualrepair",
+      "malformedsuspensionrecordsquarantineratherthanerasedamage",
+      "reservedharvestresumesonlyafterpaidfarmerhasactualmatureplants",
+      "unloadednativeharvestkeepsescrowwhilefiniteingredientprocessingcontinues"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodWorldGameTests.java": [
+      "cityfoodcourierreturnstodockbeforeanotherlocaltrip",
+      "cityfoodcourierusesoriginaldriverandactuallocalarrival",
+      "cityfooddriverclosesthegapbetweenworkandpickupradii",
+      "foodactorskeepidentityandneverteleportfordelivery",
+      "foodconstructionrefusesoccupiedsitewithoutanypartialplacement",
+      "foodcouriercompletesonlyafternativenavigationarrives",
+      "foodcropcommitrequiresmaturityandcannotharvestthesameplantstwice",
+      "foodlivestockharvestconsumesonepersistentanimalanddoesnotrespawnit",
+      "foodlongdeliverywalksservicelanesandwaitsatphysicalroadblock",
+      "foodplacementreplaypreservesrealcontainercontents",
+      "foodpremisescontainnativestationsandsafeemptystorage"
+    ]
+  }
+}

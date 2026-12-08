@@ -1,0 +1,223 @@
+{
+  "observed_utc": "2026-12-08 22:57:49 UTC",
+  "source_sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+  "api_sources": [
+    "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48178060461",
+    "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48178060461/jobs?per_page=100&filter=latest"
+  ],
+  "run": {
+    "id": 48178060461,
+    "name": "Hunter powers addon",
+    "head_branch": "feature/complete-regional-economy-20261208",
+    "head_sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+    "event": "push",
+    "path": ".github/workflows/powers.yml",
+    "status": "queued",
+    "conclusion": null,
+    "run_number": 2141,
+    "run_attempt": 1,
+    "created_at": "2026-12-08T22:35:49Z",
+    "updated_at": "2026-12-08T22:36:09Z",
+    "run_started_at": "2026-12-08T22:35:49Z",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48178060461",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48178060461",
+    "referenced_workflows": [
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/food-economy.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/currency-economy.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/legacy-save-migration.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/phase6-workshop-restart.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/city-client.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/npc-locomotion.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/client.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/wukong-staff-port.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/modern-city-overhaul.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/phase6-workshop-preflight.yml@00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+        "ref": "refs/heads/feature/complete-regional-economy-20261208"
+      }
+    ]
+  },
+  "job": {
+    "id": 147873496482,
+    "run_id": 48178060461,
+    "workflow_name": "Hunter powers addon",
+    "head_branch": "feature/complete-regional-economy-20261208",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48178060461",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAibfJ9og",
+    "head_sha": "00ed7fe384f952b67d85d17e0c50f33e36057f64",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/147873496482",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48178060461/job/147873496482",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T22:36:09Z",
+    "started_at": "2026-12-08T22:50:16Z",
+    "completed_at": "2026-12-08T22:55:55Z",
+    "name": "legacy-save-migration / native-legacy-save (windows-latest, Windows)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-08T22:50:17Z",
+        "completed_at": "2026-12-08T22:50:19Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-08T22:50:19Z",
+        "completed_at": "2026-12-08T22:50:37Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-08T22:50:37Z",
+        "completed_at": "2026-12-08T22:50:37Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-08T22:50:37Z",
+        "completed_at": "2026-12-08T22:50:37Z"
+      },
+      {
+        "name": "Verify exact source and migration evidence controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-08T22:50:37Z",
+        "completed_at": "2026-12-08T22:50:40Z"
+      },
+      {
+        "name": "Fetch hash-verified original native runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-08T22:50:40Z",
+        "completed_at": "2026-12-08T22:50:52Z"
+      },
+      {
+        "name": "Compile and prepare the normal dedicated native launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-08T22:50:52Z",
+        "completed_at": "2026-12-08T22:53:52Z"
+      },
+      {
+        "name": "Migrate genuine legacy ecology files with native lock and verified backup",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-08T22:53:52Z",
+        "completed_at": "2026-12-08T22:55:48Z"
+      },
+      {
+        "name": "Independently require original bytes and separate-process migration receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-08T22:55:48Z",
+        "completed_at": "2026-12-08T22:55:48Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-08T22:55:48Z",
+        "completed_at": "2026-12-08T22:55:51Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-08T22:55:51Z",
+        "completed_at": "2026-12-08T22:55:51Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-08T22:55:51Z",
+        "completed_at": "2026-12-08T22:55:51Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-08T22:55:51Z",
+        "completed_at": "2026-12-08T22:55:53Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-08T22:55:53Z",
+        "completed_at": "2026-12-08T22:55:53Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/147873496482",
+    "labels": [
+      "windows-latest"
+    ],
+    "runner_id": 1000015867,
+    "runner_name": "GitHub Actions 1000015867",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "scope": "Completed original Windows native legacy ecology migration at old runtime base 00ed7fe. This does not validate later regional changes or replace the separate food acceptance gates."
+}

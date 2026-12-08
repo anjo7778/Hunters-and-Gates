@@ -57,6 +57,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyPlagueMonarchGameTests {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_focus", timeoutTicks = 120)
+    public static void paidPlagueSeedsTheNativeTargetBeforeCloserEligibleEnemies(GameTestHelper helper) {
+        new Plague(helper, Counter.FOCUSED_SEED).start();
+    }
+
     @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_chain", timeoutTicks = 220)
     public static void paidPlagueNeedsAnEligibleSeedAndSpreadsThroughLaterGenerations(GameTestHelper helper) {
         new Plague(helper, Counter.NONE).start();
@@ -77,7 +82,7 @@ public final class NativeSocietyPlagueMonarchGameTests {
     public static void learnedRecoveryReseedsOneFreshCarrierAfterExtinction(GameTestHelper helper) {
         new Plague(helper, Counter.RECOVERY_LEARNED).start();
     }
-    private enum Counter { NONE, CLEANSE, HEAT_AND_EXIT, RECOVERY_LOCKED, RECOVERY_LEARNED }
+    private enum Counter { NONE, CLEANSE, HEAT_AND_EXIT, RECOVERY_LOCKED, RECOVERY_LEARNED, FOCUSED_SEED }
 
     private static final class Plague implements AutoCloseable {
         private static final ResourceKey<DamageType> NATIVE_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -332,6 +337,11 @@ public final class NativeSocietyPlagueMonarchGameTests {
                                 && infections.size() == 1 && now() - seedTick <= 2,
                         "The first actually observed source infection admits exactly one of the multiple eligible hostiles on its own pulse" + brief());
                 seed = candidates.stream().filter(target -> infections.containsKey(target.getUUID())).findFirst().orElseThrow();
+                if (counter == Counter.FOCUSED_SEED) {
+                    helper.assertTrue(seed == candidates.getFirst(),
+                            "The real paid field infects its selected native enemy before a closer eligible enemy" + brief());
+                    finish(); return;
+                }
                 var remaining = candidates.stream().filter(target -> target != seed).toList();
                 third = foreignCarrier != null ? foreignCarrier : remaining.getLast();
                 second = remaining.stream().filter(target -> target != third).findFirst().orElseThrow();

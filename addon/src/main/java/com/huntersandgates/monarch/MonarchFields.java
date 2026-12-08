@@ -174,7 +174,21 @@ public final class MonarchFields {
         finally{currentCarrierObservation=previous;}
     }
     private void plague(){
-        var nearby=hostiles();var spreadFrom=new ArrayList<LivingEntity>();float actual=0;
+        double radius=lease.step().number("radius",7);
+        java.util.function.Predicate<LivingEntity> eligible=t->!carriers.containsKey(t.getUUID())
+                &&!cleansedUntil.containsKey(t.getUUID())&&infectable(t);
+        var nearby=new ArrayList<>(PowerTargets.hostiles(actor,radius,8,eligible));
+        // Respect the native Hunter's selected enemy when seeding. A nearer
+        // incidental enemy must not consume the sole initial carrier slot.
+        // Admission remains loaded, visible, hostile, in-range and infectable.
+        if(actor instanceof HunterEntity hunter){
+            var focus=hunter.getTarget();
+            if(focus!=null&&target(focus.getUUID())==focus&&eligible.test(focus)){
+                nearby.remove(focus);nearby.addFirst(focus);
+                if(nearby.size()>8)nearby.removeLast();
+            }
+        }
+        var spreadFrom=new ArrayList<LivingEntity>();float actual=0;
         for(var id:List.copyOf(carriers.keySet())){
             if(!live())return;
             var target=target(id);if(target==null)continue;

@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/slr-gameplay-compatibility.yml"
 COMBINED = "integration/system-stability-unified-slr-20261207"
+FOLLOWUP = "fix/routing-bridges-completion-20261207"
 ORIGINAL = (
     "(github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' "
     "|| github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207')"
@@ -14,6 +15,11 @@ ORIGINAL = (
 COMBINED_PR = (
     "(github.event_name == 'pull_request' && github.base_ref == 'main' "
     f"&& github.head_ref == '{COMBINED}' "
+    "&& github.event.pull_request.head.repo.full_name == github.repository)"
+)
+FOLLOWUP_PR = (
+    "(github.event_name == 'pull_request' "
+    f"&& github.base_ref == '{COMBINED}' && github.head_ref == '{FOLLOWUP}' "
     "&& github.event.pull_request.head.repo.full_name == github.repository)"
 )
 PROFILES = {
@@ -34,7 +40,7 @@ class CombinedQualificationWorkflowTests(unittest.TestCase):
         ))
 
     def test_combined_pr_event_has_no_large_diff_path_filter(self):
-        self.assertIn("\n  pull_request:\n    branches: [main]\n", self.header)
+        self.assertIn(f"\n  pull_request:\n    branches: [main, {COMBINED}]\n", self.header)
         self.assertNotIn("    paths:", self.header)
         self.assertIn("\n  workflow_dispatch:\n", self.header)
 
@@ -44,12 +50,13 @@ class CombinedQualificationWorkflowTests(unittest.TestCase):
             "'integration/system-stability-routing-bridges-20261207']",
             self.header,
         )
-        self.assertNotIn(COMBINED, self.header)
+        self.assertNotIn(COMBINED, self.header.split("  pull_request:", 1)[0])
+        self.assertNotIn(FOLLOWUP, self.header.split("  pull_request:", 1)[0])
 
     def test_all_eleven_execution_leaves_use_the_exact_same_repo_pr_guard(self):
         self.assertEqual(set(self.bodies), set(PROFILES) | {"integration-slr-acceptance"})
         self.assertEqual(sum(map(len, PROFILES.values())), 11)
-        expected = "    if: " + "${{ " + ORIGINAL + " || " + COMBINED_PR + " }}"
+        expected = "    if: " + "${{ " + ORIGINAL + " || " + COMBINED_PR + " || " + FOLLOWUP_PR + " }}"
         for job, profiles in PROFILES.items():
             with self.subTest(job=job):
                 body = self.bodies[job]

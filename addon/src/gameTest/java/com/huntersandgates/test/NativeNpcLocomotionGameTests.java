@@ -1,12 +1,16 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.integration.epic.NativeHumanLocomotionPatch;
+import com.huntersandgates.integration.hunterlife.HunterLifeAvailability;
+import com.huntersandgates.integration.mca.McaPopulationBridge;
+import com.huntersandgates.integration.mca.McaPopulationPins;
 import com.huntersandgates.monster.MonsterEntities;
 import java.nio.FloatBuffer;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
@@ -19,6 +23,7 @@ import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -28,10 +33,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.common.NeoForge;
@@ -85,7 +93,8 @@ public final class NativeNpcLocomotionGameTests {
                             && patch.getAnimator().getLivingAnimation(LivingMotions.WALK, null) == Animations.BIPED_WALK
                             && patch.getAnimator().getLivingAnimation(LivingMotions.RUN, null) == Animations.BIPED_RUN,
                     "Idle, walking and running resolve to the pinned Epic Fight animation assets");
-            before.assertRetained(helper, human);
+            before.assertRetainedThroughNativeAdmission(helper, human);
+            var admittedOwners = Owners.capture(human);
 
             // SLR's actual EntityLoadedLevelPresetProcedure legitimately assigns a
             // random native Level, scales several attributes and refills health on
@@ -97,7 +106,7 @@ public final class NativeNpcLocomotionGameTests {
             double nativeLevel = human.getPersistentData().getDouble("Level");
             var firstCallback = new NativeHumanLocomotionPatch<>(human);
             firstCallback.onJoinWorld(human, helper.getLevel(), true);
-            before.assertRetained(helper, human);
+            admittedOwners.assertRetained(helper, human);
             assertAttributesRetained(helper, human, nativeAttributes,
                     "The adapter's first join callback retains the existing native statistics");
             assertAttributesRetained(helper, human, epicAttributes,
@@ -244,8 +253,8 @@ public final class NativeNpcLocomotionGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
-    public static void npcLocomotionDoesNotConvertUnreviewedCreatureRigs(GameTestHelper helper) {
-        for (EntityType<? extends Mob> type : List.of(EntityType.COW, EntityType.VILLAGER, MonsterEntities.GUARD.get())) {
+    public static void npcLocomotionDoesNotConvertUnreviewedCreatureRigs(GameTestHelper helper) throws ReflectiveOperationException {
+        for (EntityType<? extends Mob> type : List.of(EntityType.COW, MonsterEntities.GUARD.get())) {
             var mob = type.create(helper.getLevel());
             helper.assertTrue(mob != null, "The native comparison body is registered");
             cleanup(helper, mob::discard);
@@ -254,12 +263,80 @@ public final class NativeNpcLocomotionGameTests {
             helper.assertTrue(helper.getLevel().addFreshEntity(mob), "The native comparison body joins the world");
             var patch = EpicFightCapabilities.getEntityPatch(mob, LivingEntityPatch.class);
             helper.assertTrue(!(patch instanceof NativeHumanLocomotionPatch<?>),
-                    "A cow, ordinary villager and species-specific guard retain their own presentation: "
+                    "A cow and species-specific guard retain their own presentation: "
                             + BuiltInRegistries.ENTITY_TYPE.getKey(type));
             // Epic Fight may legitimately provide its unrelated global-stun fallback.
             mob.discard();
         }
-        helper.succeed();
+
+        var ordinary = EntityType.VILLAGER.create(helper.getLevel());
+        helper.assertTrue(ordinary != null, "The native ordinary-villager comparison body is registered");
+        ordinary.setNoAi(true);
+        ordinary.setNoGravity(true);
+        ordinary.setPersistenceRequired();
+        BlockPos at = helper.absolutePos(new BlockPos(3, 2, 3));
+        ordinary.setPos(Vec3.atBottomCenterOf(at));
+        if (!ModList.get().isLoaded("mca")) {
+            cleanup(helper, ordinary::discard);
+            helper.assertTrue(helper.getLevel().addFreshEntity(ordinary), "The ordinary vanilla villager joins without MCA");
+            helper.assertTrue(!(EpicFightCapabilities.getEntityPatch(ordinary, LivingEntityPatch.class)
+                            instanceof NativeHumanLocomotionPatch<?>),
+                    "An ordinary vanilla villager retains its own presentation");
+            ordinary.discard();
+            helper.succeed();
+            return;
+        }
+
+        helper.assertTrue(McaPopulationBridge.isReady(),
+                "A present MCA provider must have the exact reviewed archive and installed ownership injection");
+        Class<?> queueType = Class.forName(McaPopulationPins.TARGET);
+        Object queueOwner = queueType.getMethod("getInstance").invoke(null);
+        var queueField = queueType.getDeclaredField("villagerSpawnQueue");
+        queueField.setAccessible(true);
+        Queue<?> queue = (Queue<?>) queueField.get(queueOwner);
+        Class<?> replacementType = Class.forName("net.conczin.mca.entity.VillagerEntityMCA");
+        String controlTag = "hg_npc_locomotion_mca_" + ordinary.getUUID();
+        ordinary.addTag(controlTag);
+        AABB bounds = new AABB(at).inflate(12);
+        cleanup(helper, () -> {
+            // Retire only this fixture's unprocessed reference and tagged bodies.
+            // Native server ticks, never this test, consume the conversion queue.
+            queue.removeIf(value -> value == ordinary);
+            helper.getLevel().getEntitiesOfClass(Villager.class, bounds,
+                    body -> body.getTags().contains(controlTag)).forEach(Entity::discard);
+            ordinary.discard();
+        });
+        helper.assertTrue(!McaPopulationBridge.preserves(ordinary)
+                        && Boolean.TRUE.equals(queueType.getMethod("shouldGetConverted", Entity.class).invoke(null, ordinary))
+                        && queue.stream().noneMatch(value -> value == ordinary),
+                "The unowned ordinary control qualifies for the provider's original conversion policy before admission");
+        helper.assertTrue(!helper.getLevel().addFreshEntity(ordinary)
+                        && queue.stream().filter(value -> value == ordinary).count() == 1
+                        && helper.getLevel().getEntity(ordinary.getUUID()) == null,
+                "Actual native admission queues exactly the original villager instead of directly publishing its body");
+        helper.assertTrue(!(EpicFightCapabilities.getEntityPatch(ordinary, LivingEntityPatch.class)
+                        instanceof NativeHumanLocomotionPatch<?>),
+                "The queued vanilla body never acquires the unreviewed human presentation patch");
+        helper.startSequence().thenWaitUntil(() -> {
+            var replacements = helper.getLevel().getEntitiesOfClass(Villager.class, bounds,
+                    body -> body.getTags().contains(controlTag));
+            helper.assertTrue(replacements.size() == 1,
+                    "The provider's real server tick admits exactly one uniquely tagged ordinary-control replacement");
+            var replacement = replacements.getFirst();
+            helper.assertTrue(replacementType.isInstance(replacement)
+                            && !replacement.getUUID().equals(ordinary.getUUID())
+                            && ordinary.isRemoved() && helper.getLevel().getEntity(ordinary.getUUID()) == null
+                            && !replacement.isRemoved() && replacement.isAlive()
+                            && helper.getLevel().getEntity(replacement.getUUID()) == replacement
+                            && queue.stream().noneMatch(value -> value == ordinary),
+                    "MCA conversion retains its native type, removal, fresh UUID and actual world admission");
+            helper.assertTrue(!McaPopulationBridge.preserves(ordinary) && !McaPopulationBridge.preserves(replacement)
+                            && !(EpicFightCapabilities.getEntityPatch(ordinary, LivingEntityPatch.class)
+                            instanceof NativeHumanLocomotionPatch<?>)
+                            && !(EpicFightCapabilities.getEntityPatch(replacement, LivingEntityPatch.class)
+                            instanceof NativeHumanLocomotionPatch<?>),
+                    "The actual MCA replacement remains provider-owned without an HG exemption or human presentation patch");
+        }).thenSucceed();
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
@@ -417,17 +494,64 @@ public final class NativeNpcLocomotionGameTests {
             return new Owners(Set.copyOf(mob.goalSelector.getAvailableGoals()),
                     Set.copyOf(mob.targetSelector.getAvailableGoals()), mob.getNavigation(), mob.isNoAi());
         }
+        void assertRetainedThroughNativeAdmission(GameTestHelper helper, Mob mob) {
+            if (mob.getClass() != HunterEntity.class || !ModList.get().isLoaded("hunterbond")) {
+                assertRetained(helper, mob);
+                return;
+            }
+            helper.assertTrue(HunterLifeAvailability.supported(),
+                    "Native HunterLife join additions require the exact reviewed optional provider closure");
+            var actualGoals = mob.goalSelector.getAvailableGoals();
+            var additions = actualGoals.stream().filter(goal -> !goals.contains(goal)).toList();
+            boolean retained = actualGoals.containsAll(goals)
+                    && targetGoals.equals(mob.targetSelector.getAvailableGoals()) && navigation == mob.getNavigation()
+                    && noAi == mob.isNoAi();
+            boolean nativeAdditions = additions.size() == 2
+                    && additions.stream().filter(goal -> isNativeJoinGoal(goal, 1,
+                            "com.hunterbond.ai.HunterOrderGoal", "mob", mob)).count() == 1
+                    && additions.stream().filter(goal -> isNativeJoinGoal(goal, 0,
+                            "com.hunterbond.rescue.NpcRescueGoal", "helper", mob)).count() == 1;
+            helper.assertTrue(retained && nativeAdditions,
+                    "Admission retains every existing owner and adds exactly the pinned HunterLife order and rescue goals for "
+                            + entityDescription(mob) + (retained && nativeAdditions ? "" : difference(mob)));
+            assertNoPresentationCombatOwner(helper, mob);
+        }
         void assertRetained(GameTestHelper helper, Mob mob) {
-            helper.assertTrue(goals.equals(mob.goalSelector.getAvailableGoals())
-                            && targetGoals.equals(mob.targetSelector.getAvailableGoals()) && navigation == mob.getNavigation()
-                            && noAi == mob.isNoAi(),
+            boolean retained = goals.equals(mob.goalSelector.getAvailableGoals())
+                    && targetGoals.equals(mob.targetSelector.getAvailableGoals()) && navigation == mob.getNavigation()
+                    && noAi == mob.isNoAi();
+            helper.assertTrue(retained,
                     "Every original goal object, target goal, navigation owner and native AI admission remains installed for "
-                            + entityDescription(mob));
+                            + entityDescription(mob) + (retained ? "" : difference(mob)));
+            assertNoPresentationCombatOwner(helper, mob);
+        }
+        private static void assertNoPresentationCombatOwner(GameTestHelper helper, Mob mob) {
             helper.assertTrue(mob.goalSelector.getAvailableGoals().stream().noneMatch(goal -> {
                 String name = goal.getGoal().getClass().getName();
                 return name.equals("yesman.epicfight.world.entity.ai.goal.AnimatedAttackGoal")
                         || name.equals("yesman.epicfight.world.entity.ai.goal.TargetChasingGoal");
             }), "Locomotion presentation does not introduce a second animated-attack or chase owner");
+        }
+        private static boolean isNativeJoinGoal(WrappedGoal wrapped, int priority, String type, String fieldName, Mob mob) {
+            Goal goal = wrapped.getGoal();
+            if (wrapped.getPriority() != priority || !goal.getClass().getName().equals(type)) return false;
+            try {
+                var field = goal.getClass().getDeclaredField(fieldName);
+                field.setAccessible(true);
+                return field.get(goal) == mob;
+            } catch (ReflectiveOperationException error) {
+                throw new IllegalStateException("Cannot verify the pinned native goal's original body owner: " + type, error);
+            }
+        }
+        private String difference(Mob mob) {
+            var actual = mob.goalSelector.getAvailableGoals();
+            return "; added=" + goalNames(actual.stream().filter(goal -> !goals.contains(goal)).toList())
+                    + ", removed=" + goalNames(goals.stream().filter(goal -> !actual.contains(goal)).toList())
+                    + ", targetGoalsRetained=" + targetGoals.equals(mob.targetSelector.getAvailableGoals())
+                    + ", navigationRetained=" + (navigation == mob.getNavigation()) + ", noAi=" + noAi + "->" + mob.isNoAi();
+        }
+        private static List<String> goalNames(List<WrappedGoal> values) {
+            return values.stream().limit(8).map(goal -> goal.getPriority() + ":" + goal.getGoal().getClass().getName()).toList();
         }
     }
 

@@ -2037,8 +2037,12 @@ public final class NativeSocietyCityLifeGameTests {
                 BlockPos fixtureOrigin,boolean timber,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,timber,false,additional);
         }
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
+                BlockPos fixtureOrigin,boolean timber,boolean regional,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,supplierTemplate,fixtureOrigin,timber,regional,false,additional);
+        }
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,String supplierTemplate,
-                                                BlockPos fixtureOrigin,boolean timber,boolean regional,FacilityKind...additional)throws Exception{
+                                                BlockPos fixtureOrigin,boolean timber,boolean regional,boolean manufacturing,FacilityKind...additional)throws Exception{
             this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalSupplierTemplate=supplierTemplate;
             this.municipalOreSupplier=!InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(supplierTemplate);
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -2063,7 +2067,7 @@ public final class NativeSocietyCityLifeGameTests {
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
             var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
             if(timber)plan=plan.withEmergencyTimber();
-            if(regional)plan=plan.withRegionalRecoveryDonors();
+            if(regional)plan=manufacturing?plan.withRegionalRecoveryManufacturing():plan.withRegionalRecoveryDonors();
             var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());
             for(var facility:plan.facilities()){
                 for(int cx=Math.floorDiv(facility.footprint().minX(),16);cx<=Math.floorDiv(facility.footprint().maxX(),16);cx++)

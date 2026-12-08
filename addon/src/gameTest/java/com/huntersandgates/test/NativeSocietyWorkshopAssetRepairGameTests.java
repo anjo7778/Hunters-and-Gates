@@ -86,6 +86,116 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalFurnaceRecipeRequiresVersionedIntactNativeStation(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true);
+                var seller=TestHunters.unawakened(h)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            h.assertTrue(remote.regionalManufacturing()&&!remote.municipalPowerPilot()
+                    &&ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()).is(Blocks.CRAFTING_TABLE)
+                    &&f.plan.withRegionalRecoveryManufacturing()==f.plan,"A new frozen policy owns the native bench without changing utility enrollment");
+            var point=MunicipalOreYard.furnace(f.source);var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
+            f.level.setBlock(station,Blocks.AIR.defaultBlockState(),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing regional employee");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));seller.player.setShiftKeyDown(true);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COBBLESTONE,9));
+            long wallet=PlayerGuildFunds.balance(seller.player);
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==9&&stock.isEmpty(),"Destroyed original station refuses raw intake");
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(stock,Items.COBBLESTONE)==8
+                    &&PlayerGuildFunds.balance(seller.player)==wallet&&accounts(f).equals(before),"Only the minimum eight actual stones enter stock");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.COBBLESTONE)==8&&count(stock,Items.FURNACE)==0,"Remote clerk cannot manufacture");
+            attendRegionalPoint(f,body,station);
+            f.level.setBlock(station,Blocks.AIR.defaultBlockState(),18);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.COBBLESTONE)==8&&count(stock,Items.FURNACE)==0,"Missing workbench cannot run a 3x3 recipe");
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(count(stock,Items.COBBLESTONE)==0&&count(stock,Items.FURNACE)==1&&job.cursor()==0
+                    &&accounts(f).equals(before),"One attended exact native furnace recipe consumes eight cobblestone");
+            var transport=com.huntersandgates.society.SocietyServices.state(server).transport();
+            transport.register(new com.huntersandgates.transport.service.TransportState.Route("fixture/regional_crafted_furnace",remote.id(),f.source.id(),
+                    com.huntersandgates.transport.service.TransportState.Mode.FREIGHT_ROAD,0,512,9,1,1,
+                    com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,"explicit_native_service_fixture",List.of()));
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4,8);
+            var parcel=f.state.parcels().stream().findFirst().orElseThrow();var trip=transport.trip(parcel.trip());
+            h.assertTrue(parcel.municipalPublicSupply()&&parcel.origin().equals(remote.id())&&stock.isEmpty(),"Real produced furnace enters original public escrow");
+            transport.advanceOffscreen(trip.id(),com.huntersandgates.transport.service.TransportService.clock(server)+2);
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+5,8);
+            h.assertTrue(parcel.status()==CityLifeState.ParcelStatus.CLAIMED&&count(f.origin,Items.FURNACE)==1
+                    &&f.state.publicBalance(0)==before.treasury()-9,"Matching arrival settles once");
+            var paid=accounts(f);job=f.checkpoint(job);f.at(f.source,point);f.advance();assertPaidOnce(h,f,job,paid,1);
+            h.assertTrue(count(f.origin,Items.FURNACE)==0&&stock.isEmpty(),"Native repair consumes actual delivered item");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalLecternManufactureRequiresCompleteFiniteRecipePath(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true);
+                var seller=TestHunters.unawakened(h)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var locker=MunicipalRepairSupply.locker(remote);
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            var point=f.source.terminal();var job=damage(f,point);var before=accounts(f);var server=f.level.getServer();
+            f.level.setBlock(locker,ModernFacilityTemplates.block(remote,locker.getX(),locker.getY(),locker.getZ()),18);
+            f.level.setBlock(station,ModernFacilityTemplates.block(remote,station.getX(),station.getY(),station.getZ()),18);
+            var stock=(BarrelBlockEntity)f.level.getBlockEntity(locker);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Existing clerk");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);attendRegionalPoint(f,body,station);
+            seller.player.setPos(Vec3.atBottomCenterOf(locker.north(2)));seller.player.setShiftKeyDown(true);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_PLANKS,10));
+            h.assertTrue(!com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==10&&stock.isEmpty(),"Wood alone cannot complete the mixed lectern path");
+            stock.setItem(0,new ItemStack(Items.BOOK,3));
+            h.assertTrue(com.huntersandgates.citylife.MunicipalRegionalProduction.contribute(seller.player,remote.id()).ok()
+                    &&seller.player.getMainHandItem().getCount()==1&&count(stock,Items.OAK_PLANKS)==9,"Exactly nine ordinary planks complete the detached path");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.OAK_PLANKS)==6&&count(stock,Items.OAK_SLAB)==6&&count(stock,Items.BOOK)==3,
+                    "First actual native slab batch");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.OAK_PLANKS)==0&&count(stock,Items.BOOK)==0&&count(stock,Items.BOOKSHELF)==1
+                    &&count(stock,Items.OAK_SLAB)==6,"Second native bookshelf batch");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+3,8);
+            h.assertTrue(count(stock,Items.BOOKSHELF)==0&&count(stock,Items.OAK_SLAB)==2&&count(stock,Items.LECTERN)==1
+                    &&job.cursor()==0&&accounts(f).equals(before),"One lectern, two genuine surplus slabs, no new payment");
+            com.huntersandgates.citylife.CityFreightService.advance(server,f.state,f.cycle+4,8);
+            h.assertTrue(count(stock,Items.LECTERN)==1&&count(stock,Items.OAK_SLAB)==2,"Finished regional stock prevents duplicate manufacture");
+        }h.succeed();
+    }
+
+    private static net.minecraft.world.entity.npc.Villager regionalClerkBody(GameTestHelper h,
+            NativeSocietyMunicipalWaterReturnGameTests.Fixture f,CityLifeState.Civilian clerk,InfrastructurePlan.Facility remote){
+        var body=net.minecraft.world.entity.EntityType.VILLAGER.create(f.level);
+        h.assertTrue(body!=null,"Actual regional employee body");
+        body.setUUID(clerk.id());body.setNoAi(true);body.setNoGravity(true);
+        body.getPersistentData().putBoolean(com.huntersandgates.citylife.CityLifeService.CIVILIAN_TAG,true);
+        body.setPos(Vec3.atBottomCenterOf(remote.entrance().offset(100,0,0)));
+        h.assertTrue(f.level.addFreshEntity(body),"Existing regional employee body published");
+        return body;
+    }
+
+    private static void attendRegionalPoint(NativeSocietyMunicipalWaterReturnGameTests.Fixture f,
+            net.minecraft.world.entity.npc.Villager body,BlockPos point){
+        var stand=point.north(2);
+        f.level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
+        for(int y=0;y<2;y++)for(int z=0;z<2;z++)f.level.setBlock(stand.offset(0,y,z),Blocks.AIR.defaultBlockState(),18);
+        body.setPos(Vec3.atBottomCenterOf(stand));
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalReserveCraftsFiniteContributedBenchWithAttendedClerk(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true);
                 var seller=TestHunters.unawakened(h)){

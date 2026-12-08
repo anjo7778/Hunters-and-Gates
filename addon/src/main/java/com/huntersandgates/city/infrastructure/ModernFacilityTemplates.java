@@ -26,6 +26,7 @@ public final class ModernFacilityTemplates {
         var timber=MunicipalTimberYard.block(f,x,h,z);if(timber!=null)return timber;
         // A distinct finite regional public reserve, outside the utility cohort.
         if(f.regionalRecoveryDonor()&&x==4&&h==1&&z==d-4)return Blocks.BARREL.defaultBlockState();
+        if(f.regionalManufacturing()&&x==8&&h==1&&z==d-5)return Blocks.CRAFTING_TABLE.defaultBlockState();
         // A separate, explicitly authored and initially empty construction stock locker.
         if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
         if(f.municipalOreSupplier()&&h==1){

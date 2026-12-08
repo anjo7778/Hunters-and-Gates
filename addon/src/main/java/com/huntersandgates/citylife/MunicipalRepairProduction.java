@@ -301,6 +301,17 @@ final class MunicipalRepairProduction {
         var planks=singleRecipeBatch(level,RepairProductionPlan.Recipe.OAK_PLANKS,before,true);
         return planks!=null&&singleRecipeBatch(level,RepairProductionPlan.Recipe.CRAFTING_TABLE,planks,false)!=null?planks:null;
     }
+    /** Exact closed regional recipe catalogue, using the same native
+     * recipe validation as the original workshop. The regional owner
+     * separately checks its frozen station and actual employee attendance. */
+    static List<ItemStack> regionalHardwareFirstBatch(ServerLevel level,Item type,List<ItemStack> before){
+        if(!level.getServer().isSameThread()||before.size()!=27||MunicipalRawSupply.count(before,type)>0)return null;
+        if(type==Items.CRAFTING_TABLE)return handBenchFirstBatch(level,before);
+        if(type==Items.FURNACE)return singleRecipeBatch(level,RepairProductionPlan.Recipe.WORKSHOP_FURNACE,before,false);
+        if(type==Items.LECTERN)return terminalFirstBatch(level,before);
+        return null;
+    }
+
     /** Only current missing original workshop hardware may be produced.
      * The bench uses its 2x2 hand recipe at the original locker; furnace
      * terminal and source reservoir require the surviving original bench. Production is not

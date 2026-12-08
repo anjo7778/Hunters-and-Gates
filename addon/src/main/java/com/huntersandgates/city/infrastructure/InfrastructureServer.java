@@ -58,7 +58,7 @@ public final class InfrastructureServer {
                             ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"),ModList.get().isLoaded("hunter_society"))
                     .withWorkshopAssetRepair()
                     .withEmergencyTimber()
-                    .withRegionalRecoveryDonors()
+                    .withRegionalRecoveryManufacturing()
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
             var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);

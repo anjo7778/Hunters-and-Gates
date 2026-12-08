@@ -108,6 +108,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         Consumer<LivingIncomingDamageEvent> plagueIncomingObserver;
         Consumer<LivingDamageEvent.Post> plagueDamageObserver;
         Consumer<EntityJoinLevelEvent> plagueBroodObserver;
+        Consumer<net.neoforged.neoforge.event.entity.living.LivingDeathEvent> plagueBroodDeathObserver;
+        Consumer<net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent> plagueBroodRemovalObserver;
         int plagueIncomingSamples, plagueDamageSamples, plaguePositionSamples;
         static final int PLAGUE_DIAGNOSTIC_LIMIT = 512;
         int plagueDiagnosticSamples, plagueSuppressedSnapshots, plagueBroodPositionSamples;
@@ -292,9 +294,49 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 sample.put("scope", "original_owner_tagged_join_runtime_ownership_checked_later");
                 emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_JOIN", sample);
             };
+            plagueBroodDeathObserver = event -> {
+                var body = event.getEntity();
+                if (cleanupDone || observedBroodBodies.get(body.getUUID()) != body) return;
+                var sample = broodDepartureSample(body);
+                var source = event.getSource().getEntity();
+                sample.put("damage_type", event.getSource().getMsgId());
+                sample.put("attacker", source == null ? "none" : source.getUUID().toString());
+                sample.put("attacker_type", source == null ? "none" : BuiltInRegistries.ENTITY_TYPE.getKey(source.getType()).toString());
+                sample.put("death_event_canceled", event.isCanceled());
+                emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_DEATH", sample);
+            };
+            plagueBroodRemovalObserver = event -> {
+                if (cleanupDone || !(event.getEntity() instanceof LivingEntity body)
+                        || observedBroodBodies.get(body.getUUID()) != body) return;
+                var sample = broodDepartureSample(body);
+                sample.put("removal_reason", body.getRemovalReason() == null ? "none" : body.getRemovalReason().name());
+                sample.put("removal_path", StackWalker.getInstance().walk(frames -> frames
+                        .filter(frame -> frame.getClassName().startsWith("com.huntersandgates.")
+                                || frame.getClassName().startsWith("com.nexshey.")
+                                || frame.getClassName().startsWith("net.solocraft.")
+                                || frame.getClassName().equals("net.minecraft.world.entity.LivingEntity"))
+                        .limit(12).map(frame -> frame.getClassName()+"#"+frame.getMethodName()).toList()));
+                emitPlagueDiagnostic("HG_MONARCH_NPC_BROOD_REMOVAL", sample);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true,
+                    net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, plagueBroodDeathObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false,
+                    net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class, plagueBroodRemovalObserver);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, plagueIncomingObserver);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.Post.class, plagueDamageObserver);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, plagueBroodObserver);
+        }
+        Map<String,Object> broodDepartureSample(LivingEntity body) {
+            var sample = new LinkedHashMap<String,Object>();
+            sample.put("world_tick", home.getGameTime()); sample.put("native_tick", dungeon.getGameTime());
+            sample.put("summon", body.getUUID().toString()); sample.put("position", body.position().toString());
+            sample.put("health", body.getHealth()); sample.put("maximum_health", body.getMaxHealth());
+            sample.put("alive", body.isAlive()); sample.put("removed", body.isRemoved());
+            var source = plagueRuntimeSources(PowerCatalog.Operator.SUMMON).stream()
+                    .filter(value -> value.bodies().contains(body)).findFirst().orElse(null);
+            sample.put("native_cast", source == null || source.lease().nativeCastIdentity() == null
+                    ? "unavailable" : source.lease().nativeCastIdentity().toString());
+            return sample;
         }
         List<PlagueSource> plagueRuntimeSources(PowerCatalog.Operator operator) {
             if (plagueRuntimeActive == null || plagueRuntimeLease == null || plagueRuntimeUntil == null || plagueRuntimeSummons == null) return List.of();
@@ -382,7 +424,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if (plagueIncomingObserver != null) NeoForge.EVENT_BUS.unregister(plagueIncomingObserver);
             } finally {
                 try { if (plagueDamageObserver != null) NeoForge.EVENT_BUS.unregister(plagueDamageObserver); }
-                finally { if (plagueBroodObserver != null) NeoForge.EVENT_BUS.unregister(plagueBroodObserver); }
+                finally {
+                    try { if (plagueBroodObserver != null) NeoForge.EVENT_BUS.unregister(plagueBroodObserver); }
+                    finally {
+                        try { if (plagueBroodDeathObserver != null) NeoForge.EVENT_BUS.unregister(plagueBroodDeathObserver); }
+                        finally { if (plagueBroodRemovalObserver != null) NeoForge.EVENT_BUS.unregister(plagueBroodRemovalObserver); }
+                    }
+                }
             }
         }
         void emitPlagueDiagnostic(String marker, Map<String,Object> sample) {

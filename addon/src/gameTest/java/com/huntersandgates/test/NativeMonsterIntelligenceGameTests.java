@@ -847,6 +847,11 @@ public final class NativeMonsterIntelligenceGameTests {
                 facts.put("readiness", "engaged=" + engaged + " observedWhileFacing=" + observedWhileFacing
                         + " distance=" + distance + " facing=" + facing
                         + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
+                facts.put("vision", "canSee=" + MonsterIntelligenceRuntime.canSee(observer, caster.player)
+                        + " invisible=" + caster.player.isInvisible() + " glowing=" + caster.player.isCurrentlyGlowing()
+                        + " rayEnd=" + PowerCombat.blockedEnd(level, observer, observer.getEyePosition(), caster.player.getEyePosition())
+                        + " targetEye=" + caster.player.getEyePosition());
+                facts.put("intelligence_movement", MonsterIntelligenceRuntime.movementDiagnostics(observer));
                 facts.put("native_range", "followRange=" + observer.getAttributeValue(Attributes.FOLLOW_RANGE)
                         + " distanceSquared=" + observer.distanceToSqr(caster.player));
                 facts.put("observer", "uuid=" + observer.getUUID() + " alive=" + observer.isAlive()

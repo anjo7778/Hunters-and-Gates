@@ -51,11 +51,18 @@ public final class NativeMunicipalMaterialFreightGameTests {
     public static void municipalMaterialReturnedOrderReloadsAndRebooksWithoutBuyingItsCargoAgain(GameTestHelper h)throws Exception{
         run(h,false,false,true);
     }
+    @GameTest(template="empty",batch="huntersgates_municipal_material_source_loss",timeoutTicks=26000)
+    public static void municipalMaterialAlreadyOnTheRoadSurvivesActualSourceBarrelDestruction(GameTestHelper h)throws Exception{
+        run(h,false,false,false,true);
+    }
     private static void run(GameTestHelper h,boolean fullTarget,boolean limitedFunds)throws Exception{
         run(h,fullTarget,limitedFunds,false);
     }
     private static void run(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload)throws Exception{
-        var w=new Work(h,fullTarget,limitedFunds,cancelAndReload);
+        run(h,fullTarget,limitedFunds,cancelAndReload,false);
+    }
+    private static void run(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss)throws Exception{
+        var w=new Work(h,fullTarget,limitedFunds,cancelAndReload,sourceLoss);
         h.testInfo.addListener(new GameTestListener(){
             public void testStructureLoaded(GameTestInfo t){}
             public void testPassed(GameTestInfo t,GameTestRunner r){w.close();}
@@ -69,6 +76,8 @@ public final class NativeMunicipalMaterialFreightGameTests {
         final boolean fullTarget;
         final boolean limitedFunds;final int quantity;
         final boolean cancelAndReload;UUID cancelledTicket;boolean restoredReturn;
+        final boolean sourceLoss;boolean sourceDestroyed;
+        final List<net.minecraft.world.entity.item.ItemEntity> sourceDrops=new ArrayList<>();
         final Set<Long> chunks=new TreeSet<>(),addedTickets=new HashSet<>();final List<TestHunters> observers=new ArrayList<>();
         Map countryCache,roadCache,trafficCache;Object oldCountry,oldRoad,oldTraffic;
         boolean countryInstalled,roadInstalled,trafficInstalled,closed,began,roundTrip;
@@ -78,9 +87,10 @@ public final class NativeMunicipalMaterialFreightGameTests {
         UUID parcelId,tripId,bodyId;Entity originalBody;Vec3 previous;long previousTick,originalPublic,originalCash,originalSales,fare,totalGold;
         int ticks,samples,heldTicks;double walked;
         net.minecraft.world.entity.item.ItemEntity releasedStock;
-        @SuppressWarnings("unchecked") Work(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload)throws Exception{
+        @SuppressWarnings("unchecked") Work(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss)throws Exception{
             this.h=h;this.fullTarget=fullTarget;this.limitedFunds=limitedFunds;quantity=limitedFunds?5:8;
             this.cancelAndReload=cancelAndReload;
+            this.sourceLoss=sourceLoss;
             owner=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=owner.level;
             try{
                 long seed=223;var config=new CountryConfig(2,1024,0,1_300_000,1_300_000);
@@ -227,6 +237,24 @@ public final class NativeMunicipalMaterialFreightGameTests {
                 if(previous!=null){long elapsed=Math.max(1,level.getGameTime()-previousTick);double step=body.position().distanceTo(previous);h.assertTrue(step<=4*elapsed,"All observed movement is bounded native vehicle physics");walked+=step;samples++;}
                 previous=body.position();previousTick=level.getGameTime();
                 if(walked>100&&!roundTrip){exact();roundTrip=true;}
+                if(sourceLoss&&!sourceDestroyed&&walked>path.distance()*.5){
+                    var locker=MunicipalRepairSupply.locker(from);
+                    h.assertTrue(sourceStock.getItem(1).getCount()==16-quantity&&vendorValue()==originalCash
+                            &&targetStock.getItem(1).isEmpty()&&p.status()==CityLifeState.ParcelStatus.IN_TRANSIT,
+                            "The original purchased cargo is physically on the road and unpaid before actual source storage loss");
+                    CityReconstruction.observe(level,List.of(locker));
+                    var dropArea=new net.minecraft.world.phys.AABB(locker).inflate(6);
+                    var earlierDrops=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,dropArea,Entity::isAlive)
+                            .stream().map(Entity::getUUID).collect(java.util.stream.Collectors.toSet());
+                    h.assertTrue(level.destroyBlock(locker,true)&&level.getBlockEntity(locker)==null,
+                            "Native destruction removes the real source barrel and drops its remaining original contents");
+                    sourceDestroyed=true;
+                    sourceDrops.addAll(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                            dropArea,entity->entity.isAlive()&&!earlierDrops.contains(entity.getUUID())));
+                    h.assertTrue(sourceDropCount(Items.COBBLESTONE)==16-quantity&&sourceDropCount(Items.IRON_PICKAXE)==1,
+                            "Actual source drops account for only its remaining stock and original tool, excluding the sole travelling consignment");
+                    exact();
+                }
             }
             if(fullTarget&&p.status()==CityLifeState.ParcelStatus.READY&&releasedStock==null){
                 h.assertTrue(trip!=null&&trip.terminal()&&!trip.materialized()&&vendorValue()==originalCash
@@ -242,9 +270,9 @@ public final class NativeMunicipalMaterialFreightGameTests {
                 h.assertTrue((fullTarget?targetStock.getItem(1).is(Items.DIRT):targetStock.getItem(1).isEmpty())&&vendorValue()==originalCash,
                         "No unarrived cargo or premature purchase payment can appear at either destination: "+diagnostic());return;
             }
-            h.assertTrue(roundTrip&&samples>20&&walked>path.distance()*.75&&sourceStock.getItem(1).getCount()==16-quantity
+            h.assertTrue(roundTrip&&samples>20&&walked>path.distance()*.75&&remainingSource()==16-quantity
                     &&targetStock.getItem(1).is(Items.COBBLESTONE)&&targetStock.getItem(1).getCount()==quantity
-                    &&sourceStock.getItem(0).is(Items.IRON_PICKAXE)&&targetStock.getItem(0).is(Items.IRON_PICKAXE)
+                    &&(sourceDestroyed?sourceDropCount(Items.IRON_PICKAXE)==1:sourceStock.getItem(0).is(Items.IRON_PICKAXE))&&targetStock.getItem(0).is(Items.IRON_PICKAXE)
                     &&vendorValue()==originalCash+quantity&&city.business(from.id()).totalSales()==originalSales+quantity
                     &&city.publicBalance(1)==originalPublic-quantity-fare&&city.publicBalance(1)>=100
                     &&city.totalGold()+transport.revenue(0)+transport.revenue(1)==totalGold&&transport.trip(tripId)==null,
@@ -252,12 +280,19 @@ public final class NativeMunicipalMaterialFreightGameTests {
             exact();String before=CityLifeCodec.encode(city);CityFreightService.advance(server,city,CityLifeService.cycle(server),16);
             if(cancelAndReload)h.assertTrue(restoredReturn&&!tripId.equals(cancelledTicket)&&transport.trip(cancelledTicket)==null,
                     "The restored return receipt is replaced by exactly one independently travelled successor ticket");
+            if(sourceLoss)h.assertTrue(sourceDestroyed&&level.getBlockEntity(MunicipalRepairSupply.locker(from))==null,
+                    "The original finite shipment settles without recreating its destroyed source inventory");
             if(fullTarget)h.assertTrue(heldTicks>=20&&releasedStock!=null&&releasedStock.isAlive()&&releasedStock.getItem().is(Items.DIRT)
                     &&releasedStock.getItem().getCount()==64&&java.util.stream.IntStream.range(2,targetStock.getContainerSize())
                         .allMatch(slot->targetStock.getItem(slot).is(Items.DIRT)&&targetStock.getItem(slot).getCount()==64),
                     "Only actual released capacity admits the whole consignment; all displaced and retained native stock remains exact");
             h.assertTrue(before.equals(CityLifeCodec.encode(city)),"Repeated settlement cannot duplicate delivered stock or vendor payment");close();h.succeed();
         }
+        int sourceDropCount(Item item){
+            return sourceDrops.stream().filter(entity->entity.isAlive()&&entity.getItem().is(item))
+                    .mapToInt(entity->entity.getItem().getCount()).sum();
+        }
+        int remainingSource(){return sourceDestroyed?sourceDropCount(Items.COBBLESTONE):sourceStock.getItem(1).getCount();}
         void exact()throws Exception{
             var tag=owner.data.save(new CompoundTag(),level.registryAccess());var decoded=NativeSocietyCityLifeGameTests.load(tag,level.registryAccess());
             h.assertTrue(((SocietyServicesCarrier)(Object)decoded).hg$getQuarantinedServices()==null
@@ -271,6 +306,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
             if(originalBody instanceof AutomobileEntity auto&&!auto.isRemoved())auto.hitboxes.forEach(Entity::discard);
             if(originalBody!=null&&!originalBody.isRemoved())originalBody.discard();for(var observer:observers)observer.close();
             if(releasedStock!=null&&!releasedStock.isRemoved())releasedStock.discard();
+            for(var dropped:sourceDrops)if(!dropped.isRemoved())dropped.discard();
             if(roadInstalled){if(oldRoad==null)roadCache.remove(level);else roadCache.put(level,oldRoad);}
             if(trafficInstalled){if(oldTraffic==null)trafficCache.remove(level);else trafficCache.put(level,oldTraffic);}
             if(countryInstalled){if(oldCountry==null)countryCache.remove(level.getServer());else countryCache.put(level.getServer(),oldCountry);}

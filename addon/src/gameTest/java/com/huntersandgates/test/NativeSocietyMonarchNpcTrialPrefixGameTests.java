@@ -174,7 +174,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     null,"Plague Authority native cover","S","Tanker");
             if(index!=0||!trialIdentity().equals("plague"))return super.prerequisiteProfile(index);
             return new SocietyHunterProfile(UUID.nameUUIDFromBytes("huntersgates:plague_authority:original_caster".getBytes(
-                    java.nio.charset.StandardCharsets.UTF_8)),null,"Plague Authority native caster","S","Mage");
+                    java.nio.charset.StandardCharsets.UTF_8)),null,"Plague Authority native caster","S","Fighter");
         }
         Stage trialStage() { return Stage.PARTIAL; }
         void prepareEarlierHistory() {}
@@ -1096,6 +1096,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         final List<HunterEntity> originalCover=new ArrayList<>();
         final Map<UUID,Long> coverStartingSkills=new LinkedHashMap<>();
         boolean coverConfigured,coverFinalPause;
+        Consumer<LivingDamageEvent.Post> coverDamageObserver;
+        int coverBossHits;
+        double coverBossDamage;
         Vec3 lastNativeFollowingPosition;
         List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
         int[] originalLairDistance;
@@ -1103,6 +1106,21 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         final List<Set<Integer>> originalRoomGraph=new ArrayList<>();
         Vec3 currentBossGoal;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
+        @Override void beforeEntry(){
+            super.beforeEntry();
+            coverDamageObserver=event->{
+                if(event.getEntity()==boss&&event.getSource().getEntity() instanceof HunterEntity body
+                        &&originalCover.contains(body)&&event.getNewDamage()>0
+                        &&StackWalker.getInstance().walk(frames->frames.anyMatch(this::nativeAttackFrame))){
+                    coverBossHits++;coverBossDamage+=event.getNewDamage();
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,coverDamageObserver);
+        }
+        @Override public void close(){
+            try{if(coverDamageObserver!=null)NeoForge.EVENT_BUS.unregister(coverDamageObserver);}
+            finally{super.close();}
+        }
         @Override boolean nativeDamageType(net.minecraft.world.damagesource.DamageSource source){
             return super.nativeDamageType(source)||source.is(net.minecraft.resources.ResourceKey.create(
                     net.minecraft.core.registries.Registries.DAMAGE_TYPE,
@@ -1281,6 +1299,17 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     body.setTarget(target);
                 }
             }
+            if(home.getGameTime()%100==0){
+                var observed=new ArrayList<Map<String,Object>>();
+                for(var body:originalCover)observed.add(Map.of("body",body.getStringUUID(),"position",coordinates(body.position()),
+                        "native_class",originalHelpers.get(body).profile().hunterClass,"no_ai",body.isNoAi(),
+                        "entity_ticking",dungeon.isPositionEntityTicking(body.blockPosition()),
+                        "target",body.getTarget()==null?"none":body.getTarget().getStringUUID(),
+                        "fatigue",body.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE)));
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_ORIGINAL_COVER {}",new GsonBuilder().create().toJson(
+                        Map.of("world_tick",home.getGameTime(),"bodies",observed,"boss_hits",coverBossHits,"boss_damage",coverBossDamage,
+                                "final_pause",coverFinalPause)));
+            }
         }
         Map<String,Object> originalCoverEvidence(){
             var bodies=new LinkedHashMap<String,String>();long actions=0;
@@ -1290,6 +1319,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             }
             return Map.of("original_bodies_and_profiles",bodies,"native_skill_actions",actions,"controlled_targets_and_final_pause",true,
                     "boss_target_when_no_nearby_adds",true,
+                    "native_boss_hits",coverBossHits,"native_boss_damage",coverBossDamage,
                     "final_pause_observed",coverFinalPause,"resources_or_cooldowns_reset",false);
         }
         static List<Integer> bounds(net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds value) {
@@ -1709,6 +1739,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             transitPlannerCalls=transitPlannerSuccesses=0;
             nativeBossMovementUpdates=0;
             originalCover.clear();coverStartingSkills.clear();coverConfigured=coverFinalPause=false;
+            coverBossHits=0;coverBossDamage=0;
             originalNativeFollowing=false;lastNativeFollowingPosition=null;nextBossRouteSearch=nextPlagueTargetSearch=0;
             plagueDiagnosticSamples=plaguePlannerSamples=plaguePositionSamples=plagueBroodPositionSamples=plagueIncomingSamples=plagueDamageSamples=0;
             plaguePlannerTruncated=plagueDiagnosticOverflow=false;plagueTraceWindows.clear();plagueIncomingByPath.clear();plagueDamageByPath.clear();observedBroodBodies.clear();plagueHitBefore.clear();

@@ -476,7 +476,8 @@ final class RenderedMunicipalCommissioning {
         // Absent-body/ticket-estimate fallback behavior remains unchanged.
         if(near&&!coldLiveAnchor){followDiagnostic=Map.copyOf(diagnostic);publish();return;}
         boolean closerOnly=near&&coldLiveAnchor;
-        var point=standing(level,anchor,closerOnly?player.distanceToSqr(anchor)-.0001:Double.POSITIVE_INFINITY);
+        var point=standing(level,anchor,closerOnly?player.distanceToSqr(anchor)-.0001:Double.POSITIVE_INFINITY,
+                closerOnly?player.position().subtract(anchor).horizontalDistanceSqr()-.0001:Double.POSITIVE_INFINITY);
         diagnostic.put("standing_search_performed",true);diagnostic.put("strictly_closer_standing_required",closerOnly);
         if(point==null&&closerOnly){
             // Inspect every original candidate for a closer loaded point before
@@ -718,14 +719,17 @@ final class RenderedMunicipalCommissioning {
             return views instanceof Set<?> set?set.size():0;
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Cannot observe original civilian view budget",failure);}
     }
-    private static Vec3 standing(ServerLevel level,Vec3 anchor){return standing(level,anchor,Double.POSITIVE_INFINITY);}
-    private static Vec3 standing(ServerLevel level,Vec3 anchor,double closerThanSquared){
+    private static Vec3 standing(ServerLevel level,Vec3 anchor){return standing(level,anchor,Double.POSITIVE_INFINITY,Double.POSITIVE_INFINITY);}
+    private static Vec3 standing(ServerLevel level,Vec3 anchor,double closerThanSquared,double closerThanHorizontalSquared){
         var center=BlockPos.containing(anchor);
         for(int radius:new int[]{4,8,12})for(int dx:new int[]{-radius,0,radius})for(int dz:new int[]{-radius,0,radius}){
             if(dx==0&&dz==0)continue;
             for(int dy=3;dy>=-6;dy--){var pos=center.offset(dx,dy,dz);
                 Vec3 candidate=Vec3.atBottomCenterOf(pos).add(.0,.05,.0);
                 if(candidate.distanceToSqr(anchor)>=closerThanSquared)continue;
+                // Native chunk admission is horizontal. Settling onto support
+                // must not make this same standing column look closer again.
+                if(candidate.subtract(anchor).horizontalDistanceSqr()>=closerThanHorizontalSquared)continue;
                 if(!level.hasChunkAt(pos)||!level.hasChunkAt(pos.above())||!level.hasChunkAt(pos.below())||!level.getWorldBorder().isWithinBounds(pos))continue;
                 var terrain=new LoadedGround(level);
                 if(terrain.getBlockState(pos).getCollisionShape(terrain,pos).isEmpty()&&terrain.getBlockState(pos.above()).getCollisionShape(terrain,pos.above()).isEmpty()

@@ -8,6 +8,24 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Observer settlement correction after `da2623b5`
+
+Static review of published source `da2623b5c03b7dbcf4e61d2f90104355d9c05f71`
+found that a real observer settling from the selected ground point's 0.05-block
+clearance could make that same horizontal position pass the nearby cold-anchor
+distance check again after a native teleport acknowledgement. The correction
+requires both strictly smaller horizontal distance and the existing strictly
+smaller three-dimensional distance inside the original safe-ground enumeration.
+This prevents vertical settling alone from earning another relocation. Search
+radii, candidate order, loaded-ground checks, far/absent-anchor behavior, native
+teleport, chunk budget and all gameplay deadlines are unchanged. This is a
+demonstrated static observer defect; it does not establish the underlying cause
+of the earlier generated journey's stalled chunk promotion. Final-source native
+and rendered qualification, including the complete municipal journey, is pending.
+The corrected client compiled successfully with the canonical city/transport
+profile and all 3,641 source inputs unchanged during compilation. This compilation
+does not substitute for the required native and rendered gameplay results.
+
 ## Hosted results at `e22bd1f8` — final acceptance remains pending
 
 Published source `e22bd1f831d613474b2db020f5e36981478c37ea` has tree

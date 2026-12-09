@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Read-only continuation after normal generated Food commissioning. Never
  * supplies stock, funds, actors, bindings, direct ticks or arrival evidence. */
-final class NativeGeneratedFoodSupplyTrial {
+final class NativeGeneratedFoodSupplyTrial implements AutoCloseable {
     private final ServerLevel level;
     private final InfrastructurePlan.Facility facility,retail;
     private final JsonObject previous;
@@ -30,6 +30,9 @@ final class NativeGeneratedFoodSupplyTrial {
     private Path nativeOwnerFile;
     private String infrastructure;
     private int ticks;
+    private final List<net.minecraft.world.level.ChunkPos> observerChunks=new ArrayList<>();
+    private final Set<net.minecraft.world.level.ChunkPos> observerTickets=new LinkedHashSet<>();
+    private int observerCursor;
     private Map<String,Object> observation;
     private record Sample(long tick,Vec3 position){}
     private static final class Journey {
@@ -50,10 +53,31 @@ final class NativeGeneratedFoodSupplyTrial {
         var plan=InfrastructureServer.planFor(level).orElseThrow();
         facility=plan.foodDistricts().getFirst();
         retail=plan.facility(FoodDistrictReservations.retailId(facility.site())).orElseThrow();
+        if(stage.equals("deliver")){
+            // Fixture visibility only. A valid local body may be 24 blocks
+            // from the destination; its original native path search needs
+            // another 40 around that body. Reservation-only tickets exposed
+            // the initial dock search but not the westward moving search.
+            int radius=FoodWorldActors.MAX_CITY_WALK+40;var door=retail.entrance();
+            for(int z=Math.floorDiv(door.getZ()-radius,16);z<=Math.floorDiv(door.getZ()+radius,16);z++)
+                for(int x=Math.floorDiv(door.getX()-radius,16);x<=Math.floorDiv(door.getX()+radius,16);x++)
+                    observerChunks.add(new net.minecraft.world.level.ChunkPos(x,z));
+            require(observerChunks.size()<=81,"Local path-search observer exceeded its bounded native area");
+        }
     }
     boolean tick(){
         if(observation!=null)return true;
         if(++ticks>6000)throw new IllegalStateException("Generated automatic supply did not finish within 6000 ordinary ticks: "+diagnostics());
+        if(observerCursor<observerChunks.size()){
+            var pos=observerChunks.get(observerCursor++);
+            if(!level.getForcedChunks().contains(pos.toLong())){level.setChunkForced(pos.x,pos.z,true);observerTickets.add(pos);}
+            var chunk=level.getChunk(pos.x,pos.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            if(plan.reservesChunk(pos.x,pos.z))require(chunk.hasData(InfrastructureServer.CHUNK_PROOF)
+                    &&plan.fingerprint().equals(chunk.getData(InfrastructureServer.CHUNK_PROOF)),"Observer land lost its original native infrastructure writer");
+            // Keep observing cargo on every real tick during preparation;
+            // loading visibility must not hide a naturally admitted shipment.
+        }
         var food=FoodRuntime.existingData(level.getServer());
         require(food!=null&&food.healthy()&&food.automaticCitySupply(),"Original generated Food automatic policy is unavailable");
         var city=SocietyServices.publishedCityState(level.getServer()).orElse(null);
@@ -120,7 +144,7 @@ final class NativeGeneratedFoodSupplyTrial {
             if(journey.paid&&body.distanceToSqr(Vec3.atBottomCenterOf(source.loadingDock()))<=FoodWorldActors.CITY_ARRIVAL_RADIUS*FoodWorldActors.CITY_ARRIVAL_RADIUS)
                 journey.returned=true;
         }
-        if(journeys.values().stream().filter(j->j.returned).count()<2||paid==null||!durable(food,city,paid))return false;
+        if(observerCursor<observerChunks.size()||journeys.values().stream().filter(j->j.returned).count()<2||paid==null||!durable(food,city,paid))return false;
         observation=record(paid);return true;
     }
     private boolean durable(FoodSavedData food,CityLifeState city,FoodEconomy.CitySupplyManifest paid){
@@ -135,7 +159,7 @@ final class NativeGeneratedFoodSupplyTrial {
     }
     private Map<String,Object> record(FoodEconomy.CitySupplyManifest paid){
         var row=new LinkedHashMap<String,Object>();row.put("schema",2);row.put("stage",stage);
-        row.put("scope","Three original native processes: generated readiness/save, actual deliveries, persisted receipt reopen; no regional freight claim");
+        row.put("scope","Three original native processes: generated readiness/save, actual deliveries, persisted receipt reopen; bounded fixture-only loaded path-search observation; no regional freight claim");
         row.put("retail",retail.id());row.put("supplier",supplier==null?"":supplier);row.put("ordinary_ticks",ticks);
         row.put("reopen",!stage.equals("setup"));if(paid!=null)row.put("last_paid",paid);
         row.put("journeys",journeys.values().stream().map(j->Map.of("manifest",j.manifest,"driver",j.driver,"samples",j.samples,
@@ -165,6 +189,7 @@ final class NativeGeneratedFoodSupplyTrial {
         var business=city==null?null:city.business(retail.id());
         var row=new LinkedHashMap<String,Object>();row.put("retail",retail.id());row.put("ready",InfrastructureServer.isReady(level,retail.id()));
         row.put("registered",business!=null);row.put("supplier",supplier==null?"":supplier);row.put("journeys",journeys.size());
+        row.put("observer_chunks_prepared",observerCursor);row.put("observer_chunks_total",observerChunks.size());
         row.put("pending",food==null||food.economy().pendingCitySupply(retail.id())==null?"":food.economy().pendingCitySupply(retail.id()).toString());
         if(city!=null)row.put("demand",city.foodSupplyDemand(retail.id()));
         var source=food==null||supplier==null?null:food.economy().business(supplier);
@@ -179,5 +204,6 @@ final class NativeGeneratedFoodSupplyTrial {
         return new Gson().toJson(row);
     }
     Map<String,Object> record(){return observation==null?Map.of():observation;}
+    @Override public void close(){for(var pos:observerTickets)level.setChunkForced(pos.x,pos.z,false);observerTickets.clear();}
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
 }

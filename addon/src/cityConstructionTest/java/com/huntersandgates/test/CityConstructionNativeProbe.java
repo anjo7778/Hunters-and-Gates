@@ -219,6 +219,7 @@ public final class CityConstructionNativeProbe {
         var trafficFailure=failure!=null&&trafficTrial!=null?trafficTrial.diagnostics():Map.<String,Object>of();
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
         if(foodTrial!=null)foodTrial.close();
+        if(foodSupplyTrial!=null)foodSupplyTrial.close();
         var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("development_reservation",developmentTrial==null?Map.of():developmentTrial.record());

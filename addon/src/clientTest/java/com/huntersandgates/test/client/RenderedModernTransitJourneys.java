@@ -249,9 +249,10 @@ public final class RenderedModernTransitJourneys {
                 "scope","Geometry equivalence only; no native journey or movement acceptance"));
     }
 
-    public void appendJourneys(){
-        append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
+    public void appendPublicJourneys(){
+        append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);
     }
+    public void appendCharterJourney(){append(charter,flight);}
     public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}
     public void appendReloadVerification(){
         h.serverAction("verify native passenger tickets after the real world reopen",p->{

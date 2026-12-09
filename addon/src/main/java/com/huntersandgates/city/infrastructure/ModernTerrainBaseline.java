@@ -153,6 +153,10 @@ public final class ModernTerrainBaseline {
         private final Map<Heightmap.Types, int[]> heights = new ConcurrentHashMap<>();
         private final long blockEntityNbtBytes;
         private volatile long encodedNbtBytes = -1;
+        // The native palettes and block-entity NBT never change after capture.
+        // Retain their one budget-checked canonical encoding for this snapshot's
+        // lifetime; every caller receives an independent mutable NBT tree.
+        private CompoundTag encodedSnapshot;
         private final Tag preserved;
         private final String invalidReason;
 
@@ -269,6 +273,7 @@ public final class ModernTerrainBaseline {
 
         private synchronized CompoundTag encode() {
             requireHealthy();
+            if (encodedSnapshot != null) return encodedSnapshot.copy();
             var tag = new CompoundTag();
             tag.putInt("schema", SCHEMA); tag.putString("policy", POLICY); tag.putInt("x", chunkX); tag.putInt("z", chunkZ);
             tag.putInt("min_y", minY); tag.putInt("height", height);
@@ -284,8 +289,9 @@ public final class ModernTerrainBaseline {
             tag.put("block_entities", entities);
             long bytes = checkedSize(tag);
             if (bytes > MAX_ATTACHMENT_NBT_BYTES) throw new IllegalStateException("Original CARVERS attachment exceeds its saved budget");
+            encodedSnapshot = tag;
             encodedNbtBytes = bytes;
-            return tag;
+            return encodedSnapshot.copy();
         }
     }
 

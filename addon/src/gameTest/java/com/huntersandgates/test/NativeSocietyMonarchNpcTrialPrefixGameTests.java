@@ -448,7 +448,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("poisoned", target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
             var currentAttempt = attempt(); var colony = currentAttempt == null ? null : objective(currentAttempt, 0);
             sample.put("matches_colony_target", colony != null && colony.target().equals(target.getUUID()));
-            if (colony != null) sample.put("colony_deadline", colony.tick() + MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(1).maximumGap());
+            if (colony != null) sample.put("colony_deadline", colony.tick() + MonarchAuthorityProof.goals(attempt.monarch(), attempt.stage()).get(1).maximumGap());
             return sample;
         }
         void closePlaguePulseObservers() {
@@ -678,7 +678,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             return candidates.isEmpty() ? null : candidates.getFirst();
         }
         Fact objective(Attempt attempt, int index) {
-            String key = MonarchAuthorityProof.objective("plague", Stage.PARTIAL, MonarchAuthorityProof.goals("plague", Stage.PARTIAL).get(index));
+            String key = MonarchAuthorityProof.objective(attempt.monarch(), attempt.stage(), MonarchAuthorityProof.goals(attempt.monarch(), attempt.stage()).get(index));
             return attempt.facts().values().stream().filter(f -> f.objective().equals(key)).findFirst().orElse(null);
         }
         void verifyFirstColony(Attempt attempt) {
@@ -715,7 +715,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             observation.put("native_cast",colony.nativeCast().toString());observation.put("paid_fatigue",receipt.paidAmount());
             observation.put("payment_tick",payment.tick());observation.put("outcome_tick",colony.tick());
             observation.put("poison_present_when_observed",((LivingEntity)target).hasEffect(net.minecraft.world.effect.MobEffects.POISON));
-            observation.put("partial_earned",false);observation.put("complete_earned",false);
+            observation.put("partial_earned",trialStage()==Stage.COMPLETE);observation.put("complete_earned",false);
             com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_COLONY_PROVEN {}",
                     new GsonBuilder().create().toJson(observation));
         }

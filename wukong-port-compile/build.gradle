@@ -102,6 +102,9 @@ tasks.register('prepareClientSmokeEnvironment') {
         def directory = layout.buildDirectory.dir('client-test-world').get().asFile
         delete directory
         directory.mkdirs()
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        earlyDisplayConfig.setText('earlyWindowControl = false\n', 'UTF-8')
         new File(directory,'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
     }
 }

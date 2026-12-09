@@ -3,6 +3,7 @@
 name: Isolated Routing SLR native failure observation
 
 on:
+  workflow_dispatch:
   push:
     branches: ['routing/slr-failure-observation-20261209']
 
@@ -182,7 +183,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [auras]
+        profile: [auras, both]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

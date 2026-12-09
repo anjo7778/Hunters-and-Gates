@@ -34,6 +34,7 @@ final class JudgmentAuthorityClientProbe {
     private static final int JUDGMENT_CHARGE = 29, JUDGMENT_DURATION = 7;
     private static final int INHERITED_MANA_PAUSE_LIMIT = 12_000, NATIVE_WAIT_STEP = 200;
     private final Map<String,Source> sources = new ConcurrentHashMap<>();
+    private FamilyRenderAudit.IsolatedScope renderScope;
     private JudgmentAuthorityClientFixture fixture;
     private volatile Map<String,Object> qualification = Map.of();
     private Husk target;
@@ -77,6 +78,9 @@ final class JudgmentAuthorityClientProbe {
             host.check(SansQualification.trueAuthority(p) && !SansQualification.godQualified(p),
                     "The separate synthetic client prerequisite passes the real COMPLETE gate and leaves God unavailable");
         });
+        host.action("isolate separately qualified Authority render observations", () ->
+                probe.renderScope=FamilyRenderAudit.isolate(Set.of("sans_final_judgment","sans_absolute_dominion",
+                        "sans_authority","gaster_blaster","sans_infinite_corridor")));
         probe.menu(host.related(ability("sans_authority")));
         probe.finalJudgment(host.related(ability("sans_final_judgment")));
         probe.dominion(host.related(ability("sans_absolute_dominion")));
@@ -88,6 +92,14 @@ final class JudgmentAuthorityClientProbe {
             host.check(!SansQualification.trueAuthority(p) && !SansQualification.godQualified(p),
                     "The actual original native job and trial attachment are restored after the separately labeled client fixture");
         });
+        host.await("original qualified Authority sources leave the actual client", () -> {
+            var level=Minecraft.getInstance().level;
+            return level!=null&&probe.sources.values().stream().noneMatch(source->{
+                var entity=level.getEntity(source.entityId);
+                return entity!=null&&entity.getUUID().equals(source.uuid);
+            });
+        });
+        host.action("restore ordinary gallery render observations", () -> probe.renderScope.close());
     }
 
     private void menu(Host host) {

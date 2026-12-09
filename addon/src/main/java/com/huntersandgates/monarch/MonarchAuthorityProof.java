@@ -457,6 +457,18 @@ public final class MonarchAuthorityProof {
             if(pending.castReference()>=0&&pending.sameCast())continue;
             sequence.add(pending.ability());
         }
+        // A thirty-second lesson is not a promise that an NPC can regenerate
+        // a whole next spell while defending itself. Fund one following paid
+        // action, including across observations from the same existing source.
+        // Do not reserve the entire four-action long chain up front.
+        if(solo(attempt)&&preferred.isPresent()&&sequence.size()==1){
+            for(int i=observed+1;i<goals.size();i++){
+                var pending=goals.get(i);
+                if(pending.incoming()||pending.maximumGap()>600)break;
+                if(pending.castReference()>=0&&pending.sameCast())continue;
+                sequence.add(pending.ability());followUp=Optional.of(pending.ability());break;
+            }
+        }
         var reserved=sequence.isEmpty()?Optional.<String>empty():Optional.of(sequence.getFirst());
         return new NpcCastPlan(preferred, retained, future, targetRule, followUp, reserved,sequence);
     }

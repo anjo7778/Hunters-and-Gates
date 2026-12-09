@@ -57,10 +57,23 @@ class MonarchSoloProofTest {
         assertFalse(MonarchAuthorityProof.qualifyingFacts(current).isEmpty());
         var originalHeader=MonarchAuthorityProof.headerFact(current);
         var plan=MonarchAuthorityProof.npcCastPlan(copy(current,Map.of(originalHeader.event(),originalHeader)));
-        assertEquals(List.of(MonarchTechniques.CREATION_CONSTRUCT),plan.sequenceAbilities());
-        assertTrue(plan.allowsPreferredCast(20,21,0),"A real prior guard must not deadlock a long recoverable sequence");
+        assertEquals(List.of(MonarchTechniques.CREATION_CONSTRUCT,MonarchTechniques.CREATION_WORKSHOP),plan.sequenceAbilities());
+        assertTrue(plan.allowsPreferredCast(20,21,21),"One following paid action remains fundable without reserving the whole four-action chain");
         assertFalse(plan.allowsOptionalCast(MonarchTechniques.CREATION_WORKSHOP,false));
         assertFalse(plan.allowsOptionalCast(MonarchTechniques.CREATION_MANIFESTATION,false));
+    }
+    @Test void judgmentResponseLeavesCapacityForItsGuardAcrossTheSamePaidHealingSource(){
+        for(var stage:List.of(Stage.PARTIAL,Stage.COMPLETE)){
+            var journal=complete("judgment",stage,PowerHolder.nativeHunter(UUID.randomUUID()));
+            var header=MonarchAuthorityProof.headerFact(journal);var prefix=new LinkedHashMap<UUID,Fact>();prefix.put(header.event(),header);
+            var incoming=journal.facts().values().stream().filter(f->f.objective().endsWith("/native_harm")).findFirst().orElseThrow();prefix.put(incoming.event(),incoming);
+            var current=copy(journal,prefix);var original=Map.copyOf(current.facts());var plan=MonarchAuthorityProof.npcCastPlan(current);
+            assertEquals(List.of(MonarchTechniques.JUDGMENT_DOMAIN,MonarchTechniques.JUDGMENT_MANIFESTATION),plan.sequenceAbilities());
+            assertFalse(plan.allowsPreferredCast(71,21,25),"The observed 71-fatigue Verdict payment would strand its following guard");
+            assertTrue(plan.allowsPreferredCast(54,21,25));
+            assertFalse(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_MANIFESTATION,false),"Budgeting cannot cast the future guard early");
+            assertEquals(original,current.facts(),"An advisory resource plan creates no proof or payment");
+        }
     }
     @Test void waitingForRealSoloHarmReservesTheResponseWithoutCastingItEarly(){
         var journal=complete("judgment",Stage.PARTIAL,PowerHolder.nativeHunter(UUID.randomUUID()));

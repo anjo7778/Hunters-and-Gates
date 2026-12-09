@@ -202,6 +202,13 @@ public final class NativeSocietyMonarchSoloGameTests {
             var characterId=java.util.UUID.nameUUIDFromBytes(("huntersgates:solo_fixture:"+monarch+":"+completeJourney+(scenario.isEmpty()?"":":"+scenario)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
             fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId(family).orElseThrow(),"S",role,characterId);actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
             try{
+                // An explicit earlier frontline build, not a forced movement
+                // intent or successful combat roll. Production NPC personalities
+                // remain individual; every decision and defensive reaction here
+                // still belongs to the original native combat owner.
+                profile().combatPersonality="AGGRESSIVE";
+                profile().combatStrategy=role.equals("Tanker")?"ANCHOR":"PRESSURE";
+                com.nexshey.huntersociety.combat.HunterCombatAIManager.applyProfile(actor,profile());
                 NativeSocietyMonarchFixtures.qualify(helper,actor,monarch);prepareEarlierKit();actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
                 helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);
                 MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.target.discard();actor.setTarget(null);fixture.allowNativeDecisions();
@@ -214,6 +221,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                         .allMatch(slot->com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(actor.getItemBySlot(slot))),
                         "The actual original owned armor survives the canonical body dimension transfer");
                 started=helper.getTick();observePayments();
+                com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PREPARED_BUILD holder={} role={} personality={} strategy={}",
+                        holder.key(),role,profile().combatPersonality,profile().combatStrategy);
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_BEGIN holder={} body={} health={}/{} nativePower={}",holder.key(),body,actor.getHealth(),actor.getMaxHealth(),NativePowerStorage.state(actor));
             }catch(Throwable failure){close();throw failure;}
         }

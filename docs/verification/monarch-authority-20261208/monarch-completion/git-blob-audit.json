@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "scope": "committed_git_blobs_of_retained_originals",
+  "audited_git_commit": "20f649dbabc03b715806d8b854e024667ac7b2c0",
+  "original_files": 3385,
+  "original_bytes": 223476473,
+  "stored_bytes": 45701533,
+  "original_and_stored_sha256_verified": true
+}

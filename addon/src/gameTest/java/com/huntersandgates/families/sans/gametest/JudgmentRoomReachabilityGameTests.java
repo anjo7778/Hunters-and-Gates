@@ -88,6 +88,7 @@ public final class JudgmentRoomReachabilityGameTests {
         final Map<Integer,Long> colossusPhaseAt=new LinkedHashMap<>();
         final Deque<String> colossusTrace=new ArrayDeque<>();
         final Deque<String> soulMeleeTrace=new ArrayDeque<>();
+        final Deque<String> soulCastTrace=new ArrayDeque<>();
         int soulIncomingObservations;
         String lastSoulIncoming="none";
         final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
@@ -148,7 +149,7 @@ public final class JudgmentRoomReachabilityGameTests {
             int deadline=(advanced?new int[]{1800,1600,1400,1200,2400,2600,4000}:new int[]{1800,1000,3000,700,1000,1800})[checkpoint];
             h.runAfterDelay(deadline-10,()->{if(!closed){String report=JudgmentHallTestAccess.status(p)
                     +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness()
-                    +(room()==4?"; original Soul melee="+soulMeleeTrace:"");
+                    +(room()==4?"; original Soul melee="+soulMeleeTrace+"; original Soul casts="+soulCastTrace:"");
                 close();h.fail("Native room did not complete within its bounded fixture: "+report);}});
         });}
         JudgmentSessionTestAccess session(){return (JudgmentSessionTestAccess)JudgmentHallTestAccess.sessions().get(f.player.getServer());}
@@ -520,7 +521,13 @@ public final class JudgmentRoomReachabilityGameTests {
         void cast(String id,Mob target,boolean feet){
             var p=f.player;if(target!=null){p.lookAt(EntityAnchorArgument.Anchor.EYES,feet?target.position():target.getEyePosition());p.setYHeadRot(p.getYRot());}
             double before=HunterMana.current(p);Vec3 beforePosition=p.position();String admission=castReadiness(id);
+            String soulBefore=room()==4?soulCastFacts():"";
             boolean handled=HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(id).name());
+            if(room()==4){
+                soulCastTrace.addLast("+"+(p.level().getGameTime()-started)+": target="+(target==null?"none":target.getUUID())
+                        +", mana="+before+"->"+HunterMana.current(p)+", before={"+soulBefore+"}, after={"+soulCastFacts()+"}");
+                while(soulCastTrace.size()>12)soulCastTrace.removeFirst();
+            }
             h.assertTrue(handled&&HunterMana.current(p)<before,
                     "Actual native paid room technique "+id+"; "+JudgmentHallTestAccess.status(p)
                             +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission);castAt=p.level().getGameTime();
@@ -529,6 +536,14 @@ public final class JudgmentRoomReachabilityGameTests {
                 traceSpace("paid shortcut "+spacePaidCasts+" from "+beforePosition+" to "+p.position()
                         +", mana="+before+"->"+HunterMana.current(p)+", "+JudgmentHallTestAccess.status(p));
             }
+        }
+        String soulCastFacts(){
+            var s=session();if(s==null)return "no session";
+            return "paid="+s.soulTargets()+", channel="+s.channelTarget()+", player="+f.player.position()+", bodies="
+                    +s.enemies().values().stream().sorted(Comparator.comparing(m->m.getUUID().toString()))
+                    .map(m->m.getUUID()+":hp="+m.getHealth()+",hurt="+m.invulnerableTime+",ticks="+m.tickCount
+                            +",pos="+m.position()+",nativeTarget="+NativeHunterAccess.isValidTarget(f.player,m)
+                            +",loadedSight="+PowerCombat.hasLoadedLineOfSight(f.player,m)).toList();
         }
         void attack(List<Mob> mobs,long now){
             if(mobs.isEmpty()||now-attackAt<12)return;attackAt=now;

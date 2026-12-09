@@ -103,6 +103,53 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         h.succeed();
     }
 
+    /** Explicit native forestry admission, not proof of natural tree growth
+     * or a completed regional freight journey. Existing owner and stock
+     * checks must still reject blocked and foreign construction. */
+    @GameTest(template="empty",batch="huntersgates_construction_timber_controls",timeoutTicks=300)
+    public static void constructionTimberRetainsHardwareReserveAndRejectsStaleDemand(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var stock=f.donorStock;var root=MunicipalTimberYard.root(f.donor);
+            stock.setItem(0,new ItemStack(Items.IRON_AXE));
+            stock.setItem(1,new ItemStack(Items.OAK_LOG,4));
+            stock.setItem(2,new ItemStack(Items.OAK_SAPLING));
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            var demand=method("MunicipalTimberSupply","constructionDemand",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.class,InfrastructurePlan.Facility.class);
+            var task=method("MunicipalTimberSupply","constructionTask",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,BarrelBlockEntity.class,demandType());
+            var offer=method("MunicipalTimberSupply","constructionOffer",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class);
+            var original=demand.invoke(null,f.level,f.state,f.plan,f.donor);
+            h.assertTrue(original!=null&&task.invoke(null,f.level,f.state,f.donor,stock,original)!=null
+                            &&f.state.repairs().isEmpty(),
+                    "A genuine funded current wood recipe admits the original regional forestry plot");
+            long money=f.state.totalGold(),escrow=f.project(0).escrow();
+            int cursor=f.project(0).cursor();
+            h.assertTrue((Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),4)==0,
+                    "Construction cannot freight the original four-log hardware reserve");
+            stock.setItem(1,new ItemStack(Items.OAK_LOG,20));
+            h.assertTrue(task.invoke(null,f.level,f.state,f.donor,stock,original)==null
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),16)==16
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(1,FacilityKind.WORKSHOP),stock.getItem(1),16)==0,
+                    "Existing real surplus stops harvest and cannot inherit a foreign workshop's freight authority");
+            // Declared depletion models an already consumed reserve surplus,
+            // not a physical shipment; it cannot grant a parcel or money.
+            stock.setItem(1,new ItemStack(Items.OAK_LOG,4));
+            h.assertTrue(task.invoke(null,f.level,f.state,f.donor,stock,original)!=null,
+                    "A continuing real shortage can request another native harvest after surplus depletion");
+            var next=DevelopmentBlueprint.steps(f.site(0,FacilityKind.SHOP)).get(cursor).position();
+            f.level.setBlock(next,Blocks.DIAMOND_BLOCK.defaultBlockState(),18);
+            h.assertTrue(demand.invoke(null,f.level,f.state,f.plan,f.donor)==null
+                            &&f.level.getBlockState(root).is(Blocks.OAK_LOG)&&count(stock,Items.OAK_LOG)==4
+                            &&stock.getItem(0).getDamageValue()==0&&f.project(0).cursor()==cursor
+                            &&f.project(0).escrow()==escrow&&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "Foreign obstruction invalidates the current forestry demand without harvest, money or material grants");
+            f.level.setBlock(next,Blocks.AIR.defaultBlockState(),18);
+        }
+        h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
@@ -181,7 +228,8 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         final CityLifeState state;final InfrastructurePlan plan;final InfrastructurePlan.Facility donor;
         final BarrelBlockEntity donorStock;final Civilian clerk;final boolean mobGriefing;
         Villager body;boolean closed;
-        Fixture(GameTestHelper h)throws Exception{
+        Fixture(GameTestHelper h)throws Exception{this(h,false);}
+        Fixture(GameTestHelper h,boolean forestry)throws Exception{
             this.h=h;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             mobGriefing=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             try{
@@ -198,7 +246,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     facilities.add(facility(city,FacilityKind.APARTMENT,dx+208,z,InfrastructurePlan.TEMPLATE_POLICY));
                     facilities.add(facility(city,FacilityKind.HOUSE,dx+64,z+48,policy));
                 }
-                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY);facilities.add(donor);
+                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,forestry?InfrastructurePlan.REGIONAL_FORESTRY_TEMPLATE_POLICY:InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY);facilities.add(donor);
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
                 plan=((InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of())).withConstructionWorkshops();
                 var saved=InfrastructureSavedData.create(plan);original.active.put(level,saved);h.assertTrue(state.bind(plan.fingerprint()),"Original Society state binds the explicit finite native plan");
@@ -219,7 +267,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     h.assertTrue(paid==16,"Real purchases create the existing city's funded current demand");
                 }
                 CityDevelopment.advance(level,state,3);
-                for(int city=0;city<2;city++){declareBefore(city,Items.SMOOTH_STONE_SLAB);stock(city).setItem(0,new ItemStack(Items.COAL));}
+                for(int city=0;city<2;city++){declareBefore(city,forestry?Items.BARREL:Items.SMOOTH_STONE_SLAB);stock(city).setItem(0,new ItemStack(Items.COAL));}
                 donorStock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(donor));
                 h.assertTrue(donorStock!=null&&donorStock.isEmpty()&&MunicipalRegionalStoneYard.cells(donor).size()==16,
                         "The original regional donor owns an initially empty native locker and only its sixteen existing source cells");

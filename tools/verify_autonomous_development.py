@@ -55,6 +55,7 @@ GROWTH_NATIVE = (
     "nativehunterroadtransferkeepsitsoriginalprofilejourneybodyandcarrieditems",
     "fundedconstructionminesoriginalstonewithnativeattendanceandcustody",
     "constructionstonepreservesrecoveryreserveandrejectschangedorforeigndemand",
+    "constructiontimberretainshardwarereserveandrejectsstaledemand",
 )
 GROWTH_JOURNEY = (
     "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
@@ -68,6 +69,15 @@ NATIVE_GROUPS = {
     "growth_journey": GROWTH_JOURNEY,
 }
 JVM_REQUIRED = {
+    "MunicipalConstructionTimberPolicyTest": (
+        "ongoingDemandCanHarvestAgainAfterEachActualShipment",
+        "demandAndRealStockBoundEveryOffer",
+    ),
+    "MunicipalFreightDispatchOrderTest": (
+        "continuouslyEligibleDestinationsRotateAcrossSaveReload",
+        "blockedDestinationsAreSkippedAndOnlyOneBookingCanSucceed",
+        "absentCursorPreservesLegacySaveAndInvalidValuesAreRejected",
+    ),
     "CityDevelopmentSitesStateTest": (
         "independentCitiesRetainBothEscrowsWorkersAndOriginalResidentsAcrossReload",
         "oneHeldOriginDoesNotPreventAnotherCitySettlingAndOccupyingItsOwnDeed",

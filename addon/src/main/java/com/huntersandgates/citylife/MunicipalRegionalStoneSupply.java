@@ -65,7 +65,7 @@ final class MunicipalRegionalStoneSupply {
     }
     /** Existing recovery and its incoming material keep priority even when
      * a completed recipe or a particular employee is not available yet. */
-    private static InfrastructurePlan.Facility constructionSource(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
+    static InfrastructurePlan.Facility constructionSource(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()
                 ||level!=level.getServer().overworld()||!MunicipalPowerService.bound(state,plan))return null;
         var source=plan.repairSupplier().orElse(null);
@@ -81,12 +81,19 @@ final class MunicipalRegionalStoneSupply {
      * items and another city's source never activate this finite reserve. */
     static ConstructionDemand constructionDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
                                                   InfrastructurePlan.Facility donor){
+        if(donor==null||!donor.regionalExtraction())return null;
+        return constructionProjectDemand(level,state,plan,donor,"minecraft:cobblestone");
+    }
+    /** Shared exact funded-project demand; callers retain their individual
+     * original resource policy and native stock custody. */
+    static ConstructionDemand constructionProjectDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+                                                         InfrastructurePlan.Facility donor,String material){
         var source=constructionSource(level,state,plan);
-        if(source==null||donor==null||!donor.regionalExtraction()
-                ||!plan.regionalRecoveryDonors().contains(donor)||!plan.municipalFreightOrigin(donor,source))return null;
+        if(source==null||donor==null||!plan.regionalRecoveryDonors().contains(donor)
+                ||!plan.municipalFreightOrigin(donor,source))return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);if(barrel==null)return null;
         int requested=CityConstructionSupply.requests(level,state,source).stream()
-                .filter(r->r.item().equals("minecraft:cobblestone")).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
+                .filter(r->r.item().equals(material)).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
         if(requested<1)return null;
         var stock=MunicipalRawSupply.snapshot(barrel);
         for(var project:state.developments()){
@@ -97,7 +104,7 @@ final class MunicipalRegionalStoneSupply {
                     ||!java.util.Objects.equals(project.reservationFingerprint,
                         plan.growthReservation(target.id()).map(InfrastructurePlan.GrowthReservation::fingerprint).orElse(null)))continue;
             String product=MunicipalRepairProduction.developmentProduct(level,state,project);if(product==null)continue;
-            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault("minecraft:cobblestone",0);
+            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault(material,0);
             if(missing>0)return new ConstructionDemand(project,source.id(),project.openedCycle,project.cursor,
                     project.repairIndex,product,Math.min(requested,missing));
         }

@@ -3363,6 +3363,7 @@ public final class RenderedClientSmoke {
         waitFor("personal Monarch settings snapshot loaded",()->mc.screen instanceof PowerSettingsScreen screen&&!screen.pending());
         action("show personal identity controls",()->{clickWidget("NPC mastery");settingsRuleList().setScrollAmount(0);});
         waitFor("personal identity reveal control visible",()->revealSettingsWidget("Reveal"));
+        waitTicks("let native awakening toasts clear the identity controls",240);
         screenCapture("monarch_identity_controls");
         action("reveal earned identity through the actual client button",()->clickWidget("Reveal"));
         serverAwait("actual reveal command updates private server data",p->com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,

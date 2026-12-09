@@ -55,6 +55,28 @@ public final class NativeSocietyMonarchSoloGameTests {
             });
         }catch(Throwable failure){probe.close();throw failure;}
     }
+    @GameTest(template="empty",batch="monarch_solo_actual_death",timeoutTicks=100)
+    public static void actualCandidateDeathClosesItsPersonalReservationWithoutAwardOrReplacement(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"creation",false);
+        try{
+            var instance=MonarchSoloTrials.instance(probe.actor);
+            probe.actor.hurt(probe.actor.damageSources().genericKill(),Float.MAX_VALUE);
+            helper.assertTrue(probe.actor.isDeadOrDying(),"The original disposable candidate actually dies through native damage");
+            helper.runAfterDelay(10,()->{
+                try{
+                    var visit=MonarchSoloTrialSavedData.get(probe.server).state().visits().get(instance);
+                    var profile=com.nexshey.huntersociety.data.HunterSocietySavedData.get(probe.server.overworld()).getHunterProfile(probe.holder.id());
+                    helper.assertTrue(visit.status()==MonarchSoloTrialState.Status.CLOSED&&!visit.victory()
+                            &&profile!=null&&!NativeSocietyMonarchAccess.soloHeld(profile),"Actual death closes and releases only the original reservation");
+                    helper.assertTrue(PowerPolicyServer.authorityLedger(probe.server).progress(probe.holder,"creation").orElseThrow().stage()==AuthorityLedger.Stage.ATTUNED,
+                            "Actual death cannot turn unfinished paid actions into an Authority award");
+                    for(var level:probe.server.getAllLevels())helper.assertTrue(!(level.getEntity(probe.body) instanceof HunterEntity body)||!body.isAlive(),
+                            "The private trial does not replace or revive the dead character at home");
+                    probe.close();helper.succeed();
+                }catch(Throwable failure){probe.close();throw failure instanceof RuntimeException r?r:new IllegalStateException(failure);}
+            });
+        }catch(Throwable failure){probe.close();throw failure;}
+    }
     @GameTest(template="empty",batch="monarch_solo_paid_plague",timeoutTicks=3600)
     public static void plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance(GameTestHelper helper){
         var probe=new SoloProbe(helper,"plague",false);

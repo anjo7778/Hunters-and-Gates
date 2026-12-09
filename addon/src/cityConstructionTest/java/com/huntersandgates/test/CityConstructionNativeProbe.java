@@ -37,7 +37,7 @@ public final class CityConstructionNativeProbe {
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
     private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
-    private static long began;private static int cursor,waiting;private static boolean started,finished;
+    private static long began;private static Map<String,Object> startupObservation=Map.of();private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void begin(LevelEvent.Load event){
@@ -46,6 +46,10 @@ public final class CityConstructionNativeProbe {
     @SubscribeEvent public static void start(ServerStartedEvent event){
         if(!Boolean.getBoolean("huntersgates.cityConstructionNative"))return;
         level=event.getServer().overworld();
+        startupObservation=Map.of(
+                "jvm_uptime_at_server_started_ms",java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime(),
+                "level_load_to_server_started_ms",(System.nanoTime()-began)/1_000_000,
+                "loaded_chunks_at_server_started",level.getChunkSource().getLoadedChunksCount());
         try{
             require(Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"Only the marked isolated native fixture is admitted");
             require(ModernWorldServer.enabled(level)&&WorldCityServer.usesNativeProvider(level),"The original HG activation transaction did not enable the selected native construction profile");
@@ -183,6 +187,7 @@ public final class CityConstructionNativeProbe {
         var trafficFailure=failure!=null&&trafficTrial!=null?trafficTrial.diagnostics():Map.<String,Object>of();
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
         var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        data.put("startup_observation",startupObservation);
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);

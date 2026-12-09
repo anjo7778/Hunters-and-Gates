@@ -257,6 +257,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean returnInjured,returnRecoveryChecked,originalFrameHeldUntilRecovery;
         ItemStack usedBearer,prerequisiteFrame;
         int custodyDiagnosticSnapshots,custodyLoggedMilestone=-1,custodyScopedPortalCount=-1;
+        int entrantNativeJumpInputs;
         long custodyDiagnosticStarted=-1,custodyObservedTick=-1,custodyPortalQueryTick=-1,custodyNavigationObservedTick=-1;
         String custodyWait="not_observed",custodyLoggedWait="",custodyNavigationWait="not_observed";
         ItemEntity custodyObservedDrop;
@@ -2272,6 +2273,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
                     ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
                 entrantCombatObservation.waiting("native_attack_geometry_not_ready");return;
+            }
+            // Supply ordinary supported jump input during the entrant's existing
+            // public-party assistance. Native gravity and Player.attack alone
+            // decide whether any later fully charged hit is a critical hit.
+            // No fall distance, ground flag, damage attribute or cooldown is set.
+            if(hunter.player.onGround()&&!hunter.player.isInWaterOrBubble()&&!hunter.player.onClimbable()
+                    &&clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(0,2,0),drop)){
+                hunter.player.jumpFromGround();
+                if(++entrantNativeJumpInputs<=8)LogUtils.getLogger().info(
+                    "HG_NPC_ENTRANT_NATIVE_JUMP input={} game_time={} position={} native_velocity={}",
+                    entrantNativeJumpInputs,now,hunter.player.position(),hunter.player.getDeltaMovement());
             }
             // The native charge remains authoritative; the former extra 20-tick
             // fixture throttle was not a donor combat admission requirement.

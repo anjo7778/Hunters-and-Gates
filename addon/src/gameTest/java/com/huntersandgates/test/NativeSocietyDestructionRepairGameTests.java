@@ -350,11 +350,20 @@ public final class NativeSocietyDestructionRepairGameTests {
         }
         private Map<String,Object> repairBlocker(Entity body,CompoundTag tag){
             var target=body instanceof Mob mob?mob.getTarget():null;var chunk=body.chunkPosition();
-            return Map.of("uuid",body.getUUID().toString(),"category",body.getType().getCategory().name(),
+            var facts=new LinkedHashMap<String,Object>(Map.of("uuid",body.getUUID().toString(),"category",body.getType().getCategory().name(),
                     "position",List.of(body.getX(),body.getY(),body.getZ()),"alive",body.isAlive(),"removed",body.isRemoved(),
                     "target",target==null?"none":target.getUUID().toString(),
                     "gate_incident",tag!=null&&tag.hasUUID("hs_gate_break_id")?tag.getUUID("hs_gate_break_id").toString():"none",
-                    "chunk_loaded",level.getChunkSource().getChunkNow(chunk.x,chunk.z)!=null,"public_same_body",level.getEntity(body.getUUID())==body);
+                    "chunk_loaded",level.getChunkSource().getChunkNow(chunk.x,chunk.z)!=null,"public_same_body",level.getEntity(body.getUUID())==body));
+            facts.put("known_idle_exemption",DestructionCityBridge.idleKnownHunter(body));
+            if(body instanceof net.solocraft.entity.HunterEntity hunterBody){
+                var owner=com.huntersandgates.society.SocietyServices.publishedNativeOwner(server).orElse(null);
+                var profile=owner==null?null:com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(owner,hunterBody);
+                facts.put("native_owner_published",owner!=null);facts.put("native_profile_found",profile!=null);
+                if(profile!=null){facts.put("native_profile_id",profile.hunterId.toString());facts.put("native_status",profile.status.name());
+                    facts.put("native_presence",String.valueOf(profile.presenceEntityId));facts.put("native_operationally_idle",profile.isOperationallyIdle());}
+            }
+            return facts;
         }
         @Override public void close(){
             if(closed)return;closed=true;

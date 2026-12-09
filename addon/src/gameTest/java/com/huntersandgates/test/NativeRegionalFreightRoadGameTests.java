@@ -225,6 +225,17 @@ public final class NativeRegionalFreightRoadGameTests {
                 }
             }
             if(lot.status!=CommerceState.LotStatus.STORED)return;
+            var endpoint=new LinkedHashMap<String,Object>();endpoint.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");
+            endpoint.put("stock_country",lot.stockCountry);endpoint.put("freight_cleared",lot.roadFreight==null);endpoint.put("whole_owner_roundtrip",roundTrip);
+            endpoint.put("stress",stress);endpoint.put("stress_phase",stressPhase);endpoint.put("samples",samples);endpoint.put("walked",walked);endpoint.put("path_distance",path.distance());
+            endpoint.put("item_matches",ItemStack.matches(exact,ItemStack.parseOptional(level.registryAccess(),lot.stack)));
+            endpoint.put("original_item",exact.save(level.registryAccess()).toString());endpoint.put("stored_item",lot.stack);
+            endpoint.put("original_gold",originalGold);endpoint.put("fare",fare);endpoint.put("buyer_gold",buyer.marketGold);
+            var nativeBuyer=owner.data.getHunterProfile(buyer.hunterId);endpoint.put("same_native_buyer",nativeBuyer==buyer);
+            endpoint.put("canonical_gold",nativeBuyer==null?-1:nativeBuyer.marketGold);
+            endpoint.put("parcel_status",services.cityLife().parcel(parcelId).status().name());
+            Files.writeString(level.getServer().getWorldPath(LevelResource.ROOT).resolve(stress?"city-regional-freight-native-resume-endpoint.json":"city-regional-freight-native-endpoint.json"),
+                    new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(endpoint));
             h.assertTrue(lot.stockCountry==1&&lot.roadFreight==null&&roundTrip&&(!stress||stressPhase==6)&&samples>20&&walked>path.distance()*.75
                     &&ItemStack.matches(exact,ItemStack.parseOptional(level.registryAccess(),lot.stack))&&buyer.marketGold==originalGold-fare
                     &&services.cityLife().parcel(parcelId).status()==CityLifeState.ParcelStatus.CLAIMED,

@@ -323,7 +323,7 @@ final class MonarchAuthorityProofTest {
         }
     }
 
-    @Test void fatigueReservationEndsWithThePlanAndDoesNotInventANewPaymentForPassiveGoals() {
+    @Test void fatigueReservationEndsWithInactivePlansAndFundsOnlyFuturePaymentsAcrossSameSourceGoals() {
         var full = objectives(NPC, "plague", Stage.PARTIAL, random(), 100);
         var abandoned = new Attempt(full.id(), full.holder(), full.monarch(), full.stage(), full.fragment(),
                 full.startedAt(), full.facts(), AttemptStatus.ABANDONED, 300, Set.of(), null);
@@ -339,11 +339,19 @@ final class MonarchAuthorityProofTest {
                 MonarchAuthorityProof.npcCastPlan(full), MonarchAuthorityProof.npcCastPlan(abandoned),
                 MonarchAuthorityProof.npcCastPlan(invalid),
                 MonarchAuthorityProof.npcCastPlan(header(NPC, "judgment", Stage.PARTIAL, random(), 100)),
-                MonarchAuthorityProof.npcCastPlan(sameSource))) {
+                MonarchAuthorityProof.npcCastPlan(destruction))) {
             assertTrue(plan.preferredAbility().isEmpty());
             assertTrue(plan.allowsOptionalCast("unrelated_native_custom_ability", false, 84, 12, 21),
-                    "An inactive, incoming or same-source goal creates no new paid-action reserve");
+                    "An inactive or incoming goal creates no new paid-action reserve");
         }
+        var waiting=MonarchAuthorityProof.npcCastPlan(sameSource);
+        assertTrue(waiting.preferredAbility().isEmpty(),"The paid breath's sweep cannot request another breath payment");
+        assertEquals(List.of(MonarchTechniques.DESTRUCTION_MANIFESTATION),waiting.sequenceAbilities());
+        assertFalse(waiting.allowsOptionalCast("unrelated_native_custom_ability",false,84,12,21),
+                "The later independently paid transformation still needs its actual capacity");
+        assertFalse(waiting.allowsOptionalCast(MonarchTechniques.DESTRUCTION_MANIFESTATION,false),
+                "The later transformation cannot cast before the original breath sweep is observed");
+        assertTrue(waiting.allowsOptionalCast("emergency_guard",true));
     }
 
     @Test void nativeOffensiveSpendingPreservesTheNextPaidTrialActionAtExactBoundaries() {

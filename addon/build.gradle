@@ -469,9 +469,14 @@ sourceSets {
             // The destruction-road probe shares the genuine transport fixture.
             java.exclude '**/NativeSocietyDestructionRoadGameTests.java'
         }
-        // Regional recovery owns an actual Automobility body and original Society records.
-        // Its holder must remain in the combined runtime, not an optional-absence profile.
-        if (!transportRuntime || withoutSociety) java.exclude '**/NativeRegionalRecoveryGameTests.java'
+        // Regional vehicle checkpoint and recovery own actual Automobility bodies
+        // and original Society records. Receiver uses the original Society fixture.
+        // Keep the courier control independent of both optional runtimes.
+        if (!transportRuntime || withoutSociety) {
+            java.exclude '**/NativeRegionalRecoveryGameTests.java'
+            java.exclude '**/NativeRegionalVehicleCheckpointGameTests.java'
+        }
+        if (withoutSociety) java.exclude '**/NativeRegionalReceiverGameTests.java'
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'

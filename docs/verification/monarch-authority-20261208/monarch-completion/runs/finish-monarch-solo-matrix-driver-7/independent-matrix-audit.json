@@ -1,0 +1,234 @@
+{
+  "status": "pass",
+  "scope": "nine_actual_saved_solo_campaigns_and_observed_native_debits",
+  "source_commit": "9fdca728e409fde6de86d91356f54c61d7526f61",
+  "campaigns": [
+    {
+      "monarch": "creation",
+      "holder": "NATIVE_HUNTER:2ec9263d-aa27-35c1-9da4-aae313b6a383",
+      "original_fragment": "29593253-1da7-4d91-80f0-e140385f89f5",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "0fe26636-3b0d-4d19-ae1c-397594352f69",
+          "instance": "1b802b78-5a39-404b-8407-b78f80f7ba71",
+          "body": "0bec3beb-e1e6-4690-b939-07edacba493a",
+          "session": "0766fc14-a233-4ab9-af50-0d79321cb7e0",
+          "paid_casts": 2,
+          "elapsed": 1609
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "6268526f-e803-480a-a04e-910eb15e71cd",
+          "instance": "52c0085e-940e-4dec-9ae6-f6c30e3e37ca",
+          "body": "0bec3beb-e1e6-4690-b939-07edacba493a",
+          "session": "690d0365-5821-4a85-89b0-f1b1bc116778",
+          "paid_casts": 4,
+          "elapsed": 1887
+        }
+      ]
+    },
+    {
+      "monarch": "destruction",
+      "holder": "NATIVE_HUNTER:f943bc88-0f5c-3ba1-a1eb-4263a4f5fc3e",
+      "original_fragment": "2da21c04-4ccb-4d30-94e5-8c57b5ea31cf",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "99a07026-ac4d-4f1d-95f1-3ebea06b13b7",
+          "instance": "ba6c53a1-0b78-4def-9981-d415e5bc0f1f",
+          "body": "4119a6bd-ca73-4f1b-953c-371f667567c3",
+          "session": "9570d821-f41d-4087-bd23-b5d4f14d1c19",
+          "paid_casts": 2,
+          "elapsed": 611
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "68ee524e-93cd-4cc9-b623-a303b6a30be5",
+          "instance": "5b8f651b-2ecb-4e41-938f-fb3aa9575c5f",
+          "body": "4119a6bd-ca73-4f1b-953c-371f667567c3",
+          "session": "af53f4a2-8cb3-461c-9dc4-c66eb6903bb4",
+          "paid_casts": 3,
+          "elapsed": 1204
+        }
+      ]
+    },
+    {
+      "monarch": "evolution",
+      "holder": "NATIVE_HUNTER:b803f8bc-e473-3818-93f2-e3f6d9fbcb88",
+      "original_fragment": "0d7b2433-c24d-4eb3-bd19-22cbb361f9e2",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "9f8152ad-5a41-4101-90c6-3e0c208a1e8c",
+          "instance": "42699522-5cc0-4990-8ad3-41d94afa900f",
+          "body": "76d1cf49-17a2-47af-9614-12f6cc78d05e",
+          "session": "0ec2925e-003e-4914-8c48-a95a5b68a981",
+          "paid_casts": 2,
+          "elapsed": 858
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "5f46e36d-de32-4fcb-857a-1d98a83d89ba",
+          "instance": "0c2f7083-8b89-4871-95f4-c1e31c6bac0f",
+          "body": "76d1cf49-17a2-47af-9614-12f6cc78d05e",
+          "session": "91953e08-2795-46cf-95d6-12ebf098f927",
+          "paid_casts": 4,
+          "elapsed": 1920
+        }
+      ]
+    },
+    {
+      "monarch": "frost",
+      "holder": "NATIVE_HUNTER:0463fac2-ebf9-342c-9a03-2d57254d79a7",
+      "original_fragment": "2f3f6adf-8520-427c-9da5-1dcdf441dc2e",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "8f33f133-f9bb-4096-8f04-f80eeddaacb2",
+          "instance": "20f3f439-3788-471a-9737-9687474c5c72",
+          "body": "3a2e9e05-21ad-4229-bdbb-750e1a4bcc92",
+          "session": "73c95237-3d64-4a3f-96fd-4990f9842ff3",
+          "paid_casts": 3,
+          "elapsed": 1640
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "c705dca8-f774-4d5a-8739-83126a47cad7",
+          "instance": "f8b7f999-5b09-4521-8a48-3c9b8f87437f",
+          "body": "3a2e9e05-21ad-4229-bdbb-750e1a4bcc92",
+          "session": "7f3ebceb-9509-47a9-8ca5-aa11d8b43158",
+          "paid_casts": 3,
+          "elapsed": 2213
+        }
+      ]
+    },
+    {
+      "monarch": "iron_body",
+      "holder": "NATIVE_HUNTER:622b9ec0-7acf-3578-8d49-a9495e802a70",
+      "original_fragment": "ae878a4d-c442-4aab-9ec4-32f32897e3b6",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "9bc63b43-f49e-4440-9e4b-e4d79286dcd1",
+          "instance": "68bab5db-ad36-4eb3-91ea-5d07c8e72655",
+          "body": "eb38782c-cf2f-453e-b619-19a6876f596d",
+          "session": "139d6c1e-a6aa-413f-803c-6067aac12063",
+          "paid_casts": 3,
+          "elapsed": 2334
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "41329dc5-2462-42e7-8399-1a05212ed327",
+          "instance": "08a2720e-bb19-410a-a881-54edf8c4da8e",
+          "body": "eb38782c-cf2f-453e-b619-19a6876f596d",
+          "session": "7d775b92-d433-495d-98b6-99f9174c8093",
+          "paid_casts": 2,
+          "elapsed": 2186
+        }
+      ]
+    },
+    {
+      "monarch": "judgment",
+      "holder": "NATIVE_HUNTER:e05e6590-eadc-325e-9ff0-89181187ac61",
+      "original_fragment": "98114a6f-a0ec-4052-bb22-3a39859faa45",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "180fd38f-5ace-44e3-a438-78175895b220",
+          "instance": "a8d21620-5182-4954-9e90-ee989cda4926",
+          "body": "3c940511-03e8-4728-bd44-60284400d2d8",
+          "session": "9e86b33f-3e31-448c-bd7a-a4f560c12012",
+          "paid_casts": 3,
+          "elapsed": 1716
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "041661e3-b656-48c8-996c-1269530901b8",
+          "instance": "05879cd5-44cc-450b-80f2-77d551aaf552",
+          "body": "3c940511-03e8-4728-bd44-60284400d2d8",
+          "session": "6bd24534-d601-456a-bce7-7e72150bb3d4",
+          "paid_casts": 2,
+          "elapsed": 1718
+        }
+      ]
+    },
+    {
+      "monarch": "plague",
+      "holder": "NATIVE_HUNTER:bfdbf4e5-d863-390f-842a-bf3193a51758",
+      "original_fragment": "375c2c2d-ebc9-40a9-8244-9a7fa137542f",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "1a110815-3c1e-41c1-b5dc-ccfe53f2e402",
+          "instance": "821cee10-a861-4b23-80c8-96ddca21d703",
+          "body": "94f7070d-bb6b-4482-95f8-fb048501e137",
+          "session": "4a304587-59f3-4d03-8579-fa7ee39e0fc6",
+          "paid_casts": 2,
+          "elapsed": 658
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "d373b559-4590-4b75-a603-80b6a7be84e1",
+          "instance": "3ed3298f-fcf5-4193-869e-3a74b0ab8e0f",
+          "body": "94f7070d-bb6b-4482-95f8-fb048501e137",
+          "session": "4aebb755-5f92-4f27-9951-194b0f7189f4",
+          "paid_casts": 3,
+          "elapsed": 416
+        }
+      ]
+    },
+    {
+      "monarch": "shadow",
+      "holder": "NATIVE_HUNTER:3ba7a4b6-3e20-334f-85e3-0c00ea3a2cd8",
+      "original_fragment": "ad890f66-44d0-41d1-9119-1a6d081de67c",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "dda08886-e63d-411b-aeae-a9fd6f64c5aa",
+          "instance": "ffab0558-d83a-4fa8-9c2e-a20b34129313",
+          "body": "eb39c52f-219c-46b8-a281-102d9a8e745a",
+          "session": "d6257e24-343f-4ff3-94ff-b7c756ed4e1e",
+          "paid_casts": 2,
+          "elapsed": 797
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "63220f24-ec1d-4325-8b25-8628e6f2f3a6",
+          "instance": "a33691a3-ab3e-43b5-b4d6-8339d71ca8f3",
+          "body": "eb39c52f-219c-46b8-a281-102d9a8e745a",
+          "session": "f1f94a6d-b682-43f7-9739-9fa7a748e80e",
+          "paid_casts": 2,
+          "elapsed": 1326
+        }
+      ]
+    },
+    {
+      "monarch": "void",
+      "holder": "NATIVE_HUNTER:9dd0d63e-8114-37e6-9658-b7dbad671261",
+      "original_fragment": "9fbb2be7-23ee-4f76-93fc-926042745f8e",
+      "stages": [
+        {
+          "stage": "PARTIAL",
+          "attempt": "c419b3d9-713b-44ab-9bec-7bb95a132196",
+          "instance": "2b954746-23a1-4dc4-905c-e5d6d1be5058",
+          "body": "a6ea60a8-65bc-4998-aeef-5110493b404a",
+          "session": "2c5e480e-86e1-4a65-ae74-19b9e5544b40",
+          "paid_casts": 2,
+          "elapsed": 1281
+        },
+        {
+          "stage": "COMPLETE",
+          "attempt": "64b921d4-9f05-4404-bad1-c8ab55f0778a",
+          "instance": "e767d73a-c063-420b-8e2f-a0e6fdc424b0",
+          "body": "a6ea60a8-65bc-4998-aeef-5110493b404a",
+          "session": "18317097-ab6a-4530-b8f7-0b5a2d4a4092",
+          "paid_casts": 4,
+          "elapsed": 2611
+        }
+      ]
+    }
+  ],
+  "full_game_acquisition_claim": false,
+  "process_restart_claim": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "scope": "altered_copies_of_actual_passing_native_matrix",
+  "controls": [
+    "dirty_source",
+    "failed_execution",
+    "changed_capture_source",
+    "missing_saved_hash",
+    "missing_actual_debit",
+    "foreign_payer",
+    "missing_original_enemy",
+    "relabeled_protocol_with_updated_checksum"
+  ]
+}

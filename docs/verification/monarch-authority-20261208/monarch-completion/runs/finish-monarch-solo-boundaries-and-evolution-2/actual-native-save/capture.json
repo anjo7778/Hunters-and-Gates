@@ -1,0 +1,26 @@
+{
+  "source": "65e3edc11f55a4c4cf903cd4123a6da62bc56b9b",
+  "completed_native_exit": 1,
+  "fresh_xml": true,
+  "scope": "actual disposable native save after this completed run; no restart claim",
+  "files": [
+    {
+      "name": "huntersgates_world_powers.dat",
+      "bytes": 10905,
+      "sha256": "5e89d3d9e2c94d72225957936a6ed5173805b7b2588eec58b08ec06387138912",
+      "mtime_ns": 1796806513966402900
+    },
+    {
+      "name": "huntersgates_monarch_solo_trials.dat",
+      "bytes": 2006,
+      "sha256": "f9ad859110e2c65a72a0f60f09adec487852af05b11db778fdd849391a7ae437",
+      "mtime_ns": 1796806513585305600
+    },
+    {
+      "name": "sololeveling_dungeon_instances.dat",
+      "bytes": 74,
+      "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024",
+      "mtime_ns": 1796806513571272000
+    }
+  ]
+}

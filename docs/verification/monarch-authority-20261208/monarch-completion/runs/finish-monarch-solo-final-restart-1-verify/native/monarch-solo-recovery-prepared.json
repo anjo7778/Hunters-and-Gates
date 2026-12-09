@@ -1,0 +1,9 @@
+{
+  "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+  "holder": "NATIVE_HUNTER:38200a9a-e195-4f22-9670-326b970499c6",
+  "body": "9da1e92e-e3ec-45c1-af4b-b67c8c03081e",
+  "instance": "8b2e66bc-791b-4f68-acd0-cf9722418f74",
+  "native_power": "{earned_mastery:\"TRANSCENDENT\",family:\"adaptation\",global_ready_at:0L,hunter_id:\"38200a9a-e195-4f22-9670-326b970499c6\",portfolio:{controls:{},families:{adaptation:{completed:[],earned:\"TRANSCENDENT\",evidence:{},last_outcome:-1L,legacy_abilities:[\"adaptation_1\",\"adaptation_2\"]}},fusions:{},primary:\"adaptation\",revision:3L,schema:2},ready_at:{},schema:3}",
+  "phase": "prepare_actual_abrupt_exit",
+  "expected_process_exit": 64
+}

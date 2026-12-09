@@ -1,0 +1,24 @@
+{
+  "source": "03ad32340369fd329e032f302bb90ebae29319b6",
+  "diff": "",
+  "filter": "same.*NpcEarnsBothStagesAlone|samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=same.*NpcEarnsBothStagesAlone|samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials",
+    ":runGameTestServer"
+  ],
+  "started": "2026-12-09T09:04:00.884470+00:00",
+  "scope": "nine_disclosed_prepared_native_personal_campaigns",
+  "ci_acceptance": false,
+  "exit_code": 255,
+  "finished": "2026-12-09T09:04:00.993804+00:00",
+  "fresh_native_outputs": false,
+  "native_launched": false,
+  "verification_error": "Windows batch shell treated the regex pipe as a command separator; no native cases executed."
+}

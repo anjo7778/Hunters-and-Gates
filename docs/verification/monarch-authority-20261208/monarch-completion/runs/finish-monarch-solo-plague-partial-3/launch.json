@@ -1,0 +1,22 @@
+{
+  "source": "d1eca1d1beda91f8de78b5165767083694f85b2a",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance",
+  "started": "2026-12-09T04:51:35.334170+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T04:53:13.820725+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

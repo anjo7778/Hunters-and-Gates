@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.IncidentCommandTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:52.360Z" hostname="BROWNIE" time="0.193">
+  <properties/>
+  <testcase name="snapshotUsesOnlyUniqueReceivedIncidents()" classname="com.huntersandgates.client.settings.IncidentCommandTest" time="0.003"/>
+  <testcase name="regionAndFocusOnlyPlotAuthorizedCoordinates()" classname="com.huntersandgates.client.settings.IncidentCommandTest" time="0.18"/>
+  <testcase name="mapAndReportDoNotOverlapFooter()" classname="com.huntersandgates.client.settings.IncidentCommandTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

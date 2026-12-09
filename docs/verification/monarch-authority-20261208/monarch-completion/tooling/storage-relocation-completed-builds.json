@@ -1,0 +1,4387 @@
+{
+  "scope": "completed disposable native build worlds only",
+  "archives": [
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-without-society",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-without-society-20261209",
+      "files": [
+        {
+          "path": "family-evidence.json",
+          "bytes": 20584,
+          "sha256": "44b8f20d597619d7f865098e83a69682f0a9f23fefd7eb2e4921a1b1974eef33"
+        },
+        {
+          "path": "gametest-results.partial.xml",
+          "bytes": 69209,
+          "sha256": "f1dd8396b5f9f5c20078f784826a7cf93a7fdb8b5fb77e866aa410377c1f4cc8"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 76829,
+          "sha256": "e98371b0f95c9d032dc5e89794dce56fef778e70ad07ca61cd48fd9bfc530cf6"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "f5f641c2151ccf6a64da6ba52a7676e0517a0b575ab110c4efe5389a5252e0c7"
+        },
+        {
+          "path": "usernamecache.json",
+          "bytes": 4322,
+          "sha256": "b4740bd4c348faeeba1febf037b9a2d5bd91e52c34e6795a751735262866aded"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "defaultconfigs/huntersgates-currency-server.toml",
+          "bytes": 119,
+          "sha256": "68169570207ef19604fc5e9cf332923efcc7ecea30149cde221f57a29b230c2a"
+        },
+        {
+          "path": "logs/2026-12-08-1.log.gz",
+          "bytes": 8601,
+          "sha256": "3f7157b6b965657be6083508d7950ed3e3200aaec361d7f83d03062c39b87fe5"
+        },
+        {
+          "path": "logs/2026-12-08-2.log.gz",
+          "bytes": 151873,
+          "sha256": "9243540f13acc37582d65400144869fc418bd1625122dbbcb184616c778636a0"
+        },
+        {
+          "path": "logs/2026-12-08-3.log.gz",
+          "bytes": 151681,
+          "sha256": "5c1eb62ff39d26deaad270298234752555f49cd76192243582673ec60992e85b"
+        },
+        {
+          "path": "logs/2026-12-08-4.log.gz",
+          "bytes": 150002,
+          "sha256": "53586fd210384c5135e0da44a6b2732d347359a0ecae26a3944df2b7d9d6dc24"
+        },
+        {
+          "path": "logs/debug-1.log.gz",
+          "bytes": 8601,
+          "sha256": "3f7157b6b965657be6083508d7950ed3e3200aaec361d7f83d03062c39b87fe5"
+        },
+        {
+          "path": "logs/debug-2.log.gz",
+          "bytes": 151873,
+          "sha256": "9243540f13acc37582d65400144869fc418bd1625122dbbcb184616c778636a0"
+        },
+        {
+          "path": "logs/debug-3.log.gz",
+          "bytes": 151681,
+          "sha256": "5c1eb62ff39d26deaad270298234752555f49cd76192243582673ec60992e85b"
+        },
+        {
+          "path": "logs/debug-4.log.gz",
+          "bytes": 150002,
+          "sha256": "53586fd210384c5135e0da44a6b2732d347359a0ecae26a3944df2b7d9d6dc24"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 11616946,
+          "sha256": "4b0c21c87fe5cfa95f7a136c88923ea5005efb0f160c7c18aafce41a80a9a955"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 11616946,
+          "sha256": "4b0c21c87fe5cfa95f7a136c88923ea5005efb0f160c7c18aafce41a80a9a955"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 3987,
+          "sha256": "04e695b8d15db0e98da47af6c1f2e37f09c4ae22a6ae88d23ed1276df510b59a"
+        },
+        {
+          "path": "world/level.dat_old",
+          "bytes": 3986,
+          "sha256": "5941e739604b774770c25934bcd54793483c8c9d31670c6e2ba42d43f32f3205"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/advancements/11acd25b-c2d7-4f70-94c6-b581d5577bfb.json",
+          "bytes": 1711,
+          "sha256": "2818f351f9acf8989a9b0cb4bac7badcf6d5406b5eb52a39f7c7b44843b25402"
+        },
+        {
+          "path": "world/advancements/1aa5a3e2-b791-479a-8c88-d87184d27af4.json",
+          "bytes": 425,
+          "sha256": "60df819ac08758b89bd76424effbf2541151d0b0b8e475c38398d6c6cc9d0893"
+        },
+        {
+          "path": "world/advancements/2c8f4ffb-8d87-4374-9d8f-40bdda2341e2.json",
+          "bytes": 2738,
+          "sha256": "5b7ec079f2a1bfe7469d1a0b4216e0630df16f4c3861c08d3a2a3f67967d1a35"
+        },
+        {
+          "path": "world/advancements/39e502fc-e49d-4610-9330-d713c6ddc657.json",
+          "bytes": 717,
+          "sha256": "a3aa0e965fa69cbe6f874654bbc0a5e6b7fe5790bafa84887dc010c597557d80"
+        },
+        {
+          "path": "world/advancements/4d6df8a2-c454-455a-81a6-218b00cf3203.json",
+          "bytes": 425,
+          "sha256": "60df819ac08758b89bd76424effbf2541151d0b0b8e475c38398d6c6cc9d0893"
+        },
+        {
+          "path": "world/advancements/5494134c-d06d-441b-8daa-55b9b9e8f137.json",
+          "bytes": 425,
+          "sha256": "60df819ac08758b89bd76424effbf2541151d0b0b8e475c38398d6c6cc9d0893"
+        },
+        {
+          "path": "world/advancements/560c1820-8b61-4620-b742-2df1d13cca80.json",
+          "bytes": 2281,
+          "sha256": "1d65dddd2f18ea9f619ef7264dc851eb66629bef6d07b1717b4fa9ac08a97552"
+        },
+        {
+          "path": "world/advancements/634f3a97-5f2b-4792-b2e9-ce04e2fe44eb.json",
+          "bytes": 571,
+          "sha256": "0020656e5743535995496fb6ca3c3bce062f8cacec0accb6492af01163cab36a"
+        },
+        {
+          "path": "world/advancements/66d97ebe-7ca2-4378-80a3-97d92413280d.json",
+          "bytes": 425,
+          "sha256": "e916edca864a55018335a492103ece76105717e4fedcab3b546496c71469d125"
+        },
+        {
+          "path": "world/advancements/6d55f0de-eaf6-48d0-9dcb-f9ce2f952621.json",
+          "bytes": 1711,
+          "sha256": "1a11a546d34ada6765e6defb1888ab3774ab6229362ec9ed9dbab4c8b915fcfc"
+        },
+        {
+          "path": "world/advancements/6f84117a-f4bc-476a-bd8f-2c8e25b1b040.json",
+          "bytes": 425,
+          "sha256": "60df819ac08758b89bd76424effbf2541151d0b0b8e475c38398d6c6cc9d0893"
+        },
+        {
+          "path": "world/advancements/7a848682-a5ff-4298-b076-ebf2d8b622fc.json",
+          "bytes": 1711,
+          "sha256": "2818f351f9acf8989a9b0cb4bac7badcf6d5406b5eb52a39f7c7b44843b25402"
+        },
+        {
+          "path": "world/advancements/7c24d39b-6043-4301-b379-a0c5fd5aa129.json",
+          "bytes": 425,
+          "sha256": "60df819ac08758b89bd76424effbf2541151d0b0b8e475c38398d6c6cc9d0893"
+        },
+        {
+          "path": "world/advancements/8b0d4f62-7da5-4bc8-bfd1-97fc27245b48.json",
+          "bytes": 2592,
+          "sha256": "d7e669ea7ff84ffbe6d92b3e0535c7c7829dfee0a02bf8faf8d1c190bf97aa33"
+        },
+        {
+          "path": "world/advancements/8b57d86e-8f47-474e-94bd-6d00fbd52563.json",
+          "bytes": 2592,
+          "sha256": "8653433d747633b1efeac3b2f1e62d6cb95a7c0ffb9f7ba7775d2c4e280458f8"
+        },
+        {
+          "path": "world/advancements/915c9416-6bc5-4cf9-a7e5-0cadfbfcbe7f.json",
+          "bytes": 1598,
+          "sha256": "c65265db80351184e0cdc258481d9ec29153ce52e9efd261f67c746d1b6c34c1"
+        },
+        {
+          "path": "world/advancements/9b864d5c-918c-4ab2-bbe6-63e9937d84e7.json",
+          "bytes": 571,
+          "sha256": "dde8c3ddf006c0fc91953b8f3039a6e23e635cfaaf1fc6905bf1ddcb80dcb356"
+        },
+        {
+          "path": "world/advancements/aef1adeb-a615-4d94-9e2e-e772c5d6139f.json",
+          "bytes": 554,
+          "sha256": "78614238f23a1e16bf4a9af75f3530d6a0d0fc8fbf495343432f2c52b08a7d31"
+        },
+        {
+          "path": "world/advancements/bd9ea301-0e78-4efd-86ab-712df27e6842.json",
+          "bytes": 425,
+          "sha256": "60df819ac08758b89bd76424effbf2541151d0b0b8e475c38398d6c6cc9d0893"
+        },
+        {
+          "path": "world/advancements/c90528eb-8425-4995-a747-958f7a52dd3e.json",
+          "bytes": 571,
+          "sha256": "0020656e5743535995496fb6ca3c3bce062f8cacec0accb6492af01163cab36a"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 1718,
+          "sha256": "a46120995e9cf618656dcd56c3cee8cedf2a7d5250fac9aa627ef910e7dfac26"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4567,
+          "sha256": "3d83eadbc7ea4867d171b3e857cf46c7741856d228ac18934589e9a6fd5ff9d3"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 188,
+          "sha256": "c2872ba20a9cce760c5c869e2333deb5ce9ab18a96168dd968343206faa97fa0"
+        },
+        {
+          "path": "world/data/huntersgates_monarch_disclosure.dat",
+          "bytes": 273,
+          "sha256": "2fec12fe9e6f4b125c44443e02371124bf1aa804427bd0c7450b479db1a4b02f"
+        },
+        {
+          "path": "world/data/huntersgates_species_materials.dat",
+          "bytes": 181,
+          "sha256": "557d0648635721412debfdd232a6384e0a89d49df119bbd345204d61262e66f5"
+        },
+        {
+          "path": "world/data/huntersgates_system_sanctuary.dat",
+          "bytes": 355,
+          "sha256": "4e1d4307b3801cf2a541f79987095ea916082d5770e421da45074646522c620d"
+        },
+        {
+          "path": "world/data/huntersgates_unique_aegis.dat",
+          "bytes": 323,
+          "sha256": "39adb90497eb59e57b8644cfbed9934f8e1c5aca492f53267e17997bd2bc3f8c"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 18126,
+          "sha256": "5853bcfdaee88aa08297ff9e69aaf0dab25e4669a4f7f427c665520f906e9c91"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 90,
+          "sha256": "cef25f365a20cd624688cbc987d299b8ec951471c718aa00deb83c29793c6578"
+        },
+        {
+          "path": "world/data/random_sequences.dat",
+          "bytes": 278,
+          "sha256": "e4f41561ebd7a4b691d6e44ee2bb81417c909b24094a2fd89287f9ab1330cfd9"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 246,
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+        },
+        {
+          "path": "world/data/slrdungeons_golden_gates.dat",
+          "bytes": 187,
+          "sha256": "6a15f361e981b53dc11a79d451c44dfe8ef95d36ac5fb1b93b91046cfbaa6bdb"
+        },
+        {
+          "path": "world/data/slrdungeons_landmarks.dat",
+          "bytes": 163,
+          "sha256": "8b00d2eaed8b00c03b44b1bb52e08e982325e33de4de7f31a8b7abcdf7eab512"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_news.dat",
+          "bytes": 230,
+          "sha256": "3b301a921195987e1c3d93d2030825f37f6546cd33549a75970ec984ffe97b67"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 202,
+          "sha256": "b02da26d11ad3f1b5badb903058e341adaa4b00ce4f91eb98229ae5f9da09993"
+        },
+        {
+          "path": "world/data/slrdungeons_red_moon.dat",
+          "bytes": 150,
+          "sha256": "07233b41e194173bee819e42e1adb921f84ff4370604d75869c1d08c6972445a"
+        },
+        {
+          "path": "world/data/slrdungeons_shrines.dat",
+          "bytes": 261,
+          "sha256": "6c6eae6ef84bf4c467cdf5fc033ab5c7431bf021e841118ab7582e4773ef6067"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 1437,
+          "sha256": "805df54b4132fe05c7ba7d23cdee7beed312c7cdffbecd111ce134c93961417c"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 908,
+          "sha256": "96534ff07c6badcc77ddaf7d3b99863f305f4aaade58e2bc72a8cfebdf5e4802"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 168,
+          "sha256": "8a7bdf268b413e926b66ca58e6b2c0dc90d75a93f1109f8ddb07c02ccc362fc5"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 16384,
+          "sha256": "7e6d9a785604e686199ce9f789dd454264f7e47bdee01882492be19bb40f2783"
+        },
+        {
+          "path": "world/entities/r.23806.-12420.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23807.-12414.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23807.-12415.mca",
+          "bytes": 24576,
+          "sha256": "356f979e64d88931af7bc7ccfb7a07452a60ac3e67104ad7152823007532afb6"
+        },
+        {
+          "path": "world/entities/r.23807.-12416.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23807.-12417.mca",
+          "bytes": 16384,
+          "sha256": "aed4730f380a71874cc3d2ec759fcabc14cba12c4b3bc00be24dcf5d25393e22"
+        },
+        {
+          "path": "world/entities/r.23807.-12418.mca",
+          "bytes": 16384,
+          "sha256": "dae37e4a955111057c949ee57c59984aa49bc37c9d3bc461acc9d205cd757c6c"
+        },
+        {
+          "path": "world/entities/r.23807.-12419.mca",
+          "bytes": 65536,
+          "sha256": "48a39e45d9afbeb7677cb62729743126a3c7049e79c8de8067c7db0f785dbf52"
+        },
+        {
+          "path": "world/entities/r.23807.-12420.mca",
+          "bytes": 49152,
+          "sha256": "974f9379398fe804b6222e6936c2efa7cde9032afe087bd3b0169f6736a91ebe"
+        },
+        {
+          "path": "world/entities/r.23808.-12415.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23808.-12416.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23808.-12417.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23808.-12418.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.23808.-12419.mca",
+          "bytes": 16384,
+          "sha256": "9697a8388179acbeab4747545525ff44980e63e6a867767b442d3de3bd5bb047"
+        },
+        {
+          "path": "world/entities/r.23808.-12420.mca",
+          "bytes": 24576,
+          "sha256": "0fcb3170669a24aa56a4e621a81ea9056aaf49a952416fcff6de389bc98c5dc4"
+        },
+        {
+          "path": "world/entities/r.23809.-12418.mca",
+          "bytes": 12288,
+          "sha256": "8ab08db8e913068bdbe556362bacf17d1c92cb0564458fe65b30472e305cacee"
+        },
+        {
+          "path": "world/entities/r.2932.2929.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.375.375.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/playerdata/11acd25b-c2d7-4f70-94c6-b581d5577bfb.dat",
+          "bytes": 3856,
+          "sha256": "c420c05e801001f64a8f8a19b8754ba0907ccc08668ae08fafe2e599200c3238"
+        },
+        {
+          "path": "world/playerdata/11acd25b-c2d7-4f70-94c6-b581d5577bfb.dat_old",
+          "bytes": 4084,
+          "sha256": "2fd80a3a37842e0392741fb1032ea38c88a3164fba0b7935dfc5ca24dfd5f705"
+        },
+        {
+          "path": "world/playerdata/1aa5a3e2-b791-479a-8c88-d87184d27af4.dat",
+          "bytes": 4620,
+          "sha256": "952aa3ec7d54c84a5bad63cb99cce9dca9a9013b5bf38faac4cdd61eb3bab783"
+        },
+        {
+          "path": "world/playerdata/2c8f4ffb-8d87-4374-9d8f-40bdda2341e2.dat",
+          "bytes": 6073,
+          "sha256": "7f26b3404c13b131e5961495bea2d138d13d3d9450ecc43caf5c399895a02bc6"
+        },
+        {
+          "path": "world/playerdata/2c8f4ffb-8d87-4374-9d8f-40bdda2341e2.dat_old",
+          "bytes": 6060,
+          "sha256": "a555472b0b52cc510523e6a4a07ae09481150b0c154e6d7f789b24e6a5ac80b5"
+        },
+        {
+          "path": "world/playerdata/39e502fc-e49d-4610-9330-d713c6ddc657.dat",
+          "bytes": 4238,
+          "sha256": "a340edd7cd84d20e26f571b29190422f115c624aa2adb0fe12e53856f0a7bec9"
+        },
+        {
+          "path": "world/playerdata/39e502fc-e49d-4610-9330-d713c6ddc657.dat_old",
+          "bytes": 4218,
+          "sha256": "8e803c2cd420563e2a7c80f50af99b7ea06c1af3ecd39671415e37ed6b551b53"
+        },
+        {
+          "path": "world/playerdata/4d6df8a2-c454-455a-81a6-218b00cf3203.dat",
+          "bytes": 4153,
+          "sha256": "9fa58dbba1ebf59a1d43c0fa527de6af07768a6d8283ac4b1feac6bde9fb3949"
+        },
+        {
+          "path": "world/playerdata/5494134c-d06d-441b-8daa-55b9b9e8f137.dat",
+          "bytes": 4239,
+          "sha256": "8d4bae00e9f96d0ddfcc1b9419fbd70429eba4332003d7df5a78ebd6cd4afae4"
+        },
+        {
+          "path": "world/playerdata/560c1820-8b61-4620-b742-2df1d13cca80.dat",
+          "bytes": 4030,
+          "sha256": "17923231f916054c91899bd5aa89b74131d6abc8be330354864b5e450a22d53e"
+        },
+        {
+          "path": "world/playerdata/634f3a97-5f2b-4792-b2e9-ce04e2fe44eb.dat",
+          "bytes": 4359,
+          "sha256": "55723b6792f4f6806c7c95a8dd939d52f8443606b41edb26247c2e30633aeb5c"
+        },
+        {
+          "path": "world/playerdata/66d97ebe-7ca2-4378-80a3-97d92413280d.dat",
+          "bytes": 3904,
+          "sha256": "7d8cb4d69976e878ddc3f3822ec25a810c903318820675cb12c077544c568e59"
+        },
+        {
+          "path": "world/playerdata/6d55f0de-eaf6-48d0-9dcb-f9ce2f952621.dat",
+          "bytes": 3856,
+          "sha256": "cd0005e119b4c2c29b1a13eb2f1ba0c8a40f88f4d137fd42f94d96243a65f677"
+        },
+        {
+          "path": "world/playerdata/6d55f0de-eaf6-48d0-9dcb-f9ce2f952621.dat_old",
+          "bytes": 4076,
+          "sha256": "cf8382ca8cd710d73b44791d57a428b8f6cca0afea44f7251156b8c3be630410"
+        },
+        {
+          "path": "world/playerdata/6f84117a-f4bc-476a-bd8f-2c8e25b1b040.dat",
+          "bytes": 4411,
+          "sha256": "872bae3495b8ad81eee0d8b77a67ceb38d85608f07209ba5dffabde9c765b1f8"
+        },
+        {
+          "path": "world/playerdata/7a848682-a5ff-4298-b076-ebf2d8b622fc.dat",
+          "bytes": 3859,
+          "sha256": "5a789518bce712c6730255a2f8f39ed1ac1e3b2fd9245181f79c341c94033e89"
+        },
+        {
+          "path": "world/playerdata/7a848682-a5ff-4298-b076-ebf2d8b622fc.dat_old",
+          "bytes": 4082,
+          "sha256": "335ea3350e7283dfa99375884e1943ac018e49f50919a8d4ce1086353329c998"
+        },
+        {
+          "path": "world/playerdata/7c24d39b-6043-4301-b379-a0c5fd5aa129.dat",
+          "bytes": 4605,
+          "sha256": "7a8ec02fa25b65560bb7b2301d19b28ff5d3dc63e26bef1d12a86cb4748b976d"
+        },
+        {
+          "path": "world/playerdata/8b0d4f62-7da5-4bc8-bfd1-97fc27245b48.dat",
+          "bytes": 5776,
+          "sha256": "1b97fb0692ce668846472c0b7cada271eb7482aa3283c13832c63410abd4564b"
+        },
+        {
+          "path": "world/playerdata/8b0d4f62-7da5-4bc8-bfd1-97fc27245b48.dat_old",
+          "bytes": 5810,
+          "sha256": "cfcaff3649f0547366dca4a40dad9e31b092ec77b0977cf5f5e4a403b7336c14"
+        },
+        {
+          "path": "world/playerdata/8b57d86e-8f47-474e-94bd-6d00fbd52563.dat",
+          "bytes": 5600,
+          "sha256": "405611589ee73e4c8357275697643447bd123c67a5d2617ca8de4ca976764379"
+        },
+        {
+          "path": "world/playerdata/8b57d86e-8f47-474e-94bd-6d00fbd52563.dat_old",
+          "bytes": 4865,
+          "sha256": "7c155f23684c1a2b9f1ee8b6e1a2baae8fcebbb3bcca8e9dfa50c2721d22c5a9"
+        },
+        {
+          "path": "world/playerdata/915c9416-6bc5-4cf9-a7e5-0cadfbfcbe7f.dat",
+          "bytes": 4355,
+          "sha256": "0c827612d8d4f5bb90f1aea2429789835f708de92d2bdb59c4e00d0b0e866379"
+        },
+        {
+          "path": "world/playerdata/915c9416-6bc5-4cf9-a7e5-0cadfbfcbe7f.dat_old",
+          "bytes": 4330,
+          "sha256": "eb5d8758efcd53f7f7713ea2fb9f4cc917f34424f0222c1d227249a18f728a4b"
+        },
+        {
+          "path": "world/playerdata/9b864d5c-918c-4ab2-bbe6-63e9937d84e7.dat",
+          "bytes": 4362,
+          "sha256": "c0f69a36f05dee56ee828dcd787c5a5f194d0e8440b7561b4b22a9739d5f6f85"
+        },
+        {
+          "path": "world/playerdata/aef1adeb-a615-4d94-9e2e-e772c5d6139f.dat",
+          "bytes": 3910,
+          "sha256": "b05f99eb4d2712c76d4188edb4663edb30cb904b7527117223ed7be4551fbb48"
+        },
+        {
+          "path": "world/playerdata/bd9ea301-0e78-4efd-86ab-712df27e6842.dat",
+          "bytes": 4409,
+          "sha256": "0ffde93c7222d20ba63a3f15dc095c712aec946eef2dcdc89d7089c182af3ef2"
+        },
+        {
+          "path": "world/playerdata/c90528eb-8425-4995-a747-958f7a52dd3e.dat",
+          "bytes": 4601,
+          "sha256": "1cc0db05d8c9e5840d1d7156528244740d5d037a9039967451baea409efa1ab2"
+        },
+        {
+          "path": "world/poi/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23806.-12420.mca",
+          "bytes": 12288,
+          "sha256": "843974aa88ab9026e1b3a15a5a09bd964a667adb26dd2fd72048adc3b9b3a213"
+        },
+        {
+          "path": "world/poi/r.23807.-12414.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23807.-12415.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23807.-12416.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23807.-12417.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23807.-12418.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23807.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23807.-12420.mca",
+          "bytes": 16384,
+          "sha256": "3f68f74d7ffc0bd25c2276b465aba7d5990ebd7c479f97ee951547c8193f6be8"
+        },
+        {
+          "path": "world/poi/r.23807.-12421.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12414.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12415.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12416.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12417.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12418.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12420.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.23808.-12421.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.2931.2928.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.2931.2929.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.2932.2928.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.2932.2929.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.375.375.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "85cf18f7ef44e656e61e7d724ba103373f60c55b83581ba7b8bd19788ef0b8f0"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "aaf568abf0d6c2910fcb350c37e6b92d1c3674c32b0f50604e81721e8debb838"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 1310720,
+          "sha256": "ce981753f6d85c4007104ff2e6e8fbb1ce7f5d13f51753cde156a95fa45b8859"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 3874816,
+          "sha256": "b0f4cbd8cfa8208c35e191c7f35e70d3d9c5ce017a35f1b5c5da0154891f0689"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 839680,
+          "sha256": "82c88e5b9bb7e73c39b3358ac4721a272b8348f607ae26cba0f15bd694a2513b"
+        },
+        {
+          "path": "world/region/r.23805.-12419.mca",
+          "bytes": 73728,
+          "sha256": "a867b9f6ed984bca0c6bccdbd77669b9cf172f61127621243d110b2ec171e8a9"
+        },
+        {
+          "path": "world/region/r.23805.-12420.mca",
+          "bytes": 827392,
+          "sha256": "e88830c0bd886c63060e9ded3d06d5f36cb8471e1b594a81d41b3576f2f9aef3"
+        },
+        {
+          "path": "world/region/r.23806.-12419.mca",
+          "bytes": 163840,
+          "sha256": "e394cfd09eb8edc028ab4ea6324a0f7f203a3a74ddda9ad9cbcc912397d71cd9"
+        },
+        {
+          "path": "world/region/r.23806.-12420.mca",
+          "bytes": 1953792,
+          "sha256": "09667df6e055dc2397462cd0e8bafdd31a5ead62e49fa78708d48019d956edbb"
+        },
+        {
+          "path": "world/region/r.23807.-12414.mca",
+          "bytes": 1499136,
+          "sha256": "9a2af454bbf57f08503693ca250aaaafb5d26ae87a9cdfcb0b1af49a6e177c02"
+        },
+        {
+          "path": "world/region/r.23807.-12415.mca",
+          "bytes": 3682304,
+          "sha256": "a9ffa34c4198b173b9658fc631c5e9fb4cc3905d3a3f5c75c6b1309df32f5561"
+        },
+        {
+          "path": "world/region/r.23807.-12416.mca",
+          "bytes": 3682304,
+          "sha256": "ef63d8c49304defa1e02b242ef915e510cc8d97787d65da11cacf6a8f7d6b71e"
+        },
+        {
+          "path": "world/region/r.23807.-12417.mca",
+          "bytes": 3678208,
+          "sha256": "27fab29a8470a7aa0823d345aacfc67a3abdeebe042ff1b769f4ea2078ded1ad"
+        },
+        {
+          "path": "world/region/r.23807.-12418.mca",
+          "bytes": 3682304,
+          "sha256": "cb2ff942f3459e0072362dde8bb2ac5a38f06d39cae5d07d261dd64ae3533150"
+        },
+        {
+          "path": "world/region/r.23807.-12419.mca",
+          "bytes": 3682304,
+          "sha256": "e725ef0b313d0f82f0924dd2ad035bc2ea69cd5ff103773b9a85ec90fa5b7eb0"
+        },
+        {
+          "path": "world/region/r.23807.-12420.mca",
+          "bytes": 3682304,
+          "sha256": "b5e30f82ea459214aa58b99b13dc408110bd10f6e6f98dbd71d5d6402bb8bd0a"
+        },
+        {
+          "path": "world/region/r.23807.-12421.mca",
+          "bytes": 471040,
+          "sha256": "9467fc9eaf563ddffe8459b6a091ca12b4610322471f34dbf555e1936ec04512"
+        },
+        {
+          "path": "world/region/r.23808.-12414.mca",
+          "bytes": 536576,
+          "sha256": "1cc74097c123e3ee4fbfc23da367d33db4435d5862063148250d610c7f826401"
+        },
+        {
+          "path": "world/region/r.23808.-12415.mca",
+          "bytes": 1802240,
+          "sha256": "0c30747aa6c967812d4ca3d1352b82cb4335a1dfdd6ca64c0ab07b9630daf865"
+        },
+        {
+          "path": "world/region/r.23808.-12416.mca",
+          "bytes": 2080768,
+          "sha256": "17f1ec7f263a1767b888756e27270c91327788c6b8b57543d5691c76afe1f37f"
+        },
+        {
+          "path": "world/region/r.23808.-12417.mca",
+          "bytes": 2121728,
+          "sha256": "4f9eeece53f7e235dd3e5fae14528f2dae691178aad637509f9a2851f9ac90cb"
+        },
+        {
+          "path": "world/region/r.23808.-12418.mca",
+          "bytes": 3186688,
+          "sha256": "bc4d43ec5dc4fbe5225e90ec90d4e71a780b036b466c7619cc6be89067350e1b"
+        },
+        {
+          "path": "world/region/r.23808.-12419.mca",
+          "bytes": 2088960,
+          "sha256": "3f7147d2f97865c7d7f265cad97c1af42a07f891e6e0a0cefb143c089484dafb"
+        },
+        {
+          "path": "world/region/r.23808.-12420.mca",
+          "bytes": 2359296,
+          "sha256": "7d63753c5cc00288616e22e8c297ca096708d82a8e3d54644eeb19b93e5279f8"
+        },
+        {
+          "path": "world/region/r.23808.-12421.mca",
+          "bytes": 286720,
+          "sha256": "0e634c398463e78f3cc8ccb5a208dec990e996752cb14998b0a7c5264060ce42"
+        },
+        {
+          "path": "world/region/r.23809.-12418.mca",
+          "bytes": 1998848,
+          "sha256": "1bdf9017e2c28c1b65947c8065e862782d78ab2575c0541def522036a3850df0"
+        },
+        {
+          "path": "world/region/r.2931.2928.mca",
+          "bytes": 86016,
+          "sha256": "f87d457a011058cea01a801f7d53913e73b8d2d1b34b623c2be5b4e6c512146c"
+        },
+        {
+          "path": "world/region/r.2931.2929.mca",
+          "bytes": 929792,
+          "sha256": "a5870b38e16b8090ac0e04f686a7608ee8ea75e87f5ceca4ce9133c424707462"
+        },
+        {
+          "path": "world/region/r.2932.2928.mca",
+          "bytes": 159744,
+          "sha256": "4b1fdeb8cefc7865273aafac7d3a015d3dec3d8f7dcad76dba1fc5d3327f7563"
+        },
+        {
+          "path": "world/region/r.2932.2929.mca",
+          "bytes": 1851392,
+          "sha256": "31a09930d0faaa8485de54994575ed49a0e01698544bb4122fd337729e43ff6e"
+        },
+        {
+          "path": "world/region/r.374.374.mca",
+          "bytes": 503808,
+          "sha256": "c50153f2ee5615e8e8c8aa29af5986f14b9ee3a36712048e259c71817d58949f"
+        },
+        {
+          "path": "world/region/r.374.375.mca",
+          "bytes": 589824,
+          "sha256": "a12826911f634e0c475fd6f3b48086a1b7d674789edcff27bd654152e4ce58a4"
+        },
+        {
+          "path": "world/region/r.375.374.mca",
+          "bytes": 589824,
+          "sha256": "564718ef4bb0adf41c9010667e51f9752c606617cd260f8f08af94bc85a67b3b"
+        },
+        {
+          "path": "world/region/r.375.375.mca",
+          "bytes": 2605056,
+          "sha256": "de0e040940a110f7a0ce907b1754780d351c5ca6b9a7f90b4bffbed29ef879a7"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/stats/11acd25b-c2d7-4f70-94c6-b581d5577bfb.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/1aa5a3e2-b791-479a-8c88-d87184d27af4.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/2c8f4ffb-8d87-4374-9d8f-40bdda2341e2.json",
+          "bytes": 485,
+          "sha256": "50ff5b7f6da3e43a7846ff88ee2cbd0bff5213a0a899af16b03d40a92d953827"
+        },
+        {
+          "path": "world/stats/39e502fc-e49d-4610-9330-d713c6ddc657.json",
+          "bytes": 204,
+          "sha256": "336239607f8a136d8b5fd4bb0e6a27c2b3d5cafc5c48cb568a6d09f4512a4bb3"
+        },
+        {
+          "path": "world/stats/4d6df8a2-c454-455a-81a6-218b00cf3203.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/5494134c-d06d-441b-8daa-55b9b9e8f137.json",
+          "bytes": 105,
+          "sha256": "5903ed3ae87dcf951d77f26950e48f4d0dd0bb89c4d10597bf5e980888b43362"
+        },
+        {
+          "path": "world/stats/560c1820-8b61-4620-b742-2df1d13cca80.json",
+          "bytes": 228,
+          "sha256": "d6bd4c7e423b6f8e309ab1da81fc4bd7c5528716965861b381536306aeba2c5c"
+        },
+        {
+          "path": "world/stats/634f3a97-5f2b-4792-b2e9-ce04e2fe44eb.json",
+          "bytes": 297,
+          "sha256": "c30003f64b0cf67dfeb51950701be3ff5ab00c02d70865e6574f8eaf507a0536"
+        },
+        {
+          "path": "world/stats/66d97ebe-7ca2-4378-80a3-97d92413280d.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/6d55f0de-eaf6-48d0-9dcb-f9ce2f952621.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/6f84117a-f4bc-476a-bd8f-2c8e25b1b040.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/7a848682-a5ff-4298-b076-ebf2d8b622fc.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/7c24d39b-6043-4301-b379-a0c5fd5aa129.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/8b0d4f62-7da5-4bc8-bfd1-97fc27245b48.json",
+          "bytes": 485,
+          "sha256": "67754edc5faf734094ed3a0dc7e91d82c932cd594e42ede44c5365d4d096a949"
+        },
+        {
+          "path": "world/stats/8b57d86e-8f47-474e-94bd-6d00fbd52563.json",
+          "bytes": 346,
+          "sha256": "f76479c18a766ef3e9f7c66fad3df483e952ae47ba5d2f20121aa54f2c31206c"
+        },
+        {
+          "path": "world/stats/915c9416-6bc5-4cf9-a7e5-0cadfbfcbe7f.json",
+          "bytes": 275,
+          "sha256": "ed4c14ead7e7ff454ecb6b1848dfcefef9aeb36f57c30f67dfce413e2bf05343"
+        },
+        {
+          "path": "world/stats/9b864d5c-918c-4ab2-bbe6-63e9937d84e7.json",
+          "bytes": 200,
+          "sha256": "a75ffd87e346be081bed5cc4a6469bb02a9415e8796fa0be9d75303e56f679d3"
+        },
+        {
+          "path": "world/stats/aef1adeb-a615-4d94-9e2e-e772c5d6139f.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/bd9ea301-0e78-4efd-86ab-712df27e6842.json",
+          "bytes": 76,
+          "sha256": "ef8c7a4bedf8c55ae05241dba7bd9a57edb587932707851e881461b601108050"
+        },
+        {
+          "path": "world/stats/c90528eb-8425-4995-a747-958f7a52dd3e.json",
+          "bytes": 357,
+          "sha256": "be34dd36d29d750f792b48202d9a7d1ab128886ed120fcbdb9a2e85ec08f2cdf"
+        },
+        {
+          "path": "world/DIM-1/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 90,
+          "sha256": "cef25f365a20cd624688cbc987d299b8ec951471c718aa00deb83c29793c6578"
+        },
+        {
+          "path": "world/DIM-1/entities/r.23811.-12415.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/DIM-1/region/r.23811.-12415.mca",
+          "bytes": 2228224,
+          "sha256": "176b01e7501226ee0aab35a43c0f6a5068552414f37d9779a6ec6172adf2185d"
+        },
+        {
+          "path": "world/DIM-1/region/r.23812.-12415.mca",
+          "bytes": 782336,
+          "sha256": "8176189281d91a7c9a926dff6203e6fd39e3e79e5f61084b385320d30a95c7f5"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 90,
+          "sha256": "cef25f365a20cd624688cbc987d299b8ec951471c718aa00deb83c29793c6578"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 90,
+          "sha256": "cef25f365a20cd624688cbc987d299b8ec951471c718aa00deb83c29793c6578"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.-1.-1.mca",
+          "bytes": 12288,
+          "sha256": "98364e7299496015261d76779a33a1d68009b6a1f3c892ed33ee7b99932a63ce"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.0.-1.mca",
+          "bytes": 16384,
+          "sha256": "7dfdf738c18ab1abe2fa340aa69c9506fccb685bfb758595b1a9d56972a504f6"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.0.0.mca",
+          "bytes": 16384,
+          "sha256": "8314cf6c848ad4f8b82079f73df506af8080d2a94f53b0097dd646120273a988"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.1.0.mca",
+          "bytes": 12288,
+          "sha256": "712de14dbe6d2e28212d8e9a75b8be64c88a123cf1795189511d7e176e9a3412"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.23807.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/entities/r.23807.-12420.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.23807.-12415.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.23807.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.23807.-12420.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.23808.-12415.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.23808.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/poi/r.23808.-12420.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.-1.-1.mca",
+          "bytes": 995328,
+          "sha256": "8c28c20090670d7a8a57a8aed0d23e4ef83126510bde735025a2f145591aeb90"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.-1.0.mca",
+          "bytes": 933888,
+          "sha256": "8092d450e8c0eaa5ba92057831679c1606a4ff52ff93e0348b4b7ce4aab0a4d9"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.0.-1.mca",
+          "bytes": 2109440,
+          "sha256": "7e8dd0103b8bbda94c7f31a9430fdd9741ce18045a52c62942984800bec68103"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.0.0.mca",
+          "bytes": 1978368,
+          "sha256": "832aa732ef283db32dac1e97e38f9ba17e138c0919759fbe109c00a58a1f94b1"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.1.-1.mca",
+          "bytes": 1060864,
+          "sha256": "03ce867e127f8690d4efd0860a71183884218686bc48820dffa4dc712547d97c"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.1.0.mca",
+          "bytes": 995328,
+          "sha256": "fd6fc76eecbffe976225d931363c10d7d6461249dc61a0862d10421f3a370b8c"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23807.-12415.mca",
+          "bytes": 2154496,
+          "sha256": "31a1ae9fd3ddf24ebd381ed058e3212f7b68eda399a141a100ea47c40d46eb80"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23807.-12416.mca",
+          "bytes": 204800,
+          "sha256": "ee5beaf79cf1a1870fea4cee520844cad024e0563b357cf6765ad1c20c2d9988"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23807.-12418.mca",
+          "bytes": 106496,
+          "sha256": "6609225bb7545b96d892dc7af0064c541ad03fac9e7895d35b3e911fa67161f7"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23807.-12419.mca",
+          "bytes": 2908160,
+          "sha256": "58ab5df7cda31978f7df43005e20427398b9e67993da46b8bbca11f21ef3ab7c"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23807.-12420.mca",
+          "bytes": 2523136,
+          "sha256": "4748af2d820114a9a84bc9d35a333f690ebb62d08bf7513fdba9d95285690545"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23808.-12415.mca",
+          "bytes": 667648,
+          "sha256": "ac30801d914233cb75628e813ab526383d198bb145b704118cd4788b746cdc5f"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23808.-12416.mca",
+          "bytes": 94208,
+          "sha256": "eafd9ce6e937321ca1aadad5557bb8504555b56a5f57d1437c6862404b85da4f"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23808.-12418.mca",
+          "bytes": 98304,
+          "sha256": "60b84d61d9f006a1c5e681a7bbd8c900fa0f5af7a7fe9d35c3037d57f1d3fda1"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23808.-12419.mca",
+          "bytes": 1576960,
+          "sha256": "df70ab5423c687d8896ae3956ce3b322f7a7700b3601516fd06076cc61f6a69c"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/region/r.23808.-12420.mca",
+          "bytes": 905216,
+          "sha256": "52a937c032a9e74910792f1ddf3293b9524ee75d387666ee8ed4da76ba024c0b"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.1.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.1.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.10.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.14.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.18.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.2.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.2.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.22.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.23807.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.26.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.30.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.34.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.38.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.42.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.46.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.46.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/entities/r.6.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.1.1.mca",
+          "bytes": 352256,
+          "sha256": "9c735769466039feb4fb88f0152c220862c9b5e56156619613024c2b4e4aad37"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.1.2.mca",
+          "bytes": 471040,
+          "sha256": "0768ad7549e86c9193c6afbf82f131fccca1f08ed037d96dddd8607a32f46897"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.10.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.10.2.mca",
+          "bytes": 12288,
+          "sha256": "3046cc936f0c882174f88d768b6b646c14ebff623eaed5148ceed10c8d439a0a"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.13.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.13.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.14.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.14.2.mca",
+          "bytes": 12288,
+          "sha256": "bfee6f1491f4b92ab4c9cfb1a6d063f7ab5f3e41593b3c1cc281a86e8addba04"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.17.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.17.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.18.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.18.2.mca",
+          "bytes": 12288,
+          "sha256": "8dd3ffa8e949cdcff78d31aed1d79c01eead19389a3c7741dd7bc734a12fc0e3"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.2.1.mca",
+          "bytes": 471040,
+          "sha256": "22db89fb00b6f42f27a426200e8ca7bd04f651e1bb9fc5e7a26524e6efe84ac3"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.2.2.mca",
+          "bytes": 647168,
+          "sha256": "f2dd4a829f169df9de79f23ad65ef90f5e87bfca81c42debd34fbb67a2c7ab5c"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.21.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.21.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.22.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.22.2.mca",
+          "bytes": 12288,
+          "sha256": "30562690ee5eea882289a99dacbfbcb2342103d5ee05eb623b7d3fc3bca2e4c8"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.23807.-12419.mca",
+          "bytes": 32768,
+          "sha256": "28a7e19bac13747180d5c6aaf89bf4efa16a34a0ea81083c07a76cb267c9261c"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.23808.-12419.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.25.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.25.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.26.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.26.2.mca",
+          "bytes": 12288,
+          "sha256": "de5ebbc05e4e1fcfec185a62f42697b991c6d8b169e606d417fcbc8763674f0e"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.29.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.29.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.30.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.30.2.mca",
+          "bytes": 12288,
+          "sha256": "05ca017d47653203f26a7b355b678d31264f414834451383ac0a8090c79ef2eb"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.33.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.33.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.34.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.34.2.mca",
+          "bytes": 12288,
+          "sha256": "3c70f108faaf58b44a55f1d3132be3d69af954c4cb8d86a75b9af17b1647d1c5"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.37.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.37.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.38.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.38.2.mca",
+          "bytes": 12288,
+          "sha256": "2b0e106da8ff53f10993a306b4c688f6864247a791f812115e278a99c8ae7649"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.41.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.41.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.42.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.42.2.mca",
+          "bytes": 12288,
+          "sha256": "cea22c6bbe02e6f82596d5ddb4276616d8abd2a97404b3890f1f9ef5f2d75774"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.45.1.mca",
+          "bytes": 151552,
+          "sha256": "87c8c66819a2e4773cb3b24d47c43d94f5b8a1b21283a6afa6f2dab08d4a146d"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.45.2.mca",
+          "bytes": 208896,
+          "sha256": "a958b7bd3d58f5f00bcf8641d25a13e4544d945e5a8761eaa9a1cae04ba96013"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.46.1.mca",
+          "bytes": 290816,
+          "sha256": "091812f65880acff4f82e0a537d41be12a55f568b29f4628712c72417e1d2895"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.46.2.mca",
+          "bytes": 413696,
+          "sha256": "961a026f602b3257e5fd8e5a4289f191d5807be45be711a7006b48bc841b2192"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.5.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.5.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.6.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.6.2.mca",
+          "bytes": 12288,
+          "sha256": "aeee6c67a46932a22ad85396d1ec1a83ad2f164e60e43aa69a10c4ed46e6f616"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.9.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/huntersgates/system_sanctuary/region/r.9.2.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-authority-expedition",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-monarch-authority-expedition-20261209",
+      "files": [
+        {
+          "path": "attuned-player.dat",
+          "bytes": 3759,
+          "sha256": "f0296afe434541685304f61c410db27fa5d0a12daf92e2a0d9805147059cfc0d"
+        },
+        {
+          "path": "complete-player.dat",
+          "bytes": 6241,
+          "sha256": "5f14552f7ed0ab26866b646f67b388ce62e9f1b52ffb9394c7d335c25c69f5ba"
+        },
+        {
+          "path": "fresh-world.marker",
+          "bytes": 37,
+          "sha256": "c5c3ad5e5d11a0f6d7ccf67b2fe0884eab5a18649472663bfd0302610d172af5"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 275,
+          "sha256": "1847bc02a6dc98346ae096789c392c76f15d2c05b9c68d9f9362b7047ec9c738"
+        },
+        {
+          "path": "gate-deposits.dat",
+          "bytes": 620,
+          "sha256": "1bab8e3ec02e23eb5bb78f1d0653f2d9e14b85dc3491646cd3cdbb81324fe1e3"
+        },
+        {
+          "path": "monarch-authority-expedition-evidence.json",
+          "bytes": 16298,
+          "sha256": "340c3c2b6d6c784fd248a969e072e07e7154632504059db0fa5a2ea1483a6e9a"
+        },
+        {
+          "path": "monarch-authority-expedition-source.json",
+          "bytes": 1190574,
+          "sha256": "c5f122ddd966aa048e3bbd85d507b480b7843fe190cc6cb669d0ffbbf5959bf0"
+        },
+        {
+          "path": "partial-player.dat",
+          "bytes": 5787,
+          "sha256": "1fb752e7b300d124717da1d860dbad13bc75f6318283e50f0ec95e73c2486ad7"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "15e71f77a9bc7e3fc8d9a9e9a7db1b2cd2f84966f7c2fdd74433d6cd7e479f1a"
+        },
+        {
+          "path": "world-policy.dat",
+          "bytes": 3512,
+          "sha256": "defb1b857076662ef9e5149de813e66f62dfc118eb7697c707a239ac9a75b85d"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 121502,
+          "sha256": "013c4747276a8a3979fba383eabfb87c47b6933d1f2d4232becc4511250d8643"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 121502,
+          "sha256": "013c4747276a8a3979fba383eabfb87c47b6933d1f2d4232becc4511250d8643"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 4022,
+          "sha256": "24115cc70f3c80206785382c98713511151abef49aa408fea495b7b354cbbf3b"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/advancements/476300a6-5a1b-4394-acb3-22772dc92b5a.json",
+          "bytes": 1751,
+          "sha256": "cdecfb74b1210067e29579d1a71a1129cd0c94c7d2873857e108e6e97f12a94e"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 2247,
+          "sha256": "181cb0cf9f057b84f352f387c04f01dd42835cc98281d5647a737de8b30124c9"
+        },
+        {
+          "path": "world/data/huntersgates_exceptional_crystals.dat",
+          "bytes": 252,
+          "sha256": "94caf136a137c7e82c62cf00b796147694355eae6fc0eebb64c45f6342715124"
+        },
+        {
+          "path": "world/data/huntersgates_exceptional_treasure.dat",
+          "bytes": 259,
+          "sha256": "bc1d59e157d1616ae073a8f77888c76365739ca56ce08d559647146295faf660"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4571,
+          "sha256": "dc27198f3b8d755cd347f340643b10bf14ac67e7f8f3ec8bb4f8aa9c7acab61d"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 620,
+          "sha256": "1bab8e3ec02e23eb5bb78f1d0653f2d9e14b85dc3491646cd3cdbb81324fe1e3"
+        },
+        {
+          "path": "world/data/huntersgates_private_system_archive.dat",
+          "bytes": 292,
+          "sha256": "207f6b3f6ea8681a77d9c340055c9c4521c5e6e9a39632ce12a9e6eaa3b3fd94"
+        },
+        {
+          "path": "world/data/huntersgates_tournaments.dat",
+          "bytes": 190,
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+        },
+        {
+          "path": "world/data/huntersgates_unique_aegis.dat",
+          "bytes": 243,
+          "sha256": "67abff00cda92367d236563a2c71f4704b9ea5c83532dbc8c6036b399702a8e4"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 3433,
+          "sha256": "6dba82b0f78428888f977b42ff31b81d70714cc21341f88ea8c9f06c0fdf12fa"
+        },
+        {
+          "path": "world/data/hunter_society.dat",
+          "bytes": 780217,
+          "sha256": "3e52492947f92b43e865852c844da5d4d1e09a2556f497645e4f8299224a1ec9"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 89,
+          "sha256": "d32f36b87dadad3e4099859665766ceb9966bfbfa6cbb34f1475e53977071ec5"
+        },
+        {
+          "path": "world/data/random_sequences.dat",
+          "bytes": 171,
+          "sha256": "ff413a959d331887bec71c5053fc14119337d1cb7071c323e104e1dd678bd2f5"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 374,
+          "sha256": "e99c9293880b7f4476631481d2436456063899f48aa426042e481159dcee92fc"
+        },
+        {
+          "path": "world/data/slrdungeons_leaderboards.dat",
+          "bytes": 240,
+          "sha256": "13d0761d815958614c1f9f4638e9573ad0b31355c07b9a908fc3fbaf0d423b82"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_news.dat",
+          "bytes": 376,
+          "sha256": "af4fc42b92e80ec4f8b37dff85c006e91355d8f5ace6dca9a063800e5805eec2"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 199,
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+        },
+        {
+          "path": "world/data/slrdungeons_secret_rooms.dat",
+          "bytes": 134,
+          "sha256": "a1eab496b8c4119ca0a4ddfa0000faee9ea24578436ebc52a7f4c925540179a3"
+        },
+        {
+          "path": "world/data/slrdungeons_surprise_red_gates.dat",
+          "bytes": 196,
+          "sha256": "50f92340e73ced03d5e17707eaf7297f02eba37e5c32459586e09fc8444f0536"
+        },
+        {
+          "path": "world/data/solocraft_guilds.dat",
+          "bytes": 200130,
+          "sha256": "80154adeef2c9e08d2fb650a23d5804b7ad1b86ba04ecdd2d3a0bd195128ece7"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 141,
+          "sha256": "9e7a0bed12945b5a33207f2182ea6fb52cac85b5f269bb1d190ec03f0a0f8d01"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 58,
+          "sha256": "63075f2134a61ad181714ce4f0293ccf703b7446c2b6afc4a3b782680866f1b7"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 210,
+          "sha256": "1f13f5adff91aea130beb2a1afc32aa1751aa182bacf9c9a4a3010ba05ec2c09"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-19933.-12896.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/playerdata/476300a6-5a1b-4394-acb3-22772dc92b5a.dat",
+          "bytes": 6241,
+          "sha256": "5f14552f7ed0ab26866b646f67b388ce62e9f1b52ffb9394c7d335c25c69f5ba"
+        },
+        {
+          "path": "world/playerdata/476300a6-5a1b-4394-acb3-22772dc92b5a.dat_old",
+          "bytes": 6225,
+          "sha256": "1a76a28ebf630bf4a26dc481646a4ae3a64212e4d2194786b2ce248fe782a559"
+        },
+        {
+          "path": "world/poi/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.0.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.1.1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.8.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "0db0b5d52b85a3df9f246abab5eb530d493d22c387d43883024404c7c299ff6c"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "ed4e9b2e1309ae3fa5895e9196dc154603ad7425322e7f59bc1fddbc48f102d5"
+        },
+        {
+          "path": "world/region/r.-19932.-12896.mca",
+          "bytes": 1269760,
+          "sha256": "9a34244da524d5dda3409c7d0404b0a837b8b1796fefd954a84d64efb17be0a6"
+        },
+        {
+          "path": "world/region/r.-19933.-12896.mca",
+          "bytes": 1957888,
+          "sha256": "6a7af8cad933abade216333e7a9d2406ac153fa8f90dfe4287bb46fcbf353509"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 868352,
+          "sha256": "4625d3f475eb9cca2b44f7b679bd7216d12d0789bbdc106204298f11cce25265"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 1994752,
+          "sha256": "37a6de2cde26ea23d31f2407a9ec20dff8bde0379d50b8cf947ffeaafc48570e"
+        },
+        {
+          "path": "world/region/r.0.1.mca",
+          "bytes": 212992,
+          "sha256": "bd97c5b2980c0d31c507b982f0a8d40b45c37e6941fa73751b43a53a50db1e2a"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 2244608,
+          "sha256": "b24976cf4b5a5ef9bc8f66c17eae968fc35a433f60748ecf51fcbcb066998944"
+        },
+        {
+          "path": "world/region/r.1.1.mca",
+          "bytes": 438272,
+          "sha256": "b08aa9ba6750e2ae16326be428d68c19918206d9ae720c69db1712f22d4d9fc8"
+        },
+        {
+          "path": "world/region/r.7.7.mca",
+          "bytes": 1003520,
+          "sha256": "c8a6a54c6ea2d29e0665e581f6bf9de1dedd6b080e6bb1580db3f3fadcd41f72"
+        },
+        {
+          "path": "world/region/r.7.8.mca",
+          "bytes": 1466368,
+          "sha256": "643bb04b71292d544076017b674032dd2f9e477b219a8bb22102980afc09bc4f"
+        },
+        {
+          "path": "world/region/r.8.7.mca",
+          "bytes": 200704,
+          "sha256": "4c7e3eb7d80dd5a8b957e39eb53ec8bd206e14e06f5ead81f16e2dff1dbae919"
+        },
+        {
+          "path": "world/region/r.8.8.mca",
+          "bytes": 790528,
+          "sha256": "075f226ed49bd8cccb236fc848f7845404c348818a18a6b19d8b40975b8325ce"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/stats/476300a6-5a1b-4394-acb3-22772dc92b5a.json",
+          "bytes": 425,
+          "sha256": "99c9a69189a06e80922a51034945b226d3da3aacf68a7e1f2b5c1ea2db3b09b6"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 89,
+          "sha256": "22e1c2308f0f3a3784238148b14e5c4d107862ff909d2431ca71565865e9f76b"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 89,
+          "sha256": "22e1c2308f0f3a3784238148b14e5c4d107862ff909d2431ca71565865e9f76b"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 89,
+          "sha256": "22e1c2308f0f3a3784238148b14e5c4d107862ff909d2431ca71565865e9f76b"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.7.mca",
+          "bytes": 28672,
+          "sha256": "cb598b7ef2853173780c5bf520a6d9d60f7c6ac009214df833642c29548a006d"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.8.mca",
+          "bytes": 114688,
+          "sha256": "ba7db9b023d864b61cdd74de291e2b10cb3885fd069f3ce83706147051c96f38"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.8.mca",
+          "bytes": 28672,
+          "sha256": "3ed4a137633918a7d0196b4f8f8073d2a63a1224ffb78508ffd319897915da86"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.8.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.0.0.mca",
+          "bytes": 548864,
+          "sha256": "c96e25c04e185e64aff561c0aa0f6d121d40dfea1886de4402cc79c4b5e7e4f4"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.0.1.mca",
+          "bytes": 32768,
+          "sha256": "d4df9525ec4014549e31c9431b2272dcbe88a3eb572a9173acb11007a97ca667"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.1.0.mca",
+          "bytes": 1544192,
+          "sha256": "811d440ebe77d8a397bd3d7806f21b2f4b2a66d3d4a39087b3f2e6d1ffbbf94d"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.1.1.mca",
+          "bytes": 77824,
+          "sha256": "f624088bae570ce4631097b4d801a692d886b961e18364dd5da551503f2469a9"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.7.mca",
+          "bytes": 1130496,
+          "sha256": "ed581c19eb2330ddf21f106e988be87f89bc5b9905fedc0885c3eae83c6981f8"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.8.mca",
+          "bytes": 1875968,
+          "sha256": "53dc06f655724ca5d7824371e93eae0c387d954a2e7f40d944db0d9ffde3733e"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.7.mca",
+          "bytes": 970752,
+          "sha256": "b5f9d71b52385ceee0768111e66eb76b737294f9d28b54cc99058228b1d69628"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.8.mca",
+          "bytes": 1449984,
+          "sha256": "6eaa50e8b368dd336a365a3105cbec217880959c4dce988dfe35409362e9f5d3"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-authority-expiry",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-monarch-authority-expiry-20261209",
+      "files": [
+        {
+          "path": "attuned-player.dat",
+          "bytes": 3758,
+          "sha256": "a5c7271d075a9be1dc80980cd58c58cdd855b57033cd35d6a7a3b0ad97b8a856"
+        },
+        {
+          "path": "fresh-world.marker",
+          "bytes": 37,
+          "sha256": "0c8bda14158677f725acf93b56cdfba871fa7c98b9dd9704f4589c218869bd01"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 275,
+          "sha256": "9edd343352246d4d9e7b0dc7e88ba4e260f19d93b9afe9980a157aa7c6bd6cb3"
+        },
+        {
+          "path": "monarch-authority-expiry-evidence.json",
+          "bytes": 2677,
+          "sha256": "7596a208312a62b309ec64016a1a139c7d36b7b2d571757f5e9d4af705612522"
+        },
+        {
+          "path": "monarch-authority-expiry-source.json",
+          "bytes": 1190574,
+          "sha256": "3795ea701dcf4a9b654a3f2ad3c3ea38811b61651865f26b13da0138f6d26b47"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "31df88122ccd6b319d486cd613e10e68da99008c5bc0865a413f0dedcf949325"
+        },
+        {
+          "path": "world-policy.dat",
+          "bytes": 2253,
+          "sha256": "ea06d9a6152ba75ae1b4ce9468be8b2dec9ef67623e81ed3552ef86e2c8de9cf"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 68616,
+          "sha256": "bdde1f9478b6692759acf0c340058b56c7dcff27fd12782f58b0c7af42e10863"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 68616,
+          "sha256": "bdde1f9478b6692759acf0c340058b56c7dcff27fd12782f58b0c7af42e10863"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 4022,
+          "sha256": "eb0a89d6c8a3f2ecf673df885d90334fae159dda7b07713289af77d144e535cc"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/advancements/02d75316-39a5-4316-a0e1-cbbca6b4111f.json",
+          "bytes": 25,
+          "sha256": "54dbeaf3e78680c16c92ff9d9978076bd20e6d945cba684492dc77c10c96b754"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 2263,
+          "sha256": "29241578aaa16b289d2b150d88fee0f3fea6647856278133ad80689d92fc781d"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4571,
+          "sha256": "dc27198f3b8d755cd347f340643b10bf14ac67e7f8f3ec8bb4f8aa9c7acab61d"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 411,
+          "sha256": "e4b0675b18f466a183df796cdd16221b1e3cc2e4ce6f8e6d79788e41a7c6f5eb"
+        },
+        {
+          "path": "world/data/huntersgates_tournaments.dat",
+          "bytes": 190,
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 2170,
+          "sha256": "c594b5488ddc1a1e10d45a104cb4813269f6395924d9dbe49439c6ad30653da4"
+        },
+        {
+          "path": "world/data/hunter_society.dat",
+          "bytes": 667662,
+          "sha256": "5b7dc10267ca2839f411b2d2dcd54796311d2c6328816cf4fe561f98f51943a4"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 89,
+          "sha256": "b00932a131e14dc07a9d356632bf16903554770ae57898056824f30aeb155aab"
+        },
+        {
+          "path": "world/data/random_sequences.dat",
+          "bytes": 170,
+          "sha256": "df0a5565eb6242ab6127138a91297b2b708fd13fbdf47a59d06e674a7b99e188"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 246,
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 199,
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+        },
+        {
+          "path": "world/data/slrdungeons_secret_rooms.dat",
+          "bytes": 784,
+          "sha256": "f9fcb4b0d60a3be77e8ba7eb3cd84ebfdad512bea2a57e84b267a489cf5780ff"
+        },
+        {
+          "path": "world/data/slrdungeons_surprise_red_gates.dat",
+          "bytes": 156,
+          "sha256": "ef056b7de982979fabf0e736c07821cc7ad6a0ec09bd04ae180ce3e043285524"
+        },
+        {
+          "path": "world/data/solocraft_guilds.dat",
+          "bytes": 200194,
+          "sha256": "b96e7931838e90d7cec6cf76592c8aa080742955a19e68670a1a23f47a6b6ffc"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 141,
+          "sha256": "9493229a94a19363fad59050e0a23f443ab065674942d31e653e1cec51e2c273"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 58,
+          "sha256": "63075f2134a61ad181714ce4f0293ccf703b7446c2b6afc4a3b782680866f1b7"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 167,
+          "sha256": "6af42312e5a17869bd87dcd196283b8e5cb1c686a7fed761c2ba54f5accfaec5"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-14063.26217.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/playerdata/02d75316-39a5-4316-a0e1-cbbca6b4111f.dat",
+          "bytes": 3758,
+          "sha256": "a5c7271d075a9be1dc80980cd58c58cdd855b57033cd35d6a7a3b0ad97b8a856"
+        },
+        {
+          "path": "world/playerdata/02d75316-39a5-4316-a0e1-cbbca6b4111f.dat_old",
+          "bytes": 3758,
+          "sha256": "a5c7271d075a9be1dc80980cd58c58cdd855b57033cd35d6a7a3b0ad97b8a856"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "306029a399da6084f7341b356e0f3c145eda87074634fa2e89bc0c5006989cba"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "412e7471e1f2dbba52c648d83e706415dedf512c64079e7ac53a72e0a8b41066"
+        },
+        {
+          "path": "world/region/r.-14063.26217.mca",
+          "bytes": 1953792,
+          "sha256": "87220a4a7faa34c33f8f5ed7171be41e06e477845d4bafb6da67ea5b26b6fb5e"
+        },
+        {
+          "path": "world/region/r.-14063.26218.mca",
+          "bytes": 929792,
+          "sha256": "3a7c9da61d81929dfd1507ede2babb4c7ee528eea8e4aac80f0320ed66cf33b1"
+        },
+        {
+          "path": "world/region/r.-14064.26217.mca",
+          "bytes": 241664,
+          "sha256": "5ae8b81b668c15cb1ec1d35af8f155102a40b146fb457593a8d265d5c517461c"
+        },
+        {
+          "path": "world/region/r.-14064.26218.mca",
+          "bytes": 118784,
+          "sha256": "07613f11402939cbdcbbf5db039ad1988c1823002362a613d8e05472a71028d3"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 868352,
+          "sha256": "79a450a8d93fced701fdf76c6782daaf6b79f96ec82ee43c3887db2634a369d2"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 1994752,
+          "sha256": "0df544a240ce3d604a4dae94bb209c36cc4003c4d332b1c5def220ee147f0670"
+        },
+        {
+          "path": "world/region/r.0.1.mca",
+          "bytes": 200704,
+          "sha256": "7d949a7d49e7dc52fd1cebd753041e00776f33f42a0ed77bf2841d3a58a5d55b"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 2236416,
+          "sha256": "0c69a112aebff008ea235243c19a4ef52bf4d2400109d819c1412f63d7f45996"
+        },
+        {
+          "path": "world/region/r.1.1.mca",
+          "bytes": 438272,
+          "sha256": "031e11c64142b61a41278a95a88d5959acaff8709a22cec4055d1f55ee350aff"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/stats/02d75316-39a5-4316-a0e1-cbbca6b4111f.json",
+          "bytes": 31,
+          "sha256": "1e793b5193c271c9747d39067cfa131a6b80f2b9099a706f2252a65f4e0092fe"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 89,
+          "sha256": "522ad75eef0390459feb356426cc99d749565f4580d86a1edc5e844ee8b18f6f"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 89,
+          "sha256": "522ad75eef0390459feb356426cc99d749565f4580d86a1edc5e844ee8b18f6f"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 89,
+          "sha256": "522ad75eef0390459feb356426cc99d749565f4580d86a1edc5e844ee8b18f6f"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+          "bytes": 32768,
+          "sha256": "8a04803194b42566d8643051d2c73d9b56131ecb59cd01e9f38d9ba70b8e1a93"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.0.0.mca",
+          "bytes": 548864,
+          "sha256": "b32dd1da939b56383a374ba4c3f2e644e88775aa76528f9ca88c6dc4b9cea2ff"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.0.1.mca",
+          "bytes": 32768,
+          "sha256": "2c5b02e2dc388cf849546fcc0c55c374af584fb974e70614317cd658cadb7dfc"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.1.0.mca",
+          "bytes": 1540096,
+          "sha256": "a49202579c84f28d32d84134c69b9e2cdf699b78a6019a1d194527d0ea73d4c4"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.1.1.mca",
+          "bytes": 77824,
+          "sha256": "cd1a30bd668c023f565253aefa76dce9512e89f4cff6ab8db4c036180b969362"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.7.mca",
+          "bytes": 184320,
+          "sha256": "6523bf051288332521c53235bf79a56896964f03618b74ee59c0a9df75220ab1"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.8.mca",
+          "bytes": 688128,
+          "sha256": "11d7d5ecca2340c01d50e6503da893b0d65a33bbe398cfac98f1facf0a21062f"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.7.mca",
+          "bytes": 315392,
+          "sha256": "17f935b435dcaa5713a30c41c5faabedb4f01672b62e108d8e95e4966b8a450f"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.8.mca",
+          "bytes": 749568,
+          "sha256": "c4003899c13d30717de65063161316e1b54bf9a054296725d2ab25067c279ae0"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-plague-complete",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-monarch-npc-plague-complete-20261209",
+      "files": [
+        {
+          "path": "fresh-world.marker",
+          "bytes": 37,
+          "sha256": "4eb67eff7bc0c89210e8a88ebc32fd1a70a0eafc114e73f90afe67e0bea91e8b"
+        },
+        {
+          "path": "gametest-results.partial.xml",
+          "bytes": 1301,
+          "sha256": "515c7447769bc2893f0c86b593ebca529fa4803fb08c438a799b99566d0df601"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 1316,
+          "sha256": "27379446e51f1e248f6685f7e27b0dc4d350cb58bd295d642808f4e3d252ce68"
+        },
+        {
+          "path": "monarch-npc-plague-native-layout.json",
+          "bytes": 4866,
+          "sha256": "2aa31abccbb09103a93ff16af10fbec4d3c17f9a3d4bd83f17555980c6570ebd"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-evidence.json",
+          "bytes": 1700,
+          "sha256": "11a5d37004e7d4b1d82e9b8cd95a6f26224fb02ded58e5d9467fd379c936c0a5"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-source.json",
+          "bytes": 1191612,
+          "sha256": "51e89a2bd9457014bbe672ed407842be82364a82f5eb7bce135bbc97967fc321"
+        },
+        {
+          "path": "npc-altar-defense-observation.json",
+          "bytes": 7482,
+          "sha256": "8389b8849c1cc80e49592305698a1c53ad9b4b404f003bf58f6ebec3c82e3deb"
+        },
+        {
+          "path": "npc-altar-ground-route-observation.json",
+          "bytes": 31712,
+          "sha256": "3cda253814cf285be51adf62e359730d9c75156cb0574cd62ab4c6ff353c27dd"
+        },
+        {
+          "path": "npc-entrant-approach-observation.json",
+          "bytes": 1173,
+          "sha256": "1ba6d6dbba280ccacd71783ce6aba21a6b18cfa2fc96542e2490cbea583f6524"
+        },
+        {
+          "path": "npc-entrant-detour-observation.json",
+          "bytes": 1278,
+          "sha256": "14697c434bac4fd54380e9c8754383ca2560410e4b15b8dff644c2ee2f632814"
+        },
+        {
+          "path": "npc-native-spawn-provenance-observation.json",
+          "bytes": 9433,
+          "sha256": "132a07817c1b20dea5d872d2ec76a4c28159e2117a3b42b91d4808f1a95d3b35"
+        },
+        {
+          "path": "npc-original-admission-roster.json",
+          "bytes": 1444,
+          "sha256": "c2efc0bb481800e025c0394bee3baba201be5c0cea728790ab2e94e8c9fe2228"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "b186b87aecef70cdc40dc257e8f92b337bfe5b8d26c4337da4787b9778c6bf78"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 1050726,
+          "sha256": "e4a040a3eb51a17104c89294398f80a3d89a7dd685d3f44a46150fd9cb4f08c4"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 1050726,
+          "sha256": "e4a040a3eb51a17104c89294398f80a3d89a7dd685d3f44a46150fd9cb4f08c4"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 4024,
+          "sha256": "fcab98882b94cbf5a50f12604baf4303242386c9a7c9539a8be3125b70016399"
+        },
+        {
+          "path": "world/level.dat_old",
+          "bytes": 4026,
+          "sha256": "a287500211c2708ecc42bb03eb30b9fbcf184bcd0f3b90f0e8d65759765768d4"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/advancements/bcde5813-02fb-4df5-b074-40efa972dd94.json",
+          "bytes": 863,
+          "sha256": "f41f01783f8d8455fb76ee80bccb76fa175cb2ae46e6a674e290c64b99b49688"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 2287,
+          "sha256": "261b2b6101cd6f8614b32b6512b7456469687b160165495fd059d3ea3044652c"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4576,
+          "sha256": "bb9b287c39ffb1f3c7f1095ab062db15dfb7b84b699dbcd64ea567b92ce7edc4"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 412,
+          "sha256": "cd1893ebdb9348b2bab79c467cbd6b196a2facf4329089ac60c265baacc68a96"
+        },
+        {
+          "path": "world/data/huntersgates_tournaments.dat",
+          "bytes": 190,
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 3341,
+          "sha256": "07c58531ddaf7c38c62988e6005af130ab8af043a4bb9629579b904557daae58"
+        },
+        {
+          "path": "world/data/hunter_society.dat",
+          "bytes": 783230,
+          "sha256": "78e0bfc76b1fb81b65b34f5328b52595ee2ce0d7dd5dbcee89d706aca71bc6a9"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 90,
+          "sha256": "86f607df89fcd2599280c4795783c6e37471aa6610b1f14a72b8ed9b65f0b34a"
+        },
+        {
+          "path": "world/data/random_sequences.dat",
+          "bytes": 164,
+          "sha256": "a479626664abd98e0ac19c4a21c7edf7a5275f84b4f7b83ac01a153b60f5c5d5"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 246,
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 199,
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+        },
+        {
+          "path": "world/data/slrdungeons_secret_rooms.dat",
+          "bytes": 109,
+          "sha256": "758a1766f82ee7b5fab10cc1d719af7be0caa177be59d15a5ce7a734c5d0dc77"
+        },
+        {
+          "path": "world/data/slrdungeons_surprise_red_gates.dat",
+          "bytes": 155,
+          "sha256": "9b5005b41782855dc73b4459e81de39403d43e787a374d066388ba45d3edda40"
+        },
+        {
+          "path": "world/data/solocraft_guilds.dat",
+          "bytes": 200270,
+          "sha256": "8160df64968c23096c7feb4fcc1da5d06a24f3ac9d4467a7af3d0153f64b53ce"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 141,
+          "sha256": "ea2ace3adddc477feb448327dda24fe9e90ba619673c70931f5544b140702c65"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 58,
+          "sha256": "63075f2134a61ad181714ce4f0293ccf703b7446c2b6afc4a3b782680866f1b7"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 166,
+          "sha256": "e3ea170f7b363f275b66e9cc6c95342a70feb62688b678b1025ee34536f1b491"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.1.0.mca",
+          "bytes": 16384,
+          "sha256": "98ca68d90f5a492384044753cead2ff871dd780d9c043b8ce3eebee804ec3f71"
+        },
+        {
+          "path": "world/entities/r.26995.26351.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/playerdata/bcde5813-02fb-4df5-b074-40efa972dd94.dat",
+          "bytes": 5309,
+          "sha256": "28f2841490199ae730be4cfa5da94739cfb44e50ef6c391ee3592ab84132ab33"
+        },
+        {
+          "path": "world/poi/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.26995.26351.mca",
+          "bytes": 12288,
+          "sha256": "d81d6c7702c5b55608ff426f60f510a529c7b17e38d6ef7191494dadc7951c70"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "762b47d2b887bdebbcc22b356eb649c9ce2009660054a321b4a928d03487062e"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "a2d51f352c632c2dea19713b834a18adfde5349caf5d7b577aa3aaaa49e39e5a"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 868352,
+          "sha256": "4a3dbe6af0c0098c33abb4415da22a90d553e62bc46877775fc9137305a9fa16"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 1994752,
+          "sha256": "75923ff3c7b7473b3d83f8e0efb0427173f703aebf94bcbdf3f0b5eaadf31bfd"
+        },
+        {
+          "path": "world/region/r.0.1.mca",
+          "bytes": 200704,
+          "sha256": "547d6718766b779dcc3f68337e1e580106927fdcb50bc0cb6e86b1ff48e87252"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 2240512,
+          "sha256": "bb3375ed407172ceda84fbdfb749184d174cc637e0c3e36a87a1f8a30abd1f7b"
+        },
+        {
+          "path": "world/region/r.1.1.mca",
+          "bytes": 438272,
+          "sha256": "c79e44dddd437c65e07306acca829bab469c6675c33c039a446529b4c992340c"
+        },
+        {
+          "path": "world/region/r.26995.26351.mca",
+          "bytes": 2646016,
+          "sha256": "2a94c652505719febc2d6060776cd4bfb6bec2ea6bce376be55177ddc95beb5c"
+        },
+        {
+          "path": "world/region/r.26995.26352.mca",
+          "bytes": 466944,
+          "sha256": "39eb09eed1dcc7b67397d3e137d30296c50d3e98302ed5fbb36e0106941bf1a7"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/stats/bcde5813-02fb-4df5-b074-40efa972dd94.json",
+          "bytes": 391,
+          "sha256": "b14ed6840bb5e8f8dadf41dfc5680790cc07cfc9471b5082e00296e136f998f9"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 90,
+          "sha256": "86f607df89fcd2599280c4795783c6e37471aa6610b1f14a72b8ed9b65f0b34a"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 90,
+          "sha256": "86f607df89fcd2599280c4795783c6e37471aa6610b1f14a72b8ed9b65f0b34a"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 90,
+          "sha256": "86f607df89fcd2599280c4795783c6e37471aa6610b1f14a72b8ed9b65f0b34a"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/data/chunks.dat",
+          "bytes": 91,
+          "sha256": "e506dbea2f295d7f4ef9d8da95c139d0634bd8801ea7afd4c2544fc8141f2ce8"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/data/raids.dat",
+          "bytes": 90,
+          "sha256": "21bccfe7f5037327f9b2e4744d7e2d5dcf2167488e63fba199525a736a8b2238"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.8.mca",
+          "bytes": 106496,
+          "sha256": "c56c65bc55485c37e6f4ebc36f590b135dba04ae5e9c6241c17cac5442b84980"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.8.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.7.mca",
+          "bytes": 352256,
+          "sha256": "75e6168390240bdba31bcd0417854dcb0782c357cf738a2af5bce15e1a1cad28"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.8.mca",
+          "bytes": 409600,
+          "sha256": "a7e512feefa48101c472f2af35c424af3215421b5b7355fc1748b8fe5816abf0"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.7.mca",
+          "bytes": 471040,
+          "sha256": "786ef04f291d34d580230d948fb367111e00c38f3ebb9e8a837a8a8008339dd1"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.8.mca",
+          "bytes": 618496,
+          "sha256": "34fde3f900bcd7211ece76b60dc7eb2b769d31d405dbe033887b8823d4390d53"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-plague-authority",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-monarch-npc-plague-authority-20261209",
+      "files": [
+        {
+          "path": "fresh-world.marker",
+          "bytes": 37,
+          "sha256": "4f3e9e116f3ebf00091733e57de30f22f4240bffc8ad2995f831e445e7cfffed"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 269,
+          "sha256": "593ee3d8b1df23183c10f5f3223f69943279042cb04daf6832fa75c479588094"
+        },
+        {
+          "path": "monarch-npc-plague-authority-evidence.json",
+          "bytes": 3286,
+          "sha256": "c8300da37dd3fd0447acbaa9505e20bd205a2644d2b7188b378a27db207d6507"
+        },
+        {
+          "path": "monarch-npc-plague-native-layout.json",
+          "bytes": 4873,
+          "sha256": "186fba8518dd32f2432dec54a639a54a8abcc6a34c6b0a26bd08e7621393e7cf"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-evidence.json",
+          "bytes": 1701,
+          "sha256": "34a8256a425dc4e901272097284aa0a0281d46737adc3de7d10b37f9c7704754"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-source.json",
+          "bytes": 1190574,
+          "sha256": "fc4c498680ebbba00427ea177e783743f3adfd62f290b258a46221c81cfdca0d"
+        },
+        {
+          "path": "npc-altar-defense-observation.json",
+          "bytes": 7463,
+          "sha256": "0ff8a6c6195846eea05133eef18d09288bfceead5df7e5b1d82df847d8ea9f83"
+        },
+        {
+          "path": "npc-altar-ground-route-observation.json",
+          "bytes": 31673,
+          "sha256": "9fdc7eda049a09af8bd604460ff6138ac4a05447172637da4a5fb530d6af54de"
+        },
+        {
+          "path": "npc-entrant-approach-observation.json",
+          "bytes": 1173,
+          "sha256": "9a255383d1f75bf4bc13e6224cccfb3fb06947c752730f613665a6350d0659c2"
+        },
+        {
+          "path": "npc-entrant-detour-observation.json",
+          "bytes": 1278,
+          "sha256": "38eea3cd6e6b2c2d985e4b0b0c18cf5b8259156e5396cd1c929009f1b5c48587"
+        },
+        {
+          "path": "npc-native-spawn-provenance-observation.json",
+          "bytes": 5701,
+          "sha256": "35f416e890495fea791bb65f21243edadb92e5f13784af6e1e927d116eb54b7e"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "bbd6c29a58926e565a8e61d1e7ff15d68e4481d1f7aa6ca867c358045da538e1"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 702343,
+          "sha256": "b947af1fa4b405984c6856d31fff07c09688ad3e74093c8a93162c7868382a6f"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 702343,
+          "sha256": "b947af1fa4b405984c6856d31fff07c09688ad3e74093c8a93162c7868382a6f"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 4022,
+          "sha256": "a8a83af4244a1144a5bd6b79c27fcc2e71128ac7d3d668d533bdb4a8dbda8312"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 2307,
+          "sha256": "f367c8322eb7d2601dd270ec7cb0321520b56a0bd203dfee04b997d4a91bf20d"
+        },
+        {
+          "path": "world/data/huntersgates_exceptional_crystals.dat",
+          "bytes": 213,
+          "sha256": "1c992c30421efcec662abf2e63aa6b4fc5226e1e5af883e7f7e87f1f36047a94"
+        },
+        {
+          "path": "world/data/huntersgates_exceptional_treasure.dat",
+          "bytes": 222,
+          "sha256": "6d703cb1776333d6fb220fcfabceacfc728d73ed17634bbbacc92324bbd0fda3"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4576,
+          "sha256": "d323d90de0f788b248a467deef90109d7cc27a87a6a6cd4ec865c6f9f4fd085d"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 411,
+          "sha256": "5866cdac632ec5b468f11e43afc0e2327b56e5f6920f205eb5e1238c2e42a093"
+        },
+        {
+          "path": "world/data/huntersgates_tournaments.dat",
+          "bytes": 190,
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+        },
+        {
+          "path": "world/data/huntersgates_unique_aegis.dat",
+          "bytes": 243,
+          "sha256": "4e4d5abfda1971b3530228017e99beb410a9539f4fba91bd452144b737d431d9"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 2846,
+          "sha256": "c634a0f81c14df6af2cfd820514d2de443212b147963754c2cb6710a3a996d41"
+        },
+        {
+          "path": "world/data/hunter_society.dat",
+          "bytes": 784438,
+          "sha256": "76cf45cd0690fa77ad9f9fdfe1a5f71fa5bf68bfd5ba3b8c5d9805e7b6490058"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 90,
+          "sha256": "4dd79100a9afa19f45cf4eac9609fdd1673599520ab88ba14c2a733b24191e5b"
+        },
+        {
+          "path": "world/data/random_sequences.dat",
+          "bytes": 173,
+          "sha256": "13363d492bf05188f58be9244ad5a7a52280d8d232319e30da70a11438dfb225"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 374,
+          "sha256": "275965c429fb5ea6bc54f6c5db469ed5ccbc39e2f534f1bfbd2e15858693c200"
+        },
+        {
+          "path": "world/data/slrdungeons_leaderboards.dat",
+          "bytes": 235,
+          "sha256": "8a8759bb4df1e5efd21ed8b9fe4a37ec9cb84d2947d590b4d962fffce098bda1"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_news.dat",
+          "bytes": 323,
+          "sha256": "838201fe280ce9536c2e42b3f1f87f9e085111351ce31264b339ca9bf19facb7"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 199,
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+        },
+        {
+          "path": "world/data/slrdungeons_secret_rooms.dat",
+          "bytes": 109,
+          "sha256": "e837f2e6b985b58e8d87424d0e46be40de2b86b755f016f0054442fd2299db10"
+        },
+        {
+          "path": "world/data/slrdungeons_surprise_red_gates.dat",
+          "bytes": 154,
+          "sha256": "c155590362b30b9c982e650aa9f999afa3d3187c199347f8e9318970e3a61dd1"
+        },
+        {
+          "path": "world/data/solocraft_guilds.dat",
+          "bytes": 200398,
+          "sha256": "e2b694783122d201a264ae6a05ad6fd33b50ac162888736b4cc2801040dd5639"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 141,
+          "sha256": "e953f0a9ff361328f4bb21d9b88086b846b3e3a08710c1335cc731f83f1f0704"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 58,
+          "sha256": "63075f2134a61ad181714ce4f0293ccf703b7446c2b6afc4a3b782680866f1b7"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 166,
+          "sha256": "f3b39efc9b458521d8a80a096f0b1979a9b98dbba19e092999b6d342f1959994"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.1.0.mca",
+          "bytes": 16384,
+          "sha256": "f846255ce36a6267679927ad13e6c8a14b6ba92633f283db01cf186cc0f1806f"
+        },
+        {
+          "path": "world/entities/r.22128.-16898.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "5d352ba96f41c8ddbf747d85460459ace91c2e3fab7f58a48e837edba31425c4"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "ca10b89e59827d5ca8fcce4d4d2f24dc16d9674a81f9bddb70731ae6d7b0cae0"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 868352,
+          "sha256": "b6f850b7829d5375cbd07006fb7de94818b5718346194dc69b79e9a16911d197"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 1994752,
+          "sha256": "921e5c83c2f8e8dae853c14c691ac93eae51144a6564aee4a34948cae2f61e38"
+        },
+        {
+          "path": "world/region/r.0.1.mca",
+          "bytes": 196608,
+          "sha256": "261faa551ef608289b9e86ae48144db66cc67ebc5ede131c9d397fc24cce8184"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 2232320,
+          "sha256": "e44073486c1e5e18b5f8096ff37b50d3a07fcbf1ccfe980bb7b7aa56d5420f5b"
+        },
+        {
+          "path": "world/region/r.1.1.mca",
+          "bytes": 438272,
+          "sha256": "0b835a2f438430579ae5e817eba8bd9178f9f21243762d2b95bc18f75685a7ff"
+        },
+        {
+          "path": "world/region/r.22128.-16897.mca",
+          "bytes": 950272,
+          "sha256": "91a7aff624bbb5d4f4759610b91fde596c1e1ece90b633c5ad80849e906c516b"
+        },
+        {
+          "path": "world/region/r.22128.-16898.mca",
+          "bytes": 1609728,
+          "sha256": "544b99c418da3c35adf042024758930e543e2391164accb24aad4ffad4adb046"
+        },
+        {
+          "path": "world/region/r.22129.-16897.mca",
+          "bytes": 212992,
+          "sha256": "01cf78fb85ce2d36f9b8f3aa99773c41a4c4bfcf261042f96adfb9e0fe7ead61"
+        },
+        {
+          "path": "world/region/r.22129.-16898.mca",
+          "bytes": 356352,
+          "sha256": "0dbdf1c9922bfc9ca7c6001fd447e6e717e59251e1fae872a3788657a9112bd3"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 90,
+          "sha256": "9167cbc5418adff10cfc9124033bb1ac2d206b4a1126161dde0ba79e30a81d73"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 90,
+          "sha256": "9167cbc5418adff10cfc9124033bb1ac2d206b4a1126161dde0ba79e30a81d73"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 90,
+          "sha256": "9167cbc5418adff10cfc9124033bb1ac2d206b4a1126161dde0ba79e30a81d73"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.8.mca",
+          "bytes": 98304,
+          "sha256": "156d9a6eb1128fbffdcac09a99212520852db284cdcf416bbe1834050e6493eb"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.8.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.8.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.7.mca",
+          "bytes": 421888,
+          "sha256": "01d082a6068e9eee1561b5854fbf1b773dc5d1a6617a2f487ceee25f9010d1a6"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.8.mca",
+          "bytes": 643072,
+          "sha256": "99f55210bf6856e64c277fde3ce64a444ac7e5d5bb242817a9214059baf72a7f"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.7.mca",
+          "bytes": 364544,
+          "sha256": "1b9860da6d802958f7cd25c9d183636864ff8ad295e3488fa573139f498a6cb1"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.8.mca",
+          "bytes": 684032,
+          "sha256": "d77b7e2aa85c0c280af72d9e814d2b5602a64cd6971adf6c48d84bee421a03f4"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-trial-prefix",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-monarch-npc-trial-prefix-20261209",
+      "files": [
+        {
+          "path": "fresh-world.marker",
+          "bytes": 37,
+          "sha256": "959aa65edfdb5816a58551e6cd8c7e30d9631b249d05cf5d6a2b364bf30397cd"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 272,
+          "sha256": "e432699db9b9c7bbf8376bb16977bb8a339a5f4df77dceb914ba46deb7b28c89"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-evidence.json",
+          "bytes": 1701,
+          "sha256": "b218cd1e4a73df157cf2d51ace0b405507247605de849b5664862e3a0cdf59cb"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-source.json",
+          "bytes": 1188261,
+          "sha256": "e4a0266dbfa415c4403d2dded3db03609fb91366b08283d8236862b7be085d1b"
+        },
+        {
+          "path": "npc-altar-defense-observation.json",
+          "bytes": 609,
+          "sha256": "f430681f9e2bbee1434c28ce46db4ca0de0701873c4f5e793a8f5fb7ae8999af"
+        },
+        {
+          "path": "npc-altar-ground-route-observation.json",
+          "bytes": 2570,
+          "sha256": "83b36d51de11c98fcc5f346555b3d1b025eb97dff8392c6c45cc5b47fe42d456"
+        },
+        {
+          "path": "npc-entrant-approach-observation.json",
+          "bytes": 1173,
+          "sha256": "3ffd2fc9548c6602871667cbf70eec6a5acbcfcfec246db3eac6136dc69e6fea"
+        },
+        {
+          "path": "npc-entrant-detour-observation.json",
+          "bytes": 1278,
+          "sha256": "a09e3e4a69d9501f5e5314bd919d470b887e2b65d2008fc3f82c3715811fa785"
+        },
+        {
+          "path": "npc-native-spawn-provenance-observation.json",
+          "bytes": 978,
+          "sha256": "4f45c5d7338c8f83f23021a2cf5d5a8d22e1a29124a7d936984e3a36fc505bd8"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "b9eac65613698684d6290952b0296d44d9d564ca6e1631d8bdd40cb9c2e36d69"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 116720,
+          "sha256": "15722bd2ee4f20e7340d9c1d9f48aff5c2508d3dc8170a0a9870e992e529a357"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 116720,
+          "sha256": "15722bd2ee4f20e7340d9c1d9f48aff5c2508d3dc8170a0a9870e992e529a357"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 4023,
+          "sha256": "39a70623e25d54cb897d4172ef10cc050545015568d133640db3d17066f46c97"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 2294,
+          "sha256": "474816dd822aa7d89e10b36ac697bd31567518b61a261746bdbe2ac9d34be039"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4579,
+          "sha256": "564c2cb204cad277ea8cc70f9b805712410257f68b186b5159f3427103b1928c"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 422,
+          "sha256": "ad6cbb65f5054258d5606946472991c9c3dd7b4d6798e8473d635e7d054a0824"
+        },
+        {
+          "path": "world/data/huntersgates_tournaments.dat",
+          "bytes": 190,
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 2589,
+          "sha256": "1398b56da92c382602f61e0bcde13d7afb30cbf6dd2ad494a0aa731387ed71c0"
+        },
+        {
+          "path": "world/data/hunter_society.dat",
+          "bytes": 668765,
+          "sha256": "5afb2f89fa8bfce88dc344bd1a2421cf3975049f31ee32f5cd7aceb5f0e3d55f"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 89,
+          "sha256": "869217c29c3fac8359c46d3726bfe06b8fba4514d2c0c8ed9aa78793bc906a86"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 246,
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 199,
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+        },
+        {
+          "path": "world/data/slrdungeons_secret_rooms.dat",
+          "bytes": 107,
+          "sha256": "93186bf8153edfffa1ee942f0626dfa338e2ef5450c4e3720bdad0707103963c"
+        },
+        {
+          "path": "world/data/slrdungeons_surprise_red_gates.dat",
+          "bytes": 155,
+          "sha256": "f4f440188890949d03ade99b6d8500b7a7d2863014e970067872115ad63e739a"
+        },
+        {
+          "path": "world/data/solocraft_guilds.dat",
+          "bytes": 200459,
+          "sha256": "8f6276eabcce13d2bbe8143bbf835090efef852a140872155297d93e9aae7316"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 141,
+          "sha256": "94ae5cae713534f428b726510260916ab876cbd27c1df68c0664bbf45bb68edc"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 58,
+          "sha256": "63075f2134a61ad181714ce4f0293ccf703b7446c2b6afc4a3b782680866f1b7"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 166,
+          "sha256": "e42112b2fac4db823d7ac3b5699c662c2837e184b30a5e138305efff4bee4cf3"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.1.0.mca",
+          "bytes": 16384,
+          "sha256": "fc6f169b077e9b40203c7e969772b166fc94f3fc1f6322d94e28e09dcb1bffb5"
+        },
+        {
+          "path": "world/entities/r.10581.-18233.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "afda0cc23aa732065aa833ac7b7acbf55d3c8bef892beabbef9ace82b5033ca9"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "8a0ccf83cf06d5d8805d67fbac437cb5ff966ad6831083c1822094dcdd6bd19f"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 868352,
+          "sha256": "83f8b5740a76959c3773a171077404ac5808e958d1dc245f180a0ef4022edf66"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 1994752,
+          "sha256": "d8629c78435c2041e06662e283f66531f9ff011101a2b1cb1393cec8a791d0ac"
+        },
+        {
+          "path": "world/region/r.0.1.mca",
+          "bytes": 196608,
+          "sha256": "3690cddcd37367a75f90bfd3f9c1417a3bede6100c471f3461f411f1f723d1e3"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 2220032,
+          "sha256": "b687c35b87fdafc7f5299b4532b375eb2e1d2f913a148b356e963131509aafa2"
+        },
+        {
+          "path": "world/region/r.1.1.mca",
+          "bytes": 438272,
+          "sha256": "cb32f8616abb9fa3f4e56d4e1fca9aa2fc7c6309ee1b93164901f96ddb76292e"
+        },
+        {
+          "path": "world/region/r.10581.-18233.mca",
+          "bytes": 1818624,
+          "sha256": "ae99779571be74a10fadb90c7932d428e40f2e7ff385126527ee764a3448a457"
+        },
+        {
+          "path": "world/region/r.10581.-18234.mca",
+          "bytes": 77824,
+          "sha256": "0704524a25348102925b272efbc12f405d681ada9a9283010f45644a0fd9454b"
+        },
+        {
+          "path": "world/region/r.10582.-18233.mca",
+          "bytes": 1073152,
+          "sha256": "dc12acb8600e8e5e902e8ef980de0e3c305c1783e697d4fad73852f00428ed25"
+        },
+        {
+          "path": "world/region/r.10582.-18234.mca",
+          "bytes": 49152,
+          "sha256": "2548dbffeb8d76f299077cc560912406224b4466e68b92c0f3fb4c6bb1479b17"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 89,
+          "sha256": "d615207a8c3937f466f85debcc272d084a4849075d93dccdde1ece986ebe2c6e"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 89,
+          "sha256": "d615207a8c3937f466f85debcc272d084a4849075d93dccdde1ece986ebe2c6e"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 89,
+          "sha256": "d615207a8c3937f466f85debcc272d084a4849075d93dccdde1ece986ebe2c6e"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+          "bytes": 20480,
+          "sha256": "1c215b273d5ce649075157748d6a0b56236c2d005978db035d37b13a263d1e9d"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.8.mca",
+          "bytes": 32768,
+          "sha256": "39b49def4904b0a49e44813f55750b20474c3f40464eaaa7802e85fdfadd8f49"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.7.mca",
+          "bytes": 172032,
+          "sha256": "44ebee54a0391c3bfe470edd32a31c5ae56f15d95459a1aba5dddb75aa9051eb"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.8.mca",
+          "bytes": 135168,
+          "sha256": "f0a7955a41ed4b94aed6951730aafbbd306d3837ad920ff093b59d03be1c4d23"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.7.mca",
+          "bytes": 622592,
+          "sha256": "f90de8dbeb459290025a539003f2c5b8ea9c5717747b9c0cdcaba17aa36c198c"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.8.mca",
+          "bytes": 557056,
+          "sha256": "cdfc281b7d0e1759d5c6a8e00e28607a7d820db72f57c0bd40e179969b10e2dc"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-void-pursuit",
+      "retained": "E:\\CodexBuildCache\\gradle\\monarch-test-world-archives\\completed-build-gametest-monarch-npc-void-pursuit-20261209",
+      "files": [
+        {
+          "path": "fresh-world.marker",
+          "bytes": 37,
+          "sha256": "77ea6fe26dc01bf3541a484b6e3eb080085b5f5ce8d2e1769e5c2fd4ab7c51ad"
+        },
+        {
+          "path": "gametest-results.xml",
+          "bytes": 272,
+          "sha256": "6b908c148c027ff53efed72ae234bbefd309e2cf13d5285bfbc731d2f4164a65"
+        },
+        {
+          "path": "monarch-npc-trial-prefix-source.json",
+          "bytes": 1190574,
+          "sha256": "e085499f93a0ca22e2579ab7dba70d1eed875d7a2032417aa638e18fc1a449fe"
+        },
+        {
+          "path": "monarch-npc-void-pursuit-evidence.json",
+          "bytes": 888,
+          "sha256": "e7ca2da8fa06c0e7f6bc37dc1633124a69c557d2a30295f33389ef4fa3b438dc"
+        },
+        {
+          "path": "npc-altar-defense-observation.json",
+          "bytes": 609,
+          "sha256": "72957e7aadec7988e9d96f50e106511b7c2d9cae7d4e4784443bfe578c3c3567"
+        },
+        {
+          "path": "npc-altar-ground-route-observation.json",
+          "bytes": 2570,
+          "sha256": "571e921de802650130fc00b3c4c087af207a6ee9c103f7a169b37808728ac349"
+        },
+        {
+          "path": "npc-entrant-approach-observation.json",
+          "bytes": 1173,
+          "sha256": "1ec07da8547a90c127bd3391c3231dce71c55480db591f1e1bd1f859d9b0b668"
+        },
+        {
+          "path": "npc-entrant-detour-observation.json",
+          "bytes": 1278,
+          "sha256": "3d13ef730676e262769f8a176a38e25577ed0207c0f6085fe521bc07cba7a11e"
+        },
+        {
+          "path": "npc-native-spawn-provenance-observation.json",
+          "bytes": 6998,
+          "sha256": "c458f17c1eb9a0bea96d9e3eca6c72373705ad074261fa655caa4efbf1c5ac0c"
+        },
+        {
+          "path": "server.properties",
+          "bytes": 1449,
+          "sha256": "65f17cd219c0f270a51170891c62bd41faeb9bfa3e55f5f4e9ee5c7e36a31e82"
+        },
+        {
+          "path": "config/curios-common.toml",
+          "bytes": 159,
+          "sha256": "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+        },
+        {
+          "path": "config/curios-server.toml",
+          "bytes": 483,
+          "sha256": "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+        },
+        {
+          "path": "config/epicfight-common.toml",
+          "bytes": 670,
+          "sha256": "a27f06248570efc29826835af95292da0d0162b70d082d6e387291eee49f6f7a"
+        },
+        {
+          "path": "config/epicfight-server.toml",
+          "bytes": 33,
+          "sha256": "7e500cc1aa8334748ab83347edbeea7ed30295869ff4943ad6fd8fa8c41031a4"
+        },
+        {
+          "path": "config/fml.toml",
+          "bytes": 1551,
+          "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+        },
+        {
+          "path": "config/huntersgates-currency-server.toml",
+          "bytes": 606,
+          "sha256": "eca1d616ccab8ab136cec2e9772dd0236a3bc309878ba0767a647ffe4017786e"
+        },
+        {
+          "path": "config/neoforge-client.toml",
+          "bytes": 578,
+          "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+        },
+        {
+          "path": "config/neoforge-common.toml",
+          "bytes": 772,
+          "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+        },
+        {
+          "path": "config/neoforge-server.toml",
+          "bytes": 1177,
+          "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+        },
+        {
+          "path": "config/parcool-server.toml",
+          "bytes": 6572,
+          "sha256": "c6a0605c3ba680a830a4dbd745792240bbc0ddd94fab70e0f1dfc4f3bc3b9cf7"
+        },
+        {
+          "path": "config/slrdungeons-common.toml",
+          "bytes": 7628,
+          "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+        },
+        {
+          "path": "config/wom.toml",
+          "bytes": 173,
+          "sha256": "30644f7014cf19c02b7f992905f251540f00f01356e72e311a1c85ebaae5218e"
+        },
+        {
+          "path": "config/wukong-common.toml",
+          "bytes": 830,
+          "sha256": "1db082932de7c7fad7ab413bc09250cf67b0de7bed81dacca8bd7f74dc650de6"
+        },
+        {
+          "path": "logs/debug.log",
+          "bytes": 76385,
+          "sha256": "51ae8149e72f01fabde74139d4a487a59ce58234f5df230d968e3f0f80560b6b"
+        },
+        {
+          "path": "logs/latest.log",
+          "bytes": 76385,
+          "sha256": "51ae8149e72f01fabde74139d4a487a59ce58234f5df230d968e3f0f80560b6b"
+        },
+        {
+          "path": "world/level.dat",
+          "bytes": 4017,
+          "sha256": "7298250b79f02bd0797ada68e7bee0c6bd62d6d28add35fcb8c387f53808059a"
+        },
+        {
+          "path": "world/session.lock",
+          "bytes": 3,
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+        },
+        {
+          "path": "config/hunter_society/skin_library.json",
+          "bytes": 603,
+          "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+        },
+        {
+          "path": "world/data/chunks.dat",
+          "bytes": 59,
+          "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+        },
+        {
+          "path": "world/data/huntersgates_countries.dat",
+          "bytes": 2318,
+          "sha256": "607bab72de8235d288dfc8a5e52aacdd59fcda3816118908692d5a1bf79634fc"
+        },
+        {
+          "path": "world/data/huntersgates_food_economy.dat",
+          "bytes": 4566,
+          "sha256": "f4855febffd970bfb48f04772261cbdb51d58cca18a78b123707906bd39e0393"
+        },
+        {
+          "path": "world/data/huntersgates_gate_deposits.dat",
+          "bytes": 445,
+          "sha256": "5599653737f8fa55578a33cfeb44ad2263b1f629c11000126de81f573137a6b9"
+        },
+        {
+          "path": "world/data/huntersgates_tournaments.dat",
+          "bytes": 190,
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+        },
+        {
+          "path": "world/data/huntersgates_world_credits.dat",
+          "bytes": 153,
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+        },
+        {
+          "path": "world/data/huntersgates_world_powers.dat",
+          "bytes": 2959,
+          "sha256": "88ce1d38cb25c95391e351c4b004cf0dd5cbed0c3346913288cafa5e7a082dce"
+        },
+        {
+          "path": "world/data/hunter_society.dat",
+          "bytes": 667502,
+          "sha256": "08b7b3d11a3208cf000970a6f1c2b773273823ae1cd66413a492c858cd7e8982"
+        },
+        {
+          "path": "world/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/raids.dat",
+          "bytes": 89,
+          "sha256": "7aa9f4a75f1277f99e8812701bb6a71173792c3454212e4d5e4bbe0d0313a7b8"
+        },
+        {
+          "path": "world/data/random_sequences.dat",
+          "bytes": 170,
+          "sha256": "22b78b89cba95c151e5f5be1276faf50c83291205c503b3c5ba80a749e8ebb61"
+        },
+        {
+          "path": "world/data/scoreboard.dat",
+          "bytes": 246,
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+        },
+        {
+          "path": "world/data/slrdungeons_monarch_defaults.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/data/slrdungeons_raid.dat",
+          "bytes": 199,
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+        },
+        {
+          "path": "world/data/slrdungeons_secret_rooms.dat",
+          "bytes": 581,
+          "sha256": "b297a190e9750b96e24ef9d3bc200a5f83f4346815cea4b3317b19f3bf55707b"
+        },
+        {
+          "path": "world/data/slrdungeons_surprise_red_gates.dat",
+          "bytes": 153,
+          "sha256": "4ddd72c3ac0d3eb079488721fa54aedd7727a0b668de89bab7715682776556cc"
+        },
+        {
+          "path": "world/data/solocraft_guilds.dat",
+          "bytes": 200236,
+          "sha256": "d41144d411fbdcae2a51937e7b98a1d15176d239267f88acc02aab0592bb3115"
+        },
+        {
+          "path": "world/data/solocraft_parties.dat",
+          "bytes": 141,
+          "sha256": "27a78e7322cc67f6789b9db3d37da19c817017dcc54fabb8345e7d25c797b28a"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_instances.dat",
+          "bytes": 74,
+          "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+        },
+        {
+          "path": "world/data/sololeveling_dungeon_sites.dat",
+          "bytes": 58,
+          "sha256": "63075f2134a61ad181714ce4f0293ccf703b7446c2b6afc4a3b782680866f1b7"
+        },
+        {
+          "path": "world/data/sololeveling_mapvars.dat",
+          "bytes": 166,
+          "sha256": "35c8c4f0a8cca931ef5575bcc8797dc3625814eb90a0c083edb2e08bb60d9021"
+        },
+        {
+          "path": "world/data/sololeveling_vessel_claims.dat",
+          "bytes": 59,
+          "sha256": "3fba012514ce2c8ffc0dfdf34ba345967deed71ba46d647248dac409b5f2e134"
+        },
+        {
+          "path": "world/entities/r.-1.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.-1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.-1.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.0.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/entities/r.1.0.mca",
+          "bytes": 16384,
+          "sha256": "a9917b63f6fe0eccf75bc7b370a5f408dd481fd2d32cd24d6e009d26f20fb8c8"
+        },
+        {
+          "path": "world/entities/r.17143.6272.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/poi/r.1.0.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/region/r.-1.-1.mca",
+          "bytes": 811008,
+          "sha256": "7da7aa85a2d613a3025498caf1319d7a0193bf14125345fa32e2eecc12c5909d"
+        },
+        {
+          "path": "world/region/r.-1.0.mca",
+          "bytes": 868352,
+          "sha256": "2dd7974a6b825382b7d3af26f8629ebc673a55392d06f635ea0cde7a0da72be1"
+        },
+        {
+          "path": "world/region/r.0.-1.mca",
+          "bytes": 868352,
+          "sha256": "38bdcd41cf2fca8972929ce4d7858a66af13434e7c783501ae36ae1c4048203b"
+        },
+        {
+          "path": "world/region/r.0.0.mca",
+          "bytes": 1994752,
+          "sha256": "b4426e60df701801a937596207c2734660b2248704abf9c00dab9410eb535837"
+        },
+        {
+          "path": "world/region/r.0.1.mca",
+          "bytes": 196608,
+          "sha256": "2b131f4e0a548f9682c226d12a2aff8131249172628ea50ff29704830c1febf1"
+        },
+        {
+          "path": "world/region/r.1.0.mca",
+          "bytes": 2224128,
+          "sha256": "745f8219e0d17e82caaf247a49718af56e5484f6535ba821a4de5604d5a0f1fc"
+        },
+        {
+          "path": "world/region/r.1.1.mca",
+          "bytes": 438272,
+          "sha256": "24076d4f322d9a8f3e8d20823d4193b6a1cf67ca294a0999a8f13a731235f2d0"
+        },
+        {
+          "path": "world/region/r.17143.6272.mca",
+          "bytes": 3219456,
+          "sha256": "ac361bd2dad91cc69157ad9ec957b50ff3d07ab203193d5b306454c9e2ac72aa"
+        },
+        {
+          "path": "world/serverconfig/readme.txt",
+          "bytes": 469,
+          "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+        },
+        {
+          "path": "world/DIM-1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM-1/data/raids.dat",
+          "bytes": 88,
+          "sha256": "a38fe8fb530ff0e3e0018bf28514e4b0eb79640cf57c7437456081b9de4c1496"
+        },
+        {
+          "path": "world/DIM1/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/DIM1/data/raids_end.dat",
+          "bytes": 88,
+          "sha256": "a38fe8fb530ff0e3e0018bf28514e4b0eb79640cf57c7437456081b9de4c1496"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat",
+          "bytes": 48,
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+        },
+        {
+          "path": "world/dimensions/huntersgates/judgment_hall/data/raids.dat",
+          "bytes": 88,
+          "sha256": "a38fe8fb530ff0e3e0018bf28514e4b0eb79640cf57c7437456081b9de4c1496"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.7.8.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+          "bytes": 77824,
+          "sha256": "4501fa760bc0a2510c9d123e7d8fb4009c999041824d290aa95c50a290a97364"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.8.mca",
+          "bytes": 12288,
+          "sha256": "8961a3263a54dc51c42584e80b7a5ed5f75941c0db83690dcec5d0559cd6474d"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/poi/r.7.7.mca",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.7.mca",
+          "bytes": 278528,
+          "sha256": "73f92f8ab2d442cb9edeea9773a43cb3c971a7bee039314af7af6ffda1b1c667"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.7.8.mca",
+          "bytes": 90112,
+          "sha256": "1810af12d4e88a93f00db0be59681d5addd0d37906869f12e01cb12676d9280f"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.7.mca",
+          "bytes": 684032,
+          "sha256": "d1228458e5797758912c6371d3b75f187b25daf7a45f112c6284d0dc15f4610a"
+        },
+        {
+          "path": "world/dimensions/sololeveling/dungeon_dimension_s/region/r.8.8.mca",
+          "bytes": 167936,
+          "sha256": "7c25a646cc540377a9e1108d5ed75b3fec17688fd4e79813d3e72c44c1ff9bb0"
+        }
+      ]
+    }
+  ]
+}

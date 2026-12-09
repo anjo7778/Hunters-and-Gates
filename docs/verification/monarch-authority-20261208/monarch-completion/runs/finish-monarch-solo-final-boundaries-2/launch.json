@@ -1,0 +1,22 @@
+{
+  "source": "aeaf0450b448eeb205717d60a30b3afe0cd26839",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "allSevenGenericPlayerTrialsAdmitOnlyTheirOriginalPlayerAndPreserveResources|nativeJobTrialRejectsPartyDamageAndForgedAttemptOwnership|actualCandidateDeathClosesItsPersonalReservationWithoutAwardOrReplacement|originalOwnedArmorAndWeaponKeepTheirWearAcrossActualSoloReturns|copiedSummonerTagsCannotBringACompanionIntoAPersonalTrial|foreignAttackCannotDamageAnOriginalTrialGuardOrGrantAuthority|anUnsafeOriginalReturnPointUsesSupportedWorldSpawnWithoutGrantingPower|actualPersonalJournalRoundTripsAndPreservesMalformedOriginals|personalTrialOpensItsOwnNativeInstanceAndReturnsWithoutCompanions|npcPersonalTrialTransfersItsCanonicalBodyAndPreventsASecondHomePresence|learnedJudgmentAidsActualWoundedAllyFromSharedVerdictReserve|paidJudgmentEarnsAidResearchButCannotAidWithoutCertificate|actualHunterDeathRetainsOneEstateItemAndNoPhysicalDuplicate|purchasedNativeArmorUsesIndependentExactSlotLease|reviewedNpcArmorPreferenceUsesActualNativeSlotsAndStoredOwnership|eligibleHostileSelectionSurvivesCrowdedNearestLimit|everyPlayerMonarchConcealsRevealsAndRetainsLocalWitnesses|disclosureReloadRetainsChoicesAndRejectsMalformedPrivateData|loadedLegacyMonarchNameplateIsScrubbedBeforePublicTracking|everyNpcMonarchCanChooseDisclosureWithoutChangingItsEarnedPower|nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce|failedFamilyRangeAndExhaustionChecksDoNotCharge|nativeNeutralityProtectsPlayersHuntersAndPassiveBystanders|redundantTauntReservationPreservesThreatAndWoundedTankSupport|healthyNativeSupportReservesTrialCostButWoundedDefenseWins|originalGuardianWoundsWearOwnedNpcArmorAndReturnPreservesIt",
+  "started": "2026-12-09T10:08:19.820193+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T10:09:28.939789+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

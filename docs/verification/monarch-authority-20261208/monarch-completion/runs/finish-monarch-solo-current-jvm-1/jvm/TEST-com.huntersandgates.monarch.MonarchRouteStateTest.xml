@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchRouteStateTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:58.812Z" hostname="BROWNIE" time="0.032">
+  <properties/>
+  <testcase name="duplicateSlotsInvalidOwnersAndUnboundedListsNeverBecomeUsableState()" classname="com.huntersandgates.monarch.MonarchRouteStateTest" time="0.016"/>
+  <testcase name="unsupportedOrMalformedNbtIsRejectedWithoutRewritingIt()" classname="com.huntersandgates.monarch.MonarchRouteStateTest" time="0.014"/>
+  <testcase name="fourOwnedLocationsRoundTripWithoutSharingMutableInput()" classname="com.huntersandgates.monarch.MonarchRouteStateTest" time="0.001"/>
+  <testcase name="exhaustedRevisionPreservesReadableLocationsWithoutOverflow()" classname="com.huntersandgates.monarch.MonarchRouteStateTest" time="0.0"/>
+  <testcase name="selectingAndReplacingOneSlotPreservesEveryOtherOwnedEndpoint()" classname="com.huntersandgates.monarch.MonarchRouteStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

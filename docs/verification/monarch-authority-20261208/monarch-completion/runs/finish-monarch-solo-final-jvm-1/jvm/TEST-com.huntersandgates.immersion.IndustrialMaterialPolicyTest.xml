@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.immersion.IndustrialMaterialPolicyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:23.110Z" hostname="BROWNIE" time="0.019">
+  <properties/>
+  <testcase name="nativeWalletKeepsReserve()" classname="com.huntersandgates.immersion.IndustrialMaterialPolicyTest" time="0.019"/>
+  <testcase name="entireBatchesAndNativeStackLimits()" classname="com.huntersandgates.immersion.IndustrialMaterialPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

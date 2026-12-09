@@ -1,0 +1,22 @@
+{
+  "source": "7b7d6a91390ace18dafa463d7c33d031a299edf4",
+  "diff": "diff --git a/addon/build.gradle b/addon/build.gradle\nindex d8cfde1..17b1e51 100644\n--- a/addon/build.gradle\n+++ b/addon/build.gradle\n@@ -333,6 +333,7 @@ neoForge {\n             loadedMods = [mods.huntersgates, mods.huntersgates_test]\n             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n+            systemProperty 'huntersgates.monarchSoloRecoveryPhase', providers.gradleProperty('monarchSoloRecoveryPhase').getOrElse('')\n             systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()\n             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n             systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()\n",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    "compileGameTestJava"
+  ],
+  "filter": "",
+  "started": "2026-12-09T06:44:49.186600+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-09T06:45:20.478608+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-trial-prefix",
+  "fresh_native_outputs": false
+}

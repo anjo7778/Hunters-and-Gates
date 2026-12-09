@@ -1,0 +1,18 @@
+{
+  "source": "fde71fab7a7ce7c9da7a249c737a0c19b792e5b8",
+  "completed_native_exit": 1,
+  "fresh_xml": true,
+  "files": [
+    {
+      "name": "huntersgates_world_powers.dat",
+      "bytes": 10825,
+      "sha256": "c62757518a5879cbb24cd5000fc05642cb9696d2da254ecba9c5a3951df2b508"
+    },
+    {
+      "name": "huntersgates_monarch_solo_trials.dat",
+      "bytes": 2129,
+      "sha256": "d0e5022227e9b0b70d064e2e3e4097879ee1de3c7b23a174aff3148c30a57697"
+    }
+  ],
+  "scope": "Failed remaining-journey batch; individual passing cases remain separate."
+}

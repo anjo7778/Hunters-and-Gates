@@ -1,0 +1,22 @@
+{
+  "source": "b624995828548ccddc8baa09ee33a5aebaccd453",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "foreignAttackCannotDamageAnOriginalTrialGuardOrGrantAuthority|copiedSummonerTagsCannotBringACompanionIntoAPersonalTrial",
+  "started": "2026-12-09T10:50:49.013268+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T10:51:48.683409+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

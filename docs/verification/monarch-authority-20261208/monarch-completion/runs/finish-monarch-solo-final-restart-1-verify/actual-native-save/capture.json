@@ -1,0 +1,121 @@
+{
+  "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+  "phase": "new JVM, same actual native save, native recovery assertions",
+  "files": [
+    {
+      "path": "world/data/chunks.dat",
+      "bytes": 59,
+      "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+    },
+    {
+      "path": "world/data/huntersgates_countries.dat",
+      "bytes": 68939,
+      "sha256": "736e4f835f7543f04670fe73a1de5d0cec58f74fd083e343562484695060bd5b"
+    },
+    {
+      "path": "world/data/huntersgates_food_economy.dat",
+      "bytes": 4563,
+      "sha256": "fa8effa59cf56940339ad9cc91e1e8c2e7422a6267e8fcea189a2432afa759b0"
+    },
+    {
+      "path": "world/data/huntersgates_monarch_disclosure.dat",
+      "bytes": 177,
+      "sha256": "a5dae335ec65cfa9df764de24f675248edd47a9d525f11a371ab65a99499f5a4"
+    },
+    {
+      "path": "world/data/huntersgates_monarch_solo_trials.dat",
+      "bytes": 396,
+      "sha256": "f1760d50444fb859e27f7a89342b2978d3e3543a9818dd99521f5e5edf10a47a"
+    },
+    {
+      "path": "world/data/huntersgates_tournaments.dat",
+      "bytes": 190,
+      "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+    },
+    {
+      "path": "world/data/huntersgates_world_credits.dat",
+      "bytes": 153,
+      "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+    },
+    {
+      "path": "world/data/huntersgates_world_powers.dat",
+      "bytes": 2188,
+      "sha256": "aafb4f28283dab49a148a9f71757e3cd2977adf1eb1b44c7e739ab589fe10e30"
+    },
+    {
+      "path": "world/data/hunter_society.dat",
+      "bytes": 835868,
+      "sha256": "868e71f2f2c2d3f7273b77804bd848c1068e3a9b1b61aa048f09044a6cabb767"
+    },
+    {
+      "path": "world/data/neoforge_data_attachments.dat",
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    {
+      "path": "world/data/raids.dat",
+      "bytes": 89,
+      "sha256": "77e645a69cddfc2713b32d8836a21e7e18e332c3408323d230e8431dc027f980"
+    },
+    {
+      "path": "world/data/scoreboard.dat",
+      "bytes": 246,
+      "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+    },
+    {
+      "path": "world/data/slrdungeons_monarch_defaults.dat",
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    {
+      "path": "world/data/slrdungeons_raid.dat",
+      "bytes": 199,
+      "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+    },
+    {
+      "path": "world/data/solocraft_guilds.dat",
+      "bytes": 200204,
+      "sha256": "76213e8d2bd31e3e0fc207229d331c14a4b0cae734c2033b1d3d7a3cab247f96"
+    },
+    {
+      "path": "world/data/solocraft_parties.dat",
+      "bytes": 180,
+      "sha256": "0de8bee6ce8ac2c42be3cf4dd9ee62cef2de8df8d0b55f43700dd0e7ce378977"
+    },
+    {
+      "path": "world/data/sololeveling_dungeon_instances.dat",
+      "bytes": 74,
+      "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+    },
+    {
+      "path": "world/data/sololeveling_mapvars.dat",
+      "bytes": 165,
+      "sha256": "0d6acfd8dbecf09cd373e6eded17a40313bab1fbd86d2f9fa868449427174203"
+    },
+    {
+      "path": "world/data/sololeveling_vessel_claims.dat",
+      "bytes": 111,
+      "sha256": "10a01eaceb0505a6356f5e22d317353ee0c975d272f61103c98038aa2f11e38d"
+    },
+    {
+      "path": "world/dimensions/huntersgates/monarch_trials/entities/r.-1.-1.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "world/dimensions/huntersgates/monarch_trials/entities/r.-1.0.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "world/dimensions/huntersgates/monarch_trials/entities/r.0.-1.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "world/dimensions/huntersgates/monarch_trials/entities/r.0.0.mca",
+      "bytes": 24576,
+      "sha256": "c1519decc5a2ddf67713d7b14357ce503a1da42eb673244c380dc7de424f4986"
+    }
+  ]
+}

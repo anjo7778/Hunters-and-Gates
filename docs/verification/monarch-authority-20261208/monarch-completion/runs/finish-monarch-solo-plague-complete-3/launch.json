@@ -1,0 +1,24 @@
+{
+  "source": "1add04a5b2b705f1e299d75416378f1cbfe0548b",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials",
+  "started": "2026-12-09T05:27:24.236536+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "exit_code_scope": "interrupted tool shell, not a completed Gradle/native report",
+  "interrupted": true,
+  "finished": "2026-12-09T05:28:35.692240+00:00",
+  "fresh_native_outputs": false,
+  "verification_error": "Stopped during compilation because fresh-world preparation rejected the incomplete header from the prior interrupted disposable run; no new native test ran."
+}

@@ -1,23 +1,41 @@
-# Monarch development: active completion work
+# Monarch development verification
 
-## New identity privacy and solo-route results
+Private-by-default identity disclosure and personal trials are implemented for all nine supported Monarchs. Players and authenticated native NPCs awaken without notifying the Association. Players can conceal, reveal and inspect their own status; NPCs retain persistent manual choices and bounded personality-driven decisions. Earlier witnesses remember a revelation after concealment. Visible powers can still provide clues.
 
-Private-by-default choices, local voluntary disclosure, witness memory, player controls and NPC decisions are implemented for all nine identities. New Authority entry uses a private native instance owned by its candidate. Native player Shadow and Judgment Hall retain their existing progression owners. A distinct solo proof protocol preserves the meaning of older party awards.
+## Completed checks
 
-| Executed source and scope | Result |
+| Actual execution | Result |
 | --- | --- |
-| `f18cbac` focused native privacy | Six exact cases pass: all nine player and nine NPC identities, real command permissions, manual/autonomous choices, witness memory and legacy nameplate loading |
-| `28c5054` JVM and Monarch integration | 1,264 JVM tests / 279 suites, client-test compilation and 119 exact native Monarch cases pass |
-| `8467291` fresh Society-absent world | All 633 native cases pass; both earlier 632/633 failures and their exact causes remain retained |
-| `d20e9e6` personal entry and return | Three exact native cases pass: player entry/return, canonical NPC transfer/presence reservation/return, and copied old dungeon-tag rejection |
-| `d20e9e6` plus recorded durability diff | All 129 selected JVM cases / 22 suites pass; synthetic proof validation is not native stage earning |
-| `19506d7` unaided Plague Partial journey | The candidate entered its own native trial, but its continuous attempt ended early without an award. The next source traces that interruption |
+| `finish-monarch-solo-matrix-driver-7`, `9fdca728e409fde6de86d91356f54c61d7526f61` | All nine original NPCs earn Partial and Complete in distinct native solo instances; independent actual saved-NBT, raw-debit, original-roster and native guardian-gate audit passes |
+| Matrix altered-evidence controls | All eight tampered copies reject: dirty source, failed execution, wrong capture, missing saved hash, missing debit, foreign payer, missing original enemy and relabeled proof |
+| `finish-monarch-solo-final-jvm-1`, `9fdca728e409fde6de86d91356f54c61d7526f61` | 1,277 JVM tests / 281 suites pass with no failures or skips; client/native test sources compile |
+| Final native integration, `00b2061ff73e99384b8d799fa2801229afe027d8` | 135 exact selected cases pass in three fresh-world batches (56, 58, 21) |
+| `finish-monarch-solo-final-without-society-1`, `00b2061ff73e99384b8d799fa2801229afe027d8` | All 640 Society-absent native cases pass in a fresh world, no skips |
+| `finish-monarch-solo-final-restart-1-prepare` / `-verify`, `00b2061ff73e99384b8d799fa2801229afe027d8` | Actual native process halts with exit 64 after saving; a separate JVM reopens that same world, returns the original NPC without an award, preserves native powers and voluntary disclosure, then opens a valid fresh trial |
+| `finish-monarch-solo-final-client-2`, `7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb` | All 21 Monarch technique frames pass independent verification: 19 real paid player casts, two NPC adapters, three development screens and actual Reveal/Conceal/Status controls |
+| Current Python validators | 96 tests: 95 pass; one real-symlink test requires Linux because this Windows account lacks symlink privilege |
 
-The retained actual disclosure save contains 87 records covering all nine identities. Its independent NBT audit establishes a disk-save observation, not a process-restart test. Actual solo stage earning, restart/death recovery, all-nine progression/balance, rendered UI and final-source regression remain open. PR #318 stays draft. The group-route results below are historical source-specific observations.
+The all-nine matrix and full JVM suite share the accepted runtime source. Later commits correct safety-test scheduling, add read-only retirement diagnostics and clear queued fixture notifications before the privacy screenshot; each native/client launch retains its actual source SHA and a clean starting tree. Documentation and evidence commits do not relabel earlier executions as later-source runs.
 
-**Superseding user clarification:** personal Monarch trials must be solo. The group-assisted Partial awards below remain valid historical observations under their executed protocol, but do not validate solo progression. Identity conceal/reveal for all nine players and NPCs is tracked separately in [Monarch privacy](../../../MONARCH_PRIVACY.md). Neither Complete nor overall development is finished.
+## Trial behavior and fixture limits
 
-**Plague Partial is independently verified. NPC Complete and overall Monarch completion remain open.** The latest combined journey is a fresh controlled diagnostic, not a release or an autonomous difficulty qualification.
+The personal realm admits the original candidate and genuinely earned owned summons. Copied ownership tags, unrelated companions and foreign damage cannot help or grant Authority. The seven generic player routes and all nine native NPC adapters use their own private native instance; player Shadow and Judgment retain their separate native progression owners, with the personal boundary applied to native job-change participation, targets and damage. Ordinary raids retain parties.
+
+Four original native Vindicator elites must actually die before their original Ravager guardian opens. Partial uses native level 75 and Complete level 100. New proof journals use v6, with v7 for Complete Evolution; older journals retain their original meanings. Genuine paid casts, exact source outcomes and the original boss death/drop are mandatory. Restarted continuous trials return without a new award. Death recovery, unsafe return points, original equipment custody and actual native armor wear are covered by native controls.
+
+The nine campaigns start with explicit earlier identity/mastery/fragment prerequisites and finite owned equipment. Creation and Iron Body use native S-rank Tankers with ANCHOR preference; the other seven use native S-rank Fighters with PRESSURE preference. Each fixture starts AGGRESSIVE before its first trial. Production NPC personalities remain individual. Original equipment is one S weapon, four S armor pieces, a six-charge Regeneration Ring, five-charge Lifeweaver and five-charge Mana Heart with its ordinary 2,400-tick shared cooldown. Creation starts with 63 owned iron and worn gear. Shadow has genuinely defeated earlier retainer candidates. Bounded retries require actual home recovery, live health and ready native cooldowns. There are no in-trial direct HP/fatigue/cooldown resets, artificial later Authority facts, fake players, helper NPCs, forced successful combat rolls or weakened God protection.
+
+This establishes actual prepared solo progression and implemented privacy controls. It is not an awakening-to-endgame acquisition playthrough, a statistical balance study, full-scale army performance qualification, or an installed-pack release. Unsupported God roots stay unavailable.
+
+## Evidence and publication
+
+`retention.json` maps retained successful and failed runs to original/stored bytes and SHA-256. Large originals are losslessly compressed. `tooling/finish-run-index.json` is an inventory, not a replacement for the source-specific verifiers. Actual generated saves and screenshots are retained; proprietary runtime jars and private bytecode inspection dumps are excluded.
+
+PR #318 remains draft. Publishing the local source/history was rejected by automatic approval review because explicit authorization for that external destination was missing. A concrete review patch was supplied and the publication question is pending. Merge, release, installation and user-save edits are outside this change.
+
+## Historical executions below
+
+The following records describe earlier sources and include the superseded party-assisted protocol. Their failures, fixture controls and limits are preserved; they do not qualify the current solo design.
 
 ## Source-specific results
 

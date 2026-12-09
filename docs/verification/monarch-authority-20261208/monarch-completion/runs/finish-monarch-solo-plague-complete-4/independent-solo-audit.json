@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "scope": "actual_saved_solo_plague_stages_and_observed_native_payments",
+  "source_commit": "1add04a5b2b705f1e299d75416378f1cbfe0548b",
+  "holder": "NATIVE_HUNTER:3ce923a0-5f18-4ae3-abca-5a8c0006e637",
+  "original_fragment": "980ac798-41ac-4f6f-8964-3ab80ab0f44c",
+  "original_attunement": "c96f184b-abee-4c0b-94e8-b8b247348a99",
+  "stages": [
+    {
+      "stage": "PARTIAL",
+      "attempt": "78927ea0-d188-4ae4-9075-ec546a48f564",
+      "instance": "06f6e768-76a8-41b2-acfa-95fa51e7bd6e",
+      "body": "69b6d68a-36b2-4fff-82b0-d92ee80f4a3a",
+      "cast_session": "a143194b-4fdf-45ee-8e52-3f8f03316ccc",
+      "original_boss": "77078675-beb7-499e-8b9a-daee01814f76",
+      "native_paid_casts": 2,
+      "elapsed": 323
+    },
+    {
+      "stage": "COMPLETE",
+      "attempt": "5755b4d4-5547-4704-a5ab-4b6362bac647",
+      "instance": "cd415608-fd0c-4798-a8f4-04b51e17ecd5",
+      "body": "69b6d68a-36b2-4fff-82b0-d92ee80f4a3a",
+      "cast_session": "296b5d05-fdb8-4a88-896e-f41afbd961ad",
+      "original_boss": "f8c1f3ea-3bd1-472a-8a44-73279ea77981",
+      "native_paid_casts": 3,
+      "elapsed": 1339
+    }
+  ],
+  "supplied_earlier_prerequisites": [
+    "native S-rank",
+    "earned/effective mastery",
+    "native identity qualification",
+    "original fragment discovery"
+  ],
+  "full_game_progression_claim": false,
+  "process_restart_claim": false
+}

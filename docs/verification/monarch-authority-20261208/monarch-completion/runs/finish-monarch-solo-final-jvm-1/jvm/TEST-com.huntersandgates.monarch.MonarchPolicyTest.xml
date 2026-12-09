@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchPolicyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:23.780Z" hostname="BROWNIE" time="0.031">
+  <properties/>
+  <testcase name="rosterGroupsStableIdsWithoutInventingOwnershipOrDiscardingOrdinaryTechniques()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.003"/>
+  <testcase name="explicitAdoptionPreservesCustomizedAcquisitionIncludingZeroOddsAndReservations()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.008"/>
+  <testcase name="malformedOrFutureMonarchSettingsFailWithoutWeakeningLegacyLimits()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.011"/>
+  <testcase name="populationModesAreDistinctAndNeverAlterMasteryPolicy()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.0"/>
+  <testcase name="retiredAcquisitionCannotBeRestoredByAWeightWhileExistingHoldingsRemain()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.003"/>
+  <testcase name="explicitFirstAdoptionMakesTheReducedDefaultRosterReachableWithoutRerollingSettings()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.002"/>
+  <testcase name="legacyPoliciesRoundTripUnchangedAndAdoptionRetainsEveryRule()" classname="com.huntersandgates.monarch.MonarchPolicyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

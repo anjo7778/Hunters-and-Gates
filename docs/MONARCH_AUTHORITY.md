@@ -1,9 +1,9 @@
 # Earned Monarch Authority
 
-**Current user direction:** personal advancement trials are solo. Use the [current personal-trial guide](MONARCH_SOLO_TRIALS.md) and [identity privacy controls](MONARCH_PRIVACY.md). The party-based routes and dated diagnostics retained below are historical, superseded for new trial entry, and do not establish solo acceptance. Overall development remains active until the final native and regression gates pass.
+**Current user direction:** personal advancement trials are solo. Use the [current personal-trial guide](MONARCH_SOLO_TRIALS.md) and [identity privacy controls](MONARCH_PRIVACY.md). The party-based routes and dated diagnostics retained below are historical, superseded for new trial entry, and do not establish solo acceptance. The implemented solo/privacy change passes the local native, JVM, recovery and client checks recorded in the completion evidence; publication remains pending approval.
 
 The latest native NPC development status is recorded in
-[the active completion record](verification/monarch-authority-20261208/monarch-completion/README.md).
+[the completion record](verification/monarch-authority-20261208/monarch-completion/README.md).
 Earlier pending-compilation statements describe their original publication
 checkpoints; the current source-specific result table supersedes those statuses.
 

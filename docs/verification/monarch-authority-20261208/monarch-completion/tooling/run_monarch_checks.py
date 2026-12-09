@@ -9,10 +9,20 @@ files=sorted(p for p in test_root.glob('*GameTests.java') if
                            'NativeSocietyShadowArmy','NativeSocietyGrowth','NativeSocietyAuthorityFragmentCustody'))
         or p.name in ('NativeSocietyCombatGameTests.java','NativeSocietySquadGameTests.java','NativeDungeonFootprintGameTests.java',
                       'IronAuthorityGameTests.java','JudgmentAuthorityEffectsGameTests.java'))
+base_files=set(files)
+boundary=set(json.loads((root/'work/final-native-boundaries-selection.json').read_text(encoding='utf8')))
+for path in sorted(test_root.glob('*GameTests.java')):
+    if path not in files and boundary.intersection(re.findall(r'public static void (\w+)\(GameTestHelper \w+\)',path.read_text(encoding='utf8'))):files.append(path)
+files.sort()
 names=[]
 for path in files:
-    names.extend(re.findall(r'public static void (\w+)\(GameTestHelper \w+\)',path.read_text(encoding='utf-8')))
+    found=re.findall(r'public static void (\w+)\(GameTestHelper \w+\)',path.read_text(encoding='utf-8'))
+    names.extend(found if path in base_files else [name for name in found if name in boundary])
 assert names and len(names)==len(set(names))
+separate=[name for name in names if name.endswith('NpcEarnsBothStagesAlone')
+          or name in ('samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials',
+                      'plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance')]
+names=[name for name in names if name not in separate]
 stage=sys.argv[1]
 groups=[[]]
 for name in names:
@@ -21,7 +31,8 @@ for name in names:
 index=int(sys.argv[2]) if len(sys.argv)>2 else 0
 names=groups[index]
 (root/'work'/(stage+'-selection.json')).write_text(json.dumps(dict(scope='selected-monarch-native-integration',
-        source_files=[p.relative_to(root).as_posix() for p in files],batch=index+1,batches=len(groups),methods=names),indent=2)+'\n',encoding='utf-8')
+        source_files=[p.relative_to(root).as_posix() for p in files],batch=index+1,batches=len(groups),methods=names,
+        separately_covered_by_actual_nine_campaign_matrix=separate),indent=2)+'\n',encoding='utf-8')
 os.environ['HG_MONARCH_TEST_FILTER']='(?:'+'|'.join(names)+')'
 print('Requesting',len(names),'existing Monarch/native controls; bounded batch',index+1,'of',len(groups),flush=True)
 sys.argv=[str(root/'work/run_stage.py'),stage,':runGameTestServer']

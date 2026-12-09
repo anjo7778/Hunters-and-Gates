@@ -3,12 +3,14 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 out = root / 'work' / sys.argv[1]
+assert shutil.disk_usage(root).free > 1024**3, 'At least 1 GiB workspace reserve is required with JVM temporary files on the separate build-cache drive'
+assert shutil.disk_usage(r'E:/CodexBuildCache/gradle/monarch-jvm-tmp').free > 4*1024**3, 'At least 4 GiB build-cache temporary storage is required'
 out.mkdir(exist_ok=False)
 env = dict(os.environ)
 env['JAVA_HOME'] = r'E:\MinecraftTestStudio\prism-sandbox\java\java-runtime-delta'
 env['PATH'] = env['JAVA_HOME'] + '/bin;' + env['PATH']
 env['GRADLE_USER_HOME'] = r'E:\CodexBuildCache\gradle'
-env['JAVA_TOOL_OPTIONS'] = '-XX:ActiveProcessorCount=4'
+env['JAVA_TOOL_OPTIONS'] = '-XX:ActiveProcessorCount=4 -Djava.io.tmpdir=E:/CodexBuildCache/gradle/monarch-jvm-tmp'
 if 'HG_MONARCH_TEST_FILTER' in env:
     env['ORG_GRADLE_PROJECT_gameTestFilter'] = env['HG_MONARCH_TEST_FILTER']
 env['GITHUB_SHA'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True, encoding='utf-8').strip()

@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "original_source": "1add04a5b2b705f1e299d75416378f1cbfe0548b",
+  "controls": [
+    {
+      "control": "missing_native_debit",
+      "rejected": true,
+      "reason": "Saved payment lacks the actual native debit observation"
+    },
+    {
+      "control": "zero_native_debit",
+      "rejected": true,
+      "reason": "Saved payment lacks the actual native debit observation"
+    },
+    {
+      "control": "foreign_body",
+      "rejected": true,
+      "reason": "Saved payment lacks the actual native debit observation"
+    },
+    {
+      "control": "foreign_realm",
+      "rejected": true,
+      "reason": "Saved payment lacks the actual native debit observation"
+    },
+    {
+      "control": "weakened_native_guard",
+      "rejected": true,
+      "reason": "Trial does not have its original four guards and guardian at the authored native level"
+    },
+    {
+      "control": "substituted_native_guard",
+      "rejected": true,
+      "reason": "Original native roster changed"
+    },
+    {
+      "control": "missing_original_guard",
+      "rejected": true,
+      "reason": "Trial does not have its original four guards and guardian at the authored native level"
+    },
+    {
+      "control": "failed_native_case",
+      "rejected": true,
+      "reason": "Wrong or failed native campaign"
+    }
+  ],
+  "scope": "derived_negative_controls_on_disposable_copies_of_actual_evidence"
+}

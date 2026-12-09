@@ -1,0 +1,12 @@
+{
+  "scope": "visual inspection of actual final privacy capture, not full client acceptance",
+  "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+  "file": "monarch_identity_controls.png",
+  "sha256": "8cdc855b605e67bac3be0d94cc7f16f1d26ecb9e5551e5358f9560f90617ffa1",
+  "observations": [
+    "NPC mastery and Your Monarch identity are readable",
+    "Conceal, Reveal and Status are all visible",
+    "No advancement-toast overlay obscures the screen"
+  ],
+  "native_controls_verification": "separate actual client/server checks in result.json"
+}

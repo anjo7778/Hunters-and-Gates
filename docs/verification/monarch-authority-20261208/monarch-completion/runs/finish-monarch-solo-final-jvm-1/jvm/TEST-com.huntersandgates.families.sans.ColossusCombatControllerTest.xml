@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.ColossusCombatControllerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:19.982Z" hostname="BROWNIE" time="0.018">
+  <properties/>
+  <testcase name="combatSchedulingAndUpkeep()" classname="com.huntersandgates.families.sans.ColossusCombatControllerTest" time="0.018"/>
+  <system-out><![CDATA[Colossus combat controller: 3665 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

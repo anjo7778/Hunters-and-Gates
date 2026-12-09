@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "scope": "focused_monarch_gallery",
+  "selected_abilities": 21,
+  "player_native_casts": 19,
+  "npc_native_casts": 2,
+  "verified_ability_frames": 21,
+  "verified_development_frames": 3,
+  "complete_client_acceptance": false,
+  "progression_playthrough": false,
+  "human_visual_acceptance": false
+}
